@@ -17,7 +17,7 @@ class EvaluacionRequest extends FormRequest
         $is_gestante = $this->request->get('etapa_vida_id') == 5;
         $req_gestante = $is_gestante ? 'required' : 'nullable';
         return [
-            'atencion_id' => 'required|numeric',
+            'cuenta_atencion_id' => 'required|numeric',
             'paciente_id' => 'required',
             'edad_text' => 'required',
             'telefono' => 'required|numeric',
@@ -52,7 +52,7 @@ class EvaluacionRequest extends FormRequest
     public function attributes()
     {
         $attr =  [
-            'atencion_id' => 'N° Cuenta',
+            'cuenta_atencion_id' => 'N° Cuenta',
             'paciente_hc' => 'Historia Clínica',
             'etapa_vida_id' => 'Etapa de vida',
             'fecha_estimada_parto' => 'Fecha estimada de parto',

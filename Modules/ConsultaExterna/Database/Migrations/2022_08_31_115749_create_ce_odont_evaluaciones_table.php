@@ -15,7 +15,7 @@ class CreateCeOdontEvaluacionesTable extends Migration
     {
         Schema::create('ce_odont_evaluaciones', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('atencion_id');
+            $table->unsignedBigInteger('cuenta_atencion_id');
             $table->unsignedBigInteger('paciente_id');
             $table->unsignedBigInteger('paciente_hc');
             $table->unsignedBigInteger('riesgo_caries_ini_id')->nullable()->constrained('ce_odont_riesgos_caries');

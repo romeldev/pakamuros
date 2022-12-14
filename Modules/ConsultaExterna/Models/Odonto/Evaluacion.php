@@ -16,7 +16,7 @@ class Evaluacion extends Model
     protected $dateFormat = "d-m-Y H:i:s";
 
     protected $fillable = [
-        'atencion_id',
+        'cuenta_atencion_id',
         'paciente_id',
         'paciente_hc',
         'riesgo_caries_ini_id',
@@ -52,7 +52,7 @@ class Evaluacion extends Model
 
     public function atencion()
     {
-        return $this->belongsTo(Atencion::class, 'atencion_id');
+        return $this->belongsTo(Atencion::class, 'cuenta_atencion_id','IdCuentaAtencion');
     }
 
     public function paciente()

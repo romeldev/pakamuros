@@ -25,7 +25,7 @@ class EvaluacionCRUDResource extends JsonResource
             }) : $dientesIni;
         return [
             'id' => $this->id,
-            'atencion_id' => $this->atencion_id,
+            'cuenta_atencion_id' => $this->cuenta_atencion_id,
             'paciente_id' => $this->paciente_id,
             'paciente_text' => $this->paciente->FullName,
             'edad_text' => $this->edad_text,

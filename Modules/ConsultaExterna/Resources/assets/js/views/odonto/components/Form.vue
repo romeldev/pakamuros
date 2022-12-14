@@ -31,8 +31,8 @@
             <div class="row">
               <div class="col-sm-3">
                 <SearchNroCuenta
-                  :error="form.errors.has('atencion_id')"
-                  :errorMessages="form.errors.get('atencion_id')"
+                  :error="form.errors.has('cuenta_atencion_id')"
+                  :errorMessages="form.errors.get('cuenta_atencion_id')"
                   ref="nroCuentaRef"
                   @selected="cargaSearchNroCuenta($event)"
                   @cleared="cleanForm"
@@ -467,7 +467,7 @@ export default {
       id: null,
       dientesIniciales: new Array(),
       dientesActuales: new Array(),
-      atencion_id: null,
+      cuenta_atencion_id: null,
       paciente_id: null,
       paciente_hc: null,
       etapa_vida_id: null,
@@ -621,7 +621,7 @@ export default {
         dientesIniciales = await this.processDientesRaw(dientesIniciales);
         let dientesActuales = Object.values(evalu.dientesActuales);
         dientesActuales = await this.processDientesRaw(dientesActuales);
-        this.$refs.nroCuentaRef.nroCuenta = evalu.atencion_id;
+        this.$refs.nroCuentaRef.nroCuenta = evalu.cuenta_atencion_id;
         this.form.innerAssignForm(evalu);
         this.paciente.innerAssignForm(evalu.paciente);
         this.form.dientesIniciales = new Array(...dientesIniciales);
@@ -730,7 +730,7 @@ export default {
       let paciente = data.paciente;
       this.paciente.innerAssignForm(data.paciente);
       //this.atencion.innerAssignForm(data.atencion);
-      this.form.atencion_id = data.atencion.IdAtencion;
+      this.form.cuenta_atencion_id = data.atencion.IdCuentaAtencion;
       this.form.edad_text = paciente.Edad + " " + paciente.TipoEdad;
       this.form.paciente_id = paciente.IdPaciente;
       this.form.paciente_hc = paciente.NroHistoriaClinica;
