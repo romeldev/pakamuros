@@ -2,7 +2,9 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Models\Admision\TipoEdad;
 use App\Services\Ticket;
+use App\SIGH\Models\Maestra\Edad;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -12,6 +14,7 @@ use Modules\Emergencia\Http\Resources\TriajeHistorialResource;
 use Modules\Emergencia\Http\Resources\TriajeResource;
 use Modules\Emergencia\Http\Resources\TriajeShowResource;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Emergencia\Models\TriajeValorNormal;
 
 class TriajeController extends Controller
 {
@@ -126,5 +129,12 @@ class TriajeController extends Controller
         // $pdf->setPaper($customPaper);
         // $pdf->loadHTML($view);
         // return $pdf->stream();
+    }
+
+    public function valoresNormales(Request $request)
+    {
+        $data = TriajeValorNormal::valoresNormales($request->IdTipoSexo, $request->IdTipoEdad, $request->Edad);
+        $data2 = TriajeValorNormal::all();
+        return response()->json(['data' => $data, 'data2' => $data2]);
     }
 }

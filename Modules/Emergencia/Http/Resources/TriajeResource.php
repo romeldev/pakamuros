@@ -36,6 +36,8 @@ class TriajeResource extends JsonResource
             'Empleado' => $this->empleado->ApellidosNombres,
             'Servicio' => $this->servicio->Nombre,
             'ServicioTriaje' => $this->servicioTriaje->Nombre,
+
+            
         ];
     }
 }

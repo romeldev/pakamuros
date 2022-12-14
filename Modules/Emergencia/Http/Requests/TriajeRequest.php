@@ -6,6 +6,8 @@ use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Servicio;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Emergencia\Models\TriajeValorNormal;
+use Modules\Emergencia\Models\TriajeVariable;
 
 class TriajeRequest extends FormRequest
 {
@@ -45,15 +47,17 @@ class TriajeRequest extends FormRequest
 
 
             // SIGNOS VITALES
-            'Tipo' => 'required',
-            'Presion' => 'required',
-            'Temp' => 'required',
-            'Peso' => 'required',
-            'Talla' => 'required',
-            'Pulso' => 'required',
-            // 'Sato2' => 'required',
-            // 'Fc' => 'required',
-            'Fr' => 'required',
+            'Tipo' => ['required', 'numeric' ],
+            // 'Presion' => ['required', 'numeric' ],
+            'Temp' => ['required', 'numeric' ],
+            'Peso' => ['required', 'numeric' ],
+            'Talla' => ['required', 'numeric' ],
+            'Pulso' => ['required', 'numeric' ],
+            'Sato2' => ['required', 'numeric' ],
+            'Fc' => ['required', 'numeric' ],
+            'Fr' => ['required', 'numeric' ],
+            'PresionSistolica' => ['required', 'numeric' ],
+            'PresionDiastolica' => ['required', 'numeric' ],
 
             // ANAMNESIS
             'MotivoConsulta' => 'required',
@@ -90,6 +94,10 @@ class TriajeRequest extends FormRequest
             }
         }
 
+
+        $rules = $this->validarValoresNormales($rules);
+
+
         return $rules;
     }
 
@@ -124,8 +132,75 @@ class TriajeRequest extends FormRequest
                         foreach($errors as $key => $message) $validator->errors()->add('IdServicio', $message);
                     }
                 }
+
             });
         }
+    }
+
+    public function validarValoresNormales($rules)
+    {
+        $valoresNormales = TriajeValorNormal::valoresNormales($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad);
+
+        if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::PS) ){
+            foreach($rulesTmp as $key => $rule) $rules['PresionSistolica'][] = $rule;
+        }
+
+        if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::PD) ){
+            foreach($rulesTmp as $key => $rule) $rules['PresionDiastolica'][] = $rule;
+        }
+
+        if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::TEMP) ){
+            foreach($rulesTmp as $key => $rule) $rules['Temp'][] = $rule;
+        }
+
+        if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::PESO) ){
+            foreach($rulesTmp as $key => $rule) $rules['Peso'][] = $rule;
+        }
+
+        if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::TALLA) ){
+            foreach($rulesTmp as $key => $rule) $rules['Talla'][] = $rule;
+        }
+
+        if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::PULSO) ){
+            foreach($rulesTmp as $key => $rule) $rules['Pulso'][] = $rule;
+        }
+
+        if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::FC) ){
+            foreach($rulesTmp as $key => $rule) $rules['Fc'][] = $rule;
+        }
+
+        if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::FR) ){
+            foreach($rulesTmp as $key => $rule) $rules['Fr'][] = $rule;
+        }
+
+        if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::SAT) ){
+            foreach($rulesTmp as $key => $rule) $rules['Sato2'][] = $rule;
+        }
+
+        return $rules;
+    }
+
+    public function validarMinMax($valoresNormales, $keyVN)
+    {
+        $rules = [];
+
+        if($vnPS = $valoresNormales->firstWhere('IdTriajeVariable', $keyVN)) {
+
+            $min = $vnPS->ValorCoherenteMinimo;
+            $max = $vnPS->ValorCoherenteMaximo;
+
+            if($min!==null) {
+                $min = (int) $min;
+                $rules[] = "gte:$min";
+            }
+
+            if($max!==null) {
+                $max = (int) $max;
+                $rules[] = "lte:$max";
+            }
+        }
+
+        return $rules;
     }
 
 

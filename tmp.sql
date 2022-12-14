@@ -1,9 +1,27 @@
-1921,	Elmer Fernandez Aldunate
-4126,	Cristian Huacanjulca miñano
-1913,	Yoner Jara Fernandez
-1899,	Einstein trejo sanchez
-4066,	Jefferson
-1882,	Lizeth Emely Soto Duran
-1898,	Ever Delgado Quispe
-1883,	johana vargas aguinaga
-4750,	grabiela rodriguez
+ALTER PROCEDURE [dbo].[TriajeValorNormalesSegunParamtros] @EdadInicialEnDia int,
+@SexoPaciente int,
+@FechaVigencia datetime,
+@EstadoPaciente int AS DECLARE @EdadDias300Anios int;
+
+-- 109500 edad equivalente a 300 aÃ±os
+SET
+    @EdadDias300Anios = 300 * 365;
+
+SELECT
+    IdTriajeValorNormal,
+    EdadInicialEnDia,
+    EdadFinalEnDia,
+    ValorNormalMinimo,
+    ValorNormalMaximo,
+    ValorCoherenteMinimo,
+    ValorCoherenteMaximo,
+    IdTriajeVariable,
+    EstadoPaciente,
+    SexoPaciente,
+    FechaVigencia
+FROM
+    dbo.TriajeValorNormal AS TVN
+WHERE
+    ( @EdadInicialEnDia >= EdadInicialEnDia AND @EdadInicialEnDia <= ISNULL(EdadFinalEnDia, @EdadDias300Anios) )
+    AND ( SexoPaciente = @SexoPaciente OR SexoPaciente = 0 )
+    AND ( EstadoPaciente = @EstadoPaciente OR @EstadoPaciente = 0 );

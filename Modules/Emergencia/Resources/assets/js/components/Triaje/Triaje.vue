@@ -6,15 +6,7 @@
         <v-card-text>
             <v-row>
                 <!-- Presion -->
-                <v-col cols="12" sm="6" md="4">
-                    <!-- <v-text-field dense
-                        label="Presion"
-                        v-model="form.Presion"
-                        hide-details="auto"
-                        :error="form.errors.has('Presion')"
-                        :error-messages="form.errors.get('Presion')"
-                    ></v-text-field> -->
-
+                <!-- <v-col cols="12" sm="6" md="4">
                     <SimpleMask
                         v-model="form.Presion"
                         label="Presion"
@@ -35,19 +27,39 @@
                             lowerCase: false,
                         }"
                     />
+                </v-col> -->
 
+                <!-- PresionSistolica -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense
+                        :label="`Presion.S ${rangeStr(vnPS)}`"
+                        v-model="form.PresionSistolica"
+                        hide-details="auto"
+                        :error="form.errors.has('PresionSistolica')"
+                        :error-messages="form.errors.get('PresionSistolica')"
+                    ></v-text-field>
                 </v-col>
+
+                <!-- PresionDiastolica-->
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense
+                        :label="`Presion.D ${rangeStr(vnPD)}`"
+                        v-model="form.PresionDiastolica"
+                        hide-details="auto"
+                        :error="form.errors.has('PresionDiastolica')"
+                        :error-messages="form.errors.get('PresionDiastolica')"
+                    ></v-text-field>
+                </v-col>
+
                 <!-- Temp -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense
-                        label="Temperatura"
+                        :label="`Temperatura ${rangeStr(vnTemp)}`"
                         v-model="form.Temp"
                         hide-details="auto"
                         :error="form.errors.has('Temp')"
                         :error-messages="form.errors.get('Temp')"
                         suffix="°C"
-
-
                     ></v-text-field>
                 </v-col>
                 <!-- Peso -->
@@ -75,7 +87,7 @@
                 <!-- Pulso -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense
-                        label="Pulso"
+                        :label="`Pulso ${rangeStr(vnPulso)}`"
                         v-model="form.Pulso"
                         hide-details="auto"
                         :error="form.errors.has('Pulso')"
@@ -85,7 +97,7 @@
                 <!-- Sato2 -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense
-                        :label="`SATO2 ${rangoSat}`"
+                        :label="`SATO2 ${rangeStr(vnSAT)}`"
                         v-model="form.Sato2"
                         hide-details="auto"
                         :error="form.errors.has('Sato2')"
@@ -93,10 +105,11 @@
                         suffix="%"
                     ></v-text-field>
                 </v-col>
+
                 <!-- Fr -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense
-                        label="F.Respiratoria"
+                        :label="`F.Respiratoria ${rangeStr(vnFR)}`"
                         v-model="form.Fr"
                         hide-details="auto"
                         :error="form.errors.has('Fr')"
@@ -106,7 +119,7 @@
                 <!-- Fc -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense
-                        label="F.Cardiaca"
+                        :label="`F.Cardiaca ${rangeStr(vnFC)}`"
                         v-model="form.Fc"
                         hide-details="auto"
                         :error="form.errors.has('Fc')"
@@ -115,13 +128,13 @@
                 </v-col>
             </v-row>
 
-            <v-row>
+            <!-- <v-row>
                 <v-col>
                     <alerta-valor title="Frecuencia Cardiaca" :estado="validarFC"></alerta-valor>
                     <alerta-valor title="Frecuencia Respiratoria" :estado="validarFR"></alerta-valor>
                     <alerta-valor title="Saturacion Oxigeno" :estado="validarSat"></alerta-valor>
                 </v-col>
-            </v-row>
+            </v-row> -->
         </v-card-text>
     </v-card>
 </template>
@@ -132,10 +145,8 @@ import AlertaValor from './AlertaValor.vue'
 
 export default {
     props: {
-        form: {
-            type: Object,
-            default: () => {}
-        }
+        form: { type: Object, default: () => {} },
+        valoresNormalesAll: { type: Array, default: () => [] },
     },
     components: {
         SimpleMask,
@@ -156,11 +167,38 @@ export default {
                 Sato2: null,
                 Fr: null,
                 Fc: null,
-            }
+            },
+
+            PESO: 1,    //no
+            TALLA: 2,   //no
+            PS: 4,
+            PD: 5,
+            TEMP: 6,
+            FC: 7,
+            FR: 8,
+            PULSO: 9,
+            SAT: 10,
         }
     },
 
     computed: {
+
+        valoresNormales() {
+            const IdTipoSexo = parseInt(this.form.IdTipoSexo)
+
+            const EdadDias300Anios = 300 * 365;
+
+            return this.valoresNormalesAll.filter(x => {
+                const EdadFinalEnDia = x.EdadFinalEnDia!=null? x.EdadFinalEnDia: EdadDias300Anios
+
+                const matchSexo = [IdTipoSexo, 0].includes(x.SexoPaciente)
+
+                const matchEdad = x.EdadInicialEnDia <= this.edadDias && this.edadDias <= EdadFinalEnDia
+
+                return matchSexo && matchEdad
+            })
+        },
+
         rangoSat() {
             return '('+[95, 100].join('-')+')'
         },
@@ -178,10 +216,7 @@ export default {
                     return edad * 30
                 }
                 if( tipoEdad==3) { //dias
-                    return edad * 1
-                }
-                if( tipoEdad==4) { //horas
-                    return edad * 0
+                    return edad
                 }
             }
             return 0
@@ -300,12 +335,53 @@ export default {
                 }
             }
             return result
-        }
+        },
+
+        vnPS() { return this.getValorNormal(this.PS) },
+        vnPD() { return this.getValorNormal(this.PD) },
+        vnFR() { return this.getValorNormal(this.FR) },
+        vnFC() { return this.getValorNormal(this.FC) },
+        vnSAT() { return this.getValorNormal(this.SAT) },
+        vnPulso() { return this.getValorNormal(this.PULSO) },
+        vnTemp() { return this.getValorNormal(this.TEMP) },
+
     },
 
 
     methods: {
 
+        rangeStr(vn) {
+            let range = this.rangeArr(vn)
+
+            if(range.length > 0) {
+                return '['+ range.join(' - ')+' ]'
+            }
+            return ''
+        },
+
+        rangeArr(vn) {
+            let range = []
+            if(vn){
+                range = [
+                    parseInt(vn.ValorNormalMinimo),
+                    parseInt(vn.ValorNormalMaximo),
+                ]
+            }
+            return range
+        },
+
+        getValorNormal(key) {
+            let range = []
+            let item = this.valoresNormales.find(x => x.IdTriajeVariable==key) || null
+            return item
+            // if(item){
+            //     range = [
+            //         parseInt(item.ValorNormalMinimo),
+            //         parseInt(item.ValorNormalMaximo),
+            //     ]
+            // }
+            // return range
+        },
     }
 }
 </script>
