@@ -192,14 +192,14 @@ class ConsumoCuenta  extends Controller
             $idPaciente = $resultado->IdPaciente;
             $atenciones = collect(DB::select("exec HGJ_SP_ATENCIONES_LABORATORIO_PORIDPACIENTE ?", [$idPaciente]))
                 ->transform(function ($item) {
-                    $item->value = $item->IdAtencion;
-                    $item->text = "{$item->IdAtencion}";
+                    $item->value = $item->IdCuentaAtencion;
+                    $item->text = "{$item->IdCuentaAtencion}";
                     return $item;
                 });
 
             if ($excluirCuentaOrigen) {
                 $atenciones = $atenciones->reject(function ($item) use ($nroCuenta) {
-                    return $item->IdAtencion == $nroCuenta;
+                    return $item->IdCuentaAtencion == $nroCuenta;
                 });
                 $atenciones = $atenciones->values()->all();
             }

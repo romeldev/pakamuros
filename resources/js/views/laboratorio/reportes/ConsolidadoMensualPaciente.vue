@@ -314,9 +314,9 @@ export default {
           this.nroCuentaRelacionada != 0
         ) {
           let objeto = this.comboAtencionesOpciones.find(
-            (row) => row.IdAtencion == this.nroCuentaRelacionada
+            (row) => row.IdCuentaAtencion == this.nroCuentaRelacionada
           );
-          this.comboAtencionesSeleccion.push(objeto.IdAtencion);
+          this.comboAtencionesSeleccion.push(objeto.IdCuentaAtencion);
         }
       }
     },
@@ -327,7 +327,7 @@ export default {
 
     atencion: function (val) {
       if (this.atencion.IdAtencion !== null) {
-        this.nroCuenta = this.atencion.IdAtencion;
+        this.nroCuenta = this.atencion.IdCuentaAtencion;
         this.buscarCuenta();
       }
     },
@@ -417,6 +417,7 @@ export default {
         FechaIngreso: null,
         FuenteFinanciamiento: null,
         IdAtencion: null,
+        IdCuentaAtencion: null,
         Medico: null,
         NroRecetas: null,
         Servicio: null,
