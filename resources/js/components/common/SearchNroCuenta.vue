@@ -96,7 +96,7 @@ export default {
     },
     cargarAtencion(data) {
       this.atencion = data;
-      this.nroCuenta = data.IdAtencion;
+      this.nroCuenta = data.IdCuentaAtencion;
       this.sendOutputs();
     },
     buscarInterfaz() {
