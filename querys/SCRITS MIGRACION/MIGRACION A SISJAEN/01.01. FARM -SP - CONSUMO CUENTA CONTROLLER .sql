@@ -11,8 +11,8 @@ BEGIN
 	em.ApellidoPaterno+' '+em.ApellidoMaterno+' '+em.Nombres as Medico,
 	(select COUNT(*) from SIGH.dbo.farmMovimientoVentas v inner join SIGH.dbo.farmMovimiento mov on (v.movNumero = mov.MovNumero and v.movTipo = mov.MovTipo and mov.idEstadoMovimiento = 1)
 	where v.idCuentaAtencion = a.IdCuentaAtencion) as NroRecetas,
-	'' as TipoServicio,
-	'' as Color
+	ts.Abreviatura as TipoServicio,
+	ts.Color as Color
 	from
 	SIGH.dbo.Atenciones a
 	inner join SIGH.dbo.FuentesFinanciamiento f  on a.idFuenteFinanciamiento = f.IdFuenteFinanciamiento

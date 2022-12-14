@@ -79,7 +79,7 @@
                                     <v-list-item-title>
                                         <v-row no-gutters align="center">
                                             <v-chip class="mr-1" text-color="black" color="grey lighten-3" small
-                                            >N°C: {{ item.IdAtencion }}</v-chip>
+                                            >N°C: {{ item.IdCuentaAtencion }}</v-chip>
                                             <v-chip class="mr-1" text-color="black" color="grey lighten-3" small
                                             >F. Ingreso: {{ item.FechaIngreso }}</v-chip>
                                             <v-chip class="mr-1" text-color="black" color="grey lighten-3" small
@@ -99,7 +99,7 @@
 
                         <template v-slot:selection="{ item, index }">
                             <v-chip v-if="index === 0" class="mt-1">
-                                <span>{{ item.IdAtencion }}</span>
+                                <span>{{ item.IdCuentaAtencion }}</span>
                             </v-chip>
                             <span
                                 v-if="index === 1"
@@ -285,8 +285,8 @@ export default {
             {
                 if (this.nroCuentaRelacionada != undefined && this.nroCuentaRelacionada != 0)
                 {
-                    let objeto = this.comboAtencionesOpciones.find(row => row.IdAtencion == this.nroCuentaRelacionada);
-                    this.comboAtencionesSeleccion.push(objeto.IdAtencion);
+                    let objeto = this.comboAtencionesOpciones.find(row => row.IdCuentaAtencion == this.nroCuentaRelacionada);
+                    this.comboAtencionesSeleccion.push(objeto.IdCuentaAtencion);
                 }
             }
         },
@@ -299,7 +299,7 @@ export default {
         atencion: function (val) {
             if (this.atencion.IdAtencion !== null)
             {
-                this.nroCuenta = this.atencion.IdAtencion;
+                this.nroCuenta = this.atencion.IdCuentaAtencion;
                 this.buscarCuenta();
             }
         },

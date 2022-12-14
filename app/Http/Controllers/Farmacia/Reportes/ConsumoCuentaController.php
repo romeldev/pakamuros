@@ -62,15 +62,15 @@ class ConsumoCuentaController extends Controller
             $atenciones = collect(DB::select("exec HGJ_FARM_ATENCIONES_POR_IDPACIENTE ?", [$idPaciente]))
                 ->transform(function ($item)
                 {
-                    $item->value = $item->IdAtencion;
-                    $item->text = "{$item->IdAtencion}";
+                    $item->value = $item->IdCuentaAtencion;
+                    $item->text = "{$item->IdCuentaAtencion}";
                     return $item;
                 });
 
             if($excluirCuentaOrigen)
             {
                 $atenciones = $atenciones->reject(function($item) use ($nroCuenta) {
-                    return $item->IdAtencion == $nroCuenta;
+                    return $item->IdCuentaAtencion == $nroCuenta;
                 });
                 $atenciones = $atenciones->values()->all();
             }
