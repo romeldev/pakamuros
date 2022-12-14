@@ -860,6 +860,7 @@ export default {
         });
     },
     cargaSearchNroCuenta(data) {
+        console.log(data);
       let paciente = data.paciente;
       let atencion = data.atencion;
       this.form.innerAssignForm(paciente);
@@ -867,7 +868,7 @@ export default {
       this.paciente.innerAssignForm(data.paciente);
       this.atencion.innerAssignForm(atencion);
       this.form.IdTipoSeguro = atencion.IdFuenteFinanciamiento;
-      this.form.id_atencion = atencion.IdAtencion;
+      this.form.id_atencion = atencion.IdCuentaAtencion;
       this.form.IdServicio = atencion.IdServicioIngreso;
       //this.form.IdProcedencia = atencion.IdTipoServicio;
       this.form.Edad = atencion.EdadText;

@@ -76,7 +76,7 @@ export default {
       {
         text: "Cuenta",
         align: "start",
-        value: "IdAtencion",
+        value: "IdCuentaAtencion",
       },
       { text: "Edad", value: "EdadText" },
       { text: "F. Ingreso", value: "FechaHoraIngreso" },

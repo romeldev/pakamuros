@@ -135,7 +135,7 @@ class CommonController extends Controller
     }
     private function getAtencionesByNroCuenta(Request $request)
     {
-        $atencion = Atencion::where('IdAtencion', $request->nroCuenta)->first();
+        $atencion = Atencion::where('IdCuentaAtencion', $request->nroCuenta)->first();
         if ($atencion) {
             $paciente = $atencion->paciente;
             $meta['atencion'] = new CAtencionResource($atencion);

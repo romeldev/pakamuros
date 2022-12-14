@@ -19,6 +19,7 @@ class CAtencionResource extends JsonResource
         $medico = $this->medico;
         return [
             'IdAtencion' => $this->IdAtencion,
+            'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'IdPaciente' => $this->IdPaciente,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'IdServicioIngreso' => $this->IdServicioIngreso,
