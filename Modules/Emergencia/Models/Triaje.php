@@ -144,6 +144,18 @@ class Triaje extends ModelBase {
         return null;
     }
 
+    public function getPresionSistolicaAttribute()
+    {
+        $parts = explode('/', $this->Presion);
+        return $parts[0]?? null;
+    }
+
+    public function getPresionDiastolicaAttribute()
+    {
+        $parts = explode('/', $this->Presion);
+        return $parts[1]?? null;
+    }
+
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -247,7 +259,8 @@ class Triaje extends ModelBase {
 
         // SIGNOS VITALES
         $this->Tipo = $request->Tipo;
-        $this->Presion = $request->Presion;
+        $this->Presion = $request->PresionSistolica.'/'.$request->PresionDiastolica;
+
         $this->Temp = $request->Temp;
         $this->Peso = $request->Peso;
         $this->Talla = $request->Talla;

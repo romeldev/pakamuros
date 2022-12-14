@@ -306,7 +306,9 @@
 
                             <v-tabs-items v-model="tab">
                                 <v-tab-item value="tab-triaje">
-                                    <Triaje :form="form"/>
+                                    <Triaje :form="form"
+                                        :valoresNormalesAll="meta.valoresNormales"
+                                    />
                                 </v-tab-item>
                                 <v-tab-item value="tab-diagnosticos">
                                     <Diagnosticos
@@ -430,7 +432,7 @@ export default {
 
                 //SIGNOS VITALES
                 Tipo: 1, //'PREADMIN'
-                Presion: null,
+                // Presion: null, //deprecated
                 Temp: null,
                 Peso: null,
                 Talla: null,
@@ -438,6 +440,8 @@ export default {
                 Sato2: null,
                 Fc: null,
                 Fr: null,
+                PresionSistolica: null,
+                PresionDiastolica: null,
 
                 // ANAMNESIS
                 MotivoConsulta: null,
@@ -483,7 +487,7 @@ export default {
                 documentosIdentidad: [],
                 subclasificacionesDx: [],
                 tiposAtencion: [],
-                IdTriajeEmergencia: null,
+                valoresNormales: [],
             },
 
             loadingMeta: false,
@@ -518,7 +522,7 @@ export default {
 
         hasErrorSV() {
             const errors = this.form.errors.errors
-            const fields = ['Presion','Temp','Peso','Talla','Pulso']
+            const fields = ['PresionDiastolica', 'PresionSistolica', 'Temp','Peso','Talla','Pulso']
             return Object.keys(errors).some(e => fields.includes(e))
         },
 
@@ -550,7 +554,6 @@ export default {
     },
 
     methods: {
-
         changeServicioTriaje () {
             this.form.IdEmpleado = null
             this.getMedicosPorServicio(this.form.IdServicioTriaje)
@@ -560,15 +563,7 @@ export default {
             this.$refs.ConsultaFiliacion.openForm()
         },
 
-        handleConsultaFiliacion(data) {
-            if(data.status){
-                const filiacion = data.filiacion
-                this.form.IdSiaSis = filiacion.idSiasis
-                this.form.CodigoEstablAdscripcion = filiacion.CodigoEstablAdscripcion
-                this.filiacion = filiacion
-                this.$refs.ConsultaFiliacion.closeForm()
-            }
-        },
+        
 
         changeTipoAtencion() {
             this.form.IdServicio = null
@@ -782,6 +777,22 @@ export default {
             }
         },
 
+        handleConsultaFiliacion(data) {
+            if(data.status){
+                const filiacion = data.filiacion
+                
+                this.form.IdSiaSis = filiacion.idSiasis
+                this.form.CodigoEstablAdscripcion = filiacion.CodigoEstablAdscripcion
+                this.filiacion = filiacion
+
+                this.$refs.ConsultaFiliacion.closeForm()
+            }else{
+                this.form.IdSiasis = null
+                this.form.CodigoEstablAdscripcion = null
+                this.filiacion = {}
+            }
+        },
+
         async consultaFiliacionSis(){
             try {
                 this.filiacion = {}
@@ -792,14 +803,16 @@ export default {
                     NroDocumento: this.form.NroDocumento,
                 }
                 const { data } = await axios.get('/buscar/filiacion-sis', {params})
-                if(data.status){
-                    this.form.IdSiaSis = data.filiacion.idSiasis
-                    this.form.CodigoEstablAdscripcion = data.filiacion.CodigoEstablAdscripcion
-                    this.filiacion = data.filiacion
-                }else {
-                    this.form.IdSiasis = null
-                    this.form.CodigoEstablAdscripcion = null
-                }
+
+                this.handleConsultaFiliacion(data)
+                // if(data.status){
+                //     this.form.IdSiaSis = data.filiacion.idSiasis
+                //     this.form.CodigoEstablAdscripcion = data.filiacion.CodigoEstablAdscripcion
+                //     this.filiacion = data.filiacion
+                // }else {
+                //     this.form.IdSiasis = null
+                //     this.form.CodigoEstablAdscripcion = null
+                // }
             } catch (error) {
                 this.$toast('error', 'Error al consultar la filiacion.')
             } finally {
@@ -823,6 +836,26 @@ export default {
                 this.$toast('error', 'Ocurrio un error al cargar los medicos del servicio')
             } finally {
                 this.loadingMedicos = false
+            }
+        },
+
+        // deprecated
+        async getValoresNormales() {
+            try {
+                this.loadingValoresNormales = true
+                const params = {
+                    IdTipoSexo: this.form.IdTipoSexo,
+                    IdTipoEdad: this.form.IdTipoEdad,
+                    Edad: this.form.Edad,
+                }
+                const {data} = await axios.get('/emergencia/triajes/valores/normales', {params})
+                this.valoresNormales = data.data
+                this.valoresNormalesAll = data.data2
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'No se pudo obtener los valores normales')
+            } finally {
+                this.loadingValoresNormales = false
             }
         },
     }

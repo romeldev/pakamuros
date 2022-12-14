@@ -52,6 +52,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Emergencia\Models\TriajeValorNormal;
 
 class CommonController extends Controller
 {
@@ -478,6 +479,8 @@ class CommonController extends Controller
         // }else{
         //     $data['medicos'] = [];
         // }
+
+        $data['valoresNormales'] = TriajeValorNormal::all();
 
         return response()->json($data);
     }

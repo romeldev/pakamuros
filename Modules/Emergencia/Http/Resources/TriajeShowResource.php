@@ -52,6 +52,9 @@ class TriajeShowResource extends JsonResource
             'Sato2' => $this->Sato2,
             'Fc' => $this->Fc,
             'Fr' => $this->Fr,
+            // GETTERS
+            'PresionSistolica' => $this->PresionSistolica,
+            'PresionDiastolica' => $this->PresionDiastolica,
 
             // ANAMNESIS
             'MotivoConsulta' => $this->MotivoConsulta,

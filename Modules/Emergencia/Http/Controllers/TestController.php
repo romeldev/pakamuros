@@ -33,6 +33,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Models\Catalogo;
+use Modules\Emergencia\Models\TriajeVariable;
 
 class TestController extends Controller
 {
@@ -41,20 +42,18 @@ class TestController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
 
-            dd( sghOpciones_sghEliminar );
+            $tVariables = TriajeVariable::with('valoresNormales')->get();
 
-            $facturacionProductos = [];
-            $lnTotalPagarEstancia = 100;
-            $lnDiasEstanciaTotal = 9;
+            dd($tVariables->toArray());
 
-            (new AltaAdmin(373403))->GeneraEstanciaPorCadaServicioHospitalizado(
-                373446,
-                now(),
-                now()->format('h:i'),
-                $facturacionProductos,
-                $lnTotalPagarEstancia,
-                $lnDiasEstanciaTotal
-            );
+            // (new AltaAdmin(373403))->GeneraEstanciaPorCadaServicioHospitalizado(
+            //     373446,
+            //     now(),
+            //     now()->format('h:i'),
+            //     $facturacionProductos,
+            //     $lnTotalPagarEstancia,
+            //     $lnDiasEstanciaTotal
+            // );
 
 
             DB::connection('sigh')->commit();

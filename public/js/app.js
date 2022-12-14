@@ -35475,7 +35475,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       meta: {},
       options: {
         page: 1,
-        itemsPerPage: 5
+        itemsPerPage: 10
       },
       totalItems: 0,
       index: null,
@@ -45219,6 +45219,19 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -45226,6 +45239,12 @@ __webpack_require__.r(__webpack_exports__);
     form: {
       type: Object,
       "default": function _default() {}
+    },
+    valoresNormalesAll: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
     }
   },
   components: {
@@ -45245,10 +45264,33 @@ __webpack_require__.r(__webpack_exports__);
         Sato2: null,
         Fr: null,
         Fc: null
-      }
+      },
+      PESO: 1,
+      //no
+      TALLA: 2,
+      //no
+      PS: 4,
+      PD: 5,
+      TEMP: 6,
+      FC: 7,
+      FR: 8,
+      PULSO: 9,
+      SAT: 10
     };
   },
   computed: {
+    valoresNormales: function valoresNormales() {
+      var _this = this;
+
+      var IdTipoSexo = parseInt(this.form.IdTipoSexo);
+      var EdadDias300Anios = 300 * 365;
+      return this.valoresNormalesAll.filter(function (x) {
+        var EdadFinalEnDia = x.EdadFinalEnDia != null ? x.EdadFinalEnDia : EdadDias300Anios;
+        var matchSexo = [IdTipoSexo, 0].includes(x.SexoPaciente);
+        var matchEdad = x.EdadInicialEnDia <= _this.edadDias && _this.edadDias <= EdadFinalEnDia;
+        return matchSexo && matchEdad;
+      });
+    },
     rangoSat: function rangoSat() {
       return '(' + [95, 100].join('-') + ')';
     },
@@ -45270,12 +45312,7 @@ __webpack_require__.r(__webpack_exports__);
 
         if (tipoEdad == 3) {
           //dias
-          return edad * 1;
-        }
-
-        if (tipoEdad == 4) {
-          //horas
-          return edad * 0;
+          return edad;
         }
       }
 
@@ -45398,9 +45435,62 @@ __webpack_require__.r(__webpack_exports__);
       }
 
       return result;
+    },
+    vnPS: function vnPS() {
+      return this.getValorNormal(this.PS);
+    },
+    vnPD: function vnPD() {
+      return this.getValorNormal(this.PD);
+    },
+    vnFR: function vnFR() {
+      return this.getValorNormal(this.FR);
+    },
+    vnFC: function vnFC() {
+      return this.getValorNormal(this.FC);
+    },
+    vnSAT: function vnSAT() {
+      return this.getValorNormal(this.SAT);
+    },
+    vnPulso: function vnPulso() {
+      return this.getValorNormal(this.PULSO);
+    },
+    vnTemp: function vnTemp() {
+      return this.getValorNormal(this.TEMP);
     }
   },
-  methods: {}
+  methods: {
+    rangeStr: function rangeStr(vn) {
+      var range = this.rangeArr(vn);
+
+      if (range.length > 0) {
+        return '[' + range.join(' - ') + ' ]';
+      }
+
+      return '';
+    },
+    rangeArr: function rangeArr(vn) {
+      var range = [];
+
+      if (vn) {
+        range = [parseInt(vn.ValorNormalMinimo), parseInt(vn.ValorNormalMaximo)];
+      }
+
+      return range;
+    },
+    getValorNormal: function getValorNormal(key) {
+      var range = [];
+      var item = this.valoresNormales.find(function (x) {
+        return x.IdTriajeVariable == key;
+      }) || null;
+      return item; // if(item){
+      //     range = [
+      //         parseInt(item.ValorNormalMinimo),
+      //         parseInt(item.ValorNormalMaximo),
+      //     ]
+      // }
+      // return range
+    }
+  }
 });
 
 /***/ }),
@@ -45433,6 +45523,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
 //
 //
 //
@@ -45850,7 +45942,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         IdTipoEdad: 1,
         IdTipoSexo: null,
         Edad: null
-      }, _defineProperty(_Form, "ApellidoPaterno", null), _defineProperty(_Form, "ApellidoMaterno", null), _defineProperty(_Form, "PrimerNombre", null), _defineProperty(_Form, "SegundoNombre", null), _defineProperty(_Form, "Tipo", 1), _defineProperty(_Form, "Presion", null), _defineProperty(_Form, "Temp", null), _defineProperty(_Form, "Peso", null), _defineProperty(_Form, "Talla", null), _defineProperty(_Form, "Pulso", null), _defineProperty(_Form, "Sato2", null), _defineProperty(_Form, "Fc", null), _defineProperty(_Form, "Fr", null), _defineProperty(_Form, "MotivoConsulta", null), _defineProperty(_Form, "TiempoEnfermedad", null), _defineProperty(_Form, "Relato", null), _defineProperty(_Form, "Antecedentes", null), _defineProperty(_Form, "EFGeneral", null), _defineProperty(_Form, "EFRespiratorio", null), _defineProperty(_Form, "EFCardiovascular", null), _defineProperty(_Form, "EFAbdomen", null), _defineProperty(_Form, "EFNeurologico", null), _defineProperty(_Form, "EFGenitorurinario", null), _defineProperty(_Form, "EFLocomotor", null), _defineProperty(_Form, "EFOtros", null), _defineProperty(_Form, "Evolucion", null), _defineProperty(_Form, "diagnosticos", []), _defineProperty(_Form, "IdSiaSis", null), _defineProperty(_Form, "CodigoEstablAdscripcion", null), _defineProperty(_Form, "Foto", null), _defineProperty(_Form, "TipoAtencion", null), _defineProperty(_Form, "IdCama", null), _Form)),
+      }, _defineProperty(_Form, "ApellidoPaterno", null), _defineProperty(_Form, "ApellidoMaterno", null), _defineProperty(_Form, "PrimerNombre", null), _defineProperty(_Form, "SegundoNombre", null), _defineProperty(_Form, "Tipo", 1), _defineProperty(_Form, "Temp", null), _defineProperty(_Form, "Peso", null), _defineProperty(_Form, "Talla", null), _defineProperty(_Form, "Pulso", null), _defineProperty(_Form, "Sato2", null), _defineProperty(_Form, "Fc", null), _defineProperty(_Form, "Fr", null), _defineProperty(_Form, "PresionSistolica", null), _defineProperty(_Form, "PresionDiastolica", null), _defineProperty(_Form, "MotivoConsulta", null), _defineProperty(_Form, "TiempoEnfermedad", null), _defineProperty(_Form, "Relato", null), _defineProperty(_Form, "Antecedentes", null), _defineProperty(_Form, "EFGeneral", null), _defineProperty(_Form, "EFRespiratorio", null), _defineProperty(_Form, "EFCardiovascular", null), _defineProperty(_Form, "EFAbdomen", null), _defineProperty(_Form, "EFNeurologico", null), _defineProperty(_Form, "EFGenitorurinario", null), _defineProperty(_Form, "EFLocomotor", null), _defineProperty(_Form, "EFOtros", null), _defineProperty(_Form, "Evolucion", null), _defineProperty(_Form, "diagnosticos", []), _defineProperty(_Form, "IdSiaSis", null), _defineProperty(_Form, "CodigoEstablAdscripcion", null), _defineProperty(_Form, "Foto", null), _defineProperty(_Form, "TipoAtencion", null), _defineProperty(_Form, "IdCama", null), _Form)),
       filiacion: {},
       loadingFiliacion: false,
       paciente: {},
@@ -45865,7 +45957,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         documentosIdentidad: [],
         subclasificacionesDx: [],
         tiposAtencion: [],
-        IdTriajeEmergencia: null
+        valoresNormales: []
       },
       loadingMeta: false,
       loadedMeta: false,
@@ -45889,7 +45981,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     hasErrorSV: function hasErrorSV() {
       var errors = this.form.errors.errors;
-      var fields = ['Presion', 'Temp', 'Peso', 'Talla', 'Pulso'];
+      var fields = ['PresionDiastolica', 'PresionSistolica', 'Temp', 'Peso', 'Talla', 'Pulso'];
       return Object.keys(errors).some(function (e) {
         return fields.includes(e);
       });
@@ -45938,15 +46030,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     },
     openConsultaFiliacion: function openConsultaFiliacion() {
       this.$refs.ConsultaFiliacion.openForm();
-    },
-    handleConsultaFiliacion: function handleConsultaFiliacion(data) {
-      if (data.status) {
-        var filiacion = data.filiacion;
-        this.form.IdSiaSis = filiacion.idSiasis;
-        this.form.CodigoEstablAdscripcion = filiacion.CodigoEstablAdscripcion;
-        this.filiacion = filiacion;
-        this.$refs.ConsultaFiliacion.closeForm();
-      }
     },
     changeTipoAtencion: function changeTipoAtencion() {
       this.form.IdServicio = null; // if( this.form.TipoAtencion==1) { //consulta rapida
@@ -46352,6 +46435,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         }, _callee6, null, [[0, 10, 13, 16]]);
       }))();
     },
+    handleConsultaFiliacion: function handleConsultaFiliacion(data) {
+      if (data.status) {
+        var filiacion = data.filiacion;
+        this.form.IdSiaSis = filiacion.idSiasis;
+        this.form.CodigoEstablAdscripcion = filiacion.CodigoEstablAdscripcion;
+        this.filiacion = filiacion;
+        this.$refs.ConsultaFiliacion.closeForm();
+      } else {
+        this.form.IdSiasis = null;
+        this.form.CodigoEstablAdscripcion = null;
+        this.filiacion = {};
+      }
+    },
     consultaFiliacionSis: function consultaFiliacionSis() {
       var _this9 = this;
 
@@ -46379,14 +46475,15 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
                 _yield$axios$get = _context7.sent;
                 data = _yield$axios$get.data;
 
-                if (data.status) {
-                  _this9.form.IdSiaSis = data.filiacion.idSiasis;
-                  _this9.form.CodigoEstablAdscripcion = data.filiacion.CodigoEstablAdscripcion;
-                  _this9.filiacion = data.filiacion;
-                } else {
-                  _this9.form.IdSiasis = null;
-                  _this9.form.CodigoEstablAdscripcion = null;
-                }
+                _this9.handleConsultaFiliacion(data); // if(data.status){
+                //     this.form.IdSiaSis = data.filiacion.idSiasis
+                //     this.form.CodigoEstablAdscripcion = data.filiacion.CodigoEstablAdscripcion
+                //     this.filiacion = data.filiacion
+                // }else {
+                //     this.form.IdSiasis = null
+                //     this.form.CodigoEstablAdscripcion = null
+                // }
+
 
                 _context7.next = 14;
                 break;
@@ -46456,6 +46553,57 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
             }
           }
         }, _callee8, null, [[0, 9, 13, 16]]);
+      }))();
+    },
+    // deprecated
+    getValoresNormales: function getValoresNormales() {
+      var _this11 = this;
+
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee9() {
+        var params, _yield$axios$get2, data;
+
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee9$(_context9) {
+          while (1) {
+            switch (_context9.prev = _context9.next) {
+              case 0:
+                _context9.prev = 0;
+                _this11.loadingValoresNormales = true;
+                params = {
+                  IdTipoSexo: _this11.form.IdTipoSexo,
+                  IdTipoEdad: _this11.form.IdTipoEdad,
+                  Edad: _this11.form.Edad
+                };
+                _context9.next = 5;
+                return axios.get('/emergencia/triajes/valores/normales', {
+                  params: params
+                });
+
+              case 5:
+                _yield$axios$get2 = _context9.sent;
+                data = _yield$axios$get2.data;
+                _this11.valoresNormales = data.data;
+                _this11.valoresNormalesAll = data.data2;
+                _context9.next = 15;
+                break;
+
+              case 11:
+                _context9.prev = 11;
+                _context9.t0 = _context9["catch"](0);
+                console.error(_context9.t0.message);
+
+                _this11.$toast('error', 'No se pudo obtener los valores normales');
+
+              case 15:
+                _context9.prev = 15;
+                _this11.loadingValoresNormales = false;
+                return _context9.finish(15);
+
+              case 18:
+              case "end":
+                return _context9.stop();
+            }
+          }
+        }, _callee9, null, [[0, 11, 15, 18]]);
       }))();
     }
   }
@@ -224346,32 +224494,20 @@ var render = function() {
                 "v-col",
                 { attrs: { cols: "12", sm: "6", md: "4" } },
                 [
-                  _c("SimpleMask", {
+                  _c("v-text-field", {
                     attrs: {
-                      label: "Presion",
-                      properties: {
-                        readonly: false,
-                        outlined: false,
-                        dense: true,
-                        error: _vm.form.errors.has("Presion"),
-                        errorMessages: _vm.form.errors.get("Presion"),
-                        hideDetails: "auto"
-                      },
-                      options: {
-                        humanMask: "###/###",
-                        machineMask: "###/###",
-                        empty: null,
-                        applyAfter: false,
-                        alphanumeric: true,
-                        lowerCase: false
-                      }
+                      dense: "",
+                      label: "Presion.S " + _vm.rangeStr(_vm.vnPS),
+                      "hide-details": "auto",
+                      error: _vm.form.errors.has("PresionSistolica"),
+                      "error-messages": _vm.form.errors.get("PresionSistolica")
                     },
                     model: {
-                      value: _vm.form.Presion,
+                      value: _vm.form.PresionSistolica,
                       callback: function($$v) {
-                        _vm.$set(_vm.form, "Presion", $$v)
+                        _vm.$set(_vm.form, "PresionSistolica", $$v)
                       },
-                      expression: "form.Presion"
+                      expression: "form.PresionSistolica"
                     }
                   })
                 ],
@@ -224385,7 +224521,31 @@ var render = function() {
                   _c("v-text-field", {
                     attrs: {
                       dense: "",
-                      label: "Temperatura",
+                      label: "Presion.D " + _vm.rangeStr(_vm.vnPD),
+                      "hide-details": "auto",
+                      error: _vm.form.errors.has("PresionDiastolica"),
+                      "error-messages": _vm.form.errors.get("PresionDiastolica")
+                    },
+                    model: {
+                      value: _vm.form.PresionDiastolica,
+                      callback: function($$v) {
+                        _vm.$set(_vm.form, "PresionDiastolica", $$v)
+                      },
+                      expression: "form.PresionDiastolica"
+                    }
+                  })
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-col",
+                { attrs: { cols: "12", sm: "6", md: "4" } },
+                [
+                  _c("v-text-field", {
+                    attrs: {
+                      dense: "",
+                      label: "Temperatura " + _vm.rangeStr(_vm.vnTemp),
                       "hide-details": "auto",
                       error: _vm.form.errors.has("Temp"),
                       "error-messages": _vm.form.errors.get("Temp"),
@@ -224460,7 +224620,7 @@ var render = function() {
                   _c("v-text-field", {
                     attrs: {
                       dense: "",
-                      label: "Pulso",
+                      label: "Pulso " + _vm.rangeStr(_vm.vnPulso),
                       "hide-details": "auto",
                       error: _vm.form.errors.has("Pulso"),
                       "error-messages": _vm.form.errors.get("Pulso")
@@ -224484,7 +224644,7 @@ var render = function() {
                   _c("v-text-field", {
                     attrs: {
                       dense: "",
-                      label: "SATO2 " + _vm.rangoSat,
+                      label: "SATO2 " + _vm.rangeStr(_vm.vnSAT),
                       "hide-details": "auto",
                       error: _vm.form.errors.has("Sato2"),
                       "error-messages": _vm.form.errors.get("Sato2"),
@@ -224509,7 +224669,7 @@ var render = function() {
                   _c("v-text-field", {
                     attrs: {
                       dense: "",
-                      label: "F.Respiratoria",
+                      label: "F.Respiratoria " + _vm.rangeStr(_vm.vnFR),
                       "hide-details": "auto",
                       error: _vm.form.errors.has("Fr"),
                       "error-messages": _vm.form.errors.get("Fr")
@@ -224533,7 +224693,7 @@ var render = function() {
                   _c("v-text-field", {
                     attrs: {
                       dense: "",
-                      label: "F.Cardiaca",
+                      label: "F.Cardiaca " + _vm.rangeStr(_vm.vnFC),
                       "hide-details": "auto",
                       error: _vm.form.errors.has("Fc"),
                       "error-messages": _vm.form.errors.get("Fc")
@@ -224544,39 +224704,6 @@ var render = function() {
                         _vm.$set(_vm.form, "Fc", $$v)
                       },
                       expression: "form.Fc"
-                    }
-                  })
-                ],
-                1
-              )
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-row",
-            [
-              _c(
-                "v-col",
-                [
-                  _c("alerta-valor", {
-                    attrs: {
-                      title: "Frecuencia Cardiaca",
-                      estado: _vm.validarFC
-                    }
-                  }),
-                  _vm._v(" "),
-                  _c("alerta-valor", {
-                    attrs: {
-                      title: "Frecuencia Respiratoria",
-                      estado: _vm.validarFR
-                    }
-                  }),
-                  _vm._v(" "),
-                  _c("alerta-valor", {
-                    attrs: {
-                      title: "Saturacion Oxigeno",
-                      estado: _vm.validarSat
                     }
                   })
                 ],
@@ -225683,7 +225810,15 @@ var render = function() {
                               _c(
                                 "v-tab-item",
                                 { attrs: { value: "tab-triaje" } },
-                                [_c("Triaje", { attrs: { form: _vm.form } })],
+                                [
+                                  _c("Triaje", {
+                                    attrs: {
+                                      form: _vm.form,
+                                      valoresNormalesAll:
+                                        _vm.meta.valoresNormales
+                                    }
+                                  })
+                                ],
                                 1
                               ),
                               _vm._v(" "),

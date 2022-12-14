@@ -228,7 +228,7 @@ export default {
 
             options: {
                 page: 1,
-                itemsPerPage: 5,
+                itemsPerPage: 10,
             },
             totalItems: 0,
 

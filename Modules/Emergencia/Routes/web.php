@@ -105,6 +105,7 @@ Route::prefix('emergencia')->group(function() {
     Route::apiResource('/triajes', 'TriajeController');
     Route::get('/triajes/{triaje}/ticket', 'TriajeController@ticket');
     Route::get('/triajes/foto/{IdTriaje}', 'TriajeController@foto');
+    Route::get('/triajes/valores/normales', 'TriajeController@valoresNormales');
 
     // VISITAS ENFERMERIA
     Route::apiResource('/atenciones/{IdCuenta}/visitas-enfermeria', 'VisitaEnfermeriaController');

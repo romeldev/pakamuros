@@ -6,6 +6,8 @@ use App\Classes\SOAP\SOAPClass;
 use App\Classes\SOAP\SOAPPost;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+
 
 class SisFiliacion extends Model
 {
@@ -100,7 +102,51 @@ class SisFiliacion extends Model
             return null;
         }
     }
+
     public static function buscarAsegurados($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
+    {
+        $parametros  = (object)[
+            "Disa"         => $disa,
+            "TipoFormato"  => $tipoFormato,
+            "Contrato"     => $contrato,
+            "Correlativo"  => $correlativo,
+            "CodTabla"     => $codTabla
+        ];
+        $xml = ( new SOAPPost(null, null))->createXmlUnsigned('SISByFiliacion',$parametros);
+
+        $fetchService = config('app.fetch_bridge');
+
+        $response = Http::post($fetchService, [
+            'url' => 'http://app.sis.gob.pe/edi/RecepcionTrama.asmx',
+            'method' => 'POST',
+            'body' => $xml,
+            'headers' => [
+                'content-type' => 'text/xml; charset=utf-8',
+                "SOAPAction" => "http://www.sis.gob.pe/BuscarAsegurados",
+            ]
+        ]);
+
+        if($response->status()==200) {
+            $xml = $response->json();
+            $xml = str_replace('soap:', '', $xml);
+            $xml = simplexml_load_string($xml);
+
+            $respuesta = $xml->Body->BuscarAseguradosResponse->BuscarAseguradosResult;
+            if (count($respuesta) > 0) {
+                $respuesta = utf8_encode($respuesta);
+                $respuestaArray = explode('|', $respuesta);
+                $data = ($respuestaArray[0] == "-1") ? null : $respuestaArray;
+                return $data;
+            } else {
+                return null;
+            }
+        }else {
+            return null;
+        }
+    }
+
+    // NOTE: Deprecated
+    public static function buscarAseguradosToSlow($disa, $codTabla, $tipoFormato, $contrato, $correlativo)
     {
         $parametros  = (object)[
             "Disa"         => $disa,
