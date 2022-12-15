@@ -7,6 +7,7 @@ use App\SIGH\SIGHGalen\EdadDemo;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\CamaMovimiento;
+use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\EpisodioDetalle;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\MedicoEspecialidad;
@@ -26,6 +27,7 @@ use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
 use App\SIGH\Models\Facturacion\ServicioPago;
 use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Farmacia\Saldo;
+use App\SIGH\Models\Maestra\Cargo;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Negocios\AltaAdmin;
 use App\SIGH\SIGHSis\ReglasFacturacion;
@@ -33,6 +35,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Models\Catalogo;
+use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeVariable;
 
 class TestController extends Controller
@@ -42,18 +45,13 @@ class TestController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
 
-            $tVariables = TriajeVariable::with('valoresNormales')->get();
+            $cargos = Cargo::all();
 
-            dd($tVariables->toArray());
+            $empleados = Empleado::whereHas('empleadoCargos', function($query){
+                return $query->where('idCargo', 27);
+            })->get();
 
-            // (new AltaAdmin(373403))->GeneraEstanciaPorCadaServicioHospitalizado(
-            //     373446,
-            //     now(),
-            //     now()->format('h:i'),
-            //     $facturacionProductos,
-            //     $lnTotalPagarEstancia,
-            //     $lnDiasEstanciaTotal
-            // );
+            dd($empleados->toArray());
 
 
             DB::connection('sigh')->commit();

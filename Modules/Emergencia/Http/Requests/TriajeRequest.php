@@ -33,7 +33,7 @@ class TriajeRequest extends FormRequest
             'IdOrigenAtencion' => 'required',
             'IdTipoGravedad' => 'required',
             'IdEmpleado' => 'required',
-            // 'IdMotivoAtencion' => 'required',
+            'IdResponsable' => 'required',
 
             // PACIENTE
             'IdDocIdentidad' => 'required',
@@ -48,7 +48,6 @@ class TriajeRequest extends FormRequest
 
             // SIGNOS VITALES
             'Tipo' => ['required', 'numeric' ],
-            // 'Presion' => ['required', 'numeric' ],
             'Temp' => ['required', 'numeric' ],
             'Peso' => ['required', 'numeric' ],
             'Talla' => ['required', 'numeric' ],
@@ -77,11 +76,18 @@ class TriajeRequest extends FormRequest
             'diagnosticos' => 'required|array|min:1',
             'diagnosticos.*.IdDiagnostico' => 'required',
             'diagnosticos.*.IdSubclasificacionDx' => 'required',
+
+            // New
+            'IdCausaExternaMorbilidad' => 'required',
         ];
 
+        if($this->Telefono) {
+            $rules['Telefono'] = ['digits_between:6,15'];
+        }
 
-        if($this->IdDocIdentidad!=0) { // != SIN DOCUMENTO
+        if($this->IdDocIdentidad!=0) { // CON DOCUMENTO
             $rules['NroDocumento'] = 'required|numeric';
+            $rules['FechaNacimiento'] = 'required';
         }
 
         if($this->TipoAtencion==Triaje::TA_DERIVACION_SERVICIO){

@@ -8,6 +8,7 @@ use App\SIGH\Models\Maestra\TipoEmpleado;
 class Empleado extends ModelSIGH {
 
     protected $table = 'Empleados';
+
     protected $primaryKey = 'IdEmpleado';
 
     protected $fillable = [
@@ -39,6 +40,17 @@ class Empleado extends ModelSIGH {
         'key_fact',
     ];
 
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEmpleado,
+                'text'  => $item->ApellidosNombres,
+            ];
+        });
+    }
+
     public function getApellidosNombresAttribute()
     {
         return implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->Nombres]);
@@ -47,5 +59,11 @@ class Empleado extends ModelSIGH {
     public function tipoEmpleado()
     {
         return $this->belongsTo(TipoEmpleado::class, 'IdTipoEmpleado', 'IdTipoEmpleado');
+    }
+
+
+    public function empleadoCargos()
+    {
+        return $this->hasMany(EmpleadoCargo::class, 'idEmpleado', 'IdEmpleado');
     }
 }

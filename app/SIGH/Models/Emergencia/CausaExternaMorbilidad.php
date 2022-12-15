@@ -21,7 +21,7 @@ class CausaExternaMorbilidad extends ModelSIGH {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdCausaExternaMorbilidad,
-                'text'  => $item->Descripcion
+                'text'  => $item->IdCausaExternaMorbilidad.' = '.$item->Descripcion.' ('.$item->Codigo.')',
             ];
         });
     }

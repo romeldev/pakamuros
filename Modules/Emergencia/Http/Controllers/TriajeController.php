@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Exports\ViewExport;
 use App\Models\Admision\TipoEdad;
 use App\Services\Ticket;
 use App\SIGH\Models\Maestra\Edad;
@@ -15,6 +16,11 @@ use Modules\Emergencia\Http\Resources\TriajeResource;
 use Modules\Emergencia\Http\Resources\TriajeShowResource;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeValorNormal;
+use Barryvdh\DomPDF\Facade as PDF;
+use Barryvdh\Snappy\Facades\SnappyImage;
+use Barryvdh\Snappy\Facades\SnappyPdf;
+use Dompdf\Dompdf;
+use Maatwebsite\Excel\Facades\Excel;
 
 class TriajeController extends Controller
 {
@@ -131,10 +137,68 @@ class TriajeController extends Controller
         // return $pdf->stream();
     }
 
+    public function ficha(Triaje $triaje)
+    {
+        $triaje->load(['servicio', 'empleado']);
+        // dd($triaje->docIdentidad->Descripcion);
+        $view = view('emergencia::reports.triaje.ficha', compact('triaje'));
+
+        $options = [
+            'footer-left' => null,
+            'footer-line' => false,
+            'no-footer-line' => null,
+            'footer-right' => null,
+            'margin-top' => 10,
+        ];
+
+        $snappy = SnappyPdf::setOptions($options);
+        $snappy->loadHTML($view->render());
+        return $snappy->inline();
+
+
+
+
+        $pdf = app('snappy.pdf.wrapper');
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+
+        return $view;
+
+        $pdf = app('dompdf.wrapper');
+        $pdf->loadHTML($view->render());
+        return $pdf->download('FichaTriaje.pdf');
+
+        $dompdf = new Dompdf();
+        $dompdf->loadHtml($view->render());
+        ob_get_clean();
+        return $dompdf->stream("", array("Attachment" => false));
+        return $dompdf->stream();
+
+
+        return PDF::loadView('vista-pdf', $view->render())->output();
+    }
+
     public function valoresNormales(Request $request)
     {
         $data = TriajeValorNormal::valoresNormales($request->IdTipoSexo, $request->IdTipoEdad, $request->Edad);
         $data2 = TriajeValorNormal::all();
         return response()->json(['data' => $data, 'data2' => $data2]);
+    }
+
+    public function reporteGeneral(Request $request)
+    {
+        $triajes = Triaje::with([
+            'triajeDiagnosticos.diagnostico',
+            'triajeDiagnosticos.subclasificacionDx',
+        ])
+        ->latest()->get();
+
+        $view = view('emergencia::reports.triaje.general', compact('triajes'));
+        // return $view;
+
+        $viewExport = new ViewExport();
+        $viewExport->setView($view);
+
+        return Excel::download($viewExport, 'ReporteGeneralTriaje.xlsx');
     }
 }

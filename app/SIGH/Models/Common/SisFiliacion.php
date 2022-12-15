@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Carbon\Carbon;
 
@@ -48,6 +49,12 @@ class SisFiliacion extends ModelEXT {
         'Fnacimiento' => 'date',
     ];
 
+    protected $appends = [
+        'Edad',
+        'IdTipoEdad',
+        'EdadDescripcion',
+    ];
+
     public function getDateFormat()
     {
         return env('DEV_EXT_DATE_FORMAT', 'd-m-Y');
@@ -61,6 +68,63 @@ class SisFiliacion extends ModelEXT {
     public function establecimiento()
     {
         return $this->belongsTo(Establecimiento::class, 'CodigoEstablAdscripcion', 'Codigo')->withDefault();
+    }
+
+    public function getEdadDescripcionAttribute()
+    {
+        $IdTipoEdad = $this->IdTipoEdad;
+        $Edad = $this->Edad;
+
+        if($IdTipoEdad == Edad::YEARS) {
+            return "$Edad años";
+        }else if($IdTipoEdad == Edad::MONTHS) {
+            return "$Edad meses";
+        }else if($IdTipoEdad == Edad::DAYS) {
+            return "$Edad dias";
+        }else if($IdTipoEdad == Edad::HOURS) {
+            return "$Edad horas";
+        }
+        return null;
+    }
+
+    public function getIdTipoEdadAttribute()
+    {
+        if(!$this->Fnacimiento) return null;
+        $years = $this->Fnacimiento->diff(now())->format('%y');
+        if($years > 0){
+            return Edad::YEARS;
+        }else{
+            $months = $this->Fnacimiento->diff(now())->format('%m');
+            if($months > 0) {
+                return Edad::MONTHS;
+            }else {
+                $days = $this->Fnacimiento->diff(now())->format('%d');
+                if($days > 0) {
+                    return Edad::DAYS;
+                }else {
+                    return Edad::HOURS;
+                }
+            }
+        }
+    }
+
+    public function getEdadAttribute()
+    {
+        if(!$this->Fnacimiento) return null;
+
+        $IdTipoEdad = $this->IdTipoEdad;
+
+        if($IdTipoEdad == Edad::YEARS) {
+            return $this->Fnacimiento->diff(now())->format('%y');
+        }else if($IdTipoEdad == Edad::MONTHS) {
+            return $this->Fnacimiento->diff(now())->format('%m');
+        }else if($IdTipoEdad == Edad::DAYS) {
+            return $this->Fnacimiento->diff(now())->format('%d');
+        }else if($IdTipoEdad == Edad::HOURS) {
+            return $this->Fnacimiento->diff(now())->format('%h');
+        }
+
+        return null;
     }
 
     public static function buscarPorPaciente($primerNombre, $segundoNombre, $apellidoPaterno, $apellidoMaterno, $fechaNacimiento): ?SisFiliacion

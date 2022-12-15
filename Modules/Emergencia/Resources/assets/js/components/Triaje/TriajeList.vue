@@ -6,6 +6,14 @@
                     <v-icon left>{{icon}}</v-icon>
                     {{ title }}
                     <v-spacer></v-spacer>
+                    <v-btn color="green"
+                        small text
+                        @click="goReport()"
+                    >
+                        <v-icon left>mdi-file-excel</v-icon>
+                        Reporte
+                    </v-btn>
+
                     <v-btn color="primary"
                         small text
                         @click="clickCrud('create', null, null)"
@@ -122,6 +130,12 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Ticket</v-list-item-title>
                             </v-list-item>
+                            <v-list-item @click="generateFicha(item)">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-file</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Ficha</v-list-item-title>
+                            </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
@@ -208,6 +222,12 @@ export default {
     },
 
     methods: {
+
+        goReport() {
+            const url = '/emergencia/triajes/reporte/general'
+            window.open(url, '_blank');
+        },
+
         clickCrud(action='create', item=null, index=null) {
             this.$emit('click:crud', {action, item, index})
         },
@@ -244,6 +264,11 @@ export default {
 
         generateTicket(item) {
             const url = `/emergencia/triajes/${item.IdTriaje}/ticket`
+            window.open(url,'_blank');
+        },
+
+        generateFicha(item) {
+            const url = `/emergencia/triajes/${item.IdTriaje}/ficha`
             window.open(url,'_blank');
         }
     }

@@ -6,6 +6,7 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Emergencia\CausaExternaMorbilidad;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Gravedad;
@@ -87,6 +88,15 @@ class Triaje extends ModelBase {
         'IdSiaSis',
         'CodigoEstablAdscripcion',
         'Foto',
+
+        // New
+        'FechaNacimiento',
+        'AcompanianteParentesco',
+        'Acompaniante',
+        'Telefono',
+        'IdCausaExternaMorbilidad',
+        'Observacion',
+        'IdResponsable',
     ];
 
     protected  $appends  = [
@@ -108,6 +118,10 @@ class Triaje extends ModelBase {
         'IdAtencion' => 'integer',
         'TipoAtencion' => 'integer',
         'IdCama' => 'integer',
+
+        'IdResponsable' => 'integer',
+        'IdCausaExternaMorbilidad' => 'integer',
+        'FechaNacimiento' => 'date',
     ];
 
     public static function tiposAtencion()
@@ -117,6 +131,23 @@ class Triaje extends ModelBase {
             (object) [ 'value' => self::TA_DERIVACION_SERVICIO, 'text' => 'DERIVACION A SERVICIO' ],
             (object) [ 'value' => self::TA_ALTA_DIRECTA, 'text' => 'ALTA DIRECTA' ],
         ]);
+    }
+
+    public function getEdadDescripcionAttribute()
+    {
+        $IdTipoEdad = $this->IdTipoEdad;
+        $Edad = $this->Edad;
+
+        if($IdTipoEdad == Edad::YEARS) {
+            return "$Edad años";
+        }else if($IdTipoEdad == Edad::MONTHS) {
+            return "$Edad meses";
+        }else if($IdTipoEdad == Edad::DAYS) {
+            return "$Edad dias";
+        }else if($IdTipoEdad == Edad::HOURS) {
+            return "$Edad horas";
+        }
+        return null;
     }
 
     public function getTipoAtencionTextAttribute()
@@ -131,6 +162,14 @@ class Triaje extends ModelBase {
             $this->ApellidoPaterno,
             $this->ApellidoMaterno,
             $this->Nombres,
+        ]));
+    }
+    public function getNombresApellidosAttribute()
+    {
+        return trim(implode(" ", [
+            $this->Nombres,
+            $this->ApellidoPaterno,
+            $this->ApellidoMaterno,
         ]));
     }
 
@@ -154,6 +193,11 @@ class Triaje extends ModelBase {
     {
         $parts = explode('/', $this->Presion);
         return $parts[1]?? null;
+    }
+
+    public function responsable()
+    {
+        return $this->belongsTo(Empleado::class, 'IdResponsable', 'IdEmpleado')->withDefault();
     }
 
     public function atencion()
@@ -191,7 +235,7 @@ class Triaje extends ModelBase {
         return $this->belongsTo(Gravedad::class, 'IdTipoGravedad', 'IdTipoGravedad')->withDefault();
     }
 
-    public function TipoSexo()
+    public function tipoSexo()
     {
         return $this->belongsTo(Sexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
     }
@@ -204,6 +248,11 @@ class Triaje extends ModelBase {
     public function cama()
     {
         return $this->belongsTo(Cama::class, 'IdCama', 'IdCama')->withDefault();
+    }
+
+    public function causaEM()
+    {
+        return $this->belongsTo(CausaExternaMorbilidad::class, 'IdCausaExternaMorbilidad', 'IdCausaExternaMorbilidad')->withDefault();
     }
 
     public function getEdadTextAttribute()
@@ -297,6 +346,13 @@ class Triaje extends ModelBase {
         $this->IdSiaSis = $request->IdSiaSis;
         $this->CodigoEstablAdscripcion = $request->CodigoEstablAdscripcion;
 
+        // new
+        $this->IdResponsable = $request->IdResponsable;
+        $this->IdCausaExternaMorbilidad = $request->IdCausaExternaMorbilidad;
+        $this->FechaNacimiento = $request->FechaNacimiento;
+        $this->Telefono = $request->Telefono;
+        $this->Acompaniante = $request->Acompaniante;
+        $this->AcompanianteParentesco = $request->AcompanianteParentesco;
         $this->save();
 
         $this->saveFoto($request->Foto);
