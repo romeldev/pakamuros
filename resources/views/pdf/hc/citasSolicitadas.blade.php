@@ -52,7 +52,7 @@
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->Telefono }}</td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->FuenteFinanciamiento }}
                                     </td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->IdAtencion }}
+                                    <td class="border-box" style="font-size: 10px;">{{ $hc->IdCuentaAtencion }}
                                     </td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->Referencia }}</td>
                                 </tr>

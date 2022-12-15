@@ -257,7 +257,7 @@ export default {
         text: "N° Cuenta",
         align: "start",
         sortable: false,
-        value: "IdAtencion",
+        value: "IdCuentaAtencion",
       },
       {
         text: "H.C.",
