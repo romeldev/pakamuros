@@ -30,7 +30,7 @@ class GestionController extends Controller
     {
         //dd($request->all());
         $records = $this->getData($request);
-        return ComprobanteDocResource::collection($records->paginate());
+        return ComprobanteDocResource::collection($records->paginate($request->per_page));
     }
 
     public function document(CajaComprobantePago $doc,$format)

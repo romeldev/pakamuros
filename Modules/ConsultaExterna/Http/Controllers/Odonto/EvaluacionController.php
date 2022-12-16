@@ -96,7 +96,7 @@ class EvaluacionController extends Controller
             return view('pdf.consulta_externa.odonto.evaluacion', $data);
         }
         $pdf->loadHeaderView('pdf.common.snappy.header_landscape');
-        $pdf->loadView('pdf.consulta_externa.odonto.evaluacion', $data);
+       // $pdf->loadView('pdf.consulta_externa.odonto.evaluacion', $data);
         $pdf->loadView('pdf.consulta_externa.odonto.evaluacion', $data,[],true);
         return $pdf->stream();
     }
