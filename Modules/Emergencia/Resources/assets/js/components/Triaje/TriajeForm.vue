@@ -51,6 +51,18 @@
                                         ></v-autocomplete>
                                     </v-col>
 
+                                    <!-- IdAsistente -->
+                                    <v-col cols="12" sm="6">
+                                        <v-autocomplete dense
+                                            :items="meta.asistentesTriaje"
+                                            label="Asistente"
+                                            v-model="form.IdAsistente"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdAsistente')"
+                                            :error-messages="form.errors.get('IdAsistente')"
+                                        ></v-autocomplete>
+                                    </v-col>
+
                                     <!-- TipoAtencion -->
                                     <v-col cols="12" sm="6">
                                         <v-select dense
@@ -111,6 +123,18 @@
                                             hide-details="auto"
                                             :error="form.errors.has('IdTipoGravedad')"
                                             :error-messages="form.errors.get('IdTipoGravedad')"
+                                        ></v-select>
+                                    </v-col>
+
+                                    <!-- IdCausaExternaMorbilidad -->
+                                    <v-col cols="12" sm="6">
+                                        <v-select dense
+                                            :items="meta.causasEM"
+                                            label="Causa de Morbilidad"
+                                            v-model="form.IdCausaExternaMorbilidad"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdCausaExternaMorbilidad')"
+                                            :error-messages="form.errors.get('IdCausaExternaMorbilidad')"
                                         ></v-select>
                                     </v-col>
 
@@ -225,16 +249,56 @@
                                         </v-card>
                                     </v-col>
 
+                                    <!-- FechaNacimiento -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense
+                                            type="date"
+                                            label="F.Nacimiento"
+                                            v-model="form.FechaNacimiento"
+                                            hide-details="auto"
+                                            :error="form.errors.has('FechaNacimiento')"
+                                            :error-messages="form.errors.get('FechaNacimiento')"
+                                        ></v-text-field>
+                                    </v-col>
+
+                                    <!-- Telefono -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense
+                                            type="tel"
+                                            label="Telefono"
+                                            v-model="form.Telefono"
+                                            hide-details="auto"
+                                            :error="form.errors.has('Telefono')"
+                                            :error-messages="form.errors.get('Telefono')"
+                                        ></v-text-field>
+                                    </v-col>
+
+                                    <!-- Acompaniante -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense
+                                            label="Acompañante"
+                                            v-model="form.Acompaniante"
+                                            hide-details="auto"
+                                            :error="form.errors.has('Acompaniante')"
+                                            :error-messages="form.errors.get('Acompaniante')"
+                                        ></v-text-field>
+                                    </v-col>
+
+                                    <!-- AcompanianteParentesco -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense
+                                            label="Parentesco"
+                                            v-model="form.AcompanianteParentesco"
+                                            hide-details="auto"
+                                            :error="form.errors.has('AcompanianteParentesco')"
+                                            :error-messages="form.errors.get('AcompanianteParentesco')"
+                                        ></v-text-field>
+                                    </v-col>
+
+
+
                                     <!-- IdMotivoAtencion -->
                                     <v-col cols="12">
-                                        <!-- <v-autocomplete dense clearable
-                                            :items="_motivosAtencion"
-                                            label="Motivo Atencion"
-                                            v-model="form.IdMotivoAtencion"
-                                            hide-details="auto"
-                                            :error="form.errors.has('IdMotivoAtencion')"
-                                            :error-messages="form.errors.get('IdMotivoAtencion')"
-                                        ></v-autocomplete> -->
                                         <v-textarea dense rows="2"
                                             label="Motivo de Consulta"
                                             v-model="form.MotivoConsulta"
@@ -264,11 +328,16 @@
                                             class="mb-0"
                                         >
                                             <v-row no-gutters>
-                                                <v-col cols="12" sm="6">
-                                                    ESTABL: {{ filiacion.Establecimiento }}
-                                                </v-col>
-                                                <v-col cols="12" sm="6">
-                                                    DISTRITO: {{ filiacion.DescEESSUbigeo }}
+                                                <v-col cols="12">
+                                                    <span>
+                                                        <v-icon color="indigo">mdi-hospital-building</v-icon>
+                                                        {{ filiacion.Establecimiento }}
+                                                    </span>
+                                                    |
+                                                    <span>
+                                                        <!-- <v-icon color="indigo">mdi-google-maps</v-icon> -->
+                                                        {{ filiacion.DescEESSUbigeo }}
+                                                    </span>
                                                 </v-col>
 
                                                 <v-col cols="12" sm="6" md="4">
@@ -406,6 +475,7 @@ export default {
                 IdOrigenAtencion: null,
                 IdTipoGravedad: null,
                 IdEmpleado: null,
+                IdAsistente: null,
                 IdMotivoAtencion: null,
                 IdDiagnosticoIngreso: null,
                 IdTipoDiagnostico: null,
@@ -465,7 +535,16 @@ export default {
 
                 Foto: null,
                 TipoAtencion: null, // derivacion a servicio
-                IdCama: null
+                IdCama: null,
+
+
+                // New
+                FechaNacimiento: null,
+                AcompanianteParentesco: null,
+                Acompaniante: null,
+                Telefono: null,
+                IdCausaExternaMorbilidad: null,
+                Observacion: null,
             }),
 
             filiacion: {
@@ -488,6 +567,8 @@ export default {
                 subclasificacionesDx: [],
                 tiposAtencion: [],
                 valoresNormales: [],
+                causasEM: [],
+                asistentesTriaje: [],
             },
 
             loadingMeta: false,
@@ -554,16 +635,21 @@ export default {
     },
 
     methods: {
-        changeServicioTriaje () {
+        async changeServicioTriaje () {
             this.form.IdEmpleado = null
-            this.getMedicosPorServicio(this.form.IdServicioTriaje)
+            await this.getMedicosPorServicio(this.form.IdServicioTriaje)
+
+            //settear medico autenticado
+            const IdEmpleadoMedico = this.$store.getters.GET_USER_ID
+            const foundEmpleadoMedico = this.medicos.find(x => x.value==IdEmpleadoMedico)
+            if( foundEmpleadoMedico) {
+                this.form.IdEmpleado = IdEmpleadoMedico
+            }
         },
 
         openConsultaFiliacion() {
             this.$refs.ConsultaFiliacion.openForm()
         },
-
-        
 
         changeTipoAtencion() {
             this.form.IdServicio = null
@@ -765,6 +851,8 @@ export default {
                     this.form.ApellidoPaterno = persona.ApellidoPaterno
                     this.form.ApellidoMaterno = persona.ApellidoMaterno
                     this.form.Nombres = persona.Nombres
+
+                    this.form.FechaNacimiento = persona.FechaNacimiento
                     this.consultaFiliacionSis()
                     this.$refs.Historial.getData()
                 }else {
@@ -780,7 +868,7 @@ export default {
         handleConsultaFiliacion(data) {
             if(data.status){
                 const filiacion = data.filiacion
-                
+
                 this.form.IdSiaSis = filiacion.idSiasis
                 this.form.CodigoEstablAdscripcion = filiacion.CodigoEstablAdscripcion
                 this.filiacion = filiacion

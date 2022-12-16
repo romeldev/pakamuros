@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Exports\ViewExport;
 use App\Models\Admision\TipoEdad;
 use App\Services\Ticket;
 use App\SIGH\Models\Maestra\Edad;
@@ -15,6 +16,12 @@ use Modules\Emergencia\Http\Resources\TriajeResource;
 use Modules\Emergencia\Http\Resources\TriajeShowResource;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeValorNormal;
+use Barryvdh\DomPDF\Facade as PDF;
+use Barryvdh\Snappy\Facades\SnappyImage;
+use Barryvdh\Snappy\Facades\SnappyPdf;
+use Carbon\Carbon;
+use Dompdf\Dompdf;
+use Maatwebsite\Excel\Facades\Excel;
 
 class TriajeController extends Controller
 {
@@ -115,20 +122,37 @@ class TriajeController extends Controller
     public function ticket(Triaje $triaje)
     {
         $triaje->load(['servicio', 'empleado']);
-        // dd($triaje->docIdentidad->Descripcion);
         $view = view('emergencia::tickets.triaje', compact('triaje'));
-
         // return $view;
+        return Ticket::generate($view, 76, null, 'Triaje.pdf');
+    }
 
-        return Ticket::generate($view, 80, null, 'Triaje.pdf');
+    public function ficha(Request $request, Triaje $triaje)
+    {
+        $format = $request->format?? 'pdf';
+        if($format=='pdf'){
+            $triaje->load(['servicio', 'empleado', 'triajeDiagnosticos.diagnostico']);
+            $view = view('emergencia::reports.triaje.ficha', compact('triaje'));
+            $options = [
+                'footer-left' => null,
+                'footer-line' => false,
+                'no-footer-line' => null,
+                'footer-right' => null,
+                'margin-top' => 10,
+            ];
+            $snappy = SnappyPdf::setOptions($options);
+            $snappy->loadHTML($view->render());
+            return $snappy->inline();
+        }
 
-        // return $view;
-        // $factor = 2.845;
-        // $customPaper = [ 0, 0, 80*$factor, 140*$factor ];
-        // $pdf = \App::make('dompdf.wrapper');
-        // $pdf->setPaper($customPaper);
-        // $pdf->loadHTML($view);
-        // return $pdf->stream();
+        if($format=='76mm'){
+            $triaje->load(['servicio', 'empleado', 'triajeDiagnosticos.diagnostico']);
+            $view = view('emergencia::reports.triaje.ficha2', compact('triaje'));
+            // return $view;
+            return Ticket::generate($view, 76, null, 'Triaje.pdf');
+        }
+
+        return "INVALID_FORMAT";
     }
 
     public function valoresNormales(Request $request)
@@ -136,5 +160,19 @@ class TriajeController extends Controller
         $data = TriajeValorNormal::valoresNormales($request->IdTipoSexo, $request->IdTipoEdad, $request->Edad);
         $data2 = TriajeValorNormal::all();
         return response()->json(['data' => $data, 'data2' => $data2]);
+    }
+
+    public function reporteGeneral(Request $request)
+    {
+        $triajes = Triaje::with([
+            'triajeDiagnosticos.diagnostico',
+            'triajeDiagnosticos.subclasificacionDx',
+        ])
+        ->latest()->get();
+
+        $view = view('emergencia::reports.triaje.general', compact('triajes'));
+        // return $view;
+        $viewExport = new ViewExport($view);
+        return $viewExport->download('Triajes' . Carbon::now()->format('U') . '.xlsx');
     }
 }

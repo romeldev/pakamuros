@@ -6,6 +6,14 @@
                     <v-icon left>{{icon}}</v-icon>
                     {{ title }}
                     <v-spacer></v-spacer>
+                    <v-btn color="green"
+                        small text
+                        @click="goReport()"
+                    >
+                        <v-icon left>mdi-file-excel</v-icon>
+                        Reporte
+                    </v-btn>
+
                     <v-btn color="primary"
                         small text
                         @click="clickCrud('create', null, null)"
@@ -88,7 +96,7 @@
                 </template>
 
                 <template v-slot:[`item.created_at`]="{ item }" >
-                    {{ item.created_at | moment('DD/MM/YYYY hh:mm A')}}
+                    {{ item.created_at | moment('DD/MM/YYYY H:mm')}}
                 </template>
                 <template v-slot:[`item.Servicio`]="{ item }" >
                     <span v-if="item.TipoAtencion==2">
@@ -121,6 +129,12 @@
                                     <v-icon>mdi-receipt</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Ticket</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="generateFicha(item, '76mm')">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-file</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Ficha</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )">
                                 <v-list-item-icon>
@@ -208,6 +222,12 @@ export default {
     },
 
     methods: {
+
+        goReport() {
+            const url = '/emergencia/triajes/reporte/general'
+            window.open(url, '_blank');
+        },
+
         clickCrud(action='create', item=null, index=null) {
             this.$emit('click:crud', {action, item, index})
         },
@@ -244,6 +264,11 @@ export default {
 
         generateTicket(item) {
             const url = `/emergencia/triajes/${item.IdTriaje}/ticket`
+            window.open(url,'_blank');
+        },
+
+        generateFicha(item, format="pdf") {
+            const url = `/emergencia/triajes/${item.IdTriaje}/ficha?format=${format}`
             window.open(url,'_blank');
         }
     }

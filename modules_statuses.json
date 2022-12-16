@@ -10,5 +10,6 @@
     "ConsultaExterna": true,
     "Repo": true,
     "Caja": true,
-    "AddEsTriajeColumnServiciosTable": true
+    "AddEsTriajeColumnServiciosTable": true,
+    "AlterTriajesTable": true
 }

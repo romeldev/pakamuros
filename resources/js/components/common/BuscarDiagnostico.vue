@@ -29,7 +29,7 @@
                                             hide-details="auto"
                                             :error="form.errors.has('Codigo')"
                                             :error-messages="form.errors.get('Codigo')"
-                                            @search="getData()"
+                                            @search="onSearch()"
                                         ></v-text-field>
                                     </v-col>
                                     <v-col cols="12" sm="5">
@@ -40,14 +40,14 @@
                                             hide-details="auto"
                                             :error="form.errors.has('Descripcion')"
                                             :error-messages="form.errors.get('Descripcion')"
-                                            @search="getData()"
+                                            @search="onSearch()"
                                             ref="descripcion"
                                         ></v-text-field>
                                     </v-col>
                             
                                     <v-col cols="2">
                                         <v-btn-toggle dense>
-                                            <v-btn @click="getData()">
+                                            <v-btn @click="onSearch()">
                                                 <v-icon>mdi-magnify</v-icon>
                                             </v-btn>
 
@@ -126,7 +126,7 @@ export default {
     watch: {
         options: {
             deep: true,
-            handler () {
+            handler (value) {
                 this.getData()
             },
         },
@@ -159,10 +159,19 @@ export default {
             this.getData()
         },
 
+        onSearch() {
+            if(this.options.page==1){
+                // console.log('busca con pagina=1')
+                this.getData()
+            }else{
+                // console.log('busca reiniciando pagina')
+                this.options.page = 1 //busca en automatico
+            }
+        },
+
         async getData() {
             try {
                 this.loading = true
-                // this.items = []
                 const params = {
                     ...this.form.data(),
                     page: this.options.page,

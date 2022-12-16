@@ -26,7 +26,7 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/admision/meta', 'AtencionControllerOId@metaData');
     Route::get('/admision/buscar-paciente', 'AtencionControllerOId@buscarPaciente');
 
-    
+
 
     Route::apiResource('/admisiones', 'AdmisionController')->parameters([
         'admisiones' => 'atencion'
@@ -53,7 +53,7 @@ Route::prefix('emergencia')->group(function() {
     // ANAMNESIS
     Route::get('/atenciones/{IdAtencion}/anamnesis', 'AtencionController@getAnamnesis');
     Route::post('/atenciones/{IdAtencion}/anamnesis', 'AtencionController@saveAnamnesis');
-    
+
     // GET_TRIAJE
     Route::get('/atenciones/{atencion}/triaje', 'AtencionController@getTriaje');
 
@@ -104,8 +104,12 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/triajes/historial', 'TriajeController@historial');
     Route::apiResource('/triajes', 'TriajeController');
     Route::get('/triajes/{triaje}/ticket', 'TriajeController@ticket');
+    Route::get('/triajes/{triaje}/ficha', 'TriajeController@ficha');
     Route::get('/triajes/foto/{IdTriaje}', 'TriajeController@foto');
     Route::get('/triajes/valores/normales', 'TriajeController@valoresNormales');
+
+    Route::get('/triajes/reporte/general', 'TriajeController@reporteGeneral');
+
 
     // VISITAS ENFERMERIA
     Route::apiResource('/atenciones/{IdCuenta}/visitas-enfermeria', 'VisitaEnfermeriaController');
@@ -129,4 +133,7 @@ Route::prefix('emergencia')->group(function() {
 
     Route::post('/visitas-medicas/{visitaMedica}/inidicaciones/generar', 'VisitaMedicaController@generateIndicaciones');
     Route::put('/visitas-medicas/{visitaMedica}/inidicaciones', 'VisitaMedicaController@updateIdicaciones');
+
+
+
 });

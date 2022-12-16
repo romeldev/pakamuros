@@ -122,7 +122,6 @@ return [
             'prefix_indexes' => true,
         ],
 
-
         'sis' => [
             'driver' => 'sqlsrv',
             'url' => env('DATABASE_URL'),
@@ -135,7 +134,6 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
         ],
-
 
         'sqlsrv_sigh' => [
             'driver' => 'sqlsrv',

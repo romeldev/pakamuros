@@ -208,3 +208,16 @@ if (!function_exists('decimalToFractions')) {
         return "$h1/$k1";
     }
 }
+
+
+if (!function_exists('htmlStyle')) {
+    function htmlStyle($array=[])
+    {
+        $styles = "";
+        foreach($array as $key => $value){
+            $styles .= "$key: $value; ";
+        }
+
+        return trim($styles);
+    }
+}

@@ -28,6 +28,7 @@ class TriajeShowResource extends JsonResource
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdTipoGravedad' => $this->IdTipoGravedad,
             'IdEmpleado' => $this->IdEmpleado,
+            'IdAsistente' => $this->IdAsistente,
             'IdMotivoAtencion' => $this->IdMotivoAtencion,
             'IdAtencion' => $this->IdAtencion,
 
@@ -77,6 +78,14 @@ class TriajeShowResource extends JsonResource
             'IdSiaSis' => $this->IdSiaSis,
             'CodigoEstablAdscripcion' => $this->CodigoEstablAdscripcion,
 
+            // new
+            'IdResponsable' => $this->IdResponsable,
+            'IdCausaExternaMorbilidad' => $this->IdCausaExternaMorbilidad,
+            'FechaNacimiento' => $this->FechaNacimiento,
+            'Telefono' => $this->Telefono,
+            'Acompaniante' => $this->Acompaniante,
+            'AcompanianteParentesco' => $this->AcompanianteParentesco,
+
             // RELACIONES
             'Empleado' => $this->empleado->ApellidosNombres,
             'Servicio' => $this->servicio->Nombre,
@@ -93,7 +102,7 @@ class TriajeShowResource extends JsonResource
                     'CodigoDiagnostico' => trim($item->diagnostico->CodigoCIE10),
                     'SubclasificacionDx' => $item->subclasificacionDx->Descripcion,
                 ];
-            })
+            }),
         ];
     }
 }

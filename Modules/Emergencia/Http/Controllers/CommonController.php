@@ -53,6 +53,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeValorNormal;
+use App\SIGH\Models\Common\Empleado;
 
 class CommonController extends Controller
 {
@@ -481,6 +482,11 @@ class CommonController extends Controller
         // }
 
         $data['valoresNormales'] = TriajeValorNormal::all();
+        $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
+
+        $data['asistentesTriaje'] = Empleado::whereHas('empleadoCargos', function($query){
+            return $query->where('idCargo', 27); // empleados que tiene rol de "Asistente.Triaje.Emer"
+        })->displaySelect();
 
         return response()->json($data);
     }
