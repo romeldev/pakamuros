@@ -70,7 +70,6 @@
                 <div class="row-detail">{{ $triaje->causaEM->Descripcion }}</div>
             </div>
 
-
             <div class="col-xs-12" style="margin-top: 10px;">
                 <div class="row-detail text-right">
                     <i>

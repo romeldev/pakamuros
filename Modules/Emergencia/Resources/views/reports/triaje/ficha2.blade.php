@@ -20,7 +20,7 @@
         </div>
         <div class="col-6">
             <div class="panel panel-default text-center">
-                <div style="background-color: #F5F5F5">TRIAJE DE EMERGENCIA</div>
+                <div style="background-color: #F5F5F5">TRIAJE DE EMERGENCIA N°{{$triaje->IdTriaje}}</div>
             </div>
         </div>
     </div>
