@@ -81,6 +81,7 @@
             <ul style="padding-left: 20px; margin: 0px">
                 @foreach ($triaje->triajeDiagnosticos as $item)
                     <li>
+                        {{ $item->diagnostico->Codigo }}: 
                         {{ $item->diagnostico->Descripcion }}
                         ({{ $item->subclasificacionDx->Descripcion }})
                     </li>
@@ -104,6 +105,15 @@
         </div>
         <div class="col-xs-12">
             {{ $triaje->causaEM->Descripcion }}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12">
+            <b style="font-weight: bold">6. SERVICIO</b>
+        </div>
+        <div class="col-xs-12">
+            {{ $triaje->servicio->Nombre }}
         </div>
     </div>
 
