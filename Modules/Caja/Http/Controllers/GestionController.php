@@ -57,7 +57,7 @@ class GestionController extends Controller
         isset($request->caja_id) && $query->where('idCaja', $request->caja_id);
         isset($request->serie) && $query->where('NroSerie', $request->serie);
         isset($request->hc) && $query->where('NroSerie', $request->hc);
-        isset($request->numero) && $query->where('NroDocumento', $request->numero);
+        isset($request->numero) && $query->where('NroDocumento', str_pad($request->numero, 6, "0", STR_PAD_LEFT));
         isset($request->cajero_id) && $query->where('IdCajero', $request->cajero_id);
         isset($request->turno_id) && $query->where('idTurno', $request->turno_id);
         isset($request->estado_id) && $query->where('IdEstadoComprobante', $request->estado_id);
