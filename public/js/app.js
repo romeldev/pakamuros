@@ -45994,7 +45994,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         IdOrigenAtencion: null,
         IdTipoGravedad: null,
         IdEmpleado: null,
-        IdResponsable: null,
+        IdAsistente: null,
         IdMotivoAtencion: null,
         IdDiagnosticoIngreso: null,
         IdTipoDiagnostico: null,
@@ -46029,7 +46029,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         tiposAtencion: [],
         valoresNormales: [],
         causasEM: [],
-        responsablesTriaje: []
+        asistentesTriaje: []
       },
       loadingMeta: false,
       loadedMeta: false,
@@ -46276,25 +46276,56 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
               case 7:
                 _yield$_this5$form$su = _context3.sent;
                 data = _yield$_this5$form$su.data;
-                return _context3.abrupt("return");
 
-              case 14:
-                _context3.prev = 14;
+                // return
+                if (_this5.action == 'create') {
+                  _this5.$toast('success', 'Triaje Registrado!');
+
+                  _this5.$emit('submited', {
+                    action: _this5.action,
+                    item: data.data,
+                    index: _this5.index
+                  });
+                } else if (_this5.action == 'edit') {
+                  _this5.$toast('success', 'Triaje Actualizado!');
+
+                  _this5.$emit('submited', {
+                    action: _this5.action,
+                    item: data.data,
+                    index: _this5.index
+                  });
+                } else if (_this5.action == 'delete') {
+                  _this5.$toast('info', 'Triaje Eliminado!');
+
+                  _this5.$emit('submited', {
+                    action: _this5.action,
+                    item: _this5.form.data(),
+                    index: _this5.index
+                  });
+                }
+
+                _this5.closeForm();
+
+                _context3.next = 16;
+                break;
+
+              case 13:
+                _context3.prev = 13;
                 _context3.t0 = _context3["catch"](0);
 
                 _this5.$toast('error', _context3.t0.message);
 
-              case 17:
-                _context3.prev = 17;
+              case 16:
+                _context3.prev = 16;
                 _this5.saving = false;
-                return _context3.finish(17);
+                return _context3.finish(16);
 
-              case 20:
+              case 19:
               case "end":
                 return _context3.stop();
             }
           }
-        }, _callee3, null, [[0, 14, 17, 20]]);
+        }, _callee3, null, [[0, 13, 16, 19]]);
       }))();
     },
     getMeta: function getMeta() {
@@ -47019,7 +47050,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       window.open(url, '_blank');
     },
     generateFicha: function generateFicha(item) {
-      var url = "/emergencia/triajes/".concat(item.IdTriaje, "/ficha");
+      var format = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "pdf";
+      var url = "/emergencia/triajes/".concat(item.IdTriaje, "/ficha?format=").concat(format);
       window.open(url, '_blank');
     }
   }
@@ -58963,7 +58995,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   watch: {
     options: {
       deep: true,
-      handler: function handler() {
+      handler: function handler(value) {
         this.getData();
       }
     }
@@ -58991,6 +59023,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.options.page = 1;
       this.getData();
     },
+    onSearch: function onSearch() {
+      if (this.options.page == 1) {
+        // console.log('busca con pagina=1')
+        this.getData();
+      } else {
+        // console.log('busca reiniciando pagina')
+        this.options.page = 1; //busca en automatico
+      }
+    },
     getData: function getData() {
       var _this2 = this;
 
@@ -59002,8 +59043,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context.prev = _context.next) {
               case 0:
                 _context.prev = 0;
-                _this2.loading = true; // this.items = []
-
+                _this2.loading = true;
                 params = _objectSpread(_objectSpread({}, _this2.form.data()), {}, {
                   page: _this2.options.page,
                   itemsPerPage: _this2.options.itemsPerPage
@@ -225007,26 +225047,26 @@ var render = function() {
                                       _c("v-autocomplete", {
                                         attrs: {
                                           dense: "",
-                                          items: _vm.meta.responsablesTriaje,
-                                          label: "Responsable",
+                                          items: _vm.meta.asistentesTriaje,
+                                          label: "Asistente",
                                           "hide-details": "auto",
                                           error: _vm.form.errors.has(
-                                            "IdResponsable"
+                                            "IdAsistente"
                                           ),
                                           "error-messages": _vm.form.errors.get(
-                                            "IdResponsable"
+                                            "IdAsistente"
                                           )
                                         },
                                         model: {
-                                          value: _vm.form.IdResponsable,
+                                          value: _vm.form.IdAsistente,
                                           callback: function($$v) {
                                             _vm.$set(
                                               _vm.form,
-                                              "IdResponsable",
+                                              "IdAsistente",
                                               $$v
                                             )
                                           },
-                                          expression: "form.IdResponsable"
+                                          expression: "form.IdAsistente"
                                         }
                                       })
                                     ],
@@ -226550,10 +226590,7 @@ var render = function() {
                       _vm._v(
                         "\n                " +
                           _vm._s(
-                            _vm._f("moment")(
-                              item.created_at,
-                              "DD/MM/YYYY hh:mm A"
-                            )
+                            _vm._f("moment")(item.created_at, "DD/MM/YYYY H:mm")
                           ) +
                           "\n            "
                       )
@@ -226674,7 +226711,7 @@ var render = function() {
                                 {
                                   on: {
                                     click: function($event) {
-                                      return _vm.generateFicha(item)
+                                      return _vm.generateFicha(item, "76mm")
                                     }
                                   }
                                 },
@@ -240265,7 +240302,7 @@ var render = function() {
                                         },
                                         on: {
                                           search: function($event) {
-                                            return _vm.getData()
+                                            return _vm.onSearch()
                                           }
                                         },
                                         model: {
@@ -240301,7 +240338,7 @@ var render = function() {
                                         },
                                         on: {
                                           search: function($event) {
-                                            return _vm.getData()
+                                            return _vm.onSearch()
                                           }
                                         },
                                         model: {
@@ -240333,7 +240370,7 @@ var render = function() {
                                             {
                                               on: {
                                                 click: function($event) {
-                                                  return _vm.getData()
+                                                  return _vm.onSearch()
                                                 }
                                               }
                                             },

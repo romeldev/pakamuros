@@ -51,15 +51,15 @@
                                         ></v-autocomplete>
                                     </v-col>
 
-                                    <!-- IdResponsable -->
+                                    <!-- IdAsistente -->
                                     <v-col cols="12" sm="6">
                                         <v-autocomplete dense
-                                            :items="meta.responsablesTriaje"
-                                            label="Responsable"
-                                            v-model="form.IdResponsable"
+                                            :items="meta.asistentesTriaje"
+                                            label="Asistente"
+                                            v-model="form.IdAsistente"
                                             hide-details="auto"
-                                            :error="form.errors.has('IdResponsable')"
-                                            :error-messages="form.errors.get('IdResponsable')"
+                                            :error="form.errors.has('IdAsistente')"
+                                            :error-messages="form.errors.get('IdAsistente')"
                                         ></v-autocomplete>
                                     </v-col>
 
@@ -475,7 +475,7 @@ export default {
                 IdOrigenAtencion: null,
                 IdTipoGravedad: null,
                 IdEmpleado: null,
-                IdResponsable: null,
+                IdAsistente: null,
                 IdMotivoAtencion: null,
                 IdDiagnosticoIngreso: null,
                 IdTipoDiagnostico: null,
@@ -568,7 +568,7 @@ export default {
                 tiposAtencion: [],
                 valoresNormales: [],
                 causasEM: [],
-                responsablesTriaje: [],
+                asistentesTriaje: [],
             },
 
             loadingMeta: false,
@@ -753,7 +753,7 @@ export default {
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/triajes`: `/emergencia/triajes/${this.form.IdTriaje}`
                 const { data } = await this.form.submit(method, url)
-                return
+                // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Triaje Registrado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })

@@ -33,7 +33,7 @@ class TriajeRequest extends FormRequest
             'IdOrigenAtencion' => 'required',
             'IdTipoGravedad' => 'required',
             'IdEmpleado' => 'required',
-            'IdResponsable' => 'required',
+            // 'IdAsistente' => 'required',
 
             // PACIENTE
             'IdDocIdentidad' => 'required',

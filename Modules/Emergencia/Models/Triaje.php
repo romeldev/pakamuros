@@ -96,7 +96,7 @@ class Triaje extends ModelBase {
         'Telefono',
         'IdCausaExternaMorbilidad',
         'Observacion',
-        'IdResponsable',
+        'IdAsistente',
     ];
 
     protected  $appends  = [
@@ -119,7 +119,7 @@ class Triaje extends ModelBase {
         'TipoAtencion' => 'integer',
         'IdCama' => 'integer',
 
-        'IdResponsable' => 'integer',
+        'IdAsistente' => 'integer',
         'IdCausaExternaMorbilidad' => 'integer',
         'FechaNacimiento' => 'date',
     ];
@@ -195,9 +195,9 @@ class Triaje extends ModelBase {
         return $parts[1]?? null;
     }
 
-    public function responsable()
+    public function asistente()
     {
-        return $this->belongsTo(Empleado::class, 'IdResponsable', 'IdEmpleado')->withDefault();
+        return $this->belongsTo(Empleado::class, 'IdAsistente', 'IdEmpleado')->withDefault();
     }
 
     public function atencion()
@@ -347,7 +347,9 @@ class Triaje extends ModelBase {
         $this->CodigoEstablAdscripcion = $request->CodigoEstablAdscripcion;
 
         // new
-        $this->IdResponsable = $request->IdResponsable;
+        $this->IdAsistente = $request->IdAsistente;
+        // $this->IdAsistente = $request->IdAsistente?? $request->IdEmpleado;
+
         $this->IdCausaExternaMorbilidad = $request->IdCausaExternaMorbilidad;
         $this->FechaNacimiento = $request->FechaNacimiento;
         $this->Telefono = $request->Telefono;

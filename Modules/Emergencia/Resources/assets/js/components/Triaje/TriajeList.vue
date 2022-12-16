@@ -96,7 +96,7 @@
                 </template>
 
                 <template v-slot:[`item.created_at`]="{ item }" >
-                    {{ item.created_at | moment('DD/MM/YYYY hh:mm A')}}
+                    {{ item.created_at | moment('DD/MM/YYYY H:mm')}}
                 </template>
                 <template v-slot:[`item.Servicio`]="{ item }" >
                     <span v-if="item.TipoAtencion==2">
@@ -130,7 +130,7 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Ticket</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="generateFicha(item)">
+                            <v-list-item @click="generateFicha(item, '76mm')">
                                 <v-list-item-icon>
                                     <v-icon>mdi-file</v-icon>
                                 </v-list-item-icon>
@@ -267,8 +267,8 @@ export default {
             window.open(url,'_blank');
         },
 
-        generateFicha(item) {
-            const url = `/emergencia/triajes/${item.IdTriaje}/ficha`
+        generateFicha(item, format="pdf") {
+            const url = `/emergencia/triajes/${item.IdTriaje}/ficha?format=${format}`
             window.open(url,'_blank');
         }
     }

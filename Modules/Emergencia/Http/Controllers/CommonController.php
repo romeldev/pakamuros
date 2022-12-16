@@ -484,8 +484,8 @@ class CommonController extends Controller
         $data['valoresNormales'] = TriajeValorNormal::all();
         $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
 
-        $data['responsablesTriaje'] = Empleado::whereHas('empleadoCargos', function($query){
-            return $query->where('idCargo', 27); // empleados que tiene rol de "Respons.Triaje.Emer"
+        $data['asistentesTriaje'] = Empleado::whereHas('empleadoCargos', function($query){
+            return $query->where('idCargo', 27); // empleados que tiene rol de "Asistente.Triaje.Emer"
         })->displaySelect();
 
         return response()->json($data);

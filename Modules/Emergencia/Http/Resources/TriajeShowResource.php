@@ -28,6 +28,7 @@ class TriajeShowResource extends JsonResource
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdTipoGravedad' => $this->IdTipoGravedad,
             'IdEmpleado' => $this->IdEmpleado,
+            'IdAsistente' => $this->IdAsistente,
             'IdMotivoAtencion' => $this->IdMotivoAtencion,
             'IdAtencion' => $this->IdAtencion,
 

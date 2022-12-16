@@ -20,7 +20,7 @@ class AlterTriajesTable extends Migration
             $table->string('FechaNacimiento')->nullable();
             $table->text('Observacion')->nullable();
             $table->foreignId('IdCausaExternaMorbilidad')->nullable();
-            $table->foreignId('IdResponsable')->nullable();
+            $table->foreignId('IdAsistente')->nullable();
         });
     }
 
@@ -38,7 +38,7 @@ class AlterTriajesTable extends Migration
             $table->dropColumn('FechaNacimiento');
             $table->dropColumn('Observacion');
             $table->dropColumn('IdCausaExternaMorbilidad');
-            $table->dropColumn('IdResponsable');
+            $table->dropColumn('IdAsistente');
         });
     }
 }
