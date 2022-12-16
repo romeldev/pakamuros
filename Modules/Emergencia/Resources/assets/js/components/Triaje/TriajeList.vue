@@ -124,17 +124,17 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="generateTicket(item)">
+                            <!-- <v-list-item @click="generateTicket(item)">
                                 <v-list-item-icon>
                                     <v-icon>mdi-receipt</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Ticket</v-list-item-title>
-                            </v-list-item>
+                            </v-list-item> -->
                             <v-list-item @click="generateFicha(item, '76mm')">
                                 <v-list-item-icon>
                                     <v-icon>mdi-file</v-icon>
                                 </v-list-item-icon>
-                                <v-list-item-title>Ficha</v-list-item-title>
+                                <v-list-item-title>Ticket</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )">
                                 <v-list-item-icon>

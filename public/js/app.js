@@ -226690,27 +226690,6 @@ var render = function() {
                                 {
                                   on: {
                                     click: function($event) {
-                                      return _vm.generateTicket(item)
-                                    }
-                                  }
-                                },
-                                [
-                                  _c(
-                                    "v-list-item-icon",
-                                    [_c("v-icon", [_vm._v("mdi-receipt")])],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c("v-list-item-title", [_vm._v("Ticket")])
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-list-item",
-                                {
-                                  on: {
-                                    click: function($event) {
                                       return _vm.generateFicha(item, "76mm")
                                     }
                                   }
@@ -226722,7 +226701,7 @@ var render = function() {
                                     1
                                   ),
                                   _vm._v(" "),
-                                  _c("v-list-item-title", [_vm._v("Ficha")])
+                                  _c("v-list-item-title", [_vm._v("Ticket")])
                                 ],
                                 1
                               ),
