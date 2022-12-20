@@ -37,27 +37,112 @@ use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Models\Catalogo;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeVariable;
+use PHPJasper\PHPJasper;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
+
+        $this->generatePDF();
+
+        dd('exit!');
+
         DB::connection('sigh')->beginTransaction();
         try {
 
-            $cargos = Cargo::all();
 
-            $empleados = Empleado::whereHas('empleadoCargos', function($query){
-                return $query->where('idCargo', 27);
-            })->get();
-
-            dd($empleados->toArray());
 
 
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             dd($e->getMessage());
+        }
+    }
+
+
+    private function getJasperConnection( $conn ): array
+    {
+        $data = config('database.connections')[$conn];
+
+        $jdbcUrl = "jdbc:sqlserver://{$data["host"]}:{$data["port"]};databaseName={$data["database"]}";
+
+        $arrayConn = [
+            'driver' => "generic",
+            'username' => $data["username"],
+            'password' => $data["password"],
+            'host' => $data["host"],
+            'database' => $data["database"],
+            'port' => $data["port"],
+            'jdbc_driver' => 'com.microsoft.sqlserver.jdbc.SQLServerDriver',
+            'jdbc_url' => $jdbcUrl,
+            // 'jdbc_dir' => "C:/laragon/www/sgh/resources/jasper/jdbc",
+        ];
+
+
+        return $arrayConn;
+    }
+
+    public function generatePDF() {
+
+
+        $jasper = new PHPJasper;
+
+        try
+        {
+            // $input = "C:\Users\ADMINISTRADOR\Documents\ReportesJasper\HistoriaClinicaEmergencia.jrxml";
+            // // $input = base_path('/vendor/geekcom/phpjasper/examples/hello_world.jrxml');
+            // // $output = base_path();
+            // $jasper = new PHPJasper();
+            // $jasper->compile($input)->execute();
+            // dd('jasper generado!');
+
+
+            $params = [
+                'ATENCION' => Atencion::first()->toJson()
+                // 'AUTHOR' => 'Romel Diaz Ramos',
+            ];
+
+            dd($params);
+
+
+            $input = base_path("/resources/jasper/emergencia/HistoriaClinicaEmergencia.jasper");
+
+            $output = base_path("/resources/jasper/emergencia/HistoriaClinicaEmergencia");
+
+            $options = [
+                'format' => ['pdf'],
+                'locale' => 'en',
+                'params' => $params,
+                'db_connection' => $this->getJasperConnection('sigh'),
+            ];
+
+
+            $x = $jasper->process(
+                $input,
+                $output,
+                $options
+            )
+            ->execute();
+            // ->output();
+
+
+            dd($x);
+
+
+
+
+
+            // $nombrePlantilla    = "hospitalizacion_cuentasincodigoprestacion";
+            // $parametros         = $this->getCabeceraParams();
+            // $archivoGenerado    = $jasperObject->generatePdfWithDB($nombrePlantilla, $parametros);
+            // $prettyNameFile     =  "cuentas_sin_cod_prestacion ".date("d.m.Y H_i_s").".pdf";
+            // return response()->file($archivoGenerado, ['Content-Disposition' => 'inline; filename="'.$prettyNameFile.'"'])->deleteFileAfterSend(true);
+        }
+        catch (\Exception $e)
+        {
+            throw new \Exception("Ha ocurrido un error: ".$jasper->output());
         }
     }
 
