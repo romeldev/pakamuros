@@ -216,7 +216,7 @@ class AdmisionController extends Controller
                 // 'ID_CUENTA' => $atencion->IdCuenta,
             ];
 
-            $input = base_path("/resources/jasper/emergencia/HistoriaClinicaEmergencia.jasper");
+            $input = base_path("resources/jasper/emergencia/HistoriaClinicaEmergencia.jasper");
 
             $options = [
                 'format' => ['pdf'],
