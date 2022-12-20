@@ -11,32 +11,84 @@
       >
         <template slot="filters" slot-scope="{ meta }">
           <div class="col-md-2 col-lg-2">
-            <v-select v-model="filters.serie" :items="meta['series']" label="Serie" hide-details outlined dense clearable/>
+            <v-select
+              v-model="filters.serie"
+              :items="meta['series']"
+              label="Serie"
+              hide-details
+              outlined
+              dense
+              clearable
+            />
           </div>
           <div class="col-md-2 col-lg-2">
-            <v-text-field v-model="filters.numero" label="N° Documento" hide-details outlined dense clearable/>
+            <v-text-field
+              v-model="filters.numero"
+              label="N° Documento"
+              hide-details
+              outlined
+              dense
+              clearable
+            />
           </div>
           <div class="col-md-2 col-lg-2">
-            <v-text-field label="N° HC" hide-details outlined dense
-                v-model="filters.hc"
-                append-icon="mdi-account-search-outline"
-                clearable
-                clear-icon="mdi-close-circle"
-                @click:append="buscarPaciente"
-                @click:clear="limpiarVista"
-                v-on:keyup.enter="buscarPaciente"/>
+            <v-text-field
+              label="N° HC"
+              hide-details
+              outlined
+              dense
+              v-model="filters.hc"
+              append-icon="mdi-account-search-outline"
+              clearable
+              clear-icon="mdi-close-circle"
+              @click:append="buscarPaciente"
+              @click:clear="limpiarVista"
+              v-on:keyup.enter="buscarPaciente"
+            />
           </div>
           <div class="col-md-4 col-lg-4">
-            <v-autocomplete v-model="filters.cajero_id" :items="meta['cajeros']" label="Cajero" hide-details outlined dense clearable />
+            <v-autocomplete
+              v-model="filters.cajero_id"
+              :items="meta['cajeros']"
+              label="Cajero"
+              hide-details
+              outlined
+              dense
+              clearable
+            />
           </div>
           <div class="col-md-2 col-lg-2">
-            <v-select v-model="filters.caja_id" :items="meta['cajas']" label="Caja" hide-details outlined dense clearable />
+            <v-select
+              v-model="filters.caja_id"
+              :items="meta['cajas']"
+              label="Caja"
+              hide-details
+              outlined
+              dense
+              clearable
+            />
           </div>
           <div class="col-md-2 col-lg-2">
-            <v-select v-model="filters.turno_id" :items="meta['turnos']" label="Turno" hide-details outlined dense clearable />
+            <v-select
+              v-model="filters.turno_id"
+              :items="meta['turnos']"
+              label="Turno"
+              hide-details
+              outlined
+              dense
+              clearable
+            />
           </div>
           <div class="col-md-2 col-lg-2">
-            <v-select v-model="filters.estado_id" :items="meta['estados']" label="Estado" hide-details outlined dense clearable />
+            <v-select
+              v-model="filters.estado_id"
+              :items="meta['estados']"
+              label="Estado"
+              hide-details
+              outlined
+              dense
+              clearable
+            />
           </div>
         </template>
       </c-basic-filters>
@@ -51,9 +103,11 @@
         :headers="headers"
         ref="dataRef"
       >
-      <template  slot="estadoComprobante_text" slot-scope="{ item }">
-        <v-chip :color="estadoColor(item)" x-small>{{ item.estadoComprobante_text }}</v-chip>
-      </template>
+        <template slot="estadoComprobante_text" slot-scope="{ item }">
+          <v-chip :color="estadoColor(item)" x-small>{{
+            item.estadoComprobante_text
+          }}</v-chip>
+        </template>
         <template slot="actions" slot-scope="{ item }">
           <v-menu bottom offset-y>
             <template v-slot:activator="{ on, attrs }">
@@ -71,15 +125,17 @@
               >
             </template>
             <v-list dense>
-              <v-list-item @click="print(item)">
+              <v-list-item @click="openCreditNote(item)">
                 <v-list-item-title class="error--text">
-                  <v-icon left x-small color="error"> mdi-printer </v-icon>
-                  GENERAR PDF
+                  <v-icon left color="error">
+                    mdi-file-document-outline
+                  </v-icon>
+                  NOTA CREDITO
                 </v-list-item-title>
               </v-list-item>
               <v-list-item @click="edit(item)">
                 <v-list-item-title class="primary--text">
-                  <v-icon left x-small color="primary"> mdi-pencil </v-icon>
+                  <v-icon left color="primary"> mdi-pencil </v-icon>
                   EDITAR
                 </v-list-item-title>
               </v-list-item>
@@ -89,16 +145,19 @@
       </c-simple-data-table>
     </v-card-text>
     <CModalPaciente ref="frmRef" @selected="loadData"></CModalPaciente>
-    <Document ref="refDoc"></Document>
+    <DocumentDialog ref="refDoc"></DocumentDialog>
+    <CreditNoteForm ref="refCreditNoteForm"></CreditNoteForm>
   </v-card>
 </template>
 
 <script>
-import Document from "./components/Document.vue";
+import DocumentDialog from "./components/DocumentDialog.vue";
+import CreditNoteForm from "./components/CreditNoteForm.vue";
 export default {
-    components: {
-        Document,
-    },
+  components: {
+    DocumentDialog,
+    CreditNoteForm,
+  },
   data: () => ({
     donwload: false,
     apiResource: "caja/gestion",
@@ -120,7 +179,7 @@ export default {
       estado_id: null,
     },
   }),
-  created(){
+  created() {
     this.headers = [
       { text: "N°Serie", value: "NroSerie" },
       { text: "N°Doc", value: "NroDocumento" },
@@ -137,24 +196,28 @@ export default {
       { text: "Estado", value: "estadoComprobante_text" },
       { text: "Tipo", value: "tipoOrden_text" },
       { text: "Farmacia", value: "farmacia_text" },
+      { text: "", value: "actions" },
     ];
   },
-  methods:{
-    openDoc(data){
-        //window.open(`/caja/document/${data.IdComprobantePago}`, '_blank');
-        let url = `/caja/document/print/${data.IdComprobantePago}`;
-        this.$refs.refDoc.open(url);
+  methods: {
+    openDoc(data) {
+      //window.open(`/caja/document/${data.IdComprobantePago}`, '_blank');
+      let url = `/caja/document/print/${data.IdComprobantePago}`;
+      this.$refs.refDoc.open(url);
     },
-    buscarPaciente(){
-      this.$refs.frmRef.openModal()
+    openCreditNote(doc){
+        this.$refs.refCreditNoteForm.open(doc);
     },
-    limpiarVista(){
-      this.filters.hc = null
+    buscarPaciente() {
+      this.$refs.frmRef.openModal();
     },
-    loadData(data){
+    limpiarVista() {
+      this.filters.hc = null;
+    },
+    loadData(data) {
       this.filters.hc = data.NroHistoriaClinica;
     },
-    estadoColor(item){
+    estadoColor(item) {
       switch (item.IdEstadoComprobante) {
         case 4:
           return "success";
@@ -166,8 +229,8 @@ export default {
           return "primary";
       }
     },
-  }
-}
+  },
+};
 </script>
 
 <style>
