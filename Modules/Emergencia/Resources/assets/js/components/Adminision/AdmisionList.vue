@@ -125,12 +125,12 @@
                     <v-btn @click="clickCrud('edit', item, index )" icon small>
                         <v-icon small>mdi-eye</v-icon>
                     </v-btn>
-                    <v-btn @click="printInvoice(item )" icon small>
+                    <v-btn @click="printInvoice(item)" icon small>
                         <v-icon small>mdi-receipt</v-icon>
                     </v-btn>
-                    <!-- <v-btn @click="printInvoice(item )" icon small>
+                    <v-btn @click="printHistoria(item)" icon small title="Historia Clinica">
                         <v-icon small>mdi-file</v-icon>
-                    </v-btn> -->
+                    </v-btn>
 
                     <v-btn
                         v-if="item.estancias.length < 2"
@@ -294,6 +294,7 @@ export default {
             const url = `/emergencia/admisiones/${item.IdAtencion}/historia`
             window.open(url,'_blank');
         },
+
 
         clickCrud(action='create', item=null, index=null) {
             this.$emit('click:crud', {action, item, index})

@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Services\Jasper;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Negocios\AtencionAdmin;
 use Illuminate\Http\Request;
@@ -131,7 +132,7 @@ class AdmisionController extends Controller
         return $pdf->stream();
     }
 
-    public function historia(Atencion $atencion)
+    public function historiaOld(Atencion $atencion)
     {
         $data['atencion'] = $atencion;
         $view = view('emergencia::reports.historia.index', compact('atencion'));
@@ -201,4 +202,37 @@ class AdmisionController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
+
+    public function historia(Request $request, Atencion $atencion)
+    {
+        $jasper = new Jasper();
+        try
+        {
+            $atencion = Atencion::where('IdCuentaAtencion', '390536')->first();
+            $params = [
+                'ATENCION' => $atencion->toJson(),
+                'ID_ATENCION' => $atencion->IdAtencion,
+                // 'ID_CUENTA' => $atencion->IdCuenta,
+            ];
+
+            $input = base_path("/resources/jasper/emergencia/HistoriaClinicaEmergencia.jasper");
+
+            $options = [
+                'format' => ['pdf'],
+                'locale' => 'en',
+                'params' => $params,
+                'db_connection' => Jasper::conn('sigh'),
+            ];
+
+            $file = Jasper::generate($input, $options);
+            $prettyNameFile =  "HCEmergencia_".date("d.m.Y_H:i:s").".pdf";
+            return response()->file($file, ['Content-Disposition' => 'inline; filename="'.$prettyNameFile.'"'])->deleteFileAfterSend(true);
+        }
+        catch (\Exception $e){
+
+            throw new \Exception("Ha ocurrido un error: ".$jasper->output());
+        }
+    }
+
 }
