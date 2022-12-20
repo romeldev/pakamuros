@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="HistoriaClinicaEmergencia_Header" language="groovy" pageWidth="555" pageHeight="802" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="ba8f47df-21f5-44b0-a021-7b0609cd461f">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT *
+FROM
+(
+	select Codigo, ValorTexto
+	from Parametros
+	where Tipo = 'DATOS_GENERALES'
+	and codigo in ('NOMBRE', 'DIRECCION', 'TELEFONO', 'RUC_EESS')
+) AS SourceTable PIVOT(
+	min(ValorTexto)
+	for codigo IN(NOMBRE, DIRECCION, TELEFONO, RUC_EESS)
+) AS PivotTable;]]>
+	</queryString>
+	<field name="NOMBRE" class="java.lang.String"/>
+	<field name="DIRECCION" class="java.lang.String"/>
+	<field name="TELEFONO" class="java.lang.String"/>
+	<field name="RUC_EESS" class="java.lang.String"/>
+	<detail>
+		<band height="113">
+			<image>
+				<reportElement mode="Transparent" x="0" y="0" width="479" height="113" uuid="496b3c16-e064-419a-a1fe-a2472954c812"/>
+				<imageExpression><![CDATA["http://sgh.hospitaljaen.gob.pe/img/logo/logo.png"]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="163" y="29" width="284" height="15" uuid="ba04eb59-7486-46b7-9f2b-705fcac5cb43"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{DIRECCION}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="303" y="44" width="62" height="15" uuid="5284282c-d441-48a7-bddf-d190ef1e4b5f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[TELEFONO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="365" y="44" width="100" height="15" uuid="c91cd53d-867b-4fe4-aff5-758db135dca3"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{TELEFONO}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
