@@ -225,12 +225,12 @@ class AdmisionController extends Controller
                 'db_connection' => Jasper::conn('sigh'),
             ];
 
-            $file = Jasper::generate($input, $options);
+            $file = $jasper->generate($input, $options);
             $prettyNameFile =  "HCEmergencia_".date("d.m.Y_H:i:s").".pdf";
             return response()->file($file, ['Content-Disposition' => 'inline; filename="'.$prettyNameFile.'"'])->deleteFileAfterSend(true);
         }
         catch (\Exception $e){
-
+            // throw new \Exception("Ha ocurrido un error: ".$e->getMessage());
             throw new \Exception("Ha ocurrido un error: ".$jasper->output());
         }
     }
