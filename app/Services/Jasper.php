@@ -13,18 +13,37 @@ class Jasper
         $this->phpJasper = new PHPJasper();
     }
 
-    public function output() : string
+    public function output()
     {
         return $this->phpJasper->output();
     }
 
-    public static function generate($input, $options)
+    public function generate($input, $options)
+    {
+        try {
+            $uniqueName = uniqid('jasper_');
+            $output = base_path("vendor/geekcom/phpjasper/examples/$uniqueName");
+
+            $this->phpJasper->process(
+                $input,
+                $output,
+                $options
+            )
+            ->execute();
+            return $output.'.pdf';
+        } catch (\Exception $e) {
+            // dd($instance->output());
+            throw $e;
+        }
+    }
+
+    public static function generateFile($input, $options)
     {
         $instance = new Jasper();
         try {
             $uniqueName = uniqid('jasper_');
             $output = base_path("vendor/geekcom/phpjasper/examples/$uniqueName");
-            
+
             $instance->phpJasper->process(
                 $input,
                 $output,
@@ -36,7 +55,7 @@ class Jasper
             // dd($instance->output());
             throw $e;
         }
-        
+
         // ->output();
     }
 
