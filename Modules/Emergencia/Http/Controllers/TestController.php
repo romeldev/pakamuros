@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Services\Jasper;
 use App\Services\SISFiliacionService;
 use App\SIGH\SIGHGalen\EdadDemo;
 use App\SIGH\Models\Common\Atencion;
@@ -44,7 +45,7 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        $this->generatePDF();
+        return $this->generatePDF();
 
         dd('exit!');
 
@@ -84,64 +85,32 @@ class TestController extends Controller
         return $arrayConn;
     }
 
-    public function generatePDF() {
-
-
-        $jasper = new PHPJasper;
-
+    public function generatePDF()
+    {
+        $jasper = new Jasper();
         try
         {
-            // $input = "C:\Users\ADMINISTRADOR\Documents\ReportesJasper\HistoriaClinicaEmergencia.jrxml";
-            // // $input = base_path('/vendor/geekcom/phpjasper/examples/hello_world.jrxml');
-            // // $output = base_path();
-            // $jasper = new PHPJasper();
-            // $jasper->compile($input)->execute();
-            // dd('jasper generado!');
-
-
+            $atencion = Atencion::where('IdCuentaAtencion', '390536')->first();
             $params = [
-                'ATENCION' => Atencion::first()->toJson()
-                // 'AUTHOR' => 'Romel Diaz Ramos',
+                'ATENCION' => $atencion->toJson(),
+                'ID_ATENCION' => $atencion->IdCuenta,
             ];
 
-            dd($params);
-
-
             $input = base_path("/resources/jasper/emergencia/HistoriaClinicaEmergencia.jasper");
-
-            $output = base_path("/resources/jasper/emergencia/HistoriaClinicaEmergencia");
 
             $options = [
                 'format' => ['pdf'],
                 'locale' => 'en',
                 'params' => $params,
-                'db_connection' => $this->getJasperConnection('sigh'),
+                'db_connection' => Jasper::conn('sigh'),
             ];
 
-
-            $x = $jasper->process(
-                $input,
-                $output,
-                $options
-            )
-            ->execute();
-            // ->output();
-
-
-            dd($x);
-
-
-
-
-
-            // $nombrePlantilla    = "hospitalizacion_cuentasincodigoprestacion";
-            // $parametros         = $this->getCabeceraParams();
-            // $archivoGenerado    = $jasperObject->generatePdfWithDB($nombrePlantilla, $parametros);
-            // $prettyNameFile     =  "cuentas_sin_cod_prestacion ".date("d.m.Y H_i_s").".pdf";
-            // return response()->file($archivoGenerado, ['Content-Disposition' => 'inline; filename="'.$prettyNameFile.'"'])->deleteFileAfterSend(true);
+            $file = Jasper::generate($input, $options);
+            $prettyNameFile =  "HCEmergencia_".date("d.m.Y_H:i:s").".pdf";
+            return response()->file($file, ['Content-Disposition' => 'inline; filename="'.$prettyNameFile.'"'])->deleteFileAfterSend(true);
         }
-        catch (\Exception $e)
-        {
+        catch (\Exception $e){
+
             throw new \Exception("Ha ocurrido un error: ".$jasper->output());
         }
     }
