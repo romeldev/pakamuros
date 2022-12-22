@@ -112,8 +112,11 @@ export default {
 
     methods: {
         handleConsultaFiliacion({filiacion}) {
-           this.form.IdSiaSis = filiacion.idSiasis
-           this.$refs.ConsultaFiliacion.closeForm()
+            // console.log('handleConsultaFiliacion', filiacion)
+            this.form.IdSiaSis = filiacion.idSiasis
+            this.form.IdFuenteFinanciamiento = 3 //SIS
+            this.form.IdFormaPago = 2 //SIS
+            this.$refs.ConsultaFiliacion.closeForm()
         },
 
         async getAfiliacion(IdPaciente) {
@@ -148,11 +151,9 @@ export default {
         },
 
         changeFuenteFinanciamiento() {
-            console.log('changeFuenteFinanciamiento')
             this.form.IdFormaPago = null
             this.form.CodigoPrestacion = null
             this.form.IdSiaSis = null
-
             // if(this.form.IdFuenteFinanciamiento==3) {
             //     this.getSisServicios()
             // }

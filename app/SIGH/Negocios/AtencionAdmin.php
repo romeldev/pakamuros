@@ -120,7 +120,7 @@ class AtencionAdmin extends Atencion {
         }
         $this->datosAdicionales->save();
         // dd('datosAdicionales', $this->datosAdicionales->toArray());
-        
+
         // causasExternas
         $this->saveAtencionEmergencia();
         // dd('atencionEmergencia', $this->atencionEmergencia->toArray());
@@ -390,7 +390,7 @@ class AtencionAdmin extends Atencion {
             $this->cuenta->IdUsuarioModifica = auth()->id();
             $this->cuenta->FechaModificacion = now();
         }
-        
+
         $this->cuenta->save();
         // dd('cuenta', $this->cuenta->toArray());
         return $this->cuenta;
@@ -542,8 +542,6 @@ class AtencionAdmin extends Atencion {
         $estancia = $this->estancias()->where('Secuencia', 1)->first()
             ?? new Estancia(['IdAtencion' => $this->IdAtencion, 'Secuencia' => 1]);
 
-        $beforeIdCama = $estancia->IdCama;
-
         $estancia->IdServicio = $this->request->IdServicioIngreso;
         $estancia->IdMedicoOrdena = $this->request->IdMedicoIngreso;
         $estancia->FechaOcupacion = $this->fechaHoraIngreso;
@@ -559,7 +557,7 @@ class AtencionAdmin extends Atencion {
 
         if($this->isNew){
             if($estancia->IdCama){
-                EstanciaAdmin::ocuparCama($this->IdPaciente, $estancia->IdCama);
+                Cama::ocupar($estancia->IdCama, $this->IdPaciente);
             }
         }else { //modo edicion
             // verificamos si tenia cama antes
@@ -570,18 +568,11 @@ class AtencionAdmin extends Atencion {
             // ]);
 
             if($this->beforeIdCamaIngreso){
-                $x = Cama::where([
-                    'IdCama' => $this->beforeIdCamaIngreso,
-                    'IdPaciente' => $this->beforeIdPaciente,
-                ])->update([
-                    'IdPaciente' => null,
-                    'IdEstadoCama' => 1,
-                ]);
-                // dd($x);
+                Cama::desocupar($this->IdPaciente);
             }
 
             if($estancia->IdCama){
-                EstanciaAdmin::ocuparCama($this->IdPaciente, $estancia->IdCama);
+                Cama::ocupar($this->IdPaciente, $estancia->IdCama);
             }
         }
         $this->load('estancias');

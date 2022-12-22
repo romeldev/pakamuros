@@ -69,7 +69,8 @@ class PacienteRequest extends FormRequest
             if($this->email) $rules['Email'] = 'required|email';
 
             $edad = $this->FechaNacimiento? Carbon::parse($this->FechaNacimiento)->age: 0;
-            if( $edad < 18 && $this->IdDocIdentidad != "10" && ($this->IdDocIdentidad == "8" || $this->IdDocIdentidad == "9")) {
+
+            if( ($edad < 18 && $this->IdDocIdentidad != "10") || ($this->IdDocIdentidad == "8" || $this->IdDocIdentidad == "9")) {
                 $rules['madreTipoDocumento'] = ['required'];
                 if( $this->madreTipoDocumento==1 ){
                     $rules['madreDocumento'] = ['required', 'digits:8'];
@@ -80,6 +81,7 @@ class PacienteRequest extends FormRequest
                 $rules['madreApellidoMaterno'] = ['required'];
                 $rules['madrePrimerNombre'] = ['required'];
             }
+
 
         }else {
             $rules['IdTipoSexo'] = 'required';
@@ -115,7 +117,34 @@ class PacienteRequest extends FormRequest
                     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
                 }
 
+                // if( $error = $this->fullnameUnique() ) {
+                //     $validator->errors()->add('PrimerNombre', $error);
+                // }
             });
+        }
+    }
+
+    public function fullnameUnique()
+    {
+        $query = Paciente::query();
+        // dd($this->only([
+        //     'ApellidoPaterno',
+        //     'ApellidoMaterno',
+        //     'PrimerNombre',
+        //     'SegundoNombre',
+        //     'TerceroNombre',
+        // ]));
+        $this->ApellidoPaterno && $query->where('ApellidoPaterno', $this->ApellidoPaterno);
+        $this->ApellidoMaterno && $query->where('ApellidoMaterno', $this->ApellidoMaterno);
+        $this->PrimerNombre && $query->where('PrimerNombre', $this->PrimerNombre);
+        $this->SegundoNombre && $query->where('SegundoNombre', $this->SegundoNombre);
+        $this->TerceroNombre && $query->where('TerceroNombre', $this->TerceroNombre);
+        $paciente = $query->first();
+
+        if($paciente) {
+            return "Ya existe un paciente con los mismos nombres y apellidos HC: ".$paciente->NroHistoriaClinica;
+        }else {
+            return null;
         }
     }
 

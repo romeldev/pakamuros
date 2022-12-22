@@ -151,7 +151,6 @@ class AdmisionController extends Controller
     {
         $triaje = Triaje::whereIn('TipoAtencion', [Triaje::TA_CONSULTA_RAPIDA, Triaje::TA_DERIVACION_SERVICIO])
             ->where([
-                'Tipo' => Triaje::TIPO_PREADMIN,
                 'IdTipoServicio' => Triaje::TIPO_SERVICIO_EM,
                 'IdTriaje' => $request->IdTriaje,
             ])->first();
@@ -211,7 +210,7 @@ class AdmisionController extends Controller
         {
             $atencion = Atencion::where('IdCuentaAtencion', '390536')->first();
             $params = [
-                'ATENCION' => $atencion->toJson(),
+                // 'ATENCION' => $atencion->toJson(),
                 'ID_ATENCION' => $atencion->IdAtencion,
                 // 'ID_CUENTA' => $atencion->IdCuenta,
             ];

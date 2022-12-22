@@ -414,6 +414,7 @@ export default {
         async handleBuscarTriaje({item}) {
             if(item==null)  return false
 
+
             this.form.clear()
             this.form.reset()
             this.paciente = {}
@@ -426,15 +427,19 @@ export default {
 
             this.form.IdEspecialidad = item.IdEspecialidad
             this.form.EsObservacionEmergencia = item.EsObservacionEmergencia
+            this.form.IdCamaIngreso = item.IdCama
+
+            this.form.NombreAcompaniante = item.Acompaniante
+            this.form.IdCausaExternaMorbilidad = item.IdCausaExternaMorbilidad
 
             this.getMedicosPorEspecialidad()
             // this.getMedicosPorServicio()
 
-            if(this.form.EsObservacionEmergencia==1) this.getCamasPorServicio()
-
+            if(this.form.EsObservacionEmergencia==1) {
+                this.getCamasPorServicio()
+            }
 
             // si es un pacientes SIN DOCUMENTO
-
             if( item.IdDocIdentidad == 0){
                 this.openCreatePaciente(item)
             }else {

@@ -15,29 +15,22 @@ class TriajeResource extends JsonResource
     public function toArray($request)
     {
         return [
-            // DATOS ATENCION
             'IdTriaje' => $this->IdTriaje,
-            'IdServicioTriaje' => $this->IdServicioTriaje,
-            'TipoAtencion' => $this->TipoAtencion,
-            'TipoAtencionText' => $this->TipoAtencionText,
-            'IdServicio' => $this->IdServicio,
             'IdEmpleado' => $this->IdEmpleado,
-            'IdAtencion' => $this->IdAtencion,
-            'created_at' => $this->created_at,
-
-            // PACIENTE
-            'NroDocumento' => $this->NroDocumento,
-            'ApellidosNombres' => $this->ApellidosNombres,
-            // 'ApellidoPaterno' => $this->ApellidoPaterno,
-            // 'ApellidoMaterno' => $this->ApellidoMaterno,
-            // 'Nombres' => $this->Nombres,
-
-            // RELACIONES
-            'Empleado' => $this->empleado->ApellidosNombres,
-            'Servicio' => $this->servicio->Nombre,
-            'ServicioTriaje' => $this->servicioTriaje->Nombre,
-
-            
+            'TipoAtencion' => $this->TipoAtencion,
+            'IdServicio' => $this->IdServicio,
+            'IdCama' => $this->IdCama,
+            'IdTipoGravedad' => $this->IdTipoGravedad,
+            'IdCausaExternaMorbilidad' => $this->IdCausaExternaMorbilidad,
+            'MotivoConsulta' => $this->MotivoConsulta,
+            'diagnosticos' => $this->triajeDiagnosticos->map(function($item){
+                return [
+                    'IdDiagnostico' => $item->IdDiagnostico,
+                    'Diagnostico' => $item->diagnostico->Descripcion,
+                    'IdSubclasificacionDx' => $item->IdSubclasificacionDx,
+                    'CodigoDiagnostico' => $item->diagnostico->Codigo,
+                ];
+            }),
         ];
     }
 }

@@ -1,28 +1,36 @@
 <template>
     <div class="pt-3">
+
+        <PreAdminForm ref="PreAdminForm" :IdTipoServicio="IdTipoServicio" @submited="$refs.ResourceList.updateItem($event)"/>
+
+        <SignosVitalesForm ref="SignosVitalesForm"/>
+
+        <TriajeForm ref="TriajeForm" :IdTipoServicio="IdTipoServicio"/>
+
         <ResourceList
-            ref="resourceList"
-            @click:crud="$refs.resourceForm.openForm($event)"
+            ref="ResourceList"
             :IdTipoServicio="IdTipoServicio"
             :IdServicioIngreso="IdServicioIngreso"
+            @click:openTriaje="$refs.TriajeForm.openForm($event)"
+            @click:openPreAdmin="$refs.PreAdminForm.openForm($event)"
+            @click:openSignosVitales="$refs.SignosVitalesForm.openForm($event)"
         />
-        <ResourceForm
-            ref="resourceForm"
-            @submited="$refs.resourceList.updateItem($event)"
-            :IdTipoServicio="IdTipoServicio"
-            :IdServicioIngreso="IdServicioIngreso"
-        />
+
     </div>
 </template>
 
 <script>
-import ResourceForm from './../components/Triaje/TriajeForm.vue'
 import ResourceList from './../components/Triaje/TriajeList.vue'
+import PreAdminForm from './../components/Triaje/PreAdminForm.vue'
+import SignosVitalesForm from './../components/Triaje/SignosVitalesForm.vue'
+import TriajeForm from './../components/Triaje/TriajeForm.vue'
 
 export default {
     components: {
-        ResourceForm,
         ResourceList,
+        TriajeForm,
+        PreAdminForm,
+        SignosVitalesForm,
     },
 
     data() {
@@ -31,5 +39,6 @@ export default {
             IdServicioIngreso: 299,
         }
     },
+
 }
 </script>

@@ -23,6 +23,9 @@ class PacienteResource extends JsonResource
             'NroHistoriaClinica' => $this->NroHistoriaClinica,
             'IdTipoNumeracion' => $this->IdTipoNumeracion,
             'DescripcionTipoNumeracion' => $this->tipoNumeracion->Descripcion,
+
+            // RELACIONES
+            'DocIdentidad' => $this->docIdentidad->Descripcion,
         ];
     }
 }

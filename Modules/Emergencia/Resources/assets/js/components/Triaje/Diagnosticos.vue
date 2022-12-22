@@ -150,7 +150,9 @@ export default {
         },
 
         addItem(item){
+            console.log('addItem', this.form)
             const foundItem = this.form.diagnosticos.find(x => x.IdDiagnostico == item.IdDiagnostico)
+            console.log('addItem end')
 
             if(foundItem) {
                 this.$toast('warning', 'El diagnostico ya fue agregado.')

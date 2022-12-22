@@ -6,6 +6,7 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Emergencia\CausaExternaMorbilidad;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Edad;
@@ -195,6 +196,11 @@ class Triaje extends ModelBase {
         return $parts[1]?? null;
     }
 
+    public function filiacionSis()
+    {
+        return $this->belongsTo(SisFiliacion::class, 'IdSiaSis', 'idSiasis')->withDefault();
+    }
+
     public function asistente()
     {
         return $this->belongsTo(Empleado::class, 'IdAsistente', 'IdEmpleado')->withDefault();
@@ -240,6 +246,11 @@ class Triaje extends ModelBase {
         return $this->belongsTo(Sexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
     }
 
+    public function tipoEdad()
+    {
+        return $this->belongsTo(Edad::class, 'IdTipoEdad', 'IdTipoEdad')->withDefault();
+    }
+
     public function docIdentidad()
     {
         return $this->belongsTo(DocIdentidad::class, 'IdDocIdentidad', 'IdDocIdentidad')->withDefault();
@@ -272,32 +283,65 @@ class Triaje extends ModelBase {
         return null;
     }
 
-    public function deleteData()
+
+    public function deletePreAdmision()
     {
-        $this->deleteFoto();
         $this->triajeDiagnosticos()->delete();
         return $this->delete();
     }
 
-    public function saveData($request)
+
+    public function savePreAdmision($request)
     {
-        // DATOS ATENCION
-        // $this->IdAtencion = null;
+        $servicioTriaje = Servicio::find($request->IdServicioTriaje);
         $this->IdServicioTriaje = $request->IdServicioTriaje;
-        $this->IdTipoServicio = $request->IdTipoServicio;
         $this->IdOrigenAtencion = $request->IdOrigenAtencion;
-        $this->IdTipoGravedad = $request->IdTipoGravedad;
+        $this->IdSiaSis = $request->IdSiaSis;
+        // PACIENTE
+        $this->IdDocIdentidad = $request->IdDocIdentidad;
+        $this->NroDocumento = $request->NroDocumento;
+        $this->ApellidoPaterno = $request->ApellidoPaterno;
+        $this->ApellidoMaterno = $request->ApellidoMaterno;
+        $this->Nombres = $request->Nombres;
+        $this->IdTipoEdad = $request->IdTipoEdad;
+        $this->IdTipoSexo = $request->IdTipoSexo;
+        $this->Edad = $request->Edad;
+        $this->FechaNacimiento = $request->FechaNacimiento;
+        $this->Telefono = $request->Telefono;
+        $this->Acompaniante = $request->Acompaniante;
+        $this->AcompanianteParentesco = $request->AcompanianteParentesco;
+        $this->IdTipoServicio = $servicioTriaje->IdTipoServicio;
+        $this->save();
+        return $this;
+    }
+
+    public function saveSignosVitales($request)
+    {
+        $this->Presion = $request->PresionSistolica.'/'.$request->PresionDiastolica;
+        $this->Temp = $request->Temp;
+        $this->Peso = $request->Peso;
+        $this->Talla = $request->Talla;
+        $this->Pulso = $request->Pulso;
+        $this->Sato2 = $request->Sato2;
+        $this->Fc = $request->Fc;
+        $this->Fr = $request->Fr;
+        $this->save();
+        return $this;
+    }
+
+    public function saveTriaje($request)
+    {
         $this->IdEmpleado = $request->IdEmpleado;
-        $this->IdMotivoAtencion = $request->IdMotivoAtencion;
         $this->TipoAtencion = $request->TipoAtencion;
+        $this->IdTipoGravedad = $request->IdTipoGravedad;
+        $this->IdCausaExternaMorbilidad = $request->IdCausaExternaMorbilidad;
+        $this->MotivoConsulta = $request->MotivoConsulta;
 
         if($this->TipoAtencion==Triaje::TA_ALTA_DIRECTA){
             $this->IdServicio = null;
-        }
-        else if($this->TipoAtencion==Triaje::TA_CONSULTA_RAPIDA){
-            $this->IdServicio = $request->IdServicioTriaje;
-        }
-        else {
+        }else if($this->TipoAtencion==Triaje::TA_CONSULTA_RAPIDA){
+            $this->IdServicio = $this->IdServicioTriaje;
+        }else {
             $this->IdServicio = $request->IdServicio;
         }
 
@@ -306,83 +350,12 @@ class Triaje extends ModelBase {
             $this->IdCama = $request->IdCama;
         }
 
-        // SIGNOS VITALES
-        $this->Tipo = $request->Tipo;
-        $this->Presion = $request->PresionSistolica.'/'.$request->PresionDiastolica;
-
-        $this->Temp = $request->Temp;
-        $this->Peso = $request->Peso;
-        $this->Talla = $request->Talla;
-        $this->Pulso = $request->Pulso;
-        $this->Sato2 = $request->Sato2;
-        $this->Fc = $request->Fc;
-        $this->Fr = $request->Fr;
-
-        // PACIENTE
-        $this->IdDocIdentidad = $request->IdDocIdentidad;
-        $this->NroDocumento = $request->NroDocumento;
-        $this->IdTipoEdad = $request->IdTipoEdad;
-        $this->IdTipoSexo = $request->IdTipoSexo;
-        $this->Edad = $request->Edad;
-        $this->ApellidoPaterno = $request->ApellidoPaterno;
-        $this->ApellidoMaterno = $request->ApellidoMaterno;
-        $this->Nombres = $request->Nombres;
-
-        // ANAMNESIS
-        $this->MotivoConsulta = $request->MotivoConsulta;
-        $this->TiempoEnfermedad = $request->TiempoEnfermedad;
-        $this->Relato = $request->Relato;
-        $this->Antecedentes = $request->Antecedentes;
-        $this->EFGeneral = $request->EFGeneral;
-        $this->EFRespiratorio = $request->EFRespiratorio;
-        $this->EFCardiovascular = $request->EFCardiovascular;
-        $this->EFAbdomen = $request->EFAbdomen;
-        $this->EFNeurologico = $request->EFNeurologico;
-        $this->EFGenitorurinario = $request->EFGenitorurinario;
-        $this->EFLocomotor = $request->EFLocomotor;
-        $this->EFOtros = $request->EFOtros;
-        $this->Evolucion = $request->Evolucion;
-
-        $this->IdSiaSis = $request->IdSiaSis;
-        $this->CodigoEstablAdscripcion = $request->CodigoEstablAdscripcion;
-
-        // new
-        $this->IdAsistente = $request->IdAsistente;
-        // $this->IdAsistente = $request->IdAsistente?? $request->IdEmpleado;
-
-        $this->IdCausaExternaMorbilidad = $request->IdCausaExternaMorbilidad;
-        $this->FechaNacimiento = $request->FechaNacimiento;
-        $this->Telefono = $request->Telefono;
-        $this->Acompaniante = $request->Acompaniante;
-        $this->AcompanianteParentesco = $request->AcompanianteParentesco;
         $this->save();
-
-        $this->saveFoto($request->Foto);
-
         $this->saveDiagnosticos($request->diagnosticos);
-        // dd('triaje', $this->toArray());
         return $this;
     }
 
-    public function saveFoto($foto)
-    {
-        $this->deleteFoto();
-        if($foto) {
-            $filepath = "triaje/$this->IdTriaje.png";
-            Storage::disk('local')->put($filepath, file_get_contents($foto));
-            $this->update(['Foto' => $filepath]);
-        }
-    }
-
-    public function deleteFoto()
-    {
-        if( $this->Foto ){
-            $x = Storage::disk('local')->delete($this->Foto);
-        }
-        $this->update(['Foto' => null]);
-    }
-
-    public function saveDiagnosticos($items)
+    private function saveDiagnosticos($items)
     {
         $this->triajeDiagnosticos()->delete();
 

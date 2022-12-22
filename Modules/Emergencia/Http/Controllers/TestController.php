@@ -6,6 +6,7 @@ use App\Services\Jasper;
 use App\Services\SISFiliacionService;
 use App\SIGH\SIGHGalen\EdadDemo;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Autogenerado;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\CamaMovimiento;
 use App\SIGH\Models\Common\Empleado;
@@ -39,19 +40,31 @@ use Modules\BancoSangre\Models\Catalogo;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeVariable;
 use PHPJasper\PHPJasper;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\Sexo;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-
-        return $this->generatePDF();
-
-        dd('exit!');
-
         DB::connection('sigh')->beginTransaction();
         try {
+            $paciente = Paciente::find(15712);
 
+            $x = Autogenerado::makeSimple(
+                $paciente->madreApellidoPaterno,
+                $paciente->madreApellidoMaterno,
+                $paciente->madrePrimerNombre,
+                $paciente->madreSegundoNombre?? '',
+                ''
+            );
+
+            dd($x);
+
+            
+
+            dd($paciente->toArray());
 
 
 
@@ -63,57 +76,7 @@ class TestController extends Controller
     }
 
 
-    private function getJasperConnection( $conn ): array
-    {
-        $data = config('database.connections')[$conn];
 
-        $jdbcUrl = "jdbc:sqlserver://{$data["host"]}:{$data["port"]};databaseName={$data["database"]}";
-
-        $arrayConn = [
-            'driver' => "generic",
-            'username' => $data["username"],
-            'password' => $data["password"],
-            'host' => $data["host"],
-            'database' => $data["database"],
-            'port' => $data["port"],
-            'jdbc_driver' => 'com.microsoft.sqlserver.jdbc.SQLServerDriver',
-            'jdbc_url' => $jdbcUrl,
-            // 'jdbc_dir' => "C:/laragon/www/sgh/resources/jasper/jdbc",
-        ];
-
-
-        return $arrayConn;
-    }
-
-    public function generatePDF()
-    {
-        $jasper = new Jasper();
-        try
-        {
-            $atencion = Atencion::where('IdCuentaAtencion', '390536')->first();
-            $params = [
-                'ATENCION' => $atencion->toJson(),
-                'ID_ATENCION' => $atencion->IdCuenta,
-            ];
-
-            $input = base_path("/resources/jasper/emergencia/HistoriaClinicaEmergencia.jasper");
-
-            $options = [
-                'format' => ['pdf'],
-                'locale' => 'en',
-                'params' => $params,
-                'db_connection' => Jasper::conn('sigh'),
-            ];
-
-            $file = Jasper::generate($input, $options);
-            $prettyNameFile =  "HCEmergencia_".date("d.m.Y_H:i:s").".pdf";
-            return response()->file($file, ['Content-Disposition' => 'inline; filename="'.$prettyNameFile.'"'])->deleteFileAfterSend(true);
-        }
-        catch (\Exception $e){
-
-            throw new \Exception("Ha ocurrido un error: ".$jasper->output());
-        }
-    }
 
     public function getPaquetesFarmacia()
     {

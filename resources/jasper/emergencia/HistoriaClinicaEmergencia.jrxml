@@ -9,7 +9,6 @@
 	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
 		<defaultValueExpression><![CDATA["C:\\laragon\\www\\sgh\\resources\\jasper\\emergencia\\"]]></defaultValueExpression>
 	</parameter>
-	<parameter name="ATENCION" class="java.lang.String" isForPrompting="false"/>
 	<queryString>
 		<![CDATA[select
 Pacientes.NroHistoriaClinica as NroHistoria,

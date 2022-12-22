@@ -115,6 +115,11 @@
         <div class="col-xs-12">
             {{ $triaje->servicio->Nombre }}
         </div>
+        @if ($triaje->IdCama)
+            <div class="col-xs-12">
+                <b>Cama: </b>{{ $triaje->cama->Codigo }}
+            </div>
+        @endif
     </div>
 
     <div class="row">

@@ -80,11 +80,14 @@
                 mobile-breakpoint="0"
             >
                 <template v-slot:[`item.FechaNacimiento`]="{ item }" >
-                    {{ item.FechaNacimiento | moment('DD/MM/YYYY HH:mm') }}
+                    {{ item.FechaNacimiento | moment('DD/MM/YYYY') }}
                 </template>
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="clickCrud('edit', item, index )" icon small>
                         <v-icon small>mdi-pencil</v-icon>
+                    </v-btn>
+                    <v-btn @click="clickCrud('delete', item, index )" icon small>
+                        <v-icon small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
                 <template v-slot:[`item.selector`]="{ item }" >
@@ -118,7 +121,8 @@ export default {
             headers: [
                 { text: 'Historia', value: 'NroHistoriaClinica' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Documento', value: 'NroDocumento' },
+                { text: 'Doc.ID', value: 'DocIdentidad' },
+                { text: 'N° Documento', value: 'NroDocumento' },
                 { text: 'Ficha Familiar', value: 'FichaFamiliar' },
                 { text: 'F.Nacimiento', value: 'FechaNacimiento' },
                 { text: 'Tipo', value: 'DescripcionTipoNumeracion' },
@@ -210,6 +214,8 @@ export default {
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdPaciente==item.IdPaciente)
                 this.items.splice(index, 1, item)
+            }else if(action=='delete'){
+                this.getData();
             }else{
                 this.clearFiltro()
             }

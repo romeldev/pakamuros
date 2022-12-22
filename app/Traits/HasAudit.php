@@ -42,7 +42,7 @@ trait HasAudit
             $modelId = $item->getAuditModelIdValue();
             $modelTable = $item->getAuditModelTableValue();
             $x = Auditoria::Agregar(userId(),'E', $modelId, $modelTable);
-            // dd('deleted', $x->toArray());
+            dd('deleted', $x->toArray());
         });
     }
 }

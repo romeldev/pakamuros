@@ -19,7 +19,10 @@ Route::prefix('emergencia')->group(function() {
 
     Route::get('/test', 'TestController@index');
 
-    Route::get('/admision/meta-ingreso', 'AtencionControllerOId@metaIngreso');
+
+    Route::apiResource('/pre/admisiones', 'PreAdmisionController')->only(['index', 'store', 'update', 'show', 'destroy']);
+
+    Route::apiResource('/signos-vitales', 'SignosVitalesController')->only(['update', 'show']);
 
     Route::get('/admision/atenciones', 'AtencionControllerOId@atenciones');
     Route::get('/admision/atenciones/{IdAtencion}', 'AtencionControllerOId@show');
@@ -102,7 +105,7 @@ Route::prefix('emergencia')->group(function() {
 
     // TRIAJES
     Route::get('/triajes/historial', 'TriajeController@historial');
-    Route::apiResource('/triajes', 'TriajeController');
+    Route::apiResource('/triajes', 'TriajeController')->only(['update', 'show']);
     Route::get('/triajes/{triaje}/ticket', 'TriajeController@ticket');
     Route::get('/triajes/{triaje}/ficha', 'TriajeController@ficha');
     Route::get('/triajes/foto/{IdTriaje}', 'TriajeController@foto');

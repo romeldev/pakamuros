@@ -6,7 +6,7 @@
                 <v-col cols="12" sm="6">
                     <v-select dense clearable
                         :items="causasEm"
-                        label="Causa externa de morbilidad"
+                        :label="`Causa externa de morbilidad ${form.IdCausaExternaMorbilidad}`"
                         v-model="form.IdCausaExternaMorbilidad"
                         hide-details="auto"
                         :error="form.errors.has('IdCausaExternaMorbilidad')"
