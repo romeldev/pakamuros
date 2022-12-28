@@ -19,10 +19,12 @@
 
 import ResourceForm from './AtencionDiagnosticoForm.vue'
 import ResourceList from './AtencionDiagnosticoList.vue'
+import {mapState} from 'vuex'
+
 
 export default {
     props: {
-        IdAtencion: { type: Number },
+        // IdAtencion: { type: Number },
         IdClasificacion: { type: Number },
         diagnosticos: { type: Array, default: () => [] },
     },
@@ -37,6 +39,12 @@ export default {
             IdVisitaMedica: null,
             // diagnosticos:  [],
         }
+    },
+
+    computed: {
+         ...mapState({
+            IdAtencion: (state) => state.emergencia.atencion.IdAtencion,
+        }),
     },
 
     methods: {

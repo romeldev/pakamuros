@@ -140,7 +140,7 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Triaje</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickOpenPreAdmin('delete', item, index )" v-if="registraPreAdmision">
+                            <v-list-item @click="clickOpenPreAdmin('delete', item, index )" v-if="registraPreAdmision && item.IdAtencion==null">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
                                 </v-list-item-icon>
@@ -207,9 +207,9 @@ export default {
                 page: 1,
                 itemsPerPage: 5,
             },
-            
+
             totalItems: 0,
-            
+
             pageOptions: [5, 10, 25, 50, 100],
 
         }

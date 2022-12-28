@@ -51,4 +51,24 @@ if( !process.env.MIX_DEV_WITHOUT_CSRF ) {
     });
 }
 
+router.beforeEach(async (to, from, next) => {
+    if(to.name.includes('emer.atencion')){
+        const IdAtencion = parseInt(to.params.id)
+        await store.dispatch('emergencia/atencion/getAtencion', IdAtencion)
+        next();
+    }else {
+        console.log('reset state')
+        store.dispatch('emergencia/atencion/resetState')
+        next();
+    }
+});
+
+// router.beforeLeave( (to, from, next) => {
+//     if(!to.name.includes('emer.atencion')){
+//         console.log('saliendo de subrouter atencion')
+//     }else {
+//         next();
+//     }
+// });
+
 export default router;

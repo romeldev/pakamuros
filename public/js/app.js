@@ -11380,7 +11380,9 @@ __webpack_require__.r(__webpack_exports__);
     anamnesis: {},
     anemesisLoaded: false,
     triaje: {},
-    triajeLoaded: false
+    triajeLoaded: false,
+    diagnosticos: [],
+    diagnosticosLoaded: false
   },
   getters: {
     GET_APPNAME: function GET_APPNAME(state) {
@@ -11406,6 +11408,24 @@ __webpack_require__.r(__webpack_exports__);
     SET_TRIAJE: function SET_TRIAJE(state, value) {
       state.triaje = value;
       state.triajeLoaded = true;
+    },
+    SET_DIAGNOSTICOS: function SET_DIAGNOSTICOS(state, value) {
+      state.diagnosticos = value;
+      state.diagnosticosLoaded = true;
+    },
+    RESET_STATE: function RESET_STATE(state) {
+      state.IdAtencion = null;
+      state.atencion = {
+        paciente: {}
+      };
+      state.atencionLoaded = false;
+      state.estancias = [];
+      state.estanciasLoaded = false;
+      state.anamnesis = {};
+      state.anemesisLoaded = false;
+      state.triaje = {};
+      state.triajeLoaded = false;
+      state.diagnosticos = [], state.diagnosticosLoaded = false;
     }
   },
   actions: {
@@ -11432,9 +11452,13 @@ __webpack_require__.r(__webpack_exports__);
         });
       });
     },
-    fetchAtencion: function fetchAtencion(_ref3, IdAtencion) {
-      var dispatch = _ref3.dispatch,
-          commit = _ref3.commit;
+    resetState: function resetState(_ref3) {
+      var commit = _ref3.commit;
+      commit('RESET_STATE');
+    },
+    fetchAtencion: function fetchAtencion(_ref4, IdAtencion) {
+      var dispatch = _ref4.dispatch,
+          commit = _ref4.commit;
       commit('SET_ID_ATENCION', IdAtencion);
       return dispatch('fetch', {
         url: "/emergencia/atenciones/".concat(IdAtencion, "/info"),
@@ -11446,17 +11470,17 @@ __webpack_require__.r(__webpack_exports__);
         commit('SET_ATENCION', data);
       });
     },
-    fetchEstancias: function fetchEstancias(_ref4) {
-      var commit = _ref4.commit,
-          state = _ref4.state;
+    fetchEstancias: function fetchEstancias(_ref5) {
+      var commit = _ref5.commit,
+          state = _ref5.state;
       var params = {
         IdAtencion: state.IdAtencion
       };
       return new Promise(function (resolve, reject) {
         axios.get('/emergencia/estancias', {
           params: params
-        }).then(function (_ref5) {
-          var data = _ref5.data;
+        }).then(function (_ref6) {
+          var data = _ref6.data;
           commit('SET_ESTANCIAS', data.data);
           resolve(data.data);
         }, function (error) {
@@ -11465,12 +11489,12 @@ __webpack_require__.r(__webpack_exports__);
         });
       });
     },
-    fetchAnamnesis: function fetchAnamnesis(_ref6) {
-      var commit = _ref6.commit,
-          state = _ref6.state;
+    fetchAnamnesis: function fetchAnamnesis(_ref7) {
+      var commit = _ref7.commit,
+          state = _ref7.state;
       return new Promise(function (resolve, reject) {
-        axios.get("/emergencia/atenciones/".concat(state.IdAtencion, "/anamnesis")).then(function (_ref7) {
-          var data = _ref7.data;
+        axios.get("/emergencia/atenciones/".concat(state.IdAtencion, "/anamnesis")).then(function (_ref8) {
+          var data = _ref8.data;
           commit('SET_ANAMNESIS', data.data);
           resolve(data.data);
         }, function (error) {
@@ -11479,12 +11503,12 @@ __webpack_require__.r(__webpack_exports__);
         });
       });
     },
-    fetchTriaje: function fetchTriaje(_ref8) {
-      var commit = _ref8.commit,
-          state = _ref8.state;
+    fetchTriaje: function fetchTriaje(_ref9) {
+      var commit = _ref9.commit,
+          state = _ref9.state;
       return new Promise(function (resolve, reject) {
-        axios.get("/emergencia/atenciones/".concat(state.IdAtencion, "/triaje")).then(function (_ref9) {
-          var data = _ref9.data;
+        axios.get("/emergencia/atenciones/".concat(state.IdAtencion, "/triaje")).then(function (_ref10) {
+          var data = _ref10.data;
           commit('SET_TRIAJE', data.data);
           resolve(data.data);
         }, function (error) {
@@ -11493,9 +11517,48 @@ __webpack_require__.r(__webpack_exports__);
         });
       });
     },
-    getAnamnesis: function getAnamnesis(_ref10) {
-      var dispatch = _ref10.dispatch,
-          state = _ref10.state;
+    fetchDiagnosticos: function fetchDiagnosticos(_ref11) {
+      var commit = _ref11.commit,
+          state = _ref11.state;
+      return new Promise(function (resolve, reject) {
+        var params = {
+          IdAtencion: state.IdAtencion
+        };
+        axios.get("/emergencia/atencion-diagnosticos", {
+          params: params
+        }).then(function (_ref12) {
+          var data = _ref12.data;
+          commit('SET_DIAGNOSTICOS', data.data);
+          resolve(data.data);
+        }, function (error) {
+          console.error('fetchDiagnosticos', error.message);
+          reject({});
+        });
+      });
+    },
+    getAtencion: function getAtencion(_ref13, IdAtencion) {
+      var dispatch = _ref13.dispatch,
+          state = _ref13.state;
+
+      if (state.atencionLoaded) {
+        return state.atencion;
+      } else {
+        return dispatch('fetchAtencion', IdAtencion);
+      }
+    },
+    getDiagnosticos: function getDiagnosticos(_ref14) {
+      var dispatch = _ref14.dispatch,
+          state = _ref14.state;
+
+      if (state.diagnosticosLoaded) {
+        return state.diagnosticos;
+      } else {
+        return dispatch('fetchDiagnosticos');
+      }
+    },
+    getAnamnesis: function getAnamnesis(_ref15) {
+      var dispatch = _ref15.dispatch,
+          state = _ref15.state;
 
       if (state.anemesisLoaded) {
         return state.anamnesis;
@@ -11503,9 +11566,9 @@ __webpack_require__.r(__webpack_exports__);
         return dispatch('fetchAnamnesis');
       }
     },
-    getTriaje: function getTriaje(_ref11) {
-      var dispatch = _ref11.dispatch,
-          state = _ref11.state;
+    getTriaje: function getTriaje(_ref16) {
+      var dispatch = _ref16.dispatch,
+          state = _ref16.state;
 
       if (state.triajeLoaded) {
         return state.triaje;
@@ -11513,9 +11576,9 @@ __webpack_require__.r(__webpack_exports__);
         return dispatch('fetchTriaje');
       }
     },
-    getEstancias: function getEstancias(_ref12) {
-      var dispatch = _ref12.dispatch,
-          state = _ref12.state;
+    getEstancias: function getEstancias(_ref17) {
+      var dispatch = _ref17.dispatch,
+          state = _ref17.state;
 
       if (state.estanciasLoaded) {
         return state.estancias;
@@ -38208,12 +38271,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 
 
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 //
 //
 //
@@ -38244,6 +38314,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     IdAtencion: {
@@ -38252,11 +38325,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     IdClasificacion: {
       type: Number
     },
-    diagnosticos: {
-      type: Array,
-      "default": function _default() {
-        return [];
-      }
+    IdVisitaMedica: {
+      type: Number
     }
   },
   data: function data() {
@@ -38280,10 +38350,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: 'actions',
         width: 100,
         align: 'center'
-      }],
-      items: []
+      }]
     };
   },
+  mounted: function mounted() {
+    this.getData();
+  },
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapState"])({
+    diagnosticos: function diagnosticos(state) {
+      return state.emergencia.atencion.diagnosticos;
+    }
+  })), {}, {
+    items: function items() {
+      return this.diagnosticos;
+    }
+  }),
   methods: {
     openForm: function openForm() {
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
@@ -38299,50 +38380,38 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var _this = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-        var params, _yield$axios$get, data;
-
+        var diagnosticos;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                _context.prev = 0;
                 _this.loading = true;
-                params = {
-                  IdAtencion: _this.IdAtencion,
-                  IdVisitaMedica: _this.IdVisitaMedica
-                };
-                _context.next = 5;
-                return axios.get('/emergencia/atencion-diagnosticos', {
-                  params: params
-                });
+                _context.next = 3;
+                return _this.$store.dispatch('emergencia/atencion/getDiagnosticos');
+
+              case 3:
+                diagnosticos = _context.sent;
+                _this.loading = false; // try {
+                //     this.loading = true
+                //     const params = {
+                //         IdAtencion: this.IdAtencion,
+                //         IdVisitaMedica: this.IdVisitaMedica,
+                //     }
+                //     const {data} = await axios.get('/emergencia/atencion-diagnosticos', {params})
+                //     this.items = data.data
+                //     this.$emit('update:diagnosticos', data.data)
+                // } catch (error) {
+                //     this.$toast('error', error.message)
+                // } finally {
+                //     this.loading = false
+                // }
 
               case 5:
-                _yield$axios$get = _context.sent;
-                data = _yield$axios$get.data;
-                _this.items = data.data;
-
-                _this.$emit('update:diagnosticos', data.data);
-
-                _context.next = 14;
-                break;
-
-              case 11:
-                _context.prev = 11;
-                _context.t0 = _context["catch"](0);
-
-                _this.$toast('error', _context.t0.message);
-
-              case 14:
-                _context.prev = 14;
-                _this.loading = false;
-                return _context.finish(14);
-
-              case 17:
               case "end":
                 return _context.stop();
             }
           }
-        }, _callee, null, [[0, 11, 14, 17]]);
+        }, _callee);
       }))();
     },
     updateItem: function updateItem(_ref) {
@@ -38376,6 +38445,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _AtencionDiagnosticoForm_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AtencionDiagnosticoForm.vue */ "./Modules/Emergencia/Resources/assets/js/components/AtencionDiagnostico/AtencionDiagnosticoForm.vue");
 /* harmony import */ var _AtencionDiagnosticoList_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AtencionDiagnosticoList.vue */ "./Modules/Emergencia/Resources/assets/js/components/AtencionDiagnostico/AtencionDiagnosticoList.vue");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 //
 //
 //
@@ -38393,13 +38469,12 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
-    IdAtencion: {
-      type: Number
-    },
+    // IdAtencion: { type: Number },
     IdClasificacion: {
       type: Number
     },
@@ -38420,6 +38495,11 @@ __webpack_require__.r(__webpack_exports__);
 
     };
   },
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_2__["mapState"])({
+    IdAtencion: function IdAtencion(state) {
+      return state.emergencia.atencion.IdAtencion;
+    }
+  })),
   methods: {
     getData: function getData() {
       var _this = this;
@@ -50700,16 +50780,23 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _components_Consulta_Anamnesis_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./../../components/Consulta/Anamnesis.vue */ "./Modules/Emergencia/Resources/assets/js/components/Consulta/Anamnesis.vue");
-/* harmony import */ var _components_Receta_Index_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./../../components/Receta/Index.vue */ "./Modules/Emergencia/Resources/assets/js/components/Receta/Index.vue");
-/* harmony import */ var _components_Solicitud_SolicitudForm_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./../../components/Solicitud/SolicitudForm.vue */ "./Modules/Emergencia/Resources/assets/js/components/Solicitud/SolicitudForm.vue");
-/* harmony import */ var _components_AtencionDiagnostico_Index_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./../../components/AtencionDiagnostico/Index.vue */ "./Modules/Emergencia/Resources/assets/js/components/AtencionDiagnostico/Index.vue");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _components_Consulta_Anamnesis_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./../../components/Consulta/Anamnesis.vue */ "./Modules/Emergencia/Resources/assets/js/components/Consulta/Anamnesis.vue");
+/* harmony import */ var _components_Receta_Index_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./../../components/Receta/Index.vue */ "./Modules/Emergencia/Resources/assets/js/components/Receta/Index.vue");
+/* harmony import */ var _components_Solicitud_SolicitudForm_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./../../components/Solicitud/SolicitudForm.vue */ "./Modules/Emergencia/Resources/assets/js/components/Solicitud/SolicitudForm.vue");
+/* harmony import */ var _components_AtencionDiagnostico_Index_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./../../components/AtencionDiagnostico/Index.vue */ "./Modules/Emergencia/Resources/assets/js/components/AtencionDiagnostico/Index.vue");
 
 
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 //
 //
 //
@@ -50762,24 +50849,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+
 
 
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: {
-    IdPaciente: {
-      type: Number
-    },
-    IdAtencion: {
-      type: Number
-    }
-  },
   components: {
-    AtencionDiagnosticos: _components_AtencionDiagnostico_Index_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
-    Recetas: _components_Receta_Index_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
-    SolicitudForm: _components_Solicitud_SolicitudForm_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
-    Anamnesis: _components_Consulta_Anamnesis_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+    AtencionDiagnosticos: _components_AtencionDiagnostico_Index_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
+    Recetas: _components_Receta_Index_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
+    SolicitudForm: _components_Solicitud_SolicitudForm_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
+    Anamnesis: _components_Consulta_Anamnesis_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
   },
   data: function data() {
     return {
@@ -50823,7 +50903,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       selectedEstancia: null
     };
   },
-  computed: {
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapState"])({
+    IdAtencion: function IdAtencion(state) {
+      return state.emergencia.atencion.IdAtencion;
+    }
+  })), {}, {
     _servicioActual: function _servicioActual() {
       var estancia = this.atencion.estancias[0];
       return estancia ? {
@@ -50840,6 +50924,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         LlegoAlServicio: false
       };
     }
+  }),
+  mounted: function mounted() {// this.getData()
   },
   methods: {
     handleUpdateDx: function handleUpdateDx(data) {
@@ -50854,23 +50940,18 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.selectedEstancia = estancia;
       this.loadRecetas();
     },
-    getData: function getData() {
-      var _this = this;
+    getData: function getData() {// console.log('cargar anamnesis, diagnosticos, solicitudes')
+      // await this.getAtencion();
+      // const diagnosticos =  await this.$store.dispatch('emergencia/atencion/getDiagnosticos')
+      // this.$refs.Anamnesis.getData()
+      // this.$refs.AtencionDiagnosticos.getData()
+      // this.loadRecetas()
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
             switch (_context.prev = _context.next) {
               case 0:
-                _context.next = 2;
-                return _this.getAtencion();
-
-              case 2:
-                // this.$refs.Anamnesis.getData()
-                _this.$refs.AtencionDiagnosticos.getData(); // this.loadRecetas()
-
-
-              case 3:
               case "end":
                 return _context.stop();
             }
@@ -50887,25 +50968,25 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.$refs.Recetas.getData(config);
     },
     getAtencion: function getAtencion() {
-      var _this2 = this;
+      var _this = this;
 
       return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
-        var _yield$_this2$atencio, data;
+        var _yield$_this$atencion, data;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
           while (1) {
             switch (_context2.prev = _context2.next) {
               case 0:
                 _context2.prev = 0;
-                _this2.loading = true;
+                _this.loading = true;
                 _context2.next = 4;
-                return _this2.atencion.get("/emergencia/atenciones/".concat(_this2.IdAtencion, "/show-in-consulta"));
+                return _this.atencion.get("/emergencia/atenciones/".concat(_this.IdAtencion, "/show-in-consulta"));
 
               case 4:
-                _yield$_this2$atencio = _context2.sent;
-                data = _yield$_this2$atencio.data;
+                _yield$_this$atencion = _context2.sent;
+                data = _yield$_this$atencion.data;
 
-                _this2.atencion.fill(data.data);
+                _this.atencion.fill(data.data);
 
                 _context2.next = 12;
                 break;
@@ -50914,11 +50995,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context2.prev = 9;
                 _context2.t0 = _context2["catch"](0);
 
-                _this2.$toast('error', _context2.t0.message);
+                _this.$toast('error', _context2.t0.message);
 
               case 12:
                 _context2.prev = 12;
-                _this2.loading = false;
+                _this.loading = false;
                 return _context2.finish(12);
 
               case 15:
@@ -51008,6 +51089,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _components_Atencion_InfoGeneral_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./../../components/Atencion/InfoGeneral.vue */ "./Modules/Emergencia/Resources/assets/js/components/Atencion/InfoGeneral.vue");
+/* harmony import */ var _config_store_index__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/config/store/index */ "./resources/js/config/store/index.js");
 
 
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
@@ -51149,7 +51231,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
-//
+
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -51188,22 +51270,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         path: 'emer.atencion.derivacion',
         icon: 'mdi-swap-horizontal'
       }],
-      selectedItem: null,
-      IdAtencion: parseInt(this.$route.params.id)
+      selectedItem: null // IdAtencion: parseInt(this.$route.params.id),
+
     };
   },
-  created: function created() {
-    var _this = this;
+  // beforeCreate(vm) {
+  //     console.log(vm)
+  // },
+  created: function created() {// console.log('IdAtencion', this.IdAtencion)
+    // await this.$store.dispatch('emergencia/atencion/fetchAtencion', this.IdAtencion)
 
     return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
       return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
         while (1) {
           switch (_context.prev = _context.next) {
             case 0:
-              _context.next = 2;
-              return _this.$store.dispatch('emergencia/atencion/fetchAtencion', _this.IdAtencion);
-
-            case 2:
             case "end":
               return _context.stop();
           }
@@ -51217,6 +51298,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapState"])({
+    IdAtencion: function IdAtencion(state) {
+      return state.emergencia.atencion.IdAtencion;
+    },
     estancias: function estancias(state) {
       return state.emergencia.atencion.estancias;
     }
@@ -216983,20 +217067,25 @@ var render = function() {
     [
       _c(
         "v-card-subtitle",
-        { staticClass: "pb-0 pt-2" },
+        { staticClass: "pb-0 pt-2 d-flex" },
         [
           _vm._v("\n        " + _vm._s(_vm.title) + "\n        "),
+          _c("v-spacer"),
+          _vm._v(" "),
           _c(
             "v-btn",
             {
-              attrs: { icon: "", small: "", color: "primary" },
+              attrs: { rounded: "", "x-small": "", color: "primary" },
               on: {
                 click: function($event) {
                   return _vm.openForm("create", null)
                 }
               }
             },
-            [_c("v-icon", { attrs: { small: "" } }, [_vm._v("mdi-plus")])],
+            [
+              _c("v-icon", { attrs: { small: "" } }, [_vm._v("mdi-plus")]),
+              _vm._v(" Nuevo\n        ")
+            ],
             1
           )
         ],
@@ -217015,7 +217104,8 @@ var render = function() {
               "disable-filtering": "",
               "disable-pagination": "",
               "disable-sort": "",
-              "hide-default-footer": ""
+              "hide-default-footer": "",
+              loading: _vm.loading
             },
             scopedSlots: _vm._u(
               [
@@ -225797,7 +225887,7 @@ var render = function() {
                                   )
                                 : _vm._e(),
                               _vm._v(" "),
-                              _vm.registraPreAdmision
+                              _vm.registraPreAdmision && item.IdAtencion == null
                                 ? _c(
                                     "v-list-item",
                                     {
@@ -229254,9 +229344,26 @@ var render = function() {
                 1
               ),
               _vm._v(" "),
-              _c("v-tab-item", {
-                attrs: { value: "tab-diagnosticos", eager: "" }
-              }),
+              _c(
+                "v-tab-item",
+                { attrs: { value: "tab-diagnosticos", eager: "" } },
+                [
+                  _c("AtencionDiagnosticos", {
+                    ref: "AtencionDiagnosticos",
+                    attrs: {
+                      IdAtencion: _vm.IdAtencion,
+                      IdClasificacion: 2,
+                      diagnosticos: _vm.diagnosticos
+                    },
+                    on: {
+                      "update:diagnosticos": function($event) {
+                        _vm.diagnosticos = $event
+                      }
+                    }
+                  })
+                ],
+                1
+              ),
               _vm._v(" "),
               _c("v-tab-item", { attrs: { value: "tab-recetas", eager: "" } })
             ],
@@ -352263,12 +352370,20 @@ vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vuetify__WEBPACK_IMPORTED_MODULE_
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.common.js");
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(vue__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.esm.js");
-/* harmony import */ var _config_store_index__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../config/store/index */ "./resources/js/config/store/index.js");
-/* harmony import */ var _unauthorized__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./unauthorized */ "./resources/js/routes/unauthorized.js");
-/* harmony import */ var _noFound__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./noFound */ "./resources/js/routes/noFound.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
+/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.common.js");
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(vue__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.esm.js");
+/* harmony import */ var _config_store_index__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../config/store/index */ "./resources/js/config/store/index.js");
+/* harmony import */ var _unauthorized__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./unauthorized */ "./resources/js/routes/unauthorized.js");
+/* harmony import */ var _noFound__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./noFound */ "./resources/js/routes/noFound.js");
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
 function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
 
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -352286,7 +352401,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 
 
 
-vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]);
+vue__WEBPACK_IMPORTED_MODULE_1___default.a.use(vue_router__WEBPACK_IMPORTED_MODULE_2__["default"]);
 
 var files = __webpack_require__("./resources/js/routes/modules sync recursive \\.js$/");
 
@@ -352306,8 +352421,8 @@ var routes = [{
     requiresAuth: true
   }
 }, //Authorized siempre tiene que ir al final
-_unauthorized__WEBPACK_IMPORTED_MODULE_3__["unauthorizedRoute"], _noFound__WEBPACK_IMPORTED_MODULE_4__["noFound"]];
-var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
+_unauthorized__WEBPACK_IMPORTED_MODULE_4__["unauthorizedRoute"], _noFound__WEBPACK_IMPORTED_MODULE_5__["noFound"]];
+var router = new vue_router__WEBPACK_IMPORTED_MODULE_2__["default"]({
   mode: "history",
   hash: false,
   //base: process.env.APP_URL,
@@ -352315,6 +352430,51 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]({
 });
 
 if (false) {}
+
+router.beforeEach( /*#__PURE__*/function () {
+  var _ref = _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee(to, from, next) {
+    var IdAtencion;
+    return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
+      while (1) {
+        switch (_context.prev = _context.next) {
+          case 0:
+            if (!to.name.includes('emer.atencion')) {
+              _context.next = 7;
+              break;
+            }
+
+            IdAtencion = parseInt(to.params.id);
+            _context.next = 4;
+            return _config_store_index__WEBPACK_IMPORTED_MODULE_3__["default"].dispatch('emergencia/atencion/getAtencion', IdAtencion);
+
+          case 4:
+            next();
+            _context.next = 10;
+            break;
+
+          case 7:
+            console.log('reset state');
+            _config_store_index__WEBPACK_IMPORTED_MODULE_3__["default"].dispatch('emergencia/atencion/resetState');
+            next();
+
+          case 10:
+          case "end":
+            return _context.stop();
+        }
+      }
+    }, _callee);
+  }));
+
+  return function (_x, _x2, _x3) {
+    return _ref.apply(this, arguments);
+  };
+}()); // router.beforeLeave( (to, from, next) => {
+//     if(!to.name.includes('emer.atencion')){
+//         console.log('saliendo de subrouter atencion')
+//     }else {
+//         next();
+//     }
+// });
 
 /* harmony default export */ __webpack_exports__["default"] = (router);
 

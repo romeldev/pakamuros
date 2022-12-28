@@ -49,6 +49,8 @@ class PreAdmisionResource extends JsonResource
             'TipoEdad' => $this->tipoEdad->Descripcion,
             'TipoSexo' => $this->tipoSexo->Descripcion,
             'DocIdentidad' => $this->docIdentidad->Descripcion,
+
+            'IdAtencion' => $this->IdAtencion,
         ];
     }
 }

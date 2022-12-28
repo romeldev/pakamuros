@@ -14,6 +14,9 @@ export default {
 
         triaje: {},
         triajeLoaded: false,
+
+        diagnosticos: [],
+        diagnosticosLoaded: false,
     },
 
     getters: {
@@ -44,6 +47,29 @@ export default {
             state.triaje = value
             state.triajeLoaded = true
         },
+
+        SET_DIAGNOSTICOS: (state, value) => {
+            state.diagnosticos = value
+            state.diagnosticosLoaded = true
+        },
+
+        RESET_STATE: (state) => {
+            state.IdAtencion = null
+            state.atencion = { paciente: {} }
+            state.atencionLoaded = false
+
+            state.estancias = []
+            state.estanciasLoaded = false
+
+            state.anamnesis = {}
+            state.anemesisLoaded = false
+
+            state.triaje = {}
+            state.triajeLoaded = false
+
+            state.diagnosticos = [],
+            state.diagnosticosLoaded = false
+        },
     },
 
     actions: {
@@ -58,6 +84,10 @@ export default {
                     return null
                 })
             })
+        },
+
+        resetState({commit}) {
+            commit('RESET_STATE')
         },
 
         fetchAtencion({ dispatch, commit }, IdAtencion) {
@@ -109,6 +139,38 @@ export default {
                     reject({})
                 })
             })
+        },
+
+        fetchDiagnosticos({commit, state}) {
+            return new Promise((resolve, reject) => {
+                const params = {
+                    IdAtencion: state.IdAtencion,
+                }
+                axios.get(`/emergencia/atencion-diagnosticos`, {params})
+                .then( ({data}) => {
+                    commit('SET_DIAGNOSTICOS', data.data)
+                    resolve(data.data)
+                }, error => {
+                    console.error('fetchDiagnosticos', error.message)
+                    reject({})
+                })
+            })
+        },
+
+        getAtencion({dispatch, state}, IdAtencion) {
+            if(state.atencionLoaded) {
+                return state.atencion
+            }else {
+                return dispatch('fetchAtencion', IdAtencion)
+            }
+        },
+
+        getDiagnosticos({dispatch, state}) {
+            if(state.diagnosticosLoaded) {
+                return state.diagnosticos
+            }else {
+                return dispatch('fetchDiagnosticos')
+            }
         },
 
         getAnamnesis({dispatch, state}) {

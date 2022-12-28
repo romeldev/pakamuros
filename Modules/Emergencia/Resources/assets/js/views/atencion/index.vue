@@ -1,7 +1,6 @@
 <template>
 
     <div>
-
         <InfoGeneral />
 
         <!-- <v-col cols="12">
@@ -133,6 +132,8 @@ import { mapState } from 'vuex'
 
 import InfoGeneral from './../../components/Atencion/InfoGeneral.vue'
 
+import store from '@/config/store/index';
+
 export default {
     components: {
         InfoGeneral
@@ -154,14 +155,18 @@ export default {
                 { text: 'DERIVACION', path: 'emer.atencion.derivacion', icon: 'mdi-swap-horizontal' },
             ],
             selectedItem: null,
-            IdAtencion: parseInt(this.$route.params.id),
+            // IdAtencion: parseInt(this.$route.params.id),
         }
     },
 
+    // beforeCreate(vm) {
+    //     console.log(vm)
+    // },
+
+
     async created() {
         // console.log('IdAtencion', this.IdAtencion)
-        await this.$store.dispatch('emergencia/atencion/fetchAtencion', this.IdAtencion)
-
+        // await this.$store.dispatch('emergencia/atencion/fetchAtencion', this.IdAtencion)
     },
 
     watch: {
@@ -172,6 +177,7 @@ export default {
 
     computed: {
         ...mapState({
+            IdAtencion: (state) => state.emergencia.atencion.IdAtencion,
             estancias: (state) => state.emergencia.atencion.estancias,
         }),
     }

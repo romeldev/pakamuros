@@ -217,7 +217,7 @@ export default {
         },
 
         ...mapState({
-            IdAtencion: (state) => state.emergencia.atencion.IdAtencion 
+            IdAtencion: (state) => state.emergencia.atencion.IdAtencion
         }),
     },
 

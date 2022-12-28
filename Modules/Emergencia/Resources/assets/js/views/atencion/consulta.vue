@@ -24,11 +24,11 @@
                     />
                 </v-tab-item>
                 <v-tab-item value="tab-diagnosticos" eager>
-                    <!-- <AtencionDiagnosticos ref="AtencionDiagnosticos"
+                    <AtencionDiagnosticos ref="AtencionDiagnosticos"
                         :IdAtencion="IdAtencion"
                         :IdClasificacion="2"
                         :diagnosticos.sync="diagnosticos"
-                    /> -->
+                    />
                 </v-tab-item>
                 <v-tab-item value="tab-recetas" eager>
                     <!-- <Recetas ref="Recetas"
@@ -51,17 +51,14 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import Anamnesis from './../../components/Consulta/Anamnesis.vue'
 import Recetas from './../../components/Receta/Index.vue'
 import SolicitudForm from './../../components/Solicitud/SolicitudForm.vue'
 import AtencionDiagnosticos from './../../components/AtencionDiagnostico/Index.vue'
 
-export default {
-    props: {
-        IdPaciente: { type: Number },
-        IdAtencion: { type: Number },
-    },
 
+export default {
     components: {
         AtencionDiagnosticos,
         Recetas,
@@ -119,6 +116,10 @@ export default {
     },
 
     computed: {
+        ...mapState({
+            IdAtencion: (state) => state.emergencia.atencion.IdAtencion,
+        }),
+
         _servicioActual() {
             const estancia = this.atencion.estancias[0]
 
@@ -138,6 +139,10 @@ export default {
         }
     },
 
+    mounted() {
+        // this.getData()
+    },
+
     methods: {
         handleUpdateDx(data) {
             console.log('handleUpdateDx', data)
@@ -155,11 +160,10 @@ export default {
 
         async getData() {
             // console.log('cargar anamnesis, diagnosticos, solicitudes')
-            await this.getAtencion();
-
-
+            // await this.getAtencion();
+            // const diagnosticos =  await this.$store.dispatch('emergencia/atencion/getDiagnosticos')
             // this.$refs.Anamnesis.getData()
-            this.$refs.AtencionDiagnosticos.getData()
+            // this.$refs.AtencionDiagnosticos.getData()
 
 
             // this.loadRecetas()

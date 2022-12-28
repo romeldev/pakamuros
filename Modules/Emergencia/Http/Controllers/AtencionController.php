@@ -195,6 +195,7 @@ class AtencionController extends Controller
 
     public function getTriaje(Request $request, Atencion $atencion)
     {
+        // dd($atencion->toArray());
         $triaje = $atencion->triajeIngreso?? new Triaje();
         return new TriajeShowResource($triaje);
     }
