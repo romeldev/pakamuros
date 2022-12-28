@@ -48,25 +48,11 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+
+        return $this->reporteRecetaMedicamentos($request);
+
         DB::connection('sigh')->beginTransaction();
         try {
-            $paciente = Paciente::find(15712);
-
-            $x = Autogenerado::makeSimple(
-                $paciente->madreApellidoPaterno,
-                $paciente->madreApellidoMaterno,
-                $paciente->madrePrimerNombre,
-                $paciente->madreSegundoNombre?? '',
-                ''
-            );
-
-            dd($x);
-
-            
-
-            dd($paciente->toArray());
-
-
 
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {
@@ -75,142 +61,34 @@ class TestController extends Controller
         }
     }
 
-
-
-
-    public function getPaquetesFarmacia()
+    public function reporteRecetaMedicamentos($request)
     {
-        $paquetesFarm = CatalogoPaquete::farmacia()
-            ->with([
-                'items.farmPrecios',
-                'items.farmSaldos',
-            ])
-            ->first();
-        // dd($paquetesFarm->toArray());
-
-        $paquetesServ = CatalogoPaquete::servicios()
-            ->with([
-                'items.servPrecios',
-            ])
-            ->get();
-
-        dd($paquetesServ->toArray());
-
-
-
-
-
-
-        dd($paquetesFarm->toArray());
-
-
-        $medicamentos = CatalogoBienInsumoHosp::with([
-            'items.farmPrecios',
-            'items.farmSaldos',
-        ])->get();
-
-        dd($medicamentos->toArray());
-
-        // dd($paquetes->toArray());
-    }
-
-    public function consultarMedicamentosAdministrados()
-    {
-        $IdCuenta = 362050;
-        $FechaVisita = now();
-
-        $detalles = RecetaDetalleView::with(['receta.medico.empleado'])
-        ->whereNotNull('CantidadDespachada')
-        ->whereHas('receta', function($query) use($IdCuenta, $FechaVisita) {
-            return $query->where('IdPuntoCarga', 5)
-                ->whereDate('FechaReceta', '<', $FechaVisita)
-                ->where('IdEstado', Receta::ESTADO_DESPACHO)
-                ->where(function($query) use($IdCuenta) {
-                    return $query->where('idCuentaAtencion', $IdCuenta)
-                        ->whereNotNull('idDosisRecetada');
-                })
-                ;
-        })
-        ->get();
-        dd($detalles->toArray());
-    }
-
-    public function generateCamasPorObservacion()
-    {
-        $servicios = Servicio::where([
-            'IdTipoServicio' => 2,
-            'EsObservacionEmergencia' => true,
-        ])->get();
-
-        // dd($servicios->pluck('Nombre')->toArray());
-
-        $codes = range('A', 'Z');
-
-        $dataCamas = [];
-        foreach($servicios as $key => $servicio)
+        $jasper = new Jasper();
+        try
         {
-            $numCamas = rand(3, 5);
-            $code = $codes[$key];
-            for ($i=1; $i <= $numCamas; $i++) {
-                $num = substr('000'.$i, -3);
-                $cama = Cama::create([
-                    'Codigo' => $code.$num,
-                    'IdServicioPropietario' => $servicio->IdServicio,
-                    'IdServicioUbicacionActual' => $servicio->IdServicio,
-                    'IdTiposCama' => 1,
-                    'IdEstadoCama' => 1
-                ]);
+            $params = [
+                'ID_RECETA' => '2846',
+            ];
 
-                $cama->movimientos()->save(new CamaMovimiento([
-                    'idServicio' => $servicio->IdServicio,
-                    'FechaIngreso' => now(),
-                ]));
-            }
+            $input = base_path("resources/jasper/emergencia/receta_medicamentos.jasper");
 
+            $options = [
+                'format' => ['pdf'],
+                'locale' => 'en',
+                'params' => $params,
+                'db_connection' => Jasper::conn('sigh'),
+            ];
+
+            $file = $jasper->generate($input, $options);
+            $prettyNameFile =  "RecetaMedicamentos_".date("d.m.Y_H:i:s").".pdf";
+            return response()->file($file, ['Content-Disposition' => 'inline; filename="'.$prettyNameFile.'"'])->deleteFileAfterSend(true);
+        }
+        catch (\Exception $e){
+            // throw new \Exception("Ha ocurrido un error: ".$e->getMessage());
+            throw new \Exception("Ha ocurrido un error: ".$jasper->output());
         }
     }
-    public function generateMedicosEpecialidad()
-    {
-        MedicoEspecialidad::query()->delete();
-
-        $medicos = Medico::all();
-        $especialidades = Especialidad::all();
-
-        $especialidadMedicos = [];
-        foreach($especialidades as $especialidad)
-        {
-            $numMedicos = $medicos->random(rand(1, 5));
-
-            foreach($numMedicos as $medico) {
-                $especialidadMedicos[] = [
-                    'IdEspecialidad' => $especialidad->IdEspecialidad,
-                    'IdMedico' => $medico->IdMedico,
-                ];
-            }
-        }
-
-        MedicoEspecialidad::insert($especialidadMedicos);
-    }
-
-    public function consultaSIS(Request $request)
-    {
-        $params = [
-            'TipoDocumento' => 1,
-            'NroDocumento' => '72918104',
-            'Disa' => null,
-            'TipoFormato' => null,
-            'NroContrato' => null,
-            'Correlativo' => null,
-        ];
-
-        $data = SISFiliacionService::consulta(1, $params);
 
 
-        $IdError = $data['IdError']?? null;
 
-
-        if($IdError==0){
-            SisFiliacion::registraActualiza($data);
-        }
-    }
 }
