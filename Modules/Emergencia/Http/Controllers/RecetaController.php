@@ -29,7 +29,7 @@ class RecetaController extends Controller
 
         $atencion = Atencion::with(['solicitudesProcedimientos.producto'])->find($request->IdAtencion);
 
-        $recetas = Receta::with([
+        $data = Receta::with([
             'detallesV.diagnostico',
             'detallesV.via',
             'detallesV.dosis',
@@ -45,7 +45,7 @@ class RecetaController extends Controller
         })
         ->get();
 
-        $data['recetas'] = RecetaResource::collection($recetas);
+        return RecetaResource::collection($data);
 
         // $data['otrosCpt'] = $atencion->solicitudesProcedimientos->map(function($solpro) {
         //     return [
@@ -61,8 +61,7 @@ class RecetaController extends Controller
         //         "IdViaAdministracion" => null,  //solo en farmacia
         //     ];
         // });
-
-        return response()->json($data);
+        // return response()->json($data);
     }
 
     public function getHeaderMeta(Request $request)

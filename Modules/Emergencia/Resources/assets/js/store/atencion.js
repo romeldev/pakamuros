@@ -17,6 +17,9 @@ export default {
 
         diagnosticos: [],
         diagnosticosLoaded: false,
+
+        recetas: [],
+        recetasLoaded: false,
     },
 
     getters: {
@@ -53,6 +56,12 @@ export default {
             state.diagnosticosLoaded = true
         },
 
+        SET_RECETAS: (state, value) => {
+            console.log('SET_RECETAS', value)
+            state.recetas = value
+            state.recetasLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -69,6 +78,9 @@ export default {
 
             state.diagnosticos = [],
             state.diagnosticosLoaded = false
+
+            state.recetas = [],
+            state.recetasLoaded = false
         },
     },
 
@@ -157,6 +169,23 @@ export default {
             })
         },
 
+        fetchRecetas({commit, state}) {
+            return new Promise((resolve, reject) => {
+                const params = {
+                    IdAtencion: state.IdAtencion,
+                }
+                axios.get(`/emergencia/recetas`, {params})
+                .then( ({data}) => {
+                    commit('SET_RECETAS', data.data)
+                    resolve(data.data)
+                }, error => {
+                    console.error('fetchRecetas', error.message)
+                    reject({})
+                })
+            })
+        },
+
+
         getAtencion({dispatch, state}, IdAtencion) {
             if(state.atencionLoaded) {
                 return state.atencion
@@ -194,6 +223,14 @@ export default {
                 return state.estancias
             }else {
                 return dispatch('fetchEstancias')
+            }
+        },
+
+        getRecetas({dispatch, state}) {
+            if(state.recetasLoaded) {
+                return state.recetas
+            }else {
+                return dispatch('fetchRecetas')
             }
         },
     },

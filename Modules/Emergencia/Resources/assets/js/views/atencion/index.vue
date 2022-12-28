@@ -64,7 +64,7 @@
                     style="margin-left: 120px;"
                 >
                     <v-icon>
-                        {{ fab? 'mdi-close': 'mdi-account-circle' }}
+                        {{ fab? 'mdi-close': 'mdi-microsoft-windows' }}
                     </v-icon>
                 </v-btn>
             </template>

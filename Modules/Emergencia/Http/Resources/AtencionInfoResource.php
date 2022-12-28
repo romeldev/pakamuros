@@ -34,6 +34,7 @@ class AtencionInfoResource extends JsonResource
 
             // FINANCIAMIENTO
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+            'IdTipoFinanciamiento' => $this->idTipoFinanciamiento,
             'IdFormaPago' => $this->IdFormaPago,
             'CodigoPrestacion' => $this->datosAdicionales->FuaCodigoPrestacion,
             'IdSiaSis' => $this->datosAdicionales->IdSiaSis,

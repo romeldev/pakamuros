@@ -10,7 +10,6 @@
             :IdAtencion="IdAtencion"
             :IdClasificacion="IdClasificacion"
             :IdVisitaMedica="IdVisitaMedica"
-            @update:diagnosticos="$emit('update:diagnosticos', $event)"
         />
     </div>
 </template>
@@ -24,9 +23,7 @@ import {mapState} from 'vuex'
 
 export default {
     props: {
-        // IdAtencion: { type: Number },
         IdClasificacion: { type: Number },
-        diagnosticos: { type: Array, default: () => [] },
     },
 
     components: {
@@ -37,7 +34,6 @@ export default {
     data() {
         return {
             IdVisitaMedica: null,
-            // diagnosticos:  [],
         }
     },
 

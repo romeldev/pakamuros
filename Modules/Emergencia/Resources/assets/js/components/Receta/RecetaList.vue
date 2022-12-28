@@ -86,10 +86,11 @@
 </template>
 
 <script>
+import {mapState} from 'vuex'
+
 export default {
     props: {
         puntosCarga: { type: Array, default: () => [] },
-        diagnosticos: { type: Array, default: () => [] },
 
         IdAtencion: { type: Number },   //static
         IdCuenta: { type: Number }, //static
@@ -116,13 +117,10 @@ export default {
                 { text: 'M', value: 'IdMedico' },
                 { text: 'S', value: 'IdServicio' },
                 { text: 'Estado', value: 'Estado' },
-                { text: 'Punto', value: 'Punto' },
+                { text: 'Punto', value: 'PuntoCarga' },
                 { text: 'VM', value: 'IdVisitaMedica', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
-
-            recetas: [],
-            otrosCpt: [],
 
             meta: {},
 
@@ -154,8 +152,18 @@ export default {
                 IdServicio: this.IdServicio,
                 IdVisitaMedica: this.IdVisitaMedica,
             }
-        }
+        },
+
+        ...mapState({
+            recetas: (state) => state.emergencia.atencion.recetas,
+        }),
     },
+
+    mounted() {
+        this.getData()
+    },
+
+    
 
     methods: {
 
@@ -187,27 +195,32 @@ export default {
         },
 
         async getData() {
-            try {
-                this.recetas = []
-                this.loading = true
-                const params = {
-                    IdAtencion: this.IdAtencion,
-                    IdVisitaMedica: this.IdVisitaMedica
-                }
-                const {data} = await this.form.get('/emergencia/recetas', {params})
-                this.recetas = data.recetas.map(receta => {
-                    receta.Punto = this.getPunto(receta.IdPuntoCarga).text
-                    return receta
-                })
-                this.otrosCpt = data.otrosCpt
 
-                this.$emit('update:recetas', this.recetas)
+            this.loading = true
+            await this.$store.dispatch('emergencia/atencion/getRecetas')
+            this.loading = false
 
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
+            // try {
+            //     this.recetas = []
+            //     this.loading = true
+            //     const params = {
+            //         IdAtencion: this.IdAtencion,
+            //         IdVisitaMedica: this.IdVisitaMedica
+            //     }
+            //     const {data} = await this.form.get('/emergencia/recetas', {params})
+            //     this.recetas = data.recetas.map(receta => {
+            //         receta.Punto = this.getPunto(receta.IdPuntoCarga).text
+            //         return receta
+            //     })
+            //     this.otrosCpt = data.otrosCpt
+
+            //     this.$emit('update:recetas', this.recetas)
+
+            // } catch (error) {
+            //     this.$toast('error', error.message)
+            // } finally {
+            //     this.loading = false
+            // }
         },
 
         getPunto(IdPuntoCarga){

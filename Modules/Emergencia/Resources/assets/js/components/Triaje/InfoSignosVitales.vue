@@ -7,15 +7,16 @@
         <v-card-text>
             <v-row>
                 <v-col cols="6">
-                    Temp: {{ form.Temp }} <br>
-                    Peso: {{ form.Peso }} <br>
-                    Talla: {{ form.Talla }} <br>
+                    Temp: {{ form.Temp }} °C<br>
+                    Peso: {{ form.Peso }} kg.<br>
+                    Talla: {{ form.Talla }} cm.<br>
                     Pulso: {{ form.Pulso }} <br>
                 </v-col>
                 <v-col cols="6">
-                    SatO2: {{ form.Sato2 }} <br>
-                    FC: {{ form.Fc }} <br>
-                    FR: {{ form.Fr }} <br>
+                    PA: {{ form.Presion }}<br>
+                    SatO2: {{ form.Sato2 }} %<br>
+                    FC: {{ form.Fc }} l.p.m<br>
+                    FR: {{ form.Fr }} r.p.m<br>
                 </v-col>
             </v-row>
         </v-card-text>

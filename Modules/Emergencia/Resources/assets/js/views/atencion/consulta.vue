@@ -27,18 +27,19 @@
                     <AtencionDiagnosticos ref="AtencionDiagnosticos"
                         :IdAtencion="IdAtencion"
                         :IdClasificacion="2"
-                        :diagnosticos.sync="diagnosticos"
                     />
                 </v-tab-item>
                 <v-tab-item value="tab-recetas" eager>
-                    <!-- <Recetas ref="Recetas"
-                        :diagnosticos="diagnosticos"
-                        :IdAtencion="atencion.IdAtencion"
+                    <Recetas ref="Recetas"
+                        :IdAtencion="IdAtencion"
                         :IdCuenta="atencion.IdCuenta"
                         :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+
+                        :IdServicio="atencion.IdServicioIngreso"
+                        :IdMedico="atencion.IdMedicoIngreso"
                     />
 
-                    <v-card class="text-right mt-3" tile flat>
+                    <!-- <v-card class="text-right mt-3" tile flat>
                         <v-btn text color="orange" v-if="atencion.IdAtencion" @click="$refs.SolicitudForm.openForm()">
                             Otros CPT
                         </v-btn>
@@ -54,7 +55,7 @@
 import { mapState } from 'vuex'
 import Anamnesis from './../../components/Consulta/Anamnesis.vue'
 import Recetas from './../../components/Receta/Index.vue'
-import SolicitudForm from './../../components/Solicitud/SolicitudForm.vue'
+// import SolicitudForm from './../../components/Solicitud/SolicitudForm.vue'
 import AtencionDiagnosticos from './../../components/AtencionDiagnostico/Index.vue'
 
 
@@ -62,7 +63,7 @@ export default {
     components: {
         AtencionDiagnosticos,
         Recetas,
-        SolicitudForm,
+        // SolicitudForm,
         Anamnesis,
     },
 
@@ -72,7 +73,7 @@ export default {
             // tab: 'tab-recetas',
             loading: false,
 
-            atencion: new Form({
+            atencion2: new Form({
                 IdAtencion: null,
                 IdCuenta: null,
                 IdServicioIngreso: null,
@@ -118,6 +119,7 @@ export default {
     computed: {
         ...mapState({
             IdAtencion: (state) => state.emergencia.atencion.IdAtencion,
+            atencion: (state) => state.emergencia.atencion.atencion,
         }),
 
         _servicioActual() {

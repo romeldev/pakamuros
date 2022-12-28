@@ -243,14 +243,17 @@ export default {
         }),
 
         registraPreAdmision() {
+            return true
             return this.barItems.find(x => x.ClaveItem=='Ingreso') !== undefined
         },
 
         tomaSignosVitales() {
+            return true
             return this.barItems.find(x => x.ClaveItem=='SignosVitalesE') !== undefined
         },
 
         realizaTriaje() {
+            return true
             return this.barItems.find(x => x.ClaveItem=='TriajeE') !== undefined
         },
     },

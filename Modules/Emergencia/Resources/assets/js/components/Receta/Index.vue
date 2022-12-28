@@ -29,13 +29,17 @@
 import ResourceForm from '../Receta/RecetaForm.vue'
 import ResourceList from '../Receta/RecetaList.vue'
 
+import {mapState} from 'vuex'
+
 export default {
     props: {
-        diagnosticos: { type: Array, default: () => [] },
-
         IdAtencion: { type: Number },
         IdCuenta: { type: Number },
         IdTipoFinanciamiento: { type: Number },
+
+        IdServicio: { type: Number },
+        IdMedico: { type: Number },
+        IdVisitaMedica: { type: Number },
     },
 
     components: {
@@ -45,9 +49,9 @@ export default {
 
     data() {
         return {
-            IdServicio: null,
-            IdMedico: null,
-            IdVisitaMedica: null,
+            // IdServicio: null,
+            // IdMedico: null,
+            // IdVisitaMedica: null,
 
             puntosCarga: [
                 { value: 5, text: 'Farmacia' },
@@ -60,6 +64,12 @@ export default {
                 { value: 11, text: 'Banco Sangre' },
             ]
         }
+    },
+
+    computed: {
+        ...mapState({
+            diagnosticos: (state) => state.emergencia.atencion.diagnosticos
+        }),
     },
 
     methods: {
