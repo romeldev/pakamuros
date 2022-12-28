@@ -218,6 +218,21 @@ export default {
       ReportGroups: [
         {
           icon: "mdi-file-pdf",
+          clave: "Estadistica",
+          title: "Estadistica",
+          color: "",
+          items: [
+            {
+              icon: "mdi-file-pdf",
+              title: "Egresos Hospitalarios",
+              to: { name: "report.estadistica.egresosHosp" },
+              clave: "ID_EgresosHospitalarios",
+              color: "",
+            },
+          ],
+        },
+        {
+          icon: "mdi-file-pdf",
           clave: "ARCHIVO CLINICO",
           title: "Archivo clínico",
           color: "",
