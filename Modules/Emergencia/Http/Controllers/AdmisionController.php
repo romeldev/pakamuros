@@ -211,7 +211,7 @@ class AdmisionController extends Controller
         {
             $atencion = Atencion::where('IdCuentaAtencion', '390536')->first();
             $params = [
-                'ATENCION' => $atencion->toJson(),
+              //  'ATENCION' => $atencion->toJson(),
                 'ID_ATENCION' => $atencion->IdAtencion,
                 // 'ID_CUENTA' => $atencion->IdCuenta,
             ];
