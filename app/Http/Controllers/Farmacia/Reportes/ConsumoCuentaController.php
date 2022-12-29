@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Farmacia\Reportes;
 use App\Classes\MPDFClass;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Farmacia\AtencionController;
+use App\Models\Configuracion\TiposFinanciamiento;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -26,8 +27,7 @@ class ConsumoCuentaController extends Controller
         $resultado = DB::connection("sqlsrv_sigh")->select("exec atencionesSelecionarPorCuenta ?", [$nroCuenta]);
 
         // Si se encuentran datos de la cuenta
-        if (count($resultado) > 0)
-        {
+        if (count($resultado) > 0) {
             $resultado = $resultado[0];
             $fechaIngreso = ($resultado->FechaIngreso) ? (new Carbon($resultado->FechaIngreso))->format('d-m-Y') : '';
             $fechaEgreso = ($resultado->FechaEgreso) ? (new Carbon($resultado->FechaEgreso))->format('d-m-Y') : '';
@@ -37,9 +37,10 @@ class ConsumoCuentaController extends Controller
             $respuesta["nroHistoria"]           = $resultado->NroHistoriaClinica;
             $respuesta["nombrePaciente"]        = "{$resultado->ApellidoPaterno} {$resultado->ApellidoMaterno} {$resultado->PrimerNombre} {$resultado->SegundoNombre}";
             $respuesta["meses"]                 = $meses;
-           // $respuesta["nroCuentaRelacionada"]  = $this->getNumeroCuentaRelacionada($nroCuenta);;
+            // $respuesta["nroCuentaRelacionada"]  = $this->getNumeroCuentaRelacionada($nroCuenta);;
             $respuesta["nroCuentaRelacionada"]  = [];
             $respuesta["lista_atenciones"]      = $this->getListaAtenciones($nroCuenta);
+            $respuesta["tipos_financiamiento"]  = $this->tipoFinanciamientoPorCuenta($nroCuenta);
             $respuesta                          = collect($respuesta);
             return ['status' => 200, 'message' => 'OK', 'result' => $respuesta];
         }
@@ -55,21 +56,18 @@ class ConsumoCuentaController extends Controller
     public function getListaAtenciones(int $nroCuenta, bool $excluirCuentaOrigen = true)
     {
         $resultado = DB::connection("sqlsrv_sigh")->select("exec atencionesSelecionarPorCuenta ?", [$nroCuenta]);
-        if (count($resultado) > 0)
-        {
+        if (count($resultado) > 0) {
             $resultado = $resultado[0];
             $idPaciente = $resultado->IdPaciente;
             $atenciones = collect(DB::select("exec HGJ_FARM_ATENCIONES_POR_IDPACIENTE ?", [$idPaciente]))
-                ->transform(function ($item)
-                {
+                ->transform(function ($item) {
                     $item->value = $item->IdCuentaAtencion;
                     $item->text = "{$item->IdCuentaAtencion}";
                     return $item;
                 });
 
-            if($excluirCuentaOrigen)
-            {
-                $atenciones = $atenciones->reject(function($item) use ($nroCuenta) {
+            if ($excluirCuentaOrigen) {
+                $atenciones = $atenciones->reject(function ($item) use ($nroCuenta) {
                     return $item->IdCuentaAtencion == $nroCuenta;
                 });
                 $atenciones = $atenciones->values()->all();
@@ -107,9 +105,9 @@ class ConsumoCuentaController extends Controller
      * @param string $cuentas
      * @return array
      */
-    private function datos(int $mes, string $cuentas)
+    private function datos(int $mes, string $cuentas, string $tiposfinanciamiento)
     {
-        $respuestas = DB::select("SET NOCOUNT ON; exec HGJ_FARM_CONSUMO_PACIENTE_CONSOLIDADO ?, ?", [$mes, "$cuentas"]);
+        $respuestas = DB::select("SET NOCOUNT ON; exec HGJ_FARM_CONSUMO_PACIENTE_CONSOLIDADO ?, ?, ?", [$mes, "$cuentas", "$tiposfinanciamiento"]);
         return $respuestas;
     }
 
@@ -122,19 +120,23 @@ class ConsumoCuentaController extends Controller
      * @param string $cuentas
      * @return Object
      */
-    private function cabeceraReporte(int $nroMes, string $cuentas)
+    private function cabeceraReporte(int $nroMes, string $cuentas, string $tiposfinanciamiento)
     {
         // Definicion de datos que se devolveran
         $cabecera = array(
             "mes" => "",
             "cuentas" => array(),
+            "tiposFinancimiento" => array(),
         );
 
         // Obtenido de la cuenta
-        foreach (explode(",", $cuentas) as $item)
-        {
+        foreach (explode(",", $cuentas) as $item) {
             $cabecera["cuentas"][] = AtencionController::descripcionCorta($item);
         }
+
+        $cabecera['tiposFinancimiento'] = TiposFinanciamiento::whereIn('IdTipoFinanciamiento', explode(",", $tiposfinanciamiento))
+            ->get()->pluck('Descripcion')->toArray();
+        $cabecera['tiposFinancimiento'] = implode(", ", $cabecera['tiposFinancimiento']);
 
         // Mes de analisis
         $meses = $this->relacionMesesPorCuenta($cuentas);
@@ -169,14 +171,44 @@ class ConsumoCuentaController extends Controller
         $tipo       = $request->tipo;
         $cuentas    = $request->cuentas;
         $mes        = $request->mes;
+        $tiposfinanciamiento        = $request->tiposfinanciamiento;
+        if (!isset($tiposfinanciamiento)) {
+            $raw_tf = $this->tipoFinanciamientoPorCuenta($cuentas);
+            $list = [];
+            foreach ($raw_tf as $tf) {
+                $list[] = $tf['value'];
+            }
+            $tiposfinanciamiento = implode(",", $list);
+        }
 
         if ($request->tipo === 'mensual') {
             // Capturar datos de cabecera y detalle (datos)
-            $cabecera = $this->cabeceraReporte($mes, $cuentas);
-            $datos = $this->datos($mes, $cuentas);
+            $cabecera = $this->cabeceraReporte($mes, $cuentas, $tiposfinanciamiento);
+            $datos = $this->datos($mes, $cuentas, $tiposfinanciamiento);
             $this->construir_pdf($cabecera, $datos);
         }
     }
 
-
+    /**
+     * Devuelve relacion de tipos de financiamiento usados por numero de cuenta
+     * @access private
+     * @param string $cuentas
+     * @return array
+     */
+    public function tipoFinanciamientoPorCuenta(string $nroCuentas)
+    {
+        $nroCuenta = explode(",", $nroCuentas);
+        $fuentes = TiposFinanciamiento::whereIn('IdTipoFinanciamiento', function ($query) use ($nroCuenta) {
+            $query->select('idTipoFinanciamiento')
+                ->from('farmMovimientoVentas')
+                ->whereIn('idCuentaAtencion', $nroCuenta);
+        })->get();
+        $process = $fuentes->transform(function ($item) {
+            return [
+                'value' => $item->IdTipoFinanciamiento,
+                'text'  => $item->Descripcion
+            ];
+        });
+        return $process;
+    }
 }

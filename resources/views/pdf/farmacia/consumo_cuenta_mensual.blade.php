@@ -12,6 +12,7 @@
                 <span>{{ $cuenta->descrip_cuenta }}</span> <br>
             @endforeach
             <span>Mes: {!! $cabecera->mes  !!} </span> <br>
+            <span>Tipos Financiamiento: {!! $cabecera->tiposFinancimiento  !!} </span> <br>
 {{--            <span><strong>MES: {{ $mesDescripcion }}</strong></span>--}}
         </td>
     </tr>
