@@ -112,7 +112,8 @@ class SisFiliacionController extends Controller
         $oAsegurado->Genero = $asegurado[13];
         $oAsegurado->Fnacimiento = $asegurado[14];
         $oAsegurado->IdDistritoDomicilio = $asegurado[15];
-        $oAsegurado->Estado = $asegurado[16];
+        $oAsegurado->Estado = strlen($asegurado[17]) == 0 ? "1" : "0";
+        //$oAsegurado->Estado = $asegurado[16];
         $oAsegurado->Fbaja = $asegurado[17];
         $oAsegurado->DocumentoNumero = ($oAsegurado->DocumentoTipo == "1") ? (strlen($asegurado[18]) > 0 ? $asegurado[18] : $oAsegurado->AfiliacionNroFormato) : null;
         $oAsegurado->MotivoBaja = null;
@@ -147,7 +148,7 @@ class SisFiliacionController extends Controller
             $oAsegurado->AfiliacionTipoFormato,
             $oAsegurado->AfiliacionNroFormato,
             $oAsegurado->AfiliacionNroIntegrante,
-            "3",
+            $asegurado[19],
             "N",
             auth()->user()->IdEmpleado,
             "1"
