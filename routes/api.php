@@ -95,7 +95,7 @@ Route::group(['namespace' => 'Laboratorio'], function () {
 Route::group(['prefix' => 'sis', 'namespace' => 'SSis'], function () {
     Route::post('filiacion/tiposformatos', 'SisFiliacionController@comboTipoFormatoSIS');
     Route::post('filiacion/buscarNroDocumento', 'SisFiliacionController@buscarNroDocumento');
-    Route::post('filiacion/buscarNroContrato', 'SisFiliacionController@buscarNroContrato');
+    //Route::post('filiacion/buscarNroContrato', 'SisFiliacionController@buscarNroContrato');
     Route::post('filiacion/programar_mantenimiento', 'SisFiliacionController@programarMantenimiento');
     Route::post('filiacion/mantenimiento_individual', 'SisFiliacionController@mantenimientoIndividual');
     Route::post('filiacion/store', 'SisFiliacionController@store');

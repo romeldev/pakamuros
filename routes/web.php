@@ -117,6 +117,11 @@ Route::group(['prefix' => 'buscar'], function () {
 });
 
 
+Route::group(['prefix' => 'api/sis', 'namespace' => 'SSis'], function () {
+    Route::post('filiacion/buscarNroContrato', 'SisFiliacionController@buscarNroContrato');
+});
+
+
 Route::get('common','CommonController@index');
 
 

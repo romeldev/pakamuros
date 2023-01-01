@@ -118,6 +118,41 @@ class SisFiliacionController extends Controller
         $oAsegurado->MotivoBaja = null;
         $oAsegurado->FbajaOK = null;
         $oAsegurado->save();
+
+        DB::connection('sqlsrv_sigh')->statement("EXEC HGJ_CREATE_OR_UPDATE_SEGUROSIS ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",[
+            $oAsegurado->DocumentoTipo,
+            $oAsegurado->DocumentoNumero,
+            $oAsegurado->Paterno,
+            $oAsegurado->Materno,
+            $oAsegurado->Pnombre,
+            $oAsegurado->Onombres,
+            $oAsegurado->AfiliacionFecha,
+            $oAsegurado->CodigoEstablAdscripcion,
+            "DESCEESS",
+            $oAsegurado->IdDistritoDomicilio,
+            "DISTRITO",
+            "1",//REGIMEN
+            "01",//TIPO SEGURO
+            "DESCRIP",
+            $oAsegurado->AfiliacionTipoFormato ."-". $oAsegurado->AfiliacionNroFormato,
+            $oAsegurado->Fbaja,
+            $oAsegurado->Estado,
+            "",
+            $oAsegurado->Codigo,
+            $oAsegurado->idSiasis,
+            $oAsegurado->Genero,
+            $oAsegurado->Fnacimiento,
+            $oAsegurado->IdDistritoDomicilio,
+            $oAsegurado->AfiliacionDisa,
+            $oAsegurado->AfiliacionTipoFormato,
+            $oAsegurado->AfiliacionNroFormato,
+            $oAsegurado->AfiliacionNroIntegrante,
+            "3",
+            "N",
+            auth()->user()->IdEmpleado,
+            "1"
+           //$oAsegurado->MotivoBaja,
+        ]);
         return $oAsegurado;
     }
 
