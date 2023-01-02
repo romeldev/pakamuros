@@ -120,7 +120,7 @@ class SisFiliacionController extends Controller
         $oAsegurado->FbajaOK = null;
         $oAsegurado->save();
 
-        DB::connection('sqlsrv_sigh')->statement("EXEC HGJ_CREATE_OR_UPDATE_SEGUROSIS ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",[
+        /*DB::connection('sqlsrv_sigh')->statement("EXEC HGJ_CREATE_OR_UPDATE_SEGUROSIS ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",[
             $oAsegurado->DocumentoTipo,
             $oAsegurado->DocumentoNumero,
             $oAsegurado->Paterno,
@@ -153,7 +153,7 @@ class SisFiliacionController extends Controller
             auth()->user()->IdEmpleado,
             "1"
            //$oAsegurado->MotivoBaja,
-        ]);
+        ]);*/
         return $oAsegurado;
     }
 
