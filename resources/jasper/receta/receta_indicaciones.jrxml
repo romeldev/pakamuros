@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="receta_indicaciones" language="groovy" pageWidth="270" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="270" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="ad4e2369-2721-4415-8970-7a3e339ba58e">
+	<property name="ireport.zoom" value="2.357947691000002"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="ID_RECETA" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select
+Medicamentos.Nombre as Medicamento,
+Detalles.CantidadPedida as Cantidad,
+Detalles.Observaciones as Frecuencia,
+Dosis.NumeroDosis as Dosis,
+Vias.Descripcion as Via,
+Diagnosticos.CodigoCIE10 as DiagnosticoCodigo
+from SIGH..RecetaDetalle as Detalles
+left join SIGH..RecetaCabecera as Receta on Receta.IdReceta = Detalles.IdReceta
+left join SIGH..FactCatalogoBienesInsumos as Medicamentos on Medicamentos.IdProducto = Detalles.IdItem
+left join SIGH..RecetaViaAdministracion as Vias on Vias.IdViaAdministracion = Detalles.IdViaAdministracion
+left join SIGH..RecetaDosis as Dosis on Dosis.IdDosis = Detalles.IdDosisRecetada
+left join SIGH..Diagnosticos as Diagnosticos on Diagnosticos.IdDiagnostico = Detalles.IdDiagnostico
+where Receta.IdPuntoCarga = 5
+and Detalles.IdReceta = $P{ID_RECETA}]]>
+	</queryString>
+	<field name="Medicamento" class="java.lang.String"/>
+	<field name="Cantidad" class="java.lang.Integer"/>
+	<field name="Frecuencia" class="java.lang.String"/>
+	<field name="Dosis" class="java.lang.String"/>
+	<field name="Via" class="java.lang.String"/>
+	<field name="DiagnosticoCodigo" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band height="15" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="170" height="15" uuid="3b8b1af9-e4bc-4a11-9dbf-04331165904a"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Medicamento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="170" y="0" width="50" height="15" uuid="17b9b259-2d03-496b-9333-ff94c3635f33"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Dosis]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="220" y="0" width="50" height="15" uuid="df08ecb0-12f0-475c-8fbe-f0133710d52d"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Via]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField isStretchWithOverflow="true">
+				<reportElement x="0" y="0" width="170" height="10" uuid="9d4fd6be-6ee5-45a4-bd39-1250177f48dc"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Medicamento}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="170" y="0" width="50" height="10" uuid="83474180-4704-458f-a952-0b55a1645785"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Dosis}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="220" y="0" width="50" height="10" uuid="5a9eb5a0-10fb-4f98-907a-1a9a8d6f13b8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Via}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="10" y="10" width="160" height="10" isRemoveLineWhenBlank="true" uuid="4b7b30aa-896c-4440-b4d1-d485f38df458"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Frecuencia: "+$F{Frecuencia}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

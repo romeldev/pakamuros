@@ -1,10 +1,24 @@
 <template>
-  <h1>enfermeria.vue</h1>
+    <div>
+        <Visitas :IdCuenta="atencion.IdCuenta" :IdAtencion="atencion.IdAtencion" />
+    </div>
 </template>
 
 <script>
-export default {
 
+import { mapState } from 'vuex'
+import Visitas from './../../components/Visita/Index.vue'
+
+export default {
+    components: {
+        Visitas,
+    },
+
+    computed: {
+        ...mapState({
+            atencion: (state) => state.emergencia.atencion.atencion,
+        }),
+    },
 }
 </script>
 

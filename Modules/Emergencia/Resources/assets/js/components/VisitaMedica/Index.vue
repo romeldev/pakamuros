@@ -1,6 +1,6 @@
 <template>
     <div>
-        <!-- <pre>{{_devInfo}}</pre> -->
+        <!-- <pre>{{estanciaActual}}</pre> -->
         <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)"
             :IdAtencion="IdAtencion"
             :IdCuenta="IdCuenta"
@@ -8,7 +8,7 @@
             :IdMedicoActual="IdMedicoActual"
             :IdServicioActual="IdServicioActual"
             :IdEstanciaActual="IdEstanciaActual"
-            :estancia="estancia"
+            :estancia="estanciaActual"
         />
         <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"
             :IdAtencion="IdAtencion"
@@ -37,6 +37,7 @@ export default {
         IdMedicoActual: { type: Number },
         IdServicioActual: { type: Number },
         IdEstanciaActual: { type: Number },
+        estanciaActual: { type: Object, default: () => {} },
     },
 
     computed: {
@@ -52,20 +53,12 @@ export default {
         },
     },
 
-    data() {
-        return {
-            estancia: new Form({
-                IdEstancia: null,
-                IdMedicoRecibe: null,
-                IdServicio: null,
-                LlegoAlServicio: false,
-            }),
-        }
+    mounted() {
+        // this.$refs.ResourceList.getData()
     },
 
     methods: {
-        getData(estancia) {
-            this.estancia.fill(estancia)
+        getData() {
             this.$refs.ResourceList.getData()
         }
     }

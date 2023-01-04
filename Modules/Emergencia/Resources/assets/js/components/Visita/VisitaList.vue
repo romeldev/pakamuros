@@ -4,22 +4,22 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <v-btn color="primary" small class="ml-3"
-                @click="clickCrud('create', {IdAtencion: form.IdAtencion}, null)"
-            >
-                <v-icon left>mdi-plus</v-icon>
-                Nueva
-            </v-btn>
+            
 
             <v-btn small @click="openGraficos()" class="ml-3" v-if="items.length">
                 <v-icon left color="pink">mdi-heart-pulse</v-icon>
                 SV
             </v-btn>
 
-            <v-spacer></v-spacer>
-            <v-btn icon @click="$emit('click:close')">
-                <v-icon>mdi-close</v-icon>
+            <v-spacer/>
+
+            <v-btn color="primary" x-small class="ml-3" rounded
+                @click="clickCrud('create', {IdAtencion: form.IdAtencion}, null)"
+            >
+                <v-icon left>mdi-plus</v-icon>
+                Nueva
             </v-btn>
+
         </v-card-title>
 
         <v-card-text class="px-0 py-0">
@@ -66,7 +66,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-doctor',
+            icon: 'mdi-bed',
             title: 'VISITAS - ENFERMERIA',
             loading: false,
 
@@ -115,7 +115,7 @@ export default {
     },
 
     mounted() {
-        // this.getData()
+        this.getData()
     },
 
     methods: {

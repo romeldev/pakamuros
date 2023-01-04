@@ -4,7 +4,10 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <v-icon small @click="getData()" class="ml-3">mdi-reload</v-icon>
+            <v-btn icon small @click="getData()" class="ml-3">
+                <v-icon small>mdi-reload</v-icon>
+            </v-btn>
+
             <v-spacer></v-spacer>
             <v-btn color="primary" x-small rounded
                 @click="clickCrud('create', {IdAtencion: form.IdAtencion}, null)"

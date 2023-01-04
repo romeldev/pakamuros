@@ -16,6 +16,7 @@ class EstanciaResource extends JsonResource
     {
         return [
             'IdEstanciaHospitalaria' => $this->IdEstanciaHospitalaria,
+            'IdEstancia' => $this->IdEstancia,
             'Secuencia' => $this->Secuencia,
             'FechaOcupacion' => $this->FechaOcupacion,
             'HoraOcupacion' => $this->HoraOcupacion,

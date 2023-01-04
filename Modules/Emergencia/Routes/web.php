@@ -85,6 +85,7 @@ Route::prefix('emergencia')->group(function() {
     // RECETA
     Route::apiResource('/recetas', 'RecetaController');
     Route::get('/recetas/{receta}/ticket', 'RecetaController@ticket');
+    Route::get('/recetas/{receta}/receta-indicacion', 'RecetaController@recetaIndicacion');
 
     // SOLICITUDES
     Route::get('/solicitud-procedimientos', 'SolicitudProcController@index');
@@ -137,6 +138,13 @@ Route::prefix('emergencia')->group(function() {
     Route::post('/visitas-medicas/{visitaMedica}/inidicaciones/generar', 'VisitaMedicaController@generateIndicaciones');
     Route::put('/visitas-medicas/{visitaMedica}/inidicaciones', 'VisitaMedicaController@updateIdicaciones');
 
+
+
+    // 2023
+    // INTERCONSULTAS
+    Route::apiResource('/interconsultas', 'InterconsultaController');
+    Route::post('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
+    Route::post('/interconsultas/{interconsulta}/consulta', 'InterconsultaController@saveConsulta');
 
 
 });

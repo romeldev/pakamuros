@@ -99,6 +99,23 @@ class Atencion extends ModelSIGH {
         'IdCuenta',
     ];
 
+    public function getEdadTextAttribute()
+    {
+        $IdTipoEdad = $this->IdTipoEdad;
+        $Edad = $this->Edad;
+
+        if($IdTipoEdad == Edad::YEARS) {
+            return "$Edad años";
+        }else if($IdTipoEdad == Edad::MONTHS) {
+            return "$Edad meses";
+        }else if($IdTipoEdad == Edad::DAYS) {
+            return "$Edad dias";
+        }else if($IdTipoEdad == Edad::HOURS) {
+            return "$Edad horas";
+        }
+        return null;
+    }
+
     public function scopeFindCuenta($query, $IdCuenta)
     {
         return $query->firstWhere('IdCuentaAtencion', $IdCuenta);

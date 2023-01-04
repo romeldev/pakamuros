@@ -18,6 +18,12 @@ class Jasper
         return $this->phpJasper->output();
     }
 
+    public function response($file, $prettyName, $deleteFileAfterSend=true)
+    {
+
+        return response()->file($file, ['Content-Disposition' => 'inline; filename="'.$prettyName.'"'])->deleteFileAfterSend(true);
+    }
+
     public function generate($input, $options)
     {
         try {

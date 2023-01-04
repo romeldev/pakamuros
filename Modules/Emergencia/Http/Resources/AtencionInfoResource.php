@@ -31,6 +31,7 @@ class AtencionInfoResource extends JsonResource
             'IdTipoGravedad' => $this->IdTipoGravedad,
             'RecienNacido' => $this->datosAdicionales->RecienNacido,
             'NombreAcompaniante' => $this->datosAdicionales->NombreAcompaniante,
+            'EdadText' => $this->EdadText,
 
             // FINANCIAMIENTO
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
@@ -44,7 +45,6 @@ class AtencionInfoResource extends JsonResource
             'IdTipoReferenciaOrigen' => $this->datosAdicionales->IdTipoReferenciaOrigen,
             'NroReferenciaOrigen' => $this->datosAdicionales->NroReferenciaOrigen,
             'IdEstablecimientoOrigen' => $this->datosAdicionales->IdEstablecimientoOrigen,
-
 
             // Control
             'IdEspecialidad' => $this->IdEspecialidadMedico,
@@ -64,6 +64,19 @@ class AtencionInfoResource extends JsonResource
             'IdGrupoOcupacionalALAB' => $this->atencionEmergencia->IdGrupoOcupacionalALAB,
             'IdTipoAgenteAGAN' => $this->atencionEmergencia->IdTipoAgenteAGAN,
 
+            'CausaExternaMorbilidad' => $this->atencionEmergencia->causaExternaMorbilidad->Descripcion,
+            // '_LugarEvento' => $this->atencionEmergencia->lugarEvento->Descripcion,
+            // '_TipoEvento' => $this->atencionEmergencia->tipoEvento->Descripcion,
+            // '_Seguridad' => $this->atencionEmergencia->seguridad->Descripcion,
+            // '_RelacionAgresorVictima' => $this->atencionEmergencia->relacionAgresorVictima->Descripcion,
+            // '_ClaseAccidente' => $this->atencionEmergencia->claseAccidente->Descripcion,
+            // '_TipoVehiculo' => $this->atencionEmergencia->tipoVehiculo->Descripcion,
+            // '_TipoTransporte' => $this->atencionEmergencia->tipoTransporte->Descripcion,
+            // '_UbicacionLesionado' => $this->atencionEmergencia->ubicacionLesionado->Descripcion,
+            // '_PosicionLesionadoALAB' => $this->atencionEmergencia->posicionLesionadoALAB->Descripcion,
+            // '_GrupoOcupacionalALAB' => $this->atencionEmergencia->grupoOcupacionalALAB->Descripcion,
+            // '_TipoAgenteAGAN' => $this->atencionEmergencia->tipoAgenteAGAN->Descripcion,
+
             // RELACIONES
 
             'TipoServicio' => $this->tipoServicio->Descripcion,
@@ -74,6 +87,7 @@ class AtencionInfoResource extends JsonResource
             'EstablecimientoOrigen' => needle($this->datosAdicionales->establecimientoOrigen)->Nombre,
             'FuentaFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,
             'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
+            'TipoReferenciaOrigen' => $this->datosAdicionales->tipoReferenciaOrigen->Descripcion,
 
             'estancias' => $this->estancias->map(function($estancia) {
                 return [

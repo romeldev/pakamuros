@@ -1,14 +1,13 @@
 <template>
     <v-alert
-        icon="mdi-file"
+        icon="mdi-hospital-building"
         prominent
         text
         type="info"
     >
-        <v-row>
+        <v-row no-gutters>
             <v-col cols="12" sm="6">
-                <v-chip
-                    class="ma-2"
+                <v-chip small
                     color="green"
                     text-color="white"
                 >
@@ -26,18 +25,32 @@
                     {{pacienteText}}
                 </span>
             </v-col>
+
+            <v-col cols="12" sm="6">
+                Servicio: {{ estanciaActual.Servicio }}
+            </v-col>
+            <v-col cols="12" sm="6">
+                <v-icon left color="info">mdi-doctor</v-icon>
+                {{ estanciaActual.MedicoRecibe }}
+            </v-col>
+            <!-- <pre>{{estanciaActual}}</pre> -->
         </v-row>
     </v-alert>
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState, mapGetters } from 'vuex'
 
 export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.emergencia.atencion.atencion
+            atencion: (state) => state.emergencia.atencion.atencion,
+            estancias: (state) => state.emergencia.atencion.estancias,
+        }),
+
+        ...mapGetters({
+            estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL'
         }),
 
         paciente() {
@@ -61,11 +74,6 @@ export default {
             return this.paciente.IdTipoSexo==1? 'blue': 'pink'
         }
     },
-
-    mounted() {
-        console.log(this.$store.state.emergencia.atencion)
-    }
-
 }
 </script>
 

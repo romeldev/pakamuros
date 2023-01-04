@@ -23,7 +23,10 @@ export default {
     },
 
     getters: {
-        GET_APPNAME: (state) => state.appname
+        GET_APPNAME: (state) => state.appname,
+        GET_ESTANCIA_ACTUAL: (state) => {
+            return state.estancias.at(-1) ||{}
+        }
     },
 
     mutations: {
@@ -110,6 +113,7 @@ export default {
                 params: { IdAtencion },
             }).then( data => {
                 commit('SET_ATENCION', data)
+                dispatch('getEstancias')
             })
         },
 

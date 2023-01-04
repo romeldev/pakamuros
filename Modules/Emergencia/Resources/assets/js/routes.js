@@ -26,9 +26,13 @@ export default [
     // ANTENCION
     {
         path: "/spa/emergencia/atencion/:id",
-        name: "emer.atencion",
         component: require('@moduleEmer/views/atencion/index').default,
         children: [
+            {
+                path: "",
+                redirect: "admision",
+                name: "emer.atencion",
+            },
             {
                 path: "admision",
                 name: "emer.atencion.admision",
@@ -58,6 +62,11 @@ export default [
                 path: "derivacion",
                 name: "emer.atencion.derivacion",
                 component: require('@moduleEmer/views/atencion/derivacion').default,
+            },
+            {
+                path: "interconsultas",
+                name: "emer.atencion.interconsultas",
+                component: require('@moduleEmer/views/atencion/interconsultas').default,
             },
         ]
     },

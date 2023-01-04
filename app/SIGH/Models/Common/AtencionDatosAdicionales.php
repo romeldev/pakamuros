@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\TipoReferencia;
 
 class AtencionDatosAdicionales extends ModelSIGH {
 
@@ -63,6 +64,11 @@ class AtencionDatosAdicionales extends ModelSIGH {
         'TieneNecropsia' => 'boolean',
         'HuboInfeccionIntraHospitalaria' => 'boolean',
     ];
+
+    public function tipoReferenciaOrigen()
+    {
+        return $this->belongsTo(TipoReferencia::class, 'IdTipoReferenciaOrigen', 'IdTipoReferencia')->withDefault();
+    }
 
     public function establecimientoOrigen()
     {

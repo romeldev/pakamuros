@@ -1,8 +1,7 @@
 <template>
 
     <div>
-        <InfoGeneral />
-
+        <InfoGeneral/>
         <!-- <v-col cols="12">
             <v-card  width="300px" tile>
                 <v-list dense>
@@ -153,6 +152,7 @@ export default {
                 { text: 'EVOLUCION', path: 'emer.atencion.evolucion', icon: 'mdi-chart-line-variant' },
                 { text: 'ENFERMERIA', path: 'emer.atencion.enfermeria', icon: 'mdi-bed' },
                 { text: 'DERIVACION', path: 'emer.atencion.derivacion', icon: 'mdi-swap-horizontal' },
+                { text: 'INTERCONSULTAS', path: 'emer.atencion.interconsultas', icon: 'mdi-handshake' },
             ],
             selectedItem: null,
             // IdAtencion: parseInt(this.$route.params.id),
@@ -164,15 +164,8 @@ export default {
     // },
 
 
-    async created() {
-        // console.log('IdAtencion', this.IdAtencion)
-        // await this.$store.dispatch('emergencia/atencion/fetchAtencion', this.IdAtencion)
-    },
-
-    watch: {
-        estancias(value) {
-            console.log('change estancias', value)
-        }
+    created() {
+        
     },
 
     computed: {

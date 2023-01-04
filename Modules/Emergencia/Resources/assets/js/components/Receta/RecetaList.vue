@@ -57,6 +57,10 @@
                         <v-icon small>mdi-receipt</v-icon>
                     </v-btn>
 
+                    <v-btn @click="generateRecetaIndicacion(item)" icon small>
+                        <v-icon small>mdi-file</v-icon>
+                    </v-btn>
+
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
@@ -163,12 +167,17 @@ export default {
         this.getData()
     },
 
-    
+
 
     methods: {
 
         generateTicket(item) {
             const url = `/emergencia/recetas/${item.IdReceta}/ticket`
+            window.open(url, '_blank')
+        },
+
+        generateRecetaIndicacion(item) {
+            const url = `/emergencia/recetas/${item.IdReceta}/receta-indicacion`
             window.open(url, '_blank')
         },
 

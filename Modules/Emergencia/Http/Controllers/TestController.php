@@ -43,34 +43,37 @@ use PHPJasper\PHPJasper;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Sexo;
+use Modules\Emergencia\Models\Interconsulta;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
+        // return $this->reporteRecetaMedicamentos($request);
 
-        return $this->reporteRecetaMedicamentos($request);
+        $interconsulta = new Interconsulta();
 
-        DB::connection('sigh')->beginTransaction();
-        try {
+        dd($interconsulta->toArray());
 
-            DB::connection('sigh')->commit();
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            dd($e->getMessage());
-        }
     }
 
     public function reporteRecetaMedicamentos($request)
     {
+        $subReportDir =  base_path("resources\\jasper\\receta\\");
+        $subReportDir = str_replace("\\", "/", $subReportDir);
+
         $jasper = new Jasper();
         try
         {
             $params = [
-                'ID_RECETA' => '2846',
+                'SUBREPORT_DIR' => $subReportDir,
+                // 'SUBREPORT_DIR' => "C:/laragon/www/sgh/resources/jasper/receta/",
+                'ID_RECETA' => $request->IdReceta,
+                // 'ID_RECETA' => '972',
             ];
 
-            $input = base_path("resources/jasper/emergencia/receta_medicamentos.jasper");
+            $input = base_path("resources\\jasper\\receta\\receta.jasper");
+            // $input = base_path("resources\\jasper\\receta\\receta.jrxml");
 
             $options = [
                 'format' => ['pdf'],
@@ -80,15 +83,14 @@ class TestController extends Controller
             ];
 
             $file = $jasper->generate($input, $options);
-            $prettyNameFile =  "RecetaMedicamentos_".date("d.m.Y_H:i:s").".pdf";
-            return response()->file($file, ['Content-Disposition' => 'inline; filename="'.$prettyNameFile.'"'])->deleteFileAfterSend(true);
+
+            $prettyName =  "RecetaMedicamentos_".date("d.m.Y_H:i:s").".pdf";
+
+            return $jasper->response($file, $prettyName);
         }
         catch (\Exception $e){
             // throw new \Exception("Ha ocurrido un error: ".$e->getMessage());
             throw new \Exception("Ha ocurrido un error: ".$jasper->output());
         }
     }
-
-
-
 }
