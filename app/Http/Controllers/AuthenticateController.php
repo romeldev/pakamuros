@@ -8,8 +8,7 @@ use App\User;
 use Illuminate\Foundation\Auth\ThrottlesLogins;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\ValidationException;
 
@@ -78,8 +77,23 @@ class AuthenticateController extends Controller
 
         Auth::logoutOtherDevices($request->password, 'password');
 
-        //return redirect()->intended(route('spa.index'));
-        return redirect(route('spa.index'));
+        // Create a new cookie instance
+        $cookie = Cookie::make(
+            'session',
+            Session::getId(),
+            config('session.lifetime'),
+            config('session.path'),
+            config('session.domain'),
+            config('session.secure'),
+            config('session.http_only')
+        );
+
+        // Add the cookie to the response
+        $response = redirect(route('spa.index'));
+        $response->withCookie($cookie);
+
+        // Return the response
+        return $response;
     }
     /**
      * The user has logged out of the application.
