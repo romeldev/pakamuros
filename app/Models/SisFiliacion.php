@@ -61,6 +61,56 @@ class SisFiliacion extends Model
         $codRENAES  = "04210";
 
         // Instanciar SOAP instance
+        $xml = '<soap12:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://www.w3.org/2003/05/soap-envelope">
+        <soap12:Header>
+          <CredencialWS xmlns="http://www.sis.gob.pe/">
+            <Usuario>sisws</Usuario>
+            <Clave>g525nke54su</Clave>
+          </CredencialWS>
+        </soap12:Header>
+        <soap12:Body>
+          <BuscarAseguradosDocIdent xmlns="http://www.sis.gob.pe/">
+            <IdEess>04210</IdEess>
+            <TipoDoc>' . $tipoDocumento . '</TipoDoc>
+            <Documento>' . $nroDocumento . '</Documento>
+          </BuscarAseguradosDocIdent>
+        </soap12:Body>
+      </soap12:Envelope>';
+        //dd($headers);
+        $fetchService = config('app.fetch_bridge');
+
+        $response = Http::post($fetchService, [
+            'url' => 'http://app.sis.gob.pe/edi/sisws.asmx',
+            'method' => 'POST',
+            'body' => $xml,
+            'headers' => [
+                'content-type' => 'text/xml; charset=utf-8',
+                "SOAPAction" => "http://www.sis.gob.pe/BuscarAseguradosDocIdent",
+            ]
+        ]);
+
+
+        // Llamar a método SOAP de interés
+        if ($response->status() == 200) {
+            $xml = $response->json();
+            $xml = str_replace('soap:', '', $xml);
+            $xml = simplexml_load_string($xml);
+            if (isset($xml->Body->BuscarAseguradosDocIdentResponse->BuscarAseguradosDocIdentResult)) {
+                $respuesta = (string)$xml->Body->BuscarAseguradosDocIdentResponse->BuscarAseguradosDocIdentResult;
+                $respuestaArray = explode('|', $respuesta);
+                return $respuestaArray;
+            }
+        }
+        return null;
+    }
+    public static function buscarAseguradosDocIdentSlow($tipoDocumento, $nroDocumento)
+    {
+        $servicio   = "http://app.sis.gob.pe/edi/sisws.asmx?wsdl";
+        $usuarioWS  = "sisws";
+        $claveWS    = "g525nke54su";
+        $codRENAES  = "04210";
+
+        // Instanciar SOAP instance
         $oSoapClient = new \nusoap_client($servicio, true);
         $headers = '<CredencialWS xmlns="http://www.sis.gob.pe/">';
         $headers .= "<Usuario>$usuarioWS</Usuario>";
@@ -112,7 +162,7 @@ class SisFiliacion extends Model
             "Correlativo"  => $correlativo,
             "CodTabla"     => $codTabla
         ];
-        $xml = ( new SOAPPost(null, null))->createXmlUnsigned('SISByFiliacion',$parametros);
+        $xml = (new SOAPPost(null, null))->createXmlUnsigned('SISByFiliacion', $parametros);
 
         $fetchService = config('app.fetch_bridge');
 
@@ -126,7 +176,7 @@ class SisFiliacion extends Model
             ]
         ]);
 
-        if($response->status()==200) {
+        if ($response->status() == 200) {
             $xml = $response->json();
             $xml = str_replace('soap:', '', $xml);
             $xml = simplexml_load_string($xml);
@@ -140,7 +190,7 @@ class SisFiliacion extends Model
             } else {
                 return null;
             }
-        }else {
+        } else {
             return null;
         }
     }
@@ -157,8 +207,8 @@ class SisFiliacion extends Model
         ];
         $url = "http://app.sis.gob.pe/edi/RecepcionTrama.asmx";
         $action = 'http://www.sis.gob.pe/BuscarAsegurados';
-        $sisSOAP = new SOAPPost($url,$action);
-        $sisSOAP->createXmlUnsigned('SISByFiliacion',$parametros);
+        $sisSOAP = new SOAPPost($url, $action);
+        $sisSOAP->createXmlUnsigned('SISByFiliacion', $parametros);
         $xml = $sisSOAP->send();
         $respuesta = $xml->Body->BuscarAseguradosResponse->BuscarAseguradosResult;
 

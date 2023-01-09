@@ -192,6 +192,14 @@
                             <v-select
                                 dense
                                 outlined
+                                v-model="tiposFinanciamientoSelected"
+                                :items="tiposFinanciamiento"
+                                label="Seleccione tipos de financiamiento"
+                                multiple
+                            ></v-select>
+                            <v-select
+                                dense
+                                outlined
                                 v-model="comboMensualSeleccion"
                                 :items="comboMensualOpciones"
                                 label="Seleccione mes de análisis"
@@ -264,6 +272,8 @@ export default {
         // Combo mensual
         comboMensualOpciones: [],
         comboMensualSeleccion: null,
+        tiposFinanciamiento: [],
+        tiposFinanciamientoSelected: [],
 
         // Otros
         loading: false,
@@ -294,6 +304,7 @@ export default {
         comboAtencionesSeleccion: function (val)
         {
             this.listarComboMeses();
+            this.listarTipoFinanciamientos();
         },
 
         atencion: function (val) {
@@ -302,6 +313,10 @@ export default {
                 this.nroCuenta = this.atencion.IdCuentaAtencion;
                 this.buscarCuenta();
             }
+        },
+        tiposFinanciamiento: function (val) {
+            //selected all
+            this.tiposFinanciamientoSelected = this.tiposFinanciamiento.map(item => item.value);
         },
     },
     computed:
@@ -323,6 +338,9 @@ export default {
                 let cuentaString  = (this.comboAtencionesSeleccion.length>0)?this.nroCuenta+",":this.nroCuenta;
                 return `${cuentaString}${this.comboAtencionesSeleccion}`;
             },
+            tiposFinanciamientoString(){
+                return this.tiposFinanciamientoSelected.join(',');
+            }
 
         },
     mounted() {
@@ -348,6 +366,7 @@ export default {
             this.nroCuenta = '';
             this.nroCuentaRelacionada = '';
             this.enableTextFieldNroCuenta = true;
+            this.tiposFinanciamientoSelected = [];
             this.setPaciente();
             this.setAtencion();
             this.setOutputs();
@@ -435,6 +454,20 @@ export default {
             }
         },
 
+        listarTipoFinanciamientos()
+        {
+            if(this.cuentasString.length>0)
+            {
+                this.loading = true;
+                axios.get("/api/farmacia/reportes/consumo_cuenta/tipos_financiamiento/"+this.cuentasString)
+                    .then(({data}) => {
+                        this.tiposFinanciamiento = data;
+                    }).finally(() => {
+                        this.loading = false;
+                    });
+            }
+        },
+
         buscarCuenta()
         {
             this.loading = true;
@@ -451,6 +484,7 @@ export default {
                         this.comboMensualOpciones       = data.result.meses;
                         this.nroCuentaRelacionada       = data.result.nroCuentaRelacionada;
                         this.comboAtencionesOpciones    = data.result.lista_atenciones;
+                        this.tiposFinanciamiento   = data.result.tipos_financiamiento;
                     }
                     this.loading = false;
                 })
@@ -481,6 +515,7 @@ export default {
             let query = "?";
             query = query + `tipo=${this.tipoReporte}&`;
             query = query + `cuentas=${this.cuentasString}&`;
+            query = query + `tiposfinanciamiento=${this.tiposFinanciamientoString}&`;
             query = query + `mes=${this.comboMensualSeleccion}`;
             window.open(
                 `/farmacia/reportes/consumo_cuenta/${query}`,

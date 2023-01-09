@@ -1,6 +1,6 @@
 export default {
     icon: "mdi-shield-account-outline",
-    clave: "SO",
+    clave: "SOP",
     title: "Soporte",
     items: [
         {

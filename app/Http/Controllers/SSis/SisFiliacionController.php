@@ -112,12 +112,48 @@ class SisFiliacionController extends Controller
         $oAsegurado->Genero = $asegurado[13];
         $oAsegurado->Fnacimiento = $asegurado[14];
         $oAsegurado->IdDistritoDomicilio = $asegurado[15];
-        $oAsegurado->Estado = $asegurado[16];
+        $oAsegurado->Estado = strlen($asegurado[17]) == 0 ? "1" : "0";
+        //$oAsegurado->Estado = $asegurado[16];
         $oAsegurado->Fbaja = $asegurado[17];
         $oAsegurado->DocumentoNumero = ($oAsegurado->DocumentoTipo == "1") ? (strlen($asegurado[18]) > 0 ? $asegurado[18] : $oAsegurado->AfiliacionNroFormato) : null;
         $oAsegurado->MotivoBaja = null;
         $oAsegurado->FbajaOK = null;
         $oAsegurado->save();
+
+        /*DB::connection('sqlsrv_sigh')->statement("EXEC HGJ_CREATE_OR_UPDATE_SEGUROSIS ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",[
+            $oAsegurado->DocumentoTipo,
+            $oAsegurado->DocumentoNumero,
+            $oAsegurado->Paterno,
+            $oAsegurado->Materno,
+            $oAsegurado->Pnombre,
+            $oAsegurado->Onombres,
+            $oAsegurado->AfiliacionFecha,
+            $oAsegurado->CodigoEstablAdscripcion,
+            "DESCEESS",
+            $oAsegurado->IdDistritoDomicilio,
+            "DISTRITO",
+            "1",//REGIMEN
+            "01",//TIPO SEGURO
+            "DESCRIP",
+            $oAsegurado->AfiliacionTipoFormato ."-". $oAsegurado->AfiliacionNroFormato,
+            $oAsegurado->Fbaja,
+            $oAsegurado->Estado,
+            "",
+            $oAsegurado->Codigo,
+            $oAsegurado->idSiasis,
+            $oAsegurado->Genero,
+            $oAsegurado->Fnacimiento,
+            $oAsegurado->IdDistritoDomicilio,
+            $oAsegurado->AfiliacionDisa,
+            $oAsegurado->AfiliacionTipoFormato,
+            $oAsegurado->AfiliacionNroFormato,
+            $oAsegurado->AfiliacionNroIntegrante,
+            $asegurado[19],
+            "N",
+            auth()->user()->IdEmpleado,
+            "1"
+           //$oAsegurado->MotivoBaja,
+        ]);*/
         return $oAsegurado;
     }
 

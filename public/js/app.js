@@ -2616,6 +2616,144 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue":
+/*!**********************************************************************************!*\
+  !*** ./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue ***!
+  \**********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _CreditNote_vue_vue_type_template_id_4d292b56___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CreditNote.vue?vue&type=template&id=4d292b56& */ "./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue?vue&type=template&id=4d292b56&");
+/* harmony import */ var _CreditNote_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CreditNote.vue?vue&type=script&lang=js& */ "./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _CreditNote_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _CreditNote_vue_vue_type_template_id_4d292b56___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _CreditNote_vue_vue_type_template_id_4d292b56___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************!*\
+  !*** ./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CreditNote_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./CreditNote.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CreditNote_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue?vue&type=template&id=4d292b56&":
+/*!*****************************************************************************************************************!*\
+  !*** ./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue?vue&type=template&id=4d292b56& ***!
+  \*****************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CreditNote_vue_vue_type_template_id_4d292b56___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./CreditNote.vue?vue&type=template&id=4d292b56& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue?vue&type=template&id=4d292b56&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CreditNote_vue_vue_type_template_id_4d292b56___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CreditNote_vue_vue_type_template_id_4d292b56___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue":
+/*!**************************************************************************************!*\
+  !*** ./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue ***!
+  \**************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _CreditNoteForm_vue_vue_type_template_id_4c8db2b9___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CreditNoteForm.vue?vue&type=template&id=4c8db2b9& */ "./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue?vue&type=template&id=4c8db2b9&");
+/* harmony import */ var _CreditNoteForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CreditNoteForm.vue?vue&type=script&lang=js& */ "./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _CreditNoteForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _CreditNoteForm_vue_vue_type_template_id_4c8db2b9___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _CreditNoteForm_vue_vue_type_template_id_4c8db2b9___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************!*\
+  !*** ./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CreditNoteForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./CreditNoteForm.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CreditNoteForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue?vue&type=template&id=4c8db2b9&":
+/*!*********************************************************************************************************************!*\
+  !*** ./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue?vue&type=template&id=4c8db2b9& ***!
+  \*********************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CreditNoteForm_vue_vue_type_template_id_4c8db2b9___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./CreditNoteForm.vue?vue&type=template&id=4c8db2b9& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue?vue&type=template&id=4c8db2b9&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CreditNoteForm_vue_vue_type_template_id_4c8db2b9___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_CreditNoteForm_vue_vue_type_template_id_4c8db2b9___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./Modules/Caja/Resources/assets/js/views/gestion/components/Document.vue":
 /*!********************************************************************************!*\
   !*** ./Modules/Caja/Resources/assets/js/views/gestion/components/Document.vue ***!
@@ -2680,6 +2818,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Document_vue_vue_type_template_id_d9226536___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Document_vue_vue_type_template_id_d9226536___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue":
+/*!**************************************************************************************!*\
+  !*** ./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue ***!
+  \**************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _DocumentDialog_vue_vue_type_template_id_d82695e6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./DocumentDialog.vue?vue&type=template&id=d82695e6& */ "./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue?vue&type=template&id=d82695e6&");
+/* harmony import */ var _DocumentDialog_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./DocumentDialog.vue?vue&type=script&lang=js& */ "./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _DocumentDialog_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _DocumentDialog_vue_vue_type_template_id_d82695e6___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _DocumentDialog_vue_vue_type_template_id_d82695e6___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************!*\
+  !*** ./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DocumentDialog_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DocumentDialog.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_DocumentDialog_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue?vue&type=template&id=d82695e6&":
+/*!*********************************************************************************************************************!*\
+  !*** ./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue?vue&type=template&id=d82695e6& ***!
+  \*********************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_DocumentDialog_vue_vue_type_template_id_d82695e6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./DocumentDialog.vue?vue&type=template&id=d82695e6& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue?vue&type=template&id=d82695e6&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_DocumentDialog_vue_vue_type_template_id_d82695e6___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_DocumentDialog_vue_vue_type_template_id_d82695e6___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -26520,7 +26727,65 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _components_Document_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./components/Document.vue */ "./Modules/Caja/Resources/assets/js/views/gestion/components/Document.vue");
+/* harmony import */ var _components_DocumentDialog_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./components/DocumentDialog.vue */ "./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue");
+/* harmony import */ var _components_CreditNoteForm_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./components/CreditNoteForm.vue */ "./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -26617,9 +26882,11 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    Document: _components_Document_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+    DocumentDialog: _components_DocumentDialog_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
+    CreditNoteForm: _components_CreditNoteForm_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   data: function data() {
     return {
@@ -26690,6 +26957,9 @@ __webpack_require__.r(__webpack_exports__);
     }, {
       text: "Farmacia",
       value: "farmacia_text"
+    }, {
+      text: "",
+      value: "actions"
     }];
   },
   methods: {
@@ -26697,6 +26967,9 @@ __webpack_require__.r(__webpack_exports__);
       //window.open(`/caja/document/${data.IdComprobantePago}`, '_blank');
       var url = "/caja/document/print/".concat(data.IdComprobantePago);
       this.$refs.refDoc.open(url);
+    },
+    openCreditNote: function openCreditNote(doc) {
+      this.$refs.refCreditNoteForm.open(doc);
     },
     buscarPaciente: function buscarPaciente() {
       this.$refs.frmRef.openModal();
@@ -26768,6 +27041,122 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Document__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Document */ "./Modules/Caja/Resources/assets/js/views/gestion/components/Document.vue");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Document: _Document__WEBPACK_IMPORTED_MODULE_0__["default"]
+  },
+  methods: {
+    open: function open(url) {
+      var _this = this;
+
+      this.$nextTick(function () {
+        _this.$refs.refCDoc.open(url);
+      });
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _CreditNote__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CreditNote */ "./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    title: {
+      type: String,
+      "default": ""
+    },
+    width: {
+      type: String,
+      "default": "200mm"
+    },
+    height: {
+      type: String,
+      "default": "32rem"
+    },
+    fullscreen: {
+      type: Boolean,
+      "default": false
+    },
+    persistent: {
+      type: Boolean,
+      "default": true
+    }
+  },
+  components: {
+    CreditNote: _CreditNote__WEBPACK_IMPORTED_MODULE_0__["default"]
+  },
+  data: function data() {
+    return {
+      showModal: false
+    };
+  },
+  methods: {
+    open: function open(data) {
+      var _this = this;
+
+      this.showModal = true;
+      this.$nextTick(function () {
+        _this.$refs.refForm.buscarComprobante(data.NroSerie, data.NroDocumento);
+      });
+    },
+    close: function close() {
+      this.showModal = false;
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/Document.vue?vue&type=script&lang=js&":
 /*!*****************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Caja/Resources/assets/js/views/gestion/components/Document.vue?vue&type=script&lang=js& ***!
@@ -26819,6 +27208,70 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    title: {
+      type: String,
+      "default": ""
+    },
+    height: {
+      type: String,
+      "default": "32rem"
+    }
+  },
+  data: function data() {
+    return {
+      url: null,
+      log: null
+    };
+  },
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    defaultPrinter: function defaultPrinter(state) {
+      return state.caja.config.defaultPrinter;
+    }
+  })), {}, {
+    tab: {
+      get: function get() {
+        return this.defaultPrinter;
+      },
+      set: function set(value) {
+        this.setDefaultPrinter(value);
+      }
+    },
+    fmt: function fmt() {
+      return this.tab == 0 ? "80" : this.tab == 1 ? "70" : "60";
+    },
+    url_formatted: function url_formatted() {
+      return this.url + "/" + this.fmt;
+    }
+  }),
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapMutations"])({
+    setDefaultPrinter: "caja/config/SET_DEFAULT_PRINTER"
+  })), {}, {
+    open: function open(url) {
+      this.url = url;
+    },
+    print: function print() {
+      this.$emit("printed");
+      window.frames["printf"].print();
+    }
+  })
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _Document__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Document */ "./Modules/Caja/Resources/assets/js/views/gestion/components/Document.vue");
 //
 //
 //
@@ -26830,6 +27283,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
@@ -26854,54 +27314,27 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       "default": true
     }
   },
+  components: {
+    Document: _Document__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
   data: function data() {
     return {
-      showModal: false,
-      url: null,
-      log: null
+      showModal: false
     };
   },
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
-    defaultPrinter: function defaultPrinter(state) {
-      return state.caja.config.defaultPrinter;
-    }
-  })), {}, {
-    tab: {
-      get: function get() {
-        return this.defaultPrinter;
-      },
-      set: function set(value) {
-        this.setDefaultPrinter(value);
-      }
-    },
-    fmt: function fmt() {
-      return this.tab == 0 ? '80' : this.tab == 1 ? '70' : '60';
-    },
-    url_formatted: function url_formatted() {
-      return this.url + '/' + this.fmt;
-    }
-  }),
-  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapMutations"])({
-    setDefaultPrinter: "caja/config/SET_DEFAULT_PRINTER"
-  })), {}, {
+  methods: {
     open: function open(url) {
-      var log = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
-      this.url = url;
-
-      if (log != null) {
-        this.log = log;
-      }
+      var _this = this;
 
       this.showModal = true;
+      this.$nextTick(function () {
+        _this.$refs.refDoc.open(url);
+      });
     },
     close: function close() {
       this.showModal = false;
-    },
-    print: function print() {
-      this.$emit("printed");
-      window.frames["printf"].print();
     }
-  })
+  }
 });
 
 /***/ }),
@@ -69600,6 +70033,29 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/estadistica/EgresosHosp.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/estadistica/EgresosHosp.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+/* harmony default export */ __webpack_exports__["default"] = ({});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/farmacia/reporte/ModalAtencion.vue?vue&type=script&lang=js&":
 /*!************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/farmacia/reporte/ModalAtencion.vue?vue&type=script&lang=js& ***!
@@ -70611,6 +71067,14 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -70642,6 +71106,8 @@ __webpack_require__.r(__webpack_exports__);
       // Combo mensual
       comboMensualOpciones: [],
       comboMensualSeleccion: null,
+      tiposFinanciamiento: [],
+      tiposFinanciamientoSelected: [],
       // Otros
       loading: false
     };
@@ -70667,12 +71133,19 @@ __webpack_require__.r(__webpack_exports__);
     },
     comboAtencionesSeleccion: function comboAtencionesSeleccion(val) {
       this.listarComboMeses();
+      this.listarTipoFinanciamientos();
     },
     atencion: function atencion(val) {
       if (this.atencion.IdAtencion !== null) {
         this.nroCuenta = this.atencion.IdCuentaAtencion;
         this.buscarCuenta();
       }
+    },
+    tiposFinanciamiento: function tiposFinanciamiento(val) {
+      //selected all
+      this.tiposFinanciamientoSelected = this.tiposFinanciamiento.map(function (item) {
+        return item.value;
+      });
     }
   },
   computed: {
@@ -70690,6 +71163,9 @@ __webpack_require__.r(__webpack_exports__);
     cuentasString: function cuentasString() {
       var cuentaString = this.comboAtencionesSeleccion.length > 0 ? this.nroCuenta + "," : this.nroCuenta;
       return "".concat(cuentaString).concat(this.comboAtencionesSeleccion);
+    },
+    tiposFinanciamientoString: function tiposFinanciamientoString() {
+      return this.tiposFinanciamientoSelected.join(',');
     }
   },
   mounted: function mounted() {
@@ -70714,6 +71190,7 @@ __webpack_require__.r(__webpack_exports__);
       this.nroCuenta = '';
       this.nroCuentaRelacionada = '';
       this.enableTextFieldNroCuenta = true;
+      this.tiposFinanciamientoSelected = [];
       this.setPaciente();
       this.setAtencion();
       this.setOutputs();
@@ -70786,33 +71263,47 @@ __webpack_require__.r(__webpack_exports__);
         });
       }
     },
-    buscarCuenta: function buscarCuenta() {
+    listarTipoFinanciamientos: function listarTipoFinanciamientos() {
       var _this4 = this;
+
+      if (this.cuentasString.length > 0) {
+        this.loading = true;
+        axios.get("/api/farmacia/reportes/consumo_cuenta/tipos_financiamiento/" + this.cuentasString).then(function (_ref2) {
+          var data = _ref2.data;
+          _this4.tiposFinanciamiento = data;
+        })["finally"](function () {
+          _this4.loading = false;
+        });
+      }
+    },
+    buscarCuenta: function buscarCuenta() {
+      var _this5 = this;
 
       this.loading = true;
       axios.post("/api/farmacia/reportes/consumo_cuenta/componentes", {
         nroCuenta: this.nroCuenta
-      }).then(function (_ref2) {
-        var data = _ref2.data;
+      }).then(function (_ref3) {
+        var data = _ref3.data;
 
         if (data.status === 500) {
-          _this4.enableTextFieldNroCuenta = true;
+          _this5.enableTextFieldNroCuenta = true;
 
-          _this4.$store.dispatch("TOASTR_MESSAGE", {
+          _this5.$store.dispatch("TOASTR_MESSAGE", {
             message: data.message,
             icon: "error"
           });
 
-          _this4.setOutputs();
+          _this5.setOutputs();
         } else {
-          _this4.enableTextFieldNroCuenta = false;
-          _this4.outputs = data.result;
-          _this4.comboMensualOpciones = data.result.meses;
-          _this4.nroCuentaRelacionada = data.result.nroCuentaRelacionada;
-          _this4.comboAtencionesOpciones = data.result.lista_atenciones;
+          _this5.enableTextFieldNroCuenta = false;
+          _this5.outputs = data.result;
+          _this5.comboMensualOpciones = data.result.meses;
+          _this5.nroCuentaRelacionada = data.result.nroCuentaRelacionada;
+          _this5.comboAtencionesOpciones = data.result.lista_atenciones;
+          _this5.tiposFinanciamiento = data.result.tipos_financiamiento;
         }
 
-        _this4.loading = false;
+        _this5.loading = false;
       });
     },
     generarPdf: function generarPdf() {
@@ -70845,6 +71336,7 @@ __webpack_require__.r(__webpack_exports__);
       var query = "?";
       query = query + "tipo=".concat(this.tipoReporte, "&");
       query = query + "cuentas=".concat(this.cuentasString, "&");
+      query = query + "tiposfinanciamiento=".concat(this.tiposFinanciamientoString, "&");
       query = query + "mes=".concat(this.comboMensualSeleccion);
       window.open("/farmacia/reportes/consumo_cuenta/".concat(query), "_blank");
     }
@@ -115905,7 +116397,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.scroller {\r\n  max-height: 500px;\r\n  overflow-y: auto;\n}\r\n", ""]);
+exports.push([module.i, "\n.scroller {\n  max-height: 500px;\n  overflow-y: auto;\n}\n", ""]);
 
 // exports
 
@@ -115924,7 +116416,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_
 
 
 // module
-exports.push([module.i, "\n.border-box[data-v-028a0a1b] {\r\n  border: thin solid #333;\n}\n.border-top[data-v-028a0a1b] {\r\n  border-top: thin solid #333;\n}\n.border-bottom[data-v-028a0a1b] {\r\n  border-bottom: thin solid #333;\n}\r\n", ""]);
+exports.push([module.i, "\n.border-box[data-v-028a0a1b] {\n  border: thin solid #333;\n}\n.border-top[data-v-028a0a1b] {\n  border-top: thin solid #333;\n}\n.border-bottom[data-v-028a0a1b] {\n  border-bottom: thin solid #333;\n}\n", ""]);
 
 // exports
 
@@ -116323,7 +116815,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\nlegend[data-v-06ca30cb] {\r\n    font-size: 1em;\n}\r\n\r\n", ""]);
+exports.push([module.i, "\nlegend[data-v-06ca30cb] {\n    font-size: 1em;\n}\n\n", ""]);
 
 // exports
 
@@ -116342,7 +116834,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\nlegend[data-v-4b5fe935] {\r\n    font-size: 1em;\n}\r\n\r\n", ""]);
+exports.push([module.i, "\nlegend[data-v-4b5fe935] {\n    font-size: 1em;\n}\n\n", ""]);
 
 // exports
 
@@ -116513,7 +117005,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\nlegend[data-v-3a846da8] {\r\n  font-size: 1em;\n}\r\n", ""]);
+exports.push([module.i, "\nlegend[data-v-3a846da8] {\n  font-size: 1em;\n}\n", ""]);
 
 // exports
 
@@ -205547,7 +206039,7 @@ var render = function() {
                               {
                                 on: {
                                   click: function($event) {
-                                    return _vm.print(item)
+                                    return _vm.openCreditNote(item)
                                   }
                                 }
                               },
@@ -205558,17 +206050,15 @@ var render = function() {
                                   [
                                     _c(
                                       "v-icon",
-                                      {
-                                        attrs: {
-                                          left: "",
-                                          "x-small": "",
-                                          color: "error"
-                                        }
-                                      },
-                                      [_vm._v(" mdi-printer ")]
+                                      { attrs: { left: "", color: "error" } },
+                                      [
+                                        _vm._v(
+                                          "\n                  mdi-file-document-outline\n                "
+                                        )
+                                      ]
                                     ),
                                     _vm._v(
-                                      "\n                GENERAR PDF\n              "
+                                      "\n                NOTA CREDITO\n              "
                                     )
                                   ],
                                   1
@@ -205593,13 +206083,7 @@ var render = function() {
                                   [
                                     _c(
                                       "v-icon",
-                                      {
-                                        attrs: {
-                                          left: "",
-                                          "x-small": "",
-                                          color: "primary"
-                                        }
-                                      },
+                                      { attrs: { left: "", color: "primary" } },
                                       [_vm._v(" mdi-pencil ")]
                                     ),
                                     _vm._v(
@@ -205628,7 +206112,9 @@ var render = function() {
       _vm._v(" "),
       _c("CModalPaciente", { ref: "frmRef", on: { selected: _vm.loadData } }),
       _vm._v(" "),
-      _c("Document", { ref: "refDoc" })
+      _c("DocumentDialog", { ref: "refDoc" }),
+      _vm._v(" "),
+      _c("CreditNoteForm", { ref: "refCreditNoteForm" })
     ],
     1
   )
@@ -205707,10 +206193,43 @@ render._withStripped = true
 
 /***/ }),
 
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/Document.vue?vue&type=template&id=d9226536&":
-/*!*********************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Caja/Resources/assets/js/views/gestion/components/Document.vue?vue&type=template&id=d9226536& ***!
-  \*********************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue?vue&type=template&id=4d292b56&":
+/*!***********************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNote.vue?vue&type=template&id=4d292b56& ***!
+  \***********************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("div", { staticClass: "row" }, [
+    _c("div", { staticClass: "col-md-6" }),
+    _vm._v(" "),
+    _c(
+      "div",
+      { staticClass: "col-md-6" },
+      [_c("Document", { ref: "refCDoc" })],
+      1
+    )
+  ])
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue?vue&type=template&id=4c8db2b9&":
+/*!***************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Caja/Resources/assets/js/views/gestion/components/CreditNoteForm.vue?vue&type=template&id=4c8db2b9& ***!
+  \***************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -205742,79 +206261,184 @@ var render = function() {
       _c(
         "v-card",
         [
-          _c("v-card-title", [
-            _c("div", { staticClass: "row" }, [
-              _c(
-                "div",
-                { staticClass: "col-md-9" },
-                [
-                  _c(
-                    "v-tabs",
-                    {
-                      attrs: { "center-active": "" },
-                      model: {
-                        value: _vm.tab,
-                        callback: function($$v) {
-                          _vm.tab = $$v
-                        },
-                        expression: "tab"
-                      }
-                    },
-                    [
-                      _c("v-tab", [_vm._v("FORMATO (80MM)")]),
-                      _vm._v(" "),
-                      _c("v-tab", [_vm._v("FORMATO (70MM)")]),
-                      _vm._v(" "),
-                      _c("v-tab", [_vm._v("FORMATO (60MM)")])
-                    ],
-                    1
-                  )
-                ],
-                1
-              ),
+          _c("v-card-title", { staticClass: "text-h5" }, [
+            _vm._v(_vm._s(_vm.title))
+          ]),
+          _vm._v(" "),
+          _c("v-card-text", [_c("CreditNote", { ref: "refForm" })], 1),
+          _vm._v(" "),
+          _c(
+            "v-card-actions",
+            [
+              _c("v-spacer"),
               _vm._v(" "),
               _c(
-                "div",
-                { staticClass: "col-md-3" },
-                [
-                  _c(
-                    "v-btn",
-                    {
-                      attrs: { outlined: "", color: "primary" },
-                      on: {
-                        click: function($event) {
-                          return _vm.print()
-                        }
-                      }
+                "v-btn",
+                {
+                  attrs: { color: "error", text: "" },
+                  on: {
+                    click: function($event) {
+                      return _vm.close()
+                    }
+                  }
+                },
+                [_vm._v(" Cerrar")]
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/Document.vue?vue&type=template&id=d9226536&":
+/*!*********************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Caja/Resources/assets/js/views/gestion/components/Document.vue?vue&type=template&id=d9226536& ***!
+  \*********************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-card",
+    { attrs: { elevation: "0" } },
+    [
+      _c("v-card-title", [
+        _c("div", { staticClass: "row" }, [
+          _c(
+            "div",
+            { staticClass: "col-md-9" },
+            [
+              _c(
+                "v-tabs",
+                {
+                  attrs: { "center-active": "" },
+                  model: {
+                    value: _vm.tab,
+                    callback: function($$v) {
+                      _vm.tab = $$v
                     },
-                    [
-                      _c("v-icon", [_vm._v("mdi-printer")]),
-                      _vm._v("IMPRIMIR\n          ")
-                    ],
-                    1
-                  )
+                    expression: "tab"
+                  }
+                },
+                [
+                  _c("v-tab", [_vm._v("FORMATO (80MM)")]),
+                  _vm._v(" "),
+                  _c("v-tab", [_vm._v("FORMATO (70MM)")]),
+                  _vm._v(" "),
+                  _c("v-tab", [_vm._v("FORMATO (60MM)")])
                 ],
                 1
               )
-            ])
-          ]),
+            ],
+            1
+          ),
           _vm._v(" "),
-          _c("v-card-text", [
-            _c("iframe", {
-              style:
-                "overflow: hidden; height: " + _vm.height + "; width: 100%",
-              attrs: {
-                type: "application/pdf",
-                id: "printf",
-                name: "printf",
-                title: _vm.title,
-                frameborder: "0",
-                width: "100%",
-                height: "500px",
-                src: _vm.url_formatted
-              }
-            })
-          ]),
+          _c(
+            "div",
+            { staticClass: "col-md-3" },
+            [
+              _c(
+                "v-btn",
+                {
+                  attrs: { outlined: "", color: "primary" },
+                  on: {
+                    click: function($event) {
+                      return _vm.print()
+                    }
+                  }
+                },
+                [
+                  _c("v-icon", [_vm._v("mdi-printer")]),
+                  _vm._v("IMPRIMIR\n        ")
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ])
+      ]),
+      _vm._v(" "),
+      _c("v-card-text", [
+        _c("iframe", {
+          style: "overflow: hidden; height: " + _vm.height + "; width: 100%",
+          attrs: {
+            type: "application/pdf",
+            id: "printf",
+            name: "printf",
+            title: _vm.title,
+            frameborder: "0",
+            width: "100%",
+            height: "500px",
+            src: _vm.url_formatted
+          }
+        })
+      ])
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue?vue&type=template&id=d82695e6&":
+/*!***************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Caja/Resources/assets/js/views/gestion/components/DocumentDialog.vue?vue&type=template&id=d82695e6& ***!
+  \***************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-dialog",
+    {
+      attrs: {
+        persistent: _vm.persistent,
+        fullscreen: _vm.fullscreen,
+        "max-width": _vm.width
+      },
+      model: {
+        value: _vm.showModal,
+        callback: function($$v) {
+          _vm.showModal = $$v
+        },
+        expression: "showModal"
+      }
+    },
+    [
+      _c(
+        "v-card",
+        [
+          _c("Document", { ref: "refDoc" }),
           _vm._v(" "),
           _c(
             "v-card-actions",
@@ -251410,6 +252034,43 @@ render._withStripped = true
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/estadistica/EgresosHosp.vue?vue&type=template&id=6ce6dba4&":
+/*!*********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/estadistica/EgresosHosp.vue?vue&type=template&id=6ce6dba4& ***!
+  \*********************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _vm._m(0)
+}
+var staticRenderFns = [
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("div", { staticClass: "container" }, [
+      _c("div", { staticClass: "row" }, [
+        _c("div", { staticClass: "col-md-12" }, [
+          _c("h1", [_vm._v("Estadistica de Egresos Hospitalarios by PEAPPIG")])
+        ])
+      ])
+    ])
+  }
+]
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/farmacia/reporte/ModalAtencion.vue?vue&type=template&id=15807e10&":
 /*!****************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/farmacia/reporte/ModalAtencion.vue?vue&type=template&id=15807e10& ***!
@@ -252804,6 +253465,23 @@ var render = function() {
                         _c("label", { attrs: { for: "radio_detallado" } }, [
                           _vm._v("Detallado")
                         ]),
+                        _vm._v(" "),
+                        _c("v-select", {
+                          attrs: {
+                            dense: "",
+                            outlined: "",
+                            items: _vm.tiposFinanciamiento,
+                            label: "Seleccione tipos de financiamiento",
+                            multiple: ""
+                          },
+                          model: {
+                            value: _vm.tiposFinanciamientoSelected,
+                            callback: function($$v) {
+                              _vm.tiposFinanciamientoSelected = $$v
+                            },
+                            expression: "tiposFinanciamientoSelected"
+                          }
+                        }),
                         _vm._v(" "),
                         _c("v-select", {
                           attrs: {
@@ -350979,7 +351657,7 @@ var app = new Vue({
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var laravel_echo__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! laravel-echo */ "./node_modules/laravel-echo/dist/echo.js");
+/* WEBPACK VAR INJECTION */(function(process) {/* harmony import */ var laravel_echo__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! laravel-echo */ "./node_modules/laravel-echo/dist/echo.js");
 window._ = __webpack_require__(/*! lodash */ "./node_modules/lodash/lodash.js");
 /**
  * We'll load jQuery and the Bootstrap jQuery plugin which provides support
@@ -351036,6 +351714,7 @@ try {
 
 window.axios = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+window.axios.defaults.withCredentials = true;
 var token = document.head.querySelector('meta[name="csrf-token"]');
 
 if (token) {
@@ -351056,7 +351735,21 @@ if (token) {
 
 window.Pusher = __webpack_require__(/*! pusher-js */ "./node_modules/pusher-js/dist/web/pusher.js");
 
-if (false) {}
+if (!process.env.MIX_DEV_WITHOUT_SOCKETS) {
+  window.Echo = new laravel_echo__WEBPACK_IMPORTED_MODULE_0__["default"]({
+    broadcaster: 'pusher',
+    key: "a780fbb9fdb4016bd2e7",
+    cluster: "eu",
+    wsHost: window.location.hostname,
+    wsPort: 6001,
+    //wssPort: 6001,
+    disableStats: true,
+    encrypted: false,
+    //enabledTransports: ['ws','wss'],
+    enabledTransports: ['ws']
+  });
+}
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../node_modules/process/browser.js */ "./node_modules/process/browser.js")))
 
 /***/ }),
 
@@ -355476,7 +356169,23 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_2__["default"]({
   routes: routes
 });
 
-if (false) {}
+if (!process.env.MIX_DEV_WITHOUT_CSRF) {
+  router.beforeEach(function (to, from, next) {
+    if (to.matched.some(function (record) {
+      return record.meta.requiresAuth;
+    })) {
+      _config_store_index__WEBPACK_IMPORTED_MODULE_2__["default"].dispatch('authenticate').then(function (res) {
+        if (res) {
+          next();
+        } else {
+          window.location.href = window.location.href;
+        }
+      });
+    } else {
+      next();
+    }
+  });
+}
 
 router.beforeEach( /*#__PURE__*/function () {
   var _ref = _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee(to, from, next) {
@@ -355524,6 +356233,7 @@ router.beforeEach( /*#__PURE__*/function () {
 // });
 
 /* harmony default export */ __webpack_exports__["default"] = (router);
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../node_modules/process/browser.js */ "./node_modules/process/browser.js")))
 
 /***/ }),
 
@@ -355543,6 +356253,7 @@ var map = {
 	"./configuracion.js": "./resources/js/routes/modules/configuracion.js",
 	"./consultaExterna.js": "./resources/js/routes/modules/consultaExterna.js",
 	"./emergencia.js": "./resources/js/routes/modules/emergencia.js",
+	"./estadistica.js": "./resources/js/routes/modules/estadistica.js",
 	"./farmacia.js": "./resources/js/routes/modules/farmacia.js",
 	"./historiaclinica.js": "./resources/js/routes/modules/historiaclinica.js",
 	"./home.js": "./resources/js/routes/modules/home.js",
@@ -355777,6 +356488,23 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 
 
 /* harmony default export */ __webpack_exports__["default"] = (_toConsumableArray(_moduleEmer_routes__WEBPACK_IMPORTED_MODULE_0__["default"]));
+
+/***/ }),
+
+/***/ "./resources/js/routes/modules/estadistica.js":
+/*!****************************************************!*\
+  !*** ./resources/js/routes/modules/estadistica.js ***!
+  \****************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ([{
+  path: "/spa/estadistica/egresos-hosp",
+  name: "report.estadistica.egresosHosp",
+  component: __webpack_require__(/*! ../../views/estadistica/EgresosHosp.vue */ "./resources/js/views/estadistica/EgresosHosp.vue")["default"]
+}]);
 
 /***/ }),
 
@@ -356678,6 +357406,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_MigracionTarifario_vue_vue_type_template_id_7b375361_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_MigracionTarifario_vue_vue_type_template_id_7b375361_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/views/estadistica/EgresosHosp.vue":
+/*!********************************************************!*\
+  !*** ./resources/js/views/estadistica/EgresosHosp.vue ***!
+  \********************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _EgresosHosp_vue_vue_type_template_id_6ce6dba4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./EgresosHosp.vue?vue&type=template&id=6ce6dba4& */ "./resources/js/views/estadistica/EgresosHosp.vue?vue&type=template&id=6ce6dba4&");
+/* harmony import */ var _EgresosHosp_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EgresosHosp.vue?vue&type=script&lang=js& */ "./resources/js/views/estadistica/EgresosHosp.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _EgresosHosp_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _EgresosHosp_vue_vue_type_template_id_6ce6dba4___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _EgresosHosp_vue_vue_type_template_id_6ce6dba4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/views/estadistica/EgresosHosp.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/views/estadistica/EgresosHosp.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************!*\
+  !*** ./resources/js/views/estadistica/EgresosHosp.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EgresosHosp_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./EgresosHosp.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/estadistica/EgresosHosp.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EgresosHosp_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/views/estadistica/EgresosHosp.vue?vue&type=template&id=6ce6dba4&":
+/*!***************************************************************************************!*\
+  !*** ./resources/js/views/estadistica/EgresosHosp.vue?vue&type=template&id=6ce6dba4& ***!
+  \***************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_EgresosHosp_vue_vue_type_template_id_6ce6dba4___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./EgresosHosp.vue?vue&type=template&id=6ce6dba4& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/estadistica/EgresosHosp.vue?vue&type=template&id=6ce6dba4&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_EgresosHosp_vue_vue_type_template_id_6ce6dba4___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_EgresosHosp_vue_vue_type_template_id_6ce6dba4___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

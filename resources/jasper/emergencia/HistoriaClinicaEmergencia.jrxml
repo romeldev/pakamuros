@@ -33,19 +33,19 @@ Atenciones.IdCuentaAtencion as IdCuenta,
 TiposFinanciamiento.Descripcion as TipoFinanciamiento,
 AtencionesDatosAdicionales.NombreAcompaniante,
 Servicios.Nombre as Servicio
-from Atenciones
-left Join TiposFinanciamiento on TiposFinanciamiento.IdTipoFinanciamiento = Atenciones.IdFormaPago
-left Join Pacientes on Pacientes.IdPaciente = Atenciones.IdPaciente
-left Join TiposNumeracionHistoria  on TiposNumeracionHistoria.IdTipoNumeracion = Pacientes.IdTipoNumeracion
-left Join TiposDocIdentidad on TiposDocIdentidad.IdDocIdentidad = Pacientes.IdDocIdentidad
-left Join TiposSexo on TiposSexo.IdTipoSexo = Pacientes.IdTipoSexo
-left Join TiposEdad on TiposEdad.IdTipoEdad = Atenciones.IdTipoEdad
-left join Servicios on Servicios.IdServicio = Atenciones.IdServicioIngreso
-left join CentrosPoblados on CentrosPoblados.IdCentroPoblado= Pacientes.IdCentroPobladoDomicilio
-left join Distritos on Distritos.IdDistrito = Pacientes.IdDistritoDomicilio
-left join Provincias on Provincias.IdProvincia = Distritos.IdProvincia
-left join Departamentos on Departamentos.IdDepartamento = Provincias.IdDepartamento
-left join AtencionesDatosAdicionales on AtencionesDatosAdicionales.IdAtencion = Atenciones.IdAtencion
+from SIGH..Atenciones
+left Join SIGH..TiposFinanciamiento on TiposFinanciamiento.IdTipoFinanciamiento = Atenciones.IdFormaPago
+left Join SIGH..Pacientes on Pacientes.IdPaciente = Atenciones.IdPaciente
+left Join SIGH..TiposNumeracionHistoria  on TiposNumeracionHistoria.IdTipoNumeracion = Pacientes.IdTipoNumeracion
+left Join SIGH..TiposDocIdentidad on TiposDocIdentidad.IdDocIdentidad = Pacientes.IdDocIdentidad
+left Join SIGH..TiposSexo on TiposSexo.IdTipoSexo = Pacientes.IdTipoSexo
+left Join SIGH..TiposEdad on TiposEdad.IdTipoEdad = Atenciones.IdTipoEdad
+left join SIGH..Servicios on Servicios.IdServicio = Atenciones.IdServicioIngreso
+left join SIGH..CentrosPoblados on CentrosPoblados.IdCentroPoblado= Pacientes.IdCentroPobladoDomicilio
+left join SIGH..Distritos on Distritos.IdDistrito = Pacientes.IdDistritoDomicilio
+left join SIGH..Provincias on Provincias.IdProvincia = Distritos.IdProvincia
+left join SIGH..Departamentos on Departamentos.IdDepartamento = Provincias.IdDepartamento
+left join SIGH..AtencionesDatosAdicionales on AtencionesDatosAdicionales.IdAtencion = Atenciones.IdAtencion
 where Atenciones.IdAtencion = $P{ID_ATENCION}]]>
 	</queryString>
 	<field name="NroHistoria" class="java.lang.Integer"/>

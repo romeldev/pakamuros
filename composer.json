@@ -23,6 +23,7 @@
         "h4cc/wkhtmltoimage-amd64": "^0.12.4",
         "h4cc/wkhtmltopdf-amd64": "^0.12.4",
         "laravel/framework": "^7.29",
+        "laravel/sanctum": "^2.15",
         "laravel/tinker": "^2.5",
         "laravel/ui": "2.*",
         "maatwebsite/excel": "^3.1",

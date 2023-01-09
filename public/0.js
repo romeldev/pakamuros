@@ -404,6 +404,20 @@ __webpack_require__.r(__webpack_exports__);
       idUser: null,
       ReportGroups: [{
         icon: "mdi-file-pdf",
+        clave: "Estadistica",
+        title: "Estadistica",
+        color: "",
+        items: [{
+          icon: "mdi-file-pdf",
+          title: "Egresos Hospitalarios",
+          to: {
+            name: "report.estadistica.egresosHosp"
+          },
+          clave: "ID_EgresosHospitalarios",
+          color: ""
+        }]
+      }, {
+        icon: "mdi-file-pdf",
         clave: "ARCHIVO CLINICO",
         title: "Archivo clínico",
         color: "",
@@ -821,7 +835,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.v-enter-active[data-v-533aa8e0],\r\n.v-leave-active[data-v-533aa8e0] {\r\n  transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0], .v-leave-to[data-v-533aa8e0] /* .fade-leave-active below version 2.1.8 */ {\r\n  opacity: 0;\n}\r\n", ""]);
+exports.push([module.i, "\n.v-enter-active[data-v-533aa8e0],\n.v-leave-active[data-v-533aa8e0] {\n  transition: opacity 0.3s;\n}\n.v-enter[data-v-533aa8e0], .v-leave-to[data-v-533aa8e0] /* .fade-leave-active below version 2.1.8 */ {\n  opacity: 0;\n}\n", ""]);
 
 // exports
 
@@ -840,7 +854,7 @@ exports = module.exports = __webpack_require__(/*! ../../../node_modules/css-loa
 
 
 // module
-exports.push([module.i, "\n.sin-notificaciones[data-v-5ee70f34]{\r\n   background-image: linear-gradient(to right, #00b09b, #96c93d)!important;\n}\n.ordenes-pendientes[data-v-5ee70f34]{\r\n   background-image: radial-gradient(circle, rgba(251,173,63,1) 0%, rgba(252,70,70,1) 100%)!important;\r\n   color: white!important;\r\n   font-weight: bold;\n}\r\n", ""]);
+exports.push([module.i, "\n.sin-notificaciones[data-v-5ee70f34]{\n   background-image: linear-gradient(to right, #00b09b, #96c93d)!important;\n}\n.ordenes-pendientes[data-v-5ee70f34]{\n   background-image: radial-gradient(circle, rgba(251,173,63,1) 0%, rgba(252,70,70,1) 100%)!important;\n   color: white!important;\n   font-weight: bold;\n}\n", ""]);
 
 // exports
 
@@ -2579,7 +2593,7 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
   icon: "mdi-shield-account-outline",
-  clave: "SO",
+  clave: "SOP",
   title: "Soporte",
   items: [{
     icon: "mdi-calendar",

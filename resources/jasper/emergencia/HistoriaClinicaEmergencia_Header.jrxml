@@ -3,12 +3,12 @@
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
-	<queryString language="SQL">
+	<queryString>
 		<![CDATA[SELECT *
 FROM
 (
 	select Codigo, ValorTexto
-	from Parametros
+	from SIGH..Parametros
 	where Tipo = 'DATOS_GENERALES'
 	and codigo in ('NOMBRE', 'DIRECCION', 'TELEFONO', 'RUC_EESS')
 ) AS SourceTable PIVOT(

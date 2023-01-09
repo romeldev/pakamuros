@@ -17,6 +17,7 @@ Route::group(['prefix' => 'farmacia/reportes/consumo_cuenta', 'namespace' => 'Fa
     Route::post('componentes', 'ConsumoCuentaController@componentes');
     Route::post('atenciones/{nroCuenta}', 'ConsumoCuentaController@getListaAtenciones');
     Route::get('meses/{nroCuenta}', 'ConsumoCuentaController@relacionMesesPorCuenta');
+    Route::get('tipos_financiamiento/{nroCuenta}', 'ConsumoCuentaController@tipoFinanciamientoPorCuenta');
 });
 
 // Peticiones asociadas a reporte: ICI / IDI mensual
