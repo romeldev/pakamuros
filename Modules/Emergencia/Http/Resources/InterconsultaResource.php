@@ -14,13 +14,18 @@ class InterconsultaResource extends JsonResource
      */
     public function toArray($request)
     {
+        $this->load([
+            'Estancia.Servicio',
+            'Estancia.MedicoRecibe.Empleado',
+            'Servicio',
+            'Medico.Empleado',
+        ]);
+
         return [
             'IdInterconsulta' => $this->IdInterconsulta,
             'Estado' => $this->Estado,
             'IdAtencion' => $this->IdAtencion,
             'IdEstancia' => $this->IdEstancia,
-            'IdServicioSolicita' => $this->IdServicioSolicita,
-            'IdMedicoSolicita' => $this->IdMedicoSolicita,
             'IdServicio' => $this->IdServicio,
             'IdMedico' => $this->IdMedico,
             'MotivoSolicitud' => $this->MotivoSolicitud,
@@ -29,12 +34,15 @@ class InterconsultaResource extends JsonResource
             'FechaRespuesta' => $this->FechaRespuesta,
             'Consulta' => $this->Consulta,
 
+            'EstadoItem' => $this->EstadoItem,
+
             // RELACIONES
-            'Atencion' => $this->Atencion,
             'Estancia' => $this->Estancia,
-            'ServicioSolicita' => $this->ServicioSolicita,
-            'MedicoSolicita' => $this->MedicoSolicita,
-            'Servicio' => $this->Servicio,
+            'Servicio' => $this->Servicio->Nombre,
+            'Medico' => $this->Medico->Empleado->ApellidosNombres,
+
+            'ServicioSolicitante' => $this->Estancia->Servicio->Nombre,
+            'MedicoSolicitante' => $this->Estancia->MedicoRecibe->Empleado->ApellidosNombres,
         ];
     }
 }

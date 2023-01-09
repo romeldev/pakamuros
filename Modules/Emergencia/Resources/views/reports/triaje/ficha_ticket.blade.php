@@ -14,6 +14,12 @@
 
 <div class="container-fluid">
 
+    @php
+        $ingreso = $triaje->ingreso;
+        $sv = $ingreso->signosVitales;
+
+    @endphp
+
     <div style="row">
         <div class="col-6 text-center">
             <img src="{{asset('/img/logo/logo-wab.png')}}" alt="" height="80">
@@ -30,19 +36,19 @@
             <b style="font-weight: bold">1. DATOS DEL PACIENTE</b>
         </div>
         <div class="col-xs-12">
-            {{$triaje->NombresApellidos}}
+            {{$ingreso->NombresApellidos}}
         </div>
         <div class="col-xs-12">
-            F.Nacimiento: {{ $triaje->FechaNacimiento? $triaje->FechaNacimiento->format('d/m/Y'): null }}
+            F.Nacimiento: {{ $ingreso->FechaNacimiento? $ingreso->FechaNacimiento->format('d/m/Y'): null }}
         </div>
         <div class="col-xs-12">
-            Edad: {{$triaje->EdadDescripcion }}
+            Edad: {{$ingreso->EdadDescripcion }}
         </div>
         <div class="col-xs-12">
-            Sexo: {{$triaje->tipoSexo->Descripcion }}
+            Sexo: {{$ingreso->tipoSexo->Descripcion }}
         </div>
         <div class="col-xs-12">
-            {{ $triaje->docIdentidad->Descripcion }}: {{ $triaje->NroDocumento }}
+            {{ $ingreso->docIdentidad->Descripcion }}: {{ $ingreso->NroDocumento }}
         </div>
     </div>
 
@@ -55,17 +61,17 @@
                 <tr>
                     <td>
                         <div class="row">
-                            <div class="col-xs-12"> Temp: {{ $triaje->Temp }} °C</div>
-                            <div class="col-xs-12"> FC: {{ $triaje->Fc }} l.p.m</div>
-                            <div class="col-xs-12"> FR: {{ $triaje->Fr }} r.p.m</div>
-                            <div class="col-xs-12"> PA: {{ $triaje->Presion }} mmHg</div>
+                            <div class="col-xs-12"> Temp: {{ $sv->Temp }} °C</div>
+                            <div class="col-xs-12"> FC: {{ $sv->Fc }} l.p.m</div>
+                            <div class="col-xs-12"> FR: {{ $sv->Fr }} r.p.m</div>
+                            <div class="col-xs-12"> PA: {{ $sv->Presion }} mmHg</div>
                         </div>
                     </td>
                     <td>
                         <div class="row">
-                            <div class="col-xs-12"> SpO2: {{ $triaje->Sato2 }} %</div>
-                            <div class="col-xs-12"> Peso: {{ $triaje->Peso }} kg</div>
-                            <div class="col-xs-12"> Talla: {{ $triaje->Talla }} cm</div>
+                            <div class="col-xs-12"> SpO2: {{ $sv->Sato2 }} %</div>
+                            <div class="col-xs-12"> Peso: {{ $sv->Peso }} kg</div>
+                            <div class="col-xs-12"> Talla: {{ $sv->Talla }} cm</div>
                         </div>
                     </td>
                 </tr>
@@ -125,7 +131,7 @@
     <div class="row">
         <div class="col-xs-12 text-right">
             <i>
-                Fecha: {{ $triaje->created_at->format('d/m/Y') }}
+                Fecha: {{ $triaje->FechaCreacion->format('d/m/Y') }}
             </i>
         </div>
         <div class="col-xs-12 text-center" style="padding-top: 80px">

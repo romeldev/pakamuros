@@ -6,7 +6,7 @@
         </v-card-subtitle>
         <v-card-text>
             {{ preAdmision.ApellidosNombres }} <br>
-            Edad: {{ preAdmision.EdadText }} <br>
+            Edad: {{ preAdmision.EdadDescripcion }} <br>
             Sexo: {{ preAdmision.TipoSexo }} <br>
             {{ preAdmision.DocIdentidad }}: {{ preAdmision.NroDocumento }} <br>
         </v-card-text>

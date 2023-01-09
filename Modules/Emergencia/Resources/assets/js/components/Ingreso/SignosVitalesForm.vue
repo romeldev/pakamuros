@@ -12,7 +12,7 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" sm="4">
-                        <InfoPaciente :pre-admision="preAdmision" :loading="loading" />
+                        <InfoPaciente :pre-admision="ingreso" :loading="loading" />
                     </v-col>
                     <v-col cols="12" sm="8">
                         <v-row>
@@ -123,13 +123,13 @@
                     v-if="action=='create'"
                     :loading="saving"
                     :disabled="loadingForm"
-                >Crear</v-btn>
+                >Guardar</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"
                     :loading="saving"
                     :disabled="loadingForm"
-                >Guardar</v-btn>
+                >Actualizar</v-btn>
                 <v-btn color="error"
                     @click="onSubmit()"
                     v-if="action=='delete'"
@@ -158,7 +158,8 @@ export default {
             loading: false,
 
             form: new Form({
-                IdTriaje: null,
+                IdIngreso: null,
+                IdSigno: null,
                 Temp: null,
                 Peso: null,
                 Talla: null,
@@ -179,7 +180,7 @@ export default {
             index: null,
             action: null,
 
-            preAdmision: {},
+            ingreso: {},
 
             PESO: 1,    //no
             TALLA: 2,   //no
@@ -196,8 +197,8 @@ export default {
     computed: {
 
         edadDias() {
-            let tipoEdad = this.preAdmision.IdTipoEdad
-            let edad = this.isNull(this.preAdmision.Edad)? 0: parseInt(this.preAdmision.Edad)
+            let tipoEdad = this.ingreso.IdTipoEdad
+            let edad = this.isNull(this.ingreso.Edad)? 0: parseInt(this.ingreso.Edad)
             if(isNaN(edad)) edad = 0
 
             if( !this.isNull(tipoEdad) ){
@@ -215,7 +216,7 @@ export default {
         },
 
         _valoresNormales() {
-            const IdTipoSexo = parseInt(this.preAdmision.IdTipoSexo)
+            const IdTipoSexo = parseInt(this.ingreso.IdTipoSexo)
 
             const EdadDias300Anios = 300 * 365;
 
@@ -270,7 +271,7 @@ export default {
             return item
         },
 
-        async openForm({action='create', item=null, index=null}){
+        async openForm({action='create', item=null, index=null, ingreso}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -278,14 +279,15 @@ export default {
 
             if(!this.loadedMeta) await this.getMeta()
 
-            const itemTmp = JSON.parse(JSON.stringify(item))
-            this.preAdmision = itemTmp
+            this.ingreso = ingreso
 
             if(action!='create'){
                 this.loading = true
-                const {data} = await this.form.get(`/emergencia/signos-vitales/${item.IdTriaje}`)
+                const {data} = await this.form.get(`/emergencia/signos-vitales/${item.IdSigno}`)
                 this.loading = false
                 this.form.fill(data.data)
+            }else {
+                this.form.IdIngreso = ingreso.IdIngreso
             }
         },
 
@@ -304,7 +306,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/signos-vitales`: `/emergencia/signos-vitales/${this.form.IdTriaje}`
+                const url = method=='POST'? `/emergencia/signos-vitales`: `/emergencia/signos-vitales/${this.form.IdSigno}`
                 const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){

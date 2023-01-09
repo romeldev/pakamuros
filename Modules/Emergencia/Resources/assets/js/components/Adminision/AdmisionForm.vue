@@ -429,8 +429,9 @@ export default {
             this.form.EsObservacionEmergencia = item.EsObservacionEmergencia
             this.form.IdCamaIngreso = item.IdCama
 
-            this.form.NombreAcompaniante = item.Acompaniante
+            this.form.NombreAcompaniante = item.AcompanianteNombre
             this.form.IdCausaExternaMorbilidad = item.IdCausaExternaMorbilidad
+            this.form.IdMedicoIngreso = item.IdMedico
 
             this.getMedicosPorEspecialidad()
             // this.getMedicosPorServicio()

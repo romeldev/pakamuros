@@ -6,7 +6,7 @@ use App\Models\ModelBase;
 
 class Dieta extends ModelBase {
 
-    protected $table = 'em_dietas';
+    protected $table = 'dietas';
 
     protected $primaryKey = 'IdDieta';
 

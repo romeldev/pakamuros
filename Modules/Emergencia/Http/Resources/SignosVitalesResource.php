@@ -15,8 +15,8 @@ class SignosVitalesResource extends JsonResource
     public function toArray($request)
     {
         return [
-            // SIGNOS VITALES
-            'IdTriaje' => $this->IdTriaje,
+            'IdSigno' => $this->IdSigno,
+            'IdIngreso' => $this->IdIngreso,
             'Presion' => $this->Presion,
             'Temp' => $this->Temp,
             'Peso' => $this->Peso,
@@ -27,6 +27,8 @@ class SignosVitalesResource extends JsonResource
             'Fr' => $this->Fr,
             'PresionSistolica' => $this->PresionSistolica,
             'PresionDiastolica' => $this->PresionDiastolica,
+            'PresionDiastolica' => $this->PresionDiastolica,
+            'Presion' => $this->Presion,
         ];
     }
 }

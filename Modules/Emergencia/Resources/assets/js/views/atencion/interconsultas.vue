@@ -1,17 +1,28 @@
 <template>
     <div>
-        <Interconsultas ref="Interconsultas" :IdAtencion="atencion.IdAtencion" />
+        <Interconsultas ref="Interconsultas"
+            :IdTipoServicio="IdTipoServicio"
+            :IdAtencion="atencion.IdAtencion"
+            :IdEstancia="estanciaActual.IdEstancia"
+        />
     </div>
 </template>
 
 <script>
 
-import { mapState } from 'vuex'
+import { mapState, mapGetters } from 'vuex'
+
 import Interconsultas from './../../components/Interconsulta/Index.vue'
 
 export default {
     components: {
         Interconsultas,
+    },
+
+    data() {
+        return {
+            IdTipoServicio: 2, // Consultorios de Emergencia
+        }
     },
 
     mounted() {
@@ -21,6 +32,10 @@ export default {
     computed: {
         ...mapState({
             atencion: (state) => state.emergencia.atencion.atencion,
+        }),
+
+        ...mapGetters({
+            estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',
         }),
     }
 }

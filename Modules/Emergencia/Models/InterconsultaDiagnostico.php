@@ -9,7 +9,7 @@ use App\SIGH\Models\Maestra\SubClasificacionDx;
 
 class InterconsultaDiagnostico extends ModelBase {
 
-    protected $table = "em_interconsulta_diagnosticos";
+    protected $table = "interconsulta_diagnosticos";
 
     protected $primaryKey = null;
 

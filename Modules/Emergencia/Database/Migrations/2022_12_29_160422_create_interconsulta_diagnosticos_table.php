@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEmInterconsultaDiagnosticosTable extends Migration
+class CreateInterconsultaDiagnosticosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,8 @@ class CreateEmInterconsultaDiagnosticosTable extends Migration
      */
     public function up()
     {
-        Schema::create('em_interconsulta_diagnosticos', function (Blueprint $table) {
-            $table->foreignId('IdInterconsulta')->constrained('em_interconsultas', 'IdInterconsulta');
+        Schema::create('interconsulta_diagnosticos', function (Blueprint $table) {
+            $table->foreignId('IdInterconsulta')->constrained('interconsultas', 'IdInterconsulta');
             $table->foreignId('IdDiagnostico');
             $table->foreignId('IdSubclasificacion');
             $table->foreignId('IdOrden')->nullable();
@@ -29,6 +29,6 @@ class CreateEmInterconsultaDiagnosticosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('em_interconsulta_diagnosticos');
+        Schema::dropIfExists('interconsulta_diagnosticos');
     }
 }

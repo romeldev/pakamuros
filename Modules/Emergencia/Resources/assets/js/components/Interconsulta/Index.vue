@@ -2,12 +2,26 @@
     <div>
         <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
+            :IdTipoServicio="IdTipoServicio"
         />
 
         <ResourceList ref="ResourceList"
             @click:crud="$refs.ResourceForm.openForm($event)"
+            :IdTipoServicio="IdTipoServicio"
             :IdAtencion="IdAtencion"
+            :IdEstancia="IdEstancia"
+
+            @click:open-respuesta="$refs.InterconsultaRespuestaForm.openForm($event)"
+            @click:open-atencion="$refs.InterconsultaAtencionForm.openForm($event)"
         />
+
+        <InterconsultaRespuestaForm ref="InterconsultaRespuestaForm"
+            @submited="$refs.ResourceList.updateItem($event)"
+        />
+        <InterconsultaAtencionForm ref="InterconsultaAtencionForm"
+            @submited="$refs.ResourceList.updateItem($event)"
+        />
+
     </div>
 </template>
 
@@ -15,15 +29,29 @@
 
 import ResourceForm from './InterconsultaForm.vue'
 import ResourceList from './InterconsultaList.vue'
+import InterconsultaRespuestaForm from './InterconsultaRespuestaForm.vue'
+import InterconsultaAtencionForm from './InterconsultaAtencionForm.vue'
 
 export default {
     props: {
+        IdTipoServicio: { type: Number },
         IdAtencion: { type: Number },
+        IdEstancia: { type: Number },
     },
 
     components: {
         ResourceForm,
         ResourceList,
+        InterconsultaRespuestaForm,
+        InterconsultaAtencionForm,
+    },
+
+    mounted() {
+        // console.log('IdTipoServicio', this.IdTipoServicio)
+    },
+
+    computed: {
+        
     },
 
     methods: {

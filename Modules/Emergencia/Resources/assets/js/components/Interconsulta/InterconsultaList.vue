@@ -17,7 +17,24 @@
                 disable-sort
                 hide-default-footer
             >
+                <template v-slot:[`item.FechaSolicitud`]="{ item }" >
+                    {{ item.FechaSolicitud | moment('DD/MM/YYYY HH:mm A')}}
+                </template>
+                <template v-slot:[`item.EstadoItem`]="{ item }" >
+                    <v-chip small dark
+                        :color="item.EstadoItem.color"
+                        v-html="item.EstadoItem.text"
+                    ></v-chip>
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item, index }" >
+                    <v-btn @click="$emit('click:open-respuesta', {interconsulta: item})" x-small rounded class="info">
+                        Responder
+                    </v-btn>
+                    <v-btn @click="$emit('click:open-atencion', {interconsulta: item})" x-small rounded class="success">
+                        Atencion
+                    </v-btn>
+
                     <v-btn @click="openForm('edit', item, index )" icon small>
                         <v-icon small>mdi-pencil</v-icon>
                     </v-btn>
@@ -35,7 +52,9 @@
 
 export default {
     props: {
+        IdTipoServicio: { type: Number },
         IdAtencion: { type: Number },
+        IdEstancia: { type: Number },
     },
 
     data() {
@@ -47,13 +66,15 @@ export default {
             headers: [
                 { text: 'ID', value: 'IdInterconsulta' },
                 { text: 'Fecha', value: 'FechaSolicitud' },
-                { text: 'Estado', value: 'Estado.value' },
+                { text: 'Estado', value: 'EstadoItem', align: 'center' },
                 { text: 'Servicio', value: 'Servicio' },
                 { text: 'Medico', value: 'Medico' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
             items: [],
+
+            loveDialog: false,
         }
     },
 
@@ -63,7 +84,12 @@ export default {
         openForm(action='create', item=null, index=null) {
             if(action=='create') {
                 item = {
-                    IdAtencion: this.IdAtencion
+                    IdInterconsulta: null,
+                    IdAtencion: this.IdAtencion,
+                    IdEstancia: this.IdEstancia,
+                    MotivoSolicitud: null,
+                    IdServicio: null,
+                    IdMedico: null,
                 }
             }
             this.$emit('click:crud',{action, item, index})

@@ -19,13 +19,7 @@ class InterconsultaController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $data = Interconsulta::where('IdAtencion', $request->IdAtencion)->with([
-            'Estancia',
-            'ServicioSolicita',
-            'MedicoSolicita',
-            'Servicio',
-            'Medico',
-        ])->get();
+        $data = Interconsulta::where('IdAtencion', $request->IdAtencion)->get();
         return InterconsultaResource::collection($data);
     }
 
@@ -33,8 +27,8 @@ class InterconsultaController extends Controller
     {
         DB::connection()->beginTransaction();
         try {
-            $interconsulta = (new Interconsulta)->saveData($request);
-            return new InterconsultaResource($interconsulta);
+            $interconsulta = (new Interconsulta())->saveData($request);
+            // return new InterconsultaResource($interconsulta);
             DB::connection()->commit();
             return new InterconsultaResource($interconsulta);
         } catch (\Exception $e) {
@@ -53,8 +47,7 @@ class InterconsultaController extends Controller
     {
         DB::connection()->beginTransaction();
         try {
-            $interconsulta->saveInterconsulta($request);
-            $interconsulta->load(['triajeDiagnosticos.diagnostico']);
+            $interconsulta->saveData($request);
             // return new InterconsultaResource($interconsulta);
             DB::connection()->commit();
             return new InterconsultaResource($interconsulta);
@@ -72,6 +65,20 @@ class InterconsultaController extends Controller
             // return response()->json([ 'deleted' => $deleted ]);
             DB::connection()->commit();
             return response()->json([ 'deleted' => $deleted ]);
+        } catch (\Exception $e) {
+            DB::connection()->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function saveRespuesta(Request $request, Interconsulta $interconsulta)
+    {
+        DB::connection()->beginTransaction();
+        try {
+            $interconsulta->saveRespuesta($request);
+            // return new InterconsultaResource($interconsulta);
+            DB::connection()->commit();
+            return new InterconsultaResource($interconsulta);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);

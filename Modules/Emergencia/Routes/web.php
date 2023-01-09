@@ -20,9 +20,32 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/test', 'TestController@index');
 
 
+    Route::apiResource('/ingresos', 'IngresoController');
+    Route::get('/ingresos/{ingreso}/ticket', 'IngresoController@ticket');
+
+    Route::apiResource('/signos-vitales', 'SignosVitalesController')->parameters([
+        'signos-vitales' => 'signosVitales'
+    ]);
+
+    // TRIAJES
+    Route::apiResource('/triajes', 'TriajeController');
+    // Route::get('/triajes/historial', 'TriajeController@historial');
+    Route::get('/triajes/{triaje}/admision', 'TriajeController@admision');
+    Route::get('/triajes/{triaje}/ficha', 'TriajeController@ficha');
+    // Route::get('/triajes/foto/{IdTriaje}', 'TriajeController@foto');
+    Route::get('/triajes/valores/normales', 'TriajeController@valoresNormales');
+    Route::get('/triajes/reporte/general', 'TriajeController@reporteGeneral');
+
+
+
+
+    Route::apiResource('/ingresos/{ingreso}/signos-vitales', 'SignosVitalesController')->only(['index', 'store', 'update', 'show', 'destroy']);
+    Route::apiResource('/ingresos/{ingreso}/triaje', 'TriajeController')->only(['index', 'store', 'update', 'show', 'destroy']);
+
+
+
     Route::apiResource('/pre/admisiones', 'PreAdmisionController')->only(['index', 'store', 'update', 'show', 'destroy']);
 
-    Route::apiResource('/signos-vitales', 'SignosVitalesController')->only(['update', 'show']);
 
     Route::get('/admision/atenciones', 'AtencionControllerOId@atenciones');
     Route::get('/admision/atenciones/{IdAtencion}', 'AtencionControllerOId@show');
@@ -36,7 +59,6 @@ Route::prefix('emergencia')->group(function() {
     ]);
     Route::get('/admisiones/{atencion}/bill', 'AdmisionController@bill');
     Route::get('/admisiones/{atencion}/historia', 'AdmisionController@historia');
-    Route::get('/admisiones/consulta/triaje-ingreso', 'AdmisionController@consultaTriaje');
     Route::post('/admisiones/{atencion}/cerrar-cuenta', 'AdmisionController@cerrarCuenta');
     Route::get('/admisiones/verificar/hospitalizado', 'AdmisionController@verificarHospitalizado');
 
@@ -104,15 +126,7 @@ Route::prefix('emergencia')->group(function() {
     ])->only(['index', 'store', 'show', 'destroy']);
     Route::put('/estancias/{estancia}/receive', 'EstanciaController@receive');
 
-    // TRIAJES
-    Route::get('/triajes/historial', 'TriajeController@historial');
-    Route::apiResource('/triajes', 'TriajeController')->only(['update', 'show']);
-    Route::get('/triajes/{triaje}/ticket', 'TriajeController@ticket');
-    Route::get('/triajes/{triaje}/ficha', 'TriajeController@ficha');
-    Route::get('/triajes/foto/{IdTriaje}', 'TriajeController@foto');
-    Route::get('/triajes/valores/normales', 'TriajeController@valoresNormales');
-
-    Route::get('/triajes/reporte/general', 'TriajeController@reporteGeneral');
+    
 
 
     // VISITAS ENFERMERIA
@@ -143,8 +157,8 @@ Route::prefix('emergencia')->group(function() {
     // 2023
     // INTERCONSULTAS
     Route::apiResource('/interconsultas', 'InterconsultaController');
-    Route::post('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
-    Route::post('/interconsultas/{interconsulta}/consulta', 'InterconsultaController@saveConsulta');
+    Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
+    Route::put('/interconsultas/{interconsulta}/consulta', 'InterconsultaController@saveConsulta');
 
 
 });

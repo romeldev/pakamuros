@@ -3,74 +3,43 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Exports\ViewExport;
-use App\Models\Admision\TipoEdad;
 use App\Services\Ticket;
-use App\SIGH\Models\Maestra\Edad;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Requests\TriajeRequest;
-use Modules\Emergencia\Http\Resources\TriajeHistorialResource;
 use Modules\Emergencia\Http\Resources\TriajeResource;
 use Modules\Emergencia\Http\Resources\TriajeShowResource;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeValorNormal;
-use Barryvdh\DomPDF\Facade as PDF;
-use Barryvdh\Snappy\Facades\SnappyImage;
 use Barryvdh\Snappy\Facades\SnappyPdf;
 use Carbon\Carbon;
-use Dompdf\Dompdf;
-use Maatwebsite\Excel\Facades\Excel;
 
-class TriajeControllerOLD extends Controller
+class TriajeController0 extends Controller
 {
     public function index(Request $request)
     {
-        $request->validate([
-            'IdTipoServicio' => 'required'
-        ]);
-
-        $itemsPerPage = $request->itemsPerPage?? -1;
-
-        $query = Triaje::with(['servicio', 'empleado'])->where('IdTipoServicio', $request->IdTipoServicio);
-
-        $request->IdTriaje && $query->where('IdTriaje', $request->IdTriaje);
-        // $request->Fecha && $query->whereDate('created_at', '=', Carbon::parse($request->Fecha)->format('d-m-Y'));
-        $request->Fecha && $query->whereDate('created_at', '=', $request->Fecha);
-        $request->NroDocumento && $query->where('NroDocumento', $request->NroDocumento);
-        $request->ApellidosNombres && $query->whereRaw("REPLACE( CONCAT(ApellidoPaterno, ApellidoMaterno, Nombres), ' ', '') LIKE '%$request->ApellidosNombres%'");
-
-        $data = $query->orderBy('created_at', 'desc')->paginate($itemsPerPage);
-
-        return TriajeResource::collection($data);
+        dd('NO IMPLEMENTED INDEX');
     }
 
     public function store(TriajeRequest $request)
     {
-        DB::connection()->beginTransaction();
-        try {
-            $triaje = new Triaje();
-            $triaje->saveData($request);
-            // return new TriajeResource($triaje);
-            DB::connection()->commit();
-            return new TriajeResource($triaje);
-        } catch (\Exception $e) {
-            DB::connection()->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
+        dd('NO IMPLEMENTED STORE');
     }
 
     public function show(Triaje $triaje)
     {
-        return new TriajeShowResource($triaje);
+        $triaje->load(['triajeDiagnosticos.diagnostico']);
+        return new TriajeResource($triaje);
     }
 
     public function update(TriajeRequest $request, Triaje $triaje)
     {
         DB::connection()->beginTransaction();
         try {
-            $triaje->saveData($request);
+            $triaje->saveTriaje($request);
+            $triaje->load(['triajeDiagnosticos.diagnostico']);
             // return new TriajeResource($triaje);
             DB::connection()->commit();
             return new TriajeResource($triaje);
@@ -119,13 +88,7 @@ class TriajeControllerOLD extends Controller
         return TriajeShowResource::collection($triajes);
     }
 
-    public function ticket(Triaje $triaje)
-    {
-        $triaje->load(['servicio', 'empleado']);
-        $view = view('emergencia::tickets.triaje', compact('triaje'));
-        // return $view;
-        return Ticket::generate($view, 76, null, 'Triaje.pdf');
-    }
+    
 
     public function ficha(Request $request, Triaje $triaje)
     {

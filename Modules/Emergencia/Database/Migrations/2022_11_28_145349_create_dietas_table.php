@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateEmDietasTable extends Migration
+class CreateDietasTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateEmDietasTable extends Migration
      */
     public function up()
     {
-        Schema::create('em_dietas', function (Blueprint $table) {
+        Schema::create('dietas', function (Blueprint $table) {
             $table->id('IdDieta');
             $table->string('Descripcion');
         });
@@ -26,6 +26,6 @@ class CreateEmDietasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('em_dietas');
+        Schema::dropIfExists('dietas');
     }
 }

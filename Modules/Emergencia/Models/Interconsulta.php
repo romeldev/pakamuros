@@ -9,7 +9,7 @@ use App\SIGH\Models\Common\Servicio;
 
 class Interconsulta extends ModelBase {
 
-    protected $table = "em_interconsultas";
+    protected $table = "interconsultas";
 
     protected $primaryKey = 'IdInterconsulta';
 
@@ -22,9 +22,7 @@ class Interconsulta extends ModelBase {
     protected $fillable = [
         'Estado',
         'IdAtencion',
-        'IdEstancia',
-        'IdServicioSolicita',
-        'IdMedicoSolicita',
+        'IdEstancia', // tiene el medico y servicio actual
         'IdServicio',
         'IdMedico',
         'MotivoSolicitud',
@@ -42,8 +40,6 @@ class Interconsulta extends ModelBase {
         'Estado' => 'integer',
         'IdAtencion' => 'integer',
         'IdEstancia' => 'integer',
-        'IdServicioSolicita' => 'integer',
-        'IdMedicoSolicita' => 'integer',
         'IdServicio' => 'integer',
         'IdMedico' => 'integer',
 
@@ -51,12 +47,12 @@ class Interconsulta extends ModelBase {
         'FechaRespuesta' => 'datetime',
     ];
 
-    public function getAttributes() {
-        return [
-            'Estado' => self::ESTADO_SOLICITADO,
-            'FechaSolicitud' => now(),
-        ];
-    }
+    // public function getAttributes() {
+    //     return [
+    //         'Estado' => self::ESTADO_SOLICITADO,
+    //         'FechaSolicitud' => now(),
+    //     ];
+    // }
 
     public static function estados()
     {
@@ -75,17 +71,7 @@ class Interconsulta extends ModelBase {
 
     public function estancia()
     {
-        return $this->belongsTo(Estancia::class, 'IdEstancia', 'IdEstancia')->withDefault();
-    }
-
-    public function servicioSolicita()
-    {
-        return $this->belongsTo(Servicio::class, 'IdServicioSolicita', 'IdServicio')->withDefault();
-    }
-
-    public function medicoSolicita()
-    {
-        return $this->belongsTo(Medico::class, 'IdMedicoSolicita', 'IdMedico')->withDefault();
+        return $this->belongsTo(Estancia::class, 'IdEstancia', 'IdEstanciaHospitalaria')->withDefault();
     }
 
     public function servicio()
@@ -103,14 +89,16 @@ class Interconsulta extends ModelBase {
         return $this->hasMany(InterconsultaDiagnostico::class, 'IdInterconsulta', 'IdInterconsulta');
     }
 
-    public function saveSolicitud($request)
+    public function saveData($request)
     {
-        // $this->Estado = Interconsulta::ESTADO_SOLICITADO;
-        // $this->FechaSolicitud = now();
+        if(!$this->IdInterconsulta){
+            $this->Estado = Interconsulta::ESTADO_SOLICITADO;
+            $this->FechaSolicitud = now();
+        }
         $this->IdAtencion = $request->IdAtencion;
         $this->IdEstancia = $request->IdEstancia;
-        $this->IdServicioSolicita = $request->IdServicioSolicita;
-        $this->IdMedicoSolicita = $request->IdMedicoSolicita;
+        $this->IdServicio = $request->IdServicio;
+        $this->IdMedico = $request->IdMedico;
         $this->MotivoSolicitud = $request->MotivoSolicitud;
         $this->save();
         return $this;
@@ -119,8 +107,6 @@ class Interconsulta extends ModelBase {
     public function saveRespuesta($request)
     {
         $this->Estado = $request->Estado;
-        $this->IdServicio = $request->IdServicio;
-        $this->IdMedico = $request->IdMedico;
         $this->MotivoRespuesta = $request->MotivoRespuesta;
         $this->FechaRespuesta = now();
         $this->save();

@@ -133,14 +133,12 @@ class AtencionAdmin extends Atencion {
     public function saveTriaje()
     {
         if( $this->request->IdTriaje ){
-            $triaje = Triaje::find($this->request->IdTriaje);
+            $triaje = Triaje::with(['triajeDiagnosticos.diagnostico'])->find($this->request->IdTriaje);
             $triaje->IdAtencion = $this->IdAtencion;
             $triaje->save();
 
             // dd('triaje', $triaje->toArray());
-
             // $triaje->update(['IdAtencion' => $this->IdAtencion]);
-
             // Copiamos los diagnosticos de triaje a la atencion
             foreach($triaje->triajeDiagnosticos as $triajeDiagnostico)
             {

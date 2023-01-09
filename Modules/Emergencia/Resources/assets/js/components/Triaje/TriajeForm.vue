@@ -187,9 +187,9 @@
 </template>
 
 <script>
-import Diagnosticos from './Diagnosticos.vue'
+import Diagnosticos from '../Ingreso/Diagnosticos.vue'
 import InfoPaciente from './InfoPaciente.vue'
-import InfoSignosVitales from './InfoSignosVitales.vue'
+import InfoSignosVitales from '../Ingreso/InfoSignosVitales.vue'
 
 
 export default {

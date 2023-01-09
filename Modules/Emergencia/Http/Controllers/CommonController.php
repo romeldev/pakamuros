@@ -494,7 +494,7 @@ class CommonController extends Controller
     }
 
     // OK
-    public function getMetaPreAdminForm($request) {
+    public function getMetaIngresoForm($request) {
         $IdTipoServicio = $request->IdTipoServicio;
         $data['edades'] = Edad::displaySelect();
         $data['sexos'] = Sexo::displaySelect();
@@ -576,6 +576,12 @@ class CommonController extends Controller
     public function getMetaVisitaMedicaForm($request)
     {
         $data['dietas'] = Dieta::displaySelect();
+        return response()->json($data);
+    }
+
+    public function getMetaInterconsultaSolicitudForm($request)
+    {
+        $data['servicios'] = Servicio::where('IdTipoServicio', $request->IdTipoServicio)->displaySelect();
         return response()->json($data);
     }
 }

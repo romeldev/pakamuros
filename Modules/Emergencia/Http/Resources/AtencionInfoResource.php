@@ -14,6 +14,14 @@ class AtencionInfoResource extends JsonResource
      */
     public function toArray($request)
     {
+        $this->load([
+            'estancias.servicio',
+            'estancias.medicoEnvia.empleado',
+            'estancias.medicoRecibe.empleado',
+            'estancias.cama',
+            'estancias.diagnostico',
+        ]);
+        
         return [
             'IdPaciente' => $this->IdPaciente,
 
@@ -89,23 +97,7 @@ class AtencionInfoResource extends JsonResource
             'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
             'TipoReferenciaOrigen' => $this->datosAdicionales->tipoReferenciaOrigen->Descripcion,
 
-            'estancias' => $this->estancias->map(function($estancia) {
-                return [
-                    'IdEstanciaHospitalaria' => $estancia->IdEstanciaHospitalaria,
-                    'Secuencia' => $estancia->Secuencia,
-                    'IdCama' => $estancia->IdCama,
-                    'IdServicio' => $estancia->IdServicio,
-                    'IdMedicoEnvia' => $estancia->IdMedicoEnvia,
-                    'IdMedicoRecibe' => $estancia->IdMedicoRecibe,
-                    'IdDiagnostico' => $estancia->IdDiagnostico,
-
-                    'Cama' => $estancia->cama->Codigo,
-                    'Servicio' => $estancia->servicio->Nombre,
-                    'Diagnostico' => $estancia->diagnostico,
-                    'MedicoEnvia' => $estancia->medicoEnvia->empleado->ApellidosNombres,
-                    'MedicoRecibe' => $estancia->medicoRecibe->empleado->ApellidosNombres,
-                ];
-            }),
+            'estancias' => EstanciaResource::collection($this->estancias),
 
             'paciente' => new PacienteShowResource($this->paciente),
         ];

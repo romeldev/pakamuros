@@ -16,17 +16,15 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <!-- IdServicioIngreso -->
+                    <!-- IdServicio -->
                     <v-col cols="12">
                         <v-select dense
                             :items="meta.servicios"
-                            item-value="IdServicio"
-                            item-text="Nombre"
-                            :label="`Servicio ${form.IdServicioIngreso||''}`"
-                            v-model="form.IdServicioIngreso"
+                            :label="`Servicio ${form.IdServicio||''}`"
+                            v-model="form.IdServicio"
                             hide-details="auto"
-                            :error="form.errors.has('IdServicioIngreso')"
-                            :error-messages="form.errors.get('IdServicioIngreso')"
+                            :error="form.errors.has('IdServicio')"
+                            :error-messages="form.errors.get('IdServicio')"
                             @change="handleServicio"
                         ></v-select>
                     </v-col>
@@ -52,7 +50,6 @@
                             hide-details="auto"
                             :error="form.errors.has('MotivoSolicitud')"
                             :error-messages="form.errors.get('MotivoSolicitud')"
-                            readonly
                         ></v-textarea>
                     </v-col>
                 </v-row>
@@ -89,6 +86,10 @@
 <script>
 
 export default {
+    props: {
+        IdTipoServicio: { type: Number },
+    },
+
     data() {
         return {
             icon: 'mdi-handshake',
@@ -99,8 +100,8 @@ export default {
                 IdInterconsulta: null,
                 IdAtencion: null,
                 IdEstancia: null,
-                IdServicioSolicita: null,
-                IdMedicoSolicita: null,
+                IdServicio: null,
+                IdMedico: null,
                 MotivoSolicitud: null,
             }),
 
@@ -136,10 +137,12 @@ export default {
 
             if(!this.loadedMeta) this.getMeta()
 
+            const itemTmp = JSON.parse(JSON.stringify(item))
+
+            this.form.fill(itemTmp)
+
             if(action!='create'){
-                this.form.fill(JSON.parse(JSON.stringify(item)))
-            }else {
-                this.form.IdVisitaMedica = item.IdVisitaMedica
+                this.getMedicosPorServicio()
             }
         },
 
@@ -167,7 +170,10 @@ export default {
         async getMeta() {
             try {
                 this.loadingMeta = true
-                const params = { service: 'getMetaAtencionDiagnosticoForm' }
+                const params = {
+                    service: 'getMetaInterconsultaSolicitudForm',
+                    IdTipoServicio: this.IdTipoServicio,
+                }
                 const {data} = await this.form.get('/emergencia/common', {params})
                 this.meta = data
                 this.loadedMeta = true
@@ -184,7 +190,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/visita-diagnosticos`: `/emergencia/visita-diagnosticos/${this.form.IdVisitaDiagnostico}`
+                const url = method=='POST'? `/emergencia/interconsultas`: `/emergencia/interconsultas/${this.form.IdInterconsulta}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){

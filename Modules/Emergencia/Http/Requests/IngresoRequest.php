@@ -2,14 +2,10 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Servicio;
 use Illuminate\Foundation\Http\FormRequest;
-use Modules\Emergencia\Models\Triaje;
-use Modules\Emergencia\Models\TriajeValorNormal;
-use Modules\Emergencia\Models\TriajeVariable;
 
-class PreAdmisionRequest extends FormRequest
+class IngresoRequest extends FormRequest
 {
     /**
      * Determina si el usuario tiene autorización

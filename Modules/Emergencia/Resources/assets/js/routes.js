@@ -23,6 +23,13 @@ export default [
         component: require('@moduleEmer/views/atenciones').default,
     },
 
+     //INGRESOS
+     {
+        path: "/spa/emergencia/ingresos",
+        name: "emer.ingresos",
+        component: require('@moduleEmer/views/ingresos').default,
+    },
+
     // ANTENCION
     {
         path: "/spa/emergencia/atencion/:id",
@@ -88,12 +95,6 @@ export default [
         path: "/spa/emergencia/atenciones/:id/visitas-medicas",
         name: "emer.visitas-medicas",
         component: require('@moduleEmer/views/visitas-medicas').default,
-    },
-    // TRIAJE
-    {
-        path: "/spa/emergencia/triajes",
-        name: "emer.triajes",
-        component: require('@moduleEmer/views/triajes').default,
     },
     {
         path: "/spa/emergencia/example",

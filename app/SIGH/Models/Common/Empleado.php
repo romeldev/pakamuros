@@ -61,9 +61,13 @@ class Empleado extends ModelSIGH {
         return $this->belongsTo(TipoEmpleado::class, 'IdTipoEmpleado', 'IdTipoEmpleado');
     }
 
-
     public function empleadoCargos()
     {
         return $this->hasMany(EmpleadoCargo::class, 'idEmpleado', 'IdEmpleado');
+    }
+
+    public function medico()
+    {
+        return $this->hasOne(Medico::class, 'IdEmpleado', 'IdEmpleado');
     }
 }

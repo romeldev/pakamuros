@@ -5,7 +5,6 @@
 
     @include('pdf.common.header_ticket', ['logo' => false])
 
-
     <style>
         .tr-border-bottom td {
             border-bottom: 1px dotted;
@@ -18,8 +17,6 @@
             width: 100%;
             border-collapse: collapse;
         }
-
-
     </style>
 
     <br>
@@ -28,7 +25,7 @@
         <thead>
             <tr class="tr-border-top tr-border-bottom">
                 <td colspan="4" class="text-center text-bold">
-                    TRIAJE #{{ $triaje->IdTriaje }}
+                    INGRESO #{{ $ingreso->IdIngreso }}
                 </td>
             </tr>
         </thead>
@@ -36,31 +33,28 @@
         <tbody>
             <tr>
                 <td class="text-bold width-80">ORIGEN:</td>
-                <td>{{ $triaje->origenAtencion->Descripcion }}</td>
+                <td>{{ $ingreso->origenAtencion->Descripcion }}</td>
             </tr>
             <tr>
                 <td class="text-bold width-80">PACIENTE:</td>
-                <td colspan="3">{{ $triaje->ApellidosNombres  }}</td>
+                <td colspan="3">{{ $ingreso->ApellidosNombres  }}</td>
             </tr>
             <tr>
                 <td class="text-bold width-80">EDAD:</td>
-                <td>{{ $triaje->EdadText }}</td>
+                <td>{{ $ingreso->EdadDescripcion }}</td>
                 <td class="text-bold text-right width-80">SEXO:</td>
-                <td>{{ $triaje->TipoSexo->Descripcion  }}</td>
+                <td>{{ $ingreso->TipoSexo->Descripcion  }}</td>
             </tr>
             <tr class="tr-border-bottom">
                 <td class="text-bold width-80">FECHA:</td>
-                <td colspan="3">{{ $triaje->created_at->format('d/m/Y h:i A') }}</td>
+                <td colspan="3">{{ $ingreso->FechaCreacion->format('d/m/Y h:i A') }}</td>
             </tr>
-
 
             <tr class="tr-border-top">
                 <td colspan="4" class="text-right">
                     Usuario: {{ ucfirst(auth()->user()->Usuario) }}
                 </td>
             </tr>
-
-
         </tbody>
     </table>
 @endsection

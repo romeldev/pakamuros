@@ -106,12 +106,6 @@ class AtencionController extends Controller
 
     public function info(Atencion $atencion)
     {
-        $atencion->load([
-            'estancias.servicio',
-            'estancias.medicoRecibe.empleado',
-            'estancias.cama',
-            'estancias.diagnostico',
-        ]);
         return new AtencionInfoResource($atencion);
     }
 

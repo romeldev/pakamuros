@@ -5,6 +5,7 @@ namespace Modules\Emergencia\Http\Requests;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Servicio;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Emergencia\Models\Ingreso;
 use Modules\Emergencia\Models\Triaje;
 
 class TriajeRequest extends FormRequest
@@ -25,7 +26,7 @@ class TriajeRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'IdTriaje' => 'required',
+            'IdIngreso' => 'required',
             'IdEmpleado' => 'required',
             'TipoAtencion' => [ 'required', 'in:'.Triaje::tiposAtencion()->implode('value', ',') ],
             'IdTipoGravedad' => 'required',
@@ -57,10 +58,10 @@ class TriajeRequest extends FormRequest
             $validator->after(function ($validator) {
                 $diagnosticos = Diagnostico::whereIn('IdDiagnostico', collect($this->diagnosticos)->pluck('IdDiagnostico'))->get();
 
-                $triaje = Triaje::find($this->IdTriaje);
-                $IdTipoSexo = $triaje->IdTipoSexo;
-                $IdTipoEdad = $triaje->IdTipoEdad;
-                $Edad = $triaje->Edad;
+                $ingreso = Ingreso::find($this->IdIngreso);
+                $IdTipoSexo = $ingreso->IdTipoSexo;
+                $IdTipoEdad = $ingreso->IdTipoEdad;
+                $Edad = $ingreso->Edad;
 
                 foreach($this->diagnosticos as $index => $tDiagnostico)
                 {
@@ -72,7 +73,7 @@ class TriajeRequest extends FormRequest
                 }
 
                 if( $this->TipoAtencion == Triaje::TA_CONSULTA_RAPIDA){
-                    $servicio = Servicio::find($triaje->IdServicioTriaje);
+                    $servicio = Servicio::find($ingreso->IdServicioTriaje);
                     if( $errors = $servicio->validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad)){
                         foreach($errors as $key => $message) $validator->errors()->add('IdServicioTriaje', $message);
                     }

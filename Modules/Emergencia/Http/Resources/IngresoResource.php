@@ -4,7 +4,7 @@ namespace Modules\Emergencia\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class PreAdmisionResource extends JsonResource
+class IngresoResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -15,14 +15,9 @@ class PreAdmisionResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdTriaje' => $this->IdTriaje,
+            'IdIngreso' => $this->IdIngreso,
             'IdServicioTriaje' => $this->IdServicioTriaje,
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
-
-            // OF CONTROL
-            'IdTipoServicio' => $this->IdTipoServicio,
-
-            //PACIENTE
             'IdSiaSis' => $this->IdSiaSis,
             'IdDocIdentidad' => $this->IdDocIdentidad,
             'NroDocumento' => $this->NroDocumento,
@@ -30,27 +25,25 @@ class PreAdmisionResource extends JsonResource
             'ApellidoMaterno' => $this->ApellidoMaterno,
             'Nombres' => $this->Nombres,
             'IdTipoEdad' => $this->IdTipoEdad,
-            'IdTipoSexo' => $this->IdTipoSexo,
             'Edad' => $this->Edad,
+            'IdTipoSexo' => $this->IdTipoSexo,
             'FechaNacimiento' => $this->FechaNacimiento,
             'Telefono' => $this->Telefono,
-            'Acompaniante' => $this->Acompaniante,
             'AcompanianteParentesco' => $this->AcompanianteParentesco,
-            'created_at' => $this->created_at,
-
-            // CALCULADOS
-            'EdadText' => $this->EdadText,
-            'ApellidosNombres' => $this->ApellidosNombres,
-
-            // RELACIONES
-            'ServicioTriaje' => $this->servicioTriaje->Nombre,
-            'OrigenAtencion' => $this->origenAtencion->Descripcion,
-            'DocIdentidad' => $this->docIdentidad->Descripcion,
-            'TipoEdad' => $this->tipoEdad->Descripcion,
-            'TipoSexo' => $this->tipoSexo->Descripcion,
-            'DocIdentidad' => $this->docIdentidad->Descripcion,
-
+            'AcompanianteNombre' => $this->AcompanianteNombre,
+            'IdUsuario' => $this->IdUsuario,
             'IdAtencion' => $this->IdAtencion,
+
+            'FechaCreacion' => $this->FechaCreacion,
+            'ApellidosNombres' => $this->ApellidosNombres,
+            'EdadDescripcion' => $this->EdadDescripcion,
+            // RELACIONES
+            'TipoSexo' => $this->TipoSexo->Descripcion,
+            'DocIdentidad' => $this->DocIdentidad->Descripcion,
+            'ServicioTriaje' => $this->ServicioTriaje->Nombre,
+            'IdSigno' => $this->SignosVitales->IdSigno,
+            'IdTriaje' => $this->Triaje->IdTriaje,
+            'IdAtencion' => $this->Triaje->IdAtencion,
         ];
     }
 }

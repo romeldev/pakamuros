@@ -113,7 +113,8 @@ export default {
                 params: { IdAtencion },
             }).then( data => {
                 commit('SET_ATENCION', data)
-                dispatch('getEstancias')
+                commit('SET_ESTANCIAS', data.estancias)
+                // dispatch('getEstancias')
             })
         },
 
