@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\TokenRequest;
+use App\Models\Sanctum\PersonalAccessToken;
 use Illuminate\Http\Request;
 use App\User;
-use Laravel\Sanctum\PersonalAccessToken;
 
 class TokenController extends Controller
 {
