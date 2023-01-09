@@ -5,5 +5,5 @@ use Laravel\Sanctum\PersonalAccessToken as SanctumPersonalAccessToken;
 
 class PersonalAccessToken extends SanctumPersonalAccessToken
 {
-    protected $connection = 'sqlsrv_sigh';
+    protected $connection = 'sqlsrv';
 }
