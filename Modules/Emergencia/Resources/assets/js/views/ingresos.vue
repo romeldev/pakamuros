@@ -2,7 +2,7 @@
     <div class="pt-3">
         <IngresoForm
             ref="IngresoForm"
-            :IdTipoServicio="IdTipoServicio" 
+            :IdTipoServicio="IdTipoServicio"
             @submited="$refs.IngresoList.updateItem($event)"
         />
 
@@ -14,10 +14,16 @@
             @click:crud-triaje="$refs.TriajeForm.openForm($event)"
         />
 
-        <SignosVitalesForm ref="SignosVitalesForm"/>
+        <SignosVitalesForm
+            ref="SignosVitalesForm"
+            @submited="$refs.IngresoList.updateItemSV($event)"
+        />
 
-        <TriajeForm ref="TriajeForm" :IdTipoServicio="IdTipoServicio"/>
-
+        <TriajeForm
+            ref="TriajeForm"
+            :IdTipoServicio="IdTipoServicio"
+            @submited="$refs.IngresoList.updateItemTriaje($event)"
+        />
     </div>
 </template>
 

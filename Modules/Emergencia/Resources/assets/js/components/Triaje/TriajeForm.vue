@@ -364,7 +364,7 @@ export default {
                 this.autoSelectMedico()
             }
 
-            
+
         },
 
         autoSelectMedico() {

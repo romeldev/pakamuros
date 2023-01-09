@@ -281,7 +281,7 @@ export default {
         },
 
         tieneTriaje() {
-            return this.form.diagnosticos.length>0
+            return this.form.IdTriaje>0
         }
     },
 
@@ -427,7 +427,9 @@ export default {
                     IdServicioIngreso: this.IdServicioIngreso,
                     IdClasificacionDx: 2,
                 }
+
                 const {data} = await this.form.get('/emergencia/common', {params})
+
                 this.meta = data
 
                 this.loadedMeta = true

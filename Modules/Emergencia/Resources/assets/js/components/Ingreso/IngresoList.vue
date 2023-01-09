@@ -344,6 +344,18 @@ export default {
             }
         },
 
+        updateItemSV(data) {
+            const signo = data.item
+            let ingreso = this.items.find(x => x.IdIngreso == signo.IdIngreso)
+            ingreso.IdSigno = signo.IdSigno
+        },
+
+        updateItemTriaje(data) {
+            const triaje = data.item
+            let ingreso = this.items.find(x => x.IdIngreso == triaje.IdIngreso)
+            ingreso.IdTriaje = triaje.IdTriaje
+        },
+
         generateTicket(item) {
             const url = `/emergencia/triajes/${item.IdIngreso}/ticket`
             window.open(url,'_blank');

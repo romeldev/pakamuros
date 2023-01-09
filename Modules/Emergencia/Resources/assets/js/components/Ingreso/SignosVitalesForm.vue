@@ -308,17 +308,20 @@ export default {
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/signos-vitales`: `/emergencia/signos-vitales/${this.form.IdSigno}`
                 const { data } = await this.form.submit(method, url)
+
+                this.$emit('submited', { item: data.data })
+
                 // return
-                if( this.action== 'create'){
-                    this.$toast('success', 'Signos Vitales Registrados!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                }else if( this.action== 'edit'){
-                    this.$toast('success', 'Signos Vitales Actualizados!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                }else if( this.action== 'delete'){
-                    this.$toast('info', 'Signos Vitales Eliminados!')
-                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
-                }
+                // if( this.action== 'create'){
+                //     this.$toast('success', 'Signos Vitales Registrados!')
+                //     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                // }else if( this.action== 'edit'){
+                //     this.$toast('success', 'Signos Vitales Actualizados!')
+                //     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                // }else if( this.action== 'delete'){
+                //     this.$toast('info', 'Signos Vitales Eliminados!')
+                //     this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                // }
                 this.closeForm()
             } catch (error) {
                 this.$toast('error', error.message)
