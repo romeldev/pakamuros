@@ -9,11 +9,13 @@ use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
 use App\Models\SisFiliacion as ModelsSisFiliacion;
 use App\Services\SISFiliacionService;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Farmacia\Saldo;
@@ -440,26 +442,106 @@ class BuscarController extends Controller
             // 'IdCuentaAtencion' => 'required'
         ]);
 
-        if($request->IdPuntoCarga==0){
-            $data = DB::connection('sigh')->select('exec CatalogoServiciosSeleccionarSoloConPreciosEnSIS');
-            $data = collect($data)->unique('IdProducto')->values();
-        }else{
-            $data = DB::connection('sigh')->select(
-                'exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular ?, ?',
-                [$request->IdPuntoCarga, $request->IdCuentaAtencion?? 0]
-            );
-            $data = collect($data)->unique('IdProducto')->values();
-        }
-        // exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular 21,13
+        $IdPuntoCarga = $request->IdPuntoCarga;
+        $IdCuentaAtencion = $request->IdCuentaAtencion?? null;
+        // $IdCuentaAtencion = null;
 
-        return response()->json(['procedimientos' => $data]);
+        $atencion = Atencion::firstWhere('IdCuentaAtencion', $IdCuentaAtencion);
+
+        $IdFuenteFiananciamiento = $atencion? $atencion->idFuenteFinanciamiento: 0;
+
+        $query = CatalogoServicio::where('idEstado', '<>', 0)
+            ->where('EsCPT', 1)
+            ->whereHas('puntos', function($query) use($IdPuntoCarga) {
+                return $query->where('idPuntoCarga', $IdPuntoCarga);
+            })
+            ->with(['puntos' => function($query) use($IdPuntoCarga) {
+                return $query->where('idPuntoCarga', $IdPuntoCarga);
+            }]);
+
+        // $IdFuenteFiananciamiento=5;
+
+        if($IdFuenteFiananciamiento==0){ // COMO SI FUERA SIS -  sis
+            $query->whereHas('precios', function($query){
+                return $query->where('IdTipoFinanciamiento', 2)
+                    ->where(function($query){
+                        return $query->where('PrecioUnitario', '>', 0)
+                            ->orWhere('SeUsaSinPrecio', '<>', 0);
+                    });
+            })
+            ->with(['precios' => function($query){
+                return $query->where('IdTipoFinanciamiento', 2)
+                    ->where(function($query){
+                        return $query->where('PrecioUnitario', '>', 0)
+                            ->orWhere('SeUsaSinPrecio', '<>', 0);
+                    });
+            }]);
+        }else if($IdFuenteFiananciamiento==3) {   // SIS - sis
+            $query->whereHas('precios', function($query){
+                return $query->where('IdTipoFinanciamiento', 2)
+                    ->where(function($query){
+                        return $query->where('PrecioUnitario', '>', 0)
+                            ->orWhere('SeUsaSinPrecio', '<>', 0);
+                    });
+            })
+            ->with(['precios' => function($query){
+                return $query->where('IdTipoFinanciamiento', 2)
+                    ->where(function($query){
+                        return $query->where('PrecioUnitario', '>', 0)
+                            ->orWhere('SeUsaSinPrecio', '<>', 0);
+                    });
+            }]);
+        }else if($IdFuenteFiananciamiento==4) { // SOAT - seguros la positiva
+            $query->whereHas('precios', function($query){
+                return $query->where('IdTipoFinanciamiento', 19);
+            })
+            ->with(['precios' => function($query){
+                return $query->where('IdTipoFinanciamiento', 19);
+            }]);
+        }else { // OTROS (particular, etc...) OTROS - particular
+            $query->whereHas('precios', function($query){
+                return $query->where('IdTipoFinanciamiento', 1);
+            })
+            ->with(['precios' => function($query){
+                return $query->where('IdTipoFinanciamiento', 1);
+            }]);
+        }
+
+        $data = $query->orderBy('Nombre')->get();
+
+        // $data = DB::connection('sigh')->select(
+        //     'exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular ?, ?',
+        //     [$request->IdPuntoCarga, $request->IdCuentaAtencion?? 0]
+        // );
+        // $data = collect($data)->unique('IdProducto')->values();
+
+
+        return response()->json(['data' => $data]);
     }
 
     public function searchProcedimientosPreciosSIS(Request $request)
     {
-        $data = DB::connection('sigh')->select('exec CatalogoServiciosSeleccionarSoloConPreciosEnSIS');
-        $data = collect($data)->unique('IdProducto')->values();
-        return response()->json(['procedimientos' => $data]);
+        // $data = DB::connection('sigh')->select('exec CatalogoServiciosSeleccionarSoloConPreciosEnSIS');
+        // $data = collect($data)->unique('IdProducto')->values();
+
+        $data = CatalogoServicio::where('esCPT', 1)
+        ->whereHas('precios', function($query){
+            return $query->where('IdTipoFinanciamiento', 2)
+                ->where(function($query){
+                    return $query->where('PrecioUnitario', '>', 0)
+                        ->orWhere('SeUsaSinPrecio', true);
+                });
+        })
+        ->with(['precios' => function($query){
+            return $query->where('IdTipoFinanciamiento', 2)
+                ->where(function($query){
+                    return $query->where('PrecioUnitario', '>', 0)
+                        ->orWhere('SeUsaSinPrecio', true);
+                });
+        }])
+        ->orderBy('Nombre')
+        ->get();
+        return response()->json(['data' => $data]);
     }
 
     public function searchMedicamentos(Request $request)

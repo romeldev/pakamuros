@@ -152,10 +152,7 @@ export default {
                     ...this.form.data()
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
-                this.items = data.procedimientos.map( x => {
-                    x.IdProducto = parseInt(x.IdProducto)
-                    return x;
-                })
+                this.items = data.data
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

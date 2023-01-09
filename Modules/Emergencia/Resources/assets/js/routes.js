@@ -75,6 +75,11 @@ export default [
                 name: "emer.atencion.interconsultas",
                 component: require('@moduleEmer/views/atencion/interconsultas').default,
             },
+            {
+                path: "solicitudes",
+                name: "emer.atencion.solicitudes",
+                component: require('@moduleEmer/views/atencion/solicitudes').default,
+            },
         ]
     },
 

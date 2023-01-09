@@ -433,6 +433,8 @@ export default {
             this.form.IdCausaExternaMorbilidad = item.IdCausaExternaMorbilidad
             this.form.IdMedicoIngreso = item.IdMedico
 
+            this.$refs.AtencionCausasEM.loadDataSelects()
+
             this.getMedicosPorEspecialidad()
             // this.getMedicosPorServicio()
 
@@ -594,6 +596,12 @@ export default {
             this.action = action
             this.index = index
 
+            this.$nextTick( () => {
+                // this.$refs.BuscarTriaje.form.reset()
+                // this.$refs.BuscarTriaje.form.clear()
+                this.$refs.AtencionCausasEM.resetCombos()
+            })
+
             if(action!='create'){
                 this.IdAtencion = item.IdAtencion
                 this.getItem()
@@ -603,10 +611,7 @@ export default {
 
             !this.loadedMeta && this.getMeta()
 
-            // this.$nextTick( () => {
-            //     this.$refs.BuscarTriaje.form.reset()
-            //     this.$refs.BuscarTriaje.form.clear()
-            // })
+
         },
 
         closeForm(){

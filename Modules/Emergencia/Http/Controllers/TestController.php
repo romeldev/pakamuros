@@ -41,6 +41,8 @@ use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeVariable;
 use PHPJasper\PHPJasper;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\RecetaM;
+use App\SIGH\Models\Common\RecetaP;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Sexo;
 use Modules\Emergencia\Models\Interconsulta;
@@ -48,13 +50,10 @@ use Modules\Emergencia\Models\Interconsulta;
 class TestController extends Controller
 {
     public function index(Request $request)
-    {
-        // return $this->reporteRecetaMedicamentos($request);
+    {   
+        
 
-        $interconsulta = new Interconsulta();
-
-        dd($interconsulta->toArray());
-
+        dd($items->count());
     }
 
     public function reporteRecetaMedicamentos($request)

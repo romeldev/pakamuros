@@ -54,6 +54,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 
 class CommonController extends Controller
 {
@@ -582,6 +583,12 @@ class CommonController extends Controller
     public function getMetaInterconsultaSolicitudForm($request)
     {
         $data['servicios'] = Servicio::where('IdTipoServicio', $request->IdTipoServicio)->displaySelect();
+        return response()->json($data);
+    }
+
+    public function getMetaRecetaProcList($request)
+    {
+        $data['puntosCarga'] = PuntoCarga::recetasProcedimientos()->displaySelect();
         return response()->json($data);
     }
 }

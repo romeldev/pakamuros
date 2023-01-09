@@ -32,15 +32,20 @@ class CatalogoServicio extends ModelSIGH {
     ];
 
     protected $casts = [
-        'IdServicioGrupo',
-        'IdServicioSubGrupo',
-        'IdServicioSeccion',
-        'IdServicioSubSeccion',
-        'IdPartida',
-        'IdCentroCosto',
-        'idOpcs',
-        'idEstado',
-        'idProveedor',
+        'IdServicioGrupo' => 'integer',
+        'IdServicioSubGrupo' => 'integer',
+        'IdServicioSeccion' => 'integer',
+        'IdServicioSubSeccion' => 'integer',
+        'IdPartida' => 'integer',
+        'IdCentroCosto' => 'integer',
+        'idOpcs' => 'integer',
+        'idEstado' => 'integer',
+        'idProveedor' => 'integer',
+    ];
+
+    public $appends = [
+        'Nombre',
+        'NombreMINSA',
     ];
 
     public function financiamientos()
@@ -51,5 +56,19 @@ class CatalogoServicio extends ModelSIGH {
     public function precios()
     {
         return $this->hasMany(CatalogoServicioHosp::class, 'IdProducto', 'IdProducto');
+    }
+
+    public function puntos()
+    {
+        return $this->hasMany(CatalogoServicioPto::class, 'idProducto', 'IdProducto');
+    }
+
+    public function getNombreAttribute()
+    {
+        return trim($this->attributes['Nombre']);
+    }
+    public function getNombreMINSAAttribute()
+    {
+        return trim($this->attributes['NombreMINSA']);
     }
 }

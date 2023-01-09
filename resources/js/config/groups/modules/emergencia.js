@@ -5,8 +5,8 @@ export default {
     items: [
         {
             icon: "mdi-stethoscope",
-            title: "I.Triaje",
-            to: { name: "emer.triajes" },
+            title: "Ingreso Triaje",
+            to: { name: "emer.ingresos" },
             clave: "IngresoTriajeE",
         },
         {
