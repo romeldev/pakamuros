@@ -87,11 +87,24 @@ class CajaComprobantePago extends Model
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$serie', @NroDocumento='$correlativo';");
     }
 
+    public function getTipDocAttribute($value)
+    {
+        //REMOVE SPACES
+        return strlen(trim($value)) == 11 ? 'RUC' : 'DNI';
+    }
+
+    public function getNumDocRawAttribute($value)
+    {
+        //REMOVE SPACES
+        return $this->attributes["RUC"];
+    }
+
     public function getRUCAttribute($value)
     {
         //REMOVE SPACES
         return strlen(trim($value)) == 11 ? trim($value) : null;
     }
+
     public function getDNIAttribute()
     {
         //REMOVE SPACES

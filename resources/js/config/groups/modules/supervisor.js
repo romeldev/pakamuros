@@ -4,9 +4,9 @@ export default {
     title: "Supervisor",
     items: [
         {
-            icon: "mdi-monitor-eye",
-            title: "Supervisor",
-            to: { name: "supervisor-usuarios" },
+            icon: "mdi-shield-key-outline",
+            title: "Tokens",
+            to: { name: "supervisor.tokens" },
             clave: "Empleado",
         },
     ],

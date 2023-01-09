@@ -59,7 +59,7 @@ Route::get('/spa/{any}', 'SpaController@index')->name('spa')->where('any', '.*')
 
 
 Route::group(['prefix' => 'quirurgico', 'namespace' => 'Quirurgico'], function () {
-    Route::get('prueba', 'PruebaController@prueba');
+    //Route::get('prueba', 'PruebaController@prueba');
 });
 
 Route::group(['prefix' => 'comprobantes', 'namespace' => 'Facturacion'], function () {
@@ -123,6 +123,14 @@ Route::group(['prefix' => 'api/sis', 'namespace' => 'SSis'], function () {
 
 
 Route::get('common','CommonController@index');
+
+
+Route::group(['prefix' => 'supervisor'], function () {
+    Route::get('tokens', 'Auth\TokenController@tokens');
+    Route::post('tokens', 'Auth\TokenController@store');
+    Route::delete('tokens/{id}', 'Auth\TokenController@destroy');
+});
+
 
 
 //Facturacion

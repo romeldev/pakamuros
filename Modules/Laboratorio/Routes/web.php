@@ -46,6 +46,7 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
         Route::post('listar-tipos-numeracion-historia', 'LabCommonController@listarTiposNumeracionHistoria');
         Route::post('atenciones-selecionar-por-cuenta', 'LabCommonController@atencionesSelecionarPorCuenta');
         Route::post('registrar-orden', 'LabCommonController@registrarOrden');
+        Route::get('/','CommonController@index');
     });
 
     Route::get('buscar/caja-comprobante', 'LaboratorioController@BuscarComprobantesPorNroSerie');

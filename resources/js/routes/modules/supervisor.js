@@ -1,7 +1,7 @@
 export default [
     {
-        path: "/spa/supervisor/usuarios",
-        name: "supervisor-usuarios",
-        component: require('../../views/supervisor/Index.vue').default,
+        path: "/spa/supervisor/tokens",
+        name: "supervisor.tokens",
+        component: require('../../views/supervisor/tokens/Index.vue').default,
     },
 ];

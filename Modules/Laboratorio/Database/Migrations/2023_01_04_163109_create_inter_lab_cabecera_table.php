@@ -1,0 +1,49 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateInterLabCabeceraTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('InterLabCabecera', function (Blueprint $table) {
+            $table->bigIncrements('identificador');
+            $table->string('num_orden', 40);
+            $table->string('Historia', 10)->nullable();
+            $table->string('PacienteEmail', 100)->nullable();
+            $table->string('PacienteFiliacion', 100);
+            $table->integer('PacienteId')->nullable();
+            $table->integer('PacienteTipoDocumento');
+            $table->string('PacienteDocumento', 20);
+            $table->string('aPaterno', 200);
+            $table->string('aMaterno', 200);
+            $table->string('primerNombre', 200);
+            $table->string('segundoNombre', 200);
+            $table->string('sexo', 1)->nullable();
+            $table->date('fechaNacimiento')->nullable();
+            $table->string('cama', 20)->nullable();
+            $table->string('dxCodigo', 20)->nullable();
+            $table->string('dx', 300)->nullable();
+            $table->string('medicoDNI', 11)->nullable();
+
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('InterLabCabecera');
+    }
+}
