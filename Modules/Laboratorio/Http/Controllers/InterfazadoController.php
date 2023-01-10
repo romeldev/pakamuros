@@ -12,7 +12,6 @@ use Modules\Laboratorio\Models\InterLabDetalle;
 class InterfazadoController extends Controller
 {
     public function store(Request $request){
-        //dd($request->all());
         try {
             DB::beginTransaction();
             $cab = InterLabCabecera::create($request->all());

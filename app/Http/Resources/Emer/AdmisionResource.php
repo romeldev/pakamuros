@@ -50,6 +50,7 @@ class AdmisionResource extends JsonResource
             "FuenteFinanciamiento" => needle($this->fuenteFinanciamiento_sgh)->Descripcion,
             "IdEstado" => $estadosCuenta->IdEstado,
             "Estado" => $estadosCuenta->Descripcion,
+            'EstadoColor' => $estadosCuenta->IdEstado == 1 ? 'success' : ($estadosCuenta->IdEstado == 9 ? 'error' : 'warning'),
             "tipoAlta" => needle($tipoAlta)->Descripcion,
             "estancias" => $estancias,
             "empleado_text" => $this->empleado_text,

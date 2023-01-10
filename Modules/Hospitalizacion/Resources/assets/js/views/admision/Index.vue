@@ -148,11 +148,7 @@
           </div>
         </template>
         <template slot="Estado" slot-scope="{ item }">
-          <v-chip
-            label
-            small
-            outlined
-            :color="item.IdEstado == 1 ? 'success' : ''"
+          <v-chip label small outlined :color="item.EstadoColor"
             >{{ item.Estado }}
           </v-chip>
         </template>
