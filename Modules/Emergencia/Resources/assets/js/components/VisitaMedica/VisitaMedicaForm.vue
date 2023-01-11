@@ -23,9 +23,6 @@
                         <v-tab href="#tab-diagnosticos" :disabled="action=='create'">
                             Diagnosticos
                         </v-tab>
-                        <v-tab href="#tab-recetas" :disabled="action=='create'">
-                            Solicitudes y Recetas
-                        </v-tab>
                         <!-- <v-tab href="#tab-indicaciones" :disabled="action=='create'">
                             Indicaciones Medicas
                         </v-tab> -->
@@ -59,54 +56,48 @@
                                         :disabled="action!='create'"
                                     ></v-autocomplete>
                                 </v-col>
-                                <!-- Subjetivo -->
+                                <!-- Data.Subjetivo -->
                                 <v-col cols="12">
                                     <v-textarea dense rows="2"
                                         label="Subjetivo"
-                                        v-model="form.Subjetivo"
+                                        v-model="form.Data.Subjetivo"
                                         hide-details="auto"
-                                        :error="form.errors.has('Subjetivo')"
-                                        :error-messages="form.errors.get('Subjetivo')"
+                                        :error="form.errors.has('Data.Subjetivo')"
+                                        :error-messages="form.errors.get('Data.Subjetivo')"
                                     ></v-textarea>
                                 </v-col>
-                                <!-- Objetivo -->
+                                <!-- Data.Objetivo -->
                                 <v-col cols="12">
-                                    <v-textarea dense rows="2"
-                                        label="Objetivo"
-                                        v-model="form.Objetivo"
-                                        hide-details="auto"
-                                        :error="form.errors.has('Objetivo')"
-                                        :error-messages="form.errors.get('Objetivo')"
-                                    ></v-textarea>
+                                    <Objetivo :form="form" />
                                 </v-col>
-                                <!-- Apreciacion -->
+                                <!-- Data.Apreciacion -->
                                 <v-col cols="12">
                                     <v-textarea dense rows="2"
                                         label="Apreciacion"
-                                        v-model="form.Apreciacion"
+                                        v-model="form.Data.Apreciacion"
                                         hide-details="auto"
-                                        :error="form.errors.has('Apreciacion')"
-                                        :error-messages="form.errors.get('Apreciacion')"
+                                        :error="form.errors.has('Data.Apreciacion')"
+                                        :error-messages="form.errors.get('Data.Apreciacion')"
                                     ></v-textarea>
                                 </v-col>
-                                <!-- Plan -->
+                                <!-- Data.Plan -->
                                 <v-col cols="12">
                                     <v-textarea dense rows="2"
                                         label="Plan"
-                                        v-model="form.Plan"
+                                        v-model="form.Data.Plan"
                                         hide-details="auto"
-                                        :error="form.errors.has('Plan')"
-                                        :error-messages="form.errors.get('Plan')"
+                                        :error="form.errors.has('Data.Plan')"
+                                        :error-messages="form.errors.get('Data.Plan')"
                                     ></v-textarea>
                                 </v-col>
-                                <!-- Evolucion -->
+                                <!-- Data.Evolucion -->
                                 <v-col cols="12">
                                     <v-textarea dense rows="4" outlined
                                         label="Evolucion"
-                                        v-model="form.Evolucion"
+                                        v-model="form.Data.Evolucion"
                                         hide-details="auto"
-                                        :error="form.errors.has('Evolucion')"
-                                        :error-messages="form.errors.get('Evolucion')"
+                                        :error="form.errors.has('Data.Evolucion')"
+                                        :error-messages="form.errors.get('Data.Evolucion')"
                                         background-color="amber lighten-4"
                                         color="orange orange-darken-4"
                                     ></v-textarea>
@@ -129,16 +120,6 @@
                             />
                         </v-tab-item>
                         <v-tab-item value="tab-recetas" eager class="p-3">
-
-                            {{ recetas.length }}
-                            <Recetas ref="Recetas"
-                                :diagnosticos="diagnosticos"
-                                :IdAtencion="IdAtencion"
-                                :IdCuenta="IdCuenta"
-                                :IdTipoFinanciamiento="IdTipoFinanciamiento"
-                                class="pb-3"
-                                :recetas.sync="recetas"
-                            />
 
                             <RecetasPrevias ref="RecetasPrevias"
                                 @click:copy="handleCopyReceta"
@@ -188,7 +169,6 @@
 import Objetivo from './Objetivo.vue'
 import VisitaDiagnosticos from './../VisitaDiagnostico/Index.vue'
 import RecetasPrevias from './RecetasPrevias.vue'
-import Recetas from './../Receta/Index.vue'
 import Indicaciones from './Indicaciones.vue'
 
 export default {
@@ -196,7 +176,6 @@ export default {
         Objetivo,
         VisitaDiagnosticos,
         RecetasPrevias,
-        Recetas,
         Indicaciones,
     },
     props: {
@@ -218,31 +197,31 @@ export default {
 
             form: new Form({
                 IdVisitaMedica: null,
-                IdCuenta: null,
                 IdAtencion: null,
                 IdServicio: null,
-                IdEstancia: null,
+                SecuenciaEstancia: null,
                 IdMedico: null,
                 Fecha: null,
 
-                Subjetivo: null,
-                Apreciacion: null,
-                Evolucion: null,
-                Plan: null,
-
-                Objetivo: null,
-                EFGeneral: null,
-                EFRespiratorio: null,
-                EFCardiovascular: null,
-                EFAbdomen: null,
-                EFNeurologico: null,
-                EFGenitourinario: null,
-                EFLocomotor: null,
-                Otros: null,
+                Data: {
+                    Subjetivo: null,
+                    Objetivo: {
+                        EFGeneral: null,
+                        EFRespiratorio: null,
+                        EFCardiovascular: null,
+                        EFAbdomen: null,
+                        EFNeurologico: null,
+                        EFGenitourinario: null,
+                        EFLocomotor: null,
+                        Otros: null,
+                    },
+                    Apreciacion: null,
+                    Plan: null,
+                    Evolucion: null,
+                },
             }),
 
             diagnosticos: [],
-            recetas: [],
 
             medicos: [],
             loadingMedicos: false,
@@ -276,11 +255,9 @@ export default {
             this.dialog = true
             this.action = action
             this.tab = 'tab-datos'
-            // this.tab = 'tab-recetas'
-            // this.tab = 'tab-indicaciones'
             const itemTmp = JSON.parse(JSON.stringify(item))
 
-            if(!this.loadedMeta) this.getMeta()
+            // if(!this.loadedMeta) this.getMeta()
 
             if(action!='create'){
                 itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
@@ -288,12 +265,16 @@ export default {
                 this.loadDiagnosticos()
                 this.loadRecetas()
             }else{
-                this.form.fill(itemTmp)
-                this.form.IdAtencion = this.IdAtencion
+                this.form.IdAtencion = itemTmp.IdAtencion
+                this.form.SecuenciaEstancia = itemTmp.SecuenciaEstancia
+                this.form.IdServicio = itemTmp.IdServicio
+                this.form.IdMedico = itemTmp.IdMedico
                 this.form.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm')
             }
 
-            this.getMedicosPorServicio()
+            console.log(this.form.data())
+
+            // this.getMedicosPorServicio()
 
 
         },

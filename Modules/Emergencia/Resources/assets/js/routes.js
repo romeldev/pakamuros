@@ -76,9 +76,14 @@ export default [
                 component: require('@moduleEmer/views/atencion/interconsultas').default,
             },
             {
-                path: "solicitudes",
-                name: "emer.atencion.solicitudes",
-                component: require('@moduleEmer/views/atencion/solicitudes').default,
+                path: "receta-servs",
+                name: "emer.atencion.receta-servs",
+                component: require('@moduleEmer/views/atencion/receta-servs').default,
+            },
+            {
+                path: "receta-farms",
+                name: "emer.atencion.receta-farms",
+                component: require('@moduleEmer/views/atencion/receta-farms').default,
             },
         ]
     },
@@ -88,12 +93,6 @@ export default [
         path: "/spa/emergencia/atenciones/:id/estancias",
         name: "emer.estancias",
         component: require('@moduleEmer/views/estancias').default,
-    },
-    // CONSULTA
-    {
-        path: "/spa/emergencia/atenciones/:id/consulta",
-        name: "emer.consulta",
-        component: require('@moduleEmer/views/consulta').default,
     },
     // VISITAS MEDICAS
     {

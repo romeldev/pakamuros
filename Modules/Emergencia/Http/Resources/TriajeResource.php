@@ -14,6 +14,10 @@ class TriajeResource extends JsonResource
      */
     public function toArray($request)
     {
+        $this->load([
+            'triajeDiagnosticos.diagnostico',
+            'triajeDiagnosticos.subclasificacionDx',
+        ]);
         return [
             'IdTriaje' => $this->IdTriaje,
             'IdIngreso' => $this->IdIngreso,
@@ -29,7 +33,9 @@ class TriajeResource extends JsonResource
                     'IdDiagnostico' => $item->IdDiagnostico,
                     'Diagnostico' => $item->diagnostico->Descripcion,
                     'IdSubclasificacionDx' => $item->IdSubclasificacionDx,
+                    //RELACIONES
                     'CodigoDiagnostico' => $item->diagnostico->Codigo,
+                    'SubclasificacionDx' => $item->subclasificacionDx->Descripcion,
                 ];
             }),
         ];

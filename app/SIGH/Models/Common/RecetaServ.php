@@ -6,7 +6,7 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\RecetaEstado;
 
-class RecetaP extends ModelSIGH {
+class RecetaServ extends ModelSIGH {
 
     protected $table = 'RecetaCabecera';
 
@@ -28,6 +28,9 @@ class RecetaP extends ModelSIGH {
         'idMedicoReceta',
         'fechaVigencia',
         'IdVisitaMedica',
+        
+        'IdAtencion',
+        'SecuenciaEstancia',
     ];
 
     protected $casts = [
@@ -91,6 +94,61 @@ class RecetaP extends ModelSIGH {
 
     public function detalles()
     {
-        return $this->hasMany(RecetaDetalleP::class, 'idReceta', 'idReceta');
+        return $this->hasMany(RecetaDetalleServ::class, 'idReceta', 'idReceta');
+    }
+
+
+    public function saveData($request)
+    {
+        if(!$this->idReceta){
+            $diasVigencia = parametro(356)?? 0;
+            $this->FechaReceta = now();
+            $this->fechaVigencia = $this->FechaReceta->copy()->addDays($diasVigencia);
+            $this->idEstado = Receta::ESTADO_REGISTRO; // Registrado
+            $this->IdPuntoCarga = $request->IdPuntoCarga;
+            $this->idCuentaAtencion = $request->IdCuenta;
+            $this->idServicioReceta = $request->IdServicio;
+            $this->idMedicoReceta = $request->IdMedico;
+            $this->IdVisitaMedica = $request->IdVisitaMedica;
+            $this->IdAtencion = $request->IdAtencion;
+            $this->SecuenciaEstancia = $request->SecuenciaEstancia;
+            $this->save();
+        }else{
+            $this->detalles()->delete();
+        }
+
+        $this->saveDetalles($request->detalles);
+        // dd('RecetaServ', $this->toArray());
+        return $this;
+    }
+
+    public function saveDetalles($detalles)
+    {
+        $detalles = collect($detalles);
+        $detalles = $detalles->map(function($row){
+            $body = [
+                'idItem' => $row['IdItem'],
+                'CantidadPedida' => $row['Cantidad'],
+                'Precio' => $row['Precio'],
+                'Total' => $row['Precio'] * $row['Cantidad'],
+                'SaldoEnRegistroReceta' => 0,
+                'SaldoEnDespachoReceta' => null,
+                'CantidadDespachada' => null,
+                'idDosisRecetada' => null,
+                'idEstadoDetalle' => RecetaDetalle::ESTADO_RECETADO,
+                'MotivoAnulacionMedico' => null,
+                'observaciones' => $row['Observaciones'],
+                'IdViaAdministracion' => null,
+                'idDiagnostico' => $row['IdDiagnostico'],
+            ];
+            return new RecetaDetalle($body);
+        });
+        return $this->detalles()->saveMany($detalles);
+    }
+
+    public function removeData()
+    {
+        $this->detalles()->delete();
+        return $this->delete();
     }
 }

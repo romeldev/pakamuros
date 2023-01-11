@@ -114,6 +114,12 @@ Route::group(['prefix' => 'buscar'], function () {
     Route::get('procedimientos-precios-sis', 'BuscarController@searchProcedimientosPreciosSIS');
 
     Route::get('persona-reniec', 'BuscarController@personaReniec');
+
+
+    Route::get('catalogo/servicios', 'BuscarController@buscarCatalogoServicios');
+    Route::get('catalogo/medicamentos', 'BuscarController@buscarCatalogoMedicamentos');
+    Route::get('catalogo/paquetes', 'BuscarController@buscarCatalogoPaquetes');
+
 });
 
 

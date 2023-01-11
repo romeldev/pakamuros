@@ -22,24 +22,14 @@ class VisitaMedicaRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'IdEstancia' => 'required',
+            'IdAtencion' => 'required',
+            'SecuenciaEstancia' => 'required',
             'IdMedico' => 'required',
             'Fecha' => 'required|date',
 
-            'Subjetivo' => 'required',
-            'Objetivo' => 'required',
-            'Apreciacion' => 'required',
-            // 'Evolucion' => 'required',
-
-            // 'Plan',
-
-            // 'EFGeneral',
-            // 'EFRespiratorio',
-            // 'EFCardiovascular',
-            // 'EFAbdomen',
-            // 'EFNeurologico',
-            // 'EFGenitourinario',
-            // 'EFGenitouterino',
+            'Data.Subjetivo' => 'required',
+            // 'Data.Objetivo' => 'required',
+            'Data.Apreciacion' => 'required',
         ];
 
         return $rules;

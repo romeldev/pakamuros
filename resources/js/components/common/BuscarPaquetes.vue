@@ -21,17 +21,18 @@
                         <v-select solo dense single-line
                             :items="_diagnosticos"
                             label="Diagnostico"
-                            v-model="form.IdDiagnostico"
+                            v-model="diagnostico"
                             hide-details="auto"
-                            :error="form.errors.has('IdDiagnostico')"
-                            :error-messages="form.errors.get('IdDiagnostico')"
+                            :error="form.errors.has('diagnostico')"
+                            :error-messages="form.errors.get('diagnostico')"
+                            return-object
                         ></v-select>
                     </v-col>
                     <v-col cols="12" sm="6">
                         <v-text-field solo dense single-line
                             type="search"
                             label="Buscar"
-                            v-model="search"
+                            v-model="form.Nombre"
                             hide-details="auto"
                             :error="form.errors.has('search')"
                             :error-message="form.errors.get('search')"
@@ -58,12 +59,13 @@
                 <v-data-table  dense
                     :mobile-breakpoint="0"
                     :headers="headers"
-                    :items="_items"
+                    :items="items"
+                    disable-filtering
                     :loading="loading"
-                    :search="search"
-                    disable-sort
+                    :options.sync="options"
+                    :server-items-length="totalItems"
 
-                    item-key="IdFactPaquete"
+                    item-key="idFactPaquete"
                     show-expand
                     single-expand
                 >
@@ -78,8 +80,6 @@
                     <template v-slot:[`item.select`]="{ item, index }" >
                         <v-btn icon small
                             @click="selectItem(item, index)"
-                            :loading="loadingPrecios  && index==selectedIndex"
-                            :disabled="loadingPrecios  && index!=selectedIndex"
                             title="Seleccionar"
                         >
                             <v-icon small>mdi-cursor-pointer</v-icon>
@@ -96,7 +96,6 @@
                                 disable-sort
                                 disable-pagination
                                 hide-default-footer
-                                :loading="loadingPack"
                             >
                                 <template v-slot:[`item.Precio`]="{ item }" >
                                     {{ parseFloat(item.Precio).toFixed(2) }}
@@ -126,51 +125,52 @@ export default {
             icon: 'mdi-cube',
             title: 'Buscar Paquetes',
             loading: false,
-            loadingPack: false,
 
             dialog: false,
-            search: "",
 
             form: new Form({
+                Nombre: null,
                 IdPuntoCarga: null,
                 IdTipoFinanciamiento: null,
+                IdCuentaAtencion: null,
                 IdFarmacia: null,
-                IdDiagnostico: null,
             }),
 
             headers: [
                 { text: '', value: 'select' },
-                { value: 'IdPuntoCarga', text: 'PUNTO' },
                 { value: 'Codigo', text: 'CODIGO' },
                 { value: 'Descripcion', text: 'DESCRIPCION' },
-                // { value: 'Importe', text: 'IMPORTE', align: 'right' },
                 { text: '', value: 'data-table-expand' },
             ],
 
             headersProducto: [
-                { value: 'IdPuntoCarga', text: 'PUNTO' },
+                { value: 'IdProducto', text: 'IdProducto' },
                 { value: 'Codigo', text: 'CODIGO' },
                 { value: 'Nombre', text: 'DESCRIPCION' },
-                // { value: 'Cantidad', text: 'CANT', align: 'right' },
-                // { value: 'Precio', text: 'PRECIO', align: 'right' },
-                // { value: 'Importe', text: 'IMPORTE', align: 'right' },
             ],
 
             items: [],
-            loadedItems: false,
-            loadingPrecios : false,
-            selectedIndex: null,
 
-            IdDiagnostico: null,
-            ErrorDiagnostico: null,
+            diagnostico: null,
+
+            options: {
+                page: 1,
+                itemsPerPage: 10,
+            },
+            totalItems: 0,
         }
     },
 
-    computed: {
-        _items() {
-            return this.items.filter(x => x.IdPuntoCarga == this.form.IdPuntoCarga)
-            // return this.items
+    watch: {
+        options: {
+            deep: true,
+            handler () {
+                this.getData()
+            },
         },
+    },
+
+    computed: {
 
         _diagnosticos() {
             return this.diagnosticos.map(x => {
@@ -197,68 +197,23 @@ export default {
     methods: {
         validarDatos() {
             this.form.clear()
-            this.form.IdDiagnostico===null && this.form.errors.set('IdDiagnostico', 'Seleccione un diagnostico')
-            this._esFarmacia && this.form.IdFarmacia===null && this.form.errors.set('IdFarmacia', 'Seleccione loadingPreciosuna farmacia')
+            this.diagnostico==null && this.form.errors.set('diagnostico', 'Seleccione un diagnostico')
             return this.form.errors.any()==false
         },
 
         async selectItem(item, index) {
-            this.selectedIndex = index
-
             if(this.validarDatos()==false) return
 
-            const detalles = item.items
-                .filter(x => x.IdPuntoCarga == this.form.IdPuntoCarga) // TODO: forzar a seleccionar solo detalles con el mismo punto que el paquete
-                .map(x => {
-                    return {
-                        IdProducto: x.IdProducto,
-                        Codigo: x.Codigo,
-                        Nombre: x.Nombre,
-                        Cantidad: x.Cantidad,
-                        IdPuntoCarga: x.IdPuntoCarga,
-                    }
-                })
-
-            const result = await this.getPrecioStock(detalles)
-
-            if(result=='error') return
-
-            item.IdPuntoCarga = this.form.IdPuntoCarga
-            item.items = result.map(x => {
-                return { ...x,
-                    IdDiagnostico: this.form.IdDiagnostico,
-                }
-            })
-            this.$emit('click:select', {item})
+            this.$emit('click:select', { paquete: item, diagnostico: this.diagnostico, IdFarmacia: this.form.IdFarmacia })
         },
 
-        async getPrecioStock( items ) {
-            try {
-                this.loadingPrecios = true
-                const {data} = await axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
-                    IdTipoFinanciamiento: this.form.IdTipoFinanciamiento,
-                    items: items,
-                    IdFarmacia: (this.form.IdFarmacia>0? this.form.IdFarmacia: null)
-                })
-                return data.data
-            } catch (error) {
-                this.$toast('Error', 'No se pudo obtener precios de items')
-                return 'error'
-            } finally {
-                this.loadingPrecios = false
-            }
-        },
-
-        openForm(IdPuntoCarga, IdTipoFinanciamiento) {
+        openForm(IdPuntoCarga, IdCuentaAtencion=null, IdTipoFinanciamiento=null ) {
             this.form.IdPuntoCarga = IdPuntoCarga
+            this.form.IdCuentaAtencion = IdCuentaAtencion
             this.form.IdTipoFinanciamiento = IdTipoFinanciamiento
             this.dialog = true
-
+            this.getData()
             if(this._esFarmacia) this.form.IdFarmacia = -1
-
-            if(!this.loadedItems) {
-                this.getData()
-            }
         },
 
         closeForm() {
@@ -271,16 +226,22 @@ export default {
             this.form.clear()
             this.form.reset()
             this.form.IdTipoFinanciamiento = null
-            this.form.IdDiagnostico = null
-            this.form.IdFarmacia = null
+            this.diagnostico = null
         },
 
         async getData() {
             try {
                 this.loading = true
-                this.items = []
-                this.items = await this.$store.dispatch('repo/main/paquetes')
-                this.loadedItems = true
+                const params = {
+                    ...this.form.data(),
+                    ...this.options,
+                    IdPuntoCarga: this.form.IdPuntoCarga,
+                    IdCuentaAtencion: this.form.IdCuentaAtencion,
+                }
+                const {data} = await this.form.get(`/buscar/catalogo/paquetes`, {params})
+                
+                this.items = data.data
+                this.totalItems = data.total
             } catch (error) {
                 this.$toast('error', 'No se pudo cargar los paquetes')
             } finally {

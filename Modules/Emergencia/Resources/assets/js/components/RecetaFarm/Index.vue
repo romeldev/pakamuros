@@ -17,8 +17,8 @@
 </template>
 
 <script>
-import ResourceForm from './SolicitudForm.vue'
-import ResourceList from './SolicitudList.vue'
+import ResourceForm from './RecetaFarmForm.vue'
+import ResourceList from './RecetaFarmList.vue'
 
 export default {
     props: {

@@ -12,7 +12,7 @@
 
 import { mapState, mapGetters } from 'vuex'
 
-import Solicitudes from '../../components/SolicitudMedica/Index.vue'
+import Solicitudes from '../../components/RecetaServ/Index.vue'
 
 export default {
     components: {

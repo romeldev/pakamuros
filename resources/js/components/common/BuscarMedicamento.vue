@@ -18,7 +18,7 @@
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
                     </v-col>
-                    
+
                     <v-col cols="12" sm="6">
                         <v-select solo dense single-line
                             :items="opcionesFarmacias"
@@ -27,7 +27,7 @@
                             hide-details="auto"
                             :error="form.errors.has('IdFarmacia')"
                             :error-message="form.errors.get('IdFarmacia')"
-                            @change="getData()"
+                            @change="onSearch()"
                         ></v-select>
                     </v-col>
 
@@ -39,7 +39,7 @@
                             hide-details="auto"
                             :error="form.errors.has('Medicamento')"
                             :error-message="form.errors.get('Medicamento')"
-                            @search="getData()"
+                            @search="onSearch()"
                         ></v-text-field>
                     </v-col>
                 </v-row>
@@ -58,9 +58,7 @@
                     :server-items-length="totalItems"
                 >
                     <template v-slot:[`item.actions`]="{ item, index }" >
-                        <v-btn icon @click="selectItem(item, index)" title="Seleccionar"
-                            :loading="loadingPrecio  && index==selectedIndex"
-                        >
+                        <v-btn icon @click="selectItem(item, index)" title="Seleccionar">
                             <v-icon>mdi-cursor-pointer</v-icon>
                         </v-btn>
                     </template>
@@ -83,7 +81,6 @@
 export default {
     props: {
         farmacias: { type: Array, default: () => [] },
-        requireFarm: { type: Boolean },
     },
 
     data() {
@@ -114,9 +111,6 @@ export default {
             totalItems: 0,
 
             IdTipoFinanciamiento: null,
-            loadingPrecio : false,
-            selectedIndex: null,
-
             farmacia: null,
         }
     },
@@ -141,33 +135,18 @@ export default {
     },
 
     methods: {
-
-        async selectItem(item, index) {
-            // consultar precio
-            this.selectedIndex = index
-            item.IdPuntoCarga = 5
-            item.Cantidad = 1
-            const result = await this.getPrecioStock(item)
-            if(result=='error') return
-            item = result[0]
-            this.$emit('click:select', {item})
+        onSearch() {
+            if(this.options.page==1){
+                console.log('pagina 1: carga manual')
+                this.getData()
+            }else{
+                console.log(`pagina ${this.options.page}: carga watch`)
+                this.options.page = 1 //busca en automatico
+            }
         },
 
-        async getPrecioStock( ...items ) {
-            try {
-                this.loadingPrecio = true
-                const {data} = await axios.post('/buscar/medicamentos/precios-saldos-dinamic', {
-                    IdTipoFinanciamiento: this.IdTipoFinanciamiento,
-                    items: items,
-                    IdFarmacia: (this.form.IdFarmacia>0? this.form.IdFarmacia: null)
-                })
-                return data.data
-            } catch (error) {
-                this.$toast('Error', 'No se pudo obtener el precio del medicamento')
-                return 'error'
-            } finally {
-                this.loadingPrecio = false
-            }
+        async selectItem(item) {
+            this.$emit('click:select', {item})
         },
 
         async openForm(IdTipoFinanciamiento) {
@@ -178,6 +157,7 @@ export default {
         closeForm() {
             this.clearForm();
             this.dialog = false
+            this.IdTipoFinanciamiento = null
         },
 
         clearForm() {
@@ -186,35 +166,18 @@ export default {
             // this.items = []
         },
 
-        //TODO: ya no se usa
-        async getFarmacias() {
-            try {
-                this.loadingFarmacias = true
-                const data = await this.$store.dispatch('repo/farm/farmaciasParaRecetas')
-                this.farmacias = data
-                this.loadedFarmacias = true
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingFarmacias = false
-            }
-        },
-
         async getData() {
             try {
                 this.items = []
                 this.loading = true
                 const params = {
                     ...this.form.data(),
-                    ...this.options
+                    ...this.options,
+                    IdTipoFinanciamiento: this.IdTipoFinanciamiento,
                 }
-                const {data} = await this.form.get('/buscar/medicamentos', {params})
-
-                this.items = data.items.data.map( x => {
-                    x.IdProducto = parseInt(x.IdProducto)
-                    return x;
-                })
-                this.totalItems = data.items.total
+                const {data} = await this.form.get('/buscar/catalogo/medicamentos', {params})
+                this.items = data.data
+                this.totalItems = data.total
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

@@ -2,7 +2,7 @@
 
     <v-card outlined rounded class="mx-auto" :loading="loading">
         <v-card-title>
-            TRIAJE: #{{ form.IdTriaje }}
+            TRIAJE: #{{ form.triaje.IdTriaje }}
         </v-card-title>
         <v-card-text>
             <v-row>
@@ -12,10 +12,8 @@
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="Temperatura"
-                                v-model="form.Temp"
+                                v-model="form.sv.Temp"
                                 hide-details="auto"
-                                :error="form.errors.has('Temp')"
-                                :error-messages="form.errors.get('Temp')"
                                 suffix="°C"
                                 readonly
                             ></v-text-field>
@@ -24,10 +22,8 @@
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="Peso"
-                                v-model="form.Peso"
+                                v-model="form.sv.Peso"
                                 hide-details="auto"
-                                :error="form.errors.has('Peso')"
-                                :error-messages="form.errors.get('Peso')"
                                 suffix="Kg"
                                 readonly
                             ></v-text-field>
@@ -36,10 +32,8 @@
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="Talla"
-                                v-model="form.Talla"
+                                v-model="form.sv.Talla"
                                 hide-details="auto"
-                                :error="form.errors.has('Talla')"
-                                :error-messages="form.errors.get('Talla')"
                                 suffix="cm"
                                 readonly
                             ></v-text-field>
@@ -48,10 +42,8 @@
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="Pulso"
-                                v-model="form.Pulso"
+                                v-model="form.sv.Pulso"
                                 hide-details="auto"
-                                :error="form.errors.has('Pulso')"
-                                :error-messages="form.errors.get('Pulso')"
                                 readonly
                             ></v-text-field>
                         </v-col>
@@ -59,10 +51,8 @@
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="SATO2"
-                                v-model="form.Sato2"
+                                v-model="form.sv.Sato2"
                                 hide-details="auto"
-                                :error="form.errors.has('Sato2')"
-                                :error-messages="form.errors.get('Sato2')"
                                 suffix="%"
                                 readonly
                             ></v-text-field>
@@ -71,10 +61,8 @@
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="F.Respiratoria"
-                                v-model="form.Fr"
+                                v-model="form.sv.Fr"
                                 hide-details="auto"
-                                :error="form.errors.has('Fr')"
-                                :error-messages="form.errors.get('Fr')"
                                 readonly
                             ></v-text-field>
                         </v-col>
@@ -82,10 +70,8 @@
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
                                 label="F.Cardiaca"
-                                v-model="form.Fc"
+                                v-model="form.sv.Fc"
                                 hide-details="auto"
-                                :error="form.errors.has('Fc')"
-                                :error-messages="form.errors.get('Fc')"
                                 readonly
                             ></v-text-field>
                         </v-col>
@@ -98,10 +84,8 @@
                             <v-textarea dense rows="2"
                                 background-color="amber lighten-4"
                                 label="Motivo de consulta"
-                                v-model="form.MotivoConsulta"
+                                v-model="form.triaje.MotivoConsulta"
                                 hide-details="auto"
-                                :error="form.errors.has('MotivoConsulta')"
-                                :error-messages="form.errors.get('MotivoConsulta')"
                                 readonly
                             ></v-textarea>
                         </v-col>
@@ -109,7 +93,7 @@
                         <v-col cols="12">
                             <v-data-table dense
                                 :headers="headers"
-                                :items="form.diagnosticos"
+                                :items="form.triaje.diagnosticos"
                                 disable-filtering
                                 disable-pagination
                                 disable-sort
@@ -136,18 +120,9 @@ export default {
         return {
             loading: false,
             form: new Form({
-                IdTriaje: null,
-                Presion: null,
-                Temp: null,
-                Peso: null,
-                Talla: null,
-                Pulso: null,
-                Sato2: null,
-                Fc: null,
-                Fr: null,
-
-                MotivoConsulta: null,
-                diagnosticos: [],
+                IdIngreso: null,
+                triaje: {},
+                sv: {},
             }),
 
             headers: [
@@ -165,12 +140,16 @@ export default {
 
     methods: {
         async getData() {
-            this.loading = true
-            const data =  await this.$store.dispatch('emergencia/atencion/getTriaje')
-            this.loading = false
-            this.form.fill(data)
-
-            console.log('form', this.form.data())
+            try {
+                this.loading = true
+                const data =  await this.$store.dispatch('emergencia/atencion/getTriaje')
+                this.form.fill(data)
+                this.loading = false
+            } catch (error) {
+                this.$toast('error', 'No se pudo obtener informacion del triaje de ingreso')
+            } finally {
+                this.loading = false
+            }
         }
     }
 }

@@ -41,8 +41,10 @@ use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeVariable;
 use PHPJasper\PHPJasper;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\RecetaM;
 use App\SIGH\Models\Common\RecetaP;
+use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Sexo;
 use Modules\Emergencia\Models\Interconsulta;
@@ -50,10 +52,21 @@ use Modules\Emergencia\Models\Interconsulta;
 class TestController extends Controller
 {
     public function index(Request $request)
-    {   
-        
+    {
+        $IdTipoFinanciamiento = 2;
+        $query = CatalogoBienInsumo::where('IdProducto', 5288);
 
-        dd($items->count());
+        $query->whereHas('precios', function($query) use($IdTipoFinanciamiento) {
+            return $query->where('IdTipoFinanciamiento', $IdTipoFinanciamiento);
+        });
+        $query->with(['precios' => function($query) use($IdTipoFinanciamiento) {
+            return $query->where('IdTipoFinanciamiento', $IdTipoFinanciamiento);
+        }]);
+
+       
+        $query->with(['saldosFarm']);
+
+        dd($query->first()->toArray());
     }
 
     public function reporteRecetaMedicamentos($request)

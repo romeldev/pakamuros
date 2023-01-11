@@ -22,7 +22,10 @@ use App\Models\Paciente;
 use App\Models\TipoSexo;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
+use App\SIGH\Models\Facturacion\CatalogoPaquete;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
+use App\SIGH\Models\Maestra\RecetaDosis;
+use App\SIGH\Models\Maestra\RecetaVia;
 use App\SIGH\Models\SIS\TipoDocumento;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -248,5 +251,29 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
+    public function getMetaFormRecetas(Request $request) {
+        $validator = Validator::make($request->all(), [
+            'IdTipoServicio' => 'required',
+            'IdServicio' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
 
+		$farmacias = DB::connection('sigh')->select("EXEC LitarFarmxTipoSErvicioyServicio ?,?", [
+            $request->IdTipoServicio,
+            $request->IdServicio,
+        ]);
+
+        $data['farmacias'] = collect($farmacias)->map(function($item){
+            return [
+                'value' => (int) $item->idAlmacen,
+                'text' => $item->descripcion,
+            ];
+        });
+
+        $data['vias'] = RecetaVia::displaySelect();
+        $data['dosis'] = RecetaDosis::displaySelect();
+        $data['puntosConPaquetes'] = CatalogoPaquete::groupBy('IdPuntoCarga')->select('IdPuntoCarga')->get()->pluck('IdPuntoCarga');
+
+        return response()->json($data);
+    }
 }

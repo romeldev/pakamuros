@@ -9,7 +9,7 @@ use App\SIGH\Models\Maestra\RecetaEstadoDetalle;
 use App\SIGH\Models\Maestra\RecetaVia;
 use Awobaz\Compoships\Compoships;
 
-class RecetaDetalleP extends ModelSIGH {
+class RecetaDetalleServ extends ModelSIGH {
 
     use Compoships;
     

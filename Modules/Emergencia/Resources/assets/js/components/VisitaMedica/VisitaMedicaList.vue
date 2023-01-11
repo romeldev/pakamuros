@@ -10,8 +10,7 @@
 
             <v-spacer></v-spacer>
             <v-btn color="primary" x-small rounded
-                @click="clickCrud('create', {IdAtencion: form.IdAtencion}, null)"
-                v-if="showBtnNew"
+                @click="clickCrud()"
             >
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
@@ -19,9 +18,6 @@
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">
-            <!-- Estancia Actual: {{ IdEstanciaActual }} <br>
-            Estancia Select: {{ estancia.IdEstancia }} <br>
-            Misma Estancia: {{ sameEstancia }} -->
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -106,6 +102,7 @@ export default {
         IdMedicoActual: { type: Number },
         IdEstanciaActual: { type: Number },
 
+        atencion: { type: Object, default: () => {} },
         estancia: { type: Object, default: () => {} },
     },
 
@@ -121,7 +118,7 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdVisitaMedica', align: 'center' },
-                { text: 'Estancia', value: 'IdEstancia', align: 'center' },
+                { text: 'S.Estancia', value: 'SecuenciaEstancia', align: 'center' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Medico', value: 'Medico' },
                 { text: 'Servicio', value: 'Servicio' },
@@ -134,6 +131,10 @@ export default {
 
             fab: null,
         }
+    },
+
+    mounted() {
+        this.getData();
     },
 
     computed: {
@@ -150,7 +151,8 @@ export default {
         clickCrud(action='create', item=null, index=null) {
             if(action=='create'){
                 item = {
-                    IdEstancia: this.estancia.IdEstancia,
+                    IdAtencion: this.atencion.IdAtencion,
+                    SecuenciaEstancia: this.estancia.Secuencia,
                     IdServicio: this.estancia.IdServicio,
                     IdMedico: this.estancia.IdMedicoRecibe,
                 }
@@ -163,7 +165,8 @@ export default {
                 this.loading = true
                 this.items = []
                 const params = {
-                    IdEstancia: this.estancia.IdEstancia,
+                    IdAtencion: this.atencion.IdAtencion,
+                    SecuenciaEstancia: this.estancia.Secuencia,
                 }
                 const {data} = await this.form.get('/emergencia/visitas-medicas', {params})
                 this.items = data.data

@@ -109,6 +109,9 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/recetas/{receta}/ticket', 'RecetaController@ticket');
     Route::get('/recetas/{receta}/receta-indicacion', 'RecetaController@recetaIndicacion');
 
+    Route::apiResource('/receta-servs', 'RecetaServController');
+    Route::apiResource('/receta-farms', 'RecetaFarmController');
+
     // SOLICITUDES
     Route::get('/solicitud-procedimientos', 'SolicitudProcController@index');
     Route::put('/solicitud-procedimientos', 'SolicitudProcController@update');

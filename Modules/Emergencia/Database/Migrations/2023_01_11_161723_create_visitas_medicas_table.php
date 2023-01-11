@@ -16,23 +16,25 @@ class CreateVisitasMedicasTable extends Migration
         Schema::create('visitas_medicas', function (Blueprint $table) {
             $table->id('IdVisitaMedica');
             $table->foreignId('IdAtencion')->nullable();
-            $table->foreignId('IdEstancia')->nullable();
+            $table->foreignId('SecuenciaEstancia')->nullable();
             $table->foreignId('IdServicio')->nullable();
             $table->foreignId('IdMedico')->nullable();
             $table->datetime('Fecha');
-            $table->text('Evolucion')->nullable();
-            $table->text('Subjetivo')->nullable();
-            $table->text('Objetivo')->nullable();
-            $table->text('Apreciacion')->nullable();
-            $table->text('Plan')->nullable();
-            $table->text('EFGeneral')->nullable();
-            $table->text('EFRespiratorio')->nullable();
-            $table->text('EFCardiovascular')->nullable();
-            $table->text('EFAbdomen')->nullable();
-            $table->text('EFNeurologico')->nullable();
-            $table->text('EFGenitouterino')->nullable();
-            $table->text('EFLocomotor')->nullable();
-            $table->text('Otros')->nullable();
+            $table->json('Data')->nullable();
+
+            // $table->text('Evolucion')->nullable();
+            // $table->text('Subjetivo')->nullable();
+            // $table->text('Objetivo')->nullable();
+            // $table->text('Apreciacion')->nullable();
+            // $table->text('Plan')->nullable();
+            // $table->text('EFGeneral')->nullable();
+            // $table->text('EFRespiratorio')->nullable();
+            // $table->text('EFCardiovascular')->nullable();
+            // $table->text('EFAbdomen')->nullable();
+            // $table->text('EFNeurologico')->nullable();
+            // $table->text('EFGenitouterino')->nullable();
+            // $table->text('EFLocomotor')->nullable();
+            // $table->text('Otros')->nullable();
         });
 
         Schema::connection('sigh')->table('RecetaCabecera', function (Blueprint $table) {

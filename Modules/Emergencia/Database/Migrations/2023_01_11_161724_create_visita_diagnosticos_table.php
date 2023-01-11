@@ -19,7 +19,7 @@ class CreateVisitaDiagnosticosTable extends Migration
             $table->foreignId('IdClasificacionDx');
             $table->foreignId('IdDiagnostico');
             $table->foreignId('IdSubClasificacionDx');
-            $table->foreignId('IdOrdenDx');
+            $table->foreignId('IdOrdenDx')->nullable();
         });
     }
 

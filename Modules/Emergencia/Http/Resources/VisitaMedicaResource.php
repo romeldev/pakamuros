@@ -17,26 +17,11 @@ class VisitaMedicaResource extends JsonResource
         return [
             'IdVisitaMedica' => $this->IdVisitaMedica,
             'IdAtencion' => $this->IdAtencion,
-            'IdEstancia' => $this->IdEstancia,
+            'SecuenciaEstancia' => $this->SecuenciaEstancia,
             'IdServicio' => $this->IdServicio,
             'IdMedico' => $this->IdMedico,
             'Fecha' => $this->Fecha,
-            
-            'Evolucion' => $this->Evolucion,
-            'Subjetivo' => $this->Subjetivo,
-            'Apreciacion' => $this->Apreciacion,
-            'Plan' => $this->Plan,
-            'Objetivo' => $this->Objetivo,
-
-            'EFGeneral' => $this->EFGeneral,
-            'EFRespiratorio' => $this->EFRespiratorio,
-            'EFCardiovascular' => $this->EFCardiovascular,
-            'EFAbdomen' => $this->EFAbdomen,
-            'EFNeurologico' => $this->EFNeurologico,
-            'EFGenitouterino' => $this->EFGenitouterino,
-            'EFLocomotor' => $this->EFLocomotor,
-            'Otros' => $this->Otros,
-
+            'Data' => $this->Data,
             // RELACIONES
             'Servicio' => $this->servicio->Nombre,
             'Medico' => $this->medico->empleado->ApellidosNombres,

@@ -15,6 +15,7 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
+use App\SIGH\Models\Facturacion\CatalogoPaquete;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Facturacion\PuntoCarga;
@@ -435,89 +436,7 @@ class BuscarController extends Controller
         return response()->json($data);
     }
 
-    public function searchProcedimientos(Request $request)
-    {
-        $request->validate([
-            'IdPuntoCarga' => 'required',
-            // 'IdCuentaAtencion' => 'required'
-        ]);
 
-        $IdPuntoCarga = $request->IdPuntoCarga;
-        $IdCuentaAtencion = $request->IdCuentaAtencion?? null;
-        // $IdCuentaAtencion = null;
-
-        $atencion = Atencion::firstWhere('IdCuentaAtencion', $IdCuentaAtencion);
-
-        $IdFuenteFiananciamiento = $atencion? $atencion->idFuenteFinanciamiento: 0;
-
-        $query = CatalogoServicio::where('idEstado', '<>', 0)
-            ->where('EsCPT', 1)
-            ->whereHas('puntos', function($query) use($IdPuntoCarga) {
-                return $query->where('idPuntoCarga', $IdPuntoCarga);
-            })
-            ->with(['puntos' => function($query) use($IdPuntoCarga) {
-                return $query->where('idPuntoCarga', $IdPuntoCarga);
-            }]);
-
-        // $IdFuenteFiananciamiento=5;
-
-        if($IdFuenteFiananciamiento==0){ // COMO SI FUERA SIS -  sis
-            $query->whereHas('precios', function($query){
-                return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
-                        return $query->where('PrecioUnitario', '>', 0)
-                            ->orWhere('SeUsaSinPrecio', '<>', 0);
-                    });
-            })
-            ->with(['precios' => function($query){
-                return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
-                        return $query->where('PrecioUnitario', '>', 0)
-                            ->orWhere('SeUsaSinPrecio', '<>', 0);
-                    });
-            }]);
-        }else if($IdFuenteFiananciamiento==3) {   // SIS - sis
-            $query->whereHas('precios', function($query){
-                return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
-                        return $query->where('PrecioUnitario', '>', 0)
-                            ->orWhere('SeUsaSinPrecio', '<>', 0);
-                    });
-            })
-            ->with(['precios' => function($query){
-                return $query->where('IdTipoFinanciamiento', 2)
-                    ->where(function($query){
-                        return $query->where('PrecioUnitario', '>', 0)
-                            ->orWhere('SeUsaSinPrecio', '<>', 0);
-                    });
-            }]);
-        }else if($IdFuenteFiananciamiento==4) { // SOAT - seguros la positiva
-            $query->whereHas('precios', function($query){
-                return $query->where('IdTipoFinanciamiento', 19);
-            })
-            ->with(['precios' => function($query){
-                return $query->where('IdTipoFinanciamiento', 19);
-            }]);
-        }else { // OTROS (particular, etc...) OTROS - particular
-            $query->whereHas('precios', function($query){
-                return $query->where('IdTipoFinanciamiento', 1);
-            })
-            ->with(['precios' => function($query){
-                return $query->where('IdTipoFinanciamiento', 1);
-            }]);
-        }
-
-        $data = $query->orderBy('Nombre')->get();
-
-        // $data = DB::connection('sigh')->select(
-        //     'exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular ?, ?',
-        //     [$request->IdPuntoCarga, $request->IdCuentaAtencion?? 0]
-        // );
-        // $data = collect($data)->unique('IdProducto')->values();
-
-
-        return response()->json(['data' => $data]);
-    }
 
     public function searchProcedimientosPreciosSIS(Request $request)
     {
@@ -698,7 +617,6 @@ class BuscarController extends Controller
                 $saldos = $saldosFarm->where('idProducto', $item['IdProducto']);
                 $item['Precio'] = $precio? $precio->PrecioUnitario: 0;
 
-
                 if($request->IdFarmacia) {
                     $saldos = $saldos->where('idAlmacen', $request->IdFarmacia);
                 }
@@ -772,6 +690,123 @@ class BuscarController extends Controller
             'status' => $status,
             'filiacion' => $status? new ConsultaFiliacionSisResource($filiacion): null,
         ]);
+    }
+
+    public function buscarCatalogoServicios(Request $request)
+    {
+        $request->validate([
+            'IdPuntoCarga' => 'required',
+            // 'IdCuentaAtencion' => 'required'
+        ]);
+
+        $IdPuntoCarga = $request->IdPuntoCarga;
+        $IdCuentaAtencion = $request->IdCuentaAtencion?? null;
+        $IdFuenteFiananciamiento = 0;
+
+        if($IdCuentaAtencion){
+            $atencion = Atencion::firstWhere('IdCuentaAtencion', $IdCuentaAtencion);
+            $IdFuenteFiananciamiento = $atencion? $atencion->idFuenteFinanciamiento: 0;
+        }
+
+        $data = CatalogoServicio::buscarProcedimientos($IdPuntoCarga, $IdFuenteFiananciamiento);
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function buscarCatalogoMedicamentos(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdTipoFinanciamiento' => 'required',
+            'IdFarmacia' => 'required', //-1, 0, REAL_ID's
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $query = CatalogoBienInsumo::receta($request->IdTipoFinanciamiento, $request->IdFarmacia);
+
+        if($request->Medicamento){
+            $query->where('Nombre', 'like', "%$request->Medicamento%");
+        }
+
+        $data = $query->orderBy('Nombre')
+            ->paginate(10);
+
+        return response()->json($data);
+    }
+
+    public function buscarCatalogoPaquetes(Request $request)
+    {
+        $request->validate([
+            'IdPuntoCarga' => 'required',
+            // 'IdCuentaAtencion' => 'required'
+        ]);
+
+        $IdPuntoCarga = $request->IdPuntoCarga;
+        $IdCuentaAtencion = $request->IdCuentaAtencion?? null;
+        $IdFarmacia = $request->IdFarmacia?? -1;
+        $IdFuenteFiananciamiento = 0;
+        $IdTipoFinanciamiento = 2;
+
+        if($IdCuentaAtencion){
+            $atencion = Atencion::firstWhere('IdCuentaAtencion', $IdCuentaAtencion);
+            $IdFuenteFiananciamiento = $atencion? $atencion->idFuenteFinanciamiento: 0;
+            $IdTipoFinanciamiento = $atencion? $atencion->IdTipoFinanciamiento: 2;
+        }
+
+        $paquetes = CatalogoPaquete::with(['detalles' => function($query) use($IdPuntoCarga){
+            return $query->where('idPuntoCarga', $IdPuntoCarga);
+        }])
+        ->where('IdPuntoCarga', $IdPuntoCarga)
+        ->when($request->Nombre, function($query) use($request){
+            return $query->where('Descripcion', 'like', "%$request->Nombre%");
+        })
+        // ->get();
+        ->paginate(10);
+
+        // Obtener todos los id de los productos usuados
+        $ids = collect($paquetes->items())->flatMap->detalles->pluck('idProducto')->unique()->values()->toArray();
+        // dd($ids);
+
+        if($IdPuntoCarga != PuntoCarga::FARMACIA){
+            $items = CatalogoServicio::buscarProcedimientos($IdPuntoCarga, $IdFuenteFiananciamiento, $ids);
+        }else{
+            // $items = CatalogoBienInsumo::receta($IdTipoFinanciamiento, $IdFarmacia)
+            $items = CatalogoBienInsumo::query()
+                // ->whereHas('precios', function($query) use($IdTipoFinanciamiento) {
+                //     return $query->where('IdTipoFinanciamiento', $IdTipoFinanciamiento);
+                // })
+                // ->with(['precios' => function($query) use($IdTipoFinanciamiento) {
+                //     return $query->where('IdTipoFinanciamiento', $IdTipoFinanciamiento);
+                // }])
+                ->with(['precios', 'saldosFarm'])
+                ->whereIn('IdProducto', $ids)
+                ->orderBy('Nombre')
+                ->get();
+        }
+
+        tap($paquetes)->map(function($paquete) use($items){
+            $paquete->items = $paquete->detalles->map(function($detalle) use ($items){
+                $item = $items->firstWhere('IdProducto', $detalle->idProducto);
+                if(!$item){
+                    dd('detalle no encontrado', $item);
+                }
+                return $item;
+            })->toArray();
+            // dd($paquete->toArray());
+        });
+
+
+        // foreach($paquetes as $paquete)
+        // {
+        //     $paquete->items = $paquete->detalles->map(function($detalle) use ($items){
+        //         $item = $items->firstWhere('IdProducto', $detalle->idProducto);
+        //         if(!$item){
+        //             dd('detalle no encontrado', $item);
+        //         }
+        //         return $item;
+        //     })->toArray();
+        // }
+
+        return response()->json($paquetes);
     }
 
 }

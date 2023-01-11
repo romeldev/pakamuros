@@ -5,44 +5,25 @@
             {{ title }}
             <v-spacer></v-spacer>
 
-            <v-menu offset-y>
-                <template v-slot:activator="{ attrs, on }">
-                    <v-btn x-small color="primary"
-                        v-bind="attrs"
-                        v-on="on"
-                        rounded
-                        :loading="loadingMeta"
-                    >
-                        <v-icon left>mdi-plus</v-icon>
-                        Nuevo
-                    </v-btn>
-                </template>
-
-                <v-list dense>
-                    <v-list-item
-                        v-for="(puntoCarga, key) in meta.puntosCarga"
-                        :key="key"
-                        link
-                        @click="clickCrud('create', null, null, puntoCarga)"
-                    >
-                        <v-list-item-title>{{ puntoCarga.text }}</v-list-item-title>
-                    </v-list-item>
-                </v-list>
-            </v-menu>
-
+            <v-btn x-small color="primary"
+                rounded
+                @click="clickCrud('create', null, null)"
+            >
+                <v-icon left>mdi-plus</v-icon>
+                Nuevo
+            </v-btn>
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">
             <v-data-table dense
                 :headers="headers"
-                :items="recetas"
+                :items="items"
                 disable-sort
                 disable-filtering
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
             >
-
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
@@ -91,7 +72,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file-outline',
-            title: 'SOLICITUDES MEDICAS',
+            title: 'RECETAS - MEDICAMENTOS',
             loading: false,
 
             form: new Form({
@@ -105,46 +86,28 @@ export default {
                 { text: 'S', value: 'IdServicio' },
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Punto', value: 'PuntoCarga' },
-                { text: 'VM', value: 'IdVisitaMedica', align: 'center' },
+                // { text: 'VM', value: 'IdVisitaMedica', align: 'center' },
+                { text: 'E', value: 'SecuenciaEstancia', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
-            recetas: [],
-            otrosCpt: [],
-
-            meta: { puntosCarga: [] },
-            loadingMeta: false,
-
-            meta: {},
+            items: [],
         }
     },
 
     mounted() {
-        this.getMeta()
+        this.getData()
     },
 
     methods: {
-        //OK
-        async getMeta() {
-            try {
-                this.loadingMeta = true
-                const params = { service: 'getMetaRecetaProcList' }
-                const {data} = await this.form.get('/emergencia/common', {params})
-                this.meta = data
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingMeta = false
-            }
-        },
 
         clickCrud(action='create', item=null, index=null, puntoCarga) {
             if(action=='create'){
                 item = {
                     IdReceta: null,
                     Fecha: null,
-                    IdPuntoCarga: puntoCarga.value,
-                    PuntoCarga: puntoCarga.text,
+                    IdPuntoCarga: 5,
+                    PuntoCarga: 'Farmacia',
                     IdServicio: this.estancia.IdServicio,
                     IdMedico: this.estancia.IdMedicoRecibe,
                     IdEstado: 1,
@@ -164,15 +127,12 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion: this.IdAtencion,
-                    IdCuenta: this.IdCuenta,
+                    IdAtencion: this.atencion.IdAtencion,
+                    IdCuenta: this.atencion.IdCuenta,
+                    SecuenciaEstancia: this.estancia.Secuencia,
                 }
-                const {data} = await this.form.get('/emergencia/recetasP', {params})
-                this.recetas = data.recetas.map(receta => {
-                    receta.Punto = this.getPunto(receta.IdPunto).text
-                    return receta
-                })
-                this.otrosCpt = data.otrosCpt
+                const {data} = await this.form.get('/emergencia/receta-farms', {params})
+                this.items = data.data
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -182,13 +142,13 @@ export default {
 
         updateItem({action, item, index}){
             if(action=='edit'){
-                const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
-                this.recetas.splice(index, 1, item)
+                const index = this.items.findIndex(x => x.IdReceta==item.IdReceta)
+                this.items.splice(index, 1, item)
             } else if(action=='delete'){
-                const index = this.recetas.findIndex(x => x.IdReceta==item.IdReceta)
-                this.recetas.splice(index, 1)
+                const index = this.items.findIndex(x => x.IdReceta==item.IdReceta)
+                this.items.splice(index, 1)
             }else{
-                this.recetas.push(item)
+                this.items.push(item)
             }
         }
     }

@@ -20,11 +20,15 @@ class VisitaMedicaController extends Controller
     public function index(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'IdEstancia' => 'required',
+            'IdAtencion' => 'required',
+            'SecuenciaEstancia' => 'required',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $data = VisitaMedica::where('IdEstancia', $request->IdEstancia)->with([
+        $data = VisitaMedica::where([
+            'IdAtencion' => $request->IdAtencion,
+            'SecuenciaEstancia' => $request->SecuenciaEstancia,
+        ])->with([
             'medico',
             'servicio',
         ])
@@ -37,8 +41,7 @@ class VisitaMedicaController extends Controller
     {
         DB::beginTransaction();
         try {
-            $visitaMedica = new VisitaMedicaAdmin();
-            $visitaMedica->saveData($request);
+            $visitaMedica = (new VisitaMedica())->saveData($request);
             // return new VisitaMedicaResource($visitaMedica);
             DB::commit();
             return new VisitaMedicaResource($visitaMedica);

@@ -9,7 +9,7 @@ class CatalogoPaquete extends ModelSIGH {
     protected $table = 'FactCatalogoPaquete';
 
     protected $primaryKey = 'idFactPaquete';
-
+    
     protected $fillable = [
         'Codigo',
         'Descripcion',
