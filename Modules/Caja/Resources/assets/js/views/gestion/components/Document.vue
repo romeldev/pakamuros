@@ -1,6 +1,6 @@
 <template>
   <v-card elevation="0">
-    <v-card-title>
+    <v-card-title v-if="!hidenHeader">
       <div class="row">
         <div class="col-md-9">
           <v-tabs v-model="tab" center-active>
@@ -23,7 +23,7 @@
         name="printf"
         :title="title"
         frameborder="0"
-        :style="`overflow: hidden; height: ${height}; width: 100%`"
+        :style="`overflow: hidden; height: ${height}; width: 100%;`"
         width="100%"
         height="500px"
         :src="url_formatted"
@@ -39,6 +39,7 @@ export default {
   props: {
     title: { type: String, default: "" },
     height: { type: String, default: "32rem" },
+    hidenHeader: { type: Boolean, default: false },
   },
   data: () => ({
     url: null,

@@ -27,6 +27,12 @@ class InterLabCabecera extends Model
         'dxCodigo',
         'dx',
         'medicoDNI',
+        'medico',
+        'servicioCodigo',
+        'fechaHoraMuestra',
+        'isEstado',
+        'medicoColegiatura',
+        'servicio',
     ];
 
 

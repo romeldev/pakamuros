@@ -15,8 +15,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('caja')->group(function() {
 
-    Route::get('document/print/{doc}/{format}', 'GestionController@document');
-
     Route::name('caja.')->group( function () {
         Route::get('reporte_diario', 'ReporteCajaController@reporte_diario')->name('reporte_diario');
         Route::post('reporte_diario', 'ReporteCajaController@reporte_diario');
@@ -29,6 +27,11 @@ Route::prefix('caja')->group(function() {
         Route::get('document', 'GestionController@document');
         Route::get('filter', 'GestionController@filter');
         Route::get('records', 'GestionController@records');
+    });
+
+    Route::group(['prefix' => 'document'], function () {
+        Route::get('print/{doc}/{format}', 'GestionController@document');
+        Route::post('registrar-notacredito', 'DocumentController@registrarNotaCredito');
     });
 });
 
