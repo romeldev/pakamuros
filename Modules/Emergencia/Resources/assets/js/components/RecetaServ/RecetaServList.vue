@@ -125,6 +125,11 @@ export default {
     },
 
     methods: {
+
+        generateTicket(item) {
+            window.open(`/emergencia/receta-servs/${item.IdReceta}/ticket`,'_blank');
+        },
+
         //OK
         async getMeta() {
             try {

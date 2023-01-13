@@ -95,7 +95,7 @@
                 mobile-breakpoint="0"
             >
                 <template v-slot:[`item.IdAtencion`]="{ item }" >
-                    <v-chip small color="primary" v-if="item.IdAtencion" @click="$router.push({name: 'emer.atencion', params: {id: item.IdAtencion} })">
+                    <v-chip small color="primary" v-if="item.IdAtencion" @click="$router.push({name: 'emer.atencion.admision', params: {id: item.IdAtencion} })">
                         {{ item.IdAtencion }}
                     </v-chip>
                 </template>

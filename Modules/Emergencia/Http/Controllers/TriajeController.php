@@ -68,6 +68,7 @@ class TriajeController extends Controller
 
     public function ficha(Request $request, Triaje $triaje)
     {
+
         $format = $request->format?? 'pdf';
         $triaje->load(['servicio', 'usuario', 'triajeDiagnosticos.diagnostico']);
 

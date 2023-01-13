@@ -693,7 +693,7 @@ class AtencionAdmin extends Atencion {
 
         // 'CE
         // dd( $IdTipoServicioLlamante <> sghTipoServicio::sghConsultaExterna );
-        if( $IdTipoServicioLlamante != sghTipoServicio::sghConsultaExterna){
+        if( $IdTipoServicioLlamante != sghTipoServicio_sghConsultaExterna){
             $atenciones = self::AtencionesSeleccionarPorIdPaciente($IdPaciente, 1);
             // $atenciones2 = self::AtencionesSeleccionarPorIdPaciente2($IdPaciente, 1);
 

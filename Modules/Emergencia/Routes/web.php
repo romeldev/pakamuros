@@ -104,13 +104,15 @@ Route::prefix('emergencia')->group(function() {
     Route::post('/pacientes/{paciente}/antecedentes', 'PacienteController@updateAntecedentes');
     Route::get('/pacientes/{paciente}/episodios-clinicos', 'PacienteController@getEpisodiosClinicos');
 
-    // RECETA
-    Route::apiResource('/recetas', 'RecetaController');
-    Route::get('/recetas/{receta}/ticket', 'RecetaController@ticket');
-    Route::get('/recetas/{receta}/receta-indicacion', 'RecetaController@recetaIndicacion');
-
+    // RECETAS
     Route::apiResource('/receta-servs', 'RecetaServController');
+    Route::get('/receta-servs/{recetaServ}/ticket', 'RecetaServController@ticket');
+
     Route::apiResource('/receta-farms', 'RecetaFarmController');
+    Route::get('/receta-farms/{recetaFarm}/ticket', 'RecetaFarmController@ticket');
+    Route::get('/receta-farms/{recetaFarm}/prescripcion', 'RecetaFarmController@prescripcion');
+
+
 
     // SOLICITUDES
     Route::get('/solicitud-procedimientos', 'SolicitudProcController@index');
@@ -129,7 +131,7 @@ Route::prefix('emergencia')->group(function() {
     ])->only(['index', 'store', 'show', 'destroy']);
     Route::put('/estancias/{estancia}/receive', 'EstanciaController@receive');
 
-    
+
 
 
     // VISITAS ENFERMERIA

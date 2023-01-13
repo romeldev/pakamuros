@@ -26,14 +26,12 @@ const routes = [
     noFound
 ];
 
-
 const router = new VueRouter({
     mode: "history",
     hash: false,
     //base: process.env.APP_URL,
     routes
 });
-
 
 if( !process.env.MIX_DEV_WITHOUT_CSRF ) {
     router.beforeEach((to, from, next) => {
@@ -52,7 +50,7 @@ if( !process.env.MIX_DEV_WITHOUT_CSRF ) {
 }
 
 router.beforeEach(async (to, from, next) => {
-    if(to.name.includes('emer.atencion')){
+    if(to.name.includes('emer.atencion.')){
         const IdAtencion = parseInt(to.params.id)
         await store.dispatch('emergencia/atencion/getAtencion', IdAtencion)
         next();

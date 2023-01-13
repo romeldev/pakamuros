@@ -108,7 +108,7 @@
                     <v-icon color="error" v-else small title="Pendiente">mdi-clock-outline</v-icon>
                     <!-- ({{ item.NroEstancias }}) -->
                 </template>
-                <template v-slot:[`item.actions`]="{ item, index }" >
+                <template v-slot:[`item.actions`]="{ item }" >
                     <v-menu top>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn color="info" dark small outlined
@@ -120,44 +120,6 @@
                         </template>
 
                         <v-list dense>
-                            <!-- <v-list-item @click="openEstanciaForm('create', item, index)"
-                                v-if="item.LlegoAlServicio"
-                            >
-                                <v-list-item-icon>
-                                    <v-icon>mdi-swap-horizontal</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Derivar a Servicio.</v-list-item-title>
-                            </v-list-item> -->
-                            <v-list-item @click="openEstanciaForm('receive', item, index)"
-                                v-if="!item.LlegoAlServicio"
-                            >
-                                <v-list-item-icon>
-                                    <v-icon>mdi-swap-horizontal</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Confirmar Deriv.</v-list-item-title>
-                            </v-list-item>
-
-                            <v-list-item @click="$router.push({name: 'emer.consulta', params: { id: item.IdAtencion } })">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-clipboard-account-outline</v-icon>
-                                    <!-- <v-icon>mdi-doctor</v-icon> -->
-                                </v-list-item-icon>
-                                <v-list-item-title>Consulta Medica</v-list-item-title>
-                            </v-list-item>
-
-                            <v-list-item @click="$router.push({name: 'emer.visitas-medicas', params: { id: item.IdAtencion } })">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-doctor</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Visitas Medicas</v-list-item-title>
-                            </v-list-item>
-
-                            <v-list-item @click="openVisitas(item)">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-bed</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Visitas Enferm.</v-list-item-title>
-                            </v-list-item>
 
                             <v-list-item @click="$router.push({name: 'emer.estancias', params: { id: item.IdAtencion } })">
                                 <v-list-item-icon>
@@ -172,21 +134,11 @@
                 </template>
             </v-data-table>
         </v-card-text>
-
-        <EstanciaForm ref="EstanciaForm" @submit="handleEstanciaForm" />
-        <Visitas ref="Visitas" />
     </v-card>
 </template>
 
 <script>
-import EstanciaForm from './../Estancia/EstanciaForm.vue'
-import Visitas from './../Visita/Index.vue'
-
 export default {
-    components: {
-        EstanciaForm,
-        Visitas,
-    },
 
     data() {
         return {
@@ -252,24 +204,6 @@ export default {
     },
 
     methods: {
-        openVisitas(atencion) {
-            this.$refs.Visitas.openForm(atencion.IdAtencion, atencion.IdCuentaAtencion)
-        },
-        async openEstanciaForm(action='create', item, index) {
-            this.index = index
-            this.estanciaAction = action
-            const estancia = await this.getEstancia(item.IdUltimaEstancia)
-            const config = {
-                IdTipoServicio: estancia.IdTipoServicio,
-                IdEspecialidad: estancia.IdEspecialidad,
-                IdAtencion: item.IdAtencion,
-            }
-            this.$refs.EstanciaForm.openForm({action, item: estancia, index: null, config})
-        },
-
-        handleEstanciaForm(data) {
-            console.log('handleEstanciaForm', data)
-        },
 
         clickCrud(action='create', item=null, index=null) {
             this.$emit('click:crud', {action, item, index})

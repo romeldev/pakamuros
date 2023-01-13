@@ -12,6 +12,8 @@
             :atencion="atencion"
             :estancia="estancia"
             :diagnosticos="diagnosticos"
+            @generaTicket="$refs.ResourceList.generaTicket($event)"
+            @generaPrescripcion="$refs.ResourceList.generaPrescripcion($event)"
         />
     </div>
 </template>

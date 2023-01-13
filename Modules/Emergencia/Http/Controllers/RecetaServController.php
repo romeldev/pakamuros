@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Services\TicketGenerator;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\RecetaServ;
 use Illuminate\Http\Request;
@@ -87,5 +88,15 @@ class RecetaServController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function ticket(RecetaServ $recetaServ)
+    {
+        $receta = $recetaServ;
+        $title = $recetaServ->IdPuntoCarga==5? 'RECETA MEDICA': 'SOLICITUD MEDICA';
+        $subTitle = $recetaServ->IdPuntoCarga==5? 'Receta': 'Solicitud';
+        $view = view('emergencia::tickets.receta', compact('subTitle', 'title', 'receta'))->render();
+        // return $view;
+        return TicketGenerator::make($view, 80, 90);
     }
 }

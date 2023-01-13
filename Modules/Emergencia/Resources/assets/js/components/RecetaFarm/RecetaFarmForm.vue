@@ -125,13 +125,22 @@
             </v-card-text>
             <v-card-actions>
                 <v-btn
-                    @click="generateTicket()"
+                    @click="$emit('generaTicket', form.data())"
                     v-if="form.IdReceta"
                     text
                     color="info"
                 >
-                    <v-icon left>mdi-printer</v-icon>
+                    <v-icon left>mdi-receipt</v-icon>
                     Ticket
+                </v-btn>
+                <v-btn
+                    @click="$emit('generaPrescripcion', form.data())"
+                    v-if="form.IdReceta"
+                    text
+                    color="info"
+                >
+                    <v-icon left>mdi-book-open</v-icon>
+                    Prescripcion
                 </v-btn>
                 <v-spacer></v-spacer>
                 <v-btn color="primary"

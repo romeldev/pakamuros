@@ -2,6 +2,8 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Services\Jasper;
+use App\Services\TicketGenerator;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\RecetaFarm;
 use Illuminate\Http\Request;
@@ -86,6 +88,52 @@ class RecetaFarmController extends Controller
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function ticket(RecetaFarm $recetaFarm)
+    {
+        $receta = $recetaFarm;
+        $title = $receta->IdPuntoCarga==5? 'RECETA MEDICA': 'SOLICITUD MEDICA';
+        $subTitle = $receta->IdPuntoCarga==5? 'Receta': 'Solicitud';
+        $view = view('emergencia::tickets.receta', compact('subTitle', 'title', 'receta'))->render();
+        // return $view;
+        return TicketGenerator::make($view, 80, 90);
+    }
+
+    public function prescripcion(RecetaFarm $recetaFarm)
+    {
+        $subReportDir =  base_path("resources\\jasper\\receta\\");
+        $subReportDir = str_replace("\\", "/", $subReportDir);
+
+        $jasper = new Jasper();
+        try
+        {
+            $params = [
+                'SUBREPORT_DIR' => $subReportDir,
+                // 'SUBREPORT_DIR' => "C:/laragon/www/sgh/resources/jasper/receta/",
+                'ID_RECETA' => $recetaFarm->idReceta,
+                // 'ID_RECETA' => '972',
+            ];
+
+            $input = base_path("resources\\jasper\\receta\\receta.jasper");
+
+            $options = [
+                'format' => ['pdf'],
+                'locale' => 'en',
+                'params' => $params,
+                'db_connection' => Jasper::conn('sigh'),
+            ];
+
+            $file = $jasper->generate($input, $options);
+
+            $prettyName =  "RecetaMedicamentos_".date("d.m.Y_H:i:s").".pdf";
+
+            return $jasper->response($file, $prettyName);
+        }
+        catch (\Exception $e){
+            // throw new \Exception("Ha ocurrido un error: ".$e->getMessage());
+            throw new \Exception("Ha ocurrido un error: ".$jasper->output());
         }
     }
 }

@@ -38,7 +38,7 @@ export default [
             {
                 path: "",
                 redirect: "admision",
-                name: "emer.atencion",
+                name: "emer.atencion.index",
             },
             {
                 path: "admision",

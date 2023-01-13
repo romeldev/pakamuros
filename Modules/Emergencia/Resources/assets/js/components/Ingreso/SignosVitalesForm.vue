@@ -19,6 +19,7 @@
                             <!-- PresionSistolica -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense
+                                    type="tel"
                                     :label="`P.Sistólica ${rangeStr(vnPS)}`"
                                     v-model="form.PresionSistolica"
                                     hide-details="auto"
@@ -29,6 +30,7 @@
                             <!-- PresionDiastolica-->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense
+                                    type="tel"
                                     :label="`P.Diastólica ${rangeStr(vnPD)}`"
                                     v-model="form.PresionDiastolica"
                                     hide-details="auto"
@@ -39,6 +41,7 @@
                             <!-- Temp -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense
+                                    type="tel"
                                     :label="`Temperatura ${rangeStr(vnTemp)}`"
                                     v-model="form.Temp"
                                     hide-details="auto"
@@ -50,6 +53,7 @@
                             <!-- Peso -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense
+                                    type="tel"
                                     label="Peso"
                                     v-model="form.Peso"
                                     hide-details="auto"
@@ -61,6 +65,7 @@
                             <!-- Talla -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense
+                                    type="tel"
                                     label="Talla"
                                     v-model="form.Talla"
                                     hide-details="auto"
@@ -72,6 +77,7 @@
                             <!-- Pulso -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense
+                                    type="tel"
                                     :label="`Pulso ${rangeStr(vnPulso)}`"
                                     v-model="form.Pulso"
                                     hide-details="auto"
@@ -82,6 +88,7 @@
                             <!-- Sato2 -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense
+                                    type="tel"
                                     :label="`SATO2 ${rangeStr(vnSAT)}`"
                                     v-model="form.Sato2"
                                     hide-details="auto"
@@ -93,6 +100,7 @@
                             <!-- Fr -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense
+                                    type="tel"
                                     :label="`F.Respiratoria ${rangeStr(vnFR)}`"
                                     v-model="form.Fr"
                                     hide-details="auto"
@@ -103,6 +111,7 @@
                             <!-- Fc -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense
+                                    type="tel"
                                     :label="`F.Cardiaca ${rangeStr(vnFC)}`"
                                     v-model="form.Fc"
                                     hide-details="auto"

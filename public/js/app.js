@@ -11638,7 +11638,7 @@ __webpack_require__.r(__webpack_exports__);
   children: [{
     path: "",
     redirect: "admision",
-    name: "emer.atencion"
+    name: "emer.atencion.index"
   }, {
     path: "admision",
     name: "emer.atencion.admision",
@@ -38258,8 +38258,6 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _Estancia_EstanciaForm_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./../Estancia/EstanciaForm.vue */ "./Modules/Emergencia/Resources/assets/js/components/Estancia/EstanciaForm.vue");
-/* harmony import */ var _Visita_Index_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./../Visita/Index.vue */ "./Modules/Emergencia/Resources/assets/js/components/Visita/Index.vue");
 
 
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); keys.push.apply(keys, symbols); } return keys; }
@@ -38411,54 +38409,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
-
 /* harmony default export */ __webpack_exports__["default"] = ({
-  components: {
-    EstanciaForm: _Estancia_EstanciaForm_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    Visitas: _Visita_Index_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
-  },
   data: function data() {
     return {
       icon: 'mdi-clipboard-file-outline',
@@ -38535,53 +38486,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     // this.clickCrud('create', null, null)
   },
   methods: {
-    openVisitas: function openVisitas(atencion) {
-      this.$refs.Visitas.openForm(atencion.IdAtencion, atencion.IdCuentaAtencion);
-    },
-    openEstanciaForm: function openEstanciaForm() {
-      var _arguments = arguments,
-          _this = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
-        var action, item, index, estancia, config;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
-          while (1) {
-            switch (_context.prev = _context.next) {
-              case 0:
-                action = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : 'create';
-                item = _arguments.length > 1 ? _arguments[1] : undefined;
-                index = _arguments.length > 2 ? _arguments[2] : undefined;
-                _this.index = index;
-                _this.estanciaAction = action;
-                _context.next = 7;
-                return _this.getEstancia(item.IdUltimaEstancia);
-
-              case 7:
-                estancia = _context.sent;
-                config = {
-                  IdTipoServicio: estancia.IdTipoServicio,
-                  IdEspecialidad: estancia.IdEspecialidad,
-                  IdAtencion: item.IdAtencion
-                };
-
-                _this.$refs.EstanciaForm.openForm({
-                  action: action,
-                  item: estancia,
-                  index: null,
-                  config: config
-                });
-
-              case 10:
-              case "end":
-                return _context.stop();
-            }
-          }
-        }, _callee);
-      }))();
-    },
-    handleEstanciaForm: function handleEstanciaForm(data) {
-      console.log('handleEstanciaForm', data);
-    },
     clickCrud: function clickCrud() {
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
       var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
@@ -38599,51 +38503,51 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.getData();
     },
     getData: function getData() {
-      var _this2 = this;
+      var _this = this;
 
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
-        var params, _yield$_this2$form$ge, data;
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee() {
+        var params, _yield$_this$form$get, data;
 
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee$(_context) {
           while (1) {
-            switch (_context2.prev = _context2.next) {
+            switch (_context.prev = _context.next) {
               case 0:
-                _context2.prev = 0;
-                _this2.loading = true;
-                params = _objectSpread(_objectSpread({}, _this2.form.data()), {}, {
-                  page: _this2.options.page,
-                  itemsPerPage: _this2.options.itemsPerPage
+                _context.prev = 0;
+                _this.loading = true;
+                params = _objectSpread(_objectSpread({}, _this.form.data()), {}, {
+                  page: _this.options.page,
+                  itemsPerPage: _this.options.itemsPerPage
                 });
-                _context2.next = 5;
-                return _this2.form.get('/emergencia/atenciones', {
+                _context.next = 5;
+                return _this.form.get('/emergencia/atenciones', {
                   params: params
                 });
 
               case 5:
-                _yield$_this2$form$ge = _context2.sent;
-                data = _yield$_this2$form$ge.data;
-                _this2.items = data.data;
-                _this2.totalItems = data.meta.total;
-                _context2.next = 14;
+                _yield$_this$form$get = _context.sent;
+                data = _yield$_this$form$get.data;
+                _this.items = data.data;
+                _this.totalItems = data.meta.total;
+                _context.next = 14;
                 break;
 
               case 11:
-                _context2.prev = 11;
-                _context2.t0 = _context2["catch"](0);
+                _context.prev = 11;
+                _context.t0 = _context["catch"](0);
 
-                _this2.$toast('error', _context2.t0.message);
+                _this.$toast('error', _context.t0.message);
 
               case 14:
-                _context2.prev = 14;
-                _this2.loading = false;
-                return _context2.finish(14);
+                _context.prev = 14;
+                _this.loading = false;
+                return _context.finish(14);
 
               case 17:
               case "end":
-                return _context2.stop();
+                return _context.stop();
             }
           }
-        }, _callee2, null, [[0, 11, 14, 17]]);
+        }, _callee, null, [[0, 11, 14, 17]]);
       }))();
     },
     updateItem: function updateItem(_ref) {
@@ -38663,44 +38567,44 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }
     },
     getEstancia: function getEstancia(IdEstancia) {
-      var _this3 = this;
+      var _this2 = this;
 
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee3() {
-        var _yield$_this3$form$ge, data;
+      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.mark(function _callee2() {
+        var _yield$_this2$form$ge, data;
 
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee3$(_context3) {
+        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default.a.wrap(function _callee2$(_context2) {
           while (1) {
-            switch (_context3.prev = _context3.next) {
+            switch (_context2.prev = _context2.next) {
               case 0:
-                _context3.prev = 0;
-                _this3.loadingEstancia = true;
-                _context3.next = 4;
-                return _this3.form.get("/emergencia/estancias/".concat(IdEstancia));
+                _context2.prev = 0;
+                _this2.loadingEstancia = true;
+                _context2.next = 4;
+                return _this2.form.get("/emergencia/estancias/".concat(IdEstancia));
 
               case 4:
-                _yield$_this3$form$ge = _context3.sent;
-                data = _yield$_this3$form$ge.data;
-                return _context3.abrupt("return", data.data);
+                _yield$_this2$form$ge = _context2.sent;
+                data = _yield$_this2$form$ge.data;
+                return _context2.abrupt("return", data.data);
 
               case 9:
-                _context3.prev = 9;
-                _context3.t0 = _context3["catch"](0);
+                _context2.prev = 9;
+                _context2.t0 = _context2["catch"](0);
 
-                _this3.$toast('error', _context3.t0.message);
+                _this2.$toast('error', _context2.t0.message);
 
-                return _context3.abrupt("return", null);
+                return _context2.abrupt("return", null);
 
               case 13:
-                _context3.prev = 13;
-                _this3.loadingEstancia = false;
-                return _context3.finish(13);
+                _context2.prev = 13;
+                _this2.loadingEstancia = false;
+                return _context2.finish(13);
 
               case 16:
               case "end":
-                return _context3.stop();
+                return _context2.stop();
             }
           }
-        }, _callee3, null, [[0, 9, 13, 16]]);
+        }, _callee2, null, [[0, 9, 13, 16]]);
       }))();
     }
   }
@@ -42337,6 +42241,15 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -46773,6 +46686,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -46820,6 +46735,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 
+//
+//
+//
+//
+//
+//
+//
+//
+//
 //
 //
 //
@@ -47424,6 +47348,23 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     atencion: {
@@ -47581,6 +47522,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       } else {
         this.items.push(item);
       }
+    },
+    generaTicket: function generaTicket(item) {
+      window.open("/emergencia/receta-farms/".concat(item.IdReceta, "/ticket"), '_blank');
+    },
+    generaPrescripcion: function generaPrescripcion(item) {
+      window.open("/emergencia/receta-farms/".concat(item.IdReceta, "/prescripcion"), '_blank');
     }
   }
 });
@@ -48292,6 +48239,9 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     this.getData();
   },
   methods: {
+    generateTicket: function generateTicket(item) {
+      window.open("/emergencia/receta-servs/".concat(item.IdReceta, "/ticket"), '_blank');
+    },
     //OK
     getMeta: function getMeta() {
       var _this = this;
@@ -217167,7 +217117,6 @@ var render = function() {
                   key: "item.actions",
                   fn: function(ref) {
                     var item = ref.item
-                    var index = ref.index
                     return [
                       _c(
                         "v-menu",
@@ -217219,118 +217168,6 @@ var render = function() {
                             "v-list",
                             { attrs: { dense: "" } },
                             [
-                              !item.LlegoAlServicio
-                                ? _c(
-                                    "v-list-item",
-                                    {
-                                      on: {
-                                        click: function($event) {
-                                          return _vm.openEstanciaForm(
-                                            "receive",
-                                            item,
-                                            index
-                                          )
-                                        }
-                                      }
-                                    },
-                                    [
-                                      _c(
-                                        "v-list-item-icon",
-                                        [
-                                          _c("v-icon", [
-                                            _vm._v("mdi-swap-horizontal")
-                                          ])
-                                        ],
-                                        1
-                                      ),
-                                      _vm._v(" "),
-                                      _c("v-list-item-title", [
-                                        _vm._v("Confirmar Deriv.")
-                                      ])
-                                    ],
-                                    1
-                                  )
-                                : _vm._e(),
-                              _vm._v(" "),
-                              _c(
-                                "v-list-item",
-                                {
-                                  on: {
-                                    click: function($event) {
-                                      return _vm.$router.push({
-                                        name: "emer.consulta",
-                                        params: { id: item.IdAtencion }
-                                      })
-                                    }
-                                  }
-                                },
-                                [
-                                  _c(
-                                    "v-list-item-icon",
-                                    [
-                                      _c("v-icon", [
-                                        _vm._v("mdi-clipboard-account-outline")
-                                      ])
-                                    ],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c("v-list-item-title", [
-                                    _vm._v("Consulta Medica")
-                                  ])
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-list-item",
-                                {
-                                  on: {
-                                    click: function($event) {
-                                      return _vm.$router.push({
-                                        name: "emer.visitas-medicas",
-                                        params: { id: item.IdAtencion }
-                                      })
-                                    }
-                                  }
-                                },
-                                [
-                                  _c(
-                                    "v-list-item-icon",
-                                    [_c("v-icon", [_vm._v("mdi-doctor")])],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c("v-list-item-title", [
-                                    _vm._v("Visitas Medicas")
-                                  ])
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-list-item",
-                                {
-                                  on: {
-                                    click: function($event) {
-                                      return _vm.openVisitas(item)
-                                    }
-                                  }
-                                },
-                                [
-                                  _c(
-                                    "v-list-item-icon",
-                                    [_c("v-icon", [_vm._v("mdi-bed")])],
-                                    1
-                                  ),
-                                  _vm._v(" "),
-                                  _c("v-list-item-title", [
-                                    _vm._v("Visitas Enferm.")
-                                  ])
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
                               _c(
                                 "v-list-item",
                                 {
@@ -217372,14 +217209,7 @@ var render = function() {
           })
         ],
         1
-      ),
-      _vm._v(" "),
-      _c("EstanciaForm", {
-        ref: "EstanciaForm",
-        on: { submit: _vm.handleEstanciaForm }
-      }),
-      _vm._v(" "),
-      _c("Visitas", { ref: "Visitas" })
+      )
     ],
     1
   )
@@ -220571,7 +220401,7 @@ var render = function() {
                               on: {
                                 click: function($event) {
                                   return _vm.$router.push({
-                                    name: "emer.atencion",
+                                    name: "emer.atencion.admision",
                                     params: { id: item.IdAtencion }
                                   })
                                 }
@@ -220923,6 +220753,7 @@ var render = function() {
                               _c("v-text-field", {
                                 attrs: {
                                   dense: "",
+                                  type: "tel",
                                   label:
                                     "P.Sistólica " + _vm.rangeStr(_vm.vnPS),
                                   "hide-details": "auto",
@@ -220952,6 +220783,7 @@ var render = function() {
                               _c("v-text-field", {
                                 attrs: {
                                   dense: "",
+                                  type: "tel",
                                   label:
                                     "P.Diastólica " + _vm.rangeStr(_vm.vnPD),
                                   "hide-details": "auto",
@@ -220981,6 +220813,7 @@ var render = function() {
                               _c("v-text-field", {
                                 attrs: {
                                   dense: "",
+                                  type: "tel",
                                   label:
                                     "Temperatura " + _vm.rangeStr(_vm.vnTemp),
                                   "hide-details": "auto",
@@ -221007,6 +220840,7 @@ var render = function() {
                               _c("v-text-field", {
                                 attrs: {
                                   dense: "",
+                                  type: "tel",
                                   label: "Peso",
                                   "hide-details": "auto",
                                   error: _vm.form.errors.has("Peso"),
@@ -221032,6 +220866,7 @@ var render = function() {
                               _c("v-text-field", {
                                 attrs: {
                                   dense: "",
+                                  type: "tel",
                                   label: "Talla",
                                   "hide-details": "auto",
                                   error: _vm.form.errors.has("Talla"),
@@ -221059,6 +220894,7 @@ var render = function() {
                               _c("v-text-field", {
                                 attrs: {
                                   dense: "",
+                                  type: "tel",
                                   label: "Pulso " + _vm.rangeStr(_vm.vnPulso),
                                   "hide-details": "auto",
                                   error: _vm.form.errors.has("Pulso"),
@@ -221083,6 +220919,7 @@ var render = function() {
                               _c("v-text-field", {
                                 attrs: {
                                   dense: "",
+                                  type: "tel",
                                   label: "SATO2 " + _vm.rangeStr(_vm.vnSAT),
                                   "hide-details": "auto",
                                   error: _vm.form.errors.has("Sato2"),
@@ -221110,6 +220947,7 @@ var render = function() {
                               _c("v-text-field", {
                                 attrs: {
                                   dense: "",
+                                  type: "tel",
                                   label:
                                     "F.Respiratoria " + _vm.rangeStr(_vm.vnFR),
                                   "hide-details": "auto",
@@ -221135,6 +220973,7 @@ var render = function() {
                               _c("v-text-field", {
                                 attrs: {
                                   dense: "",
+                                  type: "tel",
                                   label: "F.Cardiaca " + _vm.rangeStr(_vm.vnFC),
                                   "hide-details": "auto",
                                   error: _vm.form.errors.has("Fc"),
@@ -225508,6 +225347,12 @@ var render = function() {
         on: {
           submited: function($event) {
             return _vm.$refs.ResourceList.updateItem($event)
+          },
+          generaTicket: function($event) {
+            return _vm.$refs.ResourceList.generaTicket($event)
+          },
+          generaPrescripcion: function($event) {
+            return _vm.$refs.ResourceList.generaPrescripcion($event)
           }
         }
       })
@@ -226010,15 +225855,36 @@ var render = function() {
                       attrs: { text: "", color: "info" },
                       on: {
                         click: function($event) {
-                          return _vm.generateTicket()
+                          _vm.$emit("generaTicket", _vm.form.data())
                         }
                       }
                     },
                     [
                       _c("v-icon", { attrs: { left: "" } }, [
-                        _vm._v("mdi-printer")
+                        _vm._v("mdi-receipt")
                       ]),
                       _vm._v("\n                Ticket\n            ")
+                    ],
+                    1
+                  )
+                : _vm._e(),
+              _vm._v(" "),
+              _vm.form.IdReceta
+                ? _c(
+                    "v-btn",
+                    {
+                      attrs: { text: "", color: "info" },
+                      on: {
+                        click: function($event) {
+                          _vm.$emit("generaPrescripcion", _vm.form.data())
+                        }
+                      }
+                    },
+                    [
+                      _c("v-icon", { attrs: { left: "" } }, [
+                        _vm._v("mdi-book-open")
+                      ]),
+                      _vm._v("\n                Prescripcion\n            ")
                     ],
                     1
                   )
@@ -226188,24 +226054,6 @@ var render = function() {
                     var index = ref.index
                     return [
                       _c(
-                        "v-btn",
-                        {
-                          attrs: { icon: "", small: "" },
-                          on: {
-                            click: function($event) {
-                              return _vm.generateTicket(item)
-                            }
-                          }
-                        },
-                        [
-                          _c("v-icon", { attrs: { small: "" } }, [
-                            _vm._v("mdi-receipt")
-                          ])
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
                         "v-menu",
                         {
                           attrs: { "offset-y": "" },
@@ -226257,7 +226105,20 @@ var render = function() {
                                     }
                                   }
                                 },
-                                [_c("v-list-item-title", [_vm._v("Ver")])],
+                                [
+                                  _c(
+                                    "v-list-item-title",
+                                    [
+                                      _c("v-icon", { attrs: { left: "" } }, [
+                                        _vm._v("mdi-eye")
+                                      ]),
+                                      _vm._v(
+                                        "\n                                Ver\n                            "
+                                      )
+                                    ],
+                                    1
+                                  )
+                                ],
                                 1
                               ),
                               _vm._v(" "),
@@ -226270,7 +226131,72 @@ var render = function() {
                                     }
                                   }
                                 },
-                                [_c("v-list-item-title", [_vm._v("Editar")])],
+                                [
+                                  _c(
+                                    "v-list-item-title",
+                                    [
+                                      _c("v-icon", { attrs: { left: "" } }, [
+                                        _vm._v("mdi-pencil")
+                                      ]),
+                                      _vm._v(
+                                        "\n                                Editar\n                            "
+                                      )
+                                    ],
+                                    1
+                                  )
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-list-item",
+                                {
+                                  on: {
+                                    click: function($event) {
+                                      return _vm.generaTicket(item)
+                                    }
+                                  }
+                                },
+                                [
+                                  _c(
+                                    "v-list-item-title",
+                                    [
+                                      _c("v-icon", { attrs: { left: "" } }, [
+                                        _vm._v("mdi-receipt")
+                                      ]),
+                                      _vm._v(
+                                        "\n                                Ticket\n                            "
+                                      )
+                                    ],
+                                    1
+                                  )
+                                ],
+                                1
+                              ),
+                              _vm._v(" "),
+                              _c(
+                                "v-list-item",
+                                {
+                                  on: {
+                                    click: function($event) {
+                                      return _vm.generaPrescripcion(item)
+                                    }
+                                  }
+                                },
+                                [
+                                  _c(
+                                    "v-list-item-title",
+                                    [
+                                      _c("v-icon", { attrs: { left: "" } }, [
+                                        _vm._v("mdi-book-open-outline")
+                                      ]),
+                                      _vm._v(
+                                        "\n                                Prescripción\n                            "
+                                      )
+                                    ],
+                                    1
+                                  )
+                                ],
                                 1
                               ),
                               _vm._v(" "),
@@ -226291,7 +226217,17 @@ var render = function() {
                                   _c(
                                     "v-list-item-title",
                                     { staticClass: "error--text" },
-                                    [_vm._v("Eliminar")]
+                                    [
+                                      _c(
+                                        "v-icon",
+                                        { attrs: { left: "", color: "error" } },
+                                        [_vm._v("mdi-delete")]
+                                      ),
+                                      _vm._v(
+                                        "\n                                Eliminar\n                            "
+                                      )
+                                    ],
+                                    1
                                   )
                                 ],
                                 1
@@ -353274,7 +353210,7 @@ router.beforeEach( /*#__PURE__*/function () {
       while (1) {
         switch (_context.prev = _context.next) {
           case 0:
-            if (!to.name.includes('emer.atencion')) {
+            if (!to.name.includes('emer.atencion.')) {
               _context.next = 7;
               break;
             }
