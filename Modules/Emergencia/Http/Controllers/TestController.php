@@ -4,8 +4,8 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Jasper;
 use App\Services\SISFiliacionService;
-use App\SIGH\SIGHGalen\EdadDemo;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\SIGHGalen\EdadDemo;
 use App\SIGH\Models\Common\Autogenerado;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\CamaMovimiento;
@@ -44,6 +44,7 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\RecetaM;
 use App\SIGH\Models\Common\RecetaP;
+use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Sexo;
@@ -53,20 +54,20 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $IdTipoFinanciamiento = 2;
-        $query = CatalogoBienInsumo::where('IdProducto', 5288);
+        $atencionesCE = AtencionCe::with(['paciente', 'admision'])
+        ->orderBy('IdAtencion', 'desc')
+        ->limit(2)
+        ->get();
 
-        $query->whereHas('precios', function($query) use($IdTipoFinanciamiento) {
-            return $query->where('IdTipoFinanciamiento', $IdTipoFinanciamiento);
-        });
-        $query->with(['precios' => function($query) use($IdTipoFinanciamiento) {
-            return $query->where('IdTipoFinanciamiento', $IdTipoFinanciamiento);
-        }]);
+        dd($atencionesCE->toArray());
 
-       
-        $query->with(['saldosFarm']);
+        dd($atencionesCE->toArray());
 
-        dd($query->first()->toArray());
+        $atenciones = Atencion::whereIn('IdCuentaAtencion', [362736, 363329])
+        ->with('atencionCE')
+        ->get();
+
+        dd($atenciones->toArray());
     }
 
     public function reporteRecetaMedicamentos($request)

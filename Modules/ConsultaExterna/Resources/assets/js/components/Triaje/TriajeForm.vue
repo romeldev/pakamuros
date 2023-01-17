@@ -1,0 +1,394 @@
+<template>
+    <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+        <v-card :loading="loading">
+            <v-card-title>
+                <v-icon left v-if="icon">{{icon}}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn icon @click="closeForm()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-card-text class="pt-3">
+                <BuscarCuenta ref="BuscarCuenta" />
+
+                <v-row>
+                    <v-col cols="12" sm="5">
+                        <InfoPaciente :paciente="paciente" :atencion="atencion" />
+                    </v-col>
+                    <v-col cols="12" sm="7">
+                        <v-row>
+                            <!-- PresionSistolica -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense
+                                    type="tel"
+                                    :label="`P.Sistólica ${rangeStr(vnPS)}`"
+                                    v-model="form.PresionSistolica"
+                                    hide-details="auto"
+                                    :error="form.errors.has('PresionSistolica')"
+                                    :error-messages="form.errors.get('PresionSistolica')"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- PresionDiastolica-->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense
+                                    type="tel"
+                                    :label="`P.Diastólica ${rangeStr(vnPD)}`"
+                                    v-model="form.PresionDiastolica"
+                                    hide-details="auto"
+                                    :error="form.errors.has('PresionDiastolica')"
+                                    :error-messages="form.errors.get('PresionDiastolica')"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- Temperatura -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense
+                                    type="tel"
+                                    :label="`Temperatura ${rangeStr(vnTemp)}`"
+                                    v-model="form.Temperatura"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Temperatura')"
+                                    :error-messages="form.errors.get('Temperatura')"
+                                    suffix="°C"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- Peso -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense
+                                    type="tel"
+                                    label="Peso"
+                                    v-model="form.Peso"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Peso')"
+                                    :error-messages="form.errors.get('Peso')"
+                                    suffix="Kg"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- Talla -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense
+                                    type="tel"
+                                    label="Talla"
+                                    v-model="form.Talla"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Talla')"
+                                    :error-messages="form.errors.get('Talla')"
+                                    suffix="cm"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- Pulso -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense
+                                    type="tel"
+                                    :label="`Pulso ${rangeStr(vnPulso)}`"
+                                    v-model="form.Pulso"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Pulso')"
+                                    :error-messages="form.errors.get('Pulso')"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- FrecRespiratoria -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense
+                                    type="tel"
+                                    :label="`F.Respiratoria ${rangeStr(vnFR)}`"
+                                    v-model="form.FrecRespiratoria"
+                                    hide-details="auto"
+                                    :error="form.errors.has('FrecRespiratoria')"
+                                    :error-messages="form.errors.get('FrecRespiratoria')"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- FrecCardiaca -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense
+                                    type="tel"
+                                    :label="`F.Cardiaca ${rangeStr(vnFC)}`"
+                                    v-model="form.FrecCardiaca"
+                                    hide-details="auto"
+                                    :error="form.errors.has('FrecCardiaca')"
+                                    :error-messages="form.errors.get('FrecCardiaca')"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- SatO2 -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense
+                                    type="tel"
+                                    :label="`SATO2 ${rangeStr(vnSAT)}`"
+                                    v-model="form.SatO2"
+                                    hide-details="auto"
+                                    :error="form.errors.has('SatO2')"
+                                    :error-messages="form.errors.get('SatO2')"
+                                    suffix="%"
+                                ></v-text-field>
+                            </v-col>
+                        </v-row>
+                    </v-col>
+                </v-row>
+
+            </v-card-text>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="primary"
+                    @click="onSubmit()"
+                    v-if="action=='create'"
+                    :loading="saving"
+                    :disabled="loadingForm"
+                >Guardar</v-btn>
+                <v-btn color="success"
+                    @click="onSubmit()"
+                    v-if="action=='edit'"
+                    :loading="saving"
+                    :disabled="loadingForm"
+                >Actualizar</v-btn>
+                <v-btn color="error"
+                    @click="onSubmit()"
+                    v-if="action=='delete'"
+                    :loading="saving"
+                    :disabled="loadingForm"
+                >Eliminar</v-btn>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
+</template>
+
+<script>
+import BuscarCuenta from './BuscarCuenta.vue'
+import InfoPaciente from './InfoPaciente.vue'
+
+export default {
+    components: {
+        InfoPaciente,
+        BuscarCuenta,
+    },
+
+    data() {
+        return {
+            icon: 'mdi-heart-pulse',
+            title: 'SIGNOS VITALES',
+            dialog: false,
+            saving: false,
+            loading: false,
+
+            form: new Form({
+                IdCuenta: null,
+                IdAtencion: null,
+                Pulso: null,
+                Temperatura: null,
+                PresionSistolica: null,
+                PresionDiastolica: null,
+                FrecCardiaca: null,
+                FrecRespiratoria: null,
+                Peso: null,
+                Talla: null,
+                SatO2: null,
+                // PerimCefalico: null,
+                // Origen: null,
+                // PerimAbdominal: null,
+            }),
+
+
+
+            meta: {
+                valoresNormales: [],
+            },
+            loadingMeta: false,
+            loadedMeta: false,
+
+            index: null,
+            action: null,
+
+            PESO: 1,    //no
+            TALLA: 2,   //no
+            PS: 4,
+            PD: 5,
+            TEMP: 6,
+            FC: 7,
+            FR: 8,
+            PULSO: 9,
+            SAT: 10,
+
+            paciente: {},
+            atencion: {},
+
+            loadingAtencion: false,
+        }
+    },
+
+    computed: {
+
+
+
+        edadDias() {
+            let tipoEdad = this.atencion.IdTipoEdad
+            let edad = this.isNull(this.atencion.Edad)? 0: parseInt(this.atencion.Edad)
+            if(isNaN(edad)) edad = 0
+
+            if( !this.isNull(tipoEdad) ){
+                if( tipoEdad==1) { //anios
+                    return edad * 365
+                }
+                if( tipoEdad==2) { //mes
+                    return edad * 30
+                }
+                if( tipoEdad==3) { //dias
+                    return edad
+                }
+            }
+            return 0
+        },
+
+        _valoresNormales() {
+            const IdTipoSexo = parseInt(this.atencion.IdTipoSexo)
+
+            const EdadDias300Anios = 300 * 365;
+
+            return this.meta.valoresNormales.filter(x => {
+                const EdadFinalEnDia = x.EdadFinalEnDia!=null? x.EdadFinalEnDia: EdadDias300Anios
+
+                const matchSexo = [IdTipoSexo, 0].includes(x.SexoPaciente)
+
+                const matchEdad = x.EdadInicialEnDia <= this.edadDias && this.edadDias <= EdadFinalEnDia
+
+                return matchSexo && matchEdad
+            })
+        },
+
+        loadingForm() {
+            return ( this.loadingMeta || this.loading);
+        },
+        vnPS() { return this.getValorNormal(this.PS) },
+        vnPD() { return this.getValorNormal(this.PD) },
+        vnFR() { return this.getValorNormal(this.FR) },
+        vnFC() { return this.getValorNormal(this.FC) },
+        vnSAT() { return this.getValorNormal(this.SAT) },
+        vnPulso() { return this.getValorNormal(this.PULSO) },
+        vnTemp() { return this.getValorNormal(this.TEMP) },
+
+    },
+
+    methods: {
+        rangeStr(vn) {
+            let range = this.rangeArr(vn)
+
+            if(range.length > 0) {
+                return '['+ range.join(' - ')+' ]'
+            }
+            return ''
+        },
+
+        rangeArr(vn) {
+            let range = []
+            if(vn){
+                range = [
+                    parseInt(vn.ValorNormalMinimo),
+                    parseInt(vn.ValorNormalMaximo),
+                ]
+            }
+            return range
+        },
+
+        getValorNormal(key) {
+            let range = []
+            let item = this._valoresNormales.find(x => x.IdTriajeVariable==key) || null
+            return item
+        },
+
+
+
+
+
+        async openForm({action='create', item=null, index=null}){
+            this.form.clear()
+            this.form.reset()
+            this.dialog = true
+            this.action = action
+            this.index = index
+
+            if(!this.loadedMeta) await this.getMeta()
+
+
+            if(action!='create'){
+                this.form.IdCuenta = item.IdCuenta,
+                this.form.IdAtencion = item.IdAtencion,
+                this.form.Pulso = item.TriajePulso
+                this.form.Temperatura = item.TriajeTemperatura
+
+                this.form.FrecCardiaca = item.TriajeFrecCardiaca
+                this.form.FrecRespiratoria = item.TriajeFrecRespiratoria
+                this.form.Peso = item.TriajePeso
+                this.form.Talla = item.TriajeTalla
+                this.form.SatO2 = item.TriajeSaturacion
+
+                if(item.TriajePresion) {
+                    const parts = item.TriajePresion.split('/')
+                    this.form.PresionSistolica = parts[0]?? null
+                    this.form.PresionDiastolica = parts[1]?? null
+                }
+
+                this.atencion = item.Atencion
+                this.paciente = item.Paciente
+            }
+        },
+
+        closeForm(){
+            this.form.clear()
+            this.form.reset()
+            this.action = null
+            this.item = null
+            this.index = null
+            this.dialog = false
+            this.paciente = {}
+            this.atencion = {}
+        },
+
+        async onSubmit() {
+            try {
+                this.saving = true
+                this.form.clear()
+
+                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                const url = method=='POST'? `/ce/triajes`: `/ce/triajes/${this.form.IdAtencion}`
+                const { data } = await this.form.submit(method, url)
+
+                // return
+
+                if( this.action== 'create'){
+                    this.$toast('success', 'Triaje Registrado!')
+                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                }else if( this.action== 'edit'){
+                    this.$toast('success', 'Triaje Actualizado!')
+                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                }else if( this.action== 'delete'){
+                    this.$toast('info', 'Triaje Eliminado!')
+                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                }
+                this.closeForm()
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaSignosVitalesForm',
+                }
+                const {data} = await this.form.get('/emergencia/common', {params})
+                this.meta = data
+                this.loadedMeta = true
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+    }
+}
+</script>
+
+<style>
+
+</style>

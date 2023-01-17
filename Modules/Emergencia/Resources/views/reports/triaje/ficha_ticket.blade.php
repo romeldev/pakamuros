@@ -10,9 +10,13 @@
         font-size: 12px !important;
         line-height: 1.4 !important;
     }
+
+    .demo {
+        border: 2px black solid;
+    }
 </style>
 
-<div class="container-fluid">
+<div class="container-fluid demo">
 
     @php
         $ingreso = $triaje->ingreso;
@@ -87,7 +91,7 @@
             <ul style="padding-left: 20px; margin: 0px">
                 @foreach ($triaje->triajeDiagnosticos as $item)
                     <li>
-                        {{ $item->diagnostico->Codigo }}: 
+                        {{ $item->diagnostico->Codigo }}:
                         {{ $item->diagnostico->Descripcion }}
                         ({{ $item->subclasificacionDx->Descripcion }})
                     </li>

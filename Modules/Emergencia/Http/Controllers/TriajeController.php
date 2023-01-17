@@ -11,6 +11,8 @@ use Modules\Emergencia\Http\Resources\TriajeAdmisionResource;
 use Modules\Emergencia\Http\Resources\TriajeResource;
 use Modules\Emergencia\Models\Triaje;
 
+use Dompdf\Dompdf;
+
 class TriajeController extends Controller
 {
     public function index(Request $request)
@@ -90,6 +92,35 @@ class TriajeController extends Controller
             $view = view('emergencia::reports.triaje.ficha_ticket', compact('triaje'));
             // return $view;
             return Ticket::generate($view, 76, null, 'Triaje.pdf');
+        }
+
+        if($format=='html'){
+            $view = view('emergencia::reports.triaje.ficha_ticket2', compact('triaje'));
+            // return $view;
+
+
+            // $pdf = \App::make('dompdf.wrapper');
+            // $pdf->loadHTML($view->render());
+            // return $pdf->stream(); // screenshot #2
+
+
+            $dompdf = new Dompdf();
+
+            // $dompdf->set_base_path( public_path('bootstrap336/css/bootstrap.min.css') );
+            $dompdf->setBasePath( public_path('bootstrap336/css/bootstrap.min.css') );
+            $dompdf->loadHtml($view->render());
+
+            // (Optional) Setup the paper size and orientation
+            $dompdf->setPaper('A4');
+
+            // Render the HTML as PDF
+            $dompdf->render();
+
+            // Output the generated PDF to Browser
+            // return $dompdf->stream();
+            return $dompdf->stream("FichaTriaje.pdf", array("Attachment" => false));
+
+            // return Ticket::generate($view, 76, null, 'Triaje.pdf');
         }
 
         return "INVALID_FORMAT";

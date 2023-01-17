@@ -10,4 +10,9 @@ export default [
         name: "ce.odonto",
         component: require('./views/odonto/Index').default,
     },
+    {
+        path: "/spa/ce/triajes",
+        name: "ce.triajes",
+        component: require('./views/triajes.vue').default,
+    },
 ];

@@ -10,5 +10,7 @@ class ModelEXT extends Model {
 
     protected $connection = 'sqlsrv_sigh_externa';
 
-    protected $dateFormat = 'd-m-Y H:i';
+    // protected $dateFormat = 'd-m-Y H:i';
+
+
 }
