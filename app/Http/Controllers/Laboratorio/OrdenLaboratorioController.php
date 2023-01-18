@@ -712,10 +712,11 @@ class OrdenLaboratorioController extends Controller
     private function saveExamen($value, Examen $examen, $idEmpleado)
     {
         $examen->Comentarios = $value['Comentarios'];
-        $examen->FechaTomaPrueba = $value['FechaTomaPrueba'];
-        $examen->HoraTomaPrueba = $value['HoraTomaPrueba'];
+        !isset($examen->FechaTomaPrueba) ? $examen->FechaTomaPrueba = $value['FechaTomaPrueba'] : null;
+        !isset($examen->HoraTomaPrueba) ? $examen->HoraTomaPrueba = $value['HoraTomaPrueba'] : null;
         $examen->TipoMuestra = $value['TipoMuestra'];
         $examen->save();
+
         $dt = new Carbon($examen->FechaCreacion);
         OrdenLaboratorio::eliminarCacheProduccionMensual($examen->IdAreaLaboratorio, $dt);
         $pruebas = $value['pruebas'];
