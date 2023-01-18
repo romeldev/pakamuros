@@ -121,10 +121,11 @@ export const lab = {
             } catch (error) {
                 let status = error.response.status;
                 if (status == 404) {
-                    dispatch('SHOW_WARNING', 'No se encontró la orden médica');
+                    dispatch('SHOW_WARNING', {message: 'No se encontró la orden médica'} );
                 } else {
                     dispatch('SHOW_ERROR', error);
                 }
+                return null;
             }
         }
     },

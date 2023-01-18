@@ -822,9 +822,11 @@ export default {
     async getOrdenMed(ordenId) {
       try {
         let data = await this.fetchOrdenMed(ordenId);
-        this.form.TipoReferencia = "N° Orden";
-        this.form.CodigoReferencia = ordenId;
-        this.cargaSearchNroCuenta(data);
+        if (data) {
+          this.form.TipoReferencia = "N° Orden";
+          this.form.CodigoReferencia = ordenId;
+          this.cargaSearchNroCuenta(data);
+        }
       } catch (error) {
         this.$store.dispatch("SHOW_ERROR", error);
       }
