@@ -15,24 +15,25 @@ class CAtencionResource extends JsonResource
      */
     public function toArray($request)
     {
-        $Edad = $this->Edad;
+        $fechaEgresoAdmin = $this->FechaEgresoAdministrativo;
         $medico = $this->medico;
         return [
-            'IdAtencion' => $this->IdAtencion,
-            'IdCuentaAtencion' => $this->IdCuentaAtencion,
-            'IdPaciente' => $this->IdPaciente,
-            'IdMedicoIngreso' => $this->IdMedicoIngreso,
-            'IdServicioIngreso' => $this->IdServicioIngreso,
-            'IdTipoServicio' => $this->tipoServicio->IdTipoServicio,
-            'FechaHoraIngreso' => Carbon::parse($this->FechaHoraIngreso)->format('d/m/Y H:i'),
-            'FechaHoraEgreso' => Carbon::parse($this->FechaEgresoAdministrativo)->format('d/m/Y H:i'),
-            'EdadText' => $this->EdadText,
-            'medicoText' => $medico->empleado->FullName,
-            'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
-            'fuenteFinanciamientoText' => $this->fuenteFinanciamientoText,
-            'servicioIngresoText' => $this->servicioIngresoText,
-            'estadoCuentaText' => $this->estadoCuentaText,
-            'id_estado_cuenta' => $this->facturacionCuentasAtencion->IdEstado
+            'IdAtencion'              => $this->IdAtencion,
+            'IdCuentaAtencion'        => $this->IdCuentaAtencion,
+            'IdPaciente'              => $this->IdPaciente,
+            'IdMedicoIngreso'         => $this->IdMedicoIngreso,
+            'IdServicioIngreso'       => $this->IdServicioIngreso,
+            'IdTipoServicio'          => $this->tipoServicio->IdTipoServicio,
+            'FechaHoraIngreso'        => Carbon::parse($this->FechaHoraIngreso)->format('d/m/Y H:i'),
+            'FechaHoraEgreso'         => dateFormat($this->FechaEgresoAdministrativo, 'd/m/Y H:i'),
+            'EdadText'                => $this->EdadText,
+            'medicoText'              => $medico->empleado->FullName,
+            'IdFuenteFinanciamiento'  => $this->idFuenteFinanciamiento,
+            'IdSiaSis'                => needle($this->datosAdicionales)->IdSiaSis,
+            'fuenteFinanciamientoText'=> $this->fuenteFinanciamientoText,
+            'servicioIngresoText'     => $this->servicioIngresoText,
+            'estadoCuentaText'        => $this->estadoCuentaText,
+            'id_estado_cuenta'        => $this->facturacionCuentasAtencion->IdEstado
         ];
         return parent::toArray($request);
     }

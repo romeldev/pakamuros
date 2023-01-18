@@ -3,9 +3,14 @@
 namespace Modules\Laboratorio\Http\Controllers;
 
 use App\Models\Configuracion\SubclasificacionDiagnostico;
+use App\Models\ExamenPlantilla;
+use App\Models\Medico;
+use App\Models\Servicio;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 
 class CommonController extends Controller
 {
@@ -22,6 +27,44 @@ class CommonController extends Controller
     public function getEmpleados(){
         $data = [];
         $data['empleados'] = User::where('esActivo', true)->DisplaySelect();
+        return response()->json($data);
+    }
+
+    public function getMedicos(){
+        $data = [];
+        $data['medicos'] = Medico::join("Empleados as e", "e.IdEmpleado", "=", "Medicos.IdEmpleado")
+        //->where('Medicos.carpet_id', 2)
+        ->select(
+            "Medicos.IdMedico",
+            "Medicos.Colegiatura",
+            "Medicos.IdEmpleado",
+            "Medicos.LoteHIS",
+            "Medicos.idColegioHIS",
+            "Medicos.rne",
+            DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres+' - '+Medicos.Colegiatura AS ApellidosNombres")
+        )
+        ->get();
+        return response()->json($data);
+    }
+
+    public function getServicios(){
+        $data = [];
+        $data['servicios'] = Servicio::select('IdServicio', 'Servicios.Nombre', 'Servicios.IdTipoServicio', 'Especialidades.IdEspecialidad','DepartamentosHospital.IdDepartamento')
+        ->join('Especialidades', 'Especialidades.IdEspecialidad', '=', 'Servicios.IdEspecialidad')
+        ->join('DepartamentosHospital', 'DepartamentosHospital.IdDepartamento', '=', 'Especialidades.IdDepartamento')
+        ->orderBy('Servicios.Nombre')
+        ->get();
+        return response()->json($data);
+    }
+
+    public function getExamPlantillas(){
+        $data = [];
+        $data['exam_plantillas'] = Cache::rememberForever('OL.ExamePlantillaListarSelect', function () {
+            return ExamenPlantilla::select('IdExamenPlantilla', 'Descripcion', 'IdAreaLaboratorio', 'child', 'prioridad', 'custom_view')
+                ->without('subexamenes')
+                ->leftJoin('plantilla_plantilla as p', 'ExamenPlantillas.IdExamenPlantilla', '=', 'p.child_id')
+                ->where([['Estado', 'Activo'], ['p.child_id', '=', null]])->get();
+        });
         return response()->json($data);
     }
 }

@@ -1,4 +1,3 @@
-import providers from '../providers';
 export default {
     install(Vue, options) {
         Vue.prototype.isNull = function (value) {
