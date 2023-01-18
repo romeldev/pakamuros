@@ -17,7 +17,7 @@ DB::listen(function($e){
 });*/
 
 //Paginas
-Route::get('resultados', 'Resultados\PageController@index')->middleware('guest');
+//Route::get('resultados', 'Resultados\PageController@index')->middleware('guest');
 Route::get('/', 'HomeController@welcome')->middleware('guest');
 Route::post('me/activity-log','HomeController@activity');
 Route::post('me/activity-log-sgp','HomeController@activityINSGP');
