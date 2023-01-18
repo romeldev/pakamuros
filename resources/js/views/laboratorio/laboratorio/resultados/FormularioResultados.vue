@@ -78,6 +78,15 @@
                       >
                         {{ examen.empleado_abrev }}
                       </v-chip>
+                      <v-btn
+                        class="ml-2"
+                        v-if="examen.automatico"
+                        outlined
+                        color="primary"
+                        small
+                        @click="interfaz_resultado(examen)"
+                        >OBTENER RESUL.</v-btn
+                      >
                     </v-card-title>
                     <v-card-title>
                       <v-row>
@@ -147,7 +156,9 @@
                             <table width="100%">
                               <thead>
                                 <tr>
-                                  <th class="text-left">Descripción</th>
+                                  <th class="text-left" width="25%">
+                                    Descripción
+                                  </th>
                                   <th class="text-left">Resultado</th>
                                   <th
                                     v-if="examen.clave_e == 10124"
@@ -169,7 +180,7 @@
                                   <td>
                                     <div
                                       class="text-wrap"
-                                      style="width: 6rem; font-size: 0.7rem"
+                                      style="font-size: 0.7rem"
                                     >
                                       {{ input.Descripcion }}
                                     </div>
@@ -247,8 +258,11 @@
                                     <input
                                       v-model="input.adicional"
                                       :disabled="
-                            deshabilitarInput(input.Resultado, subexamen)
-                          "
+                                        deshabilitarInput(
+                                          input.Resultado,
+                                          subexamen
+                                        )
+                                      "
                                       type="text"
                                       class="form-control"
                                     />
@@ -642,6 +656,7 @@
 <script>
 //import ExamsComponent from "./componente-examenes.vue";
 import TimeLine from "./TimeLine.vue";
+import { mapActions } from "vuex";
 export default {
   props: ["IdOrdenLaboratorio"],
   components: {
@@ -706,6 +721,10 @@ export default {
     this.searchExamenesPorIdOrden();
   },
   methods: {
+    ...mapActions({
+      fetch_interfaz: "FETCH_INTERFAZ_RESULTADOS",
+      show_error: "SHOW_ERROR"
+    }),
     clickSeeMore() {
       this.see_more = this.see_more ? false : true;
     },
@@ -1198,6 +1217,14 @@ export default {
           },
           id_empleado: id,
         });
+      }
+    },
+    async interfaz_resultado(exam) {
+      try {
+        let res = await this.fetch_interfaz(exam.IdExamen);
+        this.searchExamenesPorIdOrden();
+      } catch (error) {
+        this.show_error(error);
       }
     },
     back() {

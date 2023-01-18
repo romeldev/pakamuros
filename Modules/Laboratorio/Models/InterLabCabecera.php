@@ -8,6 +8,7 @@ class InterLabCabecera extends Model
 {
     public $table = 'InterLabCabecera';
     protected $primaryKey = 'identificador';
+    protected $dateFormat = 'd-m-Y H:i';
 
     protected $fillable = [
         'num_orden',
@@ -22,17 +23,21 @@ class InterLabCabecera extends Model
         'primerNombre',
         'segundoNombre',
         'sexo',
-        'fechaNacimiento',
+        'fnacimiento',
         'cama',
         'dxCodigo',
         'dx',
         'medicoDNI',
         'medico',
+        'medicoColegiatura',
         'servicioCodigo',
+        'servicio',
         'fechaHoraMuestra',
         'isEstado',
-        'medicoColegiatura',
-        'servicio',
+    ];
+
+    protected $casts = [
+        'fechaHoraMuestra' => 'datetime',
     ];
 
 

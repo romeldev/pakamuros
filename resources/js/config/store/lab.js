@@ -37,6 +37,14 @@ export const lab = {
                 return null;
             }
         },
+        FETCH_INTERFAZ_RESULTADOS: async ({ commit, state }, examenId) => {
+            try {
+                let resp = await axios.get('/laboratorio/examen/interfaz/fecth_resultados/' + examenId)
+                return resp.data;
+            } catch (error) {
+                return null;
+            }
+        }
     },
     mutations: {
         SET_PACIENTE(state, value) {

@@ -6,52 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class ExamenPlantilla extends Model
 {
-    /**
-     * Indica si el modelo tiene marcas de tiempo.
-     *
-     * @var bool
-     */
-
     public $timestamps = false;
-
-    /**
-     * Tabla asociada con el modelo.
-     *
-     * @var string
-     */
-
     protected $table = 'ExamenPlantillas';
-
-    /**
-     * PrimaryKey asociada con la tabla.
-     *
-     * @var string
-     */
-
     protected $primaryKey = 'IdExamenPlantilla';
-
-    /**
-     * Nombre de conexion del modelo.
-     *
-     * @var string
-     */
     protected $connection = 'sqlsrv';
 
-    /**
-     * Atributos que no se ocultaran
-     */
     protected $hidden = [
         'pivot',
     ];
 
     protected $with = ['subexamenes','parents_id'];
 
-
-     /**
-     * Atributos que son asignables en masa.
-     *
-     * @var array
-     */
     protected $fillable = [
         'Descripcion',
         'codigo',
@@ -61,6 +26,7 @@ class ExamenPlantilla extends Model
         'ExamenPlantilla_id',
         'child',
         'prioridad',
+        'automatico',
         'custom_view'
     ];
 
@@ -71,10 +37,11 @@ class ExamenPlantilla extends Model
      */
     protected $casts = [
         'child'              => 'boolean',
-        'confidencial'              => 'boolean',
+        'confidencial'       => 'boolean',
+        'automatico'         => 'boolean',
         'ExamenPlantilla_id' => 'integer',
-        'IdExamenPlantilla' => 'integer',
-        'parent_id' => 'integer',
+        'IdExamenPlantilla'  => 'integer',
+        'parent_id'          => 'integer',
     ];
 
     /**

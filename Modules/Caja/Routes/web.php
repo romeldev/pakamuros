@@ -15,7 +15,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('caja')->group(function() {
 
+    Route::get('common', 'CommonController@index');
+
     Route::name('caja.')->group( function () {
+        Route::post('aperturar', 'CajaController@aperturarCaja');
         Route::get('reporte_diario', 'ReporteCajaController@reporte_diario')->name('reporte_diario');
         Route::post('reporte_diario', 'ReporteCajaController@reporte_diario');
         Route::get('reporte_diario/{idCajaGestion}', 'ReporteCajaController@pdf_reporte_diario')->name('pdf_reporte_diario');

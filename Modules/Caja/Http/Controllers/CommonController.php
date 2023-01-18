@@ -1,0 +1,68 @@
+<?php
+
+namespace Modules\Caja\Http\Controllers;
+
+use Illuminate\Routing\Controller;
+use Illuminate\Http\Request;
+use Modules\Caja\Models\Caja;
+use Modules\Caja\Models\CajaGestion;
+use Modules\Caja\Models\CajaTurno;
+
+class CommonController extends Controller
+{
+
+    public function index(Request $request)
+    {
+        $func = $request->service;
+        try {
+            if (!function_exists($func)) {
+                return $this->$func($request);
+            }
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    private function getMetaCRUDApertura()
+    {
+        $data = [];
+        $data['cajas'] = Caja::DisplaySelect();
+        $data['turnos'] = CajaTurno::DisplaySelect();
+
+        return $data;
+    }
+
+    public function getCajaAperturada()
+    {
+        try {
+            $idCajero         = auth()->user()->IdEmpleado;
+            $cajaGestion      = CajaGestion::where('IdCajero', $idCajero)->where('EstadoLote', 'A')->orderBy('FechaApertura', 'desc')->first();
+            if ($cajaGestion) {
+                $caja             = Caja::find($cajaGestion->IdCaja);
+                $cajaGestion->Descripcion = $caja->Descripcion;
+                return response()->json($cajaGestion);
+            } else {
+                throw new \Exception("No cuenta con una caja aperturada en este momento.");
+            }
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function getMetaEstadoCaja(Request $request)
+    {
+        try {
+            $cajaId         = $request->IdCaja;
+            $cajaGestion      = CajaGestion::where('IdCaja', $cajaId)->whereNull()->orderBy('FechaApertura', 'desc')->first();
+            if ($cajaGestion) {
+                $caja             = Caja::find($cajaGestion->IdCaja);
+                $cajaGestion->Descripcion = $caja->Descripcion;
+                return response()->json($cajaGestion);
+            } else {
+                throw new \Exception("No cuenta con una caja aperturada en este momento.");
+            }
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+}

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class InterLabDetalle extends Model
 {
     public $table = 'InterLabDetalle';
+    protected $dateFormat = 'd-m-Y H:i';
 
     protected $fillable = [
         'identificador',

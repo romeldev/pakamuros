@@ -2,13 +2,15 @@
 
 namespace Modules\Caja\Models;
 
+use App\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class CajaGestion extends Model
 {
     protected $connection   = "sqlsrv_sigh";
     protected $table        = "CajaGestion";
-    public $incrementing    = false;
+    //public $incrementing    = false;
     public $timestamps      = false;
     protected $primaryKey   = "IdGestionCaja";
     protected $dates        = ["FechaApertura", "FechaCierre"];
@@ -21,4 +23,25 @@ class CajaGestion extends Model
         'TotalCobrado',
         'IdCajero'
     ];
+
+    protected $casts = [
+        'IdCaja' => 'integer',
+        'IdTurno' => 'integer',
+        'IdCajero' => 'integer',
+    ];
+
+    public function caja ()
+    {
+        return $this->belongsTo(Caja::class, 'IdCaja');
+    }
+
+    public function turno ()
+    {
+        return $this->belongsTo(CajaTurno::class, 'IdTurno');
+    }
+
+    public function cajero ()
+    {
+        return $this->belongsTo(User::class, 'IdCajero');
+    }
 }

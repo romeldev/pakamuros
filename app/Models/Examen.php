@@ -6,6 +6,8 @@ use App\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Laboratorio\Models\InterLabCabecera;
+use Modules\Laboratorio\Models\InterLabDetalle;
 
 class Examen extends Model
 {
@@ -96,6 +98,10 @@ class Examen extends Model
     public function empleado()
     {
         return $this->belongsTo('App\User', 'empleado_id', 'IdEmpleado');
+    }
+    public function plantilla()
+    {
+        return $this->belongsTo(ExamenPlantilla::class, 'clave_e', 'IdExamenPlantilla');
     }
     /**
      * Get the subexamenes that owns the examen
@@ -244,5 +250,9 @@ class Examen extends Model
         }
 
         return $temp_exam;
+    }
+
+    public function interfaz_fetch(){
+
     }
 }
