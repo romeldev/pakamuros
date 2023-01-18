@@ -73,6 +73,12 @@ export const notification = {
                 message: message,
                 icon: "error",
             });
+        },
+        SHOW_WARNING({ dispatch }, { message }) {
+            dispatch("TOASTR_MESSAGE", {
+                message: message,
+                icon: "warning",
+            });
         }
     },
     mutations: {

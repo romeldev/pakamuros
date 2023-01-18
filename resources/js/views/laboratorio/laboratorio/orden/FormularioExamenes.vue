@@ -51,7 +51,7 @@
           </v-card-title>
           <v-data-table
             :headers="headers"
-            :items="itemsSelected"
+            :items="rawItemsSelected"
             :search="searchItemsSelected"
           >
             <template v-slot:item.actions="{ item }">
@@ -71,28 +71,37 @@ import { mapGetters, mapActions } from "vuex";
 export default {
   props: { nuevoFormulario: Boolean, default: true },
   data: () => ({
-    itemsSelected: [],
+    //itemsSelected: [],
     headers: [],
     searchItems: "",
     searchItemsSelected: "",
   }),
   computed: {
     ...mapGetters({
-        rawItems : "GET_EXAM_PLANTILLAS",
+      rawItems: "GET_EXAM_PLANTILLAS",
+      rawItemsSelected: "GET_EXAMENES_ORDEN",
     }),
-    items:{
-        get(){
-            return this.rawItems.filter((item) => {
-                return !this.itemsSelected.some((itemSelected) => {
-                    return itemSelected.IdExamenPlantilla === item.IdExamenPlantilla;
-                });
-            });
-        }
-    }
+    itemsSelected: {
+      get() {
+        return this.rawItemsSelected;
+      },
+      set(val) {
+        this.$store.commit("SET_EXAMENES_ORDEN", val);
+      },
+    },
+    items: {
+      get() {
+        return this.rawItems.filter((item) => {
+          return !this.itemsSelected.some((itemSelected) => {
+            return itemSelected.IdExamenPlantilla === item.IdExamenPlantilla;
+          });
+        });
+      },
+    },
   },
   watch: {
     itemsSelected(val) {
-      this.$store.commit("SET_EXAMENES_ORDEN", this.itemsSelected);
+      //this.$store.commit("SET_EXAMENES_ORDEN", this.itemsSelected);
     },
     nuevoFormulario(val) {
       if (val) {
@@ -115,18 +124,24 @@ export default {
       this.itemsSelected = [];
     },
     add(item) {
-      this.itemsSelected.push(item);
+      let temp = this.itemsSelected;
+      temp.push(item);
+      this.itemsSelected = temp;
     },
     addAll() {
+      let temp = this.itemsSelected;
       this.items.map((item) => {
-        this.itemsSelected.push(item);
+        temp.push(item);
       });
+      this.itemsSelected = temp;
     },
     remove(item) {
       let index = this.itemsSelected.findIndex(
         (x) => x.Descripcion === item.Descripcion
       );
-      this.itemsSelected.splice(index, 1);
+      let temp = this.itemsSelected;
+      temp.splice(index, 1);
+      this.itemsSelected = temp;
     },
     removeAll() {
       this.itemsSelected = [];

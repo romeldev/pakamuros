@@ -2,7 +2,7 @@ export const lab = {
     state: {
         paciente: null,
         pruebaOrden: null,
-        examenesOrden: null,
+        examenesOrden: '[]',
         empleados: '[]',
         sync_empleados: false,
         medicos: '[]',
@@ -37,7 +37,19 @@ export const lab = {
     },
     actions: {
         CLEAR_EXAMENES_ORDEN: ({ commit }) => {
-            commit("SET_EXAMENES_ORDEN", null);
+            commit("SET_EXAMENES_ORDEN", []);
+        },
+        MATCH_AND_LOAD_EXAMENES: ({ getters, commit, dispatch }, detalles) => {
+            dispatch("CLEAR_EXAMENES_ORDEN");
+            let plantillas = getters.GET_EXAM_PLANTILLAS;
+            let examenes = [];
+            detalles.forEach(detalle => {
+                let plantilla = plantillas.find(plantilla => plantilla.codigo == detalle.codigoSIS);
+                if (plantilla) {
+                    examenes.push(plantilla);
+                }
+            });
+            commit("SET_EXAMENES_ORDEN", examenes);
         },
         FETCH_EMPLEADOS: async ({ commit, state }) => {
             try {
@@ -54,8 +66,8 @@ export const lab = {
         },
         FETCH_INTERFAZ_RESULTADOS: async ({ commit, state }, examenId) => {
             try {
-                let resp = await axios.get('/laboratorio/examen/interfaz/fecth_resultados/' + examenId)
-                return resp.data;
+                let { data } = await axios.get('/laboratorio/examen/interfaz/fecth_resultados/' + examenId)
+                return data;
             } catch (error) {
                 return null;
             }
@@ -65,10 +77,10 @@ export const lab = {
                 if (state.sync_medicos) {
                     return JSON.parse(state.medicos);
                 }
-                let resp = await axios.get('/laboratorio/common', { params: { service: 'getMedicos' } })
-                commit('SET_MEDICOS', resp.data.medicos)
+                let { data } = await axios.get('/laboratorio/common', { params: { service: 'getMedicos' } })
+                commit('SET_MEDICOS', data.medicos)
                 commit('SET_SYNC_MEDICOS', true)
-                return resp.data.medicos;
+                return data.medicos;
             } catch (error) {
                 return null;
             }
@@ -78,10 +90,10 @@ export const lab = {
                 if (state.sync_servicios) {
                     return JSON.parse(state.servicios);
                 }
-                let resp = await axios.get('/laboratorio/common', { params: { service: 'getServicios' } })
-                commit('SET_SERVICIOS', resp.data.servicios)
+                let { data } = await axios.get('/laboratorio/common', { params: { service: 'getServicios' } })
+                commit('SET_SERVICIOS', data.servicios)
                 commit('SET_SYNC_SERVICIOS', true)
-                return resp.data.servicios;
+                return data.servicios;
             } catch (error) {
                 return null;
             }
@@ -91,12 +103,28 @@ export const lab = {
                 if (state.sync_exam_plantillas) {
                     return JSON.parse(state.exam_plantillas);
                 }
-                let resp = await axios.get('/laboratorio/common', { params: { service: 'getExamPlantillas' } })
-                commit('SET_EXAM_PLANTILLAS', resp.data.exam_plantillas)
+                let { data } = await axios.get('/laboratorio/common', { params: { service: 'getExamPlantillas' } })
+                commit('SET_EXAM_PLANTILLAS', data.exam_plantillas)
                 commit('SET_SYNC_EXAM_PLANTILLAS', true)
-                return resp.data.exam_plantillas;
+                return data.exam_plantillas;
             } catch (error) {
                 return null;
+            }
+        },
+        FETCH_ORDEN_MED: async ({ commit, dispatch }, ordenId) => {
+            try {
+                let params_ = { params: { service: 'getOrdenMedica', ordenId: ordenId } };
+                let { data } = await axios.get('/laboratorio/common', params_);
+                let orden = data.orden;
+                dispatch('MATCH_AND_LOAD_EXAMENES', orden.detalles);
+                return data;
+            } catch (error) {
+                let status = error.response.status;
+                if (status == 404) {
+                    dispatch('SHOW_WARNING', 'No se encontró la orden médica');
+                } else {
+                    dispatch('SHOW_ERROR', error);
+                }
             }
         }
     },

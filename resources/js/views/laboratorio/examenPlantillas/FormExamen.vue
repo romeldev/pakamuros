@@ -53,20 +53,12 @@
                   <label for="cf_check"> <strong>CONFIDENCIAL</strong> </label>
                 </v-col>
                 <v-col cols="12" class="pt-0">
-                  <div class="input-group">
-                    <span
-                      class="input-group-text"
-                      style="width: 100px !important"
-                      id="inputGroup-sizing-default"
-                      >Area:</span
-                    >
-                    <div style="width: 300px !important">
-                      <v-autocomplete
+                  <v-autocomplete
                         dense
                         solo
                         hide-details
                         single-line
-                        class="form-control"
+                        label="Area de laboratorio"
                         v-model="form.IdAreaLaboratorio"
                         :items="areasLaboratorio"
                         :error-messages="errors.IdAreaLaboratorio"
@@ -74,8 +66,6 @@
                         item-text="Nombre"
                       >
                       </v-autocomplete>
-                    </div>
-                  </div>
                 </v-col>
                 <v-col v-if="errors['IdAreaLaboratorio']">
                   <span class="is-invalid red--text">{{

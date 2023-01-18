@@ -68,6 +68,9 @@ class OrdenLaboratorioStoreRequest extends FormRequest
                 case 'N° Receta':
                     $ref_val = 'required|unique:OrdenesLaboratorio|checkedformatocodref:CodigoReferencia';
                     break;
+                case 'N° Orden':
+                    $ref_val = 'required|unique:OrdenesLaboratorio';
+                    break;
                 default:
                     $ref_val = 'required|checkedformatocodref:CodigoReferencia';
                     break;

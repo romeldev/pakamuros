@@ -116,7 +116,24 @@
                               <v-card>
                                 <v-card-text>
                                   <div class="row">
-                                    <div class="col-12">
+                                    <div class="col-2">
+                                      <v-text-field
+                                        dense
+                                        hide-details
+                                        label="N°Orden Med"
+                                        v-model="form.orden_id"
+                                        @click:append="
+                                          getOrdenMed(form.orden_id)
+                                        "
+                                        @keyup.enter="
+                                          getOrdenMed(form.orden_id)
+                                        "
+                                        append-icon="mdi-magnify"
+                                        clearable
+                                        clear-icon="mdi-close-circle"
+                                      ></v-text-field>
+                                    </div>
+                                    <div class="col-10">
                                       <SearchPacienteAndCuenta
                                         :error="form.errors.has('atencion_id')"
                                         :errorMessages="
@@ -507,6 +524,7 @@ export default {
       Estado: "Ingresado",
       EsPrograma: null,
       id_atencion: null,
+      orden_id: null,
     }),
     paciente: new Form({
       IdPaciente: "",
@@ -534,9 +552,9 @@ export default {
   }),
   computed: {
     ...mapGetters({
-        personal: "GET_EMPLEADOS",
-        medicos: "GET_MEDICOS",
-        serviciosRaw: "GET_SERVICIOS",
+      personal: "GET_EMPLEADOS",
+      medicos: "GET_MEDICOS",
+      serviciosRaw: "GET_SERVICIOS",
     }),
     isExterno() {
       this.form.EsExterno = this.tab == "0";
@@ -624,15 +642,10 @@ export default {
       "N° Boleta",
       "N° Receta",
       "N° Referencia",
+      "N° Orden",
       "Otros",
     ];
     this.sexos = ["Masculino", "Femenino"];
-    //this.getMedicos();
-    //this.getPersonal();
-    //this.getProcedencias();
-    //this.getTipoServicios();
-    //this.getFuentesFinanciamiento();
-    //this.getServicios();
   },
   methods: {
     ...mapActions({
@@ -640,14 +653,15 @@ export default {
       fetchEmpleados: "FETCH_EMPLEADOS",
       fetchMedicos: "FETCH_MEDICOS",
       fetchServicios: "FETCH_SERVICIOS",
+      fetchOrdenMed: "FETCH_ORDEN_MED",
     }),
     openDialog() {
       this.showDialog = true;
-    this.fetchMedicos();
-    this.fetchEmpleados();
-    this.getTipoServicios();
-    this.getFuentesFinanciamiento();
-    this.fetchServicios();
+      this.fetchMedicos();
+      this.fetchEmpleados();
+      this.getTipoServicios();
+      this.getFuentesFinanciamiento();
+      this.fetchServicios();
     },
     closeDialog() {
       this.cleanForm();
@@ -805,8 +819,17 @@ export default {
           this.loading_btn = false;
         });
     },
+    async getOrdenMed(ordenId) {
+      try {
+        let data = await this.fetchOrdenMed(ordenId);
+        this.form.TipoReferencia = "N° Orden";
+        this.form.CodigoReferencia = ordenId;
+        this.cargaSearchNroCuenta(data);
+      } catch (error) {
+        this.$store.dispatch("SHOW_ERROR", error);
+      }
+    },
     cargaSearchNroCuenta(data) {
-      console.log(data);
       let paciente = data.paciente;
       let atencion = data.atencion;
       this.form.innerAssignForm(paciente);

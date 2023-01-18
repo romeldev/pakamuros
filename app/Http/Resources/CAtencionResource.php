@@ -15,8 +15,7 @@ class CAtencionResource extends JsonResource
      */
     public function toArray($request)
     {
-        $fechaEgresoAdmin = $this->FechaEgresoAdministrativo;
-        $medico = $this->medico;
+        $medico = needle($this->medico);
         return [
             'IdAtencion'              => $this->IdAtencion,
             'IdCuentaAtencion'        => $this->IdCuentaAtencion,
