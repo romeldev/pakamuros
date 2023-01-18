@@ -712,8 +712,10 @@ class OrdenLaboratorioController extends Controller
     private function saveExamen($value, Examen $examen, $idEmpleado)
     {
         $examen->Comentarios = $value['Comentarios'];
-        !isset($examen->FechaTomaPrueba) ? $examen->FechaTomaPrueba = $value['FechaTomaPrueba'] : null;
-        !isset($examen->HoraTomaPrueba) ? $examen->HoraTomaPrueba = $value['HoraTomaPrueba'] : null;
+        $user = auth()->user;
+        $is_resp = $user->canCargo("Respons.Laboratorio");
+        $examen->FechaTomaPrueba = $value['FechaTomaPrueba'];
+        $examen->HoraTomaPrueba = $value['HoraTomaPrueba'];
         $examen->TipoMuestra = $value['TipoMuestra'];
         $examen->save();
 
