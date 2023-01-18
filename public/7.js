@@ -9,187 +9,6 @@
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -262,13 +81,11 @@ __webpack_require__.r(__webpack_exports__);
         if (this.dialog) {
           if (this.actions === "UPDATE") {
             Object.assign(this.editedItem, this.prescripcion);
-
             if (this.editedItem.tipo_flujo_contenedor != "RED") {
               this.editedItem.contenedores = [];
             }
-
-            this.editedItem.receta = null; //this.editedItem.cantidad = null;
-
+            this.editedItem.receta = null;
+            //this.editedItem.cantidad = null;
             this.buscarAtencion();
           } else {
             this.editedItem.contenedores = [{
@@ -281,8 +98,8 @@ __webpack_require__.r(__webpack_exports__);
               tipo: "RED",
               text: "R. HOSPITAL 01-RED"
             }];
-          } //this.initState();
-
+          }
+          //this.initState();
         }
 
         return this.dialog;
@@ -307,7 +124,6 @@ __webpack_require__.r(__webpack_exports__);
           });
           this.errors = [];
         }
-
         this.$emit("update:dialog", val);
       }
     },
@@ -321,18 +137,14 @@ __webpack_require__.r(__webpack_exports__);
     },
     contenedoresItemsFilter: function contenedoresItemsFilter() {
       var _this = this;
-
       return this.contenedoresItems.filter(function (entry) {
         var id_tipo_contenedor = entry.id_tipo_contenedor;
-
         if (_this.editedItem.tipo_flujo_contenedor === "CILINDRO" && id_tipo_contenedor == 1) {
           return true;
         }
-
         if (_this.editedItem.tipo_flujo_contenedor !== "CILINDRO" && id_tipo_contenedor != 1) {
           return true;
         }
-
         return false;
       });
     }
@@ -351,7 +163,6 @@ __webpack_require__.r(__webpack_exports__);
     "editedItem.tipo_flujo_contenedor": {
       handler: function handler(val, oldVal) {
         var contenedores = this.editedItem.contenedores;
-
         if (val === "CILINDRO") {
           contenedores = contenedores.filter(function (item) {
             return item.id_tipo_contenedor == 1;
@@ -373,7 +184,6 @@ __webpack_require__.r(__webpack_exports__);
             text: "R. HOSPITAL 01-RED"
           }];
         }
-
         this.editedItem.contenedores = contenedores;
       }
     }
@@ -417,7 +227,6 @@ __webpack_require__.r(__webpack_exports__);
     },
     getContenedores: function getContenedores() {
       var _this2 = this;
-
       axios.post("/api/oxigeno/contenedor/select-from-hospital").then(function (_ref) {
         var data = _ref.data;
         _this2.entriesContenedores = data;
@@ -430,7 +239,6 @@ __webpack_require__.r(__webpack_exports__);
     },
     getPrescriptores: function getPrescriptores() {
       var _this3 = this;
-
       axios.post("/api/oxigeno/prescriptores-select").then(function (_ref2) {
         var data = _ref2.data;
         _this3.entriesPrescriptores = data.resultados;
@@ -443,7 +251,6 @@ __webpack_require__.r(__webpack_exports__);
     },
     getFlujoConsumo: function getFlujoConsumo() {
       var _this4 = this;
-
       axios.post("/api/oxigeno/flujo-consumo-select").then(function (_ref3) {
         var data = _ref3.data;
         _this4.entriesFlujoConsumo = data.resultados;
@@ -456,33 +263,27 @@ __webpack_require__.r(__webpack_exports__);
     },
     save: function save() {
       var _this5 = this;
-
       var id = this.$store.getters.GET_USER_ID;
       this.editedItem.id_empleado_apertura = id;
       var resp = [];
       this.editedItem.contenedores.forEach(function (element) {
         resp.push(element.id);
       });
-
       if (this.editedItem.contenedores.length === 0) {
         return this.$store.dispatch("SWAL_MESSAGE", {
           message: "Debes de seleccionar al menos una fuente de oxigeno"
         });
       }
-
       this.editedItem.id_contenedores = resp;
       var url_action = this.actions === "UPDATE" ? "/api/oxigeno/prescripcion/update" : "/api/oxigeno/prescripcion/store";
       axios.post(url_action, this.editedItem).then(function (_ref4) {
         var data = _ref4.data;
-
         if (data.status == "200") {
           Toast.fire({
             icon: "success",
             title: data.message
           });
-
           _this5.$emit("update:actions", "SUCCESS");
-
           _this5.dialogState = false;
         } else {
           Toast.fire({
@@ -495,17 +296,15 @@ __webpack_require__.r(__webpack_exports__);
           icon: "error",
           title: error.response.data.message
         });
-
         if (error.response.status == 422) {
           //console.log(errors);
           _this5.errors = error.response.data.errors;
-        } // console.log(error.config);
-
+        }
+        // console.log(error.config);
       });
     },
     buscarAtencion: function buscarAtencion() {
       var _this6 = this;
-
       this.loading = true;
       this.items = [];
       axios.post("/api/oxigeno/buscar/atenciones", {
@@ -515,30 +314,29 @@ __webpack_require__.r(__webpack_exports__);
         pagesize: 6
       }).then(function (_ref5) {
         var data = _ref5.data;
-
         if (data.resultado.data.length > 0) {
           _this6.atencion = data.resultado.data[0];
         }
       })["catch"](function (error) {
         if (error.response) {
           if (error.response.status === 401) {}
-        } else if (error.request) {// console.log(error.request);
-        } else {// console.log("Error", error.message);
-          } // console.log(error.config);
-
+        } else if (error.request) {
+          // console.log(error.request);
+        } else {
+          // console.log("Error", error.message);
+        }
+        // console.log(error.config);
       })["finally"](function () {
         _this6.loading = false;
       });
     },
     addContenedores: function addContenedores() {
       var _this7 = this;
-
       if (this.contenedorSelected != null) {
         var foundIndex = null;
         foundIndex = this.editedItem.contenedores.findIndex(function (x) {
           return x.id === _this7.contenedorSelected.id;
         });
-
         if (foundIndex === -1) {
           this.editedItem.contenedores.push(this.contenedorSelected);
           this.contenedorSelected = null;
@@ -554,13 +352,355 @@ __webpack_require__.r(__webpack_exports__);
       foundIndex = this.editedItem.contenedores.findIndex(function (x) {
         return x.id === item.id;
       });
-
       if (foundIndex != -1) {
         this.editedItem.contenedores.splice(foundIndex, 1);
       }
     }
   }
 });
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true&":
+/*!***************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true& ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-dialog", {
+    attrs: {
+      "max-width": "45rem"
+    },
+    model: {
+      value: _vm.dialogState,
+      callback: function callback($$v) {
+        _vm.dialogState = $$v;
+      },
+      expression: "dialogState"
+    }
+  }, [_c("v-card", [_c("v-card-title", [_c("span", {
+    staticClass: "headline"
+  }, [_vm._v(_vm._s(_vm.formTitle))])]), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+    staticClass: "py-1 px-1",
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-text-field", {
+    staticStyle: {
+      width: "10rem !important"
+    },
+    attrs: {
+      type: "number",
+      min: "0",
+      label: "N° Cuenta",
+      "append-outer-icon": "mdi-magnify",
+      "error-messages": _vm.errors.id_atencion,
+      disabled: _vm.actions === "UPDATE"
+    },
+    on: {
+      keyup: function keyup($event) {
+        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+        return _vm.buscarAtencion();
+      },
+      "click:append-outer": function clickAppendOuter($event) {
+        _vm.dialogoBusquedaPac = true;
+      }
+    },
+    model: {
+      value: _vm.editedItem.id_atencion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.editedItem, "id_atencion", $$v);
+      },
+      expression: "editedItem.id_atencion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "py-1 pr-1",
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      type: "date",
+      placeholder: "día/mes/año",
+      label: _vm.dateLabel
+    },
+    model: {
+      value: _vm.editedItem.fecha_apertura,
+      callback: function callback($$v) {
+        _vm.$set(_vm.editedItem, "fecha_apertura", $$v);
+      },
+      expression: "editedItem.fecha_apertura"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "py-1",
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-text-field", {
+    staticStyle: {
+      width: "6rem !important"
+    },
+    attrs: {
+      type: "time",
+      label: _vm.timeLabel,
+      "error-messages": _vm.errors.hora_apertura
+    },
+    model: {
+      value: _vm.editedItem.hora_apertura,
+      callback: function callback($$v) {
+        _vm.$set(_vm.editedItem, "hora_apertura", $$v);
+      },
+      expression: "editedItem.hora_apertura"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "py-1",
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-autocomplete", {
+    staticStyle: {
+      width: "10rem !important"
+    },
+    attrs: {
+      outlined: "",
+      dense: "",
+      label: "Oxigeno L/min",
+      items: _vm.entriesFlujoConsumo,
+      "error-messages": _vm.errors.cantidad,
+      "item-value": "cantidad",
+      "item-text": "descripcion",
+      clearable: ""
+    },
+    model: {
+      value: _vm.editedItem.cantidad,
+      callback: function callback($$v) {
+        _vm.$set(_vm.editedItem, "cantidad", $$v);
+      },
+      expression: "editedItem.cantidad"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    staticClass: "py-1 px-1",
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-text-field", {
+    staticStyle: {
+      width: "17rem !important"
+    },
+    attrs: {
+      dense: "",
+      value: _vm.atencion.ApellidosNombres,
+      label: "Paciente",
+      "error-messages": _vm.errors.id_paciente,
+      disabled: _vm.actions === "UPDATE"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "py-1",
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      value: _vm.atencion.Servicio,
+      placeholder: "Servicio",
+      label: "Servicio",
+      disabled: _vm.actions === "UPDATE"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    staticClass: "py-1 px-1",
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-autocomplete", {
+    staticClass: "form-control",
+    attrs: {
+      dense: "",
+      solo: "",
+      label: "Seleccione el prescriptor",
+      items: _vm.entriesPrescriptores,
+      "error-messages": _vm.errors.id_empleado_prescribe,
+      "item-value": "IdEmpleado",
+      "item-text": "ApellidosNombres",
+      clearable: ""
+    },
+    model: {
+      value: _vm.editedItem.id_empleado_prescribe,
+      callback: function callback($$v) {
+        _vm.$set(_vm.editedItem, "id_empleado_prescribe", $$v);
+      },
+      expression: "editedItem.id_empleado_prescribe"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "py-1 px-1",
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-text-field", {
+    staticStyle: {
+      width: "15rem !important"
+    },
+    attrs: {
+      dense: "",
+      solo: "",
+      label: "N° Receta",
+      "error-messages": _vm.errors.receta
+    },
+    model: {
+      value: _vm.editedItem.receta,
+      callback: function callback($$v) {
+        _vm.$set(_vm.editedItem, "receta", $$v);
+      },
+      expression: "editedItem.receta"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-divider"), _vm._v(" "), _c("fieldset", {
+    staticClass: "mb-1"
+  }, [_c("legend", {
+    staticStyle: {
+      "font-size": "11px !important"
+    }
+  }, [_vm._v("FUENTE DE OXIGENO")]), _vm._v(" "), _c("v-row", [_c("v-col", {
+    staticClass: "py-1 px-1",
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-select", {
+    staticStyle: {
+      width: "15rem !important"
+    },
+    attrs: {
+      outlined: "",
+      dense: "",
+      "hide-details": "",
+      label: "Tipo Fuente",
+      items: _vm.entriesTiposFlujoContenedor,
+      "error-messages": _vm.errors.tipo_flujo_contenedor,
+      "item-value": "value",
+      "item-text": "value"
+    },
+    model: {
+      value: _vm.editedItem.tipo_flujo_contenedor,
+      callback: function callback($$v) {
+        _vm.$set(_vm.editedItem, "tipo_flujo_contenedor", $$v);
+      },
+      expression: "editedItem.tipo_flujo_contenedor"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "py-1 px-1",
+    attrs: {
+      cols: "auto"
+    }
+  }, [_c("v-autocomplete", {
+    staticStyle: {
+      width: "15rem !important"
+    },
+    attrs: {
+      outlined: "",
+      dense: "",
+      "hide-details": "",
+      label: "Contenedor",
+      items: _vm.contenedoresItemsFilter,
+      disabled: _vm.editedItem.tipo_flujo_contenedor === "RED",
+      "append-outer-icon": "mdi-plus-circle-outline",
+      "return-object": ""
+    },
+    on: {
+      "click:append-outer": function clickAppendOuter($event) {
+        return _vm.addContenedores();
+      }
+    },
+    model: {
+      value: _vm.contenedorSelected,
+      callback: function callback($$v) {
+        _vm.contenedorSelected = $$v;
+      },
+      expression: "contenedorSelected"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    staticClass: "py-1 px-1",
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-data-table", {
+    attrs: {
+      headers: _vm.headers,
+      "no-data-text": "No se ha seleccionado ninguna fuente de oxigeno",
+      "full-width": "",
+      dense: "",
+      items: _vm.editedItem.contenedores,
+      "footer-props": {
+        "items-per-page-options": [5]
+      },
+      "items-per-page": 5
+    },
+    scopedSlots: _vm._u([{
+      key: "item.actions",
+      fn: function fn(_ref) {
+        var item = _ref.item;
+        return [_c("v-btn", {
+          attrs: {
+            icon: "",
+            disabled: _vm.editedItem.tipo_flujo_contenedor === "RED"
+          },
+          on: {
+            click: function click($event) {
+              return _vm.removeContenedor(item);
+            }
+          }
+        }, [_c("v-icon", {
+          attrs: {
+            color: "error"
+          }
+        }, [_vm._v("mdi-minus-circle-outline")])], 1)];
+      }
+    }])
+  })], 1)], 1)], 1), _vm._v(" "), _c("modal-atenciones-red", {
+    attrs: {
+      showModal: _vm.dialogoBusquedaPac,
+      "return": _vm.atencion
+    },
+    on: {
+      "update:showModal": function updateShowModal($event) {
+        _vm.dialogoBusquedaPac = $event;
+      },
+      "update:show-modal": function updateShowModal($event) {
+        _vm.dialogoBusquedaPac = $event;
+      },
+      "update:return": function updateReturn($event) {
+        _vm.atencion = $event;
+      }
+    }
+  })], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "error"
+    },
+    on: {
+      click: function click($event) {
+        _vm.dialogState = false;
+      }
+    }
+  }, [_vm._v("CANCELAR")]), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "primary"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.save();
+      }
+    }
+  }, [_vm._v("GUARDAR")])], 1)], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
 
 /***/ }),
 
@@ -610,492 +750,6 @@ var update = __webpack_require__(/*! ../../../../../node_modules/style-loader/li
 if(content.locals) module.exports = content.locals;
 
 if(false) {}
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true&":
-/*!*********************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true& ***!
-  \*********************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function() {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c(
-    "v-dialog",
-    {
-      attrs: { "max-width": "45rem" },
-      model: {
-        value: _vm.dialogState,
-        callback: function($$v) {
-          _vm.dialogState = $$v
-        },
-        expression: "dialogState"
-      }
-    },
-    [
-      _c(
-        "v-card",
-        [
-          _c("v-card-title", [
-            _c("span", { staticClass: "headline" }, [
-              _vm._v(_vm._s(_vm.formTitle))
-            ])
-          ]),
-          _vm._v(" "),
-          _c(
-            "v-card-text",
-            [
-              _c(
-                "v-row",
-                [
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1 px-1", attrs: { cols: "auto" } },
-                    [
-                      _c("v-text-field", {
-                        staticStyle: { width: "10rem !important" },
-                        attrs: {
-                          type: "number",
-                          min: "0",
-                          label: "N° Cuenta",
-                          "append-outer-icon": "mdi-magnify",
-                          "error-messages": _vm.errors.id_atencion,
-                          disabled: _vm.actions === "UPDATE"
-                        },
-                        on: {
-                          keyup: function($event) {
-                            if (
-                              !$event.type.indexOf("key") &&
-                              _vm._k(
-                                $event.keyCode,
-                                "enter",
-                                13,
-                                $event.key,
-                                "Enter"
-                              )
-                            ) {
-                              return null
-                            }
-                            return _vm.buscarAtencion()
-                          },
-                          "click:append-outer": function($event) {
-                            _vm.dialogoBusquedaPac = true
-                          }
-                        },
-                        model: {
-                          value: _vm.editedItem.id_atencion,
-                          callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "id_atencion", $$v)
-                          },
-                          expression: "editedItem.id_atencion"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1 pr-1", attrs: { cols: "auto" } },
-                    [
-                      _c("v-text-field", {
-                        attrs: {
-                          type: "date",
-                          placeholder: "día/mes/año",
-                          label: _vm.dateLabel
-                        },
-                        model: {
-                          value: _vm.editedItem.fecha_apertura,
-                          callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "fecha_apertura", $$v)
-                          },
-                          expression: "editedItem.fecha_apertura"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1", attrs: { cols: "auto" } },
-                    [
-                      _c("v-text-field", {
-                        staticStyle: { width: "6rem !important" },
-                        attrs: {
-                          type: "time",
-                          label: _vm.timeLabel,
-                          "error-messages": _vm.errors.hora_apertura
-                        },
-                        model: {
-                          value: _vm.editedItem.hora_apertura,
-                          callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "hora_apertura", $$v)
-                          },
-                          expression: "editedItem.hora_apertura"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1", attrs: { cols: "auto" } },
-                    [
-                      _c("v-autocomplete", {
-                        staticStyle: { width: "10rem !important" },
-                        attrs: {
-                          outlined: "",
-                          dense: "",
-                          label: "Oxigeno L/min",
-                          items: _vm.entriesFlujoConsumo,
-                          "error-messages": _vm.errors.cantidad,
-                          "item-value": "cantidad",
-                          "item-text": "descripcion",
-                          clearable: ""
-                        },
-                        model: {
-                          value: _vm.editedItem.cantidad,
-                          callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "cantidad", $$v)
-                          },
-                          expression: "editedItem.cantidad"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-row",
-                [
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1 px-1", attrs: { cols: "auto" } },
-                    [
-                      _c("v-text-field", {
-                        staticStyle: { width: "17rem !important" },
-                        attrs: {
-                          dense: "",
-                          value: _vm.atencion.ApellidosNombres,
-                          label: "Paciente",
-                          "error-messages": _vm.errors.id_paciente,
-                          disabled: _vm.actions === "UPDATE"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1", attrs: { cols: "auto" } },
-                    [
-                      _c("v-text-field", {
-                        attrs: {
-                          dense: "",
-                          value: _vm.atencion.Servicio,
-                          placeholder: "Servicio",
-                          label: "Servicio",
-                          disabled: _vm.actions === "UPDATE"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c(
-                "v-row",
-                [
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1 px-1", attrs: { cols: "6" } },
-                    [
-                      _c("v-autocomplete", {
-                        staticClass: "form-control",
-                        attrs: {
-                          dense: "",
-                          solo: "",
-                          label: "Seleccione el prescriptor",
-                          items: _vm.entriesPrescriptores,
-                          "error-messages": _vm.errors.id_empleado_prescribe,
-                          "item-value": "IdEmpleado",
-                          "item-text": "ApellidosNombres",
-                          clearable: ""
-                        },
-                        model: {
-                          value: _vm.editedItem.id_empleado_prescribe,
-                          callback: function($$v) {
-                            _vm.$set(
-                              _vm.editedItem,
-                              "id_empleado_prescribe",
-                              $$v
-                            )
-                          },
-                          expression: "editedItem.id_empleado_prescribe"
-                        }
-                      })
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-col",
-                    { staticClass: "py-1 px-1", attrs: { cols: "6" } },
-                    [
-                      _c("v-text-field", {
-                        staticStyle: { width: "15rem !important" },
-                        attrs: {
-                          dense: "",
-                          solo: "",
-                          label: "N° Receta",
-                          "error-messages": _vm.errors.receta
-                        },
-                        model: {
-                          value: _vm.editedItem.receta,
-                          callback: function($$v) {
-                            _vm.$set(_vm.editedItem, "receta", $$v)
-                          },
-                          expression: "editedItem.receta"
-                        }
-                      })
-                    ],
-                    1
-                  )
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c("v-divider"),
-              _vm._v(" "),
-              _c(
-                "fieldset",
-                { staticClass: "mb-1" },
-                [
-                  _c(
-                    "legend",
-                    { staticStyle: { "font-size": "11px !important" } },
-                    [_vm._v("FUENTE DE OXIGENO")]
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-row",
-                    [
-                      _c(
-                        "v-col",
-                        { staticClass: "py-1 px-1", attrs: { cols: "auto" } },
-                        [
-                          _c("v-select", {
-                            staticStyle: { width: "15rem !important" },
-                            attrs: {
-                              outlined: "",
-                              dense: "",
-                              "hide-details": "",
-                              label: "Tipo Fuente",
-                              items: _vm.entriesTiposFlujoContenedor,
-                              "error-messages":
-                                _vm.errors.tipo_flujo_contenedor,
-                              "item-value": "value",
-                              "item-text": "value"
-                            },
-                            model: {
-                              value: _vm.editedItem.tipo_flujo_contenedor,
-                              callback: function($$v) {
-                                _vm.$set(
-                                  _vm.editedItem,
-                                  "tipo_flujo_contenedor",
-                                  $$v
-                                )
-                              },
-                              expression: "editedItem.tipo_flujo_contenedor"
-                            }
-                          })
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "v-col",
-                        { staticClass: "py-1 px-1", attrs: { cols: "auto" } },
-                        [
-                          _c("v-autocomplete", {
-                            staticStyle: { width: "15rem !important" },
-                            attrs: {
-                              outlined: "",
-                              dense: "",
-                              "hide-details": "",
-                              label: "Contenedor",
-                              items: _vm.contenedoresItemsFilter,
-                              disabled:
-                                _vm.editedItem.tipo_flujo_contenedor === "RED",
-                              "append-outer-icon": "mdi-plus-circle-outline",
-                              "return-object": ""
-                            },
-                            on: {
-                              "click:append-outer": function($event) {
-                                return _vm.addContenedores()
-                              }
-                            },
-                            model: {
-                              value: _vm.contenedorSelected,
-                              callback: function($$v) {
-                                _vm.contenedorSelected = $$v
-                              },
-                              expression: "contenedorSelected"
-                            }
-                          })
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-row",
-                    [
-                      _c(
-                        "v-col",
-                        { staticClass: "py-1 px-1", attrs: { cols: "12" } },
-                        [
-                          _c("v-data-table", {
-                            attrs: {
-                              headers: _vm.headers,
-                              "no-data-text":
-                                "No se ha seleccionado ninguna fuente de oxigeno",
-                              "full-width": "",
-                              dense: "",
-                              items: _vm.editedItem.contenedores,
-                              "footer-props": {
-                                "items-per-page-options": [5]
-                              },
-                              "items-per-page": 5
-                            },
-                            scopedSlots: _vm._u([
-                              {
-                                key: "item.actions",
-                                fn: function(ref) {
-                                  var item = ref.item
-                                  return [
-                                    _c(
-                                      "v-btn",
-                                      {
-                                        attrs: {
-                                          icon: "",
-                                          disabled:
-                                            _vm.editedItem
-                                              .tipo_flujo_contenedor === "RED"
-                                        },
-                                        on: {
-                                          click: function($event) {
-                                            return _vm.removeContenedor(item)
-                                          }
-                                        }
-                                      },
-                                      [
-                                        _c(
-                                          "v-icon",
-                                          { attrs: { color: "error" } },
-                                          [_vm._v("mdi-minus-circle-outline")]
-                                        )
-                                      ],
-                                      1
-                                    )
-                                  ]
-                                }
-                              }
-                            ])
-                          })
-                        ],
-                        1
-                      )
-                    ],
-                    1
-                  )
-                ],
-                1
-              ),
-              _vm._v(" "),
-              _c("modal-atenciones-red", {
-                attrs: {
-                  showModal: _vm.dialogoBusquedaPac,
-                  return: _vm.atencion
-                },
-                on: {
-                  "update:showModal": function($event) {
-                    _vm.dialogoBusquedaPac = $event
-                  },
-                  "update:show-modal": function($event) {
-                    _vm.dialogoBusquedaPac = $event
-                  },
-                  "update:return": function($event) {
-                    _vm.atencion = $event
-                  }
-                }
-              })
-            ],
-            1
-          ),
-          _vm._v(" "),
-          _c(
-            "v-card-actions",
-            [
-              _c("v-spacer"),
-              _vm._v(" "),
-              _c(
-                "v-btn",
-                {
-                  attrs: { color: "error" },
-                  on: {
-                    click: function($event) {
-                      _vm.dialogState = false
-                    }
-                  }
-                },
-                [_vm._v("CANCELAR")]
-              ),
-              _vm._v(" "),
-              _c(
-                "v-btn",
-                {
-                  attrs: { color: "primary" },
-                  on: {
-                    click: function($event) {
-                      return _vm.save()
-                    }
-                  }
-                },
-                [_vm._v("GUARDAR")]
-              )
-            ],
-            1
-          )
-        ],
-        1
-      )
-    ],
-    1
-  )
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
 
 /***/ }),
 
@@ -1177,10 +831,10 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_template_id_2fda39d5_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_template_id_2fda39d5_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_template_id_2fda39d5_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../node_modules/vue-loader/lib??vue-loader-options!./PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionForm.vue?vue&type=template&id=2fda39d5&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_template_id_2fda39d5_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_template_id_2fda39d5_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_PrescripcionForm_vue_vue_type_template_id_2fda39d5_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
