@@ -6,7 +6,7 @@ ALTER PROCEDURE
                                                     @Filtro varchar(1) --filtrado  por      1->StockMinimo<=saldo    0->nada
 )
 AS
-SET NOCOUNT ON 
+SET NOCOUNT ON
     if @Reporte = '1'
         begin
             --saldos consolidados
@@ -332,15 +332,15 @@ BEGIN
 	CLOSE AlmacenCursor;
 	DEALLOCATE AlmacenCursor;
 
-	select 
-	idProducto, AVG(Precio) as Precio, Codigo, Nombre, SUM(Cantidad) as Cantidad, StockMinimo, Lote, 
-	FechaVencimiento, SUM(CantidadLote) as CantidadLote, IdtipoSalidaBienInsumo, IdTipoSalidaBienInsumoSaldo, 
-	TipoProducto, FormaFarmaceutica, PrecioDistribucion 
+	select
+	idProducto, AVG(Precio) as Precio, Codigo, Nombre, SUM(Cantidad) as Cantidad, StockMinimo, Lote,
+	FechaVencimiento, SUM(CantidadLote) as CantidadLote, IdtipoSalidaBienInsumo, IdTipoSalidaBienInsumoSaldo,
+	TipoProducto, FormaFarmaceutica, PrecioDistribucion
 	from @Tabla
-	group by 
-	idProducto, PrecioDistribucion, Codigo, Nombre, StockMinimo, Lote, FechaVencimiento, IdtipoSalidaBienInsumo, 
+	group by
+	idProducto, PrecioDistribucion, Codigo, Nombre, StockMinimo, Lote, FechaVencimiento, IdtipoSalidaBienInsumo,
 	IdTipoSalidaBienInsumoSaldo, TipoProducto, FormaFarmaceutica, PrecioDistribucion
-	order by 
+	order by
 		case @orden
 		when 1 then Nombre
 		else Codigo end;
@@ -349,7 +349,7 @@ GO
 -- exec FarmDevuelveSaldosConSinLotesPorAlmacen -1, 0, '1', '0';
 -- exec FarmDevuelveSaldosConSinLotesPorAlmacen_Todos_General 1
 CREATE procedure FarmDevuelveSaldosConSinLotesPorAlmacen_Todos_General (@orden int) AS
-BEGIN 
+BEGIN
 	DECLARE @Tabla as table
 	(
 		idAlmacen int,
@@ -380,14 +380,14 @@ BEGIN
 	CLOSE AlmacenCursor;
 	DEALLOCATE AlmacenCursor;
 
-	select 
+	select
 	idProducto, AVG(Precio) as Precio, Codigo, Nombre, SUM(Cantidad) as cantidad, StockMinimo, IdTipoSalidaBienInsumo,
-	TipoProducto, FormaFarmaceutica, PrecioDistribucion 
-	from @Tabla
-	group by 
-	idProducto, PrecioDistribucion, Codigo, Nombre, StockMinimo, IdTipoSalidaBienInsumo, 
 	TipoProducto, FormaFarmaceutica, PrecioDistribucion
-	order by 
+	from @Tabla
+	group by
+	idProducto, PrecioDistribucion, Codigo, Nombre, StockMinimo, IdTipoSalidaBienInsumo,
+	TipoProducto, FormaFarmaceutica, PrecioDistribucion
+	order by
 		case @orden
 		when 1 then Nombre
 		else Codigo end;
@@ -477,7 +477,7 @@ BEGIN
 	WHILE @@FETCH_STATUS = 0
 	BEGIN
 		PRINT @IdMedico;
-		IF NOT EXISTS (select * from MedicosEspecialidad where IdMedico = @IdMedico and IdEspecialidad = @idEspecialidadNueva) 
+		IF NOT EXISTS (select * from MedicosEspecialidad where IdMedico = @IdMedico and IdEspecialidad = @idEspecialidadNueva)
 		BEGIN
 			INSERT INTO MedicosEspecialidad(IdEspecialidad, IdMedico) values (@idEspecialidadNueva, @IdMedico);
 		END;
@@ -489,8 +489,8 @@ END;
 GO
 CREATE procedure [dbo].[HGJ_SP_ATENCIONES_FARMACIA_PORIDPACIENTE](@IdPaciente int) as
 BEGIN
-	select 
-	a.IdAtencion, 
+	select
+	a.IdAtencion,
 	CAST(a.Edad as varchar(10)) + ' '+ te.Descripcion as Edad,
 	CONVERT(varchar, a.FechaIngreso, 103) +' '+CAST(a.HoraIngreso as varchar) as FechaIngreso,
 	f.Descripcion as FuenteFinanciamiento,
@@ -500,8 +500,8 @@ BEGIN
 	(select COUNT(*) from farmMovimientoVentas v inner join farmMovimiento mov on (v.movNumero = mov.MovNumero and v.movTipo = mov.MovTipo and mov.idEstadoMovimiento = 1) where v.idCuentaAtencion = a.IdCuentaAtencion) as NroRecetas,
 	'' as TipoServicio,
 	'' as Color
-	from 
-	Atenciones a 
+	from
+	Atenciones a
 	inner join FuentesFinanciamiento f  on a.idFuenteFinanciamiento = f.IdFuenteFinanciamiento
 	inner join Servicios s on a.IdServicioIngreso = s.IdServicio
 	inner join Especialidades e on s.IdEspecialidad = e.IdEspecialidad
@@ -518,8 +518,8 @@ GO
 CREATE function hgj_mes_descripcion (@idMes int) returns varchar(30) as
 begin
 	declare @descripcion varchar(50);
-	set @descripcion = 
-	(case @idMes 
+	set @descripcion =
+	(case @idMes
 	when 1 then 'ENERO'
 	when 2 then 'FEBRERO'
 	when 3 then 'MARZO'
@@ -543,7 +543,7 @@ BEGIN
 	execute(
 	'select distinct month(FechaHoraPrescribe) mes, year(FechaHoraPrescribe) anio, CAST(min(FechaHoraPrescribe) as date) as fecha_inicio, CAST(max(FechaHoraPrescribe) as date) as fecha_fin,
 	dbo.hgj_mes_descripcion(month(FechaHoraPrescribe))+'' ''+CAST(year(FechaHoraPrescribe) as varchar(10)) as descrip_mes
-	from farmMovimientoVentas 
+	from farmMovimientoVentas
 	where idCuentaAtencion in ('+@Cuentas+')
 	group by month(FechaHoraPrescribe), year(FechaHoraPrescribe)');
 END
@@ -553,8 +553,8 @@ GO
 CREATE function hgj_tipo_servicio_descripcion (@IdTipoServicio int) returns varchar(30) as
 begin
 	declare @descripcion varchar(50);
-	set @descripcion = 
-	(case @IdTipoServicio 
+	set @descripcion =
+	(case @IdTipoServicio
 	when 1 then 'C. EXT'
 	when 2 then 'EMER'
 	when 3 then 'HOSP'
@@ -580,12 +580,12 @@ CREATE PROCEDURE HGJ_SP_DESCRIPCION_ATENCION (@IdAtencion int) AS
 		+coalesce(PrimerNombre, '') +' '
 		+coalesce(SegundoNombre, '') +' '
 		+'| FNAC. '+CONVERT(varchar, FechaNacimiento, 103) +' '
-		+'(HC: '+CAST(NroHistoriaClinica as varchar(10))+')' as descrip_paciente, 
+		+'(HC: '+CAST(NroHistoriaClinica as varchar(10))+')' as descrip_paciente,
 		+'N° Cuenta: '+CAST(a.IdAtencion as varchar(20))+' - '
 		+' F. Ingreso: '+CONVERT(varchar, FechaIngreso, 103)+' '
 		+'('+dbo.hgj_tipo_servicio_descripcion(IdTipoServicio)+') '+
 		+'(Est: '+ec.Descripcion+')' as descrip_cuenta
-		from 
+		from
 		Atenciones a
 		inner join FacturacionCuentasAtencion c on a.IdCuentaAtencion = c.IdCuentaAtencion
 		inner join EstadosCuenta ec on c.IdEstado = ec.IdEstado
@@ -783,22 +783,22 @@ END;
 GO
 
 -- exec HGJ_SP_REPORTE_CONSUMO_PACIENTE 40867, '01-01-2022', null, '01-01-2022', null, 57622
-CREATE procedure 
-HGJ_SP_REPORTE_CONSUMO_PACIENTE(@IdPaciente int, @FechaInicio date, @HoraInicio time, @FechaFin date, @HoraFin time, @IdCuenta int, @tipo varchar(10)) as 
+CREATE procedure
+HGJ_SP_REPORTE_CONSUMO_PACIENTE(@IdPaciente int, @FechaInicio date, @HoraInicio time, @FechaFin date, @HoraFin time, @IdCuenta int, @tipo varchar(10)) as
 BEGIN
 	declare @token varchar(255) = newid();
 	if (@IdCuenta is null or @IdCuenta = 0) begin
 		insert into HGJ_farmReportePaciente
-		select @token, CAST(v.FechaHoraPrescribe as date) as FechaHoraPrescribe, d.idProducto, 
+		select @token, CAST(v.FechaHoraPrescribe as date) as FechaHoraPrescribe, d.idProducto,
 		b.Codigo, b.Denominacion
-		,sum(d.Cantidad - dbo.HGJ_FARM_DEVOLUCION_MOVIMIENTO(d.movNumero, d.movTipo, d.idProducto)) as Cantidad, 
+		,sum(d.Cantidad - dbo.HGJ_FARM_DEVOLUCION_MOVIMIENTO(d.movNumero, d.movTipo, d.idProducto)) as Cantidad,
 		d.Precio, di.CodigoCIE2004 as CodDiagnostico, di.Descripcion as Diagnostico
-		from farmMovimientoVentas v 
+		from farmMovimientoVentas v
 		inner join farmMovimientoDetalle d on (v.movNumero = d.MovNumero and v.movTipo = d.MovTipo)
 		inner join farmMovimiento m on (v.movNumero = m.MovNumero and v.movTipo = m.MovTipo)
 		left join Diagnosticos di on v.idDiagnostico = di.IdDiagnostico
 		inner join FactCatalogoBienesInsumos b on d.idProducto = b.IdProducto
-		where m.idEstadoMovimiento = 1 
+		where m.idEstadoMovimiento = 1
 		and v.idPaciente = @IdPaciente and v.movTipo = 'S'
 		and CAST(v.FechaHoraPrescribe as date) between @FechaInicio and @FechaFin
 		group by CAST(v.FechaHoraPrescribe as date), d.idProducto, b.Codigo, b.Denominacion, d.Precio, di.CodigoCIE2004, di.Descripcion
@@ -807,17 +807,17 @@ BEGIN
 	else begin
 		if @tipo = 'fechas' begin
 			insert into HGJ_farmReportePaciente
-			select @token, CAST(v.FechaHoraPrescribe as date) as FechaHoraPrescribe, d.idProducto, 
+			select @token, CAST(v.FechaHoraPrescribe as date) as FechaHoraPrescribe, d.idProducto,
 			b.Codigo, b.Denominacion
-			,sum(d.Cantidad - dbo.HGJ_FARM_DEVOLUCION_MOVIMIENTO(d.movNumero, d.movTipo, d.idProducto)) as Cantidad, 
+			,sum(d.Cantidad - dbo.HGJ_FARM_DEVOLUCION_MOVIMIENTO(d.movNumero, d.movTipo, d.idProducto)) as Cantidad,
 			d.Precio, di.CodigoCIE2004 as CodDiagnostico, di.Descripcion as Diagnostico
-			from farmMovimientoVentas v 
+			from farmMovimientoVentas v
 			inner join farmMovimientoDetalle d on (v.movNumero = d.MovNumero and v.movTipo = d.MovTipo)
 			inner join farmMovimiento m on (v.movNumero = m.MovNumero and v.movTipo = m.MovTipo)
 			left join Diagnosticos di on v.idDiagnostico = di.IdDiagnostico
 			inner join FactCatalogoBienesInsumos b on d.idProducto = b.IdProducto
-			where m.idEstadoMovimiento = 1 
-			-- and v.idPaciente = @IdPaciente 
+			where m.idEstadoMovimiento = 1
+			-- and v.idPaciente = @IdPaciente
 			and v.movTipo = 'S' and v.idCuentaAtencion = @IdCuenta
 			and CAST(v.FechaHoraPrescribe as date) between @FechaInicio and @FechaFin
 			group by CAST(v.FechaHoraPrescribe as date), d.idProducto, b.Codigo, b.Denominacion, d.Precio, di.CodigoCIE2004, di.Descripcion
@@ -825,17 +825,17 @@ BEGIN
 		end
 		else begin
 			insert into HGJ_farmReportePaciente
-			select @token, CAST(v.FechaHoraPrescribe as date) as FechaHoraPrescribe, d.idProducto, 
+			select @token, CAST(v.FechaHoraPrescribe as date) as FechaHoraPrescribe, d.idProducto,
 			b.Codigo, b.Denominacion
-			,sum(d.Cantidad - dbo.HGJ_FARM_DEVOLUCION_MOVIMIENTO(d.movNumero, d.movTipo, d.idProducto)) as Cantidad, 
+			,sum(d.Cantidad - dbo.HGJ_FARM_DEVOLUCION_MOVIMIENTO(d.movNumero, d.movTipo, d.idProducto)) as Cantidad,
 			d.Precio, di.CodigoCIE2004 as CodDiagnostico, di.Descripcion as Diagnostico
-			from farmMovimientoVentas v 
+			from farmMovimientoVentas v
 			inner join farmMovimientoDetalle d on (v.movNumero = d.MovNumero and v.movTipo = d.MovTipo)
 			inner join farmMovimiento m on (v.movNumero = m.MovNumero and v.movTipo = m.MovTipo)
 			left join Diagnosticos di on v.idDiagnostico = di.IdDiagnostico
 			inner join FactCatalogoBienesInsumos b on d.idProducto = b.IdProducto
-			where m.idEstadoMovimiento = 1 
-			-- and v.idPaciente = @IdPaciente 
+			where m.idEstadoMovimiento = 1
+			-- and v.idPaciente = @IdPaciente
 			and v.movTipo = 'S' and v.idCuentaAtencion = @IdCuenta
 			-- and CAST(v.FechaHoraPrescribe as date) between @FechaInicio and @FechaFin
 			group by CAST(v.FechaHoraPrescribe as date), d.idProducto, b.Codigo, b.Denominacion, d.Precio, di.CodigoCIE2004, di.Descripcion
@@ -859,7 +859,7 @@ BEGIN
 	' select * from (
 	select codigo, denominacion, precio, cod_diagnostico, diagnostico, '+@columnas+
 	',('+@columnas_suma+') as cantidad_total, '+
-	'round(('+@columnas_suma+')*precio,4) as precio_total 
+	'round(('+@columnas_suma+')*precio,4) as precio_total
 	from HGJ_farmReportePaciente
 	pivot (sum(cantidad) for fecha
 	in ('+@columnas+')) as pvt
@@ -867,5 +867,25 @@ BEGIN
 
 	delete from HGJ_farmReportePaciente where token = @token;
 END;
+
+GO
+
+/*
+CHANGE CONEXION
+*/
+USE SIGH;
+
+CREATE PROCEDURE [dbo].[SaldoTotalPorAlmacen]
+(
+@idAlmacen int
+)
+AS
+SELECT     dbo.FactCatalogoBienesInsumos.Codigo, dbo.FactCatalogoBienesInsumos.Nombre, dbo.farmSaldo.cantidad
+                                  AS SaldoTotal,dbo.farmsaldo.idAlmacen, dbo.farmsaldo.idProducto
+             FROM           dbo.farmSaldo LEFT OUTER JOIN
+                                  dbo.farmAlmacen ON dbo.farmSaldo.idAlmacen = dbo.farmAlmacen.idAlmacen LEFT OUTER JOIN
+                                  dbo.FactCatalogoBienesInsumos ON dbo.farmSaldo.idProducto = dbo.FactCatalogoBienesInsumos.IdProducto
+             WHERE  dbo.farmSaldo.idAlmacen=@idAlmacen
+             ORDER BY dbo.FactCatalogoBienesInsumos.Nombre;
 
 GO

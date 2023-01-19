@@ -1,0 +1,55 @@
+export default {
+    namespaced: true,
+    state: () => ({
+        url_common: '/caja/common',
+        loading: false,
+        IdGestionCaja: null,
+        IdTurno: null,
+        IdCaja: null,
+    }),
+    mutations: {
+        SET_ID_GESTION_CAJA(state, value) {
+            state.IdGestionCaja = value;
+        },
+        SET_ID_TURNO(state, value) {
+            state.IdTurno = value;
+        },
+        SET_ID_CAJA(state, value) {
+            state.IdCaja = value;
+        },
+        SET_LOADING(state, value) {
+            state.loading = value;
+        },
+    },
+    actions: {
+        FETCH_APERTURA: async ({ commit, dispatch }) => {
+            commit("SET_LOADING", true);
+            try {
+                let { FETCH } = providers;
+                let { data } = await FETCH['FETCH_TO_COMMON']('/caja/common', 'getCajaAperturada');
+                commit("SET_ID_GESTION_CAJA", data.IdGestionCaja);
+                commit("SET_ID_TURNO", data.IdTurno);
+                commit("SET_ID_CAJA", data.IdCaja);
+                commit("SET_LOADING", false);
+                return data;
+            } catch (error) {
+                commit("SET_LOADING", false);
+                return null;
+            }
+        },
+    },
+    getters: {
+        GET_ID_GESTION_CAJA(state) {
+            return state.IdGestionCaja;
+        },
+        GET_ID_TURNO(state) {
+            return state.IdTurno;
+        },
+        GET_ID_CAJA(state) {
+            return state.IdCaja;
+        },
+        GET_LOADING(state) {
+            return state.loading;
+        }
+    }
+}

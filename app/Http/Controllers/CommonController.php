@@ -129,7 +129,9 @@ class CommonController extends Controller
 
     private function getAtencionesByPacienteId(Request $request)
     {
-        $atenciones = Atencion::where('IdPaciente', $request->IdPaciente)->orderBy('FechaIngreso', 'desc')
+        $atenciones = Atencion::where('IdPaciente', $request->IdPaciente)
+            ->with(['medico','tipoServicio','servicio','datosAdicionales'])
+            ->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc')->get();
         return response()->json(CAtencionResource::collection($atenciones));
     }

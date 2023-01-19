@@ -81,13 +81,15 @@ class OrdenLaboratorioController extends Controller
                 $this->clonaExamen($value, $IdOrdenLaboratorio, $IdEmpleado);
             }
             Auditoria::Registrar($IdEmpleado, 'OrdenesLaboratorio', 'Registrar',  $IdOrdenLaboratorio);
+
+            $orden->EstadoImpresion = 'No Impreso';
+            $orden->save();
+            $orden->insertInInterfazado();
             DB::commit();
         } catch (Exception $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
-        $orden->EstadoImpresion = 'No Impreso';
-        $orden->save();
         event(new OrdenEvent($IdOrdenLaboratorio, "Registrar", $IdEmpleado));
         return ['status' => 200, 'message' => 'Creado con exito'];
     }
@@ -125,7 +127,7 @@ class OrdenLaboratorioController extends Controller
                 ->where('IdOrdenLaboratorio', $request->IdOrdenLaboratorio)
                 ->update(['Estado' => $estado]);
             DB::commit();
-            auditStore( 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio, null, true,$request->IdEmpleado);
+            auditStore('OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio, null, true, $request->IdEmpleado);
         } catch (\Throwable $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
@@ -714,6 +716,7 @@ class OrdenLaboratorioController extends Controller
         $examen->HoraTomaPrueba = $value['HoraTomaPrueba'];
         $examen->TipoMuestra = $value['TipoMuestra'];
         $examen->save();
+
         $dt = new Carbon($examen->FechaCreacion);
         OrdenLaboratorio::eliminarCacheProduccionMensual($examen->IdAreaLaboratorio, $dt);
         $pruebas = $value['pruebas'];

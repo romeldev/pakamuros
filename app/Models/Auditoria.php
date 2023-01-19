@@ -58,13 +58,13 @@ class Auditoria extends Model
                 $color = 'success';
                 break;
             default:
-                if (str_contains(strtolower($this->Accion),'edit')) {
+                if (str_contains(strtolower($this->Accion), 'edit')) {
                     $color = 'warning';
                 }
-                if (str_contains(strtolower($this->Accion),'gener')) {
+                if (str_contains(strtolower($this->Accion), 'gener')) {
                     $color = 'deep-purple';
                 }
-                if (str_contains(strtolower($this->Accion),'Eliminar')) {
+                if (str_contains(strtolower($this->Accion), 'Eliminar')) {
                     $color = 'error';
                 }
                 break;
@@ -106,7 +106,7 @@ class Auditoria extends Model
             //$maxAudId = Auditoria::max('IdAuditoria');
             //DB::unprepared('SET IDENTITY_INSERT Auditorias ON');
             DB::table('Auditorias')->insert([
-              //  'IdAuditoria'    => (int) $maxAudId + 1,
+                //  'IdAuditoria'    => (int) $maxAudId + 1,
                 'IdEmpleado'     => $idEmpleado,
                 'Tabla'          => $tabla,
                 'Accion'         => $accion,
@@ -119,6 +119,13 @@ class Auditoria extends Model
         } else {
             throw new UserUnauthorizedException();
         }
+    }
+    public static function RegistrarSIGH($tabla, $registroId, $usuarioId = null, $accion = 'A')
+    {
+        if ($usuarioId == null) {
+            $usuarioId = auth()->user()->IdEmpleado;
+        }
+        DB::connection("sqlsrv_sigh")->statement("EXEC AuditoriaAgregar ?,?,?,?", [$usuarioId, $accion, $registroId, $tabla]);
     }
     public static function RegistrarVSIGH(Int $IdEmpleado, String $Accion, Int $IdRegistro, String $Tabla, Int $idListItem, String $ipPC, String $observaciones)
     {

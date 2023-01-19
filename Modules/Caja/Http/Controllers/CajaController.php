@@ -11,6 +11,8 @@ use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Modules\Caja\Http\Requests\AperturaRequest;
+use Modules\Caja\Http\Resources\GestionResource;
 use Modules\Caja\Models\CajaDevoluciones;
 use Modules\Caja\Models\CajaGestion;
 
@@ -18,24 +20,19 @@ class CajaController extends Controller
 {
     public function getCajaAperturada(Request $request)
     {
-        try
-        {
+        try {
             $idCajero         = $request->IdEmpleado;
             $cajaGestion      = CajaGestion::where('IdCajero', $idCajero)->where('EstadoLote', 'A')->orderBy('FechaApertura', 'desc')->first();
-            if($cajaGestion)
-            {
+            if ($cajaGestion) {
                 $caja             = Caja::find($cajaGestion->IdCaja);
                 $cajaGestion->Descripcion = $caja->Descripcion;
                 return ['status' => 200, 'message' => 'OK', 'resultado' => $cajaGestion];
             } else {
                 throw new \Exception("No cuenta con una caja aperturada en este momento.");
             }
-        }
-        catch (\Exception $e)
-        {
+        } catch (\Exception $e) {
             return ['status' => 500, 'message' => $e->getMessage()];
         }
-
     }
 
     public function buscarComprobante(Request $request)
@@ -46,36 +43,27 @@ class CajaController extends Controller
             $correlativo    = str_pad($request->correlativo, 6, "0", STR_PAD_LEFT);
             $comprobante    = CajaComprobantePago::where('NroSerie', $serie)->where(DB::raw("RTRIM(NroDocumento)"), $correlativo)->first();
 
-            if($comprobante)
-            {
-                if($comprobante->IdEstadoComprobante == 4)
-                {
+            if ($comprobante) {
+                if ($comprobante->IdEstadoComprobante == 4) {
                     $comprobante->append('urlEmisionFactControl');
                     return ['status' => 200, 'message' => "OK", 'resultado' => $comprobante];
-                }
-                else
-                {
+                } else {
                     $factControl = $comprobante->facturacionElectronicaAnulada;
                     if ($factControl && $factControl->respuesta) {
                         $respuesta = json_decode($factControl->respuesta);
                         // Agregar URL del sitio web
                         $configuracion      = app('config')->get('facturacion');
                         $respuesta->url = $configuracion['url'];
-                        return response()->json(['data'=>['respuesta'=>$respuesta] ,'status' => 500, 'message' => "El comprobante ya ha sido anulado/devuelto."]);
+                        return response()->json(['data' => ['respuesta' => $respuesta], 'status' => 500, 'message' => "El comprobante ya ha sido anulado/devuelto."]);
                     }
                     throw new \Exception("El comprobante ya ha sido anulado/devuelto.");
                 }
-            }
-            else
-            {
+            } else {
                 throw new \Exception("No se ha encontrado el comprobante");
             }
-        }
-        catch (\Exception $e)
-        {
+        } catch (\Exception $e) {
             return ['status' => 500, 'message' => $e->getMessage()];
         }
-
     }
 
     public function registrarNotaCredito(Request $request)
@@ -87,31 +75,26 @@ class CajaController extends Controller
         $idTipoNota         = $request->IdTipoNota;
         $motivoNota         = $request->motivoNota;
 
-        try
-        {
+        try {
             $objComprobante = CajaComprobantePago::find($idComprobantePago);
 
-            if($objComprobante->idFarmacia)
-            {
+            if ($objComprobante->idFarmacia) {
                 $objetoFacturador = new IntegracionFacturacionFarmaciaController();
-            }
-            else
-            {
+            } else {
                 $objetoFacturador = new IntegracionFacturacionController();
             }
 
             $respuesta = $objetoFacturador->newCreditNote($idComprobantePago, $idTipoNota, $motivoNota, $idCajero, $idGestionCaja);
             $respuesta = json_decode($respuesta);
 
-            if($respuesta->success)
-            {
+            if ($respuesta->success) {
                 // Agregar URL del sitio web
                 $configuracion      = app('config')->get('facturacion');
                 $respuesta->url = $configuracion['url'];
 
                 // Realizar cambios sobre el comprobante
                 $objComprobante = CajaComprobantePago::find($idComprobantePago);
-                $objComprobante->IdEstadoComprobante = ($idTipoNota=='01')?9:6;
+                $objComprobante->IdEstadoComprobante = ($idTipoNota == '01') ? 9 : 6;
                 $objComprobante->save();
 
                 // Datos de nota de credito son guardados en la tabla CajaDevoluciones
@@ -136,15 +119,11 @@ class CajaController extends Controller
                 $factAnulacionControl->save();
 
                 return ['status' => 200, 'message' => "Nota de crédito generada satisfactoriamente", 'resultado' => $respuesta];
-            }
-            else
-            {
+            } else {
                 $mensaje = $respuesta->message ?? '';
                 throw new \Exception("Ha ocurrido un error al momento de generar la nota de crédito. Contactar con el área de Informática. Error: $mensaje");
             }
-        }
-        catch (\Exception $e)
-        {
+        } catch (\Exception $e) {
             throw $e;
             return ['status' => 500, 'message' => $e->getMessage()];
         }
@@ -160,5 +139,47 @@ class CajaController extends Controller
             $cajero->value = strtoupper($cajero->ApellidoPaterno . " " . $cajero->ApellidoMaterno . ", " . $cajero->Nombres);
         }
         return $cajeros;
+    }
+
+    public function aperturarCaja(AperturaRequest $request)
+    {
+        $cajaId = $request->caja_id;
+        $cajeroId = auth()->user()->IdEmpleado;
+        $turnoId = $request->turno_id;
+        $currentDate = Carbon::now();
+        //BUSCAR APERTURAS EN LA CAJA
+        $aperturado = CajaGestion::with(['caja', 'cajero'])->where('IdCaja', $cajaId)
+            ->whereNull('FechaCierre')
+            ->orderBy('IdGestionCaja', 'desc')
+            ->first();
+        if ($aperturado) {
+            $fechaApertura = Carbon::parse($aperturado->FechaApertura);
+            $fechaCierre = $currentDate;
+            //VERIFICA SI LA FECHA DE APERTURA ES DIFERENTE A HOY
+            if ($fechaApertura->format('Y-m-d') != $currentDate->format('Y-m-d')) {
+                //BUSCA EL ULTIMO COMPROBANTE EMITIDO EN ESA GESTION
+                $ultimoComprobante = CajaComprobantePago::where('IdGestionCaja', $aperturado->IdGestionCaja)
+                    ->orderBy('IdComprobantePago', 'desc')
+                    ->first();
+                if ($ultimoComprobante) {
+                    $fechaCierre = Carbon::parse($ultimoComprobante->fechaEmision);
+                }
+                $aperturado->FechaCierre = $fechaCierre->format('d-m-Y H:i:s');
+                $aperturado->EstadoLote = 'C';
+                $aperturado->save();
+            } else {
+                $msg = "ERROR001: La caja " . $aperturado->caja->Nombre . " ya se encuentra aperturada por " . $aperturado->cajero->FullName;
+                throw new \Exception(strtoupper($msg));
+            }
+        }
+        dd($currentDate->format('d-m-Y H:i:s'));
+        $newApertura = new CajaGestion();
+        $newApertura->FechaApertura = $currentDate->format('d-m-Y H:i:s');
+        $newApertura->EstadoLote = 'A';
+        $newApertura->IdCaja = $cajaId;
+        $newApertura->IdCajero = $cajeroId;
+        $newApertura->IdTurno = $turnoId;
+        $newApertura->save();
+        return response()->json(new GestionResource($newApertura));
     }
 }

@@ -27,17 +27,17 @@ class CreateInterLabCabeceraTable extends Migration
             $table->string('primerNombre', 200);
             $table->string('segundoNombre', 200);
             $table->string('sexo', 1)->nullable();
-            $table->date('fechaNacimiento')->nullable();
+            $table->date('fnacimiento')->nullable();
             $table->string('cama', 20)->nullable();
             $table->string('dxCodigo', 20)->nullable();
             $table->string('dx', 300)->nullable();
             $table->string('medicoDNI', 11)->nullable();
             $table->string('medico', 150)->nullable();
+            $table->string('medicoColegiatura', 10)->nullable();
             $table->string('servicioCodigo', 150)->nullable();
+            $table->string('servicio', 250)->nullable();
             $table->dateTime('fechaHoraMuestra')->useCurrent();
             $table->integer('isEstado')->nullable();
-            $table->string('medicoColegiatura', 10)->nullable();
-            $table->string('servicio', 250)->nullable();
 
             $table->timestamps();
         });

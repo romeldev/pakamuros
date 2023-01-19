@@ -71,16 +71,7 @@ class ExamenPlantillaController extends Controller
             }
         }
 
-        $examenPlantilla = ExamenPlantilla::create([
-            'Descripcion'                => $request['Descripcion'],
-            'IdAreaLaboratorio'          => $request['IdAreaLaboratorio'],
-            'Estado'                     => $request['Estado'],
-            'confidencial'               => $request['confidencial'],
-            'child'                      => $request['child'],
-            'codigo'                     => $request['codigo'],
-            'prioridad'                  => $request['prioridad'],
-            'custom_view'                => $request['custom_view'],
-        ]);
+        $examenPlantilla = ExamenPlantilla::create($request->all());
         $examenPlantilla->parents()->sync($request['parents_id']);
         Auditoria::Registrar($request->IdEmpleado, 'ExamenPlantillas', 'Registrar', $examenPlantilla->IdExamenPlantilla, $request['Descripcion']);
         Cache::forget('OL.ExamePlantillaListarSelect');
@@ -109,6 +100,7 @@ class ExamenPlantillaController extends Controller
         $examen->child              = $request['child'];
         $examen->codigo             = $request['codigo'];
         $examen->prioridad          = $request['prioridad'];
+        $examen->automatico          = $request['automatico'];
         $examen->custom_view        = $request['custom_view'];
         $examen->save();
         $examen->parents()->sync($request['parents_id']);

@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
+use Modules\Laboratorio\Models\InterLabCabecera;
+use Modules\Laboratorio\Models\InterLabDetalle;
 
 class OrdenLaboratorio extends Model
 {
@@ -147,6 +149,21 @@ class OrdenLaboratorio extends Model
         return OrdenLaboratorio::select('DescripcionProcedencia')->where('Estado', 'Completado')->groupBy('DescripcionProcedencia')->get();
     }
 
+    public function paciente()
+    {
+        return $this->belongsTo('App\Models\Paciente', 'IdPaciente', 'IdPaciente');
+    }
+
+    public function medico()
+    {
+        return $this->belongsTo('App\Models\Medico', 'IdMedicoTratante', 'IdMedico')->with('empleado');
+    }
+
+    public function servicio()
+    {
+        return $this->belongsTo('App\Models\Servicio', 'IdServicio', 'IdServicio');
+    }
+
     /**
      * Remueve un item de producción mensual almacenado en cache
      * en base al id_area, año y mes de este
@@ -183,7 +200,7 @@ class OrdenLaboratorio extends Model
     public function getCreationUser(): ?User
     {
         $user = User::WhereInAuditoria('OrdenesLaboratorio', 'Registrar')
-        ->firstWhere('aud.IdReferencial', $this->IdOrdenLaboratorio);
+            ->firstWhere('aud.IdReferencial', $this->IdOrdenLaboratorio);
         return $user;
     }
 
@@ -215,6 +232,7 @@ class OrdenLaboratorio extends Model
         $user = User::find($this->IdTomaMuestra);
         return isset($user->full_name) ? $user->full_name : '';
     }
+
     public function delete()
     {
         // delete all related examns
@@ -222,5 +240,85 @@ class OrdenLaboratorio extends Model
 
         // delete the OrderLaboratorio
         return parent::delete();
+    }
+
+    public function examenesAutomaticos()
+    {
+        $exams = $this->examenes()->whereHas('plantilla', function ($q) {
+            $q->where('automatico', 1);
+        })->with('plantilla')->without(['pruebas', 'empleadoVerifico', 'empleadoValido'])->get();
+        return  $exams;
+    }
+
+    public function insertInInterfazado()
+    {
+
+        $examenes = $this->examenesAutomaticos();
+        if (count($examenes)) {
+
+            $paciente = $this->paciente;
+            $medico = $this->medico;
+            $servicio = $this->servicio;
+            $userMedico = $medico->empleado;
+
+            $interCab = new InterLabCabecera;
+            $interCab->num_orden = $this->IdOrdenLaboratorio;
+            if ($paciente) {
+                $interCab->aPaterno = $paciente->ApellidoPaterno;
+                $interCab->aMaterno = $paciente->ApellidoMaterno;
+                $interCab->primerNombre = $paciente->PrimerNombre;
+                $sNombre = $paciente->SegundoNombre . ' ' . $paciente->TercerNombre;
+                $interCab->segundoNombre = trim($sNombre);
+                $interCab->sexo = $paciente->IdTipoSexo == 1 ? 'M' : 'F';
+            } else {
+                $partes = explode(' ', $this->ApellidosNombres);
+                $interCab->aPaterno = $partes[0];
+                $interCab->aMaterno = $partes[1];
+                $interCab->primerNombre = $partes[2];
+                $sNombre = '';
+                if (count($partes) > 3) {
+                    $sNombre = implode(" ", array_slice($partes, 3));
+                }
+                $interCab->segundoNombre = $sNombre;
+                $interCab->sexo = str_contains(strtoupper($this->PacienteNombre), 'FEMENINO') ? 'F' : 'M';
+            }
+
+            $interCab->Historia = $paciente->NroHistoriaClinica ?? $this->NroHistoriaClinica;
+            $interCab->PacienteEmail = $paciente->Email ?? "S/N";
+            $interCab->PacienteId = $paciente->IdPaciente ?? "00";
+            $interCab->PacienteTipoDocumento = $paciente->IdDocIdentidad ?? 1;
+            $interCab->PacienteDocumento = $paciente->NroDocumento ?? $this->NroDocumento;
+            $interCab->fnacimiento = $paciente->FechaNacimiento;
+
+
+            $interCab->PacienteFiliacion = '00';
+            $interCab->cama = "00";
+            $interCab->dxCodigo = "00";
+            $interCab->dx = "S/N";
+            $interCab->medicoDNI = $userMedico->DNI ?? 'S/N';
+            $interCab->medico = $userMedico->FullName ?? 'S/N';
+            $interCab->medicoColegiatura = $medico->Colegiatura ?? 'S/N';
+            $interCab->servicioCodigo = $servicio->Codigo ?? 'S/N';
+            $interCab->servicio = $servicio->Nombre ?? 'S/N';
+            $interCab->isEstado = true;
+            $interCab->fechaHoraMuestra = Carbon::now()->format('Y-m-d H:i:s');
+            $interCab->save();
+
+            $detalles = $examenes->map(function ($item) {
+                $plant = $item->plantilla;
+                $interDet = new InterLabDetalle;
+                $interDet->cptCodigo = $plant->codigo;
+                $interDet->cpt = $item->Descripcion;
+                $interDet->DNI = '00000000';
+                $interDet->item = $item->Descripcion;
+                $interDet->idEstado = 1;
+                $interDet->und = "S/N";
+                return $interDet;
+            });
+
+            $interCab->detalles()->saveMany($detalles);
+            return $interCab;
+        }
+        return null;
     }
 }
