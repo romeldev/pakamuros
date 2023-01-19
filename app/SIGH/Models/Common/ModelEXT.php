@@ -11,4 +11,9 @@ class ModelEXT extends Model {
     protected $connection = 'sqlsrv_sigh_externa';
 
     protected $dateFormat = 'd-m-Y H:i';
+
+    public static function tableName()
+    {
+        return with(new static)->getTable();
+    }
 }

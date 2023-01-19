@@ -13,6 +13,7 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Jenssegers\Agent\Agent;
 
 if (!function_exists('needle')) {
     function needle($resource)
@@ -120,7 +121,18 @@ if (!function_exists('dbNow')) {
 
 function deviceName()
 {
-    return 'browser';
+    // return 'browser';
+    // return request()->header('User-Agent');
+    $agent = new Agent();
+    // dd($agent->device(), $agent->platform(), $agent->browser());
+    return $agent->platform().' - '.request()->ip();
+}
+
+if (!function_exists('auditoria')) {
+    function auditoria($Tabla, $IdRegistro, $Accion, $Observaciones=null, $IdListItem=null, $IdEmpleado=null, $NombrePc=null)
+    {
+        return CommonAuditoria::registrar($Tabla, $IdRegistro, $Accion, $Observaciones, $IdListItem, $IdEmpleado, $NombrePc);
+    }
 }
 
 function userId()

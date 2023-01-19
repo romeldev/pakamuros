@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\ConsultaExterna\TriajeCe as Triaje;
@@ -84,11 +85,11 @@ class TriajeController extends Controller
     {
         DB::beginTransaction();
         try {
-            $atencionCe = new AtencionCe();
-            $atencionCe->saveTriaje($request);
-            return new TriajeResource($atencionCe);
+            $triaje = new Triaje();
+            $triaje->saveData($request);
+            auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::AGREGAR, "IdAtencion: $triaje->idAtencion");
             DB::commit();
-            return new TriajeResource($atencionCe);
+            return new TriajeResource($triaje);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
@@ -100,6 +101,7 @@ class TriajeController extends Controller
         DB::beginTransaction();
         try {
             $triaje->saveData($request);
+            auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::MODIFICAR, "IdAtencion: $triaje->idAtencion");
             // return new TriajeResource($triaje);
             DB::commit();
             return new TriajeResource($triaje);
@@ -119,6 +121,7 @@ class TriajeController extends Controller
         DB::connection()->beginTransaction();
         try {
             $deleted = $triaje->deleteData();
+            auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
             // return response()->json([ 'deleted' => $deleted ]);
             DB::connection()->commit();
             return response()->json([ 'deleted' => $deleted ]);
