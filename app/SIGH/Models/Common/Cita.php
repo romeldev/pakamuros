@@ -7,6 +7,7 @@ use App\Models\ModelSIGH;
 class Cita extends ModelSIGH {
 
     protected $table = 'Citas';
+
     protected $primaryKey = 'IdCita';
 
     protected $fillable = [
@@ -24,5 +25,26 @@ class Cita extends ModelSIGH {
         'FechaSolicitud',
         'HoraSolicitud',
         'EsCitaAdicional',
+        'FechaReferencia',
     ];
+
+    protected $casts = [
+        'Fecha' => 'date',
+        'FechaSolicitud' => 'date',
+        'FechaReferencia' => 'date',
+
+        'IdPaciente' => 'integer',
+        'IdEstadoCita' => 'integer',
+        'IdAtencion' => 'integer',
+        'IdMedico' => 'integer',
+        'IdEspecialidad' => 'integer',
+        'IdServicio' => 'integer',
+        'IdProgramacion' => 'integer',
+        'IdProducto' => 'integer',
+    ];
+    
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
+    }
 }

@@ -41,6 +41,7 @@ use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeVariable;
 use PHPJasper\PHPJasper;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Sexo;
 
@@ -48,6 +49,11 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+
+        $triajes = TriajeCe::all();
+
+        dd($triajes->count());
+
         return $this->reporteRecetaMedicamentos($request);
     }
 

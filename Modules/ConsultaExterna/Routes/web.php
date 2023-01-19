@@ -34,4 +34,8 @@ Route::group(['prefix' => 'ce'], function () {
             Route::get('{type}', 'EvaluacionController@download');
         });
     });
+
+    Route::apiResource('triajes', 'TriajeController');
+    Route::get('triajes/buscar/atencion-cuenta', 'TriajeController@buscarAtencionCuenta');
+    Route::get('triajes/buscar/atencion-paciente/{paciente}', 'TriajeController@buscarAtencionPaciente');
 });

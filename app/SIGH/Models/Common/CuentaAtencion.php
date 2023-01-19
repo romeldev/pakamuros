@@ -62,4 +62,9 @@ class CuentaAtencion extends ModelSIGH {
     {
         return $this->belongsTo(Empleado::class, 'IdUsuarioModifica', 'IdEmpleado')->withDefault();
     }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdCuentaAtencion', 'IdCuentaAtencion')->withDefault();
+    }
 }

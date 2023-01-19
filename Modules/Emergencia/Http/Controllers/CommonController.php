@@ -533,4 +533,9 @@ class CommonController extends Controller
         $data['dietas'] = Dieta::displaySelect();
         return response()->json($data);
     }
+
+    public function getMetaSignosVitalesForm($request) {
+        $data['valoresNormales'] = TriajeValorNormal::all();
+        return response()->json($data);
+    }
 }

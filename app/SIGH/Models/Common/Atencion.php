@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Enfermeria\Visita;
 use App\SIGH\Models\Facturacion\OrdenServicio;
 use App\SIGH\Models\Maestra\Edad;
@@ -21,7 +22,7 @@ class Atencion extends ModelSIGH {
 
     use \Awobaz\Compoships\Compoships;
 
-    protected $table = 'Atenciones';
+    protected $table = 'SIGH.dbo.Atenciones';
 
     protected $primaryKey = 'IdAtencion';
 
@@ -99,6 +100,32 @@ class Atencion extends ModelSIGH {
         'IdCuenta',
     ];
 
+    public function getEdadTextAttribute()
+    {
+        $IdTipoEdad = $this->IdTipoEdad;
+        $Edad = $this->Edad;
+
+        if($IdTipoEdad == Edad::YEARS) {
+            return "$Edad años";
+        }else if($IdTipoEdad == Edad::MONTHS) {
+            return "$Edad meses";
+        }else if($IdTipoEdad == Edad::DAYS) {
+            return "$Edad dias";
+        }else if($IdTipoEdad == Edad::HOURS) {
+            return "$Edad horas";
+        }
+        return null;
+    }
+
+    public function getEdadAniosAttribute()
+    {
+        if($this->IdTipoEdad == Edad::YEARS) {
+            return $this->Edad;
+        }else{
+            return 0;
+        }
+    }
+
     public function scopeFindCuenta($query, $IdCuenta)
     {
         return $query->firstWhere('IdCuentaAtencion', $IdCuenta);
@@ -124,11 +151,21 @@ class Atencion extends ModelSIGH {
         $this->attributes['IdCuentaAtencion'] = $value;
     }
 
+    public function cita()
+    {
+        return $this->hasOne(Cita::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function atencionCe()
+    {
+        return $this->hasOne(AtencionCe::class, 'idAtencion', 'IdAtencion')->withDefault();
+    }
 
     public function triajeIngreso()
     {
         return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->where('Tipo', 1)->withDefault();
     }
+
 
     public function origen()
     {

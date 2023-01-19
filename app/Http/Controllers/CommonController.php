@@ -247,6 +247,4 @@ class CommonController extends Controller
         // ])->displaySelect();
         return response()->json(['data' => $data]);
     }
-
-
 }
