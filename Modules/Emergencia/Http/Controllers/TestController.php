@@ -49,19 +49,30 @@ use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Sexo;
 use Modules\Emergencia\Models\Interconsulta;
-
-use Mike42\Escpos\Printer;
+use App\SIGH\Models\Maestra\Impresora;
+use Mike42\Escpos\PrintConnectors\FilePrintConnector;
 use Mike42\Escpos\PrintConnectors\WindowsPrintConnector;
+use Mike42\Escpos\Printer;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $connector = new WindowsPrintConnector("smb://Hgj0363/epsondev");
+        // $connector = new WindowsPrintConnector("smb://Hgj0363/epsondev");
+        // $connector = new WindowsPrintConnector("smb://HGJ0363/Star SP700 Cutter (SP742)");
+        $connector = new WindowsPrintConnector("smb://Hgj0363/Star SP700 Cutter (SP742)");
+        // $connector = new FilePrintConnector("Star SP700 Cutter (SP742)");
+
+        dd($connector);
+
+
+
+        // $connector = Impresora::connector('emergencia.triaje');
+        // $printer = Printer::name('emergencia.triaje');
         $printer = new Printer($connector);
-        $printer -> text("Hello World!\n");
-        $printer -> cut();
-        $printer -> close();
+        $printer->text("Hello World!\n");
+        $printer->cut();
+        $printer->close();
     }
 
     public function reporteRecetaMedicamentos($request)

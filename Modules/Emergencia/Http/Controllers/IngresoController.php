@@ -43,8 +43,7 @@ class IngresoController extends Controller
     {
         DB::beginTransaction();
         try {
-            $ingreso = new Ingreso();
-            $ingreso->saveData($request);
+            $ingreso = (new Ingreso())->saveData($request);
             // return new IngresoResource($ingreso);
             DB::commit();
             return new IngresoResource($ingreso);

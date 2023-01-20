@@ -78,10 +78,10 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FormCentroCosto_vue_vue_type_template_id_ab8ce46c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormCentroCosto.vue?vue&type=template&id=ab8ce46c&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Almacen/Resources/assets/js/views/almacen/FormCentroCosto.vue?vue&type=template&id=ab8ce46c&scoped=true&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FormCentroCosto_vue_vue_type_template_id_ab8ce46c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormCentroCosto_vue_vue_type_template_id_ab8ce46c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./FormCentroCosto.vue?vue&type=template&id=ab8ce46c&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Almacen/Resources/assets/js/views/almacen/FormCentroCosto.vue?vue&type=template&id=ab8ce46c&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormCentroCosto_vue_vue_type_template_id_ab8ce46c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_FormCentroCosto_vue_vue_type_template_id_ab8ce46c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_FormCentroCosto_vue_vue_type_template_id_ab8ce46c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -96,6 +96,34 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -110,8 +138,7 @@ __webpack_require__.r(__webpack_exports__);
       type: Object
     }
   },
-  components: {
-    //FormUbicacion: () => import("./FormUbicacion"),
+  components: {//FormUbicacion: () => import("./FormUbicacion"),
   },
   data: function data() {
     return {
@@ -143,8 +170,10 @@ __webpack_require__.r(__webpack_exports__);
           if (this.actions === "UPDATE") {
             this.editedItem = this.item;
           }
+
           this.initState();
         }
+
         return this.dialog;
       },
       set: function set(val) {
@@ -155,6 +184,7 @@ __webpack_require__.r(__webpack_exports__);
           };
           this.errors = [];
         }
+
         this.$emit("update:dialog", val);
       }
     }
@@ -169,18 +199,22 @@ __webpack_require__.r(__webpack_exports__);
     },
     save: function save() {
       var _this = this;
+
       var id = this.$store.getters.GET_USER_ID;
       this.editedItem.empleado_id = id;
       this.editedItem.nombre = this.editedItem.nombre.toUpperCase();
       var url_action = this.actions === "UPDATE" ? "/almacen/centro-costo/update" : "/almacen/centro-costo/store";
       axios.post(url_action, this.editedItem).then(function (_ref) {
         var data = _ref.data;
+
         if (data.status == "200") {
           Toast.fire({
             icon: "success",
             title: data.message
           });
+
           _this.$emit("update:actions", "SUCCESS");
+
           _this.dialogState = false;
         } else {
           Toast.fire({
@@ -193,86 +227,16 @@ __webpack_require__.r(__webpack_exports__);
           icon: "error",
           title: error.response.data.message
         });
+
         if (error.response.status == 422) {
           //console.log(errors);
           _this.errors = error.response.data.errors;
-        }
-        // console.log(error.config);
+        } // console.log(error.config);
+
       });
     }
   }
 });
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Almacen/Resources/assets/js/views/almacen/FormCentroCosto.vue?vue&type=template&id=ab8ce46c&scoped=true&":
-/*!**************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Almacen/Resources/assets/js/views/almacen/FormCentroCosto.vue?vue&type=template&id=ab8ce46c&scoped=true& ***!
-  \**************************************************************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function render() {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("v-dialog", {
-    attrs: {
-      "max-width": "30rem"
-    },
-    model: {
-      value: _vm.dialogState,
-      callback: function callback($$v) {
-        _vm.dialogState = $$v;
-      },
-      expression: "dialogState"
-    }
-  }, [_c("v-card", [_c("v-card-title", [_c("span", {
-    staticClass: "headline"
-  }, [_vm._v(_vm._s(_vm.formTitle))])]), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
-    staticClass: "py-1 px-1",
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      label: "Nombre",
-      "error-messages": _vm.errors.nombre,
-      disabled: _vm.actions === "UPDATE"
-    },
-    model: {
-      value: _vm.editedItem.nombre,
-      callback: function callback($$v) {
-        _vm.$set(_vm.editedItem, "nombre", $$v);
-      },
-      expression: "editedItem.nombre"
-    }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "error"
-    },
-    on: {
-      click: function click($event) {
-        _vm.dialogState = false;
-      }
-    }
-  }, [_vm._v("CANCELAR")]), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "primary"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.save();
-      }
-    }
-  }, [_vm._v("GUARDAR")])], 1)], 1)], 1);
-};
-var staticRenderFns = [];
-render._withStripped = true;
-
 
 /***/ }),
 
@@ -322,6 +286,124 @@ var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loa
 if(content.locals) module.exports = content.locals;
 
 if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Almacen/Resources/assets/js/views/almacen/FormCentroCosto.vue?vue&type=template&id=ab8ce46c&scoped=true&":
+/*!********************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Almacen/Resources/assets/js/views/almacen/FormCentroCosto.vue?vue&type=template&id=ab8ce46c&scoped=true& ***!
+  \********************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-dialog",
+    {
+      attrs: { "max-width": "30rem" },
+      model: {
+        value: _vm.dialogState,
+        callback: function($$v) {
+          _vm.dialogState = $$v
+        },
+        expression: "dialogState"
+      }
+    },
+    [
+      _c(
+        "v-card",
+        [
+          _c("v-card-title", [
+            _c("span", { staticClass: "headline" }, [
+              _vm._v(_vm._s(_vm.formTitle))
+            ])
+          ]),
+          _vm._v(" "),
+          _c(
+            "v-card-text",
+            [
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 px-1", attrs: { cols: "12" } },
+                    [
+                      _c("v-text-field", {
+                        attrs: {
+                          label: "Nombre",
+                          "error-messages": _vm.errors.nombre,
+                          disabled: _vm.actions === "UPDATE"
+                        },
+                        model: {
+                          value: _vm.editedItem.nombre,
+                          callback: function($$v) {
+                            _vm.$set(_vm.editedItem, "nombre", $$v)
+                          },
+                          expression: "editedItem.nombre"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-card-actions",
+            [
+              _c("v-spacer"),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { color: "error" },
+                  on: {
+                    click: function($event) {
+                      _vm.dialogState = false
+                    }
+                  }
+                },
+                [_vm._v("CANCELAR")]
+              ),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { color: "primary" },
+                  on: {
+                    click: function($event) {
+                      return _vm.save()
+                    }
+                  }
+                },
+                [_vm._v("GUARDAR")]
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
 
 /***/ })
 

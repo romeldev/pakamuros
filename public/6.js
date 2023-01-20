@@ -9,6 +9,96 @@
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     dialog: {
@@ -21,8 +111,7 @@ __webpack_require__.r(__webpack_exports__);
       "default": "CREATE"
     }
   },
-  components: {
-    //ModalAtencionesRed: () => import("./ModalAtencionesRed"),
+  components: {//ModalAtencionesRed: () => import("./ModalAtencionesRed"),
   },
   data: function data() {
     return {
@@ -75,6 +164,7 @@ __webpack_require__.r(__webpack_exports__);
         if (this.dialog) {
           this.initState();
         }
+
         return this.dialog;
       },
       set: function set(val) {
@@ -100,6 +190,7 @@ __webpack_require__.r(__webpack_exports__);
             receta: null
           }, this.errors = [];
         }
+
         this.$emit("update:actions", "SUCCESS");
         this.$emit("update:dialog", val);
       }
@@ -124,6 +215,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     getPersonal: function getPersonal() {
       var _this = this;
+
       axios.post("/api/oxigeno/personal-select").then(function (_ref) {
         var data = _ref.data;
         _this.entriesPersonal = data.resultados;
@@ -136,6 +228,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     getPrescriptores: function getPrescriptores() {
       var _this2 = this;
+
       axios.post("/api/oxigeno/prescriptores-select").then(function (_ref2) {
         var data = _ref2.data;
         _this2.entriesPrescriptores = data.resultados;
@@ -148,6 +241,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     getFlujoConsumo: function getFlujoConsumo() {
       var _this3 = this;
+
       axios.post("/api/oxigeno/flujo-consumo-select").then(function (_ref3) {
         var data = _ref3.data;
         _this3.entriesFlujoConsumo = data.resultados;
@@ -160,6 +254,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     getPlantas: function getPlantas() {
       var _this4 = this;
+
       axios.post("/api/oxigeno/contenedor/select", {
         consulta: "IP"
       }).then(function (_ref4) {
@@ -169,6 +264,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     getContenedores: function getContenedores() {
       var _this5 = this;
+
       axios.post("/api/oxigeno/contenedor/select", {
         consulta: "IPR"
       }).then(function (_ref5) {
@@ -178,10 +274,12 @@ __webpack_require__.r(__webpack_exports__);
     },
     closeLote: function closeLote() {
       var _this6 = this;
+
       this.loading = true;
       this.editedItem.id_empleado = this.$store.getters.GET_USER_ID;
       axios.post("/api/oxigeno/prescripciones/lote/cerrar", this.editedItem).then(function (_ref6) {
         var data = _ref6.data;
+
         if (data.status == "200") {
           Toast.fire({
             icon: "success",
@@ -200,170 +298,6 @@ __webpack_require__.r(__webpack_exports__);
     }
   }
 });
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue?vue&type=template&id=1d44bc4e&scoped=true&":
-/*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue?vue&type=template&id=1d44bc4e&scoped=true& ***!
-  \*******************************************************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function render() {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("v-dialog", {
-    attrs: {
-      "max-width": "45rem"
-    },
-    model: {
-      value: _vm.dialogState,
-      callback: function callback($$v) {
-        _vm.dialogState = $$v;
-      },
-      expression: "dialogState"
-    }
-  }, [_c("v-card", [_c("v-card-title", [_c("span", {
-    staticClass: "headline"
-  }, [_vm._v(_vm._s(_vm.formTitle))])]), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
-    staticClass: "py-1 px-1",
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-select", {
-    staticClass: "mt-0 pt-0",
-    attrs: {
-      dense: "",
-      solo: "",
-      "hide-details": "",
-      disabled: "",
-      "error-messages": _vm.errors.id_contenedor,
-      "item-text": "descripcion",
-      "item-value": "id",
-      items: _vm.entriesPlantas,
-      label: "Seleccione planta productora"
-    },
-    model: {
-      value: _vm.editedItem.produccion.id_contenedor,
-      callback: function callback($$v) {
-        _vm.$set(_vm.editedItem.produccion, "id_contenedor", $$v);
-      },
-      expression: "editedItem.produccion.id_contenedor"
-    }
-  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
-    staticClass: "py-1 px-1",
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-select", {
-    staticClass: "mt-0 pt-0",
-    attrs: {
-      dense: "",
-      solo: "",
-      "hide-details": "",
-      disabled: "",
-      "item-text": "descripcion",
-      "item-value": "id",
-      items: _vm.entriesContenedores,
-      label: "Seleccione cilindro/red a re-abastecer:"
-    },
-    model: {
-      value: _vm.editedItem.id_contenedor_red,
-      callback: function callback($$v) {
-        _vm.$set(_vm.editedItem, "id_contenedor_red", $$v);
-      },
-      expression: "editedItem.id_contenedor_red"
-    }
-  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
-    staticClass: "py-1 pl-1",
-    attrs: {
-      cols: "6"
-    }
-  }, [_c("v-autocomplete", {
-    attrs: {
-      solo: "",
-      label: "Responsable de planta",
-      items: _vm.entriesPersonal,
-      "error-messages": _vm.errors.responsable_planta,
-      "item-value": "ApellidosNombres",
-      "item-text": "ApellidosNombres",
-      clearable: ""
-    },
-    model: {
-      value: _vm.editedItem.produccion.responsable_planta,
-      callback: function callback($$v) {
-        _vm.$set(_vm.editedItem.produccion, "responsable_planta", $$v);
-      },
-      expression: "editedItem.produccion.responsable_planta"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "py-1 pr-1",
-    attrs: {
-      cols: "6"
-    }
-  }, [_c("v-autocomplete", {
-    attrs: {
-      solo: "",
-      label: "Químico responsable",
-      items: _vm.entriesPersonal,
-      "error-messages": _vm.errors.quimico_responsable,
-      "item-value": "ApellidosNombres",
-      "item-text": "ApellidosNombres",
-      clearable: ""
-    },
-    model: {
-      value: _vm.editedItem.produccion.quimico_responsable,
-      callback: function callback($$v) {
-        _vm.$set(_vm.editedItem.produccion, "quimico_responsable", $$v);
-      },
-      expression: "editedItem.produccion.quimico_responsable"
-    }
-  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
-    staticClass: "py-2 pr-1",
-    attrs: {
-      cols: "auto"
-    }
-  }, [_c("v-text-field", {
-    staticClass: "my-0 py-0",
-    attrs: {
-      "error-messages": _vm.errors.registro_sanitario,
-      label: "Registro sanitario (Opcional)"
-    },
-    model: {
-      value: _vm.editedItem.produccion.registro_sanitario,
-      callback: function callback($$v) {
-        _vm.$set(_vm.editedItem.produccion, "registro_sanitario", $$v);
-      },
-      expression: "editedItem.produccion.registro_sanitario"
-    }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "error"
-    },
-    on: {
-      click: function click($event) {
-        _vm.dialogState = false;
-      }
-    }
-  }, [_vm._v("CANCELAR")]), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "primary"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.closeLote();
-      }
-    }
-  }, [_vm._v("GUARDAR")])], 1)], 1)], 1);
-};
-var staticRenderFns = [];
-render._withStripped = true;
-
 
 /***/ }),
 
@@ -413,6 +347,268 @@ var update = __webpack_require__(/*! ../../../../../node_modules/style-loader/li
 if(content.locals) module.exports = content.locals;
 
 if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue?vue&type=template&id=1d44bc4e&scoped=true&":
+/*!*************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue?vue&type=template&id=1d44bc4e&scoped=true& ***!
+  \*************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "v-dialog",
+    {
+      attrs: { "max-width": "45rem" },
+      model: {
+        value: _vm.dialogState,
+        callback: function($$v) {
+          _vm.dialogState = $$v
+        },
+        expression: "dialogState"
+      }
+    },
+    [
+      _c(
+        "v-card",
+        [
+          _c("v-card-title", [
+            _c("span", { staticClass: "headline" }, [
+              _vm._v(_vm._s(_vm.formTitle))
+            ])
+          ]),
+          _vm._v(" "),
+          _c(
+            "v-card-text",
+            [
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 px-1", attrs: { cols: "12" } },
+                    [
+                      _c("v-select", {
+                        staticClass: "mt-0 pt-0",
+                        attrs: {
+                          dense: "",
+                          solo: "",
+                          "hide-details": "",
+                          disabled: "",
+                          "error-messages": _vm.errors.id_contenedor,
+                          "item-text": "descripcion",
+                          "item-value": "id",
+                          items: _vm.entriesPlantas,
+                          label: "Seleccione planta productora"
+                        },
+                        model: {
+                          value: _vm.editedItem.produccion.id_contenedor,
+                          callback: function($$v) {
+                            _vm.$set(
+                              _vm.editedItem.produccion,
+                              "id_contenedor",
+                              $$v
+                            )
+                          },
+                          expression: "editedItem.produccion.id_contenedor"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 px-1", attrs: { cols: "12" } },
+                    [
+                      _c("v-select", {
+                        staticClass: "mt-0 pt-0",
+                        attrs: {
+                          dense: "",
+                          solo: "",
+                          "hide-details": "",
+                          disabled: "",
+                          "item-text": "descripcion",
+                          "item-value": "id",
+                          items: _vm.entriesContenedores,
+                          label: "Seleccione cilindro/red a re-abastecer:"
+                        },
+                        model: {
+                          value: _vm.editedItem.id_contenedor_red,
+                          callback: function($$v) {
+                            _vm.$set(_vm.editedItem, "id_contenedor_red", $$v)
+                          },
+                          expression: "editedItem.id_contenedor_red"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 pl-1", attrs: { cols: "6" } },
+                    [
+                      _c("v-autocomplete", {
+                        attrs: {
+                          solo: "",
+                          label: "Responsable de planta",
+                          items: _vm.entriesPersonal,
+                          "error-messages": _vm.errors.responsable_planta,
+                          "item-value": "ApellidosNombres",
+                          "item-text": "ApellidosNombres",
+                          clearable: ""
+                        },
+                        model: {
+                          value: _vm.editedItem.produccion.responsable_planta,
+                          callback: function($$v) {
+                            _vm.$set(
+                              _vm.editedItem.produccion,
+                              "responsable_planta",
+                              $$v
+                            )
+                          },
+                          expression: "editedItem.produccion.responsable_planta"
+                        }
+                      })
+                    ],
+                    1
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-col",
+                    { staticClass: "py-1 pr-1", attrs: { cols: "6" } },
+                    [
+                      _c("v-autocomplete", {
+                        attrs: {
+                          solo: "",
+                          label: "Químico responsable",
+                          items: _vm.entriesPersonal,
+                          "error-messages": _vm.errors.quimico_responsable,
+                          "item-value": "ApellidosNombres",
+                          "item-text": "ApellidosNombres",
+                          clearable: ""
+                        },
+                        model: {
+                          value: _vm.editedItem.produccion.quimico_responsable,
+                          callback: function($$v) {
+                            _vm.$set(
+                              _vm.editedItem.produccion,
+                              "quimico_responsable",
+                              $$v
+                            )
+                          },
+                          expression:
+                            "editedItem.produccion.quimico_responsable"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-row",
+                [
+                  _c(
+                    "v-col",
+                    { staticClass: "py-2 pr-1", attrs: { cols: "auto" } },
+                    [
+                      _c("v-text-field", {
+                        staticClass: "my-0 py-0",
+                        attrs: {
+                          "error-messages": _vm.errors.registro_sanitario,
+                          label: "Registro sanitario (Opcional)"
+                        },
+                        model: {
+                          value: _vm.editedItem.produccion.registro_sanitario,
+                          callback: function($$v) {
+                            _vm.$set(
+                              _vm.editedItem.produccion,
+                              "registro_sanitario",
+                              $$v
+                            )
+                          },
+                          expression: "editedItem.produccion.registro_sanitario"
+                        }
+                      })
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          ),
+          _vm._v(" "),
+          _c(
+            "v-card-actions",
+            [
+              _c("v-spacer"),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { color: "error" },
+                  on: {
+                    click: function($event) {
+                      _vm.dialogState = false
+                    }
+                  }
+                },
+                [_vm._v("CANCELAR")]
+              ),
+              _vm._v(" "),
+              _c(
+                "v-btn",
+                {
+                  attrs: { color: "primary" },
+                  on: {
+                    click: function($event) {
+                      return _vm.closeLote()
+                    }
+                  }
+                },
+                [_vm._v("GUARDAR")]
+              )
+            ],
+            1
+          )
+        ],
+        1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
 
 /***/ }),
 
@@ -494,10 +690,10 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ContabilizarProdForm_vue_vue_type_template_id_1d44bc4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../node_modules/vue-loader/lib??vue-loader-options!./ContabilizarProdForm.vue?vue&type=template&id=1d44bc4e&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue?vue&type=template&id=1d44bc4e&scoped=true&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ContabilizarProdForm_vue_vue_type_template_id_1d44bc4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ContabilizarProdForm_vue_vue_type_template_id_1d44bc4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../node_modules/vue-loader/lib??vue-loader-options!./ContabilizarProdForm.vue?vue&type=template&id=1d44bc4e&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue?vue&type=template&id=1d44bc4e&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ContabilizarProdForm_vue_vue_type_template_id_1d44bc4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ContabilizarProdForm_vue_vue_type_template_id_1d44bc4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_ContabilizarProdForm_vue_vue_type_template_id_1d44bc4e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 

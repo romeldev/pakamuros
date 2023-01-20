@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Ticket;
 use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -11,10 +12,11 @@ use Modules\Emergencia\Http\Requests\TriajeRequest;
 use Modules\Emergencia\Http\Resources\TriajeAdmisionResource;
 use Modules\Emergencia\Http\Resources\TriajeResource;
 use Modules\Emergencia\Models\Triaje;
-use Mike42\Escpos\Printer;
 use Mike42\Escpos\PrintConnectors\WindowsPrintConnector;
+use Mike42\Escpos\Printer;
 
 use Dompdf\Dompdf;
+use Dompdf\Options;
 use Mike42\Escpos\EscposImage;
 
 class TriajeController extends Controller
@@ -88,39 +90,49 @@ class TriajeController extends Controller
 
         $FechaNacimiento = $ingreso->FechaNacimiento? $ingreso->FechaNacimiento->format('d/m/Y'): "";
 
-        $connector = new WindowsPrintConnector("smb://Hgj0363/epsondev");
+        // $connector = new WindowsPrintConnector("smb://Hgj0363/epsondev");
         // $connector = new WindowsPrintConnector("smb://Hgj0363/EPSON TM-U220 Receipt");
-        $printer = new Printer($connector);
 
-        // $path = public_path('youtube.png');
-        // $tux = EscposImage::load($path, false);
-        // $printer->setJustification(Printer::JUSTIFY_CENTER);
-        // $printer->bitImage($tux, Printer::IMG_DOUBLE_WIDTH);
-        // $printer->setJustification();
-        // $printer->feed(2);
+        // dd($connector);
 
-        // cabecera
+        // $connector = Impresora::connector('emergencia.triaje');
+        // $printer = new Printer($connector);
+
+        $impresora = Impresora::firstWhere('Nombre', 'emergencia.triaje');
+        // $impresora = Impresora::firstWhere('Nombre', 'emergencia.triaje2');
+
+        // dd($impresora);
+
+        $printer = new Printer($impresora->connector);
+
+
+        // $printer->textRaw(str_repeat('-', 48).PHP_EOL);
+        // $printer->textRaw(str_repeat(chr(196), 40).PHP_EOL);
+
+        // CABECERA
         $printer->setJustification(Printer::JUSTIFY_CENTER);
         $printer->text("$nombre\n");
         $printer->text("RUC: $ruc\n");
         $printer->text("$direccion\n");
         $printer->text("TEL: $telefono\n");
         $printer->setJustification();
+        $printer->textRaw(str_repeat('-', $impresora->Puntos).PHP_EOL);
+        $printer->feed();
 
 
-
+        // TITULO
         $printer->setEmphasis(true);
         $printer->setJustification(Printer::JUSTIFY_CENTER);
         $printer->setTextSize(2, 2);
-        $printer->setFont(Printer::FONT_B);
+        // $printer->setFont(Printer::FONT_B);
         $printer->text("TRIAJE DE EMERGENCIA N° $triaje->IdTriaje\n");
-        $printer->setFont(Printer::FONT_A);
+        // $printer->setFont(Printer::FONT_A);
         $printer->setTextSize(1, 1);
         $printer->feed();
 
-        $printer->cut();
-        $printer->close();
-        return;
+        // $printer->cut();
+        // $printer->close();
+        // return;
 
         $printer->setJustification();
         $printer->setEmphasis(false);
@@ -162,19 +174,40 @@ class TriajeController extends Controller
         $printer->setEmphasis(true);
         $printer->text("4. PRIORIDAD\n");
         $printer->setEmphasis(false);
-        $printer->text(' '.$triaje->tipoGravedad->Descripcion."\n");
+        $printer->text($triaje->tipoGravedad->Descripcion."\n");
 
         $printer->feed();
         $printer->setEmphasis(true);
         $printer->text("5. CAUSA DE MORBILIDAD\n");
         $printer->setEmphasis(false);
-        $printer->text(' '.$triaje->causaEM->Descripcion."\n");
+        $printer->text($triaje->causaEM->Descripcion."\n");
 
         $printer->feed();
         $printer->setEmphasis(true);
         $printer->text("6. SERVICIO\n");
         $printer->setEmphasis(false);
-        $printer->text(' '.$triaje->servicio->Nombre."\n");
+        $printer->text($triaje->servicio->Nombre."\n");
+
+        if($triaje->cama->Codigo){
+            $printer->text("Cama: ".$triaje->servicio->Nombre."\n");
+        }
+
+        $printer->textRaw(str_repeat('-', $impresora->Puntos).PHP_EOL);
+        // $printer->textRaw(str_repeat('-', $impresora->Puntos));
+        $printer->feed();
+
+
+
+        $printer->setJustification(Printer::JUSTIFY_RIGHT);
+        $printer->text($triaje->FechaCreacion->format('d/m/Y')."\n");
+        $printer->setJustification();
+        $printer->feed(5);
+
+        $printer->setJustification(Printer::JUSTIFY_CENTER);
+        $printer->text("Firma y Sello\n");
+        $printer->setJustification();
+        $printer->feed();
+
         $printer->cut();
         $printer->close();
     }
@@ -183,7 +216,6 @@ class TriajeController extends Controller
     {
         $format = $request->format?? 'pdf';
         $triaje->load(['servicio', 'usuario', 'triajeDiagnosticos.diagnostico']);
-        return $this->impresionDirecta($triaje);
 
 
         if($format=='pdf'){
@@ -210,32 +242,56 @@ class TriajeController extends Controller
             $view = view('emergencia::reports.triaje.ficha_ticket2', compact('triaje'));
             // return $view;
 
-
-            // $pdf = \App::make('dompdf.wrapper');
-            // $pdf->loadHTML($view->render());
-            // return $pdf->stream(); // screenshot #2
-
-
-            $dompdf = new Dompdf();
-
-            // $dompdf->set_base_path( public_path('bootstrap336/css/bootstrap.min.css') );
-            $dompdf->setBasePath( public_path('bootstrap336/css/bootstrap.min.css') );
-            $dompdf->loadHtml($view->render());
-
-            // (Optional) Setup the paper size and orientation
-            $dompdf->setPaper('A4');
-
-            // Render the HTML as PDF
-            $dompdf->render();
-
-            // Output the generated PDF to Browser
-            // return $dompdf->stream();
-            return $dompdf->stream("FichaTriaje.pdf", array("Attachment" => false));
-
-            // return Ticket::generate($view, 76, null, 'Triaje.pdf');
+            return $this->generarConDomPdf($view, $triaje);
         }
 
         return "INVALID_FORMAT";
+    }
+
+    public function generarConWkhtmltopdf($view)
+    {
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->loadHTML($view);
+        $x =  $pdf->inline();
+        return $pdf->inline();
+    }
+
+    public function generarConMpdf($view, $triaje)
+    {
+        $pdf = \MPDF::loadView('emergencia::reports.triaje.ficha_ticket2', compact('triaje') );
+        // $x = $pdf->output('document.pdf');
+        $pdf->stream('document.pdf');
+    }
+
+    public function generarConDomPdf($view)
+    {
+        $options = new Options();
+        $options->set('isRemoteEnabled', true);
+
+        $dompdf = new Dompdf($options);
+
+        // $dompdf->set_base_path( public_path('bootstrap336/css/bootstrap.min.css') );
+        // $dompdf->setBasePath( public_path('bootstrap336/css/bootstrap.min.css') );
+        $dompdf->loadHtml($view);
+
+        // (Optional) Setup the paper size and orientation
+        // $dompdf->setPaper('A4');
+
+        // factor milimetro a puntos
+        $fp = "2.8452755906";
+        $size = [0, 0, 80*$fp, 250*$fp];
+        $size = [0, 0, 76*$fp, 250*$fp];
+        $size = [0, 0, 58*$fp, 150*$fp];
+
+        $dompdf->setPaper($size);
+
+        // Render the HTML as PDF
+        $dompdf->render();
+
+
+        // Output the generated PDF to Browser
+        // return $dompdf->stream();
+        $dompdf->stream("FichaTriaje.pdf", array("Attachment" => false));
     }
 
 

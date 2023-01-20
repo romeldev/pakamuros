@@ -410,36 +410,36 @@
         },
         {
             "name": "carlos-meneses/laravel-mpdf",
-            "version": "2.1.7",
+            "version": "2.1.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mccarlosen/laravel-mpdf.git",
-                "reference": "a05c6194458071aeba4ecff40e8f883ddf091de9"
+                "reference": "cb52e5c17df9caa340eaed8566cfb1e3c7b37c33"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mccarlosen/laravel-mpdf/zipball/a05c6194458071aeba4ecff40e8f883ddf091de9",
-                "reference": "a05c6194458071aeba4ecff40e8f883ddf091de9",
+                "url": "https://api.github.com/repos/mccarlosen/laravel-mpdf/zipball/cb52e5c17df9caa340eaed8566cfb1e3c7b37c33",
+                "reference": "cb52e5c17df9caa340eaed8566cfb1e3c7b37c33",
                 "shasum": ""
             },
             "require": {
-                "mpdf/mpdf": "^8.0.0",
-                "php": "^7.4|^8.0"
+                "mpdf/mpdf": "^8.0",
+                "php": "^5.6|^7.0|^8.0"
             },
             "type": "library",
             "extra": {
                 "laravel": {
                     "providers": [
-                        "Meneses\\LaravelMpdf\\LaravelMpdfServiceProvider"
+                        "Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider"
                     ],
                     "aliases": {
-                        "PDF": "Meneses\\LaravelMpdf\\Facades\\LaravelMpdf"
+                        "PDF": "Mccarlosen\\LaravelMpdf\\Facades\\LaravelMpdf"
                     }
                 }
             },
             "autoload": {
                 "psr-4": {
-                    "Meneses\\LaravelMpdf\\": "src/"
+                    "Mccarlosen\\LaravelMpdf\\": "src/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -454,9 +454,15 @@
             ],
             "support": {
                 "issues": "https://github.com/mccarlosen/laravel-mpdf/issues",
-                "source": "https://github.com/mccarlosen/laravel-mpdf/tree/2.1.7"
+                "source": "https://github.com/mccarlosen/laravel-mpdf/tree/2.1.11"
             },
-            "time": "2021-08-24T18:53:11+00:00"
+            "funding": [
+                {
+                    "url": "https://www.paypal.me/mccarlosen",
+                    "type": "custom"
+                }
+            ],
+            "time": "2022-12-28T02:20:09+00:00"
         },
         {
             "name": "cboden/ratchet",
