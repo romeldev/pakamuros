@@ -5,7 +5,7 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
 
-                
+
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -30,10 +30,10 @@
                     <v-col cols="12" sm="7">
                         <v-row>
                             <!-- PresionSistolica -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense
                                     type="tel"
-                                    :label="`P.Sistólica ${rangeStr(vnPS)}`"
+                                    :label="`P.Sist ${rangeStr(vnPS)}`"
                                     v-model="form.PresionSistolica"
                                     hide-details="auto"
                                     :error="form.errors.has('PresionSistolica')"
@@ -41,10 +41,10 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- PresionDiastolica-->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="6" sm="6">
                                 <v-text-field dense
                                     type="tel"
-                                    :label="`P.Diastólica ${rangeStr(vnPD)}`"
+                                    :label="`P.Diast ${rangeStr(vnPD)}`"
                                     v-model="form.PresionDiastolica"
                                     hide-details="auto"
                                     :error="form.errors.has('PresionDiastolica')"
@@ -55,7 +55,7 @@
                             <v-col cols="12" sm="6">
                                 <v-text-field dense
                                     type="tel"
-                                    :label="`Temperatura ${rangeStr(vnTemp)}`"
+                                    :label="`Temp ${rangeStr(vnTemp)}`"
                                     v-model="form.Temperatura"
                                     hide-details="auto"
                                     :error="form.errors.has('Temperatura')"
