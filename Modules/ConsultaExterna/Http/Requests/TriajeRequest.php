@@ -40,10 +40,10 @@ class TriajeRequest extends FormRequest
             'Talla' => ['required', 'numeric' ],
             'Pulso' => ['required', 'numeric' ],
             'SatO2' => ['required', 'numeric' ],
-            'FrecCardiaca' => ['required', 'numeric' ],
+            'FrecCardiaca' => [ 'nullable', 'numeric' ],
             'FrecRespiratoria' => ['required', 'numeric' ],
-            'PresionSistolica' => ['required', 'numeric' ],
-            'PresionDiastolica' => ['required', 'numeric' ],
+            'PresionSistolica' => ['nullable', 'numeric' ],
+            'PresionDiastolica' => ['nullable', 'numeric' ],
         ];
 
         $rules = $this->validarValoresNormales($rules);
