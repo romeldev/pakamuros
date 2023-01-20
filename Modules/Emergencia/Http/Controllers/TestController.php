@@ -50,24 +50,18 @@ use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Sexo;
 use Modules\Emergencia\Models\Interconsulta;
 
+use Mike42\Escpos\Printer;
+use Mike42\Escpos\PrintConnectors\WindowsPrintConnector;
+
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $atencionesCE = AtencionCe::with(['paciente', 'admision'])
-        ->orderBy('IdAtencion', 'desc')
-        ->limit(2)
-        ->get();
-
-        dd($atencionesCE->toArray());
-
-        dd($atencionesCE->toArray());
-
-        $atenciones = Atencion::whereIn('IdCuentaAtencion', [362736, 363329])
-        ->with('atencionCE')
-        ->get();
-
-        dd($atenciones->toArray());
+        $connector = new WindowsPrintConnector("smb://Hgj0363/epsondev");
+        $printer = new Printer($connector);
+        $printer -> text("Hello World!\n");
+        $printer -> cut();
+        $printer -> close();
     }
 
     public function reporteRecetaMedicamentos($request)
