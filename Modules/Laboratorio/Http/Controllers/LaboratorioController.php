@@ -226,17 +226,17 @@ class LaboratorioController extends Controller
 
         //uuid name
         $uuid = Uuid::uuid4();
-
+        $path = storage_path("app/watermark/$uuid.png");
         // Guarda la imagen en el servidor
-        imagepng($im, "$uuid.png");
+        imagepng($im, $path);
 
         // Libera la memoria utilizada por la imagen
         imagedestroy($im);
 
         //delete after stream
         //return response()->file('watermark.png', ['Content-Type' => 'image/png'])->deleteFileAfterSend(true);
-        return response()->stream(function () use($uuid){
-            readfile("$uuid.png");
+        return response()->stream(function () use($path){
+            readfile($path);
         }, 200, [
             'Content-Type' => 'image/png',
             'Content-Disposition' => 'inline; filename="imagen.png"',
