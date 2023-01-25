@@ -162,7 +162,7 @@
             @click="downloadInformePaciente(item)"
             v-if="item.Estado != 'Ingresado'"
           >
-            <v-icon>mdi-file-pdf-box-outline</v-icon>
+            <v-icon>mdi-file-document-box-outline</v-icon>
           </v-btn>
         </template> </v-data-table
       ><v-row>

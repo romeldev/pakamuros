@@ -214,7 +214,7 @@
               </v-list-item>
               <v-list-item @click="reportByPaciente(item)">
                 <v-list-item-title class="red--text">
-                  <v-icon color="red" left dark> mdi-file-pdf </v-icon>
+                  <v-icon color="red" left dark> mdi-file-document </v-icon>
                   Reporte completo</v-list-item-title
                 >
               </v-list-item>

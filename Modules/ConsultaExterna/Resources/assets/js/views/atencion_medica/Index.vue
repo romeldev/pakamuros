@@ -98,7 +98,7 @@
                             <v-list dense>
                                 <v-list-item @click="generarAtencionPdf(item)">
                                     <v-list-item-title class="blue-grey--text">
-                                        <v-icon color="red lighten-1" left dark> mdi-file-pdf-outline </v-icon>
+                                        <v-icon color="red lighten-1" left dark> mdi-file-document-outline </v-icon>
                                         Atención</v-list-item-title
                                     >
                                 </v-list-item>

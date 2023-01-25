@@ -174,7 +174,7 @@
 
                 <v-btn block color="deep-dark" class="mt-2" @click="generarPdf">
                     <v-icon dark>
-                        mdi-file-pdf
+                        mdi-file-document
                     </v-icon>
                     &nbsp; Generar PDF
                 </v-btn>
