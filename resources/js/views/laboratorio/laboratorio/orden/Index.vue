@@ -231,7 +231,6 @@
               </v-list-item>
               <v-list-item
                 @click="downloadInformePaciente(item)"
-                v-if="canReportItem('ID_LabOrdenImprimible')"
               >
                 <v-list-item-title class="red--text">
                   <v-icon color="red" left> mdi-file-document </v-icon>
