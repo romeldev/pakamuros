@@ -308,10 +308,11 @@ class OrdenLaboratorioController extends Controller
 
 
         $cantSinPlantilla = count($items);
-        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $usuarioGenera = Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
         $pdf = new MPDFClass();
+        $pdf->getMpdf()->SetWatermarkText($usuarioGenera, 0.2);
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
-        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Pagina{PAGENO} de {nbpg}');
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|Generado por: ' . $usuarioGenera . '|Pagina{PAGENO} de {nbpg}');
         $p_area = null;
         $num = 0;
         foreach ($items as $akey => $area) {
