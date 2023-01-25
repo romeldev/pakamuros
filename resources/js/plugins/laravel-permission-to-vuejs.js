@@ -121,5 +121,28 @@ export default {
             }
             return _return;
         }
+        Vue.prototype.$canPermissions = function (rawValue) {
+            let value = rawValue.trim().toUpperCase();
+            const _permissions = store.getters.GET_SPECIAL_PERMISSIONS;
+            let permissions = _permissions.map(function (item) {
+                return item.Descripcion.toUpperCase();
+            });
+            if (value.includes('|')) {
+                value.split('|').forEach(function (item) {
+                    if (permissions.includes(item.trim())) {
+                        return true;
+                    }
+                });
+            } else if (value.includes('&')) {
+                value.split('&').forEach(function (item) {
+                    if (!permissions.includes(item.trim())) {
+                        return false;
+                    }
+                });
+                return true;
+            } else {
+                return permissions.includes(value.trim());
+            }
+        }
     }
 }

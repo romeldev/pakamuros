@@ -214,7 +214,7 @@
             <v-list>
               <v-list-item
                 @click="ingresarResultados(item)"
-                v-if="can('OrdenesPatologia', 'Modificar')"
+                v-if="puedeEditar"
               >
                 <v-list-item-title class="blue-grey--text">
                   <v-icon color="blue-grey" left>
@@ -231,6 +231,7 @@
               </v-list-item>
               <v-list-item
                 @click="downloadInformePaciente(item)"
+                v-if="puedeImprimir"
               >
                 <v-list-item-title class="red--text">
                   <v-icon color="red" left> mdi-file-document </v-icon>
@@ -253,7 +254,7 @@
                 >
               </v-list-item>
               <v-list-item
-                v-if="can('OrdenesPatologia', 'Modificar')"
+                v-if="puedeEditar"
                 @click="editarExamenes(item)"
               >
                 <v-list-item-title class="blue--text">
@@ -271,7 +272,7 @@
                 @click="eliminar(item)"
                 color="red"
                 v-if="
-                  verificarPermiso(item) && can('OrdenesPatologia', 'Eliminar')
+                  verificarPermiso(item) && puedeEliminar
                 "
               >
                 <v-list-item-title class="red--text">
@@ -404,6 +405,15 @@ export default {
     },
   },
   computed: {
+    puedeImprimir() {
+      return this.$canPermissions("LAB-ORDEN-IMPRIMIBLE");
+    },
+    puedeEditar(){
+      return this.can('OrdenesPatologia', 'Modificar');
+    },
+    puedeEliminar(){
+      return this.can('OrdenesPatologia', 'Eliminar');
+    },
     ordenes: {
       get() {
         return this.items;
