@@ -5,10 +5,37 @@
         :form.sync="filters"
         :resource="apiResource"
         :donwload.sync="donwload"
+        create
         :pdf="false"
         :excel="false"
         @clicked="$refs.dataRef.getRecordsByFilter()"
       >
+        <template slot="optButtons">
+          <template v-if="!IdGestioncaja">
+            <v-btn
+              color="primary"
+              small
+              class="mr-2"
+              @click="openModal()"
+              :loading="loading"
+            >
+              <v-icon left>mdi-file-document-edit-outline</v-icon>
+              ABRIR CAJA
+            </v-btn>
+          </template>
+          <template v-else>
+            <v-btn
+              color="primary"
+              small
+              class="mr-2"
+              @click="openModal()"
+              :loading="loading"
+            >
+              <v-icon left>mdi-file-document-edit-outline</v-icon>
+              CERRAR CAJA
+            </v-btn>
+          </template>
+        </template>
         <template slot="filters" slot-scope="{ meta }">
           <div class="col-md-2 col-lg-2">
             <v-select
@@ -147,16 +174,20 @@
     <CModalPaciente ref="frmRef" @selected="loadData"></CModalPaciente>
     <DocumentDialog ref="refDoc"></DocumentDialog>
     <CreditNoteForm ref="refCreditNoteForm"></CreditNoteForm>
+    <OpeningForm ref="openingRef"></OpeningForm>
   </v-card>
 </template>
 
 <script>
 import DocumentDialog from "./components/DocumentDialog.vue";
 import CreditNoteForm from "./components/CreditNoteForm.vue";
+import OpeningForm from "./components/OpeningForm.vue";
+import { mapActions, mapGetters } from "vuex";
 export default {
   components: {
     DocumentDialog,
     CreditNoteForm,
+    OpeningForm,
   },
   data: () => ({
     donwload: false,
@@ -179,7 +210,16 @@ export default {
       estado_id: null,
     },
   }),
+  computed: {
+    ...mapGetters({
+      IdGestioncaja: "caja/apertura/GET_ID_GESTION_CAJA",
+      IdTurno: "caja/apertura/GET_ID_TURNO",
+      IdCaja: "caja/apertura/GET_ID_CAJA",
+      loading: "caja/apertura/GET_LOADING",
+    }),
+  },
   created() {
+    this.fetchApertura();
     this.headers = [
       { text: "N°Serie", value: "NroSerie" },
       { text: "N°Doc", value: "NroDocumento" },
@@ -200,13 +240,19 @@ export default {
     ];
   },
   methods: {
+    ...mapActions({
+      fetchApertura: "caja/apertura/FETCH_APERTURA",
+    }),
     openDoc(data) {
       //window.open(`/caja/document/${data.IdComprobantePago}`, '_blank');
       let url = `/caja/document/print/${data.IdComprobantePago}`;
       this.$refs.refDoc.open(url);
     },
-    openCreditNote(doc){
-        this.$refs.refCreditNoteForm.open(doc);
+    openModal() {
+      this.$refs.openingRef.open();
+    },
+    openCreditNote(doc) {
+      this.$refs.refCreditNoteForm.open(doc);
     },
     buscarPaciente() {
       this.$refs.frmRef.openModal();

@@ -116,7 +116,24 @@
                               <v-card>
                                 <v-card-text>
                                   <div class="row">
-                                    <div class="col-12">
+                                    <div class="col-2">
+                                      <v-text-field
+                                        dense
+                                        hide-details
+                                        label="N°Orden Med"
+                                        v-model="form.orden_id"
+                                        @click:append="
+                                          getOrdenMed(form.orden_id)
+                                        "
+                                        @keyup.enter="
+                                          getOrdenMed(form.orden_id)
+                                        "
+                                        append-icon="mdi-magnify"
+                                        clearable
+                                        clear-icon="mdi-close-circle"
+                                      ></v-text-field>
+                                    </div>
+                                    <div class="col-10">
                                       <SearchPacienteAndCuenta
                                         :error="form.errors.has('atencion_id')"
                                         :errorMessages="
@@ -124,7 +141,9 @@
                                         "
                                         ref="nroCuentaRef"
                                         @selected="cargaSearchNroCuenta($event)"
-                                        @onlyPaciente="cargaOnlyPaciente($event)"
+                                        @onlyPaciente="
+                                          cargaOnlyPaciente($event)
+                                        "
                                         @cleared="cleanForm"
                                       ></SearchPacienteAndCuenta>
                                     </div>
@@ -214,8 +233,6 @@
                           hide-details="auto"
                           v-model="form.IdTomaMuestra"
                           :items="personal"
-                          item-value="IdEmpleado"
-                          item-text="ApellidosNombres"
                         >
                         </v-autocomplete>
                       </div>
@@ -391,7 +408,7 @@
                               item-value="IdFuenteFinanciamiento"
                               item-text="Descripcion"
                               hide-details="auto"
-                              :error-messages="form.errors.get('IdTipoSeguro')"
+                              :error-messages="form.errors.get('TipoSeguro')"
                             />
                           </td>
                         </tr>
@@ -446,7 +463,7 @@
 <script>
 import ModalOrdenesPrevias from "../ModalOrdenesPrevias.vue";
 import ExamenesForm from "../FormularioExamenes.vue";
-import { mapActions } from "vuex";
+import { mapActions, mapGetters } from "vuex";
 export default {
   components: {
     ModalOrdenesPrevias,
@@ -507,6 +524,7 @@ export default {
       Estado: "Ingresado",
       EsPrograma: null,
       id_atencion: null,
+      orden_id: null,
     }),
     paciente: new Form({
       IdPaciente: "",
@@ -527,15 +545,17 @@ export default {
     }),
     sexos: [],
     tiposReferencias: [],
-    medicos: [],
-    personal: [],
     procedencias: [],
-    serviciosRaw: [],
     fuentesFinanciamiento: [],
     ordenesPrevias: [],
     isEditable: true,
   }),
   computed: {
+    ...mapGetters({
+      personal: "GET_EMPLEADOS",
+      medicos: "GET_MEDICOS",
+      serviciosRaw: "GET_SERVICIOS",
+    }),
     isExterno() {
       this.form.EsExterno = this.tab == "0";
       return true;
@@ -565,7 +585,7 @@ export default {
     "paciente.FechaNacimientoText": {
       handler: function (newVal) {
         if (newVal) {
-            this.edadPaciente();
+          this.edadPaciente();
         }
       },
     },
@@ -574,7 +594,7 @@ export default {
         this.form.TipoSeguro = null;
         if (newVal) {
           let temp = this.fuentesFinanciamiento.find(
-            (elem) => (elem.IdFuenteFinanciamiento == this.form.IdTipoSeguro)
+            (elem) => elem.IdFuenteFinanciamiento == this.form.IdTipoSeguro
           );
           this.form.TipoSeguro = temp.Descripcion;
         }
@@ -585,7 +605,7 @@ export default {
         this.form.DescripcionMedicoTratante = null;
         if (newVal) {
           let temp = this.medicos.find(
-            (elem) => (elem.IdMedico == this.form.IdMedicoTratante)
+            (elem) => elem.IdMedico == this.form.IdMedicoTratante
           );
           this.form.DescripcionMedicoTratante = temp.ApellidosNombres;
         }
@@ -596,7 +616,7 @@ export default {
         this.form.DescripcionProcedencia = null;
         if (newVal) {
           let temp = this.procedencias.find(
-            (elem) => (elem.IdDepartamento == this.form.IdProcedencia)
+            (elem) => elem.IdDepartamento == this.form.IdProcedencia
           );
           this.form.DescripcionProcedencia = temp.Nombre;
         }
@@ -607,7 +627,7 @@ export default {
         this.form.DescripcionServicio = null;
         if (newVal) {
           let temp = this.servicios.find(
-            (elem) => (elem.IdServicio == this.form.IdServicio)
+            (elem) => elem.IdServicio == this.form.IdServicio
           );
           this.form.DescripcionServicio = temp.Nombre;
           if (!this.form.IdProcedencia) {
@@ -622,20 +642,26 @@ export default {
       "N° Boleta",
       "N° Receta",
       "N° Referencia",
+      "N° Orden",
       "Otros",
     ];
     this.sexos = ["Masculino", "Femenino"];
-    this.getMedicos();
-    this.getPersonal();
-    //this.getProcedencias();
-    this.getTipoServicios();
-    this.getFuentesFinanciamiento();
-    this.getServicios();
   },
   methods: {
-    ...mapActions(["CLEAR_EXAMENES_ORDEN"]),
+    ...mapActions({
+      clearExamenesOrden: "CLEAR_EXAMENES_ORDEN",
+      fetchEmpleados: "FETCH_EMPLEADOS",
+      fetchMedicos: "FETCH_MEDICOS",
+      fetchServicios: "FETCH_SERVICIOS",
+      fetchOrdenMed: "FETCH_ORDEN_MED",
+    }),
     openDialog() {
       this.showDialog = true;
+      this.fetchMedicos();
+      this.fetchEmpleados();
+      this.getTipoServicios();
+      this.getFuentesFinanciamiento();
+      this.fetchServicios();
     },
     closeDialog() {
       this.cleanForm();
@@ -651,57 +677,13 @@ export default {
       this.atencion.reset();
       this.paciente.clear();
       this.paciente.reset();
-      this.CLEAR_EXAMENES_ORDEN();
+      this.clearExamenesOrden();
       this.$refs.nroCuentaRef.limpiarInput();
       this.newForm = {
         paciente: null,
         cuenta: null,
         boleta: null,
       };
-    },
-    getMedicos() {
-      axios
-        .post(`/api/medico/listar`)
-        .then(({ data }) => {
-          if (data.message == "OK") {
-            this.medicos = data.medicos;
-          } else {
-            this.swalMessage(data.message);
-          }
-        })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
-            }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
-        });
-    },
-    getPersonal() {
-      axios
-        .post(`/api/personal/listar-select`)
-        .then(({ data }) => {
-          if (data.message == "OK") {
-            this.personal = data.personal;
-          } else {
-            this.swalMessage(data.message);
-          }
-        })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
-            }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
-        });
     },
     getTipoServicios() {
       axios
@@ -731,28 +713,6 @@ export default {
         .then(({ data }) => {
           if (data.message == "OK") {
             this.procedencias = data.procedencias;
-          } else {
-            this.swalMessage(data.message);
-          }
-        })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
-            }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
-        });
-    },
-    getServicios() {
-      axios
-        .post(`/api/servicios/listar`)
-        .then(({ data }) => {
-          if (data.message == "OK") {
-            this.serviciosRaw = data.servicios;
           } else {
             this.swalMessage(data.message);
           }
@@ -859,8 +819,19 @@ export default {
           this.loading_btn = false;
         });
     },
+    async getOrdenMed(ordenId) {
+      try {
+        let data = await this.fetchOrdenMed(ordenId);
+        if (data) {
+          this.form.TipoReferencia = "N° Orden";
+          this.form.CodigoReferencia = ordenId;
+          this.cargaSearchNroCuenta(data);
+        }
+      } catch (error) {
+        this.$store.dispatch("SHOW_ERROR", error);
+      }
+    },
     cargaSearchNroCuenta(data) {
-        console.log(data);
       let paciente = data.paciente;
       let atencion = data.atencion;
       this.form.innerAssignForm(paciente);
@@ -948,7 +919,7 @@ export default {
       });
     },
     edadPaciente() {
-      if(this.paciente.FechaNacimientoText != null){
+      if (this.paciente.FechaNacimientoText != null) {
         let fecha = this.paciente.FechaNacimientoText;
         let edad = Moment(fecha).fromNow(true);
         this.form.Edad = edad;

@@ -75,7 +75,6 @@
                       v-model="personalSelected"
                       :items="personal"
                       return-object
-                      item-text="ApellidosNombres"
                       class="px-0 py-0"
                     >
                     </v-autocomplete>
@@ -147,6 +146,7 @@
 </template>
 
 <script>
+import { mapGetters, mapActions } from "vuex";
 export default {
   props: {
     showModal: { type: Boolean, default: false },
@@ -171,7 +171,6 @@ export default {
       { id: "EXTERNO", descripcion: "EXTERNO" },
       { id: "HOSPITALARIO", descripcion: "HOSPITALARIO" },
     ],
-    personal: [],
     entries: [],
     paciente: null,
     searchP: null,
@@ -182,6 +181,9 @@ export default {
     recogieron: [],
   }),
   watch: {
+    ...mapGetters({
+      personal: "GET_EMPLEADOS",
+    }),
     modalState(val) {
       if (val === true) {
         this.initialForm();
@@ -219,6 +221,9 @@ export default {
     },
   },
   computed: {
+    ...mapGetters({
+      personal: "GET_EMPLEADOS",
+    }),
     modalState: {
       get() {
         return this.showModal;
@@ -239,28 +244,12 @@ export default {
     },
   },
   mounted() {
-    axios
-      .post(`/api/personal/listar-all-select`)
-      .then(({ data }) => {
-        if (data.message == "OK") {
-          this.personal = data.personal;
-        } else {
-          this.swalMessage(data.message);
-        }
-      })
-      .catch((error) => {
-        if (error.response) {
-          if (error.response.status === 401) {
-          }
-        } else if (error.request) {
-          // console.log(error.request);
-        } else {
-          // console.log("Error", error.message);
-        }
-        // console.log(error.config);
-      });
+    this.fetchEmpleados();
   },
   methods: {
+    ...mapActions({
+      fetchEmpleados: "FETCH_EMPLEADOS",
+    }),
     initialForm() {
       this.persona = {
         id_orden: null,
@@ -279,9 +268,9 @@ export default {
       this.persona.id_empleado = id;
       if (this.personalSelected) {
         this.persona.id_orden = this.ordenId;
-        this.persona.apell_nom = this.personalSelected.ApellidosNombres;
+        this.persona.apell_nom = this.personalSelected.text;
         this.persona.tipo_doc = "DNI";
-        this.persona.nro_doc = this.personalSelected.DNI;
+        this.persona.nro_doc = this.personalSelected.dni;
         this.persona.tipo_persona = "HOSPITALARIO";
         this.save();
       } else if (

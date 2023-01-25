@@ -72,13 +72,17 @@ class AuthenticateController extends Controller
 
         Auth::user()->session_id = Session::getId();
         Auth::user()->save();
+        //$token = Auth::user()->createToken('Laravel Password Grant Client')->plainTextToken;
 
         Auditoria::Registrar($user->IdEmpleado, 'Empleados', 'Logeo', $user->IdEmpleado);
 
         if( !env('MULTIPLE_LOGIN', false)){
             Auth::logoutOtherDevices($request->password, 'password');
         }
+<<<<<<< HEAD
 
+=======
+>>>>>>> d87789dd13b8195098de718508e9f660f37495cf
 
         // Create a new cookie instance
         $cookie = Cookie::make(
@@ -167,6 +171,7 @@ class AuthenticateController extends Controller
         $user->password = bcrypt($request->pass);
         //dd($request->pass);
         $user->save();
+        $token = $user->createToken('token')->accessToken;
         Auditoria::Registrar($user->IdEmpleado, 'Empleado', 'CambioPassword', $user->IdEmpleado);
 
         return ['status' => 200, 'message' => 'Actualizado con exito'];

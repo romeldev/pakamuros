@@ -34,18 +34,51 @@ export const notification = {
                 confirmButtonText: "Ok",
             });
         },
-        TOASTR_MESSAGE({ }, {message, icon ="info"}) {
+        TOASTR_MESSAGE({ }, { message, icon = "info" }) {
             Toastr.options = {
                 "positionClass": "toast-top-right",
             };
 
-            switch (icon)
-            {
+            switch (icon) {
                 case "error": Toastr.error(message); break;
                 case "success": Toastr.success(message); break;
                 case "warning": Toastr.warning(message); break;
                 case "info": Toastr.info(message); break;
             }
+        },
+        SHOW_CONFIRM({ commit }, { title, message, callback, callbackCancel = () => { } }) {
+            Swal.fire({
+                title: title,
+                text: message,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Si, continuar!",
+                cancelButtonText: "No, cancelar!",
+                reverseButtons: true,
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    callback();
+                } else {
+                    callbackCancel();
+                }
+            });
+        },
+        SHOW_SUCCESS({ dispatch }, { message }) {
+            dispatch("TOASTR_MESSAGE", {
+                message: message,
+            });
+        },
+        SHOW_ERROR({ dispatch }, { message }) {
+            dispatch("TOASTR_MESSAGE", {
+                message: message,
+                icon: "error",
+            });
+        },
+        SHOW_WARNING({ dispatch }, { message }) {
+            dispatch("TOASTR_MESSAGE", {
+                message: message,
+                icon: "warning",
+            });
         }
     },
     mutations: {

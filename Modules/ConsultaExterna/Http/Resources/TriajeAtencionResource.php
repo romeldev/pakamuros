@@ -22,6 +22,15 @@ class TriajeAtencionResource extends JsonResource
             'EdadText' => $this->EdadText,
             'ServicioIngreso' => $this->servicioIngreso->Nombre,
             'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
+<<<<<<< HEAD
+=======
+            'TipoServicio' => $this->TipoServicio->Descripcion,
+            'FechaIngreso' => $this->FechaIngreso,
+
+            'IdEstadoCuenta' => $this->cuenta->IdEstado,
+            'EstadoCuenta' => $this->cuenta->estado->Descripcion,
+            'EdadText' => $this->EdadText,
+>>>>>>> d87789dd13b8195098de718508e9f660f37495cf
         ];
     }
 }

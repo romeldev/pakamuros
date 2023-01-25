@@ -46,6 +46,7 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
         Route::post('listar-tipos-numeracion-historia', 'LabCommonController@listarTiposNumeracionHistoria');
         Route::post('atenciones-selecionar-por-cuenta', 'LabCommonController@atencionesSelecionarPorCuenta');
         Route::post('registrar-orden', 'LabCommonController@registrarOrden');
+        Route::get('/','CommonController@index');
     });
 
     Route::get('buscar/caja-comprobante', 'LaboratorioController@BuscarComprobantesPorNroSerie');
@@ -53,4 +54,9 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
     Route::get('pruebas/resultados-previos', 'PruebaController@getResultadosPrevios');
     Route::post('reporte/filtro-atenciones-paciente', 'LaboratorioController@filtroAtencionesporPaciente');
     Route::get('fix-edad', 'PruebaController@fixedad');
+
+    Route::group(['prefix' => 'examen'], function () {
+        Route::get('interfaz/fecth_resultados/{examen}', "InterfazadoController@fecth_resultados");
+
+    });
 });

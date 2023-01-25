@@ -25,6 +25,11 @@
         </tr>
         <tr>
             <td colspan="2">
+                <span class="font-size-9">{{ $document->TipDoc . ": ". $document->NumDocRaw}}</span>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
                 <span class="font-size-9">CLIENTE: {{ $resource->paciente_text ?? $resource->RazonSocial }}</span>
             </td>
         </tr>

@@ -38,7 +38,7 @@ export default {
     open(data) {
       this.showModal = true;
       this.$nextTick(() => {
-        this.$refs.refForm.buscarComprobante(data.NroSerie, data.NroDocumento);
+        this.$refs.refForm.buscarComprobante(data);
       });
     },
     close() {

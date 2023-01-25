@@ -60,13 +60,17 @@ class OrdenLaboratorioStoreRequest extends FormRequest
         });
 
         $ref_val = 'nullable';
+        $base = 'required|unique:OrdenesLaboratorio,CodigoReferencia,NULL,IdOrdenLaboratorio,TipoReferencia,';
         if ($tipo_ref != null) {
             switch ($tipo_ref) {
                 case 'N° Boleta':
-                    $ref_val = "required|unique:OrdenesLaboratorio|checkedformatocodref:CodigoReferencia|checkedcodref:CodigoReferencia";
+                    $ref_val = $base.'"N° Boleta"|checkedformatocodref:CodigoReferencia|checkedcodref:CodigoReferencia';
                     break;
                 case 'N° Receta':
-                    $ref_val = 'required|unique:OrdenesLaboratorio|checkedformatocodref:CodigoReferencia';
+                    $ref_val = $base.'"N° Receta"|checkedformatocodref:CodigoReferencia';
+                    break;
+                case 'N° Orden':
+                    $ref_val = $base.'"N° Orden"';
                     break;
                 default:
                     $ref_val = 'required|checkedformatocodref:CodigoReferencia';
@@ -145,6 +149,11 @@ class OrdenLaboratorioStoreRequest extends FormRequest
                 $req_mssg = "Debe ingresar la serie-correlativo de la receta";
                 $frmt_mssg = "Formato DE RECETA debe ser SERIE-CORRELATIVO Ejemplo:'001-666'";
                 $unique_mssg = "Esta receta ya ah sido registrada";
+                break;
+            case 'N° Orden':
+                $req_mssg = "Debe ingresar N° Orden";
+                $frmt_mssg = "formato N° Orden incorrecto";
+                $unique_mssg = "Este N° Orden ya ah sido registrado";
                 break;
             default:
                 $req_mssg = "Debe ingresar TipoSolicitud(3 PRIMERAS LETRAS)-DNIPACIENTE, Ejemp: 'SOLICITUD DE EXAMEN' => 'SOL-12345678'";

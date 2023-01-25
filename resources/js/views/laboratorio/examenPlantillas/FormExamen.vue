@@ -16,7 +16,7 @@
                     outline
                     label="Nombre"
                     :error-messages="errors.Descripcion"
-                    v-model="editedItem.Descripcion"
+                    v-model="form.Descripcion"
                   ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="12" md="12">
@@ -25,7 +25,7 @@
                     outline
                     label="Codigo SIS"
                     :error-messages="errors.codigo"
-                    v-model="editedItem.codigo"
+                    v-model="form.codigo"
                   ></v-text-field>
                 </v-col>
                 <v-col cols="6" sm="6" md="6" class="pt-0">
@@ -39,35 +39,33 @@
                 <v-col cols="6" sm="6" md="6" class="pt-0">
                   <input
                     type="checkbox"
+                    id="aut_check"
+                    v-model="form.automatico"
+                  />
+                  <label for="aut_check"> <strong>RESUL.AUTOMATICO</strong> </label>
+                </v-col>
+                <v-col cols="6" sm="6" md="6" class="pt-0">
+                  <input
+                    type="checkbox"
                     id="cf_check"
-                    v-model="editedItem.confidencial"
+                    v-model="form.confidencial"
                   />
                   <label for="cf_check"> <strong>CONFIDENCIAL</strong> </label>
                 </v-col>
                 <v-col cols="12" class="pt-0">
-                  <div class="input-group">
-                    <span
-                      class="input-group-text"
-                      style="width: 100px !important"
-                      id="inputGroup-sizing-default"
-                      >Area:</span
-                    >
-                    <div style="width: 300px !important">
-                      <v-autocomplete
+                  <v-autocomplete
                         dense
                         solo
                         hide-details
                         single-line
-                        class="form-control"
-                        v-model="editedItem.IdAreaLaboratorio"
+                        label="Area de laboratorio"
+                        v-model="form.IdAreaLaboratorio"
                         :items="areasLaboratorio"
                         :error-messages="errors.IdAreaLaboratorio"
                         item-value="IdAreaLaboratorio"
                         item-text="Nombre"
                       >
                       </v-autocomplete>
-                    </div>
-                  </div>
                 </v-col>
                 <v-col v-if="errors['IdAreaLaboratorio']">
                   <span class="is-invalid red--text">{{
@@ -88,7 +86,7 @@
                     hide-details="auto"
                     multiple
                     label="Plantillas"
-                    v-model="editedItem.parents_id"
+                    v-model="form.parents_id"
                     :items="padres"
                     :error-messages="errors.ExamenPlantilla_id"
                     item-value="IdExamenPlantilla"
@@ -103,7 +101,7 @@
                     type="number"
                     min="1"
                     max="50"
-                    v-model="editedItem.prioridad"
+                    v-model="form.prioridad"
                     label="Prioridad"
                   ></v-text-field>
                 </div>
@@ -112,7 +110,7 @@
                     width="40px"
                     :error-messages="errors.custom_view"
                     type="text"
-                    v-model="editedItem.custom_view"
+                    v-model="form.custom_view"
                     label="vista personalizada"
                   ></v-text-field>
                 </div>
@@ -154,34 +152,21 @@ export default {
     areasLaboratorio: [],
     desserts: [],
     padres: [],
-    editedItem: {
+    form: new Form({
       codigo: null,
       IdExamenPlantilla: "",
       Descripcion: "",
       IdAreaLaboratorio: "1",
       Estado: "Activo",
       confidencial: false,
+      automatico: false,
       IdEmpleado: "",
       ExamenPlantilla_id: [],
       parents_id: [],
       child: true,
       prioridad: 1,
       custom_view: "",
-    },
-    defaultItem: {
-      codigo: null,
-      IdExamenPlantilla: "",
-      Descripcion: "",
-      IdAreaLaboratorio: "1",
-      Estado: "Activo",
-      confidencial: false,
-      IdEmpleado: "",
-      ExamenPlantilla_id: [],
-      parents_id: [],
-      child: true,
-      prioridad: 1,
-      custom_view: "",
-    },
+    }),
     items: [
       { id: "number", value: "Numero" },
       { id: "string", value: "Texto corto" },
@@ -198,10 +183,10 @@ export default {
   computed: {
     exmEstado: {
       get() {
-        return this.editedItem.Estado == "Activo" ? true : false;
+        return this.form.Estado == "Activo" ? true : false;
       },
       set(val) {
-        this.editedItem.Estado = (val ? "Activo" : "Inactivo") || "Inactivo";
+        this.form.Estado = (val ? "Activo" : "Inactivo") || "Inactivo";
       },
     },
     formTitle() {
@@ -212,7 +197,7 @@ export default {
       if (this.desserts.length > 0) {
         this.desserts.forEach((element) => {
           let per = this.similarity(
-            this.editedItem.Descripcion,
+            this.form.Descripcion,
             element.Descripcion
           );
           per = per * 100;
@@ -242,7 +227,7 @@ export default {
     },
     plantillas: {
       get() {
-        let _plant = this.editedItem.parents_id;
+        let _plant = this.form.parents_id;
         let _new = [];
         _plant.forEach((element) => {
           if (element.parent_id) {
@@ -251,7 +236,7 @@ export default {
             _new.push(element);
           }
         });
-        console.log(this.editedItem.parents_id);
+        console.log(this.form.parents_id);
         console.log(_new);
         return _new;
       },
@@ -261,7 +246,7 @@ export default {
         _plant.forEach((element) => {
           _new.push(element);
         });
-        this.editedItem.parents_id = _new;
+        this.form.parents_id = _new;
       },
     },
   },
@@ -269,14 +254,14 @@ export default {
     action(val) {
       if (val === "editar") {
         this.editItem(this.item);
-        this.$emit("update:child", this.editedItem.child);
+        this.$emit("update:child", this.form.child);
       }
     },
     child(val) {
       if (val) {
         this.getPlantillas();
       } else {
-        this.editedItem.child = false;
+        this.form.child = false;
       }
     },
   },
@@ -299,11 +284,12 @@ export default {
     },
     editItem(item) {
       this.editedIndex = { IdPersonal: item.IdPersonal };
-      this.editedItem = Object.assign({}, item);
+      this.form.fill(item);
     },
     close() {
       this.$nextTick(() => {
-        this.editedItem = Object.assign({}, this.defaultItem);
+        this.form.clear();
+        this.form.reset();
         this.editedIndex = -1;
         this.errors = [];
       });
@@ -314,11 +300,11 @@ export default {
     },
     save() {
       let id = this.$store.getters.GET_USER_ID;
-      this.editedItem.IdEmpleado = id;
+      this.form.IdEmpleado = id;
       this.errors = [];
       if (this.editedIndex === -1) {
         axios
-          .post("/api/examen-plantillas/store", this.editedItem)
+          .post("/api/examen-plantillas/store", this.form.data())
           .then(({ data }) => {
             if (data.status == "200") {
               Toast.fire({
@@ -345,7 +331,7 @@ export default {
       } else {
         let url = "/api/examen-plantillas/update";
         axios
-          .post(url, this.editedItem)
+          .post(url, this.form.data())
           .then(({ data }) => {
             if (data.status == "200") {
               Toast.fire({

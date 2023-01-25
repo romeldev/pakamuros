@@ -51,7 +51,7 @@
           </v-card-title>
           <v-data-table
             :headers="headers"
-            :items="itemsSelected"
+            :items="rawItemsSelected"
             :search="searchItemsSelected"
           >
             <template v-slot:item.actions="{ item }">
@@ -67,18 +67,41 @@
 </template>
 
 <script>
+import { mapGetters, mapActions } from "vuex";
 export default {
   props: { nuevoFormulario: Boolean, default: true },
   data: () => ({
-    items: [],
-    itemsSelected: [],
+    //itemsSelected: [],
     headers: [],
     searchItems: "",
     searchItemsSelected: "",
   }),
+  computed: {
+    ...mapGetters({
+      rawItems: "GET_EXAM_PLANTILLAS",
+      rawItemsSelected: "GET_EXAMENES_ORDEN",
+    }),
+    itemsSelected: {
+      get() {
+        return this.rawItemsSelected;
+      },
+      set(val) {
+        this.$store.commit("SET_EXAMENES_ORDEN", val);
+      },
+    },
+    items: {
+      get() {
+        return this.rawItems.filter((item) => {
+          return !this.itemsSelected.some((itemSelected) => {
+            return itemSelected.IdExamenPlantilla === item.IdExamenPlantilla;
+          });
+        });
+      },
+    },
+  },
   watch: {
     itemsSelected(val) {
-      this.$store.commit("SET_EXAMENES_ORDEN", this.itemsSelected);
+      //this.$store.commit("SET_EXAMENES_ORDEN", this.itemsSelected);
     },
     nuevoFormulario(val) {
       if (val) {
@@ -87,59 +110,40 @@ export default {
     },
   },
   created() {
-    this.getExamenes();
+    this.fetchExamenes();
     this.headers = [
       { text: "Descripción", value: "Descripcion" },
       { text: "", value: "actions", width: "3rem" },
     ];
   },
   methods: {
-    getExamenes() {
-      axios
-        .post(`/api/examen-plantillas/listar-select`)
-        .then(({ data }) => {
-          if (data.message == "OK") {
-            this.items = data.examenplantillas;
-          } else {
-            this.swalMessage(data.message);
-          }
-        })
-        .catch((error) => {
-          if (error.response) {
-            if (error.response.status === 401) {
-            }
-          } else if (error.request) {
-            // console.log(error.request);
-          } else {
-            // console.log("Error", error.message);
-          }
-          // console.log(error.config);
-        });
-    },
+    ...mapActions({
+      fetchExamenes: "FETCH_EXAM_PLANTILLAS",
+    }),
     reset() {
-      this.getExamenes();
       this.itemsSelected = [];
     },
     add(item) {
-      let index = this.items.indexOf(item);
-      var itemRemovido = this.items.splice(index, 1);
-      this.itemsSelected.push(itemRemovido[0]);
+      let temp = this.itemsSelected;
+      temp.push(item);
+      this.itemsSelected = temp;
     },
     addAll() {
+      let temp = this.itemsSelected;
       this.items.map((item) => {
-        this.itemsSelected.push(item);
+        temp.push(item);
       });
-      this.items = [];
+      this.itemsSelected = temp;
     },
     remove(item) {
       let index = this.itemsSelected.findIndex(
         (x) => x.Descripcion === item.Descripcion
       );
-      var itemRemovido = this.itemsSelected.splice(index, 1);
-      this.items.push(itemRemovido[0]);
+      let temp = this.itemsSelected;
+      temp.splice(index, 1);
+      this.itemsSelected = temp;
     },
     removeAll() {
-      this.items = this.itemsSelected;
       this.itemsSelected = [];
     },
     swalMessage(message, title = "Advertencia!", icon = "warning") {

@@ -21,7 +21,7 @@ class ExamenController extends Controller
         $key = 'OL.ExamenesPorIdOL.'.$idOrden;
         $examenes =   Cache::remember($key, 180, function () use($idOrden) {
             $agrupados = Examen::where([['IdOrdenLaboratorio', $idOrden],['examen_id', '=', null]])
-            ->with(['pruebas','areaLaboratorio','empleadoValido'=> function ($query) {
+            ->with(['pruebas','areaLaboratorio','plantilla','empleadoValido'=> function ($query) {
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
             }])->withCount('pruebas')
             ->orderBy('prioridad','DESC')
@@ -29,13 +29,13 @@ class ExamenController extends Controller
             ->get()->groupBy('areaLaboratorio.Nombre');
             return $agrupados;
         });
-        //$temp = ExamGrupedResource::collection($examenes);
+        $temp = ExamGrupedResource::collection($examenes);
         $created_at = DB::table('OrdenesLaboratorio')->where('IdOrdenLaboratorio',$request->IdOrdenLaboratorio)->pluck('FechaCreacion')->first();
 
         if (!$examenes->isEmpty()) {
-            return ['status' => 200, 'message' => 'OK', 'examenes' => $examenes,'created_at' => $created_at];
+            return ['status' => 200, 'message' => 'OK', 'examenes' => $temp,'created_at' => $created_at];
         } else {
-            return ['status' => 200, 'message' => 'OK', 'examenes' => $examenes];
+            return ['status' => 200, 'message' => 'OK', 'examenes' => $temp];
         }
     }
     public function validarExamen(Examen $examen,Request $request)

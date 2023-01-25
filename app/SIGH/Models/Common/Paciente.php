@@ -19,7 +19,7 @@ use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 
 class Paciente extends ModelSIGH {
 
-    protected $table = 'Pacientes';
+    protected $table = 'SIGH.dbo.Pacientes';
 
     protected $primaryKey = 'IdPaciente';
 
@@ -214,6 +214,11 @@ class Paciente extends ModelSIGH {
             $this->IdTipoSexo,
             $this->FechaNacimiento
         );
+    }
+
+    public function atenciones()
+    {
+        return $this->hasMany(Atencion::class, 'IdPaciente', 'IdPaciente');
     }
 
     public function episodios()

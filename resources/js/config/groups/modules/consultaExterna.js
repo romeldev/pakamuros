@@ -15,5 +15,11 @@ export default {
             to: {name: "ce.odonto"},
             clave: "AdmisionCE",
         },
+        {
+            icon: "mdi-heart-pulse",
+            title: "Triajes",
+            to: {name: "ce.triajes"},
+            clave: "AtencionesTriaje",
+        },
     ],
 };

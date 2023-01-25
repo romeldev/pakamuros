@@ -27,16 +27,18 @@
             </template>
           </div>
         </div>
-        <div class="col-md-1 py-1" v-if="create">
+        <div class="col-md-2 py-1 text-right" v-if="create">
           <div class="form-group my-0">
-            <v-btn
-              small
-              color="primary"
-              @click="$emit('crudClicked', { action: 'create' })"
-            >
-              <v-icon left> mdi-plus-thick </v-icon>
-              AGREGAR
-            </v-btn>
+            <slot name="optButtons">
+              <v-btn
+                small
+                color="primary"
+                @click="$emit('crudClicked', { action: 'create' })"
+              >
+                <v-icon left> mdi-plus-thick </v-icon>
+                AGREGAR
+              </v-btn>
+            </slot>
           </div>
         </div>
       </div>
@@ -133,7 +135,7 @@
         </div>
       </div>
     </div>
-    <template v-if="(pdf || excel)? donwload : false">
+    <template v-if="pdf || excel ? donwload : false">
       <div class="col-12">
         <slot name="downloads">
           <template>

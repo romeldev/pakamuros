@@ -135,7 +135,7 @@ class Prueba extends Model
     }
     public function scopeParamRefDet($query)
     {
-        return $query->select('IdPrueba', 'clave_p', 'val_ref_det', 'tiene_val_ref_det');
+        return $query->select('IdPrueba', 'clave_p', 'val_ref_det', 'tiene_val_ref_det','Descripcion','Medida');
     }
 
     public function scopeGetParamRefDet($query)
@@ -354,6 +354,7 @@ class Prueba extends Model
     {
         return $this->belongsTo('App\Models\Prueba', 'clave_p', 'IdPrueba');
     }
+
     public function parentvalrefdet()
     {
         return $this->belongsTo('App\Models\Prueba', 'clave_p', 'IdPrueba')->ParamRefDet();

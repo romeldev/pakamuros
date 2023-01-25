@@ -7,7 +7,14 @@ use App\Models\ModelSIGH;
 class Auditoria extends ModelSIGH {
 
     protected $table = 'Auditoria';
+
     protected $primaryKey = 'IdAuditoria';
+
+    const CONSULTAR = 'C';
+    const AGREGAR = 'A';
+    const MODIFICAR = 'M';
+    const ELIMINAR = 'E';
+
 
     protected $fillable = [
         'IdAuditoria',
@@ -47,6 +54,20 @@ class Auditoria extends ModelSIGH {
             'idListItem' => $idListItem,
             'nombrePc' => $nombrePc,
             'observaciones' => $observaciones,
+        ]);
+    }
+
+    public static function registrar($Tabla, $IdRegistro, $Accion, $Observaciones=null, $IdListItem=null, $IdEmpleado=null, $NombrePc=null): Auditoria
+    {
+        return Auditoria::create([
+            'FechaHora' => now(),
+            'Tabla' => $Tabla,
+            'IdRegistro' => $IdRegistro,
+            'Accion' => $Accion,
+            'observaciones' => $Observaciones,
+            'idListItem' => $IdListItem,
+            'IdEmpleado' => $IdEmpleado?? auth()->id(),
+            'nombrePc' => $NombrePc?? deviceName(),
         ]);
     }
 }

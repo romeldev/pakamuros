@@ -16,4 +16,9 @@ class ModelSIGH extends Model {
     {
         return env('DEV_SIGH_DATETIME_FORMAT', 'd-m-Y H:i');
     }
+
+    public static function tableName()
+    {
+        return with(new static)->getTable();
+    }
 }

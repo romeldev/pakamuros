@@ -24,7 +24,13 @@ Route::group(['prefix' => 'ce'], function () {
         });
     });
 
+<<<<<<< HEAD
 
     Route::apiResource('triajes', 'TriajeController');
     Route::get('triajes/buscar/atencion', 'TriajeController@buscarAtencion');
+=======
+    Route::apiResource('triajes', 'TriajeController');
+    Route::get('triajes/buscar/atencion-cuenta', 'TriajeController@buscarAtencionCuenta');
+    Route::get('triajes/buscar/atencion-paciente/{paciente}', 'TriajeController@buscarAtencionPaciente');
+>>>>>>> d87789dd13b8195098de718508e9f660f37495cf
 });

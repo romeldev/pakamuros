@@ -7,7 +7,6 @@ use App\Events\Laboratorio\OrdenEvent;
 use App\Http\Controllers\Controller;
 use App\Exports\ProduccionLaboratorioExport;
 use App\Http\Requests\OrdenLaboratorioStoreRequest;
-use App\Http\Resources\LabResources\ExamToAudiFromCacheResource;
 use App\Models\Auditoria;
 use App\Models\Examen;
 use App\Models\ExamenPlantilla;
@@ -18,7 +17,6 @@ use App\User;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Barryvdh\DomPDF\Facade as PDF;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Support\Facades\Auth;
@@ -83,13 +81,15 @@ class OrdenLaboratorioController extends Controller
                 $this->clonaExamen($value, $IdOrdenLaboratorio, $IdEmpleado);
             }
             Auditoria::Registrar($IdEmpleado, 'OrdenesLaboratorio', 'Registrar',  $IdOrdenLaboratorio);
+
+            $orden->EstadoImpresion = 'No Impreso';
+            $orden->save();
+            $orden->insertInInterfazado();
             DB::commit();
         } catch (Exception $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
-        $orden->EstadoImpresion = 'No Impreso';
-        $orden->save();
         event(new OrdenEvent($IdOrdenLaboratorio, "Registrar", $IdEmpleado));
         return ['status' => 200, 'message' => 'Creado con exito'];
     }
@@ -127,7 +127,7 @@ class OrdenLaboratorioController extends Controller
                 ->where('IdOrdenLaboratorio', $request->IdOrdenLaboratorio)
                 ->update(['Estado' => $estado]);
             DB::commit();
-            auditStore( 'OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio, null, true,$request->IdEmpleado);
+            auditStore('OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio, null, true, $request->IdEmpleado);
         } catch (\Throwable $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
@@ -160,49 +160,6 @@ class OrdenLaboratorioController extends Controller
         return ['status' => 200, 'message' => 'Registro actualizado'];
     }
 
-    /**
-     * Retorna un pdf con los resultados de examenes de una orden de paciente
-     * @param \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function ExportPDFObsoleto(OrdenLaboratorio $orden)
-    {
-        $orden->load('examenes.pruebas');
-        $pdf = PDF::loadView('pdf.laboratorio.exportarResultado', compact('orden'));
-        $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
-        //Storage::makeDirectory($pdf_path);
-        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio);
-
-        return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
-        //return $pdf->stream(storage_path('app/' . $pdf_path . '/'. Carbon::now()->format('Y-m-d')."- N° ". $orden->IdOrdenLaboratorio . '.pdf'));
-        //return $pdf->download($orden->ApellidosNombres . ' '.date('d-m-Y', strtotime($orden->FechaCreacion)). '.pdf');
-    }
-    public function ExportPDFcurrent(OrdenLaboratorio $orden)
-    {
-        /*$orden->load(['examenes' => function ($query)use($area) {
-            return $query->where('examenes.IdAreaLaboratorio','=' ,$area)->with('pruebas');
-        }]);*/
-        $idOrden = $orden->IdOrdenLaboratorio;
-        $key = 'OL.ExamenesPorIdOL.' . $idOrden;
-        $items =   Cache::remember($key, 180, function () use ($idOrden) {
-            $sinAgrupar = Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null]])
-                ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
-                    $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
-                }])
-                ->withCount('pruebas')
-                //->orderBy('pruebas_count', 'desc')
-                ->get();
-            $agrupados = $sinAgrupar->groupBy('areaLaboratorio.Nombre');
-            return $agrupados;
-        });
-
-        $pdf = PDF::loadView('pdf.laboratorio.exportarResultadoPorArea', compact('orden', 'items'));
-
-        $pdf_path = $orden->DescripcionProcedencia . ' -  ' . $orden->ApellidosNombres;
-        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Descargo', $orden->IdOrdenLaboratorio, json_encode(['orden' => $orden->toArray(), 'examenes' => $items->toArray()]));
-
-        return $pdf->stream($pdf_path . ' - ' . date('Y-m-d', strtotime($orden->FechaCreacion)) . "- N° " . $orden->IdOrdenLaboratorio . '.pdf');
-    }
     /**
      * Retorna un pdf con los resultados de examenes de una orden de paciente
      * @param \Illuminate\Http\Request  $request
@@ -343,14 +300,6 @@ class OrdenLaboratorioController extends Controller
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
             }])
             ->get();
-        /*->transform(function ($examen) {
-                $examen->subexamenes = $examen->setRelation('subexamenes', $examen->subexamenes->keyBy('clave_e'));
-                return $examen;
-            })
-            ->keyBy('clave_e')
-            ->groupBy('areaLaboratorio.Nombre',true);*/
-
-        //$items = $items->setRelation('subexamenes', $items->subexamenes->keyBy('clave_e'));
 
         $items = $items->groupBy('areaLaboratorio.Nombre', true);
 
@@ -471,12 +420,6 @@ class OrdenLaboratorioController extends Controller
         $day = $dt->day;
         $month = $dt->month;
         $year = $dt->year;
-        /*$key = "OL.Prod.Mensual.Area.$idArea.$year.$month";
-        $data =   Cache::rememberForever($key, function () use ($idArea, $year, $month, $day) {
-            $raw = DB::select("EXEC ProduccionLaboratorioPorIdAreaYFecha ?, ?", [$idArea,  "$year-$month-$day"]);
-            $data = collect($raw);
-            return $data;
-        });*/
         $raw = DB::select("EXEC ProduccionLaboratorioPorIdAreaYFecha ?, ?", [$idArea,  "$year-$month-$day"]);
         $data = collect($raw);
         $area = AreaLaboratorio::find($idArea);
@@ -587,14 +530,6 @@ class OrdenLaboratorioController extends Controller
                 throw new \Exception("No tienes permisos para eliminar ordenes con examenes validados");
             }
             AudDelOrdenLabJob::dispatch($orden, $request->IdEmpleado, $id);
-            /*$examenes_temp = Examen::generateToAuditoriaFromCache($examenes);
-            $js_detalles = json_encode(['orden' => $orden->toArray(), 'examenes' => $examenes_temp]);
-            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'Eliminar', $id, $js_detalles);
-            DB::delete("delete from Pruebas where IdExamen in (select IdExamen from Examenes WHERE IdOrdenLaboratorio = '$id')");
-            DB::delete("delete from Examenes WHERE child = 1 and IdOrdenLaboratorio = '$id'");
-            DB::delete("delete from Examenes WHERE child = 0 and IdOrdenLaboratorio = '$id'");
-            DB::delete("delete from OrdenesLaboratorio WHERE IdOrdenLaboratorio = '$id'");
-            //Cache::forget('OL.ExamenesPorIdOL.' . $id);*/
         } catch (\Exception $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
@@ -781,6 +716,7 @@ class OrdenLaboratorioController extends Controller
         $examen->HoraTomaPrueba = $value['HoraTomaPrueba'];
         $examen->TipoMuestra = $value['TipoMuestra'];
         $examen->save();
+
         $dt = new Carbon($examen->FechaCreacion);
         OrdenLaboratorio::eliminarCacheProduccionMensual($examen->IdAreaLaboratorio, $dt);
         $pruebas = $value['pruebas'];

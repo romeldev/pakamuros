@@ -45,7 +45,8 @@ class User extends Authenticatable
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdEmpleado,
-                'text'  => $item->full_name
+                'text'  => $item->full_name,
+                'dni'   => $item->DNI,
             ];
         });
     }

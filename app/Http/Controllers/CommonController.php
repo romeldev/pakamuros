@@ -132,7 +132,9 @@ class CommonController extends Controller
 
     private function getAtencionesByPacienteId(Request $request)
     {
-        $atenciones = Atencion::where('IdPaciente', $request->IdPaciente)->orderBy('FechaIngreso', 'desc')
+        $atenciones = Atencion::where('IdPaciente', $request->IdPaciente)
+            ->with(['medico','tipoServicio','servicio','datosAdicionales'])
+            ->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc')->get();
         return response()->json(CAtencionResource::collection($atenciones));
     }
@@ -250,6 +252,7 @@ class CommonController extends Controller
         // ])->displaySelect();
         return response()->json(['data' => $data]);
     }
+<<<<<<< HEAD
 
     public function getMetaFormRecetas(Request $request) {
         $validator = Validator::make($request->all(), [
@@ -276,4 +279,6 @@ class CommonController extends Controller
 
         return response()->json($data);
     }
+=======
+>>>>>>> d87789dd13b8195098de718508e9f660f37495cf
 }

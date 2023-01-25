@@ -14,10 +14,11 @@ class PruebaResource extends JsonResource
      */
     public function toArray($request)
     {
+        $plantilla = $this->parentvalrefdet;
         return [
             "IdPrueba" => $this->IdPrueba,
             "Orden" => $this->Orden,
-            "Descripcion" => $this->Descripcion,
+            "Descripcion" => $plantilla->Descripcion. (strlen($this->Medida) > 0 ? " (".$this->Medida.")" : ""),
             "Metodo" => $this->Metodo,
             "Medida" => $this->Medida,
             "EsPlantilla" => $this->EsPlantilla,
@@ -35,6 +36,7 @@ class PruebaResource extends JsonResource
             "previos_res" => $this->previos_res,
             //"previos_res" => rtrim($this->getResulPrevios()," ") ,
             "in_sync" => $this->in_sync,
+            "adicional" => $this->adicional,
             "parentvalrefdet" => $this->parentvalrefdet,
         ];
         return parent::toArray($request);
