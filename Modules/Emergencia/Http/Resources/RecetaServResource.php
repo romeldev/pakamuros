@@ -16,11 +16,6 @@ class RecetaServResource extends JsonResource
      */
     public function toArray($request)
     {
-        $this->load([
-            'detalles.diagnostico',
-            'detalles.item',
-        ]);
-
         return [
             'IdReceta' => $this->idReceta,
             'IdCuenta' => $this->idCuentaAtencion,
@@ -31,8 +26,7 @@ class RecetaServResource extends JsonResource
             'IdEstado' => $this->idEstado,
             'IdAtencion' => $this->IdAtencion,
             'SecuenciaEstancia' => $this->SecuenciaEstancia,
-            'IdVisitaMedica' => $this->IdVisitaMedica,
-
+            'IdEvolucion' => $this->IdEvolucion,
 
             //RELACIONES
             'Medico' => $this->medico->empleado->ApellidosNombres,

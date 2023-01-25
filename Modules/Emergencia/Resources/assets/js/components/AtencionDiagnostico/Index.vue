@@ -17,9 +17,10 @@
 <script>
 
 import ResourceForm from './AtencionDiagnosticoForm.vue'
-import ResourceList from './AtencionDiagnosticoList.vue'
-import {mapState} from 'vuex'
 
+import ResourceList from './AtencionDiagnosticoList.vue'
+
+import {mapState} from 'vuex'
 
 export default {
     props: {
@@ -42,16 +43,5 @@ export default {
             IdAtencion: (state) => state.emergencia.atencion.IdAtencion,
         }),
     },
-
-    methods: {
-
-        getData(IdVisitaMedica=null) {
-            this.IdVisitaMedica = IdVisitaMedica
-            // this.$refs.ResourceList.getData(IdVisitaMedica)
-            this.$nextTick(() => {
-                this.$refs.ResourceList.getData()
-            })
-        }
-    }
 }
 </script>

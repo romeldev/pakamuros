@@ -98,7 +98,7 @@ class RecetaFarm extends ModelSIGH {
         if(!$this->idReceta){
             $diasVigencia = parametro(356)?? 0;
             $this->FechaReceta = now();
-            $this->fechaVigencia = $this->FechaReceta->copy()->addDays($diasVigencia);
+            $this->fechaVigencia = $this->FechaReceta->copy()->addDays($diasVigencia)->format('Y-m-d');
             $this->idEstado = Receta::ESTADO_REGISTRO; // Registrado
             $this->IdPuntoCarga = $request->IdPuntoCarga;
             $this->idCuentaAtencion = $request->IdCuenta;
@@ -107,6 +107,7 @@ class RecetaFarm extends ModelSIGH {
             $this->IdVisitaMedica = $request->IdVisitaMedica;
             $this->IdAtencion = $request->IdAtencion;
             $this->SecuenciaEstancia = $request->SecuenciaEstancia;
+            $this->IdEvolucion = $request->IdEvolucion;
             $this->save();
         }else{
             $this->detalles()->delete();
@@ -136,7 +137,7 @@ class RecetaFarm extends ModelSIGH {
                 'IdViaAdministracion' => $row['IdVia'],
                 'idDiagnostico' => $row['IdDiagnostico'],
             ];
-            return new RecetaDetalle($body);
+            return new RecetaDetalleFarm($body);
         });
         return $this->detalles()->saveMany($detalles);
     }

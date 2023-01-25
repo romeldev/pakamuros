@@ -11,8 +11,8 @@
 </template>
 
 <script>
-import ResourceForm from './VisitaMedicaForm.vue'
-import ResourceList from './VisitaMedicaList.vue'
+import ResourceForm from './EvolucionForm.vue'
+import ResourceList from './EvolucionList.vue'
 
 export default {
     components: {

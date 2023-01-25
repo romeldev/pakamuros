@@ -2,20 +2,20 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\RecetaDetalle;
-use App\SIGH\Models\Common\VisitaMedica;
-use App\SIGH\Negocios\VisitaMedicaAdmin;
+use App\SIGH\Models\Common\Evolucion;
+use App\SIGH\Negocios\EvolucionAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Emergencia\Http\Requests\VisitaMedicaRequest;
+use Modules\Emergencia\Http\Requests\EvolucionRequest;
 use Illuminate\Support\Facades\Validator;
+use Modules\Emergencia\Http\Resources\EvolucionPrescripcionHistorialResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaDetalleResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaResource;
-use Modules\Emergencia\Http\Resources\VisitaMedicaResource;
+use Modules\Emergencia\Http\Resources\EvolucionResource;
 
-class VisitaMedicaController extends Controller
+class EvolucionController extends Controller
 {
     public function index(Request $request)
     {
@@ -25,7 +25,7 @@ class VisitaMedicaController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $data = VisitaMedica::where([
+        $data = Evolucion::where([
             'IdAtencion' => $request->IdAtencion,
             'SecuenciaEstancia' => $request->SecuenciaEstancia,
         ])->with([
@@ -34,50 +34,47 @@ class VisitaMedicaController extends Controller
         ])
         ->orderBy('Fecha', 'desc')
         ->get();
-        return VisitaMedicaResource::collection($data);
+        return EvolucionResource::collection($data);
     }
 
-    public function store(VisitaMedicaRequest $request)
+    public function store(EvolucionRequest $request)
     {
         DB::beginTransaction();
         try {
-            $visitaMedica = (new VisitaMedica())->saveData($request);
-            // return new VisitaMedicaResource($visitaMedica);
+            $evolucion = (new Evolucion())->saveData($request);
+            // return new EvolucionResource($evolucion);
             DB::commit();
-            return new VisitaMedicaResource($visitaMedica);
+            return new EvolucionResource($evolucion);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function update(VisitaMedicaRequest $request, $IdVisitaMedica)
+    public function update(EvolucionRequest $request, Evolucion $evolucion)
     {
         DB::beginTransaction();
         try {
-            $visitaMedica = VisitaMedicaAdmin::find($IdVisitaMedica);
-            $visitaMedica->saveData($request);
-            // return new VisitaMedicaResource($visitaMedica);
+            $evolucion->saveData($request);
+            // return new EvolucionResource($evolucion);
             DB::commit();
-            return new VisitaMedicaResource($visitaMedica);
+            return new EvolucionResource($evolucion);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function show(VisitaMedica $visitaMedica)
+    public function show(Evolucion $evolucion)
     {
-        $data = new VisitaMedicaResource($visitaMedica);
-        return $data;
+        return new EvolucionResource($evolucion);
     }
 
-    public function destroy($IdVisitaMedica)
+    public function destroy(Evolucion $evolucion)
     {
         DB::beginTransaction();
         try {
-            $visitaMedica = VisitaMedicaAdmin::find($IdVisitaMedica);
-            $visitaMedica->deleteData();
+            $evolucion->deleteData();
             // return response()->json(['deleted' => true]);
             DB::commit();
             return response()->json(['deleted' => true]);
@@ -87,10 +84,29 @@ class VisitaMedicaController extends Controller
         }
     }
 
-    public function recetasPrevias(Request $request, VisitaMedica $visitaMedica)
+
+    public function historialPrescripciones(Request $request)
     {
-        $visitaMedicaAnterior = VisitaMedica::where('IdVisitaMedica', '<>', $visitaMedica->IdVisitaMedica)
-        ->orderBy('IdVisitaMedica', 'desc')
+        $validator = Validator::make($request->all(), [
+            'IdAtencion' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = Evolucion::with([
+            'prescripcion' => function($query){
+                $query->with([
+                    'prescripcion',
+                    'medico.empleado',
+                ]);
+            },
+        ])->where('IdAtencion', $request->IdAtencion)->get();
+        return EvolucionPrescripcionHistorialResource::collection($data);
+    }
+
+    public function recetasPrevias(Request $request, Evolucion $evolucion)
+    {
+        $visitaMedicaAnterior = Evolucion::where('IdEvolucion', '<>', $evolucion->IdEvolucion)
+        ->orderBy('IdEvolucion', 'desc')
         ->first();
 
         if($visitaMedicaAnterior){
@@ -108,7 +124,7 @@ class VisitaMedicaController extends Controller
             return RecetaPreviaResource::collection($visitaRecetas);
         }else {
             // si es la primera visita consultar las recetas de la consulta
-            $atencionRecetas = $visitaMedica->atencion->recetas()->whereNull('IdVisitaMedica')
+            $atencionRecetas = $evolucion->atencion->recetas()->whereNull('IdEvolucion')
                 ->with([
                     'medico',
                     'servicio',
@@ -121,7 +137,7 @@ class VisitaMedicaController extends Controller
         }
     }
 
-    public function recetaPreviaDetalle(VisitaMedica $visitaMedica, $IdReceta)
+    public function recetaPreviaDetalle(Evolucion $evolucion, $IdReceta)
     {
         //TODO: cargar con resultados
         $data = RecetaDetalle::where('idReceta', $IdReceta)->with([
@@ -130,12 +146,12 @@ class VisitaMedicaController extends Controller
         return RecetaPreviaDetalleResource::collection(($data));
     }
 
-    public function generateIndicaciones(VisitaMedica $visitaMedica)
+    public function generateIndicaciones(Evolucion $evolucion)
     {
         dd('generateIndicaciones');
     }
 
-    public function updateIndicaciones(VisitaMedica $visitaMedica)
+    public function updateIndicaciones(Evolucion $evolucion)
     {
         dd('updateIndicaciones');
     }

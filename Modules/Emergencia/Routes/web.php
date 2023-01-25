@@ -37,12 +37,9 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/triajes/reporte/general', 'TriajeController@reporteGeneral');
 
 
-
-
     Route::apiResource('/ingresos/{ingreso}/signos-vitales', 'SignosVitalesController')->only(['index', 'store', 'update', 'show', 'destroy']);
+
     Route::apiResource('/ingresos/{ingreso}/triaje', 'TriajeController')->only(['index', 'store', 'update', 'show', 'destroy']);
-
-
 
     Route::apiResource('/pre/admisiones', 'PreAdmisionController')->only(['index', 'store', 'update', 'show', 'destroy']);
 
@@ -81,9 +78,6 @@ Route::prefix('emergencia')->group(function() {
 
     // GET_TRIAJE
     Route::get('/atenciones/{atencion}/triaje', 'AtencionController@getTriaje');
-
-
-
 
     Route::post('/atenciones/validate-agregar-transf', 'AtencionController@validateAddTransf');
     Route::post('/admision/validar-infeccion-intrahos', 'AtencionControllerOId@validarInfeccionIntrahos');
@@ -140,14 +134,18 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/atenciones/{IdCuenta}/visitas-enfermeria/data/sv', 'VisitaEnfermeriaController@getDataSV');
 
 
-    Route::apiResource('/visitas-medicas', 'VisitaMedicaController')
-    ->parameters([
-        // 'visitas_medica' => 'visita_medica'
-        'visitas_medica' => 'visita'
+    Route::apiResource('/evoluciones', 'EvolucionController')->parameters([
+        'evoluciones' => 'evolucion',
     ]);
 
-    Route::apiResource('/visita-diagnosticos', 'VisitaDiagnosticoController')->parameters([
-        'visita-diagnosticos' => 'visitaDiagnostico'
+    Route::get('/evoluciones/historial/prescripciones', 'EvolucionController@historialPrescripciones');
+
+    Route::apiResource('/evolucion-prescripciones', 'EvolucionPrescripcionController')->parameters([
+        'evolucion-prescripciones' => 'evolucionPrescripcion'
+    ]);;
+
+    Route::apiResource('/evolucion-diagnosticos', 'EvolucionDiagnosticoController')->parameters([
+        'evolucion-diagnosticos' => 'evolucionDiagnostico'
     ]);;
 
 

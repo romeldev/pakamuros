@@ -133,25 +133,31 @@ class AtencionAdmin extends Atencion {
     public function saveTriaje()
     {
         if( $this->request->IdTriaje ){
-            $triaje = Triaje::with(['triajeDiagnosticos.diagnostico'])->find($this->request->IdTriaje);
+            $triaje = Triaje::with([
+                'triajeDiagnosticos.diagnostico',
+                'triajeDiagnosticos.subclasificacionDx',
+            ])->find($this->request->IdTriaje);
+
+
+            // Copiamos los diagnosticos de triaje a la atencion
+            $atencionDiagnosticos = $triaje->triajeDiagnosticos->map(function($triajeDiagnostico){
+                return new AtencionDiagnostico([
+                    'IdDiagnostico' => $triajeDiagnostico->IdDiagnostico,
+                    'IdSubclasificacionDx' => $triajeDiagnostico->subClasificacionDx->IdSubclasificacionDx,
+                    'IdClasificacionDx' => $triajeDiagnostico->subClasificacionDx->IdClasificacionDx,
+                    'idordenDx' => $triajeDiagnostico->IdOrdenDx,
+                    'GrupoHIS' => 0,
+                    'SubGrupoHIS' => 0,
+                ]);
+            });
+
+            $this->atencionDiagnosticos()->saveMany($atencionDiagnosticos);
+            // dd('atencionDiagnosticos', $atencionDiagnosticos->toArray());
+
             $triaje->IdAtencion = $this->IdAtencion;
             $triaje->save();
 
-            // dd('triaje', $triaje->toArray());
-            // $triaje->update(['IdAtencion' => $this->IdAtencion]);
-            // Copiamos los diagnosticos de triaje a la atencion
-            foreach($triaje->triajeDiagnosticos as $triajeDiagnostico)
-            {
-                $subClasificacionDx = SubClasificacionDx::find($triajeDiagnostico->IdSubclasificacionDx);
-                $atencionDiagnostico = new AtencionDiagnostico();
-                $atencionDiagnostico->IdAtencion = $this->IdAtencion;
-                $atencionDiagnostico->IdDiagnostico = $triajeDiagnostico->IdDiagnostico;
-                $atencionDiagnostico->IdSubclasificacionDx = $subClasificacionDx->IdSubclasificacionDx;
-                $atencionDiagnostico->IdClasificacionDx = $subClasificacionDx->IdClasificacionDx;
-                $atencionDiagnostico->GrupoHIS = 0;
-                $atencionDiagnostico->SubGrupoHIS = 0;
-                $atencionDiagnostico->save();
-            }
+            return $atencionDiagnosticos;
         }
     }
 

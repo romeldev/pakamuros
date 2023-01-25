@@ -9,7 +9,7 @@
             <v-card-title>
                 {{ title }}
                 <v-spacer></v-spacer>
-                A: {{ IdAtencion }} |
+                A: {{ IdAtencion }} | V
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>

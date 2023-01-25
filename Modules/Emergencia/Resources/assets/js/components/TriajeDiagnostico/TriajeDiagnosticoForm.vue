@@ -8,7 +8,6 @@
         <v-card outlined>
             <v-card-title>
                 {{ title }}
-                V: {{ form.IdVisitaMedica }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -55,16 +54,16 @@
                             :readonly="readonly"
                         ></v-select>
                     </v-col>
-                    <!-- IdSubClasificacionDx -->
+                    <!-- IdSubclasificacionDx -->
                     <v-col cols="12" sm="4">
                         <v-select dense
-                            :items="_subClasificacionesDX"
+                            :items="meta.subClasificacionesDX"
                             item-text="text2"
-                            :label="`Tipo`"
-                            v-model="form.IdSubClasificacionDx"
+                            label="Tipo"
+                            v-model="form.IdSubclasificacionDx"
                             hide-details="auto"
-                            :error="form.errors.has('IdSubClasificacionDx')"
-                            :error-messages="form.errors.get('IdSubClasificacionDx')"
+                            :error="form.errors.has('IdSubclasificacionDx')"
+                            :error-messages="form.errors.get('IdSubclasificacionDx')"
                             :readonly="readonly"
                         ></v-select>
                     </v-col>
@@ -90,7 +89,7 @@
                             @click="onSubmit()"
                             :loading="saving"
                         >
-                            Remover
+                            Eliminar
                         </v-btn>
                     </v-col>
                 </v-row>
@@ -105,8 +104,7 @@
 
 export default {
     props: {
-        IdClasificacion: { type: Number },
-        readMode: { type: Boolean },
+        parentForm: { type: Object },
     },
 
     data() {
@@ -115,20 +113,19 @@ export default {
             dialog: false,
             saving: false,
             form: new Form({
-                IdVisitaDiagnostico: null,
-                IdVisitaMedica: null,
+                IdTriaje: null,
                 IdDiagnostico: null,
                 IdOrdenDx: null,
-                IdSubClasificacionDx: null,
+                IdSubclasificacionDx: null,
 
                 OrdenDx: null,
-                SubClasificacionDx: null,
+                SubclasificacionDx: null,
                 Codigo: null,
                 Diagnostico: null,
             }),
 
             action: null,
-            itemIndex: null,
+            index: null,
             buscandoDx: false,
 
             meta: {
@@ -142,14 +139,27 @@ export default {
         }
     },
 
+    watch: {
+        'form.IdOrdenDx': {
+            immediate: true,
+            handler(value) {
+                const item = this.meta.ordenesDx.find(x => x.value == value)
+                this.form.OrdenDx = item? item.text: null
+            },
+        },
+        'form.IdSubclasificacionDx': {
+            immediate: true,
+            handler(value) {
+                const item = this.meta.subClasificacionesDX.find(x => x.value == value)
+                this.form.SubclasificacionDx = item? item.text: null
+            },
+        },
+    },
+
     computed: {
         readonly() {
             return this.action == 'delete'
         },
-
-        _subClasificacionesDX() {
-            return this.meta.subClasificacionesDX.filter(x => x.IdClasificacionDx==this.IdClasificacion)
-        }
     },
 
     methods: {
@@ -158,14 +168,13 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
-            this.itemIndex = index
+            this.item = item
+            this.index = index
 
             if(!this.loadedMeta) this.getMeta()
 
             if(action!='create'){
                 this.form.fill(JSON.parse(JSON.stringify(item)))
-            }else {
-                this.form.IdVisitaMedica = item.IdVisitaMedica
             }
         },
 
@@ -174,7 +183,7 @@ export default {
             this.form.reset()
             this.dialog = false
             this.item = null
-            this.itemIndex = null
+            this.index = null
         },
 
         handleSelectDiagnostico(item) {
@@ -210,7 +219,7 @@ export default {
         async getMeta() {
             try {
                 this.loadingMeta = true
-                const params = { service: 'getMetaAtencionDiagnosticoForm' }
+                const params = { service: 'getMetaTriajeDiagnosticoForm' }
                 const {data} = await this.form.get('/emergencia/common', {params})
                 this.meta = data
                 this.loadedMeta = true
@@ -221,32 +230,39 @@ export default {
             }
         },
 
-        async onSubmit() {
-            try {
-                this.saving = true
-                this.form.clear()
+        onSubmit(){
+            this.form.clear()
+            if(!this.form.IdDiagnostico){
+                this.form.errors.set('IdDiagnostico', 'Ingrese un diagnóstico')
+            }else {
+                const item = this.parentForm.diagnosticos.find(x => x.IdDiagnostico == this.form.IdDiagnostico)
+                if(item && this.action=='create'){
+                    this.form.errors.set('IdDiagnostico', 'El diagnóstico ya fue agregado')
+                }
+            }
 
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/visita-diagnosticos`: `/emergencia/visita-diagnosticos/${this.form.IdVisitaDiagnostico}`
-                const {data} = await this.form.submit(method, url)
-                // return
+            if(!this.form.IdOrdenDx){
+                this.form.errors.set('IdOrdenDx', 'Seleccione el orden del diagnóstico')
+            }
+            if(!this.form.IdSubclasificacionDx){
+                this.form.errors.set('IdSubclasificacionDx', 'Seleccione el tipo de diagnóstico')
+            }
+
+            if(this.form.errors.any()==false){
+                const item = this.form.data()
                 if( this.action== 'create'){
                     this.$toast('success', 'Diagnostico registrado!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                    this.$emit('submited', { action: this.action, item: item, index: this.index })
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Diagnostico actualizado!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                    this.$emit('submited', { action: this.action, item: item, index: this.index })
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'Diagnostico eliminado!')
-                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
+                    this.$emit('submited', { action: this.action, item: item, index: this.index })
                 }
                 this.closeForm()
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.saving = false
             }
-        },
+        }
     }
 }
 </script>

@@ -2,7 +2,7 @@
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             {{ title }}
-            <!-- V: {{IdVisitaMedica}} -->
+            EVO: {{IdEvolucion}}
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3" x-small color="primary" @click="openForm('create', null)" v-if="!readMode">
                 <v-icon small left>mdi-plus</v-icon> Nuevo
@@ -36,7 +36,7 @@
 export default {
     props: {
         IdClasificacion: { type: Number },
-        IdVisitaMedica: { type: Number },
+        IdEvolucion: { type: Number },
         readMode: { type: Boolean },
     },
 
@@ -46,10 +46,10 @@ export default {
             loading: false,
 
             headers: [
-                { text: 'Tipo', value: 'SubClasificacionDx' },
+                { text: 'Orden', value: 'OrdenDx' },
                 { text: 'CIE', value: 'Codigo' },
                 { text: 'Descripcion', value: 'Diagnostico' },
-                { text: 'Orden', value: 'OrdenDx' },
+                { text: 'Tipo', value: 'SubClasificacionDx' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -63,7 +63,7 @@ export default {
         openForm(action='create', item=null, index=null) {
             if(action=='create') {
                 item = {
-                    IdVisitaMedica: this.IdVisitaMedica
+                    IdEvolucion: this.IdEvolucion
                 }
             }
             console.log('item form', item)
@@ -74,9 +74,9 @@ export default {
             try {
                 this.loading = true
                 const params = {
-                    IdVisitaMedica: this.IdVisitaMedica,
+                    IdEvolucion: this.IdEvolucion,
                 }
-                const {data} = await axios.get('/emergencia/visita-diagnosticos', {params})
+                const {data} = await axios.get('/emergencia/evolucion-diagnosticos', {params})
                 this.items = data.data
                 this.$emit('update:diagnosticos', this.items)
             } catch (error) {

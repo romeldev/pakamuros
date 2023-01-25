@@ -6,8 +6,8 @@
         />
 
         <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)"
+            :IdEvolucion="IdEvolucion"
             :IdClasificacion="IdClasificacion"
-            :IdVisitaMedica="IdVisitaMedica"
             @update:diagnosticos="$emit('update:diagnosticos', $event)"
             :readMode="readMode"
         />
@@ -16,8 +16,8 @@
 
 <script>
 
-import ResourceForm from './VisitaDiagnosticoForm.vue'
-import ResourceList from './VisitaDiagnosticoList.vue'
+import ResourceForm from './EvolucionDiagnosticoForm.vue'
+import ResourceList from './EvolucionDiagnosticoList.vue'
 
 export default {
     props: {
@@ -33,15 +33,14 @@ export default {
 
     data() {
         return {
-            IdVisitaMedica: null,
-            // diagnosticos:  [],
+            IdEvolucion: null,
         }
     },
 
     methods: {
-
-        getData(IdVisitaMedica=null) {
-            this.IdVisitaMedica = IdVisitaMedica
+        getData(IdEvolucion=null) {
+            this.IdEvolucion = IdEvolucion
+            console.log('IdEvolucion', this.IdEvolucion)
             this.$nextTick(() => {
                 this.$refs.ResourceList.getData()
             })

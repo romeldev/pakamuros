@@ -75,7 +75,10 @@ class AuthenticateController extends Controller
 
         Auditoria::Registrar($user->IdEmpleado, 'Empleados', 'Logeo', $user->IdEmpleado);
 
-        Auth::logoutOtherDevices($request->password, 'password');
+        if( !env('MULTIPLE_LOGIN', false)){
+            Auth::logoutOtherDevices($request->password, 'password');
+        }
+
 
         // Create a new cookie instance
         $cookie = Cookie::make(

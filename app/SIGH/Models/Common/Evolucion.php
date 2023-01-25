@@ -5,11 +5,11 @@ namespace App\SIGH\Models\Common;
 use App\Models\ModelBase;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 
-class VisitaMedica extends ModelBase {
+class Evolucion extends ModelBase {
 
-    protected $table = 'visitas_medicas';
+    protected $table = 'evoluciones';
 
-    protected $primaryKey = 'IdVisitaMedica';
+    protected $primaryKey = 'IdEvolucion';
 
     public $timestamps = false;
 
@@ -20,28 +20,27 @@ class VisitaMedica extends ModelBase {
         'IdMedico',
         'Fecha',
 
-        'Data',
-
-        // 'Subjetivo',
-        // 'Apreciacion',
-        // 'Plan',
+        'Subjetivo',
+        'Apreciacion',
+        'Plan',
         // 'Objetivo', // es el examen fisico
-        // 'EFGeneral',
-        // 'EFRespiratorio',
-        // 'EFCardiovascular',
-        // 'EFAbdomen',
-        // 'EFNeurologico',
-        // 'EFGenitouterino',
-        // 'EFLocomotor',
-        // 'Otros',
+        'EFGeneral',
+        'EFRespiratorio',
+        'EFCardiovascular',
+        'EFAbdomen',
+        'EFNeurologico',
+        'EFGenitourinario',
+        'EFLocomotor',
+        'Otros',
     ];
 
     protected $casts = [
         'IdAtencion' => 'integer',
+        'SecuenciaEstancia' => 'integer',
         'IdServicio' => 'integer',
         'IdMedico' => 'integer',
         'Fecha' => 'datetime',
-        'Data' => 'array',
+        // 'Data' => 'array',
     ];
 
     public function servicio()
@@ -59,19 +58,25 @@ class VisitaMedica extends ModelBase {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-    public function visitaDiagnosticos()
+    public function evolucionDiagnosticos()
     {
-        return $this->hasMany(visitaDiagnostico::class, 'IdVisitaMedica', 'IdVisitaMedica');
+        return $this->hasMany(EvolucionDiagnostico::class, 'IdEvolucion', 'IdEvolucion');
     }
 
-    public function visitaRecetas()
+    // NO WORKING
+    public function evolucionRecetas()
     {
-        return $this->hasMany(Receta::class, 'IdVisitaMedica', 'IdVisitaMedica');
+        return $this->hasMany(Receta::class, 'IdEvolucion', 'IdEvolucion');
+    }
+
+    public function prescripcion()
+    {
+        return $this->hasOne(EvolucionPrescripcion::class, 'IdEvolucion', 'IdEvolucion')->withDefault();
     }
 
     public function saveData($request)
     {
-        $isNew = !$this->IdVisitaMedica;
+        $isNew = !$this->IdEvolucion;
         if($isNew) {
             $this->Fecha = $request->Fecha;
             $this->IdAtencion = $request->IdAtencion;
@@ -79,8 +84,22 @@ class VisitaMedica extends ModelBase {
             $this->IdServicio = $request->IdServicio;
             $this->IdMedico = $request->IdMedico;
         }
-        $this->Data = $request->Data;
+
+        $this->Subjetivo = $request->Subjetivo;
+        $this->Apreciacion = $request->Apreciacion;
+        $this->Plan = $request->Plan;
+        $this->EFGeneral = $request->EFGeneral;
+        $this->EFRespiratorio = $request->EFRespiratorio;
+        $this->EFCardiovascular = $request->EFCardiovascular;
+        $this->EFAbdomen = $request->EFAbdomen;
+        $this->EFNeurologico = $request->EFNeurologico;
+        $this->EFGenitourinario = $request->EFGenitourinario;
+        $this->EFLocomotor = $request->EFLocomotor;
+        $this->Otros = $request->Otros;
+
+        $this->Evolucion = $request->Evolucion;
         $this->save();
+        // dd('evolucion', $this->toArray(), $request->EFNeurologico);
 
         if($isNew) {
             $this->copiarDiagnosticosPrevios();
@@ -93,16 +112,15 @@ class VisitaMedica extends ModelBase {
     {
         $diagnosticosPrevios = collect([]); //diagnosticos previos copiados
 
-        $ultimaVisita = VisitaMedica::where('IdAtencion', $this->IdAtencion)
-        ->where('IdVisitaMedica', '<>', $this->IdVisitaMedica)
-        ->orderBy('IdVisitaMedica', 'desc')
+        $ultimaEvolucion = Evolucion::where('IdAtencion', $this->IdAtencion)
+        ->where('IdEvolucion', '<>', $this->IdEvolucion)
+        ->orderBy('IdEvolucion', 'desc')
         ->first();
 
-
-        if($ultimaVisita) {
+        if($ultimaEvolucion) {
             // dd('copiar diagnosticos de visita anterior para las visitas posteriores');
-            $diagnosticosPrevios = $ultimaVisita->visitaDiagnosticos->map(function($item) {
-                return new VisitaDiagnostico([
+            $diagnosticosPrevios = $ultimaEvolucion->evolucionDiagnosticos->map(function($item) {
+                return new EvolucionDiagnostico([
                     'IdDiagnostico' => $item->IdDiagnostico,
                     'IdSubClasificacionDx' => $item->IdSubClasificacionDx,
                     'IdOrdenDx' => $item->IdOrdenDx,
@@ -126,38 +144,36 @@ class VisitaMedica extends ModelBase {
                     $consultaDiagnostico->IdClasificacionDx = null;
                 }
 
-                return new VisitaDiagnostico([
+                return new EvolucionDiagnostico([
                     'IdDiagnostico' => $consultaDiagnostico->IdDiagnostico,
                     'IdSubClasificacionDx' => $consultaDiagnostico->IdSubclasificacionDx,
                     'IdOrdenDx' => $consultaDiagnostico->idordenDx,
                     'IdClasificacionDx' => $consultaDiagnostico->IdClasificacionDx,
                 ]);
             });
-
         }
 
+        // dd('diagnosticos previos', $diagnosticosPrevios->toArray());
+
         if($diagnosticosPrevios->count()) {
-            $this->visitaDiagnosticos()->saveMany($diagnosticosPrevios);
+            $this->evolucionDiagnosticos()->saveMany($diagnosticosPrevios);
         }
 
         return $diagnosticosPrevios;
     }
 
     public function deleteData() {
-        // $t1 = $visitaRecetas = $this->visitaRecetas()->delete();
-
         // Eliminar recetas de la visita
-
-        foreach($this->visitaRecetas as $receta)
-        {
-            $receta->detalles()->delete();
-            $x = $receta->delete();
-        }
+        // foreach($this->evolucionRecetas as $receta){
+        //     $receta->detalles()->delete();
+        //     $x = $receta->delete();
+        // }
 
         // Eliminar diagnosticos de la visita
-        $this->visitaDiagnosticos()->delete();
+        $this->evolucionDiagnosticos()->delete();
         // Elminar visita
-        $this->delete();
+        dd($this->toArray());
+        $x = $this->delete();
         return true;
     }
 }

@@ -4,7 +4,7 @@ namespace Modules\Emergencia\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class VisitaMedicaRequest extends FormRequest
+class EvolucionRequest extends FormRequest
 {
     /**
      * Determina si el usuario tiene autorización
@@ -27,9 +27,9 @@ class VisitaMedicaRequest extends FormRequest
             'IdMedico' => 'required',
             'Fecha' => 'required|date',
 
-            'Data.Subjetivo' => 'required',
-            // 'Data.Objetivo' => 'required',
-            'Data.Apreciacion' => 'required',
+            'Subjetivo' => 'required',
+            // 'Objetivo' => 'required',
+            'Apreciacion' => 'required',
         ];
 
         return $rules;

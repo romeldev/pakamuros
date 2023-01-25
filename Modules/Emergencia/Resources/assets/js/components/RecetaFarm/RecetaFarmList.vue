@@ -4,6 +4,8 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
+            Evo: {{IdEvolucion}}
+
 
             <v-btn x-small color="primary"
                 rounded
@@ -17,7 +19,7 @@
         <v-card-text class="px-0 py-0">
             <v-data-table dense
                 :headers="headers"
-                :items="items"
+                :items="filteredItems"
                 disable-sort
                 disable-filtering
                 disable-pagination
@@ -79,11 +81,14 @@
 </template>
 
 <script>
+import {mapState} from 'vuex'
+
 export default {
     props: {
         atencion: { type: Object, default: () => {} },
         estancia: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
+        IdEvolucion: { type: Number },
     },
 
     data() {
@@ -104,16 +109,29 @@ export default {
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Punto', value: 'PuntoCarga' },
                 // { text: 'VM', value: 'IdVisitaMedica', align: 'center' },
-                { text: 'E', value: 'SecuenciaEstancia', align: 'center' },
+                { text: 'Est', value: 'SecuenciaEstancia', align: 'center' },
+                { text: 'Evo', value: 'IdEvolucion', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
-            items: [],
+            // items: [],
         }
     },
 
     mounted() {
         this.getData()
+    },
+
+    computed: {
+        ...mapState({
+            items: (state) => state.emergencia.atencion.recetasFarm,
+        }),
+
+        filteredItems() {
+            return this.items.filter((item) => {
+                return this.IdEvolucion? item.IdEvolucion == this.IdEvolucion: true
+            })
+        },
     },
 
     methods: {
@@ -132,6 +150,7 @@ export default {
                     IdCuenta: this.atencion.IdCuenta,
                     IdAtencion: this.atencion.IdAtencion,
                     SecuenciaEstancia: this.estancia.Secuencia,
+                    IdEvolucion: this.IdEvolucion,
                 }
             }else {
                 item = JSON.parse(JSON.stringify(item))
@@ -141,20 +160,23 @@ export default {
         },
 
         async getData() {
-            try {
-                this.loading = true
-                const params = {
-                    IdAtencion: this.atencion.IdAtencion,
-                    IdCuenta: this.atencion.IdCuenta,
-                    SecuenciaEstancia: this.estancia.Secuencia,
-                }
-                const {data} = await this.form.get('/emergencia/receta-farms', {params})
-                this.items = data.data
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
+            this.loading = true
+            const recetas =  await this.$store.dispatch('emergencia/atencion/getRecetasFarm')
+            this.loading = false
+            // try {
+            //     this.loading = true
+            //     const params = {
+            //         IdAtencion: this.atencion.IdAtencion,
+            //         IdCuenta: this.atencion.IdCuenta,
+            //         SecuenciaEstancia: this.estancia.Secuencia,
+            //     }
+            //     const {data} = await this.form.get('/emergencia/receta-farms', {params})
+            //     this.items = data.data
+            // } catch (error) {
+            //     this.$toast('error', error.message)
+            // } finally {
+            //     this.loading = false
+            // }
         },
 
         updateItem({action, item, index}){
@@ -165,7 +187,7 @@ export default {
                 const index = this.items.findIndex(x => x.IdReceta==item.IdReceta)
                 this.items.splice(index, 1)
             }else{
-                this.items.push(item)
+                this.items.unshift(item)
             }
         },
 

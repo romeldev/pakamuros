@@ -67,12 +67,19 @@
             </v-row>
         </v-card-text>
 
-        <BuscarDiagnostico ref="BuscarDiagnostico" @click:select="handleSelectDiagnostico" />
+        <!-- <BuscarDiagnostico ref="BuscarDiagnostico" @click:select="handleSelectDiagnostico" /> -->
+        <DiagnosticoForm ref="DiagnosticoForm" @click:select="handleSelectDiagnostico" />
     </v-card>
 </template>
 
 <script>
+
+import DiagnosticoForm from './DiagnosticoForm.vue'
+
 export default {
+    components: {
+        DiagnosticoForm
+    },
     props: {
         subclasificacionesDx: { type: Array, default: () => [] },
         diagnosticos: { type: Array, default: () => [] },
@@ -102,7 +109,7 @@ export default {
     },
 
     methods: {
-        
+
         async buscarDxPorCodigo() {
             try {
                 this.CodigoDxError = null

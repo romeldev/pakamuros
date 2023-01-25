@@ -16,6 +16,7 @@ import { ceStore } from "@moduleCE/store";
 import { caja } from "@moduleCaja/store";
 import { emergencia } from '@moduleEmer/store/index';
 import { repo } from '@moduleRepo/store/index';
+import { printserver } from './printserver';
 
 const dataState = new createPersistedState({
     paths: ['auth.user', 'auth.cargos', 'auth.items', 'auth.groups', 'auth.reportPermissions',
@@ -37,6 +38,7 @@ export default new Vuex.Store({
         ceStore,
         emergencia,
         repo,
+        printserver,
         caja,
     },
     plugins: [dataState],

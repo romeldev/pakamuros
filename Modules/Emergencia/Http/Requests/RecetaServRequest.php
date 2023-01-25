@@ -30,6 +30,7 @@ class RecetaServRequest extends FormRequest
             'detalles.*.IdItem' => 'required',
             'detalles.*.IdDiagnostico' => 'required',
             'detalles.*.Cantidad' => 'required|integer|gt:0',
+            'IdEvolucion' => 'nullable|integer',
         ];
         return $rules;
     }

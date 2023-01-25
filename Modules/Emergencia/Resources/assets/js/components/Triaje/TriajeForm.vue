@@ -121,6 +121,7 @@
                             </v-col>
                             <!-- TRIAJE y ANAMNESIS -->
                             <v-col cols="12">
+                                asdfas
                                 <v-card outlined>
                                     <v-tabs v-model="tab" background-color="info" dark>
                                         <v-tab href="#tab-diagnosticos">
@@ -131,10 +132,7 @@
 
                                     <v-tabs-items v-model="tab">
                                         <v-tab-item value="tab-diagnosticos">
-                                            <Diagnosticos
-                                                :form="form"
-                                                :subclasificacionesDx="meta.subclasificacionesDx"
-                                            />
+                                            <Diagnosticos :form="form"/>
                                         </v-tab-item>
                                     </v-tabs-items>
                                 </v-card>
@@ -187,7 +185,8 @@
 </template>
 
 <script>
-import Diagnosticos from '../Ingreso/Diagnosticos.vue'
+// import Diagnosticos from '../Ingreso/Diagnosticos.vue'
+import Diagnosticos from '../TriajeDiagnostico/Index.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoSignosVitales from '../Ingreso/InfoSignosVitales.vue'
 

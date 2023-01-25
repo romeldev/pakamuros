@@ -17,6 +17,7 @@ class CreateEmTriajeDiagnosticosTable extends Migration
             $table->foreignId('IdTriaje')->constrained('em_triajes', 'IdTriaje');
             $table->foreignId('IdDiagnostico');
             $table->foreignId('IdSubclasificacionDx');
+            $table->foreignId('IdOrdenDx')->nullable();
             $table->primary(['IdTriaje', 'IdDiagnostico']);
         });
     }

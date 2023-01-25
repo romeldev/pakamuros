@@ -7,9 +7,9 @@
     <title>Blank</title>
 
     <style>
-        @page { margin: 0px; }
+        @page { margin: 10px; }
         body {
-            margin: 0px;
+            margin: 10px;
             font-family: Arial, Helvetica, Verdana;
             font-size: 12px !important
         }

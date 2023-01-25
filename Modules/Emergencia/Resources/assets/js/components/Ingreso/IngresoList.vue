@@ -71,7 +71,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('v')"
                                 :error-messages="form.errors.get('Fecha')"
-                                @keyup.enter="onSearch()"
+                                @change="onSearch()"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -171,6 +171,9 @@
                 </template>
             </v-data-table>
         </v-card-text>
+
+
+        <AlertPrint ref="AlertPrint" />
     </v-card>
 </template>
 
@@ -249,6 +252,10 @@ export default {
         // console.log('registraPreAdmision', this.registraPreAdmision)
         // console.log('tomaSignosVitales', this.tomaSignosVitales)
         // console.log('realizaTriaje', this.realizaTriaje)
+
+        
+
+        // this.$refs.AlertPrint.open('http://192.168.81.249:88/emergencia/triajes/11/ficha?format=pdf', 'emergencia.triaje')
     },
 
     computed: {

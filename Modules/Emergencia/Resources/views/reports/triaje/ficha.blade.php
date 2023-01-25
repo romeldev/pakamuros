@@ -11,7 +11,7 @@
             </div>
             <div class="col-xs-9">
                 <div class="panel panel-default text-center" style="margin-top: 20px">
-                    <div class="panel-heading">TRIAJE DE EMERGENCIA</div>
+                    <div class="panel-heading">_TRIAJE DE EMERGENCIA</div>
                 </div>
             </div>
         </div>

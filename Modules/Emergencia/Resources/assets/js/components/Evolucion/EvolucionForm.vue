@@ -21,7 +21,24 @@
                             Datos
                         </v-tab>
                         <v-tab href="#tab-diagnosticos" :disabled="action=='create'">
+                            <v-icon left>mdi-file</v-icon>
                             Diagnosticos
+                        </v-tab>
+                        <v-tab href="#tab-prescripcion" :disabled="action=='create'">
+                            <v-icon left>mdi-prescripcion</v-icon>
+                            Prescripcion
+                        </v-tab>
+                        <v-tab href="#tab-dietas" :disabled="action=='create'">
+                            <v-icon left>mdi-food</v-icon>
+                            Dietas
+                        </v-tab>
+                        <v-tab href="#tab-medicamentos" :disabled="action=='create'">
+                            <v-icon left>mdi-pill</v-icon>
+                            Medicamentos
+                        </v-tab>
+                        <v-tab href="#tab-procedimientos" :disabled="action=='create'">
+                            <v-icon left>mdi-file-move-outline</v-icon>
+                            Procedimientos
                         </v-tab>
                         <!-- <v-tab href="#tab-indicaciones" :disabled="action=='create'">
                             Indicaciones Medicas
@@ -56,48 +73,48 @@
                                         :disabled="action!='create'"
                                     ></v-autocomplete>
                                 </v-col>
-                                <!-- Data.Subjetivo -->
+                                <!-- Subjetivo -->
                                 <v-col cols="12">
                                     <v-textarea dense rows="2"
                                         label="Subjetivo"
-                                        v-model="form.Data.Subjetivo"
+                                        v-model="form.Subjetivo"
                                         hide-details="auto"
-                                        :error="form.errors.has('Data.Subjetivo')"
-                                        :error-messages="form.errors.get('Data.Subjetivo')"
+                                        :error="form.errors.has('Subjetivo')"
+                                        :error-messages="form.errors.get('Subjetivo')"
                                     ></v-textarea>
                                 </v-col>
-                                <!-- Data.Objetivo -->
+                                <!-- Objetivo -->
                                 <v-col cols="12">
                                     <Objetivo :form="form" />
                                 </v-col>
-                                <!-- Data.Apreciacion -->
+                                <!-- Apreciacion -->
                                 <v-col cols="12">
                                     <v-textarea dense rows="2"
                                         label="Apreciacion"
-                                        v-model="form.Data.Apreciacion"
+                                        v-model="form.Apreciacion"
                                         hide-details="auto"
-                                        :error="form.errors.has('Data.Apreciacion')"
-                                        :error-messages="form.errors.get('Data.Apreciacion')"
+                                        :error="form.errors.has('Apreciacion')"
+                                        :error-messages="form.errors.get('Apreciacion')"
                                     ></v-textarea>
                                 </v-col>
-                                <!-- Data.Plan -->
+                                <!-- Plan -->
                                 <v-col cols="12">
                                     <v-textarea dense rows="2"
                                         label="Plan"
-                                        v-model="form.Data.Plan"
+                                        v-model="form.Plan"
                                         hide-details="auto"
-                                        :error="form.errors.has('Data.Plan')"
-                                        :error-messages="form.errors.get('Data.Plan')"
+                                        :error="form.errors.has('Plan')"
+                                        :error-messages="form.errors.get('Plan')"
                                     ></v-textarea>
                                 </v-col>
-                                <!-- Data.Evolucion -->
+                                <!-- Evolucion -->
                                 <v-col cols="12">
                                     <v-textarea dense rows="4" outlined
                                         label="Evolucion"
-                                        v-model="form.Data.Evolucion"
+                                        v-model="form.Evolucion"
                                         hide-details="auto"
-                                        :error="form.errors.has('Data.Evolucion')"
-                                        :error-messages="form.errors.get('Data.Evolucion')"
+                                        :error="form.errors.has('Evolucion')"
+                                        :error-messages="form.errors.get('Evolucion')"
                                         background-color="amber lighten-4"
                                         color="orange orange-darken-4"
                                     ></v-textarea>
@@ -112,15 +129,27 @@
                             </v-row>
                         </v-tab-item>
                         <v-tab-item value="tab-diagnosticos" eager>
-                            <VisitaDiagnosticos ref="VisitaDiagnosticos" class="m-3"
+                            <EvolucionDiagnosticos ref="EvolucionDiagnosticos" class="m-3"
                                 :IdAtencion="IdAtencion"
                                 :IdClasificacion="7"
                                 :diagnosticos.sync="diagnosticos"
                                 :readMode="action=='show'"
                             />
                         </v-tab-item>
-                        <v-tab-item value="tab-recetas" eager class="p-3">
 
+                        <v-tab-item value="tab-medicamentos" eager class="p-3">
+                            <EvolucionMedicamentos ref="EvolucionMedicamentos" :IdEvolucion="form.IdEvolucion" />
+                        </v-tab-item>
+
+                        <v-tab-item value="tab-procedimientos" eager class="p-3">
+                            <EvolucionProcedimientos ref="EvolucionProcedimientos" :IdEvolucion="form.IdEvolucion" />
+                        </v-tab-item>
+
+                        <v-tab-item value="tab-precripcion" eager class="p-3">
+                            <EvolucionPrescripcion ref="EvolucionPrescripcion" :IdEvolucion="form.IdEvolucion" />
+                        </v-tab-item>
+
+                        <!-- <v-tab-item value="tab-medicamentos" eager class="p-3">
                             <RecetasPrevias ref="RecetasPrevias"
                                 @click:copy="handleCopyReceta"
                                 :diagnosticos="diagnosticos"
@@ -131,15 +160,16 @@
 
                                 :IdMedico="form.IdMedico"
                                 :IdServicio="form.IdServicio"
-                                :IdVisitaMedica="form.IdVisitaMedica"
+                                :IdEvolucion="form.IdEvolucion"
                             />
-                        </v-tab-item>
-                        <v-tab-item value="tab-indicaciones" eager>
-                            <!-- <Indicaciones ref="Indicaciones" class="m-2"
+                        </v-tab-item> -->
+
+                        <!-- <v-tab-item value="tab-indicaciones" eager>
+                            <Indicaciones ref="Indicaciones" class="m-2"
                                 :recetas="recetas"
                                 :dietas="meta.dietas"
-                            /> -->
-                        </v-tab-item>
+                            />
+                        </v-tab-item> -->
                     </v-tabs-items>
                 </v-card>
             </v-card-text>
@@ -167,16 +197,22 @@
 
 <script>
 import Objetivo from './Objetivo.vue'
-import VisitaDiagnosticos from './../VisitaDiagnostico/Index.vue'
+import EvolucionDiagnosticos from '../EvolucionDiagnostico/Index.vue'
 import RecetasPrevias from './RecetasPrevias.vue'
 import Indicaciones from './Indicaciones.vue'
+import EvolucionMedicamentos from './EvolucionMedicamentos.vue'
+import EvolucionProcedimientos from './EvolucionProcedimientos.vue'
+import EvolucionPrescripcion from './EvolucionPrescripcion.vue'
 
 export default {
     components: {
         Objetivo,
-        VisitaDiagnosticos,
+        EvolucionDiagnosticos,
         RecetasPrevias,
         Indicaciones,
+        EvolucionMedicamentos,
+        EvolucionProcedimientos,
+        EvolucionPrescripcion,
     },
     props: {
         IdAtencion: { type: Number },
@@ -187,8 +223,8 @@ export default {
     },
     data() {
         return {
-            icon: 'mdi-bed',
-            title: 'VISITA MEDICA',
+            icon: 'mdi-chart-line-variant',
+            title: 'EVOLUCION',
             dialog: false,
             saving: false,
             loading: false,
@@ -196,29 +232,27 @@ export default {
             tab: 'tab-datos',
 
             form: new Form({
-                IdVisitaMedica: null,
+                IdEvolucion: null,
                 IdAtencion: null,
                 IdServicio: null,
                 SecuenciaEstancia: null,
                 IdMedico: null,
                 Fecha: null,
 
-                Data: {
-                    Subjetivo: null,
-                    Objetivo: {
-                        EFGeneral: null,
-                        EFRespiratorio: null,
-                        EFCardiovascular: null,
-                        EFAbdomen: null,
-                        EFNeurologico: null,
-                        EFGenitourinario: null,
-                        EFLocomotor: null,
-                        Otros: null,
-                    },
-                    Apreciacion: null,
-                    Plan: null,
-                    Evolucion: null,
-                },
+                Subjetivo: null,
+                // Objetivo
+                EFGeneral: null,
+                EFRespiratorio: null,
+                EFCardiovascular: null,
+                EFAbdomen: null,
+                EFNeurologico: null,
+                EFGenitourinario: null,
+                EFLocomotor: null,
+                Otros: null,
+
+                Apreciacion: null,
+                Plan: null,
+                Evolucion: null,
             }),
 
             diagnosticos: [],
@@ -263,7 +297,7 @@ export default {
                 itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
                 this.form.fill(itemTmp)
                 this.loadDiagnosticos()
-                this.loadRecetas()
+                // this.loadRecetas()
             }else{
                 this.form.IdAtencion = itemTmp.IdAtencion
                 this.form.SecuenciaEstancia = itemTmp.SecuenciaEstancia
@@ -271,17 +305,12 @@ export default {
                 this.form.IdMedico = itemTmp.IdMedico
                 this.form.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm')
             }
-
-            console.log(this.form.data())
-
             // this.getMedicosPorServicio()
-
-
         },
 
         loadDiagnosticos() {
             this.$nextTick(() => {
-                this.$refs.VisitaDiagnosticos.getData(this.form.IdVisitaMedica)
+                this.$refs.EvolucionDiagnosticos.getData(this.form.IdEvolucion)
             })
         },
 
@@ -290,11 +319,11 @@ export default {
                 const recetaConfig = {
                     IdServicio: this.form.IdServicio,
                     IdMedico: this.form.IdMedico,
-                    IdVisitaMedica: this.form.IdVisitaMedica,
+                    IdEvolucion: this.form.IdEvolucion,
                 }
                 // console.log('loadReceta recetaConfig', recetaConfig)
                 this.$refs.Recetas.getData(recetaConfig)
-                this.$refs.RecetasPrevias.getData(this.form.IdVisitaMedica)
+                this.$refs.RecetasPrevias.getData(this.form.IdEvolucion)
             })
         },
 
@@ -327,20 +356,18 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/visitas-medicas`: `/emergencia/visitas-medicas/${this.form.IdVisitaMedica}`
+                const url = method=='POST'? `/emergencia/evoluciones`: `/emergencia/evoluciones/${this.form.IdEvolucion}`
                 const {data} = await this.form.submit(method, url)
                 // return;
                 if( this.action== 'create'){
                     this.$toast('success', 'Visita registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                     this.action = 'edit'
-
-
                     data.data.Fecha = this.$moment(data.data.Fecha).format('YYYY-MM-DDTHH:mm')
-                    console.log(data.data.Fecha)
                     this.form.fill(data.data)
                     this.loadDiagnosticos()
-                    this.loadRecetas()
+                    // this.$refs.EvolucionPrescripcion.getData()
+                    // this.loadRecetas()
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Visita actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })

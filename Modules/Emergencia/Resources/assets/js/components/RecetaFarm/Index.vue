@@ -5,6 +5,7 @@
             :atencion="atencion"
             :estancia="estancia"
             :diagnosticos="diagnosticos"
+            :IdEvolucion="IdEvolucion"
         />
 
         <ResourceForm ref="ResourceForm"
@@ -27,14 +28,12 @@ export default {
         atencion: { type: Object, default: () => {} },
         estancia: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
+        IdEvolucion: { type: Number },
     },
 
     components: {
         ResourceForm,
         ResourceList,
-    },
-
-    mounted() {
     },
 }
 </script>

@@ -9,7 +9,7 @@
 
 <script>
 import { mapState, mapGetters } from 'vuex'
-import VisitasMedicas from './../../components/VisitaMedica/Index.vue'
+import VisitasMedicas from './../../components/Evolucion/Index.vue'
 
 export default {
     components: {

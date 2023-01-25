@@ -129,6 +129,7 @@ Route::group(['prefix' => 'api/sis', 'namespace' => 'SSis'], function () {
 });
 
 
+
 Route::get('common','CommonController@index');
 
 

@@ -37,10 +37,10 @@
                     <v-btn icon  small title="Ver" @click="clickCrud('show', item, index )">
                         <v-icon small>mdi-eye</v-icon>
                     </v-btn>
-                    <v-btn icon  small title="Editar" @click="clickCrud('edit', item, index )" v-if="sameEstancia">
+                    <v-btn icon  small title="Editar" @click="clickCrud('edit', item, index )" v-if="item.SecuenciaEstancia==estancia.Secuencia">
                         <v-icon small>mdi-pencil</v-icon>
                     </v-btn>
-                    <v-btn icon  small title="Eliminar" @click="clickCrud('delete', item, index )" v-if="sameEstancia">
+                    <v-btn icon  small title="Eliminar" @click="clickCrud('delete', item, index )" v-if="item.SecuenciaEstancia==estancia.Secuencia">
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>
 
@@ -100,7 +100,7 @@ export default {
         IdTipoFinanciamiento: { type: Number },
         IdServicioActual: { type: Number },
         IdMedicoActual: { type: Number },
-        IdEstanciaActual: { type: Number },
+        IdSecuenciaActual: { type: Number },
 
         atencion: { type: Object, default: () => {} },
         estancia: { type: Object, default: () => {} },
@@ -108,8 +108,8 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-bed',
-            title: 'VISITAS MEDICAS',
+            icon: 'mdi-chart-line-variant',
+            title: 'EVOLUCIONES',
             loading: false,
 
             form: new Form({
@@ -117,7 +117,7 @@ export default {
             }),
 
             headers: [
-                { text: 'ID', value: 'IdVisitaMedica', align: 'center' },
+                { text: 'ID', value: 'IdEvolucion', align: 'center' },
                 { text: 'S.Estancia', value: 'SecuenciaEstancia', align: 'center' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Medico', value: 'Medico' },
@@ -135,16 +135,6 @@ export default {
 
     mounted() {
         this.getData();
-    },
-
-    computed: {
-        sameEstancia() {
-            return this.IdEstanciaActual == this.estancia.IdEstancia
-        },
-
-        showBtnNew() {
-            return !!this.estancia.IdEstancia && this.sameEstancia
-        }
     },
 
     methods: {
@@ -168,7 +158,7 @@ export default {
                     IdAtencion: this.atencion.IdAtencion,
                     SecuenciaEstancia: this.estancia.Secuencia,
                 }
-                const {data} = await this.form.get('/emergencia/visitas-medicas', {params})
+                const {data} = await this.form.get('/emergencia/evoluciones', {params})
                 this.items = data.data
                 this.$emit('refresh:items', this.items)
             } catch (error) {
@@ -180,10 +170,10 @@ export default {
 
         updateItem({action, item, index}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdVisitaMedica==item.IdVisitaMedica)
+                const index = this.items.findIndex(x => x.IdEvolucion==item.IdEvolucion)
                 this.items.splice(index, 1, item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdVisitaMedica==item.IdVisitaMedica)
+                const index = this.items.findIndex(x => x.IdEvolucion==item.IdEvolucion)
                 this.items.splice(index, 1)
             }else{
                 this.items.push(item)

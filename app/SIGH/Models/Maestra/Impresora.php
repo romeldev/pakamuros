@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Maestra;
 
 use App\Models\ModelBase;
+use Illuminate\Support\Facades\Http;
 use Mike42\Escpos\PrintConnectors\FilePrintConnector;
 use Mike42\Escpos\PrintConnectors\NetworkPrintConnector;
 use Mike42\Escpos\PrintConnectors\WindowsPrintConnector;
@@ -19,6 +20,10 @@ class Impresora extends ModelBase {
 
     const CONN_TYPE_FILE = 3;
 
+    const noscale = 'noscale';
+    const fit = 'fit';
+    const shrink = 'shrink';
+
     protected $fillable = [
         'Nombre',
         'Conexion',
@@ -30,6 +35,27 @@ class Impresora extends ModelBase {
     protected $casts = [
         'Puntos' => 'integer',
     ];
+
+    public function send($url)
+    {
+        $body = [
+            "printer_name" => $this->Conexion,
+            "url" => $url,
+            // "print_settings" => "noscale",
+            // "print_settings" => self::fit,
+            "print_settings" => self::noscale,
+            "debug" => false,
+        ];
+        // dd('body', $body);
+        $res = Http::post(env('PRINT_SERVER_URL'), $body);
+
+        if($res->ok() && $res->status()==200){
+            return true;
+        }else {
+            dd($res->json());
+            return false;
+        }
+    }
 
     public static function connector($printName)
     {

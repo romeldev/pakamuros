@@ -107,7 +107,7 @@
                     </v-row>
                 </v-col>
 
-                
+
             </v-row>
         </v-card-text>
     </v-card>
@@ -126,7 +126,7 @@ export default {
             }),
 
             headers: [
-                { value: 'CodigoDiagnostico', text: 'CODIGO' },
+                { value: 'Codigo', text: 'CODIGO' },
                 { value: 'Diagnostico', text: 'DIAGNOSTICO' },
                 { value: 'SubclasificacionDx', text: 'TIPO', align: 'center', width: 120 },
                 { value: 'actions', text: '' },

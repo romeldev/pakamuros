@@ -1,7 +1,10 @@
 <template>
     <v-row>
         <v-col cols="12">
-            <v-tabs
+
+            <Anamnesis ref="Anamnesis" :IdAtencion="IdAtencion"/>
+
+            <!-- <v-tabs
                 v-model="tab"
                 centered
                 slider-color="yellow"
@@ -16,9 +19,7 @@
 
             <v-tabs-items v-model="tab">
                 <v-tab-item value="tab-anamnesis" eager>
-                    <Anamnesis ref="Anamnesis"
-                        :IdAtencion="IdAtencion"
-                    />
+                    
                 </v-tab-item>
                 <v-tab-item value="tab-diagnosticos" eager>
                     <AtencionDiagnosticos ref="AtencionDiagnosticos"
@@ -26,7 +27,7 @@
                         :IdClasificacion="2"
                     />
                 </v-tab-item>
-            </v-tabs-items>
+            </v-tabs-items> -->
         </v-col>
     </v-row>
 </template>

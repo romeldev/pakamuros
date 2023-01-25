@@ -151,7 +151,7 @@ export default {
                 IdCuenta: null,
                 IdAtencion: null,
                 SecuenciaEstancia: null,
-
+                IdEvolucion: null,
                 PuntoCarga: null,
             }),
 

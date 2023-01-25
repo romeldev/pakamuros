@@ -121,23 +121,7 @@
                             </v-col>
                             <!-- TRIAJE y ANAMNESIS -->
                             <v-col cols="12">
-                                <v-card outlined>
-                                    <v-tabs v-model="tab" background-color="info" dark>
-                                        <v-tab href="#tab-diagnosticos">
-                                            <v-icon color="error" left small v-if="hasErrorDiagnosticos">mdi-alert</v-icon>
-                                            Diagnosticos
-                                        </v-tab>
-                                    </v-tabs>
-
-                                    <v-tabs-items v-model="tab">
-                                        <v-tab-item value="tab-diagnosticos">
-                                            <Diagnosticos
-                                                :form="form"
-                                                :subclasificacionesDx="meta.subclasificacionesDx"
-                                            />
-                                        </v-tab-item>
-                                    </v-tabs-items>
-                                </v-card>
+                                <Diagnosticos :form="form"/>
                             </v-col>
                         </v-row>
                     </v-col>
@@ -147,7 +131,8 @@
             <v-card-actions>
                 <v-btn color="info" text
                     v-if="tieneTriaje"
-                    @click="generateFicha(ingreso.IdTriaje, '76mm')"
+                    @click="generateFicha(ingreso.IdTriaje, 'pdf')"
+                    :loading="printing"
                 >
                     <v-icon left>mdi-printer</v-icon>
                     Ficha
@@ -187,7 +172,8 @@
 </template>
 
 <script>
-import Diagnosticos from './Diagnosticos.vue'
+// import Diagnosticos from './Diagnosticos.vue'
+import Diagnosticos from './../TriajeDiagnostico/Index.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoSignosVitales from './InfoSignosVitales.vue'
 
@@ -247,6 +233,8 @@ export default {
 
             medicos: [],
             loadingMedicos: false,
+
+            printing: false,
         }
     },
 
@@ -287,13 +275,15 @@ export default {
 
     methods: {
         handleAlert({payload}) {
-            // console.log('handleAlert', payload)
-            this.generateFicha(payload.IdTriaje, '76mm')
+            this.generateFicha(payload.IdTriaje, 'pdf', true)
         },
 
-        generateFicha(IdTriaje, format="pdf") {
-            const url = `/emergencia/triajes/${IdTriaje}/ficha?format=${format}`
-            window.open(url,'_blank');
+        async generateFicha(IdTriaje, format="pdf") {
+            var baseUrl = window.location.origin;
+            let url = `${baseUrl}/emergencia/triajes/${IdTriaje}/ficha?format=${format}`
+            // let printName = `emergencia.triaje`
+            let printName = `emergencia.triaje2`
+            this.$store.dispatch('printserver/open', {url, printName})
         },
 
         async changeServicioTriaje () {
@@ -342,7 +332,8 @@ export default {
             this.dialog = true
             this.action = action
 
-            if(!this.loadedMeta) await this.getMeta()
+            // if(!this.loadedMeta) await this.getMeta()
+            if(!this.loadedMeta) this.getMeta()
 
             this.ingreso = JSON.parse(JSON.stringify(ingreso))
 
@@ -350,7 +341,7 @@ export default {
                 this.$refs.InfoSignosVitales.getData(this.ingreso.IdSigno)
             })
 
-            await this.getMedicosPorServicio(ingreso.IdServicioTriaje)
+            this.getMedicosPorServicio(ingreso.IdServicioTriaje)
 
             if(action!='create'){
                 this.loading = true
@@ -403,7 +394,8 @@ export default {
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Triaje Actualizado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                    this.$refs.Alert.open({ payload: data.data })
+                    // this.$refs.Alert.open({ payload: data.data })
+                    this.generateFicha(data.data.IdTriaje)
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'Triaje Eliminado!')
                     this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })

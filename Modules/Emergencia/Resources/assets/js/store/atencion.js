@@ -20,6 +20,13 @@ export default {
 
         recetas: [],
         recetasLoaded: false,
+
+
+        recetasFarm: [],
+        recetasFarmLoaded: false,
+
+        recetasServ: [],
+        recetasServLoaded: false,
     },
 
     getters: {
@@ -60,9 +67,18 @@ export default {
         },
 
         SET_RECETAS: (state, value) => {
-            console.log('SET_RECETAS', value)
             state.recetas = value
             state.recetasLoaded = true
+        },
+
+        SET_RECETAS_FARM: (state, value) => {
+            state.recetasFarm = value
+            state.recetasFarmLoaded = true
+        },
+
+        SET_RECETAS_SERV: (state, value) => {
+            state.recetasServ = value
+            state.recetasServLoaded = true
         },
 
         RESET_STATE: (state) => {
@@ -84,6 +100,12 @@ export default {
 
             state.recetas = [],
             state.recetasLoaded = false
+
+            state.recetasFarm = []
+            state.recetasFarmLoaded = false
+
+            state.recetasServ = []
+            state.recetasServLoaded = false
         },
     },
 
@@ -190,6 +212,38 @@ export default {
             })
         },
 
+        // GET ACTIONS
+        fetchRecetasFarm({commit, state}) {
+            return new Promise((resolve, reject) => {
+                const params = {
+                    IdAtencion: state.IdAtencion,
+                }
+                axios.get(`/emergencia/receta-farms`, {params})
+                .then( ({data}) => {
+                    commit('SET_RECETAS_FARM', data.data)
+                    resolve(data.data)
+                }, error => {
+                    console.error('getRecetasFarm', error.message)
+                    reject([])
+                })
+            })
+        },
+
+        fetchRecetasServ({commit, state}) {
+            return new Promise((resolve, reject) => {
+                const params = {
+                    IdAtencion: state.IdAtencion,
+                }
+                axios.get(`/emergencia/receta-servs`, {params})
+                .then( ({data}) => {
+                    commit('SET_RECETAS_SERV', data.data)
+                    resolve(data.data)
+                }, error => {
+                    console.error('getRecetasServ', error.message)
+                    reject([])
+                })
+            })
+        },
 
         getAtencion({dispatch, state}, IdAtencion) {
             if(state.atencionLoaded) {
@@ -236,6 +290,22 @@ export default {
                 return state.recetas
             }else {
                 return dispatch('fetchRecetas')
+            }
+        },
+
+        getRecetasFarm({dispatch, state}) {
+            if(state.recetasFarmLoaded) {
+                return state.recetasForm
+            }else {
+                return dispatch('fetchRecetasFarm')
+            }
+        },
+
+        getRecetasServ({dispatch, state}) {
+            if(state.recetasServLoaded) {
+                return state.recetasServ
+            }else {
+                return dispatch('fetchRecetasServ')
             }
         },
     },

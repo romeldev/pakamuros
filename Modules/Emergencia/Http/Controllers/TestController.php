@@ -50,29 +50,31 @@ use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Sexo;
 use Modules\Emergencia\Models\Interconsulta;
 use App\SIGH\Models\Maestra\Impresora;
-use Mike42\Escpos\PrintConnectors\FilePrintConnector;
-use Mike42\Escpos\PrintConnectors\WindowsPrintConnector;
-use Mike42\Escpos\Printer;
+use Illuminate\Support\Facades\Http;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // $connector = new WindowsPrintConnector("smb://Hgj0363/epsondev");
-        // $connector = new WindowsPrintConnector("smb://HGJ0363/Star SP700 Cutter (SP742)");
-        $connector = new WindowsPrintConnector("smb://Hgj0363/Star SP700 Cutter (SP742)");
-        // $connector = new FilePrintConnector("Star SP700 Cutter (SP742)");
+        $url = "http://192.168.81.249:88/emergencia/triajes/2/ficha?format=html";
+        $printer = Impresora::firstWhere('Nombre', 'emergencia.triaje2');
+        $res = $printer->send($url);
+        dd($res);
+    }
 
-        dd($connector);
-
-
-
-        // $connector = Impresora::connector('emergencia.triaje');
-        // $printer = Printer::name('emergencia.triaje');
-        $printer = new Printer($connector);
-        $printer->text("Hello World!\n");
-        $printer->cut();
-        $printer->close();
+    public function revertirAlta()
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $atencion = Atencion::firstWhere('IdCuentaAtencion', 400060);
+            $x = $atencion->revertirAlta("Prueba desde web", auth()->id());
+            dd('reversion exitosa', $x);
+            DB::connection('sigh')->commit();
+            dd('reversion exitosa', $x);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 
     public function reporteRecetaMedicamentos($request)

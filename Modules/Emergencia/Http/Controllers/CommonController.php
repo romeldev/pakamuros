@@ -419,6 +419,13 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
+    public function getMetaTriajeDiagnosticoForm($request)
+    {
+        $data['subClasificacionesDX'] = SubClasificacionDx::where('IdClasificacionDx', 2)->displaySelect();
+        $data['ordenesDx'] = OrdenDx::displaySelect();
+        return response()->json($data);
+    }
+
     public function getMetaRecetaForm($request)
     {
         $data['vias'] = RecetaVia::displaySelect();

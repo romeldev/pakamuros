@@ -130,6 +130,7 @@ class Triaje extends ModelBase {
 
         $this->save();
         $this->saveDiagnosticos($request->diagnosticos);
+        // dd('triaje', $this->toArray());
         return $this;
     }
 
@@ -141,6 +142,7 @@ class Triaje extends ModelBase {
             return new TriajeDiagnostico([
                 'IdDiagnostico' => $row['IdDiagnostico'],
                 'IdSubclasificacionDx' => $row['IdSubclasificacionDx'],
+                'IdOrdenDx' => $row['IdOrdenDx'],
             ]);
         });
 

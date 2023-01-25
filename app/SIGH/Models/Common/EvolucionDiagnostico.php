@@ -6,16 +6,16 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Maestra\OrdenDx;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 
-class VisitaDiagnostico extends ModelBase {
+class EvolucionDiagnostico extends ModelBase {
 
-    protected $table = 'visita_diagnosticos';
+    protected $table = 'evolucion_diagnosticos';
 
-    protected $primaryKey = 'IdVisitaDiagnostico';
+    protected $primaryKey = 'IdEvolucionDiagnostico';
 
     public $timestamps = false;
 
     protected $fillable = [
-        'IdVisitaMedica',
+        'IdEvolucion',
         'IdDiagnostico',
         'IdSubClasificacionDx',
         'IdOrdenDx',
@@ -23,18 +23,18 @@ class VisitaDiagnostico extends ModelBase {
     ];
 
     protected $casts = [
+        'IdEvolucion' => 'integer',
         'IdAtencion' => 'integer',
         'IdClasificacionDx' => 'integer',
         'IdDiagnostico' => 'integer',
         'IdSubClasificacionDx' => 'integer',
         'IdOrdenDx' => 'integer',
-        'IdVisitaMedica' => 'integer',
     ];
 
 
-    public function visitaMedica()
+    public function evolucion()
     {
-        return $this->belongsTo(VisitaMedica::class, 'IdVisitaMedica', 'IdVisitaMedica')->withDefault();
+        return $this->belongsTo(Evolucion::class, 'IdEvolucion', 'IdEvolucion')->withDefault();
     }
 
     public function diagnostico()

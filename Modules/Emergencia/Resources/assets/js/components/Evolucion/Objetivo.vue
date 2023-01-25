@@ -6,73 +6,73 @@
                 <v-col cols="12" sm="6">
                     <v-textarea dense rows="2"
                         label="General"
-                        v-model="form.Data.Objetivo.EFGeneral"
+                        v-model="form.EFGeneral"
                         hide-details="auto"
-                        :error="form.errors.has('Data.Objetivo.EFGeneral')"
-                        :error-messages="form.errors.get('Data.Objetivo.EFGeneral')"
+                        :error="form.errors.has('EFGeneral')"
+                        :error-messages="form.errors.get('EFGeneral')"
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense rows="2"
                         label="Respiratorio"
-                        v-model="form.Data.Objetivo.EFRespiratorio"
+                        v-model="form.EFRespiratorio"
                         hide-details="auto"
-                        :error="form.errors.has('Data.Objetivo.EFRespiratorio')"
-                        :error-messages="form.errors.get('Data.Objetivo.EFRespiratorio')"
+                        :error="form.errors.has('EFRespiratorio')"
+                        :error-messages="form.errors.get('EFRespiratorio')"
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense rows="2"
                         label="Cardiovascular"
-                        v-model="form.Data.Objetivo.EFCardiovascular"
+                        v-model="form.EFCardiovascular"
                         hide-details="auto"
-                        :error="form.errors.has('Data.Objetivo.EFCardiovascular')"
-                        :error-messages="form.errors.get('Data.Objetivo.EFCardiovascular')"
+                        :error="form.errors.has('EFCardiovascular')"
+                        :error-messages="form.errors.get('EFCardiovascular')"
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense rows="2"
                         label="Abdomen"
-                        v-model="form.Data.Objetivo.EFAbdomen"
+                        v-model="form.EFAbdomen"
                         hide-details="auto"
-                        :error="form.errors.has('Data.Objetivo.EFAbdomen')"
-                        :error-messages="form.errors.get('Data.Objetivo.EFAbdomen')"
+                        :error="form.errors.has('EFAbdomen')"
+                        :error-messages="form.errors.get('EFAbdomen')"
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense rows="2"
                         label="Neurologico"
-                        v-model="form.Data.Objetivo.EFNeurologico"
+                        v-model="form.EFNeurologico"
                         hide-details="auto"
-                        :error="form.errors.has('Data.Objetivo.EFNeurologico')"
-                        :error-messages="form.errors.get('Data.Objetivo.EFNeurologico')"
+                        :error="form.errors.has('EFNeurologico')"
+                        :error-messages="form.errors.get('EFNeurologico')"
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense rows="2"
                         label="Genitourinario"
-                        v-model="form.Data.Objetivo.EFGenitourinario"
+                        v-model="form.EFGenitourinario"
                         hide-details="auto"
-                        :error="form.errors.has('Data.Objetivo.EFGenitourinario')"
-                        :error-messages="form.errors.get('Data.Objetivo.EFGenitourinario')"
+                        :error="form.errors.has('EFGenitourinario')"
+                        :error-messages="form.errors.get('EFGenitourinario')"
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense rows="2"
                         label="Locomotor"
-                        v-model="form.Data.Objetivo.EFLocomotor"
+                        v-model="form.EFLocomotor"
                         hide-details="auto"
-                        :error="form.errors.has('Data.Objetivo.EFLocomotor')"
-                        :error-messages="form.errors.get('Data.Objetivo.EFLocomotor')"
+                        :error="form.errors.has('EFLocomotor')"
+                        :error-messages="form.errors.get('EFLocomotor')"
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-textarea dense rows="2"
                         label="Otros"
-                        v-model="form.Data.Objetivo.Otros"
+                        v-model="form.Otros"
                         hide-details="auto"
-                        :error="form.errors.has('Data.Objetivo.Otros')"
-                        :error-messages="form.errors.get('Data.Objetivo.Otros')"
+                        :error="form.errors.has('Otros')"
+                        :error-messages="form.errors.get('Otros')"
                     ></v-textarea>
                 </v-col>
             </v-row>

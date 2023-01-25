@@ -4,11 +4,11 @@ namespace Modules\Emergencia\Http\Requests;
 
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
-use App\SIGH\Models\Common\VisitaMedica;
+use App\SIGH\Models\Common\Evolucion;
 use Illuminate\Foundation\Http\FormRequest;
 use sghTiposDiagnostico;
 
-class VisitaDiagnosticoRequest extends FormRequest
+class EvolucionDiagnosticoRequest extends FormRequest
 {
     /**
      * Determina si el usuario tiene autorización
@@ -25,11 +25,11 @@ class VisitaDiagnosticoRequest extends FormRequest
      */
     public function rules()
     {
-        $id = ($model = $this->route('visitaDiagnostico'))? $model->IdVisitaDiagnostico: 'NULL';
+        $id = ($model = $this->route('evolucionDiagnostico'))? $model->IdEvolucionDiagnostico: 'NULL';
 
         $rules = [
-            'IdVisitaMedica' => 'required|exists:visitas_medicas,IdVisitaMedica',
-            'IdDiagnostico' => "required|unique:visita_diagnosticos,IdDiagnostico,$id,IdVisitaDiagnostico,IdVisitaMedica,$this->IdVisitaMedica",
+            'IdEvolucion' => 'required|exists:evoluciones,IdEvolucion',
+            'IdDiagnostico' => "required|unique:evolucion_diagnosticos,IdDiagnostico,$id,IdEvolucionDiagnostico,IdEvolucion,$this->IdEvolucion",
             'IdOrdenDx' => 'required',
             'IdSubClasificacionDx' => 'required',
         ];
@@ -41,8 +41,8 @@ class VisitaDiagnosticoRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                $visitaMedica = VisitaMedica::find($this->IdVisitaMedica);
-                $atencion = $visitaMedica->atencion;
+                $evolucion = Evolucion::find($this->IdEvolucion);
+                $atencion = $evolucion->atencion;
 
                 $diagnostico = Diagnostico::find($this->IdDiagnostico);
 

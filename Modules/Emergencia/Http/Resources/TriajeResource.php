@@ -14,10 +14,13 @@ class TriajeResource extends JsonResource
      */
     public function toArray($request)
     {
-        $this->load([
-            'triajeDiagnosticos.diagnostico',
-            'triajeDiagnosticos.subclasificacionDx',
-        ]);
+
+        // $this->load([
+        //     'triajeDiagnosticos.diagnostico',
+        //     'triajeDiagnosticos.subclasificacionDx',
+        //     'triajeDiagnosticos.ordenDx',
+        // ]);
+
         return [
             'IdTriaje' => $this->IdTriaje,
             'IdIngreso' => $this->IdIngreso,
@@ -33,9 +36,11 @@ class TriajeResource extends JsonResource
                     'IdDiagnostico' => $item->IdDiagnostico,
                     'Diagnostico' => $item->diagnostico->Descripcion,
                     'IdSubclasificacionDx' => $item->IdSubclasificacionDx,
+                    'IdOrdenDx' => $item->IdOrdenDx,
                     //RELACIONES
-                    'CodigoDiagnostico' => $item->diagnostico->Codigo,
+                    'Codigo' => $item->diagnostico->Codigo,
                     'SubclasificacionDx' => $item->subclasificacionDx->Descripcion,
+                    'OrdenDx' => $item->ordenDx->Descripcion,
                 ];
             }),
         ];

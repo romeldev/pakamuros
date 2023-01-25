@@ -19,26 +19,20 @@ class RecetaFarmController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'IdAtencion' => 'required',
-            'SecuenciaEstancia' => 'required',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $atencion = Atencion::find($request->IdAtencion);
-
         $data = RecetaFarm::with([
             'detalles.diagnostico',
+            'detalles.item',
             'servicio',
             'medico',
             'estado',
         ])
-        ->where('IdAtencion', $atencion->IdAtencion)
-        // ->where('SecuenciaEstancia', $atencion->SecuenciaEstancia)
-        ->orderBy('idReceta', 'desc')
-        ->when($request->IdVisitaMedica, function($query) use($request){
-            return $query->where('IdVisitaMedica', $request->IdVisitaMedica);
-        }, function($query) {
-            // return $query->whereNull('IdVisitaMedica');
+        ->whereHas('atencion', function ($query) use ($request) {
+            $query->where('IdAtencion', $request->IdAtencion);
         })
+        ->orderby('FechaReceta', 'desc')
         ->get();
 
         return RecetaFarmResource::collection($data);

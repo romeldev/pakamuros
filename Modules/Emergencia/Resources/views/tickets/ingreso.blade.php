@@ -32,8 +32,12 @@
 
         <tbody>
             <tr>
+                <td class="text-bold width-80">SERVICIO:</td>
+                <td colspan="3">{{ $ingreso->servicioTriaje->Nombre }}</td>
+            </tr>
+            <tr>
                 <td class="text-bold width-80">ORIGEN:</td>
-                <td>{{ $ingreso->origenAtencion->Descripcion }}</td>
+                <td colspan="3">{{ $ingreso->origenAtencion->Descripcion }}</td>
             </tr>
             <tr>
                 <td class="text-bold width-80">PACIENTE:</td>

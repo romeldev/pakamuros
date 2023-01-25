@@ -1,105 +1,74 @@
--- ALTER PROCEDURE [dbo].[CatalogoServiciosSeleccionarSoloConPreciosEnParticular]                   
---(@IdPuntoCarga Integer, @IdCuentaAtencion Integer) AS declare @idfuentefinancimiento integer
-Set @idfuentefinancimiento = (select idFuenteFinanciamiento from Atenciones where IdCuentaAtencion = @IdCuentaAtencion)
-
-if @IdCuentaAtencion = 0 begin
-    SELECT
-        dbo.FactCatalogoServicios.IdProducto,
-        dbo.FactCatalogoServicios.Codigo,
-        dbo.FactCatalogoServicios.Nombre,
-        dbo.FactCatalogoServicios.idEstado
-    FROM
-        dbo.FactCatalogoServicios
-        RIGHT OUTER JOIN dbo.FactCatalogoServiciosPtos ON dbo.FactCatalogoServicios.IdProducto = dbo.FactCatalogoServiciosPtos.idProducto
-        RIGHT OUTER JOIN dbo.FactCatalogoServiciosHosp ON dbo.FactCatalogoServicios.IdProducto = dbo.FactCatalogoServiciosHosp.IdProducto
-    WHERE
-        --dbo.FactCatalogoServiciosPtos.idPuntoCarga = @IdPuntoCarga and dbo.FactCatalogoServiciosHosp.IdTipoFinanciamiento = 2 AND dbo.FactCatalogoServiciosHosp.SeUsaSinPrecio = 1          
-        (
-            dbo.FactCatalogoServiciosPtos.idPuntoCarga = @IdPuntoCarga
-        )
-        AND (
-            dbo.FactCatalogoServiciosHosp.IdTipoFinanciamiento = 2
-        )
-        AND (
-            (dbo.FactCatalogoServiciosHosp.PrecioUnitario > 0)
-            OR (dbo.FactCatalogoServiciosHosp.SeUsaSinPrecio = 1)
-        )
-        AND (dbo.FactCatalogoServicios.EsCPT = 1)
-        and dbo.FactCatalogoServicios.idEstado <> 0 -- OR (dbo.FactCatalogoServiciosHosp.SeUsaSinPrecio = 1)          
-    ORDER BY
-        dbo.FactCatalogoServicios.Nombre
-    END
-
-else begin IF @idfuentefinancimiento = 3 BEGIN
-    SELECT
-        dbo.FactCatalogoServicios.IdProducto,
-        dbo.FactCatalogoServicios.Codigo,
-        dbo.FactCatalogoServicios.Nombre,
-        dbo.FactCatalogoServicios.idEstado
-    FROM
-        dbo.FactCatalogoServicios
-        RIGHT OUTER JOIN dbo.FactCatalogoServiciosPtos ON dbo.FactCatalogoServicios.IdProducto = dbo.FactCatalogoServiciosPtos.idProducto
-        RIGHT OUTER JOIN dbo.FactCatalogoServiciosHosp ON dbo.FactCatalogoServicios.IdProducto = dbo.FactCatalogoServiciosHosp.IdProducto
-    WHERE
-        --dbo.FactCatalogoServiciosPtos.idPuntoCarga = @IdPuntoCarga and dbo.FactCatalogoServiciosHosp.IdTipoFinanciamiento = 2 AND dbo.FactCatalogoServiciosHosp.SeUsaSinPrecio = 1          
-        (
-            dbo.FactCatalogoServiciosPtos.idPuntoCarga = @IdPuntoCarga
-        )
-        AND (
-            dbo.FactCatalogoServiciosHosp.IdTipoFinanciamiento = 2
-        )
-        AND (
-            (dbo.FactCatalogoServiciosHosp.PrecioUnitario > 0)
-            OR (dbo.FactCatalogoServiciosHosp.SeUsaSinPrecio = 1)
-        )
-        AND (dbo.FactCatalogoServicios.EsCPT = 1)
-        and dbo.FactCatalogoServicios.idEstado <> 0 -- OR (dbo.FactCatalogoServiciosHosp.SeUsaSinPrecio = 1)          
-    ORDER BY
-        dbo.FactCatalogoServicios.Nombre
-    END
-
-ELSE BEGIN IF @idfuentefinancimiento = 4
-    SELECT
-        dbo.FactCatalogoServicios.IdProducto,
-        dbo.FactCatalogoServicios.Codigo,
-        dbo.FactCatalogoServicios.Nombre,
-        dbo.FactCatalogoServicios.idEstado
-    FROM
-        dbo.FactCatalogoServicios
-        RIGHT OUTER JOIN dbo.FactCatalogoServiciosPtos ON dbo.FactCatalogoServicios.IdProducto = dbo.FactCatalogoServiciosPtos.idProducto
-        RIGHT OUTER JOIN dbo.FactCatalogoServiciosHosp ON dbo.FactCatalogoServicios.IdProducto = dbo.FactCatalogoServiciosHosp.IdProducto
-    WHERE
-        (
-            dbo.FactCatalogoServiciosPtos.idPuntoCarga = @IdPuntoCarga
-            AND (
-                dbo.FactCatalogoServiciosHosp.IdTipoFinanciamiento = 19
-            )
-            AND (dbo.FactCatalogoServicios.EsCPT = 1)
-        )
-        and dbo.FactCatalogoServicios.idEstado <> 0
-    ORDER BY
-        dbo.FactCatalogoServicios.Nombre
-
-ELSE
-    SELECT
-        dbo.FactCatalogoServicios.IdProducto,
-        dbo.FactCatalogoServicios.Codigo,
-        dbo.FactCatalogoServicios.Nombre,
-        dbo.FactCatalogoServicios.idEstado
-    FROM
-        dbo.FactCatalogoServicios
-        RIGHT OUTER JOIN dbo.FactCatalogoServiciosPtos ON dbo.FactCatalogoServicios.IdProducto = dbo.FactCatalogoServiciosPtos.idProducto
-        RIGHT OUTER JOIN dbo.FactCatalogoServiciosHosp ON dbo.FactCatalogoServicios.IdProducto = dbo.FactCatalogoServiciosHosp.IdProducto
-    WHERE
-        (
-            dbo.FactCatalogoServiciosPtos.idPuntoCarga = @IdPuntoCarga
-            AND (
-                dbo.FactCatalogoServiciosHosp.IdTipoFinanciamiento = 1
-            )
-            AND (dbo.FactCatalogoServicios.EsCPT = 1)
-        )
-        and dbo.FactCatalogoServicios.idEstado <> 0
-    ORDER BY
-        dbo.FactCatalogoServicios.Nombre
-    END
+ALTER procedure [dbo].[AtencionesEliminarAlta] ----abrircuenta         
+(
+    @IdAtencion int,
+    @motivo VarChar(1000),
+    @idusuario int
+) as declare @esregistro integer declare @idcuentaatencion integer
+set
+    @esregistro =(
+        select
+            COUNT(*)
+        from
+            sigh..AtencionesMotivoEliminarAlta
+        where
+            IdAtencion = @IdAtencion
+    )
+set
+    @idcuentaatencion =(
+        select
+            idcuentaatencion
+        from
+            sigh..Atenciones
+        where
+            IdAtencion = @IdAtencion
+    )
+if @esregistro <> 0 begin
+    update
+        sigh..AtencionesMotivoEliminarAlta
+    set
+        motivo = @motivo,
+        idusuario = @idusuario,
+        fecha = getdate()
+    where
+        idatencion = @IdAtencion
 end
+else begin
+    insert into
+        sigh..AtencionesMotivoEliminarAlta (idatencion, motivo, idusuario, fecha)
+    values
+        (
+            @idatencion,
+            @motivo,
+            @idusuario,
+            getdate()
+        )
+end
+
+update
+    sigh..Atenciones
+    set
+        IdDestinoAtencion = null,
+        IdMedicoEgreso = null,
+        FechaEgreso = null,
+        HoraEgreso = null,
+        IdCondicionAlta = null,
+        IdTipoAlta = null,
+        idEstadoAtencion = 1
+    where
+        IdAtencion = @IdAtencion
+
+update
+    sigh..FacturacionCuentasAtencion
+    set
+        IdEstado = 1
+    where
+        IdCuentaAtencion = @idcuentaatencion
+
+delete sigh..AtencionesDiagnosticos
+    where
+        IdAtencion = @IdAtencion
+        and IdClasificacionDx = 3
+
+delete sigh..AtencionesDatosAdicionalesAlta
+    where
+        idAtencion = @IdAtencion
