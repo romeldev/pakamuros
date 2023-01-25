@@ -46,7 +46,7 @@ export default {
             clave: "OXPR",
         },
         {
-            icon: "mdi-file-pdf",
+            icon: "mdi-file-document",
             title: "Reportes",
             to: { name: "reportes" },
             clave: "OXRE",

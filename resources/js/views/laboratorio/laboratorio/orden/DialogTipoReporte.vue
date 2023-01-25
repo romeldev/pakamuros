@@ -13,7 +13,7 @@
                 color="red"
               >
                 <v-list-item-title class="red--text">
-                  <v-icon color="red" left dark>mdi-file-pdf</v-icon>
+                  <v-icon color="red" left dark>mdi-file-document</v-icon>
                   {{ area.Nombre }}</v-list-item-title
                 >
               </v-list-item>

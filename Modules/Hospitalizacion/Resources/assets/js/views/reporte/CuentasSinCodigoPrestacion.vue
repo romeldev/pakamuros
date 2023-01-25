@@ -12,7 +12,7 @@
                             <br>
                             Se debe indicar el código de prestación para que farmacia pueda hacer la descarga de medicamentos.
                         </div>
-                        <v-btn color="primary" class="d-block" @click="generarReporte">Generar reporte <v-icon>mdi-file-pdf</v-icon></v-btn>
+                        <v-btn color="primary" class="d-block" @click="generarReporte">Generar reporte <v-icon>mdi-file-document</v-icon></v-btn>
                     </v-col>
                 </v-row>
             </div>

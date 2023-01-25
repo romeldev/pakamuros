@@ -165,9 +165,11 @@ class OrdenLaboratorioController extends Controller
      * @param \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function ExportPDF(OrdenLaboratorio $orden)
+    public function ExportPDF(OrdenLaboratorio $orden, Request $request)
     {
         $user = Auth::user();
+        $usuarioGenera = $user->Nombres . ' ' . $user->ApellidoPaterno . ' ' . $user->ApellidoMaterno;
+        $onlyview = (bool)$request->onlyview ?? false;
         $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
         $idOrden = $orden->IdOrdenLaboratorio;
         $query =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['Examenes.examen_id', '=', null], ['Examenes.custom_view', '=', NULL]])
@@ -181,10 +183,10 @@ class OrdenLaboratorioController extends Controller
             ->groupBy('areaLaboratorio.Nombre');
 
 
-        $usuarioGenera = "Generado por: " . $user->Nombres . ' ' . $user->ApellidoPaterno . ' ' . $user->ApellidoMaterno;
         $pdf = new MPDFClass();
+        $onlyview && $pdf->getMpdf()->SetWatermarkText($usuarioGenera, 0.2);
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
-        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . "Generado por: " . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $pageBreaker = true;
         $cantSinPlantilla = count($items);
         if ($cantSinPlantilla > 0) {
@@ -243,10 +245,11 @@ class OrdenLaboratorioController extends Controller
         $items = $query->get()
             ->groupBy('areaLaboratorio.Nombre');
 
-        $usuarioGenera = "Generado por: " . $user->Nombres . ' ' . $user->ApellidoPaterno . ' ' . $user->ApellidoMaterno;
+        $usuarioGenera = $user->Nombres . ' ' . $user->ApellidoPaterno . ' ' . $user->ApellidoMaterno;
         $pdf = new MPDFClass();
+        $pdf->getMpdf()->SetWatermarkText($usuarioGenera, 0.2);
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
-        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
+        $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|Generado por: ' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $pageBreaker = true;
         $cantSinPlantilla = count($items);
         if ($cantSinPlantilla > 0) {

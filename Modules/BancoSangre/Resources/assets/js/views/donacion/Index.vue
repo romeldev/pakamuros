@@ -53,7 +53,7 @@
               </v-list-item>
               <v-list-item @click="generateDoc(item.id)">
                 <v-list-item-title class="error--text">
-                  <v-icon color="error" left dark> mdi-file-pdf </v-icon>
+                  <v-icon color="error" left dark> mdi-file-document </v-icon>
                   GENERAR DOCUMENTO</v-list-item-title
                 >
               </v-list-item>

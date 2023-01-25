@@ -62,7 +62,7 @@
                                         <v-list-item @click="pdf(comboPeriodoSeleccion, item.codigo_pre, item.tipsum)"
                                                      color="red">
                                             <v-list-item-title class="red--text">
-                                                <v-icon color="red" left dark>mdi-file-pdf</v-icon>
+                                                <v-icon color="red" left dark>mdi-file-document</v-icon>
                                                 Valorizado PDF (A4)
                                             </v-list-item-title>
                                         </v-list-item>

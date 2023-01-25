@@ -71,7 +71,7 @@
                 </template>
                 <template v-slot:item.actions="{ item }">
                   <v-btn @click="downloadInformePaciente(item)">
-                    <v-icon color="green" left dark> mdi-file-pdf </v-icon>
+                    <v-icon color="green" left dark> mdi-file-document </v-icon>
                     Reporte completo
                   </v-btn>
                 </template>

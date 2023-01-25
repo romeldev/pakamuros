@@ -65,7 +65,7 @@
               @click="showReports = true"
               text
             >
-              <v-icon left dark>mdi-file-pdf</v-icon>
+              <v-icon left dark>mdi-file-document</v-icon>
               REPORTES
               <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
             </v-btn>
@@ -217,13 +217,13 @@ export default {
       idUser: null,
       ReportGroups: [
         {
-          icon: "mdi-file-pdf",
+          icon: "mdi-file-document",
           clave: "Estadistica",
           title: "Estadistica",
           color: "",
           items: [
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Egresos Hospitalarios",
               to: { name: "report.estadistica.egresosHosp" },
               clave: "ID_EgresosHospitalarios",
@@ -232,20 +232,20 @@ export default {
           ],
         },
         {
-          icon: "mdi-file-pdf",
+          icon: "mdi-file-document",
           clave: "ARCHIVO CLINICO",
           title: "Archivo clínico",
           color: "",
           items: [
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Citas Solicitadas",
               to: { name: "report-hc-solicitudes" },
               clave: "ID_HCSOLICPORSERV",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Movimientos",
               to: { name: "hc.movimientos" },
               clave: "ID_HCSOLICPORSERV",
@@ -254,55 +254,55 @@ export default {
           ],
         },
         {
-          icon: "mdi-file-pdf",
+          icon: "mdi-file-document",
           clave: "LABORATORIO",
           title: "Laboratorio",
           color: "",
           items: [
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Resultados por Servicios",
               to: { name: "laboratorio.reportes.resultados.servicio" },
               clave: "ID_LabTipoAnalisisResultados",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Producion por Área",
               to: { name: "laboratorio.reportes.produccion.area" },
               clave: "ID_LabProduccion",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Producion Diaria",
               to: { name: "laboratorio.reportes.produccion.diaria" },
               clave: "ID_LabProduccion",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Producion por Servicio",
               to: { name: "laboratorio.reportes.produccion.servicio" },
               clave: "ID_LabProduccion",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Examenes por Paciente",
               to: { name: "laboratorio.reportes.examen.paciente" },
               clave: "ID_LabProduccion",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Consolidado por Paciente",
               to: { name: "laboratorio.reportes.consolidado.mensual.paciente" },
               clave: "ID_LabProduccion",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Atenciones Diarias",
               to: { name: "lb.reportes.atencion.diaria" },
               clave: "ID_LabProduccion",
@@ -312,62 +312,62 @@ export default {
         },
 
         {
-          icon: "mdi-file-pdf",
+          icon: "mdi-file-document",
           clave: "FARMACIA",
           title: "Farmacia",
           color: "",
           items: [
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "ICI Diario",
               to: { name: "farmacia.reporte.ici_diario" },
               clave: "ID_FormatoICI",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "ICI/IDI Mensual",
               to: { name: "farmacia.reporte.ici_mensual" },
               clave: "ID_FormatoICI",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Saldos por almacén",
               to: { name: "farmacia.reporte.saldo_almacen" },
               clave: "id_saldos",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Consumo por pac/diag",
               to: { name: "farmacia.reporte.consumo_diagnostico" },
               clave: "ID_ConsumoporNCuenta",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Consumo por cuenta",
               to: { name: "farmacia.reporte.consumo_cuenta" },
               clave: "ID_ConsumoporNCuenta",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Consumo de farmacias",
               to: { name: "farmacia.reporte.consumo_total_mensualizado" },
               clave: "id_saldos",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Notas Salida",
               to: { name: "farmacia.reporte.nota_salida" },
               clave: "id_saldos",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Movimientos",
               to: { name: "farmacia.reporte.movimiento.detallado" },
               clave: "ID_ConsumoporNCuenta",
@@ -377,20 +377,20 @@ export default {
         },
 
         {
-          icon: "mdi-file-pdf",
+          icon: "mdi-file-document",
           clave: "HOSPITALIZACION",
           title: "Hospitalización",
           color: "",
           items: [
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Relación de camas",
               to: { name: "hospitalizacion.reporte.relacion_camas" },
               clave: "ID_HCamasH",
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Cuentas sin Cod. Prestación",
               to: {
                 name: "hospitalizacion.reporte.cuentas_sin_codigo_prestacion",
@@ -399,7 +399,7 @@ export default {
               color: "",
             },
             {
-              icon: "mdi-file-pdf",
+              icon: "mdi-file-document",
               title: "Ingresos diarios",
               to: {
                 name: "hospitalizacion.reporte.emergencia_hospitalizacion_diaria",
