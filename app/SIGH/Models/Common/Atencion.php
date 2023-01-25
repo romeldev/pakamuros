@@ -3,11 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-<<<<<<< HEAD
-use App\SIGH\Models\ConsultaExterna\AtencionCE;
-=======
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
 use App\SIGH\Models\Enfermeria\Visita;
 use App\SIGH\Models\Facturacion\OrdenServicio;
 use App\SIGH\Models\Maestra\Edad;
@@ -122,8 +118,6 @@ class Atencion extends ModelSIGH {
         return null;
     }
 
-<<<<<<< HEAD
-=======
     public function getEdadAniosAttribute()
     {
         if($this->IdTipoEdad == Edad::YEARS) {
@@ -133,7 +127,6 @@ class Atencion extends ModelSIGH {
         }
     }
 
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
     public function scopeFindCuenta($query, $IdCuenta)
     {
         return $query->firstWhere('IdCuentaAtencion', $IdCuenta);
@@ -159,8 +152,6 @@ class Atencion extends ModelSIGH {
         $this->attributes['IdCuentaAtencion'] = $value;
     }
 
-<<<<<<< HEAD
-=======
     public function cita()
     {
         return $this->hasOne(Cita::class, 'IdAtencion', 'IdAtencion');
@@ -171,7 +162,6 @@ class Atencion extends ModelSIGH {
         return $this->hasOne(AtencionCe::class, 'idAtencion', 'IdAtencion')->withDefault();
     }
 
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
     public function triajeIngreso()
     {
         return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -412,7 +402,7 @@ class Atencion extends ModelSIGH {
             ]
         );
         // dd('motivoEliminarAlta', $motivoEliminarAlta->toArray());
-        
+
         $this->update([
             'IdDestinoAtencion' => null,
             'IdMedicoEgreso' => null,

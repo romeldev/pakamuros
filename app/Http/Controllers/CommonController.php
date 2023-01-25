@@ -252,33 +252,4 @@ class CommonController extends Controller
         // ])->displaySelect();
         return response()->json(['data' => $data]);
     }
-<<<<<<< HEAD
-
-    public function getMetaFormRecetas(Request $request) {
-        $validator = Validator::make($request->all(), [
-            'IdTipoServicio' => 'required',
-            'IdServicio' => 'required',
-        ]);
-        if ($validator->fails()) return response()->json($validator->errors(), 422);
-
-		$farmacias = DB::connection('sigh')->select("EXEC LitarFarmxTipoSErvicioyServicio ?,?", [
-            $request->IdTipoServicio,
-            $request->IdServicio,
-        ]);
-
-        $data['farmacias'] = collect($farmacias)->map(function($item){
-            return [
-                'value' => (int) $item->idAlmacen,
-                'text' => $item->descripcion,
-            ];
-        });
-
-        $data['vias'] = RecetaVia::displaySelect();
-        $data['dosis'] = RecetaDosis::displaySelect();
-        $data['puntosConPaquetes'] = CatalogoPaquete::groupBy('IdPuntoCarga')->select('IdPuntoCarga')->get()->pluck('IdPuntoCarga');
-
-        return response()->json($data);
-    }
-=======
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
 }

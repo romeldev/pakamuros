@@ -37,12 +37,6 @@ class TriajeResource extends JsonResource
             'NombrePaciente' => $this->Paciente->ApellidosNombres,
             'ServicioIngreso' => $this->Atencion->servicioIngreso->Nombre,
             'IdCuenta' => $this->Atencion->IdCuenta,
-<<<<<<< HEAD
-
-            'Atencion' => new TriajeAtencionResource($this->Atencion),
-            'Paciente' => new TriajePacienteResource($this->Paciente),
-=======
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
         ];
     }
 }

@@ -68,14 +68,6 @@ class AtencionCe extends ModelEXT {
 
     public function saveTriaje($request)
     {
-<<<<<<< HEAD
-        // dd('aki', $request->all());
-
-        if($this->IdAtencion){
-            $this->idAtencion = $request->IdAtencion;
-            $this->TriajeFecha = now();
-            $this->TriajeEdad = $request->TriajeEdad;
-=======
         if($this->idAtencion==null){
             $this->idAtencion = $request->IdAtencion;
             $this->NroHistoriaClinica = $request->NroHistoria;
@@ -84,7 +76,6 @@ class AtencionCe extends ModelEXT {
 
             $atencion = $this->atencion;
             $this->TriajeEdad = $atencion->EdadAnios;
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
         }
 
         $this->TriajePresion = $request->PresionSistolica.'/'.$request->PresionDiastolica;
@@ -105,12 +96,9 @@ class AtencionCe extends ModelEXT {
 
         return $this;
     }
-<<<<<<< HEAD
-=======
 
     public function deleteTriaje()
     {
         return $this->delete();
     }
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
 }

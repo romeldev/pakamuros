@@ -587,7 +587,11 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-<<<<<<< HEAD
+    public function getMetaSignosVitalesForm($request) {
+        $data['valoresNormales'] = TriajeValorNormal::all();
+        return response()->json($data);
+    }
+
     public function getMetaInterconsultaSolicitudForm($request)
     {
         $data['servicios'] = Servicio::where('IdTipoServicio', $request->IdTipoServicio)->displaySelect();
@@ -597,10 +601,6 @@ class CommonController extends Controller
     public function getMetaRecetaProcList($request)
     {
         $data['puntosCarga'] = PuntoCarga::recetasProcedimientos()->displaySelect();
-=======
-    public function getMetaSignosVitalesForm($request) {
-        $data['valoresNormales'] = TriajeValorNormal::all();
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
         return response()->json($data);
     }
 }

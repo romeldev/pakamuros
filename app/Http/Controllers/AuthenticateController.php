@@ -79,10 +79,6 @@ class AuthenticateController extends Controller
         if( !env('MULTIPLE_LOGIN', false)){
             Auth::logoutOtherDevices($request->password, 'password');
         }
-<<<<<<< HEAD
-
-=======
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
 
         // Create a new cookie instance
         $cookie = Cookie::make(

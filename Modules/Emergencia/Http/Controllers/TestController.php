@@ -41,15 +41,11 @@ use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeVariable;
 use PHPJasper\PHPJasper;
 use App\SIGH\Models\Common\Paciente;
-<<<<<<< HEAD
 use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\RecetaM;
 use App\SIGH\Models\Common\RecetaP;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
-=======
-use App\SIGH\Models\ConsultaExterna\TriajeCe;
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Sexo;
 use Modules\Emergencia\Models\Interconsulta;
@@ -61,7 +57,6 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-<<<<<<< HEAD
         $url = "http://192.168.81.249:88/emergencia/triajes/2/ficha?format=html";
         $printer = Impresora::firstWhere('Nombre', 'emergencia.triaje2');
         $res = $printer->send($url);
@@ -81,20 +76,6 @@ class TestController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
-=======
-
-        dd($this->getClientIPaddress($request), $this->getUserIpAddr(), request()->ip() );
-
-        $device = request()->header('User-Agent');
-
-        dd($device);
-
-        $triajes = TriajeCe::all();
-
-        dd($triajes->count());
-
-        return $this->reporteRecetaMedicamentos($request);
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
     }
 
     public function getClientIPaddress( $request) {

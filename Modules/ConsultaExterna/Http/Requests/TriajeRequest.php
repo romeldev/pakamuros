@@ -2,11 +2,6 @@
 
 namespace Modules\ConsultaExterna\Http\Requests;
 
-<<<<<<< HEAD
-use Illuminate\Foundation\Http\FormRequest;
-use Modules\Emergencia\Models\TriajeValorNormal;
-use Modules\Emergencia\Models\TriajeVariable;
-=======
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cita;
 use App\SIGH\Models\Maestra\TipoServicio;
@@ -14,7 +9,6 @@ use Illuminate\Foundation\Http\FormRequest;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use Modules\Emergencia\Models\TriajeVariable;
 use Illuminate\Validation\Rule;
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
 
 class TriajeRequest extends FormRequest
 {
@@ -35,37 +29,23 @@ class TriajeRequest extends FormRequest
     {
         $rules = [
             // SIGNOS VITALES
-<<<<<<< HEAD
-            'IdAtencion' => ['required'],
-=======
             'IdAtencion' => [
                 'required',
                 'integer',
                 'exists:sigh.Atenciones,IdAtencion,IdTipoServicio,'.TipoServicio::CONSULTORIOS_EXTERNA
             ],
             'NroHistoria' => ['required'],
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
             'Temperatura' => ['required', 'numeric' ],
             'Peso' => ['required', 'numeric' ],
             'Talla' => ['required', 'numeric' ],
             'Pulso' => ['required', 'numeric' ],
             'SatO2' => ['required', 'numeric' ],
-<<<<<<< HEAD
-            'FrecCardiaca' => ['required', 'numeric' ],
-            'FrecRespiratoria' => ['required', 'numeric' ],
-            'PresionSistolica' => ['required', 'numeric' ],
-            'PresionDiastolica' => ['required', 'numeric' ],
-        ];
-
-
-=======
             'FrecCardiaca' => [ 'nullable', 'numeric' ],
             'FrecRespiratoria' => ['required', 'numeric' ],
             'PresionSistolica' => ['nullable', 'numeric' ],
             'PresionDiastolica' => ['nullable', 'numeric' ],
         ];
 
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
         $rules = $this->validarValoresNormales($rules);
 
         return $rules;
@@ -75,14 +55,10 @@ class TriajeRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-<<<<<<< HEAD
-
-=======
                 $atencion = Atencion::find($this->IdAtencion);
                 if( $atencion->FechaIngreso->format('Y-m-d') !== now()->format('Y-m-d')){
                     // $validator->errors()->add("TriajeFecha", "No es posible agregar los datos, debido a que la fecha de la cita es diferente a la fecha actual");
                 }
->>>>>>> d87789dd13b8195098de718508e9f660f37495cf
             });
         }
     }
