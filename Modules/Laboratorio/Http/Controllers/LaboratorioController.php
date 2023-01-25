@@ -11,6 +11,7 @@ use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Ramsey\Uuid\Uuid;
 
 class LaboratorioController extends Controller
 {
@@ -197,5 +198,48 @@ class LaboratorioController extends Controller
         $atenciones = $atenciones->paginate($pageSize);
 
         return ['status' => 200, 'message' => 'OK', 'resultado' => $atenciones ?? []];
+    }
+
+
+
+    public function generateImg()
+    {
+        $user_name = auth()->user()->FullName;
+        // Crea una nueva imagen en blanco
+        $im = imagecreate(1000, 1500);
+
+        // Establece el color de fondo
+        $fondo = imagecolorallocate($im, 255, 255, 255);
+
+        // Establece el color del texto
+        $texto = imagecolorallocate($im, 0, 0, 0);
+
+        //repetor una misma palabra tres veces por fila y 40 por columna
+        $user_name = str_repeat($user_name. "   ", 5);
+
+        foreach (range(1, 100) as $value) {
+            // Escribe el texto en la imagen
+            imagestring($im, 5, 10, $value * 20, $user_name, $texto);
+        }
+        // Escribe el texto en la imagen
+        //imagestring($im, 5, 10, 30, $user_name, $texto);
+
+        //uuid name
+        $uuid = Uuid::uuid4();
+
+        // Guarda la imagen en el servidor
+        imagepng($im, "$uuid.png");
+
+        // Libera la memoria utilizada por la imagen
+        imagedestroy($im);
+
+        //delete after stream
+        //return response()->file('watermark.png', ['Content-Type' => 'image/png'])->deleteFileAfterSend(true);
+        return response()->stream(function () use($uuid){
+            readfile("$uuid.png");
+        }, 200, [
+            'Content-Type' => 'image/png',
+            'Content-Disposition' => 'inline; filename="imagen.png"',
+        ]);
     }
 }
