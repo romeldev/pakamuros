@@ -11,5 +11,6 @@
     "Repo": true,
     "Caja": true,
     "AddEsTriajeColumnServiciosTable": true,
-    "AlterTriajesTable": true
+    "AlterTriajesTable": true,
+    "Farmacia": true
 }
