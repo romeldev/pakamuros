@@ -168,7 +168,7 @@ class OrdenLaboratorioController extends Controller
     public function ExportPDF(OrdenLaboratorio $orden, Request $request)
     {
         $user = Auth::user();
-        $usuarioGenera = $user->Nombres . ' ' . $user->ApellidoPaterno . ' ' . $user->ApellidoMaterno;
+        $usuarioGenera = $user->FullName;
         $onlyview = (bool)$request->onlyview ?? false;
         $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
         $idOrden = $orden->IdOrdenLaboratorio;
@@ -184,7 +184,12 @@ class OrdenLaboratorioController extends Controller
 
 
         $pdf = new MPDFClass();
-        $onlyview && $pdf->getMpdf()->SetWatermarkText($usuarioGenera, 0.2);
+        if (!$onlyview) {
+            $watermark = $user->generateWatermark(true);
+            $pdf->getMpdf()->SetWatermarkImage($watermark, 0.18, 'P', 'P');
+        } else {
+            $pdf->getMpdf()->SetWatermarkImage(asset("img/hosp-svg.jpg"), 0.1, 'F', 'P');
+        }
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . "Generado por: " . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $pageBreaker = true;
@@ -245,9 +250,11 @@ class OrdenLaboratorioController extends Controller
         $items = $query->get()
             ->groupBy('areaLaboratorio.Nombre');
 
-        $usuarioGenera = $user->Nombres . ' ' . $user->ApellidoPaterno . ' ' . $user->ApellidoMaterno;
+        $usuarioGenera = $user->FullName;
         $pdf = new MPDFClass();
-        $pdf->getMpdf()->SetWatermarkText($usuarioGenera, 0.2);
+        $watermark = $user->generateWatermark(true);
+        $pdf->getMpdf()->SetWatermarkImage($watermark, 0.18, 'P', 'P');
+        //set watermark
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|Generado por: ' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         $pageBreaker = true;
@@ -295,6 +302,7 @@ class OrdenLaboratorioController extends Controller
     public function CustomReports(Request $request)
     {
         $idOrden = $request->idordenlaboratorio;
+        $user = Auth::user();
         $custom_view = $request->custom_view;
         $orden = OrdenLaboratorio::without(['areas', 'customviews'])->find($idOrden);
         $idexamen = $request->idexamen;
@@ -308,9 +316,10 @@ class OrdenLaboratorioController extends Controller
 
 
         $cantSinPlantilla = count($items);
-        $usuarioGenera = Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $usuarioGenera = $user->FullName;
         $pdf = new MPDFClass();
-        $pdf->getMpdf()->SetWatermarkText($usuarioGenera, 0.2);
+        $watermark = $user->generateWatermark(true);
+        $pdf->getMpdf()->SetWatermarkImage($watermark, 0.18, 'P', 'P');
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|Generado por: ' . $usuarioGenera . '|Pagina{PAGENO} de {nbpg}');
         $p_area = null;
@@ -335,7 +344,7 @@ class OrdenLaboratorioController extends Controller
                 $pdf->loadView('pdf.laboratorio.custom_view.' . $plantilla->custom_view, compact('orden', 'plantilla', 'akey', 'area', 'num'));
             }
         }
-        Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Reporte_Personalizado', $orden->IdOrdenLaboratorio, json_encode($request->all()));
+        Auditoria::Registrar($user->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Reporte_Personalizado', $orden->IdOrdenLaboratorio, json_encode($request->all()));
         $pdf->getMpdf()->showWatermarkImage = true;
         $pdf->stream();
     }

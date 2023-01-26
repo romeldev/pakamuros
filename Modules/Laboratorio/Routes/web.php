@@ -1,5 +1,5 @@
 <?php
-Route::get('laboratorio/generate_img', 'LaboratorioController@generateImg');
+Route::get('laboratorio/generate_img', 'LaboratorioController@generateWatermark');
 Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
 
     Route::group(['prefix' => 'reports', 'namespace' => 'Reports'], function () {

@@ -202,44 +202,15 @@ class LaboratorioController extends Controller
 
 
 
-    public function generateImg()
+    public static function generateCustomWatermark($text, $font, $fontSize, $fontColor, $angle, $opacity, $x, $y)
     {
-        $user_name = auth()->user()->FullName;
-        // Crea una nueva imagen en blanco
-        $im = imagecreate(1000, 1500);
-
-        // Establece el color de fondo
-        $fondo = imagecolorallocate($im, 255, 255, 255);
-
-        // Establece el color del texto
-        $texto = imagecolorallocate($im, 0, 0, 0);
-
-        //repetor una misma palabra tres veces por fila y 40 por columna
-        $user_name = str_repeat($user_name. "   ", 5);
-
-        foreach (range(1, 100) as $value) {
-            // Escribe el texto en la imagen
-            imagestring($im, 5, 10, $value * 20, $user_name, $texto);
-        }
-        // Escribe el texto en la imagen
-        //imagestring($im, 5, 10, 30, $user_name, $texto);
-
-        //uuid name
-        $uuid = Uuid::uuid4();
-        $path = storage_path("app/watermark/$uuid.png");
-        // Guarda la imagen en el servidor
-        imagepng($im, $path);
-
-        // Libera la memoria utilizada por la imagen
-        imagedestroy($im);
-
-        //delete after stream
-        //return response()->file('watermark.png', ['Content-Type' => 'image/png'])->deleteFileAfterSend(true);
-        return response()->stream(function () use($path){
-            readfile($path);
-        }, 200, [
-            'Content-Type' => 'image/png',
-            'Content-Disposition' => 'inline; filename="imagen.png"',
-        ]);
+        $uuid = Uuid::uuid4().'.png';
+        $path = storage_path("app/public/watermark/$uuid");
+        $image = imagecreatefrompng('watermark.png');
+        $color = imagecolorallocatealpha($image, $fontColor[0], $fontColor[1], $fontColor[2], $opacity);
+        imagettftext($image, $fontSize, $angle, $x, $y, $color, $font, $text);
+        imagepng($image, $path);
+        imagedestroy($image);
+        return $uuid;
     }
 }

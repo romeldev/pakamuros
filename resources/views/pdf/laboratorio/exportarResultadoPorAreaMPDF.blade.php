@@ -2,7 +2,7 @@
 <html lang="es">
 
 <body>
-    <watermarkimage src="{{ public_path('img/hosp-svg.jpg') }}" alpha="0.1" size="140,80" />
+    <!--<watermarkimage src="{{ public_path('img/hosp-svg.jpg') }}" alpha="0.1" size="140,80" />-->
     @php
         $num = 0;
         $area = null;
