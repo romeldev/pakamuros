@@ -110,11 +110,11 @@ export default {
             }
             return _return;
         }
-        Vue.prototype.canReportGroup = function (value) {
+        Vue.prototype.$canReportGroup = function (value) {
             const report_permissions = store.getters.GET_REPORT_PERMISSIONS;
             var _return = false;
             for (var i = 0; i < report_permissions.length; i++) {
-                if (report_permissions[i].MODULO === value) {
+                if (report_permissions[i].MODULO === value.toUpperCase()) {
                     _return = true;
                     break;
                 }

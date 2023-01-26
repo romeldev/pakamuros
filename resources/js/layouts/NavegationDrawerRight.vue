@@ -6,7 +6,7 @@
         :key="i"
         :value="false"
         :prepend-icon="grupo.icon"
-        v-if="canReportGroup(grupo.clave)"
+        v-if="$canReportGroup(grupo.clave)"
         :no-action="noAction"
       >
         <template v-slot:activator>

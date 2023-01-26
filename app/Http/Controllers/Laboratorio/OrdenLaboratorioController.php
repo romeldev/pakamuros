@@ -185,7 +185,7 @@ class OrdenLaboratorioController extends Controller
 
         $pdf = new MPDFClass();
         if ($onlyview) {
-            $watermark = $user->generateWatermark(true);
+            $watermark = $user->generateWatermark();
             $pdf->getMpdf()->SetWatermarkImage($watermark, 0.18, 'P', 'P');
         } else {
             $pdf->getMpdf()->SetWatermarkImage(asset("img/hosp-svg.jpg"), 0.1, 'F', 'P');
@@ -252,7 +252,7 @@ class OrdenLaboratorioController extends Controller
 
         $usuarioGenera = $user->FullName;
         $pdf = new MPDFClass();
-        $watermark = $user->generateWatermark(true);
+        $watermark = $user->generateWatermark();
         $pdf->getMpdf()->SetWatermarkImage($watermark, 0.18, 'P', 'P');
         //set watermark
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
@@ -318,7 +318,7 @@ class OrdenLaboratorioController extends Controller
         $cantSinPlantilla = count($items);
         $usuarioGenera = $user->FullName;
         $pdf = new MPDFClass();
-        $watermark = $user->generateWatermark(true);
+        $watermark = $user->generateWatermark();
         $pdf->getMpdf()->SetWatermarkImage($watermark, 0.18, 'P', 'P');
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|Generado por: ' . $usuarioGenera . '|Pagina{PAGENO} de {nbpg}');
