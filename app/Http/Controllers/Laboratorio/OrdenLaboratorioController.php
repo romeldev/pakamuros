@@ -184,7 +184,7 @@ class OrdenLaboratorioController extends Controller
 
 
         $pdf = new MPDFClass();
-        if (!$onlyview) {
+        if ($onlyview) {
             $watermark = $user->generateWatermark(true);
             $pdf->getMpdf()->SetWatermarkImage($watermark, 0.18, 'P', 'P');
         } else {
