@@ -17,6 +17,8 @@ class CreateInterconsultaDiagnosticosTable extends Migration
             $table->foreignId('IdInterconsulta')->constrained('interconsultas', 'IdInterconsulta');
             $table->foreignId('IdDiagnostico');
             $table->foreignId('IdSubclasificacionDx');
+            $table->integer('Tipo')->nullable();
+            
             $table->primary(['IdInterconsulta', 'IdDiagnostico']);
         });
     }
