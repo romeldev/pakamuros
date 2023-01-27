@@ -46,7 +46,7 @@ class IngresosController extends Controller
     private function getRecords($periodo, $request)
     {
         $data = Atencion::selectRaw("Atenciones.*,AUD.FechaHora as fecha_reg, EMP.ApellidoPaterno + ' ' + EMP.ApellidoMaterno + ' '+ EMP.Nombres AS empleado_text")
-            ->with(['fuenteFinanciamiento_sgh', 'paciente', 'estancias.servicio','datosAdicionales.SeguroSis','origen'])
+            ->with(['fuenteFinanciamiento_sgh', 'paciente', 'estancias.servicio','datosAdicionales','origen'])
             ->LeftJoin('FacturacionCuentasAtencion as FCA', 'Atenciones.IdAtencion', '=', 'FCA.IdCuentaAtencion')
             ->LeftJoin('Empleados as EMP',  'FCA.IdUsuarioCrea', '=', 'EMP.IDEmpleado')
             ->join('Auditoria as AUD', function ($join) use ($request) {
