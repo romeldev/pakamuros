@@ -35,22 +35,18 @@ class IngresosController extends Controller
     }
     public function download(Request $request, string $type)
     {
+        ini_set("pcre.backtrack_limit", "9999999");
         $periodo = (new PeriodoHelper($request->all()))->getPeriod('Y-m-d H:i:s');
         $dataQ = $this->getRecords($periodo, $request);
         $resources['records'] = AdmisionResource::collection($dataQ->get())->toArray($request);
-        //dd($resources);
         $resources['headers'] = $this->headersExcel();
-        return (new CommonExport)->resources($resources)->download('Admisiones' . Carbon::now() . '.xlsx');
+
+        return (new CommonExport)->resources($resources)->download('Ingresos' . Carbon::now() . '.xlsx');
     }
     private function getRecords($periodo, $request)
     {
-        /*$data = Atencion::whereHas('tipoServicio', function ($query) {
-            $query->whereIn('IdTipoServicio', [2, 4]);
-        })->OrderBy('IdAtencion', 'desc');*/
-        //dd($periodo);
-
         $data = Atencion::selectRaw("Atenciones.*,AUD.FechaHora as fecha_reg, EMP.ApellidoPaterno + ' ' + EMP.ApellidoMaterno + ' '+ EMP.Nombres AS empleado_text")
-            ->with(['fuenteFinanciamiento_sgh', 'paciente', 'estancias.servicio','datosAdicionales.SeguroSis'])
+            ->with(['fuenteFinanciamiento_sgh', 'paciente', 'estancias.servicio','datosAdicionales.SeguroSis','origen'])
             ->LeftJoin('FacturacionCuentasAtencion as FCA', 'Atenciones.IdAtencion', '=', 'FCA.IdCuentaAtencion')
             ->LeftJoin('Empleados as EMP',  'FCA.IdUsuarioCrea', '=', 'EMP.IDEmpleado')
             ->join('Auditoria as AUD', function ($join) use ($request) {
@@ -82,12 +78,14 @@ class IngresosController extends Controller
             ['text' => "N° Cuenta", 'value' => "IdAtencion"],
             ['text' => "Paciente", 'value' => "PacienteFullName"],
             ['text' => "H.C.", 'value' => "hc"],
+            ['text' => "Origen", 'value' => "origenText"],
             ['text' => "F. Ingreso", 'value' => "FechaIngreso"],
             ['text' => "S. Ingreso", 'value' => "ServicioIngresoText"],
             ['text' => "", 'value' => "TipoServicioText"],
             ['text' => "F. Egreso", 'value' => "FechaEgreso"],
             ['text' => "Alta", 'value' => "tipoAlta"],
             ['text' => "Plan", 'value' => "FuenteFinanciamiento"],
+            ['text' => "DescripcionSis", 'value' => "DescripcionSis"],
             ['text' => "Estado Cuenta", 'value' => "Estado"],
             ['text' => "Usuario Registro", 'value' => "empleado_text"],
             ['text' => "Fecha Registro", 'value' => "FechaCreacion"],

@@ -16,6 +16,7 @@ class AdmisionResource extends JsonResource
     public function toArray($request)
     {
         $paciente = $this->paciente;
+        $origen = $this->origen;
         $adicionales = $this->datosAdicionales;
         $SeguroSis = needle($adicionales)->SeguroSis;
         $facturacionCuentasAtencion = $this->facturacionCuentasAtencion;
@@ -57,6 +58,7 @@ class AdmisionResource extends JsonResource
             "tipoAlta" => needle($tipoAlta)->Descripcion,
             "estancias" => $estancias,
             "empleado_text" => $this->empleado_text,
+            "origenText"  => needle($origen)->Descripcion,
             "FechaCreacion" => dateFormat($this->fecha_reg, 'Y-m-d H:i'),
         ];
         return parent::toArray($request);

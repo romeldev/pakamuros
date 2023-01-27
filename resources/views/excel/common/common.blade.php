@@ -21,7 +21,7 @@ $records = $resources['records'];
                 <tr>
                     @foreach ($headers as $header)
                     @php
-                        $header = needle($header)->text ?? $header;
+                        $header = needle($header)->value ?? $header;
                     @endphp
                         <td>{{ needle($record)->{$header} }}</td>
                     @endforeach

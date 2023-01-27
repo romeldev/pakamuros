@@ -245,6 +245,12 @@ export default {
         value: "hc",
       },
       {
+        text: "Origen",
+        align: "start",
+        sortable: false,
+        value: "origenText",
+      },
+      {
         text: "F. Ingreso",
         align: "start",
         sortable: false,

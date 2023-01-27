@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Admision\FacturacionCuentaAtencion;
 use App\Models\Admision\TipoAlta;
 use App\Models\Admision\TipoEdad;
+use App\SIGH\Models\Maestra\OrigenAtencion;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Hospitalizacion\Entities\AtencionEstanciaHospitalaria;
 
@@ -94,6 +95,10 @@ class Atencion extends Model
     public function tipoEdad()
     {
         return $this->belongsTo(TipoEdad::class, 'IdTipoEdad', 'IdTipoEdad');
+    }
+
+    public function origen(){
+        return $this->belongsTo(OrigenAtencion::class, 'IdOrigenAtencion', 'IdOrigenAtencion');
     }
 
     public function getFechaHoraIngresoAttribute()
