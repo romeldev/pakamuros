@@ -104,7 +104,7 @@ export default {
                 { text: 'EVOLUCION', path: 'emer.atencion.evoluciones', icon: 'mdi-chart-line-variant' },
                 { text: 'DERIVACION', path: 'emer.atencion.derivacion', icon: 'mdi-swap-horizontal' },
                 // { text: 'ENFERMERIA', path: 'emer.atencion.enfermeria', icon: 'mdi-bed' },
-                // { text: 'INTERCONSULTAS', path: 'emer.atencion.interconsultas', icon: 'mdi-handshake' },
+                { text: 'INTERCONSULTAS', path: 'emer.atencion.interconsultas', icon: 'mdi-handshake' },
             ],
             selectedItem: null,
         }

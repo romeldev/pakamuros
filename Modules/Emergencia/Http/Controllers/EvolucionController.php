@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\Evolucion;
+use App\SIGH\Models\Common\EvolucionPrescripcion;
 use App\SIGH\Negocios\EvolucionAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\EvolucionRequest;
 use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Resources\EvolucionPrescripcionHistorialResource;
+use Modules\Emergencia\Http\Resources\EvolucionPrescripcionResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaDetalleResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaResource;
 use Modules\Emergencia\Http\Resources\EvolucionResource;
@@ -24,6 +26,8 @@ class EvolucionController extends Controller
             'SecuenciaEstancia' => 'required',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        
 
         $data = Evolucion::where([
             'IdAtencion' => $request->IdAtencion,
@@ -92,15 +96,26 @@ class EvolucionController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $data = Evolucion::with([
-            'prescripcion' => function($query){
-                $query->with([
-                    'prescripcion',
-                    'medico.empleado',
-                ]);
-            },
-        ])->where('IdAtencion', $request->IdAtencion)->get();
-        return EvolucionPrescripcionHistorialResource::collection($data);
+        $data = EvolucionPrescripcion::whereHas('evolucion', function ($query) use ($request) {
+            $query->where('IdAtencion', $request->IdAtencion);
+        })
+        ->with(['evolucion' => function($query){
+            return $query->with(['medico.empleado']);
+        }])
+        ->get()
+        ->sortByDesc('evolucion.Fecha');
+        
+        return EvolucionPrescripcionResource::collection($data);
+
+
+        // $data = Evolucion::whereHas('prescripcion')
+        // ->with([
+        //     'prescripcion',
+        //     'medico.empleado',
+        // ])->where('IdAtencion', $request->IdAtencion)
+        // ->orderBy('Fecha', 'desc')
+        // ->get();
+        // return EvolucionPrescripcionHistorialResource::collection($data);
     }
 
     public function recetasPrevias(Request $request, Evolucion $evolucion)

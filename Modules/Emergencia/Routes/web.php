@@ -1,18 +1,5 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
-
-use App\Classes\RENIEC;
-
 Route::prefix('emergencia')->group(function() {
 
     Route::get('/common', 'CommonController@index');
@@ -44,10 +31,10 @@ Route::prefix('emergencia')->group(function() {
     Route::apiResource('/pre/admisiones', 'PreAdmisionController')->only(['index', 'store', 'update', 'show', 'destroy']);
 
 
-    Route::get('/admision/atenciones', 'AtencionControllerOId@atenciones');
-    Route::get('/admision/atenciones/{IdAtencion}', 'AtencionControllerOId@show');
-    Route::get('/admision/meta', 'AtencionControllerOId@metaData');
-    Route::get('/admision/buscar-paciente', 'AtencionControllerOId@buscarPaciente');
+    Route::get('/admision/atenciones', 'AtencionController@atenciones');
+    Route::get('/admision/atenciones/{IdAtencion}', 'AtencionController@show');
+    Route::get('/admision/meta', 'AtencionController@metaData');
+    Route::get('/admision/buscar-paciente', 'AtencionController@buscarPaciente');
 
 
 
@@ -63,6 +50,7 @@ Route::prefix('emergencia')->group(function() {
     // Route::apiResource('/atenciones', 'AtencionController')->parameters([
     //     'atenciones' => 'atencion'
     // ]);
+    Route::get('/atenciones', 'AtencionController@index');
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');
     Route::get('/atenciones/{atencion}/info-estancias', 'AtencionController@infoEstancias');
     Route::get('/atenciones/{atencion}/show-in-consulta', 'AtencionController@showInConsulta');
@@ -106,8 +94,6 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/receta-farms/{recetaFarm}/ticket', 'RecetaFarmController@ticket');
     Route::get('/receta-farms/{recetaFarm}/prescripcion', 'RecetaFarmController@prescripcion');
 
-
-
     // SOLICITUDES
     Route::get('/solicitud-procedimientos', 'SolicitudProcController@index');
     Route::put('/solicitud-procedimientos', 'SolicitudProcController@update');
@@ -119,16 +105,14 @@ Route::prefix('emergencia')->group(function() {
     Route::apiResource('/atencion-diagnosticos', 'AtencionDiagnosticoController')->parameters([
     ]);
 
-    // ESTANCIAS
+    // ESTANCIAS (OK)
     Route::apiResource('/estancias', 'EstanciaController')->parameters([
         'estancias' => 'estancia'
     ])->only(['index', 'store', 'show', 'destroy']);
     Route::put('/estancias/{estancia}/receive', 'EstanciaController@receive');
 
 
-
-
-    // VISITAS ENFERMERIA
+    // VISITAS ENFERMERIA (DEPRECATED)
     Route::apiResource('/atenciones/{IdCuenta}/visitas-enfermeria', 'VisitaEnfermeriaController');
     Route::get('/atenciones/{IdCuenta}/visitas-enfermeria/admin/medicamentos', 'VisitaEnfermeriaController@adminMedicamentos');
     Route::get('/atenciones/{IdCuenta}/visitas-enfermeria/data/sv', 'VisitaEnfermeriaController@getDataSV');
@@ -142,6 +126,10 @@ Route::prefix('emergencia')->group(function() {
 
     Route::apiResource('/evolucion-prescripciones', 'EvolucionPrescripcionController')->parameters([
         'evolucion-prescripciones' => 'evolucionPrescripcion'
+    ]);
+
+    Route::apiResource('/evolucion-dietas', 'EvolucionDietaController')->parameters([
+        'evolucion-dietas' => 'evolucionDieta'
     ]);;
 
     Route::apiResource('/evolucion-diagnosticos', 'EvolucionDiagnosticoController')->parameters([

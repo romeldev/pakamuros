@@ -2,11 +2,7 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
-use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Diagnostico;
-use App\SIGH\Models\Common\Evolucion;
 use Illuminate\Foundation\Http\FormRequest;
-use sghTiposDiagnostico;
 
 class EvolucionPrescripcionRequest extends FormRequest
 {
@@ -37,7 +33,7 @@ class EvolucionPrescripcionRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                
+
             });
         }
     }

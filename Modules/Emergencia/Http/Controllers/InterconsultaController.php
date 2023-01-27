@@ -28,7 +28,7 @@ class InterconsultaController extends Controller
         DB::connection()->beginTransaction();
         try {
             $interconsulta = (new Interconsulta())->saveData($request);
-            // return new InterconsultaResource($interconsulta);
+            return new InterconsultaResource($interconsulta);
             DB::connection()->commit();
             return new InterconsultaResource($interconsulta);
         } catch (\Exception $e) {

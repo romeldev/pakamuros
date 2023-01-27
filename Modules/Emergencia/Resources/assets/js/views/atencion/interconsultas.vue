@@ -3,7 +3,8 @@
         <Interconsultas ref="Interconsultas"
             :IdTipoServicio="IdTipoServicio"
             :IdAtencion="atencion.IdAtencion"
-            :IdEstancia="estanciaActual.IdEstancia"
+            :IdServicioS="estanciaActual.IdServicio"
+            :IdPaciente="atencion.IdPaciente"
         />
     </div>
 </template>

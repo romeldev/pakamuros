@@ -3,7 +3,7 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }}
+                {{ title }} {{ form.IdEvolucion }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -25,7 +25,7 @@
                             Diagnosticos
                         </v-tab>
                         <v-tab href="#tab-prescripcion" :disabled="action=='create'">
-                            <v-icon left>mdi-prescripcion</v-icon>
+                            <v-icon left>mdi-prescription</v-icon>
                             Prescripcion
                         </v-tab>
                         <v-tab href="#tab-dietas" :disabled="action=='create'">
@@ -38,7 +38,7 @@
                         </v-tab>
                         <v-tab href="#tab-procedimientos" :disabled="action=='create'">
                             <v-icon left>mdi-file-move-outline</v-icon>
-                            Procedimientos
+                            Apoyo Diagnostico
                         </v-tab>
                         <!-- <v-tab href="#tab-indicaciones" :disabled="action=='create'">
                             Indicaciones Medicas
@@ -128,6 +128,7 @@
 
                             </v-row>
                         </v-tab-item>
+
                         <v-tab-item value="tab-diagnosticos" eager>
                             <EvolucionDiagnosticos ref="EvolucionDiagnosticos" class="m-3"
                                 :IdAtencion="IdAtencion"
@@ -137,16 +138,26 @@
                             />
                         </v-tab-item>
 
-                        <v-tab-item value="tab-medicamentos" eager class="p-3">
-                            <EvolucionMedicamentos ref="EvolucionMedicamentos" :IdEvolucion="form.IdEvolucion" />
+                        <v-tab-item value="tab-prescripcion" eager class="p-3">
+                            <EvolucionPrescripcion ref="EvolucionPrescripcion"
+                                :IdEvolucion="form.IdEvolucion"
+                                :IdAtencion="form.IdAtencion"
+                            />
+                        </v-tab-item>
+
+                        <v-tab-item value="tab-dietas" eager class="p-3">
+                            <EvolucionDietas ref="EvolucionDietas"
+                                :IdEvolucion="form.IdEvolucion"
+                                :IdAtencion="form.IdAtencion"
+                            />
                         </v-tab-item>
 
                         <v-tab-item value="tab-procedimientos" eager class="p-3">
                             <EvolucionProcedimientos ref="EvolucionProcedimientos" :IdEvolucion="form.IdEvolucion" />
                         </v-tab-item>
 
-                        <v-tab-item value="tab-precripcion" eager class="p-3">
-                            <EvolucionPrescripcion ref="EvolucionPrescripcion" :IdEvolucion="form.IdEvolucion" />
+                        <v-tab-item value="tab-medicamentos" eager class="p-3">
+                            <EvolucionMedicamentos ref="EvolucionMedicamentos" :IdEvolucion="form.IdEvolucion" />
                         </v-tab-item>
 
                         <!-- <v-tab-item value="tab-medicamentos" eager class="p-3">
@@ -203,6 +214,7 @@ import Indicaciones from './Indicaciones.vue'
 import EvolucionMedicamentos from './EvolucionMedicamentos.vue'
 import EvolucionProcedimientos from './EvolucionProcedimientos.vue'
 import EvolucionPrescripcion from './EvolucionPrescripcion.vue'
+import EvolucionDietas from './../EvolucionDieta/Index.vue'
 
 export default {
     components: {
@@ -213,12 +225,10 @@ export default {
         EvolucionMedicamentos,
         EvolucionProcedimientos,
         EvolucionPrescripcion,
+        EvolucionDietas,
     },
     props: {
         IdAtencion: { type: Number },
-        IdTipoFinanciamiento: { type: Number },
-        IdCuenta: { type: Number },
-
         IdEstanciaActual: { type: Number },
     },
     data() {
@@ -297,6 +307,8 @@ export default {
                 itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
                 this.form.fill(itemTmp)
                 this.loadDiagnosticos()
+                this.loadPrescripcion()
+                this.loadDietas()
                 // this.loadRecetas()
             }else{
                 this.form.IdAtencion = itemTmp.IdAtencion
@@ -311,6 +323,17 @@ export default {
         loadDiagnosticos() {
             this.$nextTick(() => {
                 this.$refs.EvolucionDiagnosticos.getData(this.form.IdEvolucion)
+            })
+        },
+
+        loadPrescripcion() {
+            this.$nextTick(() => {
+                this.$refs.EvolucionPrescripcion.getHistorialEvoluciones()
+            })
+        },
+        loadDietas() {
+            this.$nextTick(() => {
+                this.$refs.EvolucionDietas.getData()
             })
         },
 
@@ -333,7 +356,8 @@ export default {
             this.action = null,
             this.item = null,
             this.index = null,
-            this.dialog = false
+            this.dialog = false,
+            this.$refs.EvolucionPrescripcion.clearForm()
         },
 
         async getMeta() {

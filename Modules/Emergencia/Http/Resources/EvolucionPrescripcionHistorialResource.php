@@ -17,7 +17,7 @@ class EvolucionPrescripcionHistorialResource extends JsonResource
         return [
             'IdEvolucion' => $this->IdEvolucion,
             'IdPrescripcion' => $this->prescripcion->IdPrescripcion,
-            'Descripcion' => $this->prescripcion->Descripcion,
+            'Prescripcion' => $this->prescripcion->Descripcion,
 
             'EvolucionFecha' => $this->Fecha,
             'EvolucionMedico' => $this->medico->empleado->ApellidosNombres,

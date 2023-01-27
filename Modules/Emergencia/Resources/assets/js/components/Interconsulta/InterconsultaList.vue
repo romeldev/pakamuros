@@ -3,6 +3,8 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
+
+
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3" x-small color="primary" @click="openForm('create', null)">
                 <v-icon small left>mdi-plus</v-icon> Nueva
@@ -54,7 +56,8 @@ export default {
     props: {
         IdTipoServicio: { type: Number },
         IdAtencion: { type: Number },
-        IdEstancia: { type: Number },
+        IdServicioS: { type: Number },
+        IdPaciente: { type: Number },
     },
 
     data() {
@@ -65,10 +68,12 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdInterconsulta' },
-                { text: 'Fecha', value: 'FechaSolicitud' },
-                { text: 'Estado', value: 'EstadoItem', align: 'center' },
-                { text: 'Servicio', value: 'Servicio' },
-                { text: 'Medico', value: 'Medico' },
+                { text: 'Fecha Solicitud', value: 'FechaS' },
+                { text: 'Especialidad Solicitante', value: 'EspecialidadS' },
+                { text: 'Medico Solicitante', value: 'MedicoS' },
+                { text: 'Especialidad Interconsulta', value: 'EspecialidadR' },
+                { text: 'Motivo', value: 'InterconsultaMotivo' },
+                { text: 'Estado', value: 'EstadoItem' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -84,12 +89,9 @@ export default {
         openForm(action='create', item=null, index=null) {
             if(action=='create') {
                 item = {
-                    IdInterconsulta: null,
                     IdAtencion: this.IdAtencion,
-                    IdEstancia: this.IdEstancia,
-                    MotivoSolicitud: null,
-                    IdServicio: null,
-                    IdMedico: null,
+                    IdPaciente: this.IdPaciente,
+                    IdServicioS: this.IdServicioS,
                 }
             }
             this.$emit('click:crud',{action, item, index})
@@ -103,7 +105,8 @@ export default {
                 }
                 const {data} = await axios.get('/emergencia/interconsultas', {params})
                 this.items = data.data
-                this.$emit('update:diagnosticos', this.items)
+
+                console.log(this.items)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -113,8 +116,6 @@ export default {
 
 
         updateItem({action, item, index}){
-            // console.log({action, item, index})
-            // console.log('updateItem', item)
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
@@ -122,7 +123,6 @@ export default {
             } else if(action=='edit'){
                 this.items.splice(index, 1, item)
             }
-            this.$emit('update:diagnosticos', this.items)
         },
     }
 }

@@ -252,4 +252,9 @@ class CommonController extends Controller
         // ])->displaySelect();
         return response()->json(['data' => $data]);
     }
+
+    public function getMetaSignosVitalesForm($request) {
+        $data['valoresNormales'] = TriajeValorNormal::all();
+        return response()->json($data);
+    }
 }

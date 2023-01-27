@@ -14,7 +14,7 @@
                     Cuenta: #{{atencion.IdCuenta}}
                 </v-chip>
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" class="d-flex">
                 <v-icon
                     v-if="atencion.paciente.IdTipoSexo"
                     :color="paciente.IdTipoSexo==1? 'blue': 'pink'"
@@ -26,12 +26,12 @@
                 </span>
             </v-col>
 
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" >
                 Servicio: {{ estanciaActual.Servicio }}
             </v-col>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" class="d-flex">
                 <v-icon left color="info">mdi-doctor</v-icon>
-                {{ estanciaActual.MedicoRecibe }}
+                {{ estanciaActual.MedicoRecibe }} ({{estanciaActual.IdMedicoRecibe}})
             </v-col>
             <!-- <pre>{{estanciaActual}}</pre> -->
         </v-row>

@@ -16,15 +16,20 @@ class CreateInterconsultasTable extends Migration
         Schema::create('interconsultas', function (Blueprint $table) {
             $table->id('IdInterconsulta');
             $table->foreignId('IdAtencion');
+            $table->foreignId('IdPaciente');
             $table->integer('Estado');
-            $table->foreignId('IdEstancia');
-            $table->foreignId('IdServicio');
-            $table->foreignId('IdMedico');
-            $table->text('MotivoSolicitud')->nullable();
-            $table->text('MotivoRespuesta')->nullable();
-            $table->datetime('FechaSolicitud');
-            $table->datetime('FechaRespuesta')->nullable();
-            $table->json('Consulta')->nullable();
+
+            $table->foreignId('IdServicioS');
+            $table->foreignId('IdEspecialidadS');
+            $table->foreignId('IdMedicoS');
+            $table->text('ResumenS')->nullable();
+            $table->foreignId('IdInterconsultaMotivo')->constrained('interconsulta_motivos', 'IdInterconsultaMotivo');;
+            $table->datetime('FechaS');
+
+            $table->foreignId('IdEspecialidadR')->nullable();
+            $table->foreignId('IdMedicoR')->nullable();
+            $table->datetime('FechaR')->nullable();
+            $table->text('ConsultaR')->nullable();
         });
     }
 

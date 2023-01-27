@@ -20,7 +20,7 @@ class EvolucionPrescripcionController extends Controller
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $data = EvolucionPrescripcion::where('IdEvolucion', $request->IdEvolucion)
-        ->with(['evolucion'])
+        ->with(['evolucion.medico.empleado'])
         ->get();
 
         return EvolucionPrescripcionResource::collection($data);
@@ -53,7 +53,6 @@ class EvolucionPrescripcionController extends Controller
         try {
             $evolucionPrescripcion->IdEvolucion = $request->IdEvolucion;
             $evolucionPrescripcion->Descripcion = $request->Descripcion;
-            $evolucionPrescripcion->save();
             $evolucionPrescripcion->save();
             // return new EvolucionPrescripcionResource($evolucionPrescripcion);
             DB::commit();

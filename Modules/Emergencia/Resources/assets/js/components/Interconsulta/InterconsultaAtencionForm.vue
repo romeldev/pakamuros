@@ -91,7 +91,7 @@ export default {
 
             this.form.fill(itemTmp)
 
-           
+
         },
 
         closeForm() {
@@ -123,9 +123,9 @@ export default {
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/interconsultas`: `/emergencia/interconsultas/${this.form.IdInterconsulta}`
                 const {data} = await this.form.submit(method, url)
-               
+
                 this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
-               
+
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

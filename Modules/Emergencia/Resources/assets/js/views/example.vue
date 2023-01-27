@@ -1,7 +1,8 @@
 <template>
     <div>
         <!-- <Alta ref="Alta" /> -->
-        <EvolucionPrescripcion ref="EvolucionPrescripcion" :IdEvolucion="1" :IdAtencion="400060" />
+        <!-- <EvolucionPrescripcion ref="EvolucionPrescripcion" :IdEvolucion="1" :IdAtencion="400063" /> -->
+        <EvolucionDietas ref="EvolucionDietas" :IdEvolucion="1" :IdAtencion="400063" />
     </div>
 </template>
 
@@ -11,10 +12,19 @@
 // import Alta from './../components/Alta/Index.vue'
 import EvolucionPrescripcion from './../components/Evolucion/EvolucionPrescripcion.vue'
 
+import EvolucionDietas from './../components/EvolucionDieta/Index.vue'
+
 export default {
     components: {
         // AtencionDashboard,
-        EvolucionPrescripcion,
+        // EvolucionPrescripcion,
+        EvolucionDietas,
+    },
+
+    data(){
+        return {
+
+        }
     },
 
     mounted() {
@@ -22,9 +32,10 @@ export default {
         //     this.$refs.Alta.openForm(373403)
         // })
 
-        // this.$nextTick(() => {
-            this.$refs.EvolucionPrescripcion.getHistorialEvoluciones()
-        // })
+        this.$nextTick(() => {
+            // this.$refs.EvolucionPrescripcion.getHistorialEvoluciones()
+            this.$refs.EvolucionDietas.getData()
+        })
     }
 
 }

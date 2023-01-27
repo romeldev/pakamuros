@@ -32,7 +32,8 @@ export default {
     getters: {
         GET_APPNAME: (state) => state.appname,
         GET_ESTANCIA_ACTUAL: (state) => {
-            return state.estancias.at(-1) ||{}
+            return state.estancias.at(0) ||{}
+            // return state.estancias.at(-1) ||{}
         }
     },
 

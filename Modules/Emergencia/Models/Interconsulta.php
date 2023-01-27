@@ -3,9 +3,10 @@
 namespace Modules\Emergencia\Models;
 
 use App\Models\ModelBase;
-use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\Especialidad;
+use App\SIGH\Models\Maestra\InterconsultaMotivo;
 
 class Interconsulta extends ModelBase {
 
@@ -16,20 +17,25 @@ class Interconsulta extends ModelBase {
     public $timestamps = false;
 
     const ESTADO_SOLICITADO = 1;
+
     const ESTADO_ACEPTADO = 2;
+
     const ESTADO_RECHAZADO = 3;
 
     protected $fillable = [
-        'Estado',
         'IdAtencion',
-        'IdEstancia', // tiene el medico y servicio actual
-        'IdServicio',
-        'IdMedico',
-        'MotivoSolicitud',
-        'MotivoRespuesta',
-        'FechaSolicitud',
-        'FechaRespuesta',
-        'Consulta',
+        'IdPaciente',
+        'Estado',
+        'IdServicioS',
+        'IdEspecialidadS',
+        'IdMedicoS',
+        'ResumenS',
+        'IdInterconsultaMotivo',
+        'FechaS',
+        'IdEspecialidadR',
+        'IdMedicoR',
+        'FechaR',
+        'ConsultaR',
     ];
 
     protected  $appends  = [
@@ -39,20 +45,16 @@ class Interconsulta extends ModelBase {
     protected $casts = [
         'Estado' => 'integer',
         'IdAtencion' => 'integer',
-        'IdEstancia' => 'integer',
-        'IdServicio' => 'integer',
-        'IdMedico' => 'integer',
+        'IdPaciente' => 'integer',
+        'IdServicioS' => 'integer',
+        'IdEspecialidadS' => 'integer',
+        'IdMedicoS' => 'integer',
+        'IdEspecialidadR' => 'integer',
+        'IdMedicoR' => 'integer',
 
-        'FechaSolicitud' => 'datetime',
-        'FechaRespuesta' => 'datetime',
+        'FechaS' => 'datetime',
+        'FechaR' => 'datetime',
     ];
-
-    // public function getAttributes() {
-    //     return [
-    //         'Estado' => self::ESTADO_SOLICITADO,
-    //         'FechaSolicitud' => now(),
-    //     ];
-    // }
 
     public static function estados()
     {
@@ -69,19 +71,29 @@ class Interconsulta extends ModelBase {
         return $item;
     }
 
-    public function estancia()
+    public function especialidadS()
     {
-        return $this->belongsTo(Estancia::class, 'IdEstancia', 'IdEstanciaHospitalaria')->withDefault();
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidadS', 'IdEspecialidad')->withDefault();
     }
 
-    public function servicio()
+    public function especialidadR()
     {
-        return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidadR', 'IdEspecialidad')->withDefault();
     }
 
-    public function medico()
+    public function servicioS()
     {
-        return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico')->withDefault();
+        return $this->belongsTo(Servicio::class, 'IdServicioS', 'IdServicio')->withDefault();
+    }
+
+    public function medicoS()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedicoS', 'IdMedico')->withDefault();
+    }
+
+    public function interconsultaMotivo()
+    {
+        return $this->belongsTo(InterconsultaMotivo::class, 'IdInterconsultaMotivo', 'IdInterconsultaMotivo')->withDefault();
     }
 
     public function interconsultaDiagnosticos()
@@ -91,17 +103,44 @@ class Interconsulta extends ModelBase {
 
     public function saveData($request)
     {
-        if(!$this->IdInterconsulta){
+        $isNew = $this->IdInterconsulta == null;
+
+        if($isNew){
             $this->Estado = Interconsulta::ESTADO_SOLICITADO;
-            $this->FechaSolicitud = now();
+            $this->FechaS = now();
         }
         $this->IdAtencion = $request->IdAtencion;
-        $this->IdEstancia = $request->IdEstancia;
-        $this->IdServicio = $request->IdServicio;
-        $this->IdMedico = $request->IdMedico;
-        $this->MotivoSolicitud = $request->MotivoSolicitud;
+        $this->IdServicioS = $request->IdServicioS;
+        $this->IdPaciente = $request->IdPaciente;
+        $this->IdEspecialidadS = $request->IdEspecialidadS;
+        $this->IdMedicoS = $request->IdMedicoS;
+        $this->IdEspecialidadR = $request->IdEspecialidadR;
+        $this->IdInterconsultaMotivo = $request->IdInterconsultaMotivo;
+        $this->ResumenS = $request->ResumenS;
         $this->save();
+        // dd('interconsulta', $this->toArray());
+
+        !$isNew==false && $this->interconsultaDiagnosticos()->delete();
+
+        $this->saveInterconsultaDiagnosticos($request->diagnosticos);
+
+        // dd('interconsulta', $this->load('interconsultaDiagnosticos')->toArray());
+
         return $this;
+    }
+
+    public function saveInterconsultaDiagnosticos($diagnosticos)
+    {
+        $interconsultaDiagnosticos = collect($diagnosticos)->map(function($row){
+            return new InterconsultaDiagnostico([
+                'IdDiagnostico' => $row['IdDiagnostico'],
+                'IdSubclasificacionDx' => $row['IdSubclasificacionDx'],
+            ]);
+        });
+
+        $this->interconsultaDiagnosticos()->saveMany($interconsultaDiagnosticos);
+        // dd($interconsultaDiagnosticos->toArray());
+        return $interconsultaDiagnosticos;
     }
 
     public function saveRespuesta($request)

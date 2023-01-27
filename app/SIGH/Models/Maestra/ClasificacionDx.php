@@ -10,6 +10,11 @@ class ClasificacionDx extends ModelSIGH {
 
     protected $primaryKey = 'IdClasificacionDx';
 
+    const ATENCION_CONSULTA_EXTERNA = 1;
+    const INGRESO_HOSPITALIZACION_EMERGENCIA = 2;
+    const EGRESO_HOSPITALIZACION_EMERGENCIA = 3;
+    const INTERCONSULTA = 8;
+
     protected $fillable = [
         'Descripcion',
     ];

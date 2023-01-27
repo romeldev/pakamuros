@@ -2,7 +2,10 @@
     <v-card outlined>
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
-                {{ title }}
+            {{ title }}
+
+            <v-icon left class="ml-2">mdi-magnify</v-icon>
+
             <v-spacer></v-spacer>
         </v-card-title>
 
@@ -76,7 +79,7 @@
                 <!-- IdServicio -->
                 <v-col cols="12" sm="6" md="4">
                     <v-select dense
-                        type="search"
+                        :items="meta.servicios"
                         label="Servicio"
                         v-model="form.IdServicio"
                         hide-details="auto"
@@ -85,7 +88,6 @@
                         @search="getData()"
                     ></v-select>
                 </v-col>
-
             </v-row>
 
             <v-data-table
@@ -157,7 +159,7 @@ export default {
             }),
 
             headers: [
-                { text: 'ID', value: 'IdAtencion' },
+                // { text: 'ID', value: 'IdAtencion' },
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Historia', value: 'NroHistoriaClinica' },
@@ -169,23 +171,20 @@ export default {
                 { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
                 // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
                 { text: 'Plan', value: 'Plan' },
-                { text: 'Usuario', value: 'text' },
+                // { text: 'Usuario', value: 'text' },
                 { text: '', value: 'actions', align: 'center' },
             ],
 
             items: [],
+            totalItems: 0,
 
-            meta: { },
+            meta: { servicios: [] },
 
             options: {
                 page: 1,
                 itemsPerPage: 5,
             },
             totalItems: 0,
-
-            index: null,
-
-            estanciaAction: null,
         }
     },
 

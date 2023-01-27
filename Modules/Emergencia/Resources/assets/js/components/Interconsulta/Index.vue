@@ -9,7 +9,8 @@
             @click:crud="$refs.ResourceForm.openForm($event)"
             :IdTipoServicio="IdTipoServicio"
             :IdAtencion="IdAtencion"
-            :IdEstancia="IdEstancia"
+            :IdServicioS="IdServicioS"
+            :IdPaciente="IdPaciente"
 
             @click:open-respuesta="$refs.InterconsultaRespuestaForm.openForm($event)"
             @click:open-atencion="$refs.InterconsultaAtencionForm.openForm($event)"
@@ -36,7 +37,8 @@ export default {
     props: {
         IdTipoServicio: { type: Number },
         IdAtencion: { type: Number },
-        IdEstancia: { type: Number },
+        IdServicioS: { type: Number },
+        IdPaciente: { type: Number },
     },
 
     components: {
@@ -51,7 +53,7 @@ export default {
     },
 
     computed: {
-        
+
     },
 
     methods: {

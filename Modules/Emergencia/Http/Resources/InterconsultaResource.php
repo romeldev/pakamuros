@@ -14,35 +14,30 @@ class InterconsultaResource extends JsonResource
      */
     public function toArray($request)
     {
-        $this->load([
-            'Estancia.Servicio',
-            'Estancia.MedicoRecibe.Empleado',
-            'Servicio',
-            'Medico.Empleado',
-        ]);
-
         return [
             'IdInterconsulta' => $this->IdInterconsulta,
-            'Estado' => $this->Estado,
             'IdAtencion' => $this->IdAtencion,
-            'IdEstancia' => $this->IdEstancia,
-            'IdServicio' => $this->IdServicio,
-            'IdMedico' => $this->IdMedico,
-            'MotivoSolicitud' => $this->MotivoSolicitud,
-            'MotivoRespuesta' => $this->MotivoRespuesta,
-            'FechaSolicitud' => $this->FechaSolicitud,
-            'FechaRespuesta' => $this->FechaRespuesta,
-            'Consulta' => $this->Consulta,
-
-            'EstadoItem' => $this->EstadoItem,
+            'IdPaciente' => $this->IdPaciente,
+            'Estado' => $this->Estado,
+            'IdServicioS' => $this->IdServicioS,
+            'IdEspecialidadS' => $this->IdEspecialidadS,
+            'IdMedicoS' => $this->IdMedicoS,
+            'ResumenS' => $this->ResumenS,
+            'IdInterconsultaMotivo' => $this->IdInterconsultaMotivo,
+            'FechaS' => $this->FechaS,
+            'IdEspecialidadR' => $this->IdEspecialidadR,
+            'IdMedicoR' => $this->IdMedicoR,
+            'FechaR' => $this->FechaR,
+            'ConsultaR' => $this->ConsultaR,
 
             // RELACIONES
-            'Estancia' => $this->Estancia,
-            'Servicio' => $this->Servicio->Nombre,
-            'Medico' => $this->Medico->Empleado->ApellidosNombres,
+            'EstadoItem' => $this->estadoItem,
+            'ServicioS' => $this->servicioS->Nombre,
+            'EspecialidadS' => $this->especialidadS->Nombre,
+            'MedicoS' => $this->medicoS->empleado->ApellidosNombres,
 
-            'ServicioSolicitante' => $this->Estancia->Servicio->Nombre,
-            'MedicoSolicitante' => $this->Estancia->MedicoRecibe->Empleado->ApellidosNombres,
+            'EspecialidadR' => $this->especialidadR->Nombre,
+            'InterconsultaMotivo' => $this->interconsultaMotivo->Descripcion,
         ];
     }
 }

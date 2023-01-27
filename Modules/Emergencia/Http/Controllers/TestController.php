@@ -5,12 +5,14 @@ namespace Modules\Emergencia\Http\Controllers;
 use App\Services\Jasper;
 use App\Services\SISFiliacionService;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\SIGHGalen\EdadDemo;
 use App\SIGH\Models\Common\Autogenerado;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\CamaMovimiento;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\EpisodioDetalle;
+use App\SIGH\Models\Common\EvolucionDieta;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\MedicoEspecialidad;
 use App\SIGH\Models\Common\Receta;
@@ -46,6 +48,7 @@ use App\SIGH\Models\Common\RecetaM;
 use App\SIGH\Models\Common\RecetaP;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
+use App\SIGH\Models\Maestra\DietaConsistencia;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Sexo;
 use Modules\Emergencia\Models\Interconsulta;
@@ -57,10 +60,19 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $url = "http://192.168.81.249:88/emergencia/triajes/2/ficha?format=html";
-        $printer = Impresora::firstWhere('Nombre', 'emergencia.triaje2');
-        $res = $printer->send($url);
-        dd($res);
+        $especialidades = Especialidad::whereHas('medicos')->with('medicos.empleado')->limit(10)->get();
+
+        dd($especialidades->toArray());
+
+        foreach($especialidades as $especialidad)
+        {
+            echo $especialidad->Nombre.'<br>';
+        }
+        return;
+        dd($especialidades->toArray());
+
+        $medicos = Medico::with('especialidades')->limit(10)->get();
+        dd($medicos->toArray());
     }
 
     public function revertirAlta()

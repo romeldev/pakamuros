@@ -54,7 +54,16 @@ use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Facturacion\PuntoCarga;
+use App\SIGH\Models\Maestra\ClasificacionDx;
+use App\SIGH\Models\Maestra\DietaConsistencia;
+use App\SIGH\Models\Maestra\DietaTipo1;
+use App\SIGH\Models\Maestra\DietaTipo2;
+use App\SIGH\Models\Maestra\DietaTipoRacion;
+use App\SIGH\Models\Maestra\Especialidad;
+use App\SIGH\Models\Maestra\InterconsultaMotivo;
+use Modules\Emergencia\Http\Resources\SelectEspecialidadMedicosResource;
 
 class CommonController extends Controller
 {
@@ -587,14 +596,17 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getMetaSignosVitalesForm($request) {
-        $data['valoresNormales'] = TriajeValorNormal::all();
-        return response()->json($data);
-    }
-
     public function getMetaInterconsultaSolicitudForm($request)
     {
-        $data['servicios'] = Servicio::where('IdTipoServicio', $request->IdTipoServicio)->displaySelect();
+        $especialidades = Especialidad::whereHas('medicos')->with('medicos.empleado')->get();
+
+        $data['especialidades'] = SelectEspecialidadMedicosResource::collection($especialidades);
+        $data['interconsultaMotivos'] = InterconsultaMotivo::displaySelect();
+        $data['subclasificacionesDx'] = SubClasificacionDx::where([
+            'IdClasificacionDx' => ClasificacionDx::INTERCONSULTA,
+            // 'IdTipoServicio' => TipoServicio::CONSULTORIOS_EMERGENCIA,
+        ])->displaySelect();
+
         return response()->json($data);
     }
 
@@ -603,4 +615,15 @@ class CommonController extends Controller
         $data['puntosCarga'] = PuntoCarga::recetasProcedimientos()->displaySelect();
         return response()->json($data);
     }
+
+    public function getMetaEvolucionDietaForm($request)
+    {
+        $data['dietaTipoRaciones'] = DietaTipoRacion::displaySelect();
+        $data['dietaConsistencias'] = DietaConsistencia::displaySelect();
+        $data['dietaTipos1'] = DietaTipo1::displaySelect();
+        $data['dietaTipos2'] = DietaTipo2::displaySelect();
+        return response()->json($data);
+    }
+
+
 }

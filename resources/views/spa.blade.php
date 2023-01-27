@@ -27,6 +27,7 @@
     <div id="app">
         @php
             $user = Auth::user();
+            $user->IdMedico = $user->medico? $user->medico->IdMedico: null;
         @endphp
         <app-component :user="{{json_encode($user)}}"
         :items="{{json_encode($user->BarItems()->get())}}"

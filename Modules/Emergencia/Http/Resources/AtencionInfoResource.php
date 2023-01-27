@@ -21,7 +21,7 @@ class AtencionInfoResource extends JsonResource
             'estancias.cama',
             'estancias.diagnostico',
         ]);
-        
+
         return [
             'IdPaciente' => $this->IdPaciente,
 
@@ -97,7 +97,7 @@ class AtencionInfoResource extends JsonResource
             'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
             'TipoReferenciaOrigen' => $this->datosAdicionales->tipoReferenciaOrigen->Descripcion,
 
-            'estancias' => EstanciaResource::collection($this->estancias),
+            'estancias' => EstanciaResource::collection($this->estancias->sortByDesc('Secuencia')),
 
             'paciente' => new PacienteShowResource($this->paciente),
         ];

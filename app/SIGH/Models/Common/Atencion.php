@@ -167,12 +167,6 @@ class Atencion extends ModelSIGH {
         return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-    public function atencionCE()
-    {
-        return $this->hasOne(AtencionCE::class, 'IdAtencion', 'idAtencion')->withDefault();
-    }
-
-
     public function origen()
     {
         return $this->belongsTo(OrigenAtencion::class, 'IdOrigenAtencion', 'IdOrigenAtencion')->withDefault();
