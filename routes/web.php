@@ -132,6 +132,7 @@ Route::group(['prefix' => 'api/sis', 'namespace' => 'SSis'], function () {
 
 Route::get('common','CommonController@index');
 
+Route::get('solicitudes-interconsulta', '\Modules\Emergencia\Http\Controllers\InterconsultaController@solicitudes');
 
 Route::group(['prefix' => 'supervisor'], function () {
     Route::get('tokens', 'Auth\TokenController@tokens');

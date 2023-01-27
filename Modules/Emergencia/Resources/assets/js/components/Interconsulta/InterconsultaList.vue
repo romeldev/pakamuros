@@ -19,8 +19,8 @@
                 disable-sort
                 hide-default-footer
             >
-                <template v-slot:[`item.FechaSolicitud`]="{ item }" >
-                    {{ item.FechaSolicitud | moment('DD/MM/YYYY HH:mm A')}}
+                <template v-slot:[`item.FechaS`]="{ item }" >
+                    {{ item.FechaS | moment('DD/MM/YYYY HH:mm A')}}
                 </template>
                 <template v-slot:[`item.EstadoItem`]="{ item }" >
                     <v-chip small dark

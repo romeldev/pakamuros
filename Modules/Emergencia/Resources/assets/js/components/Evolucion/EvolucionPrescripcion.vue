@@ -3,9 +3,16 @@
         <v-row>
             <v-col cols="12" md="6">
                 <v-card outlined>
-                    <v-card-subtitle class="d-flex">
+                    <v-card-title>
                         <v-icon left>{{icon}}</v-icon>
                         {{ title }} {{ this.form.IdPrescripcion?? ''}}
+                        
+                        <v-btn icon class="ml-2" small
+                            color="primary"
+                            @click="addLineaPrescripcion()"
+                        >
+                            <v-icon>mdi-plus</v-icon>
+                        </v-btn>
 
                         <v-spacer></v-spacer>
                         <!-- E: {{ form.IdEvolucion }} -->
@@ -19,23 +26,41 @@
                             v-if="action=='edit'"
                             :loading="saving"
                         >Modificar</v-btn>
-                    </v-card-subtitle>
+                    </v-card-title>
                     <v-card-text>
                         <v-row>
                             <v-col cols="12">
-                                <v-textarea outlined rows="5"
-                                    v-model="form.Descripcion"
-                                    label="Descripcion"
-                                    hide-details="auto"
-                                    :error="form.errors.has('Descripcion')"
-                                    :error-messages="form.errors.get('Descripcion')"
-                                ></v-textarea>
+                                <table width="100%" border="0">
+                                    <tr v-for="(item, key) in form.Descripcion" :key="key">
+                                        <td width="30px" align="center">{{key+1}}</td>
+                                        <td>
+                                            <input
+                                                v-model="item.text"
+                                                :class="{
+                                                    'input-cell': true,
+                                                    'input-invalid': form.errors.has(`Descripcion.${key}`)
+                                                }"
+                                                :title="form.errors.get(`Descripcion.${key}`) || '' "
+                                                @keydown.tab="addLineaPrescripcion()"
+                                            >
+                                        </td>
+                                        <td width="30px" align="center">
+                                            <v-icon small
+                                                @click="removeLineaPrescripcion(key)"
+                                                tabindex="-1"
+                                            >mdi-close</v-icon>
+                                            <!-- >mdi-delete</v-icon> -->
+                                        </td>
+                                    </tr>
+                                </table>
                             </v-col>
                         </v-row>
                     </v-card-text>
                 </v-card>
             </v-col>
 
+
+            <!-- historial -->
             <v-col cols="12" md="6">
                 <v-card outlined :loading="loadingHistorialEvoluciones">
                     <v-card-subtitle>
@@ -61,15 +86,20 @@
                                             color="purple lighten-3"
                                             v-if="prescripcion.IdEvolucion==form.IdEvolucion"
                                         >actual</v-chip>
-                                        <div style="white-space: pre;"
+                                        <!-- <div style="white-space: pre;"
                                             v-html="prescripcion.Descripcion"
-                                        ></div>
+                                        ></div> -->
                                         <!-- v-html="prescripcion.Descripcion.replace(/(?:\r\n|\r|\n)/g, '<br />')" -->
+                                        <ol>
+                                            <li
+                                                v-for="(item, key) in prescripcion.Descripcion" :key="key"
+                                                v-html="item.text"
+                                            ></li>
+                                        </ol>
 
                                     </v-col>
                                 </v-row>
                             </v-timeline-item>
-
                         </v-timeline>
                     </v-card-text>
                 </v-card>
@@ -93,13 +123,24 @@ export default {
             form: new Form({
                 IdEvolucion: this.IdEvolucion,
                 IdPrescripcion: null,
-                Descripcion: null,
+                Descripcion: [
+                    {text: 'Dietas: '},
+                ],
             }),
 
             historialEvoluciones: [],
 
             loadingHistorialEvoluciones: false,
         }
+    },
+
+    watch: {
+        IdEvolucion: {
+            inmediate: true,
+            handler(value) {
+                this.form.IdEvolucion = value  
+            },
+        },
     },
 
     mounted() {
@@ -113,6 +154,21 @@ export default {
     },
 
     methods: {
+        addLineaPrescripcion(text=null) {
+            const line = this.form.Descripcion.length
+
+            if(line==0) text = 'Dietas: '
+
+            console.log({line})
+            this.form.Descripcion.push({
+                text: text,
+            })
+        },
+
+        removeLineaPrescripcion(index) {
+            this.form.Descripcion.splice(index, 1)
+        },
+
         clearForm() {
             this.form.clear()
             this.form.reset()
@@ -129,7 +185,7 @@ export default {
                 this.historialEvoluciones = data.data
                 const evolucion = data.data.find(evolucion => evolucion.IdEvolucion == this.IdEvolucion)
                 if(evolucion && evolucion.IdPrescripcion!=null){
-                    this.form.fill(evolucion)
+                    this.form.fill( JSON.parse(JSON.stringify(evolucion)))
                 }
             } catch (error) {
                 console.log('error', error.message)
@@ -151,13 +207,13 @@ export default {
                 if( this.action== 'create'){
                     this.$toast('success', 'Prescripcion registrada!')
                     this.updateItem({action: this.action, item: data.data})
-                    this.form.fill(data.data)
-                    this.action = 'edit'
+                    this.form.fill(JSON.parse(JSON.stringify(data.data)))
+                    // this.action = 'edit'
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Prescripcion actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                     this.updateItem({action: this.action, item: data.data})
-                    this.form.fill(data.data)
+                    this.form.fill(JSON.parse(JSON.stringify(data.data)))
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'Prescripcion eliminada!')
                     this.$emit('submited', { action: this.action, item: this.form.data() })
@@ -184,3 +240,24 @@ export default {
     }
 }
 </script>
+
+<style scoped>
+    .input-cell {
+        width: 100% !important;
+        outline: 0 !important;
+        padding: 0 5px;
+        /* text-align-last:center !important; */
+    }
+
+    .input-cell:focus {
+        border: solid;
+        border-width: 1px !important;
+        border-color: #2B81D6 !important
+    }
+
+    .input-invalid {
+        border: solid;
+        border-width: 0 0 2px 0!important;
+        border-color: red !important
+    }
+</style>

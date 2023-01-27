@@ -416,7 +416,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(" mdi-file-pdf ")]), _vm._v("Exportar PDF")], 1), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(" mdi-file-document ")]), _vm._v("Exportar PDF")], 1), _vm._v(" "), _c("v-btn", {
     attrs: {
       color: "success",
       loading: _vm.loading_submit

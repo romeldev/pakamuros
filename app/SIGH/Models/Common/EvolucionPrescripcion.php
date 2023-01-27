@@ -20,6 +20,7 @@ class EvolucionPrescripcion extends ModelBase {
 
     protected $casts = [
         'IdEvolucion' => 'integer',
+        'Descripcion' => 'array',
     ];
 
     public function evolucion()

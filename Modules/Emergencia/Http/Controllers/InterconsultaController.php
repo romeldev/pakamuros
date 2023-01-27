@@ -12,6 +12,12 @@ use Illuminate\Support\Facades\Validator;
 
 class InterconsultaController extends Controller
 {
+    public function solicitudes(Request $request)
+    {
+        $data = Interconsulta::get();
+        return InterconsultaResource::collection($data);
+    }
+
     public function index(Request $request)
     {
         $validator = Validator::make($request->all(), [

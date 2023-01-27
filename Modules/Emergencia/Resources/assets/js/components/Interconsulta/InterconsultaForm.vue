@@ -51,7 +51,6 @@
                             hide-details="auto"
                             :error="form.errors.has('IdEspecialidadR')"
                             :error-messages="form.errors.get('IdEspecialidadR')"
-                            @change="changeEspecialidadS()"
                         ></v-autocomplete>
                     </v-col>
 
@@ -83,11 +82,11 @@
                         <InterconsultaDiagnosticos :form="form" :subclasificacionesDx="_subclasificacionesDx" />
                     </v-col>
 
-                    <v-col cols="12">
+                    <!-- <v-col cols="12">
                         <pre>
                             {{ form.data() }}
                         </pre>
-                    </v-col>
+                    </v-col> -->
                 </v-row>
             </v-card-text>
 
