@@ -1,7 +1,6 @@
 <html>
 
 <body>
-    <watermarkimage src="{{ public_path('img/hosp-svg.jpg') }}" alpha="0.2" size="140,80" />
     <table width="100%" class="mt-10">
         @if ($num === 0)
             <tr width='100%'>

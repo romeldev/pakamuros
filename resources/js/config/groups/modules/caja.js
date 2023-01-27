@@ -16,7 +16,7 @@ export default {
             clave: "NotaCredito",
         },
         {
-            icon: "mdi-file-pdf",
+            icon: "mdi-file-document",
             title: "Reporte caja diario",
             to: { name: "caja-reporte" },
             clave: "GestionCaja",

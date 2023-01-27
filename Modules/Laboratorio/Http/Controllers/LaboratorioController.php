@@ -11,6 +11,7 @@ use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Ramsey\Uuid\Uuid;
 
 class LaboratorioController extends Controller
 {
@@ -197,5 +198,19 @@ class LaboratorioController extends Controller
         $atenciones = $atenciones->paginate($pageSize);
 
         return ['status' => 200, 'message' => 'OK', 'resultado' => $atenciones ?? []];
+    }
+
+
+
+    public static function generateCustomWatermark($text, $font, $fontSize, $fontColor, $angle, $opacity, $x, $y)
+    {
+        $uuid = Uuid::uuid4().'.png';
+        $path = storage_path("app/public/watermark/$uuid");
+        $image = imagecreatefrompng('watermark.png');
+        $color = imagecolorallocatealpha($image, $fontColor[0], $fontColor[1], $fontColor[2], $opacity);
+        imagettftext($image, $fontSize, $angle, $x, $y, $color, $font, $text);
+        imagepng($image, $path);
+        imagedestroy($image);
+        return $uuid;
     }
 }

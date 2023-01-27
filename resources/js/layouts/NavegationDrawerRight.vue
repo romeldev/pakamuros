@@ -6,7 +6,7 @@
         :key="i"
         :value="false"
         :prepend-icon="grupo.icon"
-        v-if="canReportGroup(grupo.clave)"
+        v-if="$canReportGroup(grupo.clave)"
         :no-action="noAction"
       >
         <template v-slot:activator>
@@ -70,12 +70,12 @@ export default {
   data: () => ({
     grupos: [
       {
-        icon: "mdi-file-pdf",
+        icon: "mdi-file-document",
         clave: "ARCHIVO CLINICO",
         title: "Reportes Arch.Clin.",
         items: [
           {
-            icon: "mdi-file-pdf",
+            icon: "mdi-file-document",
             title: "Citas Solicitadas",
             to: { name: "report-hc-solicitudes" },
             clave: "ID_HCSOLICPORSERV",
@@ -83,12 +83,12 @@ export default {
         ],
       },
       {
-        icon: "mdi-file-pdf",
+        icon: "mdi-file-document",
         clave: "LABORATORIO",
         title: "Reportes Laboratorio",
         items: [
           {
-            icon: "mdi-file-pdf",
+            icon: "mdi-file-document",
             title: "Grupos Examenes",
             to: { name: "laboratorio.reportes.grupo.pruebas" },
             clave: "ID_LabTipoAnalisisResultados",

@@ -110,16 +110,39 @@ export default {
             }
             return _return;
         }
-        Vue.prototype.canReportGroup = function (value) {
+        Vue.prototype.$canReportGroup = function (value) {
             const report_permissions = store.getters.GET_REPORT_PERMISSIONS;
             var _return = false;
             for (var i = 0; i < report_permissions.length; i++) {
-                if (report_permissions[i].MODULO === value) {
+                if (report_permissions[i].MODULO === value.toUpperCase()) {
                     _return = true;
                     break;
                 }
             }
             return _return;
+        }
+        Vue.prototype.$canPermissions = function (rawValue) {
+            let value = rawValue.trim().toUpperCase();
+            const _permissions = store.getters.GET_SPECIAL_PERMISSIONS;
+            let permissions = _permissions.map(function (item) {
+                return item.Descripcion.toUpperCase();
+            });
+            if (value.includes('|')) {
+                value.split('|').forEach(function (item) {
+                    if (permissions.includes(item.trim())) {
+                        return true;
+                    }
+                });
+            } else if (value.includes('&')) {
+                value.split('&').forEach(function (item) {
+                    if (!permissions.includes(item.trim())) {
+                        return false;
+                    }
+                });
+                return true;
+            } else {
+                return permissions.includes(value.trim());
+            }
         }
     }
 }

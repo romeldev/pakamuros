@@ -214,7 +214,7 @@
             <v-list>
               <v-list-item
                 @click="ingresarResultados(item)"
-                v-if="can('OrdenesPatologia', 'Modificar')"
+                v-if="puedeEditar"
               >
                 <v-list-item-title class="blue-grey--text">
                   <v-icon color="blue-grey" left>
@@ -223,10 +223,19 @@
                   Ingresar Resultados</v-list-item-title
                 >
               </v-list-item>
-              <v-list-item @click="downloadInformePaciente(item)">
+              <v-list-item @click="verReporte(item)">
+                <v-list-item-title class="success--text">
+                  <v-icon color="success" left> mdi-file-document </v-icon>
+                  Visualizar Reporte</v-list-item-title
+                >
+              </v-list-item>
+              <v-list-item
+                @click="downloadInformePaciente(item)"
+                v-if="puedeImprimir"
+              >
                 <v-list-item-title class="red--text">
-                  <v-icon color="red" left> mdi-file-pdf </v-icon>
-                  Reporte completo</v-list-item-title
+                  <v-icon color="red" left> mdi-file-document </v-icon>
+                  Reporte Imprimible</v-list-item-title
                 >
               </v-list-item>
               <v-list-item
@@ -234,18 +243,18 @@
                 @click="displayReportByCustomViews(item)"
               >
                 <v-list-item-title class="indigo--text">
-                  <v-icon color="indigo" left> mdi-file-pdf </v-icon>
+                  <v-icon color="indigo" left> mdi-file-document </v-icon>
                   Reporte por plantillas</v-list-item-title
                 >
               </v-list-item>
               <v-list-item @click="displayReportByArea(item)">
                 <v-list-item-title class="teal--text">
-                  <v-icon color="teal" left> mdi-file-pdf </v-icon>
+                  <v-icon color="teal" left> mdi-file-document </v-icon>
                   Reporte por area</v-list-item-title
                 >
               </v-list-item>
               <v-list-item
-                v-if="can('OrdenesPatologia', 'Modificar')"
+                v-if="puedeEditar"
                 @click="editarExamenes(item)"
               >
                 <v-list-item-title class="blue--text">
@@ -263,7 +272,7 @@
                 @click="eliminar(item)"
                 color="red"
                 v-if="
-                  verificarPermiso(item) && can('OrdenesPatologia', 'Eliminar')
+                  verificarPermiso(item) && puedeEliminar
                 "
               >
                 <v-list-item-title class="red--text">
@@ -322,6 +331,7 @@
       :ordenId="idOrdenSelected"
     />
     <LabForm ref="LabFormRef"></LabForm>
+    <PDFViewer ref="pdfViewer"></PDFViewer>
   </v-card>
 </template>
 
@@ -337,7 +347,7 @@ export default {
     DialogTipoReporte,
     DialogCustomReports,
     FormPersonaRecogio,
-    LabForm
+    LabForm,
   },
   data: () => ({
     showModalEditarExamenes: false,
@@ -395,6 +405,15 @@ export default {
     },
   },
   computed: {
+    puedeImprimir() {
+      return this.$canPermissions("LAB-ORDEN-IMPRIMIBLE");
+    },
+    puedeEditar(){
+      return this.can('OrdenesPatologia', 'Modificar');
+    },
+    puedeEliminar(){
+      return this.can('OrdenesPatologia', 'Eliminar');
+    },
     ordenes: {
       get() {
         return this.items;
@@ -714,6 +733,10 @@ export default {
       this.searchParam = IdOrdenLaboratorio;
       this.showModalEditarExamenes = true;
       this.realizoCambios = false;
+    },
+    verReporte(item) {
+      let url = `/laboratorio/orden/resultado/exportar/${item.IdOrdenLaboratorio}?onlyview=1`;
+      this.$refs.pdfViewer.openForm(url);
     },
     downloadInformePaciente(item) {
       this.showFormPersonaRecoge = true;

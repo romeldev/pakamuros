@@ -92,7 +92,7 @@
             color="error"
             @click.prevent="clickDownload('pdf')"
             :loading="loading_submit"
-            ><v-icon left> mdi-file-pdf </v-icon>Exportar PDF</v-btn
+            ><v-icon left> mdi-file-document </v-icon>Exportar PDF</v-btn
           >
           <v-btn
             color="success"

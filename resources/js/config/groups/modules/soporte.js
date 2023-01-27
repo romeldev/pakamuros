@@ -10,7 +10,7 @@ export default {
             clave: "SORC",
         },
         {
-            icon: "mdi-file-pdf",
+            icon: "mdi-file-document",
             title: "Corregir SIS",
             to: { name: "mantenimiento-asegurado" },
             clave: "SOSIS",

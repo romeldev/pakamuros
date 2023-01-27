@@ -65,7 +65,7 @@
               @click="showReports = true"
               text
             >
-              <v-icon left dark>mdi-file-pdf</v-icon>
+              <v-icon left dark>mdi-file-document</v-icon>
               REPORTES
               <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
             </v-btn>
@@ -76,6 +76,7 @@
               offset-x
               v-for="(grupo, i) in ReportGroups"
               :key="i"
+              v-if="$canReportGroup(grupo.clave)"
               open-on-hover
             >
               <template v-slot:activator="{ on, attrs }">
@@ -189,7 +190,7 @@ import passwordForm from "../components/DialogPassChange";
 import navegationDrawerLeft from "./NavegationDraweLeft.vue";
 // import NavegationDrawerRight from "./NavegationDrawerRight.vue";
 import notifications from "./Notifications.vue";
-
+import {reportOptions} from '../config/reports';
 export default {
   components: {
     passwordForm,
@@ -215,201 +216,7 @@ export default {
       rightDrawer: false,
       title: "JOEL TORRES FARRO",
       idUser: null,
-      ReportGroups: [
-        {
-          icon: "mdi-file-pdf",
-          clave: "Estadistica",
-          title: "Estadistica",
-          color: "",
-          items: [
-            {
-              icon: "mdi-file-pdf",
-              title: "Egresos Hospitalarios",
-              to: { name: "report.estadistica.egresosHosp" },
-              clave: "ID_EgresosHospitalarios",
-              color: "",
-            },
-          ],
-        },
-        {
-          icon: "mdi-file-pdf",
-          clave: "ARCHIVO CLINICO",
-          title: "Archivo clínico",
-          color: "",
-          items: [
-            {
-              icon: "mdi-file-pdf",
-              title: "Citas Solicitadas",
-              to: { name: "report-hc-solicitudes" },
-              clave: "ID_HCSOLICPORSERV",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Movimientos",
-              to: { name: "hc.movimientos" },
-              clave: "ID_HCSOLICPORSERV",
-              color: "",
-            },
-          ],
-        },
-        {
-          icon: "mdi-file-pdf",
-          clave: "LABORATORIO",
-          title: "Laboratorio",
-          color: "",
-          items: [
-            {
-              icon: "mdi-file-pdf",
-              title: "Resultados por Servicios",
-              to: { name: "laboratorio.reportes.resultados.servicio" },
-              clave: "ID_LabTipoAnalisisResultados",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Producion por Área",
-              to: { name: "laboratorio.reportes.produccion.area" },
-              clave: "ID_LabProduccion",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Producion Diaria",
-              to: { name: "laboratorio.reportes.produccion.diaria" },
-              clave: "ID_LabProduccion",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Producion por Servicio",
-              to: { name: "laboratorio.reportes.produccion.servicio" },
-              clave: "ID_LabProduccion",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Examenes por Paciente",
-              to: { name: "laboratorio.reportes.examen.paciente" },
-              clave: "ID_LabProduccion",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Consolidado por Paciente",
-              to: { name: "laboratorio.reportes.consolidado.mensual.paciente" },
-              clave: "ID_LabProduccion",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Atenciones Diarias",
-              to: { name: "lb.reportes.atencion.diaria" },
-              clave: "ID_LabProduccion",
-              color: "",
-            },
-          ],
-        },
-
-        {
-          icon: "mdi-file-pdf",
-          clave: "FARMACIA",
-          title: "Farmacia",
-          color: "",
-          items: [
-            {
-              icon: "mdi-file-pdf",
-              title: "ICI Diario",
-              to: { name: "farmacia.reporte.ici_diario" },
-              clave: "ID_FormatoICI",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "ICI/IDI Mensual",
-              to: { name: "farmacia.reporte.ici_mensual" },
-              clave: "ID_FormatoICI",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Saldos por almacén",
-              to: { name: "farmacia.reporte.saldo_almacen" },
-              clave: "id_saldos",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Consumo por pac/diag",
-              to: { name: "farmacia.reporte.consumo_diagnostico" },
-              clave: "ID_ConsumoporNCuenta",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Consumo por cuenta",
-              to: { name: "farmacia.reporte.consumo_cuenta" },
-              clave: "ID_ConsumoporNCuenta",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Consumo de farmacias",
-              to: { name: "farmacia.reporte.consumo_total_mensualizado" },
-              clave: "id_saldos",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Notas Salida",
-              to: { name: "farmacia.reporte.nota_salida" },
-              clave: "id_saldos",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Movimientos",
-              to: { name: "farmacia.reporte.movimiento.detallado" },
-              clave: "ID_ConsumoporNCuenta",
-              color: "",
-            },
-          ],
-        },
-
-        {
-          icon: "mdi-file-pdf",
-          clave: "HOSPITALIZACION",
-          title: "Hospitalización",
-          color: "",
-          items: [
-            {
-              icon: "mdi-file-pdf",
-              title: "Relación de camas",
-              to: { name: "hospitalizacion.reporte.relacion_camas" },
-              clave: "ID_HCamasH",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Cuentas sin Cod. Prestación",
-              to: {
-                name: "hospitalizacion.reporte.cuentas_sin_codigo_prestacion",
-              },
-              clave: "ID_IngresosHospitalarios",
-              color: "",
-            },
-            {
-              icon: "mdi-file-pdf",
-              title: "Ingresos diarios",
-              to: {
-                name: "hospitalizacion.reporte.emergencia_hospitalizacion_diaria",
-              },
-              clave: "ID_IngresosHospitalarios",
-              color: "",
-            },
-          ],
-        },
-      ],
+      ReportGroups: [],
     };
   },
   mounted() {
@@ -423,6 +230,7 @@ export default {
     this.title = this.title.toUpperCase();
     this.VueEnv = this.$store.getters.GET_ENV_VUE;
     this.LaravelEnv = this.$store.getters.GET_ENV_LARAVEL;
+    this.ReportGroups = reportOptions;
   },
   computed: {
     themeMessage() {

@@ -34,7 +34,7 @@
 
                     <v-col cols="4" class="pb-0">
                         <v-btn color="primary" class="d-block" @click="generarReporte">Generar reporte
-                            <v-icon>mdi-file-pdf</v-icon>
+                            <v-icon>mdi-file-document</v-icon>
                         </v-btn>
                     </v-col>
                 </v-row>

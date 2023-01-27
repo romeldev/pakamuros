@@ -26,7 +26,7 @@
                                 :disabled="totalServiciosCheckBox"
                             ></v-autocomplete>
 
-                            <v-btn color="primary" class="d-block" @click="generarReporte">Generar reporte <v-icon>mdi-file-pdf</v-icon></v-btn>
+                            <v-btn color="primary" class="d-block" @click="generarReporte">Generar reporte <v-icon>mdi-file-document</v-icon></v-btn>
 
                         </fieldset>
                     </v-col>
