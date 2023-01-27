@@ -6,8 +6,10 @@ export default {
     items: [
         {
             icon: "mdi-file-document",
-            title: "Ingresos",
-            to: { name: "emer.reporte.ingresos" },
+            title: "Ingresos diarios",
+            to: {
+                name: "hospitalizacion.reporte.emergencia_hospitalizacion_diaria",
+            },
             clave: "ID_IngresosEmergencia",
             color: "",
         },
