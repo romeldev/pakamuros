@@ -6,34 +6,33 @@ use Illuminate\Database\Eloquent\Model;
 
 class FuenteFinanciamiento extends Model
 {
-    /**
-     * Indica si el modelo tiene marcas de tiempo.
-     *
-     * @var bool
-     */
-
     public $timestamps = false;
-
-    /**
-     * Tabla asociada con el modelo.
-     *
-     * @var string
-     */
-
     protected $table = 'FuentesFinanciamiento';
-
-    /**
-     * PrimaryKey asociada con la tabla.
-     *
-     * @var string
-     */
-
     protected $primaryKey = 'IdFuenteFinanciamiento';
-
-    /**
-     * Nombre de conexion del modelo.
-     *
-     * @var string
-     */
     protected $connection = 'sqlsrv_sigh';
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->OrderBY('Descripcion')->get()->transform(function ($item) {
+            return [
+                'value'           => $item->IdFuenteFinanciamiento,
+                'text'            => $item->Descripcion,
+            ];
+        });
+    }
+
+    public function scopeIsActivo($builder)
+    {
+        return $builder->where('esActivo', 1);
+    }
+
+    public function TipoFinanciamiento()
+    {
+        return $this->belongsTo(TipoFinanciamiento::class, 'IdTipoFinanciamiento', 'IdTipoFinanciamiento');
+    }
+
+    public function Atenciones()
+    {
+        return $this->hasMany(Atencion::class, 'IdFuenteFinanciamiento', 'idFuenteFinanciamiento');
+    }
 }

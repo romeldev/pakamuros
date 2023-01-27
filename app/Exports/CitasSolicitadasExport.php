@@ -9,6 +9,7 @@ use Maatwebsite\Excel\Concerns\FromView;
 class CitasSolicitadasExport implements FromView
 {
     protected $citas;
+    protected $type;
     public function __construct(Collection $citas, $type = 'excel')
     {
         $this->citas = $citas;

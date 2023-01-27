@@ -167,7 +167,6 @@ class AuthenticateController extends Controller
         $user->password = bcrypt($request->pass);
         //dd($request->pass);
         $user->save();
-        $token = $user->createToken('token')->accessToken;
         Auditoria::Registrar($user->IdEmpleado, 'Empleado', 'CambioPassword', $user->IdEmpleado);
 
         return ['status' => 200, 'message' => 'Actualizado con exito'];

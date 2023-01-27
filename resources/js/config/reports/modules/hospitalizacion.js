@@ -22,9 +22,18 @@ export default {
         },
         {
             icon: "mdi-file-document",
-            title: "Ingresos diarios",
+            title: "Ingresos diarios detallado",
             to: {
                 name: "hospitalizacion.reporte.emergencia_hospitalizacion_diaria",
+            },
+            clave: "ID_IngresosHospitalarios",
+            color: "",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "Ingresos diarios",
+            to: {
+                name: "hospitalizacion.reporte.emergencia_hospitalizacion_diaria_jasper",
             },
             clave: "ID_IngresosHospitalarios",
             color: "",

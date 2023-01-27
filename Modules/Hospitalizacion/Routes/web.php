@@ -4,10 +4,16 @@ Route::group(['prefix' => 'hospitalizacion'], function () {
 
     Route::get('common', 'CommonController@index');
 
-    Route::group(['namespace' => 'Reportes'], function () {
-        Route::get('reporte/relacion_camas', 'RelacionCamasController@reporte');
-        Route::get('reporte/cuentas_sin_codigo_prestacion/pdf', 'CuentasSinCodigoPrestacionController@pdf');
-        Route::get('reporte/emergencia_hospitalizacion_diaria/pdf', 'EmergenciaHospitalizacionDiariaController@pdf');
+    Route::group(['prefix' => 'reporte', 'namespace' => 'Reportes'], function () {
+        Route::get('relacion_camas', 'RelacionCamasController@reporte');
+        Route::get('cuentas_sin_codigo_prestacion/pdf', 'CuentasSinCodigoPrestacionController@pdf');
+        Route::get('emergencia_hospitalizacion_diaria/pdf', 'EmergenciaHospitalizacionDiariaController@pdf');
+
+        Route::group(['prefix' => 'ingresos'], function () {
+            Route::get('filter', 'IngresosController@filter');
+            Route::get('records', 'IngresosController@records');
+            Route::get('{type}', 'IngresosController@download');
+        });
     });
 
     Route::group(['prefix' => 'admision'], function () {
@@ -17,6 +23,7 @@ Route::group(['prefix' => 'hospitalizacion'], function () {
         Route::get('print/{atencion}', 'ZebraPrinterController@print')->middleware('auth');
         // Peticiones asociadas a reporte notas salida por
     });
+
     Route::group(['prefix' => 'solicitud'], function () {
         Route::get('filter', 'SolicitudController@filter');
         Route::get('records', 'SolicitudController@records');

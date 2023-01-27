@@ -16,6 +16,7 @@ class AdmisionResource extends JsonResource
     public function toArray($request)
     {
         $paciente = $this->paciente;
+        $adicionales = $this->datosAdicionales;
         $facturacionCuentasAtencion = $this->facturacionCuentasAtencion;
         $estadosCuenta = $facturacionCuentasAtencion->estadosCuenta;
         $tipoAlta = $this->tipoAlta;

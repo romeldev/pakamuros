@@ -9,6 +9,9 @@ use Illuminate\Contracts\View\View;
 class CommonExport implements FromView
 {
     use Exportable;
+
+    protected $resources;
+    protected $view;
     public function resources($resources, $view='excel.common.common')
     {
         $this->resources = $resources;

@@ -270,7 +270,9 @@ class OrdenLaboratorio extends Model
                 $sNombre = $paciente->SegundoNombre . ' ' . $paciente->TercerNombre;
                 $interCab->segundoNombre = trim($sNombre);
                 $interCab->sexo = $paciente->IdTipoSexo == 1 ? 'M' : 'F';
+                $interCab->Historia = $paciente->NroHistoriaClinica;
             } else {
+                $interCab->Historia = $this->NroHistoriaClinica;
                 $partes = explode(' ', $this->ApellidosNombres);
                 $interCab->aPaterno = $partes[0];
                 $interCab->aMaterno = $partes[1];
@@ -282,13 +284,12 @@ class OrdenLaboratorio extends Model
                 $interCab->segundoNombre = $sNombre;
                 $interCab->sexo = str_contains(strtoupper($this->PacienteNombre), 'FEMENINO') ? 'F' : 'M';
             }
-
-            $interCab->Historia = $paciente->NroHistoriaClinica ?? $this->NroHistoriaClinica;
+            $paciente = needle($paciente);
             $interCab->PacienteEmail = $paciente->Email ?? "S/N";
             $interCab->PacienteId = $paciente->IdPaciente ?? "00";
             $interCab->PacienteTipoDocumento = $paciente->IdDocIdentidad ?? 1;
             $interCab->PacienteDocumento = $paciente->NroDocumento ?? $this->NroDocumento;
-            $interCab->fnacimiento = $paciente->FechaNacimiento;
+            $interCab->fnacimiento = $paciente->FechaNacimiento ?? Carbon::now()->format('Y-m-d');
 
 
             $interCab->PacienteFiliacion = '00';

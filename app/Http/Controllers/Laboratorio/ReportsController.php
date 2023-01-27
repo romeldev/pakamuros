@@ -194,6 +194,7 @@ class ReportsController extends Controller
     public function examenesByPaciente(Request $request)
     {
 
+        $user = Auth::user();
         $id_atencion       = $request->id_atencion;
         $apellidos_nombres = $request->apellidos_nombres;
         $title = "REPORTE DE EXAMENES DEL PACIENTE";
@@ -209,8 +210,10 @@ class ReportsController extends Controller
         $id_ordenes = $ordenes->pluck("ol.IdOrdenLaboratorio");
 
 
-        $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
+        $usuarioGenera = "Generado por: " . Auth::user()->FullName;
         $pdf = new MPDFClass();
+        $watermark = $user->generateWatermark();
+        $pdf->getMpdf()->SetWatermarkImage($watermark, 0.18, 'P', 'P');
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
         if (count($id_ordenes) == 0) {
             $pdf->getMpdf()
