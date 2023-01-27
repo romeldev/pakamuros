@@ -114,7 +114,6 @@ export default {
         });
     },
     copyToken(event) {
-      console.log(event, this.$refs.textField);
       this.$refs.textField.select();
       document.execCommand("copy");
       document.addEventListener("copy", (event) => {
