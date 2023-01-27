@@ -6,34 +6,23 @@ use Illuminate\Database\Eloquent\Model;
 
 class TipoFinanciamiento extends Model
 {
-    /**
-     * Indica si el modelo tiene marcas de tiempo.
-     *
-     * @var bool
-     */
-
     public $timestamps = false;
-
-    /**
-     * Tabla asociada con el modelo.
-     *
-     * @var string
-     */
-
     protected $table = 'TiposFinanciamiento';
-
-    /**
-     * PrimaryKey asociada con la tabla.
-     *
-     * @var string
-     */
-
     protected $primaryKey = 'IdTipoFinanciamiento';
-
-    /**
-     * Nombre de conexion del modelo.
-     *
-     * @var string
-     */
     protected $connection = 'sqlsrv_sigh';
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->OrderBY('Descripcion')->get()->transform(function ($item) {
+            return [
+                'value'           => $item->IdTipoFinanciamiento,
+                'text'            => $item->Descripcion,
+            ];
+        });
+    }
+
+    public function scopeIsActivo($builder)
+    {
+        return $builder->where('activo', 1);
+    }
 }

@@ -15,7 +15,7 @@ class MPDFClass
     protected $mpdf;
     protected $config = [];
 
-    public function __construct($config = [], $style=true)
+    public function __construct($config = [], $style = true)
     {
         $this->config = $config;
 
@@ -236,5 +236,15 @@ class MPDFClass
     {
         $this->mpdf->SetTitle($filename);
         return $this->mpdf->Output($filename, 'I');
+    }
+
+    public function SetWatermarkImage($src, $alpha = -1, $size = 'D', $pos = 'F')
+    {
+        return $this->mpdf->SetWatermarkImage($src, $alpha, $size, $pos);
+    }
+
+    public function writeHTML($html, $mode = HTMLParserMode::DEFAULT_MODE, $init = true, $close = true)
+    {
+        return $this->mpdf->writeHTML($html, $mode, $init, $close);
     }
 }

@@ -28,7 +28,7 @@ class Atencion extends Model
      */
     public function datosAdicionales()
     {
-        return $this->hasOne('App\Models\AtencionDatosAdicionales', 'idAtencion', 'IdAtencion');
+        return $this->hasOne(AtencionDatosAdicionales::class, 'idAtencion', 'IdAtencion');
     }
     /**
      * Get the servicios.
