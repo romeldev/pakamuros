@@ -15,6 +15,8 @@ class IngresosResource extends JsonResource
      */
     public function toArray($request)
     {
+        $pacienteText = $this->ApellidoPaterno." ".$this->ApellidoPaterno;
+        $pacienteText .= " ".$this->PrimerNombre." ".$this->SegundoNombre;
         return [
             "IdAtencion" => $this->IdAtencion,
             "IdCuentaAtencion" => $this->IdCuentaAtencion,
@@ -26,7 +28,7 @@ class IngresosResource extends JsonResource
             "IdCondicionAlta" => $this->IdCondicionAlta,
             "IdMedicoIngreso" => $this->IdMedicoIngreso,
             "IdPaciente" => $this->IdPaciente,
-            "PacienteFullName" => $this->pacienteText,
+            "PacienteFullName" => $pacienteText,
             "FechaNacimiento" => $this->FechaNacimiento,
             "hc" => $this->NroHistoriaClinica,
             "IdServicioIngreso" => $this->IdServicioIngreso,

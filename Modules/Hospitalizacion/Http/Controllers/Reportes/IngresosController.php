@@ -52,7 +52,7 @@ class IngresosController extends Controller
         $select .= ",TiposServicio.Descripcion AS TipoServicioText";
         $select .= ",TiposServicio.Color AS TipoServicioColor";
         $select .= ",Servicios.Nombre AS ServicioText";
-        $select .= ",PAC.ApellidoPaterno + ' ' + PAC.ApellidoMaterno + ' '+ PAC.PrimerNombre + ' '+ PAC.SegundoNombre AS pacienteText";
+        $select .= ",PAC.ApellidoPaterno, PAC.ApellidoMaterno, PAC.PrimerNombre, PAC.SegundoNombre";
         $select .= ",PAC.NroHistoriaClinica";
         $select .= ",PAC.FechaNacimiento";
         $data = DB::connection('sqlsrv_sigh')->table('Atenciones')->selectRaw($select)
