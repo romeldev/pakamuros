@@ -15,6 +15,11 @@ export default [
         component: require('@moduleHosp/views/reporte/EmergenciaHospitalizacionDiaria.vue').default,
     },
     {
+        path: "/spa/hospitalizacion/reporte/emergencia_hospitalizacion_diaria_jasper",
+        name: "hospitalizacion.reporte.emergencia_hospitalizacion_diaria_jasper",
+        component: require('@moduleHosp/views/reporte/EmergenciaHospitalizacionDiariaJasper.vue').default,
+    },
+    {
         path: "/spa/hospitalizacion/camas",
         name: "hospitalizacion.camas",
         component: require('@moduleHosp/views/AdministracionCamas.vue').default,
