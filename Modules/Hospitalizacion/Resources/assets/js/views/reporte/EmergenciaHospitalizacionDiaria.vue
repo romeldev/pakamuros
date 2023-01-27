@@ -140,15 +140,12 @@
           <div>{{ item.PacienteFullName }}</div>
         </template>
         <template slot="hc" slot-scope="{ item }">
-          <div>{{ item.Paciente.NroHistoriaClinica }}</div>
-        </template>
-        <template slot="fechanacimiento" slot-scope="{ item }">
-          <div>{{ item.Paciente.FechaNacimiento }}</div>
+          <div>{{ item.hc }}</div>
         </template>
         <template slot="ServicioIngreso" slot-scope="{ item }">
-          <div>{{ item.ServicioIngreso.Nombre }}</div>
-          <v-chip label small :color="item.TipoServicio.Color"
-            >{{ item.TipoServicio.Descripcion }}
+          <div>{{ item.ServicioIngresoText }}</div>
+          <v-chip label small :color="item.TipoServicioColor"
+            >{{ item.TipoServicioText }}
           </v-chip>
         </template>
         <template slot="FuenteFinanciamiento" slot-scope="{ item }">

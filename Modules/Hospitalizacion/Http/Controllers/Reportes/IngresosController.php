@@ -47,9 +47,21 @@ class IngresosController extends Controller
     {
         $select = "Atenciones.*, AUD.FechaHora as fecha_reg, EMP.ApellidoPaterno + ' ' + EMP.ApellidoMaterno + ' '+ EMP.Nombres AS empleado_text";
         $select .= ",FF.Descripcion as  FFText,SEGSIS.descTipoSeguro, ORIG.Descripcion  AS origenText";
-        $data = Atencion::selectRaw($select)
-            ->with(['estancias.servicio','origen','paciente','FacturacionCuentasAtencion','tipoAlta'])
+        $select .= ",FCAEST.Descripcion AS FCAESTText, FCAEST.IdEstado as FCAESTIdEstado";
+        $select .= ",TiposAlta.Descripcion AS TiposAltaText";
+        $select .= ",TiposServicio.Descripcion AS TipoServicioText";
+        $select .= ",TiposServicio.Color AS TipoServicioColor";
+        $select .= ",Servicios.Nombre AS ServicioText";
+        $select .= ",PAC.ApellidoPaterno + ' ' + PAC.ApellidoMaterno + ' '+ PAC.PrimerNombre + ' '+ PAC.SegundoNombre AS pacienteText";
+        $select .= ",PAC.NroHistoriaClinica";
+        $select .= ",PAC.FechaNacimiento";
+        $data = DB::connection('sqlsrv_sigh')->table('Atenciones')->selectRaw($select)
+            ->LeftJoin('Pacientes AS PAC', 'Atenciones.IdPaciente', '=', 'PAC.IdPaciente')
+            ->LeftJoin('Servicios', 'Atenciones.IdServicioIngreso', '=', 'Servicios.IdServicio')
+            ->LeftJoin('TiposAlta', 'Atenciones.IdTipoAlta', '=', 'TiposAlta.IdTipoAlta')
             ->LeftJoin('FacturacionCuentasAtencion as FCA', 'Atenciones.IdAtencion', '=', 'FCA.IdCuentaAtencion')
+            ->LeftJoin('EstadosCuenta as FCAEST', 'FCA.IdEstado', '=', 'FCAEST.IdEstado')
+            ->LeftJoin('TiposServicio', 'Atenciones.IdTipoServicio', '=', 'TiposServicio.IdTipoServicio')
             ->LeftJoin('Empleados as EMP',  'FCA.IdUsuarioCrea', '=', 'EMP.IDEmpleado')
             ->LeftJoin('FuentesFinanciamiento as FF', 'Atenciones.idFuenteFinanciamiento','FF.IdFuenteFinanciamiento')
             ->LeftJoin('AtencionesDatosAdicionales as ADIC', 'Atenciones.IdAtencion','ADIC.idAtencion')
@@ -60,7 +72,7 @@ class IngresosController extends Controller
                     ->on('AUD.Accion', DB::raw("'A'"))
                     ->on('AUD.IdRegistro', 'Atenciones.IdAtencion');
             })
-            ->OrderBy('IdAtencion', 'desc');
+            ->OrderBy('Atenciones.IdAtencion', 'desc');
         if ($request->tipo_periodo == 'fecha_admision') {
             $data = $data->whereRaw("CONVERT(DATETIME, CONCAT( CONVERT(varchar, Atenciones.FechaIngreso, 23),' ',Atenciones.HoraIngreso collate Modern_Spanish_CI_AS),102)
             BETWEEN {ts'$periodo->start'} AND {ts'$periodo->end'}");;

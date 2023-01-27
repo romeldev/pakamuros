@@ -15,18 +15,6 @@ class IngresosResource extends JsonResource
      */
     public function toArray($request)
     {
-        $paciente = $this->paciente;
-        $facturacionCuentasAtencion = $this->facturacionCuentasAtencion;
-        $estadosCuenta = $facturacionCuentasAtencion->estadosCuenta;
-        $tipoAlta = $this->tipoAlta;
-        $tipoServicio = $this->tipoServicio;
-        $servicio = $this->servicio;
-        $estancias = $this->estancias->map(function ($item) {
-            return [
-                'id' => $item->IdEstanciaHospitalaria,
-                'servicio' => $item->servicio->Nombre
-            ];
-        });
         return [
             "IdAtencion" => $this->IdAtencion,
             "IdCuentaAtencion" => $this->IdCuentaAtencion,
@@ -38,22 +26,20 @@ class IngresosResource extends JsonResource
             "IdCondicionAlta" => $this->IdCondicionAlta,
             "IdMedicoIngreso" => $this->IdMedicoIngreso,
             "IdPaciente" => $this->IdPaciente,
-            "Paciente" => $paciente,
-            "PacienteFullName" => $paciente->full_name,
-            "hc" => $paciente->NroHistoriaClinica,
+            "PacienteFullName" => $this->pacienteText,
+            "FechaNacimiento" => $this->FechaNacimiento,
+            "hc" => $this->NroHistoriaClinica,
             "IdServicioIngreso" => $this->IdServicioIngreso,
-            "ServicioIngreso" => $servicio,
-            "ServicioIngresoText" => $servicio->Nombre,
-            "TipoServicio" => $tipoServicio,
-            "TipoServicioText" => $tipoServicio->Descripcion,
+            "ServicioIngresoText" => $this->ServicioText,
+            "TipoServicioText" => $this->TipoServicioText,
+            "TipoServicioColor" => $this->TipoServicioColor,
             "idFuenteFinanciamiento" => $this->idFuenteFinanciamiento,
             "FuenteFinanciamiento" => $this->FFText,
             "DescripcionSis" => $this->descTipoSeguro,
-            "IdEstado" => $estadosCuenta->IdEstado,
-            "Estado" => $estadosCuenta->Descripcion,
-            'EstadoColor' => $estadosCuenta->IdEstado == 1 ? 'success' : ($estadosCuenta->IdEstado == 9 ? 'error' : 'warning'),
-            "tipoAlta" => needle($tipoAlta)->Descripcion,
-            "estancias" => $estancias,
+            "IdEstado" => $this->FCAESTIdEstado,
+            "Estado" => $this->FCAESTText,
+            'EstadoColor' => $this->FCAESTIdEstado == 1 ? 'success' : ($this->FCAESTIdEstado == 9 ? 'error' : 'warning'),
+            "tipoAlta" => $this->TiposAltaText,
             "empleado_text" => $this->empleado_text,
             "origenText"  => $this->origenText,
             "FechaCreacion" => dateFormat($this->fecha_reg, 'Y-m-d H:i'),
