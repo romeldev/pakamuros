@@ -5,7 +5,7 @@ namespace Modules\Hospitalizacion\Http\Controllers\Reportes;
 use App\Exports\CommonExport;
 use App\Helpers\PeriodoHelper;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Emer\AdmisionResource;
+use App\Http\Resources\Emer\IngresosResource;
 use App\Models\Admision\TipoAlta;
 use App\Models\Atencion;
 use App\Models\FuenteFinanciamiento;
@@ -31,24 +31,30 @@ class IngresosController extends Controller
     {
         $periodo = (new PeriodoHelper($request->all()))->getPeriod('Y-m-d H:i:s');
         $dataQ = $this->getRecords($periodo, $request);
-        return AdmisionResource::collection($dataQ->paginate($request->per_page));
+        return IngresosResource::collection($dataQ->paginate($request->per_page));
     }
     public function download(Request $request, string $type)
     {
         ini_set("pcre.backtrack_limit", "9999999");
         $periodo = (new PeriodoHelper($request->all()))->getPeriod('Y-m-d H:i:s');
         $dataQ = $this->getRecords($periodo, $request);
-        $resources['records'] = AdmisionResource::collection($dataQ->get())->toArray($request);
+        $resources['records'] = IngresosResource::collection($dataQ->get())->toArray($request);
         $resources['headers'] = $this->headersExcel();
 
         return (new CommonExport)->resources($resources)->download('Ingresos' . Carbon::now() . '.xlsx');
     }
     private function getRecords($periodo, $request)
     {
-        $data = Atencion::selectRaw("Atenciones.*,AUD.FechaHora as fecha_reg, EMP.ApellidoPaterno + ' ' + EMP.ApellidoMaterno + ' '+ EMP.Nombres AS empleado_text")
-            ->with(['fuenteFinanciamiento_sgh', 'paciente', 'estancias.servicio','datosAdicionales','origen'])
+        $select = "Atenciones.*, AUD.FechaHora as fecha_reg, EMP.ApellidoPaterno + ' ' + EMP.ApellidoMaterno + ' '+ EMP.Nombres AS empleado_text";
+        $select .= ",FF.Descripcion as  FFText,SEGSIS.descTipoSeguro, ORIG.Descripcion  AS origenText";
+        $data = Atencion::selectRaw($select)
+            ->with(['estancias.servicio','origen','paciente','FacturacionCuentasAtencion','tipoAlta'])
             ->LeftJoin('FacturacionCuentasAtencion as FCA', 'Atenciones.IdAtencion', '=', 'FCA.IdCuentaAtencion')
             ->LeftJoin('Empleados as EMP',  'FCA.IdUsuarioCrea', '=', 'EMP.IDEmpleado')
+            ->LeftJoin('FuentesFinanciamiento as FF', 'Atenciones.idFuenteFinanciamiento','FF.IdFuenteFinanciamiento')
+            ->LeftJoin('AtencionesDatosAdicionales as ADIC', 'Atenciones.IdAtencion','ADIC.idAtencion')
+            ->LeftJoin('SeguroSis as SEGSIS', 'ADIC.IdSiaSis','SEGSIS.idNumReg')
+            ->LeftJoin('TiposOrigenAtencion as ORIG', 'Atenciones.IdOrigenAtencion','ORIG.IdOrigenAtencion')
             ->join('Auditoria as AUD', function ($join) use ($request) {
                 $join->on('AUD.Tabla', DB::raw("'Atenciones'"))
                     ->on('AUD.Accion', DB::raw("'A'"))
