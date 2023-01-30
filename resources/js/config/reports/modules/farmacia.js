@@ -55,9 +55,16 @@ export default {
         },
         {
             icon: "mdi-file-document",
-            title: "Movimientos",
+            title: "Movimientos detallados",
             to: { name: "farmacia.reporte.movimiento.detallado" },
-            clave: "ID_ConsumoporNCuenta",
+            clave: "ID_MovimientodeDocumentosdeEntradaySalida",
+            color: "",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "Recetas diarias",
+            to: { name: "farmacia.reporte.recetas.diarias" },
+            clave: "ID_MovimientodeDocumentosdeEntradaySalida",
             color: "",
         },
     ],

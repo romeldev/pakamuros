@@ -10,7 +10,7 @@
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
         <template v-slot:title>
-          MOVIMIENTOS DE MEDICAMENTOS DETALLADO
+          RECETAS DIARIAS
         </template>
         <template slot="filters" slot-scope="{ meta }">
           <div class="col-md-2 col-lg-2">
@@ -81,13 +81,11 @@
 </template>
 
 <script>
-import CModalFarmInsumo from "../../../components/common/CModalFarmInsumo.vue";
 export default {
-  components: { CModalFarmInsumo },
-  name: "hcMovimientos",
+  name: "FarmRecetasDiarias",
   data: () => ({
     donwload: false,
-    apiResource: "farmacia/movimientos",
+    apiResource: "farmacia/recetas",
     headers: [],
     filters: {
       period: "month",
