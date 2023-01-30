@@ -95,7 +95,7 @@ export default {
             fab: null,
             menu: null,
             menus: [
-                { text: 'FILIACION', path: 'emer.atencion.admision', icon: 'mdi-file' },
+                // { text: 'FILIACION', path: 'emer.atencion.admision', icon: 'mdi-file' },
                 { text: 'ADMISION', path: 'emer.atencion.admision', icon: 'mdi-file' },
                 { text: 'TRIAJE', path: 'emer.atencion.triaje', icon: 'mdi-stethoscope' },
                 { text: 'CONSULTA', path: 'emer.atencion.consulta', icon: 'mdi-clipboard-text-outline' },

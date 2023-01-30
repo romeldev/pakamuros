@@ -18,6 +18,7 @@
                 disable-pagination
                 disable-sort
                 hide-default-footer
+                :loading="loading"
             >
                 <template v-slot:[`item.FechaS`]="{ item }" >
                     {{ item.FechaS | moment('DD/MM/YYYY HH:mm A')}}
@@ -30,13 +31,9 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn @click="$emit('click:open-respuesta', {interconsulta: item})" x-small rounded class="info">
+                    <v-btn @click="$emit('click:open-respuesta', {item})" x-small rounded class="info">
                         Responder
                     </v-btn>
-                    <v-btn @click="$emit('click:open-atencion', {interconsulta: item})" x-small rounded class="success">
-                        Atencion
-                    </v-btn>
-
                     <v-btn @click="openForm('edit', item, index )" icon small>
                         <v-icon small>mdi-pencil</v-icon>
                     </v-btn>
@@ -56,7 +53,7 @@ export default {
     props: {
         IdTipoServicio: { type: Number },
         IdAtencion: { type: Number },
-        IdServicioS: { type: Number },
+        IdServicio: { type: Number },
         IdPaciente: { type: Number },
     },
 
@@ -68,11 +65,11 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdInterconsulta' },
-                { text: 'Fecha Solicitud', value: 'FechaS' },
-                { text: 'Especialidad Solicitante', value: 'EspecialidadS' },
-                { text: 'Medico Solicitante', value: 'MedicoS' },
-                { text: 'Especialidad Interconsulta', value: 'EspecialidadR' },
-                { text: 'Motivo', value: 'InterconsultaMotivo' },
+                { text: 'Fecha Solicitud', value: 'FechaSolicitud' },
+                { text: 'Especialidad Solicitante', value: 'EspecialidadSolicitante' },
+                { text: 'Medico Solicitante', value: 'MedicoSolicitante' },
+                { text: 'Especialidad Solicitada', value: 'EspecialidadSolicitada' },
+                { text: 'Motivo', value: 'MotivoInterconsulta' },
                 { text: 'Estado', value: 'EstadoItem' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
@@ -91,7 +88,7 @@ export default {
                 item = {
                     IdAtencion: this.IdAtencion,
                     IdPaciente: this.IdPaciente,
-                    IdServicioS: this.IdServicioS,
+                    IdServicio: this.IdServicio,
                 }
             }
             this.$emit('click:crud',{action, item, index})

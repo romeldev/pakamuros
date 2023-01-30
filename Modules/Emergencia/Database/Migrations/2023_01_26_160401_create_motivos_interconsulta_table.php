@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateInterconsultaMotivosTable extends Migration
+class CreateMotivosInterconsultaTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,8 @@ class CreateInterconsultaMotivosTable extends Migration
      */
     public function up()
     {
-        Schema::create('interconsulta_motivos', function (Blueprint $table) {
-            $table->id('IdInterconsultaMotivo');
+        Schema::create('motivos_interconsulta', function (Blueprint $table) {
+            $table->id('IdMotivoInterconsulta');
             $table->string('Descripcion');
         });
     }
@@ -26,6 +26,6 @@ class CreateInterconsultaMotivosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('interconsulta_motivos');
+        Schema::dropIfExists('motivos_interconsulta');
     }
 }

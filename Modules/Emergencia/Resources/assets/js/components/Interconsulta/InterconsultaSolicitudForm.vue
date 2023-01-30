@@ -16,70 +16,83 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <!-- IdEspecialidadS -->
+                    <!-- FechaSolicitud -->
+                    <v-col cols="12">
+                        <v-text-field dense
+                            type="datetime-local"
+                            label="Fecha Solicitud"
+                            v-model="form.FechaSolicitud"
+                            hide-details="auto"
+                            :error="form.errors.has('FechaSolicitud')"
+                            :error-messages="form.errors.get('FechaSolicitud')"
+                            disabled
+                        ></v-text-field>
+                    </v-col>
+
+                    <!-- IdEspecialidadSolicitante -->
                     <v-col cols="12">
                         <v-autocomplete dense
                             :items="meta.especialidades"
                             label="Especialidad Solicitante"
-                            v-model="form.IdEspecialidadS"
+                            v-model="form.IdEspecialidadSolicitante"
                             hide-details="auto"
-                            :error="form.errors.has('IdEspecialidadS')"
-                            :error-messages="form.errors.get('IdEspecialidadS')"
+                            :error="form.errors.has('IdEspecialidadSolicitante')"
+                            :error-messages="form.errors.get('IdEspecialidadSolicitante')"
                             @change="changeEspecialidadS()"
                         ></v-autocomplete>
                     </v-col>
 
-                    <!-- IdMedicoS -->
+                    <!-- IdMedicoSolicitante -->
                     <v-col cols="12">
                         <v-autocomplete dense
                             :items="_medicos"
                             label="Medico Solicitante"
-                            v-model="form.IdMedicoS"
+                            v-model="form.IdMedicoSolicitante"
                             hide-details="auto"
-                            :error="form.errors.has('IdMedicoS')"
-                            :error-messages="form.errors.get('IdMedicoS')"
+                            :error="form.errors.has('IdMedicoSolicitante')"
+                            :error-messages="form.errors.get('IdMedicoSolicitante')"
                             :loading="loadingMedicos"
                         ></v-autocomplete>
                     </v-col>
 
-                    <!-- IdEspecialidadR -->
+                    <!-- IdEspecialidadSolicitada -->
                     <v-col cols="12">
                         <v-autocomplete dense
                             :items="meta.especialidades"
-                            label="Especialidad Interconsulta"
-                            v-model="form.IdEspecialidadR"
+                            label="Especialidad Solicitada"
+                            v-model="form.IdEspecialidadSolicitada"
                             hide-details="auto"
-                            :error="form.errors.has('IdEspecialidadR')"
-                            :error-messages="form.errors.get('IdEspecialidadR')"
+                            :error="form.errors.has('IdEspecialidadSolicitada')"
+                            :error-messages="form.errors.get('IdEspecialidadSolicitada')"
                         ></v-autocomplete>
                     </v-col>
 
-                    <!-- IdInterconsultaMotivo -->
+                    <!-- IdMotivoInterconsulta -->
                     <v-col cols="12">
                         <v-select dense
-                            :items="meta.interconsultaMotivos"
+                            :items="meta.motivosInterconsulta"
                             label="Motivo de Interconsulta"
-                            v-model="form.IdInterconsultaMotivo"
+                            v-model="form.IdMotivoInterconsulta"
                             hide-details="auto"
-                            :error="form.errors.has('IdInterconsultaMotivo')"
-                            :error-messages="form.errors.get('IdInterconsultaMotivo')"
+                            :error="form.errors.has('IdMotivoInterconsulta')"
+                            :error-messages="form.errors.get('IdMotivoInterconsulta')"
                         ></v-select>
                     </v-col>
 
-                    <!-- ResumenS -->
+                    <!-- Resumen -->
                     <v-col cols="12">
                         <v-textarea dense rows="3" outlined
                             label="Resumen"
-                            v-model="form.ResumenS"
+                            v-model="form.Resumen"
                             hide-details="auto"
-                            :error="form.errors.has('ResumenS')"
-                            :error-messages="form.errors.get('ResumenS')"
+                            :error="form.errors.has('Resumen')"
+                            :error-messages="form.errors.get('Resumen')"
                         ></v-textarea>
                     </v-col>
 
                     <!-- Diagnosticos -->
                     <v-col cols="12">
-                        <InterconsultaDiagnosticos :form="form" :subclasificacionesDx="_subclasificacionesDx" />
+                        <InterconsultaDiagnosticos :form="form" :subclasificacionesDx="_subclasificacionesDx" :Tipo="1" />
                     </v-col>
 
                     <!-- <v-col cols="12">
@@ -141,20 +154,14 @@ export default {
                 IdInterconsulta: null,
                 IdAtencion: null,
                 IdPaciente: null,
-                IdServicioS: null,
+                IdServicio: null,
+                FechaSolicitud: this.$moment().format('YYYY-MM-DDTHH:mm'),
 
-                FechaS: null,
-                IdEspecialidadS: null,
-                IdMedicoS: null,
-
-                FechaR: null,
-                IdEspecialidadR: null,
-                IdMedicoR: null,
-
-                Estado: null, // 1: Pendiente, 2: Aceptado, 3: Rechazado, 4: Atendido
-
+                IdEspecialidadSolicitante: null,
+                IdMedicoSolicitante: null,
+                IdEspecialidadSolicitada: null,
                 Resumen: null,
-                IdInterconsultaMotivo: null,
+                IdMotivoInterconsulta: null,
                 diagnosticos: [],
             }),
 
@@ -163,7 +170,7 @@ export default {
 
             meta: {
                 especialidades: [],
-                interconsultaMotivos: [],
+                motivosInterconsulta: [],
                 subclasificacionesDx: [],
             },
 
@@ -186,7 +193,7 @@ export default {
         },
 
         _medicos() {
-            const especialidad = this.meta.especialidades.find(x => x.value == this.form.IdEspecialidadS)
+            const especialidad = this.meta.especialidades.find(x => x.value == this.form.IdEspecialidadSolicitante)
             if(especialidad){
                 return especialidad.medicos
             }else {
@@ -197,7 +204,7 @@ export default {
 
     methods: {
         changeEspecialidadS() {
-            this.form.IdMedicoS = null
+            this.form.IdMedicoSolicitante = null
         },
 
         openForm({action, item=null, index=null}) {
@@ -212,7 +219,7 @@ export default {
             if(action=='create'){
                 this.form.IdAtencion = item.IdAtencion
                 this.form.IdPaciente = item.IdPaciente
-                this.form.IdServicioS = item.IdServicioS
+                this.form.IdServicio = item.IdServicioS
             }else {
                 this.form.fill(JSON.parse(JSON.stringify(item)))
             }
@@ -231,10 +238,9 @@ export default {
             this.form.IdDiagnostico = item.IdDiagnostico
             this.form.Codigo = item.CodigoCIE10.trim()
             this.form.Diagnostico = item.Descripcion
+            this.form.Tipo = 1 // diagnosticos de solicitud
             this.$refs.BuscarDiagnostico.closeForm()
         },
-
-
 
         async getMeta() {
             try {
@@ -242,7 +248,7 @@ export default {
                 const params = {
                     service: 'getMetaInterconsultaSolicitudForm',
                 }
-                const {data} = await this.form.get('/emergencia/common', {params})
+                const {data} = await this.form.get('/common', {params})
                 this.meta = data
                 this.loadedMeta = true
             } catch (error) {

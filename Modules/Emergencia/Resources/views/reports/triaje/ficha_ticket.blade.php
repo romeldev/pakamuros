@@ -52,7 +52,7 @@
             <td class="text-bold text-center">TRIAJE DE EMERGENCIA N°{{$triaje->IdTriaje}}</td>
         </tr>
         <tr>
-            <td class="text-bold">1. DATOS DEL PACIENTE</td>
+            <td class="text-bold" style="padding-top: 10px;">1. DATOS DEL PACIENTE</td>
         </tr>
         <tr>
             <td>{{$ingreso->NombresApellidos}}</td>
@@ -70,7 +70,7 @@
             <td>{{ $ingreso->docIdentidad->Descripcion }}: {{ $ingreso->NroDocumento }}</td>
         </tr>
         <tr>
-            <td class="text-bold">2. SIGNOS VITALES</td>
+            <td class="text-bold" style="padding-top: 10px;">2. SIGNOS VITALES</td>
         </tr>
         <tr>
             <td>
@@ -93,7 +93,7 @@
             </td>
         </tr>
         <tr>
-            <td class="text-bold">3. IMPRESION DIAGNOSTICA</td>
+            <td class="text-bold" style="padding-top: 10px;">3. DIAGNÓSTICO</td>
         </tr>
         @foreach ($triaje->triajeDiagnosticos as $item)
             <tr>
@@ -106,13 +106,13 @@
         @endforeach
 
         <tr>
-            <td class="text-bold">5. IMPRESION DIAGNOSTICA</td>
+            <td class="text-bold" style="padding-top: 10px;">5. GRAVEDAD</td>
         </tr>
         <tr>
             <td>{{ $triaje->tipoGravedad->Descripcion }}</td>
         </tr>
         <tr>
-            <td class="text-bold">6. IMPRESION DIAGNOSTICA</td>
+            <td class="text-bold" style="padding-top: 10px;">6. CAUSA DE MORBILIDAD</td>
         </tr>
         <tr>
             <td>{{ $triaje->causaEM->Descripcion }}</td>
@@ -123,7 +123,7 @@
         </tr>
 
         <tr class="text-center text-italic">
-            <td style="height: 300px">Firma y Sello</td>
+            <td style="height: 100px" valign="bottom">Firma y Sello</td>
         </tr>
     </table>
 </div>

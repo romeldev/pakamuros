@@ -18,7 +18,7 @@
         <v-card-text>
             <v-data-table dense
                 :headers="headers"
-                :items="form.diagnosticos"
+                :items="_diagnosticos"
                 disable-filtering
                 disable-pagination
                 disable-sort
@@ -74,6 +74,7 @@ export default {
     props: {
         form: { type: Object },
         subclasificacionesDx: { type: Array, default: () => [] },
+        Tipo: { type: Number },
     },
 
     data() {
@@ -91,6 +92,12 @@ export default {
         }
     },
 
+    computed: {
+        _diagnosticos() {
+            return this.form.diagnosticos.filter(x => x.Tipo == this.Tipo)
+        }
+    },
+
     methods: {
 
         async buscarDxPorCodigo() {
@@ -99,12 +106,7 @@ export default {
                 this.buscandoDx = true
                 const data = await this.$store.dispatch('repo/main/diagnosticoPorCodigo', { Codigo: this.CodigoDx })
                 if(data){
-                    this.addItem({
-                        IdDiagnostico: data.IdDiagnostico,
-                        Diagnostico: data.Descripcion,
-                        IdSubclasificacionDx: null,
-                        CodigoDiagnostico: data.CodigoCIE10,
-                    })
+                    this.handleSelectDiagnostico(data)
                 }else{
                     this.$toast('warning', 'El diagnostico no existe')
                 }
@@ -128,6 +130,7 @@ export default {
                 Diagnostico: data.Descripcion,
                 IdSubclasificacionDx: null,
                 CodigoDiagnostico: data.CodigoCIE10,
+                Tipo: this.Tipo,
             })
 
             if(add){
@@ -140,7 +143,7 @@ export default {
         },
 
         addItem(item){
-            const foundItem = this.form.diagnosticos.find(x => x.IdDiagnostico == item.IdDiagnostico)
+            const foundItem = this.form.diagnosticos.find(x => x.IdDiagnostico == item.IdDiagnostico && x.Tipo == this.Tipo)
 
             if(foundItem) {
                 this.$toast('warning', 'El diagnostico ya fue agregado.')

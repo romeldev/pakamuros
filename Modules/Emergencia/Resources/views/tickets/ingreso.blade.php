@@ -44,6 +44,12 @@
                 <td colspan="3">{{ $ingreso->ApellidosNombres  }}</td>
             </tr>
             <tr>
+                <td class="text-bold width-80">
+                    {{ $ingreso->DocIdentidad->Descripcion }}
+                </td>
+                <td colspan="3">{{ $ingreso->NroDocumento?? 'S/N' }}</td>
+            </tr>
+            <tr>
                 <td class="text-bold width-80">EDAD:</td>
                 <td>{{ $ingreso->EdadDescripcion }}</td>
                 <td class="text-bold text-right width-80">SEXO:</td>

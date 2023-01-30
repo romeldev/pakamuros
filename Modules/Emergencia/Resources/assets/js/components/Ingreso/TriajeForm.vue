@@ -160,14 +160,6 @@
             </v-card-actions>
         </v-card>
         <BuscarDiagnostico ref="BuscarDiagnostico" @click:select="handleBuscarDiagnostico" />
-
-        <Alert ref="Alert"
-            @click:accept="handleAlert"
-            icon="mdi-printer"
-            title="Triaje"
-            message="¿Desea imprimer la ficha del Triaje?"
-            close-on-action
-        />
     </v-dialog>
 </template>
 
@@ -274,10 +266,6 @@ export default {
     },
 
     methods: {
-        handleAlert({payload}) {
-            this.generateFicha(payload.IdTriaje, 'pdf', true)
-        },
-
         async generateFicha(IdTriaje, format="pdf") {
             var baseUrl = window.location.origin;
             let url = `${baseUrl}/emergencia/triajes/${IdTriaje}/ficha?format=${format}`
@@ -386,15 +374,15 @@ export default {
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/triajes`: `/emergencia/triajes/${this.form.IdTriaje}`
                 const { data } = await this.form.submit(method, url)
+                this.generateFicha(data.data.IdTriaje)
                 // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Triaje Registrado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                    // this.$refs.Alert.open({ payload: data.data })
+                    this.generateFicha(data.data.IdTriaje)
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Triaje Actualizado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                    // this.$refs.Alert.open({ payload: data.data })
                     this.generateFicha(data.data.IdTriaje)
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'Triaje Eliminado!')

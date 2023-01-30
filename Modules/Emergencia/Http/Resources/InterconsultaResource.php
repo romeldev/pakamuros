@@ -19,25 +19,40 @@ class InterconsultaResource extends JsonResource
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
             'Estado' => $this->Estado,
-            'IdServicioS' => $this->IdServicioS,
-            'IdEspecialidadS' => $this->IdEspecialidadS,
-            'IdMedicoS' => $this->IdMedicoS,
-            'ResumenS' => $this->ResumenS,
-            'IdInterconsultaMotivo' => $this->IdInterconsultaMotivo,
-            'FechaS' => $this->FechaS,
-            'IdEspecialidadR' => $this->IdEspecialidadR,
-            'IdMedicoR' => $this->IdMedicoR,
-            'FechaR' => $this->FechaR,
-            'ConsultaR' => $this->ConsultaR,
+            'IdServicio' => $this->IdServicio,
+            'IdEspecialidadSolicitante' => $this->IdEspecialidadSolicitante,
+            'IdMedicoSolicitante' => $this->IdMedicoSolicitante,
+            'Resumen' => $this->Resumen,
+            'IdMotivoInterconsulta' => $this->IdMotivoInterconsulta,
+            'FechaSolicitud' => $this->FechaSolicitud,
+            'IdEspecialidadSolicitada' => $this->IdEspecialidadSolicitada,
+            'IdMedicoSolicitado' => $this->IdMedicoSolicitado,
+            'FechaRespuesta' => $this->FechaRespuesta,
+            'Hallazgos' => $this->Hallazgos,
+            'Sugerencias' => $this->Sugerencias,
+            'IdTipoInterconsulta' => $this->IdTipoInterconsulta,
 
             // RELACIONES
             'EstadoItem' => $this->estadoItem,
-            'ServicioS' => $this->servicioS->Nombre,
-            'EspecialidadS' => $this->especialidadS->Nombre,
-            'MedicoS' => $this->medicoS->empleado->ApellidosNombres,
+            'Servicio' => $this->Servicio->Nombre,
+            'EspecialidadSolicitante' => $this->EspecialidadSolicitante->Nombre,
+            'MedicoSolicitante' => $this->MedicoSolicitante->empleado->ApellidosNombres,
+            'EspecialidadSolicitada' => $this->EspecialidadSolicitada->Nombre,
+            'MedicoSolicitado' => $this->MedicoSolicitado->Nombre,
 
-            'EspecialidadR' => $this->especialidadR->Nombre,
-            'InterconsultaMotivo' => $this->interconsultaMotivo->Descripcion,
+            'MotivoInterconsulta' => $this->MotivoInterconsulta->Descripcion,
+            'TipoInterconsulta' => $this->TipoInterconsulta->Descripcion,
+
+            'diagnosticos' => $this->interconsultaDiagnosticos->map(function($interconsultaDiagnostico){
+                return [
+                    "IdDiagnostico" => $interconsultaDiagnostico->IdDiagnostico,
+                    "Diagnostico" => $interconsultaDiagnostico->diagnostico->Descripcion,
+                    "IdSubclasificacionDx" => $interconsultaDiagnostico->IdSubclasificacionDx,
+                    "SubclasificacionDx" => $interconsultaDiagnostico->SubclasificacionDx->Descripcion,
+                    "CodigoDiagnostico" => $interconsultaDiagnostico->diagnostico->Codigo,
+                    "Tipo" => $interconsultaDiagnostico->Tipo
+                ];
+            }),
         ];
     }
 }

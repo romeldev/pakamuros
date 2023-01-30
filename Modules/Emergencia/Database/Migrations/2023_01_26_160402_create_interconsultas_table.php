@@ -19,17 +19,19 @@ class CreateInterconsultasTable extends Migration
             $table->foreignId('IdPaciente');
             $table->integer('Estado');
 
-            $table->foreignId('IdServicioS');
-            $table->foreignId('IdEspecialidadS');
-            $table->foreignId('IdMedicoS');
-            $table->text('ResumenS')->nullable();
-            $table->foreignId('IdInterconsultaMotivo')->constrained('interconsulta_motivos', 'IdInterconsultaMotivo');;
-            $table->datetime('FechaS');
+            $table->foreignId('IdServicio');
+            $table->foreignId('IdEspecialidadSolicitante');
+            $table->foreignId('IdMedicoSolicitante');
+            $table->text('Resumen')->nullable();
+            $table->foreignId('IdMotivoInterconsulta')->constrained('motivos_interconsulta', 'IdMotivoInterconsulta');
+            $table->datetime('FechaSolicitud')->nullable();
 
-            $table->foreignId('IdEspecialidadR')->nullable();
-            $table->foreignId('IdMedicoR')->nullable();
-            $table->datetime('FechaR')->nullable();
-            $table->text('ConsultaR')->nullable();
+            $table->foreignId('IdEspecialidadSolicitada')->nullable();
+            $table->foreignId('IdMedicoSolicitado')->nullable();
+            $table->datetime('FechaRespuesta')->nullable();
+            $table->text('Hallazgos')->nullable();
+            $table->text('Sugerencias')->nullable();
+            $table->foreignId('IdTipoInterconsulta')->constrained('tipos_interconsulta', 'IdTipoInterconsulta')->nullable();
         });
     }
 

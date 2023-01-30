@@ -446,7 +446,6 @@ class CommonController extends Controller
             ->where('descripcion', 'like', 'FARMACIA%')
             ->displaySelect();
 
-
         return response()->json($data);
     }
 
@@ -596,20 +595,6 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getMetaInterconsultaSolicitudForm($request)
-    {
-        $especialidades = Especialidad::whereHas('medicos')->with('medicos.empleado')->get();
-
-        $data['especialidades'] = SelectEspecialidadMedicosResource::collection($especialidades);
-        $data['interconsultaMotivos'] = InterconsultaMotivo::displaySelect();
-        $data['subclasificacionesDx'] = SubClasificacionDx::where([
-            'IdClasificacionDx' => ClasificacionDx::INTERCONSULTA,
-            // 'IdTipoServicio' => TipoServicio::CONSULTORIOS_EMERGENCIA,
-        ])->displaySelect();
-
-        return response()->json($data);
-    }
-
     public function getMetaRecetaProcList($request)
     {
         $data['puntosCarga'] = PuntoCarga::recetasProcedimientos()->displaySelect();
@@ -624,6 +609,5 @@ class CommonController extends Controller
         $data['dietaTipos2'] = DietaTipo2::displaySelect();
         return response()->json($data);
     }
-
 
 }

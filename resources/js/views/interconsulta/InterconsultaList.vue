@@ -4,6 +4,13 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
+            <v-btn @click="playAudio()" icon>
+                <v-icon>mdi-play</v-icon>
+            </v-btn>
+            <v-btn @click="playSpeak('hola mundo')" icon>
+                <v-icon>mdi-account-voice</v-icon>
+            </v-btn>
+
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense
@@ -64,11 +71,51 @@ export default {
         }
     },
 
+    created() {
+        this.startSocket()
+
+        
+    },
+
+    beforeDestroy() {
+        this.finishSocket()
+    },
+
     mounted() {
         this.getData()
     },
 
     methods: {
+        startSocket() {
+            Echo.private("laboratorio").listen(".nueva-solicitud-interconsulta", (e) => {
+                console.log('data', e)
+                this.handleNewInterconsulta(e)
+            })
+        },
+
+        finishSocket() {
+            Echo.leave("laboratorio");
+        },
+
+        handleNewInterconsulta({interconsulta, mensaje}) {
+            this.$toast('info', mensaje)
+            // this.playAudio()
+            this.playSpeak(mensaje)
+        },
+
+        playAudio(){
+            var path = '/media/sounds/piece-of-cake-611.mp3'
+            var audio = new Audio(path)
+            audio.play()
+        },
+
+        playSpeak(message) {
+            console.log('speak', message)
+            const synth = window.speechSynthesis
+            const utterThis = new SpeechSynthesisUtterance(message)
+            synth.speak(utterThis)
+        },
+
         async getData() {
             try {
                 this.loading = true

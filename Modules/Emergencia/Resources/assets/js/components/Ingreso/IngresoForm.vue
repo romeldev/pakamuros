@@ -392,7 +392,7 @@ export default {
                 const itemTmp = JSON.parse(JSON.stringify(item))
                 this.form.fill(itemTmp)
 
-                this.form.FechaNacimiento = this.$moment(data.data.FechaNacimiento).format('YYYY-MM-DD')
+                this.form.FechaNacimiento = this.$moment(itemTmp.FechaNacimiento).format('YYYY-MM-DD')
             }
         },
 

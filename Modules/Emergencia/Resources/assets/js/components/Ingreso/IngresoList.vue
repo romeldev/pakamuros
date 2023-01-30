@@ -211,6 +211,7 @@ export default {
                 { text: 'Fecha', value: 'FechaCreacion' },
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
+                { text: 'Codigo Triaje', value: 'IdTriaje' },
                 // { text: 'Responsable', value: 'Empleado' },
                 { text: 'Atencion', value: 'IdAtencion' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
@@ -253,7 +254,7 @@ export default {
         // console.log('tomaSignosVitales', this.tomaSignosVitales)
         // console.log('realizaTriaje', this.realizaTriaje)
 
-        
+
 
         // this.$refs.AlertPrint.open('http://192.168.81.249:88/emergencia/triajes/11/ficha?format=pdf', 'emergencia.triaje')
     },

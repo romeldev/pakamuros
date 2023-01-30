@@ -2,7 +2,9 @@
     <div>
         <!-- <Alta ref="Alta" /> -->
         <!-- <EvolucionPrescripcion ref="EvolucionPrescripcion" :IdEvolucion="1" :IdAtencion="400063" /> -->
-        <EvolucionDietas ref="EvolucionDietas" :IdEvolucion="1" :IdAtencion="400063" />
+        <!-- <EvolucionDietas ref="EvolucionDietas" :IdEvolucion="1" :IdAtencion="400063" /> -->
+
+        <Speaker />
     </div>
 </template>
 
@@ -13,12 +15,14 @@
 import EvolucionPrescripcion from './../components/Evolucion/EvolucionPrescripcion.vue'
 
 import EvolucionDietas from './../components/EvolucionDieta/Index.vue'
+import Speaker from './Speaker.vue'
 
 export default {
     components: {
         // AtencionDashboard,
         // EvolucionPrescripcion,
         EvolucionDietas,
+        Speaker,
     },
 
     data(){
@@ -34,7 +38,7 @@ export default {
 
         this.$nextTick(() => {
             // this.$refs.EvolucionPrescripcion.getHistorialEvoluciones()
-            this.$refs.EvolucionDietas.getData()
+            // this.$refs.EvolucionDietas.getData()
         })
     }
 

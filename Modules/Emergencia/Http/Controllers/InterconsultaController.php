@@ -14,7 +14,19 @@ class InterconsultaController extends Controller
 {
     public function solicitudes(Request $request)
     {
-        $data = Interconsulta::get();
+        $data = Interconsulta::with([
+            'Servicio',
+            'EspecialidadSolicitante',
+            'MedicoSolicitante.empleado',
+            'EspecialidadSolicitada',
+            'MedicoSolicitado.empleado',
+            'MotivoInterconsulta',
+            'TipoInterconsulta',
+            'InterconsultaDiagnosticos.Diagnostico',
+            'InterconsultaDiagnosticos.SubclasificacionDx',
+        ])
+        ->get();
+
         return InterconsultaResource::collection($data);
     }
 
@@ -25,7 +37,20 @@ class InterconsultaController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $data = Interconsulta::where('IdAtencion', $request->IdAtencion)->get();
+        $data = Interconsulta::where('IdAtencion', $request->IdAtencion)
+        ->with([
+            'Servicio',
+            'EspecialidadSolicitante',
+            'MedicoSolicitante.empleado',
+            'EspecialidadSolicitada',
+            'MedicoSolicitado.empleado',
+            'MotivoInterconsulta',
+            'TipoInterconsulta',
+            'InterconsultaDiagnosticos.Diagnostico',
+            'InterconsultaDiagnosticos.SubclasificacionDx',
+        ])
+        ->get();
+
         return InterconsultaResource::collection($data);
     }
 
@@ -34,7 +59,7 @@ class InterconsultaController extends Controller
         DB::connection()->beginTransaction();
         try {
             $interconsulta = (new Interconsulta())->saveData($request);
-            return new InterconsultaResource($interconsulta);
+            // return new InterconsultaResource($interconsulta);
             DB::connection()->commit();
             return new InterconsultaResource($interconsulta);
         } catch (\Exception $e) {

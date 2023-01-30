@@ -24,4 +24,14 @@ class FarmAlmacen extends ModelSIGH {
     protected $casts = [
         'idEstado' => 'integer',
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->idAlmacen,
+                'text'  => $item->descripcion,
+            ];
+        });
+    }
 }

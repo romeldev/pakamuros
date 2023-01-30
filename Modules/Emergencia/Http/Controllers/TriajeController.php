@@ -296,7 +296,7 @@ class TriajeController extends Controller
         $fp = "2.8452755906";
 
         $width = 58;
-        $heigth = 180;
+        $heigth = 200;
         // $size = [0, 0, 80*$fp, 250*$fp];
         // $size = [0, 0, 76*$fp, 250*$fp];
         $size = [0, 0, $width*$fp, $heigth*$fp];

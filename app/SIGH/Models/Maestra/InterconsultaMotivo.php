@@ -13,7 +13,6 @@ class InterconsultaMotivo extends ModelBase {
     public $timestamps = false;
 
     protected $fillable = [
-        // 'IdInterconsultaMotivo',
         'Descripcion',
     ];
 

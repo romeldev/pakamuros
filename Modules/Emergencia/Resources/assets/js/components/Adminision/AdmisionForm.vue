@@ -412,8 +412,13 @@ export default {
         },
 
         async handleBuscarTriaje({item}) {
+
             if(item==null)  return false
 
+            if(item.TipoAtencion == 3){ // TRIAJE CON ALTA DIRECTA
+                this.$toast('warning', 'La atencion en triaje tiene alta directa y no requiere admision', {position: "toast-top-center"})
+                return false
+            }
 
             this.form.clear()
             this.form.reset()
@@ -671,7 +676,7 @@ export default {
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/emergencia/admisiones`: `/emergencia/admisiones/${this.IdAtencion}`
                 const {data} = await this.form.submit(method, url)
-                return
+                // return
 
                 if( this.action== 'create'){
                     this.$toast('success', 'Admision Registrada!')

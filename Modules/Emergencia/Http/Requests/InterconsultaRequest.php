@@ -22,17 +22,19 @@ class InterconsultaRequest extends FormRequest
     public function rules()
     {
         $rules = [
+            'FechaSolicitud'=> 'nullable|date',
             'IdAtencion'=> 'required|integer',
             'IdPaciente'=> 'required|integer',
-            'IdServicioS'=> 'required|integer',
-            'IdEspecialidadS'=> 'required|integer',
-            'IdMedicoS'=> 'required|integer',
-            'IdEspecialidadR'=> 'required|integer',
-            'ResumenS'=> 'required|string',
-            'IdInterconsultaMotivo'=> 'required|integer',
+            'IdServicio'=> 'required|integer',
+            'IdEspecialidadSolicitante'=> 'required|integer',
+            'IdMedicoSolicitante'=> 'required|integer',
+            'IdEspecialidadSolicitada'=> 'required|integer',
+            'Resumen'=> 'required|string',
+            'IdMotivoInterconsulta'=> 'required|integer',
             'diagnosticos'=> 'required|array|min:1',
             'diagnosticos.*.IdDiagnostico'=> 'required|integer',
             'diagnosticos.*.IdSubclasificacionDx'=> 'required|integer',
+            'diagnosticos.*.Tipo'=> 'required|integer|in:1,2',
         ];
 
         return $rules;
@@ -42,7 +44,9 @@ class InterconsultaRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-
+                if($this->IdEspecialidadSolicitante==$this->IdEspecialidadSolicitada){
+                    $validator->errors()->add('IdEspecialidadSolicitada', 'La especialidad solicitada no puede ser igual a la especialidad solicitante');
+                }
             });
         }
     }

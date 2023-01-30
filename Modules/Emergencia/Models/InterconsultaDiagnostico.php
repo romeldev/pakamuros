@@ -17,16 +17,22 @@ class InterconsultaDiagnostico extends ModelBase {
 
     public $incrementing = false;
 
+    const TIPO_SOLICITUD = 1;
+    
+    const TIPO_RESPUESTA = 2;
+
     protected $fillable = [
         'IdInterconsulta',
         'IdDiagnostico',
         'IdSubclasificacionDx',
+        'Tipo',
     ];
 
     protected $casts = [
         'IdInterconsulta' => 'integer',
         'IdDiagnostico' => 'integer',
         'IdSubclasificacionDx' => 'integer',
+        'Tipo' => 'integer',
     ];
 
     public function diagnostico()
@@ -34,7 +40,7 @@ class InterconsultaDiagnostico extends ModelBase {
         return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico')->withDefault();
     }
 
-    public function subclasificacion()
+    public function subClasificacionDx()
     {
         return $this->belongsTo(SubClasificacionDx::class, 'IdSubclasificacionDx', 'IdSubclasificacionDx')->withDefault();
     }

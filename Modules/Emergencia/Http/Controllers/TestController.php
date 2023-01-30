@@ -54,25 +54,17 @@ use App\SIGH\Models\Maestra\Sexo;
 use Modules\Emergencia\Models\Interconsulta;
 use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Support\Facades\Http;
-
+use Modules\Emergencia\Events\NuevaSolicitudInterconsulta;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $especialidades = Especialidad::whereHas('medicos')->with('medicos.empleado')->limit(10)->get();
 
-        dd($especialidades->toArray());
-
-        foreach($especialidades as $especialidad)
-        {
-            echo $especialidad->Nombre.'<br>';
-        }
-        return;
-        dd($especialidades->toArray());
-
-        $medicos = Medico::with('especialidades')->limit(10)->get();
-        dd($medicos->toArray());
+        
+        // $interconsulta = Interconsulta::first();
+        // NuevaSolicitudInterconsulta::dispatch($interconsulta);
+        // return response()->json('interconsulta dispatch!');
     }
 
     public function revertirAlta()

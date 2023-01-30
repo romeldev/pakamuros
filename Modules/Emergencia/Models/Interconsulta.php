@@ -3,10 +3,13 @@
 namespace Modules\Emergencia\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\Especialidad;
-use App\SIGH\Models\Maestra\InterconsultaMotivo;
+use App\SIGH\Models\Maestra\MotivoInterconsulta;
+use App\SIGH\Models\Maestra\TipoInterconsulta;
 
 class Interconsulta extends ModelBase {
 
@@ -26,16 +29,18 @@ class Interconsulta extends ModelBase {
         'IdAtencion',
         'IdPaciente',
         'Estado',
-        'IdServicioS',
-        'IdEspecialidadS',
-        'IdMedicoS',
-        'ResumenS',
-        'IdInterconsultaMotivo',
-        'FechaS',
-        'IdEspecialidadR',
-        'IdMedicoR',
-        'FechaR',
-        'ConsultaR',
+        'IdServicio',
+        'IdEspecialidadSolicitante',
+        'IdMedicoSolicitante',
+        'Resumen',
+        'IdMotivoInterconsulta',
+        'FechaSolicitud',
+        'IdEspecialidadSolicitada',
+        'IdMedicoSolicitado',
+        'FechaRespuesta',
+        'Hallazgos',
+        'Sugerencias',
+        'IdTipoInterconsulta',
     ];
 
     protected  $appends  = [
@@ -46,14 +51,17 @@ class Interconsulta extends ModelBase {
         'Estado' => 'integer',
         'IdAtencion' => 'integer',
         'IdPaciente' => 'integer',
-        'IdServicioS' => 'integer',
-        'IdEspecialidadS' => 'integer',
-        'IdMedicoS' => 'integer',
-        'IdEspecialidadR' => 'integer',
-        'IdMedicoR' => 'integer',
+        'IdServicio' => 'integer',
+        'IdEspecialidadSolicitante' => 'integer',
+        'IdMedicoSolicitante' => 'integer',
+        'IdMotivoInterconsulta' => 'integer',
 
-        'FechaS' => 'datetime',
-        'FechaR' => 'datetime',
+        'IdEspecialidadSolicitada' => 'integer',
+        'IdMedicoSolicitado' => 'integer',
+        'IdTipoInterconsulta' => 'integer',
+
+        'FechaRespuesta' => 'datetime',
+        'FechaSolicitud' => 'datetime',
     ];
 
     public static function estados()
@@ -71,29 +79,49 @@ class Interconsulta extends ModelBase {
         return $item;
     }
 
-    public function especialidadS()
+    public function atencion()
     {
-        return $this->belongsTo(Especialidad::class, 'IdEspecialidadS', 'IdEspecialidad')->withDefault();
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-    public function especialidadR()
+    public function especialidadSolicitante()
     {
-        return $this->belongsTo(Especialidad::class, 'IdEspecialidadR', 'IdEspecialidad')->withDefault();
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidadSolicitante', 'IdEspecialidad')->withDefault();
     }
 
-    public function servicioS()
+    public function especialidadSolicitada()
     {
-        return $this->belongsTo(Servicio::class, 'IdServicioS', 'IdServicio')->withDefault();
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidadSolicitada', 'IdEspecialidad')->withDefault();
     }
 
-    public function medicoS()
+    public function servicio()
     {
-        return $this->belongsTo(Medico::class, 'IdMedicoS', 'IdMedico')->withDefault();
+        return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
     }
 
-    public function interconsultaMotivo()
+    public function paciente()
     {
-        return $this->belongsTo(InterconsultaMotivo::class, 'IdInterconsultaMotivo', 'IdInterconsultaMotivo')->withDefault();
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
+    }
+
+    public function medicoSolicitante()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedicoSolicitante', 'IdMedico')->withDefault();
+    }
+
+    public function medicoSolicitado()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedicoSolicitado', 'IdMedico')->withDefault();
+    }
+
+    public function motivoInterconsulta()
+    {
+        return $this->belongsTo(MotivoInterconsulta::class, 'IdMotivoInterconsulta', 'IdMotivoInterconsulta')->withDefault();
+    }
+
+    public function tipoInterconsulta()
+    {
+        return $this->belongsTo(TipoInterconsulta::class, 'IdTipoInterconsulta', 'IdTipoInterconsulta')->withDefault();
     }
 
     public function interconsultaDiagnosticos()
@@ -107,16 +135,17 @@ class Interconsulta extends ModelBase {
 
         if($isNew){
             $this->Estado = Interconsulta::ESTADO_SOLICITADO;
-            $this->FechaS = now();
+            // $this->FechaSolicitud = now();
+            $this->FechaSolicitud = $request->FechaSolicitud;
         }
         $this->IdAtencion = $request->IdAtencion;
-        $this->IdServicioS = $request->IdServicioS;
+        $this->IdServicio = $request->IdServicio;
         $this->IdPaciente = $request->IdPaciente;
-        $this->IdEspecialidadS = $request->IdEspecialidadS;
-        $this->IdMedicoS = $request->IdMedicoS;
-        $this->IdEspecialidadR = $request->IdEspecialidadR;
-        $this->IdInterconsultaMotivo = $request->IdInterconsultaMotivo;
-        $this->ResumenS = $request->ResumenS;
+        $this->IdEspecialidadSolicitante = $request->IdEspecialidadSolicitante;
+        $this->IdMedicoSolicitante = $request->IdMedicoSolicitante;
+        $this->IdEspecialidadSolicitada = $request->IdEspecialidadSolicitada;
+        $this->IdMotivoInterconsulta = $request->IdMotivoInterconsulta;
+        $this->Resumen = $request->Resumen;
         $this->save();
         // dd('interconsulta', $this->toArray());
 
@@ -135,6 +164,7 @@ class Interconsulta extends ModelBase {
             return new InterconsultaDiagnostico([
                 'IdDiagnostico' => $row['IdDiagnostico'],
                 'IdSubclasificacionDx' => $row['IdSubclasificacionDx'],
+                'Tipo' => $row['Tipo'],
             ]);
         });
 
