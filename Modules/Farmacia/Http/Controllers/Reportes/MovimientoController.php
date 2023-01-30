@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Farmacia\Reportes;
+namespace Modules\Farmacia\Http\Controllers\Reportes;
 
 use App\Exports\CommonExport;
 use App\Http\Controllers\Controller;

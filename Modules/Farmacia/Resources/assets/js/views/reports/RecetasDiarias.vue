@@ -44,18 +44,6 @@
               label="N° Documento"
             ></v-text-field>
           </div>
-          <div class="col-md-2 col-lg-2">
-            <v-text-field
-              dense
-              hide-details
-              outlined
-              clearable
-              append-icon="mdi-magnify"
-              @click:append="$refs.seleccionfarmref.openModal()"
-              v-model="filters.codigo"
-              label="Codigo Insumo"
-            ></v-text-field>
-          </div>
         </template>
       </c-basic-filters>
     </v-card-title>
@@ -85,11 +73,11 @@ export default {
   name: "FarmRecetasDiarias",
   data: () => ({
     donwload: false,
-    apiResource: "farmacia/recetas",
+    apiResource: "farmacia/reportes/recetas",
     headers: [],
     filters: {
-      period: "month",
-      date_start: Moment().startOf("month").format("YYYY-MM-DD"),
+      period: "date",
+      date_start: Moment().format("YYYY-MM-DD"),
       date_end: Moment().format("YYYY-MM-DD"),
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),
@@ -187,42 +175,6 @@ export default {
         align: "start",
         sortable: false,
         value: "idAtencion",
-      },
-      {
-        text: "Item",
-        align: "start",
-        sortable: false,
-        value: "item",
-      },
-      {
-        text: "Codigo",
-        align: "start",
-        sortable: false,
-        value: "codigo",
-      },
-      {
-        text: "NombreProducto",
-        align: "start",
-        sortable: false,
-        value: "insumoName",
-      },
-      {
-        text: "Cantidad",
-        align: "start",
-        sortable: false,
-        value: "cantidad",
-      },
-      {
-        text: "Precio",
-        align: "start",
-        sortable: false,
-        value: "precio",
-      },
-      {
-        text: "Total",
-        align: "start",
-        sortable: false,
-        value: "total",
       },
       {
         text: "Estado",
