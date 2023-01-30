@@ -1,5 +1,5 @@
 <html>
-@php($headerPage = \App\Http\Controllers\Farmacia\Reportes\HelperController::getDatosEncabezadoPdf())
+@php($headerPage = \Modules\Farmacia\Http\Controllers\Reportes\HelperController::getDatosEncabezadoPdf())
 <body>
 <header>
     <table width="100%">
