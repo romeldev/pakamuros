@@ -605,14 +605,6 @@ class OrdenLaboratorioController extends Controller
                                 DB::delete("delete from Pruebas where IdExamen = '$subexamen->IdExamen'");
                             }
 
-                            /*
-                            $examenReg_temp = $examenReg->subexamenes->transform(function ($item) {
-                                return Examen::generateToAuditoriaExamen($item->toArray());
-                            });
-                            $examenReg_temp = Examen::generateToAuditoriaExamen($examenReg->toArray());
-                            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg_temp));
-                            */
-
                             DB::delete("delete from Examenes WHERE child = '1' and examen_id = '$examenReg->IdExamen'");
                             DB::delete("delete from Examenes WHERE child = '0' and IdExamen = '$examenReg->IdExamen'");
                         }
@@ -620,6 +612,7 @@ class OrdenLaboratorioController extends Controller
                 }
             }
             $this->verificarEstado($request->IdOrdenLaboratorio, $request->IdEmpleado);
+            $orden->insertInInterfazado();
         } catch (\Throwable $th) {
             DB::rollback();
             throw new Exception($th->getMessage(), 1);
