@@ -14,12 +14,24 @@ class RecetaDiariaResource extends JsonResource
      */
     public function toArray($request)
     {$tipoOperacion = $this->tipoOperacion ? ($this->tipoOperacion == 'D' ? 'DIRECTA' : ($this->tipoOperacion == 'P' ? 'PREVENTA' : $this->tipoOperacion)) : NULL;
-        //dd($this);
+        $RestadoColor = 'error';
+        switch ($this->RidEstado) {
+            case 0:
+                $RestadoColor = 'error';
+                break;
+            case 1:
+                $RestadoColor = 'primary';
+                break;
+            default:
+            $RestadoColor = 'success';
+                break;
+        }
         return [
             'movNumero'  => $this->movNumero,
             'tipoMov'  => $this->movTipo,
             'DocumentoNumero'  => $this->nroDoc,
-            'fechaCreacion'  => dateformat($this->fechaCreacion, 'd-m-Y H:i'),
+            'fechaRegReceta'  => dateformat($this->FechaReceta, 'd-m-Y H:i'),
+            'fechaRegDespacho'  => dateformat($this->fechaCreacion, 'd-m-Y H:i'),
             'pacienteName' => $this->paciente,
             'idAtencion'  => $this->idCuentaAtencionCust,
             'tipoOperacion'   => $tipoOperacion,
@@ -28,8 +40,10 @@ class RecetaDiariaResource extends JsonResource
             'destino' => $this->destino,
             'prescriptor' => $this->prescriptor,
             'servicioIngreso' => $this->servicioIngreso,
-            'estado' => $this->idEstadoMovimiento == 1 ? ['nombre' => 'ACTIVO', 'color' => 'success'] : ['nombre' => 'ANULADO', 'color' => 'error'],
-            'estadoText' => $this->idEstadoMovimiento == 1 ? 'ACTIVO' : 'ANULADO'
+            'tipoServicioText' => $this->TipoServicioText,
+            'tipoServicioColor' => $this->TipoServicioColor,
+            'estado' => ['nombre' => $this->REstado, 'color' => $RestadoColor],
+            'estadoText' => $this->REstado
         ];
     }
 }

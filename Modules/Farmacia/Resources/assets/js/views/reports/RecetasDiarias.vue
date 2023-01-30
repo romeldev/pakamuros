@@ -25,6 +25,17 @@
             ></v-autocomplete>
           </div>
           <div class="col-md-2 col-lg-2">
+            <v-autocomplete
+              dense
+              hide-details
+              outlined
+              :items="meta.medicos"
+              clearable
+              v-model="filters.empleadoId"
+              label="Medicos"
+            ></v-autocomplete>
+          </div>
+          <div class="col-md-2 col-lg-2">
             <v-text-field
               dense
               hide-details
@@ -55,6 +66,10 @@
         :donwload.sync="donwload"
         ref="seleccionfiltersref"
       >
+        <template slot="servicioIngreso" slot-scope="{ item }">
+            <div>{{item.servicioIngreso}}</div>
+            <v-chip small :color="item.tipoServicioColor" label>{{item.tipoServicioText}}</v-chip>
+        </template>
         <template slot="estado" slot-scope="{ item }">
           <c-state :values="item.estado" small></c-state>
         </template>
@@ -81,7 +96,7 @@ export default {
       date_end: Moment().format("YYYY-MM-DD"),
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),
-      empleadosId: null,
+      empleadoId: null,
       DocumentoNumero: null,
       farmaciaId: null,
       atencionIds: null,
@@ -105,10 +120,16 @@ export default {
   mounted() {
     this.headers = [
       {
-        text: "Fecha",
+        text: "F.Reg.Receta",
         align: "start",
         sortable: false,
-        value: "fechaCreacion",
+        value: "fechaRegReceta",
+      },
+      {
+        text: "F.Despacho",
+        align: "start",
+        sortable: false,
+        value: "fechaRegDespacho",
       },
       {
         text: "N° Mov",
