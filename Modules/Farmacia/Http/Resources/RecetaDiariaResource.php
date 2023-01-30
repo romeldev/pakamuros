@@ -27,8 +27,8 @@ class RecetaDiariaResource extends JsonResource
                 break;
         }
         return [
+            'idReceta'  => $this->idRecetaRaw,
             'movNumero'  => $this->movNumero,
-            'tipoMov'  => $this->movTipo,
             'DocumentoNumero'  => $this->nroDoc,
             'fechaRegReceta'  => dateformat($this->FechaReceta, 'd-m-Y H:i'),
             'fechaRegDespacho'  => dateformat($this->fechaCreacion, 'd-m-Y H:i'),
@@ -37,7 +37,6 @@ class RecetaDiariaResource extends JsonResource
             'tipoOperacion'   => $tipoOperacion,
             'tipoConcepto'  => $this->tipoConcepto,
             'origen' => $this->origen,
-            'destino' => $this->destino,
             'prescriptor' => $this->prescriptor,
             'servicioIngreso' => $this->servicioIngreso,
             'tipoServicioText' => $this->TipoServicioText,

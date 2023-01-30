@@ -36,6 +36,17 @@
             ></v-autocomplete>
           </div>
           <div class="col-md-2 col-lg-2">
+            <v-autocomplete
+              dense
+              hide-details
+              outlined
+              :items="meta.estados"
+              clearable
+              v-model="filters.estadoId"
+              label="Estado"
+            ></v-autocomplete>
+          </div>
+          <div class="col-md-2 col-lg-2">
             <v-text-field
               dense
               hide-details
@@ -97,6 +108,7 @@ export default {
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),
       empleadoId: null,
+      estadoId: null,
       DocumentoNumero: null,
       farmaciaId: null,
       atencionIds: null,
@@ -119,6 +131,12 @@ export default {
   },
   mounted() {
     this.headers = [
+      {
+        text: "N°Receta",
+        align: "start",
+        sortable: false,
+        value: "idReceta",
+      },
       {
         text: "F.Reg.Receta",
         align: "start",
@@ -144,12 +162,6 @@ export default {
         value: "tipoConcepto",
       },
       {
-        text: "Tipo Mov",
-        align: "start",
-        sortable: false,
-        value: "tipoMov",
-      },
-      {
         text: "TipoOperacion",
         align: "start",
         sortable: false,
@@ -162,16 +174,10 @@ export default {
         value: "DocumentoNumero",
       },
       {
-        text: "Origen",
+        text: "Farmacia",
         align: "start",
         sortable: false,
         value: "origen",
-      },
-      {
-        text: "destino",
-        align: "start",
-        sortable: false,
-        value: "destino",
       },
       {
         text: "Prescriptor",

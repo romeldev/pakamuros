@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Auditoria;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Servicio;
+use App\SIGH\Models\Maestra\RecetaEstado;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -23,6 +24,7 @@ class RecetaDiariaController extends Controller
     public function filters(Request $request)
     {
         $meta['farmacias'] = FarmAlmacen::DisplaySelect();
+        $meta['estados'] = RecetaEstado::DisplaySelect();
         $meta['medicos'] = User::Orderby('ApellidoPaterno')->Orderby('ApellidoMaterno')->whereHas('medico')
             ->DisplaySelect();
         $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
@@ -48,15 +50,12 @@ class RecetaDiariaController extends Controller
         $date_ini = $periodo->start;
         $date_end = $periodo->end;
         $query = DB::connection('sqlsrv_sigh')->table('RecetaCabecera AS FRC')
-            ->selectRaw("FRC.FechaReceta,FRE.idEstado as RidEstado,FRE.Estado as REstado, FMV.*, TC.Concepto as tipoConcepto,
+            ->selectRaw("FRC.idReceta as idRecetaRaw,FRC.FechaReceta,FRE.idEstado as RidEstado,FRE.Estado as REstado, FMV.*, TC.Concepto as tipoConcepto,
             FO.descripcion AS origen, FD.descripcion AS destino,
               FM.idEstadoMovimiento, FM.DocumentoNumero AS nroDoc,
               CONCAT(FRP.ApellidoPaterno, ' ',FRP.ApellidoMaterno, ' ',FRP.PrimerNombre, ' ', FRP.SegundoNombre) AS paciente,
               FRSER.Nombre AS servicioIngreso,FRTS.Descripcion AS TipoServicioText, FRTS.Color AS TipoServicioColor,
-              [FMV].tipoVenta AS tipoOperacion,
-              CASE WHEN [FMV].idCuentaAtencion IS NOT NULL THEN
-                        [FMV].idCuentaAtencion
-              END AS idCuentaAtencionCust,
+              [FMV].tipoVenta AS tipoOperacion,FRC.idCuentaAtencion AS idCuentaAtencionCust,
               CASE WHEN [FRMED].IdEmpleado IS NOT NULL THEN
                         CONCAT(FRMEDEMP.ApellidoPaterno, ' ',FRMEDEMP.ApellidoMaterno, ' ',FRMEDEMP.Nombres)
               END AS prescriptor,
@@ -90,6 +89,7 @@ class RecetaDiariaController extends Controller
         }
         isset($request['empleadoId']) && $query->where('FRMEDEMP.IdEmpleado',  $request['empleadoId']);
         isset($request['DocumentoNumero']) && $query->where('FM.DocumentoNumero',  $request['DocumentoNumero']);
+        isset($request['estadoId']) && $query->where('FRC.idEstado',  $request['estadoId']);
         if ($farmaciaId) {
             $query->where(function ($q) use ($farmaciaId) {
                 $q->where('FM.idAlmacenDestino', $farmaciaId);
@@ -103,13 +103,13 @@ class RecetaDiariaController extends Controller
     {
         return [
             [
+                'text' => "N°Receta", 'value' => "idRecetaRaw",
+            ],
+            [
                 'text' => "F.Reg.Orden", 'value' => "fechaRegReceta",
             ],
             [
                 'text' => "F.Despacho", 'value' => "fechaRegDespacho",
-            ],
-            [
-                'text' => "Tipo Mov", 'value' => "tipoMov",
             ],
             [
                 'text' => "N° Mov", 'value' => "movNumero",
@@ -124,10 +124,7 @@ class RecetaDiariaController extends Controller
                 'text' => "N° Doc", 'value' => "DocumentoNumero",
             ],
             [
-                'text' => "Origen", 'value' => "origen",
-            ],
-            [
-                'text' => "destino", 'value' => "destino",
+                'text' => "Farmacia", 'value' => "origen",
             ],
             [
                 'text' => "Prescriptor", 'value' => "prescriptor",
