@@ -9,6 +9,7 @@ use Modules\Emergencia\Http\Requests\InterconsultaRequest;
 use Modules\Emergencia\Http\Resources\InterconsultaResource;
 use Modules\Emergencia\Models\Interconsulta;
 use Illuminate\Support\Facades\Validator;
+use Modules\Emergencia\Http\Requests\InterconsultaRespuestaRequest;
 
 class InterconsultaController extends Controller
 {
@@ -102,7 +103,7 @@ class InterconsultaController extends Controller
         }
     }
 
-    public function saveRespuesta(Request $request, Interconsulta $interconsulta)
+    public function saveRespuesta(InterconsultaRespuestaRequest $request, Interconsulta $interconsulta)
     {
         DB::connection()->beginTransaction();
         try {

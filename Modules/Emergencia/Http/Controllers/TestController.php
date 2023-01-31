@@ -55,16 +55,38 @@ use Modules\Emergencia\Models\Interconsulta;
 use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Support\Facades\Http;
 use Modules\Emergencia\Events\NuevaSolicitudInterconsulta;
+use App\SIGH\Models\Maestra\TipoServicio;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
+        // servicios con camas
+        $servicios = Servicio::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
+        ->where('EsObservacionEmergencia', true)
+        ->whereHas('camas')
+        ->with('camas')
+        ->get();
 
-        
-        // $interconsulta = Interconsulta::first();
-        // NuevaSolicitudInterconsulta::dispatch($interconsulta);
-        // return response()->json('interconsulta dispatch!');
+
+        foreach($servicios as $servicio)
+        {
+            dd($servicio->toArray());
+        }
+
+        dd($servicios->toArray());
+
+        $camas = Cama::all();
+
+        dd($camas->first());
+
+        $atenciones = Atencion::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
+        ->whereHas('estancias', function ($q) {
+            $q->whereHas('IdEstado', 1);
+        })
+        ->get();
+
+        dd($atenciones);
     }
 
     public function revertirAlta()

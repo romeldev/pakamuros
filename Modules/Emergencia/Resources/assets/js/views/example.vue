@@ -3,8 +3,9 @@
         <!-- <Alta ref="Alta" /> -->
         <!-- <EvolucionPrescripcion ref="EvolucionPrescripcion" :IdEvolucion="1" :IdAtencion="400063" /> -->
         <!-- <EvolucionDietas ref="EvolucionDietas" :IdEvolucion="1" :IdAtencion="400063" /> -->
+        <!-- <Speaker /> -->
 
-        <Speaker />
+        <BuscadorDiagnostico @selected="handleSelectDiagnostico" />
     </div>
 </template>
 
@@ -12,17 +13,17 @@
 
 
 // import Alta from './../components/Alta/Index.vue'
-import EvolucionPrescripcion from './../components/Evolucion/EvolucionPrescripcion.vue'
+// import EvolucionPrescripcion from './../components/Evolucion/EvolucionPrescripcion.vue'
+// import EvolucionDietas from './../components/EvolucionDieta/Index.vue'
+// import Speaker from './Speaker.vue'
 
-import EvolucionDietas from './../components/EvolucionDieta/Index.vue'
-import Speaker from './Speaker.vue'
 
 export default {
     components: {
         // AtencionDashboard,
         // EvolucionPrescripcion,
-        EvolucionDietas,
-        Speaker,
+        // EvolucionDietas,
+        // Speaker,
     },
 
     data(){
@@ -32,6 +33,8 @@ export default {
     },
 
     mounted() {
+
+        
         // this.$nextTick(() => {
         //     this.$refs.Alta.openForm(373403)
         // })
@@ -40,6 +43,12 @@ export default {
             // this.$refs.EvolucionPrescripcion.getHistorialEvoluciones()
             // this.$refs.EvolucionDietas.getData()
         })
+    },
+
+    methods: {
+        handleSelectDiagnostico({item}){
+            console.log('handleSelectDiagnostico', item)
+        }
     }
 
 }

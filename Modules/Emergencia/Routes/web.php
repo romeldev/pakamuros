@@ -149,7 +149,6 @@ Route::prefix('emergencia')->group(function() {
     // INTERCONSULTAS
     Route::apiResource('/interconsultas', 'InterconsultaController');
     Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
-    Route::put('/interconsultas/{interconsulta}/consulta', 'InterconsultaController@saveConsulta');
 
 
 });

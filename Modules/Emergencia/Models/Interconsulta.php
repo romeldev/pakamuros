@@ -21,9 +21,7 @@ class Interconsulta extends ModelBase {
 
     const ESTADO_SOLICITADO = 1;
 
-    const ESTADO_ACEPTADO = 2;
-
-    const ESTADO_RECHAZADO = 3;
+    const ESTADO_ATENDIDO = 2;
 
     protected $fillable = [
         'IdAtencion',
@@ -68,8 +66,7 @@ class Interconsulta extends ModelBase {
     {
         return collect([
             (object) [ 'value' => self::ESTADO_SOLICITADO, 'text' => 'SOLICITADO', 'color' => 'blue' ],
-            (object) [ 'value' => self::ESTADO_ACEPTADO, 'text' => 'ACEPTADO', 'color' => 'green' ],
-            (object) [ 'value' => self::ESTADO_RECHAZADO, 'text' => 'RECHAZADO', 'color' => 'red' ],
+            (object) [ 'value' => self::ESTADO_ATENDIDO, 'text' => 'ATENDIDO', 'color' => 'green' ],
         ]);
     }
 
@@ -131,9 +128,9 @@ class Interconsulta extends ModelBase {
 
     public function saveData($request)
     {
-        $isNew = $this->IdInterconsulta == null;
+        $esNuevo = $this->IdInterconsulta == null;
 
-        if($isNew){
+        if($esNuevo){
             $this->Estado = Interconsulta::ESTADO_SOLICITADO;
             // $this->FechaSolicitud = now();
             $this->FechaSolicitud = $request->FechaSolicitud;
@@ -147,9 +144,8 @@ class Interconsulta extends ModelBase {
         $this->IdMotivoInterconsulta = $request->IdMotivoInterconsulta;
         $this->Resumen = $request->Resumen;
         $this->save();
-        // dd('interconsulta', $this->toArray());
 
-        !$isNew==false && $this->interconsultaDiagnosticos()->delete();
+        $esNuevo==false && $this->interconsultaDiagnosticos()->where('Tipo', InterconsultaDiagnostico::TIPO_SOLICITUD)->delete();
 
         $this->saveInterconsultaDiagnosticos($request->diagnosticos);
 
@@ -175,10 +171,22 @@ class Interconsulta extends ModelBase {
 
     public function saveRespuesta($request)
     {
-        $this->Estado = $request->Estado;
-        $this->MotivoRespuesta = $request->MotivoRespuesta;
-        $this->FechaRespuesta = now();
+        $tieneRespuesta = $this->FechaRespuesta != null;
+        if($tieneRespuesta == false){
+            $this->Estado = Interconsulta::ESTADO_ATENDIDO;
+            // $this->FechaRespuesta = now();
+            $this->FechaRespuesta = $request->FechaRespuesta;
+        }
+        $this->IdTipoInterconsulta = $request->IdTipoInterconsulta;
+        $this->IdMedicoSolicitado = $request->IdMedicoSolicitado;
+        $this->Hallazgos = $request->Hallazgos;
+        $this->Sugerencias = $request->Sugerencias;
         $this->save();
+
+        $tieneRespuesta && $this->interconsultaDiagnosticos()->where('Tipo', InterconsultaDiagnostico::TIPO_RESPUESTA)->delete();
+
+        $this->saveInterconsultaDiagnosticos($request->diagnosticos);
+        // dd('interconsulta', $this->load('interconsultaDiagnosticos')->toArray());
         return $this;
     }
 

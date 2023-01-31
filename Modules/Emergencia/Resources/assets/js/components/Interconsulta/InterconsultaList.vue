@@ -20,8 +20,8 @@
                 hide-default-footer
                 :loading="loading"
             >
-                <template v-slot:[`item.FechaS`]="{ item }" >
-                    {{ item.FechaS | moment('DD/MM/YYYY HH:mm A')}}
+                <template v-slot:[`item.FechaSolicitud`]="{ item }" >
+                    {{ item.FechaSolicitud | moment('DD/MM/YYYY HH:mm A')}}
                 </template>
                 <template v-slot:[`item.EstadoItem`]="{ item }" >
                     <v-chip small dark
@@ -31,16 +31,36 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn @click="$emit('click:open-respuesta', {item})" x-small rounded class="info">
-                        Responder
-                    </v-btn>
-                    <v-btn @click="openForm('edit', item, index )" icon small>
-                        <v-icon small>mdi-pencil</v-icon>
-                    </v-btn>
-                    <v-btn @click="openForm('delete', item, index )" icon small>
-                        <v-icon small>mdi-delete</v-icon>
-                    </v-btn>
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small
+                                v-bind="attrs"
+                                v-on="on"
+                            >
+                                    <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list>
+                            <v-list-item @click="clickCrud('show', item, index )">
+                                <v-list-item-title>Ver</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('edit', item, index )">
+                                <v-list-item-title>Editar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item, index )">
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('click:open-respuesta', item, index )">
+                                <v-list-item-title>Respuesta</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('click:open-respuesta', item, index )">
+                                <v-list-item-title>Resumen</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
                 </template>
+
+
             </v-data-table>
         </v-card-text>
     </v-card>

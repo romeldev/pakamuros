@@ -340,6 +340,40 @@ class BuscarController extends Controller
         $query = Diagnostico::where('EsActivo', 1)
         ->whereNotNull('DescripcionMINSA');
 
+        $query->when($request->searchBy, function($query) use($request) {
+            if($request->searchBy == 'Codigo') {
+                $query->where('CodigoCIE10', 'like', "%$request->searchText%");
+            }else if($request->searchBy == 'Descripcion') {
+                $query->where('Descripcion', 'like', "%$request->searchText%");
+            }
+        });
+
+        $data = $query->orderBy('Descripcion')
+        ->orderBy('CodigoCIE2004')
+        ->select(
+            'IdDiagnostico',
+            'Descripcion',
+            'CodigoCIE10',
+        )
+        // ->paginate($request->itemsPerPage?? 10);
+        ->get();
+
+        $data = $data->map(function($diagnostico) {
+            return [
+                'IdDiagnostico' => $diagnostico->IdDiagnostico,
+                'Descripcion' => $diagnostico->Descripcion,
+                'Codigo' => $diagnostico->Codigo,
+            ];
+        });
+
+        return response()->json($data);
+    }
+
+    public function searchDiagnosticosOld(Request $request)
+    {
+        $query = Diagnostico::where('EsActivo', 1)
+        ->whereNotNull('DescripcionMINSA');
+
         if($request->Codigo) $query->where('CodigoCIE10', 'like', "%$request->Codigo%");
         if($request->Descripcion) $query->where('Descripcion', 'like', "%$request->Descripcion%");
 

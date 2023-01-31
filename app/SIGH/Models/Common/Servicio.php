@@ -83,6 +83,10 @@ class Servicio extends ModelSIGH {
         return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad');
     }
 
+    public function camas()
+    {
+        return $this->hasMany(Cama::class, 'IdServicioPropietario', 'IdServicio');
+    }
 
     public function validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad)
     {

@@ -105,26 +105,12 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary"
-                    v-if="action=='create'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
-                    Agregar
-                </v-btn>
                 <v-btn text color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Modificar
-                </v-btn>
-                <v-btn text color="error"
-                    v-if="action=='delete'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
-                    Remover
+                    Guardar
                 </v-btn>
             </v-card-actions>
         </v-card>
@@ -214,13 +200,14 @@ export default {
 
             if(!this.loadedMeta) this.getMeta()
 
-            console.log({item})
-
             if(item){
                 this.form.fill(JSON.parse(JSON.stringify(item)))
-
                 if(item.Estado==1){
                     this.form.FechaRespuesta = this.$moment().format('YYYY-MM-DDTHH:mm')
+                    this.form.diagnosticos = []
+                }else {
+                    this.form.FechaRespuesta = this.$moment(item.FechaRespuesta).format('YYYY-MM-DDTHH:mm')
+                    this.form.diagnosticos = item.diagnosticos.filter(x => x.Tipo == 2)
                 }
             }
         },
@@ -263,19 +250,13 @@ export default {
                 this.saving = true
                 this.form.clear()
 
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/interconsultas`: `/emergencia/interconsultas/${this.form.IdInterconsulta}`
+                const method = 'PUT'
+                const url = `/emergencia/interconsultas/${this.form.IdInterconsulta}/respuesta`
                 const {data} = await this.form.submit(method, url)
                 // return
-                if( this.action== 'create'){
-                    this.$toast('success', 'Diagnostico registrado!')
+                if( this.action== 'edit'){
+                    this.$toast('success', 'Interconsulta actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
-                }else if( this.action== 'edit'){
-                    this.$toast('success', 'Diagnostico actualizado!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
-                }else if( this.action== 'delete'){
-                    this.$toast('info', 'Diagnostico eliminado!')
-                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
                 }
                 this.closeForm()
             } catch (error) {

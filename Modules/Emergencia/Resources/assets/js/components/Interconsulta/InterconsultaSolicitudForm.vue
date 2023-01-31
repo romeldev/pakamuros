@@ -219,7 +219,7 @@ export default {
             if(action=='create'){
                 this.form.IdAtencion = item.IdAtencion
                 this.form.IdPaciente = item.IdPaciente
-                this.form.IdServicio = item.IdServicioS
+                this.form.IdServicio = item.IdServicio
             }else {
                 this.form.fill(JSON.parse(JSON.stringify(item)))
             }
@@ -268,13 +268,13 @@ export default {
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Diagnostico registrado!')
+                    this.$toast('success', 'Interconsulta registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Diagnostico actualizado!')
+                    this.$toast('success', 'Interconsulta actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Diagnostico eliminado!')
+                    this.$toast('info', 'Interconsulta eliminada!')
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
                 }
                 this.closeForm()

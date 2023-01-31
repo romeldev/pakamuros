@@ -139,7 +139,8 @@ export default {
         },
 
         removeItem(item, index){
-            this.form.diagnosticos.splice(index, 1)
+            const deleteIndex = this.form.diagnosticos.findIndex(x => x.IdDiagnostico == item.IdDiagnostico && x.Tipo == this.Tipo)
+            this.form.diagnosticos.splice(deleteIndex, 1)
         },
 
         addItem(item){
@@ -151,6 +152,8 @@ export default {
             }
 
             this.form.diagnosticos.push(item)
+
+            this.CodigoDx = null
         }
     }
 }
