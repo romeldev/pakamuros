@@ -103,7 +103,7 @@ class RecetaDiariaController extends Controller
     {
         return [
             [
-                'text' => "N°Receta", 'value' => "idRecetaRaw",
+                'text' => "N°Receta", 'value' => "idReceta",
             ],
             [
                 'text' => "F.Reg.Orden", 'value' => "fechaRegReceta",
