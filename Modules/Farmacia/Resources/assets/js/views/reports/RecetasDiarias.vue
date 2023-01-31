@@ -210,10 +210,10 @@ export default {
         value: "estado",
       },
       {
-        text: "Despachador",
+        text: "Dispensador",
         align: "start",
         sortable: false,
-        value: "despachador",
+        value: "dispensador",
       },
     ];
   },

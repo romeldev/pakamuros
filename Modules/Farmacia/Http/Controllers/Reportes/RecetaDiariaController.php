@@ -61,7 +61,7 @@ class RecetaDiariaController extends Controller
               END AS prescriptor,
               CASE WHEN [FMEMP].IdEmpleado IS NOT NULL THEN
                         CONCAT(FMEMP.ApellidoPaterno, ' ',FMEMP.ApellidoMaterno, ' ',FMEMP.Nombres)
-              END AS despachador,
+              END AS dispensador,
               FM.fechaCreacion
             ")
             // ->with(['movimiento.venta', 'insumo'])
@@ -146,7 +146,7 @@ class RecetaDiariaController extends Controller
                 'text' => "Estado", 'value' => "estadoText",
             ],
             [
-                'text' => "Despachador", 'value' => "despachador",
+                'text' => "Dispensador", 'value' => "dispensador",
             ],
         ];
     }
