@@ -38,6 +38,7 @@ class RecetaDiariaResource extends JsonResource
             'tipoConcepto'  => $this->tipoConcepto,
             'origen' => $this->origen,
             'prescriptor' => $this->prescriptor,
+            'despachador' => $this->despachador,
             'servicioIngreso' => $this->servicioIngreso,
             'tipoServicioText' => $this->TipoServicioText,
             'tipoServicioColor' => $this->TipoServicioColor,

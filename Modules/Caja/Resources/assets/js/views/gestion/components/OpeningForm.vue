@@ -49,7 +49,7 @@
 </template>
 
 <script>
-import { mapGetters, mapActions } from "vuex";
+import { mapGetters, mapActions, mapMutations } from "vuex";
 export default {
   props: {
     title: { type: String, default: "" },
@@ -81,6 +81,9 @@ export default {
     this.fetch_crud();
   },
   methods: {
+    ...mapMutations({
+      setGestion: "caja/opening/SET_GESTION",
+    }),
     ...mapActions({
       fetch_crud: "caja/config/FETCH_OPENING_CRUD",
     }),
@@ -96,8 +99,8 @@ export default {
       this.form
         .post("/caja/aperturar")
         .then(({ data }) => {
-          //this.close();
-          this.clearForm();
+          this.setGestion(data);
+          this.close();
         })
         .catch((error) => {
           if (error.response) {
@@ -133,6 +136,7 @@ export default {
       });
     },
     close() {
+      this.clearForm();
       this.showModal = false;
       this.$emit("click.close");
     },

@@ -59,6 +59,9 @@ class RecetaDiariaController extends Controller
               CASE WHEN [FRMED].IdEmpleado IS NOT NULL THEN
                         CONCAT(FRMEDEMP.ApellidoPaterno, ' ',FRMEDEMP.ApellidoMaterno, ' ',FRMEDEMP.Nombres)
               END AS prescriptor,
+              CASE WHEN [FMEMP].IdEmpleado IS NOT NULL THEN
+                        CONCAT(FMEMP.ApellidoPaterno, ' ',FMEMP.ApellidoMaterno, ' ',FMEMP.Nombres)
+              END AS despachador,
               FM.fechaCreacion
             ")
             // ->with(['movimiento.venta', 'insumo'])
@@ -77,6 +80,7 @@ class RecetaDiariaController extends Controller
             ->leftJoin('farmTipoConceptos as TC', 'FM.idTipoConcepto', '=', 'TC.idTipoConcepto')
             ->leftJoin('farmAlmacen as FO', 'FM.idAlmacenOrigen', '=', 'FO.idAlmacen')
             ->leftJoin('farmAlmacen as FD', 'FM.idAlmacenDestino', '=', 'FD.idAlmacen')
+            ->leftJoin('Empleados as FMEMP', 'FM.idUsuario', '=', 'FMEMP.IdEmpleado')
             ->orderBy('FRC.FechaReceta', 'DESC')
             ->orderBy('FM.MovNumero', 'DESC')
             ->whereRaw("FRC.IdPuntoCarga = 5")
@@ -140,6 +144,9 @@ class RecetaDiariaController extends Controller
             ],
             [
                 'text' => "Estado", 'value' => "estadoText",
+            ],
+            [
+                'text' => "Despachador", 'value' => "despachador",
             ],
         ];
     }

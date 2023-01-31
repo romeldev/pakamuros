@@ -209,6 +209,12 @@ export default {
         sortable: false,
         value: "estado",
       },
+      {
+        text: "Despachador",
+        align: "start",
+        sortable: false,
+        value: "despachador",
+      },
     ];
   },
   methods: {
