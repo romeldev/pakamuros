@@ -84,7 +84,7 @@ class RecetaDiariaController extends Controller
         if ($request['atencionIds']) {
             $query->where(function ($q) use ($atencionNros) {
                 $q->whereIn('FMV.idCuentaAtencion', $atencionNros);
-                $q->whereIn('FMNI.idCuentaAtencion', $atencionNros, 'or');
+                $q->whereIn('FRC.idCuentaAtencion', $atencionNros, 'or');
             });
         }
         isset($request['empleadoId']) && $query->where('FRMEDEMP.IdEmpleado',  $request['empleadoId']);

@@ -10,6 +10,7 @@ class CajaGestion extends Model
 {
     protected $connection   = "sqlsrv_sigh";
     protected $table        = "CajaGestion";
+    protected $dateFormat   = 'd-m-Y H:i:s';
     //public $incrementing    = false;
     public $timestamps      = false;
     protected $primaryKey   = "IdGestionCaja";
