@@ -152,6 +152,11 @@ class Atencion extends ModelSIGH {
         $this->attributes['IdCuentaAtencion'] = $value;
     }
 
+    public function movimientoHistoriaClinia()
+    {
+        return $this->hasOne(MovimientoHistoriaClinica::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
     public function cita()
     {
         return $this->hasOne(Cita::class, 'IdAtencion', 'IdAtencion');

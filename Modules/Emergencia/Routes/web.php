@@ -151,4 +151,10 @@ Route::prefix('emergencia')->group(function() {
     Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
 
 
+    Route::get('reporte/atencion-servicios-ingreso', 'ReporteController@atencionServiciosIngreso');
+    Route::get('reporte/altas-atencion', 'ReporteController@altasAtencion');
+    Route::get('reporte/ocupacion-camas', 'ReporteController@ocupacionCamas');
+
+
+
 });

@@ -104,4 +104,11 @@ export default [
         name: "emer.example",
         component: require('@moduleEmer/views/example').default,
     },
+
+    // ESTANCIAS
+    {
+        path: "/spa/emergencia/reportes",
+        name: "emer.reportes",
+        component: require('@moduleEmer/views/reportes').default,
+    },
 ];

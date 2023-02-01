@@ -15,6 +15,7 @@ use App\SIGH\Models\Common\EpisodioDetalle;
 use App\SIGH\Models\Common\EvolucionDieta;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\MedicoEspecialidad;
+use App\SIGH\Models\Common\MovimientoHistoriaClinica;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalleView;
 use App\SIGH\Models\Common\Servicio;
@@ -61,11 +62,16 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+
+        $camas = Cama::with('estancias')->get();
+
+        dd($camas->toArray());
+
         // servicios con camas
         $servicios = Servicio::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
         ->where('EsObservacionEmergencia', true)
         ->whereHas('camas')
-        ->with('camas')
+        ->with(['camas.estancias'])
         ->get();
 
 
@@ -73,20 +79,6 @@ class TestController extends Controller
         {
             dd($servicio->toArray());
         }
-
-        dd($servicios->toArray());
-
-        $camas = Cama::all();
-
-        dd($camas->first());
-
-        $atenciones = Atencion::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
-        ->whereHas('estancias', function ($q) {
-            $q->whereHas('IdEstado', 1);
-        })
-        ->get();
-
-        dd($atenciones);
     }
 
     public function revertirAlta()
