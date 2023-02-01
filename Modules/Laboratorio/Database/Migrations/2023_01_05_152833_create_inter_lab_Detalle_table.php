@@ -18,7 +18,7 @@ class CreateInterLabDetalleTable extends Migration
             $table->foreignId('identificador')->constrained('InterLabCabecera', 'identificador');
             $table->string('cptCodigo', 20);
             $table->string('cpt');
-            $table->string('DNI', 11)->nullable();
+            $table->string('DNI', 8)->nullable();
             $table->dateTime('FechaHoraResultado')->nullable();
             $table->string('Grupo', 100)->nullable();
             $table->string('item', 100)->nullable();

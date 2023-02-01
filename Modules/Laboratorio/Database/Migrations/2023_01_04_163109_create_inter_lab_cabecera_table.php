@@ -20,8 +20,8 @@ class CreateInterLabCabeceraTable extends Migration
             $table->string('PacienteEmail', 100)->nullable();
             $table->string('PacienteFiliacion', 100);
             $table->integer('PacienteId')->nullable();
-            $table->integer('PacienteTipoDocumento');
-            $table->string('PacienteDocumento', 20);
+            $table->integer('PacienteTipoDocumento')->nullable();
+            $table->string('PacienteDocumento', 20)->nullable();
             $table->string('aPaterno', 200);
             $table->string('aMaterno', 200);
             $table->string('primerNombre', 200);
