@@ -8,8 +8,21 @@
     <v-card>
       <v-card-title class="text-h5">SERVICIOS</v-card-title>
       <v-card-text>
-        <v-row no-gutters>
-          <v-col sm="3" md="3" lg="3">
+        <v-row>
+          <v-col cols="12" sm="6">
+            <v-select
+              v-model="form.tipoNroHcId"
+              :items="meta['tipos_operacion']"
+              label="Tipo Historia"
+              dense
+              outlined
+              hide-details
+              clearable
+            ></v-select>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="12" md="4">
             <v-select
               v-model="form.tipoNroHcId"
               :items="meta['tipos_nro_hc']"
@@ -20,7 +33,7 @@
               clearable
             ></v-select>
           </v-col>
-          <v-col sm="3" md="3" lg="3">
+          <v-col cols="12" md="2">
             <v-text-field
               v-model="form.hc"
               label="N°H.C."
@@ -31,7 +44,7 @@
               @keyup.enter="searchService"
             ></v-text-field>
           </v-col>
-          <v-col sm="3" md="3" lg="3">
+          <v-col cols="12" md="3">
             <v-text-field
               v-model="form.hc"
               label="DNI"
@@ -42,10 +55,69 @@
               @keyup.enter="searchService"
             ></v-text-field>
           </v-col>
-          <v-col sm="3" md="3" lg="3">
+          <v-col cols="12" md="3">
             <v-text-field
               v-model="form.hc"
               label="N°Cuenta"
+              dense
+              outlined
+              hide-details
+              clearable
+              @keyup.enter="searchService"
+            ></v-text-field>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="12" md="4">
+            <v-select
+              v-model="form.tipoNroHcId"
+              :items="meta['tipos_nro_hc']"
+              label="N°Orden"
+              dense
+              outlined
+              hide-details
+              clearable
+            ></v-select>
+          </v-col>
+          <v-col cols="12" md="3">
+            <v-text-field
+              v-model="form.hc"
+              label="N°Serie"
+              dense
+              outlined
+              hide-details
+              clearable
+              @keyup.enter="searchService"
+            ></v-text-field>
+          </v-col>
+          <v-col cols="12" md="4">
+            <v-text-field
+              v-model="form.hc"
+              label="N°Documento"
+              dense
+              outlined
+              hide-details
+              clearable
+              @keyup.enter="searchService"
+            ></v-text-field>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="12" md="6">
+            <v-select
+              v-model="form.tipoNroHcId"
+              :items="meta['tipos_nro_hc']"
+              label="Producto/Plan"
+              dense
+              outlined
+              hide-details
+              clearable
+            ></v-select>
+          </v-col>
+          <v-col cols="12" md="6">
+            <v-text-field
+              v-model="form.hc"
+              label="N°Receta"
               dense
               outlined
               hide-details
@@ -102,6 +174,8 @@ export default {
     },
     close() {
       this.showModal = false;
+      this.form.reset();
+      this.form.clear();
     },
   },
 };
