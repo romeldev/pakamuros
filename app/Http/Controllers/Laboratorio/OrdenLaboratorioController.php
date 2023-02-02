@@ -186,7 +186,7 @@ class OrdenLaboratorioController extends Controller
         $pdf = new MPDFClass();
         if ($onlyview) {
             $watermark = $user->generateWatermark();
-            $pdf->getMpdf()->SetWatermarkImage($watermark, 0.18, 'P', 'P');
+            $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
         } else {
             $pdf->getMpdf()->SetWatermarkImage(asset("img/hosp-svg.jpg"), 0.1, 'F', 'P');
         }
@@ -253,7 +253,7 @@ class OrdenLaboratorioController extends Controller
         $usuarioGenera = $user->FullName;
         $pdf = new MPDFClass();
         $watermark = $user->generateWatermark();
-        $pdf->getMpdf()->SetWatermarkImage($watermark, 0.18, 'P', 'P');
+        $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
         //set watermark
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|Generado por: ' . $usuarioGenera . '|Página {PAGENO} de {nbpg}');
@@ -319,7 +319,7 @@ class OrdenLaboratorioController extends Controller
         $usuarioGenera = $user->FullName;
         $pdf = new MPDFClass();
         $watermark = $user->generateWatermark();
-        $pdf->getMpdf()->SetWatermarkImage($watermark, 0.18, 'P', 'P');
+        $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
         $pdf->loadHeaderView('pdf.laboratorio.header', compact('orden'));
         $pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|Generado por: ' . $usuarioGenera . '|Pagina{PAGENO} de {nbpg}');
         $p_area = null;
@@ -605,14 +605,6 @@ class OrdenLaboratorioController extends Controller
                                 DB::delete("delete from Pruebas where IdExamen = '$subexamen->IdExamen'");
                             }
 
-                            /*
-                            $examenReg_temp = $examenReg->subexamenes->transform(function ($item) {
-                                return Examen::generateToAuditoriaExamen($item->toArray());
-                            });
-                            $examenReg_temp = Examen::generateToAuditoriaExamen($examenReg->toArray());
-                            Auditoria::Registrar($request->IdEmpleado, 'Examenes', 'Eliminar', $examenReg->IdExamen, json_encode($examenReg_temp));
-                            */
-
                             DB::delete("delete from Examenes WHERE child = '1' and examen_id = '$examenReg->IdExamen'");
                             DB::delete("delete from Examenes WHERE child = '0' and IdExamen = '$examenReg->IdExamen'");
                         }
@@ -620,6 +612,7 @@ class OrdenLaboratorioController extends Controller
                 }
             }
             $this->verificarEstado($request->IdOrdenLaboratorio, $request->IdEmpleado);
+            $orden->insertInInterfazado();
         } catch (\Throwable $th) {
             DB::rollback();
             throw new Exception($th->getMessage(), 1);

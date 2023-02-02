@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Farmacia;
+namespace Modules\Farmacia\Http\Controllers;
 use App\Http\Controllers\Controller;
 
 use App\Models\Atencion;

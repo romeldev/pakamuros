@@ -123,5 +123,4 @@ Route::middleware(['auth:sanctum'])->group(function () {
     include __DIR__ . '/modules_api/EmergenciaRoute.php';
 
     include __DIR__ . '/modules_api/AnatomiaPatologicaRoute.php';
-    include __DIR__ . '/modules_api/FarmaciaRoute.php';
 });

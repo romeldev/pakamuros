@@ -10,7 +10,7 @@
         @crudClicked="$refs.seleccionformref.openForm($event)"
       >
         <template v-slot:title>
-          MOVIMIENTOS DE MEDICAMENTOS DETALLADO
+          RECETAS DIARIAS
         </template>
         <template slot="filters" slot-scope="{ meta }">
           <div class="col-md-2 col-lg-2">
@@ -22,6 +22,28 @@
               clearable
               v-model="filters.farmaciaId"
               label="Farmacia"
+            ></v-autocomplete>
+          </div>
+          <div class="col-md-2 col-lg-2">
+            <v-autocomplete
+              dense
+              hide-details
+              outlined
+              :items="meta.medicos"
+              clearable
+              v-model="filters.empleadoId"
+              label="Medicos"
+            ></v-autocomplete>
+          </div>
+          <div class="col-md-2 col-lg-2">
+            <v-autocomplete
+              dense
+              hide-details
+              outlined
+              :items="meta.estados"
+              clearable
+              v-model="filters.estadoId"
+              label="Estado"
             ></v-autocomplete>
           </div>
           <div class="col-md-2 col-lg-2">
@@ -44,18 +66,6 @@
               label="N° Documento"
             ></v-text-field>
           </div>
-          <div class="col-md-2 col-lg-2">
-            <v-text-field
-              dense
-              hide-details
-              outlined
-              clearable
-              append-icon="mdi-magnify"
-              @click:append="$refs.seleccionfarmref.openModal()"
-              v-model="filters.codigo"
-              label="Codigo Insumo"
-            ></v-text-field>
-          </div>
         </template>
       </c-basic-filters>
     </v-card-title>
@@ -67,6 +77,10 @@
         :donwload.sync="donwload"
         ref="seleccionfiltersref"
       >
+        <template slot="servicioIngreso" slot-scope="{ item }">
+            <div>{{item.servicioIngreso}}</div>
+            <v-chip small :color="item.tipoServicioColor" label>{{item.tipoServicioText}}</v-chip>
+        </template>
         <template slot="estado" slot-scope="{ item }">
           <c-state :values="item.estado" small></c-state>
         </template>
@@ -81,21 +95,20 @@
 </template>
 
 <script>
-import CModalFarmInsumo from "../../../components/common/CModalFarmInsumo.vue";
 export default {
-  components: { CModalFarmInsumo },
-  name: "hcMovimientos",
+  name: "FarmRecetasDiarias",
   data: () => ({
     donwload: false,
-    apiResource: "farmacia/movimientos",
+    apiResource: "farmacia/reportes/recetas",
     headers: [],
     filters: {
-      period: "month",
-      date_start: Moment().startOf("month").format("YYYY-MM-DD"),
+      period: "date",
+      date_start: Moment().format("YYYY-MM-DD"),
       date_end: Moment().format("YYYY-MM-DD"),
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),
-      empleadosId: null,
+      empleadoId: null,
+      estadoId: null,
       DocumentoNumero: null,
       farmaciaId: null,
       atencionIds: null,
@@ -119,10 +132,22 @@ export default {
   mounted() {
     this.headers = [
       {
-        text: "Fecha",
+        text: "N°Receta",
         align: "start",
         sortable: false,
-        value: "fechaCreacion",
+        value: "idReceta",
+      },
+      {
+        text: "F.Reg.Receta",
+        align: "start",
+        sortable: false,
+        value: "fechaRegReceta",
+      },
+      {
+        text: "F.Despacho",
+        align: "start",
+        sortable: false,
+        value: "fechaRegDespacho",
       },
       {
         text: "N° Mov",
@@ -137,12 +162,6 @@ export default {
         value: "tipoConcepto",
       },
       {
-        text: "Tipo Mov",
-        align: "start",
-        sortable: false,
-        value: "tipoMov",
-      },
-      {
         text: "TipoOperacion",
         align: "start",
         sortable: false,
@@ -155,16 +174,10 @@ export default {
         value: "DocumentoNumero",
       },
       {
-        text: "Origen",
+        text: "Farmacia",
         align: "start",
         sortable: false,
         value: "origen",
-      },
-      {
-        text: "destino",
-        align: "start",
-        sortable: false,
-        value: "destino",
       },
       {
         text: "Prescriptor",
@@ -191,46 +204,16 @@ export default {
         value: "idAtencion",
       },
       {
-        text: "Item",
-        align: "start",
-        sortable: false,
-        value: "item",
-      },
-      {
-        text: "Codigo",
-        align: "start",
-        sortable: false,
-        value: "codigo",
-      },
-      {
-        text: "NombreProducto",
-        align: "start",
-        sortable: false,
-        value: "insumoName",
-      },
-      {
-        text: "Cantidad",
-        align: "start",
-        sortable: false,
-        value: "cantidad",
-      },
-      {
-        text: "Precio",
-        align: "start",
-        sortable: false,
-        value: "precio",
-      },
-      {
-        text: "Total",
-        align: "start",
-        sortable: false,
-        value: "total",
-      },
-      {
         text: "Estado",
         align: "start",
         sortable: false,
         value: "estado",
+      },
+      {
+        text: "Dispensador",
+        align: "start",
+        sortable: false,
+        value: "dispensador",
       },
     ];
   },

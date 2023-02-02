@@ -144,6 +144,7 @@ class CajaController extends Controller
     public function aperturarCaja(AperturaRequest $request)
     {
         $cajaId = $request->caja_id;
+        $closeAnothers = $request->close_anothers;
         $cajeroId = auth()->user()->IdEmpleado;
         $turnoId = $request->turno_id;
         $currentDate = Carbon::now();
@@ -168,11 +169,17 @@ class CajaController extends Controller
                 $aperturado->EstadoLote = 'C';
                 $aperturado->save();
             } else {
-                $msg = "ERROR001: La caja " . $aperturado->caja->Nombre . " ya se encuentra aperturada por " . $aperturado->cajero->FullName;
-                throw new \Exception(strtoupper($msg));
+                //VERIFICO SI CONFIRMA CERRAR OTRAS APERTURAS
+                if ($closeAnothers) {
+                    $aperturado->FechaCierre = $fechaCierre->format('d-m-Y H:i:s');
+                    $aperturado->EstadoLote = 'C';
+                    $aperturado->save();
+                } else {
+                    $msg = "La caja " . $aperturado->caja->Nombre . " ya se encuentra aperturada por " . $aperturado->cajero->FullName;
+                    return response()->json(['errors' => 'ERRORCAJA001', 'message' => $msg], 422);
+                }
             }
         }
-        dd($currentDate->format('d-m-Y H:i:s'));
         $newApertura = new CajaGestion();
         $newApertura->FechaApertura = $currentDate->format('d-m-Y H:i:s');
         $newApertura->EstadoLote = 'A';

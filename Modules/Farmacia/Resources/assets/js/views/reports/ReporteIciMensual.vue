@@ -133,7 +133,6 @@
 
 <script>
 import ModalAutorizarIxiMensual from "./ModalAutorizarIxiMensual"
-import store from "../../../config/store";
 
 export default {
     name: "ReporteICIMensual",

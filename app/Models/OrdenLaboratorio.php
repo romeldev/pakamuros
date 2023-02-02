@@ -255,56 +255,14 @@ class OrdenLaboratorio extends Model
 
         $examenes = $this->examenesAutomaticos();
         if (count($examenes)) {
-
-            $paciente = $this->paciente;
-            $medico = $this->medico;
-            $servicio = $this->servicio;
-            $userMedico = $medico->empleado;
-
-            $interCab = new InterLabCabecera;
-            $interCab->num_orden = $this->IdOrdenLaboratorio;
-            if ($paciente) {
-                $interCab->aPaterno = $paciente->ApellidoPaterno;
-                $interCab->aMaterno = $paciente->ApellidoMaterno;
-                $interCab->primerNombre = $paciente->PrimerNombre;
-                $sNombre = $paciente->SegundoNombre . ' ' . $paciente->TercerNombre;
-                $interCab->segundoNombre = trim($sNombre);
-                $interCab->sexo = $paciente->IdTipoSexo == 1 ? 'M' : 'F';
-                $interCab->Historia = $paciente->NroHistoriaClinica;
-            } else {
-                $interCab->Historia = $this->NroHistoriaClinica;
-                $partes = explode(' ', $this->ApellidosNombres);
-                $interCab->aPaterno = $partes[0];
-                $interCab->aMaterno = $partes[1];
-                $interCab->primerNombre = $partes[2];
-                $sNombre = '';
-                if (count($partes) > 3) {
-                    $sNombre = implode(" ", array_slice($partes, 3));
-                }
-                $interCab->segundoNombre = $sNombre;
-                $interCab->sexo = str_contains(strtoupper($this->PacienteNombre), 'FEMENINO') ? 'F' : 'M';
+            $interCab = InterLabCabecera::where('num_orden', $this->IdOrdenLaboratorio)->first();
+            if (!$interCab) {
+                $interCab = $this->insertInterLabCabecera();
             }
-            $paciente = needle($paciente);
-            $interCab->PacienteEmail = $paciente->Email ?? "S/N";
-            $interCab->PacienteId = $paciente->IdPaciente ?? "00";
-            $interCab->PacienteTipoDocumento = $paciente->IdDocIdentidad ?? 1;
-            $interCab->PacienteDocumento = $paciente->NroDocumento ?? $this->NroDocumento;
-            $interCab->fnacimiento = $paciente->FechaNacimiento ?? Carbon::now()->format('Y-m-d');
-
-
-            $interCab->PacienteFiliacion = '00';
-            $interCab->cama = "00";
-            $interCab->dxCodigo = "00";
-            $interCab->dx = "S/N";
-            $interCab->medicoDNI = $userMedico->DNI ?? 'S/N';
-            $interCab->medico = $userMedico->FullName ?? 'S/N';
-            $interCab->medicoColegiatura = $medico->Colegiatura ?? 'S/N';
-            $interCab->servicioCodigo = $servicio->Codigo ?? 'S/N';
-            $interCab->servicio = $servicio->Nombre ?? 'S/N';
-            $interCab->isEstado = true;
-            $interCab->fechaHoraMuestra = Carbon::now()->format('Y-m-d H:i:s');
-            $interCab->save();
-
+            $current_exams = $interCab->detalles()->pluck('cptCodigo')->toArray();
+            $examenes = $examenes->filter(function ($item) use ($current_exams) {
+                return !in_array($item->plantilla->codigo, $current_exams);
+            });
             $detalles = $examenes->map(function ($item) {
                 $plant = $item->plantilla;
                 $interDet = new InterLabDetalle;
@@ -321,5 +279,58 @@ class OrdenLaboratorio extends Model
             return $interCab;
         }
         return null;
+    }
+
+    public function insertInterLabCabecera()
+    {
+        $paciente = $this->paciente;
+        $medico = $this->medico;
+        $servicio = $this->servicio;
+        $userMedico = $medico->empleado;
+
+        $interCab = new InterLabCabecera;
+        $interCab->num_orden = $this->IdOrdenLaboratorio;
+        if ($paciente) {
+            $interCab->aPaterno = $paciente->ApellidoPaterno;
+            $interCab->aMaterno = $paciente->ApellidoMaterno;
+            $interCab->primerNombre = $paciente->PrimerNombre;
+            $sNombre = $paciente->SegundoNombre . ' ' . $paciente->TercerNombre;
+            $interCab->segundoNombre = trim($sNombre);
+            $interCab->sexo = $paciente->IdTipoSexo == 1 ? 'M' : 'F';
+            $interCab->Historia = $paciente->NroHistoriaClinica;
+        } else {
+            $interCab->Historia = $this->NroHistoriaClinica;
+            $partes = explode(' ', $this->ApellidosNombres);
+            $interCab->aPaterno = $partes[0];
+            $interCab->aMaterno = $partes[1];
+            $interCab->primerNombre = $partes[2];
+            $sNombre = '';
+            if (count($partes) > 3) {
+                $sNombre = implode(" ", array_slice($partes, 3));
+            }
+            $interCab->segundoNombre = $sNombre;
+            $interCab->sexo = str_contains(strtoupper($this->PacienteNombre), 'FEMENINO') ? 'F' : 'M';
+        }
+        $paciente = needle($paciente);
+        $interCab->PacienteEmail = $paciente->Email ?? "S/N";
+        $interCab->PacienteId = $paciente->IdPaciente ?? "00";
+        $interCab->PacienteTipoDocumento = $paciente->IdDocIdentidad ?? 1;
+        $interCab->PacienteDocumento = $paciente->NroDocumento ?? $this->NroDocumento;
+        $interCab->fnacimiento = $paciente->FechaNacimiento ?? Carbon::now()->format('Y-m-d');
+
+
+        $interCab->PacienteFiliacion = '00';
+        $interCab->cama = "00";
+        $interCab->dxCodigo = "00";
+        $interCab->dx = "S/N";
+        $interCab->medicoDNI = $userMedico->DNI ?? 'S/N';
+        $interCab->medico = $userMedico->FullName ?? 'S/N';
+        $interCab->medicoColegiatura = $medico->Colegiatura ?? 'S/N';
+        $interCab->servicioCodigo = $servicio->Codigo ?? 'S/N';
+        $interCab->servicio = $servicio->Nombre ?? 'S/N';
+        $interCab->isEstado = true;
+        $interCab->fechaHoraMuestra = Carbon::now()->format('Y-m-d H:i:s');
+        $interCab->save();
+        return $interCab;
     }
 }

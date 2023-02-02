@@ -20,6 +20,11 @@ export default {
         SET_LOADING(state, value) {
             state.loading = value;
         },
+        SET_GESTION(state, value) {
+            state.IdGestionCaja = value.IdGestionCaja;
+            state.IdTurno = value.IdTurno;
+            state.IdCaja = value.IdCaja;
+        }
     },
     actions: {
         FETCH_APERTURA: async ({ commit, dispatch }) => {

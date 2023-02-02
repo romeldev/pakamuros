@@ -1,15 +1,14 @@
 <?php
 
-namespace App\Http\Controllers\Farmacia\Reportes;
+namespace Modules\Farmacia\Http\Controllers\Reportes;
 
 use App\Classes\MPDFClass;
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Farmacia\AtencionController;
 use App\Models\Configuracion\TiposFinanciamiento;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-
+use Modules\Farmacia\Http\Controllers\AtencionController;
 
 class ConsumoCuentaController extends Controller
 {

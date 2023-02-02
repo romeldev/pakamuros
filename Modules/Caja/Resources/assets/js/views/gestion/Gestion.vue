@@ -212,10 +212,10 @@ export default {
   }),
   computed: {
     ...mapGetters({
-      IdGestioncaja: "caja/apertura/GET_ID_GESTION_CAJA",
-      IdTurno: "caja/apertura/GET_ID_TURNO",
-      IdCaja: "caja/apertura/GET_ID_CAJA",
-      loading: "caja/apertura/GET_LOADING",
+      IdGestioncaja: "caja/opening/GET_ID_GESTION_CAJA",
+      IdTurno: "caja/opening/GET_ID_TURNO",
+      IdCaja: "caja/opening/GET_ID_CAJA",
+      loading: "caja/opening/GET_LOADING",
     }),
   },
   created() {
@@ -241,7 +241,7 @@ export default {
   },
   methods: {
     ...mapActions({
-      fetchApertura: "caja/apertura/FETCH_APERTURA",
+      fetchApertura: "caja/opening/FETCH_APERTURA",
     }),
     openDoc(data) {
       //window.open(`/caja/document/${data.IdComprobantePago}`, '_blank');

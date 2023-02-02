@@ -49,7 +49,7 @@
 </template>
 
 <script>
-import { mapGetters, mapActions } from "vuex";
+import { mapGetters, mapActions, mapMutations } from "vuex";
 export default {
   props: {
     title: { type: String, default: "" },
@@ -64,6 +64,7 @@ export default {
     form: new Form({
       caja_id: null,
       turno_id: null,
+      close_anothers: false,
     }),
   }),
   computed: {
@@ -80,9 +81,16 @@ export default {
     this.fetch_crud();
   },
   methods: {
+    ...mapMutations({
+      setGestion: "caja/opening/SET_GESTION",
+    }),
     ...mapActions({
       fetch_crud: "caja/config/FETCH_OPENING_CRUD",
     }),
+    clearForm() {
+      this.form.clear();
+      this.form.reset();
+    },
     open() {
       this.showModal = true;
     },
@@ -90,16 +98,45 @@ export default {
       this.loading = true;
       this.form
         .post("/caja/aperturar")
-        .then(() => {
-          //this.close();
+        .then(({ data }) => {
+          this.setGestion(data);
+          this.close();
         })
-        .catch(() => {})
+        .catch((error) => {
+          if (error.response) {
+            this.process_err_response(error.response);
+          }
+        })
         .finally(() => {
           this.loading = false;
         });
     },
+    process_err_response({ data, status }) {
+      if (status == 422) {
+        let errors = data.errors;
+        let message = data.message;
+        switch (errors) {
+          case "ERRORCAJA001":
+            this.close_another_opening(message);
+            break;
+
+          default:
+            break;
+        }
+      }
+    },
+    close_another_opening(message) {
+      this.$store.dispatch("SHOW_CONFIRM", {
+        title: "¿Desea cerrar otras aperturas?",
+        message: message,
+        callback: () => {
+          this.form.close_anothers = true;
+          this.save();
+        },
+      });
+    },
     close() {
-      console.log("close");
+      this.clearForm();
       this.showModal = false;
       this.$emit("click.close");
     },
