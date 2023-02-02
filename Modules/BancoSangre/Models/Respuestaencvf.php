@@ -51,6 +51,6 @@ class Respuestaencvf extends ModelBase
 
     public function respuestasRePregunta()
     {
-        return $this->hasMany(respuestaRePregunta::class, 'respuesta_enc_vf_id');
+        return $this->hasMany(RespuestaRePregunta::class, 'respuesta_enc_vf_id');
     }
 }
