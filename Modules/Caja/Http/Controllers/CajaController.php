@@ -189,4 +189,27 @@ class CajaController extends Controller
         $newApertura->save();
         return response()->json(new GestionResource($newApertura));
     }
+
+    public function cerrarCaja()
+    {
+        $cajeroId = auth()->user()->IdEmpleado;
+        $currentDate = Carbon::now();
+        $aperturado = CajaGestion::with('comprobantesVigentes')->where('IdCajero', $cajeroId)
+            ->whereNull('FechaCierre')
+            ->orderBy('IdGestionCaja', 'desc')
+            ->first();
+        if (!$aperturado) {
+            return response()->json(['errors' => 'ERRORCAJA002', 'message' => 'No se encuentra aperturada ninguna caja'], 422);
+        }
+        $comprobantesVigentes = $aperturado->comprobantesVigentes;
+        $totalCobrado = 0;
+        foreach ($comprobantesVigentes as $comprobante) {
+            $totalCobrado += $comprobante->total;
+        }
+        $aperturado->FechaCierre = $currentDate->format('d-m-Y H:i:s');
+        $aperturado->EstadoLote = 'C';
+        $aperturado->TotalCobrado = $totalCobrado;
+        $aperturado->save();
+        return response()->json("Caja cerrada satisfactoriamente");
+    }
 }

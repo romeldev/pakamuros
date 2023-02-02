@@ -1,7 +1,6 @@
 export default {
     namespaced: true,
     state: () => ({
-        url_common: '/caja/common',
         loading: false,
         IdGestionCaja: null,
         IdTurno: null,
@@ -42,6 +41,11 @@ export default {
                 return null;
             }
         },
+        CLEAR_APERTURA({ commit }) {
+            commit("SET_ID_GESTION_CAJA", null);
+            commit("SET_ID_TURNO", null);
+            commit("SET_ID_CAJA", null);
+        }
     },
     getters: {
         GET_ID_GESTION_CAJA(state) {

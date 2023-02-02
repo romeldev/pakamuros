@@ -2,8 +2,10 @@
 
 namespace Modules\Caja\Http\Controllers;
 
+use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
+use Modules\Caja\Http\Resources\GestionResource;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaGestion;
 use Modules\Caja\Models\CajaTurno;
@@ -32,14 +34,24 @@ class CommonController extends Controller
         return $data;
     }
 
+    private function getMetaCRUDComprobante()
+    {
+        $data = [];
+        $data['tipos_nro_hc'] = TipoNumeracionHistoria::DisplaySelect();
+
+        return $data;
+    }
+
     public function getCajaAperturada()
     {
         try {
             $idCajero         = auth()->user()->IdEmpleado;
-            $cajaGestion      = CajaGestion::where('IdCajero', $idCajero)->where('EstadoLote', 'A')->orderBy('FechaApertura', 'desc')->first();
+            $cajaGestion      = CajaGestion::with('caja', 'turno')
+                ->where('IdCajero', $idCajero)
+                ->where('EstadoLote', 'A')
+                ->orderBy('FechaApertura', 'desc')->first();
             if ($cajaGestion) {
-                $caja             = Caja::find($cajaGestion->IdCaja);
-                $cajaGestion->Descripcion = $caja->Descripcion;
+                $cajaGestion = new GestionResource($cajaGestion);
                 return response()->json($cajaGestion);
             } else {
                 throw new \Exception("No cuenta con una caja aperturada en este momento.");

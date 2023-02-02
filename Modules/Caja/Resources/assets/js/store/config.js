@@ -5,6 +5,8 @@ export default {
         serie: null,
         cajas: [],
         turnos: [],
+        metaCRUDComprobante: [],
+        syncCRUDComprobante: false
     }),
     mutations: {
         SET_DEFAULT_PRINTER(state, value) {
@@ -12,6 +14,12 @@ export default {
         },
         SET_CAJAS(state, value) {
             state.cajas = value;
+        },
+        SET_SYNC_CRUD_COMPROBANTE(state, value) {
+            state.syncCRUDComprobante = value;
+        },
+        SET_CRUD_COMPROBANTE(state, value) {
+            state.metaCRUDComprobante = value;
         },
         SET_TURNOS(state, value) {
             state.turnos = value;
@@ -32,10 +40,23 @@ export default {
                 return null;
             }
         },
+        FETCH_COMPROBANTE_CRUD: async ({ commit, dispatch, state }) => {
+            try {
+                if (state.syncCRUDComprobante) {
+                    return state.metaCRUDComprobante;
+                }
+                let { data } = await dispatch('FETCH_TO_COMMON', {service: 'getMetaCRUDComprobante'});
+                commit('SET_SYNC_CRUD_COMPROBANTE', true);
+                commit('SET_CRUD_COMPROBANTE', data);
+                return data;
+            } catch (error) {
+                return null;
+            }
+        },
         FETCH_ESTADO_CAJA: async ({ commit, dispatch }) => {
             try {
                 let { FETCH } = providers;
-                let { data } = await FETCH['FETCH_TO_COMMON']('/caja/common', 'getMetaEstadoCaja');
+                let { data } = await dispatch('FETCH_TO_COMMON', {service: 'getMetaEstadoCaja'});
             } catch (error) {
                 return null;
             }
@@ -47,6 +68,12 @@ export default {
         },
         GET_CAJAS(state) {
             return state.cajas;
+        },
+        GET_SYNC_CRUD_COMPROBANTE(state) {
+            return state.syncCRUDComprobante;
+        },
+        GET_CRUD_COMPROBANTE(state) {
+            return state.metaCRUDComprobante;
         },
         GET_TURNOS(state) {
             return state.turnos;

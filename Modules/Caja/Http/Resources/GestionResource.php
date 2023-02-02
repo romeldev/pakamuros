@@ -17,15 +17,15 @@ class GestionResource extends JsonResource
         return [
             'IdGestionCaja' => $this->IdGestionCaja,
             'IdCaja' => $this->IdCaja,
-            'caja' => $this->caja->Descripcion,
+            'cajaText' => $this->caja->Descripcion,
             'IdTurno' => $this->IdTurno,
-            'turno' => $this->turno->Descripcion,
+            'turnoText' => $this->turno->Descripcion,
             'IdCajero' => $this->IdCajero,
-            'cajero' => $this->cajero->FullName,
-            'fecha_apertura' => $this->FechaApertura->format('d-m-Y H:i:s'),
-            'fecha_cierre' => $this->FechaCierre ? $this->FechaCierre->format('d-m-Y H:i:s') : null,
-            'total_cobrado' => $this->TotalCobrado,
-            'estado_lote' => $this->EstadoLote,
+            'cajeroText' => $this->cajero->FullName,
+            'FechaApertura' => $this->FechaApertura->format('d-m-Y H:i:s'),
+            'FechaCierre' => $this->FechaCierre ? $this->FechaCierre->format('d-m-Y H:i:s') : null,
+            'TotalCobrado' => $this->TotalCobrado,
+            'EstadoLote' => $this->EstadoLote,
         ];
     }
 }

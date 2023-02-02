@@ -46,11 +46,11 @@ export const notification = {
                 case "info": Toastr.info(message); break;
             }
         },
-        SHOW_CONFIRM({ commit }, { title, message, callback, callbackCancel = () => { } }) {
+        SHOW_CONFIRM({ commit }, { title, message, callback, icon = 'warning', callbackCancel = () => { } }) {
             Swal.fire({
                 title: title,
                 text: message,
-                icon: "warning",
+                icon: icon,
                 showCancelButton: true,
                 confirmButtonText: "Si, continuar!",
                 cancelButtonText: "No, cancelar!",

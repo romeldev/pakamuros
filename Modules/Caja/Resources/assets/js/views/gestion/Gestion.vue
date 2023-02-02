@@ -16,10 +16,10 @@
               color="primary"
               small
               class="mr-2"
-              @click="openModal()"
+              @click="openOpeningForm()"
               :loading="loading"
             >
-              <v-icon left>mdi-file-document-edit-outline</v-icon>
+              <v-icon left>mdi-cash-register</v-icon>
               ABRIR CAJA
             </v-btn>
           </template>
@@ -28,10 +28,20 @@
               color="primary"
               small
               class="mr-2"
-              @click="openModal()"
+              @click="openDocForm()"
               :loading="loading"
             >
-              <v-icon left>mdi-file-document-edit-outline</v-icon>
+              <v-icon left>mdi-receipt-text-plus-outline</v-icon>
+              NUEVO COMPROBANTE
+            </v-btn>
+            <v-btn
+              color="success"
+              small
+              class="mr-2"
+              @click="closeOpening()"
+              :loading="loading"
+            >
+              <v-icon left>mdi-cash-register</v-icon>
               CERRAR CAJA
             </v-btn>
           </template>
@@ -171,9 +181,10 @@
         </template>
       </c-simple-data-table>
     </v-card-text>
-    <CModalPaciente ref="frmRef" @selected="loadData"></CModalPaciente>
-    <DocumentDialog ref="refDoc"></DocumentDialog>
-    <CreditNoteForm ref="refCreditNoteForm"></CreditNoteForm>
+    <CModalPaciente ref="pacRef" @selected="loadData"></CModalPaciente>
+    <DocumentDialog ref="docRef"></DocumentDialog>
+    <DocumentForm ref="docFormRef"></DocumentForm>
+    <CreditNoteForm ref="creditNoteFormRef"></CreditNoteForm>
     <OpeningForm ref="openingRef"></OpeningForm>
   </v-card>
 </template>
@@ -182,12 +193,14 @@
 import DocumentDialog from "./components/DocumentDialog.vue";
 import CreditNoteForm from "./components/CreditNoteForm.vue";
 import OpeningForm from "./components/OpeningForm.vue";
+import DocumentForm from "./components/DocumentForm.vue";
 import { mapActions, mapGetters } from "vuex";
 export default {
   components: {
     DocumentDialog,
     CreditNoteForm,
     OpeningForm,
+    DocumentForm
   },
   data: () => ({
     donwload: false,
@@ -242,20 +255,47 @@ export default {
   methods: {
     ...mapActions({
       fetchApertura: "caja/opening/FETCH_APERTURA",
+      clearApertura: "caja/opening/CLEAR_APERTURA",
     }),
     openDoc(data) {
       //window.open(`/caja/document/${data.IdComprobantePago}`, '_blank');
       let url = `/caja/document/print/${data.IdComprobantePago}`;
-      this.$refs.refDoc.open(url);
+      this.$refs.docRef.open(url);
     },
-    openModal() {
+    openOpeningForm() {
       this.$refs.openingRef.open();
     },
+    openDocForm() {
+      this.$refs.docFormRef.open();
+    },
     openCreditNote(doc) {
-      this.$refs.refCreditNoteForm.open(doc);
+      this.$refs.creditNoteFormRef.open(doc);
     },
     buscarPaciente() {
-      this.$refs.frmRef.openModal();
+      this.$refs.pacRef.openModal();
+    },
+    closeOpening() {
+      this.$store.dispatch("SHOW_CONFIRM", {
+        title: "CIERRE DE CAJA",
+        message: "Estas seguro de realizar esta accion?",
+        icon: "question",
+        callback: () => {
+          this.saveCloseOpening();
+        },
+      });
+    },
+    saveCloseOpening() {
+      axios
+        .get(`/caja/cerrar`)
+        .then(({ data }) => {
+          this.$store.dispatch("SHOW_SUCCESS", {
+            message: data,
+          });
+          this.clearApertura();
+        })
+        .catch((error) => {
+          this.$store.dispatch("SHOW_ERROR", error);
+        });
     },
     limpiarVista() {
       this.filters.hc = null;

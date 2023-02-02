@@ -1,0 +1,111 @@
+<template>
+  <v-dialog
+    v-model="showModal"
+    :persistent="persistent"
+    :fullscreen="fullscreen"
+    :max-width="width"
+  >
+    <v-card>
+      <v-card-title class="text-h5">SERVICIOS</v-card-title>
+      <v-card-text>
+        <v-row no-gutters>
+          <v-col sm="3" md="3" lg="3">
+            <v-select
+              v-model="form.tipoNroHcId"
+              :items="meta['tipos_nro_hc']"
+              label="Tipo Historia"
+              dense
+              outlined
+              hide-details
+              clearable
+            ></v-select>
+          </v-col>
+          <v-col sm="3" md="3" lg="3">
+            <v-text-field
+              v-model="form.hc"
+              label="N°H.C."
+              dense
+              outlined
+              hide-details
+              clearable
+              @keyup.enter="searchService"
+            ></v-text-field>
+          </v-col>
+          <v-col sm="3" md="3" lg="3">
+            <v-text-field
+              v-model="form.hc"
+              label="DNI"
+              dense
+              outlined
+              hide-details
+              clearable
+              @keyup.enter="searchService"
+            ></v-text-field>
+          </v-col>
+          <v-col sm="3" md="3" lg="3">
+            <v-text-field
+              v-model="form.hc"
+              label="N°Cuenta"
+              dense
+              outlined
+              hide-details
+              clearable
+              @keyup.enter="searchService"
+            ></v-text-field>
+          </v-col>
+        </v-row>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn color="error" text @click="close()"> Cerrar</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+</template>
+
+<script>
+import { mapGetters, mapActions } from "vuex";
+export default {
+  props: {
+    title: { type: String, default: "" },
+    width: { type: String, default: "200mm" },
+    height: { type: String, default: "32rem" },
+    fullscreen: { type: Boolean, default: false },
+    persistent: { type: Boolean, default: true },
+  },
+  data: () => ({
+    showModal: false,
+    form: new Form({
+      id: "",
+      tipoNroHcId: 1,
+      hc: null,
+      orden: null,
+      serie: null,
+      correlativo: null,
+      correlativo: null,
+      planId: null,
+    }),
+  }),
+  computed: {
+    ...mapGetters({
+      meta: "caja/config/GET_CRUD_COMPROBANTE",
+    }),
+  },
+  methods: {
+    ...mapActions({
+      fetchComprobanteCRUD: "caja/config/FETCH_COMPROBANTE_CRUD",
+    }),
+    open(data) {
+      this.showModal = true;
+      this.fetchComprobanteCRUD();
+      this.$nextTick(() => {});
+    },
+    close() {
+      this.showModal = false;
+    },
+  },
+};
+</script>
+
+<style>
+</style>

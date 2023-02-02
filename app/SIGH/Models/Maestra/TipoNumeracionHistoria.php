@@ -13,4 +13,8 @@ class TipoNumeracionHistoria extends ModelSIGH {
     protected $casts = [
         'Descripcion',
     ];
+
+    public function scopeDisplaySelect($query) {
+        return $query->select('IdTipoNumeracion as value', 'Descripcion as text')->get();
+    }
 }
