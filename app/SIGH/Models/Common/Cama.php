@@ -24,8 +24,6 @@ class Cama extends ModelSIGH {
         'IdCondicionOcupacion',
         'IdEstadoCama',
         'IdPaciente',
-        'X',
-        'Y',
     ];
 
     protected $casts = [
@@ -54,12 +52,12 @@ class Cama extends ModelSIGH {
 
     public function estadoCama()
     {
-        return $this->belongsTo(EstadoCama::class, 'IdEstadoCama', 'IdEstadoCama');
+        return $this->belongsTo(EstadoCama::class, 'IdEstadoCama', 'IdEstadoCama')->withDefault();
     }
 
     public function tipoCama()
     {
-        return $this->belongsTo(TipoCama::class, 'IdTiposCama', 'IdTipoCama');
+        return $this->belongsTo(TipoCama::class, 'IdTiposCama', 'IdTipoCama')->withDefault();
     }
 
     public static function desocupar($IdPaciente)
