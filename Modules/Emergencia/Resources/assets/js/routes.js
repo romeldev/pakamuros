@@ -1,4 +1,5 @@
 export default [
+
     {
         path: "/spa/emergencia/orden_medica",
         name: "orden_medica",
@@ -39,6 +40,11 @@ export default [
                 path: "",
                 redirect: "admision",
                 name: "emer.atencion.index",
+            },
+            {
+                path: "filiacion",
+                name: "emer.atencion.filiacion",
+                component: require('@moduleEmer/views/atencion/filiacion').default,
             },
             {
                 path: "admision",

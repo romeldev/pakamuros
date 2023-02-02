@@ -243,7 +243,6 @@ export default {
             frecuencias: [
                 { Descripcion: '---', Factor: null },
                 { Descripcion: 'C/ 2 Horas', Factor: 2 },
-                { Descripcion: 'C/ 2 Horas', Factor: 2 },
                 { Descripcion: 'C/ 4 Horas', Factor: 4 },
                 { Descripcion: 'C/ 6 Horas', Factor: 6 },
                 { Descripcion: 'C/ 8 Horas', Factor: 8 },

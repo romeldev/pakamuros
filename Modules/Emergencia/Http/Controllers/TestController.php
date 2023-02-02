@@ -64,30 +64,10 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        $diagnosticos = cache()->rememberForever('diagnosticos', function () {
-            return Diagnostico::all();
-        });
+        $atencion = Atencion::where('IdCuentaAtencion', 400077)->first();
 
 
-        dd($diagnosticos->count());
-
-
-        $camas = Cama::with('estancias')->get();
-
-        dd($camas->toArray());
-
-        // servicios con camas
-        $servicios = Servicio::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
-        ->where('EsObservacionEmergencia', true)
-        ->whereHas('camas')
-        ->with(['camas.estancias'])
-        ->get();
-
-
-        foreach($servicios as $servicio)
-        {
-            dd($servicio->toArray());
-        }
+        dd($atencion->estanciaActual);
     }
 
     public function revertirAlta()

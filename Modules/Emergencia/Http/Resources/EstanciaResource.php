@@ -41,13 +41,22 @@ class EstanciaResource extends JsonResource
             // RELACIONES
             'FechaHoraOcupacion' => $this->FechaHoraOcupacion,
             'Servicio' => $this->servicio->Nombre,
-            'Cama' => $this->cama->Codigo,
             'Diagnostico' => $this->diagnostico->Descripcion,
             'CodigoDiagnostico' => $this->diagnostico->CodigoCIE10,
             'EsObservacionEmergencia' => $this->servicio->EsObservacionEmergencia,
 
             'IdEspecialidad' => $this->servicio->IdEspecialidad,
             'IdTipoServicio' => $this->servicio->IdTipoServicio,
+
+            'Cama' => $this->cama->IdCama==null? null: [
+                'IdCama' => $this->cama->IdCama,
+                'Codigo' => $this->cama->Codigo,
+                'IdServicioPropietario' => $this->cama->IdCama,
+                'TiposCama' => $this->cama->tipoCama->Descripcion,
+                'EstadoCama' => $this->estadoCama,
+            ],
+
+            'Cama2' => $this->cama,
         ];
     }
 }

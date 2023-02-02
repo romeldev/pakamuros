@@ -411,7 +411,7 @@ export default {
                 if( this.action== 'create'){
                     this.$toast('success', 'Ingreso Registrada!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                    this.$refs.Alert.open({ payload: data.data })
+                    // this.$refs.Alert.open({ payload: data.data })
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Ingreso Actualizada!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })

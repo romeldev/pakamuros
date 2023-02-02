@@ -26,7 +26,7 @@ class CamaMovimiento extends ModelSIGH {
 
     public function servicio()
     {
-        return $this->belongsTo(servicio::class, 'idServicio', 'IdServicio');
+        return $this->belongsTo(Servicio::class, 'idServicio', 'IdServicio');
     }
 
     public function cama()
