@@ -6,10 +6,7 @@
                 {{ title }}
                 <v-spacer></v-spacer>
 
-                <v-btn color="info" outlined small class="mr-3" @click="openConsultaFiliacion()">
-                    <v-icon left>mdi-magnify</v-icon>
-                    FILIACION
-                </v-btn>
+                <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion" show-open-btn />
 
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -273,7 +270,6 @@
                 >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
-        <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion" />
 
         <Alert ref="Alert"
             @click:accept="handleAlert"
@@ -294,7 +290,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file-document',
-            title: 'INGRESO',
+            title: '_INGRESO',
             dialog: false,
             saving: false,
             loading: false,
@@ -360,10 +356,6 @@ export default {
         generateTicket(IdIngreso) {
             const url = `/emergencia/ingresos/${IdIngreso}/ticket`
             window.open(url,'_blank');
-        },
-
-        openConsultaFiliacion() {
-            this.$refs.ConsultaFiliacion.openForm()
         },
 
         changeDocIdentidad() {
