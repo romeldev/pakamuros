@@ -257,9 +257,6 @@ export default {
         // console.log('registraPreAdmision', this.registraPreAdmision)
         // console.log('tomaSignosVitales', this.tomaSignosVitales)
         // console.log('realizaTriaje', this.realizaTriaje)
-
-
-
         // this.$refs.AlertPrint.open('http://192.168.81.249:88/emergencia/triajes/11/ficha?format=pdf', 'emergencia.triaje')
     },
 
@@ -269,17 +266,17 @@ export default {
         }),
 
         registraPreAdmision() {
-            return true
+            // return true
             return this.barItems.find(x => x.ClaveItem=='Ingreso') !== undefined
         },
 
         tomaSignosVitales() {
-            return true
+            // return true
             return this.barItems.find(x => x.ClaveItem=='SignosVitalesE') !== undefined
         },
 
         realizaTriaje() {
-            return true
+            // return true
             return this.barItems.find(x => x.ClaveItem=='TriajeE') !== undefined
         },
     },
