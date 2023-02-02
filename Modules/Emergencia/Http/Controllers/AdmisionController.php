@@ -210,9 +210,8 @@ class AdmisionController extends Controller
         {
             $atencion = Atencion::where('IdCuentaAtencion', '390536')->first();
             $params = [
-                // 'ATENCION' => $atencion->toJson(),
                 'ID_ATENCION' => $atencion->IdAtencion,
-                // 'ID_CUENTA' => $atencion->IdCuenta,
+                'SUBREPORT_DIR' => base_path("resources/jasper/emergencia/")
             ];
 
             $input = base_path("resources/jasper/emergencia/HistoriaClinicaEmergencia.jasper");
