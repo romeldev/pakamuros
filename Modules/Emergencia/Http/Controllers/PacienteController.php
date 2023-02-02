@@ -17,11 +17,17 @@ use Modules\Emergencia\Http\Resources\PacienteDetalleAtencionResource;
 use Modules\Emergencia\Http\Resources\PacienteInfoResource;
 use Modules\Emergencia\Http\Resources\PacienteResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
+use Illuminate\Support\Facades\Validator;
 
 class PacienteController extends Controller
 {
     public function index(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'NroHistoriaClinica' => 'nullable|numeric',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
         $itemsPerPage = $request->itemsPerPage?? -1;
         $query = Paciente::with(['historia', 'tipoNumeracion']);
 

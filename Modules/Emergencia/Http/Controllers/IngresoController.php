@@ -10,11 +10,18 @@ use Modules\Emergencia\Http\Requests\IngresoRequest;
 use Modules\Emergencia\Http\Resources\IngresoAdmisionResource;
 use Modules\Emergencia\Http\Resources\IngresoResource;
 use Modules\Emergencia\Models\Ingreso;
+use Illuminate\Support\Facades\Validator;
+
 
 class IngresoController extends Controller
 {
     public function index(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'Fecha' => 'date',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
         $itemsPerPage = $request->itemsPerPage?? -1;
 
         $query = Ingreso::with([

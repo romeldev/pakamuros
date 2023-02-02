@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Classes\RENIEC;
 use App\Http\Requests\ConsultaFiliacionSisRequest;
 use App\Http\Resources\BuscarEstablecimientoResource;
+use App\Http\Resources\BuscarPacienteResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
 use App\Models\SisFiliacion as ModelsSisFiliacion;
@@ -337,6 +338,26 @@ class BuscarController extends Controller
 
     public function searchDiagnosticos(Request $request)
     {
+        // $diagnosticos = cache()->rememberForever('diagnosticos', function () {
+        //     return Diagnostico::all();
+        // });
+
+        // $data = $diagnosticos->filter(function($diagnostico) use($request) {
+        //     if($request->searchBy == 'Codigo') {
+        //         return \Str::contains($diagnostico->CodigoCIE10, $request->searchText);
+        //     }else if($request->searchBy == 'Descripcion') {
+        //         return \Str::contains($diagnostico->Descripcion, $request->searchText);
+        //     }
+        // })->map(function($diagnostico) {
+        //     return [
+        //         'IdDiagnostico' => $diagnostico->IdDiagnostico,
+        //         'Descripcion' => $diagnostico->Descripcion,
+        //         'Codigo' => $diagnostico->CodigoCIE10,
+        //     ];
+        // })->values()->toArray();
+
+
+
         $query = Diagnostico::where('EsActivo', 1)
         ->whereNotNull('DescripcionMINSA');
 
@@ -349,13 +370,12 @@ class BuscarController extends Controller
         });
 
         $data = $query->orderBy('Descripcion')
-        ->orderBy('CodigoCIE2004')
+        ->orderBy('CodigoCIE10')
         ->select(
             'IdDiagnostico',
             'Descripcion',
             'CodigoCIE10',
         )
-        // ->paginate($request->itemsPerPage?? 10);
         ->get();
 
         $data = $data->map(function($diagnostico) {
@@ -841,6 +861,50 @@ class BuscarController extends Controller
         // }
 
         return response()->json($paquetes);
+    }
+
+    public function buscarPacientes(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'SearchBy' => 'required',
+            'SearchText' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+
+        $data = Paciente::query()
+            ->when($request->SearchBy == 'Documento', function($query) use($request){
+                return $query->where('NroDocumento', $request->SearchText);
+            })
+            ->when($request->SearchBy == 'Historia', function($query) use($request){
+                return $query->where('NroHistoriaClinica', $request->SearchText);
+            })
+            ->when($request->SearchBy == 'Apellidos', function($query) use($request){
+                $searchText = str_replace(' ', '', $request->SearchText);
+                $query->where(DB::raw("CONCAT(REPLACE(ApellidoPaterno, ' ', ''), REPLACE(ApellidoMaterno, ' ', ''))"), 'like', "%$searchText%");
+            })
+            ->when($request->SearchBy == 'Nombres', function($query) use($request){
+                $searchText = str_replace(' ', '', $request->SearchText);
+                $query->where(DB::raw("CONCAT(REPLACE(PrimerNombre, ' ', ''), REPLACE(SegundoNombre, ' ', ''), REPLACE(TercerNombre, ' ', ''))"), 'like', "%$searchText%");
+            })
+            ->select([
+                'IdPaciente',
+                'NroDocumento',
+                'NroHistoriaClinica',
+                'ApellidoPaterno',
+                'ApellidoMaterno',
+                'PrimerNombre',
+                'SegundoNombre',
+                'TercerNombre',
+            ])
+            ->orderBy('ApellidoPaterno')
+            ->orderBy('ApellidoMaterno')
+            ->orderBy('PrimerNombre')
+            ->orderBy('SegundoNombre')
+            ->orderBy('TercerNombre')
+            ->get();
+
+        return BuscarPacienteResource::collection($data);
     }
 
 }

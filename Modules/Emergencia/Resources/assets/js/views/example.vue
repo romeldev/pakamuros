@@ -5,7 +5,11 @@
         <!-- <EvolucionDietas ref="EvolucionDietas" :IdEvolucion="1" :IdAtencion="400063" /> -->
         <!-- <Speaker /> -->
 
+        <br>
         <BuscadorDiagnostico @selected="handleSelectDiagnostico" />
+
+        <br>
+        <BuscadorPaciente @selected="handleBuscadorPaciente" />
     </div>
 </template>
 
@@ -48,6 +52,11 @@ export default {
     methods: {
         handleSelectDiagnostico({item}){
             console.log('handleSelectDiagnostico', item)
+        },
+
+        handleBuscadorPaciente(paciente)
+        {
+            console.log('handleBuscadorPaciente', paciente)
         }
     }
 

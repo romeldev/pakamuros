@@ -34,6 +34,11 @@
             </v-card-title>
             <v-card-text>
                 <v-row>
+
+                    <!-- <v-col cols="12">
+                        <BuscadorPaciente @selected="handleBuscadorPaciente" />
+                    </v-col> -->
+
                     <v-col cols="12">
                         <AdmisionPaciente ref="AdmisionPaciente"
                             :paciente.sync="paciente"

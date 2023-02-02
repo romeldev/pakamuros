@@ -10,6 +10,7 @@ use App\SIGH\SIGHGalen\EdadDemo;
 use App\SIGH\Models\Common\Autogenerado;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\CamaMovimiento;
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\EpisodioDetalle;
 use App\SIGH\Models\Common\EvolucionDieta;
@@ -62,6 +63,14 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+
+        $diagnosticos = cache()->rememberForever('diagnosticos', function () {
+            return Diagnostico::all();
+        });
+
+
+        dd($diagnosticos->count());
+
 
         $camas = Cama::with('estancias')->get();
 

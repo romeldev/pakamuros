@@ -34,8 +34,9 @@ class TriajeRequest extends FormRequest
             'MotivoConsulta' => 'required',
 
             'diagnosticos' => 'required|array|min:1',
-            'diagnosticos.*.IdDiagnostico' => 'required',
-            'diagnosticos.*.IdSubclasificacionDx' => 'required',
+            'diagnosticos.*.IdDiagnostico' => 'required|integer',
+            'diagnosticos.*.IdSubclasificacionDx' => 'required|integer',
+            'diagnosticos.*.IdOrdenDx' => 'required|integer',
         ];
 
         if($this->TipoAtencion==Triaje::TA_DERIVACION_SERVICIO){

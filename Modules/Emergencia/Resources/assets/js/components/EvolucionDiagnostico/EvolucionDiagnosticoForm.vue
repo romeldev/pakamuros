@@ -3,7 +3,7 @@
         v-model="dialog"
         scrollable width="600"
         persistent
-        :fullscreen="$vuetify.breakpoint.smAndDown"
+        :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card outlined>
             <v-card-title>
@@ -16,34 +16,24 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <!-- Codigo -->
-                    <v-col cols="12" sm="3">
-                        <v-text-field dense
-                            label="Codigo"
-                            v-model="form.Codigo"
-                            hide-details="auto"
-                            :error="form.errors.has('Codigo')"
-                            :error-messages="form.errors.get('Codigo')"
-                            append-icon="mdi-magnify"
-                            @click:append="$refs.BuscarDiagnostico.openForm()"
-                            @keyup.enter="buscarDxPorCodigo()"
-                            :loading="buscandoDx"
-                            :readonly="readonly"
-                        ></v-text-field>
+                    <!-- Buscar -->
+                    <v-col cols="12">
+                        <BuscadorDiagnostico ref="BuscadorDiagnostico" @selected="selectDx" />
                     </v-col>
+
                     <!-- Diagnostico -->
-                    <v-col cols="12" sm="9">
+                    <v-col cols="12">
                         <v-text-field dense
                             label="Diagnostico"
-                            v-model="form.Diagnostico"
+                            :value="_codigoDiagnostico"
                             hide-details="auto"
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
-                            readonly
+                            disabled
                         ></v-text-field>
                     </v-col>
                     <!-- IdOrdenDx -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6">
                         <v-select dense
                             :items="meta.ordenesDx"
                             item-text="text2"
@@ -56,7 +46,7 @@
                         ></v-select>
                     </v-col>
                     <!-- IdSubClasificacionDx -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6">
                         <v-select dense
                             :items="_subClasificacionesDX"
                             item-text="text2"
@@ -68,36 +58,34 @@
                             :readonly="readonly"
                         ></v-select>
                     </v-col>
-
-                    <!-- actions -->
-                    <v-col cols="12" sm="4">
-                        <v-btn text color="primary" block
-                            v-if="action=='create'"
-                            @click="onSubmit()"
-                            :loading="saving"
-                        >
-                            Agregar
-                        </v-btn>
-                        <v-btn text color="success" block
-                            v-if="action=='edit'"
-                            @click="onSubmit()"
-                            :loading="saving"
-                        >
-                            Modificar
-                        </v-btn>
-                        <v-btn text color="error" block
-                            v-if="action=='delete'"
-                            @click="onSubmit()"
-                            :loading="saving"
-                        >
-                            Remover
-                        </v-btn>
-                    </v-col>
                 </v-row>
             </v-card-text>
-        </v-card>
 
-        <BuscarDiagnostico ref="BuscarDiagnostico" @click:select="handleSelectDiagnostico"/>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn text color="primary" block
+                    v-if="action=='create'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Agregar
+                </v-btn>
+                <v-btn text color="success" block
+                    v-if="action=='edit'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Modificar
+                </v-btn>
+                <v-btn text color="error" block
+                    v-if="action=='delete'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Remover
+                </v-btn>
+            </v-card-actions>
+        </v-card>
     </v-dialog>
 </template>
 
@@ -142,6 +130,10 @@ export default {
         }
     },
 
+    mounted() {
+
+    },
+
     computed: {
         readonly() {
             return this.action == 'delete'
@@ -149,10 +141,21 @@ export default {
 
         _subClasificacionesDX() {
             return this.meta.subClasificacionesDX.filter(x => x.IdClasificacionDx==this.IdClasificacion)
-        }
+        },
+
+        _codigoDiagnostico() {
+            return (this.form.Codigo && this.form.Diagnostico)? `${this.form.Codigo} - ${this.form.Diagnostico}`: ''
+        },
     },
 
     methods: {
+
+        selectDx({item}) {
+            this.form.IdDiagnostico = item.IdDiagnostico
+            this.form.Codigo = item.Codigo
+            this.form.Diagnostico = item.Descripcion
+        },
+
         openForm({action, item=null, index=null}) {
             this.form.clear()
             this.form.reset()

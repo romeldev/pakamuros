@@ -5,6 +5,10 @@
                 <v-col cols="12" class="d-flex">
                     <v-icon left>{{icon}}</v-icon>
                     {{ title }}
+                    <v-btn left icon class="ml-3" @click="onSearch()">
+                        <v-icon>mdi-magnify</v-icon>
+                    </v-btn>
+
                     <v-spacer></v-spacer>
                     <v-btn color="primary"
                         small
@@ -32,7 +36,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('NroDocumento')"
                                 :error-messages="form.errors.get('NroDocumento')"
-                                @search="getData()"
+                                @search="onSearch()"
                                 ref="NroDocumento"
                                 autofocus
                             ></v-text-field>
@@ -47,7 +51,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('NroHistoriaClinica')"
                                 :error-messages="form.errors.get('NroHistoriaClinica')"
-                                @search="getData()"
+                                @search="onSearch()"
                             ></v-text-field>
                         </v-col>
 
@@ -60,7 +64,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('AppelidosNombres')"
                                 :error-messages="form.errors.get('AppelidosNombres')"
-                                @search="getData()"
+                                @search="onSearch()"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -145,8 +149,10 @@ export default {
     watch: {
         options: {
             deep: true,
-            handler () {
-                this.getData()
+            handler (value, oldValue) {
+                if( value != oldValue ) {
+                    this.getData()
+                }
             },
         },
     },
@@ -186,11 +192,23 @@ export default {
             })
         },
 
+        onSearch() {
+
+
+            if(this.options.page==1){
+                this.getData()
+            }else{
+                this.options.page = 1 //busca en automatico
+            }
+        },
+
         async getData() {
             if(!this.loadItemsAtFirstTime){
                 this.loadItemsAtFirstTime = true
                 return
             }
+
+            // console.log('_getData with page', this.options.page)
 
             try {
                 this.loading = true

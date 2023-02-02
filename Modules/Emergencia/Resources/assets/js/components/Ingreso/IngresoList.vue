@@ -5,14 +5,18 @@
                 <v-col cols="12" class="d-flex">
                     <v-icon left>{{icon}}</v-icon>
                     {{ title }}
+
+                    <v-btn icon @click="onSearch()" class="ml-3">
+                        <v-icon>mdi-magnify</v-icon>
+                    </v-btn>
                     <v-spacer></v-spacer>
-                    <v-btn color="green"
+                    <!-- <v-btn color="green"
                         small text
                         @click="goReport()"
                     >
                         <v-icon left>mdi-file-excel</v-icon>
                         Reporte
-                    </v-btn>
+                    </v-btn> -->
 
                     <v-btn color="primary"
                         small text

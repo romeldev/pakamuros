@@ -25,7 +25,7 @@ class EvolucionDietaRequest extends FormRequest
             'IdEvolucion' => 'required|integer',
             'IdDietaTipoRacion' => 'required|integer',
             'IdDietaConsistencia' => 'required|integer',
-            'IdDietaTipo1' => 'required|integer',
+            'IdDietaTipo1' => 'nullable|integer',
             'IdDietaTipo2' => 'nullable|integer',
             // 'VolToma' => 'required',
             'ProtToma' => 'nullable|numeric',

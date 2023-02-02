@@ -38,7 +38,7 @@ class TriajeResource extends JsonResource
                     'IdSubclasificacionDx' => $item->IdSubclasificacionDx,
                     'IdOrdenDx' => $item->IdOrdenDx,
                     //RELACIONES
-                    'Codigo' => $item->diagnostico->Codigo,
+                    'CodigoDiagnostico' => $item->diagnostico->Codigo,
                     'SubclasificacionDx' => $item->subclasificacionDx->Descripcion,
                     'OrdenDx' => $item->ordenDx->Descripcion,
                 ];

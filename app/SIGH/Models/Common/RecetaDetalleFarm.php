@@ -51,6 +51,16 @@ class RecetaDetalleFarm extends ModelSIGH {
         'idDiagnostico' => 'integer',
     ];
 
+    public function getFrecuenciaAttribute()
+    {
+        return $this->observaciones;
+    }
+
+    public function setFrecuenciaAttribute($value)
+    {
+        return $this->attributes['observaciones'] = $value;
+    }
+
     public function recetaM()
     {
         return $this->belongsTo(Receta::class, 'idReceta', 'idReceta');

@@ -93,6 +93,8 @@ class RecetaFarm extends ModelSIGH {
         return $this->hasMany(RecetaDetalleFarm::class, 'idReceta', 'idReceta');
     }
 
+    
+
     public function saveData($request)
     {
         if(!$this->idReceta){
@@ -133,7 +135,7 @@ class RecetaFarm extends ModelSIGH {
                 'idDosisRecetada' => $row['IdDosis'],
                 'idEstadoDetalle' => RecetaDetalle::ESTADO_RECETADO,
                 'MotivoAnulacionMedico' => null,
-                'observaciones' => $row['Observaciones'],
+                'observaciones' => $row['Frecuencia'],
                 'IdViaAdministracion' => $row['IdVia'],
                 'idDiagnostico' => $row['IdDiagnostico'],
             ];

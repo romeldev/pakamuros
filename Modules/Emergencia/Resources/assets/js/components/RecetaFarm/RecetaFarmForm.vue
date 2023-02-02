@@ -60,16 +60,22 @@
                         >
                     </template>
 
-                    <!-- Observaciones -->
-                    <template v-slot:[`item.Observaciones`]="{ item, index }">
-                        <textarea rows="1"
-                            v-model="item.Observaciones"
+                    <!-- Frecuencia -->
+                    <template v-slot:[`item.Frecuencia`]="{ item, index }">
+                        <select
+                            v-model="item.Frecuencia"
                             :class="{
                                 'input-cell': true,
-                                'input-invalid': form.errors.has(`detalles.${index}.Observaciones`)
+                                'input-invalid': form.errors.has(`detalles.${index}.Frecuencia`)
                             }"
-                            placeholder="..."
-                        />
+                        >
+                            <option
+                                v-for="(x, key) in frecuencias"
+                                :key="key"
+                                :value="x.Descripcion"
+                                v-html="x.Descripcion"
+                            ></option>
+                        </select>
                     </template>
 
                     <!-- IdDosis -->
@@ -215,9 +221,9 @@ export default {
                 { value: 'Nombre', text: ' NOMBRE' },
                 { value: 'IdDiagnostico', text: 'DX', width: '100', align: 'center' },
                 { value: 'Hay', text: 'HAY', width: '30', align: 'center' }, //Hay haySaldo
-                { value: 'IdDosis', text: 'DOSIS', width: '80' },
                 { value: 'IdVia', text: 'VIA', width: '130', align: 'center'  },
-                { value: 'Observaciones', text: 'FRECUENCIA', width: '200', align: 'center' },
+                { value: 'IdDosis', text: 'DOSIS', width: '80' },
+                { value: 'Frecuencia', text: 'FRECUENCIA', width: '200', align: 'center' },
                 { value: 'Cantidad', text: 'CANT', width: '80', align: 'center' },
                 { value: 'actions', text: '', width: '50', align: 'center'  }
             ],
@@ -233,6 +239,35 @@ export default {
             },
             metaLoaded: false,
             loadingMeta: false,
+
+            frecuencias: [
+                { Descripcion: '---', Factor: null },
+                { Descripcion: 'C/ 2 Horas', Factor: 2 },
+                { Descripcion: 'C/ 2 Horas', Factor: 2 },
+                { Descripcion: 'C/ 4 Horas', Factor: 4 },
+                { Descripcion: 'C/ 6 Horas', Factor: 6 },
+                { Descripcion: 'C/ 8 Horas', Factor: 8 },
+                { Descripcion: 'C/ 12 Horas', Factor: 12 },
+                { Descripcion: 'C/ 24 Horas', Factor: 24 },
+            ],
+        }
+    },
+
+    watch: {
+        'form.detalles': {
+            deep: true,
+            handler(detalles) {
+                detalles.map(detalle => {
+
+                    const factor = this.frecuencias.find(x => x.Descripcion == detalle.Frecuencia)?.Factor
+
+                    if(factor) {
+                        detalle.Cantidad = detalle.IdDosis * (24/factor)
+                    }else {
+                        // detalle.Cantidad = 0
+                    }
+                })
+            }
         }
     },
 
@@ -305,7 +340,7 @@ export default {
                 Cantidad: 1,
                 Precio: precio,
                 IdEstadoDetalle: 1, // Recetado
-                Observaciones: null,
+                Frecuencia: null,
                 IdDiagnostico: IdDiagnostico,
                 Nombre: item.Nombre,
                 IdDosis: 0,

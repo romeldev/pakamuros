@@ -1,37 +1,45 @@
 <template>
-    <div class="mt-5">
+    <v-card flat class="d-flex">
         <v-autocomplete dense solo
-            @scroll="checkScroll"
-
             :items="items"
-            placeholder="Buscar Diagnostico"
+            placeholder="Buscar diagnostico"
             hide-details="auto"
             :loading="isLoading"
             :search-input.sync="search"
             @change="selectItem"
             ref="autocomplete"
             return-object
-            append-icon="mdi-magnify"
+            class="select-prepend"
         >
-            <!-- <template #prepend>
-                <select v-model="form.BuscarPor" @change="changeSearchBy()">
-                    <option value="Codigo">Codigo</option>
-                    <option value="Descripcion">Descripcion</option>
-                </select>
-            </template> -->
+            <template #prepend>
+                <v-btn-toggle dense
+                    mandatory
+                    v-model="form.BuscarPor"
+                    @change="changeFilter"
+                >
+                    <v-btn value="Codigo">
+                        <v-icon small>mdi-pound</v-icon>
+                    </v-btn>
+
+                    <v-btn value="Descripcion">
+                        <v-icon small>mdi-format-text</v-icon>
+                    </v-btn>
+                </v-btn-toggle>
+
+            </template>
+            <template #append>
+                <v-icon>mdi-magnify</v-icon>
+            </template>
         </v-autocomplete>
 
-
-        <v-autocomplete ref="autocomplete2"
-            @click="checkIfScrolledToBottom"
-            :items="items2"
-        >
-            <!-- contenido de autocomplete -->
-        </v-autocomplete>
-    </div>
+        <v-card-actions>
+            {{filterToggle}}
+        </v-card-actions>
+    </v-card>
 </template>
 
 <script>
+
 export default {
     data() {
         return {
@@ -39,27 +47,17 @@ export default {
             diagnostico: null,
 
             search: '',
-            textSearch: '',
 
             form: new Form({
-                BuscarPor: 'Descripcion', // Codigo, Descripcion
+                BuscarPor: 'Codigo', // Codigo, Descripcion
                 Texto: null
             }),
 
             items: [],
 
-            items2: [
-                'Uno',
-                'Dos',
-                'Tres',
-                'Cuatro',
-                'Cinco',
-                'Seis',
-                'Siete',
-                'Ocho',
-                'Nueve',
-                'Diez',
-            ]
+            menu: null,
+
+            filterToggle: null,
         }
     },
 
@@ -68,43 +66,15 @@ export default {
             if (!val)  return
 
             this.items = []
+
+            if(val.length < 3) return
             this.fetchEntriesDebounced()
         }
     },
 
-    mounted() {
-        // console.log('mounted', this.$refs.autocomplete2.$refs.menu)
-
-        this.$nextTick(() => {
-            const menu = this.$refs.autocomplete2.$refs.menu
-            menu.$el.addEventListener('scroll', this.checkIfScrolledToBottom)
-        })
-    },
 
     methods: {
-
-        checkIfScrolledToBottom() {
-
-            console.log('aui...')
-            const menu = this.$refs.autocomplete.$refs.menu
-            const isAtBottom = menu.scrollHeight - menu.clientHeight <= menu.scrollTop + 1
-
-            if (isAtBottom) {
-                // Haz algo aquí cuando se haya alcanzado el final del scroll
-                console.log('algo aqui')
-            }
-        },
-
-        checkScroll(event) {
-            const el = event.target;
-
-            console.log('checkScroll', el)
-
-            if (el.scrollTop + el.clientHeight >= el.scrollHeight) {
-                console.log("Final del scroll alcanzado");
-            }
-        },
-        
+ 
         fetchEntriesDebounced() {
             clearTimeout(this._searchTimerId)
             this._searchTimerId = setTimeout(() => {
@@ -112,7 +82,7 @@ export default {
             }, 500)
         },
 
-        changeSearchBy() {
+        changeFilter() {
             this.search = ''
             this.items = []
         },
@@ -128,7 +98,8 @@ export default {
                 const data = await this.form.get('/buscar/diagnosticos', {
                     params: {
                         searchText: this.search,
-                        searchBy: this.form.BuscarPor
+                        searchBy: this.form.BuscarPor,
+                        page: this.page
                     }
                 })
 
@@ -150,5 +121,12 @@ export default {
 </script>
 
 <style>
+    .select-prepend > .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 
+    /* work with scoped */
+    /* /deep/ .v-input__prepend-outer {
+        margin-top: 0px !important;
+    } */
 </style>

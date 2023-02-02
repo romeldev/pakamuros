@@ -44,7 +44,7 @@ export default {
 
             headers: [
                 { text: 'CIE', value: 'Codigo' },
-                { text: 'Descripcion', value: 'Diagnostico' },
+                { text: 'Descripcion', value: 'Descripcion' },
                 { text: 'Tipo', value: 'SubclasificacionDx' },
                 { text: 'Orden', value: 'OrdenDx' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
@@ -59,6 +59,16 @@ export default {
     },
 
     methods: {
+
+        handleBuscadorDiagnostico({item}) {
+            this.items.push({
+                Codigo: item.Codigo,
+                Descripcion: item.Descripcion,
+                SubclasificacionDx: null,
+                OrdenDx: null,
+            })
+        },
+
         openForm(action='create', item=null, index=null) {
             this.$emit('click:crud',{action, item, index})
         },

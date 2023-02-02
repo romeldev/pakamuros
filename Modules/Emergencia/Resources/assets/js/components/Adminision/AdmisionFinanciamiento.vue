@@ -4,11 +4,8 @@
             FINANCIAMIENTO {{form.idSiasis}}
             <v-spacer></v-spacer>
 
-            <v-btn color="info" x-small class="ml-3" rounded outlined
-                @click="$refs.ConsultaFiliacion.openForm()"
-            >
-                <v-icon small>mdi-magnify</v-icon>SIS
-            </v-btn>
+            <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion" show-open-btn/>
+
         </v-card-subtitle>
         <v-card-text>
             <v-row>
@@ -67,7 +64,6 @@
             </v-row>
         </v-card-text>
 
-        <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion"/>
     </v-card>
 </template>
 

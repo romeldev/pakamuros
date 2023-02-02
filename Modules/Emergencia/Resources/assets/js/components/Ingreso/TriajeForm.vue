@@ -121,7 +121,10 @@
                             </v-col>
                             <!-- TRIAJE y ANAMNESIS -->
                             <v-col cols="12">
-                                <Diagnosticos :form="form"/>
+                                <Diagnosticos :form="form"
+                                    :subclasificacionesDx="meta.subclasificacionesDx"
+                                    :ordenesDx="meta.ordenesDx"
+                                />
                             </v-col>
                         </v-row>
                     </v-col>
@@ -164,11 +167,9 @@
 </template>
 
 <script>
-// import Diagnosticos from './Diagnosticos.vue'
-import Diagnosticos from './../TriajeDiagnostico/Index.vue'
+import Diagnosticos from './TriajeDiagnosticos.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoSignosVitales from './InfoSignosVitales.vue'
-
 
 export default {
 
@@ -211,8 +212,9 @@ export default {
                 gravedades: [],
                 origenes: [],
                 servicios: [],
-                subclasificacionesDx: [],
                 tiposAtencion: [],
+                subclasificacionesDx: [],
+                ordenesDx: [],
             },
             loadingMeta: false,
             loadedMeta: false,

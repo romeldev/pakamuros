@@ -428,13 +428,6 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getMetaTriajeDiagnosticoForm($request)
-    {
-        $data['subClasificacionesDX'] = SubClasificacionDx::where('IdClasificacionDx', 2)->displaySelect();
-        $data['ordenesDx'] = OrdenDx::displaySelect();
-        return response()->json($data);
-    }
-
     public function getMetaRecetaForm($request)
     {
         $data['vias'] = RecetaVia::displaySelect();
@@ -539,7 +532,8 @@ class CommonController extends Controller
         $data['tiposAtencion'] = Triaje::tiposAtencion();
         $data['gravedades'] = Gravedad::displaySelect();
         $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
-        $data['subclasificacionesDx'] = SubClasificacionDx::where('IdClasificacionDx', $request->IdClasificacionDx)->displaySelect();
+        $data['subclasificacionesDx'] = SubClasificacionDx::where('IdClasificacionDx', ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA)->displaySelect();
+        $data['ordenesDx'] = OrdenDx::displaySelect();
 
         if($IdTipoServicio){
             $data['origenes'] = OrigenAtencion::where('IdTipoServicio', $IdTipoServicio)->displaySelect();
