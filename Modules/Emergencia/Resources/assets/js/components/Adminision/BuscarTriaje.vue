@@ -61,7 +61,8 @@ export default {
                 const params = {
                     IdTriaje: this.form.IdTriaje,
                 }
-                const {data} = await this.form.get(`/emergencia/admisiones/consulta/triaje-ingreso`, {params})
+                // const {data} = await this.form.get(`/emergencia/admisiones/consulta/triaje-ingreso`, {params})
+                const {data} = await this.form.get(`/emergencia/triajes/${this.form.IdTriaje}/admision`)
                 this.$emit('loaded', {item: data.data})
             } catch (error) {
                 // if(error.response.status==404){

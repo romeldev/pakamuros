@@ -1,9 +1,10 @@
 <template>
     <v-card outlined>
-        <v-card-subtitle class="pb-0 pt-2">
+        <v-card-subtitle class="pb-0 pt-2 d-flex">
             {{ title }}
-            <v-btn icon small color="primary" @click="openForm('create', null)">
-                <v-icon small>mdi-plus</v-icon>
+            <v-spacer></v-spacer>
+            <v-btn rounded x-small color="primary" @click="openForm('create', null)">
+                <v-icon small>mdi-plus</v-icon> Nuevo
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -14,6 +15,7 @@
                 disable-pagination
                 disable-sort
                 hide-default-footer
+                :loading="loading"
             >
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="openForm('edit', item, index )" icon small>
@@ -30,12 +32,13 @@
 
 <script>
 
+import {mapState} from 'vuex'
 
 export default {
     props: {
         IdAtencion: { type: Number },
         IdClasificacion: { type: Number },
-        diagnosticos: { type: Array, default: () => [] },
+        IdVisitaMedica: { type: Number },
     },
 
     data() {
@@ -50,11 +53,22 @@ export default {
                 { text: 'Orden', value: 'OrdenDx' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
-
-            items: [],
         }
     },
 
+    mounted() {
+        this.getData()
+    },
+
+    computed: {
+        ...mapState({
+            diagnosticos: (state) => state.emergencia.atencion.diagnosticos,
+        }),
+
+        items () {
+            return this.diagnosticos
+        }
+    },
 
     methods: {
 
@@ -63,20 +77,23 @@ export default {
         },
 
         async getData() {
-            try {
-                this.loading = true
-                const params = {
-                    IdAtencion: this.IdAtencion,
-                    IdVisitaMedica: this.IdVisitaMedica,
-                }
-                const {data} = await axios.get('/emergencia/atencion-diagnosticos', {params})
-                this.items = data.data
-                this.$emit('update:diagnosticos', data.data)
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
+            this.loading = true
+            const diagnosticos =  await this.$store.dispatch('emergencia/atencion/getDiagnosticos')
+            this.loading = false
+            // try {
+            //     this.loading = true
+            //     const params = {
+            //         IdAtencion: this.IdAtencion,
+            //         IdVisitaMedica: this.IdVisitaMedica,
+            //     }
+            //     const {data} = await axios.get('/emergencia/atencion-diagnosticos', {params})
+            //     this.items = data.data
+            //     this.$emit('update:diagnosticos', data.data)
+            // } catch (error) {
+            //     this.$toast('error', error.message)
+            // } finally {
+            //     this.loading = false
+            // }
         },
 
 

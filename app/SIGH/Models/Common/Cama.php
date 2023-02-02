@@ -42,6 +42,11 @@ class Cama extends ModelSIGH {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
     }
 
+    public function estancias()
+    {
+        return $this->hasMany(Estancia::class, 'IdCama', 'IdCama');
+    }
+
     public function movimientos()
     {
         return $this->hasMany(CamaMovimiento::class, 'idCama', 'IdCama');

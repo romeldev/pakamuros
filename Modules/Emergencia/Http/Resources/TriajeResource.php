@@ -14,30 +14,35 @@ class TriajeResource extends JsonResource
      */
     public function toArray($request)
     {
+
+        // $this->load([
+        //     'triajeDiagnosticos.diagnostico',
+        //     'triajeDiagnosticos.subclasificacionDx',
+        //     'triajeDiagnosticos.ordenDx',
+        // ]);
+
         return [
-            // DATOS ATENCION
             'IdTriaje' => $this->IdTriaje,
-            'IdServicioTriaje' => $this->IdServicioTriaje,
+            'IdIngreso' => $this->IdIngreso,
+            'IdEmpleado' => $this->IdUsuario,
             'TipoAtencion' => $this->TipoAtencion,
-            'TipoAtencionText' => $this->TipoAtencionText,
             'IdServicio' => $this->IdServicio,
-            'IdEmpleado' => $this->IdEmpleado,
-            'IdAtencion' => $this->IdAtencion,
-            'created_at' => $this->created_at,
-
-            // PACIENTE
-            'NroDocumento' => $this->NroDocumento,
-            'ApellidosNombres' => $this->ApellidosNombres,
-            // 'ApellidoPaterno' => $this->ApellidoPaterno,
-            // 'ApellidoMaterno' => $this->ApellidoMaterno,
-            // 'Nombres' => $this->Nombres,
-
-            // RELACIONES
-            'Empleado' => $this->empleado->ApellidosNombres,
-            'Servicio' => $this->servicio->Nombre,
-            'ServicioTriaje' => $this->servicioTriaje->Nombre,
-
-            
+            'IdCama' => $this->IdCama,
+            'IdTipoGravedad' => $this->IdTipoGravedad,
+            'IdCausaExternaMorbilidad' => $this->IdCausaExternaMorbilidad,
+            'MotivoConsulta' => $this->MotivoConsulta,
+            'diagnosticos' => $this->triajeDiagnosticos->map(function($item){
+                return [
+                    'IdDiagnostico' => $item->IdDiagnostico,
+                    'Diagnostico' => $item->diagnostico->Descripcion,
+                    'IdSubclasificacionDx' => $item->IdSubclasificacionDx,
+                    'IdOrdenDx' => $item->IdOrdenDx,
+                    //RELACIONES
+                    'CodigoDiagnostico' => $item->diagnostico->Codigo,
+                    'SubclasificacionDx' => $item->subclasificacionDx->Descripcion,
+                    'OrdenDx' => $item->ordenDx->Descripcion,
+                ];
+            }),
         ];
     }
 }

@@ -45,20 +45,6 @@
                         </template>
                     </v-select>
                 </v-col>
-                <v-col cols="12">
-                    <InfoPaciente
-                        ref="InfoPaciente"
-                        :paciente="atencion.paciente"
-                        :loading="loading"
-                    />
-                </v-col>
-                <v-col cols="12">
-                    <InfoAdmision
-                        ref="InfoAdmision"
-                        :atencion="atencion"
-                        :loading="loading"
-                    />
-                </v-col>
             </v-row>
         </v-col>
         <v-col cols="12" md="8" lg="9">
@@ -78,14 +64,10 @@
 </template>
 
 <script>
-import InfoPaciente from './../components/Consulta/InfoPaciente.vue'
-import InfoAdmision from './../components/Consulta/InfoAdmision.vue'
 import VisitasMedicas from './../components/VisitaMedica/Index.vue'
 
 export default {
     components: {
-        InfoPaciente,
-        InfoAdmision,
         VisitasMedicas,
     },
 

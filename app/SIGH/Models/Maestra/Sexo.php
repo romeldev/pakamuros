@@ -10,6 +10,10 @@ class Sexo extends ModelSIGH {
 
     protected $primaryKey = 'IdTipoSexo';
 
+    const MASCULINO = 1;
+    
+    const FEMENINO = 2;
+
     protected $fillable = [
         'Descripcion',
     ];

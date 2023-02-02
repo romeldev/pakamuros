@@ -55,6 +55,7 @@ Route::get('/authenticate/me', 'AuthenticateController@me');
 Route::get('/home', 'HomeController@index')->name('home');
 
 Route::get('/spa', 'SpaController@index')->name('spa.index');
+
 Route::get('/spa/{any}', 'SpaController@index')->name('spa')->where('any', '.*');
 
 
@@ -100,6 +101,7 @@ Route::group(['prefix' => 'buscar'], function () {
     Route::get('establecimientos', 'BuscarController@searchEstablecimientos');
     Route::get('camas-disponibles', 'BuscarController@searchCamasDisponibles');
     Route::get('diagnosticos', 'BuscarController@searchDiagnosticos');
+    Route::get('pacientes', 'BuscarController@buscarPacientes');
     Route::get('paciente', 'BuscarController@searchPaciente');
     Route::get('ubigeo', 'BuscarController@searchUbigeo');
     Route::get('paciente-sis', 'BuscarController@searchPacienteSIS');
@@ -114,6 +116,12 @@ Route::group(['prefix' => 'buscar'], function () {
     Route::get('procedimientos-precios-sis', 'BuscarController@searchProcedimientosPreciosSIS');
 
     Route::get('persona-reniec', 'BuscarController@personaReniec');
+
+
+    Route::get('catalogo/servicios', 'BuscarController@buscarCatalogoServicios');
+    Route::get('catalogo/medicamentos', 'BuscarController@buscarCatalogoMedicamentos');
+    Route::get('catalogo/paquetes', 'BuscarController@buscarCatalogoPaquetes');
+
 });
 
 
@@ -122,8 +130,10 @@ Route::group(['prefix' => 'api/sis', 'namespace' => 'SSis'], function () {
 });
 
 
+
 Route::get('common','CommonController@index');
 
+Route::get('solicitudes-interconsulta', '\Modules\Emergencia\Http\Controllers\InterconsultaController@solicitudes');
 
 Route::group(['prefix' => 'supervisor'], function () {
     Route::get('tokens', 'Auth\TokenController@tokens');

@@ -23,10 +23,9 @@ class AdmisionConsultaTriajeRequest extends FormRequest
      */
     public function rules()
     {
-        $Tipo = Triaje::TIPO_PREADMIN;
         $IdTipoServicio = Triaje::TIPO_SERVICIO_EM;
         $rules = [
-            'IdTriaje' => "required|integer|exists:em_triajes,IdTriaje,Tipo,$Tipo,IdTipoServicio,$IdTipoServicio",
+            'IdTriaje' => "required|integer|exists:em_triajes,IdTriaje,IdTipoServicio,$IdTipoServicio",
         ];
         return $rules;
     }

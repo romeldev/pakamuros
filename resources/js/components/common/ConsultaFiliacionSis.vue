@@ -1,166 +1,183 @@
 <template>
-    <v-dialog
-        v-model="dialog"
-        persistent
-        scrollable
-        width="500"
-    >
-        <v-card>
-            <v-card-title>
-                <v-icon v-if="icon" left>{{ icon }}</v-icon>
-                {{ title }}
-                <v-spacer></v-spacer>
-                <v-btn @click="closeForm()" icon>
-                    <v-icon>mdi-close</v-icon>
-                </v-btn>
-            </v-card-title>
-            <v-card-text class="pt-3">
-                <v-row>
-                    <v-col cols="12">
-                        <v-radio-group row dense
-                            v-model="form.TipoBusqueda"
-                            hide-details="auto"
-                            :error="form.errors.has('TipoBusqueda')"
-                            :error-messages="form.errors.get('TipoBusqueda')"
-                            @change="changeTipoBusqueda"
-                        >
-                            <v-radio
-                                label="Por Documento"
-                                value="PorDocumento"
-                                :error="form.errors.has('PorDocumento')"
-                                :error-messages="form.errors.get('PorDocumento')"
-                            ></v-radio>
-                            <v-radio
-                                label="Por Filiacion"
-                                value="PorFiliacion"
-                                :error="form.errors.has('PorFiliacion')"
-                                :error-messages="form.errors.get('PorFiliacion')"
-                            ></v-radio>
-                        </v-radio-group>
-                    </v-col>
-                </v-row>
 
-                <v-row v-show="form.TipoBusqueda=='PorDocumento'">
-                    <!-- TipoDocumento -->
-                    <v-col cols="12" sm="6">
-                        <v-select dense
-                            :items="meta.documentos"
-                            label="Doc.Identidad"
-                            v-model="form.TipoDocumento"
-                            hide-details="auto"
-                            :error="form.errors.has('TipoDocumento')"
-                            :error-messages="form.errors.get('TipoDocumento')"
-                        ></v-select>
-                    </v-col>
-                    <!-- NroDocumento -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
-                            label="NroDocumento"
-                            v-model="form.NroDocumento"
-                            hide-details="auto"
-                            :error="form.errors.has('NroDocumento')"
-                            :error-messages="form.errors.get('NroDocumento')"
-                            autofocus
-                            @keyup.enter="getData()"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
+    <div>
+        <v-btn color="info" x-small rounded outlined
+            @click="openForm()"
+            :loading="loading"
+            v-if="ShowOpenBtn"
+        >
+            <v-icon small>mdi-magnify</v-icon>SIS
+        </v-btn>
+        <v-dialog
+            v-model="dialog"
+            persistent
+            scrollable
+            width="500"
+        >
+            <v-card>
+                <v-card-title>
+                    <v-icon v-if="icon" left>{{ icon }}</v-icon>
+                    {{ title }}
+                    <v-spacer></v-spacer>
+                    <v-btn @click="closeForm()" icon>
+                        <v-icon>mdi-close</v-icon>
+                    </v-btn>
+                </v-card-title>
+                <v-card-text class="pt-3">
+                    <v-row>
+                        <v-col cols="12">
+                            <v-radio-group row dense
+                                v-model="form.TipoBusqueda"
+                                hide-details="auto"
+                                :error="form.errors.has('TipoBusqueda')"
+                                :error-messages="form.errors.get('TipoBusqueda')"
+                                @change="changeTipoBusqueda"
+                            >
+                                <v-radio
+                                    label="Por Documento"
+                                    value="PorDocumento"
+                                    :error="form.errors.has('PorDocumento')"
+                                    :error-messages="form.errors.get('PorDocumento')"
+                                ></v-radio>
+                                <v-radio
+                                    label="Por Filiacion"
+                                    value="PorFiliacion"
+                                    :error="form.errors.has('PorFiliacion')"
+                                    :error-messages="form.errors.get('PorFiliacion')"
+                                ></v-radio>
+                            </v-radio-group>
+                        </v-col>
+                    </v-row>
 
-                <v-row v-show="form.TipoBusqueda=='PorFiliacion'">
-                    <!-- Tabla -->
-                    <v-col cols="12">
-                        <v-select dense
-                            :items="meta.formatos"
-                            label="Tabla"
-                            v-model="form.Tabla"
-                            hide-details="auto"
-                            :error="form.errors.has('Tabla')"
-                            :error-messages="form.errors.get('Tabla')"
-                        ></v-select>
-                    </v-col>
+                    <v-row v-show="form.TipoBusqueda=='PorDocumento'">
+                        <!-- TipoDocumento -->
+                        <v-col cols="12" sm="6">
+                            <v-select dense
+                                :items="meta.documentos"
+                                label="Doc.Identidad"
+                                v-model="form.TipoDocumento"
+                                hide-details="auto"
+                                :error="form.errors.has('TipoDocumento')"
+                                :error-messages="form.errors.get('TipoDocumento')"
+                            ></v-select>
+                        </v-col>
+                        <!-- NroDocumento -->
+                        <v-col cols="12" sm="6">
+                            <v-text-field dense
+                                label="NroDocumento"
+                                v-model="form.NroDocumento"
+                                hide-details="auto"
+                                :error="form.errors.has('NroDocumento')"
+                                :error-messages="form.errors.get('NroDocumento')"
+                                autofocus
+                                @keyup.enter="getData()"
+                            ></v-text-field>
+                        </v-col>
+                    </v-row>
 
-                    <!-- Disa -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
-                            type="search"
-                            label="Disa"
-                            v-model="form.Disa"
-                            hide-details="auto"
-                            :error="form.errors.has('Disa')"
-                            :error-messages="form.errors.get('Disa')"
-                            @keyup.enter="getData()"
-                        ></v-text-field>
-                    </v-col>
+                    <v-row v-show="form.TipoBusqueda=='PorFiliacion'">
+                        <!-- Tabla -->
+                        <v-col cols="12">
+                            <v-select dense
+                                :items="meta.formatos"
+                                label="Tabla"
+                                v-model="form.Tabla"
+                                hide-details="auto"
+                                :error="form.errors.has('Tabla')"
+                                :error-messages="form.errors.get('Tabla')"
+                            ></v-select>
+                        </v-col>
 
-                    <!-- TipoFormato -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
-                            type="search"
-                            label="Tipo Formato"
-                            v-model="form.TipoFormato"
-                            hide-details="auto"
-                            :error="form.errors.has('TipoFormato')"
-                            :error-messages="form.errors.get('TipoFormato')"
-                            @keyup.enter="getData()"
-                        ></v-text-field>
-                    </v-col>
+                        <!-- Disa -->
+                        <v-col cols="12" sm="6">
+                            <v-text-field dense
+                                type="search"
+                                label="Disa"
+                                v-model="form.Disa"
+                                hide-details="auto"
+                                :error="form.errors.has('Disa')"
+                                :error-messages="form.errors.get('Disa')"
+                                @keyup.enter="getData()"
+                            ></v-text-field>
+                        </v-col>
 
-                    <!-- NroContrato -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
-                            label="Nro Contrato"
-                            v-model="form.NroContrato"
-                            hide-details="auto"
-                            :error="form.errors.has('NroContrato')"
-                            :error-messages="form.errors.get('NroContrato')"
-                            @keyup.enter="getData()"
-                        ></v-text-field>
-                    </v-col>
-                    <!-- Correlativo -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
-                            label="Correlativo"
-                            v-model="form.Correlativo"
-                            hide-details="auto"
-                            :error="form.errors.has('Correlativo')"
-                            :error-messages="form.errors.get('Correlativo')"
-                            @keyup.enter="getData()"
-                        ></v-text-field>
-                    </v-col>
-                </v-row>
+                        <!-- TipoFormato -->
+                        <v-col cols="12" sm="6">
+                            <v-text-field dense
+                                type="search"
+                                label="Tipo Formato"
+                                v-model="form.TipoFormato"
+                                hide-details="auto"
+                                :error="form.errors.has('TipoFormato')"
+                                :error-messages="form.errors.get('TipoFormato')"
+                                @keyup.enter="getData()"
+                            ></v-text-field>
+                        </v-col>
 
-                <v-row no-gutters>
-                    <v-col cols="12" class="mb-3 d-flex">
-                        <v-spacer></v-spacer>
-                        <v-btn small color="primary" class="mt-3" @click="getData()" :loading="loading">
-                            <v-icon left>mdi-magnify</v-icon>
-                            Buscar
-                        </v-btn>
-                    </v-col>
+                        <!-- NroContrato -->
+                        <v-col cols="12" sm="6">
+                            <v-text-field dense
+                                label="Nro Contrato"
+                                v-model="form.NroContrato"
+                                hide-details="auto"
+                                :error="form.errors.has('NroContrato')"
+                                :error-messages="form.errors.get('NroContrato')"
+                                @keyup.enter="getData()"
+                            ></v-text-field>
+                        </v-col>
+                        <!-- Correlativo -->
+                        <v-col cols="12" sm="6">
+                            <v-text-field dense
+                                label="Correlativo"
+                                v-model="form.Correlativo"
+                                hide-details="auto"
+                                :error="form.errors.has('Correlativo')"
+                                :error-messages="form.errors.get('Correlativo')"
+                                @keyup.enter="getData()"
+                            ></v-text-field>
+                        </v-col>
+                    </v-row>
 
-                    <v-col cols="12">
-                        <v-card outlined :loading="loading">
-                            <v-card-text>
-                                <pre style="margin-bottom: 0">{{ _filiacion }}</pre>
-                            </v-card-text>
-                        </v-card>
-                    </v-col>
-                </v-row>
-            </v-card-text>
+                    <v-row no-gutters>
+                        <v-col cols="12" class="mb-3 d-flex">
+                            <v-spacer></v-spacer>
+                            <v-btn small color="primary" class="mt-3" @click="getData()" :loading="loading">
+                                <v-icon left>mdi-magnify</v-icon>
+                                Buscar
+                            </v-btn>
+                        </v-col>
 
-            <v-card-actions v-if="hasFiliacion">
-                <v-spacer></v-spacer>
-                <v-btn text color="success" @click="clickAccept()">
-                    <v-icon left color="success">mdi-check</v-icon>
-                    Aceptar
-                </v-btn>
-            </v-card-actions>
-        </v-card>
-    </v-dialog>
+                        <v-col cols="12">
+                            <v-card outlined :loading="loading">
+                                <v-card-text>
+                                    <pre style="margin-bottom: 0">{{ _filiacion }}</pre>
+                                </v-card-text>
+                            </v-card>
+                        </v-col>
+                    </v-row>
+                </v-card-text>
+
+                <v-card-actions v-if="hasFiliacion">
+                    <v-spacer></v-spacer>
+                    <v-btn text color="success" @click="clickAccept()">
+                        <v-icon left color="success">mdi-check</v-icon>
+                        Aceptar
+                    </v-btn>
+                </v-card-actions>
+            </v-card>
+        </v-dialog>
+    </div>
 </template>
 
 <script>
 export default {
+    props: {
+        ShowOpenBtn: {
+            type: Boolean,
+            default: false
+        },
+    },
+
     data() {
         return {
             icon: 'mdi-card-account-details',

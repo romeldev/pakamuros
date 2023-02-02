@@ -3,9 +3,11 @@
 namespace App\SIGH\Negocios;
 
 use App\SIGH\Models\Common\Auditoria;
+use App\SIGH\Models\Common\Autogenerado;
 use App\SIGH\Models\Common\GeneradorNroHistoriaClinica;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Maestra\Sexo;
 
 class PacienteAdmin extends Paciente {
 
@@ -13,13 +15,54 @@ class PacienteAdmin extends Paciente {
 
     public $request;
 
+    public function deleteData()
+    {
+        $d1 = $this->sunasa()->delete();
+        $d2 = $this->historia()->delete();
+        $d3 = $this->datosAdicionales()->delete();
+        $d4 = $this->delete();
+        Auditoria::AgregarV(auth()->id(), "E", $this->IdPaciente, "Pacientes", "0", deviceName(), "");
+        // dd($d1, $d2, $d3, $d4);
+        return false;
+    }
+
+    public function makeNroDocumento()
+    {
+        if( $this->request->IdDocIdentidad == 8 ){ //Madre: TipoDoc + DNI + N°Hjo
+            $parts = [
+                $this->request['madreTipoDocumento'],
+                $this->request['madreDocumento'],
+                $this->request['NroOrdenHijo'],
+            ];
+            return implode("", $parts);
+        }
+
+        if( $this->request->IdDocIdentidad == 9 ){ //Madre: Autogenerado + N°Hjo
+            $madreAutogenerado = Autogenerado::makeSimple(
+                $this->request['madreApellidoPaterno'],
+                $this->request['madreApellidoMaterno'],
+                $this->request['madrePrimerNombre'],
+                $this->request['madreSegundoNombre']?? ''
+            );
+
+            $parts = [
+                $madreAutogenerado,
+                $this->request['NroOrdenHijo'],
+            ];
+            return implode("", $parts);
+        }
+
+
+        return $this->request['NroDocumento'];
+    }
+
     public function saveData($request)
     {
         $this->request = $request;
         $this->isNew = !$this->IdPaciente;
         // DATOS HISTORIA
         $this->IdDocIdentidad = $this->request['IdDocIdentidad'];
-        $this->NroDocumento = $this->request['NroDocumento'];
+        $this->NroDocumento = $this->makeNroDocumento();
         $this->NroHistoriaClinica = $this->request['NroHistoriaClinica'];
         $this->IdTipoNumeracion = $this->request['IdTipoNumeracion'];
 
@@ -84,7 +127,8 @@ class PacienteAdmin extends Paciente {
         // SUNASA
         $this->saveSunasa();
 
-        Auditoria::AgregarV(auth()->id(), "A", $this->IdPaciente, "Pacientes", "0", deviceName(), "");      // 'ListBarItems.idListItem
+        Auditoria::AgregarV(auth()->id(), ($this->isNew? 'A': 'E'), $this->IdPaciente, "Pacientes", "0", deviceName(), "");      // 'ListBarItems.idListItem
+
         // dd('atencion success', $this->toArray());
         return $this;
     }

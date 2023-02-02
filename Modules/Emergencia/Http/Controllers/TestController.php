@@ -4,15 +4,19 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Jasper;
 use App\Services\SISFiliacionService;
-use App\SIGH\SIGHGalen\EdadDemo;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Evolucion;
+use App\SIGH\SIGHGalen\EdadDemo;
 use App\SIGH\Models\Common\Autogenerado;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\CamaMovimiento;
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\EpisodioDetalle;
+use App\SIGH\Models\Common\EvolucionDieta;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\MedicoEspecialidad;
+use App\SIGH\Models\Common\MovimientoHistoriaClinica;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalleView;
 use App\SIGH\Models\Common\Servicio;
@@ -41,27 +45,64 @@ use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeVariable;
 use PHPJasper\PHPJasper;
 use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\ConsultaExterna\TriajeCe;
+use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Common\RecetaM;
+use App\SIGH\Models\Common\RecetaP;
+use App\SIGH\Models\ConsultaExterna\AtencionCe;
+use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
+use App\SIGH\Models\Maestra\DietaConsistencia;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Sexo;
-
+use Modules\Emergencia\Models\Interconsulta;
+use App\SIGH\Models\Maestra\Impresora;
+use Illuminate\Support\Facades\Http;
+use Modules\Emergencia\Events\NuevaSolicitudInterconsulta;
+use App\SIGH\Models\Maestra\TipoServicio;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
 
-        dd($this->getClientIPaddress($request), $this->getUserIpAddr(), request()->ip() );
+        $diagnosticos = cache()->rememberForever('diagnosticos', function () {
+            return Diagnostico::all();
+        });
 
-        $device = request()->header('User-Agent');
 
-        dd($device);
+        dd($diagnosticos->count());
 
-        $triajes = TriajeCe::all();
 
-        dd($triajes->count());
+        $camas = Cama::with('estancias')->get();
 
-        return $this->reporteRecetaMedicamentos($request);
+        dd($camas->toArray());
+
+        // servicios con camas
+        $servicios = Servicio::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
+        ->where('EsObservacionEmergencia', true)
+        ->whereHas('camas')
+        ->with(['camas.estancias'])
+        ->get();
+
+
+        foreach($servicios as $servicio)
+        {
+            dd($servicio->toArray());
+        }
+    }
+
+    public function revertirAlta()
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $atencion = Atencion::firstWhere('IdCuentaAtencion', 400060);
+            $x = $atencion->revertirAlta("Prueba desde web", auth()->id());
+            dd('reversion exitosa', $x);
+            DB::connection('sigh')->commit();
+            dd('reversion exitosa', $x);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 
     public function getClientIPaddress( $request) {
@@ -108,14 +149,21 @@ class TestController extends Controller
 
     public function reporteRecetaMedicamentos($request)
     {
+        $subReportDir =  base_path("resources\\jasper\\receta\\");
+        $subReportDir = str_replace("\\", "/", $subReportDir);
+
         $jasper = new Jasper();
         try
         {
             $params = [
-                'ID_RECETA' => '2846',
+                'SUBREPORT_DIR' => $subReportDir,
+                // 'SUBREPORT_DIR' => "C:/laragon/www/sgh/resources/jasper/receta/",
+                'ID_RECETA' => $request->IdReceta,
+                // 'ID_RECETA' => '972',
             ];
 
-            $input = base_path("resources/jasper/emergencia/receta_medicamentos.jasper");
+            $input = base_path("resources\\jasper\\receta\\receta.jasper");
+            // $input = base_path("resources\\jasper\\receta\\receta.jrxml");
 
             $options = [
                 'format' => ['pdf'],
@@ -125,8 +173,10 @@ class TestController extends Controller
             ];
 
             $file = $jasper->generate($input, $options);
-            $prettyNameFile =  "RecetaMedicamentos_".date("d.m.Y_H:i:s").".pdf";
-            return response()->file($file, ['Content-Disposition' => 'inline; filename="'.$prettyNameFile.'"'])->deleteFileAfterSend(true);
+
+            $prettyName =  "RecetaMedicamentos_".date("d.m.Y_H:i:s").".pdf";
+
+            return $jasper->response($file, $prettyName);
         }
         catch (\Exception $e){
             // throw new \Exception("Ha ocurrido un error: ".$e->getMessage());

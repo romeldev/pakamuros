@@ -6,7 +6,7 @@
                 <v-col cols="12" sm="6">
                     <v-select dense clearable
                         :items="causasEm"
-                        label="Causa externa de morbilidad"
+                        :label="`Causa externa de morbilidad ${form.IdCausaExternaMorbilidad}`"
                         v-model="form.IdCausaExternaMorbilidad"
                         hide-details="auto"
                         :error="form.errors.has('IdCausaExternaMorbilidad')"
@@ -185,6 +185,20 @@ export default {
     },
 
     methods: {
+        resetCombos() {
+            this.lugar_evento_show = false
+            this.tipo_evento_show = false
+            this.seguridad_show = false
+            this.relacion_agresor_victima_show = false
+            this.clase_accidente_show = false
+            this.tipo_vehiculo_show = false
+            this.tipo_transporte_show = false
+            this.ubicacion_lesionado_show = false
+            this.posicion_lesionado_alab_show = false
+            this.grupo_ocupacional_alab_show = false
+            this.tipo_agente_agan_show = false
+        },
+
         clearCausasEM() {
             this.form.IdLugarEvento = null
             this.form.IdTipoEvento = null

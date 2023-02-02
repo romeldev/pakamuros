@@ -38,6 +38,7 @@
         "sweetalert2": "^10.9.0",
         "toastify-js": "^1.9.3",
         "toastr": "^2.1.4",
+        "v-autocomplete": "^1.8.2",
         "vform": "^2.1.1",
         "vue-apexcharts": "^1.6.2",
         "vue-chartjs": "^4.1.2",

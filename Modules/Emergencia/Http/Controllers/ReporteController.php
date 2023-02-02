@@ -1,0 +1,87 @@
+<?php
+
+namespace Modules\Emergencia\Http\Controllers;
+
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\CuentaAtencion;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\TipoServicio;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Http\Resources\ReporteAtencionServicioIngreso;
+use Illuminate\Support\Facades\Validator;
+
+
+class ReporteController extends Controller
+{
+    public function atencionServiciosIngreso(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'desdeFecha' => 'required|date',
+            'hastaFecha' => 'required|date',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+
+        $desdeFecha = Carbon::parse($request->desdeFecha);
+        $hastaFecha = Carbon::parse($request->hastaFecha);
+
+        $data = Atencion::query()
+            ->where( DB::raw("(FechaIngreso + cast(HoraIngreso as time))"), '>=', $desdeFecha->format('d-m-Y H:i'))
+            ->where( DB::raw("(FechaIngreso + cast(HoraIngreso as time))"), '<=', $hastaFecha->format('d-m-Y H:i'))
+            ->get()
+            ;
+
+        return ReporteAtencionServicioIngreso::collection($data);
+    }
+
+    public function altasAtencion(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'desdeFecha' => 'required|date',
+            'hastaFecha' => 'required|date',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+
+        $desdeFecha = Carbon::parse($request->desdeFecha);
+        $hastaFecha = Carbon::parse($request->hastaFecha);
+
+        $data = Atencion::query()
+            ->whereHas('cuenta', function($query){
+                return $query->where('IdEstado', CuentaAtencion::ESTADO_ALTA_MEDICA)
+                    ->orWhere('IdEstado', CuentaAtencion::ESTADO_ALTA_ADMIN);
+            })
+            ->where( DB::raw("(FechaIngreso + cast(HoraIngreso as time))"), '>=', $desdeFecha->format('d-m-Y H:i'))
+            ->where( DB::raw("(FechaIngreso + cast(HoraIngreso as time))"), '<=', $hastaFecha->format('d-m-Y H:i'))
+            ->get()
+            ;
+
+        return ReporteAtencionServicioIngreso::collection($data);
+    }
+
+    public function ocupacionCamas(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'desdeFecha' => 'required|date',
+            'hastaFecha' => 'required|date',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+
+        $desdeFecha = Carbon::parse($request->desdeFecha);
+        $hastaFecha = Carbon::parse($request->hastaFecha);
+
+        $data = Servicio::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
+        ->where('EsObservacionEmergencia', true)
+        ->whereHas('camas')
+        ->with(['camas.estancias'])
+        ->get();
+
+        return response()->json(['data' => $data]);
+    }
+
+
+}

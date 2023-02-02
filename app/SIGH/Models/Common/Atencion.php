@@ -8,6 +8,7 @@ use App\SIGH\Models\Enfermeria\Visita;
 use App\SIGH\Models\Facturacion\OrdenServicio;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\EstadoAtencion;
+use App\SIGH\Models\Maestra\EstadoCuenta;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\Gravedad;
 use App\SIGH\Models\Maestra\OrigenAtencion;
@@ -151,6 +152,11 @@ class Atencion extends ModelSIGH {
         $this->attributes['IdCuentaAtencion'] = $value;
     }
 
+    public function movimientoHistoriaClinia()
+    {
+        return $this->hasOne(MovimientoHistoriaClinica::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
     public function cita()
     {
         return $this->hasOne(Cita::class, 'IdAtencion', 'IdAtencion');
@@ -163,9 +169,8 @@ class Atencion extends ModelSIGH {
 
     public function triajeIngreso()
     {
-        return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->where('Tipo', 1)->withDefault();
+        return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
-
 
     public function origen()
     {
@@ -381,6 +386,45 @@ class Atencion extends ModelSIGH {
             }
         }
         return null;
+    }
+
+
+    public function revertirAlta($Motivo, $IdUsuario)
+    {
+        $motivoEliminarAlta = AtencionMotivoEliminarAlta::updateOrCreate(
+            ['IdAtencion' => $this->IdAtencion],
+            [
+                'IdAtencion' => $this->IdAtencion,
+                'idusuario' => $IdUsuario,
+                'motivo' => $Motivo,
+                'fecha' => now(),
+            ]
+        );
+        // dd('motivoEliminarAlta', $motivoEliminarAlta->toArray());
+
+        $this->update([
+            'IdDestinoAtencion' => null,
+            'IdMedicoEgreso' => null,
+            'FechaEgreso' => null,
+            'HoraEgreso' => null,
+            'IdCondicionAlta' => null,
+            'IdTipoAlta' => null,
+            'idEstadoAtencion' => EstadoAtencion::REGISTRADO,
+        ]);
+        // dd('atencion', $this->toArray());
+
+        $this->cuenta()->update([
+            'IdEstado' => EstadoCuenta::ABIERTO,
+        ]);
+        // dd('cuenta', $this->cuenta->only('IdEstado'));
+
+        $diagnosticosAlta = $this->atencionDiagnosticos()->where('IdClasificacionDx', 3)->delete();
+        // dd('diagnosticosAlta', $diagnosticosAlta);
+
+        $datosAdicionalesAlta = $this->datosAdicionalesAlta()->delete();
+        // dd('datosAdicionalesAlta', $datosAdicionalesAlta);
+
+        return $this;
     }
 
 }

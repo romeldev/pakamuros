@@ -79,8 +79,7 @@ import Echo from 'laravel-echo';
 
 window.Pusher = require('pusher-js');
 
-
-if( !process.env.MIX_DEV_WITHOUT_SOCKETS ) {
+if( process.env.MIX_DEV_WITHOUT_SOCKETS == 'false' ) {
     window.Echo = new Echo({
         broadcaster: 'pusher',
         key: process.env.MIX_PUSHER_APP_KEY,
@@ -93,4 +92,6 @@ if( !process.env.MIX_DEV_WITHOUT_SOCKETS ) {
         //enabledTransports: ['ws','wss'],
         enabledTransports: ['ws'],
     });
+}else {
+    console.warn('sockets desactivados!')
 }

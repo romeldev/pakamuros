@@ -5,15 +5,19 @@ namespace App\Http\Controllers;
 use App\Classes\RENIEC;
 use App\Http\Requests\ConsultaFiliacionSisRequest;
 use App\Http\Resources\BuscarEstablecimientoResource;
+use App\Http\Resources\BuscarPacienteResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
 use App\Models\SisFiliacion as ModelsSisFiliacion;
 use App\Services\SISFiliacionService;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
+use App\SIGH\Models\Facturacion\CatalogoPaquete;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Farmacia\Saldo;
@@ -334,6 +338,59 @@ class BuscarController extends Controller
 
     public function searchDiagnosticos(Request $request)
     {
+        // $diagnosticos = cache()->rememberForever('diagnosticos', function () {
+        //     return Diagnostico::all();
+        // });
+
+        // $data = $diagnosticos->filter(function($diagnostico) use($request) {
+        //     if($request->searchBy == 'Codigo') {
+        //         return \Str::contains($diagnostico->CodigoCIE10, $request->searchText);
+        //     }else if($request->searchBy == 'Descripcion') {
+        //         return \Str::contains($diagnostico->Descripcion, $request->searchText);
+        //     }
+        // })->map(function($diagnostico) {
+        //     return [
+        //         'IdDiagnostico' => $diagnostico->IdDiagnostico,
+        //         'Descripcion' => $diagnostico->Descripcion,
+        //         'Codigo' => $diagnostico->CodigoCIE10,
+        //     ];
+        // })->values()->toArray();
+
+
+
+        $query = Diagnostico::where('EsActivo', 1)
+        ->whereNotNull('DescripcionMINSA');
+
+        $query->when($request->searchBy, function($query) use($request) {
+            if($request->searchBy == 'Codigo') {
+                $query->where('CodigoCIE10', 'like', "%$request->searchText%");
+            }else if($request->searchBy == 'Descripcion') {
+                $query->where('Descripcion', 'like', "%$request->searchText%");
+            }
+        });
+
+        $data = $query->orderBy('Descripcion')
+        ->orderBy('CodigoCIE10')
+        ->select(
+            'IdDiagnostico',
+            'Descripcion',
+            'CodigoCIE10',
+        )
+        ->get();
+
+        $data = $data->map(function($diagnostico) {
+            return [
+                'IdDiagnostico' => $diagnostico->IdDiagnostico,
+                'Descripcion' => $diagnostico->Descripcion,
+                'Codigo' => $diagnostico->Codigo,
+            ];
+        });
+
+        return response()->json($data);
+    }
+
+    public function searchDiagnosticosOld(Request $request)
+    {
         $query = Diagnostico::where('EsActivo', 1)
         ->whereNotNull('DescripcionMINSA');
 
@@ -433,33 +490,31 @@ class BuscarController extends Controller
         return response()->json($data);
     }
 
-    public function searchProcedimientos(Request $request)
-    {
-        $request->validate([
-            'IdPuntoCarga' => 'required',
-            // 'IdCuentaAtencion' => 'required'
-        ]);
 
-        if($request->IdPuntoCarga==0){
-            $data = DB::connection('sigh')->select('exec CatalogoServiciosSeleccionarSoloConPreciosEnSIS');
-            $data = collect($data)->unique('IdProducto')->values();
-        }else{
-            $data = DB::connection('sigh')->select(
-                'exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular ?, ?',
-                [$request->IdPuntoCarga, $request->IdCuentaAtencion?? 0]
-            );
-            $data = collect($data)->unique('IdProducto')->values();
-        }
-        // exec CatalogoServiciosSeleccionarSoloConPreciosEnParticular 21,13
-
-        return response()->json(['procedimientos' => $data]);
-    }
 
     public function searchProcedimientosPreciosSIS(Request $request)
     {
-        $data = DB::connection('sigh')->select('exec CatalogoServiciosSeleccionarSoloConPreciosEnSIS');
-        $data = collect($data)->unique('IdProducto')->values();
-        return response()->json(['procedimientos' => $data]);
+        // $data = DB::connection('sigh')->select('exec CatalogoServiciosSeleccionarSoloConPreciosEnSIS');
+        // $data = collect($data)->unique('IdProducto')->values();
+
+        $data = CatalogoServicio::where('esCPT', 1)
+        ->whereHas('precios', function($query){
+            return $query->where('IdTipoFinanciamiento', 2)
+                ->where(function($query){
+                    return $query->where('PrecioUnitario', '>', 0)
+                        ->orWhere('SeUsaSinPrecio', true);
+                });
+        })
+        ->with(['precios' => function($query){
+            return $query->where('IdTipoFinanciamiento', 2)
+                ->where(function($query){
+                    return $query->where('PrecioUnitario', '>', 0)
+                        ->orWhere('SeUsaSinPrecio', true);
+                });
+        }])
+        ->orderBy('Nombre')
+        ->get();
+        return response()->json(['data' => $data]);
     }
 
     public function searchMedicamentos(Request $request)
@@ -616,7 +671,6 @@ class BuscarController extends Controller
                 $saldos = $saldosFarm->where('idProducto', $item['IdProducto']);
                 $item['Precio'] = $precio? $precio->PrecioUnitario: 0;
 
-
                 if($request->IdFarmacia) {
                     $saldos = $saldos->where('idAlmacen', $request->IdFarmacia);
                 }
@@ -690,6 +744,167 @@ class BuscarController extends Controller
             'status' => $status,
             'filiacion' => $status? new ConsultaFiliacionSisResource($filiacion): null,
         ]);
+    }
+
+    public function buscarCatalogoServicios(Request $request)
+    {
+        $request->validate([
+            'IdPuntoCarga' => 'required',
+            // 'IdCuentaAtencion' => 'required'
+        ]);
+
+        $IdPuntoCarga = $request->IdPuntoCarga;
+        $IdCuentaAtencion = $request->IdCuentaAtencion?? null;
+        $IdFuenteFiananciamiento = 0;
+
+        if($IdCuentaAtencion){
+            $atencion = Atencion::firstWhere('IdCuentaAtencion', $IdCuentaAtencion);
+            $IdFuenteFiananciamiento = $atencion? $atencion->idFuenteFinanciamiento: 0;
+        }
+
+        $data = CatalogoServicio::buscarProcedimientos($IdPuntoCarga, $IdFuenteFiananciamiento);
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function buscarCatalogoMedicamentos(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdTipoFinanciamiento' => 'required',
+            'IdFarmacia' => 'required', //-1, 0, REAL_ID's
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $query = CatalogoBienInsumo::receta($request->IdTipoFinanciamiento, $request->IdFarmacia);
+
+        if($request->Medicamento){
+            $query->where('Nombre', 'like', "%$request->Medicamento%");
+        }
+
+        $data = $query->orderBy('Nombre')
+            ->paginate(10);
+
+        return response()->json($data);
+    }
+
+    public function buscarCatalogoPaquetes(Request $request)
+    {
+        $request->validate([
+            'IdPuntoCarga' => 'required',
+            // 'IdCuentaAtencion' => 'required'
+        ]);
+
+        $IdPuntoCarga = $request->IdPuntoCarga;
+        $IdCuentaAtencion = $request->IdCuentaAtencion?? null;
+        $IdFarmacia = $request->IdFarmacia?? -1;
+        $IdFuenteFiananciamiento = 0;
+        $IdTipoFinanciamiento = 2;
+
+        if($IdCuentaAtencion){
+            $atencion = Atencion::firstWhere('IdCuentaAtencion', $IdCuentaAtencion);
+            $IdFuenteFiananciamiento = $atencion? $atencion->idFuenteFinanciamiento: 0;
+            $IdTipoFinanciamiento = $atencion? $atencion->IdTipoFinanciamiento: 2;
+        }
+
+        $paquetes = CatalogoPaquete::with(['detalles' => function($query) use($IdPuntoCarga){
+            return $query->where('idPuntoCarga', $IdPuntoCarga);
+        }])
+        ->where('IdPuntoCarga', $IdPuntoCarga)
+        ->when($request->Nombre, function($query) use($request){
+            return $query->where('Descripcion', 'like', "%$request->Nombre%");
+        })
+        // ->get();
+        ->paginate(10);
+
+        // Obtener todos los id de los productos usuados
+        $ids = collect($paquetes->items())->flatMap->detalles->pluck('idProducto')->unique()->values()->toArray();
+        // dd($ids);
+
+        if($IdPuntoCarga != PuntoCarga::FARMACIA){
+            $items = CatalogoServicio::buscarProcedimientos($IdPuntoCarga, $IdFuenteFiananciamiento, $ids);
+        }else{
+            // $items = CatalogoBienInsumo::receta($IdTipoFinanciamiento, $IdFarmacia)
+            $items = CatalogoBienInsumo::query()
+                // ->whereHas('precios', function($query) use($IdTipoFinanciamiento) {
+                //     return $query->where('IdTipoFinanciamiento', $IdTipoFinanciamiento);
+                // })
+                // ->with(['precios' => function($query) use($IdTipoFinanciamiento) {
+                //     return $query->where('IdTipoFinanciamiento', $IdTipoFinanciamiento);
+                // }])
+                ->with(['precios', 'saldosFarm'])
+                ->whereIn('IdProducto', $ids)
+                ->orderBy('Nombre')
+                ->get();
+        }
+
+        tap($paquetes)->map(function($paquete) use($items){
+            $paquete->items = $paquete->detalles->map(function($detalle) use ($items){
+                $item = $items->firstWhere('IdProducto', $detalle->idProducto);
+                if(!$item){
+                    dd('detalle no encontrado', $item);
+                }
+                return $item;
+            })->toArray();
+            // dd($paquete->toArray());
+        });
+
+
+        // foreach($paquetes as $paquete)
+        // {
+        //     $paquete->items = $paquete->detalles->map(function($detalle) use ($items){
+        //         $item = $items->firstWhere('IdProducto', $detalle->idProducto);
+        //         if(!$item){
+        //             dd('detalle no encontrado', $item);
+        //         }
+        //         return $item;
+        //     })->toArray();
+        // }
+
+        return response()->json($paquetes);
+    }
+
+    public function buscarPacientes(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'SearchBy' => 'required',
+            'SearchText' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+
+        $data = Paciente::query()
+            ->when($request->SearchBy == 'Documento', function($query) use($request){
+                return $query->where('NroDocumento', $request->SearchText);
+            })
+            ->when($request->SearchBy == 'Historia', function($query) use($request){
+                return $query->where('NroHistoriaClinica', $request->SearchText);
+            })
+            ->when($request->SearchBy == 'Apellidos', function($query) use($request){
+                $searchText = str_replace(' ', '', $request->SearchText);
+                $query->where(DB::raw("CONCAT(REPLACE(ApellidoPaterno, ' ', ''), REPLACE(ApellidoMaterno, ' ', ''))"), 'like', "%$searchText%");
+            })
+            ->when($request->SearchBy == 'Nombres', function($query) use($request){
+                $searchText = str_replace(' ', '', $request->SearchText);
+                $query->where(DB::raw("CONCAT(REPLACE(PrimerNombre, ' ', ''), REPLACE(SegundoNombre, ' ', ''), REPLACE(TercerNombre, ' ', ''))"), 'like', "%$searchText%");
+            })
+            ->select([
+                'IdPaciente',
+                'NroDocumento',
+                'NroHistoriaClinica',
+                'ApellidoPaterno',
+                'ApellidoMaterno',
+                'PrimerNombre',
+                'SegundoNombre',
+                'TercerNombre',
+            ])
+            ->orderBy('ApellidoPaterno')
+            ->orderBy('ApellidoMaterno')
+            ->orderBy('PrimerNombre')
+            ->orderBy('SegundoNombre')
+            ->orderBy('TercerNombre')
+            ->get();
+
+        return BuscarPacienteResource::collection($data);
     }
 
 }

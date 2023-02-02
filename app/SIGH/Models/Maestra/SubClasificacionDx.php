@@ -30,6 +30,7 @@ class SubClasificacionDx extends ModelSIGH {
                 'text'  => $item->Descripcion,
                 'text2'  => $item->Codigo.' - '.$item->Descripcion,
                 'IdClasificacionDx'  => $item->IdClasificacionDx,
+                'IdTipoServicio'  => $item->IdTipoServicio,
             ];
         });
     }

@@ -5,6 +5,7 @@ namespace App\SIGH\Models\Common;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\Especialidad;
 
+
 class MedicoEspecialidad extends ModelSIGH {
 
     protected $table = 'MedicosEspecialidad';

@@ -120,7 +120,7 @@ class AtencionAdmin extends Atencion {
         }
         $this->datosAdicionales->save();
         // dd('datosAdicionales', $this->datosAdicionales->toArray());
-        
+
         // causasExternas
         $this->saveAtencionEmergencia();
         // dd('atencionEmergencia', $this->atencionEmergencia->toArray());
@@ -133,27 +133,31 @@ class AtencionAdmin extends Atencion {
     public function saveTriaje()
     {
         if( $this->request->IdTriaje ){
-            $triaje = Triaje::find($this->request->IdTriaje);
+            $triaje = Triaje::with([
+                'triajeDiagnosticos.diagnostico',
+                'triajeDiagnosticos.subclasificacionDx',
+            ])->find($this->request->IdTriaje);
+
+
+            // Copiamos los diagnosticos de triaje a la atencion
+            $atencionDiagnosticos = $triaje->triajeDiagnosticos->map(function($triajeDiagnostico){
+                return new AtencionDiagnostico([
+                    'IdDiagnostico' => $triajeDiagnostico->IdDiagnostico,
+                    'IdSubclasificacionDx' => $triajeDiagnostico->subClasificacionDx->IdSubclasificacionDx,
+                    'IdClasificacionDx' => $triajeDiagnostico->subClasificacionDx->IdClasificacionDx,
+                    'idordenDx' => $triajeDiagnostico->IdOrdenDx,
+                    'GrupoHIS' => 0,
+                    'SubGrupoHIS' => 0,
+                ]);
+            });
+
+            $this->atencionDiagnosticos()->saveMany($atencionDiagnosticos);
+            // dd('atencionDiagnosticos', $atencionDiagnosticos->toArray());
+
             $triaje->IdAtencion = $this->IdAtencion;
             $triaje->save();
 
-            // dd('triaje', $triaje->toArray());
-
-            // $triaje->update(['IdAtencion' => $this->IdAtencion]);
-
-            // Copiamos los diagnosticos de triaje a la atencion
-            foreach($triaje->triajeDiagnosticos as $triajeDiagnostico)
-            {
-                $subClasificacionDx = SubClasificacionDx::find($triajeDiagnostico->IdSubclasificacionDx);
-                $atencionDiagnostico = new AtencionDiagnostico();
-                $atencionDiagnostico->IdAtencion = $this->IdAtencion;
-                $atencionDiagnostico->IdDiagnostico = $triajeDiagnostico->IdDiagnostico;
-                $atencionDiagnostico->IdSubclasificacionDx = $subClasificacionDx->IdSubclasificacionDx;
-                $atencionDiagnostico->IdClasificacionDx = $subClasificacionDx->IdClasificacionDx;
-                $atencionDiagnostico->GrupoHIS = 0;
-                $atencionDiagnostico->SubGrupoHIS = 0;
-                $atencionDiagnostico->save();
-            }
+            return $atencionDiagnosticos;
         }
     }
 
@@ -390,7 +394,7 @@ class AtencionAdmin extends Atencion {
             $this->cuenta->IdUsuarioModifica = auth()->id();
             $this->cuenta->FechaModificacion = now();
         }
-        
+
         $this->cuenta->save();
         // dd('cuenta', $this->cuenta->toArray());
         return $this->cuenta;
@@ -542,8 +546,6 @@ class AtencionAdmin extends Atencion {
         $estancia = $this->estancias()->where('Secuencia', 1)->first()
             ?? new Estancia(['IdAtencion' => $this->IdAtencion, 'Secuencia' => 1]);
 
-        $beforeIdCama = $estancia->IdCama;
-
         $estancia->IdServicio = $this->request->IdServicioIngreso;
         $estancia->IdMedicoOrdena = $this->request->IdMedicoIngreso;
         $estancia->FechaOcupacion = $this->fechaHoraIngreso;
@@ -559,7 +561,7 @@ class AtencionAdmin extends Atencion {
 
         if($this->isNew){
             if($estancia->IdCama){
-                EstanciaAdmin::ocuparCama($this->IdPaciente, $estancia->IdCama);
+                Cama::ocupar($estancia->IdCama, $this->IdPaciente);
             }
         }else { //modo edicion
             // verificamos si tenia cama antes
@@ -570,18 +572,11 @@ class AtencionAdmin extends Atencion {
             // ]);
 
             if($this->beforeIdCamaIngreso){
-                $x = Cama::where([
-                    'IdCama' => $this->beforeIdCamaIngreso,
-                    'IdPaciente' => $this->beforeIdPaciente,
-                ])->update([
-                    'IdPaciente' => null,
-                    'IdEstadoCama' => 1,
-                ]);
-                // dd($x);
+                Cama::desocupar($this->IdPaciente);
             }
 
             if($estancia->IdCama){
-                EstanciaAdmin::ocuparCama($this->IdPaciente, $estancia->IdCama);
+                Cama::ocupar($this->IdPaciente, $estancia->IdCama);
             }
         }
         $this->load('estancias');
@@ -704,7 +699,7 @@ class AtencionAdmin extends Atencion {
 
         // 'CE
         // dd( $IdTipoServicioLlamante <> sghTipoServicio::sghConsultaExterna );
-        if( $IdTipoServicioLlamante != sghTipoServicio::sghConsultaExterna){
+        if( $IdTipoServicioLlamante != sghTipoServicio_sghConsultaExterna){
             $atenciones = self::AtencionesSeleccionarPorIdPaciente($IdPaciente, 1);
             // $atenciones2 = self::AtencionesSeleccionarPorIdPaciente2($IdPaciente, 1);
 

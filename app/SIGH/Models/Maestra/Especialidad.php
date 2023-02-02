@@ -3,6 +3,8 @@
 namespace App\SIGH\Models\Maestra;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\MedicoEspecialidad;
 
 class Especialidad extends ModelSIGH {
 
@@ -18,4 +20,19 @@ class Especialidad extends ModelSIGH {
     protected $casts = [
         'IdEspecialidad' => 'integer'
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEspecialidad,
+                'text'  => $item->Nombre,
+            ];
+        });
+    }
+
+    public function medicos()
+    {
+        return $this->hasManyThrough(Medico::class, MedicoEspecialidad::class, 'IdEspecialidad', 'IdMedico', 'IdEspecialidad', 'IdMedico');
+    }
 }

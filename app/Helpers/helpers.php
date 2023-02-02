@@ -15,6 +15,20 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Jenssegers\Agent\Agent;
 
+
+function imgB64($path){
+
+    $contents = file_get_contents($path);
+
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mimetype = finfo_buffer($finfo, $contents);
+    finfo_close($finfo);
+
+    $contentsB64 = base64_encode($contents);
+
+    return "data:$mimetype;base64,$contentsB64";
+}
+
 if (!function_exists('needle')) {
     function needle($resource)
     {

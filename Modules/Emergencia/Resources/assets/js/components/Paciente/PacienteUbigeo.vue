@@ -45,6 +45,7 @@
                         hide-details="auto"
                         :error="form.errors.has('IdCentroPobladoDomicilio')"
                         :error-messages="form.errors.get('IdCentroPobladoDomicilio')"
+                        :loading="loadingCP.Domicilio"
                     ></v-select>
                 </v-col>
                 <!-- IdPaisDomicilio -->
@@ -107,6 +108,8 @@
                         hide-details="auto"
                         :error="form.errors.has('IdCentroPobladoProcedencia')"
                         :error-messages="form.errors.get('IdCentroPobladoProcedencia')"
+                        :loading="loadingCP.Procedencia"
+
                     ></v-select>
                 </v-col>
                 <!-- IdPaisProcedencia -->
@@ -168,6 +171,7 @@
                         hide-details="auto"
                         :error="form.errors.has('IdCentroPobladoNacimiento')"
                         :error-messages="form.errors.get('IdCentroPobladoNacimiento')"
+                        :loading="loadingCP.Nacimiento"
                     ></v-select>
                 </v-col>
                 <!-- IdPaisNacimiento -->
@@ -223,6 +227,12 @@ export default {
             showBuscadorDistritoDomicilio: false,
             showBuscadorDistritoProcedencia: false,
             showBuscadorDistritoNacimiento: false,
+
+            loadingCP: {
+                Domicilio: false,
+                Procedencia: false,
+                Nacimiento: false,
+            }
         }
     },
 
@@ -284,17 +294,22 @@ export default {
         },
 
         async handleBuscadorDistrito({action, ubigeo}, context) {
-            console.log(`handleBuscadorDistrito${context}`, action, ubigeo, context)
+            // console.log(`handleBuscadorDistrito${context}`, action, ubigeo, context)
             this[`showBuscadorDistrito${context}`] = false
             if( action=='select'){
                 if( this.form[`IdDistrito${context}`] != ubigeo.IdDistrito ){
+
                     this.form[`IdDistrito${context}`] = ubigeo.IdDistrito
                     this.form[`Distrito${context}`] = ubigeo.NombreDistrito
                     this.form[`IdCentroPoblado${context}`] = null
                     // this[`centrosPoblados${context}`] = await this.getCentrosPobladosPorDistrito(this.form[`IdDistrito${context}`])
+
+
+                    this.loadingCP[context] = true
                     this[`centrosPoblados${context}`] = await this.$store.dispatch('repo/ubigeo/centrosPoblados', {
                         IdDistrito: this.form[`IdDistrito${context}`]
                     })
+                    this.loadingCP[context] = false
                 }
             }
         },

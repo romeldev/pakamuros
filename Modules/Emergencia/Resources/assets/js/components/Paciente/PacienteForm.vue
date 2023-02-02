@@ -31,8 +31,7 @@
                                     <!-- NroDocumento -->
                                     <v-col cols="12" sm="6" md="4">
                                         <v-text-field dense
-                                            type="number"
-                                            label="Doc.Tipo"
+                                            label="N° Documento"
                                             v-model="form.NroDocumento"
                                             hide-details="auto"
                                             :error="form.errors.has('NroDocumento')"
@@ -55,8 +54,9 @@
                                             hide-details="auto"
                                             :error="form.errors.has('IdTipoNumeracion')"
                                             :error-messages="form.errors.get('IdTipoNumeracion')"
-                                            :disabled="!isNew"
+                                            disabled
                                         ></v-select>
+                                        <!-- :disabled="!isNew" -->
                                     </v-col>
                                     <!-- NroHistoriaClinica -->
                                     <v-col cols="12" sm="6" md="4">
@@ -540,16 +540,44 @@ export default {
                 }
 
                 // setear formulario con los datos de reniec
+
                 const persona = data.data
+                let nombres = persona.Nombres.split(" ");
+                let PrimerNombre = nombres[0]?? null;
+                let SegundoNombre = nombres[1]?? null;
+                let TercerNombre = nombres[2]?? null;
+                // if(nombres.length>1){
+                //     PrimerNombre = nombres[0]
+                //     nombres.splice(0, 1)
+                //     SegundoNombre = Array.isArray(nombres)? nombres.join(" "): nombres
+                // }else {
+                //     PrimerNombre = nombres[0]
+                // }
+
                 this.form.ApellidoPaterno = persona.ApellidoPaterno
                 this.form.ApellidoMaterno = persona.ApellidoMaterno
-                this.form.PrimerNombre = persona.Nombres
+                this.form.PrimerNombre = PrimerNombre
+                this.form.SegundoNombre = SegundoNombre
+                this.form.TercerNombre = TercerNombre
                 this.form.IdTipoSexo = persona.IdTipoSexo
                 this.form.FechaNacimiento = persona.FechaNacimiento
                 this.form.DireccionDomicilio = persona.DireccionDomicilio
-                this.form.IdDistritoDomicilio = persona.IdDistritoDomicilio
                 this.form.IdPaisDomicilio = persona.IdPaisDomicilio
-                this.form.DistritoDomicilio = persona.Distrito
+
+                // this.form.IdDistritoDomicilio = persona.IdDistritoDomicilio // se asigna en handleBuscadorDistrito
+                // this.form.DistritoDomicilio = persona.Distrito
+
+                if(persona.IdDistritoDomicilio) {
+                    const distrito = {
+                        IdDistrito: persona.IdDistritoDomicilio,
+                        NombreDistrito: persona.Distrito,
+                        IdProvincia: persona.IdProvinciaDomicilio,
+                        NombreProvincia: persona.Provincia,
+                        IdDepartamento: persona.IdDepartamentoDomicilio,
+                        NombreDepartamento: persona.Departamento
+                    }
+                    this.$refs.PacienteUbigeo.handleBuscadorDistrito({action: 'select', ubigeo: distrito }, 'Domicilio')
+                }
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -677,7 +705,11 @@ export default {
                 }
                 this.closeForm()
             } catch (error) {
-                this.$toast('error', error.message)
+                if(error.response && error.response.status == 422){
+                    if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))
+                }else {
+                    this.$toast('error', error.message)
+                }
             } finally {
                 this.saving = false
             }

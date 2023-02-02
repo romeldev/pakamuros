@@ -5,7 +5,8 @@ namespace App\SIGH\Models\Facturacion;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Farmacia\Saldo;
 
-class CatalogoBienInsumo extends ModelSIGH {
+class CatalogoBienInsumo extends ModelSIGH
+{
 
     protected $table = 'FactCatalogoBienesInsumos';
 
@@ -48,11 +49,32 @@ class CatalogoBienInsumo extends ModelSIGH {
         'IdPaisOrigen',
     ];
 
-    public function getCodigoAttribute()
+    public $appends = [
+        'Codigo',
+        'Denominacion',
+        'Concentracion',
+        'Presentacion',
+    ];
+
+    public function getDenominacionAttribute()
     {
-        return 'hola';
+        return trim($this->attributes['Denominacion']);
     }
 
+    public function getConcentracionAttribute()
+    {
+        return trim($this->attributes['Concentracion']);
+    }
+
+    public function getPresentacionAttribute()
+    {
+        return trim($this->attributes['Presentacion']);
+    }
+
+    public function getCodigoAttribute()
+    {
+        return trim($this->attributes['Codigo']);
+    }
 
     public function precios()
     {
@@ -71,13 +93,67 @@ class CatalogoBienInsumo extends ModelSIGH {
 
     public function saldosFarm()
     {
-        return $this->saldos()->whereHas('almacen', function($query){
-                return $query->where([
-                    'idTipoSuministro' => '01',
-                    'idEstado' => 1,
-                    'idTipoLocales' => 'F',
-                ]);
-            })
-        ;
+        return $this->saldos()->whereHas('almacen', function ($query) {
+            return $query->where([
+                'idTipoSuministro' => '01',
+                'idEstado' => 1,
+                'idTipoLocales' => 'F',
+            ]);
+        });
+    }
+
+    public function scopeReceta($query, $IdTipoFinanciamiento=2, $IdFarmacia=-1)
+    {
+        // $query->whereHas('precios', function($query) use ($IdTipoFinanciamiento){
+        //     return $query->where('Activo', true)
+        //         ->where('IdTipoFinanciamiento', $IdTipoFinanciamiento);
+        // });
+
+        $query->with(['precios' => function($query) use ($IdTipoFinanciamiento){
+            return $query->where('Activo', true)
+                ->where('IdTipoFinanciamiento', $IdTipoFinanciamiento);
+        }]);
+
+        if($IdFarmacia==-1){ // TODOS LOS ITEMS
+
+
+        }else if($IdFarmacia==0){ // TODOS LOS ITEMS CON SALDO MAYOR A CERO
+            $query->whereHas('saldos', function($query) {
+                return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query){
+                    return $query->where([
+                        'idTipoLocales' => 'F',
+                    ]);
+                });
+            });
+
+            $query->with(['saldos' => function($query) {
+                return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query){
+                    return $query->where([
+                        'idTipoLocales' => 'F',
+                    ]);
+                })->with('almacen');
+            }]);
+
+        }else{
+            $query->whereHas('saldos', function($query) use($IdFarmacia) {
+                return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+                    return $query->where([
+                        'idTipoLocales' => 'F',
+                        'idAlmacen' => $IdFarmacia,
+                    ]);
+                });
+            });
+
+            $query->with(['saldos' => function($query) use($IdFarmacia) {
+                return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+                    return $query->where([
+                        'idTipoLocales' => 'F',
+                        'idAlmacen' => $IdFarmacia,
+                    ]);
+                })->with('almacen');
+            }]);
+        }
+
+        return $query;
     }
 }

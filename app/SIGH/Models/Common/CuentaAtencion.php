@@ -41,6 +41,9 @@ class CuentaAtencion extends ModelSIGH {
         'FechaModificacion' => 'datetime',
     ];
 
+    const ESTADO_ALTA_MEDICA = 10;
+    const ESTADO_ALTA_ADMIN = 14;
+
     public function estado()
     {
         return $this->belongsTo(EstadoCuenta::class, 'IdEstado', 'IdEstado')->withDefault();

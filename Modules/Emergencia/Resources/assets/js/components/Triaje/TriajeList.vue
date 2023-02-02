@@ -16,11 +16,13 @@
 
                     <v-btn color="primary"
                         small text
-                        @click="clickCrud('create', null, null)"
+                        @click="clickOpenPreAdmin()"
+                        v-if="registraPreAdmision"
                     >
                         <v-icon left>mdi-plus</v-icon>
-                        Nuevo
+                        P.ADMISION
                     </v-btn>
+
                 </v-col>
                 <v-col cols="12">
                     <v-row>
@@ -33,7 +35,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('IdTriaje')"
                                 :error-messages="form.errors.get('IdTriaje')"
-                                @search="getData()"
+                                @search="onSearch()"
                             ></v-text-field>
                         </v-col>
                         <!-- NroDocumento -->
@@ -45,7 +47,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('NroDocumento')"
                                 :error-messages="form.errors.get('NroDocumento')"
-                                @search="getData()"
+                                @search="onSearch()"
                             ></v-text-field>
                         </v-col>
                         <!-- ApellidosNombres -->
@@ -57,7 +59,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('ApellidosNombres')"
                                 :error-messages="form.errors.get('ApellidosNombres')"
-                                @search="getData()"
+                                @search="onSearch()"
                             ></v-text-field>
                         </v-col>
                         <!-- Fecha -->
@@ -69,7 +71,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('v')"
                                 :error-messages="form.errors.get('Fecha')"
-                                @keyup.enter="getData()"
+                                @keyup.enter="onSearch()"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -86,6 +88,9 @@
                 disable-pagination
                 :loading="loading"
                 :options.sync="options"
+                :footer-props="{
+                    'items-per-page-options': pageOptions
+                }"
                 :server-items-length="totalItems"
                 mobile-breakpoint="0"
             >
@@ -115,28 +120,27 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <!-- <v-list-item @click="clickCrud('show', item, index )">
-                                <v-list-item-title>Ver</v-list-item-title>
-                            </v-list-item> -->
-                            <v-list-item @click="clickCrud('edit', item, index )">
+                            <v-list-item @click="clickOpenPreAdmin('edit', item, index )"  v-if="registraPreAdmision">
                                 <v-list-item-icon>
-                                    <v-icon>mdi-pencil</v-icon>
+                                    <v-icon>mdi-file-document</v-icon>
                                 </v-list-item-icon>
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title>Pre - Admision</v-list-item-title>
                             </v-list-item>
-                            <!-- <v-list-item @click="generateTicket(item)">
+
+                            <v-list-item @click="clickOpenSignosVitales('edit', item, index )" v-if="tomaSignosVitales">
                                 <v-list-item-icon>
-                                    <v-icon>mdi-receipt</v-icon>
+                                    <v-icon>mdi-heart-pulse</v-icon>
                                 </v-list-item-icon>
-                                <v-list-item-title>Ticket</v-list-item-title>
-                            </v-list-item> -->
-                            <v-list-item @click="generateFicha(item, '76mm')">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-file</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Ticket</v-list-item-title>
+                                <v-list-item-title>Signos Vitales</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )">
+
+                            <v-list-item @click="clickOpenTriaje('edit', item, index )" v-if="realizaTriaje">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-stethoscope </v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Triaje</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickOpenPreAdmin('delete', item, index )" v-if="registraPreAdmision && item.IdAtencion==null">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
                                 </v-list-item-icon>
@@ -152,7 +156,11 @@
 </template>
 
 <script>
+
+import { mapGetters } from 'vuex'
+
 export default {
+
     props: {
         IdTipoServicio: {
             type: Number,
@@ -186,9 +194,7 @@ export default {
                 { text: 'Fecha', value: 'created_at' },
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'T.Atencion', value: 'TipoAtencionText' },
-                { text: 'Servicio.Deriv', value: 'Servicio' },
-                { text: 'Responsable', value: 'Empleado' },
+                // { text: 'Responsable', value: 'Empleado' },
                 { text: 'Atencion', value: 'IdAtencion' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
@@ -199,29 +205,73 @@ export default {
 
             options: {
                 page: 1,
-                itemsPerPage: 15,
+                itemsPerPage: 5,
             },
+
             totalItems: 0,
+
+            pageOptions: [5, 10, 25, 50, 100],
+
         }
     },
 
     watch: {
         options: {
             deep: true,
-            handler () {
-                this.getData()
+            handler (data, dataOld) {
+                // console.log({
+                //     'new': data.page,
+                //     'old': dataOld.page,
+                // })
+                if( data.page != dataOld.page.page){
+                    this.getData()
+                }
             },
         },
     },
 
     mounted() {
-        // var name = ""
-        // name = undefined
-        // name = null
+        // console.log('items', this.barItems)
+        // console.log('registraPreAdmision', this.registraPreAdmision)
+        // console.log('tomaSignosVitales', this.tomaSignosVitales)
+        // console.log('realizaTriaje', this.realizaTriaje)
+    },
 
+    computed: {
+        ...mapGetters({
+            barItems: 'GET_ITEMS'
+        }),
+
+        registraPreAdmision() {
+            return true
+            return this.barItems.find(x => x.ClaveItem=='Ingreso') !== undefined
+        },
+
+        tomaSignosVitales() {
+            return true
+            return this.barItems.find(x => x.ClaveItem=='SignosVitalesE') !== undefined
+        },
+
+        realizaTriaje() {
+            return true
+            return this.barItems.find(x => x.ClaveItem=='TriajeE') !== undefined
+        },
     },
 
     methods: {
+
+        clickOpenPreAdmin(action='create', item=null, index=null) {
+            this.$emit('click:openPreAdmin', {action, item, index})
+        },
+
+        clickOpenSignosVitales(action='create', item=null, index=null) {
+            this.$emit('click:openSignosVitales', {action, item, index})
+        },
+
+        clickOpenTriaje(action='create', item=null, index=null) {
+            this.$emit('click:openTriaje', {action, item, index})
+        },
+
 
         goReport() {
             const url = '/emergencia/triajes/reporte/general'
@@ -232,13 +282,23 @@ export default {
             this.$emit('click:crud', {action, item, index})
         },
 
+        onSearch() {
+            if(this.options.page==1){
+                this.getData()
+            }else{
+                this.options.page = 1 //busca en automatico
+            }
+        },
+
         async getData() {
             try {
                 this.loading = true
                 const params = {
                     ...this.form.data(),
+                    page: this.options.page,
+                    itemsPerPage: this.options.itemsPerPage,
                 }
-                const {data} = await this.form.get('/emergencia/triajes', {params})
+                const {data} = await this.form.get('/emergencia/pre/admisiones', {params})
                 this.items = data.data
                 this.totalItems = data.meta.total
             } catch (error) {
@@ -249,16 +309,19 @@ export default {
         },
 
         updateItem({action, item, index}){
+            console.log({action, item, index})
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdTriaje==item.IdTriaje)
                 this.items.splice(index, 1, item)
             } else if(action=='delete'){
                 // const index = this.items.findIndex(x => x.Id==item.Id)
                 // this.items.splice(index, 1)
-                this.getData()
+                // this.getData()
+                this.onSearch()
             }else{
                 // this.items.push(item)
-                this.getData()
+                // this.getData()
+                this.onSearch()
             }
         },
 

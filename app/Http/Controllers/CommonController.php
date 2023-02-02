@@ -22,14 +22,24 @@ use App\Models\Paciente;
 use App\Models\TipoSexo;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
+use App\SIGH\Models\Common\FarmAlmacen;
+use App\SIGH\Models\Facturacion\CatalogoPaquete;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
+use App\SIGH\Models\Maestra\RecetaDosis;
+use App\SIGH\Models\Maestra\RecetaVia;
 use App\SIGH\Models\SIS\TipoDocumento;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Modules\BancoSangre\Models\TiposDonante;
-use sghTipoEstados;
-use sghTipoServicio;
+
+use App\SIGH\Models\Maestra\Especialidad;
+
+use App\Http\Requests\SelectEspecialidadMedicosResource;
+use App\SIGH\Models\Maestra\ClasificacionDx;
+use App\SIGH\Models\Maestra\MotivoInterconsulta;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
+use App\SIGH\Models\Maestra\TipoInterconsulta;
 
 class CommonController extends Controller
 {
@@ -202,8 +212,8 @@ class CommonController extends Controller
     }
     private function getServiciosPorTipoServicio($request) {
         $conditions = [];
-        if( $request->tipo_estado == sghTipoEstados::sghFiltraAnuladosYactivos) $conditions[] = " idEstado=$request->tipo_estado";
-        if( $request->servicio_tipo_id == sghTipoServicio::sghEmergenciaConsultorios) $conditions[] = " EsObservacionEmergencia=1";
+        if( $request->tipo_estado == sghTipoEstados_sghFiltraAnuladosYactivos) $conditions[] = " idEstado=$request->tipo_estado";
+        if( $request->servicio_tipo_id == sghTipoServicio_sghEmergenciaConsultorios) $conditions[] = " EsObservacionEmergencia=1";
         $filter = "";
         if(count($conditions)) $filter .= implode(" and ", $conditions);
         $data['servicios'] = Procedure::ServiciosSeleccionarPorTipoV2debb(2, $filter);
@@ -248,5 +258,40 @@ class CommonController extends Controller
         //     'tfrm_IdEstado' => 0
         // ])->displaySelect();
         return response()->json(['data' => $data]);
+    }
+
+    public function getMetaSignosVitalesForm($request) {
+        $data['valoresNormales'] = TriajeValorNormal::all();
+        return response()->json($data);
+    }
+
+    public function getMetaFormRecetas($request)
+    {
+        $data['vias'] = RecetaVia::displaySelect();
+        $data['dosis'] = RecetaDosis::displaySelect();
+        $data['puntosConPaquetes'] = CatalogoPaquete::groupBy('IdPuntoCarga')->select('IdPuntoCarga')->get()->pluck('IdPuntoCarga');
+
+        // $data['farmacias'] = Almacen::where('idTipoLocales', 'F')
+        $data['farmacias'] = FarmAlmacen::where('idTipoLocales', 'F')
+            ->where('idEstado', 1)
+            ->where('descripcion', 'like', 'FARMACIA%')
+            ->displaySelect();
+
+        return response()->json($data);
+    }
+
+    public function getMetaInterconsultaSolicitudForm($request)
+    {
+        $especialidades = Especialidad::whereHas('medicos')->with('medicos.empleado')->get();
+
+        $data['especialidades'] = SelectEspecialidadMedicosResource::collection($especialidades);
+        $data['motivosInterconsulta'] = MotivoInterconsulta::displaySelect();
+        $data['tiposInterconsulta'] = TipoInterconsulta::displaySelect();
+        $data['subclasificacionesDx'] = SubClasificacionDx::where([
+            'IdClasificacionDx' => ClasificacionDx::INTERCONSULTA,
+            // 'IdTipoServicio' => TipoServicio::CONSULTORIOS_EMERGENCIA,
+        ])->displaySelect();
+
+        return response()->json($data);
     }
 }

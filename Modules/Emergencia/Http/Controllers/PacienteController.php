@@ -17,11 +17,17 @@ use Modules\Emergencia\Http\Resources\PacienteDetalleAtencionResource;
 use Modules\Emergencia\Http\Resources\PacienteInfoResource;
 use Modules\Emergencia\Http\Resources\PacienteResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
+use Illuminate\Support\Facades\Validator;
 
 class PacienteController extends Controller
 {
     public function index(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'NroHistoriaClinica' => 'nullable|numeric',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
         $itemsPerPage = $request->itemsPerPage?? -1;
         $query = Paciente::with(['historia', 'tipoNumeracion']);
 
@@ -84,11 +90,12 @@ class PacienteController extends Controller
         }
     }
 
-    public function destroy(Request $request, $IdEstancia)
+    public function destroy(Request $request, PacienteAdmin $paciente)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            // return response()->json([ 'deleted' => true ]);
+            $paciente->deleteData();
+            return response()->json([ 'deleted' => true ]);
             DB::connection('sigh')->commit();
             return response()->json([ 'deleted' => true ]);
         } catch (\Exception $e) {
@@ -131,6 +138,7 @@ class PacienteController extends Controller
             $data = [ 'status' => true, 'source' => 'LOCAL', 'data' => $persona->toArray() ];
         }else {
             $persona = (array) RENIEC::searchDNI($request->NroDocumento);
+
             if(count($persona)) {
                 $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona ];
             }else {

@@ -23,12 +23,23 @@ export default [
         component: require('@moduleEmer/views/atenciones').default,
     },
 
+     //INGRESOS
+     {
+        path: "/spa/emergencia/ingresos",
+        name: "emer.ingresos",
+        component: require('@moduleEmer/views/ingresos').default,
+    },
+
     // ANTENCION
     {
         path: "/spa/emergencia/atencion/:id",
-        name: "emer.atencion",
         component: require('@moduleEmer/views/atencion/index').default,
         children: [
+            {
+                path: "",
+                redirect: "admision",
+                name: "emer.atencion.index",
+            },
             {
                 path: "admision",
                 name: "emer.atencion.admision",
@@ -45,9 +56,9 @@ export default [
                 component: require('@moduleEmer/views/atencion/consulta').default,
             },
             {
-                path: "evolucion",
-                name: "emer.atencion.evolucion",
-                component: require('@moduleEmer/views/atencion/evolucion').default,
+                path: "evoluciones",
+                name: "emer.atencion.evoluciones",
+                component: require('@moduleEmer/views/atencion/evoluciones').default,
             },
             {
                 path: "enfermeria",
@@ -59,6 +70,26 @@ export default [
                 name: "emer.atencion.derivacion",
                 component: require('@moduleEmer/views/atencion/derivacion').default,
             },
+            {
+                path: "interconsultas",
+                name: "emer.atencion.interconsultas",
+                component: require('@moduleEmer/views/atencion/interconsultas').default,
+            },
+            {
+                path: "diagnosticos",
+                name: "emer.atencion.diagnosticos",
+                component: require('@moduleEmer/views/atencion/diagnosticos').default,
+            },
+            {
+                path: "receta-servs",
+                name: "emer.atencion.receta-servs",
+                component: require('@moduleEmer/views/atencion/receta-servs').default,
+            },
+            {
+                path: "receta-farms",
+                name: "emer.atencion.receta-farms",
+                component: require('@moduleEmer/views/atencion/receta-farms').default,
+            },
         ]
     },
 
@@ -68,27 +99,16 @@ export default [
         name: "emer.estancias",
         component: require('@moduleEmer/views/estancias').default,
     },
-    // CONSULTA
-    {
-        path: "/spa/emergencia/atenciones/:id/consulta",
-        name: "emer.consulta",
-        component: require('@moduleEmer/views/consulta').default,
-    },
-    // VISITAS MEDICAS
-    {
-        path: "/spa/emergencia/atenciones/:id/visitas-medicas",
-        name: "emer.visitas-medicas",
-        component: require('@moduleEmer/views/visitas-medicas').default,
-    },
-    // TRIAJE
-    {
-        path: "/spa/emergencia/triajes",
-        name: "emer.triajes",
-        component: require('@moduleEmer/views/triajes').default,
-    },
     {
         path: "/spa/emergencia/example",
         name: "emer.example",
         component: require('@moduleEmer/views/example').default,
+    },
+
+    // ESTANCIAS
+    {
+        path: "/spa/emergencia/reportes",
+        name: "emer.reportes",
+        component: require('@moduleEmer/views/reportes').default,
     },
 ];

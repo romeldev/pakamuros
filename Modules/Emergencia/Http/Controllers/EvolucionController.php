@@ -1,0 +1,173 @@
+<?php
+
+namespace Modules\Emergencia\Http\Controllers;
+
+use App\SIGH\Models\Common\RecetaDetalle;
+use App\SIGH\Models\Common\Evolucion;
+use App\SIGH\Models\Common\EvolucionPrescripcion;
+use App\SIGH\Negocios\EvolucionAdmin;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Http\Requests\EvolucionRequest;
+use Illuminate\Support\Facades\Validator;
+use Modules\Emergencia\Http\Resources\EvolucionPrescripcionHistorialResource;
+use Modules\Emergencia\Http\Resources\EvolucionPrescripcionResource;
+use Modules\Emergencia\Http\Resources\RecetaPreviaDetalleResource;
+use Modules\Emergencia\Http\Resources\RecetaPreviaResource;
+use Modules\Emergencia\Http\Resources\EvolucionResource;
+
+class EvolucionController extends Controller
+{
+    public function index(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdAtencion' => 'required',
+            'SecuenciaEstancia' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        
+
+        $data = Evolucion::where([
+            'IdAtencion' => $request->IdAtencion,
+            'SecuenciaEstancia' => $request->SecuenciaEstancia,
+        ])->with([
+            'medico',
+            'servicio',
+        ])
+        ->orderBy('Fecha', 'desc')
+        ->get();
+        return EvolucionResource::collection($data);
+    }
+
+    public function store(EvolucionRequest $request)
+    {
+        DB::beginTransaction();
+        try {
+            $evolucion = (new Evolucion())->saveData($request);
+            // return new EvolucionResource($evolucion);
+            DB::commit();
+            return new EvolucionResource($evolucion);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function update(EvolucionRequest $request, Evolucion $evolucion)
+    {
+        DB::beginTransaction();
+        try {
+            $evolucion->saveData($request);
+            // return new EvolucionResource($evolucion);
+            DB::commit();
+            return new EvolucionResource($evolucion);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function show(Evolucion $evolucion)
+    {
+        return new EvolucionResource($evolucion);
+    }
+
+    public function destroy(Evolucion $evolucion)
+    {
+        DB::beginTransaction();
+        try {
+            $evolucion->deleteData();
+            // return response()->json(['deleted' => true]);
+            DB::commit();
+            return response()->json(['deleted' => true]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+
+    public function historialPrescripciones(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdAtencion' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = EvolucionPrescripcion::whereHas('evolucion', function ($query) use ($request) {
+            $query->where('IdAtencion', $request->IdAtencion);
+        })
+        ->with(['evolucion' => function($query){
+            return $query->with(['medico.empleado']);
+        }])
+        ->get()
+        ->sortByDesc('evolucion.Fecha');
+        
+        return EvolucionPrescripcionResource::collection($data);
+
+
+        // $data = Evolucion::whereHas('prescripcion')
+        // ->with([
+        //     'prescripcion',
+        //     'medico.empleado',
+        // ])->where('IdAtencion', $request->IdAtencion)
+        // ->orderBy('Fecha', 'desc')
+        // ->get();
+        // return EvolucionPrescripcionHistorialResource::collection($data);
+    }
+
+    public function recetasPrevias(Request $request, Evolucion $evolucion)
+    {
+        $visitaMedicaAnterior = Evolucion::where('IdEvolucion', '<>', $evolucion->IdEvolucion)
+        ->orderBy('IdEvolucion', 'desc')
+        ->first();
+
+        if($visitaMedicaAnterior){
+
+
+            $visitaRecetas = $visitaMedicaAnterior->visitaRecetas()
+                ->with([
+                    'medico',
+                    'servicio',
+                    'estado',
+                    'puntoCarga',
+                ])
+                ->orderBy('idReceta', 'desc')
+                ->get();
+            return RecetaPreviaResource::collection($visitaRecetas);
+        }else {
+            // si es la primera visita consultar las recetas de la consulta
+            $atencionRecetas = $evolucion->atencion->recetas()->whereNull('IdEvolucion')
+                ->with([
+                    'medico',
+                    'servicio',
+                    'estado',
+                    'puntoCarga',
+                ])
+                ->orderBy('idReceta', 'desc')
+                ->get();
+            return RecetaPreviaResource::collection($atencionRecetas);
+        }
+    }
+
+    public function recetaPreviaDetalle(Evolucion $evolucion, $IdReceta)
+    {
+        //TODO: cargar con resultados
+        $data = RecetaDetalle::where('idReceta', $IdReceta)->with([
+            'diagnostico', 'via', 'dosis',
+        ])->get();
+        return RecetaPreviaDetalleResource::collection(($data));
+    }
+
+    public function generateIndicaciones(Evolucion $evolucion)
+    {
+        dd('generateIndicaciones');
+    }
+
+    public function updateIndicaciones(Evolucion $evolucion)
+    {
+        dd('updateIndicaciones');
+    }
+}

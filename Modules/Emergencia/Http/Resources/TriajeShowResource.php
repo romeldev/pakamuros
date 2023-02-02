@@ -89,10 +89,13 @@ class TriajeShowResource extends JsonResource
             // RELACIONES
             'Empleado' => $this->empleado->ApellidosNombres,
             'Servicio' => $this->servicio->Nombre,
+            'EsObservacionEmergencia' => $this->servicio->EsObservacionEmergencia,
             'OrigenAtencion' => $this->origenAtencion->Descripcion,
             'TipoGravedad' => $this->tipoGravedad->Descripcion,
             'TipoSexo' => $this->tipoSexo->Descripcion,
             'EdadText' => $this->EdadText,
+
+            
 
             'diagnosticos' => $this->triajeDiagnosticos->map(function($item){
                 return [

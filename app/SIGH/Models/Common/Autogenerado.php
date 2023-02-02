@@ -23,18 +23,21 @@ class Autogenerado {
         string $apellidoMaterno,
         string $primerNombre,
         string $segundoNombre,
-        string $idTipoSexo,
-        string $fechaNacimiento
+        string $idTipoSexo=null,
+        string $fechaNacimiento=null
     ){
         $this->primerNombre = $primerNombre;
         $this->segundoNombre = $segundoNombre;
         $this->apellidoPaterno = $apellidoPaterno;
         $this->apellidoMaterno = $apellidoMaterno;
         $this->idTipoSexo = $idTipoSexo;
-        try {
-            $this->fechaNacimiento =  Carbon::parse($fechaNacimiento);
-        } catch (\Throwable $th) {
-            throw $th;
+
+        if($fechaNacimiento) {
+            try {
+                $this->fechaNacimiento =  Carbon::parse($fechaNacimiento);
+            } catch (\Throwable $th) {
+                throw $th;
+            }
         }
     }
 
@@ -58,6 +61,45 @@ class Autogenerado {
         return $entity->generate();
     }
 
+
+    public static function makeSimple(
+        string $apellidoPaterno,
+        string $apellidoMaterno,
+        string $primerNombre,
+        string $segundoNombre
+    )
+    {
+        $entity = new Autogenerado(
+            $apellidoPaterno,
+            $apellidoMaterno,
+            $primerNombre,
+            $segundoNombre,
+        );
+        return $entity->generateSimple();
+    }
+
+    public function generateSimple()
+    {
+        $P1 = "";    //Primer digito del apellido paterno
+        $P4 = "";    //Cuarto Digito del apellido paterno
+        $M1 = "";    //Primer digito del apellido materno
+        $M4 = "";    //Cuarto digito del apellido materno
+        $N11 = "";   //Primer digito del primer nombre
+        $N41 = "";   //Cuarto digito del primer materno
+        $N12 = "";   //Primer digito del Ultimo materno
+        $N42 = "";   //Cuarto digito del Ultimo materno
+
+        $this->get14C( $this->apellidoPaterno, $P1, $P4); // DIAZ
+        $this->get14C( $this->apellidoMaterno, $M1, $M4, true); // RAMOS
+        $this->get14C( $this->primerNombre, $N11, $N41);  // ROMEL
+        $this->get14C( $this->segundoNombre, $N12, $N42); // HAMMERLIN
+
+        $sTemp = $P1 . $P4 . $M1 . $M4 . $N11 . $N41 . $N12 . $N42;
+
+        return $sTemp;
+    }
+
+
     public function generate()
     {
         $P1 = "";    //Primer digito del apellido paterno
@@ -69,10 +111,10 @@ class Autogenerado {
         $N12 = "";   //Primer digito del Ultimo materno
         $N42 = "";   //Cuarto digito del Ultimo materno
 
-        self::get14C( $this->apellidoPaterno, $P1, $P4); // DIAZ
-        self::get14C( $this->apellidoMaterno, $M1, $M4, true); // RAMOS
-        self::get14C( $this->primerNombre, $N11, $N41);  // ROMEL
-        self::get14C( $this->segundoNombre, $N12, $N42); // HAMMERLIN
+        $this->get14C( $this->apellidoPaterno, $P1, $P4); // DIAZ
+        $this->get14C( $this->apellidoMaterno, $M1, $M4, true); // RAMOS
+        $this->get14C( $this->primerNombre, $N11, $N41);  // ROMEL
+        $this->get14C( $this->segundoNombre, $N12, $N42); // HAMMERLIN
 
         $DD = $this->fechaNacimiento->format('d');
         $MM = $this->fechaNacimiento->format('m');
@@ -101,7 +143,6 @@ class Autogenerado {
             $str = $this->rmConjs($str);
             $parts = explode(" ", $str);
             $str = $parts[count($parts)-1];
-
             $c1 = $this->get1C($str);
             $c4 = $this->get4C($str, $dev);
         }
@@ -111,7 +152,7 @@ class Autogenerado {
 
     private function get1C($str)
     {
-        mb_substr($str, 0, 1, "UTF-8");
+        return mb_substr($str, 0, 1, "UTF-8");
     }
 
     private function get4C($str, $dev=false)

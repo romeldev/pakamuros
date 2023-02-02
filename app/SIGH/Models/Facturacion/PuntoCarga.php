@@ -23,10 +23,47 @@ class PuntoCarga extends ModelSIGH {
         'idServicio' => 'integer',
     ];
 
+    public $appends = [
+        'Descripcion'
+    ];
+
     const FARMACIA = 5;
+
+    public static function puntosRecetasProcedimientos(): array
+    {
+        return [
+            'rayos' => 21,
+            'ecografiaO' => 23,
+            'ecografiaG' => 20,
+            'tomografia' => 22,
+            'anatomia' => 3,
+            'patologia' => 2,
+            'banco' => 11,
+        ];
+    }
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdPuntoCarga,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
+
+    public function scopeRecetasProcedimientos($query)
+    {
+        return $query->whereIn('IdPuntoCarga', array_values(self::puntosRecetasProcedimientos()) );
+    }
 
     public function servicio()
     {
         return $this->belongsTo(Servicio::class, 'idServicio', 'IdServicio');
+    }
+
+    public function getDescripcionAttribute()
+    {
+        return trim($this->attributes['Descripcion']);
     }
 }

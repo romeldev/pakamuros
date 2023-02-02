@@ -42,8 +42,6 @@
                         :loading="loading"
                         :search="search"
                         disable-sort
-                        disable-pagination
-                        hide-default-footer
                         mobile-breakpoint="0"
                     >
                         <template v-slot:[`item.actions`]="{ item, index }" >
@@ -63,11 +61,6 @@
 
 <script>
 export default {
-
-    props: {
-        apiResource: { type: String, default: '/buscar/procedimientos' }
-    },
-
     data() {
         return {
             icon: 'mdi-cube',
@@ -100,11 +93,11 @@ export default {
         async selectItem(item, index) {
             // consultar precio
             this.selectedIndex = index
-            item.IdPuntoCarga = this.form.IdPuntoCarga
-            item.Cantidad = 1
-            const result = await this.getPrecioStock(item)
-            if(result=='error') return
-            item = result[0]
+            // item.IdPuntoCarga = this.form.IdPuntoCarga
+            // item.Cantidad = 1
+            // const result = await this.getPrecioStock(item)
+            // if(result=='error') return
+            // item = result[0]
             this.$emit('click:select', {item})
         },
 
@@ -151,11 +144,8 @@ export default {
                 const params = {
                     ...this.form.data()
                 }
-                const {data} = await this.form.get(this.apiResource, {params})
-                this.items = data.procedimientos.map( x => {
-                    x.IdProducto = parseInt(x.IdProducto)
-                    return x;
-                })
+                const {data} = await this.form.get(`/buscar/catalogo/servicios`, {params})
+                this.items = data.data
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

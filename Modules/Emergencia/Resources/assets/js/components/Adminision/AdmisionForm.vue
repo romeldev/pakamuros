@@ -34,6 +34,11 @@
             </v-card-title>
             <v-card-text>
                 <v-row>
+
+                    <!-- <v-col cols="12">
+                        <BuscadorPaciente @selected="handleBuscadorPaciente" />
+                    </v-col> -->
+
                     <v-col cols="12">
                         <AdmisionPaciente ref="AdmisionPaciente"
                             :paciente.sync="paciente"
@@ -412,7 +417,13 @@ export default {
         },
 
         async handleBuscarTriaje({item}) {
+
             if(item==null)  return false
+
+            if(item.TipoAtencion == 3){ // TRIAJE CON ALTA DIRECTA
+                this.$toast('warning', 'La atencion en triaje tiene alta directa y no requiere admision', {position: "toast-top-center"})
+                return false
+            }
 
             this.form.clear()
             this.form.reset()
@@ -426,15 +437,22 @@ export default {
 
             this.form.IdEspecialidad = item.IdEspecialidad
             this.form.EsObservacionEmergencia = item.EsObservacionEmergencia
+            this.form.IdCamaIngreso = item.IdCama
+
+            this.form.NombreAcompaniante = item.AcompanianteNombre
+            this.form.IdCausaExternaMorbilidad = item.IdCausaExternaMorbilidad
+            this.form.IdMedicoIngreso = item.IdMedico
+
+            this.$refs.AtencionCausasEM.loadDataSelects()
 
             this.getMedicosPorEspecialidad()
             // this.getMedicosPorServicio()
 
-            if(this.form.EsObservacionEmergencia==1) this.getCamasPorServicio()
-
+            if(this.form.EsObservacionEmergencia==1) {
+                this.getCamasPorServicio()
+            }
 
             // si es un pacientes SIN DOCUMENTO
-
             if( item.IdDocIdentidad == 0){
                 this.openCreatePaciente(item)
             }else {
@@ -588,6 +606,12 @@ export default {
             this.action = action
             this.index = index
 
+            this.$nextTick( () => {
+                // this.$refs.BuscarTriaje.form.reset()
+                // this.$refs.BuscarTriaje.form.clear()
+                this.$refs.AtencionCausasEM.resetCombos()
+            })
+
             if(action!='create'){
                 this.IdAtencion = item.IdAtencion
                 this.getItem()
@@ -597,10 +621,7 @@ export default {
 
             !this.loadedMeta && this.getMeta()
 
-            // this.$nextTick( () => {
-            //     this.$refs.BuscarTriaje.form.reset()
-            //     this.$refs.BuscarTriaje.form.clear()
-            // })
+
         },
 
         closeForm(){

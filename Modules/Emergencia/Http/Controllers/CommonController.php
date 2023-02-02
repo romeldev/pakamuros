@@ -54,6 +54,16 @@ use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Facturacion\PuntoCarga;
+use App\SIGH\Models\Maestra\ClasificacionDx;
+use App\SIGH\Models\Maestra\DietaConsistencia;
+use App\SIGH\Models\Maestra\DietaTipo1;
+use App\SIGH\Models\Maestra\DietaTipo2;
+use App\SIGH\Models\Maestra\DietaTipoRacion;
+use App\SIGH\Models\Maestra\Especialidad;
+use App\SIGH\Models\Maestra\InterconsultaMotivo;
+use Modules\Emergencia\Http\Resources\SelectEspecialidadMedicosResource;
 
 class CommonController extends Controller
 {
@@ -125,7 +135,7 @@ class CommonController extends Controller
         $data['instrucciones'] = GradoInstruccion::displaySelect();
         $data['procedencias'] = Procedencia::displaySelect();
         $data['ocupaciones'] = Ocupacion::displaySelect();
-        $data['numeraciones'] = NumeracionHistoria::displaySelect();
+        $data['numeraciones'] = NumeracionHistoria::where('IdTipoNumeracion', 1)->displaySelect(); // solo manual
         $data['paises'] = Pais::displaySelect();
         return response()->json($data);
     }
@@ -429,11 +439,12 @@ class CommonController extends Controller
             ->where('descripcion', 'like', 'FARMACIA%')
             ->displaySelect();
 
-
         return response()->json($data);
     }
 
-    public function getMetaTriajeForm($request) {
+
+    //OLD
+    public function getMetaTriajeFormOLD($request) {
 
         $IdTipoServicio = $request->IdTipoServicio;
         $IdServicioIngreso = $request->IdServicioIngreso;
@@ -491,6 +502,50 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
+    // OK
+    public function getMetaIngresoForm($request) {
+        $IdTipoServicio = $request->IdTipoServicio;
+        $data['edades'] = Edad::displaySelect();
+        $data['sexos'] = Sexo::displaySelect();
+        $data['documentosIdentidad'] = DocIdentidad::whereIn('IdDocIdentidad', [0,1,2,3,4,11])->displaySelect();
+
+        if($IdTipoServicio){
+            $data['origenes'] = OrigenAtencion::where('IdTipoServicio', $IdTipoServicio)->displaySelect();
+            $data['serviciosTriaje'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->where('EsTriaje', true)->displaySelect();
+        }else{
+            $data['origenes'] = [];
+            $data['servicios'] = [];
+        }
+        return response()->json($data);
+    }
+
+    // OK
+    public function getMetaSignosVitalesForm($request) {
+        $data['valoresNormales'] = TriajeValorNormal::all();
+        return response()->json($data);
+    }
+    // OK
+    public function getMetaTriajeForm($request)
+    {
+        $IdTipoServicio = $request->IdTipoServicio;
+
+        $data['tiposAtencion'] = Triaje::tiposAtencion();
+        $data['gravedades'] = Gravedad::displaySelect();
+        $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
+        $data['subclasificacionesDx'] = SubClasificacionDx::where('IdClasificacionDx', ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA)->displaySelect();
+        $data['ordenesDx'] = OrdenDx::displaySelect();
+
+        if($IdTipoServicio){
+            $data['origenes'] = OrigenAtencion::where('IdTipoServicio', $IdTipoServicio)->displaySelect();
+            $data['servicios'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->where('EsTriaje', false)->displaySelect();
+        }else{
+            $data['origenes'] = [];
+            $data['servicios'] = [];
+        }
+
+        return response()->json($data);
+    }
+
     public function getMetaVisitaForm($request)
     {
         $data['dominios'] = CatalogoDominio::with(['catalogoVariables.valoresCombo'])->get();
@@ -534,8 +589,19 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getMetaSignosVitalesForm($request) {
-        $data['valoresNormales'] = TriajeValorNormal::all();
+    public function getMetaRecetaProcList($request)
+    {
+        $data['puntosCarga'] = PuntoCarga::recetasProcedimientos()->displaySelect();
         return response()->json($data);
     }
+
+    public function getMetaEvolucionDietaForm($request)
+    {
+        $data['dietaTipoRaciones'] = DietaTipoRacion::displaySelect();
+        $data['dietaConsistencias'] = DietaConsistencia::displaySelect();
+        $data['dietaTipos1'] = DietaTipo1::displaySelect();
+        $data['dietaTipos2'] = DietaTipo2::displaySelect();
+        return response()->json($data);
+    }
+
 }

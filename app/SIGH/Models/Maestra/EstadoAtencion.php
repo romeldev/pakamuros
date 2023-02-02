@@ -10,6 +10,11 @@ class EstadoAtencion extends ModelSIGH {
 
     protected $primaryKey = 'IdEstadoAtencion';
 
+    const ANULADO = 0;
+    const REGISTRADO = 1;
+    const CERRADO = 2;
+    const AUSENTE = 3;
+
     protected $fillable = [
         'Descripcion'
     ];

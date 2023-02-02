@@ -2,82 +2,64 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\Exports\ViewExport;
-use App\Models\Admision\TipoEdad;
 use App\Services\Ticket;
-use App\SIGH\Models\Maestra\Edad;
-use Illuminate\Http\Request;
+use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
+use Illuminate\Http\Request;
 use Modules\Emergencia\Http\Requests\TriajeRequest;
-use Modules\Emergencia\Http\Resources\TriajeHistorialResource;
+use Modules\Emergencia\Http\Resources\TriajeAdmisionResource;
 use Modules\Emergencia\Http\Resources\TriajeResource;
-use Modules\Emergencia\Http\Resources\TriajeShowResource;
 use Modules\Emergencia\Models\Triaje;
-use Modules\Emergencia\Models\TriajeValorNormal;
-use Barryvdh\DomPDF\Facade as PDF;
-use Barryvdh\Snappy\Facades\SnappyImage;
-use Barryvdh\Snappy\Facades\SnappyPdf;
-use Carbon\Carbon;
+use Mike42\Escpos\PrintConnectors\WindowsPrintConnector;
+use Mike42\Escpos\Printer;
+use Illuminate\Support\Facades\Validator;
+
+
 use Dompdf\Dompdf;
-use Maatwebsite\Excel\Facades\Excel;
+use Dompdf\Options;
+use Mike42\Escpos\EscposImage;
 
 class TriajeController extends Controller
 {
     public function index(Request $request)
     {
-        $request->validate([
-            'IdTipoServicio' => 'required'
-        ]);
-
-        $itemsPerPage = $request->itemsPerPage?? -1;
-
-        $query = Triaje::with(['servicio', 'empleado'])->where('IdTipoServicio', $request->IdTipoServicio);
-
-        $request->IdTriaje && $query->where('IdTriaje', $request->IdTriaje);
-        // $request->Fecha && $query->whereDate('created_at', '=', Carbon::parse($request->Fecha)->format('d-m-Y'));
-        $request->Fecha && $query->whereDate('created_at', '=', $request->Fecha);
-        $request->NroDocumento && $query->where('NroDocumento', $request->NroDocumento);
-        $request->ApellidosNombres && $query->whereRaw("REPLACE( CONCAT(ApellidoPaterno, ApellidoMaterno, Nombres), ' ', '') LIKE '%$request->ApellidosNombres%'");
-
-        $data = $query->orderBy('created_at', 'desc')->paginate($itemsPerPage);
-
-        return TriajeResource::collection($data);
+        return 'NO_IMPLEMENTED';
     }
 
     public function store(TriajeRequest $request)
     {
-        DB::connection()->beginTransaction();
+        DB::beginTransaction();
         try {
             $triaje = new Triaje();
             $triaje->saveData($request);
             // return new TriajeResource($triaje);
-            DB::connection()->commit();
+            DB::commit();
             return new TriajeResource($triaje);
         } catch (\Exception $e) {
-            DB::connection()->rollBack();
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function update(TriajeRequest $request, Triaje $triaje)
+    {
+        DB::beginTransaction();
+        try {
+            $triaje->saveData($request);
+            // return new TriajeResource($triaje);
+            DB::commit();
+            return new TriajeResource($triaje);
+        } catch (\Exception $e) {
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
     public function show(Triaje $triaje)
     {
-        return new TriajeShowResource($triaje);
-    }
-
-    public function update(TriajeRequest $request, Triaje $triaje)
-    {
-        DB::connection()->beginTransaction();
-        try {
-            $triaje->saveData($request);
-            // return new TriajeResource($triaje);
-            DB::connection()->commit();
-            return new TriajeResource($triaje);
-        } catch (\Exception $e) {
-            DB::connection()->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
+        return new TriajeResource($triaje);
     }
 
     public function destroy(Triaje $triaje)
@@ -94,85 +76,92 @@ class TriajeController extends Controller
         }
     }
 
-    public function historial(Request $request)
+    public function ficha(Request $request, Triaje $triaje)
     {
         $validator = Validator::make($request->all(), [
-            'IdDocIdentidad' => 'required',
-            'NroDocumento' => 'required|numeric',
+            'format' => 'required|in:pdf,html',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $triajes = Triaje::where([
-            'IdDocIdentidad' => $request->IdDocIdentidad,
-            'NroDocumento' => $request->NroDocumento,
-        ])
-        ->with([
-            'empleado',
-            'servicio',
-            'triajeDiagnosticos.subclasificacionDx',
-            'origenAtencion',
-            'tipoGravedad',
-        ])
-        ->orderBy('created_at', 'desc')
-        ->get();
-
-        return TriajeShowResource::collection($triajes);
-    }
-
-    public function ticket(Triaje $triaje)
-    {
-        $triaje->load(['servicio', 'empleado']);
-        $view = view('emergencia::tickets.triaje', compact('triaje'));
-        // return $view;
-        return Ticket::generate($view, 76, null, 'Triaje.pdf');
-    }
-
-    public function ficha(Request $request, Triaje $triaje)
-    {
         $format = $request->format?? 'pdf';
-        if($format=='pdf'){
-            $triaje->load(['servicio', 'empleado', 'triajeDiagnosticos.diagnostico']);
-            $view = view('emergencia::reports.triaje.ficha', compact('triaje'));
-            $options = [
-                'footer-left' => null,
-                'footer-line' => false,
-                'no-footer-line' => null,
-                'footer-right' => null,
-                'margin-top' => 10,
-            ];
-            $snappy = SnappyPdf::setOptions($options);
-            $snappy->loadHTML($view->render());
-            return $snappy->inline();
+
+        $autoPrint = $request->autoPrint?? false;
+
+        if($autoPrint == 'true' || $autoPrint=='1'){
+            $url = $request->url().'?format=pdf';
+            $printer = Impresora::firstWhere('Nombre', 'emergencia.triaje');
+            $status = $printer->send($url);
+            return response()->json(['status' => $status]);
         }
 
-        if($format=='76mm'){
-            $triaje->load(['servicio', 'empleado', 'triajeDiagnosticos.diagnostico']);
-            $view = view('emergencia::reports.triaje.ficha2', compact('triaje'));
-            // return $view;
-            return Ticket::generate($view, 76, null, 'Triaje.pdf');
+        $triaje->load(['servicio', 'usuario', 'triajeDiagnosticos.diagnostico']);
+
+        $view = view('emergencia::reports.triaje.ficha_ticket', compact('triaje'));
+
+        if($format=="html"){
+            return $view;
         }
 
-        return "INVALID_FORMAT";
+        if($format=="pdf"){
+            return $this->generarConDomPdf($view, $triaje);
+        }
+
+        if($format=='pdf-a4'){
+            // $view = view('emergencia::reports.triaje.ficha', compact('triaje'));
+            // $options = [
+            //     'footer-left' => null,
+            //     'footer-line' => false,
+            //     'no-footer-line' => null,
+            //     'footer-right' => null,
+            //     'margin-top' => 10,
+            // ];
+            // $snappy = SnappyPdf::setOptions($options);
+            // $snappy->loadHTML($view->render());
+            // return $snappy->inline();
+        }
     }
 
-    public function valoresNormales(Request $request)
+    public function generarConWkhtmltopdf($view)
     {
-        $data = TriajeValorNormal::valoresNormales($request->IdTipoSexo, $request->IdTipoEdad, $request->Edad);
-        $data2 = TriajeValorNormal::all();
-        return response()->json(['data' => $data, 'data2' => $data2]);
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->loadHTML($view);
+        $x =  $pdf->inline();
+        return $pdf->inline();
     }
 
-    public function reporteGeneral(Request $request)
+    public function generarConMpdf($view, $triaje)
     {
-        $triajes = Triaje::with([
-            'triajeDiagnosticos.diagnostico',
-            'triajeDiagnosticos.subclasificacionDx',
-        ])
-        ->latest()->get();
+        $pdf = \MPDF::loadView('emergencia::reports.triaje.ficha_ticket2', compact('triaje') );
+        // $x = $pdf->output('document.pdf');
+        $pdf->stream('document.pdf');
+    }
 
-        $view = view('emergencia::reports.triaje.general', compact('triajes'));
-        // return $view;
-        $viewExport = new ViewExport($view);
-        return $viewExport->download('Triajes' . Carbon::now()->format('U') . '.xlsx');
+    public function generarConDomPdf($view)
+    {
+        $options = new Options();
+        $options->set('isRemoteEnabled', true);
+
+        $dompdf = new Dompdf($options);
+        $dompdf->loadHtml($view);
+
+        // factor milimetro a puntos
+        $fp = "2.8452755906";
+
+        $width = 58;
+        $heigth = 200;
+        // $size = [0, 0, 80*$fp, 250*$fp];
+        // $size = [0, 0, 76*$fp, 250*$fp];
+        $size = [0, 0, $width*$fp, $heigth*$fp];
+
+        $dompdf->setPaper($size);
+        // Render the HTML as PDF
+        $dompdf->render();
+        $dompdf->stream("FichaTriaje.pdf", array("Attachment" => false));
+    }
+
+    public function admision(Triaje $triaje)
+    {
+        $triaje->load(['triajeDiagnosticos.diagnostico','ingreso']);
+        return new TriajeAdmisionResource($triaje);
     }
 }

@@ -143,7 +143,18 @@ class Paciente extends ModelSIGH {
             $this->ApellidoPaterno,
             $this->ApellidoMaterno,
             $this->PrimerNombre,
-            $this->SeguroSegundo,
+            $this->SegundoNombre,
+            $this->TercerNombre,
+        ]));
+    }
+
+
+    public function getSelectDescripcionAttribute()
+    {
+        return trim(implode(" - ", [
+            $this->ApellidosNombres,
+            'D:'.$this->NroDocumento,
+            'H:'.$this->NroHistoriaClinica,
         ]));
     }
 
