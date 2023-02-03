@@ -38,6 +38,21 @@ class CommonController extends Controller
     {
         $data = [];
         $data['tipos_nro_hc'] = TipoNumeracionHistoria::DisplaySelect();
+        $data['tipos_operacion'] = [
+            ['value' => 1, 'text' => 'NUEVO PAGO CON HC/CUENTA'],
+            ['value' => 2, 'text' => 'PAGA ORDEN EXISTENTE (SERV/FARM)'],
+            ['value' => 3, 'text' => 'ANULAR COMPROBANTE'],
+            ['value' => 4, 'text' => 'PAGAR CUENTA TOTAL (SERV/FARM)'],
+            ['value' => 5, 'text' => 'PAGOS ADMINIST/SERVICIOS INTEMEDIOS'],
+        ];
+        $data['puntos_carga'] = [
+            ['value' => 1, 'text' => 'TODOS'],
+            ['value' => 2, 'text' => 'LABORATORIO'],
+            ['value' => 3, 'text' => 'RAYOS X'],
+            ['value' => 4, 'text' => 'TOMOGRAFIA'],
+            ['value' => 5, 'text' => 'ECOG.GENERAL'],
+            ['value' => 6, 'text' => 'ECOG.OBSTETRICA'],
+        ];
 
         return $data;
     }

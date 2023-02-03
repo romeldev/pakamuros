@@ -9,18 +9,30 @@
       <v-card-title class="text-h5">SERVICIOS</v-card-title>
       <v-card-text>
         <v-row>
-          <v-col cols="12" sm="6">
+          <v-col cols="12" sm="8">
             <v-select
-              v-model="form.tipoNroHcId"
+              v-model="form.tipoOpeId"
               :items="meta['tipos_operacion']"
-              label="Tipo Historia"
+              label="Tipo Operación"
               dense
               outlined
               hide-details
-              clearable
+              :append-outer-icon="form.tipoOpeId == 2 ? 'mdi-magnify' : null"
+              @click:append-outer="searchOrden"
+            ></v-select>
+          </v-col>
+          <v-col cols="12" sm="4">
+            <v-select
+              v-model="form.ptoCargaId"
+              :items="meta['puntos_carga']"
+              label="Punto Carga"
+              dense
+              outlined
+              hide-details
             ></v-select>
           </v-col>
         </v-row>
+        <hr />
         <v-row>
           <v-col cols="12" md="4">
             <v-select
@@ -30,7 +42,7 @@
               dense
               outlined
               hide-details
-              clearable
+              :disabled="form.tipoOpeId != 1"
             ></v-select>
           </v-col>
           <v-col cols="12" md="2">
@@ -42,46 +54,48 @@
               hide-details
               clearable
               @keyup.enter="searchService"
+              :disabled="form.tipoOpeId != 1"
             ></v-text-field>
           </v-col>
           <v-col cols="12" md="3">
             <v-text-field
-              v-model="form.hc"
+              v-model="form.dni"
               label="DNI"
               dense
               outlined
               hide-details
               clearable
               @keyup.enter="searchService"
+              :disabled="form.tipoOpeId != 1"
             ></v-text-field>
           </v-col>
           <v-col cols="12" md="3">
             <v-text-field
-              v-model="form.hc"
+              v-model="form.cuentaAtencionId"
               label="N°Cuenta"
               dense
               outlined
               hide-details
               clearable
               @keyup.enter="searchService"
+              :disabled="form.tipoOpeId != 1"
             ></v-text-field>
           </v-col>
         </v-row>
         <v-row>
           <v-col cols="12" md="4">
-            <v-select
-              v-model="form.tipoNroHcId"
-              :items="meta['tipos_nro_hc']"
+            <v-text-field
+              v-model="form.orden"
               label="N°Orden"
               dense
               outlined
               hide-details
               clearable
-            ></v-select>
+            ></v-text-field>
           </v-col>
           <v-col cols="12" md="3">
             <v-text-field
-              v-model="form.hc"
+              v-model="form.serie"
               label="N°Serie"
               dense
               outlined
@@ -92,7 +106,7 @@
           </v-col>
           <v-col cols="12" md="4">
             <v-text-field
-              v-model="form.hc"
+              v-model="form.correlativo"
               label="N°Documento"
               dense
               outlined
@@ -105,8 +119,8 @@
         <v-row>
           <v-col cols="12" md="6">
             <v-select
-              v-model="form.tipoNroHcId"
-              :items="meta['tipos_nro_hc']"
+              v-model="form.planId"
+              :items="meta['tipos_plan']"
               label="Producto/Plan"
               dense
               outlined
@@ -116,7 +130,7 @@
           </v-col>
           <v-col cols="12" md="6">
             <v-text-field
-              v-model="form.hc"
+              v-model="form.receta"
               label="N°Receta"
               dense
               outlined
@@ -150,12 +164,17 @@ export default {
     form: new Form({
       id: "",
       tipoNroHcId: 1,
+      tipoOpeId: 1,
+      ptoCargaId: 1,
       hc: null,
+      dni: null,
+      cuentaAtencionId: null,
       orden: null,
       serie: null,
       correlativo: null,
       correlativo: null,
       planId: null,
+      receta: null,
     }),
   }),
   computed: {
@@ -176,6 +195,9 @@ export default {
       this.showModal = false;
       this.form.reset();
       this.form.clear();
+    },
+    searchOrden() {
+      console.log(this.form.orden);
     },
   },
 };
