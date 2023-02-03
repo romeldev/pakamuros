@@ -49,7 +49,7 @@ export default {
             search: '',
 
             form: new Form({
-                BuscarPor: 'Codigo', // Codigo, Descripcion
+                BuscarPor: 'Descripcion', // Codigo, Descripcion
                 Texto: null
             }),
 

@@ -161,7 +161,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ANAMNESIS',
+            title: 'CONSULTA RAPIDA',
             loading: false,
             saving: false,
 

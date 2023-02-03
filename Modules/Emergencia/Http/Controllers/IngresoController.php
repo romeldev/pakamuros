@@ -31,6 +31,7 @@ class IngresoController extends Controller
             'FiliacionSis',
             'signosVitales',
             'triaje',
+            'sisFiliacion',
         ]);
 
         $request->IdTriaje && $query->where('IdTriaje', $request->IdTriaje);

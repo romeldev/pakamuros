@@ -189,6 +189,17 @@
                                         ></v-text-field>
                                     </v-col>
 
+                                    <!-- CodigoAsegurado -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense
+                                            label="Codigo del Asegurado"
+                                            v-model="form.CodigoAsegurado"
+                                            hide-details="auto"
+                                            :error="form.errors.has('CodigoAsegurado')"
+                                            :error-messages="form.errors.get('CodigoAsegurado')"
+                                        ></v-text-field>
+                                    </v-col>
+
                                     <!-- FiliacionSIS -->
                                     <v-col cols="12">
                                         <v-alert outlined color="indigo" prominent border="left"
@@ -205,32 +216,32 @@
                                             color="indigo"
                                             prominent
                                             border="left"
-                                            v-if="filiacion.idSiasis"
+                                            v-if="form.Filiacion.idSiasis"
                                             class="mb-0"
                                         >
                                             <v-row no-gutters>
                                                 <v-col cols="12">
                                                     <span>
                                                         <v-icon color="indigo">mdi-hospital-building</v-icon>
-                                                        {{ filiacion.Establecimiento }}
+                                                        {{ form.Filiacion.Establecimiento }}
                                                     </span>
                                                     |
                                                     <span>
                                                         <!-- <v-icon color="indigo">mdi-google-maps</v-icon> -->
-                                                        {{ filiacion.DescEESSUbigeo }}
+                                                        {{ form.Filiacion.DescEESSUbigeo }}
                                                     </span>
                                                 </v-col>
 
                                                 <v-col cols="12" sm="6" md="4">
-                                                    FORMATO: {{ filiacion.AfiliacionNroFormato }}
+                                                    FORMATO: {{ form.Filiacion.AfiliacionNroFormato }}
                                                 </v-col>
 
                                                 <v-col cols="12" sm="6" md="4">
-                                                    IDSIASIS: {{ filiacion.idSiasis }}
+                                                    IDSIASIS: {{ form.Filiacion.idSiasis }}
                                                 </v-col>
 
                                                 <v-col cols="12" sm="6" md="4">
-                                                    F.Baja: {{ filiacion.Fbaja }}
+                                                    F.Baja: {{ form.Filiacion.Fbaja }}
                                                 </v-col>
                                             </v-row>
                                         </v-alert>
@@ -290,7 +301,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file-document',
-            title: '_INGRESO',
+            title: 'INGRESO',
             dialog: false,
             saving: false,
             loading: false,
@@ -315,6 +326,8 @@ export default {
                 Telefono: null,
                 AcompanianteNombre: null,
                 AcompanianteParentesco: null,
+
+                Filiacion: {},
             }),
 
             filiacion: {},
@@ -363,7 +376,7 @@ export default {
             this.form.ApellidoPaterno = null
             this.form.ApellidoMaterno = null
             this.form.Nombres = null
-            this.filiacion = {}
+            this.form.Filiacion = {}
         },
 
         async openForm({action='create', item=null, index=null}){
@@ -371,7 +384,6 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
-            this.filiacion = {}
 
             if(!this.loadedMeta) await this.getMeta()
 
@@ -380,11 +392,12 @@ export default {
                 // const {data} = await this.form.get(`/emergencia/ingresos/${item.IdIngreso}`)
                 // this.loading = false
                 // this.form.fill(data.data)
-
                 const itemTmp = JSON.parse(JSON.stringify(item))
                 this.form.fill(itemTmp)
 
                 this.form.FechaNacimiento = this.$moment(itemTmp.FechaNacimiento).format('YYYY-MM-DD')
+            }else {
+                console.log('seleccionar medico login')
             }
         },
 
@@ -408,6 +421,7 @@ export default {
                 const { data } = await this.form.submit(method, url)
 
                 // return
+
                 if( this.action== 'create'){
                     this.$toast('success', 'Ingreso Registrada!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
@@ -498,18 +512,18 @@ export default {
                 const filiacion = data.filiacion
                 this.form.IdSiaSis = filiacion.idSiasis
                 this.form.CodigoEstablAdscripcion = filiacion.CodigoEstablAdscripcion
-                this.filiacion = filiacion
+                this.form.Filiacion = filiacion
                 this.$refs.ConsultaFiliacion.closeForm()
             }else{
                 this.form.IdSiasis = null
                 this.form.CodigoEstablAdscripcion = null
-                this.filiacion = {}
+                this.form.Filiacion = {}
             }
         },
 
         async consultaFiliacionSis(){
             try {
-                this.filiacion = {}
+                this.form.Filiacion = {}
                 this.loadingFiliacion = true
                 const params = {
                     TipoBusqueda: 'PorDocumento',

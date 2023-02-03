@@ -131,33 +131,7 @@ class AdmisionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->stream();
     }
-
-    public function historiaOld(Atencion $atencion)
-    {
-        $data['atencion'] = $atencion;
-        $view = view('emergencia::reports.historia.index', compact('atencion'));
-        return $view;
-
-        $factor = 2.845;
-        $customPaper = [ 0, 0, 80*$factor, 140*$factor ];
-
-        $pdf = \App::make('dompdf.wrapper');
-        $pdf->setPaper($customPaper);
-        $pdf->loadHTML($view);
-        return $pdf->stream();
-    }
-
-    public function consultaTriaje(AdmisionConsultaTriajeRequest $request)
-    {
-        $triaje = Triaje::whereIn('TipoAtencion', [Triaje::TA_CONSULTA_RAPIDA, Triaje::TA_DERIVACION_SERVICIO])
-            ->where([
-                'IdTipoServicio' => Triaje::TIPO_SERVICIO_EM,
-                'IdTriaje' => $request->IdTriaje,
-            ])->first();
-
-        return new TriajeShowResource($triaje);
-    }
-
+    
     public function verificarHospitalizado(Request $request)
     {
         $data = AtencionAdmin::BuscaSiEstaHospitalizado($request->IdPaciente, 2);
@@ -203,12 +177,12 @@ class AdmisionController extends Controller
     }
 
 
-    public function historia(Request $request, Atencion $atencion)
+    public function historiaOld(Request $request, Atencion $atencion)
     {
         $jasper = new Jasper();
         try
         {
-            $atencion = Atencion::where('IdCuentaAtencion', '390536')->first();
+            // $atencion = Atencion::where('IdCuentaAtencion', '390536')->first();
             $params = [
                 'ID_ATENCION' => $atencion->IdAtencion,
                 'SUBREPORT_DIR' => base_path("resources/jasper/emergencia/")
@@ -231,6 +205,21 @@ class AdmisionController extends Controller
             // throw new \Exception("Ha ocurrido un error: ".$e->getMessage());
             throw new \Exception("Ha ocurrido un error: ".$jasper->output());
         }
+    }
+
+    public function historia(Request $request, Atencion $atencion)
+    {
+        $viewHeader = view('emergencia::reports.common.header')->render();
+        // return $viewHeader;
+
+        $view = view('emergencia::reports.historia.index', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
     }
 
 }

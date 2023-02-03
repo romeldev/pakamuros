@@ -7,17 +7,45 @@
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
         <title>Module Emergencia</title>
 
+
        {{-- Laravel Mix - CSS File --}}
        <link rel="stylesheet" href="{{ asset('/bootstrap336/css/bootstrap.min.css') }}">
 
-       <style>
-            @page { margin: 10px; }
-            body { margin: 10px; }
+
+        {{-- break page --}}
+        <style type="text/css">
+            .page {
+                overflow: hidden;
+                page-break-after: always;
+            }
+
+            .text-bold {
+                font-weight: bold;
+            }
+
+            body {
+                font-size: 16px;
+            }
+
+            /* .table-borderless > tbody > tr > td,
+            .table-borderless > tbody > tr > th,
+            .table-borderless > tfoot > tr > td,
+            .table-borderless > tfoot > tr > th,
+            .table-borderless > thead > tr > td,
+            .table-borderless > thead > tr > th {
+                border: none !important;
+            } */
+
+            .noborder td, .noborder th {
+                border: none !important;
+            }
         </style>
+
+    
 
     </head>
     <body>
-        {{-- <div class="container" style="margin-top: 10px"> --}}
+        {{-- <div class="container"> --}}
             @yield('content')
         {{-- </div> --}}
 
