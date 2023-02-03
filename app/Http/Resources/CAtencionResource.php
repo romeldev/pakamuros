@@ -16,6 +16,7 @@ class CAtencionResource extends JsonResource
     public function toArray($request)
     {
         $medico = needle($this->medico);
+        $fuenteFinaciamiento = needle($this->fuenteFinanciamiento_sgh);
         return [
             'IdAtencion'              => $this->IdAtencion,
             'IdCuentaAtencion'        => $this->IdCuentaAtencion,
@@ -28,6 +29,7 @@ class CAtencionResource extends JsonResource
             'EdadText'                => $this->EdadText,
             'medicoText'              => $medico->empleado->FullName,
             'IdFuenteFinanciamiento'  => $this->idFuenteFinanciamiento,
+            'IdTipoFinanciamiento'    => $fuenteFinaciamiento->IdTipoFinanciamiento,
             'IdSiaSis'                => needle($this->datosAdicionales)->IdSiaSis,
             'fuenteFinanciamientoText'=> $this->fuenteFinanciamientoText,
             'servicioIngresoText'     => $this->servicioIngresoText,

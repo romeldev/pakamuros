@@ -31,6 +31,11 @@ class CajaGestion extends Model
         'IdCajero' => 'integer',
     ];
 
+    public function scopeAperturada ($query)
+    {
+        return $query->where('EstadoLote', 'A');
+    }
+
     public function caja ()
     {
         return $this->belongsTo(Caja::class, 'IdCaja');
@@ -44,5 +49,16 @@ class CajaGestion extends Model
     public function cajero ()
     {
         return $this->belongsTo(User::class, 'IdCajero');
+    }
+
+    public function comprobantes ()
+    {
+        return $this->hasMany(CajaComprobantePago::class, 'IdGestionCaja');
+    }
+
+    public function comprobantesVigentes ()
+    {
+        return $this->hasMany(CajaComprobantePago::class, 'IdGestionCaja')
+            ->where('IdEstadoComprobante', 4);
     }
 }

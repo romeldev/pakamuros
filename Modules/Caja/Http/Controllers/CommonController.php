@@ -2,8 +2,10 @@
 
 namespace Modules\Caja\Http\Controllers;
 
+use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
+use Modules\Caja\Http\Resources\GestionResource;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaGestion;
 use Modules\Caja\Models\CajaTurno;
@@ -32,14 +34,39 @@ class CommonController extends Controller
         return $data;
     }
 
+    private function getMetaCRUDComprobante()
+    {
+        $data = [];
+        $data['tipos_nro_hc'] = TipoNumeracionHistoria::DisplaySelect();
+        $data['tipos_operacion'] = [
+            ['value' => 1, 'text' => 'NUEVO PAGO CON HC/CUENTA'],
+            ['value' => 2, 'text' => 'PAGA ORDEN EXISTENTE (SERV/FARM)'],
+            ['value' => 3, 'text' => 'ANULAR COMPROBANTE'],
+            ['value' => 4, 'text' => 'PAGAR CUENTA TOTAL (SERV/FARM)'],
+            ['value' => 5, 'text' => 'PAGOS ADMINIST/SERVICIOS INTEMEDIOS'],
+        ];
+        $data['puntos_carga'] = [
+            ['value' => 1, 'text' => 'TODOS'],
+            ['value' => 2, 'text' => 'LABORATORIO'],
+            ['value' => 3, 'text' => 'RAYOS X'],
+            ['value' => 4, 'text' => 'TOMOGRAFIA'],
+            ['value' => 5, 'text' => 'ECOG.GENERAL'],
+            ['value' => 6, 'text' => 'ECOG.OBSTETRICA'],
+        ];
+
+        return $data;
+    }
+
     public function getCajaAperturada()
     {
         try {
             $idCajero         = auth()->user()->IdEmpleado;
-            $cajaGestion      = CajaGestion::where('IdCajero', $idCajero)->where('EstadoLote', 'A')->orderBy('FechaApertura', 'desc')->first();
+            $cajaGestion      = CajaGestion::with('caja', 'turno')
+                ->where('IdCajero', $idCajero)
+                ->where('EstadoLote', 'A')
+                ->orderBy('FechaApertura', 'desc')->first();
             if ($cajaGestion) {
-                $caja             = Caja::find($cajaGestion->IdCaja);
-                $cajaGestion->Descripcion = $caja->Descripcion;
+                $cajaGestion = new GestionResource($cajaGestion);
                 return response()->json($cajaGestion);
             } else {
                 throw new \Exception("No cuenta con una caja aperturada en este momento.");

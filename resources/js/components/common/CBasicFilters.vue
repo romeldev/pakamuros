@@ -2,7 +2,7 @@
   <div class="row">
     <div class="col-md-12 col-lg-12 col-xl-12">
       <div class="row justify-content-between">
-        <div class="col-md-10 py-1">
+        <div class="col-md-8 py-1">
           <div class="form-group my-0">
             <v-chip label outlined>
               <v-icon left> mdi-label </v-icon>
@@ -27,9 +27,8 @@
             </template>
           </div>
         </div>
-        <div class="col-md-2 py-1 text-right" v-if="create">
-          <div class="form-group my-0">
-            <slot name="optButtons">
+        <div class="col-md-4 py-1 text-right" v-if="create">
+          <slot name="optButtons">
               <v-btn
                 small
                 color="primary"
@@ -39,7 +38,6 @@
                 AGREGAR
               </v-btn>
             </slot>
-          </div>
         </div>
       </div>
       <div class="row mt-2" v-if="see_more">

@@ -107,7 +107,7 @@
                                 value="0"
                               />
                               <label class="form-check-label" for="cf_boleta">
-                                Externo (Con Boleta)
+                                Particular (Con Boleta)
                               </label>
                             </div>
                           </legend>
@@ -834,6 +834,13 @@ export default {
     cargaSearchNroCuenta(data) {
       let paciente = data.paciente;
       let atencion = data.atencion;
+      if (atencion.IdTipoFinanciamiento == 1) {
+        this.cleanForm();
+        return this.$store.dispatch("SHOW_WARNING", {
+          message:
+            "LOS PACIENTES PARTICULARES SE INGRESAN MEDIANTE LA OPCION PARTICULAR(CON BOLETA)",
+        });
+      }
       this.form.innerAssignForm(paciente);
       this.form.IdMedicoTratante = atencion.IdMedicoIngreso;
       this.paciente.innerAssignForm(data.paciente);
