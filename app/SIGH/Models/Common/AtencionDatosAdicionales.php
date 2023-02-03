@@ -79,4 +79,8 @@ class AtencionDatosAdicionales extends ModelSIGH {
     {
         return $this->belongsTo(Establecimiento::class, 'IdEstablecimientoDestino', 'IdEstablecimiento')->withDefault();
     }
+
+    public function sisFiliacion() {
+        return $this->belongsTo(SisFiliacion::class, 'IdSiaSis', 'idSiasis')->withDefault();
+    }
 }

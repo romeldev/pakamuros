@@ -5,7 +5,7 @@
             <v-spacer></v-spacer>
         </v-card-subtitle>
         <v-card-text class="pa-0">
-          
+
             <BuscadorDiagnostico ref="BuscadorDiagnostico" class="px-3 py-2" @selected="addItem" />
 
             <v-data-table dense
@@ -17,6 +17,17 @@
                 hide-default-footer
                 :loading="loading"
             >
+
+                <template v-slot:[`item.Diagnostico`]="{ item, index }" >
+                    <span>{{ item.Diagnostico }}</span>
+                    <v-icon color="error"
+                        v-if="form.errors.has(`diagnosticos.${index}.IdDiagnostico`)"
+                        :title="form.errors.get(`diagnosticos.${index}.IdDiagnostico`)"
+                    >
+                        mdi-alert-circle-outline
+                    </v-icon>
+                </template>
+
                 <template v-slot:[`item.IdSubclasificacionDx`]="{ item, index }" >
                     <select
                         v-model="item.IdSubclasificacionDx"
@@ -61,6 +72,11 @@
                     </v-btn>
                 </template>
             </v-data-table>
+
+            <ErrorMessage
+                v-if="form.errors.has('diagnosticos')"
+                :message="form.errors.get('diagnosticos')"
+            />
         </v-card-text>
     </v-card>
 </template>

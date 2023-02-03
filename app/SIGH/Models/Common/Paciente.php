@@ -377,4 +377,13 @@ class Paciente extends ModelSIGH {
         }
         return null;
     }
+
+    public function getUbigeoDomicilioAttribute() 
+    {
+        return implode(' - ', [
+            $this->DistritoDomicilio->Nombre,
+            $this->DistritoDomicilio->Provincia->Nombre,
+            $this->DistritoDomicilio->Provincia->Departamento->Nombre,
+        ]);
+    }
 }

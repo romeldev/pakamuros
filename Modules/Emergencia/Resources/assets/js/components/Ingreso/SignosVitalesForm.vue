@@ -13,6 +13,8 @@
                 <v-row>
                     <v-col cols="12" sm="4">
                         <InfoPaciente :pre-admision="ingreso" :loading="loading" />
+
+                        <InfoFiliacion :filiacion="filiacion" :loading="loading" class="mt-3" />
                     </v-col>
                     <v-col cols="12" sm="8">
                         <v-row>
@@ -152,10 +154,12 @@
 
 <script>
 import InfoPaciente from './InfoPaciente.vue'
+import InfoFiliacion from './InfoFiliacion.vue'
 
 export default {
     components: {
         InfoPaciente,
+        InfoFiliacion,
     },
 
     data() {
@@ -190,6 +194,7 @@ export default {
             action: null,
 
             ingreso: {},
+            filiacion: {},
 
             PESO: 1,    //no
             TALLA: 2,   //no
@@ -289,6 +294,7 @@ export default {
             if(!this.loadedMeta) await this.getMeta()
 
             this.ingreso = ingreso
+            this.filiacion = ingreso.Filiacion
 
             if(action!='create'){
                 this.loading = true
@@ -307,6 +313,9 @@ export default {
             this.item = null
             this.index = null
             this.dialog = false
+
+            this.ingreso = {}
+            this.filiacion = {}
         },
 
         async onSubmit() {

@@ -19,6 +19,9 @@
                             <v-col cols="12">
                                 <InfoSignosVitales ref="InfoSignosVitales" :pre-admision="ingreso"/>
                             </v-col>
+                            <v-col cols="12">
+                                <InfoFiliacion :filiacion="filiacion" :loading="loading"/>
+                            </v-col>
                         </v-row>
                     </v-col>
                     <v-col  cols="12" sm="8">
@@ -170,6 +173,7 @@
 import Diagnosticos from './TriajeDiagnosticos.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoSignosVitales from './InfoSignosVitales.vue'
+import InfoFiliacion from './InfoFiliacion.vue'
 
 export default {
 
@@ -181,6 +185,7 @@ export default {
         Diagnosticos,
         InfoPaciente,
         InfoSignosVitales,
+        InfoFiliacion,
     },
 
     data() {
@@ -229,6 +234,7 @@ export default {
             loadingMedicos: false,
 
             printing: false,
+            filiacion: {},
         }
     },
 
@@ -326,12 +332,15 @@ export default {
             if(!this.loadedMeta) this.getMeta()
 
             this.ingreso = JSON.parse(JSON.stringify(ingreso))
+            this.filiacion = this.ingreso.Filiacion
+
+            console.log('ingreso', this.ingreso)
 
             this.$nextTick(() => {
                 this.$refs.InfoSignosVitales.getData(this.ingreso.IdSigno)
             })
 
-            this.getMedicosPorServicio(ingreso.IdServicioTriaje)
+            await this.getMedicosPorServicio(ingreso.IdServicioTriaje)
 
             if(action!='create'){
                 this.loading = true
@@ -345,13 +354,11 @@ export default {
 
             }else {
                 this.form.IdIngreso = ingreso.IdIngreso
+                this.autoSelectMedico()
             }
-
-            this.autoSelectMedico()
         },
 
         autoSelectMedico() {
-            // seleccionar medico en automatico
             const IdEmpleadoMedico = this.$store.getters.GET_USER_ID
             const foundEmpleadoMedico = this.medicos.find(x => x.value==IdEmpleadoMedico)
             if( foundEmpleadoMedico) {
@@ -366,6 +373,8 @@ export default {
             this.item = null
             this.index = null
             this.dialog = false
+            this.filiacion = {}
+            this.ingreso = {}
         },
 
         async onSubmit() {

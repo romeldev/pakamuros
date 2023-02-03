@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Resources;
 
+use App\Http\Resources\ConsultaFiliacionSisResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class IngresoResource extends JsonResource
@@ -44,6 +45,8 @@ class IngresoResource extends JsonResource
             'IdSigno' => $this->SignosVitales->IdSigno,
             'IdTriaje' => $this->Triaje->IdTriaje,
             'IdAtencion' => $this->Triaje->IdAtencion,
+
+            'Filiacion' => $this->sisFiliacion->idSiasis? new ConsultaFiliacionSisResource($this->sisFiliacion): (object)[]
         ];
     }
 }

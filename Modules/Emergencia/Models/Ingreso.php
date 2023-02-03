@@ -94,6 +94,11 @@ class Ingreso extends ModelBase {
         ]));
     }
 
+    public function sisFiliacion()
+    {
+        return $this->belongsTo(SisFiliacion::class, 'IdSiaSis', 'idSiasis')->withDefault();
+    }
+
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();

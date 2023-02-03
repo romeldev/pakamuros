@@ -32,12 +32,14 @@ class TriajeRequest extends FormRequest
             'IdTipoGravedad' => 'required',
             'IdCausaExternaMorbilidad' => 'required',
             'MotivoConsulta' => 'required',
-
-            'diagnosticos' => 'required|array|min:1',
-            'diagnosticos.*.IdDiagnostico' => 'required|integer',
-            'diagnosticos.*.IdSubclasificacionDx' => 'required|integer',
-            'diagnosticos.*.IdOrdenDx' => 'required|integer',
         ];
+
+        if($this->TipoAtencion != Triaje::TA_ALTA_DIRECTA){
+            $rules['diagnosticos'] = 'required|array|min:1';
+            $rules['diagnosticos.*.IdDiagnostico'] = 'required|integer';
+            $rules['diagnosticos.*.IdSubclasificacionDx'] = 'required|integer';
+            $rules['diagnosticos.*.IdOrdenDx'] = 'required|integer';
+        }
 
         if($this->TipoAtencion==Triaje::TA_DERIVACION_SERVICIO){
             $rules['IdServicio'] = 'required';
