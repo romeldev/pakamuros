@@ -98,7 +98,7 @@ class TriajeController extends Controller
 
         $view = view('emergencia::reports.triaje.ficha_ticket', compact('triaje'));
 
-        return $view;
+        // return $view;
 
         if($format=="html"){
             return $view;
