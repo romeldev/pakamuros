@@ -38,6 +38,9 @@
     $ingreso = $triaje->ingreso;
     $sv = $ingreso->signosVitales;
 
+    $filiacion = $ingreso->sisFiliacion;
+
+
 @endphp
 
 
@@ -69,6 +72,13 @@
         <tr>
             <td>{{ $ingreso->docIdentidad->Descripcion }}: {{ $ingreso->NroDocumento }}</td>
         </tr>
+
+        @if ($filiacion->idSiasis)
+            <tr>
+                <td>SIS: {{ $filiacion->AfiliacionTipoFormato }} - {{ $filiacion->AfiliacionNroFormato }}</td>
+            </tr>
+        @endif
+
         <tr>
             <td class="text-bold" style="padding-top: 10px;">2. SIGNOS VITALES</td>
         </tr>

@@ -33,8 +33,8 @@ class SignosVitalesRequest extends FormRequest
             'Sato2' => ['required', 'numeric' ],
             'Fc' => ['required', 'numeric' ],
             'Fr' => ['required', 'numeric' ],
-            'PresionSistolica' => ['required', 'numeric' ],
-            'PresionDiastolica' => ['required', 'numeric' ],
+            'PresionSistolica' => ['nullable', 'numeric' ],
+            'PresionDiastolica' => ['nullable', 'numeric' ],
         ];
 
         $rules = $this->validarValoresNormales($rules);
