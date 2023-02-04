@@ -126,7 +126,7 @@ class Ingreso extends ModelBase {
 
     public function usuario()
     {
-        return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdUsuario')->withDefault();
+        return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado')->withDefault();
     }
 
     public function origenAtencion()
