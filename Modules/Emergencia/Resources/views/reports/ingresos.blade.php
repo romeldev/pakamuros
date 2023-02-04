@@ -27,8 +27,7 @@
             @foreach ($triajes as $key => $triaje)
 
                 @php
-                    $atencion = $triaje->Ingreso->Atencion;
-
+                    $atencion = $triaje->Atencion;
                     $historia = $atencion->IdPaciente? $atencion->Paciente->NroHistoriaClinica: '';
                 @endphp
 
@@ -42,7 +41,7 @@
                     <td>{{ $triaje->Ingreso->ApellidosNombres }}</td>
                     <td>
                         @foreach ($triaje->TriajeDiagnosticos as $tDiagnostico)
-                        {{ $tDiagnostico->Diagnostico->Codigo }} - {{ $tDiagnostico->Diagnostico->Descripcion }} <br>
+                            {{ $tDiagnostico->Diagnostico->Codigo }} - {{ $tDiagnostico->Diagnostico->Descripcion }} <br>
                         @endforeach
                     </td>
                     <td>{{ $triaje->Usuario->ApellidosNombres }}</td>

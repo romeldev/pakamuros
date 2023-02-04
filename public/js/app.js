@@ -343572,9 +343572,20 @@ if (token) {
 
 
 window.Pusher = __webpack_require__(/*! pusher-js */ "./node_modules/pusher-js/dist/web/pusher.js");
-if (false) {} else {
-  console.warn('sockets desactivados!');
-}
+if (true) {
+  window.Echo = new laravel_echo__WEBPACK_IMPORTED_MODULE_1__["default"]({
+    broadcaster: 'pusher',
+    key: "a780fbb9fdb4016bd2e7",
+    cluster: "eu",
+    wsHost: window.location.hostname,
+    wsPort: 6001,
+    //wssPort: 6001,
+    disableStats: true,
+    encrypted: false,
+    //enabledTransports: ['ws','wss'],
+    enabledTransports: ['ws']
+  });
+} else {}
 
 /***/ }),
 
@@ -354694,8 +354705,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! D:\developer\laragon\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! D:\developer\laragon\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })
