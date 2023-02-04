@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Exports\TriajeExport;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Servicio;
@@ -12,7 +13,9 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Resources\ReporteAtencionServicioIngreso;
 use Illuminate\Support\Facades\Validator;
-
+use Maatwebsite\Excel\Facades\Excel;
+use Modules\Emergencia\Http\Resources\ReporteTriajeResource;
+use Modules\Emergencia\Models\Triaje;
 
 class ReporteController extends Controller
 {
@@ -83,5 +86,40 @@ class ReporteController extends Controller
         return response()->json(['data' => $data]);
     }
 
+    public function ingresos(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'desdeFecha' => 'required|date',
+            'hastaFecha' => 'required|date',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
 
+        $desdeFecha = Carbon::parse($request->desdeFecha);
+        $hastaFecha = Carbon::parse($request->hastaFecha);
+
+        $triajes = Triaje::with([
+            'Ingreso.Atencion.Paciente',
+            'Ingreso.Usuario',
+            'Ingreso.SisFiliacion',
+            'Servicio',
+            'Usuario',
+            'TriajeDiagnosticos.Diagnostico',
+            'TriajeDiagnosticos.SubclasificacionDx',
+            'TriajeDiagnosticos.OrdenDx',
+        ])
+        ->where('FechaCreacion', '>=', $desdeFecha->format('d-m-Y H:i'))
+        ->where('FechaCreacion', '<=', $hastaFecha->format('d-m-Y H:i'))
+        ->orderBy('FechaCreacion')
+        ->get();
+
+        if($request->format=='pdf'){
+            $view = view('emergencia::reports.ingresos', ['triajes' => $triajes]);
+            // return $view;
+
+            return Excel::download(new TriajeExport($view), 'triajes.xlsx');
+
+        }else {
+            return ReporteTriajeResource::collection($triajes);
+        }
+    }
 }

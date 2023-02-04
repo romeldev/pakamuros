@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Servicio;
@@ -104,6 +105,11 @@ class Triaje extends ModelBase {
     {
         $this->triajeDiagnosticos()->delete();
         return $this->delete();
+    }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function saveData($request)

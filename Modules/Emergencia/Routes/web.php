@@ -154,7 +154,5 @@ Route::prefix('emergencia')->group(function() {
     Route::get('reporte/atencion-servicios-ingreso', 'ReporteController@atencionServiciosIngreso');
     Route::get('reporte/altas-atencion', 'ReporteController@altasAtencion');
     Route::get('reporte/ocupacion-camas', 'ReporteController@ocupacionCamas');
-
-
-
+    Route::get('reporte/ingresos', 'ReporteController@ingresos');
 });
