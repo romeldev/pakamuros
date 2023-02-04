@@ -107,8 +107,8 @@ class ReporteController extends Controller
             'TriajeDiagnosticos.SubclasificacionDx',
             'TriajeDiagnosticos.OrdenDx',
         ])
-        // ->where('FechaCreacion', '>=', $desdeFecha->format('d-m-Y H:i'))
-        // ->where('FechaCreacion', '<=', $hastaFecha->format('d-m-Y H:i'))
+        ->where('FechaCreacion', '>=', $desdeFecha->format('d-m-Y H:i'))
+        ->where('FechaCreacion', '<=', $hastaFecha->format('d-m-Y H:i'))
         ->orderBy('FechaCreacion')
         ->get();
 
