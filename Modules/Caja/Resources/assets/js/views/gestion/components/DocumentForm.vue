@@ -136,7 +136,7 @@
               outlined
               hide-details
               clearable
-              @keyup.enter="searchService"
+              @keyup.enter="searchReceta(form.receta)"
             ></v-text-field>
           </v-col>
         </v-row>
@@ -185,6 +185,7 @@ export default {
   methods: {
     ...mapActions({
       fetchComprobanteCRUD: "caja/config/FETCH_COMPROBANTE_CRUD",
+      fetchCommon: "caja/config/FETCH_TO_COMMON",
     }),
     open(data) {
       this.showModal = true;
@@ -198,6 +199,14 @@ export default {
     },
     searchOrden() {
       console.log(this.form.orden);
+    },
+    searchReceta(receta) {
+      try {
+        let values = { service: "getReceta", params: { idReceta: receta } };
+        this.fetchCommon(values).then((res) => {
+          console.log(res);
+        });
+      } catch (error) {}
     },
   },
 };

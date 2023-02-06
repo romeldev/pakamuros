@@ -5,6 +5,7 @@ namespace Modules\Caja\Http\Controllers;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Modules\Caja\Http\Resources\GestionResource;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaGestion;
@@ -97,5 +98,12 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function getReceta(Request $request)
+    {
+        $idReceta = $request->idReceta;
+        $receta = DB::connection("sqlsrv_sigh")->select("exec RecetasConCabeceraYdetalleSoloCpt ? ", [$idReceta]);
+        return response()->json($receta);
     }
 }
