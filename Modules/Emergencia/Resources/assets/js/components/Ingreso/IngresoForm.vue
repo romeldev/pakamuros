@@ -193,24 +193,16 @@
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense
                                             label="Codigo del Asegurado"
-                                            v-model="form.CodigoAsegurado"
+                                            v-model="form.Filiacion.CodigoAsegurado"
                                             hide-details="auto"
                                             :error="form.errors.has('CodigoAsegurado')"
                                             :error-messages="form.errors.get('CodigoAsegurado')"
+                                            disabled
                                         ></v-text-field>
                                     </v-col>
 
                                     <!-- FiliacionSIS -->
                                     <v-col cols="12">
-                                        <v-alert outlined color="indigo" prominent border="left"
-                                            v-if="loadingFiliacion"
-                                            class="mb-0 text-center"
-                                        >
-                                            <span class="text-h6">
-                                                   Buscando Filiacion SIS...
-                                                </span>
-                                        </v-alert>
-
                                         <v-alert
                                             outlined
                                             color="indigo"
@@ -261,6 +253,11 @@
                     Ticket
                 </v-btn>
                 <v-spacer></v-spacer>
+
+                <span class="red--text mr-3" v-if="loadingFiliacion">
+                    <b>Buscar filiacion...</b>
+                </span>
+
                 <v-btn color="primary"
                     @click="onSubmit()"
                     v-if="action=='create'"
@@ -513,6 +510,7 @@ export default {
                 this.form.IdSiaSis = filiacion.idSiasis
                 this.form.CodigoEstablAdscripcion = filiacion.CodigoEstablAdscripcion
                 this.form.Filiacion = filiacion
+                this.form.CodigoAsegurado = filiacion.CodigoAsegurado
                 this.$refs.ConsultaFiliacion.closeForm()
             }else{
                 this.form.IdSiasis = null
@@ -525,13 +523,19 @@ export default {
             try {
                 this.form.Filiacion = {}
                 this.loadingFiliacion = true
-                const params = {
-                    TipoBusqueda: 'PorDocumento',
-                    TipoDocumento: this.form.IdDocIdentidad,
-                    NroDocumento: this.form.NroDocumento,
-                }
-                const { data } = await axios.get('/buscar/filiacion-sis', {params})
-                this.handleConsultaFiliacion(data)
+                // const params = {
+                //     TipoBusqueda: 'PorDocumento',
+                //     TipoDocumento: this.form.IdDocIdentidad,
+                //     NroDocumento: this.form.NroDocumento,
+                // }
+                // const { data } = await axios.get('/buscar/filiacion-sis', {params})
+                // this.handleConsultaFiliacion(data)
+
+                this.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorDocumento'
+                this.$refs.ConsultaFiliacion.form.TipoDocumento = this.form.IdDocIdentidad
+                this.$refs.ConsultaFiliacion.form.NroDocumento = this.form.NroDocumento
+                await this.$refs.ConsultaFiliacion.getData();
+                this.$refs.ConsultaFiliacion.clickAccept();
             } catch (error) {
                 this.$toast('error', 'Error al consultar la filiacion.')
             } finally {

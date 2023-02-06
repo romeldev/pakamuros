@@ -55,6 +55,16 @@ class Cama extends ModelSIGH {
         return $this->belongsTo(EstadoCama::class, 'IdEstadoCama', 'IdEstadoCama')->withDefault();
     }
 
+    public function servicioPropietario()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicioPropietario', 'IdServicio')->withDefault();
+    }
+
+    public function servicioUbicacionActual()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicioUbicacionActual', 'IdServicio')->withDefault();
+    }
+
     public function tipoCama()
     {
         return $this->belongsTo(TipoCama::class, 'IdTiposCama', 'IdTipoCama')->withDefault();

@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Resources;
 
+use App\SIGH\Models\Common\AtencionDiagnostico;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class AtencionInfoResource extends JsonResource
@@ -14,14 +15,6 @@ class AtencionInfoResource extends JsonResource
      */
     public function toArray($request)
     {
-        $this->load([
-            'estancias.servicio',
-            'estancias.medicoEnvia.empleado',
-            'estancias.medicoRecibe.empleado',
-            'estancias.cama',
-            'estancias.diagnostico',
-        ]);
-
         return [
             'IdPaciente' => $this->IdPaciente,
 
@@ -93,13 +86,19 @@ class AtencionInfoResource extends JsonResource
             'MedicoIngreso' => needle($this->medicoIngreso->empleado)->ApellidosNombres,
             'Gravedad' => $this->gravedad->Descripcion,
             'EstablecimientoOrigen' => needle($this->datosAdicionales->establecimientoOrigen)->Nombre,
-            'FuentaFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,
+            'FuenteFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,
             'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
             'TipoReferenciaOrigen' => $this->datosAdicionales->tipoReferenciaOrigen->Descripcion,
+            'CodigoAsegurado' => $this->datosAdicionales->sisFiliacion->CodigoAsegurado,
 
             'estancias' => EstanciaResource::collection($this->estancias->sortByDesc('Secuencia')),
 
             'paciente' => new PacienteShowResource($this->paciente),
+
+
+            'diagnosticos' => AtencionDiagnosticoResource::collection($this->atencionDiagnosticos),
+
+            'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
         ];
     }
 }

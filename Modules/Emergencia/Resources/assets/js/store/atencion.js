@@ -31,9 +31,13 @@ export default {
 
     getters: {
         GET_APPNAME: (state) => state.appname,
+
         GET_ESTANCIA_ACTUAL: (state) => {
             return state.estancias.at(0) ||{}
-            // return state.estancias.at(-1) ||{}
+        },
+
+        GET_ESTANCIA_INGRESO: (state) => {
+            return state.estancias.at(-1) ||{}
         }
     },
 
@@ -137,6 +141,7 @@ export default {
             }).then( data => {
                 commit('SET_ATENCION', data)
                 commit('SET_ESTANCIAS', data.estancias)
+                commit('SET_DIAGNOSTICOS', data.diagnosticos)
                 // dispatch('getEstancias')
             })
         },

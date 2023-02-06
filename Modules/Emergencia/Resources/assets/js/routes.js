@@ -38,7 +38,7 @@ export default [
         children: [
             {
                 path: "",
-                redirect: "admision",
+                redirect: "filiacion",
                 name: "emer.atencion.index",
             },
             {

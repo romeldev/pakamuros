@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined :loading="loading">
+    <v-card outlined :loading="loading" color="blue lighten-4">
         <v-card-subtitle class="py-2">
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}

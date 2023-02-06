@@ -128,6 +128,13 @@
             <td>{{ $triaje->causaEM->Descripcion }}</td>
         </tr>
 
+        <tr>
+            <td class="text-bold" style="padding-top: 10px;">7. SERVICIO DE ATENCION</td>
+        </tr>
+        <tr>
+            <td>{{ $triaje->servicio->Nombre }}</td>
+        </tr>
+
         <tr class="text-right text-italic">
             <td>Fecha: {{ $triaje->FechaCreacion->format('d/m/Y') }}</td>
         </tr>

@@ -21,8 +21,6 @@ use App\SIGH\SIGHSis\ReglasFacturacion;
 use Carbon\Carbon;
 use Modules\Emergencia\Models\Triaje;
 
-use App\Services\sghTipoServicio;
-
 class AtencionAdmin extends Atencion {
 
     public $fechaHoraIngreso;
@@ -81,6 +79,29 @@ class AtencionAdmin extends Atencion {
         $this->saveTriaje();
 
         // dd('ok');
+    }
+
+    public function copyToTriajeCe($sv)
+    {
+        // dd($sv->toArray());
+        if($this->triajeCe->TriajeFecha==null){
+            $this->triajeCe->NroHistoriaClinica = $this->NroHistoria;
+            $this->triajeCe->TriajeFecha = now();
+            $this->triajeCe->TriajeEdad = $this->EdadAnios;
+            $this->triajeCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
+        }
+
+        $this->triajeCe->TriajePresion = $sv->Presion;
+        $this->triajeCe->TriajeTalla = $sv->Talla;
+        $this->triajeCe->TriajeTemperatura = $sv->Temp;
+        $this->triajeCe->TriajePeso = $sv->Peso;
+        $this->triajeCe->TriajePulso = $sv->Pulso;
+        $this->triajeCe->TriajeFrecRespiratoria = $sv->Fr;
+        $this->triajeCe->TriajeFrecCardiaca = $sv->Fc;
+        $this->triajeCe->TriajeSaturacion = $sv->Sato2;
+        $this->triajeCe->TriajeIdUsuario = $sv->IdUsuario;
+        $this->triajeCe->save();
+        // dd('triajeCe', $this->triajeCe->toArray());
     }
 
     public function updateData($request)
@@ -156,6 +177,8 @@ class AtencionAdmin extends Atencion {
 
             $triaje->IdAtencion = $this->IdAtencion;
             $triaje->save();
+
+            $this->copyToTriajeCe($triaje->ingreso->signosVitales);
 
             return $atencionDiagnosticos;
         }

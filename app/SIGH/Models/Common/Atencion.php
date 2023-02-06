@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
+use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Enfermeria\Visita;
 use App\SIGH\Models\Facturacion\OrdenServicio;
 use App\SIGH\Models\Maestra\Edad;
@@ -165,6 +166,11 @@ class Atencion extends ModelSIGH {
     public function atencionCe()
     {
         return $this->hasOne(AtencionCe::class, 'idAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function triajeCe()
+    {
+        return $this->hasOne(TriajeCe::class, 'idAtencion', 'IdAtencion')->withDefault();
     }
 
     public function triajeIngreso()

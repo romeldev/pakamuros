@@ -127,6 +127,18 @@ class SisFiliacion extends ModelEXT {
         return null;
     }
 
+    public function getCodigoAseguradoAttribute()
+    {
+        if($this->AfiliacionNroFormato){
+            return implode('-', [
+                $this->AfiliacionDisa,
+                $this->AfiliacionTipoFormato,
+                $this->AfiliacionNroFormato
+            ]);
+        }
+        return null;
+    }
+
     public static function buscarPorPaciente($primerNombre, $segundoNombre, $apellidoPaterno, $apellidoMaterno, $fechaNacimiento): ?SisFiliacion
     {
         $nombres = trim(implode(' ', [$primerNombre, $segundoNombre]));

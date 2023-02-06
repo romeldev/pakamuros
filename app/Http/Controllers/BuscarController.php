@@ -9,6 +9,7 @@ use App\Http\Resources\BuscarPacienteResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
 use App\Models\SisFiliacion as ModelsSisFiliacion;
+use App\Services\Identidad;
 use App\Services\SISFiliacionService;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
@@ -22,6 +23,7 @@ use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Farmacia\Saldo;
 use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
@@ -52,10 +54,11 @@ class BuscarController extends Controller
 
     public function searchPersona(Request $request)
     {
-        $request->validate([
+        $validator = Validator::make($request->all(), [
             'IdDocIdentidad' => 'required',
             'NroDocumento' => 'required',
         ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         // consulta en base de datos local
         $paciente = Paciente::where([
@@ -70,6 +73,19 @@ class BuscarController extends Controller
         }
 
         return response()->json(['data' => $paciente]);
+    }
+
+    public function buscarIdentidad(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdDocIdentidad' => 'required',
+            'NroDocumento' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = Identidad::buscar($request->IdDocIdentidad, $request->NroDocumento);
+
+        return response()->json(['data' => $data]);
     }
 
     public function searchUbigeo(Request $request)
@@ -906,5 +922,4 @@ class BuscarController extends Controller
 
         return BuscarPacienteResource::collection($data);
     }
-
 }
