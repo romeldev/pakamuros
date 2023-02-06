@@ -125,7 +125,7 @@
               dense
               outlined
               hide-details
-              clearable
+              readonly
             ></v-select>
           </v-col>
           <v-col cols="12" md="6">
@@ -166,6 +166,7 @@ export default {
       tipoNroHcId: 1,
       tipoOpeId: 1,
       ptoCargaId: 1,
+      planId: 4,
       hc: null,
       dni: null,
       cuentaAtencionId: null,
@@ -173,7 +174,6 @@ export default {
       serie: null,
       correlativo: null,
       correlativo: null,
-      planId: null,
       receta: null,
     }),
   }),

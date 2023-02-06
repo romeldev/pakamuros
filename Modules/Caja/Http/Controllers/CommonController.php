@@ -53,6 +53,12 @@ class CommonController extends Controller
             ['value' => 5, 'text' => 'ECOG.GENERAL'],
             ['value' => 6, 'text' => 'ECOG.OBSTETRICA'],
         ];
+        $data['tipos_plan'] = [
+            ['value' => 1, 'text' => 'CLINICAS PAGANTES'],
+            ['value' => 2, 'text' => 'LEY DE EMERGENCIA'],
+            ['value' => 3, 'text' => 'PART.EME-HOSP'],
+            ['value' => 4, 'text' => 'PARTICULAR'],
+        ];
 
         return $data;
     }
