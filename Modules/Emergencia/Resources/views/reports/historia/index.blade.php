@@ -10,15 +10,14 @@
 
     $sisFiliacion = $atencion->datosAdicionales->sisFiliacion;
 
-    $codigoAsegurado = $sisFiliacion->AfiliacionNroFormato? $sisFiliacion->AfiliacionTipoFormato.'-'.$sisFiliacion->AfiliacionNroFormato : '';
+    $codigoAsegurado = $sisFiliacion->CodigoAsegurado;
 
     $blank = '<div style="height:25px; width:100px; background-color:white;"></div>';
-
 @endphp
 
 <style>
-    
-    </style>
+
+</style>
 
 <div class="row">
     <div class="col-xs-12 text-center text-bold" style="font-size: 18px; margin-bottom: 20px">
@@ -28,6 +27,10 @@
     {{-- Datos Admision --}}
     <div class="col-xs-6">
         <table class="table table-condensed noborder" style="margin-bottom: 0px;">
+            <tr>
+                <th width="180px;">Cuenta</th>
+                <td>{{ $atencion->IdCuenta }}</td>
+            </tr>
             <tr>
                 <th width="180px;">Financiamiento</th>
                 <td>{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
@@ -56,7 +59,6 @@
                 <th>Acompañante</th>
                 <td>{{ $atencion->DatosAdicionales->NombreAcompaniante }}</td>
             </tr>
-
             <tr>
                 <th>Codigo del asegurado</th>
                 <td>{{ $codigoAsegurado }}</td>

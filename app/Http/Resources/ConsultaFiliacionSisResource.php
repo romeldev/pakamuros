@@ -44,6 +44,9 @@ class ConsultaFiliacionSisResource extends JsonResource
                 $this->distritoDomicilio->provincia->departamento->Nombre
             ]),
 
+            'CodigoAsegurado' => $this->CodigoAsegurado,
+
+
             // RELACIONES
             'Establecimiento' => $this->establecimiento->Nombre,
             // 'DistritoDomicilio' => $this->distritoDomicilio->Nombre,

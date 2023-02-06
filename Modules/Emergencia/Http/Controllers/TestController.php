@@ -58,16 +58,20 @@ use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Support\Facades\Http;
 use Modules\Emergencia\Events\NuevaSolicitudInterconsulta;
 use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Negocios\AtencionAdmin;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
 
-        $atencion = Atencion::where('IdCuentaAtencion', 400077)->first();
+        $atencion = AtencionAdmin::where('IdCuentaAtencion', 400077)->first();
 
+        $triaje = $atencion->triajeIngreso;
 
-        dd($atencion->estanciaActual);
+        $sv = $triaje->ingreso->signosVitales;
+
+        $atencion->copyToTriajeCe($sv);
     }
 
     public function revertirAlta()

@@ -15,7 +15,7 @@
                     <v-col cols="12" sm="6" md="4">
                         <v-select dense
                             :items="documentos"
-                            label="Doc.Tipo"
+                            :label="`Doc.Tipo ${form.madreTipoDocumento}`"
                             v-model="form.madreTipoDocumento"
                             hide-details="auto"
                             :error="form.errors.has('madreTipoDocumento')"
@@ -26,11 +26,15 @@
                     <v-col cols="12" sm="6" md="4">
                         <v-text-field dense
                             type="number"
-                            label="Doc.Tipo"
+                            label="N° Documento"
                             v-model="form.madreDocumento"
                             hide-details="auto"
                             :error="form.errors.has('madreDocumento')"
                             :error-messages="form.errors.get('madreDocumento')"
+                            :loading="loadingPersona=='madre'"
+                            :append-icon="canSearch('madre')? 'mdi-magnify': ''"
+                            @click:append="buscarPersona('madre')"
+                            @keyup.enter="buscarPersona('madre')"
                         ></v-text-field>
                     </v-col>
                     <!-- madreApellidoPaterno -->
@@ -92,11 +96,15 @@
                     <v-col cols="12" sm="6" md="4">
                         <v-text-field dense
                             type="number"
-                            label="Doc.Tipo"
+                            label="N° Documento"
                             v-model="form.padreDocumento"
                             hide-details="auto"
                             :error="form.errors.has('padreDocumento')"
                             :error-messages="form.errors.get('padreDocumento')"
+                            :loading="loadingPersona=='padre'"
+                            :append-icon="canSearch('padre')? 'mdi-magnify': ''"
+                            @click:append="buscarPersona('padre')"
+                            @keyup.enter="buscarPersona('padre')"
                         ></v-text-field>
                     </v-col>
                     <!-- padreApellidoPaterno -->
@@ -155,7 +163,47 @@ export default {
     data() {
         return{
             tab: 'tab-madre',
+
+            loadingPersona: null,
         }
+    },
+
+    methods: {
+        canSearch(context) {
+            return [1,2,3,4,11].includes(this.form[`${context}TipoDocumento`])
+        },
+
+        async buscarPersona(context) {
+            try {
+
+                this.form[`${context}ApellidoPaterno`] = null
+                this.form[`${context}ApellidoMaterno`] = null
+                this.form[`${context}PrimerNombre`] = null
+                this.form[`${context}SegundoNombre`] = null
+
+                this.loadingPersona = context
+                const params = {
+                    IdDocIdentidad: this.form[`${context}TipoDocumento`],
+                    NroDocumento: this.form[`${context}Documento`],
+                }
+                const { data } = await axios.get(`/buscar/identidad`, {params})
+
+                const identidad = data.data
+
+                // this.form[`${context}TipoDocumento`] =  identidad.IdDocIdentidad
+                // this.form[`${context}Documento`] =  identidad.NroDocumento
+                this.form[`${context}ApellidoPaterno`] = identidad.ApellidoPaterno
+                this.form[`${context}ApellidoMaterno`] = identidad.ApellidoMaterno
+                this.form[`${context}PrimerNombre`] = identidad.PrimerNombre
+                this.form[`${context}SegundoNombre`] = identidad.SegundoNombre
+
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'No se pudo buscar la persona')
+            } finally {
+                this.loadingPersona = null
+            }
+        },
     }
 }
 </script>
