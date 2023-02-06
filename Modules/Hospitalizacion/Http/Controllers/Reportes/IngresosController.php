@@ -31,6 +31,7 @@ class IngresosController extends Controller
     {
         $periodo = (new PeriodoHelper($request->all()))->getPeriod('Y-m-d H:i:s');
         $dataQ = $this->getRecords($periodo, $request);
+        //dd($dataQ->toSql());
         return IngresosResource::collection($dataQ->paginate($request->per_page));
     }
     public function download(Request $request, string $type)
@@ -67,7 +68,7 @@ class IngresosController extends Controller
             ->LeftJoin('AtencionesDatosAdicionales as ADIC', 'Atenciones.IdAtencion','ADIC.idAtencion')
             ->LeftJoin('SeguroSis as SEGSIS', 'ADIC.IdSiaSis','SEGSIS.idNumReg')
             ->LeftJoin('TiposOrigenAtencion as ORIG', 'Atenciones.IdOrigenAtencion','ORIG.IdOrigenAtencion')
-            ->join('Auditoria as AUD', function ($join) use ($request) {
+            ->LeftJoin('Auditoria as AUD', function ($join) use ($request) {
                 $join->on('AUD.Tabla', DB::raw("'Atenciones'"))
                     ->on('AUD.Accion', DB::raw("'A'"))
                     ->on('AUD.IdRegistro', 'Atenciones.IdAtencion');
