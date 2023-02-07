@@ -155,4 +155,9 @@ Route::prefix('emergencia')->group(function() {
     Route::get('reporte/altas-atencion', 'ReporteController@altasAtencion');
     Route::get('reporte/ocupacion-camas', 'ReporteController@ocupacionCamas');
     Route::get('reporte/ingresos', 'ReporteController@ingresos');
+
+
+    // ALERGIAS
+    Route::apiResource('alergias', 'AlergiaController');
+    Route::put('tiene-alergias', 'AlergiaController@updateTieneAlergias');
 });

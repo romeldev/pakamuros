@@ -64,14 +64,7 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-
         $atencion = AtencionAdmin::where('IdCuentaAtencion', 400077)->first();
-
-        $triaje = $atencion->triajeIngreso;
-
-        $sv = $triaje->ingreso->signosVitales;
-
-        $atencion->copyToTriajeCe($sv);
     }
 
     public function revertirAlta()

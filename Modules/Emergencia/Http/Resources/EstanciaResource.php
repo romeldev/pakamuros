@@ -48,7 +48,7 @@ class EstanciaResource extends JsonResource
             'IdEspecialidad' => $this->servicio->IdEspecialidad,
             'IdTipoServicio' => $this->servicio->IdTipoServicio,
 
-            'Cama' => $this->cama? new CamaResource($this->cama) : null,
+            'Cama' => $this->IdCama? new CamaResource($this->cama) : null,
         ];
     }
 }

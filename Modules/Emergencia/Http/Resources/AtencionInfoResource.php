@@ -91,10 +91,11 @@ class AtencionInfoResource extends JsonResource
             'TipoReferenciaOrigen' => $this->datosAdicionales->tipoReferenciaOrigen->Descripcion,
             'CodigoAsegurado' => $this->datosAdicionales->sisFiliacion->CodigoAsegurado,
 
+            'SvIngreso' => new SignosVitalesResource($this->triajeIngreso->Ingreso->SignosVitales),
+
             'estancias' => EstanciaResource::collection($this->estancias->sortByDesc('Secuencia')),
 
             'paciente' => new PacienteShowResource($this->paciente),
-
 
             'diagnosticos' => AtencionDiagnosticoResource::collection($this->atencionDiagnosticos),
 
