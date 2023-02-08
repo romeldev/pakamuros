@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" width="80%" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -151,6 +151,7 @@
                             <EvolucionPrescripcion ref="EvolucionPrescripcion"
                                 :IdEvolucion="form.IdEvolucion"
                                 :IdAtencion="form.IdAtencion"
+                                :readMode="action=='show'"
                             />
                         </v-tab-item>
 
@@ -158,15 +159,22 @@
                             <EvolucionDietas ref="EvolucionDietas"
                                 :IdEvolucion="form.IdEvolucion"
                                 :IdAtencion="form.IdAtencion"
+                                :readMode="action=='show'"
+                            />
+                        </v-tab-item>
+
+                        <v-tab-item value="tab-medicamentos" eager class="p-3">
+                            <EvolucionMedicamentos ref="EvolucionMedicamentos"
+                                :IdEvolucion="form.IdEvolucion"
+                                :readMode="action=='show'"
                             />
                         </v-tab-item>
 
                         <v-tab-item value="tab-procedimientos" eager class="p-3">
-                            <EvolucionProcedimientos ref="EvolucionProcedimientos" :IdEvolucion="form.IdEvolucion" />
-                        </v-tab-item>
-
-                        <v-tab-item value="tab-medicamentos" eager class="p-3">
-                            <EvolucionMedicamentos ref="EvolucionMedicamentos" :IdEvolucion="form.IdEvolucion" />
+                            <EvolucionProcedimientos ref="EvolucionProcedimientos"
+                                :IdEvolucion="form.IdEvolucion"
+                                :readMode="action=='show'"
+                            />
                         </v-tab-item>
 
                         <!-- <v-tab-item value="tab-medicamentos" eager class="p-3">

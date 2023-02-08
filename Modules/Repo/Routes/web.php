@@ -13,6 +13,7 @@
 
 Route::prefix('repo')->group(function() {
     Route::get('/main', 'MainController@index');
+    Route::get('/main/maestras', 'MainController@maestras');
     Route::get('/ubigeo', 'UbigeoController@index');
     Route::get('/fact', 'FactController@index');
     Route::get('/farm', 'FarmController@index');

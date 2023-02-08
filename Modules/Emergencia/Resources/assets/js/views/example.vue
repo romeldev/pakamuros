@@ -1,58 +1,47 @@
 <template>
-    <div class="mt-3">
-        <Alergias :paciente="paciente" />
-    </div>
+  <div class="mt-3">
+    <!-- <BuscadorDiagnostico ref="BuscadorDiagnostico" />
+    <BuscadorPaciente/> -->
+    <BuscadorMedico/>
+
+  </div>
 </template>
 
 <script>
-
-
 // import Alta from './../components/Alta/Index.vue'
 // import EvolucionPrescripcion from './../components/Evolucion/EvolucionPrescripcion.vue'
 // import EvolucionDietas from './../components/EvolucionDieta/Index.vue'
-import Alergias from './../components/Alergia/Index.vue'
+import Alergias from "./../components/Alergia/Index.vue";
 // import Speaker from './Speaker.vue'
 
-import Panel from './../components/Panel/Panel.vue'
-
+import Panel from "./../components/Panel/Panel.vue";
 
 export default {
-    components: {
-        // AtencionDashboard,
-        // EvolucionPrescripcion,
-        // EvolucionDietas,
-        // Speaker,
-        Panel,
-        Alergias,
-    },
+  components: {
+    // AtencionDashboard,
+    // EvolucionPrescripcion,
+    // EvolucionDietas,
+    // Speaker,
+    Panel,
+    Alergias,
+  },
 
-    data(){
-        return {
-            paciente: {
-                IdPaciente: '72155',
-                PrimerNombre: 'ROMEL',
-            }
-        }
-    },
+  data() {
+    return {
+      paciente: {
+        IdPaciente: "72155",
+        PrimerNombre: "ROMEL",
+      },
+    };
+  },
 
-    mounted() {
-        // this.$nextTick(() => {
-        //     this.$refs.Alta.openForm(373403)
-        // })
+  async mounted() {
+    await this.$store.dispatch("repo/maestras/getData");
+  },
 
-        this.$nextTick(() => {
-            // this.$refs.EvolucionPrescripcion.getHistorialEvoluciones()
-            // this.$refs.EvolucionDietas.getData()
-        })
-    },
-
-    methods: {
-
-    }
-
-}
+  methods: {},
+};
 </script>
 
 <style>
-
 </style>

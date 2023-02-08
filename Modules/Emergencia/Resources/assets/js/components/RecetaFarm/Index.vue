@@ -6,6 +6,7 @@
             :estancia="estancia"
             :diagnosticos="diagnosticos"
             :IdEvolucion="IdEvolucion"
+            :readMode="readMode"
         />
 
         <ResourceForm ref="ResourceForm"
@@ -29,6 +30,7 @@ export default {
         estancia: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdEvolucion: { type: Number },
+        readMode: { type: Boolean, default: false },
     },
 
     components: {

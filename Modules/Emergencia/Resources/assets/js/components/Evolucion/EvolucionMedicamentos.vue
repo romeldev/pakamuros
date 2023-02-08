@@ -5,6 +5,7 @@
             :estancia="estanciaActual"
             :diagnosticos="diagnosticos"
             :IdEvolucion="IdEvolucion"
+            :readMode="readMode"
         />
     </div>
 </template>
@@ -18,6 +19,7 @@ import Solicitudes from '../../components/RecetaFarm/Index.vue'
 export default {
     props: {
         IdEvolucion: { type: Number },
+        readMode: { type: Boolean, default: false },
     },
     components: {
         Solicitudes,

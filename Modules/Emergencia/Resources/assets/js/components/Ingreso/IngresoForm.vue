@@ -13,20 +13,19 @@
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
-                <v-row>
-                    <!-- INFO -->
+                <!-- <v-row>
                     <v-col cols="12">
                         <v-card outlined>
                             <v-card-subtitle>
                                 INFORMACION GENERAL
                             </v-card-subtitle>
-                            <v-card-text>
+                            <v-card-text> -->
                                 <v-row>
                                     <!-- ServicioTriajeId -->
                                     <v-col cols="12" sm="6">
                                         <v-select dense
                                             :items="meta.serviciosTriaje"
-                                            label="Servicio Triaje"
+                                            :label="`Servicio Triaje`"
                                             v-model="form.IdServicioTriaje"
                                             hide-details="auto"
                                             :error="form.errors.has('IdServicioTriaje')"
@@ -239,10 +238,10 @@
                                         </v-alert>
                                     </v-col>
                                 </v-row>
-                            </v-card-text>
+                            <!-- </v-card-text>
                         </v-card>
                     </v-col>
-                </v-row>
+                </v-row> -->
             </v-card-text>
             <v-card-actions>
                 <v-btn color="info" text
@@ -351,6 +350,14 @@ export default {
         // this.openForm('create')
     },
 
+    watch: {
+        'form.IdServicioTriaje': function (val) {
+            if(this.dialog==true){
+                localStorage.setItem('IdServicioTriaje', val)
+            }
+        },
+    },
+
     computed: {
         loadingForm() {
             return ( this.loadingMeta || this.loading);
@@ -391,20 +398,19 @@ export default {
                 // this.form.fill(data.data)
                 const itemTmp = JSON.parse(JSON.stringify(item))
                 this.form.fill(itemTmp)
-
                 this.form.FechaNacimiento = this.$moment(itemTmp.FechaNacimiento).format('YYYY-MM-DD')
             }else {
-                console.log('seleccionar medico login')
+                this.form.IdServicioTriaje = localStorage.getItem('IdServicioTriaje')? parseInt(localStorage.getItem('IdServicioTriaje')) : null
             }
         },
 
         closeForm(){
+            this.dialog = false
             this.form.clear()
             this.form.reset()
             this.action = null
             this.item = null
             this.index = null
-            this.dialog = false
             this.paciente = {}
         },
 

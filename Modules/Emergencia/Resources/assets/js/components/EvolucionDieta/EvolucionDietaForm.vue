@@ -207,17 +207,18 @@ export default {
             this.action = action
             this.index = index
 
+            const itemTmp = JSON.parse(JSON.stringify(item))
+
             if(!this.loadedMeta) this.getMeta()
 
-            if(action=='edit' || action=='delete'){
-                this.form.fill(JSON.parse(JSON.stringify(item)))
+            if(action=='edit' || action=='show' || action=='delete'){
+                this.form.fill(itemTmp)
             }else if(action=='clone') {
                 this.action = 'create'
-                this.form.fill(JSON.parse(JSON.stringify(item)))
+                this.form.fill(itemTmp)
                 this.form.IdEvolucionDieta = null
-                console.log('clone', this.form.data())
             }else {
-                this.form.IdEvolucion = item.IdEvolucion
+                this.form.IdEvolucion = itemTmp.IdEvolucion
             }
         },
 

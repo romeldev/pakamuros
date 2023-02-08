@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Classes\RENIEC;
 use App\Http\Requests\ConsultaFiliacionSisRequest;
+use App\Http\Resources\BuscarEmpleadoMedicoResource;
 use App\Http\Resources\BuscarEstablecimientoResource;
 use App\Http\Resources\BuscarPacienteResource;
 use App\Http\Resources\BuscarUbigeoResource;
@@ -13,6 +14,7 @@ use App\Services\Identidad;
 use App\Services\SISFiliacionService;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
@@ -921,5 +923,28 @@ class BuscarController extends Controller
             ->get();
 
         return BuscarPacienteResource::collection($data);
+    }
+
+    public function buscarMedicos(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'SearchBy' => 'required',
+            'SearchText' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+
+
+        $searchText = str_replace(' ', '', $request->SearchText);
+
+        $data = Empleado::query()
+        ->where(DB::raw("CONCAT(REPLACE(ApellidoPaterno, ' ', ''), REPLACE(ApellidoMaterno, ' ', ''))"), 'like', "%$searchText%")
+        ->orWhereHas('medico', function($query) use($searchText){
+            return $query->where('Colegiatura', 'like', "%$searchText%");
+        })
+        ->with(['medico'])
+        ->get();
+
+        return BuscarEmpleadoMedicoResource::collection($data);
     }
 }

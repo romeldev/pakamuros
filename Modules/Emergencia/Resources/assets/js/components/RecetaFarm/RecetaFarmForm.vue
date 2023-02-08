@@ -325,6 +325,8 @@ export default {
                 return
             }
             this.addItem(item)
+            this.$toast('info', `Se agregó ${item.Nombre}`)
+
             // this.$refs.BuscarMedicamento.closeForm()
         },
 
@@ -347,6 +349,8 @@ export default {
                 Hay: (saldo>0),
             }
             this.form.detalles.push(med)
+
+
         },
 
         calPrecio(precios=[]){

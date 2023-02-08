@@ -7,6 +7,7 @@ use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Enfermeria\Visita;
 use App\SIGH\Models\Facturacion\OrdenServicio;
+use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\EstadoCuenta;
@@ -292,6 +293,11 @@ class Atencion extends ModelSIGH {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
     }
 
+    public function atencionDiagnosticosIngreso(): HasMany
+    {
+        return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA);
+    }
+
     // @alias
     public function diagnosticos()
     {
@@ -357,6 +363,11 @@ class Atencion extends ModelSIGH {
     public function visitasEnfermeria(): HasMany
     {
         return $this->hasMany(Visita::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function evoluciones(): HasMany
+    {
+        return $this->hasMany(Evolucion::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function financiamientoGeneraPago()
