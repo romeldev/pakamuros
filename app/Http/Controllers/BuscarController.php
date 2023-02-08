@@ -333,7 +333,12 @@ class BuscarController extends Controller
             $query = EstablecimientoNoMinsa::with(['distrito.provincia.departamento']);
         }
 
-        $request->Codigo && $query->where('Codigo', $request->Codigo);
+
+        if($request->Codigo) {
+            $codigo = str_pad($request->Codigo, 5, '0', STR_PAD_LEFT);
+            $query->where('Codigo', $codigo);
+        }
+
         $request->Nombre && $query->where('Nombre', 'like', "%$request->Nombre%");
         $request->IdDistrito && $query->where('IdDistrito', $request->IdDistrito);
 

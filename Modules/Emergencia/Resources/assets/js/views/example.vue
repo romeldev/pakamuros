@@ -36,7 +36,7 @@ export default {
   },
 
   async mounted() {
-    await this.$store.dispatch("repo/maestras/getData");
+    await this.$store.dispatch("repo/maestrsas/getData");
   },
 
   methods: {},
