@@ -24,12 +24,22 @@ class Documento extends ModelSIGH
     }
 
     public function tipoComprobante(){
-        return $this->belongsTo(CajaTipoComprobante::class,'IdTipoComprobante');
+        return $this->belongsTo(TipoComprobante::class,'IdTipoComprobante');
     }
 
     public function scopeDisplaySeries($query){
         return $query->select('NroSerie')->groupBy('NroSerie')
         ->orderBy('NroSerie','asc')
         ->pluck('NroSerie');
+    }
+
+    public function getNroDocumentoInicialAttribute($value)
+    {
+        return trim($value);
+    }
+
+    public function getNroDocumentoFinalAttribute($value)
+    {
+        return trim($value);
     }
 }

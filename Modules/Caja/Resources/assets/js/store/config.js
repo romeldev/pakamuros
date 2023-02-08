@@ -53,14 +53,14 @@ export default {
                 return null;
             }
         },
-        FETCH_ESTADO_CAJA: async ({ commit, dispatch }) => {
+        /*FETCH_ESTADO_CAJA: async ({ commit, dispatch }) => {
             try {
                 let { FETCH } = providers;
                 let { data } = await dispatch('FETCH_TO_COMMON', {service: 'getMetaEstadoCaja'});
             } catch (error) {
                 return null;
             }
-        }
+        }*/
     },
     getters: {
         GET_DEFAULT_PRINTER(state) {

@@ -5,6 +5,8 @@ export default {
         IdGestionCaja: null,
         IdTurno: null,
         IdCaja: null,
+        IdTipoComprobante: null,
+        documentos: []
     }),
     mutations: {
         SET_ID_GESTION_CAJA(state, value) {
@@ -18,6 +20,12 @@ export default {
         },
         SET_LOADING(state, value) {
             state.loading = value;
+        },
+        SET_DOCUMENTOS(state, value) {
+            state.documentos = value;
+        },
+        SET_ID_TIPO_COMPROBANTE(state, value) {
+            state.IdTipoComprobante = value;
         },
         SET_GESTION(state, value) {
             state.IdGestionCaja = value.IdGestionCaja;
@@ -34,6 +42,8 @@ export default {
                 commit("SET_ID_GESTION_CAJA", data.IdGestionCaja);
                 commit("SET_ID_TURNO", data.IdTurno);
                 commit("SET_ID_CAJA", data.IdCaja);
+                commit("SET_ID_TIPO_COMPROBANTE", data.IdTipoComprobante);
+                commit("SET_DOCUMENTOS", data.documentos);
                 commit("SET_LOADING", false);
                 return data;
             } catch (error) {
@@ -56,6 +66,12 @@ export default {
         },
         GET_ID_CAJA(state) {
             return state.IdCaja;
+        },
+        GET_DOCUMENTOS(state) {
+            return state.documentos;
+        },
+        GET_ID_TIPO_COMPROBANTE(state) {
+            return state.IdTipoComprobante;
         },
         GET_LOADING(state) {
             return state.loading;

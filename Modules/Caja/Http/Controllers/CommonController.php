@@ -2,14 +2,17 @@
 
 namespace Modules\Caja\Http\Controllers;
 
+use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Http\Resources\GestionResource;
+use Modules\Caja\Http\Resources\RecetaResource;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaGestion;
 use Modules\Caja\Models\CajaTurno;
+use Modules\Caja\Models\TipoComprobante;
 
 class CommonController extends Controller
 {
@@ -61,6 +64,8 @@ class CommonController extends Controller
             ['value' => 4, 'text' => 'PARTICULAR'],
         ];
 
+        //$data['tipos_doc'] = TipoComprobante::DisplaySelect();
+
         return $data;
     }
 
@@ -68,7 +73,7 @@ class CommonController extends Controller
     {
         try {
             $idCajero         = auth()->user()->IdEmpleado;
-            $cajaGestion      = CajaGestion::with('caja', 'turno')
+            $cajaGestion      = CajaGestion::with('caja.documentos', 'turno')
                 ->where('IdCajero', $idCajero)
                 ->where('EstadoLote', 'A')
                 ->orderBy('FechaApertura', 'desc')->first();
@@ -83,7 +88,7 @@ class CommonController extends Controller
         }
     }
 
-    public function getMetaEstadoCaja(Request $request)
+    /*public function getMetaEstadoCaja(Request $request)
     {
         try {
             $cajaId         = $request->IdCaja;
@@ -98,12 +103,14 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
-    }
+    }*/
 
     public function getReceta(Request $request)
     {
         $idReceta = $request->idReceta;
-        $receta = DB::connection("sqlsrv_sigh")->select("exec RecetasConCabeceraYdetalleSoloCpt ? ", [$idReceta]);
+        $recetas = Receta::with('detalles')->where('idReceta', $idReceta)->get();
+        return response()->json(RecetaResource::collection($recetas));
+        //$receta = DB::connection("sqlsrv_sigh")->select("exec RecetasConCabeceraYdetalleSoloCpt ?", [$idReceta]);
         return response()->json($receta);
     }
 }
