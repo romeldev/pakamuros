@@ -140,6 +140,30 @@
             ></v-text-field>
           </v-col>
         </v-row>
+        <v-row>
+          <v-col cols="12">
+            <v-text-field
+              v-model="form.razon_social"
+              label="Razón Social ó Nombres y Apellidos"
+              dense
+              outlined
+              hide-details
+              clearable
+              readonly
+            ></v-text-field>
+          </v-col>
+          <v-col cols="12">
+            <v-select
+              v-model="form.tipoDocId"
+              :items="meta['tipos_doc']"
+              label="Tipo Documento"
+              dense
+              outlined
+              hide-details
+              readonly
+            ></v-select>
+          </v-col>
+        </v-row>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -175,6 +199,8 @@ export default {
       correlativo: null,
       correlativo: null,
       receta: null,
+      razon_social: null,
+      tipoDocId: null,
     }),
   }),
   computed: {
