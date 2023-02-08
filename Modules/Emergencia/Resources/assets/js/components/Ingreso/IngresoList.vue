@@ -336,7 +336,7 @@ export default {
         },
 
         updateItem({action, item, index}){
-            console.log({action, item, index})
+            // console.log({action, item, index})
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdIngreso==item.IdIngreso)
                 this.items.splice(index, 1, item)

@@ -3,9 +3,9 @@
         class="mx-auto overflow-hidden max-heigth"
     >
         <v-app-bar color="blue" dark class="elevation-1">
-            <v-app-bar-nav-icon @click.stop="drawer = !drawer">
-                <v-icon>mdi-apps</v-icon>
-            </v-app-bar-nav-icon>
+            <v-btn icon title="Informacion del Paciente">
+                <v-icon>mdi-account-injury</v-icon>
+            </v-btn>
 
             <v-toolbar-title>
                 {{ menu.text }}
@@ -13,9 +13,11 @@
 
             <v-spacer></v-spacer>
 
-            <v-btn icon title="Informacion del Paciente">
-                <v-icon>mdi-account-injury</v-icon>
-            </v-btn>
+            
+
+            <v-app-bar-nav-icon @click.stop="drawer = !drawer">
+                <v-icon>mdi-apps</v-icon>
+            </v-app-bar-nav-icon>
 
             <!-- <v-btn icon>
                 <v-icon>mdi-filter</v-icon>
@@ -34,6 +36,7 @@
             v-model="drawer"
             absolute
             temporary
+            right
         >
             <v-list nav dense>
                 <v-list-item-group

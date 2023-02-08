@@ -37,4 +37,10 @@ class Medico extends ModelSIGH {
     {
         return $this->hasManyThrough(Especialidad::class, MedicoEspecialidad::class, 'IdMedico', 'IdEspecialidad', 'IdMedico', 'IdEspecialidad');
     }
+
+
+    public function servicios()
+    {
+        return $this->hasManyThrough(Servicio::class, MedicoEspecialidad::class, 'IdMedico', 'IdEspecialidad', 'IdMedico', 'IdEspecialidad');
+    }
 }

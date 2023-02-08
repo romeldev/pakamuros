@@ -7,6 +7,7 @@
         <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)"
             :IdEvolucion="IdEvolucion"
             :IdAtencion="IdAtencion"
+            :readMode="readMode"
         />
     </div>
 </template>
@@ -20,6 +21,7 @@ export default {
     props: {
         IdAtencion: { type: Number },
         IdEvolucion: { type: Number },
+        readMode: { type: Boolean, default: false },
     },
 
     components: {

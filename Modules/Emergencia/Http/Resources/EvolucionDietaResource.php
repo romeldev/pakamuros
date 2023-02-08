@@ -34,6 +34,7 @@ class EvolucionDietaResource extends JsonResource
             'DietaConsistencia' => $this->consistencia->Descripcion,
             'DietaTipo1' => $this->dietaTipo1->Descripcion,
             'DietaTipo2' => $this->dietaTipo2->Descripcion,
+            'DietaDescripcion' => $this->DietaDescripcion,
         ];
     }
 }

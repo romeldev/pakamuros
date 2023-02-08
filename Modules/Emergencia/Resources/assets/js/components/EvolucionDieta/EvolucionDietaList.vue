@@ -3,9 +3,11 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-            EVO: {{IdEvolucion}} | ATT: {{IdAtencion}}
             <v-spacer></v-spacer>
-            <v-btn rounded class="ml-3" x-small color="primary" @click="openForm('create', null)">
+            <v-btn rounded class="ml-3" x-small color="primary"
+                @click="openForm('create', null)"
+                v-if="!readMode"
+            >
                 <v-icon small left>mdi-plus</v-icon> Nuevo
             </v-btn>
         </v-card-subtitle>
@@ -34,25 +36,25 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="clickCrud('edit', item, index )">
+                            <v-list-item @click="clickCrud('show', item, index )">
                                 <v-list-item-icon>
                                     <v-icon>mdi-eye</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode">
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('clone', item, index )">
+                            <v-list-item @click="clickCrud('clone', item, index )" v-if="!readMode">
                                 <v-list-item-icon>
                                     <v-icon>mdi-content-copy</v-icon>
                                 </v-list-item-icon>
@@ -73,6 +75,7 @@ export default {
     props: {
         IdEvolucion: { type: Number },
         IdAtencion: { type: Number },
+        readMode: { type: Boolean, default: false },
     },
 
     data() {
@@ -84,7 +87,7 @@ export default {
             headers: [
                 { text: 'Codigo', value: 'IdEvolucionDieta' },
                 { text: 'TipoRacion', value: 'DietaTipoRacion' },
-                { text: 'Dieta/Consistencia', value: 'DietaConsistencia' },
+                { text: 'Dieta/Consistencia', value: 'DietaDescripcion' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Medico', value: 'MedicoEvolucion' },
                 // { text: 'Estado', value: 'Estado' },

@@ -64,7 +64,10 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $atencion = AtencionAdmin::where('IdCuentaAtencion', 400077)->first();
+        ini_set('memory_limit', '-1');
+        $pacientes = Paciente::get();
+
+        dd($pacientes->pluck('IdPaciente')->toArray());
     }
 
     public function revertirAlta()

@@ -20,7 +20,8 @@ import { printserver } from './printserver';
 
 const dataState = new createPersistedState({
     paths: ['auth.user', 'auth.cargos', 'auth.items', 'auth.groups', 'auth.reportPermissions',
-        'lab.paciente', 'lab.pruebaOrden', 'config.env', 'log.logs','caja.config.defaultPrinter'],
+        'lab.paciente', 'lab.pruebaOrden', 'config.env', 'log.logs','caja.config.defaultPrinter',
+    ],
     storage: {
         getItem: (key) => ls.get(key),
         setItem: (key, value) => ls.set(key, value),

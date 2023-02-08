@@ -68,6 +68,6 @@ class Empleado extends ModelSIGH {
 
     public function medico()
     {
-        return $this->hasOne(Medico::class, 'IdEmpleado', 'IdEmpleado');
+        return $this->hasOne(Medico::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
     }
 }

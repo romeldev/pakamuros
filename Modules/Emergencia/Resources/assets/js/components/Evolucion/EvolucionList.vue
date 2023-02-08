@@ -33,15 +33,14 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-
-                    <v-btn icon  small title="Ver" @click="clickCrud('show', item, index )">
-                        <v-icon small>mdi-eye</v-icon>
-                    </v-btn>
-                    <v-btn icon  small title="Editar" @click="clickCrud('edit', item, index )" v-if="item.SecuenciaEstancia==estancia.Secuencia">
+                    <v-btn icon  small title="Editar" @click="clickCrud('edit', item, index )" v-if="index==0">
                         <v-icon small>mdi-pencil</v-icon>
                     </v-btn>
-                    <v-btn icon  small title="Eliminar" @click="clickCrud('delete', item, index )" v-if="item.SecuenciaEstancia==estancia.Secuencia">
+                    <v-btn icon  small title="Eliminar" @click="clickCrud('delete', item, index )" v-if="index==0">
                         <v-icon small>mdi-delete</v-icon>
+                    </v-btn>
+                     <v-btn icon  small title="Ver" @click="clickCrud('show', item, index )">
+                        <v-icon small>mdi-eye</v-icon>
                     </v-btn>
 
                     <!-- <v-speed-dial
@@ -122,7 +121,7 @@ export default {
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Medico', value: 'Medico' },
                 { text: 'Servicio', value: 'Servicio' },
-                { text: '', value: 'actions', width: 140, align: 'center' },
+                { text: '', value: 'actions', width: 140, align: 'right' },
             ],
 
             items: [],

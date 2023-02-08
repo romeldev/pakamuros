@@ -78,9 +78,15 @@
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
                             :append-icon="readonly?'':'mdi-magnify'"
-                            @click:append="$refs.buscarDiagnostico.openForm()"
+                            @click:append="showBuscardorDiagnostico=true"
                             readonly
+                            v-if="showBuscardorDiagnostico==false"
                         ></v-textarea>
+                        <BuscadorDiagnostico v-else showBtnClose
+                            ref="BuscadorDiagnostico"
+                            @selected="handleBuscarDiagnostico" 
+                            @onClose="showBuscardorDiagnostico=false" 
+                        />
                     </v-col>
 
 
@@ -125,7 +131,6 @@
             </v-card-actions>
         </v-card>
 
-        <BuscarDiagnostico ref="buscarDiagnostico" @click:select="handleBuscarDiagnostico" />
     </v-dialog>
 </template>
 
@@ -179,6 +184,8 @@ export default {
             camas: [],
 
             IdServicioEnvio: null,
+
+            showBuscardorDiagnostico: false
         }
     },
 
@@ -193,12 +200,12 @@ export default {
     },
 
     methods: {
-        handleBuscarDiagnostico(diagnostico) {
-            // console.log('handleBuscarDiagnostico', diagnostico)
-            this.form.IdDiagnostico = diagnostico.IdDiagnostico
-            this.form.Diagnostico = diagnostico.Descripcion
-            this.form.CodigoDiagnostico = diagnostico.CodigoCIE10
-            this.$refs.buscarDiagnostico.closeForm()
+        handleBuscarDiagnostico({item}) {
+            // console.log('handleBuscarDiagnostico', data)
+            this.form.IdDiagnostico = item.IdDiagnostico
+            this.form.Diagnostico = item.Descripcion
+            this.form.CodigoDiagnostico = item.Codigo
+            this.showBuscardorDiagnostico = false
         },
 
         changeServicio() {
@@ -216,6 +223,7 @@ export default {
                 this.form.fill(item)
                 this.form.FechaHoraRecepcion = this.$moment(item.FechaHoraOcupacion).format('YYYY-MM-DDTHH:mm')
             }else{
+                this.showBuscardorDiagnostico =
                 this.form.IdAtencion = config.IdAtencion
                 this.form.FechaHoraRecepcion = this.$moment().format('YYYY-MM-DDTHH:mm')
             }

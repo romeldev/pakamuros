@@ -4,12 +4,12 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
-            Evo: {{IdEvolucion}}
-
+            <!-- Evo: {{IdEvolucion}} -->
 
             <v-btn x-small color="primary"
                 rounded
                 @click="clickCrud('create', null, null)"
+                v-if="!readMode"
             >
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
@@ -47,7 +47,7 @@
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
@@ -65,7 +65,7 @@
                                     Prescripción
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
@@ -89,6 +89,7 @@ export default {
         estancia: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdEvolucion: { type: Number },
+        readMode: { type: Boolean, default: false },
     },
 
     data() {

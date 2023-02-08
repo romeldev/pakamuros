@@ -10,20 +10,21 @@
                         <v-btn icon class="ml-2" small
                             color="primary"
                             @click="addLineaPrescripcion()"
+                            v-if="readMode==false"
                         >
                             <v-icon>mdi-plus</v-icon>
                         </v-btn>
 
                         <v-spacer></v-spacer>
                         <!-- E: {{ form.IdEvolucion }} -->
-                        <v-btn color="teal lighten-3" dark small
+                        <v-btn color="purple lighten-3" dark small
                             @click="onSubmit()"
-                            v-if="action=='create'"
+                            v-if="action=='create' && readMode==false"
                             :loading="saving"
                         >Guardar</v-btn>
                         <v-btn color="purple lighten-3" dark small
                             @click="onSubmit()"
-                            v-if="action=='edit'"
+                            v-if="action=='edit' && readMode==false"
                             :loading="saving"
                         >Modificar</v-btn>
                     </v-card-title>
@@ -42,12 +43,14 @@
                                                 }"
                                                 :title="form.errors.get(`Descripcion.${key}`) || '' "
                                                 @keydown.tab="addLineaPrescripcion()"
+                                                :readonly="readMode"
                                             >
                                         </td>
                                         <td width="30px" align="center">
                                             <v-icon small
                                                 @click="removeLineaPrescripcion(key)"
                                                 tabindex="-1"
+                                                v-if="readMode==false"
                                             >mdi-close</v-icon>
                                             <!-- >mdi-delete</v-icon> -->
                                         </td>
@@ -113,6 +116,7 @@ export default {
     props: {
         IdEvolucion: { type: Number },
         IdAtencion: { type: Number },
+        readMode: { type: Boolean, default: false },
     },
 
     data() {
@@ -155,6 +159,8 @@ export default {
 
     methods: {
         addLineaPrescripcion(text=null) {
+            if( this.readMode) return 
+
             const line = this.form.Descripcion.length
 
             if(line==0) text = 'Dietas: '

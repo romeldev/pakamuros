@@ -7,7 +7,6 @@
     $triaje = $atencion->triajeIngreso;
     $sv = $triaje->ingreso->signosVitales;
 
-
     $sisFiliacion = $atencion->datosAdicionales->sisFiliacion;
 
     $codigoAsegurado = $sisFiliacion->CodigoAsegurado;
@@ -198,7 +197,7 @@
                 <th width="30px" class="text-center">R</th>
                 <th width="100px" class="text-center">CIE-10</th>
             </tr>
-            @foreach ($atencion->AtencionDiagnosticos as $key => $AtencionDiagnostico)
+            @foreach ($atencion->AtencionDiagnosticosIngreso as $key => $AtencionDiagnostico)
                 <tr>
                     <td>
                         <b style="margin-right: 10px">DX{{ $indexDx }}:</b>
