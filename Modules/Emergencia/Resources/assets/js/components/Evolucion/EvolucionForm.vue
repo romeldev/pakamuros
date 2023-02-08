@@ -83,10 +83,19 @@
                                         :error-messages="form.errors.get('Subjetivo')"
                                     ></v-textarea>
                                 </v-col>
-                                <!-- Objetivo -->
+                            </v-row>
+
+                            <!-- EXAMEN FISICO -->
+                            <v-divider class="mb-0"></v-divider>
+                            <v-card-subtitle>EXAMEN FISICO</v-card-subtitle>
+                            <v-row class="mx-2">
                                 <v-col cols="12">
                                     <Objetivo :form="form" />
                                 </v-col>
+                            </v-row>
+                            <v-divider></v-divider>
+
+                            <v-row class="mx-2">
                                 <!-- Apreciacion -->
                                 <v-col cols="12">
                                     <v-textarea dense rows="2"

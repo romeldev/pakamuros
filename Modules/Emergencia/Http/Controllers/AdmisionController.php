@@ -131,7 +131,7 @@ class AdmisionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->stream();
     }
-    
+
     public function verificarHospitalizado(Request $request)
     {
         $data = AtencionAdmin::BuscaSiEstaHospitalizado($request->IdPaciente, 2);

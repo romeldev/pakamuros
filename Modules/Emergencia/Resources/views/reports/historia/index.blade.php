@@ -126,8 +126,20 @@
     </div>
 
     {{-- ANTECEDENTES IMPORTANTES --}}
-    <div class="col-xs-12" style="margin-top: 20px">
-        <b>ANTECEDENTES IMPORTANTES</b>
+    <div class="col-xs-12" style="margin-top: 0x">
+        <div class="row">
+            <div class="col-xs-6" style="padding-top: 20px">
+                <b>ANTECEDENTES IMPORTANTES</b>
+            </div>
+
+            <div class="col-xs-6">
+                <b>RAMS(<span style="padding-left: 40px;"></span>)</b><br>
+                <b>TRANSFUSIONES(<span style="padding-left: 40px;"></span>)</b>
+            </div>
+
+        </div>
+
+
         <table class="table table-condensed" style="margin-bottom: 0px">
             <tr><th>MEDICOS:</th></tr>
             <tr><td>{!! $blank !!}</td></tr>

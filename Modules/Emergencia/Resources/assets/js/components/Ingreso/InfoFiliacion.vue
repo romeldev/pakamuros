@@ -10,7 +10,8 @@
             <span>F.Afiliado: {{ filiacion.AfiliacionFecha | moment('DD/MM/YYYY') }}</span> <br>
 
             <span>Establecimiento: </span> <br>
-            <span>{{ filiacion.CodigoEstablAdscripcion }} - {{ filiacion.DescEESSUbigeo }}</span> <br>
+            <span>{{ filiacion.Establecimiento }} - {{ filiacion.DescEESSUbigeo }}</span> <br>
+            <!-- <span>{{ filiacion.CodigoEstablAdscripcion }} - {{ filiacion.DescEESSUbigeo }}</span> <br> -->
         </v-card-text>
     </v-card>
 </template>

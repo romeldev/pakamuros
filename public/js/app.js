@@ -84228,7 +84228,11 @@ var render = function render() {
       },
       expression: "form.Subjetivo"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "mb-0"
+  }), _vm._v(" "), _c("v-card-subtitle", [_vm._v("EXAMEN FISICO")]), _vm._v(" "), _c("v-row", {
+    staticClass: "mx-2"
+  }, [_c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -84236,7 +84240,9 @@ var render = function render() {
     attrs: {
       form: _vm.form
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1)], 1), _vm._v(" "), _c("v-divider"), _vm._v(" "), _c("v-row", {
+    staticClass: "mx-2"
+  }, [_c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -84913,12 +84919,7 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("v-card", {
-    staticClass: "mb-3",
-    attrs: {
-      outlined: ""
-    }
-  }, [_c("v-card-subtitle", [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+  return _c("v-row", [_c("v-col", {
     attrs: {
       cols: "12",
       sm: "6"
@@ -85086,7 +85087,7 @@ var render = function render() {
       },
       expression: "form.Otros"
     }
-  })], 1)], 1)], 1)], 1);
+  })], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -86185,7 +86186,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n    ")], 1), _vm._v(" "), _vm.filiacion.idSiasis ? _c("v-card-text", [_c("span", [_vm._v("Codigo: " + _vm._s(_vm.codigoFiliacion))]), _vm._v(" "), _c("br"), _vm._v(" "), _c("span", [_vm._v("F.Afiliado: " + _vm._s(_vm._f("moment")(_vm.filiacion.AfiliacionFecha, "DD/MM/YYYY")))]), _vm._v(" "), _c("br"), _vm._v(" "), _c("span", [_vm._v("Establecimiento: ")]), _vm._v(" "), _c("br"), _vm._v(" "), _c("span", [_vm._v(_vm._s(_vm.filiacion.CodigoEstablAdscripcion) + " - " + _vm._s(_vm.filiacion.DescEESSUbigeo))]), _vm._v(" "), _c("br")]) : _vm._e()], 1);
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n    ")], 1), _vm._v(" "), _vm.filiacion.idSiasis ? _c("v-card-text", [_c("span", [_vm._v("Codigo: " + _vm._s(_vm.codigoFiliacion))]), _vm._v(" "), _c("br"), _vm._v(" "), _c("span", [_vm._v("F.Afiliado: " + _vm._s(_vm._f("moment")(_vm.filiacion.AfiliacionFecha, "DD/MM/YYYY")))]), _vm._v(" "), _c("br"), _vm._v(" "), _c("span", [_vm._v("Establecimiento: ")]), _vm._v(" "), _c("br"), _vm._v(" "), _c("span", [_vm._v(_vm._s(_vm.filiacion.Establecimiento) + " - " + _vm._s(_vm.filiacion.DescEESSUbigeo))]), _vm._v(" "), _c("br")]) : _vm._e()], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
