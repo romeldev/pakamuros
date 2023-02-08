@@ -1,7 +1,7 @@
 <template>
-    <v-card class="mb-3" outlined>
+    <!-- <v-card class="mb-3" outlined>
         <v-card-subtitle>{{ title }}</v-card-subtitle>
-        <v-card-text>
+        <v-card-text> -->
             <v-row>
                 <v-col cols="12" sm="6">
                     <v-textarea dense rows="2"
@@ -76,8 +76,8 @@
                     ></v-textarea>
                 </v-col>
             </v-row>
-        </v-card-text>
-    </v-card>
+        <!-- </v-card-text>
+    </v-card> -->
 </template>
 
 <script>
