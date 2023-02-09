@@ -297,14 +297,14 @@ export default {
                 const {data} = await this.form.get('/buscar/filiacion-sis', {params})
                 this.sisData.fill(data)
                 if( !this.sisData.status ){
-                    this.$toast('warning', 'No se encontraron resultados')
+                    this.$toast('warning', 'No se encontraron resultados de la filiación')
                 }
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.loading = false
             }
-        }
+        },
     }
 }
 </script>

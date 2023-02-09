@@ -334,8 +334,6 @@ export default {
             this.ingreso = JSON.parse(JSON.stringify(ingreso))
             this.filiacion = this.ingreso.Filiacion
 
-            console.log('ingreso', this.ingreso)
-
             this.$nextTick(() => {
                 this.$refs.InfoSignosVitales.getData(this.ingreso.IdSigno)
             })
@@ -487,26 +485,6 @@ export default {
                 this.$toast('error', 'Ocurrio un error al cargar los medicos del servicio')
             } finally {
                 this.loadingMedicos = false
-            }
-        },
-
-        // deprecated
-        async getValoresNormales() {
-            try {
-                this.loadingValoresNormales = true
-                const params = {
-                    IdTipoSexo: this.form.IdTipoSexo,
-                    IdTipoEdad: this.form.IdTipoEdad,
-                    Edad: this.form.Edad,
-                }
-                const {data} = await axios.get('/emergencia/triajes/valores/normales', {params})
-                this.valoresNormales = data.data
-                this.valoresNormalesAll = data.data2
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'No se pudo obtener los valores normales')
-            } finally {
-                this.loadingValoresNormales = false
             }
         },
     }

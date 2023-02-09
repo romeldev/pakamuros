@@ -10,6 +10,9 @@
             ref="autocomplete"
             return-object
             class="select-prepend"
+
+            :append-outer-icon="showBtnClose? 'mdi-close': ''"
+            @click:append-outer="$emit('onClose')"
         >
             <template #prepend>
                 <v-btn-toggle dense
@@ -31,16 +34,16 @@
                 <v-icon>mdi-magnify</v-icon>
             </template>
         </v-autocomplete>
-
-        <v-card-actions>
-            {{filterToggle}}
-        </v-card-actions>
     </v-card>
 </template>
 
 <script>
 
 export default {
+
+    props: {
+        showBtnClose: { type: Boolean, default: false },
+    },
     data() {
         return {
             isLoading: false,

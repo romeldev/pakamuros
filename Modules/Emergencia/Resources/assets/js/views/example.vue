@@ -1,68 +1,47 @@
 <template>
-    <div>
-        <!-- <Alta ref="Alta" /> -->
-        <!-- <EvolucionPrescripcion ref="EvolucionPrescripcion" :IdEvolucion="1" :IdAtencion="400063" /> -->
-        <!-- <EvolucionDietas ref="EvolucionDietas" :IdEvolucion="1" :IdAtencion="400063" /> -->
-        <!-- <Speaker /> -->
+  <div class="mt-3">
+    <!-- <BuscadorDiagnostico ref="BuscadorDiagnostico" />
+    <BuscadorPaciente/> -->
+    <BuscadorMedico/>
 
-        <br>
-        <BuscadorDiagnostico @selected="handleSelectDiagnostico" />
-
-        <br>
-        <BuscadorPaciente @selected="handleBuscadorPaciente" />
-    </div>
+  </div>
 </template>
 
 <script>
-
-
 // import Alta from './../components/Alta/Index.vue'
 // import EvolucionPrescripcion from './../components/Evolucion/EvolucionPrescripcion.vue'
 // import EvolucionDietas from './../components/EvolucionDieta/Index.vue'
+import Alergias from "./../components/Alergia/Index.vue";
 // import Speaker from './Speaker.vue'
 
+import Panel from "./../components/Panel/Panel.vue";
 
 export default {
-    components: {
-        // AtencionDashboard,
-        // EvolucionPrescripcion,
-        // EvolucionDietas,
-        // Speaker,
-    },
+  components: {
+    // AtencionDashboard,
+    // EvolucionPrescripcion,
+    // EvolucionDietas,
+    // Speaker,
+    Panel,
+    Alergias,
+  },
 
-    data(){
-        return {
+  data() {
+    return {
+      paciente: {
+        IdPaciente: "72155",
+        PrimerNombre: "ROMEL",
+      },
+    };
+  },
 
-        }
-    },
+  async mounted() {
+    await this.$store.dispatch("repo/maestrsas/getData");
+  },
 
-    mounted() {
-
-        
-        // this.$nextTick(() => {
-        //     this.$refs.Alta.openForm(373403)
-        // })
-
-        this.$nextTick(() => {
-            // this.$refs.EvolucionPrescripcion.getHistorialEvoluciones()
-            // this.$refs.EvolucionDietas.getData()
-        })
-    },
-
-    methods: {
-        handleSelectDiagnostico({item}){
-            console.log('handleSelectDiagnostico', item)
-        },
-
-        handleBuscadorPaciente(paciente)
-        {
-            console.log('handleBuscadorPaciente', paciente)
-        }
-    }
-
-}
+  methods: {},
+};
 </script>
 
 <style>
-
 </style>

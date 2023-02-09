@@ -98,7 +98,7 @@
                 mobile-breakpoint="0"
             >
                 <template v-slot:[`item.IdAtencion`]="{ item }" >
-                    <v-chip small color="primary" v-if="item.IdAtencion" @click="$router.push({name: 'emer.atencion.admision', params: {id: item.IdAtencion} })">
+                    <v-chip small color="primary" v-if="item.IdAtencion" @click="$router.push({name: 'emer.atencion.filiacion', params: {id: item.IdAtencion} })">
                         {{ item.IdAtencion }}
                     </v-chip>
                 </template>
@@ -336,7 +336,7 @@ export default {
         },
 
         updateItem({action, item, index}){
-            console.log({action, item, index})
+            // console.log({action, item, index})
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdIngreso==item.IdIngreso)
                 this.items.splice(index, 1, item)

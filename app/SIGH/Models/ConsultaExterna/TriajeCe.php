@@ -2,8 +2,6 @@
 
 namespace App\SIGH\Models\ConsultaExterna;
 
-use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\TipoServicio;
 
 class TriajeCe extends AtencionCe {

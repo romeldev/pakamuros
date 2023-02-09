@@ -46,13 +46,13 @@ class Impresora extends ModelBase {
             "print_settings" => self::noscale,
             "debug" => false,
         ];
-        // dd('body', $body);
+        // dd('body', $body, env('PRINT_SERVER_URL'));
         $res = Http::post(env('PRINT_SERVER_URL'), $body);
-
+        // dd('message', $res->json());
         if($res->ok() && $res->status()==200){
             return true;
         }else {
-            dd($res->json());
+            // dd($res->json());
             return false;
         }
     }

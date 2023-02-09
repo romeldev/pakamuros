@@ -8,6 +8,7 @@ use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Estancia;
+use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Facturacion\OrdenServicio;
 use App\SIGH\Models\Facturacion\OrdenServicioPago;
@@ -20,8 +21,6 @@ use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\SIGHSis\ReglasFacturacion;
 use Carbon\Carbon;
 use Modules\Emergencia\Models\Triaje;
-
-use App\Services\sghTipoServicio;
 
 class AtencionAdmin extends Atencion {
 
@@ -79,8 +78,69 @@ class AtencionAdmin extends Atencion {
 
         // Agregar Triaje (New)
         $this->saveTriaje();
-
         // dd('ok');
+    }
+
+    // 'Copiar datos del triaje a la Anamnesis de Galenhos y crear la primera evolucion
+    public function copyToConsultaEmergencia($triaje)
+    {
+        // dd('copyToConsultaRapida', $triaje->toArray());
+        $this->atencionEmergencia->Motivo = $triaje->MotivoConsulta;
+        $this->atencionEmergencia->save();
+        // dd('atencionEmergencia', $this->atencionEmergencia->toArray());
+
+
+
+        // Crear primera evolucion
+
+        // dd($triaje->toArray());
+
+        // dd($triaje->Usuario->Medico->IdMedico);
+
+        $evolucion = new Evolucion();
+        $evolucion->Fecha = $triaje->FechaCreacion;
+        $evolucion->IdAtencion = $this->IdAtencion;
+        $evolucion->SecuenciaEstancia = 1;
+        $evolucion->IdServicio = $triaje->IdServicio;
+        $evolucion->IdMedico = $triaje->Usuario->Medico->IdMedico;
+        $evolucion->Subjetivo = null;
+        $evolucion->Apreciacion = null;
+        $evolucion->Plan = null;
+        $evolucion->EFGeneral = null;
+        $evolucion->EFRespiratorio = null;
+        $evolucion->EFCardiovascular = null;
+        $evolucion->EFAbdomen = null;
+        $evolucion->EFNeurologico = null;
+        $evolucion->EFGenitourinario = null;
+        $evolucion->EFLocomotor = null;
+        $evolucion->Otros = null;
+        $evolucion->Evolucion = null;
+        $evolucion->save();
+        $evolucion->copiarDiagnosticosPrevios();
+        // dd('evolucion', $evolucion->load('evolucionDiagnosticos')->toArray());
+    }
+
+    public function copyToTriajeCe($sv)
+    {
+        // dd($sv->toArray());
+        if($this->triajeCe->TriajeFecha==null){
+            $this->triajeCe->NroHistoriaClinica = $this->NroHistoria;
+            $this->triajeCe->TriajeFecha = now();
+            $this->triajeCe->TriajeEdad = $this->EdadAnios;
+            $this->triajeCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
+        }
+
+        $this->triajeCe->TriajePresion = $sv->Presion;
+        $this->triajeCe->TriajeTalla = $sv->Talla;
+        $this->triajeCe->TriajeTemperatura = $sv->Temp;
+        $this->triajeCe->TriajePeso = $sv->Peso;
+        $this->triajeCe->TriajePulso = $sv->Pulso;
+        $this->triajeCe->TriajeFrecRespiratoria = $sv->Fr;
+        $this->triajeCe->TriajeFrecCardiaca = $sv->Fc;
+        $this->triajeCe->TriajeSaturacion = $sv->Sato2;
+        $this->triajeCe->TriajeIdUsuario = $sv->IdUsuario;
+        $this->triajeCe->save();
+        // dd('triajeCe', $this->triajeCe->toArray());
     }
 
     public function updateData($request)
@@ -156,6 +216,10 @@ class AtencionAdmin extends Atencion {
 
             $triaje->IdAtencion = $this->IdAtencion;
             $triaje->save();
+
+            $this->copyToTriajeCe($triaje->ingreso->signosVitales);
+
+            $this->copyToConsultaEmergencia($triaje);
 
             return $atencionDiagnosticos;
         }

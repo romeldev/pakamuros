@@ -58,16 +58,16 @@ use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Support\Facades\Http;
 use Modules\Emergencia\Events\NuevaSolicitudInterconsulta;
 use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Negocios\AtencionAdmin;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
+        ini_set('memory_limit', '-1');
+        $pacientes = Paciente::get();
 
-        $atencion = Atencion::where('IdCuentaAtencion', 400077)->first();
-
-
-        dd($atencion->estanciaActual);
+        dd($pacientes->pluck('IdPaciente')->toArray());
     }
 
     public function revertirAlta()

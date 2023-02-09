@@ -1,0 +1,26 @@
+<?php
+
+namespace Modules\Repo\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class RepoServicioResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'IdServicio' => $this->IdServicio,
+            'IdTipoServicio' => $this->IdTipoServicio,
+            'IdEspecialidad' => $this->IdEspecialidad,
+            'Nombre' => $this->Nombre,
+            'EsTriaje' => $this->EsTriaje,
+            'EsObservacionEmergencia' => $this->EsObservacionEmergencia,
+        ];
+    }
+}

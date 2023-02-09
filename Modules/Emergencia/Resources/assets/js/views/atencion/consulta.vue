@@ -1,5 +1,14 @@
 <template>
     <v-row>
+        <v-col cols="12" sm="6">
+            <TriajeIngreso :sv="atencion.SvIngreso" />
+        </v-col>
+
+        <v-col cols="12" sm="6">
+            Historial de alergias del paciente
+            <Alergias />
+        </v-col>
+
         <v-col cols="12">
 
             <Anamnesis ref="Anamnesis" :IdAtencion="IdAtencion"/>
@@ -19,7 +28,7 @@
 
             <v-tabs-items v-model="tab">
                 <v-tab-item value="tab-anamnesis" eager>
-                    
+
                 </v-tab-item>
                 <v-tab-item value="tab-diagnosticos" eager>
                     <AtencionDiagnosticos ref="AtencionDiagnosticos"
@@ -35,12 +44,16 @@
 <script>
 import { mapState } from 'vuex'
 import Anamnesis from './../../components/Consulta/Anamnesis.vue'
+import TriajeIngreso from './../../components/Consulta/TriajeIngreso.vue'
 import AtencionDiagnosticos from './../../components/AtencionDiagnostico/Index.vue'
+import Alergias from '@moduleEmer/components/Alergia/Index.vue'
 
 export default {
     components: {
         AtencionDiagnosticos,
         Anamnesis,
+        TriajeIngreso,
+        Alergias,
     },
 
     data() {

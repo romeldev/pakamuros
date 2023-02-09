@@ -10,6 +10,8 @@ class DocIdentidad extends ModelSIGH {
 
     protected $primaryKey = 'IdDocIdentidad';
 
+    const DNI = 1;
+
     protected $fillable = [
         'Descripcion',
         'CodigoSUNASA',

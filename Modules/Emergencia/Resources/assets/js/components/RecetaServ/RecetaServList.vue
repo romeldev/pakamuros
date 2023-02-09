@@ -4,9 +4,9 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
-            Evo: {{ IdEvolucion}}
+            <!-- Evo: {{ IdEvolucion}} -->
 
-            <v-menu offset-y>
+            <v-menu offset-y v-if="!readMode">
                 <template v-slot:activator="{ attrs, on }">
                     <v-btn x-small color="primary"
                         v-bind="attrs"
@@ -48,10 +48,6 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn @click="generateTicket(item)" icon small>
-                        <v-icon small>mdi-receipt</v-icon>
-                    </v-btn>
-
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
@@ -65,10 +61,13 @@
                             <v-list-item @click="clickCrud('show', item, index )">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )">
+                            <v-list-item @click="generateTicket(item)">
+                                <v-list-item-title>Ticket</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -89,6 +88,7 @@ export default {
         estancia: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdEvolucion: { type: Number, default: null },
+        readMode: { type: Boolean, default: false },
     },
 
     data() {

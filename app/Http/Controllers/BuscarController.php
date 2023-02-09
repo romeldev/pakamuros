@@ -4,14 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Classes\RENIEC;
 use App\Http\Requests\ConsultaFiliacionSisRequest;
+use App\Http\Resources\BuscarEmpleadoMedicoResource;
 use App\Http\Resources\BuscarEstablecimientoResource;
 use App\Http\Resources\BuscarPacienteResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
 use App\Models\SisFiliacion as ModelsSisFiliacion;
+use App\Services\Identidad;
 use App\Services\SISFiliacionService;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
@@ -22,6 +25,7 @@ use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Farmacia\Saldo;
 use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
@@ -52,10 +56,11 @@ class BuscarController extends Controller
 
     public function searchPersona(Request $request)
     {
-        $request->validate([
+        $validator = Validator::make($request->all(), [
             'IdDocIdentidad' => 'required',
             'NroDocumento' => 'required',
         ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         // consulta en base de datos local
         $paciente = Paciente::where([
@@ -70,6 +75,19 @@ class BuscarController extends Controller
         }
 
         return response()->json(['data' => $paciente]);
+    }
+
+    public function buscarIdentidad(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdDocIdentidad' => 'required',
+            'NroDocumento' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = Identidad::buscar($request->IdDocIdentidad, $request->NroDocumento);
+
+        return response()->json(['data' => $data]);
     }
 
     public function searchUbigeo(Request $request)
@@ -315,7 +333,12 @@ class BuscarController extends Controller
             $query = EstablecimientoNoMinsa::with(['distrito.provincia.departamento']);
         }
 
-        $request->Codigo && $query->where('Codigo', $request->Codigo);
+
+        if($request->Codigo) {
+            $codigo = str_pad($request->Codigo, 5, '0', STR_PAD_LEFT);
+            $query->where('Codigo', $codigo);
+        }
+
         $request->Nombre && $query->where('Nombre', 'like', "%$request->Nombre%");
         $request->IdDistrito && $query->where('IdDistrito', $request->IdDistrito);
 
@@ -907,4 +930,26 @@ class BuscarController extends Controller
         return BuscarPacienteResource::collection($data);
     }
 
+    public function buscarMedicos(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'SearchBy' => 'required',
+            'SearchText' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+
+
+        $searchText = str_replace(' ', '', $request->SearchText);
+
+        $data = Empleado::query()
+        ->where(DB::raw("CONCAT(REPLACE(ApellidoPaterno, ' ', ''), REPLACE(ApellidoMaterno, ' ', ''))"), 'like', "%$searchText%")
+        ->orWhereHas('medico', function($query) use($searchText){
+            return $query->where('Colegiatura', 'like', "%$searchText%");
+        })
+        ->with(['medico'])
+        ->get();
+
+        return BuscarEmpleadoMedicoResource::collection($data);
+    }
 }

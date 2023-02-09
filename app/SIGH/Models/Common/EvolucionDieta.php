@@ -63,6 +63,15 @@ class EvolucionDieta extends ModelBase {
         return $this->belongsTo(DietaTipo2::class, 'IdDietaTipo2', 'IdDietaTipo2')->withDefault();
     }
 
+    public function getDietaDescripcionAttribute()
+    {
+        $descripcion = $this->consistencia->Descripcion;
+
+        $this->dietaTipo1->Descripcion && $descripcion .= ' - ' . $this->dietaTipo1->Descripcion;
+        $this->dietaTipo2->Descripcion && $descripcion .= ' - ' . $this->dietaTipo2->Descripcion;
+        return $descripcion;
+    }
+
     public function saveData($request)
     {
 

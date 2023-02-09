@@ -26,7 +26,7 @@ class AtencionDiagnosticoResource extends JsonResource
             'IdOrdenDx' => $this->idordenDx,
 
             'Diagnostico' => $this->diagnostico->Descripcion,
-            'Codigo' => trim($this->diagnostico->CodigoCIE10),
+            'Codigo' => $this->diagnostico->Codigo,
 
             'SubClasificacionDx' => $this->subClasificacionDx->Descripcion,
             'OrdenDx' => $this->ordenDx->Descripcion,

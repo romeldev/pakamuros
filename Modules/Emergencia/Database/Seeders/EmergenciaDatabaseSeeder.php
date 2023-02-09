@@ -17,13 +17,11 @@ class EmergenciaDatabaseSeeder extends Seeder
         Model::unguard();
 
         $this->call([
-            DietaTableSeeder::class,
-
+            // DietaTableSeeder::class,
             DietaConsistenciaTableSeeder::class,
             DietaTipoRacionTableSeeder::class,
             DietaTipo1TableSeeder::class,
             DietaTipo2TableSeeder::class,
-
             InterconsultaMotivoTableSeeder::class,
         ]);
     }

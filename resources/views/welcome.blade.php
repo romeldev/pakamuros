@@ -127,12 +127,6 @@
                 <div class="title m-b-md">
                     {{ config('app.name', 'Laravel') }}
                 </div>
-
-                <div class="links">
-                    <a href="/spa/laboratorio/orden">Laboratorio</a>
-                    <a href="/spa/caja/reportes">Caja</a>
-                    <a href="/spa/laboratorio/orden">Resultados</a>
-                </div>
             </div>
         </div>
         {{-- <img class="pez_img" src="{{ asset('img/carachama.png') }}" alt="carachama"> --}}

@@ -3,9 +3,11 @@
 namespace Modules\Repo\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Especialidad;
 use App\Services\ProcedureSIS;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\MedicoEspecialidad;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
@@ -15,6 +17,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 use Modules\Repo\Http\Resources\CatalogoPaqueteResource;
+use Modules\Repo\Http\Resources\RepoEspecialidadResource;
+use Modules\Repo\Http\Resources\RepoMedicoResource;
+use Modules\Repo\Http\Resources\RepoPacienteResource;
+use Modules\Repo\Http\Resources\RepoServicioResource;
 use Modules\Repo\Http\Resources\ServicioResource;
 
 class MainController extends Controller
@@ -27,6 +33,37 @@ class MainController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function maestras(Request $request)
+    {
+        // $medicos = Medico::query()
+        // ->with([
+        //     'Empleado',
+        //     'Especialidades.Servicios',
+        //     'Servicios'
+        // ])
+        // ->get();
+
+        // $servicios = Servicio::get();
+        // $especialidades = Especialidad::get();
+
+        // $data['medicos'] = RepoMedicoResource::collection($medicos);
+        // $data['servicios'] = RepoServicioResource::collection($servicios);
+        // $data['especialidades'] = RepoEspecialidadResource::collection($especialidades);
+
+        // sleep(10);
+        // $pacientes = Paciente::limit(10)->get();
+
+        ini_set('memory_limit', '-1');
+
+
+        $pacientes = Paciente::limit(10000)->get();
+
+        $data['pacientes'] = RepoPacienteResource::collection($pacientes);
+        // $data['_pacientes'] = RepoEspecialidadResource::collection($especialidades);
+
+        return response()->json($data);
     }
 
     public function paciente(Request $request)

@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent>
+    <v-dialog v-model="dialog" width="80%" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -83,10 +83,19 @@
                                         :error-messages="form.errors.get('Subjetivo')"
                                     ></v-textarea>
                                 </v-col>
-                                <!-- Objetivo -->
+                            </v-row>
+
+                            <!-- EXAMEN FISICO -->
+                            <v-divider class="mb-0"></v-divider>
+                            <v-card-subtitle>EXAMEN FISICO</v-card-subtitle>
+                            <v-row class="mx-2">
                                 <v-col cols="12">
                                     <Objetivo :form="form" />
                                 </v-col>
+                            </v-row>
+                            <v-divider></v-divider>
+
+                            <v-row class="mx-2">
                                 <!-- Apreciacion -->
                                 <v-col cols="12">
                                     <v-textarea dense rows="2"
@@ -142,6 +151,7 @@
                             <EvolucionPrescripcion ref="EvolucionPrescripcion"
                                 :IdEvolucion="form.IdEvolucion"
                                 :IdAtencion="form.IdAtencion"
+                                :readMode="action=='show'"
                             />
                         </v-tab-item>
 
@@ -149,15 +159,22 @@
                             <EvolucionDietas ref="EvolucionDietas"
                                 :IdEvolucion="form.IdEvolucion"
                                 :IdAtencion="form.IdAtencion"
+                                :readMode="action=='show'"
+                            />
+                        </v-tab-item>
+
+                        <v-tab-item value="tab-medicamentos" eager class="p-3">
+                            <EvolucionMedicamentos ref="EvolucionMedicamentos"
+                                :IdEvolucion="form.IdEvolucion"
+                                :readMode="action=='show'"
                             />
                         </v-tab-item>
 
                         <v-tab-item value="tab-procedimientos" eager class="p-3">
-                            <EvolucionProcedimientos ref="EvolucionProcedimientos" :IdEvolucion="form.IdEvolucion" />
-                        </v-tab-item>
-
-                        <v-tab-item value="tab-medicamentos" eager class="p-3">
-                            <EvolucionMedicamentos ref="EvolucionMedicamentos" :IdEvolucion="form.IdEvolucion" />
+                            <EvolucionProcedimientos ref="EvolucionProcedimientos"
+                                :IdEvolucion="form.IdEvolucion"
+                                :readMode="action=='show'"
+                            />
                         </v-tab-item>
 
                         <!-- <v-tab-item value="tab-medicamentos" eager class="p-3">

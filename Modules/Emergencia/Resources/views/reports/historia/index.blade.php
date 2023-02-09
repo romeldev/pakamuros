@@ -7,18 +7,16 @@
     $triaje = $atencion->triajeIngreso;
     $sv = $triaje->ingreso->signosVitales;
 
-
     $sisFiliacion = $atencion->datosAdicionales->sisFiliacion;
 
-    $codigoAsegurado = $sisFiliacion->AfiliacionNroFormato? $sisFiliacion->AfiliacionTipoFormato.'-'.$sisFiliacion->AfiliacionNroFormato : '';
+    $codigoAsegurado = $sisFiliacion->CodigoAsegurado;
 
     $blank = '<div style="height:25px; width:100px; background-color:white;"></div>';
-
 @endphp
 
 <style>
-    
-    </style>
+
+</style>
 
 <div class="row">
     <div class="col-xs-12 text-center text-bold" style="font-size: 18px; margin-bottom: 20px">
@@ -28,6 +26,10 @@
     {{-- Datos Admision --}}
     <div class="col-xs-6">
         <table class="table table-condensed noborder" style="margin-bottom: 0px;">
+            <tr>
+                <th width="180px;">Cuenta</th>
+                <td>{{ $atencion->IdCuenta }}</td>
+            </tr>
             <tr>
                 <th width="180px;">Financiamiento</th>
                 <td>{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
@@ -56,7 +58,6 @@
                 <th>Acompañante</th>
                 <td>{{ $atencion->DatosAdicionales->NombreAcompaniante }}</td>
             </tr>
-
             <tr>
                 <th>Codigo del asegurado</th>
                 <td>{{ $codigoAsegurado }}</td>
@@ -124,8 +125,20 @@
     </div>
 
     {{-- ANTECEDENTES IMPORTANTES --}}
-    <div class="col-xs-12" style="margin-top: 20px">
-        <b>ANTECEDENTES IMPORTANTES</b>
+    <div class="col-xs-12" style="margin-top: 0x">
+        <div class="row">
+            <div class="col-xs-6" style="padding-top: 20px">
+                <b>ANTECEDENTES IMPORTANTES</b>
+            </div>
+
+            <div class="col-xs-6">
+                <b>RAMS(<span style="padding-left: 40px;"></span>)</b><br>
+                <b>TRANSFUSIONES(<span style="padding-left: 40px;"></span>)</b>
+            </div>
+
+        </div>
+
+
         <table class="table table-condensed" style="margin-bottom: 0px">
             <tr><th>MEDICOS:</th></tr>
             <tr><td>{!! $blank !!}</td></tr>
@@ -184,7 +197,7 @@
                 <th width="30px" class="text-center">R</th>
                 <th width="100px" class="text-center">CIE-10</th>
             </tr>
-            @foreach ($atencion->AtencionDiagnosticos as $key => $AtencionDiagnostico)
+            @foreach ($atencion->AtencionDiagnosticosIngreso as $key => $AtencionDiagnostico)
                 <tr>
                     <td>
                         <b style="margin-right: 10px">DX{{ $indexDx }}:</b>

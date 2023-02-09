@@ -6,6 +6,9 @@ export default {
         atencion: { paciente: {} },
         atencionLoaded: false,
 
+        paciente: {},
+        pacienteLoaded: false,
+
         estancias: [],
         estanciasLoaded: false,
 
@@ -27,13 +30,20 @@ export default {
 
         recetasServ: [],
         recetasServLoaded: false,
+
+        alergias: [],
+        alergiasLoaded: false,
     },
 
     getters: {
         GET_APPNAME: (state) => state.appname,
+
         GET_ESTANCIA_ACTUAL: (state) => {
             return state.estancias.at(0) ||{}
-            // return state.estancias.at(-1) ||{}
+        },
+
+        GET_ESTANCIA_INGRESO: (state) => {
+            return state.estancias.at(-1) ||{}
         }
     },
 
@@ -45,6 +55,11 @@ export default {
         SET_ATENCION: (state, value) => {
             state.atencion = value
             state.atencionLoaded = true
+        },
+
+        SET_PACIENTE: (state, value) => {
+            state.paciente = value
+            state.pacienteLoaded = true
         },
 
         SET_ANAMNESIS: (state, value) => {
@@ -82,6 +97,11 @@ export default {
             state.recetasServLoaded = true
         },
 
+        SET_ALERGIAS: (state, value) => {
+            state.alergias = value
+            state.alergiasLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -107,10 +127,24 @@ export default {
 
             state.recetasServ = []
             state.recetasServLoaded = false
+
+            state.paciente = {}
+            state.pacienteLoaded = false
+
+            state.alergias = []
+            state.alergiasLoaded = false
         },
+
+        SET_PACIENTE_TIENE_ALERGIAS: (state, value) => {
+            state.paciente.TieneAlergias = value
+
+            console.log('SET_PACIENTE_TIENE_ALERGIAS', value)
+        }
     },
 
     actions: {
+
+
         fetch( store, {url, method, data={}, params={}} ) {
             return new Promise((resolve, reject) => {
                 axios({ method, url, data, params})
@@ -136,7 +170,9 @@ export default {
                 params: { IdAtencion },
             }).then( data => {
                 commit('SET_ATENCION', data)
+                commit('SET_PACIENTE', data.paciente)
                 commit('SET_ESTANCIAS', data.estancias)
+                commit('SET_DIAGNOSTICOS', data.diagnosticos)
                 // dispatch('getEstancias')
             })
         },
@@ -213,7 +249,6 @@ export default {
             })
         },
 
-        // GET ACTIONS
         fetchRecetasFarm({commit, state}) {
             return new Promise((resolve, reject) => {
                 const params = {
@@ -224,7 +259,7 @@ export default {
                     commit('SET_RECETAS_FARM', data.data)
                     resolve(data.data)
                 }, error => {
-                    console.error('getRecetasFarm', error.message)
+                    console.error('fetchRecetasFarm', error.message)
                     reject([])
                 })
             })
@@ -240,11 +275,29 @@ export default {
                     commit('SET_RECETAS_SERV', data.data)
                     resolve(data.data)
                 }, error => {
-                    console.error('getRecetasServ', error.message)
+                    console.error('fetchRecetasServ', error.message)
                     reject([])
                 })
             })
         },
+
+        fetchAlergias({commit, state}) {
+            return new Promise((resolve, reject) => {
+                const params = {
+                    IdPaciente: state.paciente.IdPaciente,
+                }
+                axios.get(`/emergencia/alergias`, {params})
+                .then( ({data}) => {
+                    commit('SET_ALERGIAS', data.data)
+                    resolve(data.data)
+                }, error => {
+                    console.error('fetchAlergias', error.message)
+                    reject([])
+                })
+            })
+        },
+
+        // ***************** GET ACTIONS *********************
 
         getAtencion({dispatch, state}, IdAtencion) {
             if(state.atencionLoaded) {
@@ -307,6 +360,14 @@ export default {
                 return state.recetasServ
             }else {
                 return dispatch('fetchRecetasServ')
+            }
+        },
+
+        getAlergias({dispatch, state}) {
+            if(state.alergiasLoaded) {
+                return state.alergias
+            }else {
+                return dispatch('fetchAlergias')
             }
         },
     },

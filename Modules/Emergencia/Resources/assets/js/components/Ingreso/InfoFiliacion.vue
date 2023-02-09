@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined :loading="loading">
+    <v-card outlined :loading="loading" color="blue lighten-4">
         <v-card-subtitle class="py-2">
             <v-icon left>{{ icon }}</v-icon>
             {{ title }}
@@ -10,7 +10,8 @@
             <span>F.Afiliado: {{ filiacion.AfiliacionFecha | moment('DD/MM/YYYY') }}</span> <br>
 
             <span>Establecimiento: </span> <br>
-            <span>{{ filiacion.CodigoEstablAdscripcion }} - {{ filiacion.DescEESSUbigeo }}</span> <br>
+            <span>{{ filiacion.Establecimiento }} - {{ filiacion.DescEESSUbigeo }}</span> <br>
+            <!-- <span>{{ filiacion.CodigoEstablAdscripcion }} - {{ filiacion.DescEESSUbigeo }}</span> <br> -->
         </v-card-text>
     </v-card>
 </template>

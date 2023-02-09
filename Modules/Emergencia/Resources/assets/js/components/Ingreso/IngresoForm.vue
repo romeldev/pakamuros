@@ -13,20 +13,19 @@
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
-                <v-row>
-                    <!-- INFO -->
+                <!-- <v-row>
                     <v-col cols="12">
                         <v-card outlined>
                             <v-card-subtitle>
                                 INFORMACION GENERAL
                             </v-card-subtitle>
-                            <v-card-text>
+                            <v-card-text> -->
                                 <v-row>
                                     <!-- ServicioTriajeId -->
                                     <v-col cols="12" sm="6">
                                         <v-select dense
                                             :items="meta.serviciosTriaje"
-                                            label="Servicio Triaje"
+                                            :label="`Servicio Triaje`"
                                             v-model="form.IdServicioTriaje"
                                             hide-details="auto"
                                             :error="form.errors.has('IdServicioTriaje')"
@@ -193,24 +192,16 @@
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense
                                             label="Codigo del Asegurado"
-                                            v-model="form.CodigoAsegurado"
+                                            v-model="form.Filiacion.CodigoAsegurado"
                                             hide-details="auto"
                                             :error="form.errors.has('CodigoAsegurado')"
                                             :error-messages="form.errors.get('CodigoAsegurado')"
+                                            disabled
                                         ></v-text-field>
                                     </v-col>
 
                                     <!-- FiliacionSIS -->
                                     <v-col cols="12">
-                                        <v-alert outlined color="indigo" prominent border="left"
-                                            v-if="loadingFiliacion"
-                                            class="mb-0 text-center"
-                                        >
-                                            <span class="text-h6">
-                                                   Buscando Filiacion SIS...
-                                                </span>
-                                        </v-alert>
-
                                         <v-alert
                                             outlined
                                             color="indigo"
@@ -247,10 +238,10 @@
                                         </v-alert>
                                     </v-col>
                                 </v-row>
-                            </v-card-text>
+                            <!-- </v-card-text>
                         </v-card>
                     </v-col>
-                </v-row>
+                </v-row> -->
             </v-card-text>
             <v-card-actions>
                 <v-btn color="info" text
@@ -261,6 +252,11 @@
                     Ticket
                 </v-btn>
                 <v-spacer></v-spacer>
+
+                <span class="red--text mr-3" v-if="loadingFiliacion">
+                    <b>Buscar filiacion...</b>
+                </span>
+
                 <v-btn color="primary"
                     @click="onSubmit()"
                     v-if="action=='create'"
@@ -354,6 +350,14 @@ export default {
         // this.openForm('create')
     },
 
+    watch: {
+        'form.IdServicioTriaje': function (val) {
+            if(this.dialog==true){
+                localStorage.setItem('IdServicioTriaje', val)
+            }
+        },
+    },
+
     computed: {
         loadingForm() {
             return ( this.loadingMeta || this.loading);
@@ -394,20 +398,19 @@ export default {
                 // this.form.fill(data.data)
                 const itemTmp = JSON.parse(JSON.stringify(item))
                 this.form.fill(itemTmp)
-
                 this.form.FechaNacimiento = this.$moment(itemTmp.FechaNacimiento).format('YYYY-MM-DD')
             }else {
-                console.log('seleccionar medico login')
+                this.form.IdServicioTriaje = localStorage.getItem('IdServicioTriaje')? parseInt(localStorage.getItem('IdServicioTriaje')) : null
             }
         },
 
         closeForm(){
+            this.dialog = false
             this.form.clear()
             this.form.reset()
             this.action = null
             this.item = null
             this.index = null
-            this.dialog = false
             this.paciente = {}
         },
 
@@ -513,6 +516,7 @@ export default {
                 this.form.IdSiaSis = filiacion.idSiasis
                 this.form.CodigoEstablAdscripcion = filiacion.CodigoEstablAdscripcion
                 this.form.Filiacion = filiacion
+                this.form.CodigoAsegurado = filiacion.CodigoAsegurado
                 this.$refs.ConsultaFiliacion.closeForm()
             }else{
                 this.form.IdSiasis = null
@@ -525,13 +529,19 @@ export default {
             try {
                 this.form.Filiacion = {}
                 this.loadingFiliacion = true
-                const params = {
-                    TipoBusqueda: 'PorDocumento',
-                    TipoDocumento: this.form.IdDocIdentidad,
-                    NroDocumento: this.form.NroDocumento,
-                }
-                const { data } = await axios.get('/buscar/filiacion-sis', {params})
-                this.handleConsultaFiliacion(data)
+                // const params = {
+                //     TipoBusqueda: 'PorDocumento',
+                //     TipoDocumento: this.form.IdDocIdentidad,
+                //     NroDocumento: this.form.NroDocumento,
+                // }
+                // const { data } = await axios.get('/buscar/filiacion-sis', {params})
+                // this.handleConsultaFiliacion(data)
+
+                this.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorDocumento'
+                this.$refs.ConsultaFiliacion.form.TipoDocumento = this.form.IdDocIdentidad
+                this.$refs.ConsultaFiliacion.form.NroDocumento = this.form.NroDocumento
+                await this.$refs.ConsultaFiliacion.getData();
+                this.$refs.ConsultaFiliacion.clickAccept();
             } catch (error) {
                 this.$toast('error', 'Error al consultar la filiacion.')
             } finally {
