@@ -21,21 +21,21 @@ class AtencionResource extends JsonResource
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdPaciente' => $this->IdPaciente,
-            'Paciente' => $this->paciente->ApellidosNombres,
-            'NroHistoriaClinica' => $this->paciente->NroHistoriaClinica,
-            'FechaNacimiento' => $this->paciente->FechaNacimiento,
+            'Paciente' => $this->Paciente->ApellidosNombres,
+            'NroHistoriaClinica' => $this->Paciente->NroHistoriaClinica,
+            'FechaNacimiento' => $this->Paciente->FechaNacimiento,
             'FechaIngreso' => $this->FechaIngreso,
             'FechaEgreso' => $this->FechaEgreso,
 
             'IdServicioActual' => $this->IdServicioEgreso,
-            'IdEspecialidadActual' => $this->servicioEgreso->IdEspecialidad,
+            'IdEspecialidadActual' => $this->ServicioEgreso->IdEspecialidad,
 
             // 'IdServicioActual' => $this->ultimoServicio->IdServicio,
             // 'IdEspecialidadActual' => $this->ultimoServicio->servicio->IdEspecialidad,
 
-            'ServicioActual' => $this->servicioEgreso->Nombre,
+            'ServicioActual' => $this->ServicioEgreso->Nombre,
 
-            'TipoNumeracion' => $this->paciente->tipoNumeracion->Descripcion,
+            'TipoNumeracion' => $this->Paciente->TipoNumeracion->Descripcion,
             'Plan' => $this->fuenteFinanciamiento->Descripcion,
             'NroEstancias' => count($this->estancias),
             'LlegoAlServicio' => $ultimaEstancia->LlegoAlServicio,
@@ -45,19 +45,19 @@ class AtencionResource extends JsonResource
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
 
             // RELACIONES
-            'IdEstadoCuenta' => $this->cuenta->IdEstado,
-            'estancias' => $this->estancias->map(function($estancia) {
+            'IdEstadoCuenta' => $this->Cuenta->IdEstado,
+            'Estancias' => $this->Estancias->map(function($estancia) {
                 return [
                     'IdEstancia' => $estancia->IdEstanciaHospitalaria,
-                    'Servicio' => $estancia->servicio->Nombre,
+                    'Servicio' => $estancia->Servicio->Nombre,
                 ];
             }),
 
-            'IdUsuarioCrea' => $this->cuenta->IdUsuarioCrea,
-            'IdUsuarioModifica' => $this->cuenta->IdUsuarioModifica,
+            'IdUsuarioCrea' => $this->Cuenta->IdUsuarioCrea,
+            'IdUsuarioModifica' => $this->Cuenta->IdUsuarioModifica,
 
-            'UsuarioCrea' => $this->cuenta->usuarioCrea->Usuario,
-            'UsuarioModifica' => $this->cuenta->usuarioModifica->Usuario,
+            'UsuarioCrea' => $this->Cuenta->UsuarioCrea->ApellidosNombres,
+            // 'UsuarioModifica' => $this->Cuenta->UsuarioModifica->Usuario,
         ];
     }
 }

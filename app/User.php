@@ -4,6 +4,7 @@ namespace App;
 
 use App\Models\Authorization\Rol;
 use App\Models\Authorization\TipoCargo;
+use App\SIGH\Models\Common\Empleado;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Foundation\Auth\User as Authenticatable;
