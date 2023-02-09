@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Exports\TriajeExport;
+use App\Exports\ViewExport;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Servicio;
@@ -11,15 +12,16 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Emergencia\Http\Resources\ReporteAtencionServicioIngreso;
+use Modules\Emergencia\Http\Resources\ReporteAtencionIngresoResource;
 use Illuminate\Support\Facades\Validator;
 use Maatwebsite\Excel\Facades\Excel;
+use Modules\Emergencia\Http\Resources\ReporteServicioCamaResource;
 use Modules\Emergencia\Http\Resources\ReporteTriajeResource;
 use Modules\Emergencia\Models\Triaje;
 
 class ReporteController extends Controller
 {
-    public function atencionServiciosIngreso(Request $request)
+    public function atencionIngresos(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'desdeFecha' => 'required|date',
@@ -32,12 +34,19 @@ class ReporteController extends Controller
         $hastaFecha = Carbon::parse($request->hastaFecha);
 
         $data = Atencion::query()
-            ->where( DB::raw("(FechaIngreso + cast(HoraIngreso as time))"), '>=', $desdeFecha->format('d-m-Y H:i'))
-            ->where( DB::raw("(FechaIngreso + cast(HoraIngreso as time))"), '<=', $hastaFecha->format('d-m-Y H:i'))
-            ->get()
-            ;
+        ->where( DB::raw("(FechaIngreso + cast(HoraIngreso as time))"), '>=', $desdeFecha->format('d-m-Y H:i'))
+        ->where( DB::raw("(FechaIngreso + cast(HoraIngreso as time))"), '<=', $hastaFecha->format('d-m-Y H:i'))
+        ->with([
+            'ServicioIngreso',
+            'FuenteFinanciamiento',
+            'FuenteFinanciamiento',
+            'Paciente',
+            'MovimientoHistoriaClinia',
+        ])
+        ->get()
+        ;
 
-        return ReporteAtencionServicioIngreso::collection($data);
+        return ReporteAtencionIngresoResource::collection($data);
     }
 
     public function altasAtencion(Request $request)
@@ -67,23 +76,27 @@ class ReporteController extends Controller
 
     public function ocupacionCamas(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'desdeFecha' => 'required|date',
-            'hastaFecha' => 'required|date',
-        ]);
-        if ($validator->fails()) return response()->json($validator->errors(), 422);
-
-
-        $desdeFecha = Carbon::parse($request->desdeFecha);
-        $hastaFecha = Carbon::parse($request->hastaFecha);
-
-        $data = Servicio::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
+        $servicios = Servicio::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
         ->where('EsObservacionEmergencia', true)
-        ->whereHas('camas')
-        ->with(['camas.estancias'])
-        ->get();
+        ->whereHas('Camas')
+        ->with([
+            'Camas.TipoCama',
+            'Camas.EstadoCama',
+            'Camas.CondicionOcupacion',
+        ])
+        ->get()
+        ;
 
-        return response()->json(['data' => $data]);
+        if($request->format=='excel') {
+            $fechaConsulta = now();
+            $view = view('emergencia::reports.camas.ocupacion', compact('servicios', 'fechaConsulta'));
+            // return $view;
+            $viewExport = new ViewExport($view);
+            return $viewExport->download('OCUPACION_CAMAS_' . $fechaConsulta->format('U') . '.xlsx');
+        }else {
+            return ReporteServicioCamaResource::collection($servicios);
+        }
+
     }
 
     public function ingresos(Request $request)

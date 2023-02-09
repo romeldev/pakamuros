@@ -50,7 +50,7 @@
                                     <v-col cols="12" sm="6">
                                         <v-select dense
                                             :items="meta.documentosIdentidad"
-                                            label="Tipo Documento"
+                                            :label="`Tipo Documento ${form.IdDocIdentidad}`"
                                             v-model="form.IdDocIdentidad"
                                             hide-details="auto"
                                             :error="form.errors.has('IdDocIdentidad')"
@@ -376,10 +376,20 @@ export default {
         },
 
         changeDocIdentidad() {
-            this.form.NroDocumento = null
-            this.form.ApellidoPaterno = null
-            this.form.ApellidoMaterno = null
-            this.form.Nombres = null
+            if(this.form.IdDocIdentidad==0) { // Sin Documento
+                this.form.NroDocumento = 'NN'
+                this.form.ApellidoPaterno = 'NN'
+                this.form.ApellidoMaterno = 'NN'
+                this.form.Nombres = 'NN'
+            }else {
+                this.form.NroDocumento = null
+                this.form.ApellidoPaterno = null
+                this.form.ApellidoMaterno = null
+                this.form.Nombres = null
+            }
+
+            this.form.Edad = null
+            this.form.FechaNacimiento = null
             this.form.Filiacion = {}
         },
 

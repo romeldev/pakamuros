@@ -119,6 +119,12 @@ export default [
     },
 
     {
+        path: "/spa/emergencia/reporte/ocupacion-camas",
+        name: "emer.reporte.ocupacion-camas",
+        component: require('@moduleEmer/views/reporte/OcupacionCamasRT').default,
+    },
+
+    {
         path: "/spa/emergencia/reportes/ingresos",
         name: "emer.reportes.ingresos",
         component: require('@moduleEmer/components/Reporte/ReporteIngresos').default,

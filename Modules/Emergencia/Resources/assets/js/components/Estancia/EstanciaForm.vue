@@ -14,13 +14,12 @@
                     <!-- IdMedicoEnvia -->
                     <v-col cols="12">
                         <v-autocomplete dense
-                            :items="medicosEnvian"
+                            :items="medicosEmergencia"
                             :label="`Medico Ordena ${form.IdMedicoEnvia||''}`"
                             v-model="form.IdMedicoEnvia"
                             hide-details="auto"
                             :error="form.errors.has('IdMedicoEnvia')"
                             :error-messages="form.errors.get('IdMedicoEnvia')"
-                            :loading="loadingMedicosEnvian"
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
@@ -135,6 +134,8 @@
 </template>
 
 <script>
+
+import { mapState } from 'vuex'
 export default {
     data() {
         return {
@@ -169,7 +170,6 @@ export default {
             IdTipoServicio: null,
             IdEspecialidad: null,
 
-            loadingMedicosEnvian: false,
             loadingMedicosReciben: false,
             loadingCamas: false,
 
@@ -190,13 +190,27 @@ export default {
     },
 
     mounted() {
-
+        console.log('medicos', this.medicos)
+        console.log('medicosEmergencia', this.medicosEmergencia)
     },
 
     computed: {
         readonly() {
             return this.action == 'receive'
-        }
+        },
+
+        ...mapState({
+            medicos: (state) => state.repo.maestras.medicos,
+            servicios2: (state) => state.repo.maestras.servicios,
+        }),
+
+        medicosEmergencia() {
+            const IdServiciosPorTipo = this.servicios2.filter(servicio => servicio.IdTipoServicio==2).map(servicio => servicio.IdServicio)
+
+            return this.medicos.filter(medico => {
+                return medico.Servicios.some( IdServicio => IdServiciosPorTipo.includes(IdServicio))
+            })
+        },
     },
 
     methods: {
@@ -230,7 +244,6 @@ export default {
 
             this.IdServicioEnvio = config.IdServicioEnvio
 
-            this.getMedicosEnvian()
 
             if(action!='create') this.getMedicosReciben()
 
@@ -320,23 +333,6 @@ export default {
                 this.$toast('error', 'No se pudo cargar los servicios')
             } finally {
                 this.loadingServicios = false
-            }
-        },
-
-        async getMedicosEnvian() {
-            try {
-                this.loadingMedicosEnvian = true
-                const data = await this.$store.dispatch('repo/main/medicosPorServicio', {IdServicio: this.IdServicioEnvio})
-                this.medicosEnvian = data.map(x => {
-                    return {
-                        value: x.IdMedico,
-                        text: x.Empleado,
-                    }
-                })
-            } catch (error) {
-                this.$toast('error', "No se pudo cargar la lista medicos (envio)")
-            } finally {
-                this.loadingMedicosEnvian = false
             }
         },
 

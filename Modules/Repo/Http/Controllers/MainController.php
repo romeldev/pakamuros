@@ -22,6 +22,7 @@ use Modules\Repo\Http\Resources\RepoMedicoResource;
 use Modules\Repo\Http\Resources\RepoPacienteResource;
 use Modules\Repo\Http\Resources\RepoServicioResource;
 use Modules\Repo\Http\Resources\ServicioResource;
+use Modules\Repo\Models\Repo;
 
 class MainController extends Controller
 {
@@ -37,32 +38,8 @@ class MainController extends Controller
 
     public function maestras(Request $request)
     {
-        // $medicos = Medico::query()
-        // ->with([
-        //     'Empleado',
-        //     'Especialidades.Servicios',
-        //     'Servicios'
-        // ])
-        // ->get();
-
-        // $servicios = Servicio::get();
-        // $especialidades = Especialidad::get();
-
-        // $data['medicos'] = RepoMedicoResource::collection($medicos);
-        // $data['servicios'] = RepoServicioResource::collection($servicios);
-        // $data['especialidades'] = RepoEspecialidadResource::collection($especialidades);
-
-        // sleep(10);
-        // $pacientes = Paciente::limit(10)->get();
-
         ini_set('memory_limit', '-1');
-
-
-        $pacientes = Paciente::limit(10000)->get();
-
-        $data['pacientes'] = RepoPacienteResource::collection($pacientes);
-        // $data['_pacientes'] = RepoEspecialidadResource::collection($especialidades);
-
+        $data = Repo::maestras();
         return response()->json($data);
     }
 

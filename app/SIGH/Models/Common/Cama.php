@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Maestra\CondicionOcupacion;
 use App\SIGH\Models\Maestra\EstadoCama;
 use App\SIGH\Models\Maestra\TipoCama;
 
@@ -68,6 +69,11 @@ class Cama extends ModelSIGH {
     public function tipoCama()
     {
         return $this->belongsTo(TipoCama::class, 'IdTiposCama', 'IdTipoCama')->withDefault();
+    }
+
+    public function condicionOcupacion()
+    {
+        return $this->belongsTo(CondicionOcupacion::class, 'IdCondicionOcupacion', 'IdCondicionOcupacion')->withDefault();
     }
 
     public static function desocupar($IdPaciente)

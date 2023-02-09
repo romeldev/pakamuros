@@ -2,7 +2,9 @@ export default {
     namespaced: true,
 
     state: {
-        items: [],
+        medicos: [],
+        servicios: [],
+        especialidades: [],
         loadedData: false
     },
 
@@ -12,19 +14,26 @@ export default {
 
     mutations: {
         SET_DATA: (state, data) => {
-
-
+            state.medicos = data.medicos.map(medico => {
+                return {
+                    ...medico,
+                    value: medico.IdMedico,
+                    text: `${medico.ApellidoPaterno} ${medico.ApellidoMaterno} ${medico.Nombres} ${medico.Colegiatura? '('+medico.Colegiatura+')': ''}`
+                }
+            })
+            state.servicios = data.servicios
+            state.especialidades = data.especialidades
             state.loadedData = true
         },
     },
 
     actions: {
         getData({commit, state}) {
-            if(state.loadedItems) return state.items
+            if(state.loadedData) return false
             return new Promise((resolve, reject) => {
                 axios.get('/repo/main/maestras')
                 .then( ({data}) => {
-                    commit('SET_DATA', data.data)
+                    commit('SET_DATA', data)
                     resolve(data.data)
                 }, error => {
                     console.error('getData', error.message)
@@ -33,14 +42,27 @@ export default {
             })
         },
 
+        medicosPorTipoServicio({commit, state}, IdTipoServicio) {
+            const IdServiciosPorTipo = state.servicios.filter(servicio => servicio.IdTipoServicio==2).map(servicio => servicio.IdServicio)
+
+            return state.medicos.filter(medico => {
+                return medico.Servicios.some( IdServicio => IdServiciosPorTipo.includes(IdServicio))
+            })
+        },
+
+        serviciosPorTipo({commit, state}, IdTipoServicio){
+            return state.servicios.filter(servicio => servicio.IdTipoServicio==IdTipoServicio)
+        },
+
+
         medicosPorServicio({commit, state}, IdServicio) {
-            return state.items.filter(medico => {
+            return state.medicos.filter(medico => {
                 return medico.Servicios.includes(IdServicio)
             })
         },
 
         medicosPorEspecialidad({commit, state}, IdEspecialidad) {
-            return state.items.filter(medico => {
+            return state.medicos.filter(medico => {
                 return medico.Especialidades.includes(IdEspecialidad)
             })
         },

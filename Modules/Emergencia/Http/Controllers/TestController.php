@@ -64,10 +64,18 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        ini_set('memory_limit', '-1');
-        $pacientes = Paciente::get();
+        $serviciosEmergencia = Servicio::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
+        ->where('EsObservacionEmergencia', true)
+        ->with([
+            'Camas.TipoCama',
+            'Camas.EstadoCama',
+            'Camas.CondicionOcupacion',
+        ])
+        ->get()
+        ;
 
-        dd($pacientes->pluck('IdPaciente')->toArray());
+        dd($serviciosEmergencia->toArray());
+
     }
 
     public function revertirAlta()
