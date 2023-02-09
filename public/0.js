@@ -1814,6 +1814,14 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "ID_IngresosEmergencia",
     color: ""
+  }, {
+    icon: "mdi-file-document-multiple",
+    title: "Ocupacion Camas",
+    to: {
+      name: "emer.reporte.ocupacion-camas"
+    },
+    clave: "ID_Emergencia",
+    color: ""
   }]
 });
 

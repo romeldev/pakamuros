@@ -4,7 +4,7 @@ namespace Modules\Emergencia\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class ReporteAtencionServicioIngreso extends JsonResource
+class ReporteAtencionIngresoResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -20,6 +20,7 @@ class ReporteAtencionServicioIngreso extends JsonResource
             'IdServicioIngreso' => $this->IdServicioIngreso,
             'IdPaciente' => $this->IdPaciente,
             'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio,
+            'IdTipoCondicionALEstab' => $this->IdTipoCondicionALEstab,
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
 
             // Relaciones,
@@ -28,6 +29,8 @@ class ReporteAtencionServicioIngreso extends JsonResource
             'Paciente' => $this->Paciente->ApellidosNombres,
             'NroHistoriaClinica' => $this->Paciente->NroHistoriaClinica,
             'IdMovimientoHC' => $this->MovimientoHistoriaClinia->IdMovimiento,
+            'TipoCondicionAlServicio' => $this->TipoCondicionAlServicio,
+            'TipoCondicionALEstab' => $this->TipoCondicionALEstab,
         ];
     }
 }

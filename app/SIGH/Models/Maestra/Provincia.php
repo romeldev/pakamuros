@@ -20,7 +20,7 @@ class Provincia extends ModelSIGH {
 
     public function departamento(): BelongsTo
     {
-        return $this->belongsTo(Departamento::class, 'IdDepartamento', 'IdDepartamento');
+        return $this->belongsTo(Departamento::class, 'IdDepartamento', 'IdDepartamento')->withDefault();
     }
 
     public function distritos(): HasMany

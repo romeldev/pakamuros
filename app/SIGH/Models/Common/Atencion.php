@@ -29,6 +29,12 @@ class Atencion extends ModelSIGH {
 
     protected $primaryKey = 'IdAtencion';
 
+    const TC_NUEVO = 1;
+
+	const TC_REINGRESANTE = 2;
+
+	const TC_CONTINUADOR = 3;
+
     protected $fillable = [
         'IdPaciente',
         'Edad',
@@ -127,6 +133,27 @@ class Atencion extends ModelSIGH {
         }else{
             return 0;
         }
+    }
+
+    public static function tiposCondicion()
+    {
+        return collect([
+            (object)[ 'value' => self::TC_NUEVO, 'text' => 'Nuevo', 'abrev' => 'N' ],
+            (object)[ 'value' => self::TC_REINGRESANTE, 'text' => 'Reingresante', 'abrev' => 'R' ],
+            (object)[ 'value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C' ],
+        ]);
+    }
+
+    public function getTipoCondicionALEstabAttribute()
+    {
+        $condicion = self::tiposCondicion()->firstWhere('value', $this->IdTipoCondicionALEstab);
+        return $condicion;
+    }
+
+    public function getTipoCondicionAlServicioAttribute()
+    {
+        $condicion = self::tiposCondicion()->firstWhere('value', $this->IdTipoCondicionAlServicio);
+        return $condicion;
     }
 
     public function scopeFindCuenta($query, $IdCuenta)
