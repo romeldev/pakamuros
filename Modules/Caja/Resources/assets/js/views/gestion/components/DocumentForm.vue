@@ -11,19 +11,19 @@
         <v-row>
           <v-col cols="12" sm="8">
             <v-select
-              v-model="form.tipoOpeId"
+              v-model="params.tipoOpeId"
               :items="meta['tipos_operacion']"
               label="Tipo Operación"
               dense
               outlined
               hide-details
-              :append-outer-icon="form.tipoOpeId == 2 ? 'mdi-magnify' : null"
+              :append-outer-icon="params.tipoOpeId == 2 ? 'mdi-magnify' : null"
               @click:append-outer="searchOrden"
             ></v-select>
           </v-col>
           <v-col cols="12" sm="4">
             <v-select
-              v-model="form.ptoCargaId"
+              v-model="params.ptoCargaId"
               :items="meta['puntos_carga']"
               label="Punto Carga"
               dense
@@ -36,56 +36,56 @@
         <v-row>
           <v-col cols="12" md="4">
             <v-select
-              v-model="form.tipoNroHcId"
+              v-model="params.tipoNroHcId"
               :items="meta['tipos_nro_hc']"
               label="Tipo Historia"
               dense
               outlined
               hide-details
-              :disabled="form.tipoOpeId != 1"
+              :disabled="params.tipoOpeId != 1"
             ></v-select>
           </v-col>
           <v-col cols="12" md="2">
             <v-text-field
-              v-model="form.hc"
+              v-model="params.hc"
               label="N°H.C."
               dense
               outlined
               hide-details
               clearable
               @keyup.enter="searchService"
-              :disabled="form.tipoOpeId != 1"
+              :disabled="params.tipoOpeId != 1"
             ></v-text-field>
           </v-col>
           <v-col cols="12" md="3">
             <v-text-field
-              v-model="form.dni"
+              v-model="form.RUC"
               label="DNI"
               dense
               outlined
               hide-details
               clearable
               @keyup.enter="searchService"
-              :disabled="form.tipoOpeId != 1"
+              :disabled="params.tipoOpeId != 1"
             ></v-text-field>
           </v-col>
           <v-col cols="12" md="3">
             <v-text-field
-              v-model="form.cuentaAtencionId"
+              v-model="form.IdCuentaAtencion"
               label="N°Cuenta"
               dense
               outlined
               hide-details
               clearable
               @keyup.enter="searchService"
-              :disabled="form.tipoOpeId != 1"
+              :disabled="params.tipoOpeId != 1"
             ></v-text-field>
           </v-col>
         </v-row>
         <v-row>
           <v-col cols="12" md="4">
             <v-text-field
-              v-model="form.orden"
+              v-model="params.orden"
               label="N°Orden"
               dense
               outlined
@@ -95,7 +95,7 @@
           </v-col>
           <v-col cols="12" md="3">
             <v-text-field
-              v-model="form.serie"
+              v-model="form.NroSerie"
               label="N°Serie"
               dense
               outlined
@@ -106,7 +106,7 @@
           </v-col>
           <v-col cols="12" md="4">
             <v-text-field
-              v-model="form.correlativo"
+              v-model="form.NroDocumento"
               label="N°Documento"
               dense
               outlined
@@ -119,7 +119,7 @@
         <v-row>
           <v-col cols="12" md="6">
             <v-select
-              v-model="form.planId"
+              v-model="params.planId"
               :items="meta['tipos_plan']"
               label="Producto/Plan"
               dense
@@ -130,20 +130,20 @@
           </v-col>
           <v-col cols="12" md="6">
             <v-text-field
-              v-model="form.receta"
+              v-model="params.receta"
               label="N°Receta"
               dense
               outlined
               hide-details
               clearable
-              @keyup.enter="searchReceta(form.receta)"
+              @keyup.enter="searchReceta(params.receta)"
             ></v-text-field>
           </v-col>
         </v-row>
         <v-row>
           <v-col cols="12">
             <v-text-field
-              v-model="form.razon_social"
+              v-model="form.RazonSocial"
               label="Razón Social ó Nombres y Apellidos"
               dense
               outlined
@@ -184,7 +184,7 @@
           </v-col>
           <v-col cols="12">
             <v-textarea
-              v-model="form.observacion"
+              v-model="form.Observaciones"
               label="Observación"
               rows="1"
               dense
@@ -225,22 +225,42 @@ export default {
     showModal: false,
     form: new Form({
       id: "",
+      NroSerie: null,
+      NroDocumento: null,
+      RazonSocial: null,
+      RUC: null,
+      SubTotal: 0,
+      IGC: 0,
+      Total: 0,
+      FechaCobranza: null,
+      TipoCambio: null,
+      Observaciones: null,
+      IdTipoComprobante: null,
+      IdCuentaAtencion: null,
+      IdEstadoComprobante: null,
+      IdGestionCaja: null,
+      IdTipoPago: null,
+      IdTipoOrden:null,
+      Dctos: 0,
+      IdPaciente: null,
+      IdCajero: null,
+      idTurno: null,
+      idCaja: null,
+      idFormaPago: null,
+      idFarmacia: null,
+      Exoneraciones: 0,
+      Adelantos: 0,
+      idTipoFinanciamiento: null,
+      detalles: [],
+    }),
+    params: new Form({
       tipoNroHcId: 1,
       tipoOpeId: 1,
       ptoCargaId: 1,
       planId: 4,
-      IdTipoComprobante: null,
       hc: null,
-      dni: null,
-      cuentaAtencionId: null,
       orden: null,
-      serie: null,
-      correlativo: null,
-      correlativo: null,
       receta: null,
-      razon_social: null,
-      observacion: null,
-      detalles: [],
     }),
     detallesHeader: [
       { text: "Código", value: "codigo" },
@@ -281,27 +301,22 @@ export default {
       this.form.clear();
     },
     searchOrden() {
-      console.log(this.form.orden);
+      console.log(this.params.orden);
     },
     searchReceta(receta) {
       try {
-        let values = { service: "getReceta", params: { idReceta: receta } };
+        let values = {
+          service: "getRecetaPedientePago",
+          params: { idReceta: receta },
+        };
         this.fetchCommon(values).then(({ data }) => {
-          if (data.length > 0) {
-            let check = data[0];
-            if (check.DocumentoDespacho) {
-            } else {
-              this.$store.dispatch(
-                "SHOW_ERROR",
-                "ES UNA RECETA DE FARMACIA, TIENE QUE DIRIGIRSE A FARMACIA"
-              );
-            }
-          }
+          data;
         });
       } catch (error) {
         this.$store.dispatch("SHOW_ERROR", error);
       }
     },
+    loadReceta(data) {},
   },
 };
 </script>

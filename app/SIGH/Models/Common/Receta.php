@@ -91,4 +91,9 @@ class Receta extends ModelSIGH {
     {
         return $this->hasMany(RecetaDetalleView::class, 'idReceta', 'idReceta');
     }
+
+    public function detallesItems()
+    {
+        return $this->hasMany(RecetaDetalleItem::class, 'idReceta', 'idReceta');
+    }
 }

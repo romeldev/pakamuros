@@ -17,19 +17,22 @@ class RecetaResource extends JsonResource
         return [
             'idReceta' => $this->idReceta,
             'IdPuntoCarga' => $this->IdPuntoCarga,
-            "FechaReceta" => $this->FechaReceta,
+            'puntoCargaText' => $this->puntoCarga->Descripcion,
+            "FechaReceta" => $this->FechaReceta->format('Y-m-d H:i:s'),
             "idCuentaAtencion" => $this->idCuentaAtencion,
+            "pacienteText" => $this->atencion->paciente->ApellidosNombres,
             "idServicioReceta" => $this->idServicioReceta,
             "idEstado" => $this->idEstado,
+            "estadoText" => $this->estado->Estado,
             "DocumentoDespacho" => $this->DocumentoDespacho,
             "idComprobantePago" => $this->idComprobantePago,
             "idMedicoReceta" => $this->idMedicoReceta,
-            "fechaVigencia" => $this->fechaVigencia,
+            "fechaVigencia" => $this->fechaVigencia->format('Y-m-d'),
             "IdVisitaMedica" => $this->IdVisitaMedica,
             "IdEvolucion" => $this->IdEvolucion,
             "IdAtencion" => $this->IdAtencion,
             "SecuenciaEstancia" => $this->SecuenciaEstancia,
-            "detalles" => $this->detalles
+            "detalles" => RecetaDetalleResource::collection($this->detalles),
         ];
     }
 }

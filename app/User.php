@@ -82,7 +82,14 @@ class User extends Authenticatable
 
     public function getFullNameAttribute()
     {
-        return strtoupper($this->ApellidoPaterno . " " . $this->ApellidoMaterno . " " . rtrim(ltrim($this->Nombres)));
+        return strtoupper(trim(implode(
+            " ",
+            [
+                $this->ApellidoPaterno,
+                $this->ApellidoMaterno,
+                $this->Nombres
+            ]
+        )));
     }
 
     public function getAbreviaturaFormalAttribute()
@@ -274,7 +281,7 @@ class User extends Authenticatable
     {
         //uuid name
         $text = $this->FullName;
-        $uuid = str_replace(' ', '', $text).'.png';
+        $uuid = str_replace(' ', '', $text) . '.png';
         $path = storage_path("app/public/watermark/$uuid");
         //verifica si ya existe el archivo
         if (file_exists($path) && !$regenerate) {
@@ -290,7 +297,7 @@ class User extends Authenticatable
         $text_color = imagecolorallocate($im, 0, 0, 0);
 
         //repetor una misma palabra tres veces por fila y 40 por columna
-        $text = str_repeat($text. "   ", 5);
+        $text = str_repeat($text . "   ", 5);
 
         foreach (range(1, 100) as $value) {
             // Escribe el texto en la imagen

@@ -105,12 +105,19 @@ class CommonController extends Controller
         }
     }*/
 
-    public function getReceta(Request $request)
+    public function getRecetaPedientePago(Request $request)
     {
         $idReceta = $request->idReceta;
-        $recetas = Receta::with('detalles')->where('idReceta', $idReceta)->get();
-        return response()->json(RecetaResource::collection($recetas));
+        $receta = Receta::with(['estado','puntoCarga','atencion.paciente', 'detalles' => function ($query) {
+            return $query->with('detalleItem')->whereHas('detalleItem');
+        }])->whereHas('detalles.detalleItem')
+            ->find($idReceta);
+        if ($receta) {
+            return response()->json(new RecetaResource($receta));
+        } else {
+            throw new \Exception("No se encontró la receta.");
+        }
         //$receta = DB::connection("sqlsrv_sigh")->select("exec RecetasConCabeceraYdetalleSoloCpt ?", [$idReceta]);
-        return response()->json($receta);
+        //return response()->json($receta);
     }
 }

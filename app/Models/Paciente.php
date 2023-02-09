@@ -42,20 +42,22 @@ class Paciente extends Model
 
     public function getFullNameAttribute()
     {
-        $full_name = $this->ApellidoPaterno;
-        $full_name .= " " . $this->ApellidoMaterno;
-        $full_name .= " " . rtrim(ltrim($this->PrimerNombre));
-        $full_name .= " " . rtrim(ltrim($this->SegundoNombre));
-        $full_name .= " " . rtrim(ltrim($this->TercerNombre));
-        return rtrim(strtoupper($full_name));
+        return trim(implode(' ', [
+            $this->ApellidoPaterno,
+            $this->ApellidoMaterno,
+            $this->PrimerNombre,
+            $this->SegundoNombre,
+            $this->TercerNombre
+        ]));
     }
 
     public function getNamesAttribute()
     {
-        $full_name = rtrim(ltrim($this->PrimerNombre));
-        $full_name .= " " . rtrim(ltrim($this->SegundoNombre));
-        $full_name .= " " . rtrim(ltrim($this->TercerNombre));
-        return rtrim(strtoupper($full_name));
+        return trim(implode(' ', [
+            $this->PrimerNombre,
+            $this->SegundoNombre,
+            $this->TercerNombre
+        ]));
     }
 
 

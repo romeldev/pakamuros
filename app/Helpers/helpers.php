@@ -179,7 +179,7 @@ if (!function_exists('commonExport')) {
 if (!function_exists('formatMoney')) {
     function formatMoney($value)
     {
-        return number_format($value, 2);
+        return $value ? number_format($value, 2) : $value;
     }
 }
 
