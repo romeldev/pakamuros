@@ -22,7 +22,7 @@ class Distrito extends ModelSIGH {
 
     public function provincia(): BelongsTo
     {
-        return $this->belongsTo(Provincia::class, 'IdProvincia', 'IdProvincia');
+        return $this->belongsTo(Provincia::class, 'IdProvincia', 'IdProvincia')->withDefault();
     }
 
     public function centrosPoblados(): HasMany

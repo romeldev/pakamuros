@@ -24,11 +24,11 @@ class AdmisionController extends Controller
         $query = Atencion::with([
             'FuenteFinanciamiento',
             'ServicioEgreso',
-            'Paciente.tipoNumeracion',
-            'estancias.servicio',
-            'cuenta',
-            'cuenta.UsuarioCrea',
-            'cuenta.UsuarioModifica',
+            'Paciente.TipoNumeracion',
+            'Estancias.Servicio',
+            'Cuenta',
+            'Cuenta.UsuarioCrea',
+            // 'Cuenta.UsuarioModifica',
         ])
         ->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);

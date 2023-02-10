@@ -1,5 +1,6 @@
 <template>
   <div class="mt-3">
+
     <!-- <BuscadorDiagnostico ref="BuscadorDiagnostico" />
     <BuscadorPaciente/> -->
     <BuscadorMedico/>
@@ -36,10 +37,28 @@ export default {
   },
 
   async mounted() {
-    await this.$store.dispatch("repo/maestrsas/getData");
+    // await this.$store.dispatch("repo/maestras/getData");
+
+    const serviciosEmergencia = this.$store.state.repo.maestras?.servicios.filter(servicio => servicio.IdTipoServicio==2)
+
+    const IdServiciosEmergencia = serviciosEmergencia.map(servicio => servicio.IdServicio)
+
+    const medicosEmergencia = this.$store.state.repo.maestras.medicos.filter(medico => {
+      return medico.Servicios.some( IdServicio => IdServiciosEmergencia.includes(IdServicio))
+    })
+
+    const medicosPorServicio = await this.$store.dispatch("repo/maestras/medicosPorServicio", 1359);
+
+    const medicosPorTipoServicio = await this.$store.dispatch("repo/maestras/medicosPorTipoServicio", 2);
+
+    console.log(medicosPorServicio, medicosPorTipoServicio)
   },
 
-  methods: {},
+  methods: {
+    onTest(){
+
+    }
+  },
 };
 </script>
 

@@ -133,7 +133,7 @@
                     </v-btn>
 
                     <v-btn
-                        v-if="item.estancias.length < 2"
+                        v-if="item.Estancias.length < 2"
                         icon
                         @click="printPulsera(item.IdAtencion)"
                         small
@@ -160,7 +160,7 @@
                         </template>
                         <v-list dense>
                         <v-list-item
-                            v-for="(estancia, index) in item.estancias"
+                            v-for="(estancia, index) in item.Estancias"
                             :key="index"
                             @click="printPulsera(item.IdAtencion, estancia.IdEstancia)"
                         >

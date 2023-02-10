@@ -14,15 +14,25 @@ class RepoPacienteResource extends JsonResource
      */
     public function toArray($request)
     {
+        // return [
+        //     'IdPaciente' => $this->IdPaciente,
+        //     'NroHistoria' => $this->NroHistoriaClinica,
+        //     'ApellidoPaterno' => $this->ApellidoPaterno,
+        //     'ApellidoPaterno' => $this->ApellidoMaterno,
+        //     'PrimerNombre' => $this->PrimerNombre,
+        //     'SegundoNombre' => $this->SegundoNombre,
+        //     'TercerNombre' => $this->TercerNombre,
+        //     'FechaNacimiento' => $this->FechaNacimiento,
+        // ];
         return [
-            'IdPaciente' => $this->IdPaciente,
-            // 'NroHistoria' => $this->NroHistoriaClinica,
-            // 'ApellidoPaterno' => $this->ApellidoPaterno,
-            // 'ApellidoPaterno' => $this->ApellidoMaterno,
-            // 'PrimerNombre' => $this->PrimerNombre,
-            // 'SegundoNombre' => $this->SegundoNombre,
-            // 'TercerNombre' => $this->TercerNombre,
-            // 'FechaNacimiento' => $this->FechaNacimiento,
+            $this->IdPaciente,
+            $this->NroHistoriaClinica,
+            $this->ApellidoPaterno,
+            $this->ApellidoMaterno,
+            $this->PrimerNombre,
+            $this->SegundoNombre,
+            $this->TercerNombre,
+            $this->FechaNacimiento,
         ];
     }
 }
