@@ -834,7 +834,7 @@ export default {
     cargaSearchNroCuenta(data) {
       let paciente = data.paciente;
       let atencion = data.atencion;
-      if (atencion.IdTipoFinanciamiento == 1) {
+      if (atencion.IdTipoFinanciamiento == 1 && !this.form.EsPrograma ) {
         this.cleanForm();
         return this.$store.dispatch("SHOW_WARNING", {
           message:
