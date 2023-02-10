@@ -8,10 +8,12 @@ use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Http\Resources\GestionResource;
+use Modules\Caja\Http\Resources\FactOrdenBienResource;
 use Modules\Caja\Http\Resources\RecetaResource;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaGestion;
 use Modules\Caja\Models\CajaTurno;
+use Modules\Caja\Models\FactOrdenBien;
 use Modules\Caja\Models\TipoComprobante;
 
 class CommonController extends Controller
@@ -88,30 +90,11 @@ class CommonController extends Controller
         }
     }
 
-    /*public function getMetaEstadoCaja(Request $request)
-    {
-        try {
-            $cajaId         = $request->IdCaja;
-            $cajaGestion      = CajaGestion::where('IdCaja', $cajaId)->whereNull()->orderBy('FechaApertura', 'desc')->first();
-            if ($cajaGestion) {
-                $caja             = Caja::find($cajaGestion->IdCaja);
-                $cajaGestion->Descripcion = $caja->Descripcion;
-                return response()->json($cajaGestion);
-            } else {
-                throw new \Exception("No cuenta con una caja aperturada en este momento.");
-            }
-        } catch (\Exception $e) {
-            return response()->json($e->getMessage(), 500);
-        }
-    }*/
-
     public function getRecetaPedientePago(Request $request)
     {
+        //SOLO PARA RECETAS QUE NO SON DE FARMACIA
         $idReceta = $request->idReceta;
-        $receta = Receta::with(['estado','puntoCarga','atencion.paciente', 'detalles' => function ($query) {
-            return $query->with('detalleItem')->whereHas('detalleItem');
-        }])->whereHas('detalles.detalleItem')
-            ->find($idReceta);
+        $receta = Receta::with(['estado', 'puntoCarga', 'atencion.paciente', 'detalles'])->find($idReceta);
         if ($receta) {
             return response()->json(new RecetaResource($receta));
         } else {
@@ -119,5 +102,20 @@ class CommonController extends Controller
         }
         //$receta = DB::connection("sqlsrv_sigh")->select("exec RecetasConCabeceraYdetalleSoloCpt ?", [$idReceta]);
         //return response()->json($receta);
+    }
+
+    public function getOrdenesPendientesPago(Request $request)
+    {
+        $tipo = $request->tipo;
+        $date_start = $request->date_start;
+        $date_end = $request->date_end;
+        if ($tipo == 'B') {
+            $records = FactOrdenBien::with('paciente', 'puntoCarga')->pendientePago()
+                ->whereBetween('FechaCreacion', [$date_start, $date_end])
+                ->orderByDesc('FechaCreacion')->paginate();
+            return FactOrdenBienResource::collection($records);
+        } else {
+            $ordenes = DB::connection("sqlsrv_sigh")->select("exec OrdenesPendientesPagoFarmacia");
+        }
     }
 }

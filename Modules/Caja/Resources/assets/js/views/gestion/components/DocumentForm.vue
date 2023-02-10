@@ -18,7 +18,7 @@
               outlined
               hide-details
               :append-outer-icon="params.tipoOpeId == 2 ? 'mdi-magnify' : null"
-              @click:append-outer="searchOrden"
+              @click:append-outer="searchOrdenesPend"
             ></v-select>
           </v-col>
           <v-col cols="12" sm="4">
@@ -206,12 +206,14 @@
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn color="error" text @click="close()"> Cerrar</v-btn>
-      </v-card-actions>
-    </v-card>
+      </v-card-actions> </v-card
+    >+
+    <ModalOrdenesPendientes ref="mdlOrdenPendRef"></ModalOrdenesPendientes>
   </v-dialog>
 </template>
 
 <script>
+import ModalOrdenesPendientes from "./OrdenPendiente/ModalOrdenesPendientes";
 import { mapGetters, mapActions } from "vuex";
 export default {
   props: {
@@ -220,6 +222,9 @@ export default {
     height: { type: String, default: "32rem" },
     fullscreen: { type: Boolean, default: false },
     persistent: { type: Boolean, default: true },
+  },
+  components: {
+    ModalOrdenesPendientes,
   },
   data: () => ({
     showModal: false,
@@ -240,7 +245,7 @@ export default {
       IdEstadoComprobante: null,
       IdGestionCaja: null,
       IdTipoPago: null,
-      IdTipoOrden:null,
+      IdTipoOrden: null,
       Dctos: 0,
       IdPaciente: null,
       IdCajero: null,
@@ -300,7 +305,8 @@ export default {
       this.form.reset();
       this.form.clear();
     },
-    searchOrden() {
+    searchOrdenesPend() {
+      this.$refs.mdlOrdenPendRef.open();
       console.log(this.params.orden);
     },
     searchReceta(receta) {
