@@ -204,6 +204,12 @@ export default {
         value: "idAtencion",
       },
       {
+        text: "FF",
+        align: "start",
+        sortable: false,
+        value: "fuenteFinanciamiento",
+      },
+      {
         text: "Estado",
         align: "start",
         sortable: false,
