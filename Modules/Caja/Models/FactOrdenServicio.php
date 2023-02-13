@@ -39,6 +39,17 @@ class FactOrdenServicio extends ModelSIGH
         });
     }
 
+    public function scopeTotalPendientePago($query)
+    {
+        return $query->whereHas('pagos', function ($q) {
+            $q->whereNull('idComprobantePago')
+                ->where(function ($q) {
+                    $q->where('IdEstadoFacturacion', 1)
+                        ->orWhere('IdEstadoFacturacion', 16);
+                });
+        })->sum('Importe');
+    }
+
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
