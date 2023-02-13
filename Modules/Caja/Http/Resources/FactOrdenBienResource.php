@@ -14,6 +14,8 @@ class FactOrdenBienResource extends JsonResource
      */
     public function toArray($request)
     {
+        //get model name
+        $model = class_basename($this->resource);
         $paciente = needle($this->paciente);
         $abrv = strtoupper(substr($this->puntoCarga->Descripcion, 0, 1));
         return [

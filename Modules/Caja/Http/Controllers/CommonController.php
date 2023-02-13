@@ -14,6 +14,7 @@ use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaGestion;
 use Modules\Caja\Models\CajaTurno;
 use Modules\Caja\Models\FactOrdenBien;
+use Modules\Caja\Models\FactOrdenServicio;
 use Modules\Caja\Models\TipoComprobante;
 
 class CommonController extends Controller
@@ -107,15 +108,24 @@ class CommonController extends Controller
     public function getOrdenesPendientesPago(Request $request)
     {
         $tipo = $request->tipo;
-        $date_start = $request->date_start;
-        $date_end = $request->date_end;
+        $date_start = dateFormat($request->date_start);
+        $date_end = dateFormat($request->date_end);
+        $query = null;
         if ($tipo == 'B') {
-            $records = FactOrdenBien::with('paciente', 'puntoCarga')->pendientePago()
-                ->whereBetween('FechaCreacion', [$date_start, $date_end])
-                ->orderByDesc('FechaCreacion')->paginate();
-            return FactOrdenBienResource::collection($records);
+            $query = FactOrdenBien::query();
         } else {
-            $ordenes = DB::connection("sqlsrv_sigh")->select("exec OrdenesPendientesPagoFarmacia");
+            $query =  FactOrdenServicio::query();
         }
+        $query->with('paciente', 'puntoCarga')->pendientePago()
+            ->whereBetween('FechaCreacion', [$date_start, $date_end])
+            ->orderByDesc('FechaCreacion');
+        isset($request->historiaClinica) && $query->whereHas('paciente', function ($q) use ($request) {
+            $q->where('NroHistoriaClinica', $request->historiaClinica);
+        });
+        isset($request->nroDocumento) && $query->whereHas('paciente', function ($q) use ($request) {
+            $q->where('NroDocumento', $request->nroDocumento);
+        });
+
+        return FactOrdenBienResource::collection($query->paginate());
     }
 }

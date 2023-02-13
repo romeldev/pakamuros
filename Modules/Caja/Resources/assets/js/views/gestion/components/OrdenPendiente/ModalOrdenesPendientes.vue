@@ -1,6 +1,56 @@
 <template>
   <v-dialog v-model="showModal" persistent width="65rem">
     <v-card>
+      <v-card-title>
+        <v-row>
+          <v-col cols="12" md="3">
+            <v-text-field
+              v-model="filters.nroDocumento"
+              label="N° Documento"
+              dense
+              hide-details
+              outlined
+            ></v-text-field>
+          </v-col>
+          <v-col cols="12" md="2">
+            <v-text-field
+              v-model="filters.historiaClinica"
+              label="N°HC"
+              dense
+              hide-details
+              append-icon="mdi-magnify"
+              @keypress.enter="searchPaciente"
+              @click:append="searchPaciente"
+              outlined
+            ></v-text-field>
+          </v-col>
+          <v-col cols="12" md="3">
+            <v-text-field
+              v-model="filters.date_start"
+              label="Fecha Inicio"
+              dense
+              hide-details
+              outlined
+              type="date"
+            ></v-text-field>
+          </v-col>
+          <v-col cols="12" md="3">
+            <v-text-field
+              v-model="filters.date_end"
+              label="Fecha Fin"
+              dense
+              hide-details
+              outlined
+              type="date"
+            ></v-text-field>
+          </v-col>
+          <v-col cols="12" md="1">
+            <v-btn color="primary" small fab @click="search">
+              <v-icon>mdi-magnify</v-icon>
+            </v-btn>
+          </v-col>
+        </v-row>
+      </v-card-title>
       <v-tabs v-model="tab" center-active fixed-tabs>
         <v-tab>Gestión de caja</v-tab>
         <v-tab>Servicios</v-tab>
@@ -8,25 +58,46 @@
       <v-tabs-items v-model="tab">
         <v-tab-item>
           <v-card>
-            <PendientePagoFarm :filters="filters" />
+            <PendientePagoFarm
+              :filters="filters"
+              ref="pendientePagoFarmRef"
+              @click:row="readData($event, 'B')"
+            />
           </v-card>
         </v-tab-item>
-        <v-tab-item>DEMO 2</v-tab-item>
+        <v-tab-item
+          ><PendientePagoService
+            :filters="filters"
+            ref="pendientePagoFarmServiceRef"
+            @click:row="readData($event, 'S')"
+        /></v-tab-item>
       </v-tabs-items>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn color="error" text @click="close">Cerrar</v-btn>
+      </v-card-actions>
     </v-card>
+    <CModalPaciente
+      ref="mdlPacienteRef"
+      @selected="handlePaciente"
+    ></CModalPaciente>
   </v-dialog>
 </template>
 <script>
 import PendientePagoFarm from "./PendientePagoFarm.vue";
+import PendientePagoService from "./PendientePagoService.vue";
 export default {
   components: {
     PendientePagoFarm,
+    PendientePagoService,
   },
   data: () => ({
     tab: null,
     showModal: false,
     filters: new Form({
-      idCaja: "",
+      idCaja: null,
+      nroDocumento: null,
+      historiaClinica: null,
       period: "between_dates",
       date_start: Moment().startOf("month").format("YYYY-MM-DD"),
       date_end: Moment().format("YYYY-MM-DD"),
@@ -38,6 +109,28 @@ export default {
     },
     close() {
       this.showModal = false;
+    },
+    readData(data, tipo) {
+      this.$emit("click:row", data, tipo);
+    },
+    searchPaciente() {
+      let value = this.filters.historiaClinica;
+      let data = new Object();
+      if (value) {
+        data.filter = {
+          type: "NroHistoriaClinica",
+          parameter: value,
+        };
+      }
+      this.$refs.mdlPacienteRef.openModal(data);
+    },
+    handlePaciente(data) {
+      this.filters.historiaClinica = data.NroHistoriaClinica;
+      this.filters.nroDocumento = data.NroDocumento;
+    },
+    search() {
+      this.$refs.pendientePagoFarmRef.search();
+      this.$refs.pendientePagoFarmServiceRef.search();
     },
   },
 };

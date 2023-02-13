@@ -3,11 +3,11 @@
     :alterApiResource="apiResource"
     :headers="headers"
     :filters="filtersComputed"
-    @dblclick="emitir(item)"
-    ref="seleccionfiltersref"
+    @dblclick:row="$emit('click:row', $event)"
+    ref="dataTableRef"
   >
     <template slot="actions" slot-scope="{ item }">
-      <v-btn icon small @click="emitir(item)">
+      <v-btn icon small @click="$emit('click:row', item)">
         <v-icon color="primary"> mdi-plus-circle-outline </v-icon>
       </v-btn>
     </template>
@@ -91,9 +91,9 @@ export default {
     ],
   }),
   methods: {
-    emitir(item) {
-        console.log(item);
-    },
+    search(){
+        this.$refs.dataTableRef.getRecords();
+    }
   },
 };
 </script>

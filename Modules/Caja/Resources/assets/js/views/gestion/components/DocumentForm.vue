@@ -208,7 +208,10 @@
         <v-btn color="error" text @click="close()"> Cerrar</v-btn>
       </v-card-actions> </v-card
     >+
-    <ModalOrdenesPendientes ref="mdlOrdenPendRef"></ModalOrdenesPendientes>
+    <ModalOrdenesPendientes
+      ref="mdlOrdenPendRef"
+      @click:row="loadOrdenPendiente"
+    ></ModalOrdenesPendientes>
   </v-dialog>
 </template>
 
@@ -323,6 +326,9 @@ export default {
       }
     },
     loadReceta(data) {},
+    loadOrdenPendiente(data, tipo) {
+      console.log(data, tipo);
+    },
   },
 };
 </script>
