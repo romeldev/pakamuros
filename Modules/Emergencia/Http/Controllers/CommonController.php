@@ -554,28 +554,6 @@ class CommonController extends Controller
 
     public function getMetaAltaForm($request)
     {
-        $data['tiposDxEgreso'] = SubClasificacionDx::where([
-            'IdTipoServicio' => 3,
-            'IdClasificacionDx' => 3
-        ])->whereNotIn('IdSubclasificacionDx', [301, 302])->displaySelect();
-
-        $data['tiposDxMortalidad'] = SubClasificacionDx::where([
-            'IdTipoServicio' => 3,
-            'IdClasificacionDx' => 4
-        ])->displaySelect();
-
-        $data['tiposDxMuerteFetal'] = SubClasificacionDx::where([
-            'IdTipoServicio' => 3,
-            'IdClasificacionDx' => 5
-        ])->displaySelect();
-
-        $data['tiposDxComplicaciones'] = SubClasificacionDx::where([
-            'IdTipoServicio' => 3,
-            'IdClasificacionDx' => 6
-        ])->displaySelect();
-
-        $data['ordenesDx'] = OrdenDx::displaySelect();
-
         $data['tiposReferencia'] = TipoReferencia::displaySelect();
         $data['destinosAtencion'] = DestinoAtencion::where('IdTipoServicio', 2)->displaySelect();
         $data['tiposAlta'] = TipoAlta::displaySelect();

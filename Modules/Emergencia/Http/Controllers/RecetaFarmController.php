@@ -130,4 +130,5 @@ class RecetaFarmController extends Controller
             throw new \Exception("Ha ocurrido un error: ".$jasper->output());
         }
     }
+    
 }

@@ -61,11 +61,7 @@ export default [
                 name: "emer.atencion.consulta",
                 component: require('@moduleEmer/views/atencion/consulta').default,
             },
-            {
-                path: "evoluciones",
-                name: "emer.atencion.evoluciones",
-                component: require('@moduleEmer/views/atencion/evoluciones').default,
-            },
+            
             {
                 path: "enfermeria",
                 name: "emer.atencion.enfermeria",
@@ -95,6 +91,11 @@ export default [
                 path: "receta-farms",
                 name: "emer.atencion.receta-farms",
                 component: require('@moduleEmer/views/atencion/receta-farms').default,
+            },
+            {
+                path: "evolucion",
+                name: "emer.atencion.evolucion",
+                component: require('@moduleEmer/views/atencion/evolucion').default,
             },
         ]
     },

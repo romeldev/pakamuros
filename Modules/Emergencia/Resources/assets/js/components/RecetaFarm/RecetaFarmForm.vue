@@ -20,7 +20,7 @@
             <v-card-text class="py-0">
                 <v-data-table
                     :headers="headers"
-                    :items="form.detalles"
+                    :items="form.Detalles"
                     hide-default-footer
                     disable-filtering
                     disable-pagination
@@ -33,9 +33,9 @@
                             v-model="item.IdDiagnostico"
                             :class="{
                                 'input-cell': true,
-                                'input-invalid': form.errors.has(`detalles.${index}.IdDiagnostico`)
+                                'input-invalid': form.errors.has(`Detalles.${index}.IdDiagnostico`)
                             }"
-                            :title="form.errors.get(`detalles.${index}.IdDiagnostico`) || '' "
+                            :title="form.errors.get(`Detalles.${index}.IdDiagnostico`) || '' "
                         >
                             <option :value="null">Select</option>
                             <option
@@ -54,9 +54,9 @@
                             v-model="item.Cantidad"
                             :class="{
                                 'input-cell': true,
-                                'input-invalid': form.errors.has(`detalles.${index}.Cantidad`)
+                                'input-invalid': form.errors.has(`Detalles.${index}.Cantidad`)
                             }"
-                            :title="form.errors.get(`detalles.${index}.Cantidad`) || '' "
+                            :title="form.errors.get(`Detalles.${index}.Cantidad`) || '' "
                         >
                     </template>
 
@@ -66,7 +66,7 @@
                             v-model="item.Frecuencia"
                             :class="{
                                 'input-cell': true,
-                                'input-invalid': form.errors.has(`detalles.${index}.Frecuencia`)
+                                'input-invalid': form.errors.has(`Detalles.${index}.Frecuencia`)
                             }"
                         >
                             <option
@@ -84,7 +84,7 @@
                             v-model="item.IdDosis"
                             :class="{
                                 'input-cell': true,
-                                'input-invalid': form.errors.has(`detalles.${index}.IdDosis`)
+                                'input-invalid': form.errors.has(`Detalles.${index}.IdDosis`)
                             }"
                         >
                             <option :value="null">Select</option>
@@ -103,7 +103,7 @@
                             v-model="item.IdVia"
                             :class="{
                                 'input-cell': true,
-                                'input-invalid': form.errors.has(`detalles.${index}.IdVia`)
+                                'input-invalid': form.errors.has(`Detalles.${index}.IdVia`)
                             }"
                         >
                             <option :value="null">Select</option>
@@ -211,7 +211,7 @@ export default {
                 SecuenciaEstancia: null,
                 IdEvolucion: null,
                 PuntoCarga: null,
-                detalles: [],
+                Detalles: [],
             }),
 
             index: null,
@@ -253,10 +253,10 @@ export default {
     },
 
     watch: {
-        'form.detalles': {
+        'form.Detalles': {
             deep: true,
-            handler(detalles) {
-                detalles.map(detalle => {
+            handler(Detalles) {
+                Detalles.map(detalle => {
 
                     const factor = this.frecuencias.find(x => x.Descripcion == detalle.Frecuencia)?.Factor
 
@@ -307,7 +307,7 @@ export default {
             })
 
             paquete.items.forEach(item => {
-                const foundItem = this.form.detalles.find(x => x.IdItem == item.IdProducto)
+                const foundItem = this.form.Detalles.find(x => x.IdItem == item.IdProducto)
                 if(foundItem){
                     this.$toast('warning', `El procedimiento ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
                 }else{
@@ -319,7 +319,7 @@ export default {
 
         async handleBuscarMedicamento({ item }){
             // console.log('_item', item)
-            const foundItem = this.form.detalles.find(x => x.IdItem == item.IdProducto)
+            const foundItem = this.form.Detalles.find(x => x.IdItem == item.IdProducto)
             if(foundItem){
                 this.$toast('warning', `El medicamento ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
                 return
@@ -348,7 +348,7 @@ export default {
                 IdVia: 0,
                 Hay: (saldo>0),
             }
-            this.form.detalles.push(med)
+            this.form.Detalles.push(med)
 
 
         },
@@ -365,7 +365,7 @@ export default {
         },
 
         removeItem(item, index) {
-            this.form.detalles.splice(index, 1)
+            this.form.Detalles.splice(index, 1)
         },
 
         openForm({action, item, index}){

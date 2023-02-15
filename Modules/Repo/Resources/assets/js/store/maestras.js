@@ -5,6 +5,9 @@ export default {
         medicos: [],
         servicios: [],
         especialidades: [],
+        diagnosticos: [],
+        ordenesDx: [],
+        subclasificacionesDx: [],
         loadedData: false
     },
 
@@ -18,11 +21,51 @@ export default {
                 return {
                     ...medico,
                     value: medico.IdMedico,
-                    text: `${medico.ApellidoPaterno} ${medico.ApellidoMaterno} ${medico.Nombres} ${medico.Colegiatura? '('+medico.Colegiatura+')': ''}`
+                    text: `${medico.ApellidoPaterno} ${medico.ApellidoMaterno} ${medico.Nombres}`
+                    // text: `${medico.ApellidoPaterno} ${medico.ApellidoMaterno} ${medico.Nombres} ${medico.Colegiatura? '('+medico.Colegiatura+')': ''}`
                 }
             })
-            state.servicios = data.servicios
-            state.especialidades = data.especialidades
+
+            state.servicios = data.servicios.map(servicio => {
+                return {
+                    ...servicio,
+                    value: servicio.IdServicio,
+                    text: servicio.Nombre
+                }
+            })
+
+            // state.diagnosticos = data.diagnosticos.map(diagnostico => {
+            //     return {
+            //         ...diagnostico,
+            //         value: diagnostico.IdDiagnostico,
+            //         text: `${diagnostico.Codigo} - ${diagnostico.Descripcion}`
+            //     }
+            // })
+
+            state.ordenesDx = data.ordenesDx.map(ordenDx => {
+                return {
+                    ...ordenDx,
+                    value: ordenDx.IdOrdenDx,
+                    text: ordenDx.Descripcion,
+                }
+            })
+
+            state.subclasificacionesDx = data.subclasificacionesDx.map(subclasificacionDx => {
+                return {
+                    ...subclasificacionDx,
+                    value: subclasificacionDx.IdSubclasificacionDx,
+                    text: subclasificacionDx.Descripcion,
+                }
+            })
+
+            state.especialidades = data.especialidades.map(especialidad => {
+                return {
+                    ...especialidad,
+                    value: especialidad.IdEspecialidad,
+                    text: especialidad.Nombre,
+                }
+            })
+
             state.loadedData = true
         },
     },

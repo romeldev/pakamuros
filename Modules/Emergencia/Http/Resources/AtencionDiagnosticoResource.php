@@ -25,11 +25,11 @@ class AtencionDiagnosticoResource extends JsonResource
             'SubGrupoHIS' => $this->SubGrupoHIS,
             'IdOrdenDx' => $this->idordenDx,
 
-            'Diagnostico' => $this->diagnostico->Descripcion,
-            'Codigo' => $this->diagnostico->Codigo,
+            'Diagnostico' => $this->Diagnostico->Descripcion,
+            'Codigo' => $this->Diagnostico->Codigo,
 
-            'SubClasificacionDx' => $this->subClasificacionDx->Descripcion,
-            'OrdenDx' => $this->ordenDx->Descripcion,
+            'SubClasificacionDx' => $this->SubClasificacionDx->Descripcion,
+            'OrdenDx' => $this->OrdenDx->Descripcion,
         ];
     }
 }

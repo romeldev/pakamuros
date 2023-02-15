@@ -29,10 +29,10 @@ class AltaRequest extends FormRequest
             'IdMedicoEgreso' => 'required',
 
             // diagnosticoEgreso
-            'diagnosticosEgreso' => 'required|array|min:1',
-            'diagnosticosEgreso.*.IdDiagnostico' => 'required',
-            'diagnosticosEgreso.*.IdOrdenDx' => 'required',
-            'diagnosticosEgreso.*.IdSubclasificacionDx' => 'required',
+            'DiagnosticosEgreso' => 'required|array|min:1',
+            'DiagnosticosEgreso.*.IdDiagnostico' => 'required',
+            'DiagnosticosEgreso.*.IdOrdenDx' => 'required',
+            'DiagnosticosEgreso.*.IdSubclasificacionDx' => 'required',
         ];
 
         if( in_array($this->IdDestinoAtencion, [24, 77, 78, 79])){

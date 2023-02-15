@@ -33,8 +33,10 @@ class InterconsultaRequest extends FormRequest
             'IdMotivoInterconsulta'=> 'required|integer',
             'diagnosticos'=> 'required|array|min:1',
             'diagnosticos.*.IdDiagnostico'=> 'required|integer',
-            'diagnosticos.*.IdSubclasificacionDx'=> 'required|integer',
+            // 'diagnosticos.*.IdSubclasificacionDx'=> 'required|integer',
             'diagnosticos.*.Tipo'=> 'required|integer|in:1,2',
+
+            'IdEvolucion'=> 'required|integer',
         ];
 
         return $rules;

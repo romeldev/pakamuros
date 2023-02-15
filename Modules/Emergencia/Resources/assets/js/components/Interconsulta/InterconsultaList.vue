@@ -67,11 +67,12 @@
 </template>
 
 <script>
-
+import {mapState} from 'vuex'
 
 export default {
     props: {
         IdTipoServicio: { type: Number },
+        IdEvolucion: { type: Number },
         IdAtencion: { type: Number },
         IdServicio: { type: Number },
         IdPaciente: { type: Number },
@@ -94,22 +95,33 @@ export default {
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
-            items: [],
-
             loveDialog: false,
         }
     },
 
+
+    computed: {
+        ...mapState({
+            interconsultas: state => state.emergencia.evolucion.interconsultas,
+        }),
+
+        items() {
+            return this.interconsultas.filter(interconsulta => interconsulta.IdEvolucion == this.IdEvolucion)
+        }
+    },
 
     methods: {
 
         openForm(action='create', item=null, index=null) {
             if(action=='create') {
                 item = {
+                    IdEvolucion: this.IdEvolucion,
                     IdAtencion: this.IdAtencion,
                     IdPaciente: this.IdPaciente,
                     IdServicio: this.IdServicio,
                 }
+
+                console.log('create', item)
             }
             this.$emit('click:crud',{action, item, index})
         },

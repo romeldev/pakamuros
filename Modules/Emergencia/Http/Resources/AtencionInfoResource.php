@@ -30,76 +30,80 @@ class AtencionInfoResource extends JsonResource
             'IdTipoEdad' => $this->IdTipoEdad,
             'IdCamaIngreso' => $this->IdCamaIngreso,
             'IdTipoGravedad' => $this->IdTipoGravedad,
-            'RecienNacido' => $this->datosAdicionales->RecienNacido,
-            'NombreAcompaniante' => $this->datosAdicionales->NombreAcompaniante,
+            'RecienNacido' => $this->DatosAdicionales->RecienNacido,
+            'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
             'EdadText' => $this->EdadText,
 
             // FINANCIAMIENTO
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
             'IdTipoFinanciamiento' => $this->idTipoFinanciamiento,
             'IdFormaPago' => $this->IdFormaPago,
-            'CodigoPrestacion' => $this->datosAdicionales->FuaCodigoPrestacion,
-            'IdSiaSis' => $this->datosAdicionales->IdSiaSis,
+            'CodigoPrestacion' => $this->DatosAdicionales->FuaCodigoPrestacion,
+            'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
             'CodigoEstablAdscripcion' => null,
 
             // REFERENCIA
-            'IdTipoReferenciaOrigen' => $this->datosAdicionales->IdTipoReferenciaOrigen,
-            'NroReferenciaOrigen' => $this->datosAdicionales->NroReferenciaOrigen,
-            'IdEstablecimientoOrigen' => $this->datosAdicionales->IdEstablecimientoOrigen,
+            'IdTipoReferenciaOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen,
+            'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
+            'IdEstablecimientoOrigen' => $this->DatosAdicionales->IdEstablecimientoOrigen,
 
             // Control
             'IdEspecialidad' => $this->IdEspecialidadMedico,
-            'EsObservacionEmergencia' => $this->servicioIngreso->EsObservacionEmergencia,
+            'EsObservacionEmergencia' => $this->ServicioIngreso->EsObservacionEmergencia,
 
             // Causas externas de morvilidad
-            'IdCausaExternaMorbilidad' => $this->atencionEmergencia->IdCausaExternaMorbilidad,
-            'IdLugarEvento' => $this->atencionEmergencia->IdLugarEvento,
-            'IdTipoEvento' => $this->atencionEmergencia->IdTipoEvento,
-            'IdSeguridad' => $this->atencionEmergencia->IdSeguridad,
-            'IdRelacionAgresorVictima' => $this->atencionEmergencia->IdRelacionAgresorVictima,
-            'IdClaseAccidente' => $this->atencionEmergencia->IdClaseAccidente,
-            'IdTipoVehiculo' => $this->atencionEmergencia->IdTipoVehiculo,
-            'IdTipoTransporte' => $this->atencionEmergencia->IdTipoTransporte,
-            'IdUbicacionLesionado' => $this->atencionEmergencia->IdUbicacionLesionado,
-            'IdPosicionLesionadoALAB' => $this->atencionEmergencia->IdPosicionLesionadoALAB,
-            'IdGrupoOcupacionalALAB' => $this->atencionEmergencia->IdGrupoOcupacionalALAB,
-            'IdTipoAgenteAGAN' => $this->atencionEmergencia->IdTipoAgenteAGAN,
+            'IdCausaExternaMorbilidad' => $this->AtencionEmergencia->IdCausaExternaMorbilidad,
+            'IdLugarEvento' => $this->AtencionEmergencia->IdLugarEvento,
+            'IdTipoEvento' => $this->AtencionEmergencia->IdTipoEvento,
+            'IdSeguridad' => $this->AtencionEmergencia->IdSeguridad,
+            'IdRelacionAgresorVictima' => $this->AtencionEmergencia->IdRelacionAgresorVictima,
+            'IdClaseAccidente' => $this->AtencionEmergencia->IdClaseAccidente,
+            'IdTipoVehiculo' => $this->AtencionEmergencia->IdTipoVehiculo,
+            'IdTipoTransporte' => $this->AtencionEmergencia->IdTipoTransporte,
+            'IdUbicacionLesionado' => $this->AtencionEmergencia->IdUbicacionLesionado,
+            'IdPosicionLesionadoALAB' => $this->AtencionEmergencia->IdPosicionLesionadoALAB,
+            'IdGrupoOcupacionalALAB' => $this->AtencionEmergencia->IdGrupoOcupacionalALAB,
+            'IdTipoAgenteAGAN' => $this->AtencionEmergencia->IdTipoAgenteAGAN,
 
-            'CausaExternaMorbilidad' => $this->atencionEmergencia->causaExternaMorbilidad->Descripcion,
-            // '_LugarEvento' => $this->atencionEmergencia->lugarEvento->Descripcion,
-            // '_TipoEvento' => $this->atencionEmergencia->tipoEvento->Descripcion,
-            // '_Seguridad' => $this->atencionEmergencia->seguridad->Descripcion,
-            // '_RelacionAgresorVictima' => $this->atencionEmergencia->relacionAgresorVictima->Descripcion,
-            // '_ClaseAccidente' => $this->atencionEmergencia->claseAccidente->Descripcion,
-            // '_TipoVehiculo' => $this->atencionEmergencia->tipoVehiculo->Descripcion,
-            // '_TipoTransporte' => $this->atencionEmergencia->tipoTransporte->Descripcion,
-            // '_UbicacionLesionado' => $this->atencionEmergencia->ubicacionLesionado->Descripcion,
-            // '_PosicionLesionadoALAB' => $this->atencionEmergencia->posicionLesionadoALAB->Descripcion,
-            // '_GrupoOcupacionalALAB' => $this->atencionEmergencia->grupoOcupacionalALAB->Descripcion,
-            // '_TipoAgenteAGAN' => $this->atencionEmergencia->tipoAgenteAGAN->Descripcion,
+            'CausaExternaMorbilidad' => $this->AtencionEmergencia->CausaExternaMorbilidad->Descripcion,
+            // '_LugarEvento' => $this->AtencionEmergencia->lugarEvento->Descripcion,
+            // '_TipoEvento' => $this->AtencionEmergencia->tipoEvento->Descripcion,
+            // '_Seguridad' => $this->AtencionEmergencia->seguridad->Descripcion,
+            // '_RelacionAgresorVictima' => $this->AtencionEmergencia->relacionAgresorVictima->Descripcion,
+            // '_ClaseAccidente' => $this->AtencionEmergencia->claseAccidente->Descripcion,
+            // '_TipoVehiculo' => $this->AtencionEmergencia->tipoVehiculo->Descripcion,
+            // '_TipoTransporte' => $this->AtencionEmergencia->tipoTransporte->Descripcion,
+            // '_UbicacionLesionado' => $this->AtencionEmergencia->ubicacionLesionado->Descripcion,
+            // '_PosicionLesionadoALAB' => $this->AtencionEmergencia->posicionLesionadoALAB->Descripcion,
+            // '_GrupoOcupacionalALAB' => $this->AtencionEmergencia->grupoOcupacionalALAB->Descripcion,
+            // '_TipoAgenteAGAN' => $this->AtencionEmergencia->tipoAgenteAGAN->Descripcion,
 
             // RELACIONES
 
-            'TipoServicio' => $this->tipoServicio->Descripcion,
+            'TipoServicio' => $this->TipoServicio->Descripcion,
             'Origen' => $this->origen->Descripcion,
-            'ServicioIngreso' => $this->servicioIngreso->Nombre,
+            'ServicioIngreso' => $this->ServicioIngreso->Nombre,
             'MedicoIngreso' => needle($this->medicoIngreso->empleado)->ApellidosNombres,
             'Gravedad' => $this->gravedad->Descripcion,
-            'EstablecimientoOrigen' => needle($this->datosAdicionales->establecimientoOrigen)->Nombre,
+            'EstablecimientoOrigen' => $this->DatosAdicionales->EstablecimientoOrigen->Nombre,
             'FuenteFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,
             'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
-            'TipoReferenciaOrigen' => $this->datosAdicionales->tipoReferenciaOrigen->Descripcion,
-            'CodigoAsegurado' => $this->datosAdicionales->sisFiliacion->CodigoAsegurado,
+            'TipoReferenciaOrigen' => $this->DatosAdicionales->TipoReferenciaOrigen->Descripcion,
+            'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
 
             'SvIngreso' => new SignosVitalesResource($this->triajeIngreso->Ingreso->SignosVitales),
 
-            'estancias' => EstanciaResource::collection($this->estancias->sortByDesc('Secuencia')),
+            'estancias' => EstanciaResource::collection($this->Estancias->sortByDesc('Secuencia')),
 
-            'paciente' => new PacienteShowResource($this->paciente),
+            'paciente' => new PacienteShowResource($this->Paciente),
 
-            'diagnosticos' => AtencionDiagnosticoResource::collection($this->atencionDiagnosticos),
+            'diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
+
 
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
+
+
+
         ];
     }
 }

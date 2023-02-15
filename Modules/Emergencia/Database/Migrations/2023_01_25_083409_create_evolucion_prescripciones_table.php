@@ -16,6 +16,7 @@ class CreateEvolucionPrescripcionesTable extends Migration
         Schema::create('evolucion_prescripciones', function (Blueprint $table) {
             $table->id('IdPrescripcion');
             $table->foreignId('IdEvolucion')->constrained('evoluciones', 'IdEvolucion');
+            $table->integer('Tipo')->nullable();
             $table->json('Descripcion')->nullable();
         });
     }

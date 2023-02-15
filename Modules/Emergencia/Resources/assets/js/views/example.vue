@@ -3,16 +3,15 @@
 
     <!-- <BuscadorDiagnostico ref="BuscadorDiagnostico" />
     <BuscadorPaciente/> -->
-    <BuscadorMedico/>
+    <!-- <BuscadorMedico/> -->
+    <AltaForm ref="AltaForm" />
+
 
   </div>
 </template>
 
 <script>
-// import Alta from './../components/Alta/Index.vue'
-// import EvolucionPrescripcion from './../components/Evolucion/EvolucionPrescripcion.vue'
-// import EvolucionDietas from './../components/EvolucionDieta/Index.vue'
-import Alergias from "./../components/Alergia/Index.vue";
+import AltaForm from '../components/Alta/AltaForm.vue'
 // import Speaker from './Speaker.vue'
 
 import Panel from "./../components/Panel/Panel.vue";
@@ -20,11 +19,9 @@ import Panel from "./../components/Panel/Panel.vue";
 export default {
   components: {
     // AtencionDashboard,
-    // EvolucionPrescripcion,
-    // EvolucionDietas,
     // Speaker,
     Panel,
-    Alergias,
+    AltaForm,
   },
 
   data() {
@@ -36,31 +33,24 @@ export default {
     };
   },
 
-  async mounted() {
-    // await this.$store.dispatch("repo/maestras/getData");
+  mounted() {
+    // this.getData()
 
-    const serviciosEmergencia = this.$store.state.repo.maestras?.servicios.filter(servicio => servicio.IdTipoServicio==2)
-
-    const IdServiciosEmergencia = serviciosEmergencia.map(servicio => servicio.IdServicio)
-
-    const medicosEmergencia = this.$store.state.repo.maestras.medicos.filter(medico => {
-      return medico.Servicios.some( IdServicio => IdServiciosEmergencia.includes(IdServicio))
+    this.$nextTick(() => {
+        this.$refs.AltaForm.openForm(423490)
     })
 
-    const medicosPorServicio = await this.$store.dispatch("repo/maestras/medicosPorServicio", 1359);
-
-    const medicosPorTipoServicio = await this.$store.dispatch("repo/maestras/medicosPorTipoServicio", 2);
-
-    console.log(medicosPorServicio, medicosPorTipoServicio)
   },
 
   methods: {
-    onTest(){
-
+    async getData(){
+         try {
+            const {data} = await axios.get('/repo/main/maestras')
+            console.log(data)
+        } catch (error) {
+            this.$toast('error', error.message)
+        }
     }
   },
 };
 </script>
-
-<style>
-</style>

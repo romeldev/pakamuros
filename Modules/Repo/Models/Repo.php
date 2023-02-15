@@ -3,9 +3,15 @@
 namespace Modules\Repo\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\Especialidad;
+use App\SIGH\Models\Maestra\MotivoInterconsulta;
+use App\SIGH\Models\Maestra\OrdenDx;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
+use App\SIGH\Models\Maestra\TipoInterconsulta;
+use Modules\Repo\Http\Resources\RepoDiagnosticoResource;
 use Modules\Repo\Http\Resources\RepoEspecialidadResource;
 use Modules\Repo\Http\Resources\RepoMedicoResource;
 use Modules\Repo\Http\Resources\RepoServicioResource;
@@ -24,11 +30,19 @@ class Repo extends ModelBase {
 
         $servicios = Servicio::get();
         $especialidades = Especialidad::get();
+        // $diagnosticos = Diagnostico::get();
 
         $data['medicos'] = RepoMedicoResource::collection($medicos);
         $data['servicios'] = RepoServicioResource::collection($servicios);
         $data['especialidades'] = RepoEspecialidadResource::collection($especialidades);
+        // $data['diagnosticos'] = RepoDiagnosticoResource::collection($diagnosticos);
 
+        $data['diagnosticos'] = RepoEspecialidadResource::collection($especialidades);
+        $data['ordenesDx'] = OrdenDx::all();
+        $data['subclasificacionesDx'] = SubClasificacionDx::whereNotIn('IdSubclasificacionDx', [301, 302])->get();
+
+        // $data['motivosInterconsulta'] = MotivoInterconsulta::get();
+        // $data['tiposInterconsulta'] = TipoInterconsulta::get();
         return $data;
     }
 }

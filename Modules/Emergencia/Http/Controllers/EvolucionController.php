@@ -79,7 +79,7 @@ class EvolucionController extends Controller
         DB::beginTransaction();
         try {
             $evolucion->deleteData();
-            // return response()->json(['deleted' => true]);
+            return response()->json(['deleted' => true]);
             DB::commit();
             return response()->json(['deleted' => true]);
         } catch (\Exception $e) {

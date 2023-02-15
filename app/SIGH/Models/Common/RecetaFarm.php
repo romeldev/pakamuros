@@ -27,7 +27,11 @@ class RecetaFarm extends ModelSIGH {
         'idComprobantePago',
         'idMedicoReceta',
         'fechaVigencia',
-        'IdVisitaMedica',
+
+
+        'IdEvolucion',
+        'SecuenciaEstancia',
+        'IdAtencion', // no necesario
     ];
 
     protected $casts = [
@@ -41,6 +45,10 @@ class RecetaFarm extends ModelSIGH {
         'FechaReceta' => 'datetime',
         'fechaVigencia' => 'datetime',
         'IdVisitaMedica' => 'integer',
+
+        'IdEvolucion' => 'integer',
+        'SecuenciaEstancia' => 'integer',
+        'IdAtencion' => 'integer',
     ];
 
     protected static function booted()

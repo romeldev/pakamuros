@@ -4,7 +4,7 @@
         <v-card-text> -->
             <v-row>
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="2"
+                    <v-textarea dense rows="1"
                         label="General"
                         v-model="form.EFGeneral"
                         hide-details="auto"
@@ -13,7 +13,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="2"
+                    <v-textarea dense rows="1"
                         label="Respiratorio"
                         v-model="form.EFRespiratorio"
                         hide-details="auto"
@@ -22,7 +22,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="2"
+                    <v-textarea dense rows="1"
                         label="Cardiovascular"
                         v-model="form.EFCardiovascular"
                         hide-details="auto"
@@ -31,7 +31,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="2"
+                    <v-textarea dense rows="1"
                         label="Abdomen"
                         v-model="form.EFAbdomen"
                         hide-details="auto"
@@ -40,7 +40,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="2"
+                    <v-textarea dense rows="1"
                         label="Neurologico"
                         v-model="form.EFNeurologico"
                         hide-details="auto"
@@ -49,7 +49,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="2"
+                    <v-textarea dense rows="1"
                         label="Genitourinario"
                         v-model="form.EFGenitourinario"
                         hide-details="auto"
@@ -58,7 +58,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="2"
+                    <v-textarea dense rows="1"
                         label="Locomotor"
                         v-model="form.EFLocomotor"
                         hide-details="auto"
@@ -67,7 +67,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="2"
+                    <v-textarea dense rows="1"
                         label="Otros"
                         v-model="form.Otros"
                         hide-details="auto"

@@ -32,7 +32,7 @@
                     <!-- IdEspecialidadSolicitante -->
                     <v-col cols="12">
                         <v-autocomplete dense
-                            :items="meta.especialidades"
+                            :items="especialidadesInterconsulta"
                             label="Especialidad Solicitante"
                             v-model="form.IdEspecialidadSolicitante"
                             hide-details="auto"
@@ -45,20 +45,19 @@
                     <!-- IdMedicoSolicitante -->
                     <v-col cols="12">
                         <v-autocomplete dense
-                            :items="_medicos"
+                            :items="medicosEspecialidadSolicitante"
                             label="Medico Solicitante"
                             v-model="form.IdMedicoSolicitante"
                             hide-details="auto"
                             :error="form.errors.has('IdMedicoSolicitante')"
                             :error-messages="form.errors.get('IdMedicoSolicitante')"
-                            :loading="loadingMedicos"
                         ></v-autocomplete>
                     </v-col>
 
                     <!-- IdEspecialidadSolicitada -->
                     <v-col cols="12">
                         <v-autocomplete dense
-                            :items="meta.especialidades"
+                            :items="especialidadesInterconsulta"
                             label="Especialidad Solicitada"
                             v-model="form.IdEspecialidadSolicitada"
                             hide-details="auto"
@@ -92,14 +91,8 @@
 
                     <!-- Diagnosticos -->
                     <v-col cols="12">
-                        <InterconsultaDiagnosticos :form="form" :subclasificacionesDx="_subclasificacionesDx" :Tipo="1" />
+                        <InterconsultaDiagnosticos :form="form" :subclasificacionesDx="subClasificacionesDx" :Tipo="1" />
                     </v-col>
-
-                    <!-- <v-col cols="12">
-                        <pre>
-                            {{ form.data() }}
-                        </pre>
-                    </v-col> -->
                 </v-row>
             </v-card-text>
 
@@ -132,8 +125,9 @@
 </template>
 
 <script>
-
 import InterconsultaDiagnosticos from './InterconsultaDiagnosticos.vue'
+
+import {mapState}  from 'vuex'
 
 export default {
     components: {
@@ -169,17 +163,12 @@ export default {
             itemIndex: null,
 
             meta: {
-                especialidades: [],
                 motivosInterconsulta: [],
                 subclasificacionesDx: [],
             },
 
             loadingMeta: false,
             loadedMeta: false,
-
-
-            medicos: [],
-            loadingMedicos: false,
         }
     },
 
@@ -188,17 +177,27 @@ export default {
             return this.action == 'delete'
         },
 
-        _subclasificacionesDx() {
-            return this.meta.subclasificacionesDx.filter(x => x.IdTipoServicio == this.IdTipoServicio)
+        ...mapState({
+            especialidades: state => state.repo.maestras.especialidades,
+
+            medicos: state => state.repo.maestras.medicos,
+
+            motivosInterconsulta: state => state.repo.maestras.motivosInterconsulta,
+
+            subClasificacionesDx: state => state.repo.maestras.subClasificacionesDx,
+        }),
+
+
+        especialidadesInterconsulta() {
+            return this.especialidades.filter(especialidad => especialidad.MedicoNoMedico == 1)
         },
 
-        _medicos() {
-            const especialidad = this.meta.especialidades.find(x => x.value == this.form.IdEspecialidadSolicitante)
-            if(especialidad){
-                return especialidad.medicos
-            }else {
-                return []
-            }
+        medicosDelServicio() {
+            return this.medicos.filter(medico => medico.Servicios.includes(this.form.IdServicio))
+        },
+
+        medicosEspecialidadSolicitante() {
+            return this.medicos.filter(medico => medico.Especialidades.includes(this.form.IdEspecialidadSolicitante))
         },
     },
 
@@ -217,6 +216,7 @@ export default {
             if(!this.loadedMeta) this.getMeta()
 
             if(action=='create'){
+                this.form.IdEvolucion = item.IdEvolucion
                 this.form.IdAtencion = item.IdAtencion
                 this.form.IdPaciente = item.IdPaciente
                 this.form.IdServicio = item.IdServicio
@@ -282,29 +282,6 @@ export default {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
-            }
-        },
-
-        async getMedicosPorServicio() {
-            try {
-                this.loadingMedicos = true
-                this.medicos = []
-
-                const items = await this.$store.dispatch('repo/main/medicosPorServicio', {
-                    IdServicio: this.form.IdServicio
-                })
-
-                this.medicos = items.map( x => {
-                    return {
-                        value: x.IdMedico,
-                        text: x.Empleado
-                    }
-                })
-            } catch (error) {
-                this.$toast('error', error.message)
-                this.$toast('error', 'Ocurrió un error al cargar los medicos')
-            } finally {
-                this.loadingMedicos = false
             }
         },
     }

@@ -12,8 +12,8 @@ export default {
         estancias: [],
         estanciasLoaded: false,
 
-        anamnesis: {},
-        anemesisLoaded: false,
+        consultaEmergencia: {},
+        consultaRapidaLoaded: false,
 
         triaje: {},
         triajeLoaded: false,
@@ -62,9 +62,9 @@ export default {
             state.pacienteLoaded = true
         },
 
-        SET_ANAMNESIS: (state, value) => {
-            state.anamnesis = value
-            state.anemesisLoaded = true
+        SET_CONSULTA_EMERGENCIA: (state, value) => {
+            state.consultaEmergencia = value
+            state.consultaRapidaLoaded = true
         },
 
         SET_ESTANCIAS: (state, value) => {
@@ -110,8 +110,8 @@ export default {
             state.estancias = []
             state.estanciasLoaded = false
 
-            state.anamnesis = {}
-            state.anemesisLoaded = false
+            state.consultaEmergencia = {}
+            state.consultaRapidaLoaded = false
 
             state.triaje = {}
             state.triajeLoaded = false
@@ -139,7 +139,7 @@ export default {
             state.paciente.TieneAlergias = value
 
             console.log('SET_PACIENTE_TIENE_ALERGIAS', value)
-        }
+        },
     },
 
     actions: {
@@ -191,14 +191,14 @@ export default {
             })
         },
 
-        fetchAnamnesis({commit, state}) {
+        fetchConsultaEmergencia({commit, state}) {
             return new Promise((resolve, reject) => {
-                axios.get(`/emergencia/atenciones/${state.IdAtencion}/anamnesis`)
+                axios.get(`/emergencia/atenciones/${state.IdAtencion}/consulta-emergencia`)
                 .then( ({data}) => {
-                    commit('SET_ANAMNESIS', data.data)
+                    commit('SET_CONSULTA_EMERGENCIA', data.data)
                     resolve(data.data)
                 }, error => {
-                    console.error('fetchAnamnesis', error.message)
+                    console.error('fetchConsultaEmergencia', error.message)
                     reject({})
                 })
             })
@@ -211,7 +211,7 @@ export default {
                     commit('SET_TRIAJE', data.data)
                     resolve(data.data)
                 }, error => {
-                    console.error('fetchAnamnesis', error.message)
+                    console.error('fetchTriaje', error.message)
                     reject({})
                 })
             })
@@ -315,11 +315,11 @@ export default {
             }
         },
 
-        getAnamnesis({dispatch, state}) {
-            if(state.anemesisLoaded) {
-                return state.anamnesis
+        getConsultaEmergencia({dispatch, state}) {
+            if(state.consultaRapidaLoaded) {
+                return state.consultaEmergencia
             }else {
-                return dispatch('fetchAnamnesis')
+                return dispatch('fetchConsultaEmergencia')
             }
         },
 

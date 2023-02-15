@@ -16,7 +16,7 @@ class CreateInterconsultaDiagnosticosTable extends Migration
         Schema::create('interconsulta_diagnosticos', function (Blueprint $table) {
             $table->foreignId('IdInterconsulta')->constrained('interconsultas', 'IdInterconsulta');
             $table->foreignId('IdDiagnostico');
-            $table->foreignId('IdSubclasificacionDx');
+            $table->foreignId('IdSubclasificacionDx')->nullable();
             $table->integer('Tipo');
 
             $table->primary(['IdInterconsulta', 'IdDiagnostico', 'Tipo']);

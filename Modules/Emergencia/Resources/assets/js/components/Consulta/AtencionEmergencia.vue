@@ -6,22 +6,67 @@
             <!-- change: {{ dataChanged }} -->
             <v-spacer></v-spacer>
 
-            <v-btn small outlined color="primary"
-                @click="onSubmit"
-                :loading="saving"
-                :disabled="!dataChanged"
+
+            <v-btn small outlined color="info" v-if="form.TieneFechaRegistro && form.IdEvolucion==null"
+                @click="onGenerateEvolucion()"
                 class="ml-2"
+                :disabled="loading"
+            >
+                Generar Evolucion
+            </v-btn>
+
+            <v-btn small outlined color="primary" v-if="form.TieneFechaRegistro==false"
+                @click="onSubmit('create')"
+                :loading="saving"
+                class="ml-2"
+                :disabled="loading"
             >
                 Guardar
             </v-btn>
+            <v-btn small outlined color="success" v-else
+                @click="onSubmit('update')"
+                :loading="saving"
+                class="ml-2"
+                :disabled="loading"
+            >
+                Actualizar
+            </v-btn>
         </v-card-title>
-        <v-card-text class="pa-0">
+        <v-card-text class="pa-0 pb-3">
+            <v-row class="ma-3">
+                <v-col cols="12" sm="6">
+                    <v-autocomplete dense
+                        :items="medicosDelServicio"
+                        label="Medico"
+                        v-model="form.IdMedico"
+                        hide-details="auto"
+                        :error="form.errors.has('IdMedico')"
+                        :error-messages="form.errors.get('IdMedico')"
+                        disabled
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <v-text-field dense
+                        type="datetime-local"
+                        label="Fecha de Registro"
+                        v-model="form.FechaRegistro"
+                        hide-details="auto"
+                        :error="form.errors.has('FechaRegistro')"
+                        :error-messages="form.errors.get('FechaRegistro')"
+                    ></v-text-field>
+                </v-col>
+            </v-row>
+            <v-divider class="ma-0"></v-divider>
+
 
             <!-- Anamnesis -->
-            <v-card-subtitle>ANAMNESIS</v-card-subtitle>
+            <v-card-subtitle>
+                <v-icon left>mdi-help-circle</v-icon>
+                <span>ANAMNESIS</span>
+            </v-card-subtitle>
             <v-row class="mx-2">
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="3"
+                    <v-textarea dense rows="2"
                         label="Motivo de Consulta"
                         v-model="form.Motivo"
                         hide-details="auto"
@@ -30,7 +75,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="3"
+                    <v-textarea dense rows="2"
                         label="Tiempo de Enfermedad"
                         v-model="form.TE"
                         hide-details="auto"
@@ -39,7 +84,7 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="3"
+                    <v-textarea dense rows="2"
                         label="Relato"
                         v-model="form.Relato"
                         hide-details="auto"
@@ -48,8 +93,8 @@
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="3"
-                        label="Atencedentes"
+                    <v-textarea dense rows="2"
+                        label="Antecedentes"
                         v-model="form.Antecedentes"
                         hide-details="auto"
                         :error="form.errors.has('Antecedentes')"
@@ -58,12 +103,15 @@
                 </v-col>
             </v-row>
 
-            <v-divider></v-divider>
+            <v-divider class="mb-0"></v-divider>
             <!-- Examen Fisico -->
-            <v-card-subtitle>EXAMEN FISICO</v-card-subtitle>
+            <v-card-subtitle>
+                <v-icon left>mdi-human</v-icon>
+                <span>EXAMEN FISICO</span>
+            </v-card-subtitle>
             <v-row class="mx-2">
-                <v-col cols="12" lg="6">
-                    <v-textarea dense rows="2"
+                <v-col cols="12" md="6">
+                    <v-textarea dense rows="1"
                         label="General"
                         v-model="form.EFGeneral"
                         hide-details="auto"
@@ -71,8 +119,8 @@
                         :error-messages="form.errors.get('EFGeneral')"
                     ></v-textarea>
                 </v-col>
-                <v-col cols="12" lg="6">
-                    <v-textarea dense rows="2"
+                <v-col cols="12" md="6">
+                    <v-textarea dense rows="1"
                         label="Respiratorio"
                         v-model="form.EFRespiratorio"
                         hide-details="auto"
@@ -80,8 +128,8 @@
                         :error-messages="form.errors.get('EFRespiratorio')"
                     ></v-textarea>
                 </v-col>
-                <v-col cols="12" lg="6">
-                    <v-textarea dense rows="2"
+                <v-col cols="12" md="6">
+                    <v-textarea dense rows="1"
                         label="Cardiovascular"
                         v-model="form.EFCardiovascular"
                         hide-details="auto"
@@ -89,8 +137,8 @@
                         :error-messages="form.errors.get('EFCardiovascular')"
                     ></v-textarea>
                 </v-col>
-                <v-col cols="12" lg="6">
-                    <v-textarea dense rows="2"
+                <v-col cols="12" md="6">
+                    <v-textarea dense rows="1"
                         label="Abdomen"
                         v-model="form.EFAbdomen"
                         hide-details="auto"
@@ -98,8 +146,8 @@
                         :error-messages="form.errors.get('EFAbdomen')"
                     ></v-textarea>
                 </v-col>
-                <v-col cols="12" lg="6">
-                    <v-textarea dense rows="2"
+                <v-col cols="12" md="6">
+                    <v-textarea dense rows="1"
                         label="Neurologico"
                         v-model="form.EFNeurologico"
                         hide-details="auto"
@@ -107,8 +155,8 @@
                         :error-messages="form.errors.get('EFNeurologico')"
                     ></v-textarea>
                 </v-col>
-                <v-col cols="12" lg="6">
-                    <v-textarea dense rows="2"
+                <v-col cols="12" md="6">
+                    <v-textarea dense rows="1"
                         label="Genitorurinario"
                         v-model="form.EFGentouriano"
                         hide-details="auto"
@@ -116,8 +164,8 @@
                         :error-messages="form.errors.get('EFGentouriano')"
                     ></v-textarea>
                 </v-col>
-                <v-col cols="12" lg="6">
-                    <v-textarea dense rows="2"
+                <v-col cols="12" md="6">
+                    <v-textarea dense rows="1"
                         label="Locomotor"
                         v-model="form.EFLocomotor"
                         hide-details="auto"
@@ -125,8 +173,8 @@
                         :error-messages="form.errors.get('EFLocomotor')"
                     ></v-textarea>
                 </v-col>
-                <v-col cols="12" lg="6">
-                    <v-textarea dense rows="2"
+                <v-col cols="12" md="6">
+                    <v-textarea dense rows="1"
                         label="Otros"
                         v-model="form.Otros"
                         hide-details="auto"
@@ -136,17 +184,6 @@
                 </v-col>
             </v-row>
         </v-card-text>
-
-        <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn small outlined color="primary"
-                @click="onSubmit"
-                :loading="saving"
-                :disabled="!dataChanged"
-            >
-                Guardar
-            </v-btn>
-        </v-card-actions>
     </v-card>
 </template>
 
@@ -154,14 +191,20 @@
 import { mapState } from 'vuex'
 
 export default {
+
+    props: {
+        atencion: { type: Object, default: () => { } },
+    },
+
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'CONSULTA RAPIDA',
+            title: 'CONSULTA EMERGENCIA',
             loading: false,
             saving: false,
 
             form: new Form({
+                IdAtencionEmergencia: null,
                 Motivo: null,
                 TE: null,
                 Relato: null,
@@ -174,6 +217,11 @@ export default {
                 EFGentouriano: null,
                 EFLocomotor: null,
                 Otros: null,
+
+                IdMedico: null,
+                IdEvolucion: null,
+                FechaRegistro: null,
+                TieneFechaRegistro: false,
             }),
 
             formDB: new Form({
@@ -213,47 +261,66 @@ export default {
         },
 
         ...mapState({
-            IdAtencion: (state) => state.emergencia.atencion.IdAtencion
+            IdAtencion: (state) => state.emergencia.atencion.IdAtencion,
+            medicos: (state) => state.repo.maestras.medicos,
         }),
+
+        medicosDelServicio() {
+            return this.medicos.filter(m => m.Servicios.includes(this.atencion.IdServicioIngreso)).sort((a, b) => a.text.localeCompare(b.text))
+        }
     },
 
     methods: {
         async getData() {
-            const data = await this.$store.dispatch('emergencia/atencion/getAnamnesis')
-            this.formDB.fill(data)
-            this.form.fill(data)
-            // try {
-            //     this.loading = true
-            //     const {data} = await this.form.get(`/emergencia/atenciones/${this.IdAtencion}/anamnesis`)
-            //     const item = data.data
-            //     this.formDB.fill(item)
-            //     this.form.fill(item)
-            // } catch (error) {
-            //     this.$toast('error', error.message)
-            // } finally {
-            //     this.loading = false
-            // }
+            this.loading = true
+            const data = await this.$store.dispatch('emergencia/atencion/getConsultaEmergencia')
+            this.loading = false
+            const atencionEmergencia = JSON.parse(JSON.stringify(data))
+            this.fillData(atencionEmergencia)
         },
 
-        async onSubmit() {
+        async onSubmit(action) {
             try {
                 this.saving = true
                 this.form.clear()
-
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'
-                    ? `/emergencia/atenciones/${this.IdAtencion}/anamnesis`
-                    : `/emergencia/atenciones/${this.IdAtencion}/anamnesis`
+                const method = 'PUT'
+                const url = `/emergencia/atenciones/${this.IdAtencion}/consulta-emergencia`
                 const {data} = await this.form.submit(method, url)
-                this.$store.commit('emergencia/atencion/SET_ANAMNESIS', data.data)
-                this.formDB.fill(data.data)
-                this.form.fill(data.data)
+                this.$store.commit('emergencia/atencion/SET_CONSULTA_EMERGENCIA', data.data)
+                this.fillData(data.data)
                 this.$toast('success', 'Datos Guardados!')
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
             }
+        },
+
+        async onGenerateEvolucion() {
+            try {
+
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
+
+        fillData(data) {
+            if(data.FechaRegistro==null){
+                data.TieneFechaRegistro = false
+                data.FechaRegistro = this.$moment().format('YYYY-MM-DDTHH:mm')
+
+                // seleccionar medico autenticado (automatico)
+                const IdMedico = this.$store.getters['GET_USER'].IdMedico
+                const foundMedico = this.medicosDelServicio.find(x => x.IdMedico==IdMedico)
+                if(foundMedico) this.form.IdMedico = IdMedico
+            }else{
+                data.TieneFechaRegistro = true
+                data.FechaRegistro = this.$moment(data.FechaRegistro).format('YYYY-MM-DDTHH:mm')
+            }
+            // this.formDB.fill(atencionEmergencia)
+            this.form.fill(data)
         },
     }
 }

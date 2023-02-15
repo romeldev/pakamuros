@@ -10,40 +10,14 @@
         </v-col>
 
         <v-col cols="12">
-
-            <Anamnesis ref="Anamnesis" :IdAtencion="IdAtencion"/>
-
-            <!-- <v-tabs
-                v-model="tab"
-                centered
-                slider-color="yellow"
-            >
-                <v-tab href="#tab-anamnesis">
-                    ANAMNESIS
-                </v-tab>
-                <v-tab href="#tab-diagnosticos">
-                    DIAGNOSTICOS
-                </v-tab>
-            </v-tabs>
-
-            <v-tabs-items v-model="tab">
-                <v-tab-item value="tab-anamnesis" eager>
-
-                </v-tab-item>
-                <v-tab-item value="tab-diagnosticos" eager>
-                    <AtencionDiagnosticos ref="AtencionDiagnosticos"
-                        :IdAtencion="IdAtencion"
-                        :IdClasificacion="2"
-                    />
-                </v-tab-item>
-            </v-tabs-items> -->
+            <AtencionEmergencia ref="AtencionEmergencia" :atencion="atencion"/>
         </v-col>
     </v-row>
 </template>
 
 <script>
 import { mapState } from 'vuex'
-import Anamnesis from './../../components/Consulta/Anamnesis.vue'
+import AtencionEmergencia from '../../components/Consulta/AtencionEmergencia.vue'
 import TriajeIngreso from './../../components/Consulta/TriajeIngreso.vue'
 import AtencionDiagnosticos from './../../components/AtencionDiagnostico/Index.vue'
 import Alergias from '@moduleEmer/components/Alergia/Index.vue'
@@ -51,7 +25,7 @@ import Alergias from '@moduleEmer/components/Alergia/Index.vue'
 export default {
     components: {
         AtencionDiagnosticos,
-        Anamnesis,
+        AtencionEmergencia,
         TriajeIngreso,
         Alergias,
     },

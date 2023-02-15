@@ -21,7 +21,7 @@ class CreateEmIngresosTable extends Migration
             // PACIENTE
             $table->foreignId('IdSiaSis')->nullable();
             $table->foreignId('IdDocIdentidad')->nullable();
-            $table->foreignId('NroDocumento')->nullable();
+            $table->string('NroDocumento')->nullable();
             $table->string('ApellidoPaterno')->nullable();
             $table->string('ApellidoMaterno')->nullable();
             $table->string('Nombres')->nullable();

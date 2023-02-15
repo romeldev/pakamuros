@@ -77,7 +77,7 @@ class EvolucionDiagnosticoController extends Controller
         DB::beginTransaction();
         try {
             $deleted = $evolucionDiagnostico->delete();
-            // return response()->json([ 'deleted' => $deleted ]);
+            return response()->json([ 'deleted' => $deleted ]);
             DB::commit();
             return response()->json([ 'deleted' => $deleted ]);
         } catch (\Exception $e) {

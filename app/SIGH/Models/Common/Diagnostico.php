@@ -7,7 +7,7 @@ use App\SIGH\Models\Maestra\Edad;
 
 class Diagnostico extends ModelSIGH {
 
-    protected $table = 'Diagnosticos';
+    protected $table = 'SIGH.dbo.Diagnosticos';
 
     protected $primaryKey = 'IdDiagnostico';
 
@@ -32,6 +32,8 @@ class Diagnostico extends ModelSIGH {
         'codigoCIEsinPto',
         'FechaInicioVigencia',
         'EsActivo',
+
+        'CorreccionHis',
     ];
 
     protected $casts = [
@@ -40,7 +42,8 @@ class Diagnostico extends ModelSIGH {
         'IdCategoria' => 'integer',
         'IdTipoSexo' => 'integer',
         'FechaInicioVigencia' => 'datetime',
-        'EsActivo' => 'boolean'
+        'EsActivo' => 'boolean',
+        'CorreccionHis' => 'array',
     ];
 
     public function scopeDisplaySelect($builder)

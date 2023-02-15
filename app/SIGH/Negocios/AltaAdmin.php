@@ -50,6 +50,8 @@ class AltaAdmin {
         // CARGA DATOS DE LA CUENTA ATENCION
         $alta->saveCuenta();
 
+        dd('aki');
+
         // CARGA DATOS DE LA CUENTA ATENCION
         $alta->saveAtencion();
 
@@ -59,10 +61,10 @@ class AltaAdmin {
 
         // CARGA DATOS DE DIAGNOSTICOS DE EGRESO
 
-        $alta->saveDiagnosticos(sghTiposDiagnostico::sghHospitalizacionEgreso, $alta->request->diagnosticosEgreso);
-        $alta->saveDiagnosticos(sghTiposDiagnostico::sghHospitalizacionNacimiento, $alta->request->diagnosticosNacimientos);
-        $alta->saveDiagnosticos(sghTiposDiagnostico::sghHospitalizacionComplicaciones, $alta->request->diagnosticosComplicaciones);
-        $alta->saveDiagnosticos(sghTiposDiagnostico::sghHospitalizacionMortalidad, $alta->request->diagnosticosMortalidad);
+        $alta->saveDiagnosticos(sghTiposDiagnostico::sghHospitalizacionEgreso, $alta->request->DiagnosticosEgreso);
+        $alta->saveDiagnosticos(sghTiposDiagnostico::sghHospitalizacionNacimiento, $alta->request->DiagnosticosNacimientos);
+        $alta->saveDiagnosticos(sghTiposDiagnostico::sghHospitalizacionComplicaciones, $alta->request->DiagnosticosComplicaciones);
+        $alta->saveDiagnosticos(sghTiposDiagnostico::sghHospitalizacionMortalidad, $alta->request->DiagnosticosMortalidad);
 
         // CARGA DATOS DE TRANSFERENCIAS
         $alta->updateEstanciaActual();
@@ -559,14 +561,14 @@ class AltaAdmin {
         $ultimaEstancia = $this->atencion->ultimaEstancia;
         // dd($ultimaEstancia->toArray(), $ultimaEstancia->servicio->toArray());
         if($ultimoServicio = $ultimaEstancia->servicio){
-            if( $this->atencion->IdTipoServicio == sghTipoServicio::sghEmergenciaConsultorios ){
+            if( $this->atencion->IdTipoServicio == sghTipoServicio_sghEmergenciaConsultorios ){
                 if($ultimoServicio->EsObservacionEmergencia) {
-                    $this->atencion->cuenta->IdEstado = sghEstadoCuenta::sghNoLlegaAlServicioHospitalizado;
+                    $this->atencion->cuenta->IdEstado = sghEstadoCuenta_sghNoLlegaAlServicioHospitalizado;
                 }else {
-                    $this->atencion->cuenta->IdEstado = sghEstadoCuenta::sghAbierto;
+                    $this->atencion->cuenta->IdEstado = sghEstadoCuenta_sghAbierto;
                 }
             }else {
-                $this->atencion->cuenta->IdEstado = sghEstadoCuenta::sghNoLlegaAlServicioHospitalizado;
+                $this->atencion->cuenta->IdEstado = sghEstadoCuenta_sghNoLlegaAlServicioHospitalizado;
             }
         }
         // dd('cuenta', $this->atencion->cuenta->toArray());

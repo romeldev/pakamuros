@@ -390,4 +390,42 @@ class Paciente extends ModelSIGH {
             $this->DistritoDomicilio->Provincia->Departamento->Nombre,
         ]);
     }
+
+
+    public static function calcularEdad($desdeFecha, $hastaFecha)
+    {
+        $years = $desdeFecha->diff($hastaFecha)->format('%y');
+        if($years > 0){
+            return [
+                'Edad' => $years,
+                'TipoEdad' => Edad::YEARS,
+                'NombreEdad' => "Años"
+            ];
+        }
+
+        $months = $desdeFecha->diff($hastaFecha)->format('%m');
+        if($months > 0) {
+            return [
+                'Edad' => $months,
+                'TipoEdad' => Edad::MONTHS,
+                'NombreEdad' => "Meses"
+            ];
+        }
+        
+        $days = $desdeFecha->diff($hastaFecha)->format('%d');
+        if($days > 0) {
+            return [
+                'Edad' => $days,
+                'TipoEdad' => Edad::DAYS,
+                'NombreEdad' => "Dias"
+            ];
+        }
+
+        $hours = $desdeFecha->diff($hastaFecha)->format('%h');
+        return [
+            'Edad' => $hours,
+            'TipoEdad' => Edad::HOURS,
+            'NombreEdad' => "Horas"
+        ];
+    }
 }

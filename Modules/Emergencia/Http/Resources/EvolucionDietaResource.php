@@ -28,12 +28,10 @@ class EvolucionDietaResource extends JsonResource
             'Fecha' => $this->Fecha,
 
             // RELACIONES
-            'MedicoEvolucion' => $this->evolucion->medico->empleado->ApellidosNombres,
-            'FechaEvolucion' => $this->evolucion->Fecha,
-            'DietaTipoRacion' => $this->tipoRacion->Descripcion,
-            'DietaConsistencia' => $this->consistencia->Descripcion,
-            'DietaTipo1' => $this->dietaTipo1->Descripcion,
-            'DietaTipo2' => $this->dietaTipo2->Descripcion,
+            'DietaTipoRacion' => $this->TipoRacion->Descripcion,
+            'DietaConsistencia' => $this->Consistencia->Descripcion,
+            'DietaTipo1' => $this->DietaTipo1->Descripcion,
+            'DietaTipo2' => $this->DietaTipo2->Descripcion,
             'DietaDescripcion' => $this->DietaDescripcion,
         ];
     }

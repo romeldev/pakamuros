@@ -35,20 +35,20 @@ class EstanciaResource extends JsonResource
             'IdMedicoEnvia' => $this->IdMedicoEnvia,
             'IdMedicoRecibe' => $this->IdMedicoRecibe,
 
-            'MedicoRecibe' => $this->medicoRecibe->empleado->ApellidosNombres,
-            'MedicoEnvia' => $this->medicoEnvia->empleado->ApellidosNombres,
+            'MedicoRecibe' => $this->MedicoRecibe->Empleado->ApellidosNombres,
+            'MedicoEnvia' => $this->MedicoEnvia->Empleado->ApellidosNombres,
 
             // RELACIONES
             'FechaHoraOcupacion' => $this->FechaHoraOcupacion,
-            'Servicio' => $this->servicio->Nombre,
-            'Diagnostico' => $this->diagnostico->Descripcion,
-            'CodigoDiagnostico' => $this->diagnostico->CodigoCIE10,
-            'EsObservacionEmergencia' => $this->servicio->EsObservacionEmergencia,
+            'Servicio' => $this->Servicio->Nombre,
+            'Diagnostico' => $this->Diagnostico->Descripcion,
+            'CodigoDiagnostico' => $this->Diagnostico->CodigoCIE10,
+            'EsObservacionEmergencia' => $this->Servicio->EsObservacionEmergencia,
 
-            'IdEspecialidad' => $this->servicio->IdEspecialidad,
-            'IdTipoServicio' => $this->servicio->IdTipoServicio,
+            'IdEspecialidad' => $this->Servicio->IdEspecialidad,
+            'IdTipoServicio' => $this->Servicio->IdTipoServicio,
 
-            'Cama' => $this->IdCama? new CamaResource($this->cama) : null,
+            'Cama' => $this->IdCama? new CamaResource($this->Cama) : null,
         ];
     }
 }

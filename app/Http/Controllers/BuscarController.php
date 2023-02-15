@@ -560,7 +560,6 @@ class BuscarController extends Controller
         }else { // SOLO ITEMS CON SALDO
             // exec farmSaldoTotalesSoloMayoresAcero
             $query = CatalogoBienInsumo::query();
-
             $request->Medicamento && $query->where('Nombre', 'like', "%$request->Medicamento%");
 
             $query->whereHas('saldos', function($query) use($IdFarmacia){

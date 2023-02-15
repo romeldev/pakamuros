@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\SIGH\Models\Common\EvolucionDieta;
 use App\SIGH\Models\Common\EvolucionPrescripcion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -24,6 +25,33 @@ class EvolucionPrescripcionController extends Controller
         ->get();
 
         return EvolucionPrescripcionResource::collection($data);
+    }
+
+    public function storeMany(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $IdEvolucion = $request->IdEvolucion;
+            foreach($request->Prescripciones as $row)
+            {
+                EvolucionPrescripcion::updateOrCreate(
+                    [ 'IdEvolucion' => $IdEvolucion, 'Tipo' => $row['Tipo'] ],
+                    [
+                        'Descripcion' => $row['Descripcion'],
+                        'Tipo' => $row['Tipo'],
+                        'Descripcion' => $row['Descripcion'],
+                    ]
+                );
+            }
+            $data = EvolucionPrescripcion::where('IdEvolucion', $IdEvolucion)->get();
+
+            // return EvolucionPrescripcionResource::collection($data);
+            DB::commit();
+            return EvolucionPrescripcionResource::collection($data);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 
     public function store(EvolucionPrescripcionRequest $request)

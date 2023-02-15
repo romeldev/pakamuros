@@ -105,13 +105,10 @@ export default {
             headers: [
                 { text: 'Codigo', value: 'IdReceta' },
                 { text: 'Fecha', value: 'Fecha' },
-                { text: 'M', value: 'IdMedico' },
-                { text: 'S', value: 'IdServicio' },
                 { text: 'Estado', value: 'Estado' },
                 { text: 'Punto', value: 'PuntoCarga' },
-                // { text: 'VM', value: 'IdVisitaMedica', align: 'center' },
-                { text: 'Est', value: 'SecuenciaEstancia', align: 'center' },
-                { text: 'Evo', value: 'IdEvolucion', align: 'center' },
+                // { text: 'Est', value: 'SecuenciaEstancia', align: 'center' },
+                // { text: 'Evo', value: 'IdEvolucion', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -120,18 +117,16 @@ export default {
     },
 
     mounted() {
-        this.getData()
+
     },
 
     computed: {
         ...mapState({
-            items: (state) => state.emergencia.atencion.recetasFarm,
+            recetasFarm: (state) => state.emergencia.evolucion.recetasFarm,
         }),
 
         filteredItems() {
-            return this.items.filter((item) => {
-                return this.IdEvolucion? item.IdEvolucion == this.IdEvolucion: true
-            })
+            return this.recetasFarm.filter(recetaFarm =>  recetaFarm.IdEvolucion == this.IdEvolucion)
         },
     },
 
@@ -160,35 +155,15 @@ export default {
             this.$emit('click:crud', { action, item, index })
         },
 
-        async getData() {
-            this.loading = true
-            const recetas =  await this.$store.dispatch('emergencia/atencion/getRecetasFarm')
-            this.loading = false
-            // try {
-            //     this.loading = true
-            //     const params = {
-            //         IdAtencion: this.atencion.IdAtencion,
-            //         IdCuenta: this.atencion.IdCuenta,
-            //         SecuenciaEstancia: this.estancia.Secuencia,
-            //     }
-            //     const {data} = await this.form.get('/emergencia/receta-farms', {params})
-            //     this.items = data.data
-            // } catch (error) {
-            //     this.$toast('error', error.message)
-            // } finally {
-            //     this.loading = false
-            // }
-        },
-
         updateItem({action, item, index}){
-            if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdReceta==item.IdReceta)
-                this.items.splice(index, 1, item)
+            if(action=='create'){
+                this.recetasFarm.unshift(item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdReceta==item.IdReceta)
-                this.items.splice(index, 1)
-            }else{
-                this.items.unshift(item)
+                const foundIndex = this.recetasFarm.findIndex(item => item.IdReceta == item.IdReceta && item.IdEvolucion == this.IdEvolucion)
+                this.recetasFarm.splice(foundIndex, 1)
+            } else if(action=='edit'){
+                const foundIndex = this.recetasFarm.findIndex(item => item.IdReceta == item.IdReceta && item.IdEvolucion == this.IdEvolucion)
+                this.recetasFarm.splice(foundIndex, 1, item)
             }
         },
 
