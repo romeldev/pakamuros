@@ -24,7 +24,7 @@ class RelacionCamasController extends Controller
 
     private function datos($tipoConsulta, $idServicio)
     {
-        return DB::connection("sqlsrv_sigh")->select("exec HGJ_SP_CamasSeleccionarDisponibilidadPorServicioUbicacionActualHospitalizacion ?, ?", [$tipoConsulta, $idServicio]);
+        return DB::select("exec HGJ_SP_CamasSeleccionarDisponibilidadPorServicioUbicacionActualHospitalizacion ?, ?", [$tipoConsulta, $idServicio]);
     }
 
     public function reporte(Request $request)
