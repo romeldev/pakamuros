@@ -2,20 +2,25 @@
 
 namespace Modules\Caja\Http\Controllers;
 
+use App\Http\Resources\PacienteResource;
+use App\Models\Paciente;
+use App\Models\TipoFinanciamiento;
 use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Modules\Caja\Http\Resources\GestionResource;
 use Modules\Caja\Http\Resources\FactOrdenBienResource;
+use Modules\Caja\Http\Resources\FactOrdenSrvResource;
+use Modules\Caja\Http\Resources\FarmPreventaResource;
 use Modules\Caja\Http\Resources\RecetaResource;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaGestion;
 use Modules\Caja\Models\CajaTurno;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Caja\Models\FactOrdenServicio;
-use Modules\Caja\Models\TipoComprobante;
+use Modules\Caja\Models\FarmPreVenta;
 
 class CommonController extends Controller
 {
@@ -60,12 +65,7 @@ class CommonController extends Controller
             ['value' => 5, 'text' => 'ECOG.GENERAL'],
             ['value' => 6, 'text' => 'ECOG.OBSTETRICA'],
         ];
-        $data['tipos_plan'] = [
-            ['value' => 1, 'text' => 'CLINICAS PAGANTES'],
-            ['value' => 2, 'text' => 'LEY DE EMERGENCIA'],
-            ['value' => 3, 'text' => 'PART.EME-HOSP'],
-            ['value' => 4, 'text' => 'PARTICULAR'],
-        ];
+        $data['tipos_financiamientos'] = TipoFinanciamiento::where('GeneraPago', 1)->DisplaySelect();
 
         //$data['tipos_doc'] = TipoComprobante::DisplaySelect();
 
@@ -101,8 +101,6 @@ class CommonController extends Controller
         } else {
             throw new \Exception("No se encontró la receta.");
         }
-        //$receta = DB::connection("sqlsrv_sigh")->select("exec RecetasConCabeceraYdetalleSoloCpt ?", [$idReceta]);
-        //return response()->json($receta);
     }
 
     public function getOrdenesPendientesPago(Request $request)
@@ -126,6 +124,54 @@ class CommonController extends Controller
             $q->where('NroDocumento', $request->nroDocumento);
         });
 
-        return FactOrdenBienResource::collection($query->paginate());
+        if ($tipo == 'B') {
+            return FactOrdenBienResource::collection($query->paginate());
+        } else {
+            $query->with('servicioPago.pagos', 'servicio');
+            return FactOrdenSrvResource::collection($query->paginate());
+        }
+    }
+
+    public function getFarmPreventaDetalle(Request $request)
+    {
+        $IdPreventa = $request->IdPreventa;
+        $IdAlmacen = FarmPreVenta::find($IdPreventa)->idAlmacen;
+        //detalles.bien
+        $preventaDetalles = FarmPreVenta::with(['detalles' => function ($q) use ($IdAlmacen) {
+            $q->with(['bien' => function ($qb) use ($IdAlmacen) {
+                $qb->with(['saldos' => function ($qs) use ($IdAlmacen) {
+                    $qs->Where('IdAlmacen', $IdAlmacen);
+                }]);
+            }]);
+        }])->find($IdPreventa);
+        return response()->json(new FarmPreventaResource($preventaDetalles));
+    }
+
+    public function getPaciente(Request $request)
+    {
+        $query = Paciente::with('TipoSexo', 'TipoOcupacion', 'PaisProcedencia', 'PaisNacimiento');
+        isset($request->NroHistoriaClinica) && $query->where('NroHistoriaClinica', $request->NroHistoriaClinica);
+        isset($request->NroDocumento) && $query->where('NroDocumento', $request->NroDocumento);
+        $paciente = $query->first();
+        if (!$paciente) {
+            throw new \Exception("No se encontró el paciente.");
+        }
+        return response()->json(new PacienteResource($paciente));
+    }
+
+    public function getCatalogoServicios(Request $request)
+    {
+        $query = CatalogoServicioHosp::with('producto')->where('Activo', 1)
+            ->whereHas('producto', function ($q) {
+                $q->where('idEstado', 1);
+            });
+        isset($request->IdTipoFinanciamiento) && $query->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+        isset($request->Codigo) && $query->whereHas('producto', function ($q) use ($request) {
+            $q->where('Codigo', $request->codigo);
+        });
+        isset($request->Descripcion) && $query->whereHas('producto', function ($q) use ($request) {
+            $q->where('Nombre', 'like', '%' . $request->Descripcion . '%');
+        });
+        return $query->get();
     }
 }

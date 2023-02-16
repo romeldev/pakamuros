@@ -7,6 +7,7 @@ use App\Models\Paciente;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
+use Modules\Caja\Models\FarmPreVenta;
 
 class FarmMovimientoVenta extends Model
 {

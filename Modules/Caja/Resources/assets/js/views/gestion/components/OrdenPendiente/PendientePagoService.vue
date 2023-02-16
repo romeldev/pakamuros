@@ -28,15 +28,15 @@ export default {
         service: "getOrdenesPendientesPago",
         tipo: "S",
       };
-      return Object.assign(this.filters, filters);
+      return Object.assign( filters, this.filters);
     },
   },
   data: () => ({
     apiResource: "/caja/common",
     headers: [
       {
-        text: "CODIGO",
-        value: "Nro_PreVta",
+        text: "IdOrdenPago",
+        value: "IdOrdenPago",
         align: "start",
         sortable: true,
       },
@@ -47,8 +47,14 @@ export default {
         sortable: true,
       },
       {
-        text: "idOrden",
-        value: "idOrden",
+        text: "TotalPagar",
+        value: "TotalPagar",
+        align: "start",
+        sortable: true,
+      },
+      {
+        text: "Cuenta",
+        value: "IdCuentaAtencion",
         align: "start",
         sortable: true,
       },
@@ -65,20 +71,20 @@ export default {
         sortable: false,
       },
       {
-        text: "N°DocIdentidad",
+        text: "N°Documento",
         value: "NroDocumento",
         align: "start",
         sortable: false,
       },
       {
-        text: "N°Preventa",
-        value: "idPreventa",
+        text: "IdOrden",
+        value: "IdOrden",
         align: "start",
         sortable: false,
       },
       {
-        text: "Observaciones",
-        value: "Descripcion",
+        text: "Servicio",
+        value: "ServicioText",
         align: "start",
         sortable: false,
       },

@@ -11,6 +11,7 @@ class FactOrdenServicioPago extends ModelSIGH {
     protected $primaryKey = 'idOrdenPago';
 
     protected $fillable = [
+        'idOrdenPago',
         'idComprobantePago',
         'idOrden',
         'ImporteExonerado',
@@ -28,5 +29,10 @@ class FactOrdenServicioPago extends ModelSIGH {
         'IdEstadoFacturacion' => 'integer',
         'idUsuarioExonera' => 'integer',
     ];
+
+    public function pagos()
+    {
+        return $this->hasMany(FactServicioPago::class, 'idOrdenPago', 'idOrdenPago');
+    }
 
 }

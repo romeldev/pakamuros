@@ -28,7 +28,7 @@ export default {
         service: "getOrdenesPendientesPago",
         tipo: "B",
       };
-      return Object.assign(this.filters, filters);
+      return Object.assign( filters, this.filters);
     },
   },
   data: () => ({
@@ -47,8 +47,8 @@ export default {
         sortable: true,
       },
       {
-        text: "idOrden",
-        value: "idOrden",
+        text: "IdOrden",
+        value: "IdOrden",
         align: "start",
         sortable: true,
       },
@@ -72,7 +72,7 @@ export default {
       },
       {
         text: "N°Preventa",
-        value: "idPreventa",
+        value: "IdPreventa",
         align: "start",
         sortable: false,
       },
@@ -91,9 +91,9 @@ export default {
     ],
   }),
   methods: {
-    search(){
-        this.$refs.dataTableRef.getRecords();
-    }
+    search() {
+      this.$refs.dataTableRef.getRecords();
+    },
   },
 };
 </script>

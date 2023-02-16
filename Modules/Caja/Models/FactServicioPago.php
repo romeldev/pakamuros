@@ -1,6 +1,6 @@
 <?php
 
-namespace App\SIGH\Models\Facturacion;
+namespace Modules\Caja\Models;
 
 use App\Models\ModelSIGH;
 
@@ -23,6 +23,8 @@ class FactServicioPago extends ModelSIGH {
     protected $casts = [
         'idOrdenPago' => 'integer',
         'idProducto' => 'integer',
+        'Precio' => 'float',
+        'Total' => 'float',
     ];
 
 }

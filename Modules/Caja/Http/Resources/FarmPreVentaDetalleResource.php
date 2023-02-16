@@ -1,0 +1,31 @@
+<?php
+
+namespace Modules\Caja\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class FarmPreVentaDetalleResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        $bien = needle($this->bien);
+        return [
+            'IdPreventa' => $this->idPreventa,
+            'IdProducto' => $this->idProducto,
+            'Item' => $this->item,
+            'Cantidad' => $this->Cantidad,
+            'Precio' => $this->Precio,
+            'Importe' => $this->Importe,
+            //BIEN
+            'Codigo' => $bien->Codigo,
+            'Nombre' => $bien->Nombre,
+            'saldos' => $bien->saldos,
+        ];
+    }
+}

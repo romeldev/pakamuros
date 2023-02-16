@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="showModal" persistent width="65rem">
+  <v-dialog v-model="showModal" persistent width="70rem">
     <v-card>
       <v-card-title>
         <v-row>
@@ -8,8 +8,9 @@
               v-model="filters.nroDocumento"
               label="N° Documento"
               dense
-              hide-details
               outlined
+              clearable
+              hide-details
             ></v-text-field>
           </v-col>
           <v-col cols="12" md="2">
@@ -17,11 +18,12 @@
               v-model="filters.historiaClinica"
               label="N°HC"
               dense
-              hide-details
+              outlined
+              clearable
               append-icon="mdi-magnify"
+              hide-details
               @keypress.enter="searchPaciente"
               @click:append="searchPaciente"
-              outlined
             ></v-text-field>
           </v-col>
           <v-col cols="12" md="3">
@@ -52,7 +54,7 @@
         </v-row>
       </v-card-title>
       <v-tabs v-model="tab" center-active fixed-tabs>
-        <v-tab>Gestión de caja</v-tab>
+        <v-tab>Farmacia</v-tab>
         <v-tab>Servicios</v-tab>
       </v-tabs>
       <v-tabs-items v-model="tab">

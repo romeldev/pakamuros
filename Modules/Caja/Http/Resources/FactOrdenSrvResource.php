@@ -17,25 +17,22 @@ class FactOrdenSrvResource extends JsonResource
         $paciente = needle($this->paciente);
         $abrv = strtoupper(substr($this->puntoCarga->Descripcion, 0, 1));
         return [
-            'idOrdenPago' => $this->idOrdenPago,
+            'IdOrdenPago' => $this->servicioPago->idOrdenPago,
+            'IdOrden' => $this->servicioPago->idOrden,
             'FechaCreacion' => dateFormat($this->FechaCreacion, 'Y-m-d'),
-            'Cuenta' => $this->IdCuentaAtencion,
+            'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'ServicioText' => $this->servicio->Nombre,
-
-            'idComprobantePago' => $this->idComprobantePago,
-            'idCuentaAtencion' => $this->idCuentaAtencion,
-            'idEstadoFacturacion' => $this->idEstadoFacturacion,
-            'idOrden' => $this->idOrden,
+            'TotalPagar' => formatMoney($this->TotalPendientePago),
+            'IdEstadoFacturacion' => $this->IdEstadoFacturacion,
             'IdPaciente' => $this->IdPaciente,
-            'idPreventa' => $this->idPreventa,
-            'idPuntoCarga' => $this->idPuntoCarga,
-            'idUsuario' => $this->idUsuario,
-            'idUsuarioExonera' => $this->idUsuarioExonera,
+            'IdPuntoCarga' => $this->IdPuntoCarga,
+            'IdUsuario' => $this->idUsuario,
+            'IdUsuarioExonera' => $this->idUsuarioExonera,
             'ImporteExonerado' => $this->ImporteExonerado,
             'Descripcion' => $this->Descripcion,
             //PACIENTE
             'pacienteText' => $paciente->FullName,
-            'idDocIdentidad' => $paciente->IdDocIdentidad,
+            'IdDocIdentidad' => $paciente->IdDocIdentidad,
             'NroDocumento' => $paciente->NroDocumento,
             "hc" => $paciente->NroHistoriaClinica,
         ];

@@ -67,10 +67,14 @@ class CatalogoServicio extends ModelSIGH {
     {
         return trim($this->attributes['Nombre']);
     }
-    
+
     public function getNombreMINSAAttribute()
     {
         return trim($this->attributes['NombreMINSA']);
+    }
+
+    public function catalogoServiciosHosp(){
+        return $this->hasMany(CatalogoServicioHosp::class, 'IdProducto', 'IdProducto');
     }
 
     public static function buscarProcedimientos($IdPuntoCarga, $IdFuenteFiananciamiento=0, $IdProductos=null)

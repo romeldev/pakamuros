@@ -28,6 +28,7 @@
               label="Punto Carga"
               dense
               outlined
+              :disabled="disables.ptoCarga"
               hide-details
             ></v-select>
           </v-col>
@@ -36,56 +37,54 @@
         <v-row>
           <v-col cols="12" md="4">
             <v-select
-              v-model="params.tipoNroHcId"
+              v-model="params.IdTipoNumeracion"
               :items="meta['tipos_nro_hc']"
               label="Tipo Historia"
               dense
               outlined
               hide-details
-              :disabled="params.tipoOpeId != 1"
+              :disabled="disables.tipoNum"
             ></v-select>
           </v-col>
           <v-col cols="12" md="2">
             <v-text-field
-              v-model="params.hc"
+              v-model="params.NroHistoriaClinica"
               label="N°H.C."
               dense
               outlined
               hide-details
               clearable
-              @keyup.enter="searchService"
-              :disabled="params.tipoOpeId != 1"
+              @keyup.enter="searchPaciente"
+              :disabled="disables.hc"
             ></v-text-field>
           </v-col>
           <v-col cols="12" md="3">
             <v-text-field
-              v-model="form.RUC"
+              v-model="params.NroDocumento"
               label="DNI"
               dense
               outlined
               hide-details
               clearable
-              @keyup.enter="searchService"
-              :disabled="params.tipoOpeId != 1"
+              @keyup.enter="searchPaciente"
+              :disabled="disables.nroDoc"
             ></v-text-field>
           </v-col>
           <v-col cols="12" md="3">
-            <v-text-field
-              v-model="form.IdCuentaAtencion"
-              label="N°Cuenta"
-              dense
-              outlined
-              hide-details
-              clearable
-              @keyup.enter="searchService"
-              :disabled="params.tipoOpeId != 1"
-            ></v-text-field>
+            <search-nro-cuenta
+              :error="form.errors.has('IdCuentaAtencion')"
+              :errorMessages="form.errors.get('IdCuentaAtencion')"
+              ref="nroCuentaRef"
+              :disabled="disables.cuenta"
+              @selected="handlerNroCuenta($event)"
+            ></search-nro-cuenta>
           </v-col>
         </v-row>
         <v-row>
           <v-col cols="12" md="4">
             <v-text-field
               v-model="params.orden"
+              :disabled="disables.orden"
               label="N°Orden"
               dense
               outlined
@@ -93,34 +92,37 @@
               clearable
             ></v-text-field>
           </v-col>
-          <v-col cols="12" md="3">
+          <v-col cols="12" md="4">
             <v-text-field
+              @keyup.enter="searchService"
               v-model="form.NroSerie"
+              :disabled="disables.serie"
               label="N°Serie"
               dense
               outlined
               hide-details
               clearable
-              @keyup.enter="searchService"
             ></v-text-field>
           </v-col>
           <v-col cols="12" md="4">
             <v-text-field
+              @keyup.enter="searchService"
               v-model="form.NroDocumento"
+              :disabled="disables.correlativo"
               label="N°Documento"
               dense
               outlined
               hide-details
               clearable
-              @keyup.enter="searchService"
             ></v-text-field>
           </v-col>
         </v-row>
         <v-row>
           <v-col cols="12" md="6">
             <v-select
-              v-model="params.planId"
-              :items="meta['tipos_plan']"
+              v-model="params.tipFinanciamientoId"
+              :items="meta['tipos_financiamientos']"
+              :disabled="disables.tipFinanciamientoId"
               label="Producto/Plan"
               dense
               outlined
@@ -130,13 +132,14 @@
           </v-col>
           <v-col cols="12" md="6">
             <v-text-field
+              @keyup.enter="searchReceta(params.receta)"
               v-model="params.receta"
+              :disabled="disables.receta"
               label="N°Receta"
               dense
               outlined
               hide-details
               clearable
-              @keyup.enter="searchReceta(params.receta)"
             ></v-text-field>
           </v-col>
         </v-row>
@@ -262,11 +265,12 @@ export default {
       detalles: [],
     }),
     params: new Form({
-      tipoNroHcId: 1,
+      IdTipoNumeracion: 1,
+      NroHistoriaClinica: null,
+      NroDocumento: null,
       tipoOpeId: 1,
       ptoCargaId: 1,
-      planId: 4,
-      hc: null,
+      tipFinanciamientoId: 1,
       orden: null,
       receta: null,
     }),
@@ -291,43 +295,150 @@ export default {
           )
         : {};
     },
+    disables() {
+      let base = {
+        ptoCarga: true,
+        tipoNum: true,
+        hc: true,
+        nroDoc: true,
+        cuenta: true,
+        orden: true,
+        serie: true,
+        correlativo: true,
+        tipFinanciamientoId: true,
+        receta: false,
+      };
+      switch (this.params.tipoOpeId) {
+        case 1:
+          base.ptoCarga = false;
+          base.tipoNum = false;
+          base.hc = false;
+          base.nroDoc = false;
+          base.cuenta = false;
+          break;
+        case 2:
+          base.orden = false;
+          break;
+        case 3:
+          base.serie = false;
+          base.correlativo = false;
+          break;
+        case 4:
+          base.tipoNum = false;
+          base.hc = false;
+          base.nroDoc = false;
+          base.cuenta = false;
+          break;
+        case 5:
+          base.tipFinanciamientoId = false;
+          break;
+
+        default:
+          break;
+      }
+      return base;
+    },
+  },
+  watch: {
+    "params.tipoOpeId": {
+      handler: function (newVal) {
+        this.clearAll();
+        this.params.tipoOpeId = newVal;
+      },
+    },
   },
   methods: {
     ...mapActions({
       fetchComprobanteCRUD: "caja/config/FETCH_COMPROBANTE_CRUD",
-      fetchCommon: "caja/config/FETCH_TO_COMMON",
+      fetchCajaCommon: "caja/config/FETCH_TO_COMMON",
+      fetchRootCommon: "FETCH_TO_COMMON",
     }),
     open(data) {
       this.showModal = true;
       this.fetchComprobanteCRUD();
       this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
+      this.getCatalogoServicios();
       this.$nextTick(() => {});
     },
-    close() {
-      this.showModal = false;
+    clearAll() {
       this.form.reset();
       this.form.clear();
+      this.params.reset();
+      this.params.clear();
+      this.$refs.nroCuentaRef.limpiarInput();
+    },
+    close() {
+      this.clearAll();
+      this.showModal = false;
     },
     searchOrdenesPend() {
       this.$refs.mdlOrdenPendRef.open();
       console.log(this.params.orden);
     },
+    handlerNroCuenta(event) {
+      let paciente = event.paciente;
+      this.params.fillInnerJoin(paciente);
+      this.form.RUC = paciente.NroDocumento;
+      this.form.RazonSocial = paciente.ApellidosNombres;
+    },
+    getCatalogoServicios() {
+      this.fetchCajaCommon({
+        service: "getCatalogoServicios",
+        params: {
+          IdTipoFinanciamiento: this.params.tipFinanciamientoId,
+        },
+      }).then(({ data }) => {
+        console.log(data);
+      });
+    },
+    searchPaciente() {
+      this.fetchCajaCommon({
+        service: "getPaciente",
+        params: {
+          NroHistoriaClinica: this.params.NroHistoriaClinica,
+          NroDocumento: this.params.NroDocumento,
+        },
+      }).then(({ data }) => {
+        this.params.fillInnerJoin(data);
+        this.form.RUC = data.NroDocumento;
+        this.form.RazonSocial = data.ApellidosNombres;
+      });
+    },
+    searchNroCuenta(event) {
+      this.fetchRootCommon({
+        service: "getAtencionesByNroCuenta",
+        params: { nroCuenta: event.target.value },
+      }).then(({ data }) => {
+        let paciente = data.paciente;
+        this.params.fillInnerJoin(paciente);
+        this.form.RUC = paciente.NroDocumento;
+        this.form.RazonSocial = paciente.ApellidosNombres;
+      });
+    },
     searchReceta(receta) {
-      try {
-        let values = {
-          service: "getRecetaPedientePago",
-          params: { idReceta: receta },
-        };
-        this.fetchCommon(values).then(({ data }) => {
-          data;
-        });
-      } catch (error) {
-        this.$store.dispatch("SHOW_ERROR", error);
-      }
+      let values = {
+        service: "getRecetaPedientePago",
+        params: { idReceta: receta },
+      };
+      this.fetchCajaCommon(values).then(({ data }) => {
+        console.log(data);
+      });
+    },
+    searchFarmPreventaDetalle(idPreventa) {
+      let values = {
+        service: "getFarmPreventaDetalle",
+        params: { IdPreventa: idPreventa },
+      };
+      this.fetchCajaCommon(values).then(({ data }) => {
+        this.form.detalles = data;
+      });
     },
     loadReceta(data) {},
     loadOrdenPendiente(data, tipo) {
-      console.log(data, tipo);
+      if ((tipo = "B")) {
+        this.searchFarmPreventaDetalle(data.IdPreventa);
+      } else {
+      }
     },
   },
 };

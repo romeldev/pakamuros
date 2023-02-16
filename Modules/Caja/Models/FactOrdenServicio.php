@@ -5,6 +5,7 @@ namespace Modules\Caja\Models;
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
 use App\Models\Servicio;
+use App\SIGH\Models\Facturacion\FactServicioPago;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 
 class FactOrdenServicio extends ModelSIGH
@@ -30,7 +31,7 @@ class FactOrdenServicio extends ModelSIGH
 
     public function scopePendientePago($query)
     {
-        return $query->whereHas('pagos', function ($q) {
+        return $query->whereHas('servicioPago', function ($q) {
             $q->whereNull('idComprobantePago')
                 ->where(function ($q) {
                     $q->where('IdEstadoFacturacion', 1)
@@ -39,15 +40,9 @@ class FactOrdenServicio extends ModelSIGH
         });
     }
 
-    public function scopeTotalPendientePago($query)
+    public function getTotalPendientePagoAttribute()
     {
-        return $query->whereHas('pagos', function ($q) {
-            $q->whereNull('idComprobantePago')
-                ->where(function ($q) {
-                    $q->where('IdEstadoFacturacion', 1)
-                        ->orWhere('IdEstadoFacturacion', 16);
-                });
-        })->sum('Importe');
+        return $this->servicioPago->pagos->sum('Total');
     }
 
     public function paciente()
@@ -60,9 +55,9 @@ class FactOrdenServicio extends ModelSIGH
         return $this->belongsTo(PuntoCarga::class, 'IdPuntoCarga', 'IdPuntoCarga');
     }
 
-    public function pagos()
+    public function servicioPago()
     {
-        return $this->hasMany(FactOrdenServicioPago::class, 'idOrden', 'IdOrden');
+        return $this->hasOne(FactOrdenServicioPago::class, 'idOrden', 'IdOrden');
     }
 
     public function servicio()

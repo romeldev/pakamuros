@@ -39,6 +39,7 @@ class PacienteResource extends JsonResource
             'DireccionDomicilio' => $this->DireccionDomicilio,
             'IdTipoOcupacion' => $this->IdTipoOcupacion,
             'tipoOcupacion' => needle($this->TipoOcupacion)->descripcion,
+            'IdTipoNumeracion' => $this->IdTipoNumeracion,
             'NroHistoriaClinica' => $this->NroHistoriaClinica,
             'IdPaisProcedencia' => $this->IdPaisProcedencia,
             'PaisProcedencia' => needle($this->PaisProcedencia)->Nombre,
@@ -48,7 +49,7 @@ class PacienteResource extends JsonResource
             'FactorRh' => $this->FactorRh,
             'madreDocumento' => $this->madreDocumento,
 
-            
+
         ];
         return parent::toArray($request);
     }

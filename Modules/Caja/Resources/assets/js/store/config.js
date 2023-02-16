@@ -1,3 +1,4 @@
+import store from '@/config/store/index'
 export default {
     namespaced: true,
     state: () => ({
@@ -26,13 +27,28 @@ export default {
         }
     },
     actions: {
-        FETCH_TO_COMMON: async ({ commit }, {service, params = {}}) => {
+        FETCH_TO_COMMON: async ({ dispatch }, values) => {
             let { FETCH } = providers;
-            return FETCH['FETCH_TO_COMMON']('/caja/common', service, params);
+            let service = values;
+            let params = {};
+            if (typeof values === 'object') {
+                service = values.service;
+                params = values.params;
+            }
+            return new Promise((resolve, reject) => {
+                FETCH['FETCH_TO_COMMON']('/caja/common', service, params)
+                    .then((response) => {
+                        resolve(response);
+                    })
+                    .catch((error) => {
+                        store.dispatch("SHOW_ERROR", error);
+                        reject(error);
+                    });
+            });
         },
         FETCH_OPENING_CRUD: async ({ commit, dispatch }) => {
             try {
-                let { data } = await dispatch('FETCH_TO_COMMON', {service: 'getMetaCRUDApertura'});
+                let { data } = await dispatch('FETCH_TO_COMMON', { service: 'getMetaCRUDApertura' });
                 commit('SET_CAJAS', data.cajas);
                 commit('SET_TURNOS', data.turnos);
                 return data;
@@ -45,7 +61,7 @@ export default {
                 if (state.syncCRUDComprobante) {
                     return state.metaCRUDComprobante;
                 }
-                let { data } = await dispatch('FETCH_TO_COMMON', {service: 'getMetaCRUDComprobante'});
+                let { data } = await dispatch('FETCH_TO_COMMON', { service: 'getMetaCRUDComprobante' });
                 commit('SET_SYNC_CRUD_COMPROBANTE', true);
                 commit('SET_CRUD_COMPROBANTE', data);
                 return data;

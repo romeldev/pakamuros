@@ -32,6 +32,9 @@ export const notification = {
                     && message.response.data.hasOwnProperty('message')) {
                     return message.response.data.message;
                 }
+                if (message.hasOwnProperty('response') && message.response.hasOwnProperty('data')) {
+                    return message.response.data;
+                }
                 if (message.hasOwnProperty('message')) {
                     return message.message;
                 }

@@ -39,6 +39,7 @@ export default {
   components: {},
   props: {
     error: { type: Boolean, default: false },
+    disabled: { type: Boolean, default: false },
     errorMessages: { type: Array/String, default: () => Array() },
     dialogWidth: { type: String, default: "80rem" },
     apiResource: { type: String, default: "/common" },

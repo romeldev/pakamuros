@@ -26,6 +26,7 @@ class Paciente extends Model
 
     protected $casts = [
         'IdEstadoCivil' => 'integer',
+        'IdTipoNumeracion' => 'integer',
         'IdPaisNacimiento' => 'integer',
         'IdPaisProcedencia' => 'integer',
         'IdTipoOcupacion' => 'integer',
