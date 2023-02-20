@@ -20,6 +20,7 @@ class AtencionEvolucionResource extends JsonResource
             'IdServicio' => $this->IdServicio,
             'IdMedico' => $this->IdMedico,
             'Fecha' => $this->Fecha,
+            'SecuenciaEstancia' => $this->SecuenciaEstancia,
 
             // (new)
             'Evolucion' => $this->Evolucion,

@@ -129,7 +129,7 @@
 
                             <v-btn color="info"
                                 v-if="form.IdEvolucion"
-                                :loading="saving"
+                                @click="printEvolucion()"
                             >Historia</v-btn>
 
                             <v-spacer></v-spacer>
@@ -312,6 +312,10 @@ export default {
     },
 
     methods: {
+        printEvolucion() {
+            window.open(`/emergerencia/evoluciones/${this.form.IdEvolucion}/historia`, '_blank')
+        },
+
         async getConsultaAsEvolucion() {
             const consulta = await this.$store.dispatch('emergencia/atencion/getConsultaEmergencia')
 
@@ -378,6 +382,7 @@ export default {
         },
 
         async onSubmit() {
+            // console.log('onSubmit', this.form.data())
             try {
                 this.saving = true
                 this.form.clear()

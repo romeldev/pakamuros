@@ -126,25 +126,19 @@ Route::prefix('emergencia')->group(function() {
         'evoluciones' => 'evolucion',
     ]);
 
+    Route::get('/evoluciones/{evolucion}/historia', 'EvolucionController@historia');
+
     Route::get('/evoluciones/historial/prescripciones', 'EvolucionController@historialPrescripciones');
 
     Route::post('/evolucion-prescripciones', 'EvolucionPrescripcionController@storeMany');
 
     Route::apiResource('/evolucion-dietas', 'EvolucionDietaController')->parameters([
         'evolucion-dietas' => 'evolucionDieta'
-    ]);;
+    ]);
 
     Route::apiResource('/evolucion-diagnosticos', 'EvolucionDiagnosticoController')->parameters([
         'evolucion-diagnosticos' => 'evolucionDiagnostico'
-    ]);;
-
-
-    Route::get('/visitas-medicas/{visitaMedica}/recetas-previas', 'VisitaMedicaController@recetasPrevias');
-    Route::get('/visitas-medicas/{visitaMedica}/recetas-previas/{receta}', 'VisitaMedicaController@recetaPreviaDetalle');
-
-    Route::post('/visitas-medicas/{visitaMedica}/inidicaciones/generar', 'VisitaMedicaController@generateIndicaciones');
-    Route::put('/visitas-medicas/{visitaMedica}/inidicaciones', 'VisitaMedicaController@updateIdicaciones');
-
+    ]);
 
 
     // 2023
@@ -152,12 +146,11 @@ Route::prefix('emergencia')->group(function() {
     Route::apiResource('/interconsultas', 'InterconsultaController');
     Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
 
-
+    // REPORTES
     Route::get('reporte/atencion-ingresos', 'ReporteController@atencionIngresos');
     Route::get('reporte/altas-atencion', 'ReporteController@altasAtencion');
     Route::get('reporte/ocupacion-camas', 'ReporteController@ocupacionCamas');
     Route::get('reporte/ingresos', 'ReporteController@ingresos');
-
 
     // ALERGIAS
     Route::put('/pacientes/{paciente}/alergias', 'PacienteController@saveAlergias');
