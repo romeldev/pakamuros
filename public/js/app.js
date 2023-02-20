@@ -43198,6 +43198,11 @@ __webpack_require__.r(__webpack_exports__);
       sortable: false,
       value: "idAtencion"
     }, {
+      text: "FF",
+      align: "start",
+      sortable: false,
+      value: "fuenteFinanciamiento"
+    }, {
       text: "Estado",
       align: "start",
       sortable: false,
