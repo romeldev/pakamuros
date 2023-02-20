@@ -2,7 +2,7 @@
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             {{ title }}
-            EVO: {{IdEvolucion}}
+            <!-- EVO: {{IdEvolucion}} -->
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3" x-small color="primary" @click="openForm('create', null)" v-if="!readMode">
                 <v-icon small left>mdi-plus</v-icon> Nuevo
@@ -31,7 +31,7 @@
 </template>
 
 <script>
-
+import { mapState } from 'vuex'
 
 export default {
     props: {
@@ -52,9 +52,17 @@ export default {
                 { text: 'Tipo', value: 'SubClasificacionDx' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
-
-            items: [],
         }
+    },
+
+    computed: {
+        ...mapState({
+            diagnosticos: state => state.emergencia.evolucion.diagnosticos,
+        }),
+
+        items() {
+            return this.diagnosticos.filter(diagnostico => diagnostico.IdEvolucion == this.IdEvolucion)
+        },
     },
 
 
@@ -86,18 +94,16 @@ export default {
             }
         },
 
-
         updateItem({action, item, index}){
-            // console.log({action, item, index})
-            // console.log('updateItem', item)
             if(action=='create'){
-                this.items.unshift(item)
+                this.diagnosticos.unshift(item)
             } else if(action=='delete'){
-                this.items.splice(index, 1)
+                const foundIndex = this.diagnosticos.findIndex(item => item.IdDiagnostico == item.IdDiagnostico && item.IdEvolucion == this.IdEvolucion)
+                this.diagnosticos.splice(foundIndex, 1)
             } else if(action=='edit'){
-                this.items.splice(index, 1, item)
+                const foundIndex = this.diagnosticos.findIndex(item => item.IdDiagnostico == item.IdDiagnostico && item.IdEvolucion == this.IdEvolucion)
+                this.diagnosticos.splice(foundIndex, 1, item)
             }
-            this.$emit('update:diagnosticos', this.items)
         },
     }
 }

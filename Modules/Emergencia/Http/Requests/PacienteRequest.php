@@ -27,7 +27,10 @@ class PacienteRequest extends FormRequest
     public function rules()
     {
         $exigeDNI = Parametro::select(287);
+
         $exigeCentroPoblado = Parametro::select(282);
+
+        $regName = '/^([a-zA-Z]+\s)*[a-zA-Z]+$/';
 
         $rules = [
             'IdTipoNumeracion' => 'required',
@@ -52,17 +55,18 @@ class PacienteRequest extends FormRequest
 
             if($this->IdDocIdentidad){
                 $IdPaciente = $this->IdPaciente?? 'NULL';
-                if($this->IdDocIdentidad==1){
-                    $rules['NroDocumento'][] = 'digits:8';
-                    $rules['NroDocumento'][] = "unique:sigh.Pacientes,NroDocumento,$IdPaciente,IdPaciente,IdDocIdentidad,$this->IdDocIdentidad";
-                }else {
-                    $rules['NroDocumento'][] = "unique:sigh.Pacientes,NroDocumento,$IdPaciente,IdPaciente,IdDocIdentidad,$this->IdDocIdentidad";
-                }
+
+                if($this->IdDocIdentidad==1) $rules['NroDocumento'][] = 'digits:8';
+
+                $rules['NroDocumento'][] = "unique:sigh.Pacientes,NroDocumento,$IdPaciente,IdPaciente,IdDocIdentidad,$this->IdDocIdentidad";
             }
 
-            $rules['ApellidoPaterno'] = 'required|alpha';
-            $rules['ApellidoMaterno'] = 'required|alpha';
-            $rules['PrimerNombre'] = 'required|alpha';
+            $rules['ApellidoPaterno'] = 'required|regex:'.$regName;
+            $rules['ApellidoMaterno'] = 'required|regex:'.$regName;
+            $rules['PrimerNombre'] = 'required|regex:'.$regName;
+            $rules['SegundoNombre'] = 'nullable|regex:'.$regName;
+            $rules['TercerNombre'] = 'nullable|regex:'.$regName;
+
             $rules['IdTipoSexo'] = 'required';
             $rules['IdEtnia'] = 'required';
             $rules['IdIdioma'] = 'required';

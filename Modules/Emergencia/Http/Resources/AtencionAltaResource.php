@@ -43,7 +43,7 @@ class AtencionAltaResource extends JsonResource
 
             // RELACIONES
             'ServicioEgreso' => $this->ServicioEgreso->Nombre,
-            'diagnosticosEgreso' => $this->diagnosticosEgreso->map(function($item){
+            'DiagnosticosEgreso' => $this->diagnosticosEgreso->map(function($item){
                 return [
                     'IdSubclasificacionDx' => $item->IdSubclasificacionDx,
                     'IdOrdenDx' => $item->idordenDx,

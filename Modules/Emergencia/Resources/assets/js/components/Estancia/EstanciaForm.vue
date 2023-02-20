@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="500" scrollable persistent>
+    <v-dialog v-model="dialog" width="500" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -27,16 +27,13 @@
                     <!-- IdServicio -->
                     <v-col cols="12">
                         <v-autocomplete dense
-                            :items="servicios"
-                            item-value="IdServicio"
-                            item-text="Nombre"
+                            :items="serviciosEmergencia"
                             :label="`Servicio Recibe ${form.IdServicio||''}`"
                             v-model="form.IdServicio"
                             hide-details="auto"
                             :error="form.errors.has('IdServicio')"
                             :error-messages="form.errors.get('IdServicio')"
                             @change="changeServicio()"
-                            :loading="loadingServicios"
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
@@ -50,7 +47,6 @@
                             hide-details="auto"
                             :error="form.errors.has('IdMedicoRecibe')"
                             :error-messages="form.errors.get('IdMedicoRecibe')"
-                            :loading="loadingMedicosReciben"
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
@@ -83,8 +79,8 @@
                         ></v-textarea>
                         <BuscadorDiagnostico v-else showBtnClose
                             ref="BuscadorDiagnostico"
-                            @selected="handleBuscarDiagnostico" 
-                            @onClose="showBuscardorDiagnostico=false" 
+                            @selected="handleBuscarDiagnostico"
+                            @onClose="showBuscardorDiagnostico=false"
                         />
                     </v-col>
 
@@ -170,17 +166,7 @@ export default {
             IdTipoServicio: null,
             IdEspecialidad: null,
 
-            loadingMedicosReciben: false,
             loadingCamas: false,
-
-            servicios: [],
-            loadingServicios: false,
-            loadedServicios: false,
-
-
-
-            medicosEnvian: [],
-            medicosReciben: [],
             camas: [],
 
             IdServicioEnvio: null,
@@ -190,8 +176,7 @@ export default {
     },
 
     mounted() {
-        console.log('medicos', this.medicos)
-        console.log('medicosEmergencia', this.medicosEmergencia)
+
     },
 
     computed: {
@@ -201,16 +186,26 @@ export default {
 
         ...mapState({
             medicos: (state) => state.repo.maestras.medicos,
-            servicios2: (state) => state.repo.maestras.servicios,
+            servicios: (state) => state.repo.maestras.servicios,
         }),
 
+        serviciosEmergencia() {
+            return this.servicios.filter(servicio => servicio.IdTipoServicio==2)
+        },
+
         medicosEmergencia() {
-            const IdServiciosPorTipo = this.servicios2.filter(servicio => servicio.IdTipoServicio==2).map(servicio => servicio.IdServicio)
+            const IdServiciosPorTipo = this.serviciosEmergencia.map(servicio => servicio.IdServicio)
 
             return this.medicos.filter(medico => {
                 return medico.Servicios.some( IdServicio => IdServiciosPorTipo.includes(IdServicio))
             })
         },
+
+        medicosReciben() {
+            return this.medicosEmergencia.filter(medico => {
+                return medico.Servicios.includes(this.form.IdServicio)
+            })
+        }
     },
 
     methods: {
@@ -224,7 +219,6 @@ export default {
 
         changeServicio() {
             this.form.IdMedicoRecibe = null
-            this.getMedicosReciben()
         },
 
         async openForm({action='create', item=null, index=null, config}){
@@ -237,17 +231,11 @@ export default {
                 this.form.fill(item)
                 this.form.FechaHoraRecepcion = this.$moment(item.FechaHoraOcupacion).format('YYYY-MM-DDTHH:mm')
             }else{
-                this.showBuscardorDiagnostico =
                 this.form.IdAtencion = config.IdAtencion
                 this.form.FechaHoraRecepcion = this.$moment().format('YYYY-MM-DDTHH:mm')
             }
 
             this.IdServicioEnvio = config.IdServicioEnvio
-
-
-            if(action!='create') this.getMedicosReciben()
-
-            if(!this.loadedServicios) await this.getServicios()
 
             if(this.action=='receive') this.getCamasPorServicio(this.form.IdServicio)
 
@@ -312,6 +300,9 @@ export default {
                 const method = 'PUT'
                 const url = `/emergencia/estancias/${this.form.IdEstanciaHospitalaria}/receive`
                 const {data} = await this.form.submit(method, url)
+
+
+
                 // return
                 this.$toast('success', 'Derivacion recibida!')
                 this.$emit('submited', {action: this.action, item: data.data, index: this.index })
@@ -320,36 +311,6 @@ export default {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
-            }
-        },
-
-        async getServicios() {
-            try {
-                this.loadingServicios = true
-                this.servicios = await this.$store.dispatch('repo/main/servicios', {IdTipoServicio: 2})
-                this.loadedServicios = true
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'No se pudo cargar los servicios')
-            } finally {
-                this.loadingServicios = false
-            }
-        },
-
-        async getMedicosReciben() {
-            try {
-                this.loadingMedicosReciben = true
-                const data = await this.$store.dispatch('repo/main/medicosPorServicio', {IdServicio: this.form.IdServicio})
-                this.medicosReciben = data.map(x => {
-                    return {
-                        value: x.IdMedico,
-                        text: x.Empleado,
-                    }
-                })
-            } catch (error) {
-                this.$toast('error', "No se pudo cargar la lista medicos (recibe)")
-            } finally {
-                this.loadingMedicosReciben = false
             }
         },
 

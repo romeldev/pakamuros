@@ -13,8 +13,6 @@
 
             <v-spacer></v-spacer>
 
-            
-
             <v-app-bar-nav-icon @click.stop="drawer = !drawer">
                 <v-icon>mdi-apps</v-icon>
             </v-app-bar-nav-icon>
@@ -88,15 +86,12 @@ export default {
             menus: [
                 { text: 'FILIACION', path: 'emer.atencion.filiacion', icon: 'mdi-information-outline' },
                 // { text: 'ADMISION', path: 'emer.atencion.admision', icon: 'mdi-file' },
-                { text: 'TRIAJE', path: 'emer.atencion.triaje', icon: 'mdi-stethoscope' },
+                // { text: 'TRIAJE', path: 'emer.atencion.triaje', icon: 'mdi-stethoscope' },
                 { text: 'CONSULTA RAPIDA', path: 'emer.atencion.consulta', icon: 'mdi-clipboard-text-outline' },
-                // { text: 'DIAGNOSTICOS', path: 'emer.atencion.diagnosticos', icon: 'mdi-file' },
-                // { text: 'MEDICAMENTOS', path: 'emer.atencion.receta-farms', icon: 'mdi-pill' },
-                // { text: 'SOLICITUDES', path: 'emer.atencion.receta-servs', icon: 'mdi-file-move-outline' },
-                { text: 'EVOLUCION', path: 'emer.atencion.evoluciones', icon: 'mdi-chart-line-variant' },
+                { text: 'EVOLUCION', path: 'emer.atencion.evolucion', icon: 'mdi-chart-line-variant' },
                 { text: 'DERIVACION', path: 'emer.atencion.derivacion', icon: 'mdi-swap-horizontal' },
                 // { text: 'ENFERMERIA', path: 'emer.atencion.enfermeria', icon: 'mdi-bed' },
-                // { text: 'INTERCONSULTAS', path: 'emer.atencion.interconsultas', icon: 'mdi-handshake' },
+                // { text: 'ALTA', path: 'emer.atencion.alta', icon: 'mdi-handshake' },
             ],
 
         }

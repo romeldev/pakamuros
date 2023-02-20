@@ -1,6 +1,6 @@
 <template>
     <div>
-        <pre>{{ _props }}</pre>
+        <!-- <pre>{{ _props }}</pre> -->
         <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
             :IdTipoServicio="IdTipoServicio"
@@ -10,8 +10,10 @@
             @click:crud="$refs.ResourceForm.openForm($event)"
             :IdTipoServicio="IdTipoServicio"
             :IdAtencion="IdAtencion"
+            :IdEvolucion="IdEvolucion"
             :IdServicio="IdServicio"
             :IdPaciente="IdPaciente"
+            :readMode="readMode"
 
             @click:open-respuesta="$refs.InterconsultaRespuestaForm.openForm($event)"
         />
@@ -32,9 +34,11 @@ import InterconsultaRespuestaForm from './InterconsultaRespuestaForm.vue'
 export default {
     props: {
         IdTipoServicio: { type: Number },
+        IdEvolucion: { type: Number },
         IdAtencion: { type: Number },
         IdServicio: { type: Number },
         IdPaciente: { type: Number },
+        readMode: { type: Boolean, default: false },
     },
 
     components: {

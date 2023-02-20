@@ -56,13 +56,17 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/atenciones/{atencion}/show-in-consulta', 'AtencionController@showInConsulta');
     Route::get('/atenciones/{atencion}/show-in-alta', 'AtencionController@showInAlta');
 
+    // EVOLUCIONES CON RELACIONES FLAT
+    Route::get('/atenciones/{atencion}/evoluciones', 'AtencionController@evoluciones'); //
+
+
     //ALTA
     Route::put('/atenciones/{atencion}/alta', 'AtencionController@saveAlta');
     Route::delete('/atenciones/{atencion}/alta', 'AtencionController@deleteAlta');
 
-    // ANAMNESIS
-    Route::get('/atenciones/{IdAtencion}/anamnesis', 'AtencionController@getAnamnesis');
-    Route::post('/atenciones/{IdAtencion}/anamnesis', 'AtencionController@saveAnamnesis');
+    // CONSUTA EMERGENCIA
+    Route::get('/atenciones/{atencion}/consulta-emergencia', 'AtencionController@getConsultaEmergencia');
+    Route::put('/atenciones/{atencion}/consulta-emergencia', 'AtencionController@saveConsultaEmergencia');
 
     // GET_TRIAJE
     Route::get('/atenciones/{atencion}/triaje', 'AtencionController@getTriaje');
@@ -124,9 +128,7 @@ Route::prefix('emergencia')->group(function() {
 
     Route::get('/evoluciones/historial/prescripciones', 'EvolucionController@historialPrescripciones');
 
-    Route::apiResource('/evolucion-prescripciones', 'EvolucionPrescripcionController')->parameters([
-        'evolucion-prescripciones' => 'evolucionPrescripcion'
-    ]);
+    Route::post('/evolucion-prescripciones', 'EvolucionPrescripcionController@storeMany');
 
     Route::apiResource('/evolucion-dietas', 'EvolucionDietaController')->parameters([
         'evolucion-dietas' => 'evolucionDieta'
@@ -158,6 +160,5 @@ Route::prefix('emergencia')->group(function() {
 
 
     // ALERGIAS
-    Route::apiResource('alergias', 'AlergiaController');
-    Route::put('tiene-alergias', 'AlergiaController@updateTieneAlergias');
+    Route::put('/pacientes/{paciente}/alergias', 'PacienteController@saveAlergias');
 });

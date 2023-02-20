@@ -27,6 +27,9 @@
                 <template v-slot:[`item.FechaHoraOcupacion`]="{ item }" >
                     {{ item.FechaHoraOcupacion | moment('DD/MM/YYYY hh:mm a')}}
                 </template>
+                <template v-slot:[`item.Cama`]="{ item }" >
+                    {{ item.Cama?.Codigo }}
+                </template>
                 <template v-slot:[`item.LlegoAlServicio`]="{ item, index }" >
                     <v-icon small color="green" v-if="item.LlegoAlServicio">mdi-check-bold</v-icon>
                     <v-btn x-small color="warning" outlined v-else

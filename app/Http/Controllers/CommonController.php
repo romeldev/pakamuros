@@ -282,16 +282,8 @@ class CommonController extends Controller
 
     public function getMetaInterconsultaSolicitudForm($request)
     {
-        $especialidades = Especialidad::whereHas('medicos')->with('medicos.empleado')->get();
-
-        $data['especialidades'] = SelectEspecialidadMedicosResource::collection($especialidades);
         $data['motivosInterconsulta'] = MotivoInterconsulta::displaySelect();
         $data['tiposInterconsulta'] = TipoInterconsulta::displaySelect();
-        $data['subclasificacionesDx'] = SubClasificacionDx::where([
-            'IdClasificacionDx' => ClasificacionDx::INTERCONSULTA,
-            // 'IdTipoServicio' => TipoServicio::CONSULTORIOS_EMERGENCIA,
-        ])->displaySelect();
-
         return response()->json($data);
     }
 }

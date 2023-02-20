@@ -31,7 +31,7 @@ class MotivosInterconsultaTableSeeder extends Seeder
 
     public function data() {
         return [
-            [ 'IdMotivoInterconsulta' => 1, 'Descripcion' => 'Opinion y sugerencias EDITADO' ],
+            [ 'IdMotivoInterconsulta' => 1, 'Descripcion' => 'Opinion y sugerencias' ],
             [ 'IdMotivoInterconsulta' => 2, 'Descripcion' => 'Transferencia a su servicio' ],
             [ 'IdMotivoInterconsulta' => 3, 'Descripcion' => 'Procedimientos' ],
             [ 'IdMotivoInterconsulta' => 4, 'Descripcion' => 'Manejo conjunto' ],

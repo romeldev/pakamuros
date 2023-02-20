@@ -18,9 +18,8 @@ class EvolucionPrescripcionResource extends JsonResource
             'IdPrescripcion' => $this->IdPrescripcion,
             'IdEvolucion' => $this->IdEvolucion,
             'Descripcion' => $this->Descripcion,
-
-            'FechaEvolucion' => $this->evolucion->Fecha,
-            'MedicoEvolucion' => $this->evolucion->medico->empleado->ApellidosNombres,
+            'Tipo' => $this->Tipo,
+            'TipoText' => $this->TipoText,
         ];
     }
 }

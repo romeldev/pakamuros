@@ -29,12 +29,11 @@ class RecetaServResource extends JsonResource
             'IdEvolucion' => $this->IdEvolucion,
 
             //RELACIONES
-            'Medico' => $this->medico->empleado->ApellidosNombres,
-            'Servicio' => $this->servicio->Nombre,
-            'Estado' => $this->estado->Estado,
-            'PuntoCarga' => $this->puntoCarga->Descripcion,
+            'Estado' => $this->Estado->Estado,
+            'EstadoColor' => $this->Estado->Color,
+            'PuntoCarga' => $this->PuntoCarga->Descripcion,
 
-            'detalles' => $this->detalles->map(function($detalle){
+            'Detalles' => $this->Detalles->map(function($detalle){
                 return [
                     'IdItem' => $detalle->idItem,
                     'Cantidad' => $detalle->CantidadPedida,
@@ -42,11 +41,10 @@ class RecetaServResource extends JsonResource
                     'IdEstadoDetalle' => $detalle->idEstadoDetalle,
                     'Observaciones' => $detalle->observaciones,
                     'IdDiagnostico' => $detalle->idDiagnostico,
-
                     //RELACIONES
-                    'Nombre' => $detalle->item->Nombre,
-                    'CodigoDiagnostico' => $detalle->diagnostico->Codigo,
-                    'Diagnostico' => $detalle->diagnostico->Descripcion,
+                    'Nombre' => $detalle->Item->Nombre,
+                    // 'CodigoDiagnostico' => $detalle->diagnostico->Codigo,
+                    // 'Diagnostico' => $detalle->diagnostico->Descripcion,
                 ];
             }),
 

@@ -27,7 +27,14 @@ class RecetaFarm extends ModelSIGH {
         'idComprobantePago',
         'idMedicoReceta',
         'fechaVigencia',
-        'IdVisitaMedica',
+
+
+        'IdEvolucion',
+        'SecuenciaEstancia',
+        'IdAtencion', // no necesario
+
+        // (new)
+        'Color',
     ];
 
     protected $casts = [
@@ -41,6 +48,10 @@ class RecetaFarm extends ModelSIGH {
         'FechaReceta' => 'datetime',
         'fechaVigencia' => 'datetime',
         'IdVisitaMedica' => 'integer',
+
+        'IdEvolucion' => 'integer',
+        'SecuenciaEstancia' => 'integer',
+        'IdAtencion' => 'integer',
     ];
 
     protected static function booted()
@@ -93,7 +104,10 @@ class RecetaFarm extends ModelSIGH {
         return $this->hasMany(RecetaDetalleFarm::class, 'idReceta', 'idReceta');
     }
 
-    
+    public function evolucion()
+    {
+        return $this->belongsTo(Evolucion::class, 'IdEvolucion', 'IdEvolucion');
+    }
 
     public function saveData($request)
     {
@@ -115,7 +129,7 @@ class RecetaFarm extends ModelSIGH {
             $this->detalles()->delete();
         }
 
-        $this->saveDetalles($request->detalles);
+        $this->saveDetalles($request->Detalles);
         // dd('RecetaFarm', $this->toArray());
         return $this;
     }

@@ -19,5 +19,6 @@ class EstadoCama extends ModelSIGH {
 
     protected $fillable = [
         'Descripcion',
+        'Color',
     ];
 }

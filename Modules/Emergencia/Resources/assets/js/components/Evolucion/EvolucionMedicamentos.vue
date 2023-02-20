@@ -3,7 +3,7 @@
         <Solicitudes
             :atencion="atencion"
             :estancia="estanciaActual"
-            :diagnosticos="diagnosticos"
+            :diagnosticos="evolucionDiagnosticos"
             :IdEvolucion="IdEvolucion"
             :readMode="readMode"
         />
@@ -32,8 +32,12 @@ export default {
     computed: {
         ...mapState({
             atencion: (state) => state.emergencia.atencion.atencion,
-            diagnosticos: (state) => state.emergencia.atencion.diagnosticos,
+            diagnosticos: (state) => state.emergencia.evolucion.diagnosticos,
         }),
+
+        evolucionDiagnosticos() {
+            return this.diagnosticos.filter(diagnostico => diagnostico.IdEvolucion == this.IdEvolucion)
+        },
 
         ...mapGetters({
             estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',

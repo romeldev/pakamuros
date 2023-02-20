@@ -8,13 +8,13 @@
                 @click="openForm('create', null)"
                 v-if="!readMode"
             >
-                <v-icon small left>mdi-plus</v-icon> Nuevo
+                <v-icon small left>mdi-plus</v-icon> Nuevos
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
             <v-data-table dense
                 :headers="headers"
-                :items="_items"
+                :items="items"
                 disable-filtering
                 disable-pagination
                 disable-sort
@@ -69,12 +69,11 @@
 </template>
 
 <script>
-
+import { mapState } from 'vuex'
 
 export default {
     props: {
         IdEvolucion: { type: Number },
-        IdAtencion: { type: Number },
         readMode: { type: Boolean, default: false },
     },
 
@@ -88,20 +87,20 @@ export default {
                 { text: 'Codigo', value: 'IdEvolucionDieta' },
                 { text: 'TipoRacion', value: 'DietaTipoRacion' },
                 { text: 'Dieta/Consistencia', value: 'DietaDescripcion' },
-                { text: 'Fecha', value: 'Fecha' },
-                { text: 'Medico', value: 'MedicoEvolucion' },
                 // { text: 'Estado', value: 'Estado' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
-
-            items: [],
         }
     },
 
     computed: {
-        _items() {
-            return this.items.filter(item => item.IdEvolucion == this.IdEvolucion)
-        }
+        ...mapState({
+            dietas: state => state.emergencia.evolucion.dietas,
+        }),
+
+        items() {
+            return this.dietas.filter(dieta => dieta.IdEvolucion == this.IdEvolucion)
+        },
     },
 
     methods: {
@@ -115,33 +114,21 @@ export default {
                     IdEvolucion: this.IdEvolucion
                 }
             }
-            console.log('item form', item)
             this.$emit('click:crud',{action, item, index})
-        },
-
-        async getData() {
-            try {
-                this.loading = true
-                const {data} = await axios.get('/emergencia/evolucion-dietas', { params:{
-                    IdAtencion: this.IdAtencion,
-                }})
-                this.items = data.data
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
         },
 
         updateItem({action, item, index}){
             if(action=='create'){
-                this.items.unshift(item)
+                this.dietas.unshift(item)
             } else if(action=='delete'){
-                this.items.splice(index, 1)
+                const foundIndex = this.dietas.findIndex(item => item.IdDieta == item.IdDieta && item.IdEvolucion == this.IdEvolucion)
+                this.dietas.splice(foundIndex, 1)
             } else if(action=='edit'){
-                this.items.splice(index, 1, item)
+                const foundIndex = this.dietas.findIndex(item => item.IdDieta == item.IdDieta && item.IdEvolucion == this.IdEvolucion)
+                this.dietas.splice(foundIndex, 1, item)
             }
         },
+
     }
 }
 </script>

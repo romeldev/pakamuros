@@ -22,18 +22,18 @@ class RecetaFarmRequest extends FormRequest
     public function rules()
     {
         $rules = [
+            'IdEvolucion' => 'nullable|integer',
             'IdServicio' => 'required',
             'IdMedico' => 'required',
             'IdCuenta' => 'required',
             'IdPuntoCarga' => 'required',
-            'detalles' => 'required|array|min:1',
-            'detalles.*.IdItem' => 'required',
-            'detalles.*.IdDiagnostico' => 'required',
-            'detalles.*.Cantidad' => 'required|integer|gt:0',
-            'detalles.*.IdVia' => 'required|integer',
-            'detalles.*.IdDosis' => 'required|integer',
-            'detalles.*.Frecuencia' => 'required',
-            'IdEvolucion' => 'nullable|integer',
+            'Detalles' => 'required|array|min:1',
+            'Detalles.*.IdItem' => 'required',
+            'Detalles.*.IdDiagnostico' => 'required',
+            'Detalles.*.Cantidad' => 'required|integer|gt:0',
+            'Detalles.*.IdVia' => 'required|integer',
+            'Detalles.*.IdDosis' => 'required|integer',
+            'Detalles.*.Frecuencia' => 'required',
         ];
         return $rules;
     }

@@ -1,21 +1,9 @@
 <template>
     <v-card outlined>
-        <v-card-title class="d-flex">
-            DIAGNOSTICOS
-            <v-spacer></v-spacer>
-            <v-text-field dense solo
-                placeholder="Codigo diagnosticos"
-                v-model="CodigoDx"
-                hide-details="auto"
-                :error-messages="CodigoDxError"
-                append-icon="mdi-magnify"
-                @click:append="$refs.BuscarDiagnostico.openForm()"
-                @keyup.enter="buscarDxPorCodigo()"
-                :loading="buscandoDx"
-                :readonly="buscandoDx"
-            ></v-text-field>
-        </v-card-title>
-        <v-card-text>
+        <v-card-text class="pa-0">
+
+            <BuscadorDiagnostico ref="BuscadorDiagnostico" @selected="handleSelectDiagnostico"  class="ma-3"/>
+
             <v-data-table dense
                 :headers="headers"
                 :items="_diagnosticos"
@@ -24,7 +12,6 @@
                 disable-sort
                 hide-default-footer
             >
-
                 <template v-slot:[`item.Diagnostico`]="{ item, index }" >
                     <span
                         :class="{
@@ -63,8 +50,6 @@
 
             <error-message :message="form.errors.get(`diagnosticos`)"></error-message>
         </v-card-text>
-
-        <BuscarDiagnostico ref="BuscarDiagnostico" @click:select="handleSelectDiagnostico" />
     </v-card>
 </template>
 
@@ -82,13 +67,9 @@ export default {
             headers: [
                 { value: 'CodigoDiagnostico', text: 'CODIGO' },
                 { value: 'Diagnostico', text: 'DIAGNOSTICO' },
-                { value: 'IdSubclasificacionDx', text: 'TIPO', align: 'center', width: 120 },
+                { value: 'Tipo', text: 'TIPO', align: 'center', width: 120 },
                 { value: 'actions', text: '' },
             ],
-
-            CodigoDx: null,
-            CodigoDxError: null,
-            buscandoDx: false,
         }
     },
 
@@ -100,42 +81,14 @@ export default {
 
     methods: {
 
-        async buscarDxPorCodigo() {
-            try {
-                this.CodigoDxError = null
-                this.buscandoDx = true
-                const data = await this.$store.dispatch('repo/main/diagnosticoPorCodigo', { Codigo: this.CodigoDx })
-                if(data){
-                    this.handleSelectDiagnostico(data)
-                }else{
-                    this.$toast('warning', 'El diagnostico no existe')
-                }
-            } catch (error) {
-                if(error.response && error.response.status==422){
-                    const errors = error.response.data.errors
-                    if( 'Codigo' in errors  ){
-                        this.CodigoDxError = errors.Codigo
-                    }
-                }else{
-                    this.$toast('error', error.message)
-                }
-            } finally {
-                this.buscandoDx = false
-            }
-        },
-
-        handleSelectDiagnostico(data) {
+        handleSelectDiagnostico({item}) {
             const add = this.addItem({
-                IdDiagnostico: data.IdDiagnostico,
-                Diagnostico: data.Descripcion,
+                IdDiagnostico: item.IdDiagnostico,
+                Diagnostico: item.Descripcion,
                 IdSubclasificacionDx: null,
-                CodigoDiagnostico: data.CodigoCIE10,
+                CodigoDiagnostico: item.Codigo,
                 Tipo: this.Tipo,
             })
-
-            if(add){
-                this.$refs.BuscarDiagnostico.closeForm()
-            }
         },
 
         removeItem(item, index){
@@ -152,8 +105,6 @@ export default {
             }
 
             this.form.diagnosticos.push(item)
-
-            this.CodigoDx = null
         }
     }
 }

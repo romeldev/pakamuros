@@ -1,30 +1,16 @@
 <template>
-  <div class="mt-3">
-
-    <!-- <BuscadorDiagnostico ref="BuscadorDiagnostico" />
-    <BuscadorPaciente/> -->
-    <BuscadorMedico/>
-
-  </div>
+    <v-card class="mt-3 mx-auto" width="500" outlined tile flat>
+         <BuscadorDx class="mx-auto" />
+        <!-- <AltaForm ref="AltaForm" /> -->
+    </v-card>
 </template>
 
 <script>
-// import Alta from './../components/Alta/Index.vue'
-// import EvolucionPrescripcion from './../components/Evolucion/EvolucionPrescripcion.vue'
-// import EvolucionDietas from './../components/EvolucionDieta/Index.vue'
-import Alergias from "./../components/Alergia/Index.vue";
-// import Speaker from './Speaker.vue'
-
-import Panel from "./../components/Panel/Panel.vue";
+import AltaForm from '../components/Alta/AltaForm.vue'
 
 export default {
   components: {
-    // AtencionDashboard,
-    // EvolucionPrescripcion,
-    // EvolucionDietas,
-    // Speaker,
-    Panel,
-    Alergias,
+    AltaForm,
   },
 
   data() {
@@ -36,31 +22,21 @@ export default {
     };
   },
 
-  async mounted() {
-    // await this.$store.dispatch("repo/maestras/getData");
-
-    const serviciosEmergencia = this.$store.state.repo.maestras?.servicios.filter(servicio => servicio.IdTipoServicio==2)
-
-    const IdServiciosEmergencia = serviciosEmergencia.map(servicio => servicio.IdServicio)
-
-    const medicosEmergencia = this.$store.state.repo.maestras.medicos.filter(medico => {
-      return medico.Servicios.some( IdServicio => IdServiciosEmergencia.includes(IdServicio))
-    })
-
-    const medicosPorServicio = await this.$store.dispatch("repo/maestras/medicosPorServicio", 1359);
-
-    const medicosPorTipoServicio = await this.$store.dispatch("repo/maestras/medicosPorTipoServicio", 2);
-
-    console.log(medicosPorServicio, medicosPorTipoServicio)
+  mounted() {
+    // this.$nextTick(() => {
+    //     this.$refs.AltaForm.openForm(423490)
+    // })
   },
 
   methods: {
-    onTest(){
-
-    }
+    // async getData(){
+    //      try {
+    //         const {data} = await axios.get('/repo/main/maestras')
+    //         console.log(data)
+    //     } catch (error) {
+    //         this.$toast('error', error.message)
+    //     }
+    // }
   },
 };
 </script>
-
-<style>
-</style>

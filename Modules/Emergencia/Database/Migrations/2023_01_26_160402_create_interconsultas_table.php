@@ -16,6 +16,7 @@ class CreateInterconsultasTable extends Migration
         Schema::create('interconsultas', function (Blueprint $table) {
             $table->id('IdInterconsulta');
             $table->foreignId('IdAtencion');
+            $table->foreignId('IdEvolucion')->nullable();
             $table->foreignId('IdPaciente');
             $table->integer('Estado');
 
@@ -31,7 +32,7 @@ class CreateInterconsultasTable extends Migration
             $table->datetime('FechaRespuesta')->nullable();
             $table->text('Hallazgos')->nullable();
             $table->text('Sugerencias')->nullable();
-            $table->foreignId('IdTipoInterconsulta')->constrained('tipos_interconsulta', 'IdTipoInterconsulta')->nullable();
+            $table->foreignId('IdTipoInterconsulta')->nullable()->constrained('tipos_interconsulta', 'IdTipoInterconsulta');
         });
     }
 

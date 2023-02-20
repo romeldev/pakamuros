@@ -15,7 +15,7 @@
                         <td>
                             {{ atencion.IdCuenta }}
                             <v-chip class="ml-3" x-small dark
-                                :color="atencion.EstadoCuenta=='Abierto'? 'success': 'grey'"
+                                :color="atencion.EstadoCuentaColor"
                                 v-html="atencion.EstadoCuenta"
                             ></v-chip>
                         </td>
@@ -82,7 +82,7 @@ export default {
 
     data() {
         return {
-            title: 'III.- INFORMACION - INGRESO',
+            title: 'I.- INFORMACION - INGRESO',
 
             countdown: '',
 

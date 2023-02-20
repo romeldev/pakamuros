@@ -21,7 +21,7 @@
             <v-card-text class="py-0">
                 <v-data-table
                     :headers="headers"
-                    :items="form.detalles"
+                    :items="form.Detalles"
                     hide-default-footer
                     disable-filtering
                     disable-pagination
@@ -34,9 +34,9 @@
                             v-model="item.IdDiagnostico"
                             :class="{
                                 'input-cell': true,
-                                'input-invalid': form.errors.has(`detalles.${index}.IdDiagnostico`)
+                                'input-invalid': form.errors.has(`Detalles.${index}.IdDiagnostico`)
                             }"
-                            :title="form.errors.get(`detalles.${index}.IdDiagnostico`) || '' "
+                            :title="form.errors.get(`Detalles.${index}.IdDiagnostico`) || '' "
                         >
                             <option :value="null">Select</option>
                             <option
@@ -55,9 +55,9 @@
                             v-model="item.Cantidad"
                             :class="{
                                 'input-cell': true,
-                                'input-invalid': form.errors.has(`detalles.${index}.Cantidad`)
+                                'input-invalid': form.errors.has(`Detalles.${index}.Cantidad`)
                             }"
-                            :title="form.errors.get(`detalles.${index}.Cantidad`) || '' "
+                            :title="form.errors.get(`Detalles.${index}.Cantidad`) || '' "
                         >
                     </template>
 
@@ -67,7 +67,7 @@
                             v-model="item.Observaciones"
                             :class="{
                                 'input-cell': true,
-                                'input-invalid': form.errors.has(`detalles.${index}.Observaciones`)
+                                'input-invalid': form.errors.has(`Detalles.${index}.Observaciones`)
                             }"
                             placeholder="..."
                         />
@@ -147,7 +147,7 @@ export default {
                 IdServicio: null,
                 IdMedico: null,
                 IdEstado: 1,
-                detalles: [],
+                Detalles: [],
                 IdCuenta: null,
                 IdAtencion: null,
                 SecuenciaEstancia: null,
@@ -211,7 +211,7 @@ export default {
         async handleBuscarPaquetes({ paquete, diagnostico }){
             // console.log('handleBuscarPaquetes', paquete, diagnostico)
             paquete.items.forEach(item => {
-                const foundItem = this.form.detalles.find(x => x.IdItem == item.IdProducto)
+                const foundItem = this.form.Detalles.find(x => x.IdItem == item.IdProducto)
                 if(foundItem){
                     this.$toast('warning', `El procedimiento ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
                 }else{
@@ -222,7 +222,7 @@ export default {
         },
 
         async handleBuscarProcedimiento({ item }){
-            const foundItem = this.form.detalles.find(x => x.IdItem == item.IdProducto)
+            const foundItem = this.form.Detalles.find(x => x.IdItem == item.IdProducto)
             if(foundItem){
                 this.$toast('warning', `El procedimiento ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
                 return
@@ -242,11 +242,11 @@ export default {
                 IdDiagnostico: IdDiagnostico,
                 Nombre: item.Nombre,
             }
-            this.form.detalles.push(proc)
+            this.form.Detalles.push(proc)
         },
 
         removeItem(item, index) {
-            this.form.detalles.splice(index, 1)
+            this.form.Detalles.splice(index, 1)
         },
 
         openForm({action, item, index}){

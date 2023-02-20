@@ -50,20 +50,19 @@ if( !process.env.MIX_DEV_WITHOUT_CSRF ) {
 }
 
 router.beforeEach(async (to, from, next) => {
-    try {
+    if(to.name==null) {
+        next();
+    }else {
         if(to.name.includes('emer.atencion.')){
             const IdAtencion = parseInt(to.params.id)
             await store.dispatch('emergencia/atencion/getAtencion', IdAtencion)
             next();
         }else {
-            console.log('reset state')
+            // console.log('reset atencion y evolucion')
             store.dispatch('emergencia/atencion/resetState')
+            store.dispatch('emergencia/evolucion/resetState')
             next();
         }
-    } catch (error) {
-        console.log(error)
-        console.log(error.message)
-        next();
     }
 });
 

@@ -4,10 +4,12 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
+use Modules\Emergencia\Models\Interconsulta;
 
 class Evolucion extends ModelBase {
 
-    protected $table = 'evoluciones';
+    // protected $table = 'evoluciones';
+    protected $table = 'SISJAEN.dbo.evoluciones';
 
     protected $primaryKey = 'IdEvolucion';
 
@@ -63,16 +65,31 @@ class Evolucion extends ModelBase {
         return $this->hasMany(EvolucionDiagnostico::class, 'IdEvolucion', 'IdEvolucion');
     }
 
-    // NO WORKING
-    public function evolucionRecetas()
+    public function evolucionRecetasFarm()
     {
-        return $this->hasMany(Receta::class, 'IdEvolucion', 'IdEvolucion');
+        return $this->hasMany(RecetaFarm::class, 'IdEvolucion', 'IdEvolucion');
     }
 
-    public function prescripcion()
+    public function evolucionRecetasServ()
     {
-        return $this->hasOne(EvolucionPrescripcion::class, 'IdEvolucion', 'IdEvolucion')->withDefault();
+        return $this->hasMany(RecetaServ::class, 'IdEvolucion', 'IdEvolucion');
     }
+
+    public function evolucionPrescripciones()
+    {
+        return $this->hasMany(EvolucionPrescripcion::class, 'IdEvolucion', 'IdEvolucion');
+    }
+
+    public function evolucionDietas()
+    {
+        return $this->hasMany(EvolucionDieta::class, 'IdEvolucion', 'IdEvolucion');
+    }
+
+    public function evolucionInterconsultas()
+    {
+        return $this->hasMany(Interconsulta::class, 'IdEvolucion', 'IdEvolucion');
+    }
+
 
     public function saveData($request)
     {
@@ -163,17 +180,49 @@ class Evolucion extends ModelBase {
     }
 
     public function deleteData() {
-        // Eliminar recetas de la visita
-        // foreach($this->evolucionRecetas as $receta){
-        //     $receta->detalles()->delete();
-        //     $x = $receta->delete();
-        // }
 
-        // Eliminar diagnosticos de la visita
-        $this->evolucionDiagnosticos()->delete();
-        // Elminar visita
-        dd($this->toArray());
-        $x = $this->delete();
-        return true;
+        $recetasFarmDifRegistradas = $this->evolucionRecetasFarm->filter(function($receta){
+            return $receta->idEstado != Receta::ESTADO_REGISTRO;
+        });
+
+        $recetasServDifRegistradas = $this->evolucionRecetasServ->filter(function($receta){
+            return $receta->idEstado != Receta::ESTADO_REGISTRO;
+        });
+
+        if($recetasFarmDifRegistradas->count() || $recetasServDifRegistradas->count()) {
+            return [
+                'status' => false,
+                'message' => 'No se puede eliminar la evolucion porque tiene recetas con estado diferente a "Registrado"'
+            ];
+        }
+
+        // ELIMINAR DIAGNOSTICOS
+        $deletes = $this->evolucionDiagnosticos()->delete();
+
+        // ELIMINAR PRESCRIPCIONES
+        $deletes = $this->evolucionPrescripciones()->delete();
+
+        // ELIMINAR DIETAS
+        $deletes = $this->evolucionDietas()->delete();
+
+        // ELIMINAR INTERCONSULTA
+        $deletes = $this->evolucionInterconsultas()->count();
+
+        // ELIMINAR MEDICAMENTOS
+        $deletes = $this->evolucionRecetasFarm->each(function(RecetaFarm $receta){
+            // $receta->removeData();
+        });
+
+        // ELIMINAR PROCEDIMIENTOS
+        $deletes = $this->evolucionRecetasServ->each(function(RecetaServ $receta){
+            // $receta->removeData();
+        });
+
+        $deleted = $this->delete();
+
+        return [
+            'status' => true,
+            'message' => 'Evolucion eliminada'
+        ];
     }
 }

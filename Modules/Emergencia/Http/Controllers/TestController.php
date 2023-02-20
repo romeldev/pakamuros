@@ -11,6 +11,7 @@ use App\SIGH\Models\Common\Autogenerado;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\CamaMovimiento;
 use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Common\DiagnosticoHis;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\EpisodioDetalle;
 use App\SIGH\Models\Common\EvolucionDieta;
@@ -52,6 +53,7 @@ use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\DietaConsistencia;
 use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\EstadoCuenta;
 use App\SIGH\Models\Maestra\Sexo;
 use Modules\Emergencia\Models\Interconsulta;
 use App\SIGH\Models\Maestra\Impresora;
@@ -59,13 +61,22 @@ use Illuminate\Support\Facades\Http;
 use Modules\Emergencia\Events\NuevaSolicitudInterconsulta;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Negocios\AtencionAdmin;
+use Carbon\Carbon;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $serviciosEmergencia = Servicio::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
+        $estancias = Estancia::whereDate('FechaOcuacion', '2023-02-2023');
+
+
+        dd($estancias->toArray());
+
+
+
+        $servicios = Servicio::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
         ->where('EsObservacionEmergencia', true)
+        ->whereHas('Camas')
         ->with([
             'Camas.TipoCama',
             'Camas.EstadoCama',
@@ -74,8 +85,66 @@ class TestController extends Controller
         ->get()
         ;
 
-        dd($serviciosEmergencia->toArray());
+        dd($servicios->toArray());
+    }
 
+    public function buscarCuentasEmergSinAltaYVariasEstancias()
+    {
+        $atenciones = Atencion::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
+        ->whereHas('Cuenta', function($q){
+            $q->where('IdEstado', EstadoCuenta::ABIERTO);
+        })
+        ->with('Estancias')
+        ->get()
+        ->filter(function($atencion){
+            return $atencion->Estancias->count() > 1;
+        });
+
+        dd($atenciones->toArray());
+    }
+
+    public function corregirDiagnosticosSegunHis()
+    {
+        dd('be careful');
+        $diagnosticoHis = DiagnosticoHis::limit(14000)->get();
+
+        $match = 0;
+
+        foreach($diagnosticoHis as $diagnosticoHis)
+        {
+            $diagnostico = Diagnostico::where('CodigoCIE10', $diagnosticoHis->Codigo)->first();
+            if($diagnostico){
+                $match++;
+
+                $datosOriginales = $diagnostico->CorreccionHis['original']?? [
+                    'EdadMinDias' => $diagnostico->EdadMinDias,
+                    'EdadMaxDias' => $diagnostico->EdadMaxDias,
+                    'IdTipoSexo' => $diagnostico->IdTipoSexo,
+                ];
+
+                $correcion = [
+                    'original' => $datosOriginales,
+                    'his' => [
+                        'EdadMinDias' => $diagnosticoHis->EdadMinDias,
+                        'EdadMaxDias' => $diagnosticoHis->EdadMaxDias,
+                        'IdTipoSexo' => $diagnosticoHis->IdTipoSexo,
+                    ]
+                ];
+
+                $diagnostico->EdadMinDias = $diagnosticoHis->EdadMinDias;
+                $diagnostico->EdadMaxDias = $diagnosticoHis->EdadMaxDias;
+                $diagnostico->IdTipoSexo = $diagnosticoHis->IdTipoSexo;
+                $diagnostico->CorreccionHis = $correcion;
+                $diagnostico->save();
+                // dd('diagnosticosCorregidos', $diagnostico->toArray());
+            }
+        }
+
+        //12:29
+
+        dd([
+            'match' => $match
+        ]);
     }
 
     public function revertirAlta()
@@ -90,85 +159,6 @@ class TestController extends Controller
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
-        }
-    }
-
-    public function getClientIPaddress( $request) {
-
-        if (isset($_SERVER["HTTP_CF_CONNECTING_IP"])) {
-            $_SERVER['REMOTE_ADDR'] = $_SERVER["HTTP_CF_CONNECTING_IP"];
-            $_SERVER['HTTP_CLIENT_IP'] = $_SERVER["HTTP_CF_CONNECTING_IP"];
-        }
-        $client  = @$_SERVER['HTTP_CLIENT_IP'];
-        $forward = @$_SERVER['HTTP_X_FORWARDED_FOR'];
-        $remote  = $_SERVER['REMOTE_ADDR'];
-
-        if(filter_var($client, FILTER_VALIDATE_IP)){
-            $clientIp = $client;
-        }
-        elseif(filter_var($forward, FILTER_VALIDATE_IP)){
-            $clientIp = $forward;
-        }
-        else{
-            $clientIp = $remote;
-        }
-
-        return $clientIp;
-     }
-
-    public function getUserIpAddr(){
-        $ipaddress = '';
-        if (isset($_SERVER['HTTP_CLIENT_IP']))
-            $ipaddress = $_SERVER['HTTP_CLIENT_IP'];
-        else if(isset($_SERVER['HTTP_X_FORWARDED_FOR']))
-            $ipaddress = $_SERVER['HTTP_X_FORWARDED_FOR'];
-        else if(isset($_SERVER['HTTP_X_FORWARDED']))
-            $ipaddress = $_SERVER['HTTP_X_FORWARDED'];
-        else if(isset($_SERVER['HTTP_FORWARDED_FOR']))
-            $ipaddress = $_SERVER['HTTP_FORWARDED_FOR'];
-        else if(isset($_SERVER['HTTP_FORWARDED']))
-            $ipaddress = $_SERVER['HTTP_FORWARDED'];
-        else if(isset($_SERVER['REMOTE_ADDR']))
-            $ipaddress = $_SERVER['REMOTE_ADDR'];
-        else
-            $ipaddress = 'UNKNOWN';
-        return $ipaddress;
-     }
-
-    public function reporteRecetaMedicamentos($request)
-    {
-        $subReportDir =  base_path("resources\\jasper\\receta\\");
-        $subReportDir = str_replace("\\", "/", $subReportDir);
-
-        $jasper = new Jasper();
-        try
-        {
-            $params = [
-                'SUBREPORT_DIR' => $subReportDir,
-                // 'SUBREPORT_DIR' => "C:/laragon/www/sgh/resources/jasper/receta/",
-                'ID_RECETA' => $request->IdReceta,
-                // 'ID_RECETA' => '972',
-            ];
-
-            $input = base_path("resources\\jasper\\receta\\receta.jasper");
-            // $input = base_path("resources\\jasper\\receta\\receta.jrxml");
-
-            $options = [
-                'format' => ['pdf'],
-                'locale' => 'en',
-                'params' => $params,
-                'db_connection' => Jasper::conn('sigh'),
-            ];
-
-            $file = $jasper->generate($input, $options);
-
-            $prettyName =  "RecetaMedicamentos_".date("d.m.Y_H:i:s").".pdf";
-
-            return $jasper->response($file, $prettyName);
-        }
-        catch (\Exception $e){
-            // throw new \Exception("Ha ocurrido un error: ".$e->getMessage());
-            throw new \Exception("Ha ocurrido un error: ".$jasper->output());
         }
     }
 }

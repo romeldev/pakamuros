@@ -23,10 +23,10 @@ class EvolucionDiagnosticoResource extends JsonResource
             'IdClasificacionDx' => $this->IdClasificacionDx,
 
             // Relaciones
-            'Diagnostico' => $this->diagnostico->Descripcion,
-            'Codigo' => $this->diagnostico->Codigo,
-            'SubClasificacionDx' => $this->subClasificacionDx->Descripcion,
-            'OrdenDx' => $this->ordenDx->Descripcion,
+            'Diagnostico' => $this->Diagnostico->Descripcion,
+            'Codigo' => $this->Diagnostico->Codigo,
+            'SubClasificacionDx' => $this->SubClasificacionDx->Descripcion,
+            'OrdenDx' => $this->OrdenDx->Descripcion,
         ];
     }
 }

@@ -19,6 +19,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
+use Modules\Emergencia\Models\Interconsulta;
 use Modules\Emergencia\Models\Triaje;
 
 class Atencion extends ModelSIGH {
@@ -251,7 +252,6 @@ class Atencion extends ModelSIGH {
         return $this->hasMany(VisitaMedica::class, 'IdAtencion', 'IdAtencion');
     }
 
-
     public function recetaGrupos()
     {
         return $this->recetas()->with(['servicio', 'medico.empleado'])
@@ -395,6 +395,78 @@ class Atencion extends ModelSIGH {
     public function evoluciones(): HasMany
     {
         return $this->hasMany(Evolucion::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function evolucionDiagnosticos()
+    {
+        return $this->hasManyThrough(
+            EvolucionDiagnostico::class,
+            Evolucion::class,
+            'IdAtencion',
+            'IdEvolucion',
+            'IdAtencion',
+            'IdEvolucion'
+        );
+    }
+
+    public function evolucionPrescripciones()
+    {
+        return $this->hasManyThrough(
+            EvolucionPrescripcion::class,
+            Evolucion::class,
+            'IdAtencion',
+            'IdEvolucion',
+            'IdAtencion',
+            'IdEvolucion'
+        );
+    }
+
+    public function evolucionDietas()
+    {
+        return $this->hasManyThrough(
+            EvolucionDieta::class,
+            Evolucion::class,
+            'IdAtencion',
+            'IdEvolucion',
+            'IdAtencion',
+            'IdEvolucion'
+        );
+    }
+
+    public function interconsultas()
+    {
+        return $this->hasManyThrough(
+            Interconsulta::class,
+            Evolucion::class,
+            'IdAtencion',
+            'IdEvolucion',
+            'IdAtencion',
+            'IdEvolucion'
+        );
+    }
+
+    public function recetasFarm()
+    {
+        return $this->hasManyThrough(
+            RecetaFarm::class,
+            Evolucion::class,
+            'IdAtencion',
+            'IdEvolucion',
+            'IdAtencion',
+            'IdEvolucion'
+        );
+    }
+
+    public function recetasServ()
+    {
+        return $this->hasManyThrough(
+            RecetaServ::class,
+            Evolucion::class,
+            'IdAtencion',
+            'IdEvolucion',
+            'IdAtencion',
+            'IdEvolucion'
+        );
     }
 
     public function financiamientoGeneraPago()

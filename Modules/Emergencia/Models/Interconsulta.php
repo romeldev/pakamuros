@@ -25,6 +25,7 @@ class Interconsulta extends ModelBase {
 
     protected $fillable = [
         'IdAtencion',
+        'IdEvolucion',
         'IdPaciente',
         'Estado',
         'IdServicio',
@@ -48,6 +49,7 @@ class Interconsulta extends ModelBase {
     protected $casts = [
         'Estado' => 'integer',
         'IdAtencion' => 'integer',
+        'IdEvolucion' => 'integer',
         'IdPaciente' => 'integer',
         'IdServicio' => 'integer',
         'IdEspecialidadSolicitante' => 'integer',
@@ -80,6 +82,12 @@ class Interconsulta extends ModelBase {
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
+
+    public function evolucion()
+    {
+        return $this->belongsTo(Evolucion::class, 'IdEvolucion', 'IdEvolucion')->withDefault();
+    }
+
 
     public function especialidadSolicitante()
     {
@@ -136,6 +144,7 @@ class Interconsulta extends ModelBase {
             $this->FechaSolicitud = $request->FechaSolicitud;
         }
         $this->IdAtencion = $request->IdAtencion;
+        $this->IdEvolucion = $request->IdEvolucion;
         $this->IdServicio = $request->IdServicio;
         $this->IdPaciente = $request->IdPaciente;
         $this->IdEspecialidadSolicitante = $request->IdEspecialidadSolicitante;

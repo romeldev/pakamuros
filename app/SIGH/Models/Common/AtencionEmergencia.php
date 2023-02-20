@@ -50,6 +50,11 @@ class AtencionEmergencia extends ModelSIGH {
         'EFLocomotor',
         'Otros',
         'Evolucion',
+
+        // new fields
+        'IdMedico',
+        'IdEvolucion',
+        'FechaRegistro',
     ];
 
     protected $casts = [
@@ -66,6 +71,10 @@ class AtencionEmergencia extends ModelSIGH {
         'IdPosicionLesionadoALAB' => 'integer',
         'IdGrupoOcupacionalALAB' => 'integer',
         'IdTipoAgenteAGAN' => 'integer',
+
+        'IdMedico' => 'integer',
+        'IdEvolucion' => 'integer',
+        'FechaRegistro' => 'datetime',
     ];
 
     public function causaExternaMorbilidad()

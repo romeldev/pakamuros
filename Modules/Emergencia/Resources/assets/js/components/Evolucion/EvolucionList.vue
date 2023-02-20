@@ -1,181 +1,152 @@
 <template>
-    <v-card outlined>
+    <v-card outlined :loading="loading">
+        <!-- EA: {{evolucionActual.IdEvolucion}} -->
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
-            {{ title }}
 
-            <v-btn icon small @click="getData()" class="ml-3">
+            <b class="pt-1">
+                {{ title }}
+
+                <v-chip small dark close
+                    color="purple lighten-2"
+                    class="ml-3"
+                    v-if="IdEvolucionSelected"
+                    @click:close="unselect()"
+                >
+                    {{ IdEvolucionSelected }}
+                </v-chip>
+            </b>
+            <!-- <v-btn icon small @click="getData()" class="ml-3">
                 <v-icon small>mdi-reload</v-icon>
-            </v-btn>
+            </v-btn> -->
 
             <v-spacer></v-spacer>
-            <v-btn color="primary" x-small rounded
+            <v-btn color="primary" small rounded
                 @click="clickCrud()"
             >
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn>
         </v-card-subtitle>
+        <v-divider class="my-0"></v-divider>
 
-        <v-card-text class="px-0 py-0">
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                disable-sort
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                :loading="loading"
-            >
+        <v-card-text class="pa-0 pr-3">
+            <v-timeline align-top dense>
+                <v-timeline-item small
+                    v-for="(evolucion, key) in items"
+                    :key="key"
 
-                <template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm')}}
-                </template>
 
-                <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn icon  small title="Editar" @click="clickCrud('edit', item, index )" v-if="index==0">
-                        <v-icon small>mdi-pencil</v-icon>
-                    </v-btn>
-                    <v-btn icon  small title="Eliminar" @click="clickCrud('delete', item, index )" v-if="index==0">
-                        <v-icon small>mdi-delete</v-icon>
-                    </v-btn>
-                     <v-btn icon  small title="Ver" @click="clickCrud('show', item, index )">
-                        <v-icon small>mdi-eye</v-icon>
-                    </v-btn>
+                    :color="evolucion.IdEvolucion == IdEvolucionSelected? 'purple lighten-2': 'grey lighten-1'"
+                >
+                    <v-card outlined>
 
-                    <!-- <v-speed-dial
-                        direction="left"
-                        open-on-hover
-                        v-model="item.fab"
-                    >
-                        <template v-slot:activator>
-                            <v-btn
-                                v-model="item.fab"
-                                color="blue darken-2"
+                         <!-- <v-card-title color="purple lighten-2">
+                                Title 2
+                            <v-icon
                                 dark
-                                fab
-                                x-small
-                                elevation-0
+                                size="42"
                             >
-                            <v-icon v-if="item.fab">
-                                mdi-close
+                                mdi-home-outline
                             </v-icon>
-                            <v-icon v-else>
-                                mdi-cog
-                            </v-icon>
+                        </v-card-title> -->
+
+                        <v-card-subtitle class="d-flex py-2" dark
+                            :class="evolucion.IdEvolucion == IdEvolucionSelected? 'purple lighten-2 white--text': ''"
+                        >
+                            <b class="pt-1">
+                                {{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm A') }}
+                            </b>
+                            <v-spacer></v-spacer>
+                            <v-btn icon small class="pt-1"
+                                :class="evolucion.IdEvolucion == IdEvolucionSelected? 'white--text': ''"
+
+                                v-if="evolucion.IdEvolucion==evolucionActual.IdEvolucion"
+                                @click="$emit('click:crud', {action: 'edit', item: evolucion, index: key})"
+                            >
+                                <v-icon small>mdi-pencil</v-icon>
                             </v-btn>
-                        </template>
 
-                        <v-btn fab dark x-small color="info" title="Ver"
-                            @click="clickCrud('show', item, index )"
-                        >
-                            <v-icon>mdi-eye</v-icon>
-                        </v-btn>
-                        <v-btn fab dark x-small color="green" title="Editar"
-                            @click="clickCrud('edit', item, index )"
-                            v-if="sameEstancia"
-                        >
-                            <v-icon>mdi-pencil</v-icon>
-                        </v-btn>
-                        <v-btn fab dark x-small color="red" title="Eliminar"
-                            @click="clickCrud('delete', item, index )"
-                            v-if="sameEstancia"
-                        >
-                            <v-icon>mdi-delete</v-icon>
-                        </v-btn>
-                    </v-speed-dial> -->
+                            <v-btn icon small  class="pt-1"
+                                :class="evolucion.IdEvolucion == IdEvolucionSelected? 'white--text': ''"
+                                v-else
+                                @click="$emit('click:crud', {action: 'show', item: evolucion, index: key})"
+                            >
+                                <v-icon small>mdi-eye</v-icon>
+                            </v-btn>
 
-                </template>
-            </v-data-table>
+                        </v-card-subtitle>
+
+
+                        <v-card-text class="pt-0">
+                            <v-row no-gutters>
+                                <v-col cols="12">
+                                    {{ evolucion.Servicio }}
+                                </v-col>
+                                <v-col cols="12">
+                                    {{ evolucion.Medico }}
+                                </v-col>
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+                </v-timeline-item>
+            </v-timeline>
         </v-card-text>
     </v-card>
 </template>
 
 <script>
+import { mapState } from 'vuex'
+
 export default {
     props: {
-        IdAtencion: { type: Number },
-        IdCuenta: { type: Number },
-        IdTipoFinanciamiento: { type: Number },
-        IdServicioActual: { type: Number },
-        IdMedicoActual: { type: Number },
-        IdSecuenciaActual: { type: Number },
-
-        atencion: { type: Object, default: () => {} },
-        estancia: { type: Object, default: () => {} },
+        loading: { type: Boolean },
+        evolucionActual: { type: Object },
     },
 
     data() {
         return {
             icon: 'mdi-chart-line-variant',
             title: 'EVOLUCIONES',
-            loading: false,
 
-            form: new Form({
-                IdEstancia: null,
-            }),
-
-            headers: [
-                { text: 'ID', value: 'IdEvolucion', align: 'center' },
-                { text: 'S.Estancia', value: 'SecuenciaEstancia', align: 'center' },
-                { text: 'Fecha', value: 'Fecha' },
-                { text: 'Medico', value: 'Medico' },
-                { text: 'Servicio', value: 'Servicio' },
-                { text: '', value: 'actions', width: 140, align: 'right' },
-            ],
-
-            items: [],
-
-            meta: {},
-
-            fab: null,
+            IdEvolucionSelected: null,
         }
     },
 
-    mounted() {
-        this.getData();
+    computed: {
+        ...mapState({
+            evoluciones: (state) => state.emergencia.evolucion.evoluciones,
+        }),
+
+        items() {
+            return this.evoluciones
+        }
     },
 
     methods: {
         clickCrud(action='create', item=null, index=null) {
-            if(action=='create'){
-                item = {
-                    IdAtencion: this.atencion.IdAtencion,
-                    SecuenciaEstancia: this.estancia.Secuencia,
-                    IdServicio: this.estancia.IdServicio,
-                    IdMedico: this.estancia.IdMedicoRecibe,
-                }
-            }
             this.$emit('click:crud', {action, item, index})
         },
 
-        async getData() {
-            try {
-                this.loading = true
-                this.items = []
-                const params = {
-                    IdAtencion: this.atencion.IdAtencion,
-                    SecuenciaEstancia: this.estancia.Secuencia,
-                }
-                const {data} = await this.form.get('/emergencia/evoluciones', {params})
-                this.items = data.data
-                this.$emit('refresh:items', this.items)
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
+        unselect() {
+            this.IdEvolucionSelected = null
+            this.$emit('unselected')
+        },
+
+        onSelected(item=null, index=null) {
+            this.IdEvolucionSelected = item.IdEvolucion
+            this.$emit('selected', {item, index})
         },
 
         updateItem({action, item, index}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdEvolucion==item.IdEvolucion)
-                this.items.splice(index, 1, item)
+                const index = this.evoluciones.findIndex(x => x.IdEvolucion==item.IdEvolucion)
+                this.evoluciones.splice(index, 1, item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdEvolucion==item.IdEvolucion)
-                this.items.splice(index, 1)
+                const index = this.evoluciones.findIndex(x => x.IdEvolucion==item.IdEvolucion)
+                this.evoluciones.splice(index, 1)
             }else{
-                this.items.push(item)
+                this.evoluciones.unshift(item)
             }
         },
     }

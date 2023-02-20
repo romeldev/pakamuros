@@ -21,8 +21,7 @@ import ResourceList from './EvolucionDiagnosticoList.vue'
 
 export default {
     props: {
-        IdClasificacion: { type: Number },
-        diagnosticos: { type: Array, default: () => [] },
+        IdEvolucion: { type: Number },
         readMode: { type: Boolean },
     },
 
@@ -33,18 +32,8 @@ export default {
 
     data() {
         return {
-            IdEvolucion: null,
+            IdClasificacion: 7, // Evolucion Medica
         }
     },
-
-    methods: {
-        getData(IdEvolucion=null) {
-            this.IdEvolucion = IdEvolucion
-            console.log('IdEvolucion', this.IdEvolucion)
-            this.$nextTick(() => {
-                this.$refs.ResourceList.getData()
-            })
-        }
-    }
 }
 </script>

@@ -2,16 +2,16 @@
     <v-card width="1200" class="mx-auto" flat>
         <v-row>
             <v-col cols="12" sm="6">
-                <FiliacionCama :cama="estanciaActual.Cama || {}" />
+                <FiliacionIngreso :atencion="atencion"
+                    :estanciaIngreso="estanciaIngreso"
+                    :diagnosticos="diagnosticos"
+                />
             </v-col>
             <v-col cols="12" sm="6">
                 <FiliacionPaciente :paciente="paciente || {}" />
             </v-col>
             <v-col cols="12" sm="6">
-                <FiliacionIngreso :atencion="atencion"
-                    :estanciaIngreso="estanciaIngreso"
-                    :diagnosticos="diagnosticos"
-                />
+                <FiliacionCama :cama="estanciaActual.Cama || {}" />
             </v-col>
         </v-row>
     </v-card>

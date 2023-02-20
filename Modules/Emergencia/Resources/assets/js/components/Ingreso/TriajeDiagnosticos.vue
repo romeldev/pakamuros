@@ -73,7 +73,7 @@
                 </template>
             </v-data-table>
 
-            <ErrorMessage
+            <ErrorMessage class="ml-3"
                 v-if="form.errors.has('diagnosticos')"
                 :message="form.errors.get('diagnosticos')"
             />

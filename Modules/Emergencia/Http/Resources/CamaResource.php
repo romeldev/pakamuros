@@ -16,17 +16,18 @@ class CamaResource extends JsonResource
     {
         return [
             'IdCama' => $this->IdCama,
-            'Codigo' => $this->Codigo,
+            'Codigo' => trim($this->Codigo),
             'IdServicioPropietario' => $this->IdServicioPropietario,
             'IdServicioUbicacionActual' => $this->IdServicioUbicacionActual,
-            
+
             // RELACIONES
             'ServicioPropietario' => $this->ServicioPropietario->Nombre,
             'ServicioUbicacionActual' => $this->ServicioUbicacionActual->Nombre,
             'EspecialidadServicioPropietario' => $this->ServicioPropietario->Especialidad->Nombre,
             'EspecialidadServicioActual' => $this->ServicioUbicacionActual->Especialidad->Nombre,
-            'TipoCama' => $this->tipoCama->Descripcion,
-            'EstadoCama' => $this->estadoCama->Descripcion,
+            'TipoCama' => $this->TipoCama->Descripcion,
+            'EstadoCama' => $this->EstadoCama->Descripcion,
+            'EstadoCamaColor' => $this->EstadoCama->Color,
         ];
     }
 }

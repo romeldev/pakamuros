@@ -25,15 +25,15 @@ export default {
         Solicitudes,
     },
 
-    async mounted() {
-        await this.$store.dispatch('emergencia/atencion/getDiagnosticos')
-    },
-
     computed: {
         ...mapState({
             atencion: (state) => state.emergencia.atencion.atencion,
-            diagnosticos: (state) => state.emergencia.atencion.diagnosticos,
+            diagnosticos: (state) => state.emergencia.evolucion.diagnosticos,
         }),
+
+        evolucionDiagnosticos() {
+            return this.diagnosticos.filter(diagnostico => diagnostico.IdEvolucion == this.IdEvolucion)
+        },
 
         ...mapGetters({
             estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',

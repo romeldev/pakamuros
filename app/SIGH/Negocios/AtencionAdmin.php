@@ -84,39 +84,36 @@ class AtencionAdmin extends Atencion {
     // 'Copiar datos del triaje a la Anamnesis de Galenhos y crear la primera evolucion
     public function copyToConsultaEmergencia($triaje)
     {
-        // dd('copyToConsultaRapida', $triaje->toArray());
+        if($triaje->TipoAtencion == Triaje::TA_CONSULTA_RAPIDA){
+            $this->atencionEmergencia->IdMedico = $triaje->Usuario->Medico->IdMedico;
+            $this->atencionEmergencia->FechaRegistro = $triaje->FechaCreacion;
+        }
         $this->atencionEmergencia->Motivo = $triaje->MotivoConsulta;
         $this->atencionEmergencia->save();
-        // dd('atencionEmergencia', $this->atencionEmergencia->toArray());
+        // dd('atencionEmergencia', $this->atencionEmergencia->toArray(), $triaje->FechaCreacion);
 
 
-
-        // Crear primera evolucion
-
-        // dd($triaje->toArray());
-
-        // dd($triaje->Usuario->Medico->IdMedico);
-
-        $evolucion = new Evolucion();
-        $evolucion->Fecha = $triaje->FechaCreacion;
-        $evolucion->IdAtencion = $this->IdAtencion;
-        $evolucion->SecuenciaEstancia = 1;
-        $evolucion->IdServicio = $triaje->IdServicio;
-        $evolucion->IdMedico = $triaje->Usuario->Medico->IdMedico;
-        $evolucion->Subjetivo = null;
-        $evolucion->Apreciacion = null;
-        $evolucion->Plan = null;
-        $evolucion->EFGeneral = null;
-        $evolucion->EFRespiratorio = null;
-        $evolucion->EFCardiovascular = null;
-        $evolucion->EFAbdomen = null;
-        $evolucion->EFNeurologico = null;
-        $evolucion->EFGenitourinario = null;
-        $evolucion->EFLocomotor = null;
-        $evolucion->Otros = null;
-        $evolucion->Evolucion = null;
-        $evolucion->save();
-        $evolucion->copiarDiagnosticosPrevios();
+        // // Crear primera evolucion
+        // $evolucion = new Evolucion();
+        // $evolucion->Fecha = $triaje->FechaCreacion;
+        // $evolucion->IdAtencion = $this->IdAtencion;
+        // $evolucion->SecuenciaEstancia = 1;
+        // $evolucion->IdServicio = $triaje->IdServicio;
+        // $evolucion->IdMedico = $triaje->Usuario->Medico->IdMedico;
+        // $evolucion->Subjetivo = null;
+        // $evolucion->Apreciacion = null;
+        // $evolucion->Plan = null;
+        // $evolucion->EFGeneral = null;
+        // $evolucion->EFRespiratorio = null;
+        // $evolucion->EFCardiovascular = null;
+        // $evolucion->EFAbdomen = null;
+        // $evolucion->EFNeurologico = null;
+        // $evolucion->EFGenitourinario = null;
+        // $evolucion->EFLocomotor = null;
+        // $evolucion->Otros = null;
+        // $evolucion->Evolucion = null;
+        // $evolucion->save();
+        // $evolucion->copiarDiagnosticosPrevios();
         // dd('evolucion', $evolucion->load('evolucionDiagnosticos')->toArray());
     }
 

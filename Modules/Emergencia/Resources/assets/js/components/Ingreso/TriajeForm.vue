@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" width="1200" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -118,6 +118,146 @@
                                                     background-color="amber lighten-4"
                                                 ></v-textarea>
                                             </v-col>
+
+                                            <!-- Consulta Rapida -->
+                                            <!-- <v-col cols="12">
+                                                <v-card outlined tile>
+                                                    <v-tabs
+                                                        v-model="tab"
+                                                        background-color="info"
+                                                        dark
+                                                        show-arrows
+                                                    >
+                                                        <v-tab href="#tab-anamnesis">
+                                                            Anamnesis
+                                                        </v-tab>
+                                                        <v-tab href="#tab-anamnesis">
+                                                            Examen Fìsico
+                                                        </v-tab>
+                                                    </v-tabs>
+
+                                                    <v-tabs-items v-model="tab" class="p-3">
+                                                        <v-tab-item value="tab-anamnesis">
+                                                            <v-row>
+                                                                <v-col cols="12" sm="6">
+                                                                    <v-textarea dense rows="3" outlined
+                                                                        label="Motivo de Consulta"
+                                                                        v-model="form.MotivoConsulta"
+                                                                        hide-details="auto"
+                                                                        :error="form.errors.has('MotivoConsulta')"
+                                                                        :error-messages="form.errors.get('MotivoConsulta')"
+                                                                        background-color="amber lighten-4"
+                                                                    ></v-textarea>
+                                                                </v-col>
+                                                                <v-col cols="12" sm="6">
+                                                                    <v-textarea dense rows="3"
+                                                                        label="Tiempo de Enfermedad"
+                                                                        v-model="form.TE"
+                                                                        hide-details="auto"
+                                                                        :error="form.errors.has('TE')"
+                                                                        :error-messages="form.errors.get('TE')"
+                                                                    ></v-textarea>
+                                                                </v-col>
+                                                                <v-col cols="12" sm="6">
+                                                                    <v-textarea dense rows="3"
+                                                                        label="Relato"
+                                                                        v-model="form.Relato"
+                                                                        hide-details="auto"
+                                                                        :error="form.errors.has('Relato')"
+                                                                        :error-messages="form.errors.get('Relato')"
+                                                                    ></v-textarea>
+                                                                </v-col>
+                                                                <v-col cols="12" sm="6">
+                                                                    <v-textarea dense rows="3"
+                                                                        label="Atencedentes"
+                                                                        v-model="form.Antecedentes"
+                                                                        hide-details="auto"
+                                                                        :error="form.errors.has('Antecedentes')"
+                                                                        :error-messages="form.errors.get('Antecedentes')"
+                                                                    ></v-textarea>
+                                                                </v-col>
+                                                            </v-row>
+                                                        </v-tab-item>
+
+                                                        <v-tab-item value="tab-examen-fisico">
+                                                            <v-row>
+                                                                <v-col cols="12">
+                                                                    <v-textarea dense rows="1any"
+                                                                        label="General"
+                                                                        v-model="form.EFGeneral"
+                                                                        hide-details="auto"
+                                                                        :error="form.errors.has('EFGeneral')"
+                                                                        :error-messages="form.errors.get('EFGeneral')"
+                                                                    ></v-textarea>
+                                                                </v-col>
+                                                                <v-col cols="12">
+                                                                    <v-textarea dense rows="1any"
+                                                                        label="Respiratorio"
+                                                                        v-model="form.EFRespiratorio"
+                                                                        hide-details="auto"
+                                                                        :error="form.errors.has('EFRespiratorio')"
+                                                                        :error-messages="form.errors.get('EFRespiratorio')"
+                                                                    ></v-textarea>
+                                                                </v-col>
+                                                                <v-col cols="12">
+                                                                    <v-textarea dense rows="1any"
+                                                                        label="Cardiovascular"
+                                                                        v-model="form.EFCardiovascular"
+                                                                        hide-details="auto"
+                                                                        :error="form.errors.has('EFCardiovascular')"
+                                                                        :error-messages="form.errors.get('EFCardiovascular')"
+                                                                    ></v-textarea>
+                                                                </v-col>
+                                                                <v-col cols="12">
+                                                                    <v-textarea dense rows="1any"
+                                                                        label="Abdomen"
+                                                                        v-model="form.EFAbdomen"
+                                                                        hide-details="auto"
+                                                                        :error="form.errors.has('EFAbdomen')"
+                                                                        :error-messages="form.errors.get('EFAbdomen')"
+                                                                    ></v-textarea>
+                                                                </v-col>
+                                                                <v-col cols="12">
+                                                                    <v-textarea dense rows="1any"
+                                                                        label="Neurologico"
+                                                                        v-model="form.EFNeurologico"
+                                                                        hide-details="auto"
+                                                                        :error="form.errors.has('EFNeurologico')"
+                                                                        :error-messages="form.errors.get('EFNeurologico')"
+                                                                    ></v-textarea>
+                                                                </v-col>
+                                                                <v-col cols="12">
+                                                                    <v-textarea dense rows="1any"
+                                                                        label="Genitorurinario"
+                                                                        v-model="form.EFGentouriano"
+                                                                        hide-details="auto"
+                                                                        :error="form.errors.has('EFGentouriano')"
+                                                                        :error-messages="form.errors.get('EFGentouriano')"
+                                                                    ></v-textarea>
+                                                                </v-col>
+                                                                <v-col cols="12">
+                                                                    <v-textarea dense rows="1any"
+                                                                        label="Locomotor"
+                                                                        v-model="form.EFLocomotor"
+                                                                        hide-details="auto"
+                                                                        :error="form.errors.has('EFLocomotor')"
+                                                                        :error-messages="form.errors.get('EFLocomotor')"
+                                                                    ></v-textarea>
+                                                                </v-col>
+                                                                <v-col cols="12">
+                                                                    <v-textarea dense rows="1any"
+                                                                        label="Otros"
+                                                                        v-model="form.Otros"
+                                                                        hide-details="auto"
+                                                                        :error="form.errors.has('Otros')"
+                                                                        :error-messages="form.errors.get('Otros')"
+                                                                    ></v-textarea>
+                                                                </v-col>
+                                                            </v-row>
+                                                        </v-tab-item>
+                                                    </v-tabs-items>
+                                                </v-card>
+                                            </v-col> -->
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -190,6 +330,7 @@ export default {
 
     data() {
         return {
+            tab: 'tab-anamnesis',
             icon: 'mdi-stethoscope',
             title: 'TRIAJE',
             dialog: false,

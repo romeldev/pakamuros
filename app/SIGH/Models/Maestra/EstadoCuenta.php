@@ -18,5 +18,6 @@ class EstadoCuenta extends ModelSIGH {
 
     protected $fillable = [
         'Descripcion',
+        'Color',
     ];
 }

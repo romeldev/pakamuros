@@ -18,6 +18,7 @@ use Modules\Emergencia\Http\Resources\PacienteInfoResource;
 use Modules\Emergencia\Http\Resources\PacienteResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 use Illuminate\Support\Facades\Validator;
+use Modules\Emergencia\Http\Requests\PacienteAlergiaRequest;
 
 class PacienteController extends Controller
 {
@@ -102,6 +103,18 @@ class PacienteController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function saveAlergias(PacienteAlergiaRequest $request, Paciente $paciente)
+    {
+        $paciente->update([
+            'TieneAlergias' => $request->TieneAlergias,
+            'Alergias' => $request->Alergias,
+        ]);
+
+        $data = $paciente->only('IdPaciente', 'TieneAlergias', 'Alergias');
+
+        return response()->json(['data' => $data]);
     }
 
     public function getAntecedentes(Request $request, PacienteDatosAdd $paciente)

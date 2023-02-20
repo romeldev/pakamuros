@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined>
+    <v-card outlined class="mt-2">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
@@ -84,13 +84,13 @@
                 <!-- IdServicio -->
                 <v-col cols="12" sm="6" md="4">
                     <v-select dense
-                        type="search"
+                        :items="serviciosEmergencia"
                         label="Servicio"
                         v-model="form.IdServicio"
                         hide-details="auto"
                         :error="form.errors.has('IdServicio')"
                         :error-messages="form.errors.get('IdServicio')"
-                        @search="getData()"
+                        @change="getData()"
                     ></v-select>
                 </v-col>
             </v-row>
@@ -98,11 +98,11 @@
             <v-data-table
                 :headers="headers"
                 :items="items"
+                :loading="loading"
                 disable-sort
                 disable-filtering
-                :loading="loading"
-                :options.sync="options"
-                :server-items-length="totalItems"
+                disable-pagination
+                hide-default-footer
                 mobile-breakpoint="0"
             >
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
@@ -114,10 +114,9 @@
                 </template>
 
                 <template v-slot:[`item.EstadoCuenta`]="{ item }" >
-                    <v-chip small
-                        :color="item.EstadoCuenta.Color"
-                        :title="item.EstadoCuenta.Descripcion"
-                        v-html="item.EstadoCuenta.Hide? 'Otro': item.EstadoCuenta.Descripcion"
+                    <v-chip x-small dark
+                        :color="item.EstadoCuentaColor"
+                        v-html="item.EstadoCuenta"
                     ></v-chip>
                 </template>
 
@@ -138,7 +137,7 @@
                         @click="printPulsera(item.IdAtencion)"
                         small
                     >
-                        <v-icon small>mdi-printer</v-icon>
+                        <v-icon small>mdi-watch</v-icon>
                     </v-btn>
                     <v-menu bottom offset-y v-else>
                         <template v-slot:activator="{ on, attrs }">
@@ -149,13 +148,7 @@
                                 color="primary"
                                 small
                             >
-                                <!-- Estancias -->
-                                <v-icon small>
-                                    mdi-printer
-                                </v-icon>
-                                <!-- <v-icon right>
-                                    mdi-arrow-down-drop-circle-outline
-                                </v-icon> -->
+                                <v-icon small>mdi-watch</v-icon>
                             </v-btn>
                         </template>
                         <v-list dense>
@@ -176,18 +169,34 @@
             </v-data-table>
         </v-card-text>
 
+        <v-card-actions>
+            <div style="width: 120px;">
+                <v-select dense outlined
+                    v-model="itemsPerPage"
+                    :items="[10, 25, 50, 100]"
+                    label="Item por pagina"
+                    hide-details="auto"
+                    @change="getData()"
+                ></v-select>
+            </div>
+            <v-pagination class="mx-auto"
+                v-model="form.page"
+                :length="pageCount"
+                total-visible="7"
+                @input="getData(false)"
+            ></v-pagination>
+        </v-card-actions>
 
         <c-modal-report-view
             ref="don_mdl_rep_vw"
         ></c-modal-report-view>
-
     </v-card>
 </template>
 
 <script>
-// import CModalReportView from "../../../../../../../resources/js/components/common/CModalReportView.vue";
-export default {
+import {mapState} from 'vuex'
 
+export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
@@ -197,23 +206,26 @@ export default {
 
             form: new Form({
                 Fecha: this.$moment().format('YYYY-MM-DD'),
-                // Fecha: null,
                 NroCuenta: null,
                 NroDocumento: null,
                 NroHistoriaClinica: null,
                 ApellidosNombres: null,
                 IdServicio: null,
+                page: 1,
             }),
+
+            pageCount: 0,
+            itemsPerPage: 10,
 
             headers: [
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
+                { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Historia', value: 'NroHistoriaClinica' },
-                // { text: 'F.Nacimiento', value: 'FechaNacimiento' },
-                { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
+                { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Llego AS', value: 'LlegoAlServicio' },
-                { text: 'Pago Consulta', value: 'text' },
+                // { text: 'Pago Consulta', value: 'text' },
                 { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
                 // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
                 { text: 'Plan', value: 'Plan' },
@@ -226,43 +238,22 @@ export default {
 
             meta: { },
 
-            options: {
-                page: 1,
-                itemsPerPage: 10,
-            },
-            totalItems: 0,
-
             index: null,
-
-            estanciaAction: null,
-
-            estadosCuenta: [
-                { IdEstado: 1, Descripcion: 'Abierto', Color: 'info', Hide: false },
-                { IdEstado: 4, Descripcion: 'Pagado', Color: 'success', Hide: false },
-                { IdEstado: 5, Descripcion: 'Cerrado', Color: 'grey', Hide: false },
-                { IdEstado: 9, Descripcion: 'Anulado', Color: 'error', Hide: false },
-                { IdEstado: 10, Descripcion: 'Alta médica', Color: 'success', Hide: false },
-                { IdEstado: 11, Descripcion: 'Pendiente pago Seguros', Color: 'default', Hide: true },
-                { IdEstado: 12, Descripcion: 'No llega al Servicio Hosp', Color: 'default', Hide: true },
-                { IdEstado: 13, Descripcion: 'Cerrado automático', Color: 'default', Hide: true },
-                { IdEstado: 14, Descripcion: 'Con Alta Adm,deuda y  Garante', Color: 'default', Hide: true },
-                { IdEstado: 15, Descripcion: 'ReembolsoParcial', Color: 'default', Hide: true },
-            ]
         }
     },
 
-    watch: {
-        options: {
-            deep: true,
-            handler () {
-                this.getData()
-            },
-        },
+    mounted() {
+        this.getData()
     },
 
-    mounted() {
-        // this.getData()
-        // this.clickCrud('create', null, null)
+    computed: {
+        ...mapState({
+            servicios: state => state.repo.maestras.servicios,
+        }),
+
+        serviciosEmergencia() {
+            return this.servicios.filter(servicio => servicio.IdTipoServicio == 2)
+        }
     },
 
     methods: {
@@ -312,16 +303,11 @@ export default {
                 this.loading = true
                 const params = {
                     ...this.form.data(),
-                    page: this.options.page,
-                    itemsPerPage: this.options.itemsPerPage,
+                    itemsPerPage: this.itemsPerPage,
                 }
                 const {data} = await this.form.get('/emergencia/admisiones', {params})
-                this.items = data.data.map(item => {
-                    const estado = this.estadosCuenta.find(x => x.IdEstado == item.IdEstadoCuenta) || {}
-                    item.EstadoCuenta = estado
-                    return item
-                })
-                this.totalItems = data.meta.total
+                this.items = data.data
+                this.pageCount = data.meta.last_page
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

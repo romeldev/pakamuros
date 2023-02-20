@@ -6,7 +6,6 @@
 
         <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)"
             :IdEvolucion="IdEvolucion"
-            :IdAtencion="IdAtencion"
             :readMode="readMode"
         />
     </div>
@@ -19,7 +18,6 @@ import ResourceList from './EvolucionDietaList.vue'
 
 export default {
     props: {
-        IdAtencion: { type: Number },
         IdEvolucion: { type: Number },
         readMode: { type: Boolean, default: false },
     },
@@ -28,17 +26,5 @@ export default {
         ResourceForm,
         ResourceList,
     },
-
-    data() {
-        return {
-            
-        }
-    },
-
-    methods: {
-        async getData() {
-            await this.$refs.ResourceList.getData()
-        }
-    }
 }
 </script>

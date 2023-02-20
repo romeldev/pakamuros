@@ -47,11 +47,6 @@ export default [
                 component: require('@moduleEmer/views/atencion/filiacion').default,
             },
             {
-                path: "admision",
-                name: "emer.atencion.admision",
-                component: require('@moduleEmer/views/atencion/admision').default,
-            },
-            {
                 path: "triaje",
                 name: "emer.atencion.triaje",
                 component: require('@moduleEmer/views/atencion/triaje').default,
@@ -60,11 +55,6 @@ export default [
                 path: "consulta",
                 name: "emer.atencion.consulta",
                 component: require('@moduleEmer/views/atencion/consulta').default,
-            },
-            {
-                path: "evoluciones",
-                name: "emer.atencion.evoluciones",
-                component: require('@moduleEmer/views/atencion/evoluciones').default,
             },
             {
                 path: "enfermeria",
@@ -77,24 +67,9 @@ export default [
                 component: require('@moduleEmer/views/atencion/derivacion').default,
             },
             {
-                path: "interconsultas",
-                name: "emer.atencion.interconsultas",
-                component: require('@moduleEmer/views/atencion/interconsultas').default,
-            },
-            {
-                path: "diagnosticos",
-                name: "emer.atencion.diagnosticos",
-                component: require('@moduleEmer/views/atencion/diagnosticos').default,
-            },
-            {
-                path: "receta-servs",
-                name: "emer.atencion.receta-servs",
-                component: require('@moduleEmer/views/atencion/receta-servs').default,
-            },
-            {
-                path: "receta-farms",
-                name: "emer.atencion.receta-farms",
-                component: require('@moduleEmer/views/atencion/receta-farms').default,
+                path: "evolucion",
+                name: "emer.atencion.evolucion",
+                component: require('@moduleEmer/views/atencion/evolucion').default,
             },
         ]
     },

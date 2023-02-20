@@ -17,6 +17,7 @@ class RepoEspecialidadResource extends JsonResource
         return [
             'IdEspecialidad' => $this->IdEspecialidad,
             'Nombre' => $this->Nombre,
+            'MedicoNoMedico' => $this->MedicoNoMedico,
         ];
     }
 }
