@@ -2,11 +2,11 @@
 
     <div>
 
-        <v-btn small dark
+        <v-btn dark rounded x-small
             @click="open()"
             :color="paciente.TieneAlergias? 'orange': 'grey'"
         >
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon left small>{{icon}}</v-icon>
             ALERGIAS
             ({{ items.length }})
         </v-btn>

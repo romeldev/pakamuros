@@ -26,8 +26,9 @@
                         <th>Estado</th>
                         <td>
                             <v-chip x-small dark
-                                :color="cama.EstadoCama=='Ocupada'? 'error': 'grey'"
+                                :color="cama.EstadoCamaColor"
                                 v-html="cama.EstadoCama"
+                                v-if="cama.IdCama"
                             ></v-chip>
                         </td>
                     </tr>
@@ -55,7 +56,7 @@ export default {
 
     data() {
         return {
-            title: 'I.- INFORMACION - CAMA',
+            title: 'III.- INFORMACION - CAMA',
         }
     },
 }

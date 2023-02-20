@@ -101,9 +101,7 @@ class AtencionInfoResource extends JsonResource
 
 
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
-
-
-
+            'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
         ];
     }
 }

@@ -21,9 +21,11 @@ export default {
 
     getters: {
         GET_EVOLUCION_ACTUAL: (state) => {
-            return state.evoluciones.sort((a, b) => {
-                return b.IdEvolucion - a.IdEvolucion
-            }).at(0)
+
+            return state.evoluciones.at(0) || {}
+            // return state.evoluciones.sort((a, b) => {
+            //     return b.IdEvolucion - a.IdEvolucion
+            // }).at(0)
         },
     },
 
@@ -31,9 +33,7 @@ export default {
 
         SET_DATA: (state, value) => {
             state.evolucion = value.evolucion
-
             state.evoluciones = value.Evoluciones
-
             state.diagnosticos = value.Diagnosticos
             state.dietas = value.Dietas
             state.prescripciones = value.Prescripciones
@@ -43,7 +43,7 @@ export default {
             state.loaded = true
         },
 
-        RESET_DATA: (state) => {
+        RESET_STATE: (state) => {
             state.evolucion = {}
             state.evoluciones = []
             state.diagnosticos = []

@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Emergencia\Http\Resources;
+namespace App\Http\Resources\Buscar;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class AlergiaResource extends JsonResource
+class DiagnosticosResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -15,10 +15,9 @@ class AlergiaResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdAlergia' => $this->IdAlergia,
+            'IdDiagnostico' => $this->IdDiagnostico,
+            'Codigo' => $this->Codigo,
             'Descripcion' => $this->Descripcion,
-            'Respuesta' => $this->Respuesta,
-            'IdPaciente' => $this->IdPaciente,
         ];
     }
 }

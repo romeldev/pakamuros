@@ -7,12 +7,12 @@
             <v-spacer></v-spacer>
 
 
-            <v-btn small outlined color="info" v-if="form.TieneFechaRegistro && form.IdEvolucion==null"
-                @click="onGenerateEvolucion()"
+            <v-btn small outlined color="info" v-if="form.TieneFechaRegistro"
+                to="evolucion"
                 class="ml-2"
                 :disabled="loading"
             >
-                Generar Evolucion
+                Evolucion
             </v-btn>
 
             <v-btn small outlined color="primary" v-if="form.TieneFechaRegistro==false"
@@ -42,7 +42,7 @@
                         hide-details="auto"
                         :error="form.errors.has('IdMedico')"
                         :error-messages="form.errors.get('IdMedico')"
-                        disabled
+                        :disabled="form.TieneFechaRegistro"
                     ></v-autocomplete>
                 </v-col>
                 <v-col cols="12" sm="6">
@@ -53,6 +53,7 @@
                         hide-details="auto"
                         :error="form.errors.has('FechaRegistro')"
                         :error-messages="form.errors.get('FechaRegistro')"
+                        :disabled="form.TieneFechaRegistro"
                     ></v-text-field>
                 </v-col>
             </v-row>
@@ -243,6 +244,8 @@ export default {
 
     mounted() {
         this.getData()
+
+        // si no tiene datos de la consulta de emergencia copiar los del triaje
     },
 
     computed: {
@@ -263,7 +266,17 @@ export default {
         ...mapState({
             IdAtencion: (state) => state.emergencia.atencion.IdAtencion,
             medicos: (state) => state.repo.maestras.medicos,
+            servicios: (state) => state.repo.maestras.servicios,
         }),
+
+        serviciosEmergencia() {
+            return this.servicios.filter(servicio => servicio.IdTipoServicio ==2)
+        },
+
+        medicosEmergencia() {
+            const IdServiciosEmergencia = this.serviciosEmergencia.map(x => x.IdServicio)
+            return this.medicos.filter( medico => medico.Servicios.some(servicio => IdServiciosEmergencia.includes(servicio)) )
+        },
 
         medicosDelServicio() {
             return this.medicos.filter(m => m.Servicios.includes(this.atencion.IdServicioIngreso)).sort((a, b) => a.text.localeCompare(b.text))
@@ -296,16 +309,6 @@ export default {
             }
         },
 
-        async onGenerateEvolucion() {
-            try {
-
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.saving = false
-            }
-        },
-
         fillData(data) {
             if(data.FechaRegistro==null){
                 data.TieneFechaRegistro = false
@@ -316,6 +319,7 @@ export default {
                 const foundMedico = this.medicosDelServicio.find(x => x.IdMedico==IdMedico)
                 if(foundMedico) this.form.IdMedico = IdMedico
             }else{
+                // alert('ya tiene medico')
                 data.TieneFechaRegistro = true
                 data.FechaRegistro = this.$moment(data.FechaRegistro).format('YYYY-MM-DDTHH:mm')
             }

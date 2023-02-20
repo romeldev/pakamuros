@@ -180,6 +180,22 @@ class Evolucion extends ModelBase {
     }
 
     public function deleteData() {
+
+        $recetasFarmDifRegistradas = $this->evolucionRecetasFarm->filter(function($receta){
+            return $receta->idEstado != Receta::ESTADO_REGISTRO;
+        });
+
+        $recetasServDifRegistradas = $this->evolucionRecetasServ->filter(function($receta){
+            return $receta->idEstado != Receta::ESTADO_REGISTRO;
+        });
+
+        if($recetasFarmDifRegistradas->count() || $recetasServDifRegistradas->count()) {
+            return [
+                'status' => false,
+                'message' => 'No se puede eliminar la evolucion porque tiene recetas con estado diferente a "Registrado"'
+            ];
+        }
+
         // ELIMINAR DIAGNOSTICOS
         $deletes = $this->evolucionDiagnosticos()->delete();
 
@@ -193,19 +209,20 @@ class Evolucion extends ModelBase {
         $deletes = $this->evolucionInterconsultas()->count();
 
         // ELIMINAR MEDICAMENTOS
-        $deletes = $this->evolucionRecetasFarm()->each(function(RecetaFarm $receta){
+        $deletes = $this->evolucionRecetasFarm->each(function(RecetaFarm $receta){
             // $receta->removeData();
         });
 
         // ELIMINAR PROCEDIMIENTOS
-        $deletes = $this->evolucionRecetasServ()->each(function(RecetaServ $receta){
+        $deletes = $this->evolucionRecetasServ->each(function(RecetaServ $receta){
             // $receta->removeData();
         });
 
         $deleted = $this->delete();
 
-        dd('deleted', $deleted);
-
-        return true;
+        return [
+            'status' => true,
+            'message' => 'Evolucion eliminada'
+        ];
     }
 }

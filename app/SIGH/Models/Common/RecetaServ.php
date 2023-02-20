@@ -31,6 +31,9 @@ class RecetaServ extends ModelSIGH {
 
         'IdAtencion',
         'SecuenciaEstancia',
+        
+        // (new)
+        'Color',
     ];
 
     protected $casts = [

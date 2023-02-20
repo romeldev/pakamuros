@@ -8,7 +8,7 @@
                 @click="openForm('create', null)"
                 v-if="!readMode"
             >
-                <v-icon small left>mdi-plus</v-icon> Nuevo
+                <v-icon small left>mdi-plus</v-icon> Nuevos
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -116,7 +116,7 @@ export default {
             }
             this.$emit('click:crud',{action, item, index})
         },
-        
+
         updateItem({action, item, index}){
             if(action=='create'){
                 this.dietas.unshift(item)

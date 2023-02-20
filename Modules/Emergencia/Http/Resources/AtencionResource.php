@@ -14,7 +14,7 @@ class AtencionResource extends JsonResource
      */
     public function toArray($request)
     {
-        $ultimaEstancia = $this->estancias->sortByDesc('Secuencia')->first();
+        $ultimaEstancia = $this->Estancias->sortByDesc('Secuencia')->first();
 
         return [
             'IdAtencion' => $this->IdAtencion,
@@ -23,6 +23,7 @@ class AtencionResource extends JsonResource
             'IdPaciente' => $this->IdPaciente,
             'Paciente' => $this->Paciente->ApellidosNombres,
             'NroHistoriaClinica' => $this->Paciente->NroHistoriaClinica,
+            'NroDocumento' => $this->Paciente->NroDocumento,
             'FechaNacimiento' => $this->Paciente->FechaNacimiento,
             'FechaIngreso' => $this->FechaIngreso,
             'FechaEgreso' => $this->FechaEgreso,
@@ -36,8 +37,8 @@ class AtencionResource extends JsonResource
             'ServicioActual' => $this->ServicioEgreso->Nombre,
 
             'TipoNumeracion' => $this->Paciente->TipoNumeracion->Descripcion,
-            'Plan' => $this->fuenteFinanciamiento->Descripcion,
-            'NroEstancias' => count($this->estancias),
+            'Plan' => $this->FuenteFinanciamiento->Descripcion,
+            'NroEstancias' => count($this->Estancias),
             'LlegoAlServicio' => $ultimaEstancia->LlegoAlServicio,
             'IdUltimaEstancia' => $ultimaEstancia->IdEstanciaHospitalaria,
 
@@ -46,6 +47,9 @@ class AtencionResource extends JsonResource
 
             // RELACIONES
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
+            'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
+            'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
+
             'Estancias' => $this->Estancias->map(function($estancia) {
                 return [
                     'IdEstancia' => $estancia->IdEstanciaHospitalaria,

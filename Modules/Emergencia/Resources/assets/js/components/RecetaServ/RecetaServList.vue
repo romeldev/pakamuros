@@ -47,6 +47,13 @@
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
+                <template v-slot:[`item.Estado`]="{ item }" >
+                    <v-chip x-small outlined
+                        :color="item.EstadoColor"
+                        v-html="item.Estado"
+                    ></v-chip>
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -104,7 +111,7 @@ export default {
             headers: [
                 { text: 'Codigo', value: 'IdReceta' },
                 { text: 'Fecha', value: 'Fecha' },
-                { text: 'Estado', value: 'Estado' },
+                { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Punto', value: 'PuntoCarga' },
                 // { text: 'Est', value: 'SecuenciaEstancia', align: 'center' },
                 // { text: 'Evo', value: 'IdEvolucion', align: 'center' },
@@ -164,7 +171,7 @@ export default {
                     IdServicio: this.estancia.IdServicio,
                     IdMedico: this.estancia.IdMedicoRecibe,
                     IdEstado: 1,
-                    detalles: [],
+                    Detalles: [],
                     IdCuenta: this.atencion.IdCuenta,
                     IdAtencion: this.atencion.IdAtencion,
                     SecuenciaEstancia: this.estancia.Secuencia,

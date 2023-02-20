@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Classes\RENIEC;
 use App\Http\Requests\ConsultaFiliacionSisRequest;
+use App\Http\Resources\Buscar\DiagnosticosResource;
 use App\Http\Resources\BuscarEmpleadoMedicoResource;
 use App\Http\Resources\BuscarEstablecimientoResource;
 use App\Http\Resources\BuscarPacienteResource;
@@ -388,6 +389,9 @@ class BuscarController extends Controller
             if($request->searchBy == 'Codigo') {
                 $query->where('CodigoCIE10', 'like', "%$request->searchText%");
             }else if($request->searchBy == 'Descripcion') {
+
+                // dd($request->searchText);
+
                 $query->where('Descripcion', 'like', "%$request->searchText%");
             }
         });
@@ -410,6 +414,31 @@ class BuscarController extends Controller
         });
 
         return response()->json($data);
+    }
+
+    public function buscarDx(Request $request)
+    {
+        $query = Diagnostico::where('EsActivo', true)
+        ->whereNotNull('DescripcionMINSA');
+
+        $query->when($request->searchBy, function($query) use($request) {
+            if($request->searchBy == 'Codigo') {
+                $query->where('CodigoCIE10', 'like', "%$request->searchText%");
+            }else if($request->searchBy == 'Descripcion') {
+                $query->where('Descripcion', 'like', "%$request->searchText%");
+            }
+        });
+
+        $data = $query->orderBy('Descripcion')
+        ->orderBy('CodigoCIE10')
+        ->select(
+            'IdDiagnostico',
+            'Descripcion',
+            'CodigoCIE10',
+        )
+        ->paginate(10);
+        
+        return DiagnosticosResource::collection($data);
     }
 
     public function searchDiagnosticosOld(Request $request)

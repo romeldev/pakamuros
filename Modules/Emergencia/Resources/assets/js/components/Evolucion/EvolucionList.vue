@@ -1,5 +1,6 @@
 <template>
-    <v-card outlined>
+    <v-card outlined :loading="loading">
+        <!-- EA: {{evolucionActual.IdEvolucion}} -->
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
 
@@ -57,11 +58,23 @@
                                 {{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm A') }}
                             </b>
                             <v-spacer></v-spacer>
-                            <v-btn icon small @click="onSelected(evolucion, key)" class="pt-1"
+                            <v-btn icon small class="pt-1"
                                 :class="evolucion.IdEvolucion == IdEvolucionSelected? 'white--text': ''"
+
+                                v-if="evolucion.IdEvolucion==evolucionActual.IdEvolucion"
+                                @click="$emit('click:crud', {action: 'edit', item: evolucion, index: key})"
+                            >
+                                <v-icon small>mdi-pencil</v-icon>
+                            </v-btn>
+
+                            <v-btn icon small  class="pt-1"
+                                :class="evolucion.IdEvolucion == IdEvolucionSelected? 'white--text': ''"
+                                v-else
+                                @click="$emit('click:crud', {action: 'show', item: evolucion, index: key})"
                             >
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
+
                         </v-card-subtitle>
 
 
@@ -86,11 +99,15 @@
 import { mapState } from 'vuex'
 
 export default {
+    props: {
+        loading: { type: Boolean },
+        evolucionActual: { type: Object },
+    },
+
     data() {
         return {
             icon: 'mdi-chart-line-variant',
             title: 'EVOLUCIONES',
-            loading: false,
 
             IdEvolucionSelected: null,
         }
@@ -107,9 +124,13 @@ export default {
     },
 
     methods: {
+        clickCrud(action='create', item=null, index=null) {
+            this.$emit('click:crud', {action, item, index})
+        },
 
         unselect() {
             this.IdEvolucionSelected = null
+            this.$emit('unselected')
         },
 
         onSelected(item=null, index=null) {
@@ -119,13 +140,13 @@ export default {
 
         updateItem({action, item, index}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdEvolucion==item.IdEvolucion)
-                this.items.splice(index, 1, item)
+                const index = this.evoluciones.findIndex(x => x.IdEvolucion==item.IdEvolucion)
+                this.evoluciones.splice(index, 1, item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdEvolucion==item.IdEvolucion)
-                this.items.splice(index, 1)
+                const index = this.evoluciones.findIndex(x => x.IdEvolucion==item.IdEvolucion)
+                this.evoluciones.splice(index, 1)
             }else{
-                this.items.push(item)
+                this.evoluciones.unshift(item)
             }
         },
     }

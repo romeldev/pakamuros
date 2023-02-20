@@ -5,8 +5,8 @@
         </v-col>
 
         <v-col cols="12" sm="6">
-            Historial de alergias del paciente
-            <Alergias />
+            Diagnostico de ingreso
+            
         </v-col>
 
         <v-col cols="12">
@@ -20,14 +20,12 @@ import { mapState } from 'vuex'
 import AtencionEmergencia from '../../components/Consulta/AtencionEmergencia.vue'
 import TriajeIngreso from './../../components/Consulta/TriajeIngreso.vue'
 import AtencionDiagnosticos from './../../components/AtencionDiagnostico/Index.vue'
-import Alergias from '@moduleEmer/components/Alergia/Index.vue'
 
 export default {
     components: {
         AtencionDiagnosticos,
         AtencionEmergencia,
         TriajeIngreso,
-        Alergias,
     },
 
     data() {

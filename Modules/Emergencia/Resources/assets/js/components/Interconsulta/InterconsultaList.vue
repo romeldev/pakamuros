@@ -6,7 +6,10 @@
 
 
             <v-spacer></v-spacer>
-            <v-btn rounded class="ml-3" x-small color="primary" @click="openForm('create', null)">
+            <v-btn rounded class="ml-3" x-small color="primary"
+                @click="openForm('create', null)"
+                v-if="!readMode"
+            >
                 <v-icon small left>mdi-plus</v-icon> Nueva
             </v-btn>
         </v-card-subtitle>
@@ -76,6 +79,7 @@ export default {
         IdAtencion: { type: Number },
         IdServicio: { type: Number },
         IdPaciente: { type: Number },
+        readMode: { type: Boolean, default: false },
     },
 
     data() {

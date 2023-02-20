@@ -16,7 +16,7 @@ class AtencionInfoEvoResource extends JsonResource
     {
         return [
             'IdAtencion' => $this->IdAtencion,
-            'Evoluciones' => AtencionEvolucionResource::collection($this->Evoluciones),
+            'Evoluciones' => AtencionEvolucionResource::collection($this->Evoluciones->sortByDesc('IdEvolucion')),
             'Diagnosticos' => EvolucionDiagnosticoResource::collection($this->EvolucionDiagnosticos),
             'Dietas' => EvolucionDietaResource::collection($this->EvolucionDietas),
             'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),

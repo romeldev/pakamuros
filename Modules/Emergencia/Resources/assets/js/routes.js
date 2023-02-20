@@ -47,11 +47,6 @@ export default [
                 component: require('@moduleEmer/views/atencion/filiacion').default,
             },
             {
-                path: "admision",
-                name: "emer.atencion.admision",
-                component: require('@moduleEmer/views/atencion/admision').default,
-            },
-            {
                 path: "triaje",
                 name: "emer.atencion.triaje",
                 component: require('@moduleEmer/views/atencion/triaje').default,
@@ -61,7 +56,6 @@ export default [
                 name: "emer.atencion.consulta",
                 component: require('@moduleEmer/views/atencion/consulta').default,
             },
-            
             {
                 path: "enfermeria",
                 name: "emer.atencion.enfermeria",
@@ -71,26 +65,6 @@ export default [
                 path: "derivacion",
                 name: "emer.atencion.derivacion",
                 component: require('@moduleEmer/views/atencion/derivacion').default,
-            },
-            {
-                path: "interconsultas",
-                name: "emer.atencion.interconsultas",
-                component: require('@moduleEmer/views/atencion/interconsultas').default,
-            },
-            {
-                path: "diagnosticos",
-                name: "emer.atencion.diagnosticos",
-                component: require('@moduleEmer/views/atencion/diagnosticos').default,
-            },
-            {
-                path: "receta-servs",
-                name: "emer.atencion.receta-servs",
-                component: require('@moduleEmer/views/atencion/receta-servs').default,
-            },
-            {
-                path: "receta-farms",
-                name: "emer.atencion.receta-farms",
-                component: require('@moduleEmer/views/atencion/receta-farms').default,
             },
             {
                 path: "evolucion",

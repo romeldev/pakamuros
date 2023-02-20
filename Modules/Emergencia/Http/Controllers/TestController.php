@@ -67,9 +67,25 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+        $estancias = Estancia::whereDate('FechaOcuacion', '2023-02-2023');
+
+
+        dd($estancias->toArray());
 
 
 
+        $servicios = Servicio::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
+        ->where('EsObservacionEmergencia', true)
+        ->whereHas('Camas')
+        ->with([
+            'Camas.TipoCama',
+            'Camas.EstadoCama',
+            'Camas.CondicionOcupacion',
+        ])
+        ->get()
+        ;
+
+        dd($servicios->toArray());
     }
 
     public function buscarCuentasEmergSinAltaYVariasEstancias()

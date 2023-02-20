@@ -1,11 +1,12 @@
 <template>
-    <v-card outlined>
+    <v-card outlined class="mt-2">
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <v-icon left class="ml-2">mdi-magnify</v-icon>
-
+            <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
+                <v-icon >mdi-magnify</v-icon>
+            </v-btn>
             <v-spacer></v-spacer>
         </v-card-title>
 
@@ -13,7 +14,7 @@
             <v-row class="pa-3 mb-3">
                 <!-- Fecha -->
                 <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense clearable
+                    <v-text-field dense clearable outlined
                         type="date"
                         label="Fecha"
                         v-model="form.Fecha"
@@ -24,152 +25,146 @@
                     ></v-text-field>
                 </v-col>
 
-                <!-- NroCuenta -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense
-                        type="search"
-                        label="N° Cuenta"
-                        v-model="form.NroCuenta"
-                        hide-details="auto"
-                        :error="form.errors.has('NroCuenta')"
-                        :error-messages="form.errors.get('NroCuenta')"
-                        @search="getData()"
-                    ></v-text-field>
-                </v-col>
-
-                <!-- NroDocumento -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense
-                        type="search"
-                        label="N° Documento"
-                        v-model="form.NroDocumento"
-                        hide-details="auto"
-                        :error="form.errors.has('NroDocumento')"
-                        :error-messages="form.errors.get('NroDocumento')"
-                        @search="getData()"
-                    ></v-text-field>
-                </v-col>
-
-                <!-- NroHistoriaClinica -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense
-                        type="search"
-                        label="N° Historia"
-                        v-model="form.NroHistoriaClinica"
-                        hide-details="auto"
-                        :error="form.errors.has('NroHistoriaClinica')"
-                        :error-messages="form.errors.get('NroHistoriaClinica')"
-                        @search="getData()"
-                    ></v-text-field>
-                </v-col>
-
-                <!-- ApellidosNombres -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense
-                        type="search"
-                        label="Apellidos"
-                        v-model="form.ApellidosNombres"
-                        hide-details="auto"
-                        :error="form.errors.has('ApellidosNombres')"
-                        :error-messages="form.errors.get('ApellidosNombres')"
-                        @search="getData()"
-                    ></v-text-field>
-                </v-col>
-
                 <!-- IdServicio -->
                 <v-col cols="12" sm="6" md="4">
-                    <v-select dense
-                        :items="meta.servicios"
+                    <v-select dense outlined clearable
+                        :items="serviciosEmergencia"
                         label="Servicio"
                         v-model="form.IdServicio"
                         hide-details="auto"
                         :error="form.errors.has('IdServicio')"
                         :error-messages="form.errors.get('IdServicio')"
-                        @search="getData()"
+                        @change="getData()"
                     ></v-select>
+                </v-col>
+
+                <!-- BuscarTexto / BuscarPor -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense outlined
+                        type="search"
+                        placeholder="Buscar filtro"
+                        v-model="form.BuscarTexto"
+                        hide-details="auto"
+                        :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')"
+                        @search="getData()"
+                        class="input-prepend"
+                    >
+                        <template #prepend>
+                            <div style="width: 150px;">
+                                <v-select dense outlined
+                                    :items="filtros"
+                                    placeholder="Filtro"
+                                    v-model="form.BuscarPor"
+                                    hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')"
+                                    :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"
+                                ></v-select>
+                            </div>
+                        </template>
+                    </v-text-field>
                 </v-col>
             </v-row>
 
             <v-data-table
                 :headers="headers"
                 :items="items"
+                :loading="loading"
                 disable-sort
                 disable-filtering
-                :loading="loading"
-                :options.sync="options"
-                :server-items-length="totalItems"
+                disable-pagination
+                hide-default-footer
                 mobile-breakpoint="0"
             >
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
+                <template v-slot:[`item.EstadoCuenta`]="{ item }" >
+                    <v-chip x-small dark
+                        :color="item.EstadoCuentaColor"
+                        v-html="item.EstadoCuenta"
+                    ></v-chip>
+                </template>
+
                 <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
-                    <!-- {{ item.LlegoAlServicio }} -->
                     <v-icon color="green" v-if="item.LlegoAlServicio" small title="Confirmado">mdi-check</v-icon>
                     <v-icon color="error" v-else small title="Pendiente">mdi-clock-outline</v-icon>
-                    <!-- ({{ item.NroEstancias }}) -->
                 </template>
                 <template v-slot:[`item.actions`]="{ item }" >
-                    <v-menu top>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn color="info" dark small outlined
-                                v-bind="attrs"
-                                v-on="on"
-                            >
-                                Opciones
-                            </v-btn>
-                        </template>
-
-                        <v-list dense>
-
-                            <v-list-item @click="$router.push({name: 'emer.estancias', params: { id: item.IdAtencion } })">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-home-group</v-icon>
-                                </v-list-item-icon>
-                                <!-- <v-list-item-title>Estancias</v-list-item-title> -->
-                                <v-list-item-title>Derivacion</v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
+                    <v-btn x-small rounded outlined
+                        color="info"
+                        @click="$router.push({name: 'emer.atencion.filiacion', params: {id: item.IdAtencion} })"
+                    >
+                        Atencion
+                    </v-btn>
 
                 </template>
             </v-data-table>
         </v-card-text>
+
+        <v-card-actions>
+            <div style="width: 120px;">
+                <v-select dense outlined
+                    v-model="itemsPerPage"
+                    :items="[10, 25, 50, 100]"
+                    label="Item por pagina"
+                    hide-details="auto"
+                    @change="getData()"
+                ></v-select>
+            </div>
+            <v-pagination class="mx-auto"
+                v-model="form.page"
+                :length="pageCount"
+                total-visible="7"
+                @input="getData(false)"
+            ></v-pagination>
+        </v-card-actions>
     </v-card>
 </template>
 
 <script>
-export default {
+import {mapState} from 'vuex'
 
+export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
             title: 'ANTENCIONES DE EMERGENCIA',
             loading: false,
+            pageCount: 0,
+            itemsPerPage: 10,
 
             form: new Form({
-                // Fecha: this.$moment().format('YYYY-MM-DD'),
-                Fecha: null,
-                NroCuenta: null,
-                NroDocumento: null,
-                NroHistoriaClinica: null,
-                ApellidosNombres: null,
+                Fecha: this.$moment().format('YYYY-MM-DD'),
+                // Fecha: null,
+                BuscarPor: 'NroCuenta',
+                BuscarTexto: null,
                 IdServicio: null,
+                page: 1,
             }),
+
+            filtros: [
+                { text: 'Cuenta', value: 'NroCuenta' },
+                { text: 'Documento', value: 'NroDocumento' },
+                { text: 'Historia', value: 'NroHistoriaClinica' },
+                { text: 'Apellidos', value: 'ApellidosNombres' },
+            ],
 
             headers: [
                 // { text: 'ID', value: 'IdAtencion' },
-                { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
+                { text: 'Cuenta', value: 'IdCuentaAtencion' },
+                { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Historia', value: 'NroHistoriaClinica' },
-                // { text: 'F.Nacimiento', value: 'FechaNacimiento' },
-                { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
+                { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Llego AS', value: 'LlegoAlServicio', align: 'center' },
                 // { text: 'Pago Consulta', value: 'text' },
-                { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
+                // { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
                 // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
+                { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Plan', value: 'Plan' },
                 // { text: 'Usuario', value: 'text' },
                 { text: '', value: 'actions', align: 'center' },
@@ -182,50 +177,51 @@ export default {
 
             options: {
                 page: 1,
-                itemsPerPage: 5,
+                itemsPerPage: 10,
             },
             totalItems: 0,
         }
     },
 
-    watch: {
-        options: {
-            deep: true,
-            handler () {
-                this.getData()
-            },
-        },
+    computed: {
+        ...mapState({
+            servicios: state => state.repo.maestras.servicios,
+        }),
+
+        serviciosEmergencia() {
+            return this.servicios.filter(servicio => servicio.IdTipoServicio == 2)
+        }
     },
 
     mounted() {
-        // this.getData()
-        // this.clickCrud('create', null, null)
+        this.getData()
     },
 
     methods: {
 
-        clickCrud(action='create', item=null, index=null) {
+        clickCrud(action='create', item=null, index=null){
             this.$emit('click:crud', {action, item, index})
         },
 
         clearFiltro() {
             this.form.clear()
             this.form.reset()
-            this.options.page = 1
             this.getData()
         },
 
-        async getData() {
+        async getData(resetPage=true) {
+
+            if(resetPage) this.form.page = 1
+
             try {
                 this.loading = true
                 const params = {
                     ...this.form.data(),
-                    page: this.options.page,
-                    itemsPerPage: this.options.itemsPerPage,
+                    itemsPerPage: this.itemsPerPage,
                 }
                 const {data} = await this.form.get('/emergencia/atenciones', {params})
                 this.items = data.data
-                this.totalItems = data.meta.total
+                this.pageCount = data.meta.last_page
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -259,6 +255,13 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 
+    /* work with scoped */
+    /* /deep/ .v-input__prepend-outer {
+        margin-top: 0px !important;
+    } */
 </style>

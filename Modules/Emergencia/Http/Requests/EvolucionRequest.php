@@ -30,8 +30,36 @@ class EvolucionRequest extends FormRequest
             'Subjetivo' => 'required',
             // 'Objetivo' => 'required',
             'Apreciacion' => 'required',
+
+            'EFGeneral' => 'required',
         ];
 
+        //validar que almenos dos items del examen fisico esten llenos
+
+        if($this->someOneEF()==0) {
+            $rules['ExamenFisico'] = 'required';
+        }
+
         return $rules;
+    }
+
+    public function someOneEF() {
+        $items = collect([
+            ['value' => trim($this['EFRespiratorio'])],
+            ['value' => trim($this['EFCardiovascular'])],
+            ['value' => trim($this['EFAbdomen'])],
+            ['value' => trim($this['EFNeurologico'])],
+            ['value' => trim($this['EFGenitourinario'])],
+            ['value' => trim($this['EFLocomotor'])],
+        ]);
+
+        return $items->where('value', '!=', '')->count();
+    }
+
+    public function messages()
+    {
+        return [
+            'ExamenFisico.required' => 'Debe ingresar al menos dos items del examen fisico.',
+        ];
     }
 }

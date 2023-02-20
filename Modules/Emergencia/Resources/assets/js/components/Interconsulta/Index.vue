@@ -13,6 +13,7 @@
             :IdEvolucion="IdEvolucion"
             :IdServicio="IdServicio"
             :IdPaciente="IdPaciente"
+            :readMode="readMode"
 
             @click:open-respuesta="$refs.InterconsultaRespuestaForm.openForm($event)"
         />
@@ -37,6 +38,7 @@ export default {
         IdAtencion: { type: Number },
         IdServicio: { type: Number },
         IdPaciente: { type: Number },
+        readMode: { type: Boolean, default: false },
     },
 
     components: {

@@ -27,6 +27,7 @@ class CamaResource extends JsonResource
             'EspecialidadServicioActual' => $this->ServicioUbicacionActual->Especialidad->Nombre,
             'TipoCama' => $this->TipoCama->Descripcion,
             'EstadoCama' => $this->EstadoCama->Descripcion,
+            'EstadoCamaColor' => $this->EstadoCama->Color,
         ];
     }
 }

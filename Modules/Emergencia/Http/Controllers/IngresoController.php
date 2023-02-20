@@ -29,9 +29,9 @@ class IngresoController extends Controller
             'OrigenAtencion',
             'DocIdentidad',
             'FiliacionSis',
-            'signosVitales',
-            'triaje',
-            'sisFiliacion',
+            'SignosVitales',
+            'Triaje',
+            'SisFiliacion',
         ]);
 
         $request->IdTriaje && $query->where('IdTriaje', $request->IdTriaje);

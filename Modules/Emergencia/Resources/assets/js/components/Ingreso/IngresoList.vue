@@ -106,6 +106,17 @@
                 <template v-slot:[`item.FechaCreacion`]="{ item }" >
                     {{ item.FechaCreacion | moment('DD/MM/YYYY H:mm')}}
                 </template>
+
+                <template v-slot:[`item.TriajeServicio`]="{ item }" >
+                    
+                    <span v-if="item.TriajeTipoAtencion==3"
+                        v-html="item.TriajeTipoAtencionText"
+                    ></span>
+                    <span v-else
+                        v-html="item.TriajeServicio"
+                    ></span>
+                </template>
+
                 <template v-slot:[`item.Servicio`]="{ item }" >
                     <span v-if="item.TipoAtencion==2">
                         {{ item.Servicio }}
@@ -210,8 +221,9 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdIngreso' },
-                { text: 'S.Triaje', value: 'ServicioTriaje' },
+                // { text: 'S.Triaje', value: 'ServicioTriaje' },
                 { text: 'Fecha', value: 'FechaCreacion' },
+                { text: 'Servicio Ingr.', value: 'TriajeServicio' },
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
                 { text: 'Codigo Triaje', value: 'IdTriaje' },
@@ -226,7 +238,7 @@ export default {
 
             options: {
                 page: 1,
-                itemsPerPage: 5,
+                itemsPerPage: 10,
             },
 
             totalItems: 0,
@@ -377,6 +389,3 @@ export default {
 }
 </script>
 
-<style>
-
-</style>

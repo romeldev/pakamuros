@@ -80,8 +80,9 @@ class Paciente extends ModelSIGH {
         'padreSegundoNombre',
         'padreTipoDocumento',
 
-        //new
+        // (new)
         'TieneAlergias',
+        'Alergias',
     ];
 
     protected $casts = [
@@ -114,7 +115,6 @@ class Paciente extends ModelSIGH {
 
         'madreTipoDocumento' => 'integer',
         'padreTipoDocumento' => 'integer',
-        'TieneAlergias' => 'boolean',
     ];
 
     public function getNombreMadreAttribute()

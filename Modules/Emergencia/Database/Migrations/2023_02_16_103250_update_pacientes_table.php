@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateAlergiasTable extends Migration
+class UpdatePacientesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,16 +13,12 @@ class CreateAlergiasTable extends Migration
      */
     public function up()
     {
-        Schema::create('alergias', function (Blueprint $table) {
-            $table->id('IdAlergia');
-            $table->foreignId('IdPaciente');
-            $table->text('Descripcion');
-            $table->string('Respuesta');
-        });
-
         Schema::connection('sigh')->table('Pacientes', function (Blueprint $table) {
             if( !Schema::connection('sigh')->hasColumn('Pacientes', 'TieneAlergias') ){
-                $table->boolean('TieneAlergias')->default(false);
+                $table->string('TieneAlergias')->nullable();
+            }
+            if( !Schema::connection('sigh')->hasColumn('Pacientes', 'TieneAlergias') ){
+                $table->text('Alergias')->nullable();
             }
         });
     }
@@ -34,10 +30,9 @@ class CreateAlergiasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('alergias');
-
         Schema::connection('sigh')->table('Pacientes', function (Blueprint $table) {
             $table->dropColumn('TieneAlergias');
+            $table->dropColumn('Alergias')->nullable();
         });
     }
 }

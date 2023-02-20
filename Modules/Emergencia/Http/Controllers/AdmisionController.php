@@ -22,57 +22,50 @@ class AdmisionController extends Controller
     public function index(Request $request)
     {
         $query = Atencion::with([
-            'FuenteFinanciamiento',
-            'ServicioEgreso',
             'Paciente.TipoNumeracion',
             'Estancias.Servicio',
-            'Cuenta',
+            'ServicioEgreso',
+            'FuenteFinanciamiento',
+            'Cuenta.Estado',
             'Cuenta.UsuarioCrea',
-            // 'Cuenta.UsuarioModifica',
         ])
         ->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);
 
-        if($Fecha = $request->Fecha){
-            $query->whereDate('FechaIngreso', $Fecha);
-        }
+        $query->when($request->Fecha, function($query) use($request){
+            return $query->whereDate('FechaIngreso', $request->Fecha);
+        });
 
-        if($IdServicio = $request->IdServicio){
-            $query->where('IdServicioEgreso', $IdServicio);
-        }
-        if($NroCuenta = $request->NroCuenta){
-            $query->where('IdCuentaAtencion', $NroCuenta);
-        }
+        $query->when($request->IdServicio, function($query) use($request){
+            return $query->where('IdServicioEgreso', $request->IdServicio);
+        });
 
-        if($NroDocumento = $request->NroDocumento){
-            $query->whereHas('paciente', function($query) use($NroDocumento){
-                return $query->where([
-                    'IdDocIdentidad' => 1,
-                    'NroDocumento' => $NroDocumento,
-                ]);
+        $query->when($request->NroCuenta, function($query) use($request){
+            return $query->where('IdCuentaAtencion', $request->NroCuenta);
+        });
+
+        $query->when($request->NroDocumento, function($query) use($request){
+            return $query->whereHas('Paciente', function($query) use($request){
+                return $query->where('NroDocumento', $request->NroDocumento);
             });
-        }
+        });
 
-        if($NroHistoriaClinica = $request->NroHistoriaClinica){
-            $query->whereHas('paciente', function($query) use($NroHistoriaClinica){
-                return $query->where([
-                    'NroHistoriaClinica' => $NroHistoriaClinica,
-                ]);
+        $query->when($request->NroHistoriaClinica, function($query) use($request){
+            return $query->whereHas('Paciente', function($query) use($request){
+                return $query->where('NroHistoriaClinica', $request->NroHistoriaClinica);
             });
-        }
+        });
 
-        if($ApellidosNombres = $request->ApellidosNombres){
-            $ApellidosNombres = str_replace(" ", "", $ApellidosNombres);
-            $query->whereHas('paciente', function($query) use($ApellidosNombres){
+        $query->when($request->ApellidosNombres, function($query) use($request){
+            return $query->whereHas('Paciente', function($query) use($request){
+                $ApellidosNombres = str_replace(" ", "", $request->ApellidosNombres);
                 return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
             });
-        }
-
-        $itemsPerPage = $request->itemsPerPage?? -1;
+        });
 
         $data = $query->orderBy('FechaIngreso', 'desc')
         ->orderBy('HoraIngreso', 'desc')
-        ->paginate($itemsPerPage);
+        ->paginate($request->itemsPerPage?? 10);
 
         return AtencionResource::collection($data);
     }
@@ -175,7 +168,6 @@ class AdmisionController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
-
 
     public function historiaOld(Request $request, Atencion $atencion)
     {

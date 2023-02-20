@@ -32,6 +32,9 @@ class RecetaFarm extends ModelSIGH {
         'IdEvolucion',
         'SecuenciaEstancia',
         'IdAtencion', // no necesario
+
+        // (new)
+        'Color',
     ];
 
     protected $casts = [
@@ -101,7 +104,10 @@ class RecetaFarm extends ModelSIGH {
         return $this->hasMany(RecetaDetalleFarm::class, 'idReceta', 'idReceta');
     }
 
-    
+    public function evolucion()
+    {
+        return $this->belongsTo(Evolucion::class, 'IdEvolucion', 'IdEvolucion');
+    }
 
     public function saveData($request)
     {
@@ -123,7 +129,7 @@ class RecetaFarm extends ModelSIGH {
             $this->detalles()->delete();
         }
 
-        $this->saveDetalles($request->detalles);
+        $this->saveDetalles($request->Detalles);
         // dd('RecetaFarm', $this->toArray());
         return $this;
     }

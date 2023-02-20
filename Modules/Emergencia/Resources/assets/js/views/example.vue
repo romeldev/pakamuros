@@ -1,26 +1,15 @@
 <template>
-  <div class="mt-3">
-
-    <!-- <BuscadorDiagnostico ref="BuscadorDiagnostico" />
-    <BuscadorPaciente/> -->
-    <!-- <BuscadorMedico/> -->
-    <AltaForm ref="AltaForm" />
-
-
-  </div>
+    <v-card class="mt-3 mx-auto" width="500" outlined tile flat>
+         <BuscadorDx class="mx-auto" />
+        <!-- <AltaForm ref="AltaForm" /> -->
+    </v-card>
 </template>
 
 <script>
 import AltaForm from '../components/Alta/AltaForm.vue'
-// import Speaker from './Speaker.vue'
-
-import Panel from "./../components/Panel/Panel.vue";
 
 export default {
   components: {
-    // AtencionDashboard,
-    // Speaker,
-    Panel,
     AltaForm,
   },
 
@@ -34,23 +23,20 @@ export default {
   },
 
   mounted() {
-    // this.getData()
-
-    this.$nextTick(() => {
-        this.$refs.AltaForm.openForm(423490)
-    })
-
+    // this.$nextTick(() => {
+    //     this.$refs.AltaForm.openForm(423490)
+    // })
   },
 
   methods: {
-    async getData(){
-         try {
-            const {data} = await axios.get('/repo/main/maestras')
-            console.log(data)
-        } catch (error) {
-            this.$toast('error', error.message)
-        }
-    }
+    // async getData(){
+    //      try {
+    //         const {data} = await axios.get('/repo/main/maestras')
+    //         console.log(data)
+    //     } catch (error) {
+    //         this.$toast('error', error.message)
+    //     }
+    // }
   },
 };
 </script>

@@ -1407,7 +1407,7 @@ __webpack_require__.r(__webpack_exports__);
     to: {
       name: "emer.atenciones"
     },
-    clave: "AdmisionConsultorioEmerg"
+    clave: "AtencionesE"
   }, {
     icon: "mdi-folder-account-outline",
     title: "Pacientes",

@@ -135,10 +135,9 @@ export default {
             state.alergiasLoaded = false
         },
 
-        SET_PACIENTE_TIENE_ALERGIAS: (state, value) => {
-            state.paciente.TieneAlergias = value
-
-            console.log('SET_PACIENTE_TIENE_ALERGIAS', value)
+        SET_PACIENTE_ALERGIAS: (state, value) => {
+            state.paciente.TieneAlergias = value.TieneAlergias
+            state.paciente.Alergias = value.Alergias
         },
     },
 

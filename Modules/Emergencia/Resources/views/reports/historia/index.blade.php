@@ -185,6 +185,14 @@
     </div>
 
     {{-- DIAGNOSTICOS DE INGRESO --}}
+
+    @php
+        $diagnosticosIngreso = [];
+        if($atencion->IdServicioIngreso == 299 || $atencion->IdServicioIngreso == 1359) {
+            $diagnosticosIngreso = $atencion->AtencionDiagnosticosIngreso;
+        }
+
+    @endphp
     <div class="col-xs-12" style="margin-bottom: 20px">
         @php
             $indexDx = 1;
@@ -197,7 +205,7 @@
                 <th width="30px" class="text-center">R</th>
                 <th width="100px" class="text-center">CIE-10</th>
             </tr>
-            @foreach ($atencion->AtencionDiagnosticosIngreso as $key => $AtencionDiagnostico)
+            @foreach ($diagnosticosIngreso as $key => $AtencionDiagnostico)
                 <tr>
                     <td>
                         <b style="margin-right: 10px">DX{{ $indexDx }}:</b>

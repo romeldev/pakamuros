@@ -25,13 +25,13 @@
             <v-btn title="Copiar" icon @click="onPaste()">
                 <v-icon left>mdi-content-paste</v-icon>
             </v-btn> -->
-      
+
             <v-spacer></v-spacer>
-            <v-btn color="primary"
+            <v-btn color="primary" text
                 :loading="saving"
                 @click="onSubmit"
+                v-if="!readMode"
             >
-                <v-icon left>mdi-content-save</v-icon>
                 Guardar
             </v-btn>
         </v-card-actions>
@@ -45,6 +45,10 @@ export default {
         IdEvolucion: {
             type: Number,
         },
+
+        readMode: {
+            type: Boolean,
+        }
     },
 
     data() {

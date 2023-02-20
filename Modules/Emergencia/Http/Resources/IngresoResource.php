@@ -45,8 +45,12 @@ class IngresoResource extends JsonResource
             'IdSigno' => $this->SignosVitales->IdSigno,
             'IdTriaje' => $this->Triaje->IdTriaje,
             'IdAtencion' => $this->Triaje->IdAtencion,
+            
+            'Filiacion' => $this->SisFiliacion->idSiasis? new ConsultaFiliacionSisResource($this->sisFiliacion): (object)[],
 
-            'Filiacion' => $this->sisFiliacion->idSiasis? new ConsultaFiliacionSisResource($this->sisFiliacion): (object)[]
+            'TriajeServicio' => $this->Triaje->Servicio->Nombre,
+            'TriajeTipoAtencion' => $this->Triaje->TipoAtencion,
+            'TriajeTipoAtencionText' => $this->Triaje->TipoAtencionText,
         ];
     }
 }

@@ -19,7 +19,7 @@ export default {
             icon: "mdi-file-document-outline",
             title: "Atenciones",
             to: { name: "emer.atenciones" },
-            clave: "AdmisionConsultorioEmerg",
+            clave: "AtencionesE",
         },
         {
             icon: "mdi-folder-account-outline",

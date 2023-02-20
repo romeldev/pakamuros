@@ -160,6 +160,5 @@ Route::prefix('emergencia')->group(function() {
 
 
     // ALERGIAS
-    Route::apiResource('alergias', 'AlergiaController');
-    Route::put('tiene-alergias', 'AlergiaController@updateTieneAlergias');
+    Route::put('/pacientes/{paciente}/alergias', 'PacienteController@saveAlergias');
 });

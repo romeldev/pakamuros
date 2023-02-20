@@ -27,7 +27,7 @@ class EvolucionController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        
+
 
         $data = Evolucion::where([
             'IdAtencion' => $request->IdAtencion,
@@ -78,10 +78,10 @@ class EvolucionController extends Controller
     {
         DB::beginTransaction();
         try {
-            $evolucion->deleteData();
-            return response()->json(['deleted' => true]);
+            $data = $evolucion->deleteData();
+            // return response()->json(['data' => $data]);
             DB::commit();
-            return response()->json(['deleted' => true]);
+            return response()->json(['data' => $data]);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
@@ -104,7 +104,7 @@ class EvolucionController extends Controller
         }])
         ->get()
         ->sortByDesc('evolucion.Fecha');
-        
+
         return EvolucionPrescripcionResource::collection($data);
 
 

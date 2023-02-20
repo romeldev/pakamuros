@@ -28,6 +28,7 @@ class RecetaFarmResource extends JsonResource
 
             //RELACIONES
             'Estado' => $this->Estado->Estado,
+            'EstadoColor' => $this->Estado->Color,
             'PuntoCarga' => $this->PuntoCarga->Descripcion,
 
             'Detalles' => $this->Detalles->map(function($detalle){
