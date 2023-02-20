@@ -63,6 +63,7 @@ router.beforeEach(async (to, from, next) => {
     } catch (error) {
         console.log(error)
         console.log(error.message)
+        next();
     }
 });
 

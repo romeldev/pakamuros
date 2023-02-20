@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
+use App\Models\TipoFinanciamiento;
 
 class CatalogoServicioHosp extends ModelSIGH {
 

@@ -85,6 +85,7 @@
             <v-text-field
               v-model="params.orden"
               :disabled="disables.orden"
+              @keypress.enter="searchOrdenByIdOrdenPago"
               label="N°Orden"
               dense
               outlined
@@ -196,24 +197,70 @@
               clearable
             ></v-textarea>
           </v-col>
+          <v-col cols="10">
+            <v-autocomplete
+              v-model="servicioSelected"
+              :disabled="disables.items"
+              :items="servicios"
+              ref="servicioRef"
+              label="Servicios"
+              hide-details="auto"
+              dense
+              outlined
+            ></v-autocomplete>
+          </v-col>
+          <v-col cols="2">
+            <v-text-field
+              append-outer-icon="mdi-plus-circle-outline"
+              @click:append-outer="addService"
+              @keydown.enter="addService"
+              :disabled="disables.items"
+              v-model="cantidadDefault"
+              hide-details="auto"
+              type="number"
+              dense
+              outlined
+            ></v-text-field>
+          </v-col>
         </v-row>
         <v-row>
           <v-col cols="12">
             <CSlimDataTable
               :items="form.detalles"
               :respHeaders="detallesHeader"
-            ></CSlimDataTable>
+            >
+              <template slot="Cantidad" slot-scope="{ item }">
+                <v-text-field
+                  @keyup="changeCantidad(item)"
+                  @keydown.tab="newService()"
+                  :disabled="disables.items"
+                  v-model="item.Cantidad"
+                  hide-details="auto"
+                  dense
+                ></v-text-field>
+              </template>
+              <template slot="actions" slot-scope="{ item, index }">
+                <v-btn
+                  :disabled="disables.items"
+                  @click="removeService(item, index)"
+                  color="error"
+                  x-small
+                  fab
+                  ><v-icon small>mdi-delete</v-icon></v-btn
+                >
+              </template>
+            </CSlimDataTable>
           </v-col>
         </v-row>
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn color="error" text @click="close()"> Cerrar</v-btn>
-      </v-card-actions> </v-card
-    >+
+      </v-card-actions>
+    </v-card>
     <ModalOrdenesPendientes
       ref="mdlOrdenPendRef"
-      @click:row="loadOrdenPendiente"
+      @click:row="handleOrdenPendiente"
     ></ModalOrdenesPendientes>
   </v-dialog>
 </template>
@@ -234,6 +281,8 @@ export default {
   },
   data: () => ({
     showModal: false,
+    cantidadDefault: 1,
+    servicioSelected: null,
     form: new Form({
       id: "",
       NroSerie: null,
@@ -275,16 +324,18 @@ export default {
       receta: null,
     }),
     detallesHeader: [
-      { text: "Código", value: "codigo" },
-      { text: "Descripción", value: "descripcion" },
-      { text: "Cantidad", value: "cantidad" },
-      { text: "Precio", value: "precio" },
-      { text: "Total", value: "total" },
+      { text: "Código", value: "Codigo", sortable: false },
+      { text: "Descripción", value: "Nombre", sortable: false },
+      { text: "Cantidad", value: "Cantidad", width: "5rem", sortable: false },
+      { text: "Precio", value: "PrecioUnitario", sortable: false },
+      { text: "Total", value: "Total", sortable: false },
+      { text: "", value: "actions", width: "3rem", sortable: false },
     ],
   }),
   computed: {
     ...mapGetters({
       meta: "caja/config/GET_CRUD_COMPROBANTE",
+      servicesRaw: "caja/config/GET_SERVICIOS",
       rawDocuments: "caja/opening/GET_DOCUMENTOS",
       idTipoComprobanteDefault: "caja/opening/GET_ID_TIPO_COMPROBANTE",
     }),
@@ -294,6 +345,18 @@ export default {
             (x) => x.IdTipoComprobante == this.form.IdTipoComprobante
           )
         : {};
+    },
+    servicios() {
+      //filter selected
+      let filtered = this.servicesRaw.filter(
+        (x) => !this.form.detalles.find((y) => y.IdProducto == x.IdProducto)
+      );
+      return filtered.map((x) => {
+        return {
+          value: x.IdProducto,
+          text: x.Codigo + "-" + x.Nombre,
+        };
+      });
     },
     disables() {
       let base = {
@@ -306,6 +369,7 @@ export default {
         serie: true,
         correlativo: true,
         tipFinanciamientoId: true,
+        items: false,
         receta: false,
       };
       switch (this.params.tipoOpeId) {
@@ -318,16 +382,19 @@ export default {
           break;
         case 2:
           base.orden = false;
+          base.items = true;
           break;
         case 3:
           base.serie = false;
           base.correlativo = false;
+          base.items = true;
           break;
         case 4:
           base.tipoNum = false;
           base.hc = false;
           base.nroDoc = false;
           base.cuenta = false;
+          base.items = true;
           break;
         case 5:
           base.tipFinanciamientoId = false;
@@ -343,6 +410,7 @@ export default {
     "params.tipoOpeId": {
       handler: function (newVal) {
         this.clearAll();
+        this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
         this.params.tipoOpeId = newVal;
       },
     },
@@ -351,14 +419,15 @@ export default {
     ...mapActions({
       fetchComprobanteCRUD: "caja/config/FETCH_COMPROBANTE_CRUD",
       fetchCajaCommon: "caja/config/FETCH_TO_COMMON",
+      fetchServicios: "caja/config/FETCH_SERVICIOS",
       fetchRootCommon: "FETCH_TO_COMMON",
     }),
     open(data) {
       this.showModal = true;
       this.fetchComprobanteCRUD();
       this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
-      this.getCatalogoServicios();
-      this.$nextTick(() => {});
+      this.fetchServicios();
+      //this.$nextTick(() => {});
     },
     clearAll() {
       this.form.reset();
@@ -380,16 +449,6 @@ export default {
       this.params.fillInnerJoin(paciente);
       this.form.RUC = paciente.NroDocumento;
       this.form.RazonSocial = paciente.ApellidosNombres;
-    },
-    getCatalogoServicios() {
-      this.fetchCajaCommon({
-        service: "getCatalogoServicios",
-        params: {
-          IdTipoFinanciamiento: this.params.tipFinanciamientoId,
-        },
-      }).then(({ data }) => {
-        console.log(data);
-      });
     },
     searchPaciente() {
       this.fetchCajaCommon({
@@ -415,6 +474,15 @@ export default {
         this.form.RazonSocial = paciente.ApellidosNombres;
       });
     },
+    searchOrdenByIdOrdenPago(event) {
+      let values = {
+        service: "getOrdenPendientePagoByIdOrdenPago",
+        params: { IdOrdenPago: event.target.value },
+      };
+      this.fetchCajaCommon(values).then(({ data }) => {
+        this.searchSrvOrdenPagoDetalle(data.IdOrdenPago);
+      });
+    },
     searchReceta(receta) {
       let values = {
         service: "getRecetaPedientePago",
@@ -430,15 +498,49 @@ export default {
         params: { IdPreventa: idPreventa },
       };
       this.fetchCajaCommon(values).then(({ data }) => {
-        this.form.detalles = data;
+        this.form.detalles = data.detalles;
+      });
+    },
+    searchSrvOrdenPagoDetalle(IdOrdenPago) {
+      let values = {
+        service: "getSrvOrdenPagoDetalle",
+        params: { IdOrdenPago: IdOrdenPago },
+      };
+      this.fetchCajaCommon(values).then(({ data }) => {
+        console.log(data);
+        this.form.detalles = data.detalles;
       });
     },
     loadReceta(data) {},
-    loadOrdenPendiente(data, tipo) {
+    handleOrdenPendiente(data, tipo) {
       if ((tipo = "B")) {
         this.searchFarmPreventaDetalle(data.IdPreventa);
       } else {
       }
+    },
+    addService() {
+      let service = this.servicesRaw.find(
+        (x) => x.IdProducto == this.servicioSelected
+      );
+      let cantidad = this.cantidadDefault || 1;
+      let addService = {
+        IdProducto: service.IdProducto,
+        Codigo: service.Codigo,
+        Nombre: service.Nombre,
+        Cantidad: cantidad,
+        PrecioUnitario: service.PrecioUnitario,
+        Total: service.PrecioUnitario * cantidad,
+      };
+      this.form.detalles.push(addService);
+      this.cantidadDefault = 1;
+      this.servicioSelected = null;
+      this.$refs.servicioRef.focus();
+    },
+    removeService(item, index) {
+      this.form.detalles.splice(index, 1);
+    },
+    changeCantidad(item) {
+      item.Total = item.Cantidad * item.PrecioUnitario;
     },
   },
 };

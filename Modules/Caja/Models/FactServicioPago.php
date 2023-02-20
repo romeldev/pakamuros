@@ -3,6 +3,7 @@
 namespace Modules\Caja\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 
 class FactServicioPago extends ModelSIGH {
 
@@ -26,5 +27,9 @@ class FactServicioPago extends ModelSIGH {
         'Precio' => 'float',
         'Total' => 'float',
     ];
+
+    public function servicio(){
+        return $this->belongsTo(CatalogoServicio::class, 'idProducto', 'IdProducto');
+    }
 
 }

@@ -10,16 +10,19 @@ use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
+use Modules\Caja\Http\Resources\CatalogoServiciosHosResources;
 use Modules\Caja\Http\Resources\GestionResource;
 use Modules\Caja\Http\Resources\FactOrdenBienResource;
 use Modules\Caja\Http\Resources\FactOrdenSrvResource;
 use Modules\Caja\Http\Resources\FarmPreventaResource;
 use Modules\Caja\Http\Resources\RecetaResource;
+use Modules\Caja\Http\Resources\SrvOrdenPagoResource;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaGestion;
 use Modules\Caja\Models\CajaTurno;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Caja\Models\FactOrdenServicio;
+use Modules\Caja\Models\FactOrdenServicioPago;
 use Modules\Caja\Models\FarmPreVenta;
 
 class CommonController extends Controller
@@ -132,6 +135,23 @@ class CommonController extends Controller
         }
     }
 
+    public function getOrdenPendientePagoByIdOrdenPago(Request $request)
+    {
+        $IdOrdenPago = $request->IdOrdenPago;
+        $query =  FactOrdenServicio::query();
+        $query->with('paciente', 'puntoCarga', 'servicioPago')->pendientePago()
+            ->whereHas('servicioPago', function ($q) use ($IdOrdenPago) {
+                $q->where('idOrdenPago', $IdOrdenPago)
+                    ->whereNull('idComprobantePago');
+            });
+        $record = $query->first();
+        if ($record) {
+            return response()->json(new FactOrdenSrvResource($record));
+        } else {
+            throw new \Exception("No se encontró la orden de pago.");
+        }
+    }
+
     public function getFarmPreventaDetalle(Request $request)
     {
         $IdPreventa = $request->IdPreventa;
@@ -145,6 +165,13 @@ class CommonController extends Controller
             }]);
         }])->find($IdPreventa);
         return response()->json(new FarmPreventaResource($preventaDetalles));
+    }
+
+    public function getSrvOrdenPagoDetalle(Request $request)
+    {
+        $IdOrdenPago = $request->IdOrdenPago;
+        $record = FactOrdenServicioPago::with('pagos.servicio')->find($IdOrdenPago);
+        return response()->json(new SrvOrdenPagoResource($record));
     }
 
     public function getPaciente(Request $request)
@@ -164,14 +191,16 @@ class CommonController extends Controller
         $query = CatalogoServicioHosp::with('producto')->where('Activo', 1)
             ->whereHas('producto', function ($q) {
                 $q->where('idEstado', 1);
+            })
+            ->whereHas('tipoFinanciamiento', function ($q) {
+                $q->where('GeneraPago', 1);
             });
-        isset($request->IdTipoFinanciamiento) && $query->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
         isset($request->Codigo) && $query->whereHas('producto', function ($q) use ($request) {
             $q->where('Codigo', $request->codigo);
         });
         isset($request->Descripcion) && $query->whereHas('producto', function ($q) use ($request) {
             $q->where('Nombre', 'like', '%' . $request->Descripcion . '%');
         });
-        return $query->get();
+        return response()->json(CatalogoServiciosHosResources::collection($query->get()));
     }
 }

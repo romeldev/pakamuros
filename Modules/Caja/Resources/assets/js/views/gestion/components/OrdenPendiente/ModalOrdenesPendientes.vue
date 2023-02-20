@@ -114,6 +114,7 @@ export default {
     },
     readData(data, tipo) {
       this.$emit("click:row", data, tipo);
+      this.showModal = false;
     },
     searchPaciente() {
       let value = this.filters.historiaClinica;
