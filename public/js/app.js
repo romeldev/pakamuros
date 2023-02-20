@@ -34186,6 +34186,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   }),
   methods: {
+    printEvolucion: function printEvolucion() {
+      window.open("/emergerencia/evoluciones/".concat(this.form.IdEvolucion, "/historia"), '_blank');
+    },
     getConsultaAsEvolucion: function getConsultaAsEvolucion() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -84970,8 +84973,12 @@ var render = function render() {
     }
   }, [_vm._v("Limpiar")]) : _vm._e(), _vm._v(" "), _vm.form.IdEvolucion ? _c("v-btn", {
     attrs: {
-      color: "info",
-      loading: _vm.saving
+      color: "info"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.printEvolucion();
+      }
     }
   }, [_vm._v("Historia")]) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.action == "edit" ? _c("v-btn", {
     attrs: {

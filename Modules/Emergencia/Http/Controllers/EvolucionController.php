@@ -161,13 +161,21 @@ class EvolucionController extends Controller
         return RecetaPreviaDetalleResource::collection(($data));
     }
 
-    public function generateIndicaciones(Evolucion $evolucion)
+    public function historia(Evolucion $evolucion)
     {
-        dd('generateIndicaciones');
-    }
 
-    public function updateIndicaciones(Evolucion $evolucion)
-    {
-        dd('updateIndicaciones');
+        dd($evolucion->toArray());
+        
+        // $viewHeader = view('emergencia::reports.common.header')->render();
+        // return $viewHeader;
+
+        $view = view('emergencia::reports.evolucion.index', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        // $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
     }
 }
