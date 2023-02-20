@@ -43,7 +43,8 @@ class RecetaDiariaResource extends JsonResource
             'tipoServicioText' => $this->TipoServicioText,
             'tipoServicioColor' => $this->TipoServicioColor,
             'estado' => ['nombre' => $this->REstado, 'color' => $RestadoColor],
-            'estadoText' => $this->REstado
+            'estadoText' => $this->REstado,
+            'fuenteFinanciamiento' => $this->fuenteFinanciamiento,
         ];
     }
 }

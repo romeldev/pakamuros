@@ -62,11 +62,13 @@ class RecetaDiariaController extends Controller
               CASE WHEN [FMEMP].IdEmpleado IS NOT NULL THEN
                         CONCAT(FMEMP.ApellidoPaterno, ' ',FMEMP.ApellidoMaterno, ' ',FMEMP.Nombres)
               END AS dispensador,
+              FRCATFF.Descripcion AS fuenteFinanciamiento,
               FM.fechaCreacion
             ")
             // ->with(['movimiento.venta', 'insumo'])
             ->leftJoin('RecetaEstados AS FRE', 'FRC.idEstado', '=', 'FRE.idEstado')
             ->leftJoin('Atenciones as FRCAT', 'FRC.idCuentaAtencion', '=', 'FRCAT.IdCuentaAtencion')
+            ->leftJoin('FuentesFinanciamiento as FRCATFF', 'FRCAT.idFuenteFinanciamiento', '=', 'FRCATFF.IdFuenteFinanciamiento')
             ->LeftJoin('TiposServicio AS FRTS', 'FRCAT.IdTipoServicio', '=', 'FRTS.IdTipoServicio')
             ->leftJoin('Pacientes AS FRP', 'FRCAT.IdPaciente', '=', 'FRP.IdPaciente')
             ->leftJoin('Servicios as FRSER', 'FRC.idServicioReceta', '=', 'FRSER.IdServicio')
@@ -141,6 +143,9 @@ class RecetaDiariaController extends Controller
             ],
             [
                 'text' => "N°Cuenta", 'value' => "idAtencion",
+            ],
+            [
+                'text' => "FF", 'value' => "fuenteFinanciamiento",
             ],
             [
                 'text' => "Estado", 'value' => "estadoText",
