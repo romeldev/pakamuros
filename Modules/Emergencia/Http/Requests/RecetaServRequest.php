@@ -26,11 +26,11 @@ class RecetaServRequest extends FormRequest
             'IdMedico' => 'required',
             'IdCuenta' => 'required',
             'IdPuntoCarga' => 'required',
-            'detalles' => 'required|array|min:1',
-            'detalles.*.IdItem' => 'required',
-            'detalles.*.IdDiagnostico' => 'required',
-            'detalles.*.Cantidad' => 'required|integer|gt:0',
             'IdEvolucion' => 'nullable|integer',
+            'Detalles' => 'required|array|min:1',
+            'Detalles.*.IdItem' => 'required',
+            'Detalles.*.IdDiagnostico' => 'required',
+            'Detalles.*.Cantidad' => 'required|integer|gt:0',
         ];
         return $rules;
     }

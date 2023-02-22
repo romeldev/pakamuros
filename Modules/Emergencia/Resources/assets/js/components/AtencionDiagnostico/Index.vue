@@ -1,15 +1,13 @@
 <template>
     <div>
         <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"
-            :IdAtencion="IdAtencion"
-            :IdClasificacion="IdClasificacion"
-            :IdVisitaMedica="IdVisitaMedica"
+            :readMode="readMode"
         />
 
         <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)"
-            :IdAtencion="IdAtencion"
             :IdClasificacion="IdClasificacion"
-            :IdVisitaMedica="IdVisitaMedica"
+            :IdAtencion="IdAtencion"
+            :readMode="readMode"
         />
     </div>
 </template>
@@ -17,14 +15,13 @@
 <script>
 
 import ResourceForm from './AtencionDiagnosticoForm.vue'
-
 import ResourceList from './AtencionDiagnosticoList.vue'
-
-import {mapState} from 'vuex'
 
 export default {
     props: {
         IdClasificacion: { type: Number },
+        IdAtencion: { type: Number },
+        readMode: { type: Boolean },
     },
 
     components: {
@@ -34,14 +31,8 @@ export default {
 
     data() {
         return {
-            IdVisitaMedica: null,
-        }
-    },
 
-    computed: {
-         ...mapState({
-            IdAtencion: (state) => state.emergencia.atencion.IdAtencion,
-        }),
+        }
     },
 }
 </script>

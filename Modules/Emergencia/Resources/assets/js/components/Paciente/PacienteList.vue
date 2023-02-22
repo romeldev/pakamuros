@@ -1,17 +1,36 @@
 <template>
-    <v-card outlined>
+    <v-card outlined class="mt-2">
         <v-card-title>
             <v-row>
                 <v-col cols="12" class="d-flex">
                     <v-icon left>{{icon}}</v-icon>
                     {{ title }}
-                    <v-btn left icon class="ml-3" @click="onSearch()">
-                        <v-icon>mdi-magnify</v-icon>
-                    </v-btn>
-
                     <v-spacer></v-spacer>
-                    <v-btn color="primary"
-                        small
+                    <!-- <v-text-field dense outlined
+                        type="search"
+                        placeholder="Buscar filtro"
+                        v-model="form.BuscarTexto"
+                        hide-details="auto"
+                        :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')"
+                        @search="getData()"
+                        class="input-prepend"
+                    >
+                        <template #prepend>
+                            <div style="width: 150px;">
+                                <v-select dense outlined
+                                    :items="filters"
+                                    placeholder="Filtro"
+                                    v-model="form.BuscarPor"
+                                    hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')"
+                                    :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"
+                                ></v-select>
+                            </div>
+                        </template>
+                    </v-text-field> -->
+                    <v-btn color="primary" rounded small
                         @click="clickCrud('create', null, null)"
                         v-if="!selector"
                     >
@@ -29,14 +48,14 @@
                     <v-row>
                         <!-- NroDocumento -->
                         <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 type="search"
                                 label="N° Documento"
                                 v-model="form.NroDocumento"
                                 hide-details="auto"
                                 :error="form.errors.has('NroDocumento')"
                                 :error-messages="form.errors.get('NroDocumento')"
-                                @search="onSearch()"
+                                @search="getData()"
                                 ref="NroDocumento"
                                 autofocus
                             ></v-text-field>
@@ -44,27 +63,27 @@
 
                         <!-- NroHistoriaClinica -->
                         <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 type="search"
                                 label="N° Historia"
                                 v-model="form.NroHistoriaClinica"
                                 hide-details="auto"
                                 :error="form.errors.has('NroHistoriaClinica')"
                                 :error-messages="form.errors.get('NroHistoriaClinica')"
-                                @search="onSearch()"
+                                @search="getData()"
                             ></v-text-field>
                         </v-col>
 
                         <!-- AppelidosNombres -->
                         <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 type="search"
                                 label="Apellidos"
                                 v-model="form.AppelidosNombres"
                                 hide-details="auto"
                                 :error="form.errors.has('AppelidosNombres')"
                                 :error-messages="form.errors.get('AppelidosNombres')"
-                                @search="onSearch()"
+                                @search="getData()"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -78,9 +97,9 @@
                 :items="items"
                 disable-sort
                 disable-filtering
+                disable-pagination
+                hide-default-footer
                 :loading="loading"
-                :options.sync="options"
-                :server-items-length="totalItems"
                 mobile-breakpoint="0"
             >
                 <template v-slot:[`item.FechaNacimiento`]="{ item }" >
@@ -101,6 +120,23 @@
                 </template>
             </v-data-table>
         </v-card-text>
+        <v-card-actions>
+            <div style="width: 120px;">
+                <v-select dense outlined
+                    v-model="itemsPerPage"
+                    :items="[10, 25, 50, 100]"
+                    label="Item por pagina"
+                    hide-details="auto"
+                    @change="getData()"
+                ></v-select>
+            </div>
+            <v-pagination class="mx-auto"
+                v-model="page"
+                :length="pageCount"
+                total-visible="7"
+                @input="getData(false)"
+            ></v-pagination>
+        </v-card-actions>
     </v-card>
 </template>
 
@@ -120,42 +156,36 @@ export default {
                 NroDocumento: null,
                 NroHistoriaClinica: null,
                 AppelidosNombres: null,
+                // BuscarPor: 'NroDocumento', //NroDocumento, NroHistoria, AppelidosNombres
             }),
+
+            filters: [
+                {value: 'NroDocumento', text: 'Documento' },
+                {value: 'NroHistoria', text: 'Historia' },
+                {value: 'Apellidos', text: 'Apellidos' },
+                {value: 'Nombres', text: 'Nombres' },
+            ],
 
             headers: [
                 { text: 'Historia', value: 'NroHistoriaClinica' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
                 { text: 'Doc.ID', value: 'DocIdentidad' },
                 { text: 'N° Documento', value: 'NroDocumento' },
-                { text: 'Ficha Familiar', value: 'FichaFamiliar' },
+                // { text: 'Ficha Familiar', value: 'FichaFamiliar' },
                 { text: 'F.Nacimiento', value: 'FechaNacimiento' },
-                { text: 'Tipo', value: 'DescripcionTipoNumeracion' },
+                // { text: 'Tipo', value: 'DescripcionTipoNumeracion' },
             ],
 
             items: [],
 
-            meta: { },
-
-            options: {
-                page: 1,
-                itemsPerPage: 10,
-            },
-            totalItems: 0,
+            page: 1,
+            pageCount: 0,
+            itemsPerPage: 10,
 
             loadItemsAtFirstTime: false,
         }
     },
 
-    watch: {
-        options: {
-            deep: true,
-            handler (value, oldValue) {
-                if( value != oldValue ) {
-                    this.getData()
-                }
-            },
-        },
-    },
 
     mounted() {
         // this.getData()
@@ -202,24 +232,18 @@ export default {
             }
         },
 
-        async getData() {
-            if(!this.loadItemsAtFirstTime){
-                this.loadItemsAtFirstTime = true
-                return
-            }
-
-            // console.log('_getData with page', this.options.page)
-
+        async getData(resetPage=true) {
+            if(resetPage) this.page = 1
             try {
                 this.loading = true
                 const params = {
                     ...this.form.data(),
-                    page: this.options.page,
-                    itemsPerPage: this.options.itemsPerPage,
+                    page: this.page,
+                    itemsPerPage: this.itemsPerPage,
                 }
                 const {data} = await this.form.get('/emergencia/pacientes', {params})
                 this.items = data.data
-                this.totalItems = data.meta.total
+                this.pageCount = data.meta.last_page
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -242,6 +266,8 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 </style>

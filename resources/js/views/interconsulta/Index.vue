@@ -5,9 +5,7 @@
         />
 
         <ResourceList ref="ResourceList"
-            @click:crud="$refs.ResourceForm.openForm($event)"
-            @click:open-respuesta="$refs.InterconsultaRespuestaForm.openForm($event)"
-            @click:open-atencion="$refs.InterconsultaAtencionForm.openForm($event)"
+            @click:open-respuesta="$refs.ResourceForm.openForm($event)"
         />
 
     </div>

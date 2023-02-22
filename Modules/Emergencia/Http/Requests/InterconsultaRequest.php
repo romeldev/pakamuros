@@ -22,8 +22,9 @@ class InterconsultaRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'FechaSolicitud'=> 'nullable|date',
+            'IdEvolucion'=> 'required|integer',
             'IdAtencion'=> 'required|integer',
+            'FechaSolicitud'=> 'nullable|date',
             'IdPaciente'=> 'required|integer',
             'IdServicio'=> 'required|integer',
             'IdEspecialidadSolicitante'=> 'required|integer',
@@ -31,12 +32,9 @@ class InterconsultaRequest extends FormRequest
             'IdEspecialidadSolicitada'=> 'required|integer',
             'Resumen'=> 'required|string',
             'IdMotivoInterconsulta'=> 'required|integer',
-            'diagnosticos'=> 'required|array|min:1',
-            'diagnosticos.*.IdDiagnostico'=> 'required|integer',
-            // 'diagnosticos.*.IdSubclasificacionDx'=> 'required|integer',
-            'diagnosticos.*.Tipo'=> 'required|integer|in:1,2',
-
-            'IdEvolucion'=> 'required|integer',
+            'Diagnosticos'=> 'required|array|min:1',
+            'Diagnosticos.*.IdDiagnostico'=> 'required|integer',
+            'Diagnosticos.*.Tipo'=> 'required|integer|in:1,2',
         ];
 
         return $rules;

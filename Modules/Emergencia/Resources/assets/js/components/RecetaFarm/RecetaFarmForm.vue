@@ -192,7 +192,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-file-document-outline',
+            icon: 'mdi-pill',
             title: 'RECETA - MEDICAMENTOS',
             dialog: false,
             saving: false,

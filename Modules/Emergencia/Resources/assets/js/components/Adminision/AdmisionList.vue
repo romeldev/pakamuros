@@ -8,7 +8,7 @@
             </v-btn> -->
             <v-spacer></v-spacer>
             <!-- <v-btn color="info" small @click="consultaSIS()" class="mr-3"> Consulta SIS</v-btn> -->
-            <v-btn color="primary" small @click="clickCrud('create', null, null)">
+            <v-btn color="primary" small @click="clickCrud('create', null, null)" rounded>
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn>

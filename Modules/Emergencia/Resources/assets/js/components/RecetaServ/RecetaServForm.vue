@@ -133,7 +133,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-file-document-outline',
+            icon: 'mdi-ab-testing',
             title: 'SOLICITUD',
             dialog: false,
             saving: false,

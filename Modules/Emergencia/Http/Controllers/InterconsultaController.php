@@ -26,7 +26,13 @@ class InterconsultaController extends Controller
             'InterconsultaDiagnosticos.Diagnostico',
             'InterconsultaDiagnosticos.SubclasificacionDx',
         ])
-        ->get();
+        ->when($request->IdEspecialidad, function ($query) use ($request) {
+            return $query->where('IdEspecialidadSolicitada', $request->IdEspecialidad);
+        })
+        ->when($request->Fecha, function ($query) use ($request) {
+            return $query->whereDate('FechaSolicitud', $request->Fecha);
+        })
+        ->paginate($request->itemsPerPage?? 10);
 
         return InterconsultaResource::collection($data);
     }

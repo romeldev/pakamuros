@@ -5,8 +5,7 @@
         </v-col>
 
         <v-col cols="12" sm="6">
-            Diagnostico de ingreso
-            
+            <AtencionDiagnosticos :IdAtencion="atencion.IdAtencion" :IdClasificacion="2" :readMode="false"/>
         </v-col>
 
         <v-col cols="12">
@@ -26,6 +25,7 @@ export default {
         AtencionDiagnosticos,
         AtencionEmergencia,
         TriajeIngreso,
+        AtencionDiagnosticos,
     },
 
     data() {

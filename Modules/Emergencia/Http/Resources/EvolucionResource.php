@@ -34,6 +34,12 @@ class EvolucionResource extends JsonResource
             'Otros' => $this->Otros,
             'Evolucion' => $this->Evolucion,
 
+            'Motivo' => $this->Motivo,
+            'TiempoEnfermedad' => $this->TiempoEnfermedad,
+            'Relato' => $this->Relato,
+            'Antecedentes' => $this->Antecedentes,
+            'Secuencia' => $this->Secuencia,
+
             // RELACIONES
             'Servicio' => $this->servicio->Nombre,
             'Medico' => $this->medico->empleado->ApellidosNombres,

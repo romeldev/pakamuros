@@ -129,6 +129,11 @@ Route::group(['prefix' => 'buscar'], function () {
     Route::get('dx', 'BuscarController@buscarDx');
 });
 
+Route::group(['prefix' => 'buscarV2'], function () {
+    Route::get('catalogo/servicios', 'BuscarV2Controller@buscarCatalogoServicios');
+    // Route::get('catalogo/medicamentos', 'BuscarV2Controller@buscarCatalogoMedicamentos');
+    // Route::get('catalogo/paquetes', 'BuscarV2Controller@buscarCatalogoPaquetes');
+});
 
 Route::group(['prefix' => 'api/sis', 'namespace' => 'SSis'], function () {
     Route::post('filiacion/buscarNroContrato', 'SisFiliacionController@buscarNroContrato');

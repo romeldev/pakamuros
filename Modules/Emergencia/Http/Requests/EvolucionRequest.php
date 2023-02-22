@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
 
 class EvolucionRequest extends FormRequest
@@ -34,8 +35,17 @@ class EvolucionRequest extends FormRequest
             'EFGeneral' => 'required',
         ];
 
-        //validar que almenos dos items del examen fisico esten llenos
+        // if($this->IdAtencion && $atencion=Atencion::find($this->IdAtencion)) {
+        //     if($atencion->evoluciones()->count()==0) {
+        //         $rules['Motivo'] = 'required';
+        //         $rules['TiempoEnfermedad'] = 'required';
+        //         $rules['Relato'] = 'required';
+        //         $rules['Antecedentes'] = 'required';
+        //         $rules['Secuencia'] = 'required';
+        //     }
+        // }
 
+        //validar que almenos dos items del examen fisico esten llenos
         if($this->someOneEF()==0) {
             $rules['ExamenFisico'] = 'required';
         }

@@ -16,6 +16,7 @@ class InterconsultaResource extends JsonResource
     {
         return [
             'IdInterconsulta' => $this->IdInterconsulta,
+            'IdEvolucion' => $this->IdEvolucion,
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
             'Estado' => $this->Estado,
@@ -43,7 +44,7 @@ class InterconsultaResource extends JsonResource
             'MotivoInterconsulta' => $this->MotivoInterconsulta->Descripcion,
             'TipoInterconsulta' => $this->TipoInterconsulta->Descripcion,
 
-            'diagnosticos' => $this->interconsultaDiagnosticos->map(function($interconsultaDiagnostico){
+            'Diagnosticos' => $this->interconsultaDiagnosticos->map(function($interconsultaDiagnostico){
                 return [
                     "IdDiagnostico" => $interconsultaDiagnostico->IdDiagnostico,
                     "Diagnostico" => $interconsultaDiagnostico->diagnostico->Descripcion,

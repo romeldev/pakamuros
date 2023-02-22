@@ -156,6 +156,7 @@ class Ingreso extends ModelBase {
         $this->IdSiaSis = $request->IdSiaSis;
         // PACIENTE
         $this->IdDocIdentidad = $request->IdDocIdentidad;
+        // $this->IdDocIdentidad = 1;
         $this->NroDocumento = $request->NroDocumento;
         $this->ApellidoPaterno = $request->ApellidoPaterno;
         $this->ApellidoMaterno = $request->ApellidoMaterno;

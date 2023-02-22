@@ -15,9 +15,9 @@
                 <template v-slot:[`item.Diagnostico`]="{ item, index }" >
                     <span
                         :class="{
-                            'input-invalid': form.errors.has(`diagnosticos.${index}.IdDiagnostico`)
+                            'input-invalid': form.errors.has(`Diagnosticos.${index}.IdDiagnostico`)
                         }"
-                        :title="form.errors.get(`diagnosticos.${index}.IdDiagnostico`) || '' "
+                        :title="form.errors.get(`Diagnosticos.${index}.IdDiagnostico`) || '' "
                         v-html="item.Diagnostico"
                     ></span>
                 </template>
@@ -27,9 +27,9 @@
                         v-model="item.IdSubclasificacionDx"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`diagnosticos.${index}.IdSubclasificacionDx`)
+                            'input-invalid': form.errors.has(`Diagnosticos.${index}.IdSubclasificacionDx`)
                         }"
-                        :title="form.errors.get(`diagnosticos.${index}.IdSubclasificacionDx`) || '' "
+                        :title="form.errors.get(`Diagnosticos.${index}.IdSubclasificacionDx`) || '' "
                     >
                         <option :value="null">Select</option>
                         <option
@@ -48,7 +48,7 @@
                 </template>
             </v-data-table>
 
-            <error-message :message="form.errors.get(`diagnosticos`)"></error-message>
+            <error-message :message="form.errors.get(`Diagnosticos`)"></error-message>
         </v-card-text>
     </v-card>
 </template>
@@ -75,7 +75,7 @@ export default {
 
     computed: {
         _diagnosticos() {
-            return this.form.diagnosticos.filter(x => x.Tipo == this.Tipo)
+            return this.form.Diagnosticos.filter(x => x.Tipo == this.Tipo)
         }
     },
 
@@ -92,19 +92,19 @@ export default {
         },
 
         removeItem(item, index){
-            const deleteIndex = this.form.diagnosticos.findIndex(x => x.IdDiagnostico == item.IdDiagnostico && x.Tipo == this.Tipo)
-            this.form.diagnosticos.splice(deleteIndex, 1)
+            const deleteIndex = this.form.Diagnosticos.findIndex(x => x.IdDiagnostico == item.IdDiagnostico && x.Tipo == this.Tipo)
+            this.form.Diagnosticos.splice(deleteIndex, 1)
         },
 
         addItem(item){
-            const foundItem = this.form.diagnosticos.find(x => x.IdDiagnostico == item.IdDiagnostico && x.Tipo == this.Tipo)
+            const foundItem = this.form.Diagnosticos.find(x => x.IdDiagnostico == item.IdDiagnostico && x.Tipo == this.Tipo)
 
             if(foundItem) {
                 this.$toast('warning', 'El diagnostico ya fue agregado.')
                 return false
             }
 
-            this.form.diagnosticos.push(item)
+            this.form.Diagnosticos.push(item)
         }
     }
 }

@@ -1402,7 +1402,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "AdmisionConsultorioEmerg"
   }, {
-    icon: "mdi-file-document-outline",
+    icon: "mdi-clipboard-file-outline ",
     title: "Atenciones",
     to: {
       name: "emer.atenciones"
@@ -1487,8 +1487,8 @@ __webpack_require__.r(__webpack_exports__);
   clave: "SG",
   title: "Interconsulta",
   items: [{
-    icon: "mdi-handshake",
-    title: "Interconsulta",
+    icon: "mdi-folder-arrow-left-outline",
+    title: "Solicitudes",
     to: {
       name: "interconsultas"
     },

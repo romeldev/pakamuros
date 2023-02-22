@@ -62,30 +62,17 @@ use Modules\Emergencia\Events\NuevaSolicitudInterconsulta;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Negocios\AtencionAdmin;
 use Carbon\Carbon;
+use Modules\Emergencia\Events\HandleInterconsulta;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $estancias = Estancia::whereDate('FechaOcuacion', '2023-02-2023');
+        $interconsulta = Interconsulta::first();
 
+        $x = HandleInterconsulta::dispatch($interconsulta, 'delete');
 
-        dd($estancias->toArray());
-
-
-
-        $servicios = Servicio::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
-        ->where('EsObservacionEmergencia', true)
-        ->whereHas('Camas')
-        ->with([
-            'Camas.TipoCama',
-            'Camas.EstadoCama',
-            'Camas.CondicionOcupacion',
-        ])
-        ->get()
-        ;
-
-        dd($servicios->toArray());
+        dd($x);
     }
 
     public function buscarCuentasEmergSinAltaYVariasEstancias()
