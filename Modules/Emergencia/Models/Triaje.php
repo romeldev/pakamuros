@@ -147,18 +147,18 @@ class Triaje extends ModelBase {
             $this->IdCama = $request->IdCama;
         }
 
-        $this->TiempoEfermedad = $request->TiempoEfermedad;
-        $this->Relato = $request->Relato;
-        $this->Antecedentes = $request->Antecedentes;
-        $this->EFGeneral = $request->EFGeneral;
-        $this->EFRespiratorio = $request->EFRespiratorio;
-        $this->EFCardiovascular = $request->EFCardiovascular;
-        $this->EFAbdomen = $request->EFAbdomen;
-        $this->EFNeurologico = $request->EFNeurologico;
-        $this->EFGentourinario = $request->EFGentourinario;
-        $this->EFLocomotor = $request->EFLocomotor;
-        $this->Otros = $request->Otros;
-        $this->Evolucion = $request->Evolucion;
+        // $this->TiempoEfermedad = $request->TiempoEfermedad;
+        // $this->Relato = $request->Relato;
+        // $this->Antecedentes = $request->Antecedentes;
+        // $this->EFGeneral = $request->EFGeneral;
+        // $this->EFRespiratorio = $request->EFRespiratorio;
+        // $this->EFCardiovascular = $request->EFCardiovascular;
+        // $this->EFAbdomen = $request->EFAbdomen;
+        // $this->EFNeurologico = $request->EFNeurologico;
+        // $this->EFGentourinario = $request->EFGentourinario;
+        // $this->EFLocomotor = $request->EFLocomotor;
+        // $this->Otros = $request->Otros;
+        // $this->Evolucion = $request->Evolucion;
 
         $this->save();
         $this->saveDiagnosticos($request->diagnosticos);
