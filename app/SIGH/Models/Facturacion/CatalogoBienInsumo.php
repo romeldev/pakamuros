@@ -7,7 +7,6 @@ use App\SIGH\Models\Farmacia\Saldo;
 
 class CatalogoBienInsumo extends ModelSIGH
 {
-
     protected $table = 'FactCatalogoBienesInsumos';
 
     protected $primaryKey = 'IdProducto';

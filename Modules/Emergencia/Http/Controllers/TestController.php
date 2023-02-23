@@ -50,6 +50,10 @@ use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\RecetaM;
 use App\SIGH\Models\Common\RecetaP;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
+use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
+use App\SIGH\Models\Facturacion\CatalogoPaqueteFarmDetalle;
+use App\SIGH\Models\Facturacion\CatalogoPaqueteServ;
+use App\SIGH\Models\Facturacion\CatalogoPaqueteServDetalle;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\DietaConsistencia;
 use App\SIGH\Models\Maestra\Edad;
@@ -68,11 +72,31 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $interconsulta = Interconsulta::first();
+        // buscar medicamentos por farmacia
 
-        $x = HandleInterconsulta::dispatch($interconsulta, 'delete');
+        $IdFarmacia = 8;
 
-        dd($x);
+
+        $medicamentos = CatalogoBienInsumo::where('Nombre', 'like', '%amoxicilina%')
+        ->whereHas('saldos', function($query) use($IdFarmacia) {
+            return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+                return $query->where([
+                    'idTipoLocales' => 'F',
+                    'idAlmacen' => $IdFarmacia,
+                ]);
+            });
+        })
+        ->with(['saldos' => function($query) use($IdFarmacia) {
+            return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+                return $query->where([
+                    'idTipoLocales' => 'F',
+                    'idAlmacen' => $IdFarmacia,
+                ]);
+            });
+        }])
+        ->get();
+
+        dd($medicamentos->toArray());
     }
 
     public function buscarCuentasEmergSinAltaYVariasEstancias()

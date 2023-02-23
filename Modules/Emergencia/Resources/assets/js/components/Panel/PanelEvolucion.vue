@@ -57,7 +57,7 @@ export default {
                 { text: 'Prescripcion', href: 'tab-prescripciones', icon: 'mdi-prescription' },
                 { text: 'Dietas', href: 'tab-dietas', icon: 'mdi-food' },
                 { text: 'Medicamentos', href: 'tab-medicamentos', icon: 'mdi-pill' },
-                { text: 'Apoyo Diagnostico', href: 'tab-procedimientos', icon: 'mdi-ab-testing' },
+                { text: 'Apoyo Diagnostico', href: 'tab-procedimientos', icon: 'mdi-water' },
                 { text: 'Interconsultas', href: 'tab-interconsultas', icon: 'mdi-handshake' },
             ],
         }
@@ -86,8 +86,6 @@ export default {
                 this.$store.commit('emergencia/evolucion/SET_EVOLUCION', value)
             }
         },
-
-
     },
 
     watch: {
