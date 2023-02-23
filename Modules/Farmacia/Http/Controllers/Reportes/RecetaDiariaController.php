@@ -51,9 +51,10 @@ class RecetaDiariaController extends Controller
         $date_end = $periodo->end;
         $query = DB::connection('sqlsrv_sigh')->table('RecetaCabecera AS FRC')
             ->selectRaw("FRC.idReceta as idRecetaRaw,FRC.FechaReceta,FRE.idEstado as RidEstado,FRE.Estado as REstado, FMV.*, TC.Concepto as tipoConcepto,
-            FO.descripcion AS origen, FD.descripcion AS destino,
+              FO.descripcion AS origen, FD.descripcion AS destino,
               FM.idEstadoMovimiento, FM.DocumentoNumero AS nroDoc,
               CONCAT(FRP.ApellidoPaterno, ' ',FRP.ApellidoMaterno, ' ',FRP.PrimerNombre, ' ', FRP.SegundoNombre) AS paciente,
+              FRP.Telefono,
               FRSER.Nombre AS servicioIngreso,FRTS.Descripcion AS TipoServicioText, FRTS.Color AS TipoServicioColor,
               [FMV].tipoVenta AS tipoOperacion,FRC.idCuentaAtencion AS idCuentaAtencionCust,
               CASE WHEN [FRMED].IdEmpleado IS NOT NULL THEN
@@ -140,6 +141,9 @@ class RecetaDiariaController extends Controller
             ],
             [
                 'text' => "Paciente", 'value' => "pacienteName",
+            ],
+            [
+                'text' => "Telefono", 'value' => "telefono",
             ],
             [
                 'text' => "N°Cuenta", 'value' => "idAtencion",

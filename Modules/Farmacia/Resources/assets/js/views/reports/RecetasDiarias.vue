@@ -198,6 +198,12 @@ export default {
         value: "pacienteName",
       },
       {
+        text: "Telefono",
+        align: "start",
+        sortable: false,
+        value: "telefono",
+      },
+      {
         text: "N°Cuenta",
         align: "start",
         sortable: false,
