@@ -36,6 +36,7 @@ Route::prefix('caja')->group(function() {
     Route::group(['prefix' => 'document'], function () {
         Route::get('print/{doc}/{format}', 'GestionController@document');
         Route::post('registrar-notacredito', 'DocumentController@registrarNotaCredito');
+        Route::post('store', 'DocumentController@store');
     });
 });
 

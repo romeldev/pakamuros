@@ -5,9 +5,11 @@ namespace Modules\Caja\Http\Controllers;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionController;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionFarmaciaController;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
+use App\SIGH\Models\Caja\ComprobantePago;
 use Carbon\Carbon;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
+use Modules\Caja\Http\Requests\ComprobanteStoreRequest;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaDevoluciones;
 
@@ -74,5 +76,12 @@ class DocumentController extends Controller
             throw $e;
             response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function store(ComprobanteStoreRequest $request)
+    {
+        $serie = $request->serie;
+        dd($request->all());
+        $comprobante = ComprobantePago::whereSeries();
     }
 }

@@ -178,7 +178,7 @@ export default {
             ImporteExonerado: 0,
             PagoCuenta: 0,
             SubTotal: 0,
-            IGC: 0,
+            IGV: 0,
             Total: 0,
             Efectivo: 0,
             FechaCobranza: null,
@@ -493,10 +493,13 @@ export default {
         },
         save() {
             if (this.form.detalles.length == 0) {
-                this.$store.dispatch("SHOW_ERROR", "No hay ningun servicio/producto agregado");
-                return;
-
+                return this.$store.dispatch("SHOW_ERROR", "No hay ningun servicio/producto agregado");
             }
+            this.form.NroSerie = this.comprobante.NroSerie;
+            this.form.NroComprobante = this.comprobante.NroDocumento;
+            this.form.post("/caja/document/store").then(({ data }) => {
+                console.log(data);
+            });
         }
     },
 };
