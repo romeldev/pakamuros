@@ -100,6 +100,7 @@ if (!function_exists('dateFormat')) {
 if (!function_exists('moneyFormat')) {
     function moneyFormat($precio)
     {
+        $precio = (float) $precio;
         return  $precio ? number_format($precio, 2) : $precio;
     }
 }

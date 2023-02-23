@@ -60,13 +60,13 @@ export default {
       },
       {
         text: "HC",
-        value: "hc",
+        value: "NroHistoriaClinica",
         align: "start",
         sortable: false,
       },
       {
         text: "Paciente",
-        value: "pacienteText",
+        value: "PacienteText",
         align: "start",
         sortable: false,
       },

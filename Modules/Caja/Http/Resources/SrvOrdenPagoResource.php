@@ -22,6 +22,7 @@ class SrvOrdenPagoResource extends JsonResource
             'FechaCreacion'        => dateFormat($this->FechaCreacion, 'Y-m-d H:i:s'),
             'IdUsuario'            => $this->IdUsuario,
             'IdEstadoFacturacion'  => $this->IdEstadoFacturacion,
+            'Total'                => moneyFormat($this->TotalPagar),
             'IdUsuarioExonera'     => $this->idUsuarioExonera,
             'detalles'             => SrvOrdenPagoDetalleResource::collection($this->pagos),
         ];

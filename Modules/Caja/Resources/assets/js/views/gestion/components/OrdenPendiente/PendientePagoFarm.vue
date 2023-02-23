@@ -26,7 +26,7 @@ export default {
     filtersComputed() {
       let filters = {
         service: "getOrdenesPendientesPago",
-        tipo: "B",
+        tipo: "F",
       };
       return Object.assign( filters, this.filters);
     },
@@ -54,13 +54,13 @@ export default {
       },
       {
         text: "HC",
-        value: "hc",
+        value: "NroHistoriaClinica",
         align: "start",
         sortable: false,
       },
       {
         text: "Paciente",
-        value: "pacienteText",
+        value: "PacienteText",
         align: "start",
         sortable: false,
       },

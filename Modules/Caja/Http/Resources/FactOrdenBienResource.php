@@ -19,24 +19,24 @@ class FactOrdenBienResource extends JsonResource
         $paciente = needle($this->paciente);
         $abrv = strtoupper(substr($this->puntoCarga->Descripcion, 0, 1));
         return [
-            'Nro_PreVta' => $this->idPreventa.$abrv,
-            'FechaCreacion' => dateFormat($this->FechaCreacion, 'Y-m-d'),
-            'IdComprobantePago' => $this->idComprobantePago,
-            'IdCuentaAtencion' => $this->idCuentaAtencion,
-            'IdEstadoFacturacion' => $this->idEstadoFacturacion,
-            'IdOrden' => $this->idOrden,
-            'IdPaciente' => $this->IdPaciente,
-            'IdPreventa' => $this->idPreventa,
-            'IdPuntoCarga' => $this->idPuntoCarga,
-            'IdUsuario' => $this->idUsuario,
-            'IdUsuarioExonera' => $this->idUsuarioExonera,
-            'ImporteExonerado' => $this->ImporteExonerado,
-            'Descripcion' => $this->Descripcion,
+            'Nro_PreVta'           => $this->idPreventa.$abrv,
+            'FechaCreacion'        => dateFormat($this->FechaCreacion, 'Y-m-d'),
+            'IdComprobantePago'    => $this->idComprobantePago,
+            'IdCuentaAtencion'     => $this->idCuentaAtencion,
+            'IdEstadoFacturacion'  => $this->idEstadoFacturacion,
+            'IdOrden'              => $this->idOrden,
+            'IdPaciente'           => $this->IdPaciente,
+            'IdPreventa'           => $this->idPreventa,
+            'IdPuntoCarga'         => $this->idPuntoCarga,
+            'IdUsuario'            => $this->idUsuario,
+            'IdUsuarioExonera'     => $this->idUsuarioExonera,
+            'ImporteExonerado'     => $this->ImporteExonerado ?? 0,
+            'Descripcion'          => $this->Descripcion,
             //PACIENTE
-            'pacienteText' => $paciente->FullName,
-            'IdDocIdentidad' => $paciente->IdDocIdentidad,
-            'NroDocumento' => $paciente->NroDocumento,
-            "hc" => $paciente->NroHistoriaClinica,
+            'PacienteText'         => $paciente->FullName,
+            'IdDocIdentidad'       => $paciente->IdDocIdentidad,
+            'NroDocumento'         => $paciente->NroDocumento,
+            "NroHistoriaClinica"   => $paciente->NroHistoriaClinica,
         ];
     }
 }

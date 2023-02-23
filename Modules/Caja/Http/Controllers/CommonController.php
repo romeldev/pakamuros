@@ -3,6 +3,7 @@
 namespace Modules\Caja\Http\Controllers;
 
 use App\Http\Resources\PacienteResource;
+use App\Models\Admision\TipoDocIdentidad;
 use App\Models\Paciente;
 use App\Models\TipoFinanciamiento;
 use App\SIGH\Models\Common\Receta;
@@ -10,6 +11,7 @@ use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
+use Modules\Almacen\Models\TipoDocumento;
 use Modules\Caja\Http\Resources\CatalogoServiciosHosResources;
 use Modules\Caja\Http\Resources\GestionResource;
 use Modules\Caja\Http\Resources\FactOrdenBienResource;
@@ -70,6 +72,8 @@ class CommonController extends Controller
         ];
         $data['tipos_financiamientos'] = TipoFinanciamiento::where('GeneraPago', 1)->DisplaySelect();
 
+        $data['tipos_documento'] = TipoDocIdentidad::DisplayCaja();
+
         //$data['tipos_doc'] = TipoComprobante::DisplaySelect();
 
         return $data;
@@ -112,7 +116,7 @@ class CommonController extends Controller
         $date_start = dateFormat($request->date_start);
         $date_end = dateFormat($request->date_end);
         $query = null;
-        if ($tipo == 'B') {
+        if ($tipo == 'F') {
             $query = FactOrdenBien::query();
         } else {
             $query =  FactOrdenServicio::query();
@@ -127,7 +131,7 @@ class CommonController extends Controller
             $q->where('NroDocumento', $request->nroDocumento);
         });
 
-        if ($tipo == 'B') {
+        if ($tipo == 'F') {
             return FactOrdenBienResource::collection($query->paginate());
         } else {
             $query->with('servicioPago.pagos', 'servicio');

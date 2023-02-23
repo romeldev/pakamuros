@@ -28,7 +28,12 @@ class FactOrdenServicioPago extends ModelSIGH {
         'IdUsuario' => 'integer',
         'IdEstadoFacturacion' => 'integer',
         'idUsuarioExonera' => 'integer',
+        'ImporteExonerado' => 'float',
     ];
+
+    public function getTotalPagarAttribute() {
+        return $this->pagos->sum('Total');
+    }
 
     public function pagos()
     {

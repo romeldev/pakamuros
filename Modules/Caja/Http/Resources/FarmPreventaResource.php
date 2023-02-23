@@ -31,6 +31,7 @@ class FarmPreventaResource extends JsonResource
             'FechaModificacion'    => dateFormat($this->FechaModificacion, 'Y-m-d'),
             'IdUsuarioModifica'    => $this->idUsuarioModifica,
             'IdEstadoPreventa'     => $this->idEstadoPreventa,
+            'ImporteExonerado'     => 0,
             'FechaHoraPrescribe'   => dateFormat($this->FechaHoraPrescribe, 'Y-m-d H:i:s'),
             'detalles'             => FarmPreVentaDetalleResource::collection($this->detalles),
         ];
