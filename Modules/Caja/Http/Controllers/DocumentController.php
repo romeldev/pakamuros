@@ -21,7 +21,6 @@ class DocumentController extends Controller
         $idComprobantePago  = $request->IdComprobantePago;
         $idTipoNota         = $request->IdTipoNota;
         $motivoNota         = $request->motivoNota;
-        dd($request->all(),auth()->user());
 
         try {
             $objComprobante = CajaComprobantePago::find($idComprobantePago);
