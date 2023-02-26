@@ -74,12 +74,6 @@ Route::prefix('emergencia')->group(function() {
     Route::post('/atenciones/validate-agregar-transf', 'AtencionController@validateAddTransf');
     Route::post('/admision/validar-infeccion-intrahos', 'AtencionControllerOId@validarInfeccionIntrahos');
 
-    Route::get('/transferencias', 'TransferenciaController@index');
-    Route::post('/transferencias', 'TransferenciaController@store');
-    Route::delete('/transferencias/{IdEstancia}', 'TransferenciaController@destroy');
-
-    Route::post('/transferencias/{IdEstancia}/recibir', 'TransferenciaController@recibir');
-
     //OK
     Route::apiResource('/pacientes', 'PacienteController');
     Route::get('/pacientes/buscar/reniec-local', 'PacienteController@buscarReniecLocal');
@@ -103,10 +97,9 @@ Route::prefix('emergencia')->group(function() {
     Route::put('/solicitud-procedimientos', 'SolicitudProcController@update');
     Route::get('/solicitud-procedimientos/ticket', 'SolicitudProcController@ticket');
 
-    Route::get('/recetas/header/meta', 'RecetaController@getHeaderMeta');
-
-    // DIAGNOSTICOS
+    // ATENCION-DIAGNOSTICOS
     Route::apiResource('/atencion-diagnosticos', 'AtencionDiagnosticoController')->parameters([
+        'atencion-diagnosticos' => 'atencionDiagnostico'
     ]);
 
     // ESTANCIAS (OK)

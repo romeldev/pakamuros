@@ -145,8 +145,9 @@ export default {
             dialog: false,
             saving: false,
             form: new Form({
-                IdInterconsulta: null,
                 IdAtencion: null,
+                IdEvolucion: null,
+                IdInterconsulta: null,
                 IdPaciente: null,
                 IdServicio: null,
                 FechaSolicitud: this.$moment().format('YYYY-MM-DDTHH:mm'),
@@ -156,7 +157,7 @@ export default {
                 IdEspecialidadSolicitada: null,
                 Resumen: null,
                 IdMotivoInterconsulta: null,
-                diagnosticos: [],
+                Diagnosticos: [],
             }),
 
             action: null,
@@ -213,15 +214,18 @@ export default {
             this.action = action
             this.itemIndex = index
 
+            const itemTmp = JSON.parse(JSON.stringify(item));
+
             if(!this.loadedMeta) this.getMeta()
 
             if(action=='create'){
-                this.form.IdEvolucion = item.IdEvolucion
-                this.form.IdAtencion = item.IdAtencion
-                this.form.IdPaciente = item.IdPaciente
-                this.form.IdServicio = item.IdServicio
+                this.form.IdEvolucion = itemTmp.IdEvolucion
+                this.form.IdAtencion = itemTmp.IdAtencion
+                this.form.IdPaciente = itemTmp.IdPaciente
+                this.form.IdServicio = itemTmp.IdServicio
             }else {
-                this.form.fill(JSON.parse(JSON.stringify(item)))
+                itemTmp.FechaSolicitud = this.$moment(itemTmp.FechaSolicitud).format('YYYY-MM-DDTHH:mm'),
+                this.form.fill(itemTmp)
             }
         },
 
@@ -238,7 +242,7 @@ export default {
             this.form.IdDiagnostico = item.IdDiagnostico
             this.form.Codigo = item.CodigoCIE10.trim()
             this.form.Diagnostico = item.Descripcion
-            this.form.Tipo = 1 // diagnosticos de solicitud
+            this.form.Tipo = 1 // Diagnosticos de solicitud
             this.$refs.BuscarDiagnostico.closeForm()
         },
 

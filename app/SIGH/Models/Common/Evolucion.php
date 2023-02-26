@@ -34,6 +34,13 @@ class Evolucion extends ModelBase {
         'EFGenitourinario',
         'EFLocomotor',
         'Otros',
+
+        // (new)
+        'Motivo',
+        'TiempoEnfermedad',
+        'Relato',
+        'Antecedentes',
+        'Secuencia',
     ];
 
     protected $casts = [
@@ -42,7 +49,7 @@ class Evolucion extends ModelBase {
         'IdServicio' => 'integer',
         'IdMedico' => 'integer',
         'Fecha' => 'datetime',
-        // 'Data' => 'array',
+        'Secuencia' => 'integer',
     ];
 
     public function servicio()
@@ -90,6 +97,15 @@ class Evolucion extends ModelBase {
         return $this->hasMany(Interconsulta::class, 'IdEvolucion', 'IdEvolucion');
     }
 
+    public function recetasFarm()
+    {
+        return $this->hasMany(RecetaFarm::class, 'IdEvolucion', 'IdEvolucion');
+    }
+
+    public function recetasServ()
+    {
+        return $this->hasMany(RecetaServ::class, 'IdEvolucion', 'IdEvolucion');
+    }
 
     public function saveData($request)
     {
@@ -113,8 +129,14 @@ class Evolucion extends ModelBase {
         $this->EFGenitourinario = $request->EFGenitourinario;
         $this->EFLocomotor = $request->EFLocomotor;
         $this->Otros = $request->Otros;
-
         $this->Evolucion = $request->Evolucion;
+
+        $this->Motivo = $request->Motivo;
+        $this->TiempoEnfermedad = $request->TiempoEnfermedad;
+        $this->Relato = $request->Relato;
+        $this->Antecedentes = $request->Antecedentes;
+        $this->Secuencia = $request->Secuencia;
+
         $this->save();
         // dd('evolucion', $this->toArray(), $request->EFNeurologico);
 
@@ -122,7 +144,36 @@ class Evolucion extends ModelBase {
             $this->copiarDiagnosticosPrevios();
         }
 
+        // $this->syncAtencionEmergencia();
+
         return $this;
+    }
+
+    public function syncAtencionEmergencia()
+    {
+        // actualizar atencion de emergencia, si es la primera evolucion
+
+        $numEvoluciones = $this->atencion->evoluciones()->count();
+
+        if($numEvoluciones==1) {
+            $atencionEmergencia = $this->atencion->atencionEmergencia;
+            $atencionEmergencia->IdMedico = $this->IdMedico;
+            $atencionEmergencia->FechaRegistro = $this->Fecha;
+            $atencionEmergencia->TE = null;
+            $atencionEmergencia->Motivo = null;
+            $atencionEmergencia->Relato = null;
+            $atencionEmergencia->Antecedentes = null;
+            $atencionEmergencia->EFGeneral = $this->EFGeneral;
+            $atencionEmergencia->EFRespiratorio = $this->EFRespiratorio;
+            $atencionEmergencia->EFCardiovascular = $this->EFCardiovascular;
+            $atencionEmergencia->EFAbdomen = $this->EFAbdomen;
+            $atencionEmergencia->EFNeurologico = $this->EFNeurologico;
+            $atencionEmergencia->EFGentouriano = $this->EFGenitourinario;
+            $atencionEmergencia->EFLocomotor = $this->EFLocomotor;
+            $atencionEmergencia->Otros = $this->Otros;
+            $atencionEmergencia->Evolucion = $this->Evolucion;
+            $atencionEmergencia->save();
+        }
     }
 
     public function copiarDiagnosticosPrevios()
@@ -133,6 +184,9 @@ class Evolucion extends ModelBase {
         ->where('IdEvolucion', '<>', $this->IdEvolucion)
         ->orderBy('IdEvolucion', 'desc')
         ->first();
+
+        // dd('ultimaEvolucion', $this->ultimateEvolucion);
+
 
         if($ultimaEvolucion) {
             // dd('copiar diagnosticos de visita anterior para las visitas posteriores');
@@ -147,7 +201,9 @@ class Evolucion extends ModelBase {
             // dd($diagnosticosPrevios->toArray());
         }else {
             //copiar diagnosticos de la consulta (solo para la primera visita)
+
             $consultaDiagnosticos = AtencionDiagnostico::with('subClasificacionDx')->where('IdAtencion', $this->IdAtencion)->get();
+
 
             $diagnosticosPrevios = $consultaDiagnosticos->map(function($consultaDiagnostico) {
                 $subClasificacionEvolucion = SubClasificacionDx::where('IdclasificacionDx', 7)
@@ -161,12 +217,14 @@ class Evolucion extends ModelBase {
                     $consultaDiagnostico->IdClasificacionDx = null;
                 }
 
-                return new EvolucionDiagnostico([
+                $body = [
                     'IdDiagnostico' => $consultaDiagnostico->IdDiagnostico,
                     'IdSubClasificacionDx' => $consultaDiagnostico->IdSubclasificacionDx,
                     'IdOrdenDx' => $consultaDiagnostico->idordenDx,
                     'IdClasificacionDx' => $consultaDiagnostico->IdClasificacionDx,
-                ]);
+                ];
+
+                return new EvolucionDiagnostico($body);
             });
         }
 

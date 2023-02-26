@@ -27,7 +27,7 @@
                     {{ item.FechaSolicitud | moment('DD/MM/YYYY HH:mm A')}}
                 </template>
                 <template v-slot:[`item.EstadoItem`]="{ item }" >
-                    <v-chip small dark
+                    <v-chip x-small dark outlined
                         :color="item.EstadoItem.color"
                         v-html="item.EstadoItem.text"
                     ></v-chip>
@@ -98,8 +98,6 @@ export default {
                 { text: 'Estado', value: 'EstadoItem' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
-
-            loveDialog: false,
         }
     },
 
@@ -115,6 +113,9 @@ export default {
     },
 
     methods: {
+        clickCrud(action='create', item=null, index=null){
+            this.$emit('click:crud', {action, item, index})
+        },
 
         openForm(action='create', item=null, index=null) {
             if(action=='create') {
@@ -124,8 +125,6 @@ export default {
                     IdPaciente: this.IdPaciente,
                     IdServicio: this.IdServicio,
                 }
-
-                console.log('create', item)
             }
             this.$emit('click:crud',{action, item, index})
         },
@@ -147,14 +146,15 @@ export default {
             }
         },
 
-
         updateItem({action, item, index}){
             if(action=='create'){
-                this.items.unshift(item)
+                this.interconsultas.unshift(item)
             } else if(action=='delete'){
-                this.items.splice(index, 1)
+                const foundIndex = this.interconsultas.findIndex(item => item.IdInterconsulta == item.IdInterconsulta && item.IdEvolucion == this.IdEvolucion)
+                this.interconsultas.splice(foundIndex, 1)
             } else if(action=='edit'){
-                this.items.splice(index, 1, item)
+                const foundIndex = this.interconsultas.findIndex(item => item.IdInterconsulta == item.IdInterconsulta && item.IdEvolucion == this.IdEvolucion)
+                this.interconsultas.splice(foundIndex, 1, item)
             }
         },
     }

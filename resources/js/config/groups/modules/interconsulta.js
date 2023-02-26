@@ -4,8 +4,8 @@ export default {
     title: "Interconsulta",
     items: [
         {
-            icon: "mdi-handshake",
-            title: "Interconsulta",
+            icon: "mdi-folder-arrow-left-outline",
+            title: "Solicitudes",
             to: { name: "interconsultas" },
             clave: "Empleado",
         },

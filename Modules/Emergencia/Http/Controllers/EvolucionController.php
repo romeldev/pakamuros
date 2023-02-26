@@ -5,13 +5,12 @@ namespace Modules\Emergencia\Http\Controllers;
 use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Common\EvolucionPrescripcion;
-use App\SIGH\Negocios\EvolucionAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\EvolucionRequest;
 use Illuminate\Support\Facades\Validator;
-use Modules\Emergencia\Http\Resources\EvolucionPrescripcionHistorialResource;
+use Modules\Emergencia\Http\Resources\EvolucionInfoResource;
 use Modules\Emergencia\Http\Resources\EvolucionPrescripcionResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaDetalleResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaResource;
@@ -46,14 +45,39 @@ class EvolucionController extends Controller
         DB::beginTransaction();
         try {
             $evolucion = (new Evolucion())->saveData($request);
-            // return new EvolucionResource($evolucion);
+
+            $evolucion->load([
+                'EvolucionDietas.TipoRacion',
+                'EvolucionDietas.Consistencia',
+                'EvolucionDietas.DietaTipo1',
+                'EvolucionDietas.DietaTipo2',
+
+                'RecetasFarm',
+                'RecetasFarm.Estado',
+                'RecetasFarm.PuntoCarga',
+                'RecetasFarm.Detalles.Item',
+
+                'RecetasServ',
+                'RecetasServ.Estado',
+                'RecetasServ.PuntoCarga',
+                'RecetasServ.Detalles.Item',
+
+                'EvolucionPrescripciones',
+
+                'EvolucionInterconsultas.EspecialidadSolicitante',
+                'EvolucionInterconsultas.EspecialidadSolicitada',
+                'EvolucionInterconsultas.MedicoSolicitante.Empleado',
+                'EvolucionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+            ]);
+            // return new EvolucionInfoResource($evolucion);
             DB::commit();
-            return new EvolucionResource($evolucion);
+            return new EvolucionInfoResource($evolucion);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
+
 
     public function update(EvolucionRequest $request, Evolucion $evolucion)
     {
@@ -161,21 +185,25 @@ class EvolucionController extends Controller
         return RecetaPreviaDetalleResource::collection(($data));
     }
 
-    public function historia(Evolucion $evolucion)
+    public function historia(Request $request, Evolucion $evolucion)
     {
-
-        dd($evolucion->toArray());
-        
         // $viewHeader = view('emergencia::reports.common.header')->render();
         // return $viewHeader;
 
-        $view = view('emergencia::reports.evolucion.index', compact('atencion'))->render();
+        $view = view('emergencia::reports.evolucion.index', compact('evolucion'))->render();
         // return $view;
 
-        $pdf = \App::make('snappy.pdf.wrapper');
-        $pdf->setOption('margin-top', '30mm');
-        // $pdf->setOption('header-html', $viewHeader);
-        $pdf->loadHTML($view);
+        if($request->format!='pdf') {
+            return $view;
+        }
+
+        $pdf = \SnappyPDF::loadHTML($view);
+        $pdf->setOptions([
+            'margin-top' => 5,
+            'margin-left' => 5,
+            'margin-right' => 5,
+            // 'header-html' => $viewHeader,
+        ]);
         return $pdf->inline();
     }
 }

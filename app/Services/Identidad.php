@@ -30,6 +30,8 @@ class Identidad extends Model
 
         if($persona) {
             $nombres = explode(' ', $persona->Nombres);
+
+            $fechaNacimiento =
             $data = [
                 'IdDocIdentidad' => DocIdentidad::DNI,
                 'NroDocumento' => $persona->NroDocumento,
@@ -39,7 +41,9 @@ class Identidad extends Model
                 'SegundoNombre' => self::getIndexNombre($nombres, 1),
                 'TercerNombre' => self::getIndexNombre($nombres, 2),
                 'FechaNacimiento' => Carbon::createFromFormat('Y-m-d h:i:s', $persona->FechaNacimiento.' 00:00:00'),
-                'IdTipoSexo' => $persona->IdTipoSexo,
+                'EdadText' => $persona->EdadText,
+                'IdTipoEdad' => $persona->IdTipoEdad,
+                'Edad' => $persona->Edad,
                 'Source' => 'reniec',
             ];
             return $data;
@@ -65,6 +69,9 @@ class Identidad extends Model
                 'TercerNombre' => $paciente->TercerNombre,
                 'FechaNacimiento' => $paciente->FechaNacimiento,
                 'IdTipoSexo' => $paciente->IdTipoSexo,
+                'EdadText' => $paciente->EdadText,
+                'Edad' => $paciente->Edad,
+                'IdTipoEdad' => $paciente->IdTipoEdad,
                 'Source' => 'local',
             ];
             return $data;

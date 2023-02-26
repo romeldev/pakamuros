@@ -100,7 +100,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-file-outline',
+            icon: 'mdi-ab-testing',
             title: 'SOLICITUDES MEDICAS',
             loading: false,
 

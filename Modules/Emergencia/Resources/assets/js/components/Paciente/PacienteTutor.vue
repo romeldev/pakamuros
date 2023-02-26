@@ -15,7 +15,7 @@
                     <v-col cols="12" sm="6" md="4">
                         <v-select dense
                             :items="documentos"
-                            :label="`Doc.Tipo ${form.madreTipoDocumento}`"
+                            :label="`Doc.Tipo`"
                             v-model="form.madreTipoDocumento"
                             hide-details="auto"
                             :error="form.errors.has('madreTipoDocumento')"

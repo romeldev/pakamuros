@@ -495,23 +495,26 @@ export default {
                 this.loadingBuscarPaciente = true
 
                 const params = {
+                    IdDocIdentidad: this.form.IdDocIdentidad,
                     NroDocumento: this.form.NroDocumento,
                 }
-                const { data } = await this.form.get('/buscar/persona-reniec', {params})
+                // const { data } = await this.form.get('/buscar/persona-reniec', {params})
+                const { data } = await this.form.get('/buscar/identidad', {params})
 
-                if(data.status) {
-                    const persona = data.data
+                const persona = data.data
+
+                if(persona) {
                     this.form.Edad = persona.Edad
                     this.form.IdTipoEdad = persona.IdTipoEdad
                     this.form.IdTipoSexo = persona.IdTipoSexo
                     this.form.ApellidoPaterno = persona.ApellidoPaterno
                     this.form.ApellidoMaterno = persona.ApellidoMaterno
-                    this.form.Nombres = persona.Nombres
+                    this.form.Nombres = [persona.PrimerNombre, persona.SegundoNombre, persona.TercerNombre].join(' ')
 
-                    this.form.FechaNacimiento = persona.FechaNacimiento
+                    this.form.FechaNacimiento = this.$moment(persona.FechaNacimiento).format('YYYY-MM-DD')
                     this.consultaFiliacionSis()
                 }else {
-                    this.toast('warning', 'No se encontraron resultados');
+                    this.$toast('warning', 'No se encontraron resultados');
                 }
             } catch (error) {
                 this.$toast('error', error.message)

@@ -1,10 +1,12 @@
 <template>
     <v-card outlined>
-        <v-card-subtitle class="pb-0 pt-2 d-flex">
+        <!-- <pre>{{ _props }}</pre> -->
+        <v-card-subtitle class="d-flex py-2">
             {{ title }}
+            <!-- EVO: {{IdEvolucion}} -->
             <v-spacer></v-spacer>
-            <v-btn rounded x-small color="primary" @click="openForm('create', null)">
-                <v-icon small>mdi-plus</v-icon> Nuevo
+            <v-btn rounded class="ml-3" x-small color="primary" @click="openForm('create', null)" v-if="!readMode">
+                <v-icon small left>mdi-plus</v-icon> Nuevo
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -15,13 +17,13 @@
                 disable-pagination
                 disable-sort
                 hide-default-footer
-                :loading="loading"
+                mobile-breakpoint="0"
             >
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn @click="openForm('edit', item, index )" icon small>
+                    <v-btn @click="openForm('edit', item, index )" icon small v-if="!readMode">
                         <v-icon small>mdi-pencil</v-icon>
                     </v-btn>
-                    <v-btn @click="openForm('delete', item, index )" icon small>
+                    <v-btn @click="openForm('delete', item, index )" icon small v-if="!readMode">
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
@@ -31,81 +33,62 @@
 </template>
 
 <script>
-
-import {mapState} from 'vuex'
+import { mapState } from 'vuex'
 
 export default {
     props: {
         IdAtencion: { type: Number },
         IdClasificacion: { type: Number },
-        IdVisitaMedica: { type: Number },
+        readMode: { type: Boolean },
     },
 
     data() {
         return {
-            title: 'DIAGNOSTICOS',
+            title: 'DIAGNOSTICOS INGRESO',
             loading: false,
 
             headers: [
-                { text: 'Tipo', value: 'SubClasificacionDx' },
+                // { text: 'ID', value: 'IdAtencionDiagnostico' },
+                { text: 'Orden', value: 'OrdenDx' },
                 { text: 'CIE', value: 'Codigo' },
                 { text: 'Descripcion', value: 'Diagnostico' },
-                { text: 'Orden', value: 'OrdenDx' },
+                { text: 'Tipo', value: 'SubClasificacionDx' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
         }
     },
 
-    mounted() {
-        this.getData()
-    },
-
     computed: {
         ...mapState({
-            diagnosticos: (state) => state.emergencia.atencion.diagnosticos,
+            diagnosticos: state => state.emergencia.atencion.diagnosticos,
         }),
 
-        items () {
-            return this.diagnosticos
-        }
+        items() {
+            return this.diagnosticos.filter(diagnostico => diagnostico.IdClasificacionDx==this.IdClasificacion)
+        },
     },
 
-    methods: {
 
+    methods: {
         openForm(action='create', item=null, index=null) {
+            if(action=='create') {
+                item = {
+                    IdAtencion: this.IdAtencion,
+                    IdClasificacionDx: this.IdClasificacion,
+                }
+            }
             this.$emit('click:crud',{action, item, index})
         },
 
-        async getData() {
-            this.loading = true
-            const diagnosticos =  await this.$store.dispatch('emergencia/atencion/getDiagnosticos')
-            this.loading = false
-            // try {
-            //     this.loading = true
-            //     const params = {
-            //         IdAtencion: this.IdAtencion,
-            //         IdVisitaMedica: this.IdVisitaMedica,
-            //     }
-            //     const {data} = await axios.get('/emergencia/atencion-diagnosticos', {params})
-            //     this.items = data.data
-            //     this.$emit('update:diagnosticos', data.data)
-            // } catch (error) {
-            //     this.$toast('error', error.message)
-            // } finally {
-            //     this.loading = false
-            // }
-        },
-
-
         updateItem({action, item, index}){
-            // console.log({action, item, index})
-            // console.log('updateItem', item)
             if(action=='create'){
-                this.items.unshift(item)
+                this.diagnosticos.unshift(item)
             } else if(action=='delete'){
-                this.items.splice(index, 1)
+                const foundIndex = this.diagnosticos.findIndex(x => x.IdAtencionDiagnostico == item.IdAtencionDiagnostico)
+                this.diagnosticos.splice(foundIndex, 1)
             } else if(action=='edit'){
-                this.items.splice(index, 1, item)
+                const foundIndex = this.diagnosticos.findIndex(x => x.IdAtencionDiagnostico == item.IdAtencionDiagnostico)
+                this.diagnosticos.splice(foundIndex, 1, item)
             }
         },
     }

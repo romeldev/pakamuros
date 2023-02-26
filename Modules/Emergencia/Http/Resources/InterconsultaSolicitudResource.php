@@ -39,6 +39,7 @@ class InterconsultaSolicitudResource extends JsonResource
             'Diagnosticos' => $this->InterconsultaDiagnosticos->map(function($interconsultaDiagnostico){
                 return [
                     "IdDiagnostico" => $interconsultaDiagnostico->IdDiagnostico,
+                    "CodigoDiagnostico" => $interconsultaDiagnostico->Diagnostico->Codigo,
                     "Diagnostico" => $interconsultaDiagnostico->Diagnostico->Descripcion,
                     "Tipo" => $interconsultaDiagnostico->Tipo
                 ];

@@ -13,6 +13,11 @@
                     <v-icon small>mdi-package</v-icon>
                 </v-btn>
 
+                <BuscadorExamen
+                    :IdPuntoCarga="form.IdPuntoCarga"
+                    @click:row="handleBuscarProcedimiento({item: $event})"
+                />
+
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -133,7 +138,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-file-document-outline',
+            icon: 'mdi-ab-testing',
             title: 'SOLICITUD',
             dialog: false,
             saving: false,
@@ -222,13 +227,14 @@ export default {
         },
 
         async handleBuscarProcedimiento({ item }){
+            console.log('handleBuscarProcedimiento', item)
             const foundItem = this.form.Detalles.find(x => x.IdItem == item.IdProducto)
             if(foundItem){
                 this.$toast('warning', `El procedimiento ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
                 return
             }
             this.addItem(item)
-            this.$refs.BuscarProcedimiento.closeForm()
+            // this.$refs.BuscarProcedimiento.closeForm()
         },
 
         addItem(item, IdDiagnostico=null){

@@ -1,5 +1,10 @@
 <template>
     <v-card outlined>
+        <v-card-subtitle class="d-flex py-2">
+            <v-icon left>{{icon}}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+        </v-card-subtitle>
         <v-card-text>
             <v-row>
                 <v-col cols="12"
@@ -53,6 +58,8 @@ export default {
 
     data() {
         return {
+            icon: 'mdi-prescription',
+            title: 'PRESCRIPCION',
             form: new Form({
                 Prescripciones: [
                     { Tipo: 1, TipoText: 'DIETA', Descripcion: null, rows: 1 },

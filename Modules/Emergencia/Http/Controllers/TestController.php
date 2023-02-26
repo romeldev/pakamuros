@@ -50,6 +50,10 @@ use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\RecetaM;
 use App\SIGH\Models\Common\RecetaP;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
+use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
+use App\SIGH\Models\Facturacion\CatalogoPaqueteFarmDetalle;
+use App\SIGH\Models\Facturacion\CatalogoPaqueteServ;
+use App\SIGH\Models\Facturacion\CatalogoPaqueteServDetalle;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\DietaConsistencia;
 use App\SIGH\Models\Maestra\Edad;
@@ -62,30 +66,37 @@ use Modules\Emergencia\Events\NuevaSolicitudInterconsulta;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Negocios\AtencionAdmin;
 use Carbon\Carbon;
+use Modules\Emergencia\Events\HandleInterconsulta;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $estancias = Estancia::whereDate('FechaOcuacion', '2023-02-2023');
+        // buscar medicamentos por farmacia
+
+        $IdFarmacia = 8;
 
 
-        dd($estancias->toArray());
+        $medicamentos = CatalogoBienInsumo::where('Nombre', 'like', '%amoxicilina%')
+        ->whereHas('saldos', function($query) use($IdFarmacia) {
+            return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+                return $query->where([
+                    'idTipoLocales' => 'F',
+                    'idAlmacen' => $IdFarmacia,
+                ]);
+            });
+        })
+        ->with(['saldos' => function($query) use($IdFarmacia) {
+            return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+                return $query->where([
+                    'idTipoLocales' => 'F',
+                    'idAlmacen' => $IdFarmacia,
+                ]);
+            });
+        }])
+        ->get();
 
-
-
-        $servicios = Servicio::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
-        ->where('EsObservacionEmergencia', true)
-        ->whereHas('Camas')
-        ->with([
-            'Camas.TipoCama',
-            'Camas.EstadoCama',
-            'Camas.CondicionOcupacion',
-        ])
-        ->get()
-        ;
-
-        dd($servicios->toArray());
+        dd($medicamentos->toArray());
     }
 
     public function buscarCuentasEmergSinAltaYVariasEstancias()

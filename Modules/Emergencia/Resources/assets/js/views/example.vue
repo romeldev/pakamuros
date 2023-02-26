@@ -1,6 +1,17 @@
 <template>
-    <v-card class="mt-3 mx-auto" width="500" outlined tile flat>
-         <BuscadorDx class="mx-auto" />
+    <v-card class="mt-3 pa-3 mx-auto" width="500" outlined  >
+        <BuscadorExamen class="mx-auto"
+            :IdPuntoCarga="5"
+            :IdFarmacia="8"
+            :IdTipoFinanciamiento="1"
+        />
+
+        <br>
+
+        <BuscadorExamen class="mx-auto"
+            :IdPuntoCarga="2"
+            :IdTipoFinanciamiento="2"
+        />
         <!-- <AltaForm ref="AltaForm" /> -->
     </v-card>
 </template>

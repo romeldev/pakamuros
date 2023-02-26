@@ -101,7 +101,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-file-outline',
+            icon: 'mdi-pill',
             title: 'RECETAS - MEDICAMENTOS',
             loading: false,
 

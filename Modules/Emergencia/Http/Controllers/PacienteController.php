@@ -29,20 +29,22 @@ class PacienteController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $itemsPerPage = $request->itemsPerPage?? -1;
-        $query = Paciente::with(['historia', 'tipoNumeracion']);
-
-        if($request->NroDocumento) $query->where('NroDocumento', $request->NroDocumento);
-        if($request->NroHistoriaClinica) $query->where('NroHistoriaClinica', $request->NroHistoriaClinica);
-        if($request->AppelidosNombres){
+        $query = Paciente::with(['historia', 'tipoNumeracion'])
+        ->when($request->NroDocumento, function ($query) use ($request) {
+            return $query->where('NroDocumento', $request->NroDocumento);
+        })
+        ->when($request->NroHistoriaClinica, function ($query) use ($request) {
+            return $query->where('NroHistoriaClinica', $request->NroHistoriaClinica);
+        })
+        ->when($request->AppelidosNombres, function ($query) use ($request) {
             $ApellidosNombres = str_replace(' ', '', $request->AppelidosNombres);
-            $query->whereRaw("CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre) like '%$ApellidosNombres%'");
-        }
+            return $query->whereRaw("CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre) like '%$ApellidosNombres%'");
+        });
 
         $data = $query->orderBy('ApellidoPaterno')
             ->orderBy('ApellidoMaterno')
             ->orderBy('PrimerNombre')
-            ->paginate($itemsPerPage);
+            ->paginate($itemsPerPage?? 10);
 
         return PacienteResource::collection($data);
     }

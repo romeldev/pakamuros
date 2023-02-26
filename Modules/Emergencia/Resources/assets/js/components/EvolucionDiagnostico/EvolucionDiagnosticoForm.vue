@@ -7,8 +7,8 @@
     >
         <v-card outlined>
             <v-card-title>
+                <v-icon left>{{ icon }}</v-icon>
                 {{ title }}
-                V: {{ form.IdEvolucion }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -99,6 +99,7 @@ export default {
 
     data() {
         return {
+            icon: 'mdi-emoticon-sick-outline',
             title: 'DIAGNOSTICO',
             dialog: false,
             saving: false,

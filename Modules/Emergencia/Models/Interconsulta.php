@@ -10,6 +10,7 @@ use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use Modules\Emergencia\Events\HandleInterconsulta;
 
 class Interconsulta extends ModelBase {
 
@@ -156,7 +157,9 @@ class Interconsulta extends ModelBase {
 
         $esNuevo==false && $this->interconsultaDiagnosticos()->where('Tipo', InterconsultaDiagnostico::TIPO_SOLICITUD)->delete();
 
-        $this->saveInterconsultaDiagnosticos($request->diagnosticos);
+        $this->saveInterconsultaDiagnosticos($request->Diagnosticos);
+
+        HandleInterconsulta::dispatch($this, $esNuevo? 'create': 'update');
 
         // dd('interconsulta', $this->load('interconsultaDiagnosticos')->toArray());
 
@@ -168,7 +171,7 @@ class Interconsulta extends ModelBase {
         $interconsultaDiagnosticos = collect($diagnosticos)->map(function($row){
             return new InterconsultaDiagnostico([
                 'IdDiagnostico' => $row['IdDiagnostico'],
-                'IdSubclasificacionDx' => $row['IdSubclasificacionDx'],
+                // 'IdSubclasificacionDx' => $row['IdSubclasificacionDx'],
                 'Tipo' => $row['Tipo'],
             ]);
         });
@@ -210,5 +213,6 @@ class Interconsulta extends ModelBase {
     {
         $this->interconsultaDiagnosticos()->delete();
         $this->delete();
+        HandleInterconsulta::dispatch($this, 'delete');
     }
 }

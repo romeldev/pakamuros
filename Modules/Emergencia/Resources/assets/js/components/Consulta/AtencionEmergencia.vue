@@ -6,7 +6,6 @@
             <!-- change: {{ dataChanged }} -->
             <v-spacer></v-spacer>
 
-
             <v-btn small outlined color="info" v-if="form.TieneFechaRegistro"
                 to="evolucion"
                 class="ml-2"
@@ -100,6 +99,24 @@
                         hide-details="auto"
                         :error="form.errors.has('Antecedentes')"
                         :error-messages="form.errors.get('Antecedentes')"
+                    ></v-textarea>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <v-textarea dense rows="1"
+                        label="RAMS"
+                        v-model="form.Rams"
+                        hide-details="auto"
+                        :error="form.errors.has('Rams')"
+                        :error-messages="form.errors.get('Rams')"
+                    ></v-textarea>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <v-textarea dense rows="1"
+                        label="Transfunciones"
+                        v-model="form.Transfunciones"
+                        hide-details="auto"
+                        :error="form.errors.has('Transfunciones')"
+                        :error-messages="form.errors.get('Transfunciones')"
                     ></v-textarea>
                 </v-col>
             </v-row>

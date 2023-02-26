@@ -21,7 +21,14 @@ class RENIEC
         $soap = new SOAPPost($url, $action);
         $soap->createXmlUnsigned('WSRENIEC_DNI', $data);
         $xml = $soap->send();
+
+        if($xml === false) {
+            return $persona;
+        }
         $values = (array)$xml->Body->GetReniecResponse->GetReniecResult->string;
+
+
+
         if (count($values) > 0) {
             $persona->NroDocumento = $values[21];
             $persona->ApellidoPaterno = $values[1];

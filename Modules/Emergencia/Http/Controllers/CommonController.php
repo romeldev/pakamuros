@@ -416,7 +416,7 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-
+    // DEPRECATED
     public function getMetaAtencionDiagnosticoForm($request)
     {
         // $data['diagnosticos'] = Diagnostico::where('EsActivo', true)->displaySelect();
