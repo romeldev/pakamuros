@@ -9,6 +9,7 @@ use App\SIGH\Models\Caja\ComprobantePago;
 use Carbon\Carbon;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Modules\Caja\Http\Requests\ComprobanteStoreRequest;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaDevoluciones;
@@ -78,10 +79,33 @@ class DocumentController extends Controller
         }
     }
 
-    public function store(ComprobanteStoreRequest $request)
+    public function store(Request $request)
     {
-        $serie = $request->serie;
-        dd($request->all());
-        $comprobante = ComprobantePago::whereSeries();
+        $idEmpleado = auth()->user()->IdEmpleado;
+        $serie = explode(",", $request->NroSerie);
+        $nrocomprobante = $request->NroComprobante;
+        $currentDate = Carbon::now()->format('Y-m-d H:i:s');
+        $comprobante = ComprobantePago::whereSeries($serie)->WhereNroDocumento($nrocomprobante)->first();
+        if ($comprobante) {
+            return response()->json(['message' => 'El comprobante ya existe'], 500);
+        }
+        $request->merge([
+            'IdCajero' => $idEmpleado,
+            'NroDocumento' => $nrocomprobante,
+            'FechaCobranza' => $currentDate
+        ]);
+        DB::beginTransaction();
+        try {
+            $comprobante = new ComprobantePago($request->all());
+            //FARMACIA
+            if ($request->idFarmacia){
+                dd($request->all());
+            }
+            dd($comprobante, $request->all());
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+        DB::commit();
     }
 }

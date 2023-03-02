@@ -63,10 +63,15 @@ class ComprobantePago extends ModelSIGH
         return $query->whereIn('NroSerie', $series);
     }
 
-    public function scopeWhereNroDocumento($query,  $numero)
+    public function scopeWhereNroDocumento($query, int $numero)
     {
         $numero = str_pad($numero, 6, '0', STR_PAD_LEFT);
-        return $query->whereIn('NroSerie', $numero);
+        return $query->where('NroDocumento', $numero);
+    }
+
+    public function setNroDocumentoAttribute($value)
+    {
+        $this->attributes['NroDocumento'] = str_pad($value, 6, '0', STR_PAD_LEFT);
     }
 
     public function ordenServicioPago()

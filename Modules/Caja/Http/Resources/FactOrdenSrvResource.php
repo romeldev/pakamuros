@@ -19,6 +19,7 @@ class FactOrdenSrvResource extends JsonResource
         return [
             'IdOrdenPago'         => $this->servicioPago->idOrdenPago,
             'IdOrden'             => $this->servicioPago->idOrden,
+            'IdTipoOrden'         => 1,
             'FechaCreacion'       => dateFormat($this->FechaCreacion, 'Y-m-d'),
             'IdCuentaAtencion'    => $this->IdCuentaAtencion,
             'ServicioText'        => $this->servicio->Nombre,

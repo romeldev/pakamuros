@@ -5,6 +5,7 @@ namespace Modules\Caja\Http\Controllers;
 use App\Http\Resources\PacienteResource;
 use App\Models\Admision\TipoDocIdentidad;
 use App\Models\Paciente;
+use App\Models\Parametros;
 use App\Models\TipoFinanciamiento;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
@@ -73,6 +74,7 @@ class CommonController extends Controller
         $data['tipos_financiamientos'] = TipoFinanciamiento::where('GeneraPago', 1)->DisplaySelect();
 
         $data['tipos_documento'] = TipoDocIdentidad::DisplayCaja();
+        $data['igv'] = Parametros::find(221)->ValorFloat;
 
         //$data['tipos_doc'] = TipoComprobante::DisplaySelect();
 
@@ -142,17 +144,24 @@ class CommonController extends Controller
     public function getOrdenPendientePagoByIdOrdenPago(Request $request)
     {
         $IdOrdenPago = $request->IdOrdenPago;
-        $query =  FactOrdenServicio::query();
-        $query->with('paciente', 'puntoCarga', 'servicioPago')->pendientePago()
-            ->whereHas('servicioPago', function ($q) use ($IdOrdenPago) {
-                $q->where('idOrdenPago', $IdOrdenPago)
-                    ->whereNull('idComprobantePago');
-            });
-        $record = $query->first();
-        if ($record) {
-            return response()->json(new FactOrdenSrvResource($record));
+        //check if is farmacia
+        $isFarm = str_contains($IdOrdenPago, 'F');
+        if ($isFarm) {
+            $query = FactOrdenBien::query();
+
         } else {
-            throw new \Exception("No se encontró la orden de pago.");
+            $query =  FactOrdenServicio::query();
+            $query->with('paciente', 'puntoCarga', 'servicioPago')->pendientePago()
+                ->whereHas('servicioPago', function ($q) use ($IdOrdenPago) {
+                    $q->where('idOrdenPago', $IdOrdenPago)
+                        ->whereNull('idComprobantePago');
+                });
+            $record = $query->first();
+            if ($record) {
+                return response()->json(new FactOrdenSrvResource($record));
+            } else {
+                throw new \Exception("No se encontró la orden de pago.");
+            }
         }
     }
 

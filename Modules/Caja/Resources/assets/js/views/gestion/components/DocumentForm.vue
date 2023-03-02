@@ -45,7 +45,7 @@
                         </v-row>
                         <v-row>
                             <v-col cols="12" md="6">
-                                <v-select v-model="params.tipFinanciamientoId" :items="meta['tipos_financiamientos']"
+                                <v-select v-model="form.idTipoFinanciamiento" :items="meta['tipos_financiamientos']"
                                     :disabled="disables.tipFinanciamientoId" label="Producto/Plan" dense
                                     hide-details></v-select>
                             </v-col>
@@ -115,9 +115,19 @@
                         </v-row>
                     </v-col>
                 </v-row>
+                <v-row justify="end">
+                    <v-col cols="4" md="1">
+                        <v-text-field v-model="form.SubTotal" label="SubTotal" min="0" dense hide-details type="number"
+                            readonly></v-text-field>
+                    </v-col>
+                    <v-col cols="4" md="1">
+                        <v-text-field v-model="igv" label="IGV" min="0" dense hide-details type="number"
+                            readonly></v-text-field>
+                    </v-col>
+                </v-row>
                 <v-row>
                     <v-col cols="4" md="2">
-                        <v-text-field v-model="form.ImporteExonerado" label="Exonerado" min="0" dense hide-details
+                        <v-text-field v-model="form.Exoneraciones" label="Exonerado" min="0" dense hide-details
                             background-color="blue lighten-5" type="number"></v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
@@ -175,32 +185,32 @@ export default {
             NroComprobante: null,
             RazonSocial: null,
             RUC: null,
-            ImporteExonerado: 0,
-            PagoCuenta: 0,
-            SubTotal: 0,
-            IGV: 0,
-            Total: 0,
-            Efectivo: 0,
+            PagoCuenta: 0.0,
+            SubTotal: 0.0,
+            IGV: 0.0,
+            Total: 0.0,
+            Efectivo: 0.0,
+            Dctos: 0.0,
+            Exoneraciones: 0.0,
+            Adelantos: 0.0,
             FechaCobranza: null,
             TipoCambio: null,
             Observaciones: null,
             IdTipoComprobante: null,
             IdCuentaAtencion: null,
-            IdEstadoComprobante: null,
+            IdEstadoComprobante: 4,
             IdGestionCaja: null,
-            IdTipoPago: null,
+            IdTipoPago: 1,
             IdTipoOrden: null,
-            Dctos: 0,
             IdPaciente: null,
             IdCajero: null,
             idTurno: null,
             idCaja: null,
-            idFormaPago: null,
+            idFormaPago: 1,
             idFarmacia: null,
-            Exoneraciones: 0,
-            Adelantos: 0,
-            idTipoFinanciamiento: null,
+            idTipoFinanciamiento: 1,
             detalles: [],
+            IdPreventa: null,
         }),
         params: new Form({
             IdTipoNumeracion: 1,
@@ -220,6 +230,9 @@ export default {
             servicesRaw: "caja/config/GET_SERVICIOS",
             rawDocuments: "caja/opening/GET_DOCUMENTOS",
             idTipoComprobanteDefault: "caja/opening/GET_ID_TIPO_COMPROBANTE",
+            idGestionCaja: "caja/opening/GET_ID_GESTION_CAJA",
+            idTurno: "caja/opening/GET_ID_TURNO",
+            idCaja: "caja/opening/GET_ID_CAJA",
         }),
         vuelto() {
             let val = this.form.Efectivo - this.total;
@@ -229,13 +242,24 @@ export default {
             let val = this.total - this.form.Efectivo;
             return val > 0 ? parseFloat(val).toFixed(2) : 0;
         },
+        igv(){
+            let igv = this.meta['igv'] || 0;
+            let total = this.form.SubTotal * igv;
+            return parseFloat(total).toFixed(2);
+        },
         total() {
-            return this.form.Total - this.form.PagoCuenta - this.form.ImporteExonerado;
+            let igv = this.meta['igv'] || 0;
+            let total = this.form.SubTotal;
+            total -= this.form.PagoCuenta;
+            total -= this.form.Exoneraciones;
+            total += this.form.SubTotal * igv;
+            total = parseFloat(total).toFixed(2);
+            this.form.Efectivo = total;
+            return total;
         },
         docReglas() {
             if (this.params.tipoDocId && this.meta['tipos_documento']) {
                 let doc_type = this.meta['tipos_documento'].find(x => x.value == this.params.tipoDocId);
-                console.log(doc_type);
                 doc_type.rules = [
                     (v) => !!v || "El campo es requerido",
                     (v) => doc_type.lengExacto ? ((v || '').length == doc_type.length) : ((v || '').length <= doc_type.length) || `${doc_type.length} caracteres`,
@@ -432,10 +456,12 @@ export default {
             };
             this.fetchCajaCommon(values).then(({ data }) => {
                 console.log(data);
+                this.form.SubTotal = data.Total;
                 this.form.Total = data.Total;
                 this.form.Efectivo = data.Total;
-                this.form.ImporteExonerado = data.ImporteExonerado;
+                this.form.Exoneraciones = data.ImporteExonerado;
                 this.form.detalles = data.detalles;
+                this.form.idFarmacia = data.IdAlmacen;
             });
         },
         searchSrvOrdenPagoDetalle(IdOrdenPago) {
@@ -445,9 +471,10 @@ export default {
             };
             this.fetchCajaCommon(values).then(({ data }) => {
                 console.log(data);
+                this.form.SubTotal = data.Total;
                 this.form.Total = data.Total;
                 this.form.Efectivo = data.Total;
-                this.form.ImporteExonerado = data.ImporteExonerado;
+                this.form.Exoneraciones = data.ImporteExonerado;
                 this.form.detalles = data.detalles;
             });
         },
@@ -456,12 +483,16 @@ export default {
             console.log(data);
             this.params.NroDocumento = data.NroDocumento;
             this.params.NroHistoriaClinica = data.NroHistoriaClinica;
-            this.form.ImporteExonerado = data.ImporteExonerado;
+            this.form.Exoneraciones = data.ImporteExonerado;
             this.form.IdCuentaAtencion = data.IdCuentaAtencion;
+            this.form.IdPaciente = data.IdPaciente;
             this.form.RUC = data.NroDocumento;
             this.form.RazonSocial = data.PacienteText;
+            this.form.IdTipoOrden = data.IdTipoOrden;
             this.$refs.nroCuentaRef.nroCuenta = data.IdCuentaAtencion;
+            this.form.IdPreventa = data.IdPreventa;
             if ((tipo == "F")) {
+                this.params.orden = data.Nro_PreVta;
                 this.searchFarmPreventaDetalle(data.IdPreventa);
             } else {
                 this.searchSrvOrdenPagoDetalle(data.IdOrdenPago);
@@ -497,6 +528,11 @@ export default {
             }
             this.form.NroSerie = this.comprobante.NroSerie;
             this.form.NroComprobante = this.comprobante.NroDocumento;
+            this.form.IdGestionCaja = this.idGestionCaja;
+            this.form.idTurno = this.idTurno;
+            this.form.idCaja = this.idCaja;
+            this.form.IGV = this.meta['igv'] || 0;
+            this.form.Total = this.total;
             this.form.post("/caja/document/store").then(({ data }) => {
                 console.log(data);
             });

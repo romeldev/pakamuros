@@ -25,6 +25,7 @@ class FactOrdenBienResource extends JsonResource
             'IdCuentaAtencion'     => $this->idCuentaAtencion,
             'IdEstadoFacturacion'  => $this->idEstadoFacturacion,
             'IdOrden'              => $this->idOrden,
+            'IdTipoOrden'          => 2,
             'IdPaciente'           => $this->IdPaciente,
             'IdPreventa'           => $this->idPreventa,
             'IdPuntoCarga'         => $this->idPuntoCarga,
