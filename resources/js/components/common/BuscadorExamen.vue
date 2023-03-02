@@ -15,6 +15,8 @@
                     dark
                     v-bind="attrs"
                     v-on="on"
+                    rounded
+                    small
                 >
                     <v-icon left>mdi-magnify</v-icon>
                     Examen P({{IdPuntoCarga}})
@@ -43,7 +45,7 @@
                                 v-model="searchBy"
                                 @change="changeFilter"
                             >
-                                <v-btn value="Paquete" title="Paquete">
+                                <v-btn value="Paquete" title="Paquete" :disabled="TienePaquetes==false">
                                     <v-icon>mdi-package</v-icon>
                                 </v-btn>
 
@@ -57,8 +59,8 @@
                 </v-card-title>
 
                 <v-card-text class="pa-0">
-                    <v-data-table dense
-                        :headers="_headers"
+                    <v-data-table dense v-if="searchBy=='Producto'"
+                        :headers="productoHeaders"
                         :items="items"
                         :loading="loading"
                         item-key="Codigo"
@@ -73,13 +75,72 @@
                         <template v-slot:[`item.SaldoCantidad`]="{ item }" >
                             {{ item.SaldoCantidad | decimal(0) }}
                         </template>
-                        <template v-slot:[`item.StockFarmacia`]="{ item }" >
-                            {{ getStockFarmacia(item.Saldos) | decimal(0) }}
+                        <template v-slot:[`item.SaldoFarm`]="{ item }" >
+                            {{ item.SaldoFarm | decimal(0) }}
                         </template>
                         <template v-slot:[`item.StockGeneral`]="{ item }" >
                             {{ item.StockGeneral | decimal(0) }}
                         </template>
+                        <template v-slot:[`item.Precio`]="{ item }" >
+                            {{ item.Precio | decimal(2) }}
+                        </template>
                     </v-data-table>
+
+                    <v-data-table dense v-if="searchBy=='Paquete'"
+                        :headers="paqueteHeaders"
+                        :items="items"
+                        :loading="loading"
+                        item-key="Codigo"
+                        @click:row="clickRow"
+
+                        disable-sort
+                        disable-filter
+                        disable-pagination
+                        hide-default-footer
+                        mobile-breakpoint="0"
+
+                        show-expand
+                        single-expand
+                        :expanded.sync="expanded"
+                    >
+                        <template v-slot:[`item.Precio`]="{ item }" >
+                            {{ item.Detalles.length>0 ? item.Detalles.reduce((a, b) => a + parseFloat(b.Producto.Precio), 0) : 0 | decimal(2) }}
+                        </template>
+
+                        <template v-slot:expanded-item="{ headers, item }" >
+                            <td :colspan="headers.length" class="table-detail">
+                                <v-data-table dense
+                                    :headers="productoHeaders"
+                                    :items="item.Detalles"
+                                    :loading="loading"
+                                    item-key="Codigo"
+
+                                    disable-sort
+                                    disable-filter
+                                    disable-pagination
+                                    hide-default-footer
+                                    mobile-breakpoint="0"
+                                >
+                                    <template v-slot:[`item.Codigo`]="{ item }" >
+                                        {{ item.Producto.Codigo }}
+                                    </template>
+                                    <template v-slot:[`item.Nombre`]="{ item }" >
+                                        {{ item.Producto.Nombre }}
+                                    </template>
+                                    <template v-slot:[`item.SaldoFarm`]="{ item }" >
+                                        {{ item.Producto.SaldoFarm | decimal(0) }}
+                                    </template>
+                                    <template v-slot:[`item.StockGeneral`]="{ item }" >
+                                        {{ item.Producto.StockGeneral | decimal(0) }}
+                                    </template>
+                                    <template v-slot:[`item.Precio`]="{ item }" >
+                                        {{ item.Producto.Precio | decimal(2) }}
+                                    </template>
+                                </v-data-table>
+                            </td>
+                        </template>
+                    </v-data-table>
+
                 </v-card-text>
                 <v-card-actions>
                     <v-pagination class="mx-auto"
@@ -98,9 +159,10 @@
 export default {
 
     props: {
+        TienePaquetes: { type: Boolean },
         IdPuntoCarga: { type: Number, default: null },
-        IdFarmacia: { type: Number },
         IdTipoFinanciamiento: { type: Number },
+        IdFarmacia: { type: Number },
     },
 
     data: () => ({
@@ -123,6 +185,7 @@ export default {
         page: 1,
         pageCount: 0,
         itemsPerPage: 10,
+        expanded: [],
     }),
 
     watch: {
@@ -144,29 +207,31 @@ export default {
     },
 
     computed: {
-        _headers() {
-            if(this.searchBy=='Paquete') {
+        productoHeaders() {
+            if(this.IdPuntoCarga==5) {
                 return [
                     { value: 'Codigo', text: 'Codigo' },
-                    { value: 'Descripcion', text: 'Descripcion' },
+                    { value: 'Nombre', text: 'Descripcion' },
+                    { value: 'SaldoFarm', text: 'Stock Farm', align: 'right' },
+                    { value: 'StockGeneral', text: 'Stock General', align: 'right' },
+                    { value: 'Precio', text: 'Precio', align: 'right' },
                 ]
             }else {
-                if(this.IdPuntoCarga==5) {
-                    return [
-                        { value: 'Codigo', text: 'Codigo' },
-                        { value: 'Nombre', text: 'Descripcion' },
-                        // { value: 'SaldoCantidad', text: 'Stock', align: 'right' },
-                        { value: 'StockFarmacia', text: 'Stock Farm', align: 'right' },
-                        { value: 'StockGeneral', text: 'Stock General', align: 'right' },
-                    ]
-                }else {
-                    return [
-                        { value: 'Codigo', text: 'Codigo' },
-                        { value: 'Nombre', text: 'Descripcion' },
-                    ]
-                }
+                return [
+                    { value: 'Codigo', text: 'Codigo' },
+                    { value: 'Nombre', text: 'Descripcion' },
+                    { value: 'Precio', text: 'Precio', align: 'right' },
+                ]
             }
-        }
+        },
+
+        paqueteHeaders() {
+            return [
+                { value: 'Codigo', text: 'Codigo' },
+                { value: 'Descripcion', text: 'Descripcion' },
+                { value: 'Precio', text: 'PrecioTotal', align: 'right'  },
+            ]
+        },
     },
 
     methods: {
@@ -176,8 +241,7 @@ export default {
         },
 
         clickRow(item) {
-            console.log('item', item)
-            this.$emit('click:row', item)
+            this.$emit('click:row', {item, isPack: this.searchBy=='Paquete'})
         },
 
         changeFilter() {
@@ -205,6 +269,7 @@ export default {
             this.page = 1
             this.pageCount = 0
             this.canFetch = false
+            this.expanded = []
         },
 
         async getData(resetPage=true) {
@@ -216,6 +281,7 @@ export default {
             try {
                 this.loading = true
                 this.form.clear()
+                this.expanded = []
                 const url = this.getApiUrl()
 
                 const params = {
@@ -257,4 +323,10 @@ export default {
     .select-prepend > .v-input__prepend-outer {
         margin-top: 0px !important;
     }
+
+
+    .table-detail {
+        padding: 0px !important;
+    }
+
 </style>

@@ -37,7 +37,7 @@ class BuscarV2Controller extends Controller
             return $query->where('Nombre', 'like', "%{$search}%");
         })
         ->whereHas('Saldos', function($query) use($IdFarmacia) {
-            return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
                 return $query->where([
                     'idTipoLocales' => 'F',
                     // 'idAlmacen' => $IdFarmacia,
@@ -45,19 +45,26 @@ class BuscarV2Controller extends Controller
             });
         })
         ->with(['Saldos' => function($query) use($IdFarmacia) {
-            return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
                 return $query->where([
                     'idTipoLocales' => 'F',
                     // 'idAlmacen' => $IdFarmacia,
                 ]);
             });
         }])
-        ->with(['Precios' => function($query){
-            return $query->where('Activo', true);
+        ->whereHas('Precios', function($query) use($request) {
+            return $query->where('Activo', true)
+                ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+        })
+        ->with(['Precios' => function($query) use($request) {
+            return $query->where('Activo', true)
+                ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
         }])
         ->orderBy('Nombre')
         ->paginate($request->itemsPerPage?? 10);
 
+
+        // dd($data->items()[0]->toArray());
         // return $data;
         return CatalogoMedicamentoResource::collection($data);
     }
@@ -77,17 +84,52 @@ class BuscarV2Controller extends Controller
         ->when($request->search, function($query, $search) {
             return $query->where('Descripcion', 'like', "%{$search}%");
         })
+        // ->whereHas('Detalles.Producto.Precios', function($query) use($request) {
+        //     return $query->where('Activo', true)
+        //         ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+        //         ;
+        // })
         ->with([
-            'Detalles.Producto.Saldos' => function($query) use($IdFarmacia) {
-                return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
-                    return $query->where([
-                        'idTipoLocales' => 'F',
-                        // 'idAlmacen' => $IdFarmacia,
-                    ]);
-                });
-            },
-            'Detalles.Producto.Precios' => function($query){
-                return $query->where('Activo', true);
+            // 'Detalles.Producto.Saldos' => function($query) use($IdFarmacia) {
+            //     return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+            //         return $query->where([
+            //             'idTipoLocales' => 'F',
+            //             // 'idAlmacen' => $IdFarmacia,
+            //         ]);
+            //     });
+            // },
+
+
+            'Detalles' => function($query) use($request, $IdFarmacia) {
+                return $query->whereHas('Producto.Precios', function($query) use($request) {
+                    return $query->where('Activo', true)
+                        ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                        ;
+                })
+                ->with(['Producto.Precios' => function($query) use($request) {
+                    return $query->where('Activo', true)
+                        ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                        ;
+                }])
+
+                // ->whereHas('Producto.Saldos', function($query) use($IdFarmacia) {
+                //     return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+                //         return $query->where([
+                //             'idTipoLocales' => 'F',
+                //             // 'idAlmacen' => $IdFarmacia,
+                //         ]);
+                //     });
+                // })
+                ->with(['Producto.Saldos' => function($query) use($IdFarmacia) {
+                    return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+                        return $query->where([
+                            'idTipoLocales' => 'F',
+                            // 'idAlmacen' => $IdFarmacia,
+                        ]);
+                    });
+                }])
+
+                ;
             },
         ])
         ->orderBy('Descripcion')
@@ -101,22 +143,28 @@ class BuscarV2Controller extends Controller
         $validator = Validator::make($request->all(), [
             // 'search' => 'required|min:3',
             'IdPuntoCarga' => 'required|integer',
-            // 'IdTipoFinanciamiento' => 'required|integer',
+            'IdTipoFinanciamiento' => 'required|integer',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $IdPuntoCarga = $request->IdPuntoCarga;
 
         $data = CatalogoServicio::query()
-        // ->catalogo($IdPuntoCarga, $IdFuenteFiananciamiento)
         ->whereHas('puntos', function($query) use($IdPuntoCarga) {
             return $query->where('idPuntoCarga', $IdPuntoCarga);
         })
         ->when($request->search, function($query, $search) {
             return $query->where('Nombre', 'like', "%{$search}%");
         })
-        ->with(['Precios' => function($query){
-            return $query->where('Activo', true);
+        ->whereHas('Precios', function($query) use($request) {
+            return $query->where('Activo', true)
+                ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                ;
+        })
+        ->with(['Precios' => function($query) use($request) {
+            return $query->where('Activo', true)
+                ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                ;
         }])
         ->orderBy('Nombre')
         ->paginate($request->itemsPerPage?? 10);
@@ -128,7 +176,7 @@ class BuscarV2Controller extends Controller
     {
         $validator = Validator::make($request->all(), [
             'IdPuntoCarga' => 'required|integer',
-            // 'IdTipoFinanciamiento' => 'required|integer',
+            'IdTipoFinanciamiento' => 'required|integer',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
@@ -140,12 +188,24 @@ class BuscarV2Controller extends Controller
             return $query->where('Descripcion', 'like', "%{$search}%");
         })
         ->with([
-            'Detalles.Producto.Precios' => function($query){
-                return $query->where('Activo', true);
+            'Detalles' => function($query) use($request) {
+                return $query->whereHas('Producto.Precios', function($query) use($request) {
+                    return $query->where('Activo', true)
+                        ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                        ;
+                })
+                ->with(['Producto.Precios' => function($query) use($request) {
+                    return $query->where('Activo', true)
+                        ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                        ;
+                }]);
             },
         ])
         ->orderBy('Descripcion')
-        ->paginate($request->itemsPerPage?? 10);
+        ->paginate($request->itemsPerPage?? 10)
+        ;
+
+        // dd($data->items()[1]->toArray());
 
         return CatalogoPaqueteServicioResource::collection($data);
     }

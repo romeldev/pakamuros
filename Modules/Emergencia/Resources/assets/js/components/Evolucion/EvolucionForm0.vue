@@ -1,21 +1,12 @@
 <template>
     <v-card :loading="loading" flat>
-        <!-- <v-tabs v-model="tab" background-color="info" dark show-arrows>
-            <v-tab v-for="(item, index) in tabs" :href="`#${item.href}`" :key="index">
-                <v-icon left>{{ item.icon }}</v-icon>
-                {{ item.text }}
-            </v-tab>
-        </v-tabs> -->
-
         <v-card-text class="px-0 py-3">
             <v-tabs-items v-model="tab">
                 <!-- Formulario -->
                 <v-tab-item value="tab-datos">
-                    <!-- ANAMNESIS -->
-                    <!-- <Anamnesis ref="Anamnesis" :form="form" class="mb-3"/> -->
                     <v-card outlined>
                         <v-card-subtitle class="py-2">
-                            <v-icon left>mdi-notebook</v-icon>
+                            <v-icon left>mdi-information</v-icon>
                             <span>ATENCION</span>
                         </v-card-subtitle>
 
@@ -43,8 +34,6 @@
                             </v-col>
                         </v-row>
 
-
-
                         <!-- EXAMEN FISICO -->
                         <v-divider class="mb-0"></v-divider>
                         <v-card-subtitle>
@@ -62,39 +51,30 @@
                         <v-divider class="mb-0"></v-divider>
                         <v-row class="mx-2 mt-3">
                             <!-- Apreciacion -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="12">
                                 <v-textarea dense rows="2" label="Apreciacion" v-model="form.Apreciacion"
                                     hide-details="auto" :error="form.errors.has('Apreciacion')"
                                     :error-messages="form.errors.get('Apreciacion')"></v-textarea>
                             </v-col>
                             <!-- Plan -->
-                            <v-col cols="12" sm="6">
+                            <!-- <v-col cols="12" sm="6">
                                 <v-textarea dense rows="2" label="Plan" v-model="form.Plan" hide-details="auto"
                                     :error="form.errors.has('Plan')" :error-messages="form.errors.get('Plan')"></v-textarea>
-                            </v-col>
+                            </v-col> -->
                             <!-- Evolucion -->
-                            <v-col cols="12">
+                            <!-- <v-col cols="12">
                                 <v-textarea dense rows="3" outlined label="Evolucion" v-model="form.Evolucion"
                                     hide-details="auto" :error="form.errors.has('Evolucion')"
                                     :error-messages="form.errors.get('Evolucion')" background-color="amber lighten-4"
                                     color="orange orange-darken-4"></v-textarea>
-                            </v-col>
+                            </v-col> -->
 
                             <error-message :message="form.errors.get('IdAtencion')" />
                             <error-message :message="form.errors.get('IdServicio')" />
                         </v-row>
 
                         <v-card-actions class="mx-3">
-                            <!-- <v-btn color="orange" dark
-                                @click="onCloseEvolucion()"
-                                v-if="!form.IdEvolucion"
-                                :loading="saving"
-                            >
-                                <v-icon>mdi-close</v-icon>
-                                Cerrar
-                            </v-btn> -->
-
-                            <v-btn color="grey dark-1" dark @click="closeForm()"
+                            <v-btn color="grey dark-1" dark @click="onClear()"
                                 v-if="['create', 'edit', 'show'].includes(action)">Limpiar</v-btn>
 
                             <v-btn color="info" v-if="form.IdEvolucion" @click="printEvolucion()">Historia</v-btn>
@@ -139,7 +119,6 @@
                     <Interconsultas ref="Interconsultas" :IdTipoServicio="2" :IdEvolucion="form.IdEvolucion"
                         :IdAtencion="atencion.IdAtencion" :IdServicio="estanciaActual.IdServicio"
                         :IdPaciente="atencion.IdPaciente" :readMode="inReadMode" />
-
                 </v-tab-item>
             </v-tabs-items>
         </v-card-text>
@@ -176,7 +155,7 @@ export default {
 
     data() {
         return {
-            tab: 'tab-datos',
+            // tab: 'tab-datos',
             icon: 'mdi-chart-line-variant',
             title: 'EVOLUCION',
             saving: false,
@@ -208,22 +187,7 @@ export default {
 
             action: null,
             index: null,
-
-            tabs: [
-                { text: 'Info', href: 'tab-datos', icon: 'mdi-information' },
-                { text: 'Diagnosticos', href: 'tab-diagnosticos', icon: 'mdi-file' },
-                { text: 'Prescripcion', href: 'tab-prescripciones', icon: 'mdi-prescription' },
-                { text: 'Dietas', href: 'tab-dietas', icon: 'mdi-food' },
-                { text: 'Medicamentos', href: 'tab-medicamentos', icon: 'mdi-pill' },
-                { text: 'Apoyo Diagnostico', href: 'tab-procedimientos', icon: 'mdi-file-move-outline' },
-                { text: 'Interconsultas', href: 'tab-interconsultas', icon: 'mdi-handshake' },
-            ]
         }
-    },
-
-    mounted() {
-        //TODO: cargar la ultima evolucion si esque tiene sino completar con los datos de la atencion de emergencia
-        // this.loadFirstEvolucion()
     },
 
     computed: {
@@ -231,7 +195,17 @@ export default {
             atencion: (state) => state.emergencia.atencion.atencion,
             medicos: state => state.repo.maestras.medicos,
             evoluciones: state => state.emergencia.evolucion.evoluciones,
+            // tab: state => state.emergencia.evolucion.tab,
         }),
+
+        tab: {
+            get() {
+                return this.$store.state.emergencia.evolucion.tab
+            },
+            set(value) {
+                this.$store.commit('emergencia/evolucion/SET_TAB', value)
+            }
+        },
 
         ...mapGetters({
             estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',
@@ -343,9 +317,9 @@ export default {
                 if (this.action == 'create') {
                     this.$toast('success', 'Evolucion registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
-                    this.action = 'edit'
-                    data.data.Fecha = this.$moment(data.data.Fecha).format('YYYY-MM-DDTHH:mm')
-                    this.form.fill(data.data)
+                    // this.action = 'edit'
+                    // data.data.Fecha = this.$moment(data.data.Fecha).format('YYYY-MM-DDTHH:mm')
+                    // this.form.fill(data.data)
 
 
                     // sincronizar los diagnosticos, prescripciones, dietas, recetasFarm, recetasServ, interconsultas
@@ -354,7 +328,7 @@ export default {
                 } else if (this.action == 'edit') {
                     this.$toast('success', 'Evolucion actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
-                    this.form.fill(data.data)
+                    // this.form.fill(data.data)
                 }
             } catch (error) {
                 this.$toast('error', error.message)
@@ -374,7 +348,8 @@ export default {
                 if (data.data.status) {
                     this.$emit('submited', { action: 'delete', item: this.form.data(), index: this.index })
                     this.$toast('info', data.data.message)
-                    this.closeForm()
+                    this.$store.commit('emergencia/evolucion/SET_ACTION', null)
+                    this.$store.commit('emergencia/evolucion/SET_EVOLUCION', null)
                 } else {
                     this.$toast('error', data.data.message)
                 }
@@ -390,6 +365,11 @@ export default {
             const IdMedico = this.$store.getters['GET_USER'].IdMedico
             const foundMedico = this.medicosDelServicio.find(x => x.IdMedico == IdMedico)
             if (foundMedico) this.form.IdMedico = IdMedico
+        },
+
+        onClear() {
+            this.$store.commit('emergencia/evolucion/SET_ACTION', null)
+            this.$store.commit('emergencia/evolucion/SET_EVOLUCION', null)
         },
 
         closeForm() {

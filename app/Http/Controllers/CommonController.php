@@ -269,7 +269,7 @@ class CommonController extends Controller
     {
         $data['vias'] = RecetaVia::displaySelect();
         $data['dosis'] = RecetaDosis::displaySelect();
-        $data['puntosConPaquetes'] = CatalogoPaquete::groupBy('IdPuntoCarga')->select('IdPuntoCarga')->get()->pluck('IdPuntoCarga');
+        // $data['puntosConPaquetes'] = CatalogoPaquete::groupBy('IdPuntoCarga')->select('IdPuntoCarga')->get()->pluck('IdPuntoCarga');
 
         // $data['farmacias'] = Almacen::where('idTipoLocales', 'F')
         $data['farmacias'] = FarmAlmacen::where('idTipoLocales', 'F')

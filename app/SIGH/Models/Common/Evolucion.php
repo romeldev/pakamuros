@@ -41,6 +41,8 @@ class Evolucion extends ModelBase {
         'Relato',
         'Antecedentes',
         'Secuencia',
+
+        'Prescripcion'
     ];
 
     protected $casts = [
@@ -268,12 +270,12 @@ class Evolucion extends ModelBase {
 
         // ELIMINAR MEDICAMENTOS
         $deletes = $this->evolucionRecetasFarm->each(function(RecetaFarm $receta){
-            // $receta->removeData();
+            $receta->removeData();
         });
 
         // ELIMINAR PROCEDIMIENTOS
         $deletes = $this->evolucionRecetasServ->each(function(RecetaServ $receta){
-            // $receta->removeData();
+            $receta->removeData();
         });
 
         $deleted = $this->delete();

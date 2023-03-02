@@ -3,7 +3,7 @@
         <v-col cols="12">
             <EvolucionForm ref="EvolucionForm"
                 :loading="loading"
-                @submited="$refs.EvolucionList.updateItem($event)"
+                @submited="updateItem($event)"
             />
         </v-col>
     </v-row>
@@ -33,7 +33,7 @@ export default {
             atencion: (state) => state.emergencia.atencion.atencion,
             evoluciones: (state) => state.emergencia.evolucion.evoluciones,
             evolucion: (state) => state.emergencia.evolucion.evolucion,
-            emitEvolucionAction: (state) => state.emergencia.evolucion.emitAction,
+            evoAction: (state) => state.emergencia.evolucion.action,
         }),
 
         ...mapGetters({
@@ -43,31 +43,56 @@ export default {
     },
 
     watch: {
-        evolucion(data) {
-            if(data){
-                if(data.IdEvolucion == this.evolucionActual.IdEvolucion){
-                    this.$refs.EvolucionForm.openForm({action: 'edit', item: data })
-                }else {
-                    this.$refs.EvolucionForm.openForm({action: 'show', item: data })
-                }
+        evoAction(action) {
+            this.initForm(action)
+        },
+
+    },
+
+    mounted() {
+        this.getData()
+        // if(this.evoAction) {
+        //     this.$refs.EvolucionForm.openForm({action: this.evoAction, item: this.evolucion })
+        // }else {
+        //     this.$refs.EvolucionForm.closeForm()
+        // }
+        this.initForm(this.evoAction)
+    },
+
+    methods: {
+        initForm(action) {
+            if(action) {
+                console.log('init action:', action)
+                console.log('init evolucion:', this.evolucion)
+                this.$refs.EvolucionForm.openForm({action: action, item: this.evolucion })
             }else {
                 this.$refs.EvolucionForm.closeForm()
             }
         },
 
-        emitEvolucionAction(action) {
-            if(action=='create'){
-                this.$store.commit('emergencia/evolucion/SET_EMIT_ACTION', null)
-                this.$refs.EvolucionForm.openForm({action: 'create' })
+        updateItem({action, item}) {
+            console.log('updateItem', {action, item})
+
+            if(action=='create') {
+                this.evoluciones.unshift(item)
+                this.$store.commit('emergencia/evolucion/SET_ACTION', 'edit')
+                this.$store.commit('emergencia/evolucion/SET_EVOLUCION', item)
             }
-        }
-    },
 
-    mounted() {
-        this.getData()
-    },
+            if(action=='edit') {
+                const index = this.evoluciones.findIndex(evolucion => evolucion.IdEvolucion == item.IdEvolucion)
+                this.evoluciones.splice(index, 1, item)
+                this.$store.commit('emergencia/evolucion/SET_EVOLUCION', item)
+            }
 
-    methods: {
+            if(action=='delete') {
+                const index = this.evoluciones.findIndex(evolucion => evolucion.IdEvolucion == item.IdEvolucion)
+                this.evoluciones.splice(index, 1)
+                this.$store.commit('emergencia/evolucion/SET_ACTION', null)
+                this.$store.commit('emergencia/evolucion/SET_EVOLUCION', null)
+            }
+        },
+
         handeSelected({item, index}) {
             this.$refs.EvolucionForm.openForm({action: 'show', item, index})
         },

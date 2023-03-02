@@ -18,10 +18,9 @@ export default {
 
         prescripcionesCopiadas: [],
 
+        action: null,
 
-        emitAction: null,
-
-        tab: 'tab-dietas',
+        tab: 'tab-info',
     },
 
     getters: {
@@ -53,7 +52,9 @@ export default {
             state.recetasFarm = []
             state.recetasServ = []
             state.interconsultas = []
-            state.loaded = false
+            state.loaded = false,
+            state.action = null,
+            state.tab = 'tab-info'
         },
 
         ADD_DIAGNOSTICOS: (state, data) => {
@@ -70,12 +71,12 @@ export default {
             state.evolucion = value
         },
 
-        SET_EMIT_ACTION(state, value) {
-            state.emitAction = value
-        },
-
         SET_TAB(state, value) {
             state.tab = value
+        },
+
+        SET_ACTION(state, value) {
+            state.action = value
         },
     },
 

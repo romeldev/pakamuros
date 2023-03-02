@@ -62,6 +62,11 @@ class PuntoCarga extends ModelSIGH {
         return $this->belongsTo(Servicio::class, 'idServicio', 'IdServicio');
     }
 
+    public function catalogoPaquetes()
+    {
+        return $this->hasMany(CatalogoPaquete::class, 'IdPuntoCarga', 'IdPuntoCarga');
+    }
+
     public function getDescripcionAttribute()
     {
         return trim($this->attributes['Descripcion']);

@@ -16,15 +16,22 @@
                         <v-icon>{{menu.icon}}</v-icon>
                     </v-btn>
                 </v-col>
-                <v-col cols="12" sm="6">
-                    <InfoLine :atencion="atencion" :paciente="paciente" :estanciaActual="estanciaActual" />
+                <v-col cols="12" md="6">
+                    <InfoLine
+                        :atencion="atencion"
+                        :paciente="paciente"
+                        :estanciaActual="estanciaActual"
+                    />
                 </v-col>
-                <v-col cols="12" sm="6">
-                    <PanelEvolucion />
+                <v-col cols="12" md="6">
+                    <PanelEvolucion eager
+                        ref="PanelEvolucion"
+                        v-if="$route.name==='emer.atencion.evolucion'"
+                    />
                 </v-col>
             </v-row>
         </v-card-subtitle>
-        <v-card-text class="max-heigth-scroll pt-3 pl-0">
+        <v-card-text class="pt-3 px-0">
             <router-view />
         </v-card-text>
     </v-card>
@@ -55,20 +62,15 @@ export default {
                 // { text: 'ENFERMERIA', path: 'emer.atencion.enfermeria', icon: 'mdi-bed' },
                 // { text: 'ALTA', path: 'emer.atencion.alta', icon: 'mdi-handshake' },
             ],
-
-            evolucion: {},
-
-            toggle_exclusive: null,
-            evoMenus: [
-                { text: 'Info', href: 'tab-datos', icon: 'mdi-information' },
-                { text: 'Diagnosticos', href: 'tab-diagnosticos', icon: 'mdi-file' },
-                { text: 'Prescripcion', href: 'tab-prescripciones', icon: 'mdi-prescription' },
-                { text: 'Dietas', href: 'tab-dietas', icon: 'mdi-food' },
-                { text: 'Medicamentos', href: 'tab-medicamentos', icon: 'mdi-pill' },
-                { text: 'Apoyo Diagnostico', href: 'tab-procedimientos', icon: 'mdi-file-move-outline' },
-                { text: 'Interconsultas', href: 'tab-interconsultas', icon: 'mdi-handshake' },
-            ],
         }
+    },
+
+    mounted() {
+    },
+
+
+    methods: {
+
     },
 
     computed: {

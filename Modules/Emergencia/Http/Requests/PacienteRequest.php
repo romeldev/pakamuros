@@ -30,8 +30,12 @@ class PacienteRequest extends FormRequest
 
         $exigeCentroPoblado = Parametro::select(282);
 
-        $regName = '/^([a-zA-Z]+\s)*[a-zA-Z]+$/';
-
+        // $regName = '/^([a-zA-Z\u00F1]+\s)*[a-zA-Z\u00F1]+$/';
+        // $regName = '/^([a-zA-Z\u00D1\u00F1]+\s)*[a-zA-Z\u00D1\u00F1]+$/'; // ñ Ñ
+        // $regName = '/^([a-zA-Z\u00D1\u00F1]+\s)*[a-zA-Z\u00D1\u00F1]+$/';
+        
+        $regName = '/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/';
+        
         $rules = [
             'IdTipoNumeracion' => 'required',
             'FechaNacimiento' => 'required|date',

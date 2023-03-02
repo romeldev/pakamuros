@@ -567,12 +567,6 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getMetaRecetaProcList($request)
-    {
-        $data['puntosCarga'] = PuntoCarga::recetasProcedimientos()->displaySelect();
-        return response()->json($data);
-    }
-
     public function getMetaEvolucionDietaForm($request)
     {
         $data['dietaTipoRaciones'] = DietaTipoRacion::displaySelect();

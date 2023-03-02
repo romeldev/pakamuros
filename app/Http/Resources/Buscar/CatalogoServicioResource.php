@@ -14,16 +14,13 @@ class CatalogoServicioResource extends JsonResource
      */
     public function toArray($request)
     {
+        $precio = $this->Precios->first();
         return [
             'IdProducto' => $this->IdProducto,
             'Codigo' => $this->Codigo,
             'Nombre' => $this->Nombre,
-            'Precios' => $this->Precios->map(function($precio) {
-                return  [
-                    'IdTipoFinanciamiento' => $precio->IdTipoFinanciamiento,
-                    'PrecioUnitario' => $precio->PrecioUnitario,
-                ];
-            }),
+            'Precio' => $precio? $precio->PrecioUnitario : 0,
+            'Precios' => $this->Precios,
         ];
     }
 }

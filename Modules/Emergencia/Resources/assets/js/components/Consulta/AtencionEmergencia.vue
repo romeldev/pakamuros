@@ -101,7 +101,7 @@
                         :error-messages="form.errors.get('Antecedentes')"
                     ></v-textarea>
                 </v-col>
-                <v-col cols="12" sm="6">
+                <!-- <v-col cols="12" sm="6">
                     <v-textarea dense rows="1"
                         label="RAMS"
                         v-model="form.Rams"
@@ -118,7 +118,7 @@
                         :error="form.errors.has('Transfunciones')"
                         :error-messages="form.errors.get('Transfunciones')"
                     ></v-textarea>
-                </v-col>
+                </v-col> -->
             </v-row>
 
             <v-divider class="mb-0"></v-divider>

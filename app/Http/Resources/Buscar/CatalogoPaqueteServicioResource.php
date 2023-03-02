@@ -33,7 +33,7 @@ class CatalogoPaqueteServicioResource extends JsonResource
                     'IdProducto' => $detalle->idProducto,
                     'Producto' => new CatalogoServicioResource($detalle->Producto),
                 ];
-            }),
+            })
         ];
     }
 }

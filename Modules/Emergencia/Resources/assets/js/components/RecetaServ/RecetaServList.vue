@@ -12,7 +12,6 @@
                         v-bind="attrs"
                         v-on="on"
                         rounded
-                        :loading="loadingMeta"
                     >
                         <v-icon left>mdi-plus</v-icon>
                         Nuevo
@@ -21,7 +20,7 @@
 
                 <v-list dense>
                     <v-list-item
-                        v-for="(puntoCarga, key) in meta.puntosCarga"
+                        v-for="(puntoCarga, key) in puntosOrdenesMedicas"
                         :key="key"
                         link
                         @click="clickCrud('create', null, null, puntoCarga)"
@@ -87,7 +86,7 @@
 </template>
 
 <script>
-import {mapState} from 'vuex'
+import { mapState } from 'vuex'
 
 export default {
     props: {
@@ -117,22 +116,12 @@ export default {
                 // { text: 'Evo', value: 'IdEvolucion', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
-
-            // items: [],
-
-            meta: { puntosCarga: [] },
-            loadingMeta: false,
-
-            meta: {},
         }
-    },
-
-    mounted() {
-        this.getMeta()
     },
 
     computed: {
         ...mapState({
+            puntosOrdenesMedicas: (state) => state.repo.maestras.puntosOrdenesMedicas,
             recetasServ: (state) => state.emergencia.evolucion.recetasServ,
         }),
 
@@ -145,20 +134,6 @@ export default {
 
         generateTicket(item) {
             window.open(`/emergencia/receta-servs/${item.IdReceta}/ticket`,'_blank');
-        },
-
-        //OK
-        async getMeta() {
-            try {
-                this.loadingMeta = true
-                const params = { service: 'getMetaRecetaProcList' }
-                const {data} = await this.form.get('/emergencia/common', {params})
-                this.meta = data
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingMeta = false
-            }
         },
 
         clickCrud(action='create', item=null, index=null, puntoCarga) {

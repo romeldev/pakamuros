@@ -1,21 +1,27 @@
 <template>
-    <v-row no-gutters>
+    <v-row no-gutters eager>
         <v-col cols="12">
             <v-select dense solo clearable
                 item-value="IdEvolucion"
                 item-text="Fecha"
                 :items="evoluciones"
-                label="Evolucion"
+                placeholder="EVOLUCION"
                 v-model="evolucion"
                 hide-details="auto"
                 @change="changeEvolucion"
                 return-object
                 append-outer-icon="mdi-plus"
                 @click:append-outer="onNewEvolucion()"
+                height="80"
             >
                 <template v-slot:selection="{item}">
-                    <v-icon> mdi-calendar</v-icon>
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm a') }} - {{item.Medico}}
+                    <v-list-item class="px-0">
+                        <v-list-item-content class="d-flex" style="width: 100%">
+                            <v-list-item-title>{{ item.Fecha | moment('DD/MM/YYYY HH:mm a') }}  ({{ item.IdEvolucion }})</v-list-item-title>
+                            <v-list-item-subtitle>{{ item.Servicio }}</v-list-item-subtitle>
+                            <v-list-item-subtitle>{{ item.Medico }}</v-list-item-subtitle>
+                        </v-list-item-content>
+                    </v-list-item>
                 </template>
                 <template v-slot:item="{item}">
                     <v-list-item-content>
@@ -69,6 +75,10 @@ export default {
             tab: (state) => state.emergencia.evolucion.tab,
         }),
 
+         ...mapGetters({
+            evolucionActual: 'emergencia/evolucion/GET_EVOLUCION_ACTUAL',
+        }),
+
         tabIndex: {
             get() {
                 return this.buttons.findIndex((item) => item.href === this.tab)
@@ -99,11 +109,19 @@ export default {
 
     methods: {
         changeEvolucion(evolucion) {
-            this.$store.commit('emergencia/evolucion/SET_EVOLUCION', evolucion)
+            if(evolucion) {
+                const action = evolucion.IdEvolucion===this.evolucionActual.IdEvolucion? 'edit': 'show'
+                this.$store.commit('emergencia/evolucion/SET_EVOLUCION', evolucion)
+                this.$store.commit('emergencia/evolucion/SET_ACTION', action)
+            }else {
+                this.$store.commit('emergencia/evolucion/SET_ACTION', null)
+            }
         },
 
         onNewEvolucion() {
-            this.$store.commit('emergencia/evolucion/SET_EMIT_ACTION', 'create')
+            this.$store.commit('emergencia/evolucion/SET_EVOLUCION', null)
+            this.$store.commit('emergencia/evolucion/SET_ACTION', 'create')
+            this.$store.commit('emergencia/evolucion/SET_TAB', 'tab-info')
         },
     },
 }
