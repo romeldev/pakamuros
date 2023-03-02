@@ -4,7 +4,7 @@ export default {
     namespaced: true,
 
     state: {
-        evolucion: {},
+        evolucion: null,
 
         evoluciones: [],
         diagnosticos: [],
@@ -17,15 +17,15 @@ export default {
         loaded: false,
 
         prescripcionesCopiadas: [],
+
+        action: null,
+
+        tab: 'tab-info',
     },
 
     getters: {
         GET_EVOLUCION_ACTUAL: (state) => {
-
             return state.evoluciones.at(0) || {}
-            // return state.evoluciones.sort((a, b) => {
-            //     return b.IdEvolucion - a.IdEvolucion
-            // }).at(0)
         },
     },
 
@@ -33,7 +33,7 @@ export default {
 
         SET_DATA: (state, value) => {
             state.evolucion = value.evolucion
-            state.evoluciones = value.Evoluciones
+            state.evoluciones = value.Evoluciones.sort((a, b) => b.IdEvolucion - a.IdEvolucion)
             state.diagnosticos = value.Diagnosticos
             state.dietas = value.Dietas
             state.prescripciones = value.Prescripciones
@@ -52,11 +52,31 @@ export default {
             state.recetasFarm = []
             state.recetasServ = []
             state.interconsultas = []
-            state.loaded = false
+            state.loaded = false,
+            state.action = null,
+            state.tab = 'tab-info'
+        },
+
+        ADD_DIAGNOSTICOS: (state, data) => {
+            data.forEach(diagnostico => {
+                state.diagnosticos.unshift(diagnostico)
+            })
         },
 
         SET_COPY_PRESCRIPCIONES(state, value) {
             state.prescripcionesCopiadas = value
+        },
+
+        SET_EVOLUCION(state, value) {
+            state.evolucion = value
+        },
+
+        SET_TAB(state, value) {
+            state.tab = value
+        },
+
+        SET_ACTION(state, value) {
+            state.action = value
         },
     },
 

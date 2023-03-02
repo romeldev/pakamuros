@@ -71,6 +71,11 @@ export default [
                 name: "emer.atencion.evolucion",
                 component: require('@moduleEmer/views/atencion/evolucion').default,
             },
+            {
+                path: "evoluciones",
+                name: "emer.atencion.evoluciones",
+                component: require('@moduleEmer/views/atencion/evoluciones').default,
+            },
         ]
     },
 

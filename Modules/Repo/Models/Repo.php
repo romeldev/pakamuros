@@ -6,6 +6,7 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\OrdenDx;
@@ -40,6 +41,16 @@ class Repo extends ModelBase {
         $data['diagnosticos'] = RepoEspecialidadResource::collection($especialidades);
         $data['ordenesDx'] = OrdenDx::all();
         $data['subclasificacionesDx'] = SubClasificacionDx::whereNotIn('IdSubclasificacionDx', [301, 302])->get();
+
+        $data['puntosOrdenesMedicas'] = PuntoCarga::recetasProcedimientos()->with('CatalogoPaquetes')->get()->map(function ($item) {
+            return [
+                'IdPuntoCarga' => $item->IdPuntoCarga,
+                'Descripcion'  => $item->Descripcion,
+                'TipoPunto'  => $item->TipoPunto,
+                'TienePaquetes'  => $item->CatalogoPaquetes->count()>0,
+            ];
+        });
+
 
         // $data['motivosInterconsulta'] = MotivoInterconsulta::get();
         // $data['tiposInterconsulta'] = TipoInterconsulta::get();

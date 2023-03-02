@@ -1,6 +1,7 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
+            <v-icon left>{{ icon }}</v-icon>
             {{ title }}
             <!-- EVO: {{IdEvolucion}} -->
             <v-spacer></v-spacer>
@@ -16,6 +17,7 @@
                 disable-pagination
                 disable-sort
                 hide-default-footer
+                mobile-breakpoint="0"
             >
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="openForm('edit', item, index )" icon small v-if="!readMode">
@@ -42,6 +44,7 @@ export default {
 
     data() {
         return {
+            icon: 'mdi-emoticon-sick-outline',
             title: 'DIAGNOSTICOS',
             loading: false,
 

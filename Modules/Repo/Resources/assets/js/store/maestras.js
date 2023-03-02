@@ -8,6 +8,7 @@ export default {
         diagnosticos: [],
         ordenesDx: [],
         subclasificacionesDx: [],
+        puntosOrdenesMedicas: [],
         loadedData: false
     },
 
@@ -63,6 +64,14 @@ export default {
                     ...especialidad,
                     value: especialidad.IdEspecialidad,
                     text: especialidad.Nombre,
+                }
+            })
+
+            state.puntosOrdenesMedicas = data.puntosOrdenesMedicas.map(punto => {
+                return {
+                    ...punto,
+                    value: punto.IdPuntoCarga,
+                    text: punto.Descripcion,
                 }
             })
 

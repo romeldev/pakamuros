@@ -49,6 +49,8 @@ class BuscarController extends Controller
 
         $data = count((array)$result)? $result: null;
 
+        // dd($data);
+
         return response()->json([
             'status' => $data!=null,
             'data' => $data,
@@ -437,7 +439,7 @@ class BuscarController extends Controller
             'CodigoCIE10',
         )
         ->paginate(10);
-        
+
         return DiagnosticosResource::collection($data);
     }
 

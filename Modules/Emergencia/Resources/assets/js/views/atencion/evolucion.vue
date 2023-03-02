@@ -1,18 +1,9 @@
 <template>
     <v-row>
-        <v-col cols="12" sm="7" md="8">
+        <v-col cols="12">
             <EvolucionForm ref="EvolucionForm"
                 :loading="loading"
-                @submited="$refs.EvolucionList.updateItem($event)"
-            />
-        </v-col>
-        <v-col cols="12" sm="5" md="4">
-            <EvolucionList ref="EvolucionList"
-                @selected="handeSelected"
-                @unselected="handeUnselected"
-                :loading="loading"
-                @click:crud="$refs.EvolucionForm.openForm($event)"
-                :evolucionActual="evolucionActual"
+                @submited="updateItem($event)"
             />
         </v-col>
     </v-row>
@@ -40,6 +31,9 @@ export default {
     computed: {
         ...mapState({
             atencion: (state) => state.emergencia.atencion.atencion,
+            evoluciones: (state) => state.emergencia.evolucion.evoluciones,
+            evolucion: (state) => state.emergencia.evolucion.evolucion,
+            evoAction: (state) => state.emergencia.evolucion.action,
         }),
 
         ...mapGetters({
@@ -48,11 +42,57 @@ export default {
         }),
     },
 
+    watch: {
+        evoAction(action) {
+            this.initForm(action)
+        },
+
+    },
+
     mounted() {
         this.getData()
+        // if(this.evoAction) {
+        //     this.$refs.EvolucionForm.openForm({action: this.evoAction, item: this.evolucion })
+        // }else {
+        //     this.$refs.EvolucionForm.closeForm()
+        // }
+        this.initForm(this.evoAction)
     },
 
     methods: {
+        initForm(action) {
+            if(action) {
+                console.log('init action:', action)
+                console.log('init evolucion:', this.evolucion)
+                this.$refs.EvolucionForm.openForm({action: action, item: this.evolucion })
+            }else {
+                this.$refs.EvolucionForm.closeForm()
+            }
+        },
+
+        updateItem({action, item}) {
+            console.log('updateItem', {action, item})
+
+            if(action=='create') {
+                this.evoluciones.unshift(item)
+                this.$store.commit('emergencia/evolucion/SET_ACTION', 'edit')
+                this.$store.commit('emergencia/evolucion/SET_EVOLUCION', item)
+            }
+
+            if(action=='edit') {
+                const index = this.evoluciones.findIndex(evolucion => evolucion.IdEvolucion == item.IdEvolucion)
+                this.evoluciones.splice(index, 1, item)
+                this.$store.commit('emergencia/evolucion/SET_EVOLUCION', item)
+            }
+
+            if(action=='delete') {
+                const index = this.evoluciones.findIndex(evolucion => evolucion.IdEvolucion == item.IdEvolucion)
+                this.evoluciones.splice(index, 1)
+                this.$store.commit('emergencia/evolucion/SET_ACTION', null)
+                this.$store.commit('emergencia/evolucion/SET_EVOLUCION', null)
+            }
+        },
+
         handeSelected({item, index}) {
             this.$refs.EvolucionForm.openForm({action: 'show', item, index})
         },
@@ -65,7 +105,22 @@ export default {
             this.loading = true
             await this.$store.dispatch('emergencia/evolucion/loadData', this.atencion.IdAtencion)
             this.loading = false
+
+            // seleccionar evolucion para responder interconsulta
+            this.selectInterconsultaEvolucion()
         },
+
+        selectInterconsultaEvolucion(){
+            const accion = this.$route.query.accion
+            if(accion == 'responseInterconsulta'){
+                const IdEvolucion = this.$route.query.IdEvolucion
+                const index = this.evoluciones.findIndex(evolucion => evolucion.IdEvolucion == IdEvolucion)
+                const item = this.evoluciones[index]
+                console.log({IdEvolucion, index, item})
+                this.$refs.EvolucionList.onSelected(item, index)
+                this.$refs.EvolucionForm.selectTab('tab-interconsultas')
+            }
+        }
     }
 }
 </script>

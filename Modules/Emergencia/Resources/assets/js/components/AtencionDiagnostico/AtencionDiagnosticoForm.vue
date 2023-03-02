@@ -3,50 +3,38 @@
         v-model="dialog"
         scrollable width="600"
         persistent
-        :fullscreen="$vuetify.breakpoint.smAndDown"
+        :fullscreen="$vuetify.breakpoint.xsOnly"
     >
         <v-card outlined>
             <v-card-title>
                 {{ title }}
                 <v-spacer></v-spacer>
-                A: {{ IdAtencion }} | V
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <!-- Codigo -->
-                    <v-col cols="12" sm="3">
-                        <v-text-field dense
-                            label="Codigo"
-                            v-model="form.Codigo"
-                            hide-details="auto"
-                            :error="form.errors.has('Codigo')"
-                            :error-messages="form.errors.get('Codigo')"
-                            append-icon="mdi-magnify"
-                            @click:append="$refs.BuscarDiagnostico.openForm()"
-                            @keyup.enter="buscarDxPorCodigo()"
-                            :loading="buscandoDx"
-                            :readonly="readonly"
-                        ></v-text-field>
+                    <!-- Buscar -->
+                    <v-col cols="12">
+                        <BuscadorDiagnostico ref="BuscadorDiagnostico" @selected="selectDx" />
                     </v-col>
+
                     <!-- Diagnostico -->
-                    <v-col cols="12" sm="9">
+                    <v-col cols="12">
                         <v-text-field dense
                             label="Diagnostico"
-                            v-model="form.Diagnostico"
+                            :value="_codigoDiagnostico"
                             hide-details="auto"
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
-                            readonly
+                            disabled
                         ></v-text-field>
                     </v-col>
                     <!-- IdOrdenDx -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6">
                         <v-select dense
-                            :items="meta.ordenesDx"
-                            item-text="text2"
+                            :items="ordenesDx"
                             label="Orden"
                             v-model="form.IdOrdenDx"
                             hide-details="auto"
@@ -56,11 +44,10 @@
                         ></v-select>
                     </v-col>
                     <!-- IdSubClasificacionDx -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="6">
                         <v-select dense
-                            :items="_subClasificacionesDX"
-                            item-text="text2"
-                            label="Tipo"
+                            :items="tiposDx"
+                            :label="`Tipo`"
                             v-model="form.IdSubClasificacionDx"
                             hide-details="auto"
                             :error="form.errors.has('IdSubClasificacionDx')"
@@ -68,45 +55,44 @@
                             :readonly="readonly"
                         ></v-select>
                     </v-col>
-
-                    <!-- actions -->
-                    <v-col cols="12" sm="4">
-                        <v-btn text color="primary" block
-                            v-if="action=='create'"
-                            @click="onSubmit()"
-                            :loading="saving"
-                        >
-                            Agregar
-                        </v-btn>
-                        <v-btn text color="success" block
-                            v-if="action=='edit'"
-                            @click="onSubmit()"
-                            :loading="saving"
-                        >
-                            Modificar
-                        </v-btn>
-                        <v-btn text color="error" block
-                            v-if="action=='delete'"
-                            @click="onSubmit()"
-                            :loading="saving"
-                        >
-                            Remover
-                        </v-btn>
-                    </v-col>
                 </v-row>
             </v-card-text>
-        </v-card>
 
-        <BuscarDiagnostico ref="BuscarDiagnostico" @click:select="handleSelectDiagnostico"/>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn text color="primary" block
+                    v-if="action=='create'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Agregar
+                </v-btn>
+                <v-btn text color="success" block
+                    v-if="action=='edit'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Modificar
+                </v-btn>
+                <v-btn text color="error" block
+                    v-if="action=='delete'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Remover
+                </v-btn>
+            </v-card-actions>
+        </v-card>
     </v-dialog>
 </template>
 
 <script>
+import { mapState } from 'vuex'
 
 export default {
     props: {
-        IdAtencion: { type: Number },
         IdClasificacion: { type: Number },
+        readMode: { type: Boolean },
     },
 
     data() {
@@ -117,48 +103,23 @@ export default {
             form: new Form({
                 IdAtencionDiagnostico: null,
                 IdAtencion: null,
-                IdVisitaMedica: null,
+                IdClasificacionDx: null,
 
                 IdDiagnostico: null,
-                IdOrdenDx: null,
                 IdSubClasificacionDx: null,
+                IdOrdenDx: null,
 
-                OrdenDx: null,
-                SubclasificacionDx: null,
                 Codigo: null,
                 Diagnostico: null,
             }),
 
             action: null,
-            itemIndex: null,
-            buscandoDx: false,
-
-            meta: {
-                ordenesDx: [],
-                subClasificacionesDX: [],
-            },
-            loadingMeta: false,
-            loadedMeta: false,
-
-            tiposDx: [],
+            index: null,
         }
     },
 
-    watch: {
-        'form.IdOrdenDx': {
-            immediate: true,
-            handler(value) {
-                const item = this.meta.ordenesDx.find(x => x.value == value)
-                this.form.OrdenDx = item? item.text: null
-            },
-        },
-        'form.IdSubClasificacionDx': {
-            immediate: true,
-            handler(value) {
-                const item = this._subClasificacionesDX.find(x => x.value == value)
-                this.form.SubclasificacionDx = item? item.text: null
-            },
-        },
+    mounted() {
+
     },
 
     computed: {
@@ -166,24 +127,41 @@ export default {
             return this.action == 'delete'
         },
 
-        _subClasificacionesDX() {
-            return this.meta.subClasificacionesDX.filter(x => x.IdClasificacionDx==this.IdClasificacion)
-        }
+        ...mapState({
+            subclasificacionesDx: state => state.repo.maestras.subclasificacionesDx,
+            ordenesDx: state => state.repo.maestras.ordenesDx,
+        }),
+
+        tiposDx() {
+            return this.subclasificacionesDx.filter(x => x.IdClasificacionDx == this.form.IdClasificacionDx)
+        },
+
+        _codigoDiagnostico() {
+            return (this.form.Codigo && this.form.Diagnostico)? `${this.form.Codigo} - ${this.form.Diagnostico}`: ''
+        },
     },
 
     methods: {
+
+        selectDx({item}) {
+            console.log('selectDx', item)
+            this.form.IdDiagnostico = item.IdDiagnostico
+            this.form.Codigo = item.Codigo
+            this.form.Diagnostico = item.Descripcion
+        },
+
         openForm({action, item=null, index=null}) {
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
-            this.item = item
-            this.itemIndex = index
-
-            if(!this.loadedMeta) this.getMeta()
+            this.index = index
 
             if(action!='create'){
                 this.form.fill(JSON.parse(JSON.stringify(item)))
+            }else {
+                this.form.IdAtencion = item.IdAtencion
+                this.form.IdClasificacionDx = item.IdClasificacionDx
             }
         },
 
@@ -192,7 +170,7 @@ export default {
             this.form.reset()
             this.dialog = false
             this.item = null
-            this.itemIndex = null
+            this.index = null
         },
 
         handleSelectDiagnostico(item) {
@@ -203,45 +181,7 @@ export default {
             this.$refs.BuscarDiagnostico.closeForm()
         },
 
-        async buscarDxPorCodigo() {
-            try {
-                this.buscandoDx = true
-                const data = await this.$store.dispatch('repo/main/diagnosticoPorCodigo', { Codigo: this.form.Codigo })
-                if(data){
-                    this.form.IdDiagnostico = data.IdDiagnostico
-                    this.form.Codigo = data.CodigoCIE10.trim()
-                    this.form.Diagnostico = data.Descripcion
-                }else{
-                    this.$toast('warning', 'El diagnostico no existe')
-                }
-            } catch (error) {
-                if(error.response && error.response.status==422){
-                    console.log(error.response)
-                }else{
-                    this.$toast('error', error.message)
-                }
-            } finally {
-                this.buscandoDx = false
-            }
-        },
-
-        async getMeta() {
-            try {
-                this.loadingMeta = true
-                const params = { service: 'getMetaAtencionDiagnosticoForm' }
-                const {data} = await this.form.get('/emergencia/common', {params})
-                this.meta = data
-                this.loadedMeta = true
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingMeta = false
-            }
-        },
-
         async onSubmit() {
-            this.form.IdAtencion = this.IdAtencion
-            this.form.IdVisitaMedica = this.IdVisitaMedica
             try {
                 this.saving = true
                 this.form.clear()
@@ -252,13 +192,13 @@ export default {
                 // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Diagnostico registrado!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Diagnostico actualizado!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'Diagnostico eliminado!')
-                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
+                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index })
                 }
                 this.closeForm()
             } catch (error) {

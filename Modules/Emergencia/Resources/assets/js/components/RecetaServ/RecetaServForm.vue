@@ -3,15 +3,14 @@
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
-                {{ title }} - {{ form.PuntoCarga }}
+                {{ title }} - {{ _puntoCarga.Descripcion }}
 
-                <v-btn icon small @click="openBuscarProcedimiento()">
-                    <v-icon small>mdi-plus</v-icon>
-                </v-btn>
-
-                <v-btn icon small class="ml-3" @click="openBuscarPaquetes()" title="Paquetes" v-if="_showAddPack">
-                    <v-icon small>mdi-package</v-icon>
-                </v-btn>
+                <BuscadorExamen class="ml-3"
+                    :TienePaquetes="_puntoCarga.TienePaquetes||false"
+                    :IdPuntoCarga="form.IdPuntoCarga"
+                    :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+                    @click:row="handleBuscar"
+                />
 
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
@@ -110,20 +109,24 @@
                     v-if="action=='delete'"
                 >Eliminar</v-btn>
             </v-card-actions>
+
+            <DialogSync ref="prompt" width="500">
+                <template slot-scope="{ value }">
+                    <v-select color
+                        v-model="value.diagnostico"
+                        :items="diagnosticos.map(x => ({ ...x, text: `${x.Codigo} - ${x.Diagnostico}`, value: x.IdDiagnostico }))"
+                        label="Seleccione un diagnostico"
+                        return-object
+                    ></v-select>
+                </template>
+            </DialogSync>
         </v-card>
-
-        <BuscarProcedimiento ref="BuscarProcedimiento"
-            @click:select="handleBuscarProcedimiento"
-        />
-
-        <BuscarPaquetes ref="BuscarPaquetes"
-            @click:select="handleBuscarPaquetes"
-            :diagnosticos="diagnosticos"
-        />
     </v-dialog>
 </template>
 
 <script>
+import { mapState } from 'vuex'
+
 export default {
     props: {
         atencion: { type: Object, default: () => {} },
@@ -133,7 +136,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-file-document-outline',
+            icon: 'mdi-ab-testing',
             title: 'SOLICITUD',
             dialog: false,
             saving: false,
@@ -177,13 +180,19 @@ export default {
             },
             metaLoaded: false,
             loadingMeta: false,
+
+            IdDiagnosticoSeleccionado: null,
         }
     },
 
     computed: {
-        _showAddPack() {
-            return this.meta.puntosConPaquetes.includes(this.form.IdPuntoCarga)
-        },
+        ...mapState({
+            puntosOrdenesMedicas: (state) => state.repo.maestras.puntosOrdenesMedicas,
+        }),
+
+        _puntoCarga() {
+            return this.puntosOrdenesMedicas.find(x => x.IdPuntoCarga == this.form.IdPuntoCarga) || {}
+        }
     },
 
     methods: {
@@ -192,57 +201,78 @@ export default {
             window.open(url, '_blank')
         },
 
-        openBuscarProcedimiento() {
-            this.$refs.BuscarProcedimiento.openForm(
-                this.form.IdPuntoCarga,
-                this.atencion.IdCuenta,
-                this.atencion.IdTipoFinanciamiento,
-            )
-        },
+        async handleBuscar({item, isPack}) {
+            if(isPack) {
 
-        openBuscarPaquetes() {
-            this.$refs.BuscarPaquetes.openForm(
-                this.form.IdPuntoCarga,
-                this.atencion.IdCuenta,
-                this.atencion.IdTipoFinanciamiento
-            )
-        },
+                let noAdded = [], added = []
+                const pack = item
 
-        async handleBuscarPaquetes({ paquete, diagnostico }){
-            // console.log('handleBuscarPaquetes', paquete, diagnostico)
-            paquete.items.forEach(item => {
+                let IdDiagnostico = null
+
+                if(this.diagnosticos.length==1) {
+                    IdDiagnostico = this.diagnosticos[0].IdDiagnostico
+                }
+
+                if(this.diagnosticos.length > 1) {
+                    const response = await this.$refs.prompt.open();
+                    if(response && response.diagnostico) {
+                        IdDiagnostico = response.diagnostico.IdDiagnostico
+                    }else{
+                        return
+                    }
+                }
+
+
+                pack.Detalles.forEach(detalle => {
+                    const foundItem = this.form.Detalles.find(x => x.IdItem == detalle.Producto.IdProducto)
+                    if(foundItem){
+                        noAdded.push(detalle.Producto.Nombre)
+                    }else{
+                        this.addItem(
+                            detalle.Producto.IdProducto,
+                            detalle.Producto.Nombre,
+                            detalle.Producto.Precio,
+                            parseInt(detalle.Cantidad),
+                            IdDiagnostico
+                        )
+                        added.push(detalle.Producto.Nombre)
+                    }
+                })
+
+                if(added.length > 0)  this.$toast('info', `Items agregados: <br>- ${added.join('<br>- ')}`)
+
+                if(noAdded.length > 0)  this.$toast('warning', `Items ya existen: <br>- ${noAdded.join('<br>- ')}`)
+
+            }else {
                 const foundItem = this.form.Detalles.find(x => x.IdItem == item.IdProducto)
                 if(foundItem){
-                    this.$toast('warning', `El procedimiento ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
+                    this.$toast('warning', `El item ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
                 }else{
-                    this.addItem(item, diagnostico.value)
+                    const IdDiagnostico = this.diagnosticos.length==1 ? this.diagnosticos[0].IdDiagnostico : null
+                    this.addItem(
+                        item.IdProducto,
+                        item.Nombre,
+                        item.Precio,
+                        1,
+                        IdDiagnostico
+                    )
+                    this.$toast('info', `Item ${item.Nombre} agregado!`)
+
                 }
-            })
-            this.$refs.BuscarPaquetes.closeForm()
-        },
-
-        async handleBuscarProcedimiento({ item }){
-            const foundItem = this.form.Detalles.find(x => x.IdItem == item.IdProducto)
-            if(foundItem){
-                this.$toast('warning', `El procedimiento ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
-                return
             }
-            this.addItem(item)
-            this.$refs.BuscarProcedimiento.closeForm()
         },
 
-        addItem(item, IdDiagnostico=null){
-            const precio = item.precios[0] || null;
-            const proc = {
-                IdItem: item.IdProducto,
-                Cantidad: 1,
-                Precio: precio? precio.PrecioUnitario: 0,
+        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null){
+            const item = {
+                IdItem: IdProducto,
+                Cantidad: Cantidad,
+                Precio: Precio,
                 IdEstadoDetalle: 1, // Recetado
                 Observaciones: null,
                 IdDiagnostico: IdDiagnostico,
-                Nombre: item.Nombre,
+                Nombre: Nombre,
             }
-            this.form.Detalles.push(proc)
+            this.form.Detalles.push(item)
         },
 
         removeItem(item, index) {

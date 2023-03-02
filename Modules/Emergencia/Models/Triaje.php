@@ -160,6 +160,7 @@ class Triaje extends ModelBase {
         // $this->Otros = $request->Otros;
         // $this->Evolucion = $request->Evolucion;
 
+
         $this->save();
         $this->saveDiagnosticos($request->diagnosticos);
         // dd('triaje', $this->toArray());

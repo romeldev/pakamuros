@@ -4,15 +4,37 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
-            <v-btn @click="playAudio()" icon>
+            <!-- <v-btn @click="playAudio()" icon>
                 <v-icon>mdi-play</v-icon>
             </v-btn>
             <v-btn @click="playSpeak('hola mundo')" icon>
                 <v-icon>mdi-account-voice</v-icon>
-            </v-btn>
+            </v-btn> -->
 
         </v-card-subtitle>
         <v-card-text class="pa-0">
+
+            <v-row class="mx-2">
+                <v-col cols="12" sm="6">
+                    <v-text-field dense outlined clearable
+                        type="date"
+                        v-model="form.Fecha"
+                        label="Fecha"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <v-autocomplete dense outlined clearable
+                        :items="especialidadesInterconsulta"
+                        v-model="form.IdEspecialidad"
+                        label="Servicio"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
+            </v-row>
+
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -20,32 +42,51 @@
                 disable-pagination
                 disable-sort
                 hide-default-footer
+                :loading="loading"
             >
-                <template v-slot:[`item.FechaS`]="{ item }" >
-                    {{ item.FechaS | moment('DD/MM/YYYY HH:mm A')}}
+                <template v-slot:[`item.FechaSolicitud`]="{ item }" >
+                    {{ item.FechaSolicitud | moment('DD/MM/YYYY HH:mm A')}}
                 </template>
                 <template v-slot:[`item.EstadoItem`]="{ item }" >
-                    <v-chip small dark
+                    <v-chip x-small dark outlined
                         :color="item.EstadoItem.color"
                         v-html="item.EstadoItem.text"
                     ></v-chip>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn @click="$emit('click:open-respuesta', {interconsulta: item})" x-small rounded class="info">
+                    <!-- <v-btn @click="$emit('click:open-respuesta', {interconsulta: item})" x-small rounded class="info">
                         Responder
-                    </v-btn>
-                    <v-btn @click="$emit('click:open-atencion', {interconsulta: item})" x-small rounded class="success">
+                    </v-btn> -->
+                    <v-btn @click="goAtencion(item)" x-small rounded class="info">
                         Atencion
+                        <v-icon right small>mdi-chevron-right</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
         </v-card-text>
+        <v-card-actions>
+            <div style="width: 120px;">
+                <v-select dense outlined
+                    v-model="itemsPerPage"
+                    :items="[10, 25, 50, 100]"
+                    label="Item por pagina"
+                    hide-details="auto"
+                    @change="getData()"
+                ></v-select>
+            </div>
+            <v-pagination class="mx-auto"
+                v-model="page"
+                :length="pageCount"
+                total-visible="7"
+                @input="getData(false)"
+            ></v-pagination>
+        </v-card-actions>
     </v-card>
 </template>
 
 <script>
-
+import {mapState}  from 'vuex'
 
 export default {
     data() {
@@ -56,25 +97,31 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdInterconsulta' },
-                { text: 'Fecha Solicitud', value: 'FechaS' },
-                { text: 'Especialidad Solicitante', value: 'EspecialidadS' },
-                { text: 'Medico Solicitante', value: 'MedicoS' },
-                { text: 'Especialidad Interconsulta', value: 'EspecialidadR' },
-                { text: 'Motivo', value: 'InterconsultaMotivo' },
+                { text: 'Fecha', value: 'FechaSolicitud' },
+                { text: 'Servicio', value: 'Servicio' },
+                { text: 'M.Solicitante', value: 'MedicoSolicitante' },
+                { text: 'Especialidad Solicitada', value: 'EspecialidadSolicitada' },
+                { text: 'Motivo', value: 'MotivoInterconsulta' },
                 { text: 'Estado', value: 'EstadoItem' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
             items: [],
 
-            loveDialog: false,
+
+            form: new Form({
+                Fecha: this.$moment().format('YYYY-MM-DD'),
+                IdEspecialidad: null,
+            }),
+
+            page: 1,
+            pageCount: 0,
+            itemsPerPage: 10,
         }
     },
 
     created() {
         this.startSocket()
-
-        
     },
 
     beforeDestroy() {
@@ -85,10 +132,34 @@ export default {
         this.getData()
     },
 
+    computed: {
+
+        ...mapState({
+            especialidades: state => state.repo.maestras.especialidades,
+        }),
+
+        especialidadesInterconsulta() {
+            return this.especialidades.filter(especialidad => especialidad.MedicoNoMedico == 1)
+        },
+    },
+
     methods: {
+        goAtencion(interconsulta) {
+            // console.log('goAtencion', interconsulta)
+            this.$router.push({
+                name: 'emer.atencion.evolucion',
+                params: {
+                    id: interconsulta.IdAtencion
+                },
+                query: {
+                    IdEvolucion: interconsulta.IdEvolucion,
+                    accion: 'responseInterconsulta'
+                }
+            })
+        },
+
         startSocket() {
-            Echo.private("laboratorio").listen(".nueva-solicitud-interconsulta", (e) => {
-                console.log('data', e)
+            Echo.private("laboratorio").listen(".handle-interconsulta", (e) => {
                 this.handleNewInterconsulta(e)
             })
         },
@@ -99,7 +170,7 @@ export default {
 
         handleNewInterconsulta({interconsulta, mensaje}) {
             this.$toast('info', mensaje)
-            // this.playAudio()
+            this.playAudio()
             this.playSpeak(mensaje)
         },
 
@@ -116,11 +187,16 @@ export default {
             synth.speak(utterThis)
         },
 
-        async getData() {
+        async getData(resetPage=true) {
+            if(resetPage) this.page = 1
             try {
                 this.loading = true
-                const params = {}
-                const {data} = await axios.get('/solicitudes-interconsulta', {params})
+                const params = {
+                    ...this.form.data(),
+                    page: this.page,
+                    itemsPerPage: this.itemsPerPage,
+                }
+                const {data} = await this.form.get('/solicitudes-interconsulta', {params})
                 this.items = data.data
             } catch (error) {
                 this.$toast('error', error.message)

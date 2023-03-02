@@ -416,7 +416,7 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-
+    // DEPRECATED
     public function getMetaAtencionDiagnosticoForm($request)
     {
         // $data['diagnosticos'] = Diagnostico::where('EsActivo', true)->displaySelect();
@@ -564,12 +564,6 @@ class CommonController extends Controller
     public function getMetaVisitaMedicaForm($request)
     {
         $data['dietas'] = Dieta::displaySelect();
-        return response()->json($data);
-    }
-
-    public function getMetaRecetaProcList($request)
-    {
-        $data['puntosCarga'] = PuntoCarga::recetasProcedimientos()->displaySelect();
         return response()->json($data);
     }
 

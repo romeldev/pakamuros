@@ -4,7 +4,7 @@
             <v-col cols="12" sm="6">
                 <FiliacionIngreso :atencion="atencion"
                     :estanciaIngreso="estanciaIngreso"
-                    :diagnosticos="diagnosticos"
+                    :diagnosticos="diagnosticosIngreso"
                 />
             </v-col>
             <v-col cols="12" sm="6">
@@ -43,6 +43,10 @@ export default {
             estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',
             estanciaIngreso: 'emergencia/atencion/GET_ESTANCIA_INGRESO',
         }),
+
+        diagnosticosIngreso() {
+            return this.diagnosticos.filter(diagnostico =>  diagnostico.IdClasificacionDx == 2)
+        }
     },
 }
 </script>

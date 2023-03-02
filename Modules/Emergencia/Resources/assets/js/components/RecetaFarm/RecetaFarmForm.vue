@@ -4,13 +4,22 @@
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
+
                 <v-btn icon small @click="openBuscarMedicamento()">
                     <v-icon small>mdi-plus</v-icon>
                 </v-btn>
 
-                <v-btn icon small class="ml-3" @click="openBuscarPaquetes()" title="Paquetes">
+                <v-btn icon small class="mx-3" @click="openBuscarPaquetes()" title="Paquetes">
                     <v-icon small>mdi-package</v-icon>
                 </v-btn>
+
+                <BuscadorExamen
+                    :TienePaquetes="true"
+                    :IdFarmacia="8"
+                    :IdPuntoCarga="this.form.IdPuntoCarga"
+                    :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+                    @click:row="handleBuscar"
+                />
 
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
@@ -169,20 +178,22 @@
             </v-card-actions>
         </v-card>
 
-        <BuscarMedicamento ref="BuscarMedicamento"
-            @click:select="handleBuscarMedicamento"
-            :farmacias="meta.farmacias"
-        />
-
-        <BuscarPaquetes ref="BuscarPaquetes"
-            @click:select="handleBuscarPaquetes"
-            :diagnosticos="diagnosticos"
-            :farmacias="meta.farmacias"
-        />
+        <DialogSync ref="prompt" width="500">
+            <template slot-scope="{ value }">
+                <v-select color
+                    v-model="value.diagnostico"
+                    :items="diagnosticos.map(x => ({ ...x, text: `${x.Codigo} - ${x.Diagnostico}`, value: x.IdDiagnostico }))"
+                    label="Seleccione un diagnostico"
+                    return-object
+                ></v-select>
+            </template>
+        </DialogSync>
     </v-dialog>
 </template>
 
 <script>
+import { mapState } from 'vuex'
+
 export default {
     props: {
         atencion: { type: Object, default: () => {} },
@@ -192,7 +203,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-file-document-outline',
+            icon: 'mdi-pill',
             title: 'RECETA - MEDICAMENTOS',
             dialog: false,
             saving: false,
@@ -234,7 +245,6 @@ export default {
             meta: {
                 vias: [],
                 dosis: [],
-                puntosConPaquetes: [],
                 farmacias: [],
             },
             metaLoaded: false,
@@ -249,6 +259,16 @@ export default {
                 { Descripcion: 'C/ 12 Horas', Factor: 12 },
                 { Descripcion: 'C/ 24 Horas', Factor: 24 },
             ],
+        }
+    },
+
+    computed: {
+        ...mapState({
+            puntosOrdenesMedicas: (state) => state.repo.maestras.puntosOrdenesMedicas,
+        }),
+
+        _puntoCarga() {
+            return this.puntosOrdenesMedicas.find(x => x.IdPuntoCarga == this.form.IdPuntoCarga) || {}
         }
     },
 
@@ -271,97 +291,86 @@ export default {
     },
 
     methods: {
+        async handleBuscar({item, isPack}) {
+            if(isPack) {
+                let noAdded = [], added = []
+                const pack = item
+
+                let IdDiagnostico = null
+
+                if(this.diagnosticos.length==1) {
+                    IdDiagnostico = this.diagnosticos[0].IdDiagnostico
+                }
+
+                if(this.diagnosticos.length > 1) {
+                    const response = await this.$refs.prompt.open();
+                    if(response && response.diagnostico) {
+                        IdDiagnostico = response.diagnostico.IdDiagnostico
+                    }else{
+                        return
+                    }
+                }
+
+
+                pack.Detalles.forEach(detalle => {
+                    const foundItem = this.form.Detalles.find(x => x.IdItem == detalle.Producto.IdProducto)
+                    if(foundItem){
+                        noAdded.push(detalle.Producto.Nombre)
+                    }else{
+                        this.addItem(
+                            detalle.Producto.IdProducto,
+                            detalle.Producto.Nombre,
+                            detalle.Producto.Precio,
+                            parseInt(detalle.Cantidad),
+                            IdDiagnostico
+                        )
+                        added.push(detalle.Producto.Nombre)
+                    }
+                })
+
+                if(added.length > 0)  this.$toast('info', `Items agregados: <br>- ${added.join('<br>- ')}`)
+
+                if(noAdded.length > 0)  this.$toast('warning', `Items ya existen: <br>- ${noAdded.join('<br>- ')}`)
+
+            }else {
+                const foundItem = this.form.Detalles.find(x => x.IdItem == item.IdProducto)
+                if(foundItem){
+                    this.$toast('warning', `El item ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
+                }else{
+                    const IdDiagnostico = this.diagnosticos.length==1 ? this.diagnosticos[0].IdDiagnostico : null
+                    this.addItem(
+                        item.IdProducto,
+                        item.Nombre,
+                        item.Precio,
+                        1,
+                        IdDiagnostico,
+                        item.SaldoFarm
+                    )
+                    this.$toast('info', `Item ${item.Nombre} agregado!`)
+                }
+            }
+        },
+
+
         generateTicket(item) {
             const url = `/emergencia/solicitud-procedimientos/ticket?IdCuenta=${this.IdCuenta}`
             window.open(url, '_blank')
         },
 
-        openBuscarMedicamento() {
-            this.$refs.BuscarMedicamento.openForm(
-                this.atencion.IdTipoFinanciamiento,
-            )
-        },
-
-        openBuscarPaquetes() {
-            this.$refs.BuscarPaquetes.openForm(
-                this.form.IdPuntoCarga,
-                this.atencion.IdCuenta,
-                this.atencion.IdTipoFinanciamiento
-            )
-        },
-
-        async handleBuscarPaquetes({ paquete, diagnostico, IdFarmacia=null }){
-            // console.log('handleBuscarPaquetes', paquete, diagnostico)
-            // set precios y saldos de acuerdo al financiamiento y la farmacia respectivamente
-            // console.log('IdFarmacia', IdFarmacia);
-
-            paquete.items.map(item => {
-                item.precios = item.precios.filter(precio => precio.IdTipoFinanciamiento == this.atencion.IdTipoFinanciamiento)
-
-                if(IdFarmacia==-1 || IdFarmacia==0){
-                    item.saldos = item.saldos_farm
-                }else{
-                    item.saldos = item.saldos_farm.filter(saldo => saldo.idAlmacen==IdFarmacia)
-                }
-                console.log(item);
-            })
-
-            paquete.items.forEach(item => {
-                const foundItem = this.form.Detalles.find(x => x.IdItem == item.IdProducto)
-                if(foundItem){
-                    this.$toast('warning', `El procedimiento ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
-                }else{
-                    this.addItem(item, diagnostico.value)
-                }
-            })
-            this.$refs.BuscarPaquetes.closeForm()
-        },
-
-        async handleBuscarMedicamento({ item }){
-            // console.log('_item', item)
-            const foundItem = this.form.Detalles.find(x => x.IdItem == item.IdProducto)
-            if(foundItem){
-                this.$toast('warning', `El medicamento ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
-                return
-            }
-            this.addItem(item)
-            this.$toast('info', `Se agregó ${item.Nombre}`)
-
-            // this.$refs.BuscarMedicamento.closeForm()
-        },
-
-        addItem(item, IdDiagnostico=null){
-            const saldo = this.calSaldo(item.saldos)
-            const precio = this.calPrecio(item.precios)
-            // console.log('total: ', saldo)
-            // console.log('precio: ', precio)
-
+        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null, Saldo){
             const med = {
-                IdItem: item.IdProducto,
+                IdItem: IdProducto,
                 Cantidad: 1,
-                Precio: precio,
+                Precio: Precio,
                 IdEstadoDetalle: 1, // Recetado
                 Frecuencia: null,
                 IdDiagnostico: IdDiagnostico,
-                Nombre: item.Nombre,
-                IdDosis: 0,
+                Nombre: Nombre,
+                IdDosis: Cantidad,
                 IdVia: 0,
-                Hay: (saldo>0),
+                Hay: Saldo>0,
             }
             this.form.Detalles.push(med)
-
-
-        },
-
-        calPrecio(precios=[]){
-            let precio = precios[0] || null
-            return precio? precio.PrecioUnitario: 0
-        },
-
-        calSaldo(saldos=[]) {
-            return saldos.reduce( (a, b) => {
-                return a + parseFloat(b.cantidad)
-            }, 0);
         },
 
         removeItem(item, index) {

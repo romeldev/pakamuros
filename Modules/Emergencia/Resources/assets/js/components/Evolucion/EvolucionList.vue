@@ -21,11 +21,11 @@
             </v-btn> -->
 
             <v-spacer></v-spacer>
-            <v-btn color="primary" small rounded
+            <v-btn color="primary" x-small rounded
                 @click="clickCrud()"
             >
                 <v-icon left>mdi-plus</v-icon>
-                Nuevo
+                Nueva
             </v-btn>
         </v-card-subtitle>
         <v-divider class="my-0"></v-divider>
@@ -125,6 +125,11 @@ export default {
 
     methods: {
         clickCrud(action='create', item=null, index=null) {
+
+            if(action=='create'){
+                this.IdEvolucionSelected = null
+            }
+
             this.$emit('click:crud', {action, item, index})
         },
 

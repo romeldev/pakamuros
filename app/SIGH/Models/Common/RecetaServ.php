@@ -120,7 +120,7 @@ class RecetaServ extends ModelSIGH {
             $this->detalles()->delete();
         }
 
-        $this->saveDetalles($request->detalles);
+        $this->saveDetalles($request->Detalles);
         // dd('RecetaFarm', $this->toArray());
         return $this;
     }

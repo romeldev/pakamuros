@@ -1,71 +1,38 @@
 <template>
-    <v-card outlined
-        class="mx-auto overflow-hidden max-heigth"
-    >
-        <v-app-bar color="blue" dark class="elevation-1">
-            <v-btn icon title="Informacion del Paciente">
-                <v-icon>mdi-account-injury</v-icon>
-            </v-btn>
+    <v-card flat>
+        <v-card-subtitle class="info white--text" dark>
+            <v-row no-gutters>
+                <v-col cols="12" class="d-flex">
+                    {{ menu.text }}
+                    <v-spacer/>
 
-            <v-toolbar-title>
-                {{ menu.text }}
-            </v-toolbar-title>
-
-            <v-spacer></v-spacer>
-
-            <v-app-bar-nav-icon @click.stop="drawer = !drawer">
-                <v-icon>mdi-apps</v-icon>
-            </v-app-bar-nav-icon>
-
-            <!-- <v-btn icon>
-                <v-icon>mdi-filter</v-icon>
-            </v-btn> -->
-
-            <!-- <v-btn icon>
-                <v-icon>mdi-dots-vertical</v-icon>
-            </v-btn> -->
-
-            <template v-slot:extension>
-                <InfoLine :atencion="atencion" :paciente="paciente" :estanciaActual="estanciaActual" />
-            </template>
-        </v-app-bar>
-
-        <v-navigation-drawer
-            v-model="drawer"
-            absolute
-            temporary
-            right
-        >
-            <v-list nav dense>
-                <v-list-item-group
-                    v-model="group"
-                    active-class="info--text text--accent-4"
-                >
-                    <v-list-item
+                    <v-btn icon dark
                         v-for="(menu, key) in menus"
                         :key="key"
                         :to="{name: menu.path }"
                         router
-                        exact
+                        :title="menu.text"
                     >
-                        <v-list-item-icon>
-                            <v-icon>{{ menu.icon }}</v-icon>
-                        </v-list-item-icon>
-                        <v-list-item-title>{{ menu.text }}</v-list-item-title>
-                    </v-list-item>
-                </v-list-item-group>
-            </v-list>
-        </v-navigation-drawer>
-
-        <v-card-text class="max-heigth-scroll">
-                <router-view />
-                <!-- <v-row >
-                    <v-col cols="12" v-for="i in 50" :key="i">
-                        <v-card outlined>
-                            Card {{i}}
-                    </v-col>
-                        </v-card>
-                </v-row> -->
+                        <v-icon>{{menu.icon}}</v-icon>
+                    </v-btn>
+                </v-col>
+                <v-col cols="12" md="6">
+                    <InfoLine
+                        :atencion="atencion"
+                        :paciente="paciente"
+                        :estanciaActual="estanciaActual"
+                    />
+                </v-col>
+                <v-col cols="12" md="6">
+                    <PanelEvolucion eager
+                        ref="PanelEvolucion"
+                        v-if="$route.name==='emer.atencion.evolucion'"
+                    />
+                </v-col>
+            </v-row>
+        </v-card-subtitle>
+        <v-card-text class="pt-3 px-0">
+            <router-view />
         </v-card-text>
     </v-card>
 </template>
@@ -73,10 +40,12 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 import InfoLine from './InfoLine.vue'
+import PanelEvolucion from './PanelEvolucion.vue'
 
 export default {
     components: {
         InfoLine,
+        PanelEvolucion,
     },
     data() {
         return {
@@ -93,8 +62,15 @@ export default {
                 // { text: 'ENFERMERIA', path: 'emer.atencion.enfermeria', icon: 'mdi-bed' },
                 // { text: 'ALTA', path: 'emer.atencion.alta', icon: 'mdi-handshake' },
             ],
-
         }
+    },
+
+    mounted() {
+    },
+
+
+    methods: {
+
     },
 
     computed: {
@@ -108,11 +84,9 @@ export default {
         }),
 
         ...mapGetters({
-            estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL'
-
+            estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',
         }),
     },
-
     watch: {
         group () {
             this.drawer = false
@@ -127,7 +101,7 @@ export default {
     }
 
     .max-heigth-scroll {
-        height: calc(100vh - 80px - 64px - 42px);
+        height: calc(100vh - 80px - 64px - 50px);
         overflow-y: scroll;
     }
 </style>

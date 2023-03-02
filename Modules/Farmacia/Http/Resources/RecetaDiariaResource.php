@@ -33,6 +33,7 @@ class RecetaDiariaResource extends JsonResource
             'fechaRegReceta'  => dateformat($this->FechaReceta, 'd-m-Y H:i'),
             'fechaRegDespacho'  => dateformat($this->fechaCreacion, 'd-m-Y H:i'),
             'pacienteName' => $this->paciente,
+            'telefono' => $this->Telefono,
             'idAtencion'  => $this->idCuentaAtencionCust,
             'tipoOperacion'   => $tipoOperacion,
             'tipoConcepto'  => $this->tipoConcepto,

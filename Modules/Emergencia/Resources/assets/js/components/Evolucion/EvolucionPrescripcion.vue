@@ -6,7 +6,7 @@
                     <v-card-title>
                         <v-icon left>{{icon}}</v-icon>
                         {{ title }} {{ this.form.IdPrescripcion?? ''}}
-                        
+
                         <v-btn icon class="ml-2" small
                             color="primary"
                             @click="addLineaPrescripcion()"
@@ -31,7 +31,7 @@
                     <v-card-text>
                         <v-row>
                             <v-col cols="12">
-                                <table width="100%" border="0">
+                                <table width="100%" border="1">
                                     <tr v-for="(item, key) in form.Descripcion" :key="key">
                                         <td width="30px" align="center">{{key+1}}</td>
                                         <td>
@@ -42,17 +42,11 @@
                                                     'input-invalid': form.errors.has(`Descripcion.${key}`)
                                                 }"
                                                 :title="form.errors.get(`Descripcion.${key}`) || '' "
-                                                @keydown.tab="addLineaPrescripcion()"
                                                 :readonly="readMode"
+
+                                                @keyup="handelKeyPress($event, item, key)"
+                                                :ref="'input-'+key"
                                             >
-                                        </td>
-                                        <td width="30px" align="center">
-                                            <v-icon small
-                                                @click="removeLineaPrescripcion(key)"
-                                                tabindex="-1"
-                                                v-if="readMode==false"
-                                            >mdi-close</v-icon>
-                                            <!-- >mdi-delete</v-icon> -->
                                         </td>
                                     </tr>
                                 </table>
@@ -126,10 +120,11 @@ export default {
             saving: false,
             form: new Form({
                 IdEvolucion: this.IdEvolucion,
-                IdPrescripcion: null,
-                Descripcion: [
-                    {text: 'Dietas: '},
-                ],
+                PreDietas: null,
+                PreMedicamentos: null,
+                PreSolicitudes: null,
+
+                Descripcion: [],
             }),
 
             historialEvoluciones: [],
@@ -142,7 +137,7 @@ export default {
         IdEvolucion: {
             inmediate: true,
             handler(value) {
-                this.form.IdEvolucion = value  
+                this.form.IdEvolucion = value
             },
         },
     },
@@ -158,16 +153,37 @@ export default {
     },
 
     methods: {
+
+        handelKeyPress(e, item, index) {
+            if(e.key=='Enter') {
+                this.addLineaPrescripcion()
+            }
+
+            if(e.key=='Delete') {
+                this.form.Descripcion.splice(index, 1)
+
+                if(index>0){
+                    this.$nextTick(() => {
+                        this.$refs[`input-${index-1}`][0].focus()
+                    })
+                }
+            }
+        },
+
         addLineaPrescripcion(text=null) {
-            if( this.readMode) return 
+            if( this.readMode) return
 
-            const line = this.form.Descripcion.length
+            const index = this.form.Descripcion.length
 
-            if(line==0) text = 'Dietas: '
+            if(index==0) text = 'Dietas: '
 
-            console.log({line})
             this.form.Descripcion.push({
+                index: index,
                 text: text,
+            })
+
+            this.$nextTick(() => {
+                this.$refs[`input-${index}`][0].focus()
             })
         },
 
