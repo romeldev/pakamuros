@@ -203,6 +203,10 @@ class CatalogoServicio extends ModelSIGH {
         return $data;
     }
 
+    public function catalogoServiciosHosp(){
+        return $this->hasMany(CatalogoServicioHosp::class, 'IdProducto', 'IdProducto');
+    }
+
     public static function buscarProcedimientosV2($IdPuntoCarga, $IdFuenteFiananciamiento=0, $search=null)
     {
         $query = CatalogoServicio::where('idEstado', '<>', 0)

@@ -183,6 +183,7 @@
             @php
                 // Subtotal grupal
                 $subTotalGrupal = 0;
+                $exoneracionGrupal_a = 0;
             @endphp
             <div class="sub-title" style="text-align: left">{{ $clave }}</div>
             <table class="full-width mt-10 mb-10">
@@ -201,6 +202,7 @@
                         @php
                             $subTotalFila = $contenidoFila->Cantidad * $contenidoFila->PrecioUnitario;
                             $subTotalFila -= $contenidoFila->Exoneraciones;
+                            $exoneracionGrupal_a += $contenidoFila->Exoneraciones;
                             $subTotalGrupal += $subTotalFila;
                         @endphp
                         <tr>
@@ -217,7 +219,8 @@
                         </tr>
                     @endforeach
                     <tr class="bg bg-grey">
-                        <th colspan="5" class="desc-9 text-right font-none">RESUMEN → &nbsp; &nbsp;</th>
+                        <th colspan="4" class="desc-9 text-right font-none">RESUMEN → &nbsp; &nbsp;</th>
+                        <th class="desc-9 text-left font-none">{{ number_format($exoneracionGrupal_a, 2) }}</th>
                         <th class="desc-9 text-left font-none">{{ number_format($subTotalGrupal, 2) }}</th>
                     </tr>
                 </tbody>
