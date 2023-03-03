@@ -112,6 +112,7 @@ export default {
   created() {
     this.fetchExamenes();
     this.headers = [
+      { text: "CPT", value: "codigo", width: "5rem" },
       { text: "Descripción", value: "Descripcion" },
       { text: "", value: "actions", width: "3rem" },
     ];
