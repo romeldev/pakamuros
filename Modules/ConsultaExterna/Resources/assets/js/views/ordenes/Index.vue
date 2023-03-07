@@ -12,6 +12,11 @@
         <v-card-text class="py-1">
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
                 ref="dataRef">
+                <template slot="Interconsultas" slot-scope="{ item }">
+                    <v-chip v-for="inter in item.Interconsultas" :key="inter" color="primary" small label outlined>
+                        {{ inter }}
+                    </v-chip>
+                </template>
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -77,16 +82,16 @@ export default {
                 value: "IdCuentaAtencion",
             },
             {
+                text: "HC",
+                align: "start",
+                sortable: false,
+                value: "HC",
+            },
+            {
                 text: "Paciente",
                 align: "start",
                 sortable: false,
                 value: "Paciente",
-            },
-            {
-                text: "Edad",
-                align: "start",
-                sortable: false,
-                value: "Edad",
             },
             {
                 text: "ServicioIngreso",
@@ -101,7 +106,7 @@ export default {
                 value: "MedicoIngreso",
             },
             {
-                text: "FechaIngreso",
+                text: "FechaConsulta",
                 align: "start",
                 sortable: false,
                 value: "FechaIngreso",
@@ -113,7 +118,7 @@ export default {
                 value: "Interconsultas",
             },
             {
-                text: "Recetas",
+                text: "Ordenes",
                 align: "start",
                 sortable: false,
                 value: "Recetas",

@@ -34,9 +34,7 @@ class OrdenesMedicasController extends Controller
             ->whereDate('FechaIngreso', '>=', $date_ini)
             ->whereDate('FechaIngreso', '<=', $date_end)
             ->where('IdTipoServicio', 1)->whereHas('solicitudesEspecialidades')
-            ->whereHas('recetas', function ($query) {
-                $query->where('IdPuntoCarga', '!=', 5);
-            })
+            ->whereHas('recetas')
             ->OrderByDesc('IdAtencion');
 
         return $query;

@@ -34,6 +34,7 @@ class OrdenMedicaResource extends JsonResource
             'IdCuentaAtencion'          => $this->IdCuentaAtencion,
             'IdPaciente'                => $this->IdPaciente,
             "Paciente"                  => $this->paciente->FullName,
+            "HC"                        => $this->paciente->NroHistoriaClinica,
             "Edad"                      => $this->Edad,
             "FechaIngreso"              => dateFormat($this->FechaIngreso, 'd-m-Y'),
             "IdDestinoAtencion"         => $this->IdDestinoAtencion,
@@ -41,7 +42,7 @@ class OrdenMedicaResource extends JsonResource
             "IdMedicoIngreso"           => $this->IdMedicoIngreso,
             "MedicoIngreso"             => $this->medico->empleado->FullName,
             "ServicioIngreso"           => $this->servicio->Nombre,
-            "Interconsultas"            => implode(', ', $especialidades),
+            "Interconsultas"            => $especialidades,
             "Recetas"                   => implode(', ', $recetasText),
         ];
     }
