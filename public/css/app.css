@@ -69,6 +69,7 @@ webpackContext.resolve = webpackContextResolve;
 module.exports = webpackContext;
 webpackContext.id = "exLD";var map = {
 	"./archivoclinico.js": "KAGg",
+	"./ce.js": "DAP0",
 	"./emergencia.js": "tg1b",
 	"./estadistica.js": "D+HP",
 	"./farmacia.js": "wMHp",

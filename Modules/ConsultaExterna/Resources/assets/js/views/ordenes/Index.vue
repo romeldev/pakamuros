@@ -1,0 +1,135 @@
+<template>
+    <v-card elevation="0">
+        <v-card-title>
+            <c-basic-filters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
+                :excel="false" create @clicked="$refs.dataRef.getRecordsByFilter()"
+                @crudClicked="$refs.frmRef.openForm($event)">
+                <template v-slot:title> ATENCIONES CE </template>
+                <template slot="filters" slot-scope="{ meta }">
+                </template>
+            </c-basic-filters>
+        </v-card-title>
+        <v-card-text class="py-1">
+            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
+                ref="dataRef">
+                <template slot="actions" slot-scope="{ item }">
+                    <v-menu bottom offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
+                                ACCIONES
+                                <v-icon right>
+                                    mdi-arrow-down-drop-circle-outline
+                                </v-icon></v-btn>
+                        </template>
+                        <v-list dense>
+                            <v-list-item @click="print(item)">
+                                <v-list-item-title class="error--text">
+                                    <v-icon left x-small color="error"> mdi-printer </v-icon>
+                                    GENERAR PDF
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="edit(item)">
+                                <v-list-item-title class="primary--text">
+                                    <v-icon left x-small color="primary"> mdi-pencil </v-icon>
+                                    EDITAR
+                                </v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+                </template>
+            </c-simple-data-table>
+        </v-card-text>
+    </v-card>
+</template>
+
+<script>
+import { mapMutations, mapActions } from "vuex";
+export default {
+    components: {},
+    data: () => ({
+        donwload: false,
+        apiResource: "ce/atencion/ordenes-medicas",
+        headers: [],
+        filters: {
+            period: "between_dates",
+            tipo_periodo: "fecha_admision",
+            date_start: Moment().startOf("month").format("YYYY-MM-DD"),
+            time_start: null,
+            date_end: Moment().format("YYYY-MM-DD"),
+            time_end: null,
+            month_start: Moment().format("YYYY-MM"),
+            month_end: Moment().format("YYYY-MM"),
+            paciente_id: null,
+            tipo_servicio_id: null,
+            tipo_alta_id: null,
+        },
+        paciente: new Form({
+            IdPaciente: null,
+            ApellidosNombres: null,
+        }),
+    }),
+    mounted() {
+        this.headers = [
+            {
+                text: "N° Cuenta",
+                align: "start",
+                sortable: false,
+                value: "IdCuentaAtencion",
+            },
+            {
+                text: "Paciente",
+                align: "start",
+                sortable: false,
+                value: "Paciente",
+            },
+            {
+                text: "Edad",
+                align: "start",
+                sortable: false,
+                value: "Edad",
+            },
+            {
+                text: "ServicioIngreso",
+                align: "start",
+                sortable: false,
+                value: "ServicioIngreso",
+            },
+            {
+                text: "MedicoIngreso",
+                align: "start",
+                sortable: false,
+                value: "MedicoIngreso",
+            },
+            {
+                text: "FechaIngreso",
+                align: "start",
+                sortable: false,
+                value: "FechaIngreso",
+            },
+            {
+                text: "Interconsultas",
+                align: "start",
+                sortable: false,
+                value: "Interconsultas",
+            },
+            {
+                text: "Recetas",
+                align: "start",
+                sortable: false,
+                value: "Recetas",
+            },
+        ];
+    },
+    methods: {
+        print(orden) {
+            window.open(`/${this.apiResource}/print/${orden.id}`, "_blank");
+        },
+        edit(item) {
+            let data = { action: "edit", item: item };
+            this.$refs.frmRef.openForm(data);
+        },
+    },
+};
+</script>
+
+<style></style>
