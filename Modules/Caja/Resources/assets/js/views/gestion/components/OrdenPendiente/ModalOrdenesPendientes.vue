@@ -98,8 +98,8 @@ export default {
             this.filters.nroDocumento = data.NroDocumento;
         },
         search() {
-            this.$refs.pendientePagoFarmRef.search();
-            this.$refs.pendientePagoFarmServiceRef.search();
+            this.$refs.pendientePagoFarmRef?.search();
+            this.$refs.pendientePagoFarmServiceRef?.search();
         },
     },
 };

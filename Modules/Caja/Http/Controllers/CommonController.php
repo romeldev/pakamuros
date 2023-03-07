@@ -7,6 +7,7 @@ use App\Models\Admision\TipoDocIdentidad;
 use App\Models\Paciente;
 use App\Models\Parametros;
 use App\Models\TipoFinanciamiento;
+use App\SIGH\Models\Caja\ComprobantePago;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
@@ -21,6 +22,7 @@ use Modules\Caja\Http\Resources\FarmPreventaResource;
 use Modules\Caja\Http\Resources\RecetaResource;
 use Modules\Caja\Http\Resources\SrvOrdenPagoResource;
 use Modules\Caja\Models\Caja;
+use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaGestion;
 use Modules\Caja\Models\CajaTurno;
 use Modules\Caja\Models\FactOrdenBien;
@@ -100,6 +102,14 @@ class CommonController extends Controller
         }
     }
 
+    public function verificarComprobante(Request $request)
+    {
+        $serie = $request->serie;
+        $numero = $request->numero;
+        $comprobante = CajaComprobantePago::whereSerie($serie)->WhereNroDocumento($numero)->first();
+        return response()->json($comprobante);
+    }
+
     public function getRecetaPedientePago(Request $request)
     {
         //SOLO PARA RECETAS QUE NO SON DE FARMACIA
@@ -134,7 +144,7 @@ class CommonController extends Controller
         });
 
         if ($tipo == 'F') {
-            return FactOrdenBienResource::collection($query->paginate());
+            return FactOrdenBienResource::collection($query->orderByDesc('idPreventa')->paginate());
         } else {
             $query->with('servicioPago.pagos', 'servicio');
             return FactOrdenSrvResource::collection($query->paginate());
@@ -148,7 +158,6 @@ class CommonController extends Controller
         $isFarm = str_contains($IdOrdenPago, 'F');
         if ($isFarm) {
             $query = FactOrdenBien::query();
-
         } else {
             $query =  FactOrdenServicio::query();
             $query->with('paciente', 'puntoCarga', 'servicioPago')->pendientePago()

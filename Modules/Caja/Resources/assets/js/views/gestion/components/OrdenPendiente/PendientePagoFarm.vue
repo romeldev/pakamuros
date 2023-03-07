@@ -53,6 +53,12 @@ export default {
         sortable: true,
       },
       {
+        text: "N°Preventa",
+        value: "IdPreventa",
+        align: "start",
+        sortable: false,
+      },
+      {
         text: "HC",
         value: "NroHistoriaClinica",
         align: "start",
@@ -67,12 +73,6 @@ export default {
       {
         text: "N°DocIdentidad",
         value: "NroDocumento",
-        align: "start",
-        sortable: false,
-      },
-      {
-        text: "N°Preventa",
-        value: "IdPreventa",
         align: "start",
         sortable: false,
       },

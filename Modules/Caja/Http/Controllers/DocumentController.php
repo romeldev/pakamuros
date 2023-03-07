@@ -4,6 +4,7 @@ namespace Modules\Caja\Http\Controllers;
 
 use App\Http\Controllers\Facturacion\IntegracionFacturacionController;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionFarmaciaController;
+use App\Models\Facturacion\FarmMovimiento;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\SIGH\Models\Caja\ComprobantePago;
 use Carbon\Carbon;
@@ -13,6 +14,9 @@ use Illuminate\Support\Facades\DB;
 use Modules\Caja\Http\Requests\ComprobanteStoreRequest;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaDevoluciones;
+use Modules\Caja\Models\FactOrdenBien;
+use Modules\Farmacia\Models\SaldoDetallado;
+use Modules\Farmacia\Models\TipoDocumento;
 
 class DocumentController extends Controller
 {
@@ -79,16 +83,17 @@ class DocumentController extends Controller
         }
     }
 
-    public function store(Request $request)
+    public function store(ComprobanteStoreRequest $request)
     {
-        $idEmpleado = auth()->user()->IdEmpleado;
         $serie = explode(",", $request->NroSerie);
         $nrocomprobante = $request->NroComprobante;
-        $currentDate = Carbon::now()->format('Y-m-d H:i:s');
         $comprobante = ComprobantePago::whereSeries($serie)->WhereNroDocumento($nrocomprobante)->first();
         if ($comprobante) {
-            return response()->json(['message' => 'El comprobante ya existe'], 500);
+            return response()->json(['message' => 'EL COMPROBANTE YA EXISTE'], 500);
         }
+        $currentDate = Carbon::now()->format('Y-m-d H:i:s');
+        $idEmpleado = auth()->user()->IdEmpleado;
+        $idPreventa = $request->IdPreventa;
         $request->merge([
             'IdCajero' => $idEmpleado,
             'NroDocumento' => $nrocomprobante,
@@ -98,8 +103,37 @@ class DocumentController extends Controller
         try {
             $comprobante = new ComprobantePago($request->all());
             //FARMACIA
-            if ($request->idFarmacia){
-                dd($request->all());
+            if ($request->idFarmacia) {
+                $query = FactOrdenBien::query();
+                $preventa = $query->with('paciente', 'puntoCarga')->pendientePago()
+                    ->where('idPreventa', $idPreventa)
+                    ->orderByDesc('FechaCreacion')->first();
+                //FarmDevuelveYactualizaCorrelativosDeDocumentosES
+                $numDoc = TipoDocumento::devuelveYActualizaCorrelativo(2);
+                //farmMovimientoAgregar
+                $farMov = new FarmMovimiento();
+                $farMov->MovNumero          = $numDoc;
+                $farMov->MovTipo            = 'S';
+                $farMov->idAlmacenOrigen    = $request->idFarmacia;
+                $farMov->idAlmacenDestino   = 0;
+                $farMov->idTipoConcepto     = 10;
+                $farMov->DocumentoIdtipo    = 26;
+                $farMov->DocumentoNumero    = $request->NroSerie . "-" . $nrocomprobante;
+                $farMov->Total              = $request->Total;
+                $farMov->idUsuario          = $preventa->idUsuario;
+                $farMov->fechaCreacion      = $currentDate;
+                $farMov->idEstadoMovimiento = 1;
+                $farMov->save();
+                /* DETALLES */
+                foreach ($request->detalles as $detalle) {
+                    //farmDevuelveSaldosConLotesSegunAlmacen
+                    $saldo = SaldoDetallado::whereProducto($detalle['IdProducto'])->whereAlmacen($request->idFarmacia)
+                        ->WhereHasSaldo()->get();
+                    dd($saldo->toArray());
+                }
+
+                dd($numDoc, $preventa->toArray());
+            } else {
             }
             dd($comprobante, $request->all());
         } catch (\Throwable $th) {

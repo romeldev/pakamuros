@@ -18,24 +18,24 @@ class ComprobanteStoreRequest extends FormRequest
             "NroComprobante"        => "required",
             "RazonSocial"           => "required",
             "RUC"                   => "required",
-            "ImporteExonerado"      => "required",
+            "ImporteExonerado"      => "nullable",
             "PagoCuenta"            => "required",
             "SubTotal"              => "required",
             "IGV"                   => "required",
             "Total"                 => "required",
             "Efectivo"              => "required",
-            "FechaCobranza"         => "required",
-            "TipoCambio"            => "required",
-            "Observaciones"         => "required",
+            "FechaCobranza"         => "nullable",
+            "TipoCambio"            => "nullable",
+            "Observaciones"         => "nullable",
             "IdTipoComprobante"     => "required",
-            "IdCuentaAtencion"      => "required",
+            "IdCuentaAtencion"      => "nullable",
             "IdEstadoComprobante"   => "required",
             "IdGestionCaja"         => "required",
             "IdTipoPago"            => "required",
             "IdTipoOrden"           => "required",
             "Dctos"                 => "required",
-            "IdPaciente"            => "required",
-            "IdCajero"              => "required",
+            "IdPaciente"            => "nullable",
+            "IdCajero"              => "nullable",
             "idTurno"               => "required",
             "idCaja"                => "required",
             "idFormaPago"           => "required",
@@ -43,7 +43,7 @@ class ComprobanteStoreRequest extends FormRequest
             "Exoneraciones"         => "required",
             "Adelantos"             => "required",
             "idTipoFinanciamiento"  => "required",
-            "detalles"              => "required",
+            "detalles"              => "array",
         ];
     }
 
@@ -60,8 +60,9 @@ class ComprobanteStoreRequest extends FormRequest
     public function attributes()
     {
         return [
-            'caja_id' => 'Caja',
-            'turno_id' => 'Turno',
+            'caja_id'       => 'Caja',
+            'turno_id'      => 'Turno',
+            'RUC'           => 'N°Documento',
         ];
     }
 }

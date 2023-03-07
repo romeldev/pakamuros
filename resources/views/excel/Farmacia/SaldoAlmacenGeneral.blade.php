@@ -1,6 +1,6 @@
 <!-- Styles -->
 @php
-    $tiposSalidas = \App\Models\Farmacia\FarmTipoSalidaBienInsumo::get();
+    $tiposSalidas = \Modules\Farmacia\Models\TipoSalidaBienInsumo::get();
 @endphp
 <link href="{{ mix('css/style_pdf_print.css')  }}" rel="stylesheet">
 <table border="1px">

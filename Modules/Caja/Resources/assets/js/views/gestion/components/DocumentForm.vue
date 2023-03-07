@@ -61,13 +61,15 @@
                                     dense hide-details></v-select>
                             </v-col>
                             <v-col cols="4">
-                                <v-text-field v-model="form.RUC" label="N°Documento" dense hide-details="auto"
+                                <v-text-field v-model="form.RUC" label="N°Documento"
+                                    :error-messages="form.errors.get('RUC')" dense hide-details="auto"
                                     :type="docReglas.type" :rules="docReglas.rules" clearable @keydown.enter="searchPerson"
                                     background-color="blue lighten-5"></v-text-field>
                             </v-col>
                             <v-col cols="6">
                                 <v-text-field v-model="form.RazonSocial" label="Razón Social ó Nombres y Apellidos" dense
-                                    hide-details="auto" clearable background-color="blue lighten-5"></v-text-field>
+                                    :error-messages="form.errors.get('RazonSocial')" hide-details="auto" clearable
+                                    background-color="blue lighten-5"></v-text-field>
                             </v-col>
                             <v-col cols="4" md="4">
                                 <v-select v-model="form.IdTipoComprobante" :items="rawDocuments" label="Tipo Documento"
@@ -242,7 +244,7 @@ export default {
             let val = this.total - this.form.Efectivo;
             return val > 0 ? parseFloat(val).toFixed(2) : 0;
         },
-        igv(){
+        igv() {
             let igv = this.meta['igv'] || 0;
             let total = this.form.SubTotal * igv;
             return parseFloat(total).toFixed(2);
@@ -378,8 +380,10 @@ export default {
             fetchCajaCommon: "caja/config/FETCH_TO_COMMON",
             fetchServicios: "caja/config/FETCH_SERVICIOS",
             fetchRootCommon: "FETCH_TO_COMMON",
+            fetchApertura: "caja/opening/FETCH_APERTURA",
         }),
         open(data) {
+            this.fetchApertura();
             this.showModal = true;
             this.fetchComprobanteCRUD();
             this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
@@ -448,6 +452,25 @@ export default {
             this.fetchCajaCommon(values).then(({ data }) => {
                 console.log(data);
             });
+        },
+        async verificarSerieDocumento() {
+            let values = {
+                service: "verificarComprobante",
+                params: { serie: this.comprobante.NroSerie, numero: this.comprobante.NroDocumento },
+            };
+            let { data } = await this.fetchCajaCommon(values);
+            if (data) {
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: `ELCOMPROBANTE ${data.NroSerie}-${data.NroDocumento}, YA FUE EMITIDO ANTERIORMENTE`,
+                    message: "Desea continuar con el siguiente número?",
+                    callback: () => {
+                        this.fetchApertura();
+                        this.verificarSerieDocumento();
+                    },
+                });
+            } else {
+                return true;
+            }
         },
         searchFarmPreventaDetalle(idPreventa) {
             let values = {
@@ -526,6 +549,7 @@ export default {
             if (this.form.detalles.length == 0) {
                 return this.$store.dispatch("SHOW_ERROR", "No hay ningun servicio/producto agregado");
             }
+            this.verificarSerieDocumento();
             this.form.NroSerie = this.comprobante.NroSerie;
             this.form.NroComprobante = this.comprobante.NroDocumento;
             this.form.IdGestionCaja = this.idGestionCaja;
@@ -536,7 +560,7 @@ export default {
             this.form.post("/caja/document/store").then(({ data }) => {
                 console.log(data);
             });
-        }
+        },
     },
 };
 </script>

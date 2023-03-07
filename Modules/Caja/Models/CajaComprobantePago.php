@@ -78,6 +78,22 @@ class CajaComprobantePago extends Model
         'TieneCredito' => 'boolean',
     ];
 
+    public function scopeWhereSerie($query, $serie)
+    {
+        return $query->where('NroSerie', $serie);
+    }
+
+    public function scopeWhereSeries($query, array $series)
+    {
+        return $query->whereIn('NroSerie', $series);
+    }
+
+    public function scopeWhereNroDocumento($query, int $numero)
+    {
+        $numero = str_pad($numero, 6, '0', STR_PAD_LEFT);
+        return $query->where('NroDocumento', $numero);
+    }
+
     public static function detalleComprobante($serie, $correlativo)
     {
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion @NroSerie = '$serie', @NroDocumento='$correlativo';");

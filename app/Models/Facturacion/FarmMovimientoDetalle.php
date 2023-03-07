@@ -4,8 +4,8 @@ namespace App\Models\Facturacion;
 
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
+use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 
 class FarmMovimientoDetalle extends Model
 {
@@ -30,7 +30,7 @@ class FarmMovimientoDetalle extends Model
 
     public function tipoSalida()
     {
-        return $this->belongsTo(FarmTipoSalidaBienInsumo::class,'IdTipoSalidaBienInsumo','idTipoSalidaBienInsumo');
+        return $this->belongsTo(TipoSalidaBienInsumo::class,'IdTipoSalidaBienInsumo','idTipoSalidaBienInsumo');
     }
 
 }
