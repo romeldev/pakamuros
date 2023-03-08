@@ -25,6 +25,7 @@ class FarmPreVenta extends Model
         'idTipoReceta' => 'integer',
         'idCuentaAtencion' => 'integer',
         'idPrescriptor' => 'integer',
+        'idUsuario' => 'integer',
         'idUsuarioModifica' => 'integer',
         'idEstadoPreventa' => 'integer',
         'FechaHoraPrescribe' => 'dateTime',

@@ -55,6 +55,13 @@ export default {
             commit("SET_ID_GESTION_CAJA", null);
             commit("SET_ID_TURNO", null);
             commit("SET_ID_CAJA", null);
+        },
+        INCREMENTAR_CORRELATIVO({state}, serie){
+            let documento = state.documentos.find(x => x.NroSerie == serie);
+            console.log(documento);
+            if(documento){
+                documento.NroDocumento++;
+            }
         }
     },
     getters: {

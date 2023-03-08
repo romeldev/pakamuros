@@ -15,6 +15,7 @@ use Modules\Caja\Http\Requests\ComprobanteStoreRequest;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaDevoluciones;
 use Modules\Caja\Models\FactOrdenBien;
+use Modules\Caja\Models\FarmPreVenta;
 use Modules\Farmacia\Models\SaldoDetallado;
 use Modules\Farmacia\Models\TipoDocumento;
 
@@ -105,7 +106,7 @@ class DocumentController extends Controller
             //FARMACIA
             if ($request->idFarmacia) {
                 $query = FactOrdenBien::query();
-                $preventa = $query->with('paciente', 'puntoCarga')->pendientePago()
+                $ordenFarm = $query->with('paciente', 'puntoCarga')->pendientePago()
                     ->where('idPreventa', $idPreventa)
                     ->orderByDesc('FechaCreacion')->first();
                 //FarmDevuelveYactualizaCorrelativosDeDocumentosES
@@ -120,7 +121,7 @@ class DocumentController extends Controller
                 $farMov->DocumentoIdtipo    = 26;
                 $farMov->DocumentoNumero    = $request->NroSerie . "-" . $nrocomprobante;
                 $farMov->Total              = $request->Total;
-                $farMov->idUsuario          = $preventa->idUsuario;
+                $farMov->idUsuario          = $ordenFarm->idUsuario;
                 $farMov->fechaCreacion      = $currentDate;
                 $farMov->idEstadoMovimiento = 1;
                 $farMov->save();
@@ -129,10 +130,13 @@ class DocumentController extends Controller
                     //farmDevuelveSaldosConLotesSegunAlmacen
                     $saldo = SaldoDetallado::whereProducto($detalle['IdProducto'])->whereAlmacen($request->idFarmacia)
                         ->WhereHasSaldo()->get();
-                    dd($saldo->toArray());
+                    //dd($saldo->toArray());
                 }
+                //farmPreVentaModificar
+                $farmPreventa = FarmPreVenta::find($idPreventa);
+                $farmPreventa->idEstadoPreVenta = 2;
 
-                dd($numDoc, $preventa->toArray());
+                dd($numDoc, $farmPreventa->toArray());
             } else {
             }
             dd($comprobante, $request->all());

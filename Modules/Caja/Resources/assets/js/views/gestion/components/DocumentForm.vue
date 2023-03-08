@@ -381,6 +381,7 @@ export default {
             fetchServicios: "caja/config/FETCH_SERVICIOS",
             fetchRootCommon: "FETCH_TO_COMMON",
             fetchApertura: "caja/opening/FETCH_APERTURA",
+            incrementarCorrelativo: "caja/opening/INCREMENTAR_CORRELATIVO",
         }),
         open(data) {
             this.fetchApertura();
@@ -459,13 +460,14 @@ export default {
                 params: { serie: this.comprobante.NroSerie, numero: this.comprobante.NroDocumento },
             };
             let { data } = await this.fetchCajaCommon(values);
-            if (data) {
+            if (data.hasOwnProperty("NroSerie")) {
                 this.$store.dispatch("SHOW_CONFIRM", {
                     title: `ELCOMPROBANTE ${data.NroSerie}-${data.NroDocumento}, YA FUE EMITIDO ANTERIORMENTE`,
                     message: "Desea continuar con el siguiente número?",
                     callback: () => {
-                        this.fetchApertura();
-                        this.verificarSerieDocumento();
+                        this.incrementarCorrelativo(data.NroSerie).then(() => {
+                            this.verificarSerieDocumento();
+                        })
                     },
                 });
             } else {
