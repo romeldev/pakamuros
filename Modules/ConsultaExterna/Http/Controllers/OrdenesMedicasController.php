@@ -29,12 +29,15 @@ class OrdenesMedicasController extends Controller
         $date_ini = $periodo->start;
         $date_end = $periodo->end;
         $query = Atencion::with(['paciente', 'medico.empleado', 'servicio', 'solicitudesEspecialidades.especialidad', 'recetas' => function ($query) {
-            $query->with('puntoCarga' , 'detalles');
+            $query->with('puntoCarga', 'detalles');
         }])
             ->whereDate('FechaIngreso', '>=', $date_ini)
             ->whereDate('FechaIngreso', '<=', $date_end)
-            ->where('IdTipoServicio', 1)->whereHas('solicitudesEspecialidades')
-            ->whereHas('recetas')
+            ->where('IdTipoServicio', 1)
+            ->where(function ($query) {
+                $query->whereHas('solicitudesEspecialidades')
+                    ->orWhereHas('recetas');
+            })
             ->OrderByDesc('IdAtencion');
 
         return $query;

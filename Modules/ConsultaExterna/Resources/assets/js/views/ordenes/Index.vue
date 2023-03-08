@@ -118,7 +118,7 @@ export default {
                 value: "Interconsultas",
             },
             {
-                text: "Ordenes",
+                text: "Solicitudes",
                 align: "start",
                 sortable: false,
                 value: "Recetas",
