@@ -27,7 +27,7 @@ class SolicitadoController extends Controller
     {
         $meta = [];
         $meta['servicios'] = Servicio::OrderBy('Nombre')->DisplaySelect();
-        $meta['medicos'] = User::whereHas('medico')->OrderBy('ApellidoPaterno')->DisplaySelect();
+        $meta['medicos'] = User::whereHas('medico')->DisplaySelect();
         return response()->json($meta);
     }
 
