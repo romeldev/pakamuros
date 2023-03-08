@@ -13,7 +13,7 @@ class OrdenesMedicasController extends Controller
     public function filter(Request $request)
     {
         $data = [];
-        $data['especialistas'] = User::DisplaySelect();
+        $data['especialistas'] = User::IsMedico()->DisplaySelect();
         return response()->json($data);
     }
 
@@ -39,6 +39,11 @@ class OrdenesMedicasController extends Controller
                     ->orWhereHas('recetas');
             })
             ->OrderByDesc('IdAtencion');
+        isset($request->user_medico_id) && $query->whereHas('medico', function ($query) use ($request) {
+            $query->where('IdEmpleado', $request->user_medico_id);
+        });
+
+        isset($request->nro_cuenta) && $query->where('IdCuentaAtencion', $request->nro_cuenta);
 
         return $query;
     }

@@ -2,10 +2,16 @@
     <v-card elevation="0">
         <v-card-title>
             <c-basic-filters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
-                :excel="false" create @clicked="$refs.dataRef.getRecordsByFilter()"
-                @crudClicked="$refs.frmRef.openForm($event)">
+                :excel="false" @clicked="$refs.dataRef.getRecordsByFilter()">
                 <template v-slot:title> ATENCIONES CE </template>
                 <template slot="filters" slot-scope="{ meta }">
+                    <div class="col-md-2 col-lg-2">
+                        <v-autocomplete v-model="filters.user_medico_id" :items="meta['especialistas']" label="Medico"
+                            outlined clearable dense hide-details="auto"></v-autocomplete>
+                    </div>
+                    <div class="col-md-2 col-lg-2">
+                        <SearchNroCuenta @selected="handlerNroCuenta($event)" @cleared="clearCuenta" @input:changed="handlerChangeCuenta"></SearchNroCuenta>
+                    </div>
                 </template>
             </c-basic-filters>
         </v-card-title>
@@ -13,8 +19,9 @@
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
                 ref="dataRef">
                 <template slot="Interconsultas" slot-scope="{ item }">
-                    <v-chip v-for="inter in item.Interconsultas" :key="inter" color="primary" small label outlined>
-                        {{ inter }}
+                    <v-chip v-for="(row, index) in item.Interconsultas" :key="index" color="primary" small label outlined
+                        class="ml-1 mt-1">
+                        {{ row }}
                     </v-chip>
                 </template>
                 <template slot="actions" slot-scope="{ item }">
@@ -64,7 +71,8 @@ export default {
             time_end: null,
             month_start: Moment().format("YYYY-MM"),
             month_end: Moment().format("YYYY-MM"),
-            paciente_id: null,
+            nro_cuenta: null,
+            user_medico_id: null,
             tipo_servicio_id: null,
             tipo_alta_id: null,
         },
@@ -132,6 +140,15 @@ export default {
         edit(item) {
             let data = { action: "edit", item: item };
             this.$refs.frmRef.openForm(data);
+        },
+        handlerNroCuenta(data) {
+            this.filters.nro_cuenta = data.atencion.IdCuentaAtencion;
+        },
+        handlerChangeCuenta(data) {
+            this.filters.nro_cuenta = data;
+        },
+        clearCuenta() {
+            this.filters.nro_cuenta = null;
         },
     },
 };
