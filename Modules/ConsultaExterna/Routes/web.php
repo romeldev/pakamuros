@@ -1,14 +1,16 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
 Route::group(['prefix' => 'ce'], function () {
 
     Route::get('common', 'CommonController@index');
 
     // ATENCIONES
-    Route::group(['prefix' => 'atencion', 'namespace' => 'Odonto'], function () {
+    Route::group(['prefix' => 'atencion'], function () {
 
         // ATENCIONES ODONTOLOGICAS - CONSULTA EXTERNA
-        Route::group(['prefix' => 'odonto'], function () {
+        Route::group(['prefix' => 'odonto', 'namespace' => 'Odonto'], function () {
             Route::group(['prefix' => 'tratamiento'], function () {
                 Route::get('{evaluacion}/records', 'TratamientoController@records');
                 Route::post('{evaluacion}/last', 'TratamientoController@lastCondDental');
@@ -21,6 +23,12 @@ Route::group(['prefix' => 'ce'], function () {
             Route::get('records', 'EvaluacionController@records');
             Route::get('print/{evaluacion}', 'EvaluacionController@print');
             Route::get('{type}', 'EvaluacionController@download');
+        });
+
+
+        Route::group(['prefix' => 'ordenes-medicas'], function () {
+            Route::get('filter', 'OrdenesMedicasController@filter');
+            Route::get('records', 'OrdenesMedicasController@records');
         });
     });
 

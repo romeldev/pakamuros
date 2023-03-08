@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\User;
 use Illuminate\Database\Eloquent\Model;
 
 class Medico extends Model
@@ -13,6 +14,6 @@ class Medico extends Model
 
     public function empleado()
     {
-        return $this->belongsTo('App\User','IdEmpleado','IdEmpleado');
+        return $this->belongsTo(User::class,'IdEmpleado','IdEmpleado');
     }
 }

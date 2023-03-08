@@ -4,6 +4,7 @@ namespace App;
 
 use App\Models\Authorization\Rol;
 use App\Models\Authorization\TipoCargo;
+use App\Models\Medico;
 use App\SIGH\Models\Common\Empleado;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Query\JoinClause;
@@ -43,13 +44,16 @@ class User extends Authenticatable
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
-            return [
-                'value' => $item->IdEmpleado,
-                'text'  => $item->full_name,
-                'dni'   => $item->DNI,
-            ];
-        });
+        return $builder->OrderBy('ApellidoPaterno')
+            ->OrderBy('ApellidoMaterno')
+            ->OrderBy('Nombres')
+            ->get()->transform(function ($item) {
+                return [
+                    'value' => $item->IdEmpleado,
+                    'text'  => $item->full_name,
+                    'dni'   => $item->DNI,
+                ];
+            });
     }
 
     public function scopeDefaultSelect($builder)
@@ -75,6 +79,10 @@ class User extends Authenticatable
         });
     }
 
+    public function scopeIsMedico($query)
+    {
+        return $query->whereHas('medico');
+    }
 
     public function getIsAdminAttribute()
     {
@@ -160,7 +168,7 @@ class User extends Authenticatable
 
     public function medico()
     {
-        return $this->hasOne('App\Models\Medico', 'IdEmpleado', 'IdEmpleado');
+        return $this->hasOne(Medico::class, 'IdEmpleado', 'IdEmpleado');
     }
 
     public function datos()
