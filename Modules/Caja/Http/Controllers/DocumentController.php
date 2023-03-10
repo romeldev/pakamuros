@@ -4,6 +4,7 @@ namespace Modules\Caja\Http\Controllers;
 
 use App\Http\Controllers\Facturacion\IntegracionFacturacionController;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionFarmaciaController;
+use App\Jobs\NuevoComprobante;
 use App\Jobs\NuevoComprobanteFarmacia;
 use App\Models\Atencion;
 use App\Models\Facturacion\FarmMovimiento;
@@ -204,6 +205,9 @@ class DocumentController extends Controller
                 //FactOrdenServicioModificar
                 $ordenSrv->IdEstadoFacturacion = 4;
                 $ordenSrv->save();
+                $factControl->save();
+                $job = new NuevoComprobante($comprobante->IdComprobantePago);
+                dispatch($job);
             } else{
                 //FactOrdenServicioAgregar1
                 $ordenSrv = new FactOrdenServicio();
@@ -251,6 +255,9 @@ class DocumentController extends Controller
                     $srvPago->Total = $detalle['Total'];
                     $srvPago->save();
                 }
+                $factControl->save();
+                $job = new NuevoComprobante($comprobante->IdComprobantePago);
+                dispatch($job);
                 //dd($ordenSrv->toArray());
             }
             $nrocomprobante++;

@@ -374,6 +374,14 @@ export default {
                 this.form.Efectivo = this.total;
             },
         },
+        "form.detalles": {
+            handler: function () {
+                if (!this.form.IdTipoOrden) {
+                    console.log("calculando subtotal");
+                    this.form.SubTotal = this.form.detalles.reduce((a, b) => a + b.Total, 0);
+                }
+            },
+        },
     },
     methods: {
         ...mapActions({
