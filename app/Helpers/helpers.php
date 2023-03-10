@@ -105,6 +105,14 @@ if (!function_exists('moneyFormat')) {
     }
 }
 
+if (!function_exists('cajaDocNumeroFormat')) {
+    function cajaDocNumeroFormat($numero)
+    {
+        $numero = (int) $numero;
+        return  $numero ? str_pad($numero, 6, "0", STR_PAD_LEFT) : $numero;
+    }
+}
+
 if (!function_exists('perdiodohelper')) {
     function perdiodohelper(array $resources)
     {

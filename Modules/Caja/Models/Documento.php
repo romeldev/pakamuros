@@ -3,6 +3,7 @@
 namespace Modules\Caja\Models;
 
 use App\Models\ModelSIGH;
+use Illuminate\Support\Facades\DB;
 
 class Documento extends ModelSIGH
 {
@@ -19,18 +20,21 @@ class Documento extends ModelSIGH
         'NroDocumento' => 'integer',
     ];
 
-    public function caja(){
-        return $this->belongsTo(Caja::class,'IdCaja');
-    }
-
-    public function tipoComprobante(){
-        return $this->belongsTo(TipoComprobante::class,'IdTipoComprobante');
-    }
-
-    public function scopeDisplaySeries($query){
+    public function scopeDisplaySeries($query)
+    {
         return $query->select('NroSerie')->groupBy('NroSerie')
-        ->orderBy('NroSerie','asc')
-        ->pluck('NroSerie');
+            ->orderBy('NroSerie', 'asc')
+            ->pluck('NroSerie');
+    }
+
+    public function scopeWhereCaja($query, $idCaja)
+    {
+        return $query->where('IdCaja', $idCaja);
+    }
+
+    public function scopeWhereTipoComprobante($query, $idTipoComprobante)
+    {
+        return $query->where('IdTipoComprobante', $idTipoComprobante);
     }
 
     public function getNroDocumentoInicialAttribute($value)
@@ -41,5 +45,24 @@ class Documento extends ModelSIGH
     public function getNroDocumentoFinalAttribute($value)
     {
         return trim($value);
+    }
+
+    public function caja()
+    {
+        return $this->belongsTo(Caja::class, 'IdCaja');
+    }
+
+    public function tipoComprobante()
+    {
+        return $this->belongsTo(TipoComprobante::class, 'IdTipoComprobante');
+    }
+
+    public static function incrementCorrelativo($idCaja, $idTipoComprobante, $nroSerie, $numero)
+    {
+        DB::connection('sigh')->table('CajaNroDocumento')
+            ->where('IdCaja', '=', $idCaja)
+            ->where('IdTipoComprobante', '=', $idTipoComprobante)
+            ->where('NroSerie', '=', $nroSerie)
+            ->update(['NroDocumento' => $numero]);
     }
 }

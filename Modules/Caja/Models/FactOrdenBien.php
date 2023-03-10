@@ -2,6 +2,7 @@
 
 namespace Modules\Caja\Models;
 
+use App\Models\Atencion;
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
 use App\SIGH\Models\Facturacion\PuntoCarga;
@@ -39,5 +40,15 @@ class FactOrdenBien extends ModelSIGH
     public function puntoCarga()
     {
         return $this->belongsTo(PuntoCarga::class, 'idPuntoCarga', 'IdPuntoCarga');
+    }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function estadoFacturacion()
+    {
+        return $this->belongsTo(EstadoFacturacion::class, 'idEstadoFacturacion', 'IdEstadoFacturacion');
     }
 }

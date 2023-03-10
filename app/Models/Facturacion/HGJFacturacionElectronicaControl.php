@@ -9,13 +9,16 @@ class HGJFacturacionElectronicaControl extends Model
     protected $connection   = "sqlsrv";
     public $timestamps      = false;
     protected $primaryKey   = "id";
+
     protected $fillable     = [
         "id",
+        "id_tipo_comprobante",
         "idComprobantePago",
         "tipo_operacion",
         "fecha",
         "enviado",
         "procesado",
+        "origen",
         "respuesta"
     ];
 
@@ -23,6 +26,7 @@ class HGJFacturacionElectronicaControl extends Model
         "id" => "integer",
         "idComprobantePago" => "integer",
         "enviado" => "boolean",
+        "fecha" => "datetime",
         "procesado" => "boolean"
     ];
 

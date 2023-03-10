@@ -27,6 +27,7 @@ class SaldoDetallado extends ModelSIGH
         "idAlmacen" => "integer",
         "Cantidad" => "float:2",
         "Precio" => "float:2",
+        "FechaVencimiento" => "date:Y-m-d",
     ];
 
     public function scopeWhereLote($query, $lote)
@@ -47,6 +48,11 @@ class SaldoDetallado extends ModelSIGH
     public function scopeWhereHasSaldo($query)
     {
         return $query->where("Cantidad", ">", 0);
+    }
+
+    public function getLoteAttribute($value)
+    {
+        return trim($value);
     }
 
     public function tipoSalida()

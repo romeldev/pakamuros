@@ -56,6 +56,7 @@ class ComprobantePago extends ModelSIGH
         'idFormaPago' => 'integer',
         'idFarmacia' => 'integer',
         'idTipoFinanciamiento' => 'integer',
+        'FechaCobranza' => 'date',
     ];
 
     public function scopeWhereSeries($query, array $series)

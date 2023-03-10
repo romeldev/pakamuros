@@ -36,11 +36,15 @@ class FarmMovimiento extends Model
         "idEstadoMovimiento"
     ];
 
+    protected $casts = [
+        "fechaCreacion" => "datetime",
+    ];
+
     public static function movimientoVentas($mov_numero)
     {
         return DB::connection("sqlsrv_sigh")->table("farmMovimientoVentas")
-        ->where('movNumero',$mov_numero)
-        ->first();
+            ->where('movNumero', $mov_numero)
+            ->first();
     }
     public static function detallesMovimientoVentas($mov_numero)
     {

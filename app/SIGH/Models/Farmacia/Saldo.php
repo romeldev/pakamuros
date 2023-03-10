@@ -4,7 +4,8 @@ namespace App\SIGH\Models\Farmacia;
 
 use App\Models\ModelSIGH;
 
-class Saldo extends ModelSIGH {
+class Saldo extends ModelSIGH
+{
 
     protected $table = 'farmSaldo';
 
