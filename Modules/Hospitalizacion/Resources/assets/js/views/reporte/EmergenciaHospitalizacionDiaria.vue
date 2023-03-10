@@ -260,6 +260,12 @@ export default {
         value: "ServicioIngreso",
       },
       {
+        text: "MedicoIngreso",
+        align: "start",
+        sortable: false,
+        value: "MedicoIngresoText",
+      },
+      {
         text: "F. Egreso",
         align: "start",
         sortable: false,

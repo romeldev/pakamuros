@@ -47,6 +47,7 @@ class IngresosController extends Controller
     private function getRecords($periodo, $request)
     {
         $select = "Atenciones.*, AUD.FechaHora as fecha_reg, EMP.ApellidoPaterno + ' ' + EMP.ApellidoMaterno + ' '+ EMP.Nombres AS empleado_text";
+        $select .= ",MEDEMP.ApellidoPaterno + ' ' + MEDEMP.ApellidoMaterno + ' '+ MEDEMP.Nombres AS medico_text";
         $select .= ",FF.Descripcion as  FFText,SEGSIS.descTipoSeguro, ORIG.Descripcion  AS origenText";
         $select .= ",FCAEST.Descripcion AS FCAESTText, FCAEST.IdEstado as FCAESTIdEstado";
         $select .= ",TiposAlta.Descripcion AS TiposAltaText";
@@ -57,6 +58,8 @@ class IngresosController extends Controller
         $select .= ",PAC.NroHistoriaClinica";
         $select .= ",PAC.FechaNacimiento";
         $data = DB::connection('sqlsrv_sigh')->table('Atenciones')->selectRaw($select)
+            ->LeftJoin('Medicos', 'Atenciones.IdMedicoIngreso', '=', 'Medicos.IdMedico')
+            ->leftJoin('Empleados as MEDEMP', 'Medicos.IdEmpleado', '=', 'MEDEMP.IDEmpleado')
             ->LeftJoin('Pacientes AS PAC', 'Atenciones.IdPaciente', '=', 'PAC.IdPaciente')
             ->LeftJoin('Servicios', 'Atenciones.IdServicioIngreso', '=', 'Servicios.IdServicio')
             ->LeftJoin('TiposAlta', 'Atenciones.IdTipoAlta', '=', 'TiposAlta.IdTipoAlta')
@@ -64,10 +67,10 @@ class IngresosController extends Controller
             ->LeftJoin('EstadosCuenta as FCAEST', 'FCA.IdEstado', '=', 'FCAEST.IdEstado')
             ->LeftJoin('TiposServicio', 'Atenciones.IdTipoServicio', '=', 'TiposServicio.IdTipoServicio')
             ->LeftJoin('Empleados as EMP',  'FCA.IdUsuarioCrea', '=', 'EMP.IDEmpleado')
-            ->LeftJoin('FuentesFinanciamiento as FF', 'Atenciones.idFuenteFinanciamiento','FF.IdFuenteFinanciamiento')
-            ->LeftJoin('AtencionesDatosAdicionales as ADIC', 'Atenciones.IdAtencion','ADIC.idAtencion')
-            ->LeftJoin('SeguroSis as SEGSIS', 'ADIC.IdSiaSis','SEGSIS.idNumReg')
-            ->LeftJoin('TiposOrigenAtencion as ORIG', 'Atenciones.IdOrigenAtencion','ORIG.IdOrigenAtencion')
+            ->LeftJoin('FuentesFinanciamiento as FF', 'Atenciones.idFuenteFinanciamiento', 'FF.IdFuenteFinanciamiento')
+            ->LeftJoin('AtencionesDatosAdicionales as ADIC', 'Atenciones.IdAtencion', 'ADIC.idAtencion')
+            ->LeftJoin('SeguroSis as SEGSIS', 'ADIC.IdSiaSis', 'SEGSIS.idNumReg')
+            ->LeftJoin('TiposOrigenAtencion as ORIG', 'Atenciones.IdOrigenAtencion', 'ORIG.IdOrigenAtencion')
             ->LeftJoin('Auditoria as AUD', function ($join) use ($request) {
                 $join->on('AUD.Tabla', DB::raw("'Atenciones'"))
                     ->on('AUD.Accion', DB::raw("'A'"))
@@ -100,6 +103,7 @@ class IngresosController extends Controller
             ['text' => "Origen", 'value' => "origenText"],
             ['text' => "F. Ingreso", 'value' => "FechaIngreso"],
             ['text' => "S. Ingreso", 'value' => "ServicioIngresoText"],
+            ['text' => "MedicoIngreso", 'value' => "MedicoIngresoText"],
             ['text' => "", 'value' => "TipoServicioText"],
             ['text' => "F. Egreso", 'value' => "FechaEgreso"],
             ['text' => "Alta", 'value' => "tipoAlta"],
