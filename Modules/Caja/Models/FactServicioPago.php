@@ -24,6 +24,7 @@ class FactServicioPago extends ModelSIGH {
     protected $casts = [
         'idOrdenPago' => 'integer',
         'idProducto' => 'integer',
+        'Cantidad' => 'integer',
         'Precio' => 'float',
         'Total' => 'float',
     ];

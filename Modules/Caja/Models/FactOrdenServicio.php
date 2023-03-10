@@ -2,6 +2,7 @@
 
 namespace Modules\Caja\Models;
 
+use App\Models\Atencion;
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
 use App\Models\Servicio;
@@ -13,10 +14,12 @@ class FactOrdenServicio extends ModelSIGH
     protected $table        = "FactOrdenServicio";
     protected $primaryKey   = "IdOrden";
     public $timestamps      = false;
+    protected $dates        = ["FechaDespacho", "fechaCreacion"];
+
 
     protected $casts = [
-        'FechaCreacion' => 'dateTime',
-        'FechaDespacho' => 'dateTime',
+        'FechaCreacion' => 'date',
+        'FechaDespacho' => 'date',
         'FechaHoraRealizaCpt' => 'dateTime',
         'IdPuntoCarga' => 'integer',
         'IdPaciente' => 'integer',
@@ -63,5 +66,10 @@ class FactOrdenServicio extends ModelSIGH
     public function servicio()
     {
         return $this->belongsTo(Servicio::class, 'IdServicioPaciente', 'IdServicio');
+    }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }
 }

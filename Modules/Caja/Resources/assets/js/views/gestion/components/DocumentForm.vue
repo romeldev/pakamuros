@@ -213,6 +213,7 @@ export default {
             idTipoFinanciamiento: 1,
             detalles: [],
             IdPreventa: null,
+            IdOrdenPago: null,
         }),
         params: new Form({
             IdTipoNumeracion: 1,
@@ -516,6 +517,7 @@ export default {
             this.form.IdTipoOrden = data.IdTipoOrden;
             this.$refs.nroCuentaRef.nroCuenta = data.IdCuentaAtencion;
             this.form.IdPreventa = data.IdPreventa;
+            this.form.IdOrdenPago = data.IdOrdenPago;
             if ((tipo == "F")) {
                 this.params.orden = data.Nro_PreVta;
                 this.searchFarmPreventaDetalle(data.IdPreventa);
@@ -560,7 +562,13 @@ export default {
             this.form.IGV = this.meta['igv'] || 0;
             this.form.Total = this.total;
             this.form.post("/caja/document/store").then(({ data }) => {
-                console.log(data);
+                if (data.hasOwnProperty("IdComprobantePago")) {
+                    this.$store.dispatch("SHOW_SUCCESS", "COMPROBANTE EMITIDO CORRECTAMENTE");
+                    this.$emit("click:emitir", data);
+                    this.close();
+                }
+            }).catch((error) => {
+                this.$store.dispatch("SHOW_ERROR", error);
             });
         },
     },

@@ -2,13 +2,12 @@
 
 namespace Modules\Caja\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 use Awobaz\Compoships\Compoships;
 
-class FarmPreVenta extends Model
+class FarmPreVenta extends ModelSIGH
 {
     use Compoships;
-    protected $connection   = "sqlsrv_sigh";
     protected $table        = "farmPreVenta";
     public $incrementing    = false;
     public $timestamps      = false;

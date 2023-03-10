@@ -5,12 +5,14 @@ namespace Modules\Caja\Http\Controllers;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionController;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionFarmaciaController;
 use App\Jobs\NuevoComprobanteFarmacia;
+use App\Models\Atencion;
 use App\Models\Facturacion\FarmMovimiento;
 use App\Models\Facturacion\FarmMovimientoDetalle;
 use App\Models\Facturacion\FarmMovimientoVenta;
 use App\Models\Facturacion\FarmMovimientoVentaDetalle;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\SIGH\Models\Caja\ComprobantePago;
+use App\SIGH\Models\Facturacion\ServicioDespacho;
 use Carbon\Carbon;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
@@ -21,6 +23,9 @@ use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaDevoluciones;
 use Modules\Caja\Models\Documento;
 use Modules\Caja\Models\FactOrdenBien;
+use Modules\Caja\Models\FactOrdenServicio;
+use Modules\Caja\Models\FactOrdenServicioPago;
+use Modules\Caja\Models\FactServicioPago;
 use Modules\Caja\Models\FarmPreVenta;
 use Modules\Farmacia\Models\Saldo;
 use Modules\Farmacia\Models\SaldoDetallado;
@@ -106,7 +111,8 @@ class DocumentController extends Controller
         $request->merge([
             'IdCajero' => $idEmpleado,
             'NroDocumento' => cajaDocNumeroFormat($nrocomprobante),
-            'FechaCobranza' => $currentDate
+            'FechaCobranza' => $currentDate,
+            'IdTipoOrden' => $request->IdTipoOrden ?? 1,
         ]);
         DB::connection('sigh')->beginTransaction();
         try {
@@ -118,9 +124,8 @@ class DocumentController extends Controller
             $factControl->idComprobantePago = $comprobante->IdComprobantePago;
             $factControl->tipo_operacion = 1;
             $factControl->enviado = 0;
-            $factControl->fecha = $currentDate;
+            //$factControl->fecha = $currentDate;
             $factControl->origen = isset($request->idFarmacia) ? 'FARMACIA' : 'CAJA';
-            $factControl->save();
             //FARMACIA
             if ($request->idFarmacia) {
                 $query = FactOrdenBien::query();
@@ -140,7 +145,7 @@ class DocumentController extends Controller
                 $farMov->DocumentoNumero    = $request->NroSerie . "-" . cajaDocNumeroFormat($nrocomprobante);
                 $farMov->Total              = $request->Total;
                 $farMov->idUsuario          = $ordenFarm->idUsuario;
-                $farMov->fechaCreacion      = $currentDate;
+                $farMov->fechaCreacion      = Carbon::now()->format('d-m-Y H:i:s');
                 $farMov->idEstadoMovimiento = 1;
                 $farMov->save();
                 /* DETALLES */
@@ -179,11 +184,74 @@ class DocumentController extends Controller
                 $ordenFarm->idEstadoFacturacion = 4;
                 $ordenFarm->save();
 
-                $this->storeDetails($detalles, $numDoc, $currentDate);
+                $this->storeDetailsFarm($detalles, $numDoc, $currentDate);
+                $factControl->save();
                 //new NuevoComprobanteFarmacia job
                 $job = new NuevoComprobanteFarmacia($comprobante->IdComprobantePago);
                 dispatch($job);
-            } else {
+            } elseif ($request->IdOrdenPago) {
+                $IdOrdenPago = $request->IdOrdenPago;
+                $ordenSrv = FactOrdenServicio::with('servicioPago.pagos', 'paciente', 'atencion')->pendientePago()
+                    ->whereHas('servicioPago', function ($q) use ($IdOrdenPago) {
+                        $q->where('idOrdenPago', $IdOrdenPago);
+                    })
+                    ->orderByDesc('FechaCreacion')->first();
+                //FactOrdenServicioPagosModificar
+                $srvPago = $ordenSrv->servicioPago;
+                $srvPago->idComprobantePago = $comprobante->IdComprobantePago;
+                $srvPago->IdEstadoFacturacion = 4;
+                $srvPago->save();
+                //FactOrdenServicioModificar
+                $ordenSrv->IdEstadoFacturacion = 4;
+                $ordenSrv->save();
+            } else{
+                //FactOrdenServicioAgregar1
+                $ordenSrv = new FactOrdenServicio();
+                $ordenSrv->IdPuntoCarga = 99;
+                $ordenSrv->IdPaciente = $request->IdPaciente;
+                $ordenSrv->IdCuentaAtencion = $request->IdCuentaAtencion;
+                $atencion = Atencion::where('IdCuentaAtencion', $request->IdCuentaAtencion)->first();
+                if ($atencion) {
+                    $ordenSrv->IdServicioPaciente = $atencion->IdServicioIngreso;
+                    $ordenSrv->idFuenteFinanciamiento = $atencion->idFuenteFinanciamiento;
+                }
+                $ordenSrv->idTipoFinanciamiento = $request->idTipoFinanciamiento;
+                $ordenSrv->FechaCreacion = $currentDate;
+                $ordenSrv->IdUsuario = $idEmpleado;
+                $ordenSrv->FechaDespacho = $currentDate;
+                $ordenSrv->IdUsuarioDespacho = $idEmpleado;
+                $ordenSrv->IdEstadoFacturacion = 4;
+                $ordenSrv->save();
+                //FactOrdenServicioPagosAgregar
+                $ordenSrvPago = new FactOrdenServicioPago();
+                $ordenSrvPago->idComprobantePago = $comprobante->IdComprobantePago;
+                $ordenSrvPago->idOrden = $ordenSrv->IdOrden;
+                $ordenSrvPago->FechaCreacion = $currentDate;
+                $ordenSrvPago->IdUsuario = $idEmpleado;
+                $ordenSrvPago->IdEstadoFacturacion = 4;
+                $ordenSrvPago->ImporteExonerado = 0;
+                $ordenSrvPago->idUsuarioExonera = 0;
+                $ordenSrvPago->save();
+                //DETALLES
+                foreach ($detalles as $detalle) {
+                    //FacturacionServicioDespachoAgregar
+                    $srvDespacho = new ServicioDespacho();
+                    $srvDespacho->idOrden = $ordenSrv->IdOrden;
+                    $srvDespacho->IdProducto = $detalle['IdProducto'];
+                    $srvDespacho->Cantidad = $detalle['Cantidad'];
+                    $srvDespacho->Precio = $detalle['PrecioUnitario'];
+                    $srvDespacho->Total = $detalle['Total'];
+                    $srvDespacho->save();
+                    //FacturacionServicioPagosAgregar
+                    $srvPago = new FactServicioPago();
+                    $srvPago->idOrdenPago = $ordenSrvPago->idOrdenPago;
+                    $srvPago->IdProducto = $detalle['IdProducto'];
+                    $srvPago->Cantidad = $detalle['Cantidad'];
+                    $srvPago->Precio = $detalle['PrecioUnitario'];
+                    $srvPago->Total = $detalle['Total'];
+                    $srvPago->save();
+                }
+                //dd($ordenSrv->toArray());
             }
             $nrocomprobante++;
             $newNroCompro = cajaDocNumeroFormat($nrocomprobante);
@@ -193,9 +261,10 @@ class DocumentController extends Controller
             return response()->json(['message' => $th->getMessage()], 500);
         }
         DB::connection('sigh')->commit();
+        return response()->json($comprobante);
     }
 
-    private function storeDetails(array $detalles, $movNumero, $currentDate)
+    private function storeDetailsFarm(array $detalles, $movNumero, $currentDate)
     {
         $itemNumber = 1;
         foreach ($detalles as $detalle) {
@@ -206,7 +275,7 @@ class DocumentController extends Controller
                 throw new \Exception("No hay suficiente stock del producto {$detalle['Codigo']}");
             }
             foreach ($saldos as $saldo) {
-                $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y');
+                $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
                 $farmMovDet = new FarmMovimientoDetalle();
                 $farmMovDet->MovNumero      = $movNumero;
                 $farmMovDet->MovTipo        = 'S';
@@ -216,6 +285,7 @@ class DocumentController extends Controller
                 $farmMovDet->FechaVencimiento = $fechaVenc;
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
                 $farmMovDet->Item            = $itemNumber;
+                $itemNumber++;
 
                 if ($saldo->Cantidad >= $detalle['Cantidad']) {
                     //FarmActualizaSaldosPorProducto
@@ -226,6 +296,8 @@ class DocumentController extends Controller
 
                     $farmMovDet->Cantidad         = $detalle['Cantidad'];
                     $farmMovDet->Total            = $detalle['Total'];
+                    $farmMovDet->save();
+                    $farmMovDet->storeVentaDetalle();
                     break;
                 } else {
                     //FarmActualizaSaldosPorProducto
@@ -240,11 +312,9 @@ class DocumentController extends Controller
 
                     $farmMovDet->Cantidad         = $saldo->Cantidad;
                     $farmMovDet->Total            = $saldo->Cantidad * $detalle['Precio'];
+                    $farmMovDet->save();
+                    $farmMovDet->storeVentaDetalle();
                 }
-                $farmMovDet->save();
-                $farmMovDet->storeVentaDetalle();
-
-                $itemNumber++;
             }
         }
     }

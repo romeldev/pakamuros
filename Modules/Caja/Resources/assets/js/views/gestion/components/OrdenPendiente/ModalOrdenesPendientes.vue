@@ -74,6 +74,7 @@ export default {
     methods: {
         open(data) {
             this.showModal = true;
+            this.search();
         },
         close() {
             this.showModal = false;

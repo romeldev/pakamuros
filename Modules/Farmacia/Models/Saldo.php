@@ -35,7 +35,7 @@ class Saldo extends ModelSIGH {
         return $this->hasMany(SaldoDetallado::class, ['idAlmacen', 'idProducto'], ['idAlmacen', 'idProducto']);
     }
 
-    public static function actualizaSaldosPorProducto($tipo, $idAlmacen, $idProducto, $lote, $fechaVencimiento, $cantidad, $precio, $idTipoSalidaBienInsumo)
+    public static function actualizaSaldosPorProducto($tipo, $idAlmacen, $idProducto, $lote, $fechaVencimiento,int $cantidad, $precio,int $idTipoSalidaBienInsumo)
     {
         $upd_data = [
             $tipo,
@@ -48,10 +48,12 @@ class Saldo extends ModelSIGH {
             $idTipoSalidaBienInsumo,
         ];
 
+        //dd($fechaVencimiento, $idProducto, $idAlmacen);
+
         return DB::connection("sigh")->statement("EXEC FarmActualizaSaldosPorProducto ?,?,?,?,?,?,?,?", $upd_data);
     }
 
-    public static function actualizaSaldosMensual($tipo, $idAlmacen, $idProducto, $cantidad, $fechaMov, $lote, $fechaVencimiento, $precio, $idTipoSalidaBienInsumo)
+    public static function actualizaSaldosMensual($tipo, $idAlmacen, $idProducto,int $cantidad, $fechaMov, $lote, $fechaVencimiento, $precio,int $idTipoSalidaBienInsumo)
     {
         $upd_data = [
             $tipo,

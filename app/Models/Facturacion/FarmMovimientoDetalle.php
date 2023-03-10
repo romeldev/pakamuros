@@ -3,14 +3,13 @@
 namespace App\Models\Facturacion;
 
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 use Awobaz\Compoships\Compoships;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 
-class FarmMovimientoDetalle extends Model
+class FarmMovimientoDetalle extends ModelSIGH
 {
     use Compoships;
-    protected $connection   = "sqlsrv_sigh";
     protected $table        = "farmMovimientoDetalle";
     public $incrementing    = false;
     public $timestamps      = false;
