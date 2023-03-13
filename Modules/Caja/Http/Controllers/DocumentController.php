@@ -106,6 +106,7 @@ class DocumentController extends Controller
             return response()->json(['message' => 'EL COMPROBANTE YA EXISTE'], 500);
         }
         $currentDate = Carbon::now()->format('Y-m-d H:i:s');
+        $currentDateAlter = Carbon::now()->format('d-m-Y H:i:s');
         $idEmpleado = auth()->user()->IdEmpleado;
         $idPreventa = $request->IdPreventa;
         $detalles = $request->detalles;
@@ -146,7 +147,7 @@ class DocumentController extends Controller
                 $farMov->DocumentoNumero    = $request->NroSerie . "-" . cajaDocNumeroFormat($nrocomprobante);
                 $farMov->Total              = $request->Total;
                 $farMov->idUsuario          = $ordenFarm->idUsuario;
-                $farMov->fechaCreacion      = Carbon::now()->format('d-m-Y H:i:s');
+                $farMov->fechaCreacion      = $currentDateAlter;
                 $farMov->idEstadoMovimiento = 1;
                 $farMov->save();
                 /* DETALLES */
@@ -185,7 +186,7 @@ class DocumentController extends Controller
                 $ordenFarm->idEstadoFacturacion = 4;
                 $ordenFarm->save();
 
-                $this->storeDetailsFarm($detalles, $numDoc, $currentDate);
+                $this->storeDetailsFarm($detalles, $numDoc,  $currentDateAlter);
                 $factControl->save();
                 //new NuevoComprobanteFarmacia job
                 $job = new NuevoComprobanteFarmacia($comprobante->IdComprobantePago);
@@ -258,8 +259,7 @@ class DocumentController extends Controller
                 $factControl->save();
                 $job = new NuevoComprobante($comprobante->IdComprobantePago);
                 dispatch($job);
-                //dd($ordenSrv->toArray());
-            }
+             }
             $nrocomprobante++;
             $newNroCompro = cajaDocNumeroFormat($nrocomprobante);
             Documento::incrementCorrelativo($request->idCaja, $request->IdTipoComprobante, $request->NroSerie, $newNroCompro);
@@ -271,7 +271,7 @@ class DocumentController extends Controller
         return response()->json($comprobante);
     }
 
-    private function storeDetailsFarm(array $detalles, $movNumero, $currentDate)
+    private function storeDetailsFarm(array $detalles, $movNumero, $currentDateAlter)
     {
         $itemNumber = 1;
         foreach ($detalles as $detalle) {
@@ -298,7 +298,7 @@ class DocumentController extends Controller
                     //FarmActualizaSaldosPorProducto
                     $saldo->Cantidad -= $detalle['Cantidad'];
                     Saldo::actualizaSaldosPorProducto('S', $saldo->idAlmacen, $saldo->idProducto, $saldo->Lote, $fechaVenc, $detalle['Cantidad'], $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
-                    Saldo::actualizaSaldosMensual('S', $saldo->idAlmacen, $saldo->idProducto, $detalle['Cantidad'], $currentDate, $saldo->Lote, $fechaVenc, $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
+                    Saldo::actualizaSaldosMensual('S', $saldo->idAlmacen, $saldo->idProducto, $detalle['Cantidad'], $currentDateAlter, $saldo->Lote, $fechaVenc, $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
                     //$saldo->save();
 
                     $farmMovDet->Cantidad         = $detalle['Cantidad'];
@@ -313,7 +313,7 @@ class DocumentController extends Controller
                     $saldo->Cantidad = 0;
 
                     Saldo::actualizaSaldosPorProducto('S', $saldo->idAlmacen, $saldo->idProducto, $saldo->Lote, $fechaVenc, $cantidadActual, $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
-                    Saldo::actualizaSaldosMensual('S', $saldo->idAlmacen, $saldo->idProducto, $cantidadActual, $currentDate, $saldo->Lote, $fechaVenc, $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
+                    Saldo::actualizaSaldosMensual('S', $saldo->idAlmacen, $saldo->idProducto, $cantidadActual, $currentDateAlter, $saldo->Lote, $fechaVenc, $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
 
                     //$saldo->save();
 

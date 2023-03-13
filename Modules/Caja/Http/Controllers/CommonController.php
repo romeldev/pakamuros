@@ -7,13 +7,12 @@ use App\Models\Admision\TipoDocIdentidad;
 use App\Models\Paciente;
 use App\Models\Parametros;
 use App\Models\TipoFinanciamiento;
-use App\SIGH\Models\Caja\ComprobantePago;
+use App\Services\ServicePersonData;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
-use Modules\Almacen\Models\TipoDocumento;
 use Modules\Caja\Http\Resources\CatalogoServiciosHosResources;
 use Modules\Caja\Http\Resources\GestionResource;
 use Modules\Caja\Http\Resources\FactOrdenBienResource;
@@ -29,6 +28,7 @@ use Modules\Caja\Models\FactOrdenBien;
 use Modules\Caja\Models\FactOrdenServicio;
 use Modules\Caja\Models\FactOrdenServicioPago;
 use Modules\Caja\Models\FarmPreVenta;
+use Modules\Caja\Models\Person;
 
 class CommonController extends Controller
 {
@@ -157,7 +157,16 @@ class CommonController extends Controller
         //check if is farmacia
         $isFarm = str_contains($IdOrdenPago, 'F');
         if ($isFarm) {
+            $preventa = str_replace('F', '', $IdOrdenPago);
             $query = FactOrdenBien::query();
+            $query->with('paciente', 'puntoCarga')->pendientePago();
+            $query->where('idPreventa', $preventa);
+            $record = $query->first();
+            if ($record) {
+                return response()->json(new FactOrdenBienResource($record));
+            } else {
+                throw new \Exception("No se encontró la orden de pago.");
+            }
         } else {
             $query =  FactOrdenServicio::query();
             $query->with('paciente', 'puntoCarga', 'servicioPago')->pendientePago()
@@ -224,5 +233,46 @@ class CommonController extends Controller
             $q->where('Nombre', 'like', '%' . $request->Descripcion . '%');
         });
         return response()->json(CatalogoServiciosHosResources::collection($query->get()));
+    }
+
+    public function getPerson(Request $request)
+    {
+        //validate if type is 1 should have a 8 digit number
+        //validate if type is 6 should have a 11 digit number
+        $number = $request->number;
+        $type = $request->type;
+        $request->validate([
+            'number' => 'required|digits_between:8,11',
+        ]);
+
+        if ($type == 1 || $type == 6) {
+            $person = Person::where('number', $number)->whereType($type)->first();
+            if (!$person) {
+                $type_str = $type == 1 ? 'dni' : 'ruc';
+                $srv_res = (object)ServicePersonData::service($type_str, $number);
+                if ($srv_res->success) {
+                    $data = (object)$srv_res->data;
+                    $person = new Person();
+                    $person->identity_document_type_id = $type;
+                    $person->number = $number;
+                    $trn_name = $data->nombre_completo ?? $data->nombre_o_razon_social;
+                    $person->name = str_replace(',', '', $trn_name);
+                    $person->department_id = $data->ubigeo[0];
+                    $person->province_id = $data->ubigeo[1];
+                    $person->district_id = $data->ubigeo[2];
+                    $person->address = $data->direccion;
+                    $person->full_address = $data->direccion_completa;
+                    $person->condition = $data->condicion ?? 'HABIDO';
+                    $person->state = $data->estado ?? 'ACTIVO';
+                    $person->save();
+                    $person->updateProveedor();
+                } else {
+                    throw new \Exception($srv_res->message);
+                }
+            }
+            return response()->json($person);
+        }else{
+            throw new \Exception("La busqueda solo se puede realizar por DNI o RUC.");
+        }
     }
 }

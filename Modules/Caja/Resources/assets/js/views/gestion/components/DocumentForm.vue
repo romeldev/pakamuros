@@ -63,13 +63,13 @@
                             <v-col cols="4">
                                 <v-text-field v-model="form.RUC" label="N°Documento"
                                     :error-messages="form.errors.get('RUC')" dense hide-details="auto"
-                                    :type="docReglas.type" :rules="docReglas.rules" clearable @keydown.enter="searchPerson"
-                                    background-color="blue lighten-5"></v-text-field>
+                                    :loading="loadingPerson" :type="docReglas.type" :rules="docReglas.rules" clearable
+                                    @keydown.enter="searchPerson" background-color="blue lighten-5"></v-text-field>
                             </v-col>
                             <v-col cols="6">
                                 <v-text-field v-model="form.RazonSocial" label="Razón Social ó Nombres y Apellidos" dense
                                     :error-messages="form.errors.get('RazonSocial')" hide-details="auto" clearable
-                                    background-color="blue lighten-5"></v-text-field>
+                                    background-color="blue lighten-5" :loading="loadingPerson"></v-text-field>
                             </v-col>
                             <v-col cols="4" md="4">
                                 <v-select v-model="form.IdTipoComprobante" :items="rawDocuments" label="Tipo Documento"
@@ -181,11 +181,13 @@ export default {
         showModal: false,
         cantidadDefault: 1,
         servicioSelected: null,
+        loadingPerson: false,
         form: new Form({
             id: "",
             NroSerie: null,
             NroComprobante: null,
             RazonSocial: null,
+            Direccion: null,
             RUC: null,
             PagoCuenta: 0.0,
             SubTotal: 0.0,
@@ -411,6 +413,10 @@ export default {
             this.clearAll();
             this.showModal = false;
         },
+        clearPerson() {
+            this.form.RazonSocial = null;
+            this.form.Direccion = null;
+        },
         searchOrdenesPend() {
             this.$refs.mdlOrdenPendRef.open();
             console.log(this.params.orden);
@@ -420,6 +426,22 @@ export default {
             this.params.fillInnerJoin(paciente);
             this.form.RUC = paciente.NroDocumento;
             this.form.RazonSocial = paciente.ApellidosNombres;
+        },
+        searchPerson(event) {
+            this.loadingPerson = true;
+            this.clearPerson();
+            this.fetchCajaCommon({
+                service: "getPerson",
+                params: {
+                    number: event.target.value,
+                    type: this.params.tipoDocId
+                },
+            }).then(({ data }) => {
+                this.form.RazonSocial = data.name;
+                this.form.Direccion = data.address;
+            }).finally(() => {
+                this.loadingPerson = false;
+            })
         },
         searchPaciente() {
             this.fetchCajaCommon({
@@ -451,7 +473,13 @@ export default {
                 params: { IdOrdenPago: event.target.value },
             };
             this.fetchCajaCommon(values).then(({ data }) => {
-                this.searchSrvOrdenPagoDetalle(data.IdOrdenPago);
+                this.load_orden_data(data);
+
+                if (data.hasOwnProperty("IdPreventa")) {
+                    this.searchFarmPreventaDetalle(data.IdPreventa);
+                } else {
+                    this.searchSrvOrdenPagoDetalle(data.IdOrdenPago);
+                }
             });
         },
         searchReceta(receta) {
@@ -513,21 +541,24 @@ export default {
             });
         },
         loadReceta(data) { },
-        handleOrdenPendiente(data, tipo) {
-            console.log(data);
-            this.params.NroDocumento = data.NroDocumento;
-            this.params.NroHistoriaClinica = data.NroHistoriaClinica;
+        load_orden_data(data) {
             this.form.Exoneraciones = data.ImporteExonerado;
             this.form.IdCuentaAtencion = data.IdCuentaAtencion;
+            this.$refs.nroCuentaRef.nroCuenta = data.IdCuentaAtencion;
             this.form.IdPaciente = data.IdPaciente;
             this.form.RUC = data.NroDocumento;
             this.form.RazonSocial = data.PacienteText;
             this.form.IdTipoOrden = data.IdTipoOrden;
-            this.$refs.nroCuentaRef.nroCuenta = data.IdCuentaAtencion;
-            this.form.IdPreventa = data.IdPreventa;
             this.form.IdOrdenPago = data.IdOrdenPago;
-            if ((tipo == "F")) {
-                this.params.orden = data.Nro_PreVta;
+            this.form.IdPreventa = data.IdPreventa;
+            this.params.NroHistoriaClinica = data.NroHistoriaClinica;
+            this.params.NroDocumento = data.NroDocumento;
+            this.params.orden = data.Nro_PreVta;
+
+        },
+        handleOrdenPendiente(data, tipo) {
+            this.load_orden_data(data);
+            if (tipo == "F") {
                 this.searchFarmPreventaDetalle(data.IdPreventa);
             } else {
                 this.searchSrvOrdenPagoDetalle(data.IdOrdenPago);

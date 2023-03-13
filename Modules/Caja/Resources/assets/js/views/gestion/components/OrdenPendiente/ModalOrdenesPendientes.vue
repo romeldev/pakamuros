@@ -13,11 +13,11 @@
                             @click:append="searchPaciente"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="3">
-                        <v-text-field v-model="filters.date_start" label="Fecha Inicio" dense hide-details outlined
+                        <v-text-field v-model="filters.date_start" label="Fecha Inicio" dense hide-details outlined @keydown.enter="search"
                             type="date"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="3">
-                        <v-text-field v-model="filters.date_end" label="Fecha Fin" dense hide-details outlined
+                        <v-text-field v-model="filters.date_end" label="Fecha Fin" dense hide-details outlined @keydown.enter="search"
                             type="date"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="1">
