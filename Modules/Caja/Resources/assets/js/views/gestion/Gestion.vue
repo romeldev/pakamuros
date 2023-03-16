@@ -79,12 +79,6 @@
                                     NOTA CREDITO
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="edit(item)">
-                                <v-list-item-title class="primary--text">
-                                    <v-icon left color="primary"> mdi-pencil </v-icon>
-                                    EDITAR
-                                </v-list-item-title>
-                            </v-list-item>
                         </v-list>
                     </v-menu>
                 </template>

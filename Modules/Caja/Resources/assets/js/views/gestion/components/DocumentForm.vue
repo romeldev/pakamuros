@@ -50,9 +50,9 @@
                                     hide-details></v-select>
                             </v-col>
                             <v-col cols="12" md="6">
-                                <v-text-field @keyup.enter="searchReceta(params.receta)" v-model="params.receta"
-                                    :disabled="disables.receta" label="N°Receta" dense hide-details
-                                    clearable></v-text-field>
+                                <v-text-field @keyup.enter="searchReceta" v-model="params.receta"
+                                    :disabled="disables.receta" label="N°Receta" dense hide-details clearable
+                                    append-outer-icon='mdi-magnify' @click:append-outer="openMdlRecetasPend"></v-text-field>
                             </v-col>
                         </v-row>
                         <v-row>
@@ -160,11 +160,13 @@
             </v-card-actions>
         </v-card>
         <ModalOrdenesPendientes ref="mdlOrdenPendRef" @click:row="handleOrdenPendiente"></ModalOrdenesPendientes>
+        <RecetasPendientes ref="mdlRecetasPendRef" @click:row="handleRecetaPendiente"></RecetasPendientes>
     </v-dialog>
 </template>
 
 <script>
-import ModalOrdenesPendientes from "./OrdenPendiente/ModalOrdenesPendientes";
+import ModalOrdenesPendientes from "./Pendientes/ModalOrdenesPendientes";
+import RecetasPendientes from "./Pendientes/RecetasPendientes";
 import { mapGetters, mapActions } from "vuex";
 export default {
     props: {
@@ -176,6 +178,7 @@ export default {
     },
     components: {
         ModalOrdenesPendientes,
+        RecetasPendientes
     },
     data: () => ({
         showModal: false,
@@ -216,6 +219,7 @@ export default {
             detalles: [],
             IdPreventa: null,
             IdOrdenPago: null,
+            IdReceta: null,
         }),
         params: new Form({
             IdTipoNumeracion: 1,
@@ -223,8 +227,7 @@ export default {
             tipoDocId: '1',
             NroDocumento: null,
             tipoOpeId: 1,
-            ptoCargaId: 1,
-            tipFinanciamientoId: 1,
+            ptoCargaId: 0,
             orden: null,
             receta: null,
         }),
@@ -380,7 +383,8 @@ export default {
             handler: function () {
                 if (!this.form.IdTipoOrden) {
                     console.log("calculando subtotal");
-                    this.form.SubTotal = this.form.detalles.reduce((a, b) => a + b.Total, 0);
+                    this.form.SubTotal = this.form.detalles.reduce((a, b) => parseFloat(a) + parseFloat(b.Total), 0);
+                    console.log(this.form.SubTotal)
                 }
             },
         },
@@ -419,7 +423,9 @@ export default {
         },
         searchOrdenesPend() {
             this.$refs.mdlOrdenPendRef.open();
-            console.log(this.params.orden);
+        },
+        openMdlRecetasPend() {
+            this.$refs.mdlRecetasPendRef.open();
         },
         handlerNroCuenta(event) {
             let paciente = event.paciente;
@@ -482,13 +488,13 @@ export default {
                 }
             });
         },
-        searchReceta(receta) {
+        searchReceta(event) {
             let values = {
                 service: "getRecetaPedientePago",
-                params: { idReceta: receta },
+                params: { idReceta: event.target.value },
             };
             this.fetchCajaCommon(values).then(({ data }) => {
-                console.log(data);
+                this.load_receta_data(data);
             });
         },
         async verificarSerieDocumento() {
@@ -540,8 +546,27 @@ export default {
                 this.form.detalles = data.detalles;
             });
         },
-        loadReceta(data) { },
+        load_receta_data(data) {
+            //clear
+            this.form.IdOrdenPago = null;
+            this.form.IdPreventa = null;
+            //end clear
+            this.$refs.nroCuentaRef.nroCuenta = data.IdCuentaAtencion;
+            this.form.IdReceta = data.idReceta;
+            this.form.IdCuentaAtencion = data.IdCuentaAtencion;
+            this.form.IdPaciente = data.IdPaciente;
+            this.form.IdPaciente = data.IdPaciente;
+            this.form.RUC = data.NroDocumento;
+            this.form.RazonSocial = data.PacienteText;
+            this.form.detalles = data.detalles;
+            this.params.NroHistoriaClinica = data.NroHistoriaClinica;
+            this.params.NroDocumento = data.NroDocumento;
+            this.params.receta = data.idReceta;
+        },
         load_orden_data(data) {
+            //clear
+            this.form.IdReceta = null;
+            //end clear
             this.form.Exoneraciones = data.ImporteExonerado;
             this.form.IdCuentaAtencion = data.IdCuentaAtencion;
             this.$refs.nroCuentaRef.nroCuenta = data.IdCuentaAtencion;
@@ -563,6 +588,9 @@ export default {
             } else {
                 this.searchSrvOrdenPagoDetalle(data.IdOrdenPago);
             }
+        },
+        handleRecetaPendiente(data) {
+            this.load_receta_data(data);
         },
         addService() {
             let service = this.servicesRaw.find(

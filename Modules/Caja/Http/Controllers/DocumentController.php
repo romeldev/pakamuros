@@ -18,8 +18,9 @@ use Carbon\Carbon;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use League\CommonMark\Block\Element\Document;
+use App\SIGH\Models\Common\Receta;
 use Modules\Caja\Http\Requests\ComprobanteStoreRequest;
+use Modules\Caja\Http\Resources\ComprobanteDocResource;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaDevoluciones;
 use Modules\Caja\Models\Documento;
@@ -85,8 +86,11 @@ class DocumentController extends Controller
                 $factAnulacionControl->fecha = dateFormat(Carbon::now(), 'd-m-Y H:i:s');
                 $factAnulacionControl->respuesta = json_encode($respuesta);
                 $factAnulacionControl->save();
+                //
+                $objComprobante->fresh();
+                $objComprobante = new ComprobanteDocResource($objComprobante);
 
-                return response()->json($factAnulacionControl);
+                return response()->json($objComprobante);
             } else {
                 $mensaje = $respuesta->message ?? '';
                 throw new \Exception("Ha ocurrido un error al momento de generar la nota de crédito. Contactar con el área de Informática. Error: $mensaje");
@@ -257,6 +261,14 @@ class DocumentController extends Controller
                     $srvPago->save();
                 }
                 $factControl->save();
+                //ActualizaRecetaCabecerarXEstadoYComprobantePago
+                if ($request->IdReceta) {
+                    $receta = Receta::find($request->IdReceta);
+                    $receta->IdEstado = 3;
+                    $receta->idComprobantePago = $comprobante->IdComprobantePago;
+                    $receta->save();
+                }
+
                 $job = new NuevoComprobante($comprobante->IdComprobantePago);
                 dispatch($job);
              }
@@ -281,6 +293,7 @@ class DocumentController extends Controller
             if ($stock_total < $detalle['Cantidad']) {
                 throw new \Exception("No hay suficiente stock del producto {$detalle['Codigo']}");
             }
+            $cantOriginal = $detalle['Cantidad'];
             foreach ($saldos as $saldo) {
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
                 $farmMovDet = new FarmMovimientoDetalle();
@@ -293,7 +306,6 @@ class DocumentController extends Controller
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
                 $farmMovDet->Item            = $itemNumber;
                 $itemNumber++;
-
                 if ($saldo->Cantidad >= $detalle['Cantidad']) {
                     //FarmActualizaSaldosPorProducto
                     $saldo->Cantidad -= $detalle['Cantidad'];
@@ -301,10 +313,9 @@ class DocumentController extends Controller
                     Saldo::actualizaSaldosMensual('S', $saldo->idAlmacen, $saldo->idProducto, $detalle['Cantidad'], $currentDateAlter, $saldo->Lote, $fechaVenc, $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
                     //$saldo->save();
 
-                    $farmMovDet->Cantidad         = $detalle['Cantidad'];
+                    $farmMovDet->Cantidad         = (int)$detalle['Cantidad'];
                     $farmMovDet->Total            = $detalle['Total'];
                     $farmMovDet->save();
-                    $farmMovDet->storeVentaDetalle();
                     break;
                 } else {
                     //FarmActualizaSaldosPorProducto
@@ -317,12 +328,20 @@ class DocumentController extends Controller
 
                     //$saldo->save();
 
-                    $farmMovDet->Cantidad         = $saldo->Cantidad;
-                    $farmMovDet->Total            = $saldo->Cantidad * $detalle['Precio'];
+                    $farmMovDet->Cantidad         = (int)$cantidadActual;
+                    $farmMovDet->Total            = $cantidadActual * $detalle['Precio'];
                     $farmMovDet->save();
-                    $farmMovDet->storeVentaDetalle();
                 }
             }
+            //farmMovimientoVentasDetalleAgregar
+            $farmMovVtaDet = new FarmMovimientoVentaDetalle();
+            $farmMovVtaDet->MovNumero = $movNumero;
+            $farmMovVtaDet->MovTipo = 'S';
+            $farmMovVtaDet->idProducto = $detalle['IdProducto'];
+            $farmMovVtaDet->cantidad = $cantOriginal;
+            $farmMovVtaDet->precio = $detalle['Precio'];
+            $farmMovVtaDet->total = $detalle['Total'];
+            $farmMovVtaDet->save();
         }
     }
 }

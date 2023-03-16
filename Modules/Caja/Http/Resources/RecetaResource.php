@@ -14,25 +14,34 @@ class RecetaResource extends JsonResource
      */
     public function toArray($request)
     {
+        $atencion = $this->atencion;
         return [
-            'idReceta' => $this->idReceta,
-            'IdPuntoCarga' => $this->IdPuntoCarga,
-            'puntoCargaText' => $this->puntoCarga->Descripcion,
-            "FechaReceta" => $this->FechaReceta->format('Y-m-d H:i:s'),
-            "idCuentaAtencion" => $this->idCuentaAtencion,
-            "pacienteText" => $this->atencion->paciente->ApellidosNombres,
-            "idServicioReceta" => $this->idServicioReceta,
-            "idEstado" => $this->idEstado,
-            "estadoText" => $this->estado->Estado,
-            "DocumentoDespacho" => $this->DocumentoDespacho,
-            "idComprobantePago" => $this->idComprobantePago,
-            "idMedicoReceta" => $this->idMedicoReceta,
-            "fechaVigencia" => $this->fechaVigencia->format('Y-m-d'),
-            "IdVisitaMedica" => $this->IdVisitaMedica,
-            "IdEvolucion" => $this->IdEvolucion,
-            "IdAtencion" => $this->IdAtencion,
-            "SecuenciaEstancia" => $this->SecuenciaEstancia,
-            "detalles" => RecetaDetalleResource::collection($this->detalles),
+            'idReceta'              => $this->idReceta,
+            'IdPuntoCarga'          => $this->IdPuntoCarga,
+            'puntoCargaText'        => $this->puntoCarga->Descripcion,
+            "FechaReceta"           => $this->FechaReceta->format('Y-m-d H:i:s'),
+            "IdCuentaAtencion"      => $this->idCuentaAtencion,
+            "idServicioReceta"      => $this->idServicioReceta,
+            "ServicioText"          => $this->servicio->Nombre,
+            "idEstado"              => $this->idEstado,
+            "estadoText"            => $this->estado->Estado,
+            "DocumentoDespacho"     => $this->DocumentoDespacho,
+            "idComprobantePago"     => $this->idComprobantePago,
+            "idMedicoReceta"        => $this->idMedicoReceta,
+            "fechaVigencia"         => $this->fechaVigencia ? $this->fechaVigencia->format('Y-m-d') : null,
+            "IdVisitaMedica"        => $this->IdVisitaMedica,
+            "IdEvolucion"           => $this->IdEvolucion,
+            "IdAtencion"            => $this->IdAtencion,
+            "SecuenciaEstancia"     => $this->SecuenciaEstancia,
+            "detalles"              => RecetaDetalleResource::collection($this->detalles),
+            "Total"                 => formatMoney($this->detalles->sum('Total')),
+            //Paciente
+            "idTipoFinanciamiento"  => $atencion->IdTipoFinanciamiento,
+            "IdPaciente"            => $atencion->IdPaciente,
+            "PacienteText"          => $this->atencion->paciente->ApellidosNombres,
+            "IdDocIdentidad"        => $this->atencion->paciente->IdDocIdentidad,
+            "NroDocumento"          => $this->atencion->paciente->NroDocumento,
+            "NroHistoriaClinica"    => $this->atencion->paciente->NroHistoriaClinica,
         ];
     }
 }

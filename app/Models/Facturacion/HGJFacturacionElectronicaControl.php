@@ -40,4 +40,14 @@ class HGJFacturacionElectronicaControl extends Model
     {
         return $query->where('procesado', 0);
     }
+
+    public function setFechaAttribute($value)
+    {
+        $this->attributes['fecha'] = date('d-m-Y H:i:s', strtotime($value));
+    }
+
+    public function getRespuestaAttribute($value)
+    {
+        return json_decode($value);
+    }
 }

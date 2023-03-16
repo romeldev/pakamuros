@@ -61,17 +61,17 @@ class CommonController extends Controller
         $data['tipos_operacion'] = [
             ['value' => 1, 'text' => 'NUEVO PAGO CON HC/CUENTA'],
             ['value' => 2, 'text' => 'PAGA ORDEN EXISTENTE (SERV/FARM)'],
-            ['value' => 3, 'text' => 'ANULAR COMPROBANTE'],
-            ['value' => 4, 'text' => 'PAGAR CUENTA TOTAL (SERV/FARM)'],
+            //['value' => 3, 'text' => 'ANULAR COMPROBANTE'],
+            //['value' => 4, 'text' => 'PAGAR CUENTA TOTAL (SERV/FARM)'],
             ['value' => 5, 'text' => 'PAGOS ADMINIST/SERVICIOS INTEMEDIOS'],
         ];
         $data['puntos_carga'] = [
-            ['value' => 1, 'text' => 'TODOS'],
+            ['value' => 0, 'text' => 'TODOS'],
             ['value' => 2, 'text' => 'LABORATORIO'],
-            ['value' => 3, 'text' => 'RAYOS X'],
-            ['value' => 4, 'text' => 'TOMOGRAFIA'],
-            ['value' => 5, 'text' => 'ECOG.GENERAL'],
-            ['value' => 6, 'text' => 'ECOG.OBSTETRICA'],
+            ['value' => 21, 'text' => 'RAYOS X'],
+            ['value' => 22, 'text' => 'TOMOGRAFIA'],
+            ['value' => 20, 'text' => 'ECOG.GENERAL'],
+            ['value' => 23, 'text' => 'ECOG.OBSTETRICA'],
         ];
         $data['tipos_financiamientos'] = TipoFinanciamiento::where('GeneraPago', 1)->DisplaySelect();
 
@@ -114,12 +114,41 @@ class CommonController extends Controller
     {
         //SOLO PARA RECETAS QUE NO SON DE FARMACIA
         $idReceta = $request->idReceta;
-        $receta = Receta::with(['estado', 'puntoCarga', 'atencion.paciente', 'detalles'])->find($idReceta);
+        $receta = Receta::with(['estado', 'puntoCarga', 'atencion.paciente', 'detalles' => function ($q) {
+            $q->where('idEstadoDetalle', 1)->with('itemServ');
+        }])->find($idReceta);
+        //dd($receta->toArray());
         if ($receta) {
+            if ($receta->IdPuntoCarga == 5) {
+                throw new \Exception("No se puede pagar una receta de farmacia.");
+            }
+            if ($receta->idEstado != 1) {
+                throw new \Exception("La receta ya fue pagada.");
+            }
             return response()->json(new RecetaResource($receta));
         } else {
             throw new \Exception("No se encontró la receta.");
         }
+    }
+
+    public function getRecetasPedientesPago(Request $request)
+    {
+        //SOLO PARA RECETAS QUE NO SON DE FARMACIA
+        $query = Receta::where('IdPuntoCarga', '!=', 5)->where('idEstado', 1)
+            ->whereDate('FechaReceta', '>=', $request->date_start)
+            ->whereDate('FechaReceta', '<=', $request->date_end)
+            ->with(['estado', 'puntoCarga', 'atencion.paciente', 'detalles' => function ($q) {
+                $q->where('idEstadoDetalle', 1)->with('itemServ');
+            }])->orderBy('FechaReceta', 'desc');
+
+        isset($request->historiaClinica) && $query->whereHas('atencion.paciente', function ($q) use ($request) {
+            $q->where('NroHistoriaClinica', $request->historiaClinica);
+        });
+        isset($request->nroDocumento) && $query->whereHas('atencion.paciente', function ($q) use ($request) {
+            $q->where('NroDocumento', $request->nroDocumento);
+        });
+
+        return RecetaResource::collection($query->paginate());
     }
 
     public function getOrdenesPendientesPago(Request $request)
@@ -271,7 +300,7 @@ class CommonController extends Controller
                 }
             }
             return response()->json($person);
-        }else{
+        } else {
             throw new \Exception("La busqueda solo se puede realizar por DNI o RUC.");
         }
     }

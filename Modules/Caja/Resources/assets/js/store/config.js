@@ -75,7 +75,7 @@ export default {
         },
         FETCH_SERVICIOS: async ({ commit, dispatch, state }) => {
             try {
-                if (state.servicios.lenth > 0) {
+                if (state.servicios.length > 0) {
                     return state.servicios;
                 }
                 let { data } = await dispatch('FETCH_TO_COMMON', "getCatalogoServicios");

@@ -46,7 +46,12 @@ class ComprobanteDocResource extends JsonResource
             'IGV' => formatMoney($this->IGV),
             'Adelantos' => formatMoney($this->Adelantos),
             'Exoneraciones' => formatMoney($this->Exoneraciones),
-            'Total' => sunatMoney($this->Total),
+            'Total' => formatMoney($this->Total),
+            'UrlEmisionFactControl' => $this->UrlEmisionFactControl,
+            'NotaCreditoUrl' => $this->UrlAnulacionFactControl,
+            'NotaCreditoNumero' => $this->NumeroNotaCredito,
+            'NotaCreditoFilename' => $this->FileNameNotaCredito,
+            //'Total' => sunatMoney($this->Total),
         ];
         return parent::toArray($request);
     }
