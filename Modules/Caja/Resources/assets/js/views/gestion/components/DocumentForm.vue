@@ -292,7 +292,6 @@ export default {
             );
             if (this.params.ptoCargaId != 0) {
                 filtered = filtered.filter(
-                    //ptoCargaId exists in array puntos
                     (x) => x.puntos.includes(this.params.ptoCargaId)
                 );
             }
