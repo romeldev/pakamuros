@@ -87,7 +87,7 @@
         <CModalPaciente ref="pacRef" @selected="loadData"></CModalPaciente>
         <DocumentDialog ref="docRef"></DocumentDialog>
         <DocumentForm ref="docFormRef" @click:emitir="handleNewDoc"></DocumentForm>
-        <CreditNoteForm ref="creditNoteFormRef"></CreditNoteForm>
+        <CreditNoteForm ref="creditNoteFormRef" @event:succes="handleComprobante"></CreditNoteForm>
         <OpeningForm ref="openingRef"></OpeningForm>
     </v-card>
 </template>
@@ -209,6 +209,9 @@ export default {
         handleNewDoc(data) {
             this.$refs.dataRef.getRecordsByFilter();
             this.openDoc(data);
+        },
+        handleComprobante(data) {
+            this.$refs.dataRef.getRecordsByFilter();
         },
         estadoColor(item) {
             switch (item.IdEstadoComprobante) {

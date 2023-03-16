@@ -1,5 +1,14 @@
 <template>
     <div class="row">
+        <template v-if="haveCreditNote">
+            <div class="col-12">
+                <v-tabs v-model="tab" center-active>
+                    <v-tab>FORMATO (80MM)</v-tab>
+                    <v-tab>FORMATO (50MM)</v-tab>
+                    <v-tab>FORMATO (50MM)</v-tab>
+                </v-tabs>
+            </div>
+        </template>
         <template v-if="showForm">
             <div class="col-md-6">
                 <div class="row mt-4">
@@ -27,7 +36,7 @@
 
 <script>
 import Document from "./Document";
-import { mapGetters } from "vuex";
+import { mapGetters, mapMutations, mapState } from "vuex";
 export default {
     components: {
         Document,
@@ -44,11 +53,45 @@ export default {
         document: {},
     }),
     computed: {
+        ...mapState({
+            defaultPrinter: (state) => state.caja.config.defaultPrinter,
+        }),
         ...mapGetters({
             idGestionCaja: "caja/opening/GET_ID_GESTION_CAJA",
         }),
         showForm() {
             return !this.document.NotaCreditoUrl && this.idGestionCaja;
+        },
+        haveCreditNote() {
+            return this.document.NotaCreditoUrl;
+        },
+        tab: {
+            get() {
+                return this.defaultPrinter;
+            },
+            set(value) {
+                this.setDefaultPrinter(value);
+            },
+        },
+        fmt() {
+            console.log(this.tab);
+            return this.tab == 0 ? "ticket" : "ticket_50";
+        },
+        url() {
+            let url;
+            if (this.document.IdComprobantePago) {
+                if (this.document.NotaCreditoUrl) {
+                    url = this.document.NotaCreditoUrl + `/${this.fmt}`;
+                } else {
+                    url = `/caja/document/print/${this.document.IdComprobantePago}/70`;
+                }
+            }
+            return url;
+        }
+    },
+    watch: {
+        tab() {
+            this.$refs.refCDoc?.open(this.url);
         },
     },
     created() {
@@ -58,6 +101,9 @@ export default {
         ];
     },
     methods: {
+        ...mapMutations({
+            setDefaultPrinter: "caja/config/SET_DEFAULT_PRINTER",
+        }),
         open(url) {
             this.$nextTick(() => {
                 this.$refs.refCDoc.open(url);
@@ -69,8 +115,8 @@ export default {
             this.$nextTick(() => {
                 let url;
                 if (document.NotaCreditoUrl) {
-                    url = document.NotaCreditoUrl;
-                }else{
+                    url = document.NotaCreditoUrl + `/${this.fmt}`;
+                } else {
                     url = `/caja/document/print/${document.IdComprobantePago}/70`;
                 }
                 this.$refs.refCDoc.open(url);
@@ -89,6 +135,7 @@ export default {
                             this.$store.dispatch("SHOW_SUCCESS", "Nota de crédito emitida correctamente");
                             this.document = data;
                             this.$refs.refCDoc.open(data.NotaCreditoUrl);
+                            this.$emit("event:succes", data);
                         })
                         .catch((error) => {
                             this.$store.dispatch("SHOW_ERROR", error);

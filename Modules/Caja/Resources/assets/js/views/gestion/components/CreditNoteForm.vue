@@ -40,6 +40,7 @@ export default {
             this.showModal = false;
         },
         handleComprobante(data) {
+            this.$emit("event:succes", data);
             this.close();
         },
     },
