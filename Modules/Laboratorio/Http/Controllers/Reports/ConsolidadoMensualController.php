@@ -5,6 +5,7 @@ namespace Modules\Laboratorio\Http\Controllers\Reports;
 use App\Classes\MPDFClass;
 use App\Helpers\AtencionesHelper;
 use App\Models\Auditoria;
+use App\Models\Paciente;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
@@ -17,7 +18,8 @@ class ConsolidadoMensualController  extends Controller
     public function ConsolidadoExamenesPaciente(Request $request)
     {
         $IdPaciente        = $request->IdPaciente ?? '0';
-        $apellidos_nombres = $request->apellidos_nombres;
+        $paciente = Paciente::find($IdPaciente);
+        $apellidos_nombres = needle($paciente)->FullName ?? $request->apellidos_nombres;
         $id_atencion       = $request->id_atencion ?? '0';
         $date = (new Carbon($request->fecha . "-01"))->format('d-m-Y');
         /**procesamiento de datos */

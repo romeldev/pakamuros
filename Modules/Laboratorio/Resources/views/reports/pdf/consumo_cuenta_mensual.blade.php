@@ -36,13 +36,13 @@
                 <th style="border: 1px solid #000000; background: lightgrey" width="5%">CODIGO</th>
                 <th style="border: 1px solid #000000; background: lightgrey" width="20%">PRODUCTO</th>
                 <th style="border: 1px solid #000000; background: lightgrey" width="5%">RESULTADO</th>
-                <th style="border: 1px solid #000000; background: lightgrey" width="8%">SALDO ANTERIOR</th>
+                <th style="border: 1px solid #000000; background: lightgrey" width="5%">SALDO ANTERIOR</th>
                 @for ($i = 6; $i < count((array) $datos[0]); $i++)
-                    <th style="border: 1px solid #000000; background: lightgrey" width="2%">
+                    <th style="border: 1px solid #000000; background: lightgrey">
                         {{ str_pad($i - 5, 2, '0', STR_PAD_LEFT) }}
                     </th>
                 @endfor
-                <th style="border: 1px solid #000000; background: lightgrey">TOTAL</th>
+                <th style="border: 1px solid #000000; background: lightgrey" width="5%">TOTAL</th>
             </tr>
         </thead>
 

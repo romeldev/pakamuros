@@ -161,6 +161,11 @@ class Paciente extends Model
         return $this->belongsTo(CentroPoblado::class, 'IdCentroPobladoProcedencia');
     }
 
+    public function atenciones()
+    {
+        return $this->hasMany(Atencion::class, 'IdPaciente');
+    }
+
     public static function parametros($id)
     {
         if ($id != 0) {
