@@ -36,4 +36,9 @@ class CatalogoServicioHosp extends ModelSIGH {
         return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto');
     }
 
+    public function puntos()
+    {
+        return $this->hasMany(CatalogoServicioPto::class, 'idProducto', 'IdProducto');
+    }
+
 }

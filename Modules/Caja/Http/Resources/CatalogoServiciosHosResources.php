@@ -21,7 +21,8 @@ class CatalogoServiciosHosResources extends JsonResource
             'Nombre' => $producto->Nombre,
             'PrecioUnitario' => formatMoney($this->PrecioUnitario),
             'Activo' => $this->Activo,
-            'SeUsaSinPrecio' => $this->SeUsaSinPrecio
+            'SeUsaSinPrecio' => $this->SeUsaSinPrecio,
+            'puntos' => $this->puntos->pluck('idPuntoCarga')->toArray(),
         ];
     }
 }

@@ -290,6 +290,12 @@ export default {
             let filtered = this.servicesRaw.filter(
                 (x) => !this.form.detalles.find((y) => y.IdProducto == x.IdProducto)
             );
+            if (this.params.ptoCargaId != 0) {
+                filtered = filtered.filter(
+                    //ptoCargaId exists in array puntos
+                    (x) => x.puntos.includes(this.params.ptoCargaId)
+                );
+            }
             return filtered.map((x) => {
                 return {
                     value: x.IdProducto,

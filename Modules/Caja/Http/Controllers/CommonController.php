@@ -248,7 +248,9 @@ class CommonController extends Controller
 
     public function getCatalogoServicios(Request $request)
     {
-        $query = CatalogoServicioHosp::with('producto')->where('Activo', 1)
+        $query = CatalogoServicioHosp::with(['producto', 'puntos' => function ($query) {
+            $query->whereIn('idPuntoCarga', [2, 21, 22, 20, 23]);
+        }])->where('Activo', 1)
             ->whereHas('producto', function ($q) {
                 $q->where('idEstado', 1);
             })
