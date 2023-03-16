@@ -18,7 +18,6 @@ class OrdenMedicaResource extends JsonResource
         $this->solicitudesEspecialidades->each(function ($item) use (&$especialidades) {
             $especialidades[] = $item->especialidad->Nombre;
         });
-        $especialidades = array_slice($especialidades, 0, 3);
         $especialidades = array_unique($especialidades);
         $recetas = $this->recetas->groupBy('puntoCarga.Descripcion');
         $recetasText = [];
