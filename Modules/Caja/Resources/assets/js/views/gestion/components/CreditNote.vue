@@ -5,7 +5,7 @@
                 <v-tabs v-model="tab" center-active>
                     <v-tab>FORMATO (80MM)</v-tab>
                     <v-tab>FORMATO (50MM)</v-tab>
-                    <v-tab>FORMATO (50MM)</v-tab>
+                    <v-tab v-show="false">FORMATO (50MM)</v-tab>
                 </v-tabs>
             </div>
         </template>
