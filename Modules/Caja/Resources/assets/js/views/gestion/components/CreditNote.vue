@@ -1,6 +1,6 @@
 <template>
     <div class="row">
-        <template v-if="!haveCreditNote">
+        <template v-if="!showForm">
             <div class="col-md-6">
                 <div class="row mt-4">
                     <div class="col-12">
@@ -19,7 +19,7 @@
                 </div>
             </div>
         </template>
-        <div :class="haveCreditNote ? 'col-12' : 'col-md-6'">
+        <div :class="showForm ? 'col-12' : 'col-md-6'">
             <Document ref="refCDoc" hidenHeader></Document>
         </div>
     </div>
@@ -47,8 +47,8 @@ export default {
         ...mapGetters({
             idGestionCaja: "caja/opening/GET_ID_GESTION_CAJA",
         }),
-        haveCreditNote() {
-            return this.document.NotaCreditoUrl;
+        showForm() {
+            return this.document.NotaCreditoUrl && this.idGestionCaja;
         },
     },
     created() {
