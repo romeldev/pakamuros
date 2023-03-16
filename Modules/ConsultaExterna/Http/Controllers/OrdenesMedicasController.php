@@ -28,15 +28,18 @@ class OrdenesMedicasController extends Controller
         $periodo = perdiodohelper($request->all())->getPeriod('Y-m-d');
         $date_ini = $periodo->start;
         $date_end = $periodo->end;
-        $query = Atencion::with(['paciente', 'medico.empleado', 'servicio', 'solicitudesEspecialidades.especialidad', 'recetas' => function ($query) {
+        $query = Atencion::with(['paciente', 'medico.empleado', 'servicio', 'solicitudesEspecialidades' => function ($query) {
+            $query->where('IdEstado', 1)->with('especialidad');
+        }, 'recetas' => function ($query) {
             $query->with('puntoCarga', 'detalles');
         }])
             ->whereDate('FechaIngreso', '>=', $date_ini)
             ->whereDate('FechaIngreso', '<=', $date_end)
             ->where('IdTipoServicio', 1)
             ->where(function ($query) {
-                $query->whereHas('solicitudesEspecialidades')
-                    ->orWhereHas('recetas');
+                $query->whereHas('solicitudesEspecialidades', function ($query) {
+                    $query->where('IdEstado', 1);
+                })->orWhereHas('recetas');
             })
             ->OrderByDesc('IdAtencion');
         isset($request->user_medico_id) && $query->whereHas('medico', function ($query) use ($request) {
