@@ -33,11 +33,11 @@
                                     @keypress.enter="searchOrdenByIdOrdenPago" label="N°Orden" dense hide-details
                                     clearable></v-text-field>
                             </v-col>
-                            <v-col cols="12" md="4">
+                            <v-col cols="12" md="4" v-show="false">
                                 <v-text-field @keyup.enter="searchService" v-model="form.NroSerie"
                                     :disabled="disables.serie" label="N°Serie" dense hide-details clearable></v-text-field>
                             </v-col>
-                            <v-col cols="12" md="4">
+                            <v-col cols="12" md="4" v-show="false">
                                 <v-text-field @keyup.enter="searchService" v-model="form.NroComprobante"
                                     :disabled="disables.correlativo" label="N°Comprobante" dense hide-details
                                     clearable></v-text-field>
