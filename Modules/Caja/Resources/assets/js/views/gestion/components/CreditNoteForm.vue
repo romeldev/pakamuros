@@ -41,7 +41,7 @@ export default {
         },
         handleComprobante(data) {
             this.$emit("event:succes", data);
-            this.close();
+            this.$refs.refForm.clear();
         },
     },
 };

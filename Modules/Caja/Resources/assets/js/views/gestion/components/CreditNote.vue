@@ -109,6 +109,10 @@ export default {
                 this.$refs.refCDoc.open(url);
             });
         },
+        clear() {
+            this.form.reset();
+            this.form.clear();
+        },
         buscarComprobante(document) {
             this.document = document;
             this.form.IdComprobantePago = document.IdComprobantePago;
