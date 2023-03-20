@@ -4,7 +4,7 @@
         <v-card-text>
             <v-row>
                 <!-- IdEpisodio -->
-                <v-col cols="12">
+                <v-col cols="12" >
                     <v-select dense single-line clearable
                         :items="_episodios"
                         item-value="IdEpisodio"
@@ -14,6 +14,9 @@
                         hide-details="auto"
                         :error="form.errors.has('IdEpisodio')"
                         :error-messages="form.errors.get('IdEpisodio')"
+                        :loading="loadingEpisodios"
+
+                        :disabled="form.EpisodioNuevo"
                     >
                         <template v-slot:item="{item}">
                             <v-list-item-content>
@@ -44,6 +47,7 @@
                         hide-details="auto"
                         :error="form.errors.has('EpisodioNuevo')"
                         :error-messages="form.errors.get('EpisodioNuevo')"
+                        @change="form.IdEpisodio = null"
                     ></v-checkbox>
                 </v-col>
                 <!-- EpisodioCerrar -->
@@ -65,23 +69,47 @@
 export default {
     props: {
         form: { type: Object },
-        episodios: { type: Array, default: () => [] },
-        loadingEpisodios: { type: Boolean, default: false },
     },
 
     data() {
         return {
             title: 'EPISODIO CLINICO',
+            loadingEpisodios: false,
+            episodios: [],
         }
     },
     
     computed: {
         _episodios() {
-            return this.episodios.map(x => {
-                x.disabled = !!x.FechaCierre
-                return x
+            return this.episodios.map(episodio => {
+                return {
+                    ...episodio,
+                    disabled: false
+                    // disabled: !!x.FechaCierre
+                }
             })
         }
+    },
+
+    methods: {
+        async getEpisodios(IdPaciente) {
+            try {
+                this.loadingEpisodios = true
+                const {data} = await axios.get(`/emergencia/pacientes/${IdPaciente}/episodios-clinicos`)
+                this.loadingEpisodios = true
+                this.episodios = data.data.map(x => {
+                    return {
+                        ...x,
+                        text: `Episodio #${x.IdEpisodio}`
+                    }
+                })
+            } catch (error) {
+                console.log('error', error.message)
+                this.$toast('error', 'No se pudo obtener los episodios clinicos')
+            } finally {
+                this.loadingEpisodios = false
+            }
+        },
     }
 }
 </script>

@@ -46,7 +46,7 @@
                     <v-icon>{{ item.icon }}</v-icon>
                 </v-btn>
             </v-btn-toggle>
-            {{tab}} | {{ evolucion? evolucion.IdEvolucion : 'null' }}
+            <!-- {{tab}} | {{ evolucion? evolucion.IdEvolucion : 'null' }} -->
         </v-col>
     </v-row>
 </template>

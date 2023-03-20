@@ -55,6 +55,11 @@ class Estancia extends ModelSIGH {
         'FechaHoraDesocupacion',
     ];
 
+    public function factProducto()
+    {
+        return $this->hasOne(EstanciaFactProducto::class, 'IdEstanciaHospitalaria', 'IdEstancia')->withDefault();
+    }
+
     public function getIdEstanciaAttribute()
     {
         return $this->IdEstanciaHospitalaria;

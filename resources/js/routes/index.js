@@ -7,6 +7,7 @@ import { noFound } from './noFound';
 Vue.use(VueRouter);
 
 const files = require.context('./modules/', true, /\.js$/i)
+
 let homeChildrens = new Array();
 files.keys().forEach(function (e) { homeChildrens.push(...files(e).default) });
 const routes = [

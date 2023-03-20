@@ -70,7 +70,7 @@ class EstanciaAdmin extends Estancia {
 
         // ESTANCIA ACTUAL
         if($this->IdCama){
-            Cama::desocupar($atencion->IdPaciente);
+            $camasDesocupadas = Cama::desocupar($atencion->IdPaciente);
         }
         $this->delete();
 

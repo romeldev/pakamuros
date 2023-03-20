@@ -62,8 +62,8 @@ export default {
     methods: {
         initForm(action) {
             if(action) {
-                console.log('init action:', action)
-                console.log('init evolucion:', this.evolucion)
+                // console.log('init action:', action)
+                // console.log('init evolucion:', this.evolucion)
                 this.$refs.EvolucionForm.openForm({action: action, item: this.evolucion })
             }else {
                 this.$refs.EvolucionForm.closeForm()

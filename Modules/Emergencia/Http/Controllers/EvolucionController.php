@@ -26,8 +26,6 @@ class EvolucionController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-
-
         $data = Evolucion::where([
             'IdAtencion' => $request->IdAtencion,
             'SecuenciaEstancia' => $request->SecuenciaEstancia,
@@ -187,7 +185,8 @@ class EvolucionController extends Controller
 
     public function historia(Request $request, Evolucion $evolucion)
     {
-        // $viewHeader = view('emergencia::reports.common.header')->render();
+        $viewHeader = view('emergencia::reports.evolucion.header')->render();
+        $viewFooter = view('emergencia::reports.evolucion.footer')->render();
         // return $viewHeader;
 
         $view = view('emergencia::reports.evolucion.index', compact('evolucion'))->render();
@@ -197,13 +196,36 @@ class EvolucionController extends Controller
             return $view;
         }
 
-        $pdf = \SnappyPDF::loadHTML($view);
-        $pdf->setOptions([
-            'margin-top' => 5,
-            'margin-left' => 5,
-            'margin-right' => 5,
-            // 'header-html' => $viewHeader,
-        ]);
+        // $pdf = \SnappyPDF::loadHTML($view);
+        // $pdf->setOptions([
+        //     'margin-top' => 5,
+        //     'margin-left' => 5,
+        //     'margin-right' => 5,
+        //     'header-html' => $viewHeader,
+        // ]);
+        // return $pdf->inline();
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '40mm');
+        $pdf->setOption('margin-bottom', '20mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->setOption('footer-html', $viewFooter);
+        $pdf->loadHTML($view);
         return $pdf->inline();
+    }
+
+
+    public function savePrescripcion(Request $request, Evolucion $evolucion)
+    {
+        DB::beginTransaction();
+        try {
+            $evolucion->Prescripcion = $request->Prescripcion;
+            $evolucion->save();
+            DB::commit();
+            return response()->json(['data' => $evolucion->Prescripcion]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 }

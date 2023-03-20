@@ -114,6 +114,7 @@ export default {
         },
 
         medicosPorEspecialidad({commit, state}, IdEspecialidad) {
+            return state.medicos
             return state.medicos.filter(medico => {
                 return medico.Especialidades.includes(IdEspecialidad)
             })

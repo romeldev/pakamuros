@@ -2,7 +2,7 @@ VERSION 5.00
 Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
 Object = "{5A9433E9-DD7B-4529-91B6-A5E8CA054615}#2.0#0"; "IGULTR~1.OCX"
 Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
-Begin VB.Form AdmisionHospEgreso 
+Begin VB.Form AdmisionHospEgreso
    BorderStyle     =   3  'Fixed Dialog
    Caption         =   "Egresos"
    ClientHeight    =   11310
@@ -18,17 +18,17 @@ Begin VB.Form AdmisionHospEgreso
    ScaleWidth      =   12615
    ShowInTaskbar   =   0   'False
    StartUpPosition =   2  'CenterScreen
-   Begin VB.Frame Frame4 
+   Begin VB.Frame Frame4
       Height          =   915
       Left            =   0
       TabIndex        =   9
       Top             =   10440
       Width           =   12615
-      Begin VB.CommandButton bntRevertirAlta 
+      Begin VB.CommandButton bntRevertirAlta
          Caption         =   "Revertir Alta"
          DisabledPicture =   "AdmisionHospEgreso.frx":0CCA
          DownPicture     =   "AdmisionHospEgreso.frx":1055
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   9
             Charset         =   0
@@ -46,9 +46,9 @@ Begin VB.Form AdmisionHospEgreso
          Visible         =   0   'False
          Width           =   1155
       End
-      Begin VB.CommandButton btnEpicrisis 
+      Begin VB.CommandButton btnEpicrisis
          Caption         =   "Epicrisis"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   9
             Charset         =   0
@@ -66,9 +66,9 @@ Begin VB.Form AdmisionHospEgreso
          Visible         =   0   'False
          Width           =   1680
       End
-      Begin VB.CommandButton btnPapeleta 
+      Begin VB.CommandButton btnPapeleta
          Caption         =   "   Papeleta de Alta"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   9
             Charset         =   0
@@ -86,7 +86,7 @@ Begin VB.Form AdmisionHospEgreso
          Visible         =   0   'False
          Width           =   1245
       End
-      Begin VB.TextBox txtcuenta 
+      Begin VB.TextBox txtcuenta
          Height          =   375
          Left            =   2040
          TabIndex        =   55
@@ -95,9 +95,9 @@ Begin VB.Form AdmisionHospEgreso
          Visible         =   0   'False
          Width           =   1335
       End
-      Begin VB.CommandButton btnImprimeFichaSIS 
+      Begin VB.CommandButton btnImprimeFichaSIS
          Caption         =   "Imp.FUA"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   9
             Charset         =   0
@@ -115,11 +115,11 @@ Begin VB.Form AdmisionHospEgreso
          Visible         =   0   'False
          Width           =   1245
       End
-      Begin VB.CommandButton btnCancelar 
+      Begin VB.CommandButton btnCancelar
          Caption         =   "Cancelar"
          DisabledPicture =   "AdmisionHospEgreso.frx":2604
          DownPicture     =   "AdmisionHospEgreso.frx":2AC8
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   9
             Charset         =   0
@@ -136,11 +136,11 @@ Begin VB.Form AdmisionHospEgreso
          Top             =   120
          Width           =   1185
       End
-      Begin VB.CommandButton btnAceptar 
+      Begin VB.CommandButton btnAceptar
          Caption         =   "Aceptar (F2)"
          DisabledPicture =   "AdmisionHospEgreso.frx":34A0
          DownPicture     =   "AdmisionHospEgreso.frx":3900
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   9
             Charset         =   0
@@ -158,7 +158,7 @@ Begin VB.Form AdmisionHospEgreso
          Width           =   1185
       End
    End
-   Begin TabDlg.SSTab TabEgresos 
+   Begin TabDlg.SSTab TabEgresos
       Height          =   10515
       Left            =   0
       TabIndex        =   11
@@ -171,7 +171,7 @@ Begin VB.Form AdmisionHospEgreso
       TabsPerRow      =   4
       TabHeight       =   520
       ForeColor       =   13653559
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "Tahoma"
          Size            =   9
          Charset         =   0
@@ -213,9 +213,9 @@ Begin VB.Form AdmisionHospEgreso
       Tab(3).Control(1)=   "Frame3"
       Tab(3).Control(2)=   "Frame2"
       Tab(3).ControlCount=   3
-      Begin VB.Frame Frame2 
+      Begin VB.Frame Frame2
          Caption         =   " Diagn�sticos de mortalidad     (F1=Todos Dx)"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   9
             Charset         =   0
@@ -229,7 +229,7 @@ Begin VB.Form AdmisionHospEgreso
          TabIndex        =   65
          Top             =   1680
          Width           =   11625
-         Begin VB.TextBox txtcombito 
+         Begin VB.TextBox txtcombito
             Height          =   320
             Left            =   9120
             TabIndex        =   74
@@ -237,7 +237,7 @@ Begin VB.Form AdmisionHospEgreso
             Visible         =   0   'False
             Width           =   1095
          End
-         Begin VB.ComboBox cmbIdTipoDiagnostico 
+         Begin VB.ComboBox cmbIdTipoDiagnostico
             Height          =   315
             Left            =   1680
             Style           =   2  'Dropdown List
@@ -245,7 +245,7 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   680
             Width           =   2325
          End
-         Begin VB.TextBox txtIdDiagnostico 
+         Begin VB.TextBox txtIdDiagnostico
             Height          =   320
             Left            =   7800
             TabIndex        =   72
@@ -253,14 +253,14 @@ Begin VB.Form AdmisionHospEgreso
             Visible         =   0   'False
             Width           =   495
          End
-         Begin VB.TextBox txtDiagnosticos 
+         Begin VB.TextBox txtDiagnosticos
             Height          =   320
             Left            =   1680
             TabIndex        =   71
             Top             =   300
             Width           =   5535
          End
-         Begin VB.CommandButton btnBuscarDiagnosticos 
+         Begin VB.CommandButton btnBuscarDiagnosticos
             Caption         =   "..."
             Height          =   320
             Left            =   7320
@@ -268,7 +268,7 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   300
             Width           =   375
          End
-         Begin VB.CommandButton btnAgregarDiagnosticos 
+         Begin VB.CommandButton btnAgregarDiagnosticos
             DisabledPicture =   "AdmisionHospEgreso.frx":425A
             DownPicture     =   "AdmisionHospEgreso.frx":4643
             Height          =   315
@@ -279,7 +279,7 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   680
             Width           =   375
          End
-         Begin VB.CommandButton btnQuitarDiagnosticos 
+         Begin VB.CommandButton btnQuitarDiagnosticos
             DisabledPicture =   "AdmisionHospEgreso.frx":4E36
             DownPicture     =   "AdmisionHospEgreso.frx":51C1
             Height          =   315
@@ -290,7 +290,7 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   680
             Width           =   375
          End
-         Begin VB.TextBox txtIdSexo 
+         Begin VB.TextBox txtIdSexo
             Height          =   320
             Left            =   8400
             TabIndex        =   67
@@ -299,7 +299,7 @@ Begin VB.Form AdmisionHospEgreso
             Visible         =   0   'False
             Width           =   615
          End
-         Begin VB.TextBox txtInter 
+         Begin VB.TextBox txtInter
             Height          =   320
             Left            =   10320
             TabIndex        =   66
@@ -307,7 +307,7 @@ Begin VB.Form AdmisionHospEgreso
             Visible         =   0   'False
             Width           =   495
          End
-         Begin UltraGrid.SSUltraGrid grdDiagnosticosMortalidad 
+         Begin UltraGrid.SSUltraGrid grdDiagnosticosMortalidad
             Height          =   2775
             Left            =   120
             TabIndex        =   75
@@ -320,9 +320,9 @@ Begin VB.Form AdmisionHospEgreso
             LayoutFlags     =   67108864
             Caption         =   "Diagn�sticos"
          End
-         Begin VB.Label lblDiagnostico 
+         Begin VB.Label lblDiagnostico
             Caption         =   "Tipo diagn�stico:"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -337,9 +337,9 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   680
             Width           =   1470
          End
-         Begin VB.Label Label20 
+         Begin VB.Label Label20
             Caption         =   "Diagn�sticos:"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -355,9 +355,9 @@ Begin VB.Form AdmisionHospEgreso
             Width           =   1095
          End
       End
-      Begin VB.Frame fraDatosReferenciaDestino 
+      Begin VB.Frame fraDatosReferenciaDestino
          Caption         =   "Referencia Destino"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   9
             Charset         =   0
@@ -371,14 +371,14 @@ Begin VB.Form AdmisionHospEgreso
          TabIndex        =   35
          Top             =   5640
          Width           =   5625
-         Begin VB.TextBox txtIdEstablecimientoDestino 
+         Begin VB.TextBox txtIdEstablecimientoDestino
             Height          =   315
             Left            =   1590
             TabIndex        =   40
             Top             =   600
             Width           =   975
          End
-         Begin VB.TextBox lblNombreDestinoReferencia 
+         Begin VB.TextBox lblNombreDestinoReferencia
             Height          =   315
             Left            =   3000
             TabIndex        =   39
@@ -386,14 +386,14 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   600
             Width           =   2535
          End
-         Begin VB.ComboBox cmbIdTipoReferenciaDestino 
+         Begin VB.ComboBox cmbIdTipoReferenciaDestino
             Height          =   315
             Left            =   1590
             TabIndex        =   38
             Top             =   240
             Width           =   3975
          End
-         Begin VB.CommandButton btnBuscarEstablecimientoDestino 
+         Begin VB.CommandButton btnBuscarEstablecimientoDestino
             Caption         =   "..."
             Height          =   315
             Left            =   2610
@@ -402,17 +402,17 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   600
             Width           =   315
          End
-         Begin VB.TextBox txtReferenciaD 
+         Begin VB.TextBox txtReferenciaD
             Height          =   315
             Left            =   1590
             TabIndex        =   36
             Top             =   930
             Width           =   975
          End
-         Begin VB.Label lblIdEstablecimientoDestino 
+         Begin VB.Label lblIdEstablecimientoDestino
             BackStyle       =   0  'Transparent
             Caption         =   "Establec.Referen"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -427,10 +427,10 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   630
             Width           =   1410
          End
-         Begin VB.Label lblIdTipoReferenciaDestino 
+         Begin VB.Label lblIdTipoReferenciaDestino
             BackStyle       =   0  'Transparent
             Caption         =   "Tipo referencia"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -445,10 +445,10 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   240
             Width           =   1365
          End
-         Begin VB.Label Label8 
+         Begin VB.Label Label8
             BackStyle       =   0  'Transparent
             Caption         =   "N� Referencia"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -464,9 +464,9 @@ Begin VB.Form AdmisionHospEgreso
             Width           =   1365
          End
       End
-      Begin VB.Frame Frame1 
+      Begin VB.Frame Frame1
          Caption         =   "Egreso"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   9
             Charset         =   0
@@ -480,8 +480,8 @@ Begin VB.Form AdmisionHospEgreso
          TabIndex        =   19
          Top             =   480
          Width           =   12345
-         Begin VB.TextBox txtNroActaDef 
-            BeginProperty Font 
+         Begin VB.TextBox txtNroActaDef
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -498,8 +498,8 @@ Begin VB.Form AdmisionHospEgreso
             Visible         =   0   'False
             Width           =   1650
          End
-         Begin VB.TextBox txtEnfermedadActual 
-            BeginProperty Font 
+         Begin VB.TextBox txtEnfermedadActual
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -516,8 +516,8 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   3960
             Width           =   10335
          End
-         Begin VB.TextBox txtratamiento 
-            BeginProperty Font 
+         Begin VB.TextBox txtratamiento
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -535,9 +535,9 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   2760
             Width           =   10365
          End
-         Begin VB.TextBox txtpronostico 
+         Begin VB.TextBox txtpronostico
             BackColor       =   &H80000014&
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -555,7 +555,7 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   1680
             Width           =   10365
          End
-         Begin VB.CommandButton btnBuscarMedicosEgreso 
+         Begin VB.CommandButton btnBuscarMedicosEgreso
             Caption         =   "..."
             Height          =   345
             Left            =   4290
@@ -564,8 +564,8 @@ Begin VB.Form AdmisionHospEgreso
             Visible         =   0   'False
             Width           =   345
          End
-         Begin VB.TextBox txtNroCamaEgreso 
-            BeginProperty Font 
+         Begin VB.TextBox txtNroCamaEgreso
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -580,8 +580,8 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   570
             Width           =   885
          End
-         Begin VB.TextBox txtIdServicioEgreso 
-            BeginProperty Font 
+         Begin VB.TextBox txtIdServicioEgreso
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -597,8 +597,8 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   600
             Width           =   915
          End
-         Begin VB.TextBox txtIdMedicoEgreso 
-            BeginProperty Font 
+         Begin VB.TextBox txtIdMedicoEgreso
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -613,8 +613,8 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   1290
             Width           =   885
          End
-         Begin VB.TextBox lblNombreServicioEgreso 
-            BeginProperty Font 
+         Begin VB.TextBox lblNombreServicioEgreso
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -630,8 +630,8 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   600
             Width           =   2970
          End
-         Begin VB.ComboBox cmbIdDestinoAtencion 
-            BeginProperty Font 
+         Begin VB.ComboBox cmbIdDestinoAtencion
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -648,8 +648,8 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   210
             Width           =   3960
          End
-         Begin VB.ComboBox cmbCondicionAlta 
-            BeginProperty Font 
+         Begin VB.ComboBox cmbCondicionAlta
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -664,8 +664,8 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   930
             Width           =   4710
          End
-         Begin VB.ComboBox cmbTipoAlta 
-            BeginProperty Font 
+         Begin VB.ComboBox cmbTipoAlta
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -680,7 +680,7 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   210
             Width           =   4725
          End
-         Begin VB.CommandButton cmdBuscaCamaEgreso 
+         Begin VB.CommandButton cmdBuscaCamaEgreso
             Caption         =   "..."
             Height          =   315
             Left            =   8250
@@ -689,8 +689,8 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   570
             Width           =   315
          End
-         Begin VB.TextBox lblNombreMedicoEgreso 
-            BeginProperty Font 
+         Begin VB.TextBox lblNombreMedicoEgreso
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -706,7 +706,7 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   1290
             Width           =   2655
          End
-         Begin MSMask.MaskEdBox txtHoraEgreso 
+         Begin MSMask.MaskEdBox txtHoraEgreso
             Height          =   315
             Left            =   3045
             TabIndex        =   2
@@ -716,7 +716,7 @@ Begin VB.Form AdmisionHospEgreso
             _ExtentY        =   556
             _Version        =   393216
             MaxLength       =   5
-            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -728,7 +728,7 @@ Begin VB.Form AdmisionHospEgreso
             Mask            =   "##:##"
             PromptChar      =   "_"
          End
-         Begin MSMask.MaskEdBox txtFechaEgreso 
+         Begin MSMask.MaskEdBox txtFechaEgreso
             Height          =   315
             Left            =   1620
             TabIndex        =   1
@@ -738,7 +738,7 @@ Begin VB.Form AdmisionHospEgreso
             _ExtentY        =   556
             _Version        =   393216
             MaxLength       =   10
-            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -750,7 +750,7 @@ Begin VB.Form AdmisionHospEgreso
             Mask            =   "##/##/####"
             PromptChar      =   "_"
          End
-         Begin MSMask.MaskEdBox txtHoraEgresoAdm 
+         Begin MSMask.MaskEdBox txtHoraEgresoAdm
             Height          =   315
             Left            =   8715
             TabIndex        =   25
@@ -760,7 +760,7 @@ Begin VB.Form AdmisionHospEgreso
             _ExtentY        =   556
             _Version        =   393216
             MaxLength       =   5
-            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -772,7 +772,7 @@ Begin VB.Form AdmisionHospEgreso
             Mask            =   "##:##"
             PromptChar      =   "_"
          End
-         Begin MSMask.MaskEdBox txtFechaEgresoAdm 
+         Begin MSMask.MaskEdBox txtFechaEgresoAdm
             Height          =   315
             Left            =   7290
             TabIndex        =   26
@@ -782,7 +782,7 @@ Begin VB.Form AdmisionHospEgreso
             _ExtentY        =   556
             _Version        =   393216
             MaxLength       =   10
-            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -794,10 +794,10 @@ Begin VB.Form AdmisionHospEgreso
             Mask            =   "##/##/####"
             PromptChar      =   "_"
          End
-         Begin VB.Label lblNroActaDef 
+         Begin VB.Label lblNroActaDef
             AutoSize        =   -1  'True
             Caption         =   "Nro. Acta Defunci�n"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -813,9 +813,9 @@ Begin VB.Form AdmisionHospEgreso
             Visible         =   0   'False
             Width           =   1665
          End
-         Begin VB.Label lblEnfermerdadActual 
+         Begin VB.Label lblEnfermerdadActual
             Caption         =   "Resumen Enfermedad Actual"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -830,9 +830,9 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   3960
             Width           =   1455
          End
-         Begin VB.Label lblRecomendacion 
+         Begin VB.Label lblRecomendacion
             Caption         =   "Recomendaciones y Tratamiento:"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -847,9 +847,9 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   2880
             Width           =   1455
          End
-         Begin VB.Label lbPronostico 
+         Begin VB.Label lbPronostico
             Caption         =   "Pron�stico y Evoluci�n"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -864,10 +864,10 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   1680
             Width           =   1335
          End
-         Begin VB.Label lblIdAtencion 
+         Begin VB.Label lblIdAtencion
             Alignment       =   1  'Right Justify
             Caption         =   "..."
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -884,10 +884,10 @@ Begin VB.Form AdmisionHospEgreso
             Visible         =   0   'False
             Width           =   735
          End
-         Begin VB.Label lblNroCamaEgreso 
+         Begin VB.Label lblNroCamaEgreso
             AutoSize        =   -1  'True
             Caption         =   "Cama egreso"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -902,9 +902,9 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   630
             Width           =   1050
          End
-         Begin VB.Label Label49 
+         Begin VB.Label Label49
             Caption         =   "Servicio egreso"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -919,10 +919,10 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   600
             Width           =   1395
          End
-         Begin VB.Label Label48 
+         Begin VB.Label Label48
             AutoSize        =   -1  'True
             Caption         =   "Tipo alta"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -937,10 +937,10 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   240
             Width           =   705
          End
-         Begin VB.Label Label46 
+         Begin VB.Label Label46
             AutoSize        =   -1  'True
             Caption         =   "Condici�n alta"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -955,10 +955,10 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   990
             Width           =   1125
          End
-         Begin VB.Label lblFechaEgresoAdm 
+         Begin VB.Label lblFechaEgresoAdm
             AutoSize        =   -1  'True
             Caption         =   "Fecha alta adm."
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -973,9 +973,9 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   1350
             Width           =   1290
          End
-         Begin VB.Label lblFechaAlta 
+         Begin VB.Label lblFechaAlta
             Caption         =   "Fecha alta"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -990,9 +990,9 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   960
             Width           =   1230
          End
-         Begin VB.Label Label29 
+         Begin VB.Label Label29
             Caption         =   "Destino"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -1007,9 +1007,9 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   240
             Width           =   1155
          End
-         Begin VB.Label Label43 
+         Begin VB.Label Label43
             Caption         =   "M�dico egreso"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -1025,13 +1025,13 @@ Begin VB.Form AdmisionHospEgreso
             Width           =   1335
          End
       End
-      Begin VB.Frame Frame5 
+      Begin VB.Frame Frame5
          Height          =   615
          Left            =   -74880
          TabIndex        =   15
          Top             =   480
          Width           =   11475
-         Begin VB.TextBox lblNombreMedicoNacimiento 
+         Begin VB.TextBox lblNombreMedicoNacimiento
             Height          =   315
             Left            =   3585
             TabIndex        =   17
@@ -1039,7 +1039,7 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   195
             Width           =   7755
          End
-         Begin VB.TextBox txtIdMedicoNacimiento 
+         Begin VB.TextBox txtIdMedicoNacimiento
             Height          =   315
             Left            =   2220
             MaxLength       =   10
@@ -1047,12 +1047,12 @@ Begin VB.Form AdmisionHospEgreso
             Top             =   195
             Width           =   945
          End
-         Begin VB.Label Label3 
+         Begin VB.Label Label3
             AutoSize        =   -1  'True
             BackColor       =   &H00FFFFFF&
             BackStyle       =   0  'Transparent
             Caption         =   "Medico responsable"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -1068,7 +1068,7 @@ Begin VB.Form AdmisionHospEgreso
             Width           =   1590
          End
       End
-      Begin VB.CommandButton btnMedicoRespNacimiento 
+      Begin VB.CommandButton btnMedicoRespNacimiento
          Caption         =   "..."
          Height          =   315
          Left            =   -71640
@@ -1077,15 +1077,15 @@ Begin VB.Form AdmisionHospEgreso
          Top             =   660
          Width           =   315
       End
-      Begin VB.Frame Frame3 
+      Begin VB.Frame Frame3
          Height          =   705
          Left            =   -74850
          TabIndex        =   12
          Top             =   510
          Width           =   2985
-         Begin VB.CheckBox chkSeRealizoNecropsia 
+         Begin VB.CheckBox chkSeRealizoNecropsia
             Caption         =   "Se realiz� necropsia?:"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Tahoma"
                Size            =   9
                Charset         =   0
@@ -1101,7 +1101,7 @@ Begin VB.Form AdmisionHospEgreso
             Width           =   2445
          End
       End
-      Begin UltraGrid.SSUltraGrid SSUltraGrid2 
+      Begin UltraGrid.SSUltraGrid SSUltraGrid2
          Height          =   4155
          Left            =   -74760
          TabIndex        =   44
@@ -1114,7 +1114,7 @@ Begin VB.Form AdmisionHospEgreso
          LayoutFlags     =   67108864
          Caption         =   "Lista de procedimientos"
       End
-      Begin UltraGrid.SSUltraGrid SSUltraGrid1 
+      Begin UltraGrid.SSUltraGrid SSUltraGrid1
          Height          =   4155
          Left            =   -74790
          TabIndex        =   45
@@ -1127,80 +1127,80 @@ Begin VB.Form AdmisionHospEgreso
          LayoutFlags     =   67108864
          Caption         =   "Lista de examenes"
       End
-      Begin SISGalenPlus.ucNacimientoDetalle ucNacimientoDetalle1 
+      Begin SISGalenPlus.ucNacimientoDetalle ucNacimientoDetalle1
          Height          =   3075
          Left            =   -74880
          TabIndex        =   46
          Top             =   1140
          Width           =   11505
-         _extentx        =   20294
-         _extenty        =   5424
+         _ExtentX        =   20294
+         _ExtentY        =   5424
       End
-      Begin SISGalenPlus.ucDiagnosticoDetalle ucDiagnosticoNacimiento 
+      Begin SISGalenPlus.ucDiagnosticoDetalle ucDiagnosticoNacimiento
          Height          =   2325
          Left            =   -74910
          TabIndex        =   47
          Top             =   4260
          Width           =   11505
-         _extentx        =   20294
-         _extenty        =   3731
+         _ExtentX        =   20294
+         _ExtentY        =   3731
       End
-      Begin SISGalenPlus.ucDiagnosticoDetalle ucDiagnosticoComplicaciones 
+      Begin SISGalenPlus.ucDiagnosticoDetalle ucDiagnosticoComplicaciones
          Height          =   4035
          Left            =   -74850
          TabIndex        =   48
          Top             =   480
          Width           =   11415
-         _extentx        =   20135
-         _extenty        =   7117
+         _ExtentX        =   20135
+         _ExtentY        =   7117
       End
-      Begin SISGalenPlus.ucDiagnosticoDetalle ucDiagnosticosEgreso 
+      Begin SISGalenPlus.ucDiagnosticoDetalle ucDiagnosticosEgreso
          Height          =   3615
          Left            =   120
          TabIndex        =   6
          Top             =   6840
          Width           =   12315
-         _extentx        =   21722
-         _extenty        =   6376
+         _ExtentX        =   21722
+         _ExtentY        =   6376
       End
-      Begin SISGalenPlus.ucDiagnosticoDetalle ucDiagnosticosMortalidad 
+      Begin SISGalenPlus.ucDiagnosticoDetalle ucDiagnosticosMortalidad
          Height          =   2925
          Left            =   -74760
          TabIndex        =   49
          Top             =   6840
          Visible         =   0   'False
          Width           =   11475
-         _extentx        =   20241
-         _extenty        =   5159
+         _ExtentX        =   20241
+         _ExtentY        =   5159
       End
-      Begin SISGalenPlus.UcEpisodioClinico UcEpisodioClinico1 
+      Begin SISGalenPlus.UcEpisodioClinico UcEpisodioClinico1
          Height          =   1335
          Left            =   5790
          TabIndex        =   50
          Top             =   5640
          Width           =   6675
-         _extentx        =   11774
-         _extenty        =   2355
+         _ExtentX        =   11774
+         _ExtentY        =   2355
       End
    End
-   Begin SISGalenPlus.ucTransferenciasDetalle ucTransferenciasDetalle1 
+   Begin SISGalenPlus.ucTransferenciasDetalle ucTransferenciasDetalle1
       Height          =   2610
       Left            =   0
       TabIndex        =   53
       Top             =   0
       Width           =   10005
-      _extentx        =   17648
-      _extenty        =   4604
+      _ExtentX        =   17648
+      _ExtentY        =   4604
    End
-   Begin SISGalenPlus.ucDiagnosticoDetalle ucDiagnosticosIngreso 
+   Begin SISGalenPlus.ucDiagnosticoDetalle ucDiagnosticosIngreso
       Height          =   2385
       Left            =   0
       TabIndex        =   54
       Top             =   2640
       Visible         =   0   'False
       Width           =   11505
-      _extentx        =   20294
-      _extenty        =   4207
+      _ExtentX        =   20294
+      _ExtentY        =   4207
    End
 End
 Attribute VB_Name = "AdmisionHospEgreso"
@@ -1242,7 +1242,7 @@ Dim mo_AdminReportes As New SIGHNegocios.ReglasReportes
 Dim mo_AdminHoteleria As New SIGHNegocios.ReglasHoteleria
 Dim mo_Reniec As New ReniecGalenhos
 Dim mo_ReglasDeProgMedica As New SIGHNegocios.ReglasDeProgMedica
- 
+
 '
 Dim mo_cmbIdEspecialidadMedico As New sighEntidades.ListaDespleglable
 Dim mo_cmbIdServicio As New sighEntidades.ListaDespleglable
@@ -1492,33 +1492,33 @@ Dim smensaje As String
             Set mo_cmbIdDestinoAtencion.RowSource = mo_AdminAdmision.TiposDestinoAtencionSeleccionarDestinosDeHospitalizacion(sghSoloPacHospitalizados)
        End Select
 
-       
+
        mo_cmbIdTipoReferenciaDestino.BoundColumn = "IdTipoReferencia"
        mo_cmbIdTipoReferenciaDestino.ListField = "DescripcionLarga"
        Set mo_cmbIdTipoReferenciaDestino.RowSource = mo_AdminServiciosComunes.TiposReferenciaSeleccionarTodos
        smensaje = smensaje + mo_AdminServiciosComunes.MensajeError
-       
-        
-        
+
+
+
        mo_cmbIdTipoDiagnostico.BoundColumn = "IdSubclasificacionDx"
        mo_cmbIdTipoDiagnostico.ListField = "DescripcionLarga"
        Set mo_cmbIdTipoDiagnostico.RowSource = mo_AdminAdmision.ListarTipoDiagMortalidad
-       
-       
+
+
        mo_cmbCondicionAlta.BoundColumn = "IdCondicionAlta"
        mo_cmbCondicionAlta.ListField = "DescripcionLarga"
        Set mo_cmbCondicionAlta.RowSource = mo_AdminServiciosComunes.TiposCondicionAltaSeleccionarTodos
        smensaje = smensaje + mo_AdminServiciosComunes.MensajeError
-        
+
        mo_cmbTipoAlta.BoundColumn = "IdTipoAlta"
        mo_cmbTipoAlta.ListField = "DescripcionLarga"
        Set mo_cmbTipoAlta.RowSource = mo_AdminServiciosComunes.TiposAltaSeleccionarTodos
        smensaje = smensaje + mo_AdminServiciosComunes.MensajeError
-       
+
        If smensaje <> "" Then
            MsgBox smensaje, vbInformation, Me.Caption
        End If
-       
+
         Me.ucDiagnosticosEgreso.TipoDiagnostico = sghHospitalizacionEgreso
         Me.ucDiagnosticosIngreso.BotonAgregarVisible1 = False
         Me.ucDiagnosticosIngreso.BotonQuitarVisible1 = False
@@ -1571,14 +1571,14 @@ Private Sub btnAgregarDiagnosticos_Click()
         MsgBox "Ingrese el Diagnostico", vbInformation, "Ingresar"
         Exit Sub
     End If
-    
+
      If cmbIdTipoDiagnostico.Visible = True Then
         If cmbIdTipoDiagnostico.Text = "" Then
             MsgBox "Por favor ingrese el tipo de diagn�stico", vbInformation, "Diagn�sticos"
             Exit Sub
         End If
     End If
-    
+
     If mrs_Diagnosticos.State = 0 Then Exit Sub
         If mrs_Diagnosticos.RecordCount > 0 Then
             mrs_Diagnosticos.MoveFirst
@@ -1734,8 +1734,8 @@ Private Sub ImpresionAlta()
 '        Me.hwnd , Mid(cmbIdTipoEdad.Text, InStr(cmbIdTipoEdad.Text, "=") + 1)
         Set oRptHistoriaClinicaHosp = Nothing
         Me.Visible = True
-      
-      
+
+
     Case sghEmergenciaConsultorios
       Dim oRptHistoriaClinicaHosp1 As New SIGHReportes.clHistoriaClinicaHosp
       oRptHistoriaClinicaHosp1.IdAtencion = Me.IdAtencion
@@ -1759,7 +1759,7 @@ Private Sub ImpresionAlta()
 
       Set oRptHistoriaClinicaHosp2 = Nothing
       Me.Visible = False
-      
+
 
   End Select
 End Sub
@@ -1771,7 +1771,7 @@ Select Case ml_TipoServicio
       oRptHistoriaClinicaHosp.IdAtencion = Me.IdAtencion
       oRptHistoriaClinicaHosp.CrearReportesPapeletaAlta (Me.IdAtencion)
       Me.Visible = False
-      
+
     Case sghEmergenciaConsultorios
       Dim oRptHistoriaClinicaHosp1 As New SIGHReportes.clHistoriaClinicaHosp
       oRptHistoriaClinicaHosp1.IdAtencion = Me.IdAtencion
@@ -1870,7 +1870,7 @@ End Sub
 
 Private Sub cmbCondicionAlta_Click()
         Me.TabEgresos.TabVisible(3) = Val(mo_cmbCondicionAlta.BoundText) = 4
-        
+
         If mo_CuentasAtencion.IdEstado <> 1 Then
                   btnAgregarDiagnosticos.Enabled = False
                   btnQuitarDiagnosticos.Enabled = False
@@ -1878,12 +1878,12 @@ Private Sub cmbCondicionAlta_Click()
                   btnAgregarDiagnosticos.Enabled = True
                   btnQuitarDiagnosticos.Enabled = True
         End If
-                
+
 End Sub
 Private Sub cmbTipoAlta_Click()
     Select Case ml_TipoServicio
         Case sghHospitalizacion
-    
+
         If mo_cmbTipoAlta.BoundText = "2" Then
             mo_cmbIdDestinoAtencion.BoundText = 30
             mo_cmbTipoAlta.BoundText = 2
@@ -1894,12 +1894,12 @@ Private Sub cmbTipoAlta_Click()
             mo_Formulario.HabilitarDeshabilitar txtratamiento, True
             mo_Formulario.HabilitarDeshabilitar txtpronostico, True
             mo_Formulario.HabilitarDeshabilitar txtEnfermedadActual, True
-           
+
         End If
-        
-     
-        
-        
+
+
+
+
         Case sghEmergenciaConsultorios
          If mo_cmbTipoAlta.BoundText = "2" Then
             mo_cmbIdDestinoAtencion.BoundText = 20
@@ -1921,7 +1921,7 @@ Private Sub cmbTipoAlta_Click()
             mo_Formulario.HabilitarDeshabilitar txtpronostico, True
         End If
         mo_Formulario.HabilitarDeshabilitar txtratamiento, True
-        
+
     End Select
 End Sub
 
@@ -1931,11 +1931,11 @@ Dim oDOCama As New DOCama
 Dim oConexion As New Connection
     oConexion.Open sighEntidades.CadenaConexion
     oConexion.CursorLocation = adUseClient
-    
+
     oBusqueda.idTipoServicio = ml_TipoServicio
     oBusqueda.IdServicio = Val(txtIdServicioEgreso.Tag)
     oBusqueda.Show 1
-    
+
     If oBusqueda.BotonPresionado = sghAceptar Then
         Set oDOCama = mo_AdminHoteleria.CamasSeleccionarPorId(oBusqueda.IdRegistroSeleccionado, oConexion)
         If Not oDOCama Is Nothing Then
@@ -1969,7 +1969,7 @@ Set rsDiagMortalidad = grdDiagnosticosMortalidad.DataSource
     On Error Resume Next
     ml_IdAtencionDiagnostico = rsDiagMortalidad("IdAtencionDiagnostico")
     ml_IdDiagnostico = rsDiagMortalidad("IdDiagnostico")
-    
+
     txtInter.Text = ml_IdAtencionDiagnostico
     txtIdDiagnostico.Text = ml_IdDiagnostico
 End Sub
@@ -1986,8 +1986,8 @@ Private Sub grdDiagnosticosMortalidad_InitializeLayout(ByVal Context As UltraGri
         grdDiagnosticosMortalidad.Bands(0).Columns("TipoDx").Header.Caption = "TipoDx"
         grdDiagnosticosMortalidad.Bands(0).Columns("TipoDx").Width = 2000
         mo_Apariencia.ConfigurarFilasBiColores grdDiagnosticosMortalidad, 1
-        
-        
+
+
 End Sub
 
 Private Sub lblNombreMedicoEgreso_KeyDown(KeyCode As Integer, Shift As Integer)
@@ -2042,7 +2042,7 @@ Private Sub cmbCondicionAlta_LostFocus()
 '           ucDiagnosticosEgreso.LimpiarDatos
            TabEgresos.Tab = 3
            ucDiagnosticosMortalidad.SetFocus
-  
+
         End If
     End If
 End Sub
@@ -2081,7 +2081,7 @@ Dim sCodigoDestino As String
     Else
           btnImprimeFichaSIS.Enabled = True
           btnImprimeFichaSIS.Visible = True
-           
+
     End If
     End If
 '    Select Case sCodigoDestino
@@ -2164,7 +2164,7 @@ Dim sCodigoDestino As String
         txtFechaEgresoAdm.Visible = False 'A.Ya�ez 14/10/2014
         txtHoraEgresoAdm.Visible = False 'A.Ya�ez 14/10/2014
         mo_cmbTipoAlta.BoundText = "6"
-   
+
     Case "D"
         mo_cmbTipoAlta.BoundText = "1"
         txtFechaEgresoAdm.Visible = False 'A.Ya�ez 14/10/2014
@@ -2215,7 +2215,7 @@ Dim oConexion As New Connection
         oConexion.Open sighEntidades.CadenaConexion
 'Dim oDOTipoDestinoAtencion As New DOTipoDestinoAtencion
 'Dim lcValorP As String
-    
+
     If cmbIdDestinoAtencion.Text <> "" Then
          Set oDOTipoDestinoAtencion = mo_AdminAdmision.TiposDestinoAtencionSeleccionarPorCodigo(Trim(Split(cmbIdDestinoAtencion.Text, " = ")(0)), ml_TipoServicio, cmbIdDestinoAtencion.Text) 'PJLLE 03042017
          If oDOTipoDestinoAtencion.IdDestinoAtencion <> 0 Then
@@ -2224,15 +2224,15 @@ Dim oConexion As New Connection
     End If
     If cmbIdDestinoAtencion.Text <> "" Then
       If txtFechaEgreso.Text = sighEntidades.FECHA_VACIA_DMY Or Not (IsDate(txtFechaEgreso.Text)) Then txtFechaEgreso.Text = lcBuscaParametro.RetornaFechaServidorSQL
-      
+
 '      If txtHoraEgreso.Text = sighentidades.HORA_VACIA_HM Or Not (IsDate(txtHoraEgreso.Text)) Then txtHoraEgreso.Text = lcBuscaParametro.RetornaHoraServidorSQL
       'Modificado Yamill 08092014
       If txtHoraEgreso.Text = sighEntidades.HORA_VACIA_HM Or Not (IsDate(txtHoraEgreso.Text)) Then txtHoraEgreso.Text = lcBuscaParametro.RetornaHoraServidorSQLserverFormatoGalenhos
-      
+
       '
-      
+
             'Yamill Palomino
-      
+
       'si el usuario de login es medico
         'si la especialidad del usuario medico es igual a la especialidad dond esta siendo atendido
             'cargamos los datos del usuario al medico de egreso
@@ -2240,7 +2240,7 @@ Dim oConexion As New Connection
             'limpiamos
         'sino
       'sino
-        
+
        Set oRsTmp = mo_ReglasDeProgMedica.MedicosXidEmpleado(ml_IdUsuario, oConexion)
        If oRsTmp.RecordCount > 0 Then
             lnIdUsuarioMedico = oRsTmp.Fields!idMedico
@@ -2272,9 +2272,9 @@ Dim oConexion As New Connection
            ' Me.lblNombreMedicoEgreso = ""
            ' txtIdMedicoEgreso.Text = ""
         End If
-        
+
         '
-      
+
       If txtHoraEgreso.Text = sighEntidades.HORA_VACIA_HM Or Not (IsDate(txtHoraEgreso.Text)) Then txtHoraEgreso.Text = lcBuscaParametro.RetornaHoraServidorSQLserverFormatoGalenhos
       '
       If cmbTipoAlta.Text = "" Then                                     'debb-06-03-2012
@@ -2382,7 +2382,7 @@ Private Sub txtFechaEgreso_LostFocus()
                  txtFechaEgreso = sighEntidades.FECHA_VACIA_DMY
             End If
         End If
-        
+
         mo_Formulario.MarcarComoVacio txtFechaEgreso
 End Sub
 
@@ -2396,7 +2396,7 @@ End Sub
 
 
 Private Sub txtFechaEgresoAdm_KeyDown(KeyCode As Integer, Shift As Integer)
-        
+
         mo_Teclado.RealizarNavegacion KeyCode, txtFechaEgresoAdm
         AdministrarKeyPreview KeyCode
 End Sub
@@ -2409,7 +2409,7 @@ Private Sub txtFechaEgresoAdm_LostFocus()
                  txtFechaEgresoAdm = sighEntidades.FECHA_VACIA_DMY
             End If
         End If
-           
+
    mo_Formulario.MarcarComoVacio txtFechaEgresoAdm
 End Sub
 
@@ -2463,14 +2463,14 @@ End Sub
 
 
 Private Sub txtHoraEgresoAdm_LostFocus()
-        
+
         If txtHoraEgresoAdm <> sighEntidades.HORA_VACIA_HM Then
             If Not sighEntidades.ValidaHora(txtHoraEgresoAdm) Then
                 MsgBox "La hora ingresada no es correcta", vbInformation, Me.Caption
                  txtHoraEgresoAdm.Text = sighEntidades.HORA_VACIA_HM
             End If
         End If
-        
+
         mo_Formulario.MarcarComoVacio txtHoraEgresoAdm
 End Sub
 
@@ -2575,74 +2575,74 @@ Sub CargarDatosAlFormulario()
     mo_Formulario.HabilitarDeshabilitar Me.txtNroCamaEgreso, False
     mo_Formulario.HabilitarDeshabilitar Me.txtIdEstablecimientoDestino, False
     mo_Formulario.HabilitarDeshabilitar lblNombreDestinoReferencia, False   'debb-05/04/2011
-    
-    
+
+
     If ml_TipoServicio <> sghHospitalizacion Then Me.cmdBuscaCamaEgreso.Visible = False
-    
+
     Me.ucTransferenciasDetalle1.TipoServicio = ml_TipoServicio
-    
+
     Me.ucDiagnosticosEgreso.TituloFrame = "Diagn�sticos de Egreso     (F1=Todos Dx)"
     Me.ucDiagnosticoNacimiento.TituloFrame = "Diagn�sticos de muerte fetal     (F1=Todos Dx)"
     Me.ucDiagnosticoComplicaciones.TituloFrame = "Complicaciones     (F1=Todos Dx)"
     Me.ucDiagnosticosMortalidad.TituloFrame = "Diagn�sticos de mortalidad     (F1=Todos Dx)"
-    
+
     lcUltimoCodigoDeServicioTransferido = ""
-        
+
     Select Case ml_TipoAccionAdmision
     Case sghAdmisionNormal  'Si el una admisi�n normal de hospitalizacion o de emergencia
         Select Case mi_Opcion
             Case sghModificar
                 CargarDatosAlosControles
         End Select
-        
+
     Case sghEnviarAObservacion
         mi_Opcion = sghAgregar
         ValoresPorDefecto
         CargarDatosParaEnviarAObservacion
-        
+
     Case sghTrasladarAHospitalizacion
         mi_Opcion = sghAgregar
         ValoresPorDefecto
         CargarDatosParaEnviarAHospitalizacion
-        
+
     Case sghDarDeAlta
         mi_Opcion = sghModificar
         CargarDatosAlosControles
         CargarDatosAdiconalesAltaMedica
-        
+
     Case sghIngresarUnAlojamientoConjunto
         mi_Opcion = sghAgregar
         ValoresPorDefecto
-        
-        
+
+
     Case sghTransferencias
         mi_Opcion = sghModificar
         CargarDatosAlosControles
-        
+
     End Select
-    
+
      Select Case mi_Opcion
      Case sghModificar
-     
+
      Case sghConsultar
-    
+
     Case sghEliminar
-    
+
     End Select
-    
+
 End Sub
 Sub CargarDatosParaEnviarAObservacion()
-        
+
         CargarDatosDeLasAtencionesPadres
         lcBuscaParametro.RetornaHoraServidorSQL1
         ml_ldFechaIngreso = lcBuscaParametro.RetornaFechaServidorSQL 'Format(Date, sighEntidades.DevuelveFechaSoloFormato_DMY)
         ml_lcHoraIngreso = lcBuscaParametro.RetornaHoraServidorSQLserverFormatoGalenhos 'Format(Now, sighEntidades.DevuelveHoraSoloFormato_HM)
-        
+
 End Sub
 Sub CargarDatosParaEnviarAHospitalizacion()
-        
+
         CargarDatosDeLasAtencionesPadres
-        
+
         '1ro:   CARGAR DATOS DEL PACIENTE
 
         ml_ldFechaIngreso = lcBuscaParametro.RetornaFechaServidorSQL 'Format(Date, sighEntidades.DevuelveFechaSoloFormato_DMY)
@@ -2663,13 +2663,13 @@ Sub ValoresPorDefecto()
     Me.ucNacimientoDetalle1.HoraIngreso = ml_lcHoraIngreso
 End Sub
 Sub Form_load()
-    
+
 
     If mo_lbCargaTablasUnaVez = True Then
         lbCargaTablasUnaVez = False
-        
+
         InicilizarParametros
-        
+
         Me.ucDiagnosticosIngreso.inicializar
         Me.ucDiagnosticoComplicaciones.inicializar
         Me.ucDiagnosticoNacimiento.inicializar
@@ -2698,7 +2698,7 @@ End Sub
 
 Sub SiempreCargaPorMovimiento()
     If mo_lbNuevoMovimiento = True Then
-    
+
         mo_lbNuevoMovimiento = False
         lbPacienteNN = False
         lcCaptionTab2 = ""
@@ -2720,7 +2720,7 @@ Sub SiempreCargaPorMovimiento()
         CargarDatosAlFormulario
         mo_Formulario.ConfigurarTipoLetra "Tahoma", "9", Me
         '
-        
+
     End If
 End Sub
 
@@ -2786,7 +2786,7 @@ Sub LimpiaTodosControles()
     lcUltimoCodigoDeServicioTransferido = ""
     txtNroCamaEgreso.Visible = True: lblNroCamaEgreso.Visible = True
     lblFechaEgresoAdm.Visible = True: txtFechaEgresoAdm.Visible = True: txtHoraEgresoAdm.Visible = True
-    
+
     '
     Set mrs_Diagnosticos3 = Nothing
     Me.ucDiagnosticoComplicaciones.LimpiarDatos
@@ -2798,10 +2798,10 @@ Sub LimpiaTodosControles()
 
     '
     Set mo_Diagnosticos = Nothing
-    
+
 End Sub
 Sub ConfiguraTABSsegunPermisosDelUsuario()
-    
+
     Dim oRsPermisosTabs As New Recordset
     Me.TabEgresos.TabsPerRow = 4
     Me.TabEgresos.TabVisible(0) = True
@@ -2824,10 +2824,10 @@ Sub ConfiguraTABSsegunPermisosDelUsuario()
                Me.TabEgresos.TabVisible(2) = True
           Case 358    'Admisi�n Hosp/Emerg - Ver TAB 3.4 Mortalidad Egr
                Me.TabEgresos.TabVisible(3) = True
-               
-              
-               
-               
+
+
+
+
           Case 362    'Admisi�n Hosp - Confirmar llegada de Paciente desde Adm.Emerg
                lbUsuarioConfirmaLlegada = True
           Case 363    'Admisi�n Hosp - Confirmar llegada de Paciente Transferido
@@ -2846,32 +2846,32 @@ Dim oDOCuentaAtencionPadre As New DOCuentaAtencion
 Dim oConexion As New Connection
     oConexion.Open sighEntidades.CadenaConexion
     oConexion.CursorLocation = adUseClient
-     
+
     Me.ucDiagnosticoComplicaciones.TituloFrame = "Complicaciones     (F1=Todos Dx)"
     Me.ucDiagnosticosEgreso.TituloFrame = "Diagn�sticos egreso     (F1=Todos Dx)"
     HabilitarFrameDestino False
 
     Select Case ml_TipoServicio
     Case sghHospitalizacion
-        
+
         TituloDeForm "hospitalizaci�n"
-    
+
 
     Case sghEmergenciaConsultorios
-        
+
         TituloDeForm "emergencia"
-        
+
         txtNroCamaEgreso.Visible = False: lblNroCamaEgreso.Visible = False
         lblFechaEgresoAdm.Visible = False: txtFechaEgresoAdm.Visible = False: txtHoraEgresoAdm.Visible = False
-        
 
-    
+
+
     Case sghEmergenciaObservacion
-    
+
         'No se debe ver nacimientos
         TabEgresos.TabVisible(2) = False    'TabEgresos.TabVisible(1) = False
         TabEgresos.TabsPerRow = 3
-        
+
         TituloDeForm "emergencia"
 
     End Select
@@ -2880,7 +2880,7 @@ Dim oConexion As New Connection
     Set oConexion = Nothing
 End Sub
 Sub TituloDeForm(sTitulo As String)
-        
+
         Select Case mi_Opcion
         Case sghAgregar
             Me.Caption = "Agrega admisi�n " & sTitulo
@@ -2900,8 +2900,8 @@ End Sub
 '------------------------------------------------------------------------------------
 
 Sub Form_Activate()
-  
-   
+
+
    SiempreCargaPorMovimiento
    If mi_Opcion <> sghAgregar Then
         If Not mb_ExistenDatos Then
@@ -2926,15 +2926,15 @@ Sub Form_Activate()
    End If
    txtIdDiagnostico.Text = ""
    txtIdDiagnostico.Tag = ""
-   
+
    LimpiarDatos1
    validarboton
    CargarDatosAdiconalesAltaMedica
    cargargrillasDiagMortalidad
    validarboton1
    ValidarTopico2
-   
-   
+
+
     If mo_cmbCondicionAlta.BoundText <> "" Then
      bntRevertirAlta.Visible = True
     Else
@@ -2951,14 +2951,14 @@ Select Case ml_TipoServicio
 End Select
 End Sub
 Sub AdministrarKeyPreview(KeyCode As Integer)
-    
+
     Select Case KeyCode
     'Case vbKeyEscape
     '    btnCancelar_Click
     Case vbKeyF2
         btnAceptar_Click
     End Select
-       
+
 End Sub
 
 Private Sub btnAceptar_Click()
@@ -2973,17 +2973,17 @@ Private Sub btnAceptar_Click()
        'grabarDiagMortalidad
        If ValidarDatosObligatorios() Then
             CargaDatosAlObjetosDeDatos
-            
+
            If ValidarReglas() Then
                If Not ValidarDiasInternamiento() Then Exit Sub
                If ModificarDatos() Then
                    MsgBox " Los datos se modificaron correctamente, para la Cuenta N� " & Trim(Str(ml_idCuentaAtencion)), vbInformation, Me.Caption
                    'ValidarReportes
                    ValidarTopico
-                  
+
                    If mo_Atenciones.IdFormaPago = 2 And Me.txtFechaEgreso.Text <> sighEntidades.FECHA_VACIA_DMY Then
                         'mgaray201410e
-                        
+
                         If ServicioImprimeFUAAdmision(mo_Atenciones.IdServicioIngreso) = False Then
                             If ServicioUsaFua(mo_Atenciones.IdServicioEgreso) = True Then
                                 btnImprimeFichaSIS_Click
@@ -3034,11 +3034,11 @@ Dim Topico As New SIGHReportes.clHistoriaClinicaHosp
     Set rsTopico = Topico.ValidarTopico(Val(Me.txtIdServicioEgreso.Tag))
         With rsTopico
             On Error Resume Next
-            
+
             If rsTopico.RecordCount <> 0 Then
-            
+
                 If rsTopico!IdServicio = Val(Me.txtIdServicioEgreso.Tag) Then
-                    
+
                     mo_Formulario.HabilitarDeshabilitar Me.btnPapeleta, True
                     Select Case ml_TipoServicio
                     Case sghHospitalizacion
@@ -3046,19 +3046,19 @@ Dim Topico As New SIGHReportes.clHistoriaClinicaHosp
                           RetiroVoluntario
                         End If
                     Case sghEmergenciaConsultorios
-    
+
                         If Val(mo_cmbIdDestinoAtencion.BoundText) = 20 And Val(mo_cmbTipoAlta.BoundText) = 2 Then
                           RetiroVoluntario
                           Me.btnPapeleta.Visible = True
-                        
+
                         End If
-  
+
                      End Select
                       mo_Formulario.HabilitarDeshabilitar Me.btnEpicrisis, True
-                     
+
                     Exit Sub
                 End If
-                
+
             Else
               If rsTopico.RecordCount = 0 And ml_TipoServicio = sghEmergenciaConsultorios Then
                 'mo_Formulario.HabilitarDeshabilitar txtenfermedadactual, True
@@ -3067,10 +3067,10 @@ Dim Topico As New SIGHReportes.clHistoriaClinicaHosp
               Else
                 ValidarReportes
                 mo_Formulario.HabilitarDeshabilitar Me.btnPapeleta, True
-                
+
               End If
             End If
-            
+
     End With
 End Sub
 'J. NICOLAS 09032017
@@ -3084,7 +3084,7 @@ Dim Topico As New SIGHReportes.clHistoriaClinicaHosp
             On Error Resume Next
             If rsTopico.RecordCount <> 0 Then
                 If rsTopico!IdServicio = Val(Me.txtIdServicioEgreso.Tag) Then
- 
+
                 mo_Formulario.HabilitarDeshabilitar txtratamiento, False
                 mo_Formulario.HabilitarDeshabilitar txtpronostico, False
                 mo_Formulario.HabilitarDeshabilitar txtEnfermedadActual, False
@@ -3101,22 +3101,22 @@ Dim Topico As New SIGHReportes.clHistoriaClinicaHosp
                 Me.btnEpicrisis.Visible = True
                 mo_Formulario.HabilitarDeshabilitar txtratamiento, True
                 mo_Formulario.HabilitarDeshabilitar txtpronostico, True
-                
-                
+
+
                 'Exit Sub
             End If
-            
+
     End With
-   
-   
-   
-  
+
+
+
+
 End Sub
 Private Sub ValidarReportes()
  Select Case ml_TipoServicio
     Case sghHospitalizacion
         If Val(mo_cmbIdDestinoAtencion.BoundText) = 30 And Val(mo_cmbTipoAlta.BoundText) = 2 Then
-   
+
             RetiroVoluntario
             mo_Formulario.HabilitarDeshabilitar Me.btnEpicrisis, True
         Else
@@ -3125,7 +3125,7 @@ Private Sub ValidarReportes()
              mo_Formulario.HabilitarDeshabilitar Me.btnEpicrisis, True
         End If
     Case sghEmergenciaConsultorios
-    
+
         If Val(mo_cmbIdDestinoAtencion.BoundText) = 20 And Val(mo_cmbTipoAlta.BoundText) = 2 Then
                 RetiroVoluntario
                 Me.btnPapeleta.Visible = True
@@ -3137,7 +3137,7 @@ Private Sub ValidarReportes()
                 Me.btnPapeleta.Visible = True
         End If
      Case sghEmergenciaObservacion
-    
+
         If Val(mo_cmbIdDestinoAtencion.BoundText) = 46 And Val(mo_cmbTipoAlta.BoundText) = 2 Then
                 RetiroVoluntario
                 Me.btnPapeleta.Visible = True
@@ -3158,7 +3158,7 @@ Private Sub RetiroVoluntario()
         oRptHistoriaClinicaHosp.CrearReportesRetiroVoluntario (Me.IdAtencion)
         Set oRptHistoriaClinicaHosp = Nothing
         Me.Visible = False
-        
+
         Case sghEmergenciaConsultorios
         Dim oRptHistoriaClinicaHosp1 As New SIGHReportes.clHistoriaClinicaHosp
         oRptHistoriaClinicaHosp1.IdAtencion = Me.IdAtencion
@@ -3177,24 +3177,26 @@ End Sub
 Private Sub btnCancelar_Click()
    Me.Visible = False
    LimpiarVariablesDeMemoria
+   MsgBox "AdmisionHospEgreso close...", vbInformation, Me.Caption
+
 End Sub
 
 Function ValidarDatosObligatorios() As Boolean
   Dim smensaje As String
    smensaje = ""
    ValidarDatosObligatorios = False
-   
+
    '-------------------------------------------------------------------------
    '                VALIDA DATOS DE LA CUENTA DE ATENCION
    '-------------------------------------------------------------------------
-   
+
     '---------------------------------------------------------------------------------
     '           VALIDA DATOS DE LA ATENCION
     '---------------------------------------------------------------------------------
    '
    CambioFechaNacimiento Format(mo_Pacientes.FechaNacimiento, sighEntidades.DevuelveFechaSoloFormato_DMY), _
                          Format(mo_Pacientes.FechaNacimiento, sighEntidades.DevuelveHoraSoloFormato_HM)
-                         
+
        If cmbIdDestinoAtencion.Text = "" Then
             smensaje = smensaje + "Ingrese el Destino de la Atenci�n" + Chr(13)
         ElseIf txtIdMedicoEgreso = "" Then
@@ -3202,7 +3204,7 @@ Function ValidarDatosObligatorios() As Boolean
        ElseIf Me.ucDiagnosticosEgreso.rsDiagnosticos.RecordCount = 0 Then
             smensaje = smensaje + "Ingrese el Diagn�stico de Egreso" + Chr(13)
        End If
-   
+
    '
    '---------------------------------------------------------------------------------
    '           VALIDA DATOS DE PACIENTES
@@ -3212,7 +3214,7 @@ Function ValidarDatosObligatorios() As Boolean
        MsgBox smensaje, vbInformation, Me.Caption
        Exit Function
    End If
-   
+
    ValidarDatosObligatorios = True
 End Function
 Private Function grabarDiagMortalidad() As Boolean
@@ -3228,12 +3230,12 @@ Dim odatos As New ReglasAdmision
                     odoDiagMortalidad.IdClasificacionDx = 4
                     odoDiagMortalidad.IdDiagnostico = mrs_Diagnosticos.Fields!IdDiagnostico
                     odoDiagMortalidad.IdSubclasificacionDx = mrs_Diagnosticos.Fields!idTipoDiagnostico
-              
+
                     grabarDiagMortalidad = odatos.DiagnosticosMortalidad(odoDiagMortalidad)
-                    
+
                     grabarDiagMortalidad = True
               Else
-           
+
               End If
                 mrs_Diagnosticos.MoveNext
             Loop
@@ -3245,17 +3247,17 @@ Function ValidarReglas() As Boolean
     Dim lcMensaje As String
     Dim rsCitas As New Recordset
     ValidarReglas = False
-    
-   
-    
+
+
+
     Dim lIdCausaBasica As Long
     Dim lIdCausaIntermedia As Long
     Dim lIdCausaFinal As Long
     Dim lIdDxPrincipal As Long
     Dim lIdDxIngreso As Long
-    
+
     ObtenerDiagnosticos lIdDxPrincipal, lIdCausaBasica, lIdCausaIntermedia, lIdCausaFinal, lIdDxIngreso
-      
+
         If Me.txtFechaEgreso <> sighEntidades.FECHA_VACIA_DMY Then
          If txtIdMedicoEgreso.Text = "" Then
             MsgBox "Por favor debe registrar el M�dico del Alta", vbExclamation, Me.Caption
@@ -3272,7 +3274,7 @@ Function ValidarReglas() As Boolean
                MsgBox "Por favor asigne el Diagn�stico de INGRESO", vbInformation, Me.Caption
                Exit Function
             End If
-         
+
             If DateDiff("h", Format(ml_ldFechaIngreso, sighEntidades.DevuelveFechaSoloFormato_DMY) & " " & ml_lcHoraIngreso, Me.txtFechaEgreso & " " & Me.txtHoraEgreso.Text) > Val(wxParametro324) Then
                 MsgBox "En Emergencia, la FECHA DE EGRESO no  puede pasar de " & wxParametro324 & " horas", vbExclamation, Me.Caption
                 Exit Function
@@ -3326,23 +3328,23 @@ Function ValidarReglas() As Boolean
              MsgBox "La fecha de EGRESO MEDICO no puede ser menor que la fecha de INGRESO", vbExclamation, Me.Caption
              Exit Function
          End If
-        
+
         'PJLLE 12062017
-        
+
         If CDate(Me.txtFechaEgreso.Text) > ldFechaActualServidor Then
             MsgBox "La FECHA DE EGRESO, no puede ser mayor a HOY", vbInformation, Me.Caption
             Exit Function
         End If
-        
+
         '23062017
-         
+
          Set rsValidarFechaAlta = mo_AdminAdmision.ValidarFechaAlta(ml_idCuentaAtencion)
          If CDate(Me.txtFechaEgreso.Text & " " & Me.txtHoraEgreso.Text) < CDate(rsValidarFechaAlta!FechaOcupacion & " " & rsValidarFechaAlta!HoraOcupacion) Then
              MsgBox "La fecha de EGRESO MEDICO no puede ser menor que la ultima fecha de TRANSFERENCIA", vbExclamation, Me.Caption
              Exit Function
          End If
-         
-         
+
+
          If DateDiff("d", Format(ml_ldFechaIngreso, sighEntidades.DevuelveFechaSoloFormato_DMY), Me.txtFechaEgreso) > Val(sighEntidades.EstanciaMaxHospitalizacion) Then
              If MsgBox("�El intervalo entre la fecha de ingreso y egreso es de mayor que la estancia m�xima (" & _
                          sighEntidades.EstanciaMaxHospitalizacion + " d�as) �" & Chr(13) & "Fecha de Ingreso: " & _
@@ -3351,14 +3353,14 @@ Function ValidarReglas() As Boolean
                 Exit Function
             End If
          End If
-    
+
          If Me.txtFechaEgresoAdm <> sighEntidades.FECHA_VACIA_DMY Then
             If CDate(Me.txtFechaEgresoAdm) < CDate(Me.txtFechaEgresoAdm) Then
                 MsgBox "La fecha de egreso administrativo no puede ser menor que la fecha de egreso m�dico", vbExclamation, Me.Caption
                 Exit Function
             End If
          End If
-        
+
 '         If Val(mo_cmbCondicionAlta.BoundText) = 4 Then   'Paciente Fallecido
 '           If ucDiagnosticosMortalidad.rsDiagnosticos.RecordCount = 0 Then
 ''            If lIdCausaFinal = 0 Then
@@ -3388,7 +3390,7 @@ Function ValidarReglas() As Boolean
 '         '
 
        If Val(mo_cmbCondicionAlta.BoundText) = 4 Then   'Paciente Fallecido
-    
+
 '    ucDiagnosticosMortalidad.rsDiagnosticos.RecordCount = 0
            If mrs_Diagnosticos.RecordCount = 0 Then
 '            If lIdCausaFinal = 0 Then
@@ -3416,8 +3418,8 @@ Function ValidarReglas() As Boolean
            End If
          End If
          '
-         
-         
+
+
     If mo_ReglasSISgalenhos.SisFUAyaFueEnviadoAlSisLIMA(ml_idCuentaAtencion, ml_IdFuenteFinanciamiento, wxParametro302) = True Then
             Exit Function
          End If
@@ -3434,7 +3436,7 @@ Function ValidarReglas() As Boolean
          End If
     End If
     '
-    
+
     'Verifica si algunos de los servicios es de cirugia, ginecologia u obstetricia
     Dim bServPerteneceACirugiaOGinecologia As Boolean
     Dim bServicioPerteneceAPediatria As Boolean
@@ -3443,8 +3445,8 @@ Function ValidarReglas() As Boolean
     Dim oDOOcupacion As New DOEstanciaHospitalaria
     Dim oDOServicio As New doServicio
     Dim lIdDepartamento As Long
-    
-    
+
+
     For Each oDOOcupacion In mo_OcupacionCamas
         lIdDepartamento = mo_AdminSErviciosHosp.ServiciosSeleccionarIdDepartamento(oDOOcupacion.IdServicio)
         If lIdDepartamento = 3 Or lIdDepartamento = 4 Then  'Cirugia y (Ginecologia y Obstetricia)
@@ -3453,7 +3455,7 @@ Function ValidarReglas() As Boolean
         If lIdDepartamento = 2 Then  'Pediatria
             bServicioPerteneceAPediatria = True
         End If
-        
+
     Next
     If mi_Opcion = sghModificar Then
         If mo_NroServiciosQuePasoElPaciente < mo_OcupacionCamas.Count And lcUltimoCodigoDeServicioTransferido = Me.txtIdServicioEgreso.Text Then
@@ -3461,15 +3463,15 @@ Function ValidarReglas() As Boolean
            Exit Function
         End If
     End If
-    
+
     'Si tiene algun servicio del dpto de cirugia , ginecologia y obstetricia
     If bServPerteneceACirugiaOGinecologia Then
         If mo_Procedimientos.Count = 0 Then
-            
+
 
         End If
     End If
-    
+
     'Valida la infeccion intrahospitalaria
     If Not HuboDiagnosticoInfeccionAlIngreso() Then
         If HayDiagnosticosInfeccionAlEgreso() Then
@@ -3480,7 +3482,7 @@ Function ValidarReglas() As Boolean
             End If
         End If
     End If
-    
+
     'referencia EGRESO
     If cmbIdDestinoAtencion.Text <> "" Then
          Dim sCodigoDestino As String
@@ -3498,8 +3500,8 @@ Function ValidarReglas() As Boolean
            End If
         End If
     End If
-    
-    
+
+
     If mi_Opcion = sghAgregar And wxParametro302 = "S" And ml_IdFuenteFinanciamiento = sghFuenteFinanciamiento.sghFFSIS Then
        lcMensaje = mo_ReglasSISgalenhos.ChequeaCodigoEstablecimientoAdscripcion(lcCodigoEstablecimientoAdscripcionSIS, _
                                            ml_TipoServicio, _
@@ -3507,9 +3509,9 @@ Function ValidarReglas() As Boolean
                                            "")
        If lcMensaje <> "" Then
              MsgBox lcMensaje, vbInformation, Me.Caption
-             
+
              CargarAutomaticamenteEstablecimientoDestinoSIS ' Frank 2608
-            
+
              Exit Function
        End If
     End If
@@ -3543,7 +3545,7 @@ Public Sub CargarAutomaticamenteEstablecimientoDestinoSIS() 'Frank 2808
                    Dim oRsEstabNoMINSA As Recordset
                    Dim lnIdOrigenDelPacienteDesdeFUA As Long
                    lnIdOrigenDelPacienteDesdeFUA = mo_AdminAdmision.TiposOrigenAtencionDevuelveIdSis(ml_IdViasAdmision)
-                   
+
                    If Val(lcBuscaParametro.SeleccionaFilaParametro(280)) <> Val(lcCodigoEstablecimientoAdscripcionSIS) Then
                       If lcBuscaParametro.SeleccionaFilaParametro(282) <> "S" Then 'Hospital
                            If Not (lnIdOrigenDelPacienteDesdeFUA = "4" Or lnIdOrigenDelPacienteDesdeFUA = "6") Then 'Referido CE, ContraReferido
@@ -3603,7 +3605,7 @@ Dim oDODiagnostico As New DODiagnostico
 Dim oDOAtencionDiagnostico As DOAtencionDiagnostico
 
     HuboDiagnosticoInfeccionAlIngreso = False
-    
+
     For Each oDOAtencionDiagnostico In mo_Diagnosticos
         If oDOAtencionDiagnostico.IdClasificacionDx = 2 Then    'Diagnostico de ingreso
             Set oDODiagnostico = mo_AdminServiciosComunes.DiagnosticosSeleccionarPorId(oDOAtencionDiagnostico.IdDiagnostico)
@@ -3616,16 +3618,16 @@ Dim oDOAtencionDiagnostico As DOAtencionDiagnostico
 
 End Function
 Function ObtenerDiagnosticos(lIdDxPrincipal As Long, lIdCausaBasica As Long, lIdCausaIntermedia As Long, lIdCausaFinal As Long, lIdDxIngreso)
-    
+
     lIdDxPrincipal = 0
     lIdCausaBasica = 0
     lIdCausaIntermedia = 0
     lIdCausaFinal = 0
     lIdDxIngreso = 0
-    
+
     Dim lnIdAtencion As Long, lnIdClasificacionDx As Long, lnIdSubClasificacionDx As Long, lnIdUsuario As Long
     Dim lcLabConfHIS As String, lnIdAtencionDiagnostico As Long
-    
+
     Dim oDODiagnostico As DOAtencionDiagnostico
     For Each oDODiagnostico In mo_Diagnosticos
         If oDODiagnostico.IdClasificacionDx = 3 Then
@@ -3679,14 +3681,14 @@ Sub CargaDatosAlObjetosDeDatos()
           'eliminar los de MORTALIDAD
 '          ucDiagnosticosMortalidad.LimpiarDatos
        End If
-       
-       
-       
-       
-    End If
-    
 
-        
+
+
+
+    End If
+
+
+
     '---------------------------------------------------------------------------------
     '           CARGA DATOS DE LA CUENTA ATENCION
         '---------------------------------------------------------------------------------
@@ -3694,7 +3696,7 @@ Sub CargaDatosAlObjetosDeDatos()
     Case sghAdmisionNormal  'Si el una admisi�n normal de hospitalizacion o de emergencia
         Select Case mi_Opcion
         Case sghAgregar
-            ' MsgBox "Romel Opcion agregar"
+            MsgBox "Romel Opcion agregar"
             With mo_CuentasAtencion
                         .idCuentaAtencion = Me.idCuentaAtencion
                         .IdPaciente = Me.IdPaciente
@@ -3719,7 +3721,7 @@ Sub CargaDatosAlObjetosDeDatos()
                         .IdUsuarioAuditoria = ml_IdUsuario
             End With
         Case sghModificar
-            ' MsgBox "Romel Opcion modificar"
+            MsgBox "Romel Opcion modificar"
             '******Transferencias
             If lcUltimoCodigoDeServicioTransferido <> "" Then
                If ml_TipoServicio = sghEmergenciaConsultorios Then
@@ -3737,28 +3739,28 @@ Sub CargaDatosAlObjetosDeDatos()
             End If
         End Select
     End Select
-    
-   
+
+
     '---------------------------------------------------------------------------------
     '           CARGA DATOS DE LA ATENCION
     '---------------------------------------------------------------------------------
 
-    
-    
+
+
    With mo_Atenciones
-           
+
            .IdDestinoAtencion = Val(mo_cmbIdDestinoAtencion.BoundText)
-           
+
            .FechaEgreso = IIf(Me.txtFechaEgreso = sighEntidades.FECHA_VACIA_DMY, 0, Me.txtFechaEgreso)
            .HoraEgreso = IIf(Me.txtHoraEgreso = sighEntidades.HORA_VACIA_HM, "", Me.txtHoraEgreso)
            .IdUsuarioAuditoria = Me.IdUsuario
-               
-   
+
+
             .FechaEgresoAdministrativo = IIf(Me.txtFechaEgresoAdm = sighEntidades.FECHA_VACIA_DMY, 0, Me.txtFechaEgresoAdm)
             .HoraEgresoAdministrativo = Me.txtHoraEgresoAdm
             .IdCamaEgreso = Val(Me.txtNroCamaEgreso.Tag)
             .IdCondicionAlta = Val(mo_cmbCondicionAlta.BoundText)
-      
+
             If mi_Opcion = sghModificar Then
                If lcUltimoCodigoDeServicioTransferido <> "" Then
                     Dim oDOServicioH As New doServicio
@@ -3772,16 +3774,16 @@ Sub CargaDatosAlObjetosDeDatos()
             Else
                .IdServicioEgreso = Val(Me.txtIdServicioEgreso.Tag)
             End If
-               
+
             .IdTipoAlta = Val(mo_cmbTipoAlta.BoundText)
             .IdMedicoEgreso = Val(Me.txtIdMedicoEgreso.Tag)
             Me.txtpronostico.Tag = .Pronostico
             Me.txtratamiento.Tag = .RecomendacionesyTratamiento
             Me.txtEnfermedadActual.Tag = .enfermedadactual
             Me.txtNroActaDef.Tag = .nroactadef
-            
+
             Me.txtcuenta.Tag = .IdAtencion
-                  
+
    End With
     '---------------------------------------------------------------------------------
     '           CARGA DATOS DEL PACIENTE
@@ -3803,7 +3805,7 @@ Sub CargaDatosAlObjetosDeDatos()
         .TieneNecropsia = IIf(Me.chkSeRealizoNecropsia.Value, True, False)
         .HuboInfeccionIntraHospitalaria = False
         .NroReferenciaDestino = txtReferenciaD.Text
-        
+
         'fcv-06/11/2015 (inicio)
 '        mo_Atenciones.IdServicioEgreso
         If ServicioUsaFua(mo_Atenciones.IdServicioEgreso) = True Then
@@ -3820,7 +3822,7 @@ Sub CargaDatosAlObjetosDeDatos()
         End If
         'fcv-06/11/2015 (fin)
     End With
- 
+
     'debb2014b
     '---------------------------------------------------------------------------------
     '           CARGA DATOS DE DIAGNOSTICOS DE INGRESO
@@ -3835,7 +3837,7 @@ Sub CargaDatosAlObjetosDeDatos()
     Me.ucDiagnosticosEgreso.IdUsuario = ml_IdUsuario
     Me.ucDiagnosticosEgreso.TipoDiagnostico = sghHospitalizacionEgreso
     Me.ucDiagnosticosEgreso.CargarDiagnosticosAlObjetoDatos mo_Diagnosticos
-    
+
     '---------------------------------------------------------------------------------
     '           CARGA DATOS DE DIAGNOSTICOS DE MORTALIDAD
     '---------------------------------------------------------------------------------
@@ -3850,7 +3852,7 @@ Sub CargaDatosAlObjetosDeDatos()
         '---------------------------------------------------------------------------------
         Me.ucNacimientoDetalle1.IdUsuario = ml_IdUsuario
         Me.ucNacimientoDetalle1.CargarNacimientosAlObjetoDatos mo_Nacimientos
-        
+
         '---------------------------------------------------------------------------------
         '           CARGA DATOS DE DIAGNOSTICOS DE NACIMIENTO
         '---------------------------------------------------------------------------------
@@ -3858,16 +3860,16 @@ Sub CargaDatosAlObjetosDeDatos()
         Me.ucDiagnosticoNacimiento.TipoDiagnostico = sghHospitalizacionNacimiento
         Me.ucDiagnosticoNacimiento.CargarDiagnosticosAlObjetoDatos mo_Diagnosticos
     'End If
-    
+
     '---------------------------------------------------------------------------------
     '           CARGA DATOS DE DIAGNOSTICOS DE COMPLICACIONES
     '---------------------------------------------------------------------------------
     Me.ucDiagnosticoComplicaciones.IdUsuario = ml_IdUsuario
     Me.ucDiagnosticoComplicaciones.TipoDiagnostico = sghHospitalizacionComplicaciones
     Me.ucDiagnosticoComplicaciones.CargarDiagnosticosAlObjetoDatos mo_Diagnosticos
-    
-    
-    
+
+
+
     Dim oDOOcupacion As New DOEstanciaHospitalaria
     oDOOcupacion.IdServicio = mo_Atenciones.IdServicioIngreso
     oDOOcupacion.IdMedicoOrdena = mo_Atenciones.IdMedicoIngreso
@@ -3881,8 +3883,8 @@ Sub CargaDatosAlObjetosDeDatos()
     Me.ucTransferenciasDetalle1.IdUsuario = ml_IdUsuario
     Me.ucTransferenciasDetalle1.CargaTransferenciasAlObjetosDatos mo_OcupacionCamas, oDOOcupacion, Me.txtFechaEgreso.Text, _
                 Me.txtHoraEgreso.Text, 1, 0, lnSecuenciaTransferencia, 0, mo_Atenciones.IdCamaEgreso
-    
-    
+
+
     If ml_TipoServicio = sghEmergenciaConsultorios Or ml_TipoServicio = sghEmergenciaObservacion Then
     '---------------------------------------------------------------------------------
     '           CARGA DATOS DE ATENCIONES DE EMERGENCIA
@@ -3895,7 +3897,7 @@ Sub CargaDatosAlObjetosDeDatos()
     '           CARGA DATOS DE ATENCIONES DATOS ADICIONALES
     '---------------------------------------------------------------------------------
 
-    
+
 End Sub
 '------------------------------------------------------------------------------------
 '        Agregar Datos
@@ -3915,9 +3917,9 @@ Function ModificarDatos() As Boolean
         oRptHistoriaClinicaHosp.IdAtencion = Me.IdAtencion
         txtcuenta.Text = Me.IdAtencion
 '
-        
+
         oEpisodioClinico = EpisodioClinicoDevuelveDatos
-        
+
         ModificarDatos = oDatosAltaMedica.AltaMedicaDatosAdicionalesAgregar(txtcuenta.Text, txtpronostico.Text, txtratamiento.Text, txtEnfermedadActual.Text, txtNroActaDef.Text)
         ModificarDatos = mo_AdminAdmision.RegistrarCuentasEmerHosp(Me.idCuentaAtencion, Me.IdPaciente)
        ' grabarDiagMortalidad
@@ -3974,14 +3976,14 @@ With rsatenciones
     On Error Resume Next
     While Not rsatenciones.EOF
             rsatenciones.MoveFirst
-          
+
             Me.txtpronostico = IIf(IsNull(rsatenciones!Pronostico), "", rsatenciones!Pronostico)
             Me.txtratamiento = IIf(IsNull(rsatenciones!RecomendacionesyTratamiento), "", rsatenciones!RecomendacionesyTratamiento)
             Me.txtEnfermedadActual = IIf(IsNull(rsatenciones!enfermedadactual), "", rsatenciones!enfermedadactual)
-            
+
             rsatenciones.MoveNext
     Wend
-    
+
 '        If rsatenciones.RecordCount = 0 Then
 '            Me.txtpronostico.Text = ""
 '            Me.txtratamiento.Text = ""
@@ -4007,24 +4009,24 @@ Sub CargarDatosAlosControles()
         oConexion.CommandTimeout = 300
         oConexion.Open sighEntidades.CadenaConexion
         'CargaFormaPago
-        
+
         Select Case ml_TipoServicio
         Case 2
             Set mo_cmbIdDestinoAtencion.RowSource = mo_AdminAdmision.TiposDestinoAtencionSeleccionarDestinosDeConsultorioEmergencia
         Case 3
             Set mo_cmbIdDestinoAtencion.RowSource = mo_AdminAdmision.TiposDestinoAtencionSeleccionarDestinosDeHospitalizacion(sghSoloPacHospitalizados)
         End Select
-        
+
         '
         '1do:   CARGAR DATOS DE LA ATENCION
         CargarDatosDelaAtencion oConexion
-        
+
         If mo_Atenciones.IdAtencion = 0 Then
              mb_ExistenDatos = False
              Exit Sub
         End If
         '
-        
+
         Set oRsConcurrencia = mo_AdminAdmision.ObtenerCantidadConcurrenciaPendientesPorCuenta(ml_idCuentaAtencion)
         If oRsConcurrencia.Fields!Cantidad <> 0 Then
           band = True
@@ -4032,7 +4034,7 @@ Sub CargarDatosAlosControles()
            MsgBox "No se puede realizar el alta m�dica. Se Debe corregir " & oRsConcurrencia.Fields!Cantidad & " observacion en el M�dulo de Concurrencia", vbInformation, Me.Caption
            ' btnAceptar.Enabled = False
            '  Me.Visible = False
-            
+
           ' Exit Sub
           Else
            MsgBox "No se puede realizar el alta m�dica. Se Debe corregir " & oRsConcurrencia.Fields!Cantidad & " observaciones en el M�dulo de Concurrencia", vbInformation, Me.Caption
@@ -4043,14 +4045,14 @@ Sub CargarDatosAlosControles()
         Else
         band = False
        ' btnAceptar.Enabled = True
-        
+
         End If
         Set mo_CuentasAtencion = mo_AdminFacturacion.CuentasAtencionSeleccionarPorId(Me.idCuentaAtencion, oConexion)
         If mo_CuentasAtencion.IdEstado <> 1 Or band = True Then
             btnAceptar.Enabled = False
 
         End If
-   
+
         ml_idCuentaAtencion = mo_CuentasAtencion.idCuentaAtencion
         Me.Caption = "(HC: " & Trim(mo_Pacientes.NroHistoriaClinica) & " " & _
                      Trim(mo_Pacientes.ApellidoPaterno) & " " & Trim(mo_Pacientes.ApellidoMaterno) & _
@@ -4061,11 +4063,11 @@ Sub CargarDatosAlosControles()
                     ")(Gs: " & IIf(IsNull(mo_Pacientes.GrupoSanguineo), "", mo_Pacientes.GrupoSanguineo) & _
                     ")(Frh: " & IIf(IsNull(mo_Pacientes.FactorRh), "", mo_Pacientes.FactorRh) & ")"
         lblIdAtencion.Caption = mo_Atenciones.IdAtencion
-        
+
         '4to:   PARA VISUALIZAR LA UBICACION DEL PACIENTE AL DIA DE LA ATENCION
         mo_DoUbicacionPaciente.DireccionDomicilio = mo_DoAtencionDatosAdicionales.DireccionDomicilio
-        
-    
+
+
         'debb2014b
         '4to:   CARGAR DATOS DE LOS DIAGNOSTICOS INGRESO POR ATENCION
         Me.ucDiagnosticosIngreso.inicializar
@@ -4073,28 +4075,28 @@ Sub CargarDatosAlosControles()
         Me.ucDiagnosticosIngreso.TipoDiagnostico = sghHospitalizacionIngreso
         Me.ucDiagnosticosIngreso.CargarDatosDeDiagnosticos oConexion
         'debb2014b
-        
+
         CambioFechaNacimiento Format(mo_Pacientes.FechaNacimiento, sighEntidades.DevuelveFechaSoloFormato_DMY), Format(mo_Pacientes.FechaNacimiento, sighEntidades.DevuelveHoraSoloFormato_HM)
         '5to:   CARGAR DATOS DE LOS DIAGNOSTICOS EGRESO POR ATENCION
         Me.ucDiagnosticosEgreso.IdAtencion = Me.IdAtencion
         Me.ucDiagnosticosEgreso.SexoPaciente = mo_Pacientes.idTipoSexo
         Me.ucDiagnosticosEgreso.CargarDatosDeDiagnosticos oConexion
-        
+
         '6to:   CARGAR DATOS DE LOS DIAGNOSTICOS MORTALIDAD POR ATENCION
         Me.ucDiagnosticosMortalidad.IdAtencion = Me.IdAtencion
         Me.ucDiagnosticosMortalidad.SexoPaciente = mo_Pacientes.idTipoSexo
         Me.ucDiagnosticosMortalidad.CargarDatosDeDiagnosticos oConexion
-        
+
         '7to:   CARGAR DATOS DE LOS DIAGNOSTICOS NACIMIENTO POR ATENCION
         Me.ucDiagnosticoNacimiento.IdAtencion = Me.IdAtencion
         Me.ucDiagnosticoNacimiento.SexoPaciente = mo_Pacientes.idTipoSexo
         Me.ucDiagnosticoNacimiento.CargarDatosDeDiagnosticos oConexion
-        
+
         '8to:   CARGAR DATOS DE LOS DIAGNOSTICOS COMPLICACIONES POR ATENCION
         Me.ucDiagnosticoComplicaciones.IdAtencion = Me.IdAtencion
         Me.ucDiagnosticoComplicaciones.SexoPaciente = mo_Pacientes.idTipoSexo
         Me.ucDiagnosticoComplicaciones.CargarDatosDeDiagnosticos oConexion
-        
+
         '11to:    CARGAR DATOS DE OCUPACION DE EGRESOS
         lnSecuenciaTransferencia = 0
         Me.ucTransferenciasDetalle1.FechaIngreso = CDate(Format(mo_Atenciones.FechaIngreso, sighEntidades.DevuelveFechaSoloFormato_DMY) & " " & mo_Atenciones.HoraIngreso)
@@ -4102,21 +4104,21 @@ Sub CargarDatosAlosControles()
         Me.ucTransferenciasDetalle1.idCuentaAtencion = mo_Atenciones.idCuentaAtencion
         Me.ucTransferenciasDetalle1.CargarDatosDeTransferencias oConexion
         CompletarDatosDeEgreso mo_Atenciones.IdServicioEgreso, mo_Atenciones.IdCamaEgreso
-        
+
         'If ml_TipoServicio = sghHospitalizacion Then
             '12to:    CARGAR DATOS DE OCUPACION DE CAMAS
             Me.ucNacimientoDetalle1.IdAtencion = Me.IdAtencion
             Me.ucNacimientoDetalle1.CargarDatosDeNacimientos oConexion
         'End If
-        
+
         '13to:    CARGAR DATOS DE ATENCION DE EMREGENCIA
         If ml_TipoServicio = sghEmergenciaConsultorios Or ml_TipoServicio = sghEmergenciaObservacion Then
             CargarDatosDeLaAtencionDeEmergencia oConexion
         End If
-        
+
         '14avo:    CARGAR FECHA DE EGRESO MEDICO, si lo tuviese, para "MODIFICAR"--> con el fin de generar CONSUMO POR DIAS DE ESTANCIA
         ldFechaEgresoMedicoAnterior = CDate(IIf(txtFechaEgreso.Text = sighEntidades.FECHA_VACIA_DMY, "01/01/1900", txtFechaEgreso.Text))
-        
+
         '
         If wxParametro215 = "0" Then 'inhabilita Fecha/hora Administrativa
            txtHoraEgresoAdm.Enabled = False
@@ -4144,13 +4146,13 @@ Sub CargarDatosAlosControles()
         If mo_Atenciones.IdDestinoAtencion > 0 Then
           mo_cmbIdDestinoAtencion.BoundText = mo_Atenciones.IdDestinoAtencion
         End If
-        
+
 End Sub
 
 
 
 Sub CargarDatosDeLasAtencionesPadres()
-    
+
     '---------------------------------------------------------------------------------
     'CARGAR DATOS DE LA ATENCION PADRE SI ES QUE HUBIERA
     '---------------------------------------------------------------------------------
@@ -4160,12 +4162,12 @@ Sub CargarDatosDeLasAtencionesPadres()
     Select Case ml_TipoAccionAdmision
 
     Case sghIngresarUnAlojamientoConjunto
-    
+
         Set mo_AtencionPadre = mo_AdminAdmision.AtencionesSeleccionarPorId(ml_IdAtencionPadre, oConexion)
         Set mo_CuentasAtencion = mo_AdminFacturacion.CuentasAtencionSeleccionarPorId(mo_AtencionPadre.idCuentaAtencion, oConexion)
-        
+
     Case sghEnviarAObservacion
-        
+
         Set mo_AtencionPadre = mo_AdminAdmision.AtencionesSeleccionarPorId(ml_IdAtencionPadre, oConexion)
         mo_AtencionPadre.FechaEgreso = Format(Date, sighEntidades.DevuelveFechaSoloFormato_DMY)
         mo_AtencionPadre.HoraEgreso = Format(Now, sighEntidades.DevuelveHoraSoloFormato_HM)
@@ -4173,29 +4175,29 @@ Sub CargarDatosDeLasAtencionesPadres()
         mo_AtencionPadre.IdCondicionAlta = 3    'Paciente inalterado
         'Se supone que a observacion siempre llegan desde el consultorio
         mo_AtencionPadre.IdDestinoAtencion = 22
-        
+
         Set mo_CuentasAtencion = mo_AdminFacturacion.CuentasAtencionSeleccionarPorId(mo_AtencionPadre.idCuentaAtencion, oConexion)
-        
+
     Case sghTrasladarAHospitalizacion
-        
+
         Set mo_AtencionPadre = mo_AdminAdmision.AtencionesSeleccionarPorId(ml_IdAtencionPadre, oConexion)
         mo_AtencionPadre.FechaEgreso = Format(Date, sighEntidades.DevuelveFechaSoloFormato_DMY)
         mo_AtencionPadre.HoraEgreso = Format(Now, sighEntidades.DevuelveHoraSoloFormato_HM)
         mo_AtencionPadre.IdTipoAlta = 6         'Paciente trasladado a hospitalizaci�n
         mo_AtencionPadre.IdCondicionAlta = 3    'Paciente inalterado
-        
+
         'Si viene a hospitalizarse desde de observacion de emergencia
         If mo_AtencionPadre.idTipoServicio = sghEmergenciaConsultorios Then
             mo_AtencionPadre.IdDestinoAtencion = 21
         End If
-        
+
         'Si viene a hospitalizarse desde consultorio de emergencia
         If mo_AtencionPadre.idTipoServicio = sghEmergenciaObservacion Then
             mo_AtencionPadre.IdDestinoAtencion = 41
         End If
-        
+
         Set mo_CuentasAtencion = mo_AdminFacturacion.CuentasAtencionSeleccionarPorId(mo_AtencionPadre.idCuentaAtencion, oConexion)
-        
+
     End Select
     oConexion.Close
     Set oConexion = Nothing
@@ -4227,7 +4229,7 @@ Dim oConexion As New Connection
             Me.lblNombreServicioEgreso = ""
             Me.lblNombreServicioEgreso.Tag = ""
         End If
-        
+
         oConexion.Close
         Set oConexion = Nothing
         Set oDOCama = Nothing
@@ -4239,13 +4241,13 @@ Sub CargarDatosDeLaAtencionDeEmergencia(oConexion As Connection)
         If Me.IdAtencionEmergencia = 0 Then
              Exit Sub
         End If
-        
+
         Set mo_AtencionesEmergencia = mo_AdminAdmision.AtencionesEmergenciaSeleccionarPorId(Me.IdAtencionEmergencia, oConexion)
         If mo_AdminAdmision.MensajeError <> "" Then
              MsgBox "No se pudo obtener los datos + Chr(13) + mo_AdminServiciosComunes.MensajeError, vbInformation, Me.Caption"
              Exit Sub
         End If
-        
+
         If Not mo_AtencionesEmergencia Is Nothing Then
             With mo_AtencionesEmergencia
             End With
@@ -4282,30 +4284,30 @@ Dim lcEstadoAtencion As String
              mb_ExistenDatos = False
              Exit Sub
         End If
-        
+
         If Not mo_Atenciones Is Nothing Then
            With mo_Atenciones
                 Me.IdAtencion = .IdAtencion
                 Me.IdPaciente = .IdPaciente
-                
+
                 mo_cmbIdDestinoAtencion.BoundText = .IdDestinoAtencion
-                
+
                 Me.txtIdMedicoEgreso.Tag = .IdMedicoEgreso
-             
+
                 Me.IdEspecialidad = .IdEspecialidadMedico
-                                                              
+
                 Me.txtHoraEgreso.Text = IIf(.HoraEgreso = "", sighEntidades.HORA_VACIA_HM, .HoraEgreso)
                 Me.txtFechaEgreso.Text = IIf(.FechaEgreso = 0, sighEntidades.FECHA_VACIA_DMY, .FechaEgreso)
-                
+
                 'Se guarda en estas variables para validar si el paciente ya esta de alta o no
                 Me.txtHoraEgreso.Tag = Me.txtHoraEgreso.Text
                 Me.txtFechaEgreso.Tag = Me.txtFechaEgreso.Text
-                
+
                 Me.ucNacimientoDetalle1.FechaNacimiento = mo_Pacientes.FechaNacimiento
                 Me.ucNacimientoDetalle1.idTipoSexo = mo_Pacientes.idTipoSexo
                 Me.ucNacimientoDetalle1.NroHijo = mo_Pacientes.NroOrdenHijo
-                               
-                
+
+
                 If mo_AdminProgramacion.MedicosSeleccionarPorId(.IdMedicoEgreso, oDoMedico, oDOEmpleado, oDOEspecialidades, oConexion) Then
                     Me.txtIdMedicoEgreso = oDOEmpleado.CodigoPlanilla
                     Me.lblNombreMedicoEgreso = oDOEmpleado.ApellidoPaterno + " " + oDOEmpleado.ApellidoMaterno + " " + oDOEmpleado.Nombres
@@ -4313,15 +4315,15 @@ Dim lcEstadoAtencion As String
                     Me.lblNombreMedicoEgreso = ""
                     txtIdMedicoEgreso.Text = ""
                 End If
-                
+
                 If mo_AdminProgramacion.MedicosSeleccionarPorId(mo_DoAtencionDatosAdicionales.IdMedicoRespNacimiento, oDoMedico, oDOEmpleado, oDOEspecialidades, oConexion) Then
                     Me.txtIdMedicoNacimiento = oDOEmpleado.CodigoPlanilla
                     Me.lblNombreMedicoNacimiento = oDOEmpleado.ApellidoPaterno + " " + oDOEmpleado.ApellidoMaterno + " " + oDOEmpleado.Nombres
                 Else
                     Me.lblNombreMedicoNacimiento = ""
                 End If
-                
-                
+
+
                 Set oDOServicio = mo_AdminSErviciosHosp.ServiciosSeleccionarPorId(.IdServicioIngreso, oConexion)
                 If Not oDOServicio Is Nothing Then
                     lcElServicioUsaGalenHos = IIf(oDOServicio.UsaGalenHos = True, "S", "N")
@@ -4340,16 +4342,16 @@ Dim lcEstadoAtencion As String
                 End If
                 mo_cmbCondicionAlta.BoundText = .IdCondicionAlta
                 mo_cmbTipoAlta.BoundText = .IdTipoAlta
-                
+
                 'Cama de ingreso
-                                         
-                
+
+
                 'WCG comentado por facturacion
                 Me.ucNacimientoDetalle1.FechaIngreso = IIf(.FechaIngreso = 0, sighEntidades.FECHA_VACIA_DMY, .FechaIngreso)
-                
-                
+
+
                 'Me.chkSeRealizoNecropsia.Value = IIf(.TieneNecropsia, 1, 0)
-                
+
                 Select Case .IdEstadoAtencion
                 Case 0 Or band = True
                     lcEstadoAtencion = "Anulado"
@@ -4360,8 +4362,8 @@ Dim lcEstadoAtencion As String
                     lcEstadoAtencion = "Cerrado"
                     btnAceptar.Enabled = False
                 End Select
-                
-                
+
+
                 lnIdPlanAnterior = .IdFuenteFinanciamiento
                 lnIdTipoFinanciamientoAnterior = .IdFormaPago
                 ml_ldFechaIngreso = .FechaIngreso
@@ -4375,8 +4377,8 @@ Dim lcEstadoAtencion As String
            Me.ucNacimientoDetalle1.FechaIngreso = Format(ml_ldFechaIngreso, sighEntidades.DevuelveFechaSoloFormato_DMY)
            Me.ucNacimientoDetalle1.HoraIngreso = ml_lcHoraIngreso
            '
-           
-           
+
+
            If lbCargaAlaVezCitaPacienteAtencionDA = False Then
               Set mo_DoAtencionDatosAdicionales = mo_AdminAdmision.AtencionesDatosAdicionalesSeleccionarPorId(Me.IdAtencion, oConexion)
            End If
@@ -4386,7 +4388,7 @@ Dim lcEstadoAtencion As String
                 CompletarDatosDelEstablecimientoEnElLoad .idEstablecimientoDestino, .IdEstablecimientoNoMinsaDestino, txtIdEstablecimientoDestino, lblNombreDestinoReferencia, .IdTipoReferenciaDestino
                 txtReferenciaD.Text = IIf(IsNull(.NroReferenciaDestino), "", .NroReferenciaDestino)
                 Me.chkSeRealizoNecropsia.Value = IIf(.TieneNecropsia, 1, 0)
-                
+
                 lnAfiliacionSIS4 = .idSiasis
                 lcSIScodigo = .SisCodigo
            End With
@@ -4410,10 +4412,10 @@ Dim lcEstadoAtencion As String
                 With oPacientesTmp
                     mo_DoUbicacionPaciente.IdPaisDomicilio = .IdPaisDomicilio
                     mo_DoUbicacionPaciente.IdCentroPobladoDomicilio = .IdCentroPobladoDomicilio
-                    
+
                     mo_DoUbicacionPaciente.IdPaisProcedencia = .IdPaisProcedencia
                     mo_DoUbicacionPaciente.IdCentroPobladoProcedencia = .IdCentroPobladoProcedencia
-                    
+
                     mo_DoUbicacionPaciente.DireccionDomicilio = .DireccionDomicilio
                 End With
            End If
@@ -4423,7 +4425,7 @@ Dim lcEstadoAtencion As String
            mb_ExistenDatos = False
            Exit Sub
        End If
-       
+
         Set oDoMedico = Nothing
         Set oDOEmpleado = Nothing
         Set oDOEspecialidades = Nothing
@@ -4443,13 +4445,13 @@ Sub LimpiarFormulario()
            'LIMPIAR DATOS DE LA CUENTA DE ATENCION
            Me.idCuentaAtencion = 0
            Me.IdAtencion = 0
-           
+
            'LIMPIAR DATOS DE LA ATENCION
-            
+
            Me.IdAtencion = 0
            Me.IdAtencionEmergencia = 0
-           
-           
+
+
 End Sub
 '-----------------------------------------------------------------------------------------
 '-----------------------------------------------------------------------------------------
@@ -4463,7 +4465,7 @@ Dim oBusqueda As New SIGHNegocios.BuscaDiagnosticos
 Dim oDODiagnostico As DODiagnostico
 
     oBusqueda.MostrarFormulario
-    
+
     If oBusqueda.BotonPresionado = sghAceptar Then
         Set oDODiagnostico = mo_AdminServiciosComunes.DiagnosticosSeleccionarPorId(oBusqueda.IdRegistroSeleccionado)
         If Not oDODiagnostico Is Nothing Then
@@ -4479,7 +4481,7 @@ Dim oDODiagnostico As DODiagnostico
     Set oBusqueda = Nothing
 End Sub
 Sub CompletarDatosDeDiagnosticoEnELLostFocus(txtCodigoDx As TextBox, lblDescripcionDx As TextBox)
-    
+
     txtCodigoDx.Text = UCase(txtCodigoDx.Text)
 
    If txtCodigoDx.Text <> "" Then
@@ -4504,7 +4506,7 @@ Dim oDOEspecialidades As New Collection
 Dim oConexion As New Connection
     oConexion.Open sighEntidades.CadenaConexion
     oConexion.CursorLocation = adUseClient
-     
+
     oBusqueda.IdEspecialidad = lIdEspecialidad
     oBusqueda.FechaProgramada = ldFechaProgramada
     oBusqueda.HoraProgramada = lcHoraProgramada
@@ -4584,13 +4586,13 @@ Dim oMedicosEspecialidad As New Collection
     Set oMedicosEspecialidad = Nothing
 End Sub
 
-Sub CompletarDatosDeServicio(txtIdServicio As TextBox, lblDescripcionServicio As TextBox, lcFiltraServicio As String)
+Sub CompletarDatosDeServicio(txtidservicio As TextBox, lblDescripcionServicio As TextBox, lcFiltraServicio As String)
 Dim oBusqueda As New SIGHNegocios.BuscaServicioHosp
 Dim oDOServicio As New doServicio
 Dim oConexion As New Connection
     oConexion.Open sighEntidades.CadenaConexion
     oConexion.CursorLocation = adUseClient
-    
+
     oBusqueda.idTipoServicio = ml_TipoServicio
     oBusqueda.HabilitarTipoServicio = False
     If mi_Opcion = sghAgregar Then
@@ -4602,8 +4604,8 @@ Dim oConexion As New Connection
         If Not oDOServicio Is Nothing Then
             If ml_TipoServicio = oDOServicio.idTipoServicio Then
                 lcElServicioUsaGalenHos = IIf(oDOServicio.UsaGalenHos = True, "S", "N")
-                txtIdServicio.Text = oDOServicio.Codigo
-                txtIdServicio.Tag = oDOServicio.IdServicio
+                txtidservicio.Text = oDOServicio.Codigo
+                txtidservicio.Tag = oDOServicio.IdServicio
                 lblDescripcionServicio = oDOServicio.nombre
                 lblDescripcionServicio.Tag = oDOServicio.IdEspecialidad
                 If ml_TipoServicio = sghEmergenciaConsultorios Then   '09/08/2011
@@ -4614,8 +4616,8 @@ Dim oConexion As New Connection
                 End If
             Else
                 MsgBox "El servicio seleccionado no pertenece a emergencia", vbInformation, Me.Caption
-                txtIdServicio.Text = ""
-                txtIdServicio.Tag = ""
+                txtidservicio.Text = ""
+                txtidservicio.Tag = ""
                 lblDescripcionServicio = ""
                 lblDescripcionServicio.Tag = ""
                 lcElServicioUsaGalenHos = "N"
@@ -4626,27 +4628,27 @@ Dim oConexion As New Connection
     Set oConexion = Nothing
     Set oBusqueda = Nothing
     Set oDOServicio = Nothing
-    
+
 End Sub
-Sub CompletarDatosDeServicioEnElLostFocus(txtIdServicio As TextBox, lblDescripcionServicio As TextBox)
-    
-    txtIdServicio.Text = UCase(txtIdServicio.Text)
-    If txtIdServicio.Text <> "" Then
+Sub CompletarDatosDeServicioEnElLostFocus(txtidservicio As TextBox, lblDescripcionServicio As TextBox)
+
+    txtidservicio.Text = UCase(txtidservicio.Text)
+    If txtidservicio.Text <> "" Then
         Dim oDOServicio As doServicio
-        Set oDOServicio = mo_AdminSErviciosHosp.ServiciosSeleccionarPorCodigo(txtIdServicio.Text)
+        Set oDOServicio = mo_AdminSErviciosHosp.ServiciosSeleccionarPorCodigo(txtidservicio.Text)
         If Not oDOServicio Is Nothing Then
             If ml_TipoServicio = oDOServicio.idTipoServicio Then
-                txtIdServicio.Tag = oDOServicio.IdServicio
+                txtidservicio.Tag = oDOServicio.IdServicio
                 lblDescripcionServicio = oDOServicio.nombre
                 lblDescripcionServicio.Tag = oDOServicio.IdEspecialidad
             Else
                 MsgBox "El servicio ingresado no pertenece es de emergencia", vbInformation, Me.Caption
-                txtIdServicio.Tag = ""
+                txtidservicio.Tag = ""
                 lblDescripcionServicio = ""
                 lblDescripcionServicio.Tag = ""
             End If
         Else
-            txtIdServicio.Tag = ""
+            txtidservicio.Tag = ""
             lblDescripcionServicio = ""
             lblDescripcionServicio.Tag = ""
         End If
@@ -4654,13 +4656,13 @@ Sub CompletarDatosDeServicioEnElLostFocus(txtIdServicio As TextBox, lblDescripci
 
 End Sub
 Sub CompletarDatosDeEstablecimiento(txtIdEstablecimiento As TextBox, lblNombreEstablecimiento As TextBox, lTipoReferencia As Long)
-    
+
     If lTipoReferencia = 1 Then
         Dim oBusqueda As New SIGHNegocios.BuscaEstablecimientos
         Dim oDoEstablecimiento As New DOEstablecimiento
         oBusqueda.MostrarFormulario
         If oBusqueda.BotonPresionado = sghAceptar Then
-        
+
             Set oDoEstablecimiento = mo_AdminServiciosComunes.EstablecimientosSeleccionarPorId(oBusqueda.IdRegistroSeleccionado)
             If Not oDoEstablecimiento Is Nothing Then
                 txtIdEstablecimiento.Tag = oDoEstablecimiento.IdEstablecimiento
@@ -4698,7 +4700,7 @@ Sub CompletarDatosDeEstablecimiento(txtIdEstablecimiento As TextBox, lblNombreEs
 
 End Sub
 Sub CompletarDatosDelEstablecimientoEnElLostFocus(txtIdEstablecimiento As TextBox, lblNombreEstablecimiento As TextBox, lTipoReferencia As Long)
-    
+
     If txtIdEstablecimiento <> "" Then
         If lTipoReferencia = 1 Then
                 Dim oDoEstablecimiento As New DOEstablecimiento
@@ -4730,7 +4732,7 @@ Sub CompletarDatosDelEstablecimientoEnElLostFocus(txtIdEstablecimiento As TextBo
 
 End Sub
 Sub CompletarDatosDelEstablecimientoEnElLoad(lIdEstablecimiento As Long, lIdEstablecimientoNoMinsa As Long, txtIdEstablecimiento As TextBox, lblNombreEstablecimiento As TextBox, lTipoReferencia As Long)
-                
+
     If lTipoReferencia = 1 Then
         Dim oDoEstablecimiento As New DOEstablecimiento
          Set oDoEstablecimiento = mo_AdminServiciosComunes.EstablecimientosSeleccionarPorId(lIdEstablecimiento)
@@ -4809,6 +4811,30 @@ Private Sub ucNacimientoDetalle1_SePresionoTeclaEspecial(KeyCode As Integer)
 End Sub
 
 
+Function DiasDelPacienteEnHospitalizacionEmergencia(ldFechaIngreso As Date, lcHoraIngreso As String, ldFechaAlta As Date, lcHoraAlta As String, lcHoraEstanciaMax As String) As Integer
+        Dim lnDiasEstancia As Integer
+        lnDiasEstancia = DateDiff("d", ldFechaIngreso & " " & lcHoraIngreso, Format(ldFechaAlta, "dd/mm/yyyy") & " " & lcHoraAlta)
+        If lnDiasEstancia = 0 Then
+            lnDiasEstancia = 1      'Estuvo un solo dia
+        ElseIf lcHoraAlta > lcHoraEstanciaMax Then   '   'Paso de la 1pm se cuenta 1 dias mas
+            lnDiasEstancia = lnDiasEstancia + 1
+        End If
+        DiasDelPacienteEnHospitalizacionEmergencia = lnDiasEstancia
+End Function
+
+
+Function DiasDelPacienteEnHospitalizacionEmergencia1(ldFechaIngreso As Date, lcHoraIngreso As String, ldFechaAlta As Date, lcHoraAlta As String, lcHoraEstanciaMax As String) As Integer
+        Dim lnDiasEstancia As Integer
+        lnDiasEstancia = DateDiff("d", ldFechaIngreso & " " & lcHoraIngreso, Format(ldFechaAlta, "dd/mm/yyyy") & " " & lcHoraAlta)
+        If lnDiasEstancia = 0 Then
+            'lnDiasEstancia = 1      'Estuvo un solo dia
+            lnDiasEstancia = lnDiasEstancia
+        ElseIf lcHoraAlta > lcHoraEstanciaMax Then   '   'Paso de la 1pm se cuenta 1 dias mas
+            lnDiasEstancia = lnDiasEstancia + 1
+        End If
+        DiasDelPacienteEnHospitalizacionEmergencia1 = lnDiasEstancia
+End Function
+
 
 Sub CambioFechaNacimiento(sFechaNacimiento As String, sHoraNacimiento As String)
     On Error Resume Next
@@ -4818,7 +4844,7 @@ Sub CambioFechaNacimiento(sFechaNacimiento As String, sHoraNacimiento As String)
     Me.ucDiagnosticoNacimiento.EdadPaciente = EdadEnDias(oEdad)
     Me.ucDiagnosticosEgreso.EdadPaciente = EdadEnDias(oEdad)
     Me.ucDiagnosticosMortalidad.EdadPaciente = EdadEnDias(oEdad)
-    
+
 End Sub
 Sub LimpiarVariablesDeMemoria()
 
@@ -4842,10 +4868,10 @@ Function CalculaEstanciaParaPacienteConAltaMedica(oDOAtencion As DOAtencion) As 
             lcHoraEstanciaMax = lcBuscaParametro.SeleccionaFilaParametro(201)
             'Dias de Estancia
             lnDiasEstancia = oBuscaDiasPaciente.DiasDelPacienteEnHospitalizacionEmergencia(oDOAtencion.FechaIngreso, oDOAtencion.HoraIngreso, oDOAtencion.FechaEgreso, oDOAtencion.HoraEgreso, lcHoraEstanciaMax)
-    
+
             'Horas de Estancia
             lnHorasEstancia = sighEntidades.HorasDelPacienteEnHospitalizacionEmergencia(oDOAtencion.FechaIngreso, oDOAtencion.HoraIngreso, oDOAtencion.FechaEgreso, oDOAtencion.HoraEgreso)
-            
+
             'Codigo Servicio
             If oDOAtencion.idTipoServicio = sghHospitalizacion Then
                lnIdServicio = Val(wxParametro202)
@@ -4960,7 +4986,7 @@ Sub HaceVisibleOnoBotonFUA()
                                     CDate(Format(ml_ldFechaIngreso, sighEntidades.DevuelveFechaSoloFormato_DMY) & " " & ml_lcHoraIngreso))
            lcSexo = IIf(mo_Pacientes.idTipoSexo = 1, "M", "F")
         End If
-        
+
         If mo_cmbIdDestinoAtencion.BoundText <> "" And ml_IdFuenteFinanciamiento = sghFuenteFinanciamiento.sghFFSIS Then
           If mo_cmbIdDestinoAtencion.BoundText = 11 Or mo_cmbIdDestinoAtencion.BoundText = 21 Then
             btnImprimeFichaSIS.Enabled = False
@@ -4989,16 +5015,16 @@ On Error GoTo miError
     Dim oConexion As New Connection
     oConexion.Open sighEntidades.CadenaConexion
     oConexion.CursorLocation = adUseClient
-    
+
     returnValue = False
-    
+
     Set oDOServicio = mo_AdminSErviciosHosp.ServiciosSeleccionarPorId(IdServicio, oConexion)
     If Not oDOServicio Is Nothing Then
         If oDOServicio.UsaGalenHos = True Then
             returnValue = True
         End If
     End If
-    
+
     ServicioImprimeFUAAdmision = returnValue
     oConexion.Close
     Set oConexion = Nothing
@@ -5006,7 +5032,7 @@ miError:
     If Err Then
         MsgBox Err.Number & ". " & Err.Description, vbCritical, "Egreso"
     End If
-    
+
 End Function
 
 Private Function ServicioUsaFua(IdServicio As Long) As Boolean
@@ -5017,16 +5043,16 @@ On Error GoTo miError
     Dim oConexion As New Connection
     oConexion.Open sighEntidades.CadenaConexion
     oConexion.CursorLocation = adUseClient
-    
+
     returnValue = False
-    
+
     Set oDOServicio = mo_AdminSErviciosHosp.ServiciosSeleccionarPorId(IdServicio, oConexion)
     If Not oDOServicio Is Nothing Then
         If oDOServicio.UsaFUA = True Then
             returnValue = True
         End If
     End If
-    
+
     ServicioUsaFua = returnValue
     oConexion.Close
     Set oConexion = Nothing
@@ -5034,7 +5060,7 @@ miError:
     If Err Then
         MsgBox Err.Number & ". " & Err.Description, vbCritical, "Egreso"
     End If
-    
+
 End Function
 'Function ModificarDatos1() As Boolean
 '          ModificarDatos1 = oDatosAltaMedica.AltaMedicaDatosAdicionalesAgregar(txtcuenta.Text, txtpronostico.Text, txtratamiento.Text)

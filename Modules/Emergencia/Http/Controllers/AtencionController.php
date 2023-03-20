@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\SIGH\Models\Common\Alta;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionEmergencia;
 use App\SIGH\Negocios\AltaAdmin;
@@ -11,6 +12,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\AltaRequest;
 use Modules\Emergencia\Http\Requests\AtencionEmergenciaRequest;
+use Modules\Emergencia\Http\Requests\PreAltaRequest;
 use Modules\Emergencia\Http\Resources\ConsultaEmergenciaResource;
 use Modules\Emergencia\Http\Resources\AtencionAltaResource;
 use Modules\Emergencia\Http\Resources\AtencionEnRecetaResource;
@@ -21,6 +23,7 @@ use Modules\Emergencia\Http\Resources\AtencionResource;
 use Modules\Emergencia\Http\Resources\AtencionShowInConsultaResource;
 use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
 use Modules\Emergencia\Http\Resources\IngresoFullResource;
+use Modules\Emergencia\Http\Resources\PreAltaResource;
 
 class AtencionController extends Controller
 {
@@ -181,7 +184,11 @@ class AtencionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $atencion = AltaAdmin::save($IdAtencion);
+            $altaAdmin = new AltaAdmin($IdAtencion);
+            $altaAdmin->save();
+
+
+
 
             dd('ok!');
 
@@ -249,4 +256,52 @@ class AtencionController extends Controller
         return new AtencionInfoEvoResource($atencion);
     }
 
+    public function getPreAlta(Atencion $atencion)
+    {
+        return new PreAltaResource($atencion->alta);
+    }
+
+    public function savePreAlta(PreAltaRequest $request)
+    {
+        DB::beginTransaction();
+        try {
+            $alta = Alta::updateOrCreate(
+                ['IdAtencion' => $request->IdAtencion],
+                [
+                    'IdAtencion' => $request->IdAtencion,
+                    'IdDestino' => $request->IdDestino,
+                    'IdTipo' => $request->IdTipo,
+                    'IdCondicion' => $request->IdCondicion,
+                    'IdMedico' => $request->IdMedico,
+                    'Fecha' => $request->Fecha,
+                    'Pronostico' => $request->Pronostico,
+                    'OpQuirurgicas' => $request->OpQuirurgicas,
+                ]
+            );
+            // return new PreAltaResource($alta);
+            DB::commit();
+            return new PreAltaResource($alta);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function generaEpicrisis(Atencion $atencion)
+    {
+        $viewHeader = view('emergencia::reports.epicrisis.header')->render();
+        $viewFooter = view('emergencia::reports.epicrisis.footer')->render();
+        // return $viewHeader;
+
+        $view = view('emergencia::reports.epicrisis.index', compact('atencion'));
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '40mm');
+        $pdf->setOption('margin-bottom', '20mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->setOption('footer-html', $viewFooter);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
 }

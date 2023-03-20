@@ -5,8 +5,8 @@ namespace App\SIGH\Models\Common;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\EstadoCuenta;
 
-class CuentaAtencion extends ModelSIGH {
 
+class CuentaAtencion extends ModelSIGH {
     protected $table = 'FacturacionCuentasAtencion';
 
     protected $primaryKey = 'IdCuentaAtencion';

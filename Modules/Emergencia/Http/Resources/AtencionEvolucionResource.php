@@ -35,6 +35,7 @@ class AtencionEvolucionResource extends JsonResource
             'EFGenitourinario' => $this->EFGenitourinario,
             'EFLocomotor' => $this->EFLocomotor,
             'Otros' => $this->Otros,
+            'Prescripcion' => $this->Prescripcion,
 
             // RELACIONES
             'Servicio' => $this->Servicio->Nombre,

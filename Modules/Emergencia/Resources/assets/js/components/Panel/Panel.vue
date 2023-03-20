@@ -60,7 +60,7 @@ export default {
                 { text: 'EVOLUCION', path: 'emer.atencion.evolucion', icon: 'mdi-chart-line-variant' },
                 { text: 'DERIVACION', path: 'emer.atencion.derivacion', icon: 'mdi-swap-horizontal' },
                 // { text: 'ENFERMERIA', path: 'emer.atencion.enfermeria', icon: 'mdi-bed' },
-                // { text: 'ALTA', path: 'emer.atencion.alta', icon: 'mdi-handshake' },
+                { text: 'ALTA MÉDICA', path: 'emer.atencion.alta', icon: 'mdi-door-open' },
             ],
         }
     },

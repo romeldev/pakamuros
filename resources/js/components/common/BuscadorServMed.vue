@@ -11,7 +11,7 @@
         >
             <template v-slot:activator="{ on, attrs }">
                 <v-btn
-                    color="indigo"
+                    color="info"
                     dark
                     v-bind="attrs"
                     v-on="on"
@@ -19,7 +19,8 @@
                     small
                 >
                     <v-icon left>mdi-magnify</v-icon>
-                    Examen P({{IdPuntoCarga}})
+                    {{ title }}
+                    <!-- Examen P({{IdPuntoCarga}}) -->
                 </v-btn>
             </template>
 
@@ -71,6 +72,9 @@
                         disable-pagination
                         hide-default-footer
                         mobile-breakpoint="0"
+
+                        fixed-header
+                        height="300px"
                     >
                         <template v-slot:[`item.SaldoCantidad`]="{ item }" >
                             {{ item.SaldoCantidad | decimal(0) }}
@@ -163,6 +167,7 @@ export default {
         IdPuntoCarga: { type: Number, default: null },
         IdTipoFinanciamiento: { type: Number },
         IdFarmacia: { type: Number },
+        title: { type: Number, default: 'Producto' },
     },
 
     data: () => ({

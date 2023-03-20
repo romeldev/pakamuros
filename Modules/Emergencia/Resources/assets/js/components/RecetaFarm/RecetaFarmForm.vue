@@ -5,20 +5,14 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
 
-                <v-btn icon small @click="openBuscarMedicamento()">
-                    <v-icon small>mdi-plus</v-icon>
-                </v-btn>
-
-                <v-btn icon small class="mx-3" @click="openBuscarPaquetes()" title="Paquetes">
-                    <v-icon small>mdi-package</v-icon>
-                </v-btn>
-
-                <BuscadorExamen
+                <BuscadorServMed class="ml-3"
                     :TienePaquetes="true"
                     :IdFarmacia="8"
                     :IdPuntoCarga="this.form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     @click:row="handleBuscar"
+
+                    title="Farmacia"
                 />
 
                 <v-spacer></v-spacer>

@@ -98,13 +98,15 @@ export default {
         },
 
         updateItem({action, item, index}){
+
             if(action=='create'){
                 this.diagnosticos.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.diagnosticos.findIndex(item => item.IdDiagnostico == item.IdDiagnostico && item.IdEvolucion == this.IdEvolucion)
+                const foundIndex = this.diagnosticos.findIndex(x => x.IdEvolucionDiagnostico == item.IdEvolucionDiagnostico && item.IdEvolucion == this.IdEvolucion)
                 this.diagnosticos.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.diagnosticos.findIndex(item => item.IdDiagnostico == item.IdDiagnostico && item.IdEvolucion == this.IdEvolucion)
+                const foundIndex = this.diagnosticos.findIndex(x => x.IdEvolucionDiagnostico == item.IdEvolucionDiagnostico && item.IdEvolucion == this.IdEvolucion)
+                console.log('foundIndex', foundIndex)
                 this.diagnosticos.splice(foundIndex, 1, item)
             }
         },

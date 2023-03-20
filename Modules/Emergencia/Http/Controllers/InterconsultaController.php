@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -10,6 +11,7 @@ use Modules\Emergencia\Http\Resources\InterconsultaResource;
 use Modules\Emergencia\Models\Interconsulta;
 use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Requests\InterconsultaRespuestaRequest;
+use Modules\Emergencia\Http\Resources\InterEspecialidadProgramadResource;
 
 class InterconsultaController extends Controller
 {
@@ -121,5 +123,29 @@ class InterconsultaController extends Controller
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function especialidadesProgramadas(Request $request)
+    {
+        $programaciones = ProgramacionMedica::with([
+            'Medico.Empleado',
+            'Especialidad',
+        ])->whereDate('Fecha', $request->fecha)->get();
+
+        $medicos = $programaciones->unique('Medico.IdMedico')->pluck('Medico')->sortBy('IdMedico')->values();
+
+        $especialidades = $programaciones->unique('Especialidad.IdEspecialidad')->pluck('Especialidad')->sortBy('IdEspecialidad')->values();
+
+        $interconsultas = Interconsulta::whereDate('FechaSolicitud', $request->fecha)->get();
+
+
+        foreach($especialidades as $especialidad){
+            $especialidad->interconsultas = $interconsultas->where('IdEspecialidadSolicitada', $especialidad->IdEspecialidad);
+            // $medicos = $programaciones->where('IdEspecialidad', $especialidad->IdEspecialidad);
+            // $especialidad->medicos = $medicos;
+            // $especialidad->programaciones = $programaciones->where('IdEspecialidad', $especialidad->IdEspecialidad);
+        }
+
+        return InterEspecialidadProgramadResource::collection($especialidades);
     }
 }

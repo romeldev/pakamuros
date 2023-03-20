@@ -5,6 +5,7 @@ namespace Modules\Emergencia\Http\Controllers;
 use App\Services\Jasper;
 use App\Services\SISFiliacionService;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\AtencionEmerHosp;
 use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\SIGHGalen\EdadDemo;
 use App\SIGH\Models\Common\Autogenerado;
@@ -13,7 +14,9 @@ use App\SIGH\Models\Common\CamaMovimiento;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\DiagnosticoHis;
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Episodio;
 use App\SIGH\Models\Common\EpisodioDetalle;
+use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\EvolucionDieta;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\MedicoEspecialidad;
@@ -50,6 +53,7 @@ use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\RecetaM;
 use App\SIGH\Models\Common\RecetaP;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
+use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteFarmDetalle;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteServ;
@@ -57,6 +61,7 @@ use App\SIGH\Models\Facturacion\CatalogoPaqueteServDetalle;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\DietaConsistencia;
 use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\EstadoCuenta;
 use App\SIGH\Models\Maestra\Sexo;
 use Modules\Emergencia\Models\Interconsulta;
@@ -64,39 +69,64 @@ use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Support\Facades\Http;
 use Modules\Emergencia\Events\NuevaSolicitudInterconsulta;
 use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Models\SIS\SISFuaAtencion;
 use App\SIGH\Negocios\AtencionAdmin;
 use Carbon\Carbon;
 use Modules\Emergencia\Events\HandleInterconsulta;
 
 class TestController extends Controller
 {
+
     public function index(Request $request)
     {
-        // buscar medicamentos por farmacia
+        $data = Servicio::all();
 
-        $IdFarmacia = 8;
+        dd($data->toArray());
+
+    }
+
+    public function programacionCE(Request $request)
+    {
+
+        $programacion = ProgramacionMedica::with([
+            'Medico.Empleado',
+            'Especialidad',
+        ])->whereDate('Fecha', '2023-02-02')->get();
+
+        $medicos = $programacion->unique('Medico.IdMedico')->pluck('Medico')->sortBy('IdMedico')->values();
+
+        $especialidades = $programacion->unique('Especialidad.IdEspecialidad')->pluck('Especialidad')->sortBy('IdEspecialidad')->values();
+
+        foreach($especialidades as $especialidad){
+
+            $medicos = $programacion->where('IdEspecialidad', $especialidad->IdEspecialidad);
+
+            dd($medicos);
+
+            $especialidad->medicos = $medicos;
+
+            $especialidad->programaciones = $programacion->where('IdEspecialidad', $especialidad->IdEspecialidad);
+        }
 
 
-        $medicamentos = CatalogoBienInsumo::where('Nombre', 'like', '%amoxicilina%')
-        ->whereHas('saldos', function($query) use($IdFarmacia) {
-            return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
-                return $query->where([
-                    'idTipoLocales' => 'F',
-                    'idAlmacen' => $IdFarmacia,
-                ]);
-            });
-        })
-        ->with(['saldos' => function($query) use($IdFarmacia) {
-            return $query->where('cantidad', '>', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
-                return $query->where([
-                    'idTipoLocales' => 'F',
-                    'idAlmacen' => $IdFarmacia,
-                ]);
-            });
-        }])
-        ->get();
+        return view('enfermeria::test', compact('especialidades'));
+    }
 
-        dd($medicamentos->toArray());
+    public function devFua(Request $request)
+    {
+        $fuaAtencion = SISFuaAtencion::with([
+            'atencion',
+            'fuaAtencionDIA',
+            'fuaAtencionINS',
+            'fuaAtencionMED',
+            'FuaAtencionPRO',
+            'fuaAtencionSMI',
+        ])
+        ->find('410388') // de emergencia cono todos datos fua
+        // ->find('366029')
+        ;
+
+        dd($fuaAtencion->toArray());
     }
 
     public function buscarCuentasEmergSinAltaYVariasEstancias()

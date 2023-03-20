@@ -74,7 +74,14 @@
                     <v-btn color="grey dark-1" dark @click="onClear()"
                         v-if="['create', 'edit', 'show'].includes(action)">Limpiar</v-btn>
 
-                    <v-btn color="info" v-if="form.IdEvolucion" @click="printEvolucion()">Historia</v-btn>
+                    <v-btn
+                        color="info"
+                        v-if="form.IdEvolucion"
+                        @click="printEvolucion()"
+                        title="Imprimir evolucion"
+                    >
+                        <v-icon>mdi-printer</v-icon>
+                    </v-btn>
 
                     <v-spacer></v-spacer>
 
@@ -121,6 +128,9 @@
                 v-if="tab=='tab-interconsultas'"
                 :readMode="inReadMode"
                 :IdEvolucion="form.IdEvolucion"
+                :IdAtencion="form.IdAtencion"
+                :IdServicio="form.IdServicio"
+                :IdPaciente="atencion.IdPaciente"
             />
         </v-scroll-x-transition>
     </div>

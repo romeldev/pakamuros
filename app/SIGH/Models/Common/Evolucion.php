@@ -52,6 +52,7 @@ class Evolucion extends ModelBase {
         'IdMedico' => 'integer',
         'Fecha' => 'datetime',
         'Secuencia' => 'integer',
+        'Prescripcion' => 'array',
     ];
 
     public function servicio()
@@ -79,6 +80,47 @@ class Evolucion extends ModelBase {
         return $this->hasMany(RecetaFarm::class, 'IdEvolucion', 'IdEvolucion');
     }
 
+    public function evolucionRecetasFarmDetalles()
+    {
+        return $this->hasManyThrough(
+            RecetaDetalleFarm::class,
+            RecetaFarm::class,
+            'IdEvolucion',
+            'IdRecetaFarm',
+            'IdEvolucion',
+            'IdRecetaFarm'
+
+        );
+    }
+
+    public function recetasDetallesFarm()
+    {
+        return $this->hasManyThrough(
+            RecetaDetalleFarm::class,
+            RecetaFarm::class,
+            'IdEvolucion',  // Foreign key on the RecetaFarm table
+            'idReceta',     // Foreign key on the RecetaDetalleFarm table
+            'IdEvolucion',  // Local key on the Evolucion table
+            'idReceta'      // Local key on the RecetaFarm table
+        )
+        ->where('recetaCabecera.IdPuntoCarga', 5)
+        ;
+    }
+
+    public function recetasDetallesServ()
+    {
+        return $this->hasManyThrough(
+            RecetaDetalleServ::class,
+            RecetaServ::class,
+            'IdEvolucion',  // Foreign key on the RecetaFarm table
+            'idReceta',     // Foreign key on the RecetaDetalleFarm table
+            'IdEvolucion',  // Local key on the Evolucion table
+            'idReceta'      // Local key on the RecetaFarm table
+        )
+        ->where('recetaCabecera.IdPuntoCarga', '<>', 5)
+        ;
+    }
+
     public function evolucionRecetasServ()
     {
         return $this->hasMany(RecetaServ::class, 'IdEvolucion', 'IdEvolucion');
@@ -95,6 +137,11 @@ class Evolucion extends ModelBase {
     }
 
     public function evolucionInterconsultas()
+    {
+        return $this->hasMany(Interconsulta::class, 'IdEvolucion', 'IdEvolucion');
+    }
+
+    public function interconsultas()
     {
         return $this->hasMany(Interconsulta::class, 'IdEvolucion', 'IdEvolucion');
     }
@@ -131,13 +178,13 @@ class Evolucion extends ModelBase {
         $this->EFGenitourinario = $request->EFGenitourinario;
         $this->EFLocomotor = $request->EFLocomotor;
         $this->Otros = $request->Otros;
-        $this->Evolucion = $request->Evolucion;
 
         $this->Motivo = $request->Motivo;
         $this->TiempoEnfermedad = $request->TiempoEnfermedad;
         $this->Relato = $request->Relato;
         $this->Antecedentes = $request->Antecedentes;
         $this->Secuencia = $request->Secuencia;
+        $this->Prescripcion = $request->Prescripcion;
 
         $this->save();
         // dd('evolucion', $this->toArray(), $request->EFNeurologico);

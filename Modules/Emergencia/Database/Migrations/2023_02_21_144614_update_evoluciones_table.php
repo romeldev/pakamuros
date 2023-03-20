@@ -19,6 +19,7 @@ class UpdateEvolucionesTable extends Migration
             $table->text('Relato')->nullable();
             $table->text('Antecedentes')->nullable();
             $table->integer('Secuencia')->nullable();
+            $table->text('Prescripcion')->nullable();
         });
     }
 
@@ -35,6 +36,7 @@ class UpdateEvolucionesTable extends Migration
             $table->dropColumn('Relato');
             $table->dropColumn('Antecedentes');
             $table->dropColumn('Secuencia');
+            $table->dropColumn('Prescripcion');
         });
     }
 }

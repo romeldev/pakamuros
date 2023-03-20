@@ -17,7 +17,7 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- Buscar -->
-                    <v-col cols="12">
+                    <v-col cols="12" v-if="readonly==false">
                         <BuscadorDiagnostico ref="BuscadorDiagnostico" @selected="selectDx" />
                     </v-col>
 

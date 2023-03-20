@@ -5,7 +5,7 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }} - {{ _puntoCarga.Descripcion }}
 
-                <BuscadorExamen class="ml-3"
+                <BuscadorServMed class="ml-3"
                     :TienePaquetes="_puntoCarga.TienePaquetes||false"
                     :IdPuntoCarga="form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"

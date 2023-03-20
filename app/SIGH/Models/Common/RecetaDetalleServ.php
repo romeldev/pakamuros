@@ -56,6 +56,11 @@ class RecetaDetalleServ extends ModelSIGH {
         return $this->belongsTo(Receta::class, 'idReceta', 'idReceta');
     }
 
+    public function recetaServ()
+    {
+        return $this->belongsTo(RecetaServ::class, 'idReceta', 'idReceta');
+    }
+
     public function item()
     {
         return $this->belongsTo(CatalogoServicio::class, 'idItem', 'IdProducto');

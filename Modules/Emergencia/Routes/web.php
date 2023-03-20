@@ -63,6 +63,11 @@ Route::prefix('emergencia')->group(function() {
     //ALTA
     Route::put('/atenciones/{atencion}/alta', 'AtencionController@saveAlta');
     Route::delete('/atenciones/{atencion}/alta', 'AtencionController@deleteAlta');
+    Route::get('/atenciones/{atencion}/epicrisis', 'AtencionController@generaEpicrisis');
+
+    //PRE-ALTA
+    Route::get('/atenciones/{atencion}/prealta', 'AtencionController@getPreAlta');
+    Route::put('/atenciones/{atencion}/prealta', 'AtencionController@savePreAlta');
 
     // CONSUTA EMERGENCIA
     Route::get('/atenciones/{atencion}/consulta-emergencia', 'AtencionController@getConsultaEmergencia');
@@ -121,7 +126,7 @@ Route::prefix('emergencia')->group(function() {
 
     Route::get('/evoluciones/{evolucion}/historia', 'EvolucionController@historia');
 
-    Route::get('/evoluciones/historial/prescripciones', 'EvolucionController@historialPrescripciones');
+    Route::put('/evoluciones/{evolucion}/prescripcion', 'EvolucionController@savePrescripcion');
 
     Route::post('/evolucion-prescripciones', 'EvolucionPrescripcionController@storeMany');
 
@@ -138,6 +143,8 @@ Route::prefix('emergencia')->group(function() {
     // INTERCONSULTAS
     Route::apiResource('/interconsultas', 'InterconsultaController');
     Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
+    
+    Route::get('/interconsultas/especialidades/programadas', 'InterconsultaController@especialidadesProgramadas');
 
     // REPORTES
     Route::get('reporte/atencion-ingresos', 'ReporteController@atencionIngresos');
