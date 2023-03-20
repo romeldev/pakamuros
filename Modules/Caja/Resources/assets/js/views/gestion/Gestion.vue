@@ -55,7 +55,7 @@
         </v-card-title>
         <v-card-text class="py-1">
             <c-simple-data-table @dblclick:row="openDoc" :apiResource="apiResource" :filters="filters"
-                :donwload.sync="donwload" height="60vh" :headers="headers" ref="dataRef">
+                :donwload.sync="donwload" height="75vh" :headers="headers" ref="dataRef">
                 <template slot="estadoComprobante_text" slot-scope="{ item }">
                     <v-chip :color="estadoColor(item)" x-small>{{
                         item.estadoComprobante_text

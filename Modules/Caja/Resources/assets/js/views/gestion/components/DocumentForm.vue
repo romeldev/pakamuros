@@ -7,6 +7,9 @@
                         :errorMessages="form.errors.get('IdCuentaAtencion')" ref="nroCuentaRef" :disabled="disables.cuenta"
                         @selected="handlerNroCuenta($event)"></SearchNroCuenta>
                 </div>
+                <div>
+                    <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion" show-open-btn />
+                </div>
                 <v-spacer></v-spacer>
                 <v-btn elevation="0" x-small fab @click="close" color="error" title="Cerrar">
                     <v-icon color="white">mdi-close</v-icon>
@@ -438,6 +441,10 @@ export default {
             this.form.RUC = paciente.NroDocumento;
             this.form.RazonSocial = paciente.ApellidosNombres;
         },
+        searchDocEq(docId) {
+            let doc_type = this.meta['tipos_documento'].find(x => x.value == docId);
+
+        },
         searchPerson(event) {
             this.loadingPerson = true;
             this.clearPerson();
@@ -642,6 +649,22 @@ export default {
             }).catch((error) => {
                 this.$store.dispatch("SHOW_ERROR", error);
             });
+        },
+        async consultaFiliacionSis() {
+            try {
+                this.form.Filiacion = {}
+                this.loadingFiliacion = true
+
+                this.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorDocumento'
+                this.$refs.ConsultaFiliacion.form.TipoDocumento = this.form.IdDocIdentidad
+                this.$refs.ConsultaFiliacion.form.NroDocumento = this.form.NroDocumento
+                await this.$refs.ConsultaFiliacion.getData();
+                this.$refs.ConsultaFiliacion.clickAccept();
+            } catch (error) {
+                this.$toast('error', 'Error al consultar la filiacion.')
+            } finally {
+                this.loadingFiliacion = false
+            }
         },
     },
 };
