@@ -217,7 +217,7 @@ class LabCommonController extends Controller
         // 0 = Anulado, 1 = Atendido, 2 = Registrado;
         $IdLabEstado = 2;
         $nroMov = $this->RegistrarMovimiento($MovTipo, $IdTipoConcepto, $IdUsuario, $IdLabEstado,$search->idPtoCarga);
-        Auditoria::RegistrarVSIGH($IdUsuario, 'A', $nroMov, 'LabMovimiento', 1312, $request->ip(), '');
+        //Auditoria::RegistrarVSIGH($IdUsuario, 'A', $nroMov, 'LabMovimiento', 1312, $request->ip(), '');
     }
     //privates
     private function ServiciosSeleccionarPorId(Int $id)

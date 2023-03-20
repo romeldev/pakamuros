@@ -7,6 +7,7 @@ use App\Http\Controllers\Facturacion\IntegracionFacturacionFarmaciaController;
 use App\Jobs\NuevoComprobante;
 use App\Jobs\NuevoComprobanteFarmacia;
 use App\Models\Atencion;
+use App\Models\Auditoria;
 use App\Models\Facturacion\FarmMovimiento;
 use App\Models\Facturacion\FarmMovimientoDetalle;
 use App\Models\Facturacion\FarmMovimientoVenta;
@@ -213,7 +214,7 @@ class DocumentController extends Controller
                 $factControl->save();
                 $job = new NuevoComprobante($comprobante->IdComprobantePago);
                 dispatch($job);
-            } else{
+            } else {
                 //FactOrdenServicioAgregar1
                 $ordenSrv = new FactOrdenServicio();
                 $ordenSrv->IdPuntoCarga = 99;
@@ -271,7 +272,7 @@ class DocumentController extends Controller
 
                 $job = new NuevoComprobante($comprobante->IdComprobantePago);
                 dispatch($job);
-             }
+            }
             $nrocomprobante++;
             $newNroCompro = cajaDocNumeroFormat($nrocomprobante);
             Documento::incrementCorrelativo($request->idCaja, $request->IdTipoComprobante, $request->NroSerie, $newNroCompro);
@@ -279,6 +280,7 @@ class DocumentController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
+        Auditoria::RegistrarVSIGH('CajaComprobantesPago',  $comprobante->IdComprobantePago, $idEmpleado, 'A', $comprobante->RazonSocial, 702);
         DB::connection('sigh')->commit();
         return response()->json($comprobante);
     }

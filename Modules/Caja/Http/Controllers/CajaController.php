@@ -5,6 +5,7 @@ namespace Modules\Caja\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionController;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionFarmaciaController;
+use App\Models\Auditoria;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaComprobantePago;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
@@ -192,6 +193,7 @@ class CajaController extends Controller
         $newApertura->IdCajero = $cajeroId;
         $newApertura->IdTurno = $turnoId;
         $newApertura->save();
+        Auditoria::RegistrarVSIGH('CajaGestion',  $newApertura->IdGestionCaja);
         return response()->json(new GestionResource($newApertura));
     }
 
@@ -215,6 +217,7 @@ class CajaController extends Controller
         $aperturado->EstadoLote = 'C';
         $aperturado->TotalCobrado = $totalCobrado;
         $aperturado->save();
+        Auditoria::RegistrarVSIGH('CajaGestion',  $aperturado->IdGestionCaja, $cajeroId, 'M', );
         return response()->json("Caja cerrada satisfactoriamente");
     }
 }
