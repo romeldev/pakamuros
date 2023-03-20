@@ -52,4 +52,9 @@ class Caja extends Model
     {
         return DB::connection("sqlsrv_sigh")->select("exec CajaCajaSeleccionarTodos");
     }
+
+    public function documentos()
+    {
+        return $this->hasMany(Documento::class, 'IdCaja');
+    }
 }

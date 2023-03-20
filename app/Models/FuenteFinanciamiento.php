@@ -11,6 +11,10 @@ class FuenteFinanciamiento extends Model
     protected $primaryKey = 'IdFuenteFinanciamiento';
     protected $connection = 'sqlsrv_sigh';
 
+    protected $casts = [
+        'IdTipoFinanciamiento' => 'integer',
+    ];
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->OrderBY('Descripcion')->get()->transform(function ($item) {

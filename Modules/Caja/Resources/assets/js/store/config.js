@@ -1,3 +1,4 @@
+import store from '@/config/store/index'
 export default {
     namespaced: true,
     state: () => ({
@@ -6,7 +7,8 @@ export default {
         cajas: [],
         turnos: [],
         metaCRUDComprobante: [],
-        syncCRUDComprobante: false
+        syncCRUDComprobante: false,
+        servicios: [],
     }),
     mutations: {
         SET_DEFAULT_PRINTER(state, value) {
@@ -21,18 +23,36 @@ export default {
         SET_CRUD_COMPROBANTE(state, value) {
             state.metaCRUDComprobante = value;
         },
+        SET_SERVICIOS(state, value) {
+            state.servicios = value;
+        },
         SET_TURNOS(state, value) {
             state.turnos = value;
         }
     },
     actions: {
-        FETCH_TO_COMMON: async ({ commit }, {service, params = {}}) => {
+        FETCH_TO_COMMON: async ({ dispatch }, values) => {
             let { FETCH } = providers;
-            return FETCH['FETCH_TO_COMMON']('/caja/common', service, params);
+            let service = values;
+            let params = {};
+            if (typeof values === 'object') {
+                service = values.service;
+                params = values.params;
+            }
+            return new Promise((resolve, reject) => {
+                FETCH['FETCH_TO_COMMON']('/caja/common', service, params)
+                    .then((response) => {
+                        resolve(response);
+                    })
+                    .catch((error) => {
+                        store.dispatch("SHOW_ERROR", error);
+                        reject(error);
+                    });
+            });
         },
         FETCH_OPENING_CRUD: async ({ commit, dispatch }) => {
             try {
-                let { data } = await dispatch('FETCH_TO_COMMON', {service: 'getMetaCRUDApertura'});
+                let { data } = await dispatch('FETCH_TO_COMMON', "getMetaCRUDApertura");
                 commit('SET_CAJAS', data.cajas);
                 commit('SET_TURNOS', data.turnos);
                 return data;
@@ -45,7 +65,7 @@ export default {
                 if (state.syncCRUDComprobante) {
                     return state.metaCRUDComprobante;
                 }
-                let { data } = await dispatch('FETCH_TO_COMMON', {service: 'getMetaCRUDComprobante'});
+                let { data } = await dispatch('FETCH_TO_COMMON', "getMetaCRUDComprobante");
                 commit('SET_SYNC_CRUD_COMPROBANTE', true);
                 commit('SET_CRUD_COMPROBANTE', data);
                 return data;
@@ -53,14 +73,19 @@ export default {
                 return null;
             }
         },
-        FETCH_ESTADO_CAJA: async ({ commit, dispatch }) => {
+        FETCH_SERVICIOS: async ({ commit, dispatch, state }) => {
             try {
-                let { FETCH } = providers;
-                let { data } = await dispatch('FETCH_TO_COMMON', {service: 'getMetaEstadoCaja'});
+                if (state.servicios.length > 0) {
+                    return state.servicios;
+                }
+                let { data } = await dispatch('FETCH_TO_COMMON', "getCatalogoServicios");
+                data = data.sort((a, b) => (a.Nombre > b.Nombre ? 1 : -1));
+                commit('SET_SERVICIOS', data);
+                return data;
             } catch (error) {
                 return null;
             }
-        }
+        },
     },
     getters: {
         GET_DEFAULT_PRINTER(state) {
@@ -77,6 +102,9 @@ export default {
         },
         GET_TURNOS(state) {
             return state.turnos;
-        }
+        },
+        GET_SERVICIOS(state) {
+            return state.servicios;
+        },
     }
 }

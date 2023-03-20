@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Models\Farmacia;
+namespace Modules\Farmacia\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class FarmTipoSalidaBienInsumo extends Model
+class TipoSalidaBienInsumo extends Model
 {
     protected $primaryKey   = "idTipoSalidaBienInsumo";
     protected $connection   = "sqlsrv_sigh";

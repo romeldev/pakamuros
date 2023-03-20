@@ -10,5 +10,23 @@ class TipoComprobante extends ModelSIGH
     public $incrementing    = false;
     protected $primaryKey   = 'IdTipoComprobante';
 
+    protected $casts = [
+        'IdTipoComprobante' => 'integer',
+    ];
 
+    public function scopeDisplaySelect($query)
+    {
+        return $query->orderBy('Descripcion')
+            ->get()->transform(function ($row) {
+                return [
+                    'value' => $row->IdTipoComprobante,
+                    'text' => $row->Descripcion
+                ];
+            });
+    }
+
+    public function getDescripcionAttribute($value)
+    {
+        return trim(strtoupper($value));
+    }
 }

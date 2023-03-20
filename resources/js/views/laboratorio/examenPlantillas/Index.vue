@@ -181,6 +181,7 @@ export default {
           sortable: false,
           value: "IdExamenPlantilla",
         },
+        { text: "CPT", value: "codigo" },
         { text: "Descripcion", value: "Descripcion" },
         { text: "Estado", value: "Estado" },
         { text: "Area", value: "Nombre" },

@@ -72,24 +72,24 @@
                 <tr>
                     <td>Imprimir formato 50mm</td>
                     <td>
-                        <template v-if="comprobante.urlEmisionFactControl">
-                          <a :href="`${comprobante.urlEmisionFactControl}/ticket_50`" target="_blank">Click aquí</a>
+                        <template v-if="comprobante.UrlEmisionFactControl">
+                          <a :href="`${comprobante.UrlEmisionFactControl}/ticket_50`" target="_blank">Click aquí</a>
                         </template>
                     </td>
                 </tr>
                 <tr>
                     <td>Imprimir formato 80MM</td>
                     <td>
-                        <template v-if="comprobante.urlEmisionFactControl">
-                          <a :href="`${comprobante.urlEmisionFactControl}/ticket`" target="_blank">Click aquí</a>
+                        <template v-if="comprobante.UrlEmisionFactControl">
+                          <a :href="`${comprobante.UrlEmisionFactControl}/ticket`" target="_blank">Click aquí</a>
                         </template>
                     </td>
                 </tr>
                 <tr>
                     <td>Imprimir formato A4</td>
                     <td>
-                        <template v-if="comprobante.urlEmisionFactControl">
-                          <a :href="`${comprobante.urlEmisionFactControl}/a4`" target="_blank">Click aquí</a>
+                        <template v-if="comprobante.UrlEmisionFactControl">
+                          <a :href="`${comprobante.UrlEmisionFactControl}/a4`" target="_blank">Click aquí</a>
                         </template>
                     </td>
                 </tr>
@@ -137,15 +137,15 @@
                     </tr>
                     <tr>
                         <td>Comprobante</td>
-                        <td>{{ notaCredito.data.number }}</td>
+                        <td>{{ comprobante.NotaCreditoNumero }}</td>
                     </tr>
                     <tr>
                         <td>Archivo generado para SUNAT</td>
-                        <td>{{ notaCredito.data.filename }}</td>
+                        <td>{{ comprobante.NotaCreditoFilename }}</td>
                     </tr>
                     <tr>
                         <td>Imprimir formato 50mm</td>
-                        <td><a :href="notaCredito.url+'print/document/'+notaCredito.data.external_id+'/ticket_50'" target="_blank">Click aquí</a></td>
+                        <td><a :href="comprobante.NotaCreditoUrl+'/ticket_50'" target="_blank">Click aquí</a></td>
                     </tr>
                 </table>
             </div>
@@ -181,17 +181,11 @@ export default {
             NroDocumento: '',
             RazonSocial: '',
             Total: '',
-            urlEmisionFactControl: '',
+            UrlEmisionFactControl: '',
+            NotaCreditoNumero: null,
+            NotaCreditoFilename: null,
+            NotaCreditoUrl: null,
         },
-        notaCredito: {
-            data: {
-                number: '',
-                filename: '',
-                external_id: '',
-                hash: '',
-            },
-            url: ''
-        }
     }),
     created() {
         this.cargarCampos();
@@ -248,7 +242,7 @@ export default {
                         this.toastSuccess("Comprobante identificado satisfactoriamente");
                     } else {
                         if (data.data && data.data.respuesta) {
-                            this.notaCredito = data.data.respuesta;
+                            this.comprobante = data.data.respuesta;
                             this.mostrarFragmentoPagina = 3;
                         }
                         this.toastError(data.message);
@@ -288,7 +282,7 @@ export default {
                 })
                     .then(({data}) => {
                         if (data.status === 200) {
-                            this.notaCredito = data.resultado;
+                            this.comprobante = data.resultado;
                             this.mostrarFragmentoPagina = 3;
                             this.toastSuccess(data.message);
                         } else {

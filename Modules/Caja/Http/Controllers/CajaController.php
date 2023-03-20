@@ -5,6 +5,7 @@ namespace Modules\Caja\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionController;
 use App\Http\Controllers\Facturacion\IntegracionFacturacionFarmaciaController;
+use App\Models\Auditoria;
 use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaComprobantePago;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
@@ -12,6 +13,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Http\Requests\AperturaRequest;
+use Modules\Caja\Http\Resources\ComprobanteDocResource;
 use Modules\Caja\Http\Resources\GestionResource;
 use Modules\Caja\Models\CajaDevoluciones;
 use Modules\Caja\Models\CajaGestion;
@@ -42,6 +44,7 @@ class CajaController extends Controller
             $serie          = strtoupper($request->serie);
             $correlativo    = str_pad($request->correlativo, 6, "0", STR_PAD_LEFT);
             $comprobante    = CajaComprobantePago::where('NroSerie', $serie)->where(DB::raw("RTRIM(NroDocumento)"), $correlativo)->first();
+            $comprobante = new ComprobanteDocResource($comprobante);
 
             if ($comprobante) {
                 if ($comprobante->IdEstadoComprobante == 4) {
@@ -50,11 +53,11 @@ class CajaController extends Controller
                 } else {
                     $factControl = $comprobante->facturacionElectronicaAnulada;
                     if ($factControl && $factControl->respuesta) {
-                        $respuesta = json_decode($factControl->respuesta);
+                        $respuesta = $factControl->respuesta;
                         // Agregar URL del sitio web
                         $configuracion      = app('config')->get('facturacion');
                         $respuesta->url = $configuracion['url'];
-                        return response()->json(['data' => ['respuesta' => $respuesta], 'status' => 500, 'message' => "El comprobante ya ha sido anulado/devuelto."]);
+                        return response()->json(['data' => ['respuesta' => $comprobante], 'status' => 500, 'message' => "El comprobante ya ha sido anulado/devuelto."]);
                     }
                     throw new \Exception("El comprobante ya ha sido anulado/devuelto.");
                 }
@@ -103,7 +106,7 @@ class CajaController extends Controller
                 $cajaDevolucion->montoDevuelto = $objComprobante->Total;
                 $cajaDevolucion->montoTotal = $objComprobante->Total;
                 $cajaDevolucion->idUsuario = $idCajero;
-                $cajaDevolucion->fechaDevolucion = dateFormat(Carbon::now(), 'd-m-Y H:i:s');
+                $cajaDevolucion->fechaDevolucion = Carbon::now()->format('d-m-Y H:i:s');
                 $cajaDevolucion->motivo = $motivoNota;
                 $cajaDevolucion->IdGestionCaja = $idGestionCaja;
                 $cajaDevolucion->IdEstadoComprobante = $objComprobante->IdEstadoComprobante;
@@ -114,11 +117,14 @@ class CajaController extends Controller
                 $factEmisionControl = HGJFacturacionElectronicaControl::where('idComprobantePago', $idComprobantePago)->first();
                 $factAnulacionControl = $factEmisionControl->replicate();
                 $factAnulacionControl->tipo_operacion = 2;
-                $factAnulacionControl->fecha = dateFormat(Carbon::now(), 'd-m-Y H:i:s');
+                $factAnulacionControl->fecha = Carbon::now()->format('d-m-Y H:i:s');
                 $factAnulacionControl->respuesta = json_encode($respuesta);
                 $factAnulacionControl->save();
+                //refresh
+                $objComprobante->fresh();
+                $comprobante = new ComprobanteDocResource($objComprobante);
 
-                return ['status' => 200, 'message' => "Nota de crédito generada satisfactoriamente", 'resultado' => $respuesta];
+                return ['status' => 200, 'message' => "Nota de crédito generada satisfactoriamente", 'resultado' => $comprobante];
             } else {
                 $mensaje = $respuesta->message ?? '';
                 throw new \Exception("Ha ocurrido un error al momento de generar la nota de crédito. Contactar con el área de Informática. Error: $mensaje");
@@ -187,6 +193,7 @@ class CajaController extends Controller
         $newApertura->IdCajero = $cajeroId;
         $newApertura->IdTurno = $turnoId;
         $newApertura->save();
+        Auditoria::RegistrarVSIGH('CajaGestion',  $newApertura->IdGestionCaja);
         return response()->json(new GestionResource($newApertura));
     }
 
@@ -210,6 +217,7 @@ class CajaController extends Controller
         $aperturado->EstadoLote = 'C';
         $aperturado->TotalCobrado = $totalCobrado;
         $aperturado->save();
+        Auditoria::RegistrarVSIGH('CajaGestion',  $aperturado->IdGestionCaja, $cajeroId, 'M', );
         return response()->json("Caja cerrada satisfactoriamente");
     }
 }

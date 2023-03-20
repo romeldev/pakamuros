@@ -4,14 +4,13 @@ namespace App\Models\Facturacion;
 
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Farmacia\FarmTipoConcepto;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
 
-class FarmMovimiento extends Model
+class FarmMovimiento extends ModelSIGH
 {
     use Compoships;
-    protected $connection   = "sqlsrv_sigh";
     protected $table        = "farmMovimiento";
     public $incrementing    = false;
     public $timestamps      = false;
@@ -36,11 +35,15 @@ class FarmMovimiento extends Model
         "idEstadoMovimiento"
     ];
 
+    protected $casts = [
+        "fechaCreacion" => "datetime",
+    ];
+
     public static function movimientoVentas($mov_numero)
     {
         return DB::connection("sqlsrv_sigh")->table("farmMovimientoVentas")
-        ->where('movNumero',$mov_numero)
-        ->first();
+            ->where('movNumero', $mov_numero)
+            ->first();
     }
     public static function detallesMovimientoVentas($mov_numero)
     {

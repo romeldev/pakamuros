@@ -11,6 +11,11 @@ export default [
         component: require('./views/odonto/Index').default,
     },
     {
+        path: "/spa/ce/ordenes",
+        name: "ce.ordenes",
+        component: require('./views/ordenes/Index').default,
+    },
+    {
         path: "/spa/ce/triajes",
         name: "ce.triajes",
         component: require('./views/triajes.vue').default,

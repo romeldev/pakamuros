@@ -26,6 +26,24 @@ export const notification = {
         ADD_NOTIFICATION({ commit }, value) {
             commit("SET_ADD_NOTIFICATION", value);
         },
+        PROCESS_MESSAGE({ dispatch }, message) {
+            if (typeof message === 'object') {
+                if (message.hasOwnProperty('response') && message.response.hasOwnProperty('data')
+                    && message.response.data.hasOwnProperty('message')) {
+                    return message.response.data.message;
+                }
+                if (message.hasOwnProperty('response') && message.response.hasOwnProperty('data')) {
+                    return message.response.data;
+                }
+                if (message.hasOwnProperty('message')) {
+                    return message.message;
+                }
+                if (message.hasOwnProperty('error')) {
+                    return message.error;
+                }
+            }
+            return message;
+        },
         SWAL_MESSAGE({ commit }, { message, title = "Advertencia!", icon = "warning" }) {
             Swal.fire({
                 title: title,
@@ -63,18 +81,21 @@ export const notification = {
                 }
             });
         },
-        SHOW_SUCCESS({ dispatch }, { message }) {
+        SHOW_SUCCESS: async ({ dispatch }, message) => {
+            message = await dispatch("PROCESS_MESSAGE", message);
             dispatch("TOASTR_MESSAGE", {
                 message: message,
             });
         },
-        SHOW_ERROR({ dispatch }, { message }) {
+        SHOW_ERROR: async ({ dispatch }, message) => {
+            message = await dispatch("PROCESS_MESSAGE", message);
             dispatch("TOASTR_MESSAGE", {
                 message: message,
                 icon: "error",
             });
         },
-        SHOW_WARNING({ dispatch }, { message }) {
+        SHOW_WARNING: async ({ dispatch }, message) => {
+            message = await dispatch("PROCESS_MESSAGE", message);
             dispatch("TOASTR_MESSAGE", {
                 message: message,
                 icon: "warning",

@@ -25,7 +25,15 @@ class Form extends BaseForm {
         super.clear()
         this.progress = null
     }
+
     innerAssignForm(needle) {
+        var that = Object.assign({}, this.data());
+        var clone = Object.assign({}, needle);
+        that.inner_assign(clone);
+        super.fill(that);
+    }
+
+    fillInnerJoin(needle) {
         var that = Object.assign({}, this.data());
         var clone = Object.assign({}, needle);
         that.inner_assign(clone);

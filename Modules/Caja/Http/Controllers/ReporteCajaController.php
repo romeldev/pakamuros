@@ -214,8 +214,8 @@ class ReporteCajaController extends Controller
         $productos = GestionCajaProductosView::
         where('IdGestionCaja', $idCajaGestion)
             ->where('IdEstadoComprobante', 4)
-            ->groupBy('Codigo', 'NombreProducto', 'Cantidad', 'PrecioUnitario', 'TipoOrigen')
-            ->select('Codigo', 'NombreProducto', DB::raw('sum(cantidad) as Cantidad'), 'PrecioUnitario', 'TipoOrigen')
+            ->groupBy('Codigo', 'NombreProducto', 'Cantidad', 'PrecioUnitario', 'TipoOrigen','Exoneraciones')
+            ->select('Codigo', 'NombreProducto', DB::raw('sum(cantidad) as Cantidad'), 'PrecioUnitario', 'TipoOrigen','Exoneraciones')
             ->orderBy('TipoOrigen', 'desc')->get();
         $productosColeccion = $productos->groupBy('TipoOrigen');
 

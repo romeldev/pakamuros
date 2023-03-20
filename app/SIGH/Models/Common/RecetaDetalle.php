@@ -13,7 +13,7 @@ use Awobaz\Compoships\Compoships;
 class RecetaDetalle extends ModelSIGH {
 
     use Compoships;
-    
+
     protected $table = 'RecetaDetalle';
 
     protected $primaryKey = null;
@@ -97,5 +97,9 @@ class RecetaDetalle extends ModelSIGH {
     public function estadoDetalle()
     {
         return $this->belongsTo(RecetaEstadoDetalle::class, 'idEstadoDetalle', 'idEstadoDetalle')->withDefault();
+    }
+
+    public function detalleItem(){
+        return $this->hasOne(RecetaDetalleItem::class, ['idReceta', 'idItem'], ['idReceta', 'idItem']);
     }
 }

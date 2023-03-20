@@ -27,6 +27,7 @@ class IngresosResource extends JsonResource
             "IdCamaEgreso" => $this->IdCamaEgreso,
             "IdCondicionAlta" => $this->IdCondicionAlta,
             "IdMedicoIngreso" => $this->IdMedicoIngreso,
+            "MedicoIngresoText" => $this->medico_text,
             "IdPaciente" => $this->IdPaciente,
             "PacienteFullName" => $pacienteText,
             "FechaNacimiento" => $this->FechaNacimiento,

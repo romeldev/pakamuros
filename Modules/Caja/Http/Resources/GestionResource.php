@@ -20,12 +20,14 @@ class GestionResource extends JsonResource
             'cajaText' => $this->caja->Descripcion,
             'IdTurno' => $this->IdTurno,
             'turnoText' => $this->turno->Descripcion,
+            'IdTipoComprobante' => $this->caja->idTipoComprobante,
             'IdCajero' => $this->IdCajero,
             'cajeroText' => $this->cajero->FullName,
             'FechaApertura' => $this->FechaApertura->format('d-m-Y H:i:s'),
             'FechaCierre' => $this->FechaCierre ? $this->FechaCierre->format('d-m-Y H:i:s') : null,
             'TotalCobrado' => $this->TotalCobrado,
             'EstadoLote' => $this->EstadoLote,
+            'documentos' => DocumentResource::collection($this->caja->documentos),
         ];
     }
 }

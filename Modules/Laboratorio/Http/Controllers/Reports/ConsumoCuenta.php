@@ -5,6 +5,7 @@ namespace Modules\Laboratorio\Http\Controllers\Reports;
 use App\Classes\MPDFClass;
 use App\Helpers\AtencionesHelper;
 use App\Models\Auditoria;
+use App\Models\Paciente;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
@@ -18,8 +19,12 @@ class ConsumoCuenta  extends Controller
     {
         $id_atencion       = $request->cuentas ?? '0';
         $date = (new Carbon($request->mes . "-01"))->format('d-m-Y');
+        $paciente = Paciente::whereHas('atenciones', function ($query) use ($id_atencion) {
+            $query->whereIn('IdAtencion',  explode(',', $id_atencion));
+        })->first();
+        $apellidos_nombres = needle($paciente)->fullName ?? $request->paciente;
         /**procesamiento de datos */
-        $cabecera = $this->cabeceraReporte($date, $id_atencion,  $request->paciente);
+        $cabecera = $this->cabeceraReporte($date, $id_atencion,  $apellidos_nombres);
         $datos = $this->datos($date, $id_atencion);
         //dd($datos);
         $pdf = new MPDFClass(["margin_top" => 17, "format" => "A4", "title" => "Reporte de consumo mensual por paciente", "orientation" => "landscape"]);

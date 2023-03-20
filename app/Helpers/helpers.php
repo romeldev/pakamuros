@@ -100,7 +100,16 @@ if (!function_exists('dateFormat')) {
 if (!function_exists('moneyFormat')) {
     function moneyFormat($precio)
     {
+        $precio = (float) $precio;
         return  $precio ? number_format($precio, 2) : $precio;
+    }
+}
+
+if (!function_exists('cajaDocNumeroFormat')) {
+    function cajaDocNumeroFormat($numero)
+    {
+        $numero = (int) $numero;
+        return  $numero ? str_pad($numero, 6, "0", STR_PAD_LEFT) : $numero;
     }
 }
 
@@ -179,7 +188,7 @@ if (!function_exists('commonExport')) {
 if (!function_exists('formatMoney')) {
     function formatMoney($value)
     {
-        return number_format($value, 2);
+        return $value ? number_format($value, 2) : $value;
     }
 }
 

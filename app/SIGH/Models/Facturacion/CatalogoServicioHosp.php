@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
+use App\Models\TipoFinanciamiento;
 
 class CatalogoServicioHosp extends ModelSIGH {
 
@@ -33,6 +34,11 @@ class CatalogoServicioHosp extends ModelSIGH {
     public function producto()
     {
         return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto');
+    }
+
+    public function puntos()
+    {
+        return $this->hasMany(CatalogoServicioPto::class, 'idProducto', 'IdProducto');
     }
 
 }

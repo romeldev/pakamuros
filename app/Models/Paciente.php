@@ -26,6 +26,7 @@ class Paciente extends Model
 
     protected $casts = [
         'IdEstadoCivil' => 'integer',
+        'IdTipoNumeracion' => 'integer',
         'IdPaisNacimiento' => 'integer',
         'IdPaisProcedencia' => 'integer',
         'IdTipoOcupacion' => 'integer',
@@ -42,20 +43,22 @@ class Paciente extends Model
 
     public function getFullNameAttribute()
     {
-        $full_name = $this->ApellidoPaterno;
-        $full_name .= " " . $this->ApellidoMaterno;
-        $full_name .= " " . rtrim(ltrim($this->PrimerNombre));
-        $full_name .= " " . rtrim(ltrim($this->SegundoNombre));
-        $full_name .= " " . rtrim(ltrim($this->TercerNombre));
-        return rtrim(strtoupper($full_name));
+        return trim(implode(' ', [
+            $this->ApellidoPaterno,
+            $this->ApellidoMaterno,
+            $this->PrimerNombre,
+            $this->SegundoNombre,
+            $this->TercerNombre
+        ]));
     }
 
     public function getNamesAttribute()
     {
-        $full_name = rtrim(ltrim($this->PrimerNombre));
-        $full_name .= " " . rtrim(ltrim($this->SegundoNombre));
-        $full_name .= " " . rtrim(ltrim($this->TercerNombre));
-        return rtrim(strtoupper($full_name));
+        return trim(implode(' ', [
+            $this->PrimerNombre,
+            $this->SegundoNombre,
+            $this->TercerNombre
+        ]));
     }
 
 
@@ -156,6 +159,11 @@ class Paciente extends Model
     public function CentroPobladoProcedencia()
     {
         return $this->belongsTo(CentroPoblado::class, 'IdCentroPobladoProcedencia');
+    }
+
+    public function atenciones()
+    {
+        return $this->hasMany(Atencion::class, 'IdPaciente');
     }
 
     public static function parametros($id)

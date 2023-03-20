@@ -120,6 +120,7 @@ class Auditoria extends Model
             throw new UserUnauthorizedException();
         }
     }
+
     public static function RegistrarSIGH($tabla, $registroId, $usuarioId = null, $accion = 'A')
     {
         if ($usuarioId == null) {
@@ -127,23 +128,14 @@ class Auditoria extends Model
         }
         DB::connection("sqlsrv_sigh")->statement("EXEC AuditoriaAgregar ?,?,?,?", [$usuarioId, $accion, $registroId, $tabla]);
     }
-    public static function RegistrarVSIGH(Int $IdEmpleado, String $Accion, Int $IdRegistro, String $Tabla, Int $idListItem, String $ipPC, String $observaciones)
-    {
-        if ($IdEmpleado) {
-            $macAddr = false;
-            #run the external command, break output into lines
-            $arp = `arp -a $ipPC`;
-            $lines = explode("\n", $arp);
 
-            #look for the output line describing our IP address
-            foreach ($lines as $line) {
-                $cols = preg_split('/\s+/', trim($line));
-                if ($cols[0] == $ipPC) {
-                    $macAddr = $cols[1];
-                }
-            }
-            $data = [$IdEmpleado, $Accion, $IdRegistro, $Tabla, $idListItem, $macAddr != False ? $macAddr : $ipPC, $observaciones];
-            //dd($data);
+    public static function RegistrarVSIGH($tabla, $registroId, $userId = null, $accion = 'A', $observaciones = null, $idListItem = null, $nombrePC = 'WEB')
+    {
+        if ($userId == null) {
+            $userId = auth()->user()->IdEmpleado;
+        }
+        if ($userId) {
+            $data = [$userId, $accion, $registroId, $tabla, $idListItem, $nombrePC, $observaciones];
             DB::connection("sqlsrv_sigh")->statement("EXEC AuditoriaAgregarV ?,?,?,?,?,?,?", $data);
         } else {
             throw new UserUnauthorizedException();

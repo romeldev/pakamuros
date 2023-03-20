@@ -4,6 +4,7 @@ namespace App;
 
 use App\Models\Authorization\Rol;
 use App\Models\Authorization\TipoCargo;
+use App\Models\Medico;
 use App\SIGH\Models\Common\Empleado;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Query\JoinClause;
@@ -43,13 +44,16 @@ class User extends Authenticatable
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
-            return [
-                'value' => $item->IdEmpleado,
-                'text'  => $item->full_name,
-                'dni'   => $item->DNI,
-            ];
-        });
+        return $builder->OrderBy('ApellidoPaterno')
+            ->OrderBy('ApellidoMaterno')
+            ->OrderBy('Nombres')
+            ->get()->transform(function ($item) {
+                return [
+                    'value' => $item->IdEmpleado,
+                    'text'  => $item->full_name,
+                    'dni'   => $item->DNI,
+                ];
+            });
     }
 
     public function scopeDefaultSelect($builder)
@@ -75,6 +79,10 @@ class User extends Authenticatable
         });
     }
 
+    public function scopeIsMedico($query)
+    {
+        return $query->whereHas('medico');
+    }
 
     public function getIsAdminAttribute()
     {
@@ -83,7 +91,14 @@ class User extends Authenticatable
 
     public function getFullNameAttribute()
     {
-        return strtoupper($this->ApellidoPaterno . " " . $this->ApellidoMaterno . " " . rtrim(ltrim($this->Nombres)));
+        return strtoupper(trim(implode(
+            " ",
+            [
+                $this->ApellidoPaterno,
+                $this->ApellidoMaterno,
+                $this->Nombres
+            ]
+        )));
     }
 
     public function getAbreviaturaFormalAttribute()
@@ -153,7 +168,7 @@ class User extends Authenticatable
 
     public function medico()
     {
-        return $this->hasOne('App\Models\Medico', 'IdEmpleado', 'IdEmpleado');
+        return $this->hasOne(Medico::class, 'IdEmpleado', 'IdEmpleado');
     }
 
     public function datos()
@@ -275,7 +290,7 @@ class User extends Authenticatable
     {
         //uuid name
         $text = $this->FullName;
-        $uuid = str_replace(' ', '', $text).'.png';
+        $uuid = str_replace(' ', '', $text) . '.png';
         $path = storage_path("app/public/watermark/$uuid");
         //verifica si ya existe el archivo
         if (file_exists($path) && !$regenerate) {
@@ -291,7 +306,7 @@ class User extends Authenticatable
         $text_color = imagecolorallocate($im, 0, 0, 0);
 
         //repetor una misma palabra tres veces por fila y 40 por columna
-        $text = str_repeat($text. "   ", 5);
+        $text = str_repeat($text . "   ", 5);
 
         foreach (range(1, 100) as $value) {
             // Escribe el texto en la imagen

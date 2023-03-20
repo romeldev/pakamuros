@@ -78,6 +78,22 @@ class CajaComprobantePago extends Model
         'TieneCredito' => 'boolean',
     ];
 
+    public function scopeWhereSerie($query, $serie)
+    {
+        return $query->where('NroSerie', $serie);
+    }
+
+    public function scopeWhereSeries($query, array $series)
+    {
+        return $query->whereIn('NroSerie', $series);
+    }
+
+    public function scopeWhereNroDocumento($query, int $numero)
+    {
+        $numero = str_pad($numero, 6, '0', STR_PAD_LEFT);
+        return $query->where('NroDocumento', $numero);
+    }
+
     public static function detalleComprobante($serie, $correlativo)
     {
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion @NroSerie = '$serie', @NroDocumento='$correlativo';");
@@ -117,6 +133,16 @@ class CajaComprobantePago extends Model
         return $this->FechaCobranza;
     }
 
+    public function getNotaCreditoResponseAttribute()
+    {
+
+        $factControl = $this->facturacionElectronicaAnulada;
+        if ($factControl && $factControl->respuesta && $factControl->respuesta->success) {
+            return $factControl->respuesta;
+        }
+        return null;
+    }
+
     public function getUrlEmisionFactControlAttribute()
     {
         $configuracion      = app('config')->get('facturacion');
@@ -124,7 +150,7 @@ class CajaComprobantePago extends Model
         //dd($this);
         $factControl = $this->facturacionElectronicaEmitida;
         if ($factControl && $factControl->respuesta) {
-            $respuesta = json_decode($factControl->respuesta);
+            $respuesta = $factControl->respuesta;
             if ($respuesta->success) {
                 return $url . "print/document/{$respuesta->data->external_id}";
             }
@@ -132,16 +158,33 @@ class CajaComprobantePago extends Model
 
         return null;
     }
+
     public function getUrlAnulacionFactControlAttribute()
     {
-        $configuracion      = app('config')->get('facturacion');
-        $url = $configuracion['url'];
-        $factControl = $this->facturacionElectronicaAnulada;
-        if ($factControl && $factControl->respuesta && $factControl->respuesta->success) {
-            $respuesta = json_decode($factControl->respuesta);
-            $url .= $respuesta->data->url;
+        $resp = $this->notaCreditoResponse;
+        if ($resp) {
+            $url = $resp->url;
+            return $url . "print/document/{$resp->data->external_id}";
+        }
 
-            return $url . "print/document/{$respuesta->data->url}";
+        return null;
+    }
+
+    public function getNumeroNotaCreditoAttribute()
+    {
+        $resp = $this->notaCreditoResponse;
+        if ($resp) {
+            return $resp->data->number;
+        }
+
+        return null;
+    }
+
+    public function getFileNameNotaCreditoAttribute()
+    {
+        $resp = $this->notaCreditoResponse;
+        if ($resp) {
+            return $resp->data->filename;
         }
 
         return null;
@@ -153,7 +196,7 @@ class CajaComprobantePago extends Model
         $tipo = trim(strtoupper($this->tipoComprobante->Descripcion));
         if (str_contains($tipo, "TICKET")) {
             $tipo = "BOLETA ELECTRONICA";
-        }else{
+        } else {
             $tipo .= " ELECTRONICA";
         }
         return $tipo;
@@ -233,6 +276,7 @@ class CajaComprobantePago extends Model
         }
         // retrieve data from model or just static date
         $data['document'] = $this;
+        //dd($this->Total);
         //return view("caja::pdf.ticket", $data);
         $pdf->loadView("caja::pdf.ticket", $data);
         $pageTotal = $pdf->getMpdf()->page;
@@ -256,7 +300,8 @@ class CajaComprobantePago extends Model
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$this->NroSerie', @NroDocumento='$this->NroDocumento';");
     }
 
-    public function getDetalles(){
+    public function getDetalles()
+    {
         $detalles = [];
         $detalles = array_merge($detalles, $this->detallesPorServicios());
         $detalles = array_merge($detalles, $this->detallesPorProductos());
@@ -272,7 +317,7 @@ class CajaComprobantePago extends Model
             'fecha' => $this->FechaEmision->format('d-m-Y'),
             'hora' => $this->FechaEmision->format('H:i'),
             'monto' => sunatMoney($this->Total),
-            'tipo' => trim( $this->tipoComprobante->Descripcion),
+            'tipo' => trim($this->tipoComprobante->Descripcion),
             'razonSocial' => isset($this->paciente) ? $paciente->FullName : $this->RazonSocial,
             'dni' => isset($this->paciente) ? $paciente->NroDocumento : $this->attributes["RUC"],
         ];
