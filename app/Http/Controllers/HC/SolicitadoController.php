@@ -34,6 +34,7 @@ class SolicitadoController extends Controller
 
     public function donwload(Request $request, $type)
     {
+        ini_set('pcre.backtrack_limit', "100000000");
         $filters = $request->all();
         $filters['type'] = $type;
         $records =  $this->getRecords($filters);
