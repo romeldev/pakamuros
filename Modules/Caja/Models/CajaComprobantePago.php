@@ -4,18 +4,16 @@ namespace Modules\Caja\Models;
 
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\Models\Farmacia\FarmAlmacen;
+use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\OrdenServicioPago;
 use App\Models\Paciente;
 use App\User;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Http\Resources\ComprobanteDocResource;
 
-class CajaComprobantePago extends Model
+class CajaComprobantePago extends ModelSIGH
 {
-    protected $connection   = "sqlsrv_sigh";
     protected $table        = "CajaComprobantesPago";
-    public $incrementing    = false;
-    public $timestamps      = false;
     protected $primaryKey   = "IdComprobantePago";
     protected $dates        = ["FechaCobranza", "fechaEmision"];
 
@@ -47,6 +45,7 @@ class CajaComprobantePago extends Model
         "Exoneraciones",
         "Adelantos",
         "idTipoFinanciamiento",
+        'fact_doc_id'
         /*"fechaEmision",
         "DNI",
         "TieneCredito"*/
@@ -101,6 +100,11 @@ class CajaComprobantePago extends Model
     public static function detalleComprobanteFarmacia($serie, $correlativo)
     {
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$serie', @NroDocumento='$correlativo';");
+    }
+
+    public function setNroDocumentoAttribute($value)
+    {
+        $this->attributes['NroDocumento'] = str_pad($value, 6, '0', STR_PAD_LEFT);
     }
 
     public function getTipDocAttribute($value)
@@ -256,6 +260,16 @@ class CajaComprobantePago extends Model
         return $this->belongsTo(TipoComprobante::class, 'IdTipoComprobante', 'IdTipoComprobante');
     }
 
+    public function ordenServicioPago()
+    {
+        return $this->hasOne(OrdenServicioPago::class, 'idComprobantePago', 'IdComprobantePago');
+    }
+
+    public function factIdenDoc()
+    {
+        return $this->belongsTo(FactIdenDoc::class, 'fact_doc_id');
+    }
+
     public function getTicket($format = 80, $height = null)
     {
         // boost the memory limit if it's low ;)
@@ -279,13 +293,13 @@ class CajaComprobantePago extends Model
         //dd($this->Total);
         //return view("caja::pdf.ticket", $data);
         $pdf->loadView("caja::pdf.ticket", $data);
-        $pageTotal = $pdf->getMpdf()->page;
+        $pageTotal = optional($pdf->getMpdf())->page;
         //change height of page
         if ($pageTotal > 1) {
             if ($height) {
                 $init_height = $height;
             }
-            $new_height = ($init_height * ($pageTotal - 1))  + $pdf->getMpdf()->y;
+            $new_height = ($init_height * ($pageTotal - 1))  + optional($pdf->getMpdf())->y;
             $this->getTicket($format, $new_height);
         }
         return $pdf->stream('COMPROBANTE DE PAGO.pdf');
