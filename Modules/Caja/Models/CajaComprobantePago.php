@@ -109,25 +109,21 @@ class CajaComprobantePago extends ModelSIGH
 
     public function getTipDocAttribute($value)
     {
-        //REMOVE SPACES
         return optional($this->factIdenDoc)->name ?? strlen(trim($value)) == 11 ? 'RUC' : 'DNI';
     }
 
     public function getNumDocRawAttribute($value)
     {
-        //REMOVE SPACES
         return $this->attributes["RUC"];
     }
 
     public function getRUCAttribute($value)
     {
-        //REMOVE SPACES
         return strlen(trim($value)) == 11 ? trim($value) : null;
     }
 
     public function getDNIAttribute()
     {
-        //REMOVE SPACES
         $value = $this->attributes["RUC"];
         return strlen(trim($value)) == 8 ? trim($value) : null;
     }
