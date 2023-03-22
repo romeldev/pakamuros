@@ -109,7 +109,7 @@ class CajaComprobantePago extends ModelSIGH
 
     public function getTipDocAttribute($value)
     {
-        return optional($this->factIdenDoc)->name ?? strlen(trim($value)) == 11 ? 'RUC' : 'DNI';
+        return optional($this->factIdenDoc)->name ?? (strlen(trim($value)) == 11 ? 'RUC' : 'DNI');
     }
 
     public function getNumDocRawAttribute($value)
