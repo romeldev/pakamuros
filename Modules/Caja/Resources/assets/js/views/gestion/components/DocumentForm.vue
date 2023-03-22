@@ -438,6 +438,8 @@ export default {
             this.form.clear();
             this.params.reset();
             this.params.clear();
+            this.sisData.reset();
+            this.sisData.clear();
             this.$refs.nroCuentaRef.limpiarInput();
         },
         close() {
@@ -453,12 +455,6 @@ export default {
         },
         openMdlRecetasPend() {
             this.$refs.mdlRecetasPendRef.open();
-        },
-        handlerNroCuenta(event) {
-            let paciente = event.paciente;
-            this.params.fillInnerJoin(paciente);
-            this.form.RUC = paciente.NroDocumento;
-            this.form.RazonSocial = paciente.ApellidosNombres;
         },
         searchDocEq(SIGHDocId) {
             let doc_type = this.meta['tipos_documento'].find(x => x.value == '0');
@@ -619,6 +615,12 @@ export default {
             this.params.orden = data.Nro_PreVta;
             this.searchDocEq(data.IdDocIdentidad);
         },
+        handlerNroCuenta(event) {
+            let paciente = event.paciente;
+            this.params.fillInnerJoin(paciente);
+            this.form.RUC = paciente.NroDocumento;
+            this.form.RazonSocial = paciente.ApellidosNombres;
+        },
         handleOrdenPendiente(data, tipo) {
             this.load_orden_data(data);
             if (tipo == "F") {
@@ -632,6 +634,12 @@ export default {
         },
         handleConsultaFiliacion(data) {
             this.sisData.fill(data);
+            if (!this.form.RUC) {
+                this.form.RUC = data.filiacion?.DocumentoNumero;
+                this.form.RazonSocial = data.filiacion?.FullName;
+                this.searchDocEq(data?.DocumentoTipo);
+            }
+
         },
         addService() {
             let service = this.servicesRaw.find(
