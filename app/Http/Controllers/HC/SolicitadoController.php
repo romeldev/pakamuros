@@ -94,6 +94,7 @@ class SolicitadoController extends Controller
             "p.Telefono",
             "ff.Descripcion AS FuenteFinanciamiento",
             "s.Nombre as Servicio",
+            "at_da.NroReferenciaOrigen as NroReferencia",
             "estb.Nombre as Referencia",
             DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres  AS Doctor")
         ];

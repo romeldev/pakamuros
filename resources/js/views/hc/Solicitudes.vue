@@ -271,6 +271,18 @@ export default {
         sortable: false,
         value: "Telefono",
       },
+      {
+        text: "NroReferencia",
+        align: "start",
+        sortable: false,
+        value: "NroReferencia",
+      },
+      {
+        text: "Referencia",
+        align: "start",
+        sortable: false,
+        value: "Referencia",
+      },
     ];
     this.informationCallCenterHeaders = [
       { text: "ID#", value: "IdServicio" },

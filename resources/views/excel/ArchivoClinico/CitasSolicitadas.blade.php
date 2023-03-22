@@ -13,6 +13,7 @@
             <th style="font-weight: bold;">Servicio</th>
             <th style="font-weight: bold;">Médico</th>
             <th style="font-weight: bold;">F.Financia.</th>
+            <th style="font-weight: bold;">N°Referen.</th>
             <th style="font-weight: bold;">Referen.</th>
             @if ($type != 'excel')
                 <th style="font-weight: bold;">Diagnóstico</th>
@@ -34,6 +35,7 @@
                 <td class="border-box" style="font-size: 10px;">{{ $hc->Servicio }}</td>
                 <td class="border-box" style="font-size: 10px;">{{ $hc->Doctor }}</td>
                 <td class="border-box" style="font-size: 10px;">{{ $hc->FuenteFinanciamiento }}</td>
+                <td class="border-box" style="font-size: 10px;">{{ $hc->NroReferencia }}</td>
                 <td class="border-box" style="font-size: 10px;">{{ $hc->Referencia }}</td>
                 @if ($type != 'excel')
                     <td class="border-box" style="font-size: 10px;">{{ $hc->Diagnosticos }}</td>
