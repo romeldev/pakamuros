@@ -1,13 +1,14 @@
 <template>
     <v-dialog v-model="showModal" :persistent="persistent" :fullscreen="fullscreen" :max-width="width">
         <v-card>
-            <v-card-title class="text-h5">SERVICIOS
+            <v-card-title class="text-h5">
+                SERVICIOS
                 <div width="8rem" class="ml-2">
                     <SearchNroCuenta :error="form.errors.has('IdCuentaAtencion')"
                         :errorMessages="form.errors.get('IdCuentaAtencion')" ref="nroCuentaRef" :disabled="disables.cuenta"
                         @selected="handlerNroCuenta($event)"></SearchNroCuenta>
                 </div>
-                <div v-show="false">
+                <div v-show="true" class="ml-2">
                     <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion" show-open-btn />
                 </div>
                 <v-spacer></v-spacer>
@@ -74,6 +75,17 @@
                                     :error-messages="form.errors.get('RazonSocial')" hide-details="auto" clearable
                                     background-color="blue lighten-5" :loading="loadingPerson"></v-text-field>
                             </v-col>
+                            <template v-if="sisData.status">
+                                <v-col cols="12">
+                                    <v-chip color="error" label outlined>
+                                        <v-icon left>mdi-alert-circle</v-icon>
+                                        SIS:
+                                        {{ sisData.filiacion.FullName }}
+                                        ({{ sisData.filiacion.CodigoAsegurado }})
+                                        ({{ sisData.filiacion.DescEESSUbigeo }})
+                                    </v-chip>
+                                </v-col>
+                            </template>
                             <v-col cols="4" md="4">
                                 <v-select v-model="form.IdTipoComprobante" :items="rawDocuments" label="Tipo Documento"
                                     dense hide-details></v-select>
@@ -234,6 +246,10 @@ export default {
             orden: null,
             receta: null,
         }),
+        sisData: new Form({
+            status: false,
+            filiacion: {},
+        })
     }),
     computed: {
         ...mapGetters({
@@ -368,6 +384,9 @@ export default {
             }
             return headers;
         },
+        docType() {
+            return this.meta['tipos_documento'].find(x => x.value == this.form.fact_doc_id);
+        },
     },
     watch: {
         "params.tipoOpeId": {
@@ -452,9 +471,10 @@ export default {
                 });
             }
         },
-        searchPerson(event) {
+        async searchPerson(event) {
             this.loadingPerson = true;
             this.clearPerson();
+            this.consultaFiliacionSis();
             this.fetchCajaCommon({
                 service: "getPerson",
                 params: {
@@ -611,7 +631,7 @@ export default {
             this.load_receta_data(data);
         },
         handleConsultaFiliacion(data) {
-
+            this.sisData.fill(data);
         },
         addService() {
             let service = this.servicesRaw.find(
@@ -660,13 +680,18 @@ export default {
             });
         },
         async consultaFiliacionSis() {
+            console.log(this.docType)
+            if (!this.docType || !this.docType.sigh_id) {
+                return
+            }
+            let sigh_id = this.docType.sigh_id;
             try {
                 this.form.Filiacion = {}
                 this.loadingFiliacion = true
 
                 this.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorDocumento'
-                this.$refs.ConsultaFiliacion.form.TipoDocumento = this.form.IdDocIdentidad
-                this.$refs.ConsultaFiliacion.form.NroDocumento = this.form.NroDocumento
+                this.$refs.ConsultaFiliacion.form.TipoDocumento = sigh_id
+                this.$refs.ConsultaFiliacion.form.NroDocumento = this.form.RUC
                 await this.$refs.ConsultaFiliacion.getData();
                 this.$refs.ConsultaFiliacion.clickAccept();
             } catch (error) {
