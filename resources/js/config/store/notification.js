@@ -64,7 +64,7 @@ export const notification = {
                 case "info": Toastr.info(message); break;
             }
         },
-        SHOW_CONFIRM({ commit }, { title, message, callback, icon = 'warning', callbackCancel = () => { } }) {
+        SHOW_CONFIRM({ commit }, { title, message, callback, icon = 'warning', fallback = () => { } }) {
             Swal.fire({
                 title: title,
                 text: message,
@@ -77,7 +77,7 @@ export const notification = {
                 if (result.isConfirmed) {
                     callback();
                 } else {
-                    callbackCancel();
+                    fallback();
                 }
             });
         },

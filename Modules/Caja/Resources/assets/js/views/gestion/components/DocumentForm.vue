@@ -452,6 +452,7 @@ export default {
         clearPerson() {
             this.form.RazonSocial = null;
             this.form.Direccion = null;
+            this.clearSIS();
         },
         clearSIS() {
             this.sisData.reset();
@@ -624,10 +625,27 @@ export default {
             this.searchDocEq(data.IdDocIdentidad);
         },
         handlerNroCuenta(event) {
+            console.log(event);
+            let atencion = event.atencion;
             let paciente = event.paciente;
             this.params.fillInnerJoin(paciente);
             this.form.RUC = paciente.NroDocumento;
             this.form.RazonSocial = paciente.ApellidosNombres;
+            this.form.IdCuentaAtencion = atencion.IdCuentaAtencion;
+            let ff = this.meta['tipos_financiamientos'].find((x) => x.value == atencion.IdTipoFinanciamiento);
+            console.log(ff);
+            if (ff) {
+                this.form.idTipoFinanciamiento = atencion.IdTipoFinanciamiento;
+            } else {
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: `La atención cuenta con financiamiento (${atencion.fuenteFinanciamientoText})`,
+                    message: "Por regulaciones y políticas la venta sera auditada, Desea continuar?",
+                    callback: () => {
+                        this.form.idTipoFinanciamiento = 1;
+                    },
+                    fallback: () => {this.clearAll()},
+                });
+            }
         },
         handleOrdenPendiente(data, tipo) {
             this.load_orden_data(data);
@@ -643,10 +661,18 @@ export default {
         handleConsultaFiliacion(data) {
             this.sisData.fill(data);
             this.form.idsis = data?.filiacion?.idSiasis || null;
-                if(!this.form.RUC) {
+            if (!this.form.RUC) {
                 this.form.RUC = data.filiacion?.DocumentoNumero;
                 this.form.RazonSocial = data.filiacion?.FullName;
                 this.searchDocEq(data?.DocumentoTipo);
+            }
+            if (data?.filiacion?.Estado) {
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: `${data.filiacion?.FullName} CUENTA CON SIS ACTIVO`,
+                    message: "Por regulaciones y políticas la venta sera auditada, Desea continuar?",
+                    callback: () => {},
+                    fallback: () => {this.clearAll()},
+                });
             }
 
         },
