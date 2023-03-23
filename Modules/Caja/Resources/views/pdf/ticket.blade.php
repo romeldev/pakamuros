@@ -70,24 +70,24 @@
         </tbody>
         <tbody>
             <tr>
-                <td colspan="3" class="text-right font-size-9 border-top">SUBTOTAL</td>
-                <td class="text-center font-size-9 border-top">{{ $resource->SubTotal }}</td>
+                <td colspan="3" class="text-right font-size-9 border-top pr-2">SUBTOTAL</td>
+                <td class="text-left font-size-9 border-top">{{ $resource->SubTotal }}</td>
             </tr>
             <tr>
-                <td colspan="3" class="text-right font-size-9">IGV</td>
-                <td class="text-center font-size-9">{{ $resource->IGV }}</td>
+                <td colspan="3" class="text-right font-size-9 pr-2">IGV</td>
+                <td class="text-left font-size-9">{{ $resource->IGV }}</td>
             </tr>
             <tr>
-                <td colspan="3" class="text-right font-size-9">Adelantos</td>
-                <td class="text-center font-size-9">{{ $resource->Adelantos }}</td>
+                <td colspan="3" class="text-right font-size-9 pr-2">Adelantos</td>
+                <td class="text-left font-size-9">{{ $resource->Adelantos }}</td>
             </tr>
             <tr>
-                <td colspan="3" class="text-right font-size-9 border-bottom">Exoneraciones</td>
-                <td class="text-center font-size-9 border-bottom">{{ $resource->Exoneraciones }}</td>
+                <td colspan="3" class="text-right font-size-9 border-bottom pr-2">Exoneraciones</td>
+                <td class="text-left font-size-9 border-bottom">{{ $resource->Exoneraciones }}</td>
             </tr>
             <tr>
-                <td colspan="3" class="text-right font-size-9">TOTAL</td>
-                <td class="text-center font-size-9">S/ {{ $resource->Total }}</td>
+                <td colspan="3" class="text-right font-size-9 pr-2">TOTAL</td>
+                <td class="text-left font-size-9">S/ {{ $resource->Total }}</td>
             </tr>
         </tbody>
         <tbody>
