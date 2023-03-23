@@ -68,7 +68,7 @@
                                 <v-text-field v-model="form.RUC" label="N°Documento"
                                     :error-messages="form.errors.get('RUC')" dense hide-details="auto"
                                     :loading="loadingPerson" :type="docReglas.type" :rules="docReglas.rules" clearable
-                                    @keydown.enter="searchPerson" background-color="blue lighten-5"></v-text-field>
+                                    @keydown.enter="searchPerson" background-color="blue lighten-5" @click:clear="clearPerson"></v-text-field>
                             </v-col>
                             <v-col cols="6">
                                 <v-text-field v-model="form.RazonSocial" label="Razón Social ó Nombres y Apellidos" dense
@@ -450,6 +450,7 @@ export default {
             this.showModal = false;
         },
         clearPerson() {
+            this.$refs.nroCuentaRef.limpiarInput();
             this.form.RazonSocial = null;
             this.form.Direccion = null;
             this.clearSIS();
@@ -625,7 +626,6 @@ export default {
             this.searchDocEq(data.IdDocIdentidad);
         },
         handlerNroCuenta(event) {
-            console.log(event);
             let atencion = event.atencion;
             let paciente = event.paciente;
             this.params.fillInnerJoin(paciente);
@@ -633,7 +633,6 @@ export default {
             this.form.RazonSocial = paciente.ApellidosNombres;
             this.form.IdCuentaAtencion = atencion.IdCuentaAtencion;
             let ff = this.meta['tipos_financiamientos'].find((x) => x.value == atencion.IdTipoFinanciamiento);
-            console.log(ff);
             if (ff) {
                 this.form.idTipoFinanciamiento = atencion.IdTipoFinanciamiento;
             } else {
