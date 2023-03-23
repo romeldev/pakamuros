@@ -75,7 +75,7 @@
                                     :error-messages="form.errors.get('RazonSocial')" hide-details="auto" clearable
                                     background-color="blue lighten-5" :loading="loadingPerson"></v-text-field>
                             </v-col>
-                            <template v-if="sisData.status">
+                            <template v-if="sisData?.filiacion?.idSiasis">
                                 <v-col cols="12">
                                     <v-chip color="error" label outlined>
                                         <v-icon left>mdi-alert-circle</v-icon>
@@ -83,6 +83,7 @@
                                         {{ sisData.filiacion.FullName }}
                                         ({{ sisData.filiacion.CodigoAsegurado }})
                                         ({{ sisData.filiacion.DescEESSUbigeo }})
+                                        ({{ sisData.filiacion.Estado ? 'ACTIVO' : 'INACTIVO' }})
                                     </v-chip>
                                 </v-col>
                             </template>
@@ -236,6 +237,7 @@ export default {
             IdPreventa: null,
             IdOrdenPago: null,
             IdReceta: null,
+            idsis: null
         }),
         params: new Form({
             IdTipoNumeracion: 1,
@@ -248,7 +250,9 @@ export default {
         }),
         sisData: new Form({
             status: false,
-            filiacion: {},
+            filiacion: {
+                Estado: false
+            },
         })
     }),
     computed: {
@@ -411,7 +415,6 @@ export default {
                 if (!this.form.IdTipoOrden) {
                     console.log("calculando subtotal");
                     this.form.SubTotal = this.form.detalles.reduce((a, b) => parseFloat(a) + parseFloat(b.Total), 0);
-                    console.log(this.form.SubTotal)
                 }
             },
         },
@@ -438,8 +441,8 @@ export default {
             this.form.clear();
             this.params.reset();
             this.params.clear();
-            this.sisData.reset();
-            this.sisData.clear();
+            this.clearSIS();
+            this.clearPerson();
             this.$refs.nroCuentaRef.limpiarInput();
         },
         close() {
@@ -449,6 +452,11 @@ export default {
         clearPerson() {
             this.form.RazonSocial = null;
             this.form.Direccion = null;
+        },
+        clearSIS() {
+            this.sisData.reset();
+            this.sisData.clear();
+            this.form.sis = null;
         },
         searchOrdenesPend() {
             this.$refs.mdlOrdenPendRef.open();
@@ -634,7 +642,8 @@ export default {
         },
         handleConsultaFiliacion(data) {
             this.sisData.fill(data);
-            if (!this.form.RUC) {
+            this.form.idsis = data?.filiacion?.idSiasis || null;
+                if(!this.form.RUC) {
                 this.form.RUC = data.filiacion?.DocumentoNumero;
                 this.form.RazonSocial = data.filiacion?.FullName;
                 this.searchDocEq(data?.DocumentoTipo);
@@ -688,7 +697,7 @@ export default {
             });
         },
         async consultaFiliacionSis() {
-            console.log(this.docType)
+            this.clearSIS();
             if (!this.docType || !this.docType.sigh_id) {
                 return
             }

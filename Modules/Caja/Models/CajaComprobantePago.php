@@ -45,7 +45,8 @@ class CajaComprobantePago extends ModelSIGH
         "Exoneraciones",
         "Adelantos",
         "idTipoFinanciamiento",
-        'fact_doc_id'
+        'fact_doc_id',
+        'idsis',
         /*"fechaEmision",
         "DNI",
         "TieneCredito"*/
