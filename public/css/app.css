@@ -47199,6 +47199,7 @@ webpackContext.resolve = webpackContextResolve;
 module.exports = webpackContext;
 webpackContext.id = "./resources/js/config/groups/modules sync recursive \\.js$/";var map = {
 	"./archivoclinico.js": "./resources/js/config/reports/modules/archivoclinico.js",
+	"./ce.js": "./resources/js/config/reports/modules/ce.js",
 	"./emergencia.js": "./resources/js/config/reports/modules/emergencia.js",
 	"./estadistica.js": "./resources/js/config/reports/modules/estadistica.js",
 	"./farmacia.js": "./resources/js/config/reports/modules/farmacia.js",

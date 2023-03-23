@@ -19,11 +19,21 @@ class ServicioCodPrestacional extends ModelSIGH {
     ];
 
     protected $casts = [
-
+        'idservicio' => 'integer',
     ];
+
+    public function getIdServicioAttribute()
+    {
+        return $this->attributes['idservicio'];
+    }
+
+    public function setIdServicioAttribute($value)
+    {
+        $this->attributes['idservicio'] = $value;
+    }
 
     public function servicio()
     {
-        return $this->belongsTo(Servicio::class, 'idservicio', 'IdServicio');
+        return $this->belongsTo(Servicio::class, 'IdServicio', 'idservicio');
     }
 }

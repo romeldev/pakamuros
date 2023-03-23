@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
@@ -88,7 +89,6 @@ class Interconsulta extends ModelBase {
     {
         return $this->belongsTo(Evolucion::class, 'IdEvolucion', 'IdEvolucion')->withDefault();
     }
-
 
     public function especialidadSolicitante()
     {

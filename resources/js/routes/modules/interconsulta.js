@@ -4,7 +4,6 @@ export default [
         name: "interconsultas",
         component: require('../../views/interconsulta/index.vue').default,
     },
-
     {
         path: "/spa/interconsultas/solicitudes",
         name: "interconsultas.solicitudes",

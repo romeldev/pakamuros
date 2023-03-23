@@ -1,74 +1,34 @@
-ALTER procedure [dbo].[AtencionesEliminarAlta] ----abrircuenta         
-(
-    @IdAtencion int,
-    @motivo VarChar(1000),
-    @idusuario int
-) as declare @esregistro integer declare @idcuentaatencion integer
-set
-    @esregistro =(
-        select
-            COUNT(*)
-        from
-            sigh..AtencionesMotivoEliminarAlta
-        where
-            IdAtencion = @IdAtencion
-    )
-set
-    @idcuentaatencion =(
-        select
-            idcuentaatencion
-        from
-            sigh..Atenciones
-        where
-            IdAtencion = @IdAtencion
-    )
-if @esregistro <> 0 begin
-    update
-        sigh..AtencionesMotivoEliminarAlta
-    set
-        motivo = @motivo,
-        idusuario = @idusuario,
-        fecha = getdate()
-    where
-        idatencion = @IdAtencion
-end
-else begin
-    insert into
-        sigh..AtencionesMotivoEliminarAlta (idatencion, motivo, idusuario, fecha)
-    values
-        (
-            @idatencion,
-            @motivo,
-            @idusuario,
-            getdate()
-        )
-end
-
-update
-    sigh..Atenciones
-    set
-        IdDestinoAtencion = null,
-        IdMedicoEgreso = null,
-        FechaEgreso = null,
-        HoraEgreso = null,
-        IdCondicionAlta = null,
-        IdTipoAlta = null,
-        idEstadoAtencion = 1
-    where
-        IdAtencion = @IdAtencion
-
-update
-    sigh..FacturacionCuentasAtencion
-    set
-        IdEstado = 1
-    where
-        IdCuentaAtencion = @idcuentaatencion
-
-delete sigh..AtencionesDiagnosticos
-    where
-        IdAtencion = @IdAtencion
-        and IdClasificacionDx = 3
-
-delete sigh..AtencionesDatosAdicionalesAlta
-    where
-        idAtencion = @IdAtencion
+ALTER PROCEDURE [dbo].[EspecialidadSeleccionarTodos] AS
+select
+    e.IdEspecialidad,
+    e.Nombre
+from
+    Especialidades e
+    inner join EspecialidadCE ce on e.IdEspecialidad = ce.IdEspecialidad
+    inner join Servicios s on s.IdEspecialidad = e.IdEspecialidad
+    inner join DepartamentosHospital dh on dh.IdDepartamento = e.IdDepartamento
+    inner join ProgramacionMedica pm on pm.IdServicio = s.IdServicio
+where
+    s.IdTipoServicio in(1)
+    and dh.IdDepartamento not in (9, 11, 19)
+    and e.IdEspecialidad not in (158, 84, 129, 131, 132, 133, 134, 135, 136)
+    and convert(varchar(10), pm.Fecha, 103) = CONVERT(varchar(10), getdate(), 103)
+group by
+    e.IdEspecialidad,
+    e.Nombre
+union
+all
+select
+    e.IdEspecialidad,
+    e.Nombre
+from
+    Especialidades e
+    inner join EspecialidadCE ce on e.IdEspecialidad = ce.IdEspecialidad
+    inner join Servicios s on s.IdEspecialidad = e.IdEspecialidad
+    inner join DepartamentosHospital dh on dh.IdDepartamento = e.IdDepartamento --inner join ProgramacionMedica pm on pm.IdServicio=s.IdServicio    
+where
+    s.IdTipoServicio in (2, 3)
+    and s.IdEspecialidad in (188, 154, 155)
+group by
+    e.IdEspecialidad,
+    e.Nombre

@@ -99,7 +99,6 @@ class AtencionInfoResource extends JsonResource
 
             'diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
 
-
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
         ];

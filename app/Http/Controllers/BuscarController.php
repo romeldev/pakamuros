@@ -511,41 +511,6 @@ class BuscarController extends Controller
         return response()->json($data);
     }
 
-    public function searchPacienteSIS(Request $request)
-    {
-        $request->validate([
-            'IdPaciente' => 'required'
-        ]);
-
-        $paciente = Paciente::find($request->IdPaciente);
-        $filiacion = null;
-        $sisData = null;
-
-        if($paciente){
-            $params = [
-                'TipoDocumento' => $paciente->IdDocIdentidad,
-                'NroDocumento' => $paciente->NroDocumento,
-                'Disa' => null,
-                'TipoFormato' => null,
-                'NroContrato' => null,
-                'Correlativo' => null,
-            ];
-
-            $sisData = SISFiliacionService::consulta(1, $params);
-            if($sisData && $sisData['IdError']==='0'){
-                $filiacion = SisFiliacion::registraActualiza($sisData);
-            }
-        }
-
-        $data['paciente'] = $paciente;
-        $data['sisData'] = $sisData;
-        $data['filiacion'] = $filiacion;
-
-        return response()->json($data);
-    }
-
-
-
     public function searchProcedimientosPreciosSIS(Request $request)
     {
         // $data = DB::connection('sigh')->select('exec CatalogoServiciosSeleccionarSoloConPreciosEnSIS');
@@ -760,24 +725,21 @@ class BuscarController extends Controller
                 $status = true;
                 $filiacion = SisFiliacion::registraActualiza($original);
             }
+        }else if($request->TipoBusqueda=='PorIdPaciente'){
+            $paciente = Paciente::find($request->IdPaciente);
+            $params = [
+                'TipoDocumento' => $paciente->IdDocIdentidad,
+                'NroDocumento' => $paciente->NroDocumento,
+            ];
+
+            $original = SISFiliacionService::consulta(1, $params);
+
+            if($original && $original['IdError']==='0'){
+                $status = true;
+                $filiacion = SisFiliacion::registraActualiza($original);
+            }
         }else {
             $codigoTabla = explode('-', $request->Tabla)[1];
-
-            // $params = [
-            //     'Disa' => $request->Disa,
-            //     'TipoFormato' => $request->TipoFormato,
-            //     'NroContrato' => $request->NroContrato,
-            //     'Correlativo' => $request->Correlativo,
-            // ];
-            // $original = SISFiliacionService::consulta(3, $params);
-
-            // dd(
-            //     $request->Disa,
-            //     $codigoTabla,
-            //     $request->TipoFormato,
-            //     $request->NroContrato,
-            //     null
-            // );
 
             $original = ModelsSisFiliacion::buscarAsegurados(
                 $request->Disa,

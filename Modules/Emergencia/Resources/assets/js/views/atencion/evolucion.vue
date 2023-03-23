@@ -1,11 +1,21 @@
 <template>
     <v-row>
-        <v-col cols="12">
+        <v-col cols="12" sm="4">
+            <EvolucionItems ref="EvolucionItems"
+                :IdAtencion="atencion.IdAtencion"
+            />
+        </v-col>
+
+        <!-- <v-col cols="12" sm="8">
+            <EvolucionItem ref="EvolucionItem"
+            />
+        </v-col> -->
+        <!-- <v-col cols="12" sm="8">
             <EvolucionForm ref="EvolucionForm"
                 :loading="loading"
                 @submited="updateItem($event)"
             />
-        </v-col>
+        </v-col> -->
     </v-row>
 </template>
 
@@ -14,12 +24,18 @@
 import EvolucionForm from '../../components/Evolucion/EvolucionForm.vue'
 import EvolucionList from '../../components/Evolucion/EvolucionList.vue'
 
+import EvolucionItems from '../../components/Evolucion/EvolucionItems.vue'
+import EvolucionItem from '../../components/Evolucion/EvolucionItem.vue'
+
 import { mapState, mapGetters } from 'vuex'
 
 export default {
     components: {
         EvolucionForm,
         EvolucionList,
+
+        EvolucionItems,
+        EvolucionItem,
     },
 
     data() {
@@ -50,13 +66,13 @@ export default {
     },
 
     mounted() {
-        this.getData()
+        // this.getData()
         // if(this.evoAction) {
         //     this.$refs.EvolucionForm.openForm({action: this.evoAction, item: this.evolucion })
         // }else {
         //     this.$refs.EvolucionForm.closeForm()
         // }
-        this.initForm(this.evoAction)
+        // this.initForm(this.evoAction)
     },
 
     methods: {

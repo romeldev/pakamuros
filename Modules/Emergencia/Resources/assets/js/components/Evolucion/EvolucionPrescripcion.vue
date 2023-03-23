@@ -185,6 +185,10 @@ export default {
         addLineaPrescripcion(text=null) {
             if( this.readMode) return
 
+            if(!Array.isArray(this.form.Prescripcion)){
+                this.form.Prescripcion = []
+            }
+
             const index = this.form.Prescripcion.length
 
             if(index==0) text = 'Dieta: '

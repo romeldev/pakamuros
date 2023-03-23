@@ -172,6 +172,16 @@ class Atencion extends ModelSIGH {
         $this->attributes['IdFormaPago'] = $value;
     }
 
+    // public function getIdFuenteFinanciamientoAttribute()
+    // {
+    //     return $this->attributes['idFuenteFinanciamiento'];
+    // }
+
+    // public function setIdFuenteFinanciamientoAttribute($value)
+    // {
+    //     $this->attributes['idFuenteFinanciamiento'] = $value;
+    // }
+
     public function getIdCuentaAttribute()
     {
         return $this->IdCuentaAtencion;

@@ -21,6 +21,7 @@ use Modules\Emergencia\Http\Resources\AtencionInfoEvoResource;
 use Modules\Emergencia\Http\Resources\AtencionInfoResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
 use Modules\Emergencia\Http\Resources\AtencionShowInConsultaResource;
+use Modules\Emergencia\Http\Resources\EstanciaEvolucionResource;
 use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
 use Modules\Emergencia\Http\Resources\IngresoFullResource;
 use Modules\Emergencia\Http\Resources\PreAltaResource;
@@ -303,5 +304,19 @@ class AtencionController extends Controller
         $pdf->setOption('footer-html', $viewFooter);
         $pdf->loadHTML($view);
         return $pdf->inline();
+    }
+
+
+    public function estanciasEvoluciones(Atencion $atencion)
+    {
+        $estancias = $atencion->estancias()
+        ->orderBy('Secuencia', 'desc')
+        ->with([
+            'Servicio',
+            'Evoluciones',
+        ])
+        ->get();
+
+        return EstanciaEvolucionResource::collection($estancias);
     }
 }

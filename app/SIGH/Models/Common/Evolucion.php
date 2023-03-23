@@ -4,16 +4,18 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
+use Awobaz\Compoships\Compoships;
 use Modules\Emergencia\Models\Interconsulta;
 
 class Evolucion extends ModelBase {
-
-    // protected $table = 'evoluciones';
     protected $table = 'SISJAEN.dbo.evoluciones';
 
     protected $primaryKey = 'IdEvolucion';
 
     public $timestamps = false;
+
+    use Compoships;
+
 
     protected $fillable = [
         'IdAtencion',

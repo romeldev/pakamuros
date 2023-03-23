@@ -75,7 +75,8 @@ class Servicio extends ModelSIGH {
 
     public function codigoPrestacional()
     {
-        return $this->hasOne(ServicioCodPrestacional::class, 'IdServicio', 'idservicio')->withDefault();
+        return $this->hasOne(ServicioCodPrestacional::class, 'idservicio', 'IdServicio')->withDefault();
+        // return $this->hasOne(ServicioCodPrestacional::class, 'idservicio', 'IdServicio')->withDefault();
     }
 
     public function tipoServicio()

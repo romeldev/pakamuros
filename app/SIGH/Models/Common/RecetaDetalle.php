@@ -3,11 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
-use App\SIGH\Models\Facturacion\CatalogoServicio;
-use App\SIGH\Models\Maestra\RecetaDosis;
 use App\SIGH\Models\Maestra\RecetaEstadoDetalle;
-use App\SIGH\Models\Maestra\RecetaVia;
 use Awobaz\Compoships\Compoships;
 
 class RecetaDetalle extends ModelSIGH {
@@ -52,54 +48,23 @@ class RecetaDetalle extends ModelSIGH {
         'idDiagnostico' => 'integer',
     ];
 
-    public function receta()
+    public function getIdEstadoAttribute()
     {
-        return $this->belongsTo(Receta::class, 'idReceta', 'idReceta');
+        return $this->idEstadoDetalle;
     }
 
-    // DEV: No working with eager loader
-    public function item()
+    public function setIdEstadoAttribute($value)
     {
-        if($this->receta->IdPuntoCarga==5) {
-            // return $this->belongsTo(CatalogoBienInsumo::class, 'idItem', 'IdProducto');
-            return $this->itemFarm();
-        }else {
-            return $this->itemServ();
-            // return $this->belongsTo(CatalogoServicio::class, 'idItem', 'IdProducto');
-        }
+        return $this->attributes['idEstadoDetalle'] = $value;
     }
 
-    public function itemServ()
+    public function estado()
     {
-        return $this->belongsTo(CatalogoServicio::class, 'idItem', 'IdProducto')->withDefault();
-    }
-
-    public function itemFarm()
-    {
-        return $this->belongsTo(CatalogoBienInsumo::class, 'idItem', 'IdProducto')->withDefault();
+        return $this->belongsTo(RecetaEstadoDetalle::class, 'idEstadoDetalle', 'idEstadoDetalle')->withDefault();
     }
 
     public function diagnostico()
     {
         return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico')->withDefault();
-    }
-
-    public function via()
-    {
-        return $this->belongsTo(RecetaVia::class, 'IdViaAdministracion', 'IdViaAdministracion')->withDefault();
-    }
-
-    public function dosis()
-    {
-        return $this->belongsTo(RecetaDosis::class, 'idDosisRecetada', 'idDosis')->withDefault();
-    }
-
-    public function estadoDetalle()
-    {
-        return $this->belongsTo(RecetaEstadoDetalle::class, 'idEstadoDetalle', 'idEstadoDetalle')->withDefault();
-    }
-
-    public function detalleItem(){
-        return $this->hasOne(RecetaDetalleItem::class, ['idReceta', 'idItem'], ['idReceta', 'idItem']);
     }
 }

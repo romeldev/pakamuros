@@ -27,7 +27,10 @@ class Receta extends ModelSIGH {
         'idComprobantePago',
         'idMedicoReceta',
         'fechaVigencia',
-        'IdVisitaMedica',
+
+        'IdEvolucion',
+        'SecuenciaEstancia',
+        'IdAtencion', // no necesario
     ];
 
     protected $casts = [
@@ -41,6 +44,10 @@ class Receta extends ModelSIGH {
         'FechaReceta' => 'datetime',
         'fechaVigencia' => 'datetime',
         'IdVisitaMedica' => 'integer',
+
+        'IdEvolucion' => 'integer',
+        'SecuenciaEstancia' => 'integer',
+        'IdAtencion' => 'integer',
     ];
 
     public static function puntos(): array
@@ -53,7 +60,6 @@ class Receta extends ModelSIGH {
             'anatomia' => 3,
             'patologia' => 2,
             'banco' => 11,
-            'rayos' => 21,
         ];
     }
 
@@ -82,18 +88,8 @@ class Receta extends ModelSIGH {
         return $this->belongsTo(PuntoCarga::class, 'IdPuntoCarga', 'IdPuntoCarga')->withDefault();
     }
 
-    public function detalles()
+    public function evolucion()
     {
-        return $this->hasMany(RecetaDetalle::class, 'idReceta', 'idReceta');
-    }
-
-    public function detallesV()
-    {
-        return $this->hasMany(RecetaDetalleView::class, 'idReceta', 'idReceta');
-    }
-
-    public function detallesItems()
-    {
-        return $this->hasMany(RecetaDetalleItem::class, 'idReceta', 'idReceta');
+        return $this->belongsTo(Evolucion::class, 'IdEvolucion', 'IdEvolucion');
     }
 }

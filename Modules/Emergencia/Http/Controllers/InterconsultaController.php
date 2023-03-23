@@ -11,6 +11,7 @@ use Modules\Emergencia\Http\Resources\InterconsultaResource;
 use Modules\Emergencia\Models\Interconsulta;
 use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Requests\InterconsultaRespuestaRequest;
+use Modules\Emergencia\Http\Resources\InterconsultaInfoResource;
 use Modules\Emergencia\Http\Resources\InterEspecialidadProgramadResource;
 
 class InterconsultaController extends Controller
@@ -37,6 +38,31 @@ class InterconsultaController extends Controller
         ->paginate($request->itemsPerPage?? 10);
 
         return InterconsultaResource::collection($data);
+    }
+
+
+    public function showInfo(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdAtencion' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = Interconsulta::where('IdAtencion', $request->IdAtencion)
+        ->with([
+            'Servicio',
+            'EspecialidadSolicitante',
+            'MedicoSolicitante.empleado',
+            'EspecialidadSolicitada',
+            'MedicoSolicitado.empleado',
+            'MotivoInterconsulta',
+            'TipoInterconsulta',
+            'InterconsultaDiagnosticos.Diagnostico',
+            'InterconsultaDiagnosticos.SubclasificacionDx',
+        ])
+        ->first();
+
+        return new InterconsultaResource($data);
     }
 
     public function index(Request $request)
@@ -83,10 +109,47 @@ class InterconsultaController extends Controller
         return new InterconsultaResource($interconsulta);
     }
 
+    public function info(Interconsulta $interconsulta)
+    {
+        $interconsulta->load([
+            'Servicio',
+            'EspecialidadSolicitante',
+            'MedicoSolicitante.empleado',
+            'EspecialidadSolicitada',
+            'MedicoSolicitado.empleado',
+            'MotivoInterconsulta',
+            'TipoInterconsulta',
+            'InterconsultaDiagnosticos.Diagnostico',
+            'InterconsultaDiagnosticos.SubclasificacionDx',
+            'Atencion',
+            'Paciente',
+            'Evolucion',
+        ])
+        ->first();
+
+        return new InterconsultaInfoResource($interconsulta);
+    }
+
     public function update(InterconsultaRequest $request, Interconsulta $interconsulta)
     {
         DB::connection()->beginTransaction();
         try {
+            $interconsulta->saveData($request);
+            // return new InterconsultaResource($interconsulta);
+            DB::connection()->commit();
+            return new InterconsultaResource($interconsulta);
+        } catch (\Exception $e) {
+            DB::connection()->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function updateRespuesta(InterconsultaRespuestaRequest $request, Interconsulta $interconsulta)
+    {
+        DB::connection()->beginTransaction();
+        try {
+
+            dd($request->all());
             $interconsulta->saveData($request);
             // return new InterconsultaResource($interconsulta);
             DB::connection()->commit();

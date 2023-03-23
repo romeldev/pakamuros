@@ -1,40 +1,69 @@
-IF @TodasLasCuentas > 0 BEGIN
-SELECT
-    dbo.Pacientes.NroHistoriaClinica,
-    dbo.Pacientes.ApellidoPaterno,
-    dbo.Pacientes.ApellidoMaterno,
-    dbo.Pacientes.PrimerNombre,
-    dbo.Atenciones.*,
-    dbo.FuentesFinanciamiento.Descripcion AS dFuenteFinanciamiento,
-    dbo.TiposFinanciamiento.Descripcion AS dtipoFinanciamiento,
-    dbo.TiposFinanciamiento.GeneraPago
-FROM
-    dbo.Atenciones
-    LEFT OUTER JOIN dbo.TiposFinanciamiento ON dbo.Atenciones.IdFormaPago = dbo.TiposFinanciamiento.IdTipoFinanciamiento
-    LEFT OUTER JOIN dbo.FuentesFinanciamiento ON dbo.Atenciones.idFuenteFinanciamiento = dbo.FuentesFinanciamiento.IdFuenteFinanciamiento
-    LEFT OUTER JOIN dbo.Pacientes ON dbo.Atenciones.IdPaciente = dbo.Pacientes.IdPaciente
-WHERE
-    dbo.Atenciones.idEstadoAtencion <> 0
-    and dbo.Atenciones.idCuentaAtencion >= @IdCuentaAtencion
-ORDER BY
-    dbo.Atenciones.idCuentaAtencion asc
-END
-ELSE BEGIN
-SELECT
-    dbo.Pacientes.NroHistoriaClinica,
-    dbo.Pacientes.ApellidoPaterno,
-    dbo.Pacientes.ApellidoMaterno,
-    dbo.Pacientes.PrimerNombre,
-    dbo.Atenciones.*,
-    dbo.FuentesFinanciamiento.Descripcion AS dFuenteFinanciamiento,
-    dbo.TiposFinanciamiento.Descripcion AS dtipoFinanciamiento,
-    dbo.TiposFinanciamiento.GeneraPago
-FROM
-    dbo.Atenciones
-    LEFT OUTER JOIN dbo.TiposFinanciamiento ON dbo.Atenciones.IdFormaPago = dbo.TiposFinanciamiento.IdTipoFinanciamiento
-    LEFT OUTER JOIN dbo.FuentesFinanciamiento ON dbo.Atenciones.idFuenteFinanciamiento = dbo.FuentesFinanciamiento.IdFuenteFinanciamiento
-    LEFT OUTER JOIN dbo.Pacientes ON dbo.Atenciones.IdPaciente = dbo.Pacientes.IdPaciente
-WHERE
-    dbo.Atenciones.idEstadoAtencion <> 0
-    and dbo.Atenciones.idCuentaAtencion = @IdCuentaAtencion
-END
+ALTER PROCEDURE [dbo].[MedicosFiltrarPorProgramacion1] (
+    @idespecialidad int
+) AS
+
+if @idespecialidad = 128
+or @idespecialidad = 181
+or @idespecialidad = 43
+OR @idespecialidad = 9
+or @idespecialidad = 160
+or @idespecialidad = 172
+or @idespecialidad = 38
+OR @idespecialidad = 30
+or @idespecialidad = 181
+    SELECT
+        DISTINCT dbo.Medicos.IdMedico,
+        dbo.Empleados.ApellidoPaterno,
+        dbo.Empleados.ApellidoMaterno,
+        dbo.Empleados.Nombres,
+        dbo.MedicosEspecialidad.IdEspecialidad,
+        dbo.Empleados.CodigoPlanilla,
+        dbo.Especialidades.Nombre Especialidad
+    FROM
+        dbo.Medicos
+        inner join dbo.Empleados ON dbo.Medicos.IdEmpleado = dbo.Empleados.IdEmpleado
+        inner join dbo.MedicosEspecialidad on dbo.MedicosEspecialidad.IdMedico = dbo.Medicos.IdMedico
+        inner join dbo.Especialidades on dbo.Especialidades.IdEspecialidad = dbo.MedicosEspecialidad.IdEspecialidad
+    wHERE
+        dbo.MedicosEspecialidad.IdEspecialidad = @idespecialidad
+        and dbo.Empleados.esActivo = 1
+
+else if @idespecialidad <> 188
+    and @idespecialidad <> 154
+    and @idespecialidad <> 155
+    and @idespecialidad <> 140
+    and @idespecialidad <> 204
+    SELECT
+        DISTINCT dbo.Medicos.IdMedico,
+        dbo.Empleados.ApellidoPaterno,
+        dbo.Empleados.ApellidoMaterno,
+        dbo.Empleados.Nombres,
+        dbo.ProgramacionMedica.IdEspecialidad,
+        dbo.Empleados.CodigoPlanilla,
+        dbo.Especialidades.Nombre Especialidad
+    FROM
+        dbo.Medicos
+        left join dbo.ProgramacionMedica ON dbo.Medicos.IdMedico = dbo.ProgramacionMedica.IdMedico
+        INNER JOIN dbo.Empleados ON dbo.Medicos.IdEmpleado = dbo.Empleados.IdEmpleado
+        inner join dbo.Especialidades ON dbo.ProgramacionMedica.IdEspecialidad = dbo.Especialidades.IdEspecialidad
+    wHERE
+        convert(varchar(10), Fecha, 103) = CONVERT(varchar(10), getdate(), 103)
+        and dbo.ProgramacionMedica.IdEspecialidad = @idespecialidad
+        and dbo.Empleados.esActivo = 1
+else
+    SELECT
+        DISTINCT dbo.Medicos.IdMedico,
+        dbo.Empleados.ApellidoPaterno,
+        dbo.Empleados.ApellidoMaterno,
+        dbo.Empleados.Nombres,
+        dbo.MedicosEspecialidad.IdEspecialidad,
+        dbo.Empleados.CodigoPlanilla,
+        dbo.Especialidades.Nombre Especialidad
+    FROM
+        dbo.Medicos
+        inner join dbo.Empleados ON dbo.Medicos.IdEmpleado = dbo.Empleados.IdEmpleado
+        inner join dbo.MedicosEspecialidad on dbo.MedicosEspecialidad.IdMedico = dbo.Medicos.IdMedico
+        inner join dbo.Especialidades on dbo.Especialidades.IdEspecialidad = dbo.MedicosEspecialidad.IdEspecialidad
+    wHERE
+        dbo.MedicosEspecialidad.IdEspecialidad = @idespecialidad
+        and dbo.Empleados.esActivo = 1

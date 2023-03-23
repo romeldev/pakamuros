@@ -2,88 +2,180 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\Services\Jasper;
-use App\Services\SISFiliacionService;
+use App\Models\TipoFinanciamiento;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\AtencionEmerHosp;
-use App\SIGH\Models\Common\Evolucion;
-use App\SIGH\SIGHGalen\EdadDemo;
-use App\SIGH\Models\Common\Autogenerado;
-use App\SIGH\Models\Common\Cama;
-use App\SIGH\Models\Common\CamaMovimiento;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\DiagnosticoHis;
-use App\SIGH\Models\Common\Empleado;
-use App\SIGH\Models\Common\Episodio;
-use App\SIGH\Models\Common\EpisodioDetalle;
 use App\SIGH\Models\Common\Estancia;
-use App\SIGH\Models\Common\EvolucionDieta;
-use App\SIGH\Models\Common\Medico;
-use App\SIGH\Models\Common\MedicoEspecialidad;
-use App\SIGH\Models\Common\MovimientoHistoriaClinica;
-use App\SIGH\Models\Common\Receta;
-use App\SIGH\Models\Common\RecetaDetalleView;
-use App\SIGH\Models\Common\Servicio;
-use App\SIGH\Models\Common\SisFiliacion;
-use App\SIGH\Models\Common\VisitaMedica;
-use App\SIGH\Models\Enfermeria\TratramientoDosis;
-use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
-use App\SIGH\Models\Facturacion\CatalogoPaquete;
-use App\SIGH\Models\Facturacion\CatalogoPaqueteDetalleV;
-use App\SIGH\Models\Facturacion\CatalogoServicio;
-use App\SIGH\Models\Facturacion\OrdenServicioPago;
-use App\SIGH\Models\Facturacion\PuntoCarga;
-use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
-use App\SIGH\Models\Facturacion\ServicioPago;
-use App\SIGH\Models\Farmacia\Almacen;
-use App\SIGH\Models\Farmacia\Saldo;
-use App\SIGH\Models\Maestra\Cargo;
-use App\SIGH\Models\Maestra\Especialidad;
-use App\SIGH\Negocios\AltaAdmin;
-use App\SIGH\SIGHSis\ReglasFacturacion;
+use App\SIGH\Models\Common\Evolucion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\BancoSangre\Models\Catalogo;
-use Modules\Emergencia\Models\Triaje;
-use Modules\Emergencia\Models\TriajeVariable;
-use PHPJasper\PHPJasper;
-use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\Common\RecetaFarm;
-use App\SIGH\Models\Common\RecetaM;
-use App\SIGH\Models\Common\RecetaP;
-use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
-use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
-use App\SIGH\Models\Facturacion\CatalogoPaqueteFarmDetalle;
-use App\SIGH\Models\Facturacion\CatalogoPaqueteServ;
-use App\SIGH\Models\Facturacion\CatalogoPaqueteServDetalle;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
-use App\SIGH\Models\Maestra\DietaConsistencia;
-use App\SIGH\Models\Maestra\Edad;
-use App\SIGH\Models\Maestra\EstadoAtencion;
+use App\SIGH\Models\Facturacion\OrdenServicio;
+use App\SIGH\Models\Facturacion\OrdenServicioPago;
+use App\SIGH\Models\Facturacion\ServicioDespacho;
+use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
+use App\SIGH\Models\Facturacion\ServicioPago;
+use App\SIGH\Models\Laboratorio\ResultadoItem;
 use App\SIGH\Models\Maestra\EstadoCuenta;
-use App\SIGH\Models\Maestra\Sexo;
-use Modules\Emergencia\Models\Interconsulta;
-use App\SIGH\Models\Maestra\Impresora;
-use Illuminate\Support\Facades\Http;
-use Modules\Emergencia\Events\NuevaSolicitudInterconsulta;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Models\SIS\SISFuaAtencion;
-use App\SIGH\Negocios\AtencionAdmin;
-use Carbon\Carbon;
-use Modules\Emergencia\Events\HandleInterconsulta;
+use Modules\Caja\Models\EstadoFacturacion;
 
 class TestController extends Controller
 {
-
     public function index(Request $request)
     {
-        $data = Servicio::all();
+        $estancias = Estancia::where('IdAtencion', 424602)
+        ->with(['evoluciones', 'Servicio'])
+        ->orderBy('Secuencia', 'desc')
+        ->get();
 
-        dd($data->toArray());
 
+        dd($estancias->toArray());
+
+        $evolucionesPorEstancias = Evolucion::where('IdAtencion', 424602)->get();
+
+        dd($evolucionesPorEstancias);
+
+        
+
+ 
     }
+    public function examenesImagens()
+    {
+
+        $this->crearOrdenServicio(
+            $atencion->IdCuenta,
+            $servicio->IdProducto,
+            $atencion->IdServicioIngreso
+        );
+               // $itemsCpt = ItemCpt::with([
+        //     'ItemGrupo',
+        //     'Item',
+        //     'Grupo',
+        //     'ProductoCpt',
+        // ])->where('idProductoCpt', 3278)->get();
+        // dd($itemsCpt->toArray());
+
+        // $resultados = ResultadoItem::with([
+        //     'ItemCpt',
+        // ])->where([
+        //     'idOrden' => 78353,
+        //     'idProductoCpt' => 3278,
+        // ])->get();
+        // dd($resultados->toArray());
+    }
+
+    public function crearOrdenServicio($IdCuenta, $IdProducto, $IdServicioPaciente)
+    {
+        $atencion = Atencion::firstWhere('IdCuentaAtencion', $IdCuenta);
+
+        $tipoFinanciamiento = TipoFinanciamiento::find($atencion->IdTipoFinanciamiento);
+
+        $servicio = CatalogoServicio::find($IdProducto);
+
+        $servicioHos = CatalogoServicioHosp::where([
+            'IdProducto' => $IdProducto,
+            // 'IdTipoFinanciamiento' => $atencion->IdTipoFinanciamiento,
+        ])->first();
+
+        if( $servicioHos->PrecioUnitario == 0 && $servicioHos->SeUsaSinPrecio == false){
+            $codigoNombre = $servicio->Codigo . " " . $servicio->Nombre;
+            $errorMessage = "Tiene problemas con el ID SERVICIO: ".$codigoNombre." para el PRODUCTO/PLAN: ".$this->IdTipoFinanciamiento." ...consulte al ADMINISTRADOR DEL SISTEMA....";
+            throw new \Exception($errorMessage);
+        }
+
+        $precioUnitario = $servicioHos->PrecioUnitario;
+
+        $ordenServicio = OrdenServicio::create([
+            'IdCuentaAtencion' => $atencion->IdCuenta,
+            'IdPuntoCarga' => 10,
+            'FechaCreacion' => now(),
+
+            'IdServicioPaciente' => $IdServicioPaciente,
+            'IdEstadoFacturacion' => 1, //Atendido
+            'IdPaciente' => $atencion->IdPaciente,
+            'idTipoFinanciamiento' => $atencion->IdTipoFinanciamiento,
+            'idFuenteFinanciamiento' => $atencion->idFuenteFinanciamiento,
+            'IdUsuario' => auth()->id(),
+            'FechaDespacho' => now(),
+            'IdUsuarioDespacho' => auth()->id(),
+            'FechaHoraRealizaCpt' => now(),
+        ]);
+        // dd('ordenServicio', $ordenServicio->toArray());
+
+        $servicioDespacho = ServicioDespacho::create([
+            'idOrden' => $ordenServicio->IdOrden,
+            'IdProducto' => $servicio->IdProducto,
+            'Cantidad' => 1,
+            'Precio' => $precioUnitario,
+            'Total' => $precioUnitario,
+            'idReceta' => 0,
+            'labConfHIS' => '',
+            'GrupoHIS' => 0,
+            'SubGrupoHIS' => 0,
+        ]);
+        // dd('servicioDespacho', $servicioDespacho->toArray());
+
+        // dd([
+        //     'atencion' => $atencion->toArray(),
+        //     'tipoFinanciamiento' => $tipoFinanciamiento->toArray(),
+        //     'servicio' => $servicio->toArray(),
+        //     'servicioHos' => $servicioHos->toArray(),
+        //     'precioUnitario' => $precioUnitario,
+        // ]);
+
+
+        if($tipoFinanciamiento->GeneraPago!=1){
+
+            $ordenServicioPago = OrdenServicioPago::create([
+                'idOrden' => $ordenServicio->IdOrden,
+                'FechaCreacion' => now(),
+                'IdEstadoFacturacion' => 1,   //'Registrado
+                'IdUsuario' => auth()->id(),
+                'ImporteExonerado' => 0,
+            ]);
+            // dd('ordenServicioPago', $ordenServicioPago->toArray());
+
+            // '***********Contado ***********
+            $servicioPago = ServicioPago::create([
+                'idOrdenPago' => $ordenServicioPago->idOrdenPago,
+                'idProducto' => $servicio->IdProducto,
+                'Cantidad' => 1,
+                'Precio' => $precioUnitario,
+                'Total' => $precioUnitario,
+            ]);
+
+            // dd('servicioPago', $servicioPago->toArray());
+
+        }else {
+            $servicioFinanciamiento = ServicioFinanciamiento::create([
+                'idOrden' => $ordenServicio->IdOrden,
+                'idProducto' => $servicio->IdProducto,
+                'idFuenteFinanciamiento' => $atencion->idFuenteFinanciamiento,
+                'IdTipoFinanciamiento' => $atencion->IdTipoFinanciamiento,
+                'CantidadFinanciada' => 1,
+                'FechaAutoriza' => now(),
+                'IdUsuarioAutoriza' => auth()->id(),
+                'PrecioFinanciado' => $precioUnitario,
+                'TotalFinanciado' => $precioUnitario,
+                'idEstadoFacturacion' => 1,
+            ]);
+            // dd('servicioFinanciamiento', $servicioFinanciamiento->toArray());
+        }
+
+        dd($servicio->toArray());
+
+        $servicioHos = CatalogoServicioHosp::first();
+
+
+        dd('crear orden servicio');
+    }
+
 
     public function programacionCE(Request $request)
     {

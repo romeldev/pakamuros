@@ -286,4 +286,10 @@ class CommonController extends Controller
         $data['tiposInterconsulta'] = TipoInterconsulta::displaySelect();
         return response()->json($data);
     }
+
+    public function getMetaInterconsultaRespuestaForm($request)
+    {
+        $data['tiposInterconsulta'] = TipoInterconsulta::displaySelect();
+        return response()->json($data);
+    }
 }

@@ -167,7 +167,7 @@ export default {
         IdPuntoCarga: { type: Number, default: null },
         IdTipoFinanciamiento: { type: Number },
         IdFarmacia: { type: Number },
-        title: { type: Number, default: 'Producto' },
+        title: { type: String, default: 'Producto' },
     },
 
     data: () => ({

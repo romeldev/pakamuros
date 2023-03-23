@@ -166,10 +166,10 @@ export default {
             if(action=='create'){
                 this.recetasFarm.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.recetasFarm.findIndex(item => item.IdReceta == item.IdReceta && item.IdEvolucion == this.IdEvolucion)
+                const foundIndex = this.recetasFarm.findIndex(x => x.IdReceta == item.IdReceta && x.IdEvolucion == this.IdEvolucion)
                 this.recetasFarm.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.recetasFarm.findIndex(item => item.IdReceta == item.IdReceta && item.IdEvolucion == this.IdEvolucion)
+                const foundIndex = this.recetasFarm.findIndex(x => x.IdReceta == item.IdReceta && x.IdEvolucion == this.IdEvolucion)
                 this.recetasFarm.splice(foundIndex, 1, item)
             }
         },

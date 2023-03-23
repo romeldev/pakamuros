@@ -1754,6 +1754,7 @@ var reportOptions = dataset;
 
 var map = {
 	"./archivoclinico.js": "./resources/js/config/reports/modules/archivoclinico.js",
+	"./ce.js": "./resources/js/config/reports/modules/ce.js",
 	"./emergencia.js": "./resources/js/config/reports/modules/emergencia.js",
 	"./estadistica.js": "./resources/js/config/reports/modules/estadistica.js",
 	"./farmacia.js": "./resources/js/config/reports/modules/farmacia.js",
@@ -1812,6 +1813,33 @@ __webpack_require__.r(__webpack_exports__);
       name: "hc.movimientos"
     },
     clave: "ID_HCSOLICPORSERV",
+    color: ""
+  }]
+});
+
+/***/ }),
+
+/***/ "./resources/js/config/reports/modules/ce.js":
+/*!***************************************************!*\
+  !*** ./resources/js/config/reports/modules/ce.js ***!
+  \***************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  icon: "mdi-file-document",
+  clave: "CONSULTA EXTERNA",
+  title: "Consulta Externa",
+  color: "",
+  items: [{
+    icon: "mdi-file-document",
+    title: "Ordenes Medicas",
+    to: {
+      name: "ce.ordenes"
+    },
+    clave: "ID_EgresosConsultaExterna(Epicrisis)",
     color: ""
   }]
 });

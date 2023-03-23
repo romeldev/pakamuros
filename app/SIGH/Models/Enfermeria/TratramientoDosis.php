@@ -5,7 +5,6 @@ namespace App\SIGH\Models\Enfermeria;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalle;
-use App\SIGH\Models\Common\RecetaDetalleView;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\Traits\HasCompositePrimaryKey;
 use Awobaz\Compoships\Compoships;

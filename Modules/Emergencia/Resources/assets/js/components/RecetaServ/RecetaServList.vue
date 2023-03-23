@@ -163,10 +163,10 @@ export default {
             if(action=='create'){
                 this.recetasServ.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.recetasServ.findIndex(item => item.IdReceta == item.IdReceta && item.IdEvolucion == this.IdEvolucion)
+                const foundIndex = this.recetasServ.findIndex(x => x.IdReceta == item.IdReceta && x.IdEvolucion == this.IdEvolucion)
                 this.recetasServ.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.recetasServ.findIndex(item => item.IdReceta == item.IdReceta && item.IdEvolucion == this.IdEvolucion)
+                const foundIndex = this.recetasServ.findIndex(x => x.IdReceta == item.IdReceta && x.IdEvolucion == this.IdEvolucion)
                 this.recetasServ.splice(foundIndex, 1, item)
             }
         },

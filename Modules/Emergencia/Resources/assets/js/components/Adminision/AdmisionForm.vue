@@ -91,7 +91,7 @@
                                     <!-- IdServicioIngreso -->
                                     <v-col cols="12">
                                         <v-select dense
-                                            :items="meta.servicios"
+                                            :items="serviciosIngreso"
                                             item-value="IdServicio"
                                             item-text="Nombre"
                                             :label="`Servicio ${form.IdServicioIngreso||''}`"
@@ -211,6 +211,7 @@
                                     :form="form"
                                     :meta="meta"
                                     :paciente="paciente"
+                                    :servicioSeleccionado="servicioSeleccionado"
                                 />
                             </v-col>
 
@@ -273,7 +274,7 @@ import AtencionCausasEM from './AdmisionCausasEM.vue'
 import AdmisionReferencia from './AdmisionReferencia.vue'
 import BuscarTriaje from './BuscarTriaje.vue'
 
-import { mapActions } from 'vuex'
+import { mapState } from 'vuex'
 
 export default {
     components: {
@@ -390,6 +391,17 @@ export default {
         tieneTriaje() {
             return !!this.form.IdTriaje
         },
+        ...mapState({
+            servicios: (state) => state.repo.maestras.servicios,
+        }),
+
+        serviciosIngreso() {
+            return this.servicios.filter( x => x.IdTipoServicio==2)
+        },
+
+        servicioSeleccionado() {
+            return this.serviciosIngreso.find( x => x.IdServicio==this.form.IdServicioIngreso) || {}
+        },
     },
 
     methods: {
@@ -497,7 +509,7 @@ export default {
                 this.form.Edad = item.Edad
                 this.form.IdTipoEdad = item.IdTipoEdad
                 this.form.IdTipoSexo = item.IdTipoSexo
-                this.$refs.AtencionFinanciamiento.getAfiliacion(item.IdPaciente)
+                this.$refs.AtencionFinanciamiento.consultaFiliacionSis()
 
                 this.getDeudas()
             }
@@ -507,15 +519,18 @@ export default {
             this.form.IdMedicoIngreso = null
             this.form.IdCamaIngreso = null
 
-            const servicio = this.meta.servicios.find(x => x.IdServicio == this.form.IdServicioIngreso)
+            const servicio = this.serviciosIngreso.find(x => x.IdServicio == this.form.IdServicioIngreso)
+
             this.form.IdEspecialidad = servicio.IdEspecialidad
             this.form.EsObservacionEmergencia = servicio.EsObservacionEmergencia
 
             this.getMedicosPorEspecialidad()
 
-            if(servicio.EsObservacionEmergencia==1){
+            if(servicio.EsObservacionEmergencia){
                 this.getCamasPorServicio()
             }
+
+            this.form.CodigoPrestacion = this.servicioSeleccionado.FuaCodigoPrestacion
         },
 
         async getMedicosPorEspecialidad() {

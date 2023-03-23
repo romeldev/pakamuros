@@ -578,7 +578,14 @@ class AtencionAdmin extends Atencion {
                 $this->datosAdicionales->SisCodigo = null;
             }
 
+            // $this->datosAdicionales->FuaCodigoPrestacion = $this->servicioIngreso->CodigoPrestacional
+            //     ?$this->servicioIngreso->CodigoPrestacional->FuaCodigoPrestacion
+            //     :null;
+
             $this->datosAdicionales->FuaCodigoPrestacion = $this->request->CodigoPrestacion;
+
+            // dd('FuaCodigoPrestacion', $this->datosAdicionales->FuaCodigoPrestacion);
+
             //TODO: este procedimiento no existe en la version anterior
             // $row = Procedure::ObtenerCodPrestacion($request['registroIdServicioIngreso'], $this->atencion->IdAtencion)[0]?? null;
         }else{

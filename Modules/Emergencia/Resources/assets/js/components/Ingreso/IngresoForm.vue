@@ -542,14 +542,6 @@ export default {
             try {
                 this.form.Filiacion = {}
                 this.loadingFiliacion = true
-                // const params = {
-                //     TipoBusqueda: 'PorDocumento',
-                //     TipoDocumento: this.form.IdDocIdentidad,
-                //     NroDocumento: this.form.NroDocumento,
-                // }
-                // const { data } = await axios.get('/buscar/filiacion-sis', {params})
-                // this.handleConsultaFiliacion(data)
-
                 this.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorDocumento'
                 this.$refs.ConsultaFiliacion.form.TipoDocumento = this.form.IdDocIdentidad
                 this.$refs.ConsultaFiliacion.form.NroDocumento = this.form.NroDocumento

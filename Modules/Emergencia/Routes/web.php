@@ -56,6 +56,8 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/atenciones/{atencion}/show-in-consulta', 'AtencionController@showInConsulta');
     Route::get('/atenciones/{atencion}/show-in-alta', 'AtencionController@showInAlta');
 
+    Route::get('/atenciones/{atencion}/estancias-evoluciones', 'AtencionController@estanciasEvoluciones');
+
     // EVOLUCIONES CON RELACIONES FLAT
     Route::get('/atenciones/{atencion}/evoluciones', 'AtencionController@evoluciones'); //
 
