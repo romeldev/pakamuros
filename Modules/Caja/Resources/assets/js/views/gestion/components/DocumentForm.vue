@@ -115,7 +115,7 @@
                             <v-col cols="2">
                                 <v-text-field append-outer-icon="mdi-plus-circle-outline" @click:append-outer="addService"
                                     @keydown.enter="addService" :disabled="disables.items" v-model="cantidadDefault"
-                                    hide-details="auto" type="number" dense></v-text-field>
+                                    hide-details="auto" type="number" dense label="Cant."></v-text-field>
                             </v-col>
                             <v-col cols="12">
                                 <CSlimDataTable :items="form.detalles" :respHeaders="detallesHeader">
@@ -415,6 +415,7 @@ export default {
             },
         },
         "form.detalles": {
+            deep: true,
             handler: function () {
                 if (!this.form.IdTipoOrden) {
                     console.log("calculando subtotal");
@@ -701,6 +702,7 @@ export default {
             this.form.detalles.splice(index, 1);
         },
         changeCantidad(item) {
+            //let index = this.form.detalles.indexOf(item);
             item.Total = item.Cantidad * item.PrecioUnitario;
         },
         save() {
