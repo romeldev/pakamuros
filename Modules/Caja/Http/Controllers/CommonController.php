@@ -183,7 +183,7 @@ class CommonController extends Controller
 
     public function getOrdenPendientePagoByIdOrdenPago(Request $request)
     {
-        $IdOrdenPago = $request->IdOrdenPago;
+        $IdOrdenPago = strtoupper($request->IdOrdenPago);
         //check if is farmacia
         $isFarm = str_contains($IdOrdenPago, 'F');
         if ($isFarm) {
