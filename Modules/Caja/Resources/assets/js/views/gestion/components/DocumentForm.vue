@@ -125,7 +125,7 @@
                                             dense></v-text-field>
                                     </template>
                                     <template slot="actions" slot-scope="{ item, index }">
-                                        <v-btn :disabled="disables.items" @click="removeService(item, index)" color="error"
+                                        <v-btn :disabled="disables.rmItems" @click="removeService(item, index)" color="error"
                                             x-small icon><v-icon small>mdi-delete</v-icon></v-btn>
                                     </template>
                                 </CSlimDataTable>
@@ -338,6 +338,7 @@ export default {
                 correlativo: true,
                 tipFinanciamientoId: true,
                 items: false,
+                rmItems: false,
                 receta: false,
             };
             switch (this.params.tipoOpeId) {
@@ -352,11 +353,13 @@ export default {
                 case 2:
                     base.orden = false;
                     base.items = true;
+                    base.rmItems = this.form.IdReceta ? false : true;
                     break;
                 case 3:
                     base.serie = false;
                     base.correlativo = false;
                     base.items = true;
+                    base.rmItems = true;
                     break;
                 case 4:
                     base.tipoNum = false;
@@ -365,6 +368,7 @@ export default {
                     base.nroDoc = false;
                     base.cuenta = false;
                     base.items = true;
+                    base.rmItems = true;
                     break;
                 case 5:
                     base.tipFinanciamientoId = false;
@@ -383,7 +387,7 @@ export default {
                 { text: "Precio", value: "PrecioUnitario", width: "5rem", sortable: false },
                 { text: "Total", value: "Total", width: "5rem", sortable: false }
             ]
-            if (!this.disables.items) {
+            if (!this.disables.rmItems) {
                 headers.push({ text: "", value: "actions", sortable: false })
             }
             return headers;
