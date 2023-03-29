@@ -188,7 +188,7 @@ if (!function_exists('commonExport')) {
 if (!function_exists('formatMoney')) {
     function formatMoney($value)
     {
-        $value = $value ? number_format($value, 2) : $value;
+        $value = $value ? number_format($value, 2,'.','') : $value;
         return (float)$value;
     }
 }

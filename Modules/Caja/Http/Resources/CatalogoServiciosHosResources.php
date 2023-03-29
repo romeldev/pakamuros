@@ -19,7 +19,7 @@ class CatalogoServiciosHosResources extends JsonResource
             'IdProducto' => $producto->IdProducto,
             'Codigo' => $producto->Codigo,
             'Nombre' => $producto->Nombre,
-            'PrecioUnitario' => (float)$this->PrecioUnitario,
+            'PrecioUnitario' => formatMoney($this->PrecioUnitario),
             'Activo' => $this->Activo,
             'SeUsaSinPrecio' => $this->SeUsaSinPrecio,
             'puntos' => $this->puntos->pluck('idPuntoCarga')->toArray(),
