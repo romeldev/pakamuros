@@ -448,6 +448,7 @@ export default {
             this.params.clear();
             this.clearSIS();
             this.clearPerson();
+            this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
             this.$refs.nroCuentaRef.limpiarInput();
         },
         close() {
