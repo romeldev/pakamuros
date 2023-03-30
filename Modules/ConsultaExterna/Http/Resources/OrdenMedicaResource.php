@@ -16,7 +16,7 @@ class OrdenMedicaResource extends JsonResource
     {
         $especialidades = [];
         $this->solicitudesEspecialidades->each(function ($item) use (&$especialidades) {
-            $especialidades[] = $item->especialidad->Nombre;
+            $especialidades[] = optional($item->especialidad)->Nombre;
         });
         $especialidades = array_unique($especialidades);
         $recetas = $this->recetas->groupBy('puntoCarga.Descripcion');
@@ -40,7 +40,7 @@ class OrdenMedicaResource extends JsonResource
             "IdServicioIngreso"         => $this->IdServicioIngreso,
             "IdMedicoIngreso"           => $this->IdMedicoIngreso,
             "MedicoIngreso"             => $this->medico->empleado->FullName,
-            "ServicioIngreso"           => $this->servicio->Nombre,
+            "ServicioIngreso"           => optional($this->servicio)->Nombre,
             "Interconsultas"            => $especialidades,
             "Recetas"                   => implode(', ', $recetasText),
         ];
