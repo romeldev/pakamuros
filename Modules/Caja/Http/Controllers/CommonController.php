@@ -24,6 +24,7 @@ use Modules\Caja\Models\Caja;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaGestion;
 use Modules\Caja\Models\CajaTurno;
+use Modules\Caja\Models\FactIdenDoc;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Caja\Models\FactOrdenServicio;
 use Modules\Caja\Models\FactOrdenServicioPago;
@@ -75,7 +76,7 @@ class CommonController extends Controller
         ];
         $data['tipos_financiamientos'] = TipoFinanciamiento::where('GeneraPago', 1)->DisplaySelect();
 
-        $data['tipos_documento'] = TipoDocIdentidad::DisplayCaja();
+        $data['tipos_documento'] = FactIdenDoc::DisplaySelect();
         $data['igv'] = Parametros::find(221)->ValorFloat;
 
         //$data['tipos_doc'] = TipoComprobante::DisplaySelect();
@@ -182,7 +183,7 @@ class CommonController extends Controller
 
     public function getOrdenPendientePagoByIdOrdenPago(Request $request)
     {
-        $IdOrdenPago = $request->IdOrdenPago;
+        $IdOrdenPago = strtoupper($request->IdOrdenPago);
         //check if is farmacia
         $isFarm = str_contains($IdOrdenPago, 'F');
         if ($isFarm) {

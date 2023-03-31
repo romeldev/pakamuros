@@ -1,11 +1,15 @@
 <template>
     <v-dialog v-model="showModal" :persistent="persistent" :fullscreen="fullscreen" :max-width="width">
         <v-card>
-            <v-card-title class="text-h5">SERVICIOS
+            <v-card-title class="text-h5">
+                SERVICIOS
                 <div width="8rem" class="ml-2">
-                    <SearchNroCuenta :error="form.errors.has('IdCuentaAtencion')"
+                    <SearchNroCuenta :error="form.errors.has('IdCuentaAtencion')" hideFutures
                         :errorMessages="form.errors.get('IdCuentaAtencion')" ref="nroCuentaRef" :disabled="disables.cuenta"
                         @selected="handlerNroCuenta($event)"></SearchNroCuenta>
+                </div>
+                <div v-show="true" class="ml-2">
+                    <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion" show-open-btn />
                 </div>
                 <v-spacer></v-spacer>
                 <v-btn elevation="0" x-small fab @click="close" color="error" title="Cerrar">
@@ -56,21 +60,34 @@
                             </v-col>
                         </v-row>
                         <v-row>
-                            <v-col cols="2" md="2">
-                                <v-select v-model="params.tipoDocId" :items="meta['tipos_documento']" label="Documento"
+                            <v-col cols="2" md="3">
+                                <v-select v-model="form.fact_doc_id" :items="meta['tipos_documento']" label="Documento"
                                     dense hide-details></v-select>
                             </v-col>
-                            <v-col cols="4">
+                            <v-col cols="4" md="3">
                                 <v-text-field v-model="form.RUC" label="N°Documento"
                                     :error-messages="form.errors.get('RUC')" dense hide-details="auto"
                                     :loading="loadingPerson" :type="docReglas.type" :rules="docReglas.rules" clearable
-                                    @keydown.enter="searchPerson" background-color="blue lighten-5"></v-text-field>
+                                    @keydown.enter="searchPerson" background-color="blue lighten-5"
+                                    @click:clear="clearPerson"></v-text-field>
                             </v-col>
                             <v-col cols="6">
-                                <v-text-field v-model="form.RazonSocial" label="Razón Social ó Nombres y Apellidos" dense
+                                <v-text-field v-model="form.RazonSocial" label="Razón Social ó Apellidos y Nombres" dense
                                     :error-messages="form.errors.get('RazonSocial')" hide-details="auto" clearable
                                     background-color="blue lighten-5" :loading="loadingPerson"></v-text-field>
                             </v-col>
+                            <template v-if="sisData?.filiacion?.idSiasis">
+                                <v-col cols="12">
+                                    <v-chip color="error" label outlined>
+                                        <v-icon left>mdi-alert-circle</v-icon>
+                                        SIS:
+                                        {{ sisData.filiacion.FullName }}
+                                        ({{ sisData.filiacion.CodigoAsegurado }})
+                                        ({{ sisData.filiacion.DescEESSUbigeo }})
+                                        ({{ sisData.filiacion.Estado ? 'ACTIVO' : 'INACTIVO' }})
+                                    </v-chip>
+                                </v-col>
+                            </template>
                             <v-col cols="4" md="4">
                                 <v-select v-model="form.IdTipoComprobante" :items="rawDocuments" label="Tipo Documento"
                                     dense hide-details></v-select>
@@ -99,7 +116,7 @@
                             <v-col cols="2">
                                 <v-text-field append-outer-icon="mdi-plus-circle-outline" @click:append-outer="addService"
                                     @keydown.enter="addService" :disabled="disables.items" v-model="cantidadDefault"
-                                    hide-details="auto" type="number" dense></v-text-field>
+                                    hide-details="auto" type="number" dense label="Cant."></v-text-field>
                             </v-col>
                             <v-col cols="12">
                                 <CSlimDataTable :items="form.detalles" :respHeaders="detallesHeader">
@@ -109,8 +126,8 @@
                                             dense></v-text-field>
                                     </template>
                                     <template slot="actions" slot-scope="{ item, index }">
-                                        <v-btn :disabled="disables.items" @click="removeService(item, index)" color="error"
-                                            x-small icon><v-icon small>mdi-delete</v-icon></v-btn>
+                                        <v-btn :disabled="disables.rmItems" @click="removeService(item, index)"
+                                            color="error" x-small icon><v-icon small>mdi-delete</v-icon></v-btn>
                                     </template>
                                 </CSlimDataTable>
                             </v-col>
@@ -203,7 +220,7 @@ export default {
             FechaCobranza: null,
             TipoCambio: null,
             Observaciones: null,
-            IdTipoComprobante: null,
+            IdTipoComprobante: 4,
             IdCuentaAtencion: null,
             IdEstadoComprobante: 4,
             IdGestionCaja: null,
@@ -216,21 +233,28 @@ export default {
             idFormaPago: 1,
             idFarmacia: null,
             idTipoFinanciamiento: 1,
+            fact_doc_id: '1',
             detalles: [],
             IdPreventa: null,
             IdOrdenPago: null,
             IdReceta: null,
+            idsis: null
         }),
         params: new Form({
             IdTipoNumeracion: 1,
             NroHistoriaClinica: null,
-            tipoDocId: '1',
             NroDocumento: null,
             tipoOpeId: 1,
             ptoCargaId: 0,
             orden: null,
             receta: null,
         }),
+        sisData: new Form({
+            status: false,
+            filiacion: {
+                Estado: false
+            },
+        })
     }),
     computed: {
         ...mapGetters({
@@ -266,8 +290,8 @@ export default {
             return total;
         },
         docReglas() {
-            if (this.params.tipoDocId && this.meta['tipos_documento']) {
-                let doc_type = this.meta['tipos_documento'].find(x => x.value == this.params.tipoDocId);
+            if (this.form.fact_doc_id && this.meta['tipos_documento']) {
+                let doc_type = this.meta['tipos_documento'].find(x => x.value == this.form.fact_doc_id);
                 doc_type.rules = [
                     (v) => !!v || "El campo es requerido",
                     (v) => doc_type.lengExacto ? ((v || '').length == doc_type.length) : ((v || '').length <= doc_type.length) || `${doc_type.length} caracteres`,
@@ -279,11 +303,9 @@ export default {
             }
         },
         comprobante() {
-            return this.form.IdTipoComprobante
-                ? this.rawDocuments.find(
-                    (x) => x.IdTipoComprobante == this.form.IdTipoComprobante
-                )
-                : {};
+            return this.rawDocuments.find(
+                (x) => x.IdTipoComprobante == this.form.IdTipoComprobante
+            ) || {};
         },
         servicios() {
             //filter selected
@@ -315,6 +337,7 @@ export default {
                 correlativo: true,
                 tipFinanciamientoId: true,
                 items: false,
+                rmItems: false,
                 receta: false,
             };
             switch (this.params.tipoOpeId) {
@@ -329,11 +352,13 @@ export default {
                 case 2:
                     base.orden = false;
                     base.items = true;
+                    base.rmItems = this.form.IdReceta ? false : true;
                     break;
                 case 3:
                     base.serie = false;
                     base.correlativo = false;
                     base.items = true;
+                    base.rmItems = true;
                     break;
                 case 4:
                     base.tipoNum = false;
@@ -342,6 +367,7 @@ export default {
                     base.nroDoc = false;
                     base.cuenta = false;
                     base.items = true;
+                    base.rmItems = true;
                     break;
                 case 5:
                     base.tipFinanciamientoId = false;
@@ -360,10 +386,13 @@ export default {
                 { text: "Precio", value: "PrecioUnitario", width: "5rem", sortable: false },
                 { text: "Total", value: "Total", width: "5rem", sortable: false }
             ]
-            if (!this.disables.items) {
+            if (!this.disables.rmItems) {
                 headers.push({ text: "", value: "actions", sortable: false })
             }
             return headers;
+        },
+        docType() {
+            return this.meta['tipos_documento'].find(x => x.value == this.form.fact_doc_id);
         },
     },
     watch: {
@@ -374,8 +403,8 @@ export default {
                 this.params.tipoOpeId = newVal;
             },
         },
-        "params.tipoDocId": {
-            handler: function () {
+        "form.fact_doc_id": {
+            handler: function (val) {
                 this.form.RUC = null;
             },
         },
@@ -385,11 +414,11 @@ export default {
             },
         },
         "form.detalles": {
+            deep: true,
             handler: function () {
                 if (!this.form.IdTipoOrden) {
                     console.log("calculando subtotal");
                     this.form.SubTotal = this.form.detalles.reduce((a, b) => parseFloat(a) + parseFloat(b.Total), 0);
-                    console.log(this.form.SubTotal)
                 }
             },
         },
@@ -416,6 +445,9 @@ export default {
             this.form.clear();
             this.params.reset();
             this.params.clear();
+            this.clearSIS();
+            this.clearPerson();
+            this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
             this.$refs.nroCuentaRef.limpiarInput();
         },
         close() {
@@ -423,8 +455,15 @@ export default {
             this.showModal = false;
         },
         clearPerson() {
+            this.$refs.nroCuentaRef.limpiarInput();
             this.form.RazonSocial = null;
             this.form.Direccion = null;
+            this.clearSIS();
+        },
+        clearSIS() {
+            this.sisData.reset();
+            this.sisData.clear();
+            this.form.sis = null;
         },
         searchOrdenesPend() {
             this.$refs.mdlOrdenPendRef.open();
@@ -432,20 +471,26 @@ export default {
         openMdlRecetasPend() {
             this.$refs.mdlRecetasPendRef.open();
         },
-        handlerNroCuenta(event) {
-            let paciente = event.paciente;
-            this.params.fillInnerJoin(paciente);
-            this.form.RUC = paciente.NroDocumento;
-            this.form.RazonSocial = paciente.ApellidosNombres;
+        searchDocEq(SIGHDocId) {
+            let doc_type = this.meta['tipos_documento'].find(x => x.value == '0');
+            doc_type = this.meta['tipos_documento'].find(x => x.sigh_id == SIGHDocId) || doc_type;
+            if (SIGHDocId && doc_type) {
+                let temp = this.form.RUC;
+                this.form.fact_doc_id = doc_type.value;
+                this.$nextTick(() => {
+                    this.form.RUC = temp;
+                });
+            }
         },
-        searchPerson(event) {
+        async searchPerson(event) {
             this.loadingPerson = true;
             this.clearPerson();
+            this.consultaFiliacionSis();
             this.fetchCajaCommon({
                 service: "getPerson",
                 params: {
                     number: event.target.value,
-                    type: this.params.tipoDocId
+                    type: this.form.fact_doc_id
                 },
             }).then(({ data }) => {
                 this.form.RazonSocial = data.name;
@@ -528,7 +573,6 @@ export default {
                 params: { IdPreventa: idPreventa },
             };
             this.fetchCajaCommon(values).then(({ data }) => {
-                console.log(data);
                 this.form.SubTotal = data.Total;
                 this.form.Total = data.Total;
                 this.form.Efectivo = data.Total;
@@ -543,7 +587,6 @@ export default {
                 params: { IdOrdenPago: IdOrdenPago },
             };
             this.fetchCajaCommon(values).then(({ data }) => {
-                console.log(data);
                 this.form.SubTotal = data.Total;
                 this.form.Total = data.Total;
                 this.form.Efectivo = data.Total;
@@ -567,6 +610,7 @@ export default {
             this.params.NroHistoriaClinica = data.NroHistoriaClinica;
             this.params.NroDocumento = data.NroDocumento;
             this.params.receta = data.idReceta;
+            this.searchDocEq(data.IdDocIdentidad);
         },
         load_orden_data(data) {
             //clear
@@ -584,7 +628,28 @@ export default {
             this.params.NroHistoriaClinica = data.NroHistoriaClinica;
             this.params.NroDocumento = data.NroDocumento;
             this.params.orden = data.Nro_PreVta;
-
+            this.searchDocEq(data.IdDocIdentidad);
+        },
+        handlerNroCuenta(event) {
+            let atencion = event.atencion;
+            let paciente = event.paciente;
+            this.params.fillInnerJoin(paciente);
+            this.form.RUC = paciente.NroDocumento;
+            this.form.RazonSocial = paciente.ApellidosNombres;
+            this.form.IdCuentaAtencion = atencion.IdCuentaAtencion;
+            let ff = this.meta['tipos_financiamientos'].find((x) => x.value == atencion.IdTipoFinanciamiento);
+            if (ff) {
+                this.form.idTipoFinanciamiento = atencion.IdTipoFinanciamiento;
+            } else {
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: `La atención cuenta con financiamiento (${atencion.fuenteFinanciamientoText})`,
+                    message: "Por regulaciones y políticas la venta sera auditada, Desea continuar?",
+                    callback: () => {
+                        this.form.idTipoFinanciamiento = 1;
+                    },
+                    fallback: () => { this.clearAll() },
+                });
+            }
         },
         handleOrdenPendiente(data, tipo) {
             this.load_orden_data(data);
@@ -596,6 +661,24 @@ export default {
         },
         handleRecetaPendiente(data) {
             this.load_receta_data(data);
+        },
+        handleConsultaFiliacion(data) {
+            this.sisData.fill(data);
+            this.form.idsis = data?.filiacion?.idSiasis || null;
+            if (!this.form.RUC) {
+                this.form.RUC = data.filiacion?.DocumentoNumero;
+                this.form.RazonSocial = data.filiacion?.FullName;
+                this.searchDocEq(data?.DocumentoTipo);
+            }
+            if (data?.filiacion?.Estado) {
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: `${data.filiacion?.FullName} CUENTA CON SIS ACTIVO`,
+                    message: "Por regulaciones y políticas la venta sera auditada, Desea continuar?",
+                    callback: () => { },
+                    fallback: () => { this.clearAll() },
+                });
+            }
+
         },
         addService() {
             let service = this.servicesRaw.find(
@@ -619,6 +702,7 @@ export default {
             this.form.detalles.splice(index, 1);
         },
         changeCantidad(item) {
+            //let index = this.form.detalles.indexOf(item);
             item.Total = item.Cantidad * item.PrecioUnitario;
         },
         save() {
@@ -642,6 +726,27 @@ export default {
             }).catch((error) => {
                 this.$store.dispatch("SHOW_ERROR", error);
             });
+        },
+        async consultaFiliacionSis() {
+            this.clearSIS();
+            if (!this.docType || !this.docType.sigh_id) {
+                return
+            }
+            let sigh_id = this.docType.sigh_id;
+            try {
+                this.form.Filiacion = {}
+                this.loadingFiliacion = true
+
+                this.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorDocumento'
+                this.$refs.ConsultaFiliacion.form.TipoDocumento = sigh_id
+                this.$refs.ConsultaFiliacion.form.NroDocumento = this.form.RUC
+                await this.$refs.ConsultaFiliacion.getData();
+                this.$refs.ConsultaFiliacion.clickAccept();
+            } catch (error) {
+                this.$toast('error', 'Error al consultar la filiacion.')
+            } finally {
+                this.loadingFiliacion = false
+            }
         },
     },
 };

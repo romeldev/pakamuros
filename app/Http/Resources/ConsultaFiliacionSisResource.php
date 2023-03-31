@@ -24,6 +24,12 @@ class ConsultaFiliacionSisResource extends JsonResource
             'DocumentoTipo' => $this->DocumentoTipo,
             'CodigoEstablAdscripcion' => $this->CodigoEstablAdscripcion,
             'AfiliacionFecha' => $this->AfiliacionFecha,
+            'FullName' => trim(implode(' ', [
+                $this->Paterno,
+                $this->Materno,
+                $this->Pnombre,
+                $this->Onombres,
+            ])),
             'Paterno' => $this->Paterno,
             'Materno' => $this->Materno,
             'Pnombre' => $this->Pnombre,

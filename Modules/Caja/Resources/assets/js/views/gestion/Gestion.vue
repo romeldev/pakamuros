@@ -5,17 +5,20 @@
                 :excel="false" @clicked="$refs.dataRef.getRecordsByFilter()">
                 <template slot="optButtons">
                     <template v-if="!IdGestioncaja">
-                        <v-btn color="primary" small class="mr-2" @click="openOpeningForm()" :loading="loading">
+                        <v-btn color="primary" small class="mr-2" @click="openOpeningForm()" :loading="loading"
+                            :disabled="!$canPermissions('Caja - Realizar Apertura')">
                             <v-icon left>mdi-cash-register</v-icon>
                             ABRIR CAJA
                         </v-btn>
                     </template>
                     <template v-else>
-                        <v-btn color="primary" small class="mr-2" @click="openDocForm()" :loading="loading">
+                        <v-btn color="primary" small class="mr-2" @click="openDocForm()" :loading="loading"
+                            :disabled="!can('GestionCaja', 'Agregar')">
                             <v-icon left>mdi-receipt-text-plus-outline</v-icon>
                             NUEVO COMPROBANTE
                         </v-btn>
-                        <v-btn color="success" small class="mr-2" @click="closeOpening()" :loading="loading">
+                        <v-btn color="success" small class="mr-2" @click="closeOpening()" :loading="loading"
+                            :disabled="!$canPermissions('Caja - Realizar Cierre')">
                             <v-icon left>mdi-cash-register</v-icon>
                             CERRAR CAJA
                         </v-btn>
@@ -27,14 +30,17 @@
                             clearable />
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <v-text-field v-model="filters.numero" label="N° Documento" hide-details outlined dense clearable />
+                        <v-text-field v-model="filters.numero" label="N°Comprobante" hide-details outlined dense clearable />
                     </div>
                     <div class="col-md-2 col-lg-2">
                         <v-text-field label="N° HC" hide-details outlined dense v-model="filters.hc"
                             append-icon="mdi-account-search-outline" clearable clear-icon="mdi-close-circle"
                             @click:append="buscarPaciente" @click:clear="limpiarVista" v-on:keyup.enter="buscarPaciente" />
                     </div>
-                    <div class="col-md-4 col-lg-4">
+                    <div class="col-md-2 col-lg-2">
+                        <v-text-field v-model="filters.RUC" label="N°Doc.Identidad" hide-details outlined dense clearable />
+                    </div>
+                    <div class="col-md-2 col-lg-2">
                         <v-autocomplete v-model="filters.cajero_id" :items="meta['cajeros']" label="Cajero" hide-details
                             outlined dense clearable />
                     </div>
@@ -55,7 +61,7 @@
         </v-card-title>
         <v-card-text class="py-1">
             <c-simple-data-table @dblclick:row="openDoc" :apiResource="apiResource" :filters="filters"
-                :donwload.sync="donwload" height="60vh" :headers="headers" ref="dataRef">
+                :donwload.sync="donwload" height="75vh" :headers="headers" ref="dataRef">
                 <template slot="estadoComprobante_text" slot-scope="{ item }">
                     <v-chip :color="estadoColor(item)" x-small>{{
                         item.estadoComprobante_text
@@ -120,6 +126,7 @@ export default {
             month_end: Moment().format("YYYY-MM"),
             serie: null,
             numero: null,
+            RUC: null,
             hc: null,
             caja_id: null,
             turno_id: null,
@@ -172,7 +179,13 @@ export default {
             this.$refs.docFormRef.open();
         },
         openCreditNote(doc) {
-            this.$refs.creditNoteFormRef.open(doc);
+            if (this.can('NotaCredito','Agregar') || doc.IdEstadoComprobante != 4) {
+                this.$refs.creditNoteFormRef.open(doc);
+            }else{
+                this.$store.dispatch("SHOW_WARNING", {
+                    message: "No tiene permisos para emitir notas de credito",
+                });
+            }
         },
         buscarPaciente() {
             this.$refs.pacRef.openModal();

@@ -13,7 +13,6 @@ use App\Models\Facturacion\FarmMovimientoDetalle;
 use App\Models\Facturacion\FarmMovimientoVenta;
 use App\Models\Facturacion\FarmMovimientoVentaDetalle;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
-use App\SIGH\Models\Caja\ComprobantePago;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
 use Carbon\Carbon;
 use Illuminate\Routing\Controller;
@@ -104,9 +103,9 @@ class DocumentController extends Controller
 
     public function store(ComprobanteStoreRequest $request)
     {
-        $serie = explode(",", $request->NroSerie);
+        $serie = $request->NroSerie;
         $nrocomprobante = $request->NroComprobante;
-        $comprobante = ComprobantePago::whereSeries($serie)->WhereNroDocumento($nrocomprobante)->first();
+        $comprobante = CajaComprobantePago::whereSerie($serie)->WhereNroDocumento($nrocomprobante)->first();
         if ($comprobante) {
             return response()->json(['message' => 'EL COMPROBANTE YA EXISTE'], 500);
         }
@@ -124,7 +123,7 @@ class DocumentController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             //CajaComprobantesPagoAgregar
-            $comprobante = new ComprobantePago($request->all());
+            $comprobante = new CajaComprobantePago($request->all());
             $comprobante->save();
             $factControl = new HGJFacturacionElectronicaControl();
             $factControl->id_tipo_comprobante = $request->IdTipoComprobante;
@@ -149,7 +148,7 @@ class DocumentController extends Controller
                 $farMov->idAlmacenDestino   = 0;
                 $farMov->idTipoConcepto     = 10;
                 $farMov->DocumentoIdtipo    = 26;
-                $farMov->DocumentoNumero    = $request->NroSerie . "-" . cajaDocNumeroFormat($nrocomprobante);
+                $farMov->DocumentoNumero    = $serie . "-" . cajaDocNumeroFormat($nrocomprobante);
                 $farMov->Total              = $request->Total;
                 $farMov->idUsuario          = $ordenFarm->idUsuario;
                 $farMov->fechaCreacion      = $currentDateAlter;
@@ -275,7 +274,7 @@ class DocumentController extends Controller
             }
             $nrocomprobante++;
             $newNroCompro = cajaDocNumeroFormat($nrocomprobante);
-            Documento::incrementCorrelativo($request->idCaja, $request->IdTipoComprobante, $request->NroSerie, $newNroCompro);
+            Documento::incrementCorrelativo($request->idCaja, $request->IdTipoComprobante, $serie, $newNroCompro);
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
             return response()->json(['message' => $th->getMessage()], 500);

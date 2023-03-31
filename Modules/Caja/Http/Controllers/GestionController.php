@@ -47,6 +47,7 @@ class GestionController extends Controller
         $periodo = perdiodohelper($request->all())->getPeriod('Y-m-d H:i:s');
         $date_ini = $periodo->start;
         $date_end = $periodo->end;
+        $ruc = $request->RUC;
 
         $query = CajaComprobantePago::with([
             'caja', 'turno', 'cajero', 'formaPago',
@@ -65,6 +66,7 @@ class GestionController extends Controller
         isset($request->cajero_id) && $query->where('IdCajero', $request->cajero_id);
         isset($request->turno_id) && $query->where('idTurno', $request->turno_id);
         isset($request->estado_id) && $query->where('IdEstadoComprobante', $request->estado_id);
+        isset($ruc) && $query->where('RUC', $ruc);
         return $query;
     }
 }

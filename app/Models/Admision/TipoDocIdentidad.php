@@ -24,11 +24,11 @@ class TipoDocIdentidad extends Model
     public static function DisplayCaja()
     {
         return [
-            ['value' => '1', 'text' => 'DNI', 'length' => 8, 'lengExacto' => true, 'type' => 'number'],
-            ['value' => '4', 'text' => 'CARNET EXTRANJERIA', 'length' => 12, 'lengExacto' => false, 'type' => 'text'],
-            ['value' => '6', 'text' => 'RUC', 'length' => 11, 'lengExacto' => true, 'type' => 'number'],
-            ['value' => '7', 'text' => 'PASAPORTE', 'length' => 12, 'lengExacto' => false, 'type' => 'text'],
-            ['value' => '0', 'text' => 'PART.NACIMIENTO', 'length' => 15, 'lengExacto' => false, 'type' => 'text'],
+            ['id' => 1, 'value' => '1', 'text' => 'DNI', 'length' => 8, 'lengExacto' => true, 'type' => 'number'],
+            ['id' => 2, 'value' => '4', 'text' => 'CARNET EXTRANJERIA', 'length' => 12, 'lengExacto' => false, 'type' => 'text'],
+            ['id' => null, 'value' => '6', 'text' => 'RUC', 'length' => 11, 'lengExacto' => true, 'type' => 'number'],
+            ['id' => 3, 'value' => '7', 'text' => 'PASAPORTE', 'length' => 12, 'lengExacto' => false, 'type' => 'text'],
+            ['id' => null, 'value' => '0', 'text' => 'PART.NACIMIENTO', 'length' => 15, 'lengExacto' => false, 'type' => 'text'],
         ];
     }
 }

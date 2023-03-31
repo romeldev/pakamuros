@@ -40,6 +40,7 @@ class ComprobantePago extends ModelSIGH
         'Adelantos',
         'idTipoFinanciamiento',
         'estadofacturador',
+        'fact_doc_id'
     ];
 
     protected $casts = [

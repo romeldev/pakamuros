@@ -48,21 +48,21 @@
     <table width="100%" style="page-break-inside: auto!important;" class="no-collapse">
         <thead>
             <tr>
-                <td class="text-center font-size-9 border-bottom border-top">CANT</td>
-                <td class="pl-2 font-size-9 border-bottom border-top">CONCEPTO</td>
-                <td class="text-center font-size-9 border-bottom border-top">P.UNIT</td>
-                <td class="text-center font-size-9 border-bottom border-top">IMPORTE</td>
+                <td class="text-left font-size-9 border-bottom border-top" width="15%">CANT</td>
+                <td class="font-size-9 border-bottom border-top text-left">CONCEPTO</td>
+                <td class="text-left font-size-9 border-bottom border-top" width="20%">P.UNIT</td>
+                <td class="text-left font-size-9 border-bottom border-top" width="20%">IMPORTE</td>
             </tr>
         </thead>
         <tbody>
             @foreach ($detalles as $detalle)
                 <tr>
                     @php($detalle = needle($detalle))
-                    <td class="style-detalles align-top text-center">{{ $detalle->Cantidad ?? $detalle->cantidad }}
+                    <td class="style-detalles align-top text-left">{{ $detalle->Cantidad ?? $detalle->cantidad }}
                     </td>
-                    <td class="style-detalles">{{ $detalle->NombreProducto }}</td>
-                    <td class="style-detalles align-top">{{ formatMoney($detalle->PrecioUnitario) }}</td>
-                    <td class="text-center style-detalles align-top">
+                    <td class="style-detalles text-left">{{ $detalle->NombreProducto }}</td>
+                    <td class="style-detalles align-top text-left">{{ formatMoney($detalle->PrecioUnitario) }}</td>
+                    <td class="text-left style-detalles align-top">
                         {{ formatMoney($detalle->Importe ?? $detalle->totalPorPagar) }}</td>
                 </tr>
             @endforeach
@@ -70,24 +70,24 @@
         </tbody>
         <tbody>
             <tr>
-                <td colspan="3" class="text-right font-size-9 border-top">SUBTOTAL</td>
-                <td class="text-center font-size-9 border-top">{{ $resource->SubTotal }}</td>
+                <td colspan="3" class="text-right font-size-9 border-top pr-2">SUBTOTAL</td>
+                <td class="text-left font-size-9 border-top">{{ $resource->SubTotal }}</td>
             </tr>
             <tr>
-                <td colspan="3" class="text-right font-size-9">IGV</td>
-                <td class="text-center font-size-9">{{ $resource->IGV }}</td>
+                <td colspan="3" class="text-right font-size-9 pr-2">IGV</td>
+                <td class="text-left font-size-9">{{ $resource->IGV }}</td>
             </tr>
             <tr>
-                <td colspan="3" class="text-right font-size-9">Adelantos</td>
-                <td class="text-center font-size-9">{{ $resource->Adelantos }}</td>
+                <td colspan="3" class="text-right font-size-9 pr-2">Adelantos</td>
+                <td class="text-left font-size-9">{{ $resource->Adelantos }}</td>
             </tr>
             <tr>
-                <td colspan="3" class="text-right font-size-9 border-bottom">Exoneraciones</td>
-                <td class="text-center font-size-9 border-bottom">{{ $resource->Exoneraciones }}</td>
+                <td colspan="3" class="text-right font-size-9 border-bottom pr-2">Exoneraciones</td>
+                <td class="text-left font-size-9 border-bottom">{{ $resource->Exoneraciones }}</td>
             </tr>
             <tr>
-                <td colspan="3" class="text-right font-size-9">TOTAL</td>
-                <td class="text-center font-size-9">S/ {{ $resource->Total }}</td>
+                <td colspan="3" class="text-right font-size-9 pr-2">TOTAL</td>
+                <td class="text-left font-size-9">S/ {{ $resource->Total }}</td>
             </tr>
         </tbody>
         <tbody>

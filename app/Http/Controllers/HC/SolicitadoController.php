@@ -34,6 +34,8 @@ class SolicitadoController extends Controller
 
     public function donwload(Request $request, $type)
     {
+        ini_set('pcre.backtrack_limit', "100000000");
+        set_time_limit(0);
         $filters = $request->all();
         $filters['type'] = $type;
         $records =  $this->getRecords($filters);
@@ -92,6 +94,7 @@ class SolicitadoController extends Controller
             "p.Telefono",
             "ff.Descripcion AS FuenteFinanciamiento",
             "s.Nombre as Servicio",
+            "at_da.NroReferenciaOrigen as NroReferencia",
             "estb.Nombre as Referencia",
             DB::raw("e.ApellidoPaterno + ' ' + e.ApellidoMaterno + ' '+ e.Nombres  AS Doctor")
         ];
@@ -129,6 +132,8 @@ class SolicitadoController extends Controller
         if ($time_start && $time_end) {
             $query->whereRaw("(c.HoraInicio BETWEEN '$time_start' AND '$time_end')");
         }
+        isset($request['nro_documento']) && $query->where("p.NroDocumento",  $request['nro_documento']);
+
         return $query;
     }
     public function searchReport(Request $request)
