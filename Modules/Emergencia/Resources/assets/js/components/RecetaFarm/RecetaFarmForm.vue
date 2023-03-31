@@ -51,53 +51,9 @@
                         </select>
                     </template>
 
-                    <!-- Cantidad -->
-                    <template v-slot:[`item.Cantidad`]="{ item, index }">
-                        <input type="number"
-                            v-model="item.Cantidad"
-                            :class="{
-                                'input-cell': true,
-                                'input-invalid': form.errors.has(`Detalles.${index}.Cantidad`)
-                            }"
-                            :title="form.errors.get(`Detalles.${index}.Cantidad`) || '' "
-                        >
-                    </template>
-
-                    <!-- Frecuencia -->
-                    <template v-slot:[`item.Frecuencia`]="{ item, index }">
-                        <select
-                            v-model="item.Frecuencia"
-                            :class="{
-                                'input-cell': true,
-                                'input-invalid': form.errors.has(`Detalles.${index}.Frecuencia`)
-                            }"
-                        >
-                            <option
-                                v-for="(x, key) in frecuencias"
-                                :key="key"
-                                :value="x.Descripcion"
-                                v-html="x.Descripcion"
-                            ></option>
-                        </select>
-                    </template>
-
-                    <!-- IdDosis -->
-                    <template v-slot:[`item.IdDosis`]="{ item, index }">
-                        <select
-                            v-model="item.IdDosis"
-                            :class="{
-                                'input-cell': true,
-                                'input-invalid': form.errors.has(`Detalles.${index}.IdDosis`)
-                            }"
-                        >
-                            <option :value="null">Select</option>
-                            <option
-                                v-for="(x, key) in meta.dosis"
-                                :key="key"
-                                :value="x.value"
-                                v-html="x.text"
-                            ></option>
-                        </select>
+                    <!-- Hay -->
+                    <template v-slot:[`item.Hay`]="{ item }" >
+                        <input type="checkbox" v-model="item.Hay" tabindex="-1">
                     </template>
 
                     <!-- IdVia -->
@@ -119,9 +75,64 @@
                         </select>
                     </template>
 
-                    <!-- Hay -->
-                    <template v-slot:[`item.Hay`]="{ item }" >
-                        <input type="checkbox" v-model="item.Hay" tabindex="-1">
+                    <!-- IdDosis -->
+                    <template v-slot:[`item.IdDosis`]="{ item, index }">
+                        <select
+                            v-model="item.IdDosis"
+                            :class="{
+                                'input-cell': true,
+                                'input-invalid': form.errors.has(`Detalles.${index}.IdDosis`)
+                            }"
+                            @change="calcularCantidad(item)"
+                        >
+                            <option :value="null">Select</option>
+                            <option
+                                v-for="(x, key) in meta.dosis"
+                                :key="key"
+                                :value="x.value"
+                                v-html="x.text"
+                            ></option>
+                        </select>
+                    </template>
+
+                    <!-- Frecuencia -->
+                    <template v-slot:[`item.Frecuencia`]="{ item, index }">
+                        <select
+                            v-model="item.IdFrecuencia"
+                            :class="{
+                                'input-cell': true,
+                                'input-invalid': form.errors.has(`Detalles.${index}.IdFrecuencia`)
+                            }"
+                            @change="changeFrecuencia(item)"
+                        >
+                            <option
+                                v-for="(x, key) in meta.frecuencias"
+                                :key="key"
+                                :value="x.IdFrecuencia"
+                                v-html="x.Descripcion"
+                            ></option>
+                        </select>
+
+                        <input v-if="item.IdFrecuencia==1"
+                            v-model="item.Observaciones"
+                            :class="{
+                                'input-cell': true,
+                                'input-invalid': form.errors.has(`Detalles.${index}.Observaciones`)
+                            }"
+                            :title="form.errors.get(`Detalles.${index}.Observaciones`) || '' "
+                        >
+                    </template>
+
+                    <!-- Cantidad -->
+                    <template v-slot:[`item.Cantidad`]="{ item, index }">
+                        <input type="number"
+                            v-model="item.Cantidad"
+                            :class="{
+                                'input-cell': true,
+                                'input-invalid': form.errors.has(`Detalles.${index}.Cantidad`)
+                            }"
+                            :title="form.errors.get(`Detalles.${index}.Cantidad`) || '' "
+                        >
                     </template>
 
                     <!-- Actions -->
@@ -240,6 +251,7 @@ export default {
                 vias: [],
                 dosis: [],
                 farmacias: [],
+                frecuencias: [],
             },
             metaLoaded: false,
             loadingMeta: false,
@@ -285,6 +297,23 @@ export default {
     },
 
     methods: {
+        changeFrecuencia(item) {
+            const frecuencia = this.meta.frecuencias.find(x => x.IdFrecuencia == item.IdFrecuencia)
+            item.Observaciones = frecuencia.IdFrecuencia==1? null: frecuencia.Descripcion
+            this.calcularCantidad(item)
+        },
+
+        calcularCantidad(item) {
+            const frecuencia = this.meta.frecuencias.find(x => x.IdFrecuencia == item.IdFrecuencia)
+            let dosis = parseInt(item.IdDosis)
+            if( isNaN(dosis)) dosis = 0
+            if(frecuencia && frecuencia.SeCalcula) {
+                item.Cantidad = dosis * 24/parseInt(frecuencia.Factor)
+            }else {
+                item.Cantidad = 0
+            }
+        },
+
         async handleBuscar({item, isPack}) {
             if(isPack) {
                 let noAdded = [], added = []
@@ -363,6 +392,9 @@ export default {
                 IdDosis: Cantidad,
                 IdVia: 0,
                 Hay: Saldo>0,
+
+                IdFrecuencia: null,
+                Observaciones: null,
             }
             this.form.Detalles.push(med)
         },
@@ -377,6 +409,8 @@ export default {
             this.dialog = true
             this.action = action
             this.index = index
+
+            console.log('openForm', item)
             this.form.fill(item)
 
             if(!this.loadedMeta){

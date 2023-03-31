@@ -11,22 +11,38 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
+                    <!-- FechaHoraRecepcion -->
+                    <v-col cols="12">
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            label="Fecha Recepcion"
+                            v-model="form.FechaHoraRecepcion"
+                            hide-details="auto"
+                            :error="form.errors.has('FechaHoraRecepcion')"
+                            :error-messages="form.errors.get('FechaHoraRecepcion')"
+                            :readonly="readonly"
+                        ></v-text-field>
+                    </v-col>
+
                     <!-- IdMedicoEnvia -->
                     <v-col cols="12">
-                        <v-autocomplete dense
-                            :items="medicosEmergencia"
+                        <v-text-field dense outlined
                             :label="`Medico Ordena ${form.IdMedicoEnvia||''}`"
-                            v-model="form.IdMedicoEnvia"
+                            v-model="form.MedicoEnvia"
                             hide-details="auto"
                             :error="form.errors.has('IdMedicoEnvia')"
                             :error-messages="form.errors.get('IdMedicoEnvia')"
-                            :readonly="readonly"
-                        ></v-autocomplete>
+                            readonly
+                        >
+                            <template slot="append" v-if="!readonly">
+                                <BuscadorMedico btnText="" btnIcon @click:row="handleBuscadorMedico"/>
+                            </template>
+                        </v-text-field>
                     </v-col>
 
                     <!-- IdServicio -->
                     <v-col cols="12">
-                        <v-autocomplete dense
+                        <v-autocomplete dense outlined
                             :items="serviciosEmergencia"
                             :label="`Servicio Recibe ${form.IdServicio||''}`"
                             v-model="form.IdServicio"
@@ -38,35 +54,9 @@
                         ></v-autocomplete>
                     </v-col>
 
-                    <!-- IdMedicoRecibe -->
-                    <v-col cols="12">
-                        <v-autocomplete dense
-                            :items="medicosReciben"
-                            :label="`Medico Recibe ${form.IdMedicoRecibe||''}`"
-                            v-model="form.IdMedicoRecibe"
-                            hide-details="auto"
-                            :error="form.errors.has('IdMedicoRecibe')"
-                            :error-messages="form.errors.get('IdMedicoRecibe')"
-                            :readonly="readonly"
-                        ></v-autocomplete>
-                    </v-col>
-
-                    <!-- FechaHoraRecepcion -->
-                    <v-col cols="12">
-                        <v-text-field dense
-                            type="datetime-local"
-                            label="Fecha Recepcion"
-                            v-model="form.FechaHoraRecepcion"
-                            hide-details="auto"
-                            :error="form.errors.has('FechaHoraRecepcion')"
-                            :error-messages="form.errors.get('FechaHoraRecepcion')"
-                            :readonly="readonly"
-                        ></v-text-field>
-                    </v-col>
-
                     <!-- IdDiagnostico -->
                     <v-col cols="12">
-                        <v-textarea dense rows="1"
+                        <v-textarea dense rows="1" outlined
                             label="Diagnostico"
                             :value="form.IdDiagnostico? `${form.CodigoDiagnostico} - ${form.Diagnostico}`: ''"
                             hide-details="auto"
@@ -84,18 +74,8 @@
                         />
                     </v-col>
 
-
-                    <!-- IdCama -->
-                    <v-col cols="12" v-if="action=='receive' && form.EsObservacionEmergencia">
-                        <v-select dense
-                            :items="camas"
-                            :label="`Cama ${form.IdCama||''}`"
-                            v-model="form.IdCama"
-                            hide-details="auto"
-                            :error="form.errors.has('IdCama')"
-                            :error-messages="form.errors.get('IdCama')"
-                            :loading="loadingCamas"
-                        ></v-select>
+                    <v-col class="12 pb-0" v-if="form.errors.has('evoluciones')">
+                        <ErrorMessage :message="form.errors.get('evoluciones')" />
                     </v-col>
 
                 </v-row>
@@ -117,12 +97,6 @@
                     v-if="action=='delete'"
                     :loading="saving"
                 >Eliminar</v-btn>
-
-                <v-btn color="warning"
-                    @click="onReceive()"
-                    v-if="action=='receive'"
-                    :loading="saving"
-                >CONFIRMAR</v-btn>
             </v-card-actions>
         </v-card>
 
@@ -146,28 +120,21 @@ export default {
                 IdEstanciaHospitalaria: null,
                 IdAtencion: null,
                 IdMedicoEnvia: null,
+                MedicoEnvia: null,
                 IdServicio: null,
                 IdMedicoRecibe: null,
                 IdDiagnostico: null,
 
                 Diagnostico: null,
                 CodigoDiagnostico: null,
-
                 IdCama: null, //solo para opcion recibir
                 EsObservacionEmergencia: false,
 
             }),
 
             metaLoaded: false,
-
             index: null,
             action: null,
-
-            IdTipoServicio: null,
-            IdEspecialidad: null,
-
-            loadingCamas: false,
-            camas: [],
 
             IdServicioEnvio: null,
 
@@ -181,7 +148,7 @@ export default {
 
     computed: {
         readonly() {
-            return this.action == 'receive'
+            return this.action != 'create'
         },
 
         ...mapState({
@@ -209,6 +176,12 @@ export default {
     },
 
     methods: {
+
+        handleBuscadorMedico(medico){
+            this.form.IdMedicoEnvia = medico.IdMedico
+            this.form.MedicoEnvia = medico.ApellidosNombres
+        },
+
         handleBuscarDiagnostico({item}) {
             // console.log('handleBuscarDiagnostico', data)
             this.form.IdDiagnostico = item.IdDiagnostico
@@ -234,11 +207,6 @@ export default {
                 this.form.IdAtencion = config.IdAtencion
                 this.form.FechaHoraRecepcion = this.$moment().format('YYYY-MM-DDTHH:mm')
             }
-
-            this.IdServicioEnvio = config.IdServicioEnvio
-
-            if(this.action=='receive') this.getCamasPorServicio(this.form.IdServicio)
-
         },
 
         closeForm(){
@@ -248,21 +216,6 @@ export default {
             this.item = null,
             this.index = null,
             this.dialog = false
-        },
-
-        async getMeta() {
-            try {
-                this.loadingMeta = true
-                const params = { service: 'getMetaAtencionDiagnosticoForm' }
-                const {data} = await this.form.get('/emergencia/common', {params})
-                this.meta = data
-                console.log(this.meta)
-                this.metaLoaded = true
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingMeta = false
-            }
         },
 
         async onSubmit() {
@@ -289,57 +242,6 @@ export default {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
-            }
-        },
-
-        async onReceive() {
-            try {
-                this.saving = true
-                this.form.clear()
-
-                const method = 'PUT'
-                const url = `/emergencia/estancias/${this.form.IdEstanciaHospitalaria}/receive`
-                const {data} = await this.form.submit(method, url)
-
-
-
-                // return
-                this.$toast('success', 'Derivacion recibida!')
-                this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                this.closeForm()
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.saving = false
-            }
-        },
-
-        async getCamasPorServicio(IdServicio) {
-            const servicio = this.servicios.find(x => x.IdServicio == IdServicio)
-            if(!servicio.EsObservacionEmergencia) return
-            try {
-                this.loadingCamas = true
-                const params = {
-                    service: 'getCamasPorServicio',
-                    IdServicio: IdServicio
-                }
-
-                const {data} = await this.form.get(`/emergencia/common`, {params})
-
-                this.camas = data.map(x => {
-                    const disabled = x.IdEstadoCama==3
-                    const text = disabled? [x.Codigo+' -', x.ApellidoPaterno, x.ApellidoMaterno, x.PrimerNombre].join(' '): x.Codigo
-                    return {
-                        ...x,
-                        value: x.IdCama,
-                        text: text,
-                        disabled: x.IdEstadoCama==3
-                    }
-                })
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingCamas = false
             }
         },
     }

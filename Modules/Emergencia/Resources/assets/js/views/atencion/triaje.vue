@@ -1,12 +1,16 @@
 <template>
 
-    <v-card outlined rounded class="mx-auto" :loading="loading">
+    <v-card outlined rounded
+        width="700"
+        class="mx-auto"
+        :loading="loading"
+    >
         <v-card-title>
             TRIAJE: #{{ form.triaje.IdTriaje }}
         </v-card-title>
         <v-card-text>
             <v-row>
-                <v-col cols="12" md="6">
+                <v-col cols="12">
                     <v-row>
                         <!-- Temp -->
                         <v-col cols="12" sm="6" md="4">
@@ -78,12 +82,12 @@
                     </v-row>
                 </v-col>
 
-                <v-col cols="12" md="6">
+                <v-col cols="12">
                     <v-row>
                         <v-col cols="12">
-                            <v-textarea dense rows="2"
+                            <v-textarea dense rows="2" outlined
                                 background-color="amber lighten-4"
-                                label="Motivo de consulta"
+                                label="MOTIVO DE CONSULTA"
                                 v-model="form.triaje.MotivoConsulta"
                                 hide-details="auto"
                                 readonly
@@ -106,8 +110,6 @@
 
                     </v-row>
                 </v-col>
-
-
             </v-row>
         </v-card-text>
     </v-card>
@@ -126,7 +128,7 @@ export default {
             }),
 
             headers: [
-                { value: 'Codigo', text: 'CODIGO' },
+                { value: 'CodigoDiagnostico', text: 'CODIGO' },
                 { value: 'Diagnostico', text: 'DIAGNOSTICO' },
                 { value: 'SubclasificacionDx', text: 'TIPO', align: 'center', width: 120 },
                 { value: 'actions', text: '' },

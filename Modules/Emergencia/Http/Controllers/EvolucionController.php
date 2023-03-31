@@ -45,6 +45,11 @@ class EvolucionController extends Controller
             $evolucion = (new Evolucion())->saveData($request);
 
             $evolucion->load([
+                'EvolucionDiagnosticos.Diagnostico',
+                'EvolucionDiagnosticos.OrdenDx',
+                'EvolucionDiagnosticos.SubClasificacionDx',
+
+
                 'EvolucionDietas.TipoRacion',
                 'EvolucionDietas.Consistencia',
                 'EvolucionDietas.DietaTipo1',
@@ -94,6 +99,39 @@ class EvolucionController extends Controller
     public function show(Evolucion $evolucion)
     {
         return new EvolucionResource($evolucion);
+    }
+
+    public function info(Evolucion $evolucion)
+    {
+        $evolucion->load([
+            'Servicio',
+            'Medico.Empleado',
+
+            'EvolucionDiagnosticos.Diagnostico',
+            'EvolucionDiagnosticos.OrdenDx',
+            'EvolucionDiagnosticos.SubClasificacionDx',
+
+            'EvolucionDietas.TipoRacion',
+            'EvolucionDietas.Consistencia',
+            'EvolucionDietas.DietaTipo1',
+            'EvolucionDietas.DietaTipo2',
+
+            'RecetasFarm',
+            'RecetasFarm.Estado',
+            'RecetasFarm.PuntoCarga',
+            'RecetasFarm.Detalles.Item',
+
+            'RecetasServ',
+            'RecetasServ.Estado',
+            'RecetasServ.PuntoCarga',
+            'RecetasServ.Detalles.Item',
+
+            'Interconsultas.EspecialidadSolicitante',
+            'Interconsultas.EspecialidadSolicitada',
+            'Interconsultas.MedicoSolicitante.Empleado',
+            'Interconsultas.InterconsultaDiagnosticos.Diagnostico',
+        ]);
+        return new EvolucionInfoResource($evolucion);
     }
 
     public function destroy(Evolucion $evolucion)

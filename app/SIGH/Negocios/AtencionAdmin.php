@@ -76,6 +76,7 @@ class AtencionAdmin extends Atencion {
         // 'Agregar estancia en el servicio (y cama si es requerido)
         $this->saveEstanciaIngreso();
 
+
         // Agregar Triaje (New)
         $this->saveTriaje();
         // dd('ok');
@@ -209,10 +210,11 @@ class AtencionAdmin extends Atencion {
             });
 
             $this->atencionDiagnosticos()->saveMany($atencionDiagnosticos);
-            // dd('atencionDiagnosticos', $atencionDiagnosticos->toArray());
 
-            $triaje->IdAtencion = $this->IdAtencion;
-            $triaje->save();
+            // $triaje->IdAtencion = $this->IdAtencion;
+            // $triaje->save();
+
+            $triaje->update(['IdAtencion' => $this->IdAtencion]);
 
             $this->copyToTriajeCe($triaje->ingreso->signosVitales);
 

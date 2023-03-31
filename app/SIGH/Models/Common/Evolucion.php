@@ -187,44 +187,44 @@ class Evolucion extends ModelBase {
         $this->Antecedentes = $request->Antecedentes;
         $this->Secuencia = $request->Secuencia;
         $this->Prescripcion = $request->Prescripcion;
-
         $this->save();
-        // dd('evolucion', $this->toArray(), $request->EFNeurologico);
 
         if($isNew) {
             $this->copiarDiagnosticosPrevios();
         }
 
-        // $this->syncAtencionEmergencia();
-
+        // sincronizar con la el modelo de atencion de emergencia
+        $this->syncAtencionEmergencia();
+        // dd('evolucion', $this->toArray());
         return $this;
     }
 
     public function syncAtencionEmergencia()
     {
         // actualizar atencion de emergencia, si es la primera evolucion
+        $primeraEvolucion = $this->atencion->evoluciones()->orderBy('IdEvolucion')->first();
+        if($primeraEvolucion->IdEvolucion != $this->IdEvolucion) return false;
 
-        $numEvoluciones = $this->atencion->evoluciones()->count();
+        $atencionEmergencia = $this->atencion->atencionEmergencia;
+        $atencionEmergencia->IdMedico = $this->IdMedico;
+        $atencionEmergencia->FechaRegistro = $this->Fecha;
+        $atencionEmergencia->Motivo = $this->Motivo;
+        $atencionEmergencia->TE = $this->TiempoEnfermedad;
+        $atencionEmergencia->Relato = $this->Relato;
+        $atencionEmergencia->Antecedentes = $this->Antecedentes;
+        $atencionEmergencia->EFGeneral = $this->EFGeneral;
+        $atencionEmergencia->EFRespiratorio = $this->EFRespiratorio;
+        $atencionEmergencia->EFCardiovascular = $this->EFCardiovascular;
+        $atencionEmergencia->EFAbdomen = $this->EFAbdomen;
+        $atencionEmergencia->EFNeurologico = $this->EFNeurologico;
+        $atencionEmergencia->EFGentouriano = $this->EFGenitourinario;
+        $atencionEmergencia->EFLocomotor = $this->EFLocomotor;
+        $atencionEmergencia->Otros = $this->Otros;
+        $atencionEmergencia->Evolucion = $this->Evolucion;
+        $atencionEmergencia->save();
 
-        if($numEvoluciones==1) {
-            $atencionEmergencia = $this->atencion->atencionEmergencia;
-            $atencionEmergencia->IdMedico = $this->IdMedico;
-            $atencionEmergencia->FechaRegistro = $this->Fecha;
-            $atencionEmergencia->TE = null;
-            $atencionEmergencia->Motivo = null;
-            $atencionEmergencia->Relato = null;
-            $atencionEmergencia->Antecedentes = null;
-            $atencionEmergencia->EFGeneral = $this->EFGeneral;
-            $atencionEmergencia->EFRespiratorio = $this->EFRespiratorio;
-            $atencionEmergencia->EFCardiovascular = $this->EFCardiovascular;
-            $atencionEmergencia->EFAbdomen = $this->EFAbdomen;
-            $atencionEmergencia->EFNeurologico = $this->EFNeurologico;
-            $atencionEmergencia->EFGentouriano = $this->EFGenitourinario;
-            $atencionEmergencia->EFLocomotor = $this->EFLocomotor;
-            $atencionEmergencia->Otros = $this->Otros;
-            $atencionEmergencia->Evolucion = $this->Evolucion;
-            $atencionEmergencia->save();
-        }
+        $this->update(['Subjetivo' => $this->Motivo]);
+        // dd('atencionEmergencia', $atencionEmergencia->toArray());
     }
 
     public function copiarDiagnosticosPrevios()

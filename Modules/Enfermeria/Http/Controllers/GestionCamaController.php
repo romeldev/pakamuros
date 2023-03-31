@@ -93,7 +93,7 @@ class GestionCamaController extends Controller
             $estancia->FechaOcupacion = $fechaHoraRecepcion->format('Y-m-d');
             $estancia->HoraOcupacion = $fechaHoraRecepcion->format('H:i');
             $estancia->IdMedicoRecibe = $request->IdMedicoRecibe;
-            $estancia->LLegoAlServicio = true;
+            $estancia->LlegoAlServicio = true;
             $estancia->save();
 
             $cama = Cama::ocupar($request->IdCama, $atencion->IdPaciente);

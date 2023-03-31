@@ -1,178 +1,157 @@
 <template>
     <div>
-        <v-scroll-x-transition hide-on-leave>
-            <v-card outlined v-if="tab=='tab-datos'">
-                <v-card-subtitle class="py-2">
-                    <v-icon left>mdi-information</v-icon>
-                    <span>ATENCION</span>
-                </v-card-subtitle>
+        <v-card :loading="loading" outlined>
+            <v-tabs dense
+                v-model="tab"
+                centered
+                icons-and-text
+                show-arrows
+            >
+                <!-- <v-tabs-slider></v-tabs-slider> -->
+                <v-tab
+                    v-for="(button, key) in buttons"
+                    :key="key"
+                    :href="`#tab-${button.value}`"
+                >
+                    {{ button.text }}
+                    <v-icon>{{ button.icon }}</v-icon>
+                </v-tab>
+            </v-tabs>
 
-                <v-row class="m-2">
-                    <!-- Fecha -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense type="datetime-local" label="Fecha" v-model="form.Fecha"
-                            hide-details="auto" :error="form.errors.has('Fecha')"
-                            :error-messages="form.errors.get('Fecha')"
-                            :disabled="action != 'create'"></v-text-field>
-                    </v-col>
-                    <!-- IdMedico -->
-                    <v-col cols="12" sm="6">
-                        <v-autocomplete dense :items="medicosDelServicio"
-                            :label="`Medico ${this.form.IdMedico || ''}`" v-model="form.IdMedico"
-                            hide-details="auto" :error="form.errors.has('IdMedico')"
-                            :error-messages="form.errors.get('IdMedico')"
-                            :disabled="action != 'create'"></v-autocomplete>
-                    </v-col>
-                    <!-- Subjetivo -->
-                    <v-col cols="12">
-                        <v-textarea dense rows="2" label="Subjetivo" v-model="form.Subjetivo" hide-details="auto"
-                            :error="form.errors.has('Subjetivo')"
-                            :error-messages="form.errors.get('Subjetivo')"></v-textarea>
-                    </v-col>
-                </v-row>
+            <v-tabs-items v-model="tab" touchless>
+                <v-tab-item value="tab-atencion">
+                    <EvoForm :form="form"
+                        :esPrimeraEvolucion="esPrimeraEvolucion"
+                        @click:clear="close()"
 
-                <!-- EXAMEN FISICO -->
-                <v-divider class="mb-0"></v-divider>
-                <v-card-subtitle>
-                    <v-icon left>mdi-human</v-icon>
-                    <span>EXAMEN FISICO</span>
-                </v-card-subtitle>
-                <v-row class="mx-2">
-                    <v-col cols="12">
-                        <ExamenFisico :form="form" />
-                        <ErrorMessage class="pt-3" v-if="form.errors.has('ExamenFisico')"
-                            :message="form.errors.get('ExamenFisico')" />
-                    </v-col>
-                </v-row>
+                        @click:delete="onDelete"
+                        @click:submit="onSubmit"
+                        :action="action"
+                        :saving="saving"
+                        :deleting="deleting"
+                    />
+                </v-tab-item>
+                <v-tab-item value="tab-diagnostico">
+                    <EvolucionDiagnosticos
+                        :readMode="inReadMode"
+                        :IdEvolucion="form.IdEvolucion"
+                    />
+                </v-tab-item>
+                <v-tab-item value="tab-prescripcion" eager>
+                    <EvolucionPrescripcion
+                        :readMode="inReadMode"
+                        :IdEvolucion="form.IdEvolucion"
+                    />
+                </v-tab-item>
+                <v-tab-item value="tab-dieta">
+                    <EvolucionDietas
+                        :readMode="inReadMode"
+                        :IdEvolucion="form.IdEvolucion"
+                    />
+                </v-tab-item>
+                <v-tab-item value="tab-farmacia">
+                    <RecetasFarm
+                        :readMode="inReadMode"
+                        :IdEvolucion="form.IdEvolucion"
+                        :IdMedico="form.IdMedico"
 
-                <v-divider class="mb-0"></v-divider>
-                <v-row class="mx-2 mt-3">
-                    <!-- Apreciacion -->
-                    <v-col cols="12">
-                        <v-textarea dense rows="2" label="Apreciacion" v-model="form.Apreciacion"
-                            hide-details="auto" :error="form.errors.has('Apreciacion')"
-                            :error-messages="form.errors.get('Apreciacion')"></v-textarea>
-                    </v-col>
-                    <!-- Plan -->
-                    <!-- <v-col cols="12" sm="6">
-                        <v-textarea dense rows="2" label="Plan" v-model="form.Plan" hide-details="auto"
-                            :error="form.errors.has('Plan')" :error-messages="form.errors.get('Plan')"></v-textarea>
-                    </v-col> -->
-                    <!-- Evolucion -->
-                    <!-- <v-col cols="12">
-                        <v-textarea dense rows="3" outlined label="Evolucion" v-model="form.Evolucion"
-                            hide-details="auto" :error="form.errors.has('Evolucion')"
-                            :error-messages="form.errors.get('Evolucion')" background-color="amber lighten-4"
-                            color="orange orange-darken-4"></v-textarea>
-                    </v-col> -->
+                        :atencion="atencion"
+                        :estancia="estanciaActual"
+                        :diagnosticos="evolucion.Diagnosticos"
+                    />
+                </v-tab-item>
+                <v-tab-item value="tab-ayudadx">
+                    <RecetasServ
+                        :readMode="inReadMode"
+                        :IdEvolucion="form.IdEvolucion"
+                        :IdMedico="form.IdMedico"
 
-                    <error-message :message="form.errors.get('IdAtencion')" />
-                    <error-message :message="form.errors.get('IdServicio')" />
-                </v-row>
-
-                <v-card-actions class="mx-3">
-                    <v-btn color="grey dark-1" dark @click="onClear()"
-                        v-if="['create', 'edit', 'show'].includes(action)">Limpiar</v-btn>
-
-                    <v-btn
-                        color="info"
-                        v-if="form.IdEvolucion"
-                        @click="printEvolucion()"
-                        title="Imprimir evolucion"
-                    >
-                        <v-icon>mdi-printer</v-icon>
-                    </v-btn>
-
-                    <v-spacer></v-spacer>
-
-                    <v-btn color="error" @click="onDelete()" v-if="action == 'edit'"
-                        :loading="deleting">Eliminar</v-btn>
-                    <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'"
-                        :loading="saving">Actualizar</v-btn>
-                    <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'"
-                        :loading="saving">Crear</v-btn>
-                </v-card-actions>
-            </v-card>
-
-            <EvolucionDiagnosticos
-                v-if="tab=='tab-diagnosticos'"
-                :readMode="inReadMode"
-                :IdEvolucion="form.IdEvolucion"
-            />
-            <!-- <EvolucionPrescripciones
-                v-if="tab=='tab-prescripciones'"
-                :readMode="inReadMode"
-                :IdEvolucion="form.IdEvolucion"
-            /> -->
-            <EvolucionPrescripcion
-                v-if="tab=='tab-prescripciones'"
-                :readMode="inReadMode"
-                :IdEvolucion="form.IdEvolucion"
-            />
-            <EvolucionDietas
-                v-if="tab=='tab-dietas'"
-                :readMode="inReadMode"
-                :IdEvolucion="form.IdEvolucion"
-            />
-            <EvolucionMedicamentos
-                v-if="tab=='tab-medicamentos'"
-                :readMode="inReadMode"
-                :IdEvolucion="form.IdEvolucion"
-            />
-            <EvolucionProcedimientos
-                v-if="tab=='tab-procedimientos'"
-                :readMode="inReadMode"
-                :IdEvolucion="form.IdEvolucion"
-            />
-            <Interconsultas
-                v-if="tab=='tab-interconsultas'"
-                :readMode="inReadMode"
-                :IdEvolucion="form.IdEvolucion"
-                :IdAtencion="form.IdAtencion"
-                :IdServicio="form.IdServicio"
-                :IdPaciente="atencion.IdPaciente"
-            />
-        </v-scroll-x-transition>
+                        :atencion="atencion"
+                        :estancia="estanciaActual"
+                        :diagnosticos="evolucion.Diagnosticos"
+                    />
+                </v-tab-item>
+                <v-tab-item value="tab-interconsulta">
+                    <Interconsultas
+                        :readMode="inReadMode"
+                        :IdEvolucion="form.IdEvolucion"
+                        :IdAtencion="form.IdAtencion"
+                        :IdServicio="form.IdServicio"
+                        :IdPaciente="atencion.IdPaciente"
+                    />
+                </v-tab-item>
+            </v-tabs-items>
+        </v-card>
     </div>
 </template>
 
 <script>
-import EvolucionDiagnosticos from '../EvolucionDiagnostico/Index.vue'
-import EvolucionMedicamentos from './EvolucionMedicamentos.vue'
-import EvolucionProcedimientos from './EvolucionProcedimientos.vue'
-import EvolucionPrescripciones from './EvolucionPrescripciones.vue'
-import EvolucionPrescripcion from './EvolucionPrescripcion.vue'
-import EvolucionDietas from '../EvolucionDieta/Index.vue'
-import Interconsultas from '../Interconsulta/Index.vue'
-import ExamenFisico from './ExamenFisico.vue'
-import Anamnesis from './Anamnesis.vue'
 
 import { mapState, mapGetters } from 'vuex'
 
+import EvoForm from './EvoForm.vue'
+import EvolucionPrescripcion from './EvolucionPrescripcion.vue'
+import EvolucionDiagnosticos from '../EvolucionDiagnostico/Index.vue'
+import EvolucionDietas from '../EvolucionDieta/Index.vue'
+import RecetasFarm from '../RecetaFarm/Index.vue'
+import RecetasServ from '../RecetaServ/Index.vue'
+import Interconsultas from '../Interconsulta/Index.vue'
+
+
 export default {
     components: {
-        EvolucionDiagnosticos,
-        EvolucionMedicamentos,
-        EvolucionProcedimientos,
-        EvolucionPrescripciones,
+        EvoForm,
         EvolucionPrescripcion,
+        EvolucionDiagnosticos,
         EvolucionDietas,
+        RecetasFarm,
+        RecetasServ,
         Interconsultas,
-        ExamenFisico,
-        Anamnesis,
-    },
-
-    props: {
-        loading: { type: Boolean }
     },
 
     data() {
         return {
-            // tab: 'tab-datos',
-            icon: 'mdi-chart-line-variant',
-            title: 'EVOLUCION',
-            saving: false,
-            deleting: false,
+            dialog: false,
+            loading: false,
+            tab: 'tab-atencion',
+
+            buttons: [
+                {
+                    icon: 'mdi-information',
+                    value: 'atencion',
+                    text: 'Atencion'
+                },
+                {
+                    icon: 'mdi-emoticon-sick-outline',
+                    value: 'diagnostico',
+                    text: 'Diagnostico'
+                },
+                {
+                    icon: 'mdi-prescription',
+                    value: 'prescripcion',
+                    text: 'Prescripcion'
+                },
+                {
+                    icon: 'mdi-food',
+                    value: 'dieta',
+                    text: 'Dieta'
+                },
+                {
+                    icon: 'mdi-pill',
+                    value: 'farmacia',
+                    text: 'Farmacia'
+                },
+                {
+                    icon: 'mdi-water',
+                    value: 'ayudadx',
+                    text: 'Ayuda DX'
+                },
+                {
+                    icon: 'mdi-handshake',
+                    value: 'interconsulta',
+                    text: 'Interconsulta'
+                },
+            ],
 
             form: new Form({
                 IdEvolucion: null,
@@ -180,6 +159,7 @@ export default {
                 IdServicio: null,
                 SecuenciaEstancia: null,
                 IdMedico: null,
+                Medico: null,
                 Fecha: null,
 
                 Subjetivo: null,
@@ -196,126 +176,104 @@ export default {
                 Apreciacion: null,
                 Plan: null,
                 Evolucion: null,
+
+
+
+                Motivo: null,
+                TiempoEnfermedad: null,
+                Relato: null,
+                Antecedentes: null,
             }),
 
             action: null,
-            index: null,
+
+
+            saving: false,
+            deleting: false,
         }
     },
 
     computed: {
         ...mapState({
+            evolucion: state => state.emergencia.evolucion.form,
             atencion: (state) => state.emergencia.atencion.atencion,
-            medicos: state => state.repo.maestras.medicos,
-            evoluciones: state => state.emergencia.evolucion.evoluciones,
-            // tab: state => state.emergencia.evolucion.tab,
+            evoluciones: (state) => state.emergencia.atencion.evoluciones,
         }),
-
-        tab: {
-            get() {
-                return this.$store.state.emergencia.evolucion.tab
-            },
-            set(value) {
-                this.$store.commit('emergencia/evolucion/SET_TAB', value)
-            }
-        },
 
         ...mapGetters({
             estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',
-            evolucionActual: 'emergencia/evolucion/GET_EVOLUCION_ACTUAL',
+            evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
+            evolucionCero: 'emergencia/atencion/GET_EVOLUCION_CERO',
         }),
 
-        esEvolucionActual() {
-            return this.evolucionActual && this.evolucionActual.IdEvolucion === this.form.IdEvolucion
-        },
-
         inReadMode() {
-            return !this.esEvolucionActual
+            return false
+            // return !this.esEvolucionActual
         },
 
-        medicosDelServicio() {
-            return this.medicos.filter(m => m.Servicios.includes(this.estanciaActual.IdServicio))
-        },
-
-        esPrimeraEvolucion() {
-            return this.evoluciones.length == 0
-        },
+        esPrimeraEvolucion(){
+            if(this.action=='create'){
+                return this.evoluciones.length==0
+            }else {
+                return this.form.IdEvolucion == this.evolucionCero.IdEvolucion
+            }
+        }
     },
 
     methods: {
-        printEvolucion() {
-            window.open(`/emergencia/evoluciones/${this.form.IdEvolucion}/historia`, '_blank')
-        },
-
-        selectTab(tab) {
-            this.tab = tab
-        },
-
-        async getConsultaAsEvolucion() {
-            const consulta = await this.$store.dispatch('emergencia/atencion/getConsultaEmergencia')
-
-            const item = {
-                IdEvolucion: null,
-                IdAtencion: null,
-                IdServicio: null,
-                SecuenciaEstancia: null,
-                IdMedico: null,
-                Fecha: this.$moment(),
-
-                // Subjetivo: [
-                //     consulta.Motivo,
-                //     consulta.TE,
-                //     consulta.Relato,
-                //     consulta.Antecedentes,
-                // ].join('\n'),
-
-                Subjetivo: consulta.Relato,
-
-                EFGeneral: consulta.EFGeneral,
-                EFRespiratorio: consulta.EFRespiratorio,
-                EFCardiovascular: consulta.EFCardiovascular,
-                EFAbdomen: consulta.EFAbdomen,
-                EFNeurologico: consulta.EFNeurologico,
-                EFGenitourinario: consulta.EFGentouriano,
-                EFLocomotor: consulta.EFLocomotor,
-                Otros: consulta.Otros,
-
-                Apreciacion: null,
-                Plan: null,
-                Evolucion: null,
-            }
-
-            return item
-        },
-
-        async openForm({ action = 'create', item = null, index = null }) {
-            // console.log('openForm', {action, item, index})
-            // return
-
+        async open({action, item}) {
             this.form.clear()
             this.form.reset()
             this.action = action
-            this.index = index
-            const itemTmp = JSON.parse(JSON.stringify(item))
+            this.dialog = true
 
-            if (action != 'create') {
-                itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
-                this.form.fill(itemTmp)
-            } else {
-                this.tab = 'tab-datos'
-
-                if (this.esPrimeraEvolucion) {
-                    item = await this.getConsultaAsEvolucion()
-                    this.form.fill(item)
+            if(action=='create'){
+                if(this.evoluciones.length==0 ){
+                    console.log('obtener motivo de consulta')
+                    this.form.Motivo = this.atencion.Triaje.MotivoConsulta
                 }
 
-                this.form.IdAtencion = this.atencion.IdAtencion
-                this.form.SecuenciaEstancia = this.estanciaActual.Secuencia
+                this.$store.commit('emergencia/evolucion/RESET_STATE')
+
+                this.form.IdAtencion = this.estanciaActual.IdAtencion
                 this.form.IdServicio = this.estanciaActual.IdServicio
-                this.form.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm')
-                this.autoSelectMedico()
+                this.form.SecuenciaEstancia = this.estanciaActual.Secuencia
+                this.form.Fecha = this.$moment().format('YYYY-MM-DD HH:mm:ss')
+
+                let user = this.$store.getters['GET_USER']
+                if(user.medico){
+                    this.form.IdMedico = user.medico.IdMedico
+                    this.form.Medico = [user.ApellidoPaterno, user.ApellidoMaterno, user.Nombres].join(' ')
+                }else{
+                    this.form.IdMedico = null
+                    this.form.Medico = null
+                }
+            }else{
+                this.loading = true
+                const loaded = await this.$store.dispatch('emergencia/evolucion/fetchData', item.IdEvolucion)
+                this.loading = false
+
+                if(!loaded){
+                    this.$toast('error', 'Error al cargar la evolucion')
+                    return
+                }
+
+                this.form.fill(this.evolucion.data())
+                this.form.Fecha = this.$moment(this.form.Fecha).format('YYYY-MM-DDTHH:mm')
             }
         },
+
+        close() {
+            if(this.action!='create'){
+                this.$emit('onClose')
+            }
+            this.dialog = false
+            this.action = null
+            this.form.clear()
+            this.form.reset()
+            this.$store.commit('emergencia/evolucion/RESET_STATE')
+        },
+
 
         async onSubmit() {
             // console.log('onSubmit', this.form.data())
@@ -329,19 +287,22 @@ export default {
                 // return;
                 if (this.action == 'create') {
                     this.$toast('success', 'Evolucion registrada!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.index })
-                    // this.action = 'edit'
-                    // data.data.Fecha = this.$moment(data.data.Fecha).format('YYYY-MM-DDTHH:mm')
-                    // this.form.fill(data.data)
+                    // this.$emit('submited', { action: this.action, item: data.data, index: this.index })
+                    this.$store.commit('emergencia/atencion/ADD_EVOLUCION', data.data)
+                    this.$emit('select:evolucion', data.data)
 
+                    data.data.Fecha = this.$moment(data.data.Fecha).format('YYYY-MM-DDTHH:mm')
+                    this.form.fill(data.data)
 
-                    // sincronizar los diagnosticos, prescripciones, dietas, recetasFarm, recetasServ, interconsultas
-                    this.$store.commit('emergencia/evolucion/ADD_DIAGNOSTICOS', data.data.Diagnosticos)
+                    this.$store.commit('emergencia/evolucion/SET_DATA', data.data)
 
+                    this.action = 'edit'
                 } else if (this.action == 'edit') {
                     this.$toast('success', 'Evolucion actualizada!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.index })
-                    // this.form.fill(data.data)
+                    // this.$emit('submited', { action: this.action, item: data.data, index: this.index })
+                    data.data.Fecha = this.$moment(data.data.Fecha).format('YYYY-MM-DDTHH:mm')
+                    this.form.fill(data.data)
+
                 }
             } catch (error) {
                 this.$toast('error', error.message)
@@ -353,48 +314,26 @@ export default {
         async onDelete() {
             try {
                 this.deleting = true
-                this.form.clear()
                 const method = 'DELETE'
                 const url = `/emergencia/evoluciones/${this.form.IdEvolucion}`
                 const { data } = await this.form.submit(method, url)
-
-                if (data.data.status) {
-                    this.$emit('submited', { action: 'delete', item: this.form.data(), index: this.index })
-                    this.$toast('info', data.data.message)
-                    this.$store.commit('emergencia/evolucion/SET_ACTION', null)
-                    this.$store.commit('emergencia/evolucion/SET_EVOLUCION', null)
-                } else {
-                    this.$toast('error', data.data.message)
-                }
+                // return;
+                this.$toast('success', 'Evolucion eliminada!')
+                // this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index })
+                this.$store.commit('emergencia/atencion/DELETE_EVOLUCION', this.form.IdEvolucion)
+                // Nota: al eliminarse la evolucion de listado del store, el componente EvolucionList se configura en null automaticamente
+                // y emite un evente "unselect" que limpia el formulario
+                // this.$emit('click:clear')
             } catch (error) {
-                console.log(error.message)
-                this.$toast('error', 'No se puede eliminar la evolucion')
+                this.$toast('error', error.message)
             } finally {
                 this.deleting = false
             }
-        },
-
-        autoSelectMedico() {
-            const IdMedico = this.$store.getters['GET_USER'].IdMedico
-            const foundMedico = this.medicosDelServicio.find(x => x.IdMedico == IdMedico)
-            if (foundMedico) this.form.IdMedico = IdMedico
-        },
-
-        onClear() {
-            this.$store.commit('emergencia/evolucion/SET_ACTION', null)
-            this.$store.commit('emergencia/evolucion/SET_EVOLUCION', null)
-        },
-
-        closeForm() {
-            this.form.clear()
-            this.form.reset()
-            this.action = null
-            this.item = null
-            this.index = null
-            // this.$refs.EvolucionPrescripcion.clearForm()
         },
     }
 }
 </script>
 
-<style></style>
+<style>
+
+</style>

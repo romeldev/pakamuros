@@ -93,4 +93,31 @@ class Diagnostico extends ModelSIGH {
 
         return $errors;
     }
+
+
+    public function validarEdad($IdTipoEdad, $Edad)
+    {
+        $errors = null;
+        $edadEnDias = Edad::convertToDays($IdTipoEdad, $Edad);
+
+        if($this->EdadMinDias && $edadEnDias < $this->EdadMinDias) {
+            $errors[] = "La edad(-) del paciente no aplica en este diagnostico";
+        }
+        if($this->EdadMaxDias && $edadEnDias > $this->EdadMaxDias) {
+            $errors[] = "La edad(+) del paciente no aplica en este diagnostico";
+        }
+
+        return $errors;
+    }
+
+    public function validarSexo($IdTipoSexo)
+    {
+        $errors = null;
+
+        if($this->IdTipoSexo && $IdTipoSexo != $this->IdTipoSexo) {
+            $errors[] = "El Sexo del paciente no aplica en este diagnostico";
+        }
+
+        return $errors;
+    }
 }

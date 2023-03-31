@@ -36,6 +36,11 @@ class EvolucionInfoResource extends JsonResource
             'EFLocomotor' => $this->EFLocomotor,
             'Otros' => $this->Otros,
 
+            'Motivo' => $this->Motivo,
+            'TiempoEnfermedad' => $this->TiempoEnfermedad,
+            'Relato' => $this->Relato,
+            'Antecedentes' => $this->Antecedentes,
+
             // RELACIONES
             'Servicio' => $this->Servicio->Nombre,
             'Medico' => $this->Medico->Empleado->ApellidosNombres,
@@ -44,7 +49,7 @@ class EvolucionInfoResource extends JsonResource
             'Dietas' => EvolucionDietaResource::collection($this->EvolucionDietas),
             'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),
             'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
-            'Prescripciones' => $this->EvolucionPrescripciones,
+            'Prescripcion' => $this->Prescripcion,
             'Interconsultas' => InterconsultaSolicitudResource::collection($this->EvolucionInterconsultas),
         ];
     }

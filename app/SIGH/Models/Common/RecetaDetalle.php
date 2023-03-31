@@ -37,6 +37,9 @@ class RecetaDetalle extends ModelSIGH {
         'observaciones',
         'IdViaAdministracion',
         'idDiagnostico',
+
+        // (new)
+        'IdFrecuencia',
     ];
 
     protected $casts = [
@@ -46,6 +49,7 @@ class RecetaDetalle extends ModelSIGH {
         'idEstadoDetalle' => 'integer',
         'IdViaAdministracion' => 'integer',
         'idDiagnostico' => 'integer',
+        'IdFrecuencia' => 'integer',
     ];
 
     public function getIdEstadoAttribute()

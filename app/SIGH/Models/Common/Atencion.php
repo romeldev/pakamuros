@@ -311,7 +311,7 @@ class Atencion extends ModelSIGH {
 
     public function paciente(): BelongsTo
     {
-        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
     }
 
     // TODO: deprecated
@@ -412,6 +412,13 @@ class Atencion extends ModelSIGH {
     public function estanciaActual()
     {
         return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
+    }
+
+    public function evolucionActual()
+    {
+        return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
+            ->orderByDesc('SecuenciaEstancia')
+            ->orderByDesc('IdEvolucion');
     }
 
     public function visitasEnfermeria(): HasMany

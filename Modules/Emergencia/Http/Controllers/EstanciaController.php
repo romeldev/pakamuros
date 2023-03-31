@@ -7,6 +7,7 @@ use App\SIGH\Negocios\EstanciaAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Http\Requests\EstanciaDeleteRequest;
 use Modules\Emergencia\Http\Requests\EstanciaReceiveRequest;
 use Modules\Emergencia\Http\Requests\EstanciaRequest;
 use Modules\Emergencia\Http\Resources\EstanciaResource;
@@ -51,17 +52,16 @@ class EstanciaController extends Controller
     {
         dd('NOT IMPLEMENT YET');
 
-        DB::connection('sigh')->beginTransaction();
-        try {
-
-            DB::connection('sigh')->commit();
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
+        // DB::connection('sigh')->beginTransaction();
+        // try {
+        //     DB::connection('sigh')->commit();
+        // } catch (\Exception $e) {
+        //     DB::connection('sigh')->rollBack();
+        //     return response()->json($e->getMessage(), 500);
+        // }
     }
 
-    public function destroy(EstanciaAdmin $estancia)
+    public function destroy(EstanciaDeleteRequest $request, EstanciaAdmin $estancia)
     {
         DB::connection('sigh')->beginTransaction();
         try {

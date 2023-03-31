@@ -56,9 +56,11 @@ class RecetaFarm extends Receta {
                 'idDosisRecetada' => $row['IdDosis'],
                 'idEstadoDetalle' => RecetaDetalle::ESTADO_RECETADO,
                 'MotivoAnulacionMedico' => null,
-                'observaciones' => $row['Frecuencia'],
                 'IdViaAdministracion' => $row['IdVia'],
                 'idDiagnostico' => $row['IdDiagnostico'],
+
+                'IdFrecuencia' => $row['IdFrecuencia'],
+                'observaciones' => $row['Observaciones'],
             ];
             return new RecetaDetalleFarm($body);
         });

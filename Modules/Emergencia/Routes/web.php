@@ -16,10 +16,8 @@ Route::prefix('emergencia')->group(function() {
 
     // TRIAJES
     Route::apiResource('/triajes', 'TriajeController');
-    // Route::get('/triajes/historial', 'TriajeController@historial');
     Route::get('/triajes/{triaje}/admision', 'TriajeController@admision');
     Route::get('/triajes/{triaje}/ficha', 'TriajeController@ficha');
-    // Route::get('/triajes/foto/{IdTriaje}', 'TriajeController@foto');
     Route::get('/triajes/valores/normales', 'TriajeController@valoresNormales');
     Route::get('/triajes/reporte/general', 'TriajeController@reporteGeneral');
 
@@ -46,17 +44,11 @@ Route::prefix('emergencia')->group(function() {
     Route::post('/admisiones/{atencion}/cerrar-cuenta', 'AdmisionController@cerrarCuenta');
     Route::get('/admisiones/verificar/hospitalizado', 'AdmisionController@verificarHospitalizado');
 
-
-    // Route::apiResource('/atenciones', 'AtencionController')->parameters([
-    //     'atenciones' => 'atencion'
-    // ]);
     Route::get('/atenciones', 'AtencionController@index');
     Route::get('/atenciones/{atencion}/info', 'AtencionController@info');
     Route::get('/atenciones/{atencion}/info-estancias', 'AtencionController@infoEstancias');
     Route::get('/atenciones/{atencion}/show-in-consulta', 'AtencionController@showInConsulta');
     Route::get('/atenciones/{atencion}/show-in-alta', 'AtencionController@showInAlta');
-
-    Route::get('/atenciones/{atencion}/estancias-evoluciones', 'AtencionController@estanciasEvoluciones');
 
     // EVOLUCIONES CON RELACIONES FLAT
     Route::get('/atenciones/{atencion}/evoluciones', 'AtencionController@evoluciones'); //
@@ -130,6 +122,8 @@ Route::prefix('emergencia')->group(function() {
 
     Route::put('/evoluciones/{evolucion}/prescripcion', 'EvolucionController@savePrescripcion');
 
+    Route::get('/evoluciones/{evolucion}/info', 'EvolucionController@info');
+
     Route::post('/evolucion-prescripciones', 'EvolucionPrescripcionController@storeMany');
 
     Route::apiResource('/evolucion-dietas', 'EvolucionDietaController')->parameters([
@@ -145,7 +139,7 @@ Route::prefix('emergencia')->group(function() {
     // INTERCONSULTAS
     Route::apiResource('/interconsultas', 'InterconsultaController');
     Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
-    
+
     Route::get('/interconsultas/especialidades/programadas', 'InterconsultaController@especialidadesProgramadas');
 
     // REPORTES

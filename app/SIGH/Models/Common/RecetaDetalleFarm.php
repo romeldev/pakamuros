@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\RecetaDosis;
+use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\RecetaVia;
 
 class RecetaDetalleFarm extends RecetaDetalle {
@@ -36,5 +37,10 @@ class RecetaDetalleFarm extends RecetaDetalle {
     public function dosis()
     {
         return $this->belongsTo(RecetaDosis::class, 'idDosisRecetada', 'idDosis')->withDefault();
+    }
+
+    public function frecuencia()
+    {
+        return $this->belongsTo(RecetaFrecuencia::class, 'IdFrecuencia', 'IdFrecuencia')->withDefault();
     }
 }

@@ -38,6 +38,7 @@ use App\SIGH\Models\Maestra\Especialidad;
 use App\Http\Requests\SelectEspecialidadMedicosResource;
 use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
+use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
 
@@ -269,6 +270,7 @@ class CommonController extends Controller
     {
         $data['vias'] = RecetaVia::displaySelect();
         $data['dosis'] = RecetaDosis::displaySelect();
+        $data['frecuencias'] = RecetaFrecuencia::all();
         // $data['puntosConPaquetes'] = CatalogoPaquete::groupBy('IdPuntoCarga')->select('IdPuntoCarga')->get()->pluck('IdPuntoCarga');
 
         // $data['farmacias'] = Almacen::where('idTipoLocales', 'F')

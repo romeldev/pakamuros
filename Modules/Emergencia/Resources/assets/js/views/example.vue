@@ -1,69 +1,41 @@
 <template>
     <v-card class="mt-3 pa-3 mx-auto" width="500" outlined  >
-        <!-- <v-btn @click="openAlta()">Alta</v-btn>
-        <AltaForm ref="AltaForm"/> -->
 
-        <v-btn @click="openNewInterconsulta()">New Interconsulta</v-btn>
+        <v-text-field dense outlined
+            :label="`Medico ${form.IdMedico||''}`"
+            :value="form.Medico"
+            hide-details="auto" :error="form.errors.has('IdMedico')"
+            :error-messages="form.errors.get('IdMedico')"
+            readonly
+        >
 
-        <InterconsultaSolicitud ref="InterconsultaSolicitud" />
+            <template slot="append-outer">
+                <BuscadorMedico btnText="" btnIcon @click:row="handleBuscadorMedico"/>
+            </template>
+        </v-text-field>
     </v-card>
 </template>
 
 <script>
 
-import AltaForm from '../components/Alta/AltaForm.vue'
-
-import InterconsultaSolicitud from '@/components/InterconsultaSolicitud/InterconsultaSolicitudForm.vue'
-
 export default {
     components: {
-        AltaForm,
-        InterconsultaSolicitud,
     },
 
     data() {
         return {
-
+            form: new Form({
+                IdMedico: null,
+                Medico: null,
+            }),
         }
     },
 
-    async mounted() {
-        this.$nextTick(() => {
-            // this.$refs.AltaForm.openForm(423491) // atencion con muchos epísodios
-
-            // this.$refs.AltaForm.openForm(423002) // CUENTA PARTICULAR
-            // this.$refs.AltaForm.openForm(423487)
-            // this.$refs.AltaForm.openForm(424562)
-
-            this.openNewInterconsulta()
-        })
-    },
-
     methods: {
-
-
-        openNewInterconsulta() {
-            this.$refs.InterconsultaSolicitud.openForm({
-                action: 'create',
-                item: {
-                    IdAtencion: 423475,
-                    IdEvolucion: 59,
-                    IdPaciente: 53531,
-                    IdServicio: 1359
-                }
-            })
-        },
-
-        // ordenar un listado de objetos llamado "personas" por el atributo "nombre"
-
-        // async getData(){
-        //      try {
-        //         const {data} = await axios.get('/repo/main/maestras')
-        //         console.log(data)
-        //     } catch (error) {
-        //         this.$toast('error', error.message)
-        //     }
-        // }
+        handleBuscadorMedico(medico){
+            this.form.IdMedico = medico.IdMedico
+            this.form.Medico = medico.ApellidosNombres
+        }
     },
 }
 </script>

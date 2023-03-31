@@ -4,7 +4,6 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
-            <!-- Evo: {{ IdEvolucion}} -->
 
             <v-menu offset-y v-if="!readMode">
                 <template v-slot:activator="{ attrs, on }">
@@ -35,7 +34,7 @@
         <v-card-text class="px-0 py-0">
             <v-data-table dense
                 :headers="headers"
-                :items="filteredItems"
+                :items="items"
                 disable-sort
                 disable-filtering
                 disable-pagination
@@ -49,8 +48,7 @@
                 <template v-slot:[`item.Estado`]="{ item }" >
                     <v-chip x-small outlined
                         :color="item.EstadoColor"
-                        v-html="item.Estado"
-                    ></v-chip>
+                    >{{item.Estado}}</v-chip>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
@@ -94,6 +92,7 @@ export default {
         estancia: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdEvolucion: { type: Number, default: null },
+        IdMedico: { type: Number, default: null },
         readMode: { type: Boolean, default: false },
     },
 
@@ -112,8 +111,6 @@ export default {
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
                 { text: 'Punto', value: 'PuntoCarga' },
-                // { text: 'Est', value: 'SecuenciaEstancia', align: 'center' },
-                // { text: 'Evo', value: 'IdEvolucion', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
         }
@@ -122,12 +119,8 @@ export default {
     computed: {
         ...mapState({
             puntosOrdenesMedicas: (state) => state.repo.maestras.puntosOrdenesMedicas,
-            recetasServ: (state) => state.emergencia.evolucion.recetasServ,
+            items: (state) => state.emergencia.evolucion.form.RecetasServ,
         }),
-
-        filteredItems() {
-            return this.recetasServ.filter(recetaServ =>  recetaServ.IdEvolucion == this.IdEvolucion)
-        },
     },
 
     methods: {
@@ -144,7 +137,7 @@ export default {
                     IdPuntoCarga: puntoCarga.value,
                     PuntoCarga: puntoCarga.text,
                     IdServicio: this.estancia.IdServicio,
-                    IdMedico: this.estancia.IdMedicoRecibe,
+                    IdMedico: this.IdMedico,
                     IdEstado: 1,
                     Detalles: [],
                     IdCuenta: this.atencion.IdCuenta,
@@ -161,13 +154,13 @@ export default {
 
         updateItem({action, item, index}){
             if(action=='create'){
-                this.recetasServ.unshift(item)
+                this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.recetasServ.findIndex(x => x.IdReceta == item.IdReceta && x.IdEvolucion == this.IdEvolucion)
-                this.recetasServ.splice(foundIndex, 1)
+                const foundIndex = this.items.findIndex(x => x.IdReceta == item.IdReceta)
+                this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.recetasServ.findIndex(x => x.IdReceta == item.IdReceta && x.IdEvolucion == this.IdEvolucion)
-                this.recetasServ.splice(foundIndex, 1, item)
+                const foundIndex = this.items.findIndex(x => x.IdReceta == item.IdReceta)
+                this.items.splice(foundIndex, 1, item)
             }
         },
     }

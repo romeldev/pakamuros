@@ -50,7 +50,7 @@
                         :readonly="_readonly"
                     ></v-autocomplete>
                 </v-col> -->
-                
+
                 <!-- IdSiaSis -->
                 <v-col cols="6">
                     <v-text-field dense
@@ -125,10 +125,11 @@ export default {
     methods: {
         handleConsultaFiliacion({filiacion}) {
             // console.log('handleConsultaFiliacion', filiacion)
+            this.$refs.ConsultaFiliacion.closeForm()
+            if(filiacion==null) return
             this.form.IdSiaSis = filiacion.idSiasis
             this.form.IdFuenteFinanciamiento = 3 //SIS
             this.form.IdFormaPago = 2 //SIS
-            this.$refs.ConsultaFiliacion.closeForm()
             this.form.CodigoPrestacion =  this.servicioSeleccionado.FuaCodigoPrestacion
         },
 

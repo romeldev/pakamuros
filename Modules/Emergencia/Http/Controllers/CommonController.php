@@ -414,18 +414,6 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    // DEPRECATED
-    public function getMetaAtencionDiagnosticoForm($request)
-    {
-        // $data['diagnosticos'] = Diagnostico::where('EsActivo', true)->displaySelect();
-        $scQuery = SubClasificacionDx::query();
-        $request->IdClasificacionDx && $scQuery->where('IdClasificacionDx', $request->IdClasificacionDx);
-        $data['subClasificacionesDX'] = $scQuery->displaySelect();
-        $data['ordenesDx'] = OrdenDx::displaySelect();
-
-        return response()->json($data);
-    }
-
     public function getMetaRecetaForm($request)
     {
         $data['vias'] = RecetaVia::displaySelect();

@@ -6,6 +6,7 @@
             :estancia="estancia"
             :diagnosticos="diagnosticos"
             :IdEvolucion="IdEvolucion"
+            :IdMedico="IdMedico"
             :readMode="readMode"
         />
 
@@ -28,6 +29,7 @@ export default {
         estancia: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdEvolucion: { type: Number, default: null },
+        IdMedico: { type: Number, default: null },
         readMode: { type: Boolean, default: false },
     },
 

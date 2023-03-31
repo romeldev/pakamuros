@@ -16,23 +16,18 @@ class EstanciaAdmin extends Estancia {
         $atencion = Atencion::find($request->IdAtencion);
         $ultimaEstancia = $atencion->ultimaEstancia;
 
-        // $LlegoAlServicio = false; // TODO: si no es observacion marcar como recibido en automatico
-        $LlegoAlServicio = !$servicio->EsObservacionEmergencia;
-        $IdProducto = $servicio->IdProducto;
         $Secuencia = $ultimaEstancia->Secuencia+1;
         $FechaHoraOcupacion = Carbon::parse($request->FechaHoraRecepcion);
 
+        $this->IdAtencion = $request->IdAtencion;
         $this->IdServicio = $request->IdServicio;
         $this->IdMedicoEnvia = $request->IdMedicoEnvia;
-        $this->IdAtencion = $request->IdAtencion;
-        $this->IdMedicoRecibe = $request->IdMedicoRecibe;
         $this->IdDiagnostico = $request->IdDiagnostico;
-
         $this->FechaOcupacion = $FechaHoraOcupacion->format('d-m-Y');
         $this->HoraOcupacion = $FechaHoraOcupacion->format('H:i');
         $this->Secuencia = $Secuencia;
-        $this->LlegoAlServicio = $LlegoAlServicio;
-        $this->idProducto = $IdProducto;
+        $this->LlegoAlServicio = $servicio->EsObservacionEmergencia==false? true: false;    // TODO: si no es observacion marcar como recibido en automatico
+        $this->idProducto = $servicio->IdProducto;
         $this->IdUsuarioAuditoria = auth()->id();
 
         $this->FechaDesocupacion = null;
@@ -41,7 +36,6 @@ class EstanciaAdmin extends Estancia {
         $this->DiasEstancia = null;
         $this->IdFacturacionServicio = null;
         $this->save();
-
         // dd('estancia', $this->toArray());
 
         // Actualizar servicioEgreso en la atencion
@@ -56,7 +50,7 @@ class EstanciaAdmin extends Estancia {
         $ultimaEstancia->save();
         // dd('ultimaEstancia', $ultimaEstancia->toArray());
 
-        if($LlegoAlServicio) {
+        if($servicio->EsObservacionEmergencia==false) {
             // Se libera al paciente de camas si el servicio transferido no es observacion (llega al servicio en automatico)
             Cama::desocupar($this->atencion->IdPaciente);
         }
@@ -65,6 +59,7 @@ class EstanciaAdmin extends Estancia {
 
     public function deleteData()
     {
+
         $atencion = $this->atencion;
         $estanciaAnterior = $atencion->estancias()->firstWhere('Secuencia', $this->Secuencia-1);
 

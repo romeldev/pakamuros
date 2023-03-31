@@ -72,10 +72,22 @@
                                 label="Fecha"
                                 v-model="form.Fecha"
                                 hide-details="auto"
-                                :error="form.errors.has('v')"
+                                :error="form.errors.has('Fecha')"
                                 :error-messages="form.errors.get('Fecha')"
                                 @change="onSearch()"
                             ></v-text-field>
+                        </v-col>
+                        <!-- IdServicioTriaje -->
+                        <v-col cols="12" sm="6" md="4">
+                            <v-select dense clearable outlined
+                                :items="serviciosTriaje"
+                                label="Triaje"
+                                v-model="form.IdServicioTriaje"
+                                hide-details="auto"
+                                :error="form.errors.has('IdServicioTriaje')"
+                                :error-messages="form.errors.get('IdServicioTriaje')"
+                                @change="onSearch()"
+                            ></v-select>
                         </v-col>
                     </v-row>
                 </v-col>
@@ -108,7 +120,7 @@
                 </template>
 
                 <template v-slot:[`item.TriajeServicio`]="{ item }" >
-                    
+
                     <span v-if="item.TriajeTipoAtencion==3"
                         v-html="item.TriajeTipoAtencionText"
                     ></span>
@@ -193,7 +205,7 @@
 
 <script>
 
-import { mapGetters } from 'vuex'
+import { mapGetters, mapState } from 'vuex'
 
 export default {
 
@@ -216,14 +228,15 @@ export default {
                 IdIngreso: null,
                 NroDocumento: null,
                 ApellidosNombres: null,
+                IdServicioTriaje: null,
                 Fecha: this.$moment().format('YYYY-MM-DD'),
             }),
 
             headers: [
                 { text: 'ID', value: 'IdIngreso' },
-                // { text: 'S.Triaje', value: 'ServicioTriaje' },
                 { text: 'Fecha', value: 'FechaCreacion' },
-                { text: 'Servicio Ingr.', value: 'TriajeServicio' },
+                { text: 'S.Triaje', value: 'ServicioTriaje' },
+                { text: 'S.Atencion', value: 'TriajeServicio' },
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
                 { text: 'Codigo Triaje', value: 'IdTriaje' },
@@ -244,7 +257,6 @@ export default {
             totalItems: 0,
 
             pageOptions: [5, 10, 25, 50, 100],
-
         }
     },
 
@@ -269,11 +281,17 @@ export default {
         // console.log('tomaSignosVitales', this.tomaSignosVitales)
         // console.log('realizaTriaje', this.realizaTriaje)
         // this.$refs.AlertPrint.open('http://192.168.81.249:88/emergencia/triajes/11/ficha?format=pdf', 'emergencia.triaje')
+
+        console.log('this.servicios', this.servicios)
     },
 
     computed: {
         ...mapGetters({
             barItems: 'GET_ITEMS'
+        }),
+
+        ...mapState({
+            serviciosTriaje: (state) => state.repo.maestras.servicios.filter(x => x.EsTriaje==true)
         }),
 
         registraPreAdmision() {

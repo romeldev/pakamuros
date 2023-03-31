@@ -5,3 +5,7 @@ php artisan migrate --path=""
 
 # Ejecutar un seeder de modulo
 php artisan module:seed class=DietaConsistenciaTableSeeder Emergencia
+
+
+print resource 
+dd($data->jsonSerialize());

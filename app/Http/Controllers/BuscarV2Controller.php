@@ -7,7 +7,10 @@ use App\Http\Resources\Buscar\CatalogoMedicamentoResource;
 use App\Http\Resources\Buscar\CatalogoPaqueteMedicamentoResource;
 use App\Http\Resources\Buscar\CatalogoPaqueteResource;
 use App\Http\Resources\Buscar\CatalogoPaqueteServicioResource;
+use App\Http\Resources\Buscar\EmpleadoMedicoResource;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteServ;
@@ -20,6 +23,40 @@ use Illuminate\Support\Facades\Validator;
 
 class BuscarV2Controller extends Controller
 {
+    public function medicos(Request $request) {
+        $validator = Validator::make($request->all(), [
+            'SearchBy' => 'required',
+            // 'SearchText' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+
+        $data = Empleado::whereHas('Medico')
+        ->when($request->SearchBy=='Colegiatura' && $request->SearchText, function($query) use($request) {
+            return $query->whereHas('Medico', function($query) use($request) {
+                return $query->where('Colegiatura', $request->SearchText);
+            });
+        })
+        ->when($request->SearchBy=='Planilla' && $request->SearchText, function($query) use($request) {
+            return $query->where('CodigoPlanilla', $request->SearchText);
+        })
+        ->when($request->SearchBy=='ApellidosNombres' && $request->SearchText, function($query) use($request) {
+            $ApellidosNombres = str_replace(" ", "", $request->SearchText);
+            return $query->whereRaw("REPLACE( CONCAT(ApellidoPaterno, ApellidoMaterno, Nombres), ' ', '') LIKE '%$ApellidosNombres%'");
+        })
+        ->when($request->IdServicio, function($query) use($request) {
+            return $query->whereHas('Medico.Servicios', function($query) use($request){
+                return $query->where('IdServicio', $request->IdServicio);
+            });
+        })
+        ->orderBy('ApellidoPaterno')
+        ->orderBy('ApellidoMaterno')
+        ->orderBy('Nombres')
+        ->paginate(10)
+        ;
+        return EmpleadoMedicoResource::collection($data);
+    }
+
     public function catalogoMedicamentos(Request $request)
     {
         $validator = Validator::make($request->all(), [

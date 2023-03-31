@@ -4,10 +4,13 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Models\TipoFinanciamiento;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\DiagnosticoHis;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Evolucion;
+use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\RecetaDetalleFarm;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -21,30 +24,31 @@ use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
 use App\SIGH\Models\Facturacion\ServicioPago;
 use App\SIGH\Models\Laboratorio\ResultadoItem;
 use App\SIGH\Models\Maestra\EstadoCuenta;
+use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Models\SIS\SISFuaAtencion;
+use Illuminate\Support\Facades\Hash;
 use Modules\Caja\Models\EstadoFacturacion;
+use Modules\Emergencia\Http\Resources\EstanciaEvolucionResource;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $estancias = Estancia::where('IdAtencion', 424602)
-        ->with(['evoluciones', 'Servicio'])
-        ->orderBy('Secuencia', 'desc')
+
+
+        $medico = Medico::whereHas('servicios', function($query){
+            return $query->where('IdServicio', '<>', 130);
+        })
+        ->with(['Empleado'])
         ->get();
 
+        dd($medico->toArray());
 
-        dd($estancias->toArray());
 
-        $evolucionesPorEstancias = Evolucion::where('IdAtencion', 424602)->get();
-
-        dd($evolucionesPorEstancias);
-
-        
-
- 
+        dd($medico->especialidades->toArray(), $medico->servicios->toArray());
     }
+
     public function examenesImagens()
     {
 

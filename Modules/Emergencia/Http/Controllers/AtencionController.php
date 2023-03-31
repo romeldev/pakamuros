@@ -124,6 +124,9 @@ class AtencionController extends Controller
             'AtencionDiagnosticos.Diagnostico',
             'AtencionDiagnosticos.SubClasificacionDx',
             'AtencionDiagnosticos.OrdenDx',
+
+
+            'Evoluciones.Medico.Empleado',
         ]);
         return new AtencionInfoResource($atencion);
     }
@@ -187,12 +190,7 @@ class AtencionController extends Controller
         try {
             $altaAdmin = new AltaAdmin($IdAtencion);
             $altaAdmin->save();
-
-
-
-
             dd('ok!');
-
             DB::connection('sigh')->commit();
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
@@ -304,19 +302,5 @@ class AtencionController extends Controller
         $pdf->setOption('footer-html', $viewFooter);
         $pdf->loadHTML($view);
         return $pdf->inline();
-    }
-
-
-    public function estanciasEvoluciones(Atencion $atencion)
-    {
-        $estancias = $atencion->estancias()
-        ->orderBy('Secuencia', 'desc')
-        ->with([
-            'Servicio',
-            'Evoluciones',
-        ])
-        ->get();
-
-        return EstanciaEvolucionResource::collection($estancias);
     }
 }

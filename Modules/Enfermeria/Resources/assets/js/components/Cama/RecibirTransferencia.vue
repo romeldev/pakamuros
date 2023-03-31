@@ -33,7 +33,7 @@
 
                     <v-col cols="12">
                         <!-- FechaHoraRecepcion -->
-                        <v-text-field dense
+                        <v-text-field dense outlined
                             type="datetime-local"
                             label="Fecha Recepcion"
                             v-model="form.FechaHoraRecepcion"
@@ -44,14 +44,19 @@
                     </v-col>
 
                     <v-col cols="12">
-                        <!-- MedicoRecibe -->
-                        <v-text-field dense
-                            label="Fecha Recepcion"
+                        <!-- IdMedicoRecibe -->
+                        <v-text-field dense outlined
+                            :label="`Medico Recibe ${this.form.IdMedicoRecibe||''}`"
                             v-model="form.MedicoRecibe"
                             hide-details="auto"
-                            :error="form.errors.has('MedicoRecibe')"
-                            :error-messages="form.errors.get('MedicoRecibe')"
-                        ></v-text-field>
+                            :error="form.errors.has('IdMedicoRecibe')"
+                            :error-messages="form.errors.get('IdMedicoRecibe')"
+                            readonly
+                        >
+                            <template slot="append">
+                                <BuscadorMedico btnText="" btnIcon @click:row="handleBuscadorMedico"/>
+                            </template>
+                        </v-text-field>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -120,6 +125,11 @@ export default {
     },
 
     methods: {
+        handleBuscadorMedico(medico) {
+            this.form.IdMedicoRecibe = medico.IdMedico
+            this.form.MedicoRecibe = medico.ApellidosNombres
+        },
+
         handleSelectTransferencia(transferencia){
             // console.log('handleSelectTransferencia', transferencia)
             this.$refs.TransferenciasPendientes.close()
@@ -127,8 +137,8 @@ export default {
             this.form.IdAtencion = transferencia.IdAtencion
             this.form.IdMedicoEnvia = transferencia.IdMedicoEnvia
             this.form.MedicoEnvia = transferencia.MedicoEnvia
-            this.form.IdMedicoRecibe = transferencia.IdMedicoRecibe
-            this.form.MedicoRecibe = transferencia.MedicoRecibe
+            // this.form.IdMedicoRecibe = transferencia.IdMedicoRecibe
+            // this.form.MedicoRecibe = transferencia.MedicoRecibe
             this.form.IdServicio = transferencia.IdServicio
             this.form.IdDiagnostico = transferencia.IdDiagnostico
             this.form.Diagnostico = transferencia.Diagnostico

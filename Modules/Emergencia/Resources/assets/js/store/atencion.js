@@ -12,6 +12,9 @@ export default {
         estancias: [],
         estanciasLoaded: false,
 
+        evoluciones: [],
+        evolucionesLoaded: false,
+
         consultaEmergencia: {},
         consultaRapidaLoaded: false,
 
@@ -42,6 +45,14 @@ export default {
             return state.estancias.at(0) ||{}
         },
 
+        GET_EVOLUCION_ACTUAL: (state) => {
+            return state.evoluciones.at(0) ||{}
+        },
+
+        GET_EVOLUCION_CERO: (state) => {
+            return state.evoluciones.at(-1) ||{}
+        },
+
         GET_ESTANCIA_INGRESO: (state) => {
             return state.estancias.at(-1) ||{}
         }
@@ -70,6 +81,11 @@ export default {
         SET_ESTANCIAS: (state, value) => {
             state.estancias = value
             state.estanciasLoaded = true
+        },
+
+        SET_EVOLUCIONES: (state, value) => {
+            state.evoluciones = value
+            state.evolucionesLoaded = true
         },
 
         SET_TRIAJE: (state, value) => {
@@ -110,6 +126,9 @@ export default {
             state.estancias = []
             state.estanciasLoaded = false
 
+            state.evoluciones = []
+            state.evolucionesLoaded = false
+
             state.consultaEmergencia = {}
             state.consultaRapidaLoaded = false
 
@@ -139,11 +158,27 @@ export default {
             state.paciente.TieneAlergias = value.TieneAlergias
             state.paciente.Alergias = value.Alergias
         },
+
+
+        DELETE_EVOLUCION: (state, value) => {
+            const index = state.evoluciones.findIndex(e => e.IdEvolucion == value)
+            state.evoluciones.splice(index, 1)
+        },
+
+        ADD_EVOLUCION: (state, value) => {
+            state.evoluciones.unshift({
+                IdEvolucion: value.IdEvolucion,
+                IdServicio: value.IdServicio,
+                IdMedico: value.IdMedico,
+                Fecha: value.Fecha,
+                SecuenciaEstancia: value.SecuenciaEstancia,
+                Medico: value.Medico,
+                Prescripcion: value.Prescripcion?? [],
+            })
+        },
     },
 
     actions: {
-
-
         fetch( store, {url, method, data={}, params={}} ) {
             return new Promise((resolve, reject) => {
                 axios({ method, url, data, params})
@@ -166,12 +201,12 @@ export default {
             return dispatch('fetch', {
                 url: `/emergencia/atenciones/${IdAtencion}/info`,
                 method: 'GET',
-                params: { IdAtencion },
             }).then( data => {
                 commit('SET_ATENCION', data)
-                commit('SET_PACIENTE', data.paciente)
-                commit('SET_ESTANCIAS', data.estancias)
-                commit('SET_DIAGNOSTICOS', data.diagnosticos)
+                commit('SET_PACIENTE', data.Paciente)
+                commit('SET_ESTANCIAS', data.Estancias)
+                commit('SET_DIAGNOSTICOS', data.Diagnosticos)
+                commit('SET_EVOLUCIONES', data.Evoluciones)
                 // dispatch('getEstancias')
             })
         },
