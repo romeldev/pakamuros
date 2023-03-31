@@ -4,7 +4,7 @@
             <v-card-title class="text-h5">
                 SERVICIOS
                 <div width="8rem" class="ml-2">
-                    <SearchNroCuenta :error="form.errors.has('IdCuentaAtencion')"
+                    <SearchNroCuenta :error="form.errors.has('IdCuentaAtencion')" hideFutures
                         :errorMessages="form.errors.get('IdCuentaAtencion')" ref="nroCuentaRef" :disabled="disables.cuenta"
                         @selected="handlerNroCuenta($event)"></SearchNroCuenta>
                 </div>
@@ -71,7 +71,7 @@
                                     @keydown.enter="searchPerson" background-color="blue lighten-5" @click:clear="clearPerson"></v-text-field>
                             </v-col>
                             <v-col cols="6">
-                                <v-text-field v-model="form.RazonSocial" label="Razón Social ó Nombres y Apellidos" dense
+                                <v-text-field v-model="form.RazonSocial" label="Razón Social ó Apellidos y Nombres" dense
                                     :error-messages="form.errors.get('RazonSocial')" hide-details="auto" clearable
                                     background-color="blue lighten-5" :loading="loadingPerson"></v-text-field>
                             </v-col>
@@ -219,7 +219,7 @@ export default {
             FechaCobranza: null,
             TipoCambio: null,
             Observaciones: null,
-            IdTipoComprobante: null,
+            IdTipoComprobante: 4,
             IdCuentaAtencion: null,
             IdEstadoComprobante: 4,
             IdGestionCaja: null,
@@ -405,7 +405,7 @@ export default {
             },
         },
         "form.fact_doc_id": {
-            handler: function () {
+            handler: function (val) {
                 this.form.RUC = null;
             },
         },

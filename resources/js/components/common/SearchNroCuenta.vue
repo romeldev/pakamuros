@@ -8,8 +8,8 @@
         </div>
         <c-modal-paciente ref="pacienteRef" :apiResource="apiPacienteResource" :metaService="metaPacienteService"
             @selected="cargarPaciente($event)"></c-modal-paciente>
-        <c-modal-atencion ref="atencionRef" :apiResource="apiAtencionResource" :metaService="metaAtencionService"
-            @selected="cargarAtencion($event)"></c-modal-atencion>
+        <CModalAtencion ref="atencionRef" :apiResource="apiAtencionResource" :metaService="metaAtencionService"
+            @selected="cargarAtencion($event)"></CModalAtencion>
     </div>
 </template>
 
@@ -19,6 +19,7 @@ export default {
     props: {
         error: { type: Boolean, default: false },
         disabled: { type: Boolean, default: false },
+        hideFutures: { type: Boolean, default: false },
         errorMessages: { type: Array / String, default: () => Array() },
         dialogWidth: { type: String, default: "80rem" },
         apiResource: { type: String, default: "/common" },
