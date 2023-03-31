@@ -30,14 +30,17 @@
                             clearable />
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <v-text-field v-model="filters.numero" label="N° Documento" hide-details outlined dense clearable />
+                        <v-text-field v-model="filters.numero" label="N°Comprobante" hide-details outlined dense clearable />
                     </div>
                     <div class="col-md-2 col-lg-2">
                         <v-text-field label="N° HC" hide-details outlined dense v-model="filters.hc"
                             append-icon="mdi-account-search-outline" clearable clear-icon="mdi-close-circle"
                             @click:append="buscarPaciente" @click:clear="limpiarVista" v-on:keyup.enter="buscarPaciente" />
                     </div>
-                    <div class="col-md-4 col-lg-4">
+                    <div class="col-md-2 col-lg-2">
+                        <v-text-field v-model="filters.RUC" label="N°Doc.Identidad" hide-details outlined dense clearable />
+                    </div>
+                    <div class="col-md-2 col-lg-2">
                         <v-autocomplete v-model="filters.cajero_id" :items="meta['cajeros']" label="Cajero" hide-details
                             outlined dense clearable />
                     </div>
@@ -123,6 +126,7 @@ export default {
             month_end: Moment().format("YYYY-MM"),
             serie: null,
             numero: null,
+            RUC: null,
             hc: null,
             caja_id: null,
             turno_id: null,
