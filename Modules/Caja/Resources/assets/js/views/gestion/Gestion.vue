@@ -5,17 +5,20 @@
                 :excel="false" @clicked="$refs.dataRef.getRecordsByFilter()">
                 <template slot="optButtons">
                     <template v-if="!IdGestioncaja">
-                        <v-btn color="primary" small class="mr-2" @click="openOpeningForm()" :loading="loading">
+                        <v-btn color="primary" small class="mr-2" @click="openOpeningForm()" :loading="loading"
+                            :disabled="!$canPermissions('Caja - Realizar Apertura')">
                             <v-icon left>mdi-cash-register</v-icon>
                             ABRIR CAJA
                         </v-btn>
                     </template>
                     <template v-else>
-                        <v-btn color="primary" small class="mr-2" @click="openDocForm()" :loading="loading">
+                        <v-btn color="primary" small class="mr-2" @click="openDocForm()" :loading="loading"
+                            :disabled="!can('GestionCaja', 'Agregar')">
                             <v-icon left>mdi-receipt-text-plus-outline</v-icon>
                             NUEVO COMPROBANTE
                         </v-btn>
-                        <v-btn color="success" small class="mr-2" @click="closeOpening()" :loading="loading">
+                        <v-btn color="success" small class="mr-2" @click="closeOpening()" :loading="loading"
+                            :disabled="!$canPermissions('Caja - Realizar Cierre')">
                             <v-icon left>mdi-cash-register</v-icon>
                             CERRAR CAJA
                         </v-btn>
@@ -172,7 +175,13 @@ export default {
             this.$refs.docFormRef.open();
         },
         openCreditNote(doc) {
-            this.$refs.creditNoteFormRef.open(doc);
+            if (this.can('NotaCredito','Agregar') || doc.IdEstadoComprobante != 4) {
+                this.$refs.creditNoteFormRef.open(doc);
+            }else{
+                this.$store.dispatch("SHOW_WARNING", {
+                    message: "No tiene permisos para emitir notas de credito",
+                });
+            }
         },
         buscarPaciente() {
             this.$refs.pacRef.openModal();

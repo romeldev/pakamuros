@@ -68,7 +68,8 @@
                                 <v-text-field v-model="form.RUC" label="N°Documento"
                                     :error-messages="form.errors.get('RUC')" dense hide-details="auto"
                                     :loading="loadingPerson" :type="docReglas.type" :rules="docReglas.rules" clearable
-                                    @keydown.enter="searchPerson" background-color="blue lighten-5" @click:clear="clearPerson"></v-text-field>
+                                    @keydown.enter="searchPerson" background-color="blue lighten-5"
+                                    @click:clear="clearPerson"></v-text-field>
                             </v-col>
                             <v-col cols="6">
                                 <v-text-field v-model="form.RazonSocial" label="Razón Social ó Apellidos y Nombres" dense
@@ -125,8 +126,8 @@
                                             dense></v-text-field>
                                     </template>
                                     <template slot="actions" slot-scope="{ item, index }">
-                                        <v-btn :disabled="disables.rmItems" @click="removeService(item, index)" color="error"
-                                            x-small icon><v-icon small>mdi-delete</v-icon></v-btn>
+                                        <v-btn :disabled="disables.rmItems" @click="removeService(item, index)"
+                                            color="error" x-small icon><v-icon small>mdi-delete</v-icon></v-btn>
                                     </template>
                                 </CSlimDataTable>
                             </v-col>
@@ -302,11 +303,9 @@ export default {
             }
         },
         comprobante() {
-            return this.form.IdTipoComprobante
-                ? this.rawDocuments.find(
-                    (x) => x.IdTipoComprobante == this.form.IdTipoComprobante
-                )
-                : {};
+            return this.rawDocuments.find(
+                (x) => x.IdTipoComprobante == this.form.IdTipoComprobante
+            ) || {};
         },
         servicios() {
             //filter selected
@@ -648,7 +647,7 @@ export default {
                     callback: () => {
                         this.form.idTipoFinanciamiento = 1;
                     },
-                    fallback: () => {this.clearAll()},
+                    fallback: () => { this.clearAll() },
                 });
             }
         },
@@ -675,8 +674,8 @@ export default {
                 this.$store.dispatch("SHOW_CONFIRM", {
                     title: `${data.filiacion?.FullName} CUENTA CON SIS ACTIVO`,
                     message: "Por regulaciones y políticas la venta sera auditada, Desea continuar?",
-                    callback: () => {},
-                    fallback: () => {this.clearAll()},
+                    callback: () => { },
+                    fallback: () => { this.clearAll() },
                 });
             }
 
