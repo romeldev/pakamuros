@@ -2,7 +2,7 @@ import store from '@/config/store/index'
 export default {
     namespaced: true,
     state: () => ({
-        defaultPrinter: 0,
+        defaultPrinterFormat: 0,
         serie: null,
         cajas: [],
         turnos: [],
@@ -12,7 +12,7 @@ export default {
     }),
     mutations: {
         SET_DEFAULT_PRINTER_FORMAT(state, value) {
-            state.defaultPrinter = value;
+            state.defaultPrinterFormat = value;
         },
         SET_CAJAS(state, value) {
             state.cajas = value;
@@ -89,7 +89,7 @@ export default {
     },
     getters: {
         GET_DEFAULT_PRINTER(state) {
-            return state.defaultPrinter;
+            return state.defaultPrinterFormat;
         },
         GET_CAJAS(state) {
             return state.cajas;

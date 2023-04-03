@@ -11,7 +11,7 @@ use Mike42\Escpos\PrintConnectors\WindowsPrintConnector;
 class Impresora extends ModelBase {
 
     protected $table = 'Impresoras';
-
+    public $timestamps = false;
     protected $primaryKey = 'IdImpresora';
 
     const CONN_TYPE_NETWORK = 1;
@@ -52,7 +52,7 @@ class Impresora extends ModelBase {
         if($res->ok() && $res->status()==200){
             return true;
         }else {
-            // dd($res->json());
+            dd($res->json(), env('PRINT_SERVER_URL'));
             return false;
         }
     }

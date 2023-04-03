@@ -1,149 +1,84 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <v-chip small label outlined>
+            <v-chip small label outlined text>
                 <v-icon left>mdi-printer-wireless</v-icon>
                 Gestion de Impresoras
             </v-chip>
+            <v-spacer></v-spacer>
+            <v-btn color="primary" small outlined @click="openForm()">
+                <v-icon left>mdi-plus</v-icon>
+                Nuevo
+            </v-btn>
         </v-card-title>
         <v-card-text class="py-1">
-            <CSlimDataTable :respHeaders="headers" :items="records"></CSlimDataTable>
+            <CSlimDataTable :respHeaders="headers" :items="records" :perPage="15">
+                <template slot="actions" slot-scope="{ item }">
+                    <v-menu bottom offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
+                                ACCIONES
+                                <v-icon right>
+                                    mdi-arrow-down-drop-circle-outline
+                                </v-icon></v-btn>
+                        </template>
+                        <v-list dense>
+                            <v-list-item @click="openForm(item)">
+                                <v-list-item-title class="warning--text">
+                                    <v-icon left color="warning">
+                                        mdi-file-document-outline
+                                    </v-icon>
+                                    Editar
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item>
+                                <v-list-item-title class="error--text">
+                                    <v-icon left color="error">
+                                        mdi-trash-can-outline
+                                    </v-icon>
+                                    Eliminar
+                                </v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+                </template>
+            </CSlimDataTable>
         </v-card-text>
+        <PrinterForm ref="printerFormRef" :api="apiResource"></PrinterForm>
     </v-card>
 </template>
 
 <script>
+import PrinterForm from "./Form.vue";
 import { mapActions, mapGetters } from "vuex";
 export default {
     components: {
+        PrinterForm
     },
     data: () => ({
         donwload: false,
-        apiResource: "caja/gestion",
+        apiResource: "/soporte/printers",
         headers: [],
         records: [],
-        filters: {
-            period: "between_dates",
-            tipo_periodo: "fecha_admision",
-            date_start: Moment().startOf("month").format("YYYY-MM-DD"),
-            time_start: null,
-            date_end: Moment().format("YYYY-MM-DD"),
-            time_end: null,
-            month_start: Moment().format("YYYY-MM"),
-            month_end: Moment().format("YYYY-MM"),
-            serie: null,
-            numero: null,
-            RUC: null,
-            hc: null,
-            caja_id: null,
-            turno_id: null,
-            estado_id: null,
-        },
     }),
-    computed: {
-        ...mapGetters({
-            IdGestioncaja: "caja/opening/GET_ID_GESTION_CAJA",
-            IdTurno: "caja/opening/GET_ID_TURNO",
-            IdCaja: "caja/opening/GET_ID_CAJA",
-            loading: "caja/opening/GET_LOADING",
-        }),
-    },
     created() {
-        this.fetchApertura();
         this.headers = [
-            { text: "N°Serie", value: "NroSerie" },
-            { text: "N°Doc", value: "NroDocumento" },
-            { text: "Total", value: "Total" },
-            { text: "Raz.Soc.", value: "RazonSocial" },
-            { text: "Turno", value: "cajaTurno_text" },
-            { text: "Caja", value: "caja_text" },
-            { text: "Cajero", value: "cajero_text" },
-            { text: "Form.Pago", value: "formaPago_text" },
-            { text: "Paciente", value: "paciente_text" },
-            { text: "H.C.", value: "NroHistoriaClinica" },
-            { text: "N°Cuenta", value: "IdCuentaAtencion" },
-            { text: "F.Emision", value: "FechaCobranza" },
-            { text: "Estado", value: "estadoComprobante_text" },
-            { text: "Tipo", value: "tipoOrden_text" },
-            { text: "Farmacia", value: "farmacia_text" },
-            { text: "", value: "actions" },
+            { text: "Id", value: "IdImpresora" },
+            { text: "Nombre", value: "Nombre" },
+            { text: "Conexion", value: "Conexion" },
+            { text: "", value: "actions", width: "8rem" },
         ];
+        this.getRecords();
     },
     methods: {
-        ...mapActions({
-            fetchApertura: "caja/opening/FETCH_APERTURA",
-            clearApertura: "caja/opening/CLEAR_APERTURA",
-        }),
-        openDoc(data) {
-            //window.open(`/caja/document/${data.IdComprobantePago}`, '_blank');
-            let url = `/caja/document/print/${data.IdComprobantePago}`;
-            this.$refs.docRef.open(url);
-        },
-        openOpeningForm() {
-            this.$refs.openingRef.open();
-        },
-        openDocForm() {
-            this.$refs.docFormRef.open();
-        },
-        openCreditNote(doc) {
-            if (this.can('NotaCredito', 'Agregar') || doc.IdEstadoComprobante != 4) {
-                this.$refs.creditNoteFormRef.open(doc);
-            } else {
-                this.$store.dispatch("SHOW_WARNING", {
-                    message: "No tiene permisos para emitir notas de credito",
-                });
-            }
-        },
-        buscarPaciente() {
-            this.$refs.pacRef.openModal();
-        },
-        closeOpening() {
-            this.$store.dispatch("SHOW_CONFIRM", {
-                title: "CIERRE DE CAJA",
-                message: "Estas seguro de realizar esta accion?",
-                icon: "question",
-                callback: () => {
-                    this.saveCloseOpening();
-                },
+        getRecords() {
+            axios.get(this.apiResource + '/records').then((response) => {
+                this.records = response.data;
             });
         },
-        saveCloseOpening() {
-            axios
-                .get(`/caja/cerrar`)
-                .then(({ data }) => {
-                    this.$store.dispatch("SHOW_SUCCESS", {
-                        message: data,
-                    });
-                    this.clearApertura();
-                })
-                .catch((error) => {
-                    this.$store.dispatch("SHOW_ERROR", error);
-                });
-        },
-        limpiarVista() {
-            this.filters.hc = null;
-        },
-        loadData(data) {
-            this.filters.hc = data.NroHistoriaClinica;
-        },
-        handleNewDoc(data) {
-            this.$refs.dataRef.getRecordsByFilter();
-            this.openDoc(data);
-        },
-        handleComprobante(data) {
-            this.$refs.dataRef.getRecordsByFilter();
-        },
-        estadoColor(item) {
-            switch (item.IdEstadoComprobante) {
-                case 4:
-                    return "success";
-                case 6:
-                    return "warning";
-                case 9:
-                    return "error";
-                default:
-                    return "primary";
-            }
+        openForm(item) {
+            console.log(item);
+            this.$refs.printerFormRef.open(item);
         },
     },
 };

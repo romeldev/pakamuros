@@ -1,12 +1,17 @@
 <template>
     <div class="row">
         <template v-if="haveCreditNote">
-            <div class="col-12">
+            <div class="col-9">
                 <v-tabs v-model="tab" center-active>
                     <v-tab>FORMATO (80MM)</v-tab>
                     <v-tab>FORMATO (50MM)</v-tab>
                     <v-tab v-show="false">FORMATO (50MM)</v-tab>
                 </v-tabs>
+            </div>
+            <div class="col-3">
+                <v-btn outlined color="primary" @click="print()">
+                    <v-icon>mdi-printer</v-icon>IMPRIMIR
+                </v-btn>
             </div>
         </template>
         <template v-if="showForm">
@@ -54,7 +59,7 @@ export default {
     }),
     computed: {
         ...mapState({
-            defaultPrinter: (state) => state.caja.config.defaultPrinter,
+            defaultPrinterFormat: (state) => state.caja.config.defaultPrinterFormat,
         }),
         ...mapGetters({
             idGestionCaja: "caja/opening/GET_ID_GESTION_CAJA",
@@ -67,7 +72,7 @@ export default {
         },
         tab: {
             get() {
-                return this.defaultPrinter;
+                return this.defaultPrinterFormat;
             },
             set(value) {
                 this.setDefaultPrinterFormat(value);
@@ -83,7 +88,8 @@ export default {
                 if (this.document.NotaCreditoUrl) {
                     url = this.document.NotaCreditoUrl + `/${this.fmt}`;
                 } else {
-                    url = `/caja/document/print/${this.document.IdComprobantePago}/70`;
+                    var baseUrl = window.location.origin;
+                    url = `${baseUrl}/caja/document/print/${this.document.IdComprobantePago}/70`;
                 }
             }
             return url;
@@ -149,6 +155,12 @@ export default {
                         });
                 },
             });
+        },
+        print() {
+            let printName = this.$store.getters["caja/opening/GET_IMPRESORA_DEFAULT"];
+            let url = this.url;
+            this.$store.dispatch('printserver/open', { url, printName })
+            this.$emit("printed");
         },
     },
 };

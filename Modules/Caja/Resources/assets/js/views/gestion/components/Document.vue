@@ -41,11 +41,12 @@ export default {
     }),
     computed: {
         ...mapState({
-            defaultPrinter: (state) => state.caja.config.defaultPrinter,
+            defaultPrinterFormat: (state) => state.caja.config.defaultPrinterFormat,
+            impresoraDefault: (state) => state.caja.opening.ImpresoraDefault,
         }),
         tab: {
             get() {
-                return this.defaultPrinter;
+                return this.defaultPrinterFormat;
             },
             set(value) {
                 this.setDefaultPrinterFormat(value);
@@ -68,13 +69,11 @@ export default {
             this.url = url;
         },
         print() {
-            let printName = `emergencia.triaje2`
+            let printName = this.impresoraDefault;
             var baseUrl = window.location.origin;
             let url = `${baseUrl}${this.url_formatted}`;
-            printName = null;
             this.$store.dispatch('printserver/open', { url, printName })
             this.$emit("printed");
-            //window.frames["printf"].print();
         },
     },
 };
