@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Events\GenericEvent;
 use App\Services\Ticket;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Maestra\Impresora;
@@ -34,7 +35,8 @@ class TriajeController extends Controller
         try {
             $triaje = new Triaje();
             $triaje->saveData($request);
-            return new TriajeResource($triaje);
+            GenericEvent::dispatch('auth', 'nuevo-triaje', $triaje);
+            // return new TriajeResource($triaje);
             DB::commit();
             return new TriajeResource($triaje);
         } catch (\Exception $e) {
