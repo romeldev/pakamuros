@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Events\GenericEvent;
 use App\Models\TipoFinanciamiento;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cama;
@@ -29,24 +30,18 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Models\SIS\SISFuaAtencion;
 use Illuminate\Support\Facades\Hash;
 use Modules\Caja\Models\EstadoFacturacion;
+use Modules\Emergencia\Events\NuevoTriaje;
 use Modules\Emergencia\Http\Resources\EstanciaEvolucionResource;
+use Modules\Emergencia\Models\Triaje;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
+        $triaje = Triaje::find('2754');
 
+        GenericEvent::dispatch('auth', 'nuevo-triaje', $triaje);
 
-        $medico = Medico::whereHas('servicios', function($query){
-            return $query->where('IdServicio', '<>', 130);
-        })
-        ->with(['Empleado'])
-        ->get();
-
-        dd($medico->toArray());
-
-
-        dd($medico->especialidades->toArray(), $medico->servicios->toArray());
     }
 
     public function examenesImagens()

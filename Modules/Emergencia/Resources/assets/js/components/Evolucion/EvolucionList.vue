@@ -117,8 +117,8 @@ export default {
             if(this.evolucionActual.IdEvolucion==this.evolucion.IdEvolucion){
                 this.$emit('click:crud', {action: 'edit', item: this.evolucion})
             }else{
-                this.$emit('click:crud', {action: 'edit', item: this.evolucion})
-                // this.$emit('click:crud', {action: 'show', item: this.evolucion})
+                // this.$emit('click:crud', {action: 'edit', item: this.evolucion})
+                this.$emit('click:crud', {action: 'show', item: this.evolucion})
             }
         },
 

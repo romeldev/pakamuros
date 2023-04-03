@@ -243,7 +243,12 @@ export default {
     },
 
     mounted() {
+        this.startSocket()
         this.getData()
+    },
+
+    beforeDestroy() {
+        this.finishSocket()
     },
 
     computed: {
@@ -257,6 +262,16 @@ export default {
     },
 
     methods: {
+
+        startSocket() {
+            Echo.private("auth").listen(".nuevo-triaje", (e) => {
+                console.log('auth > nuevo-triaje', e)
+            })
+        },
+
+        finishSocket() {
+            Echo.leave("auth");
+        },
 
         printPulsera(idAtencion, idEstancia = null) {
             this.$refs.don_mdl_rep_vw.openModal(

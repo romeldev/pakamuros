@@ -31,6 +31,18 @@ export default {
         }
     },
 
+    mounted() {
+        // Echo.private("laboratorio").listen(".nuevo-ingreso-triaje", (e) => {
+        //     console.log('nuevo-ingreso-triaje', e)
+        // })
+
+
+        Echo.private('auth').listen('.nuevo-triaje', (e) => {
+            const data = e.payload
+            this.$play('notify');
+        })
+    },
+
     methods: {
         handleBuscadorMedico(medico){
             this.form.IdMedico = medico.IdMedico

@@ -14,7 +14,8 @@
                     :href="`#tab-${button.value}`"
                 >
                     {{ button.text }}
-                    <v-icon>{{ button.icon }}</v-icon>
+                    <!-- <v-icon>{{ button.icon }}</v-icon> -->
+                    <img :src="$imgIcon(button.icon)" width="24" height="24" />
                 </v-tab>
             </v-tabs>
 
@@ -117,37 +118,45 @@ export default {
 
             buttons: [
                 {
-                    icon: 'mdi-information',
+                    // icon: 'mdi-information',
+                    // icon: 'img-clipboard',
+                    icon: 'img-medical-report',
                     value: 'atencion',
                     text: 'Atencion'
                 },
                 {
-                    icon: 'mdi-emoticon-sick-outline',
+                    // icon: 'mdi-emoticon-sick-outline',
+                    icon: 'img-diagnostico',
                     value: 'diagnostico',
                     text: 'Diagnostico'
                 },
                 {
-                    icon: 'mdi-prescription',
+                    // icon: 'mdi-prescription',
+                    icon: 'img-rx',
                     value: 'prescripcion',
                     text: 'Prescripcion'
                 },
                 {
-                    icon: 'mdi-food',
+                    // icon: 'mdi-food',
+                    icon: 'img-dieta',
                     value: 'dieta',
                     text: 'Dieta'
                 },
                 {
-                    icon: 'mdi-pill',
+                    // icon: 'mdi-pill',
+                    icon: 'img-medicamento',
                     value: 'farmacia',
                     text: 'Farmacia'
                 },
                 {
-                    icon: 'mdi-water',
+                    // icon: 'mdi-water',
+                    icon: 'img-rt-pcr-machine',
                     value: 'ayudadx',
                     text: 'Ayuda DX'
                 },
                 {
-                    icon: 'mdi-handshake',
+                    // icon: 'mdi-handshake',
+                    icon: 'img-apreton-manos',
                     value: 'interconsulta',
                     text: 'Interconsulta'
                 },
@@ -207,7 +216,8 @@ export default {
         }),
 
         inReadMode() {
-            return false
+            // return false
+            return this.action == 'show' || this.action == 'create'
             // return !this.esEvolucionActual
         },
 
