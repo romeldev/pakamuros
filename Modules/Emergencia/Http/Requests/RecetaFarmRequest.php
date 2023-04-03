@@ -33,7 +33,8 @@ class RecetaFarmRequest extends FormRequest
             'Detalles.*.Cantidad' => 'required|integer|gt:0',
             'Detalles.*.IdVia' => 'required|integer',
             'Detalles.*.IdDosis' => 'required|integer',
-            'Detalles.*.Frecuencia' => 'required',
+            'Detalles.*.IdFrecuencia' => 'required|integer',
+            'Detalles.*.Observaciones' => 'required',
         ];
         return $rules;
     }

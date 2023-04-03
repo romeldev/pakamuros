@@ -243,8 +243,6 @@
                             <!-- Episodio Clinico -->
                             <v-col cols="12" sm="6">
                                 <EpisodioClinico ref="EpisodioClinico"
-                                    :episodios="episodios"
-                                    :loadingEpisodios="loadingEpisodios"
                                     :form="form"
                                 />
                             </v-col>
@@ -285,10 +283,10 @@
 
                         <v-checkbox dense
                             label="Se realizó necropsia"
-                            v-model="form.SeRealizoNecropsia"
+                            v-model="form.TieneNecropsia"
                             hide-details="auto"
-                            :error="form.errors.has('SeRealizoNecropsia')"
-                            :error-messages="form.errors.get('SeRealizoNecropsia')"
+                            :error="form.errors.has('TieneNecropsia')"
+                            :error-messages="form.errors.get('TieneNecropsia')"
                         ></v-checkbox>
 
                         <Diagnosticos ref="DiagnosticosMortalidad"
@@ -405,9 +403,6 @@ export default {
                 condicionesAlta: [],
             },
 
-            episodios: [],
-            loadingEpisodios: false,
-
             loadingMeta: false,
             loadedMeta: false,
 
@@ -418,6 +413,8 @@ export default {
             CLASIF_NACIMIENTOS: 5,
             CLASIF_MORTALIDAD: 4,
             CLASIF_EGRESO: 3,
+
+            atencion: {},
         }
     },
 
@@ -473,15 +470,18 @@ export default {
 
             await this.getAtencion(IdAtencion)
 
-            // this.getMedicosPorServicio()
+            this.$nextTick(() => {
+                this.$refs.EpisodioClinico.getEpisodios(this.form.IdPaciente)
+            })
 
-            // this.getEpisodiosClinicos(this.form.IdPaciente)
+            // this.getMedicosPorServicio()
         },
 
         closeForm() {
             this.form.reset()
             this.form.clear()
             this.dialog = false
+            this.atencion = {}
         },
 
         async getMeta() {
@@ -507,6 +507,8 @@ export default {
 
                 this.form.fill(data.data)
 
+                this.atencion = data.data
+
                 if(this.form.IdCondicionAlta==null){
                     this.form.EpisodioNuevo = true
                     this.form.EpisodioCerrar = true
@@ -524,20 +526,10 @@ export default {
             }
         },
 
-        async getEpisodiosClinicos(IdPaciente) {
-            try {
-                this.loadingEpisodios = true
-                const {data} = await axios.get(`/emergencia/pacientes/${IdPaciente}/episodios-clinicos`)
-                this.loadingEpisodios = true
-                this.episodios = data.data
-            } catch (error) {
-                this.$toast('error', 'No se pudo obtener los episodios clinicos')
-            } finally {
-                this.loadingEpisodios = false
-            }
-        },
-
         async onSave() {
+
+            if(!this.varificarIntervaloEstanciaMaxima()) return
+
             try {
                 this.saving = true
                 const {data} = await this.form.put(`/emergencia/atenciones/${this.form.IdAtencion}/alta`)
@@ -547,6 +539,19 @@ export default {
             } finally {
                 this.saving = false
             }
+        },
+
+        varificarIntervaloEstanciaMaxima() {
+            const EstanciaMaxHospitalizacion = 30;
+            const FechaIngreso = this.$moment(this.atencion.FechaHoraIngreso)
+            const FechaHoraEgreso = this.$moment(this.form.FechaHoraEgreso)
+            const diffDays = FechaHoraEgreso.diff(FechaIngreso, 'days')+1;
+
+            if(diffDays > EstanciaMaxHospitalizacion) {
+                const message = `El intervalo entre la fecha de ingreso y egreso es mayor que la estancia máxima (${EstanciaMaxHospitalizacion} días). Fecha de Ingreso: ${FechaHoraEgreso.format('DD/MM/YYYY')} -  Fecha de Egreso: ${FechaHoraEgreso.format('DD/MM/YYYY')}. Es correcto?`
+                return window.confirm(message)
+            }
+            return true
         },
 
         async onDelete() {

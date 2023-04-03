@@ -19,7 +19,7 @@
         <v-card-text class="px-0 py-0">
             <v-data-table dense
                 :headers="headers"
-                :items="filteredItems"
+                :items="items"
                 disable-sort
                 disable-filtering
                 disable-pagination
@@ -33,8 +33,7 @@
                 <template v-slot:[`item.Estado`]="{ item }" >
                     <v-chip x-small outlined
                         :color="item.EstadoColor"
-                        v-html="item.Estado"
-                    ></v-chip>
+                    >{{ item.Estado }}</v-chip>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
@@ -92,11 +91,12 @@ import {mapState} from 'vuex'
 
 export default {
     props: {
+        readMode: { type: Boolean, default: false },
         atencion: { type: Object, default: () => {} },
         estancia: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdEvolucion: { type: Number },
-        readMode: { type: Boolean, default: false },
+        IdMedico: { type: Number },
     },
 
     data() {
@@ -129,12 +129,8 @@ export default {
 
     computed: {
         ...mapState({
-            recetasFarm: (state) => state.emergencia.evolucion.recetasFarm,
+            items: (state) => state.emergencia.evolucion.form.RecetasFarm,
         }),
-
-        filteredItems() {
-            return this.recetasFarm.filter(recetaFarm =>  recetaFarm.IdEvolucion == this.IdEvolucion)
-        },
     },
 
     methods: {
@@ -147,7 +143,7 @@ export default {
                     IdPuntoCarga: 5,
                     PuntoCarga: 'Farmacia',
                     IdServicio: this.estancia.IdServicio,
-                    IdMedico: this.estancia.IdMedicoRecibe,
+                    IdMedico: this.IdMedico,
                     IdEstado: 1,
                     IdCuenta: this.atencion.IdCuenta,
                     IdAtencion: this.atencion.IdAtencion,
@@ -164,13 +160,13 @@ export default {
 
         updateItem({action, item, index}){
             if(action=='create'){
-                this.recetasFarm.unshift(item)
+                this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.recetasFarm.findIndex(item => item.IdReceta == item.IdReceta && item.IdEvolucion == this.IdEvolucion)
-                this.recetasFarm.splice(foundIndex, 1)
+                const foundIndex = this.items.findIndex(x => x.IdReceta == item.IdReceta)
+                this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.recetasFarm.findIndex(item => item.IdReceta == item.IdReceta && item.IdEvolucion == this.IdEvolucion)
-                this.recetasFarm.splice(foundIndex, 1, item)
+                const foundIndex = this.items.findIndex(x => x.IdReceta == item.IdReceta)
+                this.items.splice(foundIndex, 1, item)
             }
         },
 

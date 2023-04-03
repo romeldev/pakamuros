@@ -2,9 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use Illuminate\Support\Facades\Validator;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\RecetaDetalleView;
 use App\SIGH\Models\Enfermeria\Variable;
@@ -157,7 +155,7 @@ class VisitaEnfermeriaController extends Controller
             ->get();
 
             dd('generar tratamiento');
-    
+
 
         }
 

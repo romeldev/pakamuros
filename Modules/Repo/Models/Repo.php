@@ -2,6 +2,7 @@
 
 namespace Modules\Repo\Models;
 
+use App\Models\FuenteFinanciamiento;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Medico;
@@ -29,7 +30,7 @@ class Repo extends ModelBase {
         ])
         ->get();
 
-        $servicios = Servicio::get();
+        $servicios = Servicio::with('CodigoPrestacional')->get();
         $especialidades = Especialidad::get();
         // $diagnosticos = Diagnostico::get();
 
@@ -51,9 +52,6 @@ class Repo extends ModelBase {
             ];
         });
 
-
-        // $data['motivosInterconsulta'] = MotivoInterconsulta::get();
-        // $data['tiposInterconsulta'] = TipoInterconsulta::get();
         return $data;
     }
 }

@@ -2,6 +2,8 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
+use App\Rules\DiagnosticoSexoEdad;
+use App\Rules\ServicioSexoEdad;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Servicio;
@@ -25,19 +27,16 @@ class EstanciaRequest extends FormRequest
      */
     public function rules()
     {
+        $atencion = Atencion::find($this->IdAtencion)?? new Atencion();
+
         $rules = [
             'IdAtencion' => 'required',
-            'IdServicio' => 'required',
+            'IdServicio' => ['required', new ServicioSexoEdad($atencion->Paciente->IdTipoSexo, $atencion->IdTipoEdad, $atencion->Edad)],
             'IdMedicoEnvia' => 'required',
-            'IdMedicoRecibe' => 'required',
-            'IdDiagnostico' => 'required',
-            'FechaHoraRecepcion' => ['required', 'date_format:Y-m-d\TH:i', "before_or_equal:now" ],
+            'IdDiagnostico' => ['required', new DiagnosticoSexoEdad($atencion->Paciente->IdTipoSexo, $atencion->IdTipoEdad, $atencion->Edad)],
+            'FechaHoraRecepcion' => ['required', 'date' ],
+            // 'FechaHoraRecepcion' => ['required', 'date_format:Y-m-d\TH:i', "before_or_equal:now" ],
         ];
-
-
-        //validar sexo y edad en el servicio
-
-        //validar que la fecha transferencia sea mayor a la ultima ocupacion
 
         return $rules;
     }
@@ -49,29 +48,12 @@ class EstanciaRequest extends FormRequest
                 $atencion = Atencion::find($this->IdAtencion);
                 $servicio = Servicio::find($this->IdServicio);
 
-                $IdTipoEdad = $atencion->IdTipoEdad;
-                $Edad = $atencion->Edad;
-                $IdTipoSexo = $atencion->paciente->IdTipoSexo;
-
                 if( $errors = $this->validarServicioDistinto($atencion, $servicio) ){
                     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
                 }
 
-                //OK
-                if( $errors = $servicio->validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad) ){
-                    foreach($errors as $key => $message) $validator->errors()->add('IdServicio', $message);
-                }
-
-
                 if( $errors = $this->validarFechaTransferencia($atencion) ){
                     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
-                }
-
-                if($this->IdDiagnostico){
-                    $diagnostico = Diagnostico::find($this->IdDiagnostico);
-                    if( $errors = $diagnostico->validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad) ){
-                        foreach($errors as $key => $message) $validator->errors()->add('IdDiagnostico', $message);
-                    }
                 }
             });
         }

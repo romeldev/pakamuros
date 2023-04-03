@@ -53,7 +53,7 @@ class Empleado extends ModelSIGH {
 
     public function getApellidosNombresAttribute()
     {
-        return implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->Nombres]);
+        return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->Nombres]));
     }
 
     public function tipoEmpleado()

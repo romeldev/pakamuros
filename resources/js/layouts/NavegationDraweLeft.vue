@@ -11,11 +11,16 @@
                 v-for="(grupo, i) in grupos"
                 :key="i"
                 :value="false"
-                :prepend-icon="grupo.icon"
                 :no-action="noAction"
                 v-if="barGroup(grupo.clave)"
             >
+                <template #prependIcon>
+                    <v-icon v-if="$isIcon(grupo.icon)">{{grupo.icon}}</v-icon>
+                    <img v-else :src="$imgIcon(grupo.icon)" width="24" height="24" />
+                </template>
+
                 <template v-slot:activator>
+
                     <v-list-item-content>
                         <v-list-item-title>
                             <div class="text-wrap" style="width: 6rem">
@@ -35,7 +40,9 @@
                     class="ml-3"
                 >
                     <v-list-item-action>
-                        <v-icon>{{ item.icon }}</v-icon>
+                        <v-icon v-if="$isIcon(item.icon)">{{item.icon}}</v-icon>
+                        <img v-else :src="$imgIcon(item.icon)" width="24" height="24" />
+                        <!-- <v-icon>{{ item.icon }}</v-icon> -->
                     </v-list-item-action>
                     <v-list-item-content>
                         <v-list-item-title>
@@ -53,23 +60,26 @@
 <script>
 import {groupsLeft} from '../config/groups';
 export default {
-  props: ["drawer", "miniVariant", "clipped", "noAction"],
-  data: () => ({
-    grupos: [],
-  }),
-  computed: {
-    drawerLeft: {
-      get() {
-        return this.drawer;
-      },
-      set(val) {
-        this.$emit("update:drawer", val);
-      },
+    props: ["drawer", "miniVariant", "clipped", "noAction"],
+    data: () => ({
+        grupos: [],
+    }),
+    computed: {
+        drawerLeft: {
+            get() {
+                return this.drawer;
+            },
+            set(val) {
+                this.$emit("update:drawer", val);
+            },
+        },
     },
-  },
-  created() {
-      this.grupos = groupsLeft;
-  },
+    created() {
+        this.grupos = groupsLeft;
+    },
+
+    methods: {
+    }
 };
 </script>
 

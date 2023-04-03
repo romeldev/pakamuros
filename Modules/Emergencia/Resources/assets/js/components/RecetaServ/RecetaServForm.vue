@@ -5,7 +5,7 @@
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }} - {{ _puntoCarga.Descripcion }}
 
-                <BuscadorExamen class="ml-3"
+                <BuscadorServMed class="ml-3"
                     :TienePaquetes="_puntoCarga.TienePaquetes||false"
                     :IdPuntoCarga="form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
@@ -77,6 +77,11 @@
                         <v-btn @click="removeItem(item, index )" icon small tabindex="-1">
                             <v-icon small>mdi-delete</v-icon>
                         </v-btn>
+
+                        <v-btn icon small tabindex="-1" v-if="[2, 3].includes(form.IdEstado)" title="Resultado" @click="openResultado(item)">
+                            <v-icon small>mdi-folder-text-outline</v-icon>
+                        </v-btn>
+
                     </template>
                 </v-data-table>
             </v-card-text>
@@ -120,6 +125,8 @@
                     ></v-select>
                 </template>
             </DialogSync>
+
+            <ResultadoImagenologia ref="ResultadoImagenologia" />
         </v-card>
     </v-dialog>
 </template>
@@ -196,6 +203,12 @@ export default {
     },
 
     methods: {
+
+        openResultado(item) {
+            console.log('openResultado', item)
+            this.$refs.ResultadoImagenologia.open(this.form.IdReceta, item.IdItem)
+        },
+
         generateTicket(item) {
             const url = `/emergencia/solicitud-procedimientos/ticket?IdCuenta=${this.IdCuenta}`
             window.open(url, '_blank')

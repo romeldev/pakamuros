@@ -33,12 +33,13 @@ class PacienteRequest extends FormRequest
         // $regName = '/^([a-zA-Z\u00F1]+\s)*[a-zA-Z\u00F1]+$/';
         // $regName = '/^([a-zA-Z\u00D1\u00F1]+\s)*[a-zA-Z\u00D1\u00F1]+$/'; // ñ Ñ
         // $regName = '/^([a-zA-Z\u00D1\u00F1]+\s)*[a-zA-Z\u00D1\u00F1]+$/';
-        
+
         $regName = '/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/';
-        
+
         $rules = [
             'IdTipoNumeracion' => 'required',
             'FechaNacimiento' => 'required|date',
+            'Email' => 'nullable|email',
         ];
 
         if($this->IdTipoNumeracion==sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual){

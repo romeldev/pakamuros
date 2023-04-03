@@ -4,16 +4,18 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
+use Awobaz\Compoships\Compoships;
 use Modules\Emergencia\Models\Interconsulta;
 
 class Evolucion extends ModelBase {
-
-    // protected $table = 'evoluciones';
     protected $table = 'SISJAEN.dbo.evoluciones';
 
     protected $primaryKey = 'IdEvolucion';
 
     public $timestamps = false;
+
+    use Compoships;
+
 
     protected $fillable = [
         'IdAtencion',
@@ -52,6 +54,7 @@ class Evolucion extends ModelBase {
         'IdMedico' => 'integer',
         'Fecha' => 'datetime',
         'Secuencia' => 'integer',
+        'Prescripcion' => 'array',
     ];
 
     public function servicio()
@@ -79,6 +82,47 @@ class Evolucion extends ModelBase {
         return $this->hasMany(RecetaFarm::class, 'IdEvolucion', 'IdEvolucion');
     }
 
+    public function evolucionRecetasFarmDetalles()
+    {
+        return $this->hasManyThrough(
+            RecetaDetalleFarm::class,
+            RecetaFarm::class,
+            'IdEvolucion',
+            'IdRecetaFarm',
+            'IdEvolucion',
+            'IdRecetaFarm'
+
+        );
+    }
+
+    public function recetasDetallesFarm()
+    {
+        return $this->hasManyThrough(
+            RecetaDetalleFarm::class,
+            RecetaFarm::class,
+            'IdEvolucion',  // Foreign key on the RecetaFarm table
+            'idReceta',     // Foreign key on the RecetaDetalleFarm table
+            'IdEvolucion',  // Local key on the Evolucion table
+            'idReceta'      // Local key on the RecetaFarm table
+        )
+        ->where('recetaCabecera.IdPuntoCarga', 5)
+        ;
+    }
+
+    public function recetasDetallesServ()
+    {
+        return $this->hasManyThrough(
+            RecetaDetalleServ::class,
+            RecetaServ::class,
+            'IdEvolucion',  // Foreign key on the RecetaFarm table
+            'idReceta',     // Foreign key on the RecetaDetalleFarm table
+            'IdEvolucion',  // Local key on the Evolucion table
+            'idReceta'      // Local key on the RecetaFarm table
+        )
+        ->where('recetaCabecera.IdPuntoCarga', '<>', 5)
+        ;
+    }
+
     public function evolucionRecetasServ()
     {
         return $this->hasMany(RecetaServ::class, 'IdEvolucion', 'IdEvolucion');
@@ -95,6 +139,11 @@ class Evolucion extends ModelBase {
     }
 
     public function evolucionInterconsultas()
+    {
+        return $this->hasMany(Interconsulta::class, 'IdEvolucion', 'IdEvolucion');
+    }
+
+    public function interconsultas()
     {
         return $this->hasMany(Interconsulta::class, 'IdEvolucion', 'IdEvolucion');
     }
@@ -131,51 +180,51 @@ class Evolucion extends ModelBase {
         $this->EFGenitourinario = $request->EFGenitourinario;
         $this->EFLocomotor = $request->EFLocomotor;
         $this->Otros = $request->Otros;
-        $this->Evolucion = $request->Evolucion;
 
         $this->Motivo = $request->Motivo;
         $this->TiempoEnfermedad = $request->TiempoEnfermedad;
         $this->Relato = $request->Relato;
         $this->Antecedentes = $request->Antecedentes;
         $this->Secuencia = $request->Secuencia;
-
+        $this->Prescripcion = $request->Prescripcion;
         $this->save();
-        // dd('evolucion', $this->toArray(), $request->EFNeurologico);
 
         if($isNew) {
             $this->copiarDiagnosticosPrevios();
         }
 
-        // $this->syncAtencionEmergencia();
-
+        // sincronizar con la el modelo de atencion de emergencia
+        $this->syncAtencionEmergencia();
+        // dd('evolucion', $this->toArray());
         return $this;
     }
 
     public function syncAtencionEmergencia()
     {
         // actualizar atencion de emergencia, si es la primera evolucion
+        $primeraEvolucion = $this->atencion->evoluciones()->orderBy('IdEvolucion')->first();
+        if($primeraEvolucion->IdEvolucion != $this->IdEvolucion) return false;
 
-        $numEvoluciones = $this->atencion->evoluciones()->count();
+        $atencionEmergencia = $this->atencion->atencionEmergencia;
+        $atencionEmergencia->IdMedico = $this->IdMedico;
+        $atencionEmergencia->FechaRegistro = $this->Fecha;
+        $atencionEmergencia->Motivo = $this->Motivo;
+        $atencionEmergencia->TE = $this->TiempoEnfermedad;
+        $atencionEmergencia->Relato = $this->Relato;
+        $atencionEmergencia->Antecedentes = $this->Antecedentes;
+        $atencionEmergencia->EFGeneral = $this->EFGeneral;
+        $atencionEmergencia->EFRespiratorio = $this->EFRespiratorio;
+        $atencionEmergencia->EFCardiovascular = $this->EFCardiovascular;
+        $atencionEmergencia->EFAbdomen = $this->EFAbdomen;
+        $atencionEmergencia->EFNeurologico = $this->EFNeurologico;
+        $atencionEmergencia->EFGentouriano = $this->EFGenitourinario;
+        $atencionEmergencia->EFLocomotor = $this->EFLocomotor;
+        $atencionEmergencia->Otros = $this->Otros;
+        $atencionEmergencia->Evolucion = $this->Evolucion;
+        $atencionEmergencia->save();
 
-        if($numEvoluciones==1) {
-            $atencionEmergencia = $this->atencion->atencionEmergencia;
-            $atencionEmergencia->IdMedico = $this->IdMedico;
-            $atencionEmergencia->FechaRegistro = $this->Fecha;
-            $atencionEmergencia->TE = null;
-            $atencionEmergencia->Motivo = null;
-            $atencionEmergencia->Relato = null;
-            $atencionEmergencia->Antecedentes = null;
-            $atencionEmergencia->EFGeneral = $this->EFGeneral;
-            $atencionEmergencia->EFRespiratorio = $this->EFRespiratorio;
-            $atencionEmergencia->EFCardiovascular = $this->EFCardiovascular;
-            $atencionEmergencia->EFAbdomen = $this->EFAbdomen;
-            $atencionEmergencia->EFNeurologico = $this->EFNeurologico;
-            $atencionEmergencia->EFGentouriano = $this->EFGenitourinario;
-            $atencionEmergencia->EFLocomotor = $this->EFLocomotor;
-            $atencionEmergencia->Otros = $this->Otros;
-            $atencionEmergencia->Evolucion = $this->Evolucion;
-            $atencionEmergencia->save();
-        }
+        $this->update(['Subjetivo' => $this->Motivo]);
+        // dd('atencionEmergencia', $atencionEmergencia->toArray());
     }
 
     public function copiarDiagnosticosPrevios()

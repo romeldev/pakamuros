@@ -39,6 +39,14 @@
             .noborder td, .noborder th {
                 border: none !important;
             }
+
+
+            .table-unbreaker {
+                page-break-inside: avoid!important;
+            }
+            .table-breaker {
+                page-break-inside: auto!important;
+            }
         </style>
 
     

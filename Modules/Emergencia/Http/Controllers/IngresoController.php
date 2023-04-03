@@ -19,6 +19,8 @@ class IngresoController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'Fecha' => 'date',
+            'IdIngreso' => 'nullable|integer',
+            'NroDocumento' => 'nullable|integer',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
@@ -32,16 +34,28 @@ class IngresoController extends Controller
             'SignosVitales',
             'Triaje',
             'SisFiliacion',
-        ]);
-
-        $request->IdTriaje && $query->where('IdTriaje', $request->IdTriaje);
-        $request->Fecha && $query->whereDate('FechaCreacion', '=', $request->Fecha);
-        $request->NroDocumento && $query->where('NroDocumento', $request->NroDocumento);
-
-        if($request->ApellidosNombres){
+        ])
+        ->when($request->IdServicioTriaje, function($query) use($request){
+            return $query->where('IdServicioTriaje', $request->IdServicioTriaje);
+        })
+        ->when($request->IdTriaje, function($query) use($request){
+            return $query->where('IdTriaje', $request->IdTriaje);
+        })
+        ->when($request->IdIngreso, function($query) use($request){
+            return $query->where('IdIngreso', $request->IdIngreso);
+        })
+        ->when($request->NroDocumento, function($query) use($request){
+            return $query->where('NroDocumento', $request->NroDocumento);
+        })
+        ->when($request->Fecha, function($query) use($request){
+            return $query->whereDate('FechaCreacion', $request->Fecha);
+        })
+        ->when($request->ApellidosNombres, function($query) use($request){
             $ApellidosNombres = str_replace(" ", "", $request->ApellidosNombres);
-            $query->whereRaw("REPLACE( CONCAT(ApellidoPaterno, ApellidoMaterno, Nombres), ' ', '') LIKE '%$ApellidosNombres%'");
-        }
+            return $query->whereRaw("REPLACE( CONCAT(ApellidoPaterno, ApellidoMaterno, Nombres), ' ', '') LIKE '%$ApellidosNombres%'");
+        })
+        ;
+
         $data = $query->latest('FechaCreacion')->paginate($itemsPerPage);
 
         return IngresoResource::collection($data);

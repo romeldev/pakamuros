@@ -37,7 +37,7 @@
                     ></v-select>
                 </v-col>
                 <!-- CodigoPrestacion -->
-                <v-col cols="12">
+                <!-- <v-col cols="12">
                     <v-autocomplete dense
                         :items="_sisServicios"
                         :label="`Cod.Prestacion (SIS) ${form.CodigoPrestacion || ''}`"
@@ -49,9 +49,10 @@
                         :loading="loadingServiciosSIS"
                         :readonly="_readonly"
                     ></v-autocomplete>
-                </v-col>
+                </v-col> -->
+
                 <!-- IdSiaSis -->
-                <v-col cols="12">
+                <v-col cols="6">
                     <v-text-field dense
                         label="IdSiaSis"
                         v-model="form.IdSiaSis"
@@ -61,6 +62,20 @@
                         disabled
                     ></v-text-field>
                 </v-col>
+
+                <!-- CodigoPrestacion -->
+                <v-col cols="6">
+                    <v-text-field dense
+                        label="Cod.Prestación"
+                        v-model="form.CodigoPrestacion"
+                        hide-details="auto"
+                        :error="form.errors.has('CodigoPrestacion')"
+                        :error-messages="form.errors.get('CodigoPrestacion')"
+                        :loading="loadingServiciosSIS"
+                        disabled
+                    ></v-text-field>
+                </v-col>
+
             </v-row>
         </v-card-text>
 
@@ -73,6 +88,7 @@ export default {
         form: { type: Object },
         meta: { type: Object },
         paciente: { type: Object },
+        servicioSeleccionado: { type: Object },
     },
 
     data() {
@@ -109,40 +125,26 @@ export default {
     methods: {
         handleConsultaFiliacion({filiacion}) {
             // console.log('handleConsultaFiliacion', filiacion)
+            this.$refs.ConsultaFiliacion.closeForm()
+            if(filiacion==null) return
             this.form.IdSiaSis = filiacion.idSiasis
             this.form.IdFuenteFinanciamiento = 3 //SIS
             this.form.IdFormaPago = 2 //SIS
-            this.$refs.ConsultaFiliacion.closeForm()
+            this.form.CodigoPrestacion =  this.servicioSeleccionado.FuaCodigoPrestacion
         },
 
-        async getAfiliacion(IdPaciente) {
+        async consultaFiliacionSis(){
             try {
-                this.loadingAfiliacion = true
-                const params = {
-                    IdPaciente
-                }
-                const {data} = await axios.get('/buscar/paciente-sis', {params})
-                const filiacion = data.filiacion
-
-                if(filiacion) {
-                    this.form.IdSiaSis = filiacion.idSiasis
-                    this.form.IdFuenteFinanciamiento = 3
-                    this.form.IdFormaPago = 2
-                    // this.getSisServicios()
-                }else {
-                    // this.form.idSiasis = null
-                    // this.form.IdFuenteFinanciamiento = null
-                    // this.form.IdFormaPago = null
-                    this.$toast('warning', 'El paciente no tiene filiacion SIS')
-                }
+                this.form.Filiacion = {}
+                this.loadingFiliacion = true
+                this.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorIdPaciente'
+                this.$refs.ConsultaFiliacion.form.IdPaciente = this.form.IdPaciente
+                await this.$refs.ConsultaFiliacion.getData();
+                this.$refs.ConsultaFiliacion.clickAccept();
             } catch (error) {
-                // this.form.idSiasis = null
-                // this.form.IdFuenteFinanciamiento = null
-                // this.form.IdFormaPago = null
-                console.log(error.message)
-                this.$toast('error', 'No se pudo recuperar los servicios SIS')
+                this.$toast('error', 'Error al consultar la filiacion.')
             } finally {
-                this.loadingAfiliacion = false
+                this.loadingFiliacion = false
             }
         },
 
@@ -150,58 +152,13 @@ export default {
             this.form.IdFormaPago = null
             this.form.CodigoPrestacion = null
             this.form.IdSiaSis = null
-            // if(this.form.IdFuenteFinanciamiento==3) {
-            //     this.getSisServicios()
-            // }
+            if(this.form.IdFuenteFinanciamiento==3) {
+                this.form.CodigoPrestacion =  this.servicioSeleccionado.FuaCodigoPrestacion
+            }
         },
 
         changeTipoFinanciamiento() {
-            this.form.CodigoPrestacion = null
-        },
-
-        // NO USADO
-        async getSisServicios() {
-            try {
-                this.sisServicios = []
-                this.loadingServiciosSIS = true
-                const data = await this.$store.dispatch('repo/main/serviciosSIS', {
-                    IdTipoSexo: this.paciente.IdTipoSexo,
-                    Edad: this.calEdadYYYYMMDD(this.paciente.FechaNacimiento, this.paciente.HoraNacimiento),
-                })
-
-                this.sisServicios = data.map( item => {
-                    return {
-                        value: item.dServicioCodigo,
-                        text: item.dServicioCodigo+'- '+item.dServicio
-                    }
-                })
-            } catch (error) {
-                console.log(error.message)
-                this.$toast('error', 'No se pudo recuperar los servicios SIS')
-            } finally {
-                this.loadingServiciosSIS = false
-            }
-        },
-
-        // NO USADO
-        async getTiposFinanciamientos(){
-            this.tiposFinanciamiento = []
-            try {
-                this.loadingTiposFinanciamiento = true
-                const data = await this.$store.dispatch('repo/main/tiposFinanciamientoPorFuente', {
-                    IdFuenteFinanciamiento: this.form.IdFuenteFinanciamiento
-                })
-                this.tiposFinanciamiento = data.map( x => {
-                    return {
-                        value: x.IdTipoFinanciamiento,
-                        text: x.Descripcion,
-                    }
-                })
-            } catch (error) {
-                console.error(error.message)
-            } finally {
-                this.loadingTiposFinanciamiento = false
-            }
+            // this.form.CodigoPrestacion = null
         },
 
         calEdadYYYYMMDD(fechaNac, horaNac){

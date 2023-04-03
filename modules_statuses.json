@@ -12,5 +12,7 @@
     "Caja": true,
     "AddEsTriajeColumnServiciosTable": true,
     "AlterTriajesTable": true,
-    "Farmacia": true
+    "Farmacia": true,
+    "Enfermeria": true,
+    "Imagenologia": true
 }

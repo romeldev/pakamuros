@@ -4,9 +4,12 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
+use Awobaz\Compoships\Compoships;
 use Carbon\Carbon;
 
 class Estancia extends ModelSIGH {
+
+    use Compoships;
 
     protected $table = 'AtencionesEstanciaHospitalaria';
 
@@ -54,6 +57,16 @@ class Estancia extends ModelSIGH {
         'FechaHoraOcupacion',
         'FechaHoraDesocupacion',
     ];
+
+    public function factProducto()
+    {
+        return $this->hasOne(EstanciaFactProducto::class, 'IdEstanciaHospitalaria', 'IdEstancia')->withDefault();
+    }
+
+    public function evoluciones()
+    {
+        return $this->hasMany(Evolucion::class, ['IdAtencion', 'SecuenciaEstancia'], ['IdAtencion', 'Secuencia']);
+    }
 
     public function getIdEstanciaAttribute()
     {

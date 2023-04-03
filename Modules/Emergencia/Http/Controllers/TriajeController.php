@@ -34,7 +34,7 @@ class TriajeController extends Controller
         try {
             $triaje = new Triaje();
             $triaje->saveData($request);
-            // return new TriajeResource($triaje);
+            return new TriajeResource($triaje);
             DB::commit();
             return new TriajeResource($triaje);
         } catch (\Exception $e) {

@@ -22,3 +22,13 @@ Broadcast::channel('laboratorio', function ($user) {
         return $user->datos();
     }
 });
+
+Broadcast::channel('emergencia', function ($user) {
+    if (auth()->check()) {
+        return $user->datos();
+    }
+});
+
+Broadcast::channel('auth', function ($user) {
+    return auth()->check();
+});

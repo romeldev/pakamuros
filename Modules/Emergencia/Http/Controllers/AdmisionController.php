@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\AdmisionConsultaTriajeRequest;
-use Modules\Emergencia\Http\Requests\AtencionRequest;
+use Modules\Emergencia\Http\Requests\AdmisionRequest;
 use Modules\Emergencia\Http\Resources\AtencionFormResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
 use Modules\Emergencia\Http\Resources\TriajeShowResource;
@@ -70,7 +70,7 @@ class AdmisionController extends Controller
         return AtencionResource::collection($data);
     }
 
-    public function store(AtencionRequest $request)
+    public function store(AdmisionRequest $request)
     {
         DB::connection('sigh')->beginTransaction();
         try {
@@ -85,7 +85,7 @@ class AdmisionController extends Controller
         }
     }
 
-    public function update(AtencionRequest $request, AtencionAdmin $atencion)
+    public function update(AdmisionRequest $request, AtencionAdmin $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {

@@ -92,16 +92,33 @@ class AtencionInfoResource extends JsonResource
             'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
 
             'SvIngreso' => new SignosVitalesResource($this->triajeIngreso->Ingreso->SignosVitales),
+            'Triaje' => $this->triajeIngreso->only([
+                'IdTriaje',
+                'MotivoConsulta',
+            ]),
 
-            'estancias' => EstanciaResource::collection($this->Estancias->sortByDesc('Secuencia')),
+            'Estancias' => EstanciaResource::collection($this->Estancias->sortByDesc('Secuencia')),
 
-            'paciente' => new PacienteShowResource($this->Paciente),
+            'Paciente' => new PacienteShowResource($this->Paciente),
 
-            'diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
-
+            'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
 
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
+
+            // 'EvolucionActual' => $this->EvolucionActual,
+            'EvolucionActual' => $this->Evoluciones->sortByDesc('IdEvolucion')->values()->first(),
+            'Evoluciones' => $this->Evoluciones->map(function ($evolucion) {
+                return [
+                    'IdEvolucion' => $evolucion->IdEvolucion,
+                    'IdServicio' => $evolucion->IdServicio,
+                    'IdMedico' => $evolucion->IdMedico,
+                    'Fecha' => $evolucion->Fecha,
+                    'SecuenciaEstancia' => $evolucion->SecuenciaEstancia,
+                    'Medico' => $evolucion->Medico->Empleado->ApellidosNombres,
+                    'Prescripcion' => $evolucion->Prescripcion,
+                ];
+            })->sortByDesc('IdEvolucion')->values()->all(),
         ];
     }
 }

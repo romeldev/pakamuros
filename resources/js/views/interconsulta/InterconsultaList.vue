@@ -50,18 +50,17 @@
                 <template v-slot:[`item.EstadoItem`]="{ item }" >
                     <v-chip x-small dark outlined
                         :color="item.EstadoItem.color"
-                        v-html="item.EstadoItem.text"
-                    ></v-chip>
+                    >{{item.EstadoItem.text}}</v-chip>
                 </template>
 
-                <template v-slot:[`item.actions`]="{ item }" >
-                    <!-- <v-btn @click="$emit('click:open-respuesta', {interconsulta: item})" x-small rounded class="info">
+                <template v-slot:[`item.actions`]="{ item, index }" >
+                    <v-btn @click="$emit('click:open-respuesta', {action: 'edit', item, index})" x-small rounded class="info">
                         Responder
-                    </v-btn> -->
-                    <v-btn @click="goAtencion(item)" x-small rounded class="info">
+                    </v-btn>
+                    <!-- <v-btn @click="goAtencion(item)" x-small rounded class="info">
                         Atencion
                         <v-icon right small>mdi-chevron-right</v-icon>
-                    </v-btn>
+                    </v-btn> -->
                 </template>
             </v-data-table>
         </v-card-text>
@@ -110,7 +109,8 @@ export default {
 
 
             form: new Form({
-                Fecha: this.$moment().format('YYYY-MM-DD'),
+                // Fecha: this.$moment().format('YYYY-MM-DD'),
+                Fecha: this.$moment('2023-02-02').format('YYYY-MM-DD'),
                 IdEspecialidad: null,
             }),
 

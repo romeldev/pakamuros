@@ -42,8 +42,8 @@ class Paciente extends ModelSIGH {
         'IdTipoOcupacion',
         'IdCentroPobladoNacimiento',
         'IdCentroPobladoDomicilio',
-        'NombrePadre',
         'NombreMadre',
+        'NombrePadre',
         'NroHistoriaClinica',
         'IdTipoNumeracion',
         'IdCentroPobladoProcedencia',
@@ -160,6 +160,16 @@ class Paciente extends ModelSIGH {
             'D:'.$this->NroDocumento,
             'H:'.$this->NroHistoriaClinica,
         ]));
+    }
+
+    public function getNroHistoriaAttribute()
+    {
+        return $this->NroHistoriaClinica;
+    }
+
+    public function setNroHistoriaAttribute($value)
+    {
+        $this->attributes['NroHistoriaClinica'] = $value;
     }
 
     public function getEdadTextAttribute()
@@ -382,7 +392,7 @@ class Paciente extends ModelSIGH {
         return null;
     }
 
-    public function getUbigeoDomicilioAttribute() 
+    public function getUbigeoDomicilioAttribute()
     {
         return implode(' - ', [
             $this->DistritoDomicilio->Nombre,
@@ -411,7 +421,7 @@ class Paciente extends ModelSIGH {
                 'NombreEdad' => "Meses"
             ];
         }
-        
+
         $days = $desdeFecha->diff($hastaFecha)->format('%d');
         if($days > 0) {
             return [

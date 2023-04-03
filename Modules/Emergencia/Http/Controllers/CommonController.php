@@ -113,8 +113,6 @@ class CommonController extends Controller
         $data['referenciaTipos'] = TipoReferencia::get();
         $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
         $data['edades'] = Edad::displaySelect();
-        $data['servicios'] = Servicio::where('IdTipoServicio', 2)->get(['IdServicio', 'IdEspecialidad', 'Codigo', 'Nombre', 'EsObservacionEmergencia']);
-
         $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')
         ->with('tarifas.tipoFinanciamiento')
         ->displaySelect();
@@ -413,18 +411,6 @@ class CommonController extends Controller
         ->orderBy('Descripcion')
         ->orderBy('CodigoCIE2004')
         ->get();
-        return response()->json($data);
-    }
-
-    // DEPRECATED
-    public function getMetaAtencionDiagnosticoForm($request)
-    {
-        // $data['diagnosticos'] = Diagnostico::where('EsActivo', true)->displaySelect();
-        $scQuery = SubClasificacionDx::query();
-        $request->IdClasificacionDx && $scQuery->where('IdClasificacionDx', $request->IdClasificacionDx);
-        $data['subClasificacionesDX'] = $scQuery->displaySelect();
-        $data['ordenesDx'] = OrdenDx::displaySelect();
-
         return response()->json($data);
     }
 

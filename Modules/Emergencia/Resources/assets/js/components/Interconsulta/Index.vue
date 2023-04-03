@@ -46,17 +46,5 @@ export default {
         ResourceList,
         InterconsultaRespuestaForm,
     },
-
-    mounted() {
-        // console.log('IdTipoServicio', this.IdTipoServicio)
-    },
-
-    methods: {
-        getData() {
-            this.$nextTick(() => {
-                this.$refs.ResourceList.getData()
-            })
-        }
-    }
 }
 </script>

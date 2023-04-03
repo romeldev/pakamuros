@@ -8,7 +8,7 @@
                 @click="openForm('create', null)"
                 v-if="!readMode"
             >
-                <v-icon small left>mdi-plus</v-icon> Nuevos
+                <v-icon small left>mdi-plus</v-icon> Nuevo
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -87,7 +87,6 @@ export default {
                 { text: 'Codigo', value: 'IdEvolucionDieta' },
                 { text: 'TipoRacion', value: 'DietaTipoRacion' },
                 { text: 'Dieta/Consistencia', value: 'DietaDescripcion' },
-                // { text: 'Estado', value: 'Estado' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
         }
@@ -95,12 +94,8 @@ export default {
 
     computed: {
         ...mapState({
-            dietas: state => state.emergencia.evolucion.dietas,
+            items: state => state.emergencia.evolucion.form.Dietas,
         }),
-
-        items() {
-            return this.dietas.filter(dieta => dieta.IdEvolucion == this.IdEvolucion)
-        },
     },
 
     methods: {
@@ -119,13 +114,13 @@ export default {
 
         updateItem({action, item, index}){
             if(action=='create'){
-                this.dietas.unshift(item)
+                this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.dietas.findIndex(item => item.IdDieta == item.IdDieta && item.IdEvolucion == this.IdEvolucion)
-                this.dietas.splice(foundIndex, 1)
+                const foundIndex = this.items.findIndex(item => item.IdDieta == item.IdDieta)
+                this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.dietas.findIndex(item => item.IdDieta == item.IdDieta && item.IdEvolucion == this.IdEvolucion)
-                this.dietas.splice(foundIndex, 1, item)
+                const foundIndex = this.items.findIndex(item => item.IdDieta == item.IdDieta)
+                this.items.splice(foundIndex, 1, item)
             }
         },
 

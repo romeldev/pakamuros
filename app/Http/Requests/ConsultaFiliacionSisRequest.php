@@ -30,6 +30,8 @@ class ConsultaFiliacionSisRequest extends FormRequest
         if($this->TipoBusqueda=='PorDocumento'){
             $rules['TipoDocumento'] = 'required';
             $rules['NroDocumento'] = 'required';
+        }else if($this->TipoBusqueda=='PorIdPaciente'){
+            $rules['IdPaciente'] = 'required';
         }else{
             $rules['Tabla'] = 'required';
             $rules['TipoFormato'] = 'required';

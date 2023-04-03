@@ -21,6 +21,7 @@ class RepoServicioResource extends JsonResource
             'Nombre' => $this->Nombre,
             'EsTriaje' => $this->EsTriaje,
             'EsObservacionEmergencia' => $this->EsObservacionEmergencia,
+            'FuaCodigoPrestacion' => $this->CodigoPrestacional? $this->CodigoPrestacional->FuaCodigoPrestacion: null,
         ];
     }
 }

@@ -3,8 +3,10 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Classes\RENIEC;
+use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\PacienteDatosAdd;
+use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Negocios\PacienteAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -168,7 +170,15 @@ class PacienteController extends Controller
     {
         $data = $paciente->episodioDetalles()
             ->with(['paciente', 'atencion.tipoServicio', 'episodio'])
-            ->where('idPaciente', 79155)
+            ->whereHas('Atencion', function($query){
+                return $query->where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA);
+            })
+            ->with([
+                'Episodio',
+                'Atencion.TipoServicio',
+                'Atencion.ServicioEgreso',
+                'Atencion.AtencionDiagnosticos.Diagnostico',
+            ])
             ->orderBy('idEpisodio', 'desc')
             ->get();
         return EpisodioClinicoResource::collection($data);

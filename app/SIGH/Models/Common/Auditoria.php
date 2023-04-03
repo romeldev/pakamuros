@@ -15,7 +15,6 @@ class Auditoria extends ModelSIGH {
     const MODIFICAR = 'M';
     const ELIMINAR = 'E';
 
-
     protected $fillable = [
         'IdAuditoria',
         'FechaHora',

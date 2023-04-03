@@ -25,10 +25,11 @@
                             hide-details="auto"
                             :error="form.errors.has('FechaSolicitud')"
                             :error-messages="form.errors.get('FechaSolicitud')"
-                            disabled
+                            @keyup.enter="changeFechaSolicitud"
                         ></v-text-field>
                     </v-col>
 
+                    
                     <!-- IdEspecialidadSolicitante -->
                     <v-col cols="12">
                         <v-autocomplete dense
@@ -38,7 +39,6 @@
                             hide-details="auto"
                             :error="form.errors.has('IdEspecialidadSolicitante')"
                             :error-messages="form.errors.get('IdEspecialidadSolicitante')"
-                            @change="changeEspecialidadS()"
                         ></v-autocomplete>
                     </v-col>
 
@@ -57,13 +57,25 @@
                     <!-- IdEspecialidadSolicitada -->
                     <v-col cols="12">
                         <v-autocomplete dense
-                            :items="especialidadesInterconsulta"
+                            :items="especialidadesProgramadas"
+                            item-value="IdEspecialidad"
+                            item-text="Nombre"
                             label="Especialidad Solicitada"
                             v-model="form.IdEspecialidadSolicitada"
                             hide-details="auto"
                             :error="form.errors.has('IdEspecialidadSolicitada')"
                             :error-messages="form.errors.get('IdEspecialidadSolicitada')"
-                        ></v-autocomplete>
+                            :loading="loadingEspecialidadesProgramadas"
+                        >
+                            <template v-slot:item="{item}">
+                                <template>
+                                    <v-list-item-title>{{item.Nombre}}</v-list-item-title>
+                                    <v-list-item-action>
+                                        <span>{{item.Interconsultas}}/6</span>
+                                    </v-list-item-action>
+                                </template>
+                            </template>
+                        </v-autocomplete>
                     </v-col>
 
                     <!-- IdMotivoInterconsulta -->
@@ -150,7 +162,7 @@ export default {
                 IdInterconsulta: null,
                 IdPaciente: null,
                 IdServicio: null,
-                FechaSolicitud: this.$moment().format('YYYY-MM-DDTHH:mm'),
+                FechaSolicitud: null,
 
                 IdEspecialidadSolicitante: null,
                 IdMedicoSolicitante: null,
@@ -170,6 +182,10 @@ export default {
 
             loadingMeta: false,
             loadedMeta: false,
+
+
+            especialidadesProgramadas: [],
+            loadingEspecialidadesProgramadas: false,
         }
     },
 
@@ -203,6 +219,16 @@ export default {
     },
 
     methods: {
+        async changeFechaSolicitud(e) {
+            let fecha  = e.target.value
+            if(fecha) {
+                this.form.IdEspecialidadSolicitada = null
+                this.getEspecialidadesProgramadas()
+            }else {
+                this.$toast('warning', 'Ingrese una fecha válida')
+            }
+        },
+
         changeEspecialidadS() {
             this.form.IdMedicoSolicitante = null
         },
@@ -223,10 +249,13 @@ export default {
                 this.form.IdAtencion = itemTmp.IdAtencion
                 this.form.IdPaciente = itemTmp.IdPaciente
                 this.form.IdServicio = itemTmp.IdServicio
+                this.form.FechaSolicitud = this.$moment().format('YYYY-MM-DDTHH:mm')
+                // this.form.FechaSolicitud = this.$moment('2023-02-02 12:30').format('YYYY-MM-DDTHH:mm')
             }else {
                 itemTmp.FechaSolicitud = this.$moment(itemTmp.FechaSolicitud).format('YYYY-MM-DDTHH:mm'),
                 this.form.fill(itemTmp)
             }
+            this.getEspecialidadesProgramadas()
         },
 
         closeForm() {
@@ -235,6 +264,7 @@ export default {
             this.dialog = false
             this.item = null
             this.itemIndex = null
+            this.especialidadesProgramadas = []
         },
 
         handleSelectDiagnostico(item) {
@@ -259,6 +289,29 @@ export default {
                 this.$toast('error', error.message)
             } finally {
                 this.loadingMeta = false
+            }
+        },
+
+        async getEspecialidadesProgramadas() {
+            try {
+                this.especialidadesProgramadas = []
+                this.loadingEspecialidadesProgramadas = true
+                const params = {
+                    fecha: this.$moment(this.form.FechaSolicitud).format('YYYY-MM-DD')
+                }
+                const {data} = await axios.get('/emergencia/interconsultas/especialidades/programadas', {params})
+
+                this.especialidadesProgramadas = data.data.map(item => {
+                    return {
+                        ...item,
+                        disabled: item.Interconsultas == 4
+                    }
+                })
+            } catch (error) {
+                console.log(error.message)
+                this.$toast('error', 'No se pudo consultar las especialidades programadas')
+            } finally {
+                this.loadingEspecialidadesProgramadas = false
             }
         },
 

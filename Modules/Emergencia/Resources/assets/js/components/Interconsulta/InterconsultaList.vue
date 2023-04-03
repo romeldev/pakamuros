@@ -29,8 +29,7 @@
                 <template v-slot:[`item.EstadoItem`]="{ item }" >
                     <v-chip x-small dark outlined
                         :color="item.EstadoItem.color"
-                        v-html="item.EstadoItem.text"
-                    ></v-chip>
+                    >{{item.EstadoItem.text}}</v-chip>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
@@ -101,15 +100,10 @@ export default {
         }
     },
 
-
     computed: {
         ...mapState({
-            interconsultas: state => state.emergencia.evolucion.interconsultas,
+            items: state => state.emergencia.evolucion.form.Interconsultas,
         }),
-
-        items() {
-            return this.interconsultas.filter(interconsulta => interconsulta.IdEvolucion == this.IdEvolucion)
-        }
     },
 
     methods: {
@@ -135,7 +129,7 @@ export default {
                 const params = {
                     IdAtencion: this.IdAtencion,
                 }
-                const {data} = await axios.get('/emergencia/interconsultas', {params})
+                const {data} = await axios.get('/emergencia/items', {params})
                 this.items = data.data
 
                 console.log(this.items)
@@ -148,13 +142,13 @@ export default {
 
         updateItem({action, item, index}){
             if(action=='create'){
-                this.interconsultas.unshift(item)
+                this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.interconsultas.findIndex(item => item.IdInterconsulta == item.IdInterconsulta && item.IdEvolucion == this.IdEvolucion)
-                this.interconsultas.splice(foundIndex, 1)
+                const foundIndex = this.items.findIndex(item => item.IdInterconsulta == item.IdInterconsulta)
+                this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.interconsultas.findIndex(item => item.IdInterconsulta == item.IdInterconsulta && item.IdEvolucion == this.IdEvolucion)
-                this.interconsultas.splice(foundIndex, 1, item)
+                const foundIndex = this.items.findIndex(item => item.IdInterconsulta == item.IdInterconsulta)
+                this.items.splice(foundIndex, 1, item)
             }
         },
     }

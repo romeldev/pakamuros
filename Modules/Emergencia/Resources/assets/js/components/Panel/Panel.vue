@@ -3,7 +3,21 @@
         <v-card-subtitle class="info white--text" dark>
             <v-row no-gutters>
                 <v-col cols="12" class="d-flex">
-                    {{ menu.text }}
+
+                     <v-chip class="mr-3"
+                        color="white"
+                        label
+                        title="cuenta"
+                    >
+                        <v-icon left>
+                            mdi-file-account
+                        </v-icon>
+                        {{atencion.IdCuenta}}
+                    </v-chip>
+
+                    <span class="pt-1">
+                        <b>{{ menu.text }}</b>
+                    </span>
                     <v-spacer/>
 
                     <v-btn icon dark
@@ -24,10 +38,10 @@
                     />
                 </v-col>
                 <v-col cols="12" md="6">
-                    <PanelEvolucion eager
+                    <!-- <PanelEvolucion eager
                         ref="PanelEvolucion"
                         v-if="$route.name==='emer.atencion.evolucion'"
-                    />
+                    /> -->
                 </v-col>
             </v-row>
         </v-card-subtitle>
@@ -53,14 +67,15 @@ export default {
             group: null,
 
             menus: [
-                { text: 'FILIACION', path: 'emer.atencion.filiacion', icon: 'mdi-information-outline' },
+                { text: 'FILIACIÓN', path: 'emer.atencion.filiacion', icon: 'mdi-information-outline' },
                 // { text: 'ADMISION', path: 'emer.atencion.admision', icon: 'mdi-file' },
-                // { text: 'TRIAJE', path: 'emer.atencion.triaje', icon: 'mdi-stethoscope' },
-                { text: 'CONSULTA RAPIDA', path: 'emer.atencion.consulta', icon: 'mdi-clipboard-text-outline' },
-                { text: 'EVOLUCION', path: 'emer.atencion.evolucion', icon: 'mdi-chart-line-variant' },
+                { text: 'TRIAJE', path: 'emer.atencion.triaje', icon: 'mdi-stethoscope' },
+                // { text: 'CONSULTA RAPIDA', path: 'emer.atencion.consulta', icon: 'mdi-clipboard-text-outline' },
+                // { text: 'EVOLUCIÓN', path: 'emer.atencion.evolucion', icon: 'mdi-chart-line-variant' },
+                { text: 'EVOLUCIÓN', path: 'emer.atencion.evolucion', icon: 'mdi-clipboard-edit-outline' },
                 { text: 'DERIVACION', path: 'emer.atencion.derivacion', icon: 'mdi-swap-horizontal' },
                 // { text: 'ENFERMERIA', path: 'emer.atencion.enfermeria', icon: 'mdi-bed' },
-                // { text: 'ALTA', path: 'emer.atencion.alta', icon: 'mdi-handshake' },
+                { text: 'ALTA MÉDICA', path: 'emer.atencion.alta', icon: 'mdi-door-open' },
             ],
         }
     },

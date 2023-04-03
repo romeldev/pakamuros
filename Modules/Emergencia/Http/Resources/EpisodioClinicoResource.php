@@ -15,17 +15,18 @@ class EpisodioClinicoResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdEpisodio' => $this->idEpisodio,
-            'FechaApertura' => $this->episodio->FechaApertura,
-            'FechaCierre' => $this->episodio->FechaCierre,
-            'Servicio' => $this->atencion->servicioEgreso->Nombre,
-            'FechaIngreso' => $this->atencion->FechaIngreso,
-            'IdCuentaAtencion' => $this->atencion->IdCuentaAtencion,
             'IdPaciente' => $this->idPaciente,
-            'IdAtencion' => $this->atencion->IdAtencion,
-            'IdTipoServicio' => $this->atencion->IdTipoServicio,
-            'TipoServicio' => $this->atencion->tipoServicio->Descripcion,
-            'text' => 'Episodio #'.$this->idEpisodio,
+            'IdEpisodio' => $this->idEpisodio,
+            'IdAtencion' => $this->idAtencion,
+            'FechaApertura' => $this->Episodio->FechaApertura,
+            'FechaCierre' => $this->Episodio->FechaCierre,
+            'FechaIngreso' => $this->Atencion->FechaIngreso,
+            'IdCuenta' => $this->Atencion->IdCuentaAtencion,
+            'IdTipoServicio' => $this->Atencion->IdTipoServicio,
+            'Servicio' => $this->Atencion->ServicioEgreso? $this->atencion->ServicioEgreso->Nombre: null,
+            'TipoServicio' => $this->Atencion->TipoServicio->Descripcion,
+            'AtencionDiagnosticos' => $this->Atencion->AtencionDiagnosticos,
+            // 'text' => 'Episodio #'.$this->idEpisodio,
         ];
     }
 }

@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Requests;
 
+use App\Rules\MedicoPerteneceAlServicio;
 use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -23,27 +24,25 @@ class EvolucionRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'IdAtencion' => 'required',
-            'SecuenciaEstancia' => 'required',
-            'IdMedico' => 'required',
+            'IdAtencion' => 'required|integer',
+            'IdServicio' => 'required|integer',
+            'SecuenciaEstancia' => 'required|integer',
+            'IdMedico' => ['required', 'integer', new MedicoPerteneceAlServicio($this->IdServicio) ],
             'Fecha' => 'required|date',
-
-            'Subjetivo' => 'required',
-            // 'Objetivo' => 'required',
-            'Apreciacion' => 'required',
-
             'EFGeneral' => 'required',
         ];
 
-        // if($this->IdAtencion && $atencion=Atencion::find($this->IdAtencion)) {
-        //     if($atencion->evoluciones()->count()==0) {
-        //         $rules['Motivo'] = 'required';
-        //         $rules['TiempoEnfermedad'] = 'required';
-        //         $rules['Relato'] = 'required';
-        //         $rules['Antecedentes'] = 'required';
-        //         $rules['Secuencia'] = 'required';
-        //     }
-        // }
+        $atencion = Atencion::with(['evoluciones'])->find($this->IdAtencion);
+
+        if($atencion->evoluciones->count()==0 || $atencion->evoluciones->first()->IdEvolucion==$this->IdEvolucion){
+            $rules['Motivo'] = 'required';
+            $rules['TiempoEnfermedad'] = 'required';
+            $rules['Relato'] = 'required';
+            $rules['Antecedentes'] = 'required';
+        }else {
+            $rules['Subjetivo'] = 'required';
+            $rules['Apreciacion'] = 'required';
+        }
 
         //validar que almenos dos items del examen fisico esten llenos
         if($this->someOneEF()==0) {

@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\TipoServicio;
@@ -73,6 +74,12 @@ class Servicio extends ModelSIGH {
         });
     }
 
+    public function codigoPrestacional()
+    {
+        return $this->hasOne(ServicioCodPrestacional::class, 'idservicio', 'IdServicio')->withDefault();
+        // return $this->hasOne(ServicioCodPrestacional::class, 'idservicio', 'IdServicio')->withDefault();
+    }
+
     public function tipoServicio()
     {
         return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio');
@@ -81,6 +88,11 @@ class Servicio extends ModelSIGH {
     public function especialidad()
     {
         return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad');
+    }
+
+    public function producto()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto');
     }
 
     public function camas()
@@ -92,22 +104,40 @@ class Servicio extends ModelSIGH {
     {
         $errors = null;
         $edadEnDias = Edad::convertToDays($IdTipoEdad, $Edad);
-        // dd([
-        //     'IdTipoSexo' => $IdTipoSexo,
-        //     'IdTipoEdad' => $IdTipoEdad,
-        //     'Edad' => $Edad,
-        //     'edadEnDias' => $edadEnDias,
-
-        //     '_MinimaEdad' => $this->MinimaEdad,
-        //     '_maximaEdad' => $this->maximaEdad,
-        //     '_soloTipoSexo' => $this->soloTipoSexo,
-        // ]);
 
         if( trim($this->soloTipoSexo)!='' && $this->soloTipoSexo!=3 ){
             if($this->soloTipoSexo != $IdTipoSexo) {
                 $errors[] = "El Sexo del paciente no aplica en este servicio";
             }
         }
+
+        if($this->MinimaEdad && $edadEnDias < $this->MinimaEdad) {
+            $errors[] = "La edad(-) del paciente no aplica en este servicio";
+        }
+        if($this->maximaEdad && $edadEnDias > $this->maximaEdad) {
+            $errors[] = "La edad(+) del paciente no aplica en este servicio";
+        }
+
+        return $errors;
+    }
+
+    public function validarSexo($IdTipoSexo)
+    {
+        $errors = null;
+
+        if( trim($this->soloTipoSexo)!='' && $this->soloTipoSexo!=3 ){
+            if($this->soloTipoSexo != $IdTipoSexo) {
+                $errors[] = "El Sexo del paciente no aplica en este servicio";
+            }
+        }
+
+        return $errors;
+    }
+
+    public function validarEdad($IdTipoEdad, $Edad)
+    {
+        $errors = null;
+        $edadEnDias = Edad::convertToDays($IdTipoEdad, $Edad);
 
         if($this->MinimaEdad && $edadEnDias < $this->MinimaEdad) {
             $errors[] = "La edad(-) del paciente no aplica en este servicio";

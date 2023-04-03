@@ -1,268 +1,286 @@
+
 @extends('emergencia::layouts.bootstrap')
 
 @section('content')
 
 @php
+
     $atencion = $evolucion->atencion;
     $paciente = $atencion->paciente;
+
     $sisFiliacion = $atencion->datosAdicionales->sisFiliacion;
     $codigoAsegurado = $sisFiliacion->CodigoAsegurado;
 
-    $blank = '<div style="height:25px; width:100px; background-color:white;"></div>';
+    $prescripcion = $evolucion? $evolucion->Prescripcion??[]: [];
+
+    $evolucionDiagnosticos = $evolucion->evolucionDiagnosticos()
+    ->with([
+        'Diagnostico',
+    ])
+    ->get();
+
+    $filiacion = $atencion->datosAdicionales->sisFiliacion;
+
+
+    $estanciaActual = $atencion->estanciaActual;
+
+    $dietas = $evolucion->evolucionDietas()->with([
+        'TipoRacion',
+        'Consistencia',
+        'DietaTipo1',
+        'DietaTipo2',
+    ])->get();
+
+
+    $recetasDetallesFarm = $evolucion->recetasDetallesFarm()
+    ->with([
+        'Item',
+        'Via',
+        'Dosis',
+        'Diagnostico',
+    ])
+    ->orderBy('idReceta', 'desc')->get();
+
+    $recetasDetallesServ = $evolucion->recetasDetallesServ()
+    ->with([
+        'Item',
+        'Diagnostico',
+        'RecetaServ.PuntoCarga',
+    ])
+    ->orderBy('idReceta', 'desc')->get();
+
+
+    $interconsultas = $evolucion->interconsultas()
+    ->with([
+        'EspecialidadSolicitada'
+    ])
+    ->get();
+
+    // dd($interconsultas->toArray());
 @endphp
 
 <style>
-
+    .descrip {
+        padding-left: 26px;
+    }
 </style>
 
 <div class="container">
     <div class="row">
+        <div class="col-xs-12 text-center text-bold">
+            <h3>EVOLUCIÓN CLÍNICA</h3>
+        </div>
 
-        {{-- DIAGNOSTICOS --}}
-        <div class="col-sm-12">
-            <div class="panel panel-default" >
-                <div class="panel-heading text-center">HISTORIA CLINICA DE EMERGENCIA</div>
-                <div class="panel-body">
-                    <div class="row">
-                        {{-- CUENTA --}}
-                        <div class="col-xs-6">
-                            <table width="100%" style="margin-bottom: 0px;">
-                                <tr>
-                                    <th width="180px;">Cuenta</th>
-                                    <td>{{ $atencion->IdCuenta }}</td>
-                                </tr>
-                                <tr>
-                                    <th width="180px;">Financiamiento</th>
-                                    <td>{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Apellidos y Nombres</th>
-                                    <td>{{ $paciente->ApellidosNombres }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Fecha Ingreso</th>
-                                    <td>{{ $atencion->FechaIngreso->format('d/m/Y') }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Hora Ingreso</th>
-                                    <td>{{ $atencion->HoraIngreso }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Consultorio Medico</th>
-                                    <td>{{ $atencion->ServicioIngreso->Nombre }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Prioridad</th>
-                                    <td>{{ $atencion->Gravedad->Descripcion }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Acompañante</th>
-                                    <td>{{ $atencion->DatosAdicionales->NombreAcompaniante }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Codigo del asegurado</th>
-                                    <td>{{ $codigoAsegurado }}</td>
-                                </tr>
-                            </table>
-                        </div>
-                        {{-- PACIENTE --}}
-                        <div class="col-xs-6">
-                            <table width="100%" style="margin-bottom: 0px">
-                                <tr>
-                                    <th width="140px;">Nro Historia</th>
-                                    <td>{{ $paciente->NroHistoriaClinica }}</td>
-                                </tr>
-                                <tr>
-                                    <th>{{ $paciente->DocIdentidad->Descripcion }}</th>
-                                    <td>{{ $paciente->NroDocumento }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Sexo</th>
-                                    <td>{{ $paciente->Sexo->Descripcion }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Edad</th>
-                                    <td>{{ $paciente->EdadText }}</td>
-                                </tr>
-                                <tr>
-                                    <th>F.Nacimiento</th>
-                                    <td>{{ $paciente->FechaNacimiento? $paciente->FechaNacimiento->format('d/m/Y'): null }}</td>
-                                </tr>
+        {{-- DATSO GENERALES --}}
+        <div class="col-xs-12" style="margin-bottom: 10px;">
+            <div class="row">
+                <div class="col-xs-8">
+                    <b>SERVICIO: </b>{{ $estanciaActual->Servicio->Nombre }}
+                </div>
+                <div class="col-xs-4">
+                    <b>CAMA: </b>{{ $evolucion->IdCama? $evolucion->Cama->Codigo: '---' }}
+                </div>
 
-                                <tr>
-                                    <th>Telefono</th>
-                                    <td>{{ $paciente->Telefono }}</td>
-                                </tr>
-
-                                <tr>
-                                    <th>Ubigeo</th>
-                                    <td>{{ $paciente->UbigeoDomicilio }}</td>
-                                </tr>
-                                <tr>
-                                    <th>C.Poblado</th>
-                                    <td>{{ $paciente->CentroPobladoDomicilio->Nombre }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Direccion</th>
-                                    <td>{{ $paciente->DireccionDomicilio }}</td>
-                                </tr>
-                            </table>
-                        </div>
-                    </div>
+                <div class="col-xs-4">
+                    <b>Fecha: </b>{{ $atencion->FechaIngreso->format('d/m/Y h:i') }}
                 </div>
             </div>
         </div>
 
+        {{-- PACIENTE --}}
+        <div class="col-xs-12" style="margin-bottom: 10px;">
+            <div class="row">
+                <div class="col-xs-9">
+                    <b>APELLIDOS Y NOMBRES: </b>{{ $atencion->Paciente->ApellidosNombres }}
+                </div>
+                <div class="col-xs-3">
+                    <b>EDAD: </b>{{ $atencion->EdadText }}
+                </div>
 
-        {{-- DIAGNOSTICOS --}}
-        <div class="col-sm-12">
-            <div class="panel panel-default" >
-                <div class="panel-heading">DIAGNÓSTICOS</div>
-                <div class="panel-body" style="padding: 0">
-                    <table class="table table-condensed" style="margin-bottom: 0">
-                        <thead>
+                <div class="col-xs-4">
+                    <b>SEXO: </b>{{ $atencion->Paciente->Sexo->Descripcion }}
+                </div>
+                <div class="col-xs-4">
+                    <b>HISTORIA: </b>{{ $atencion->Paciente->NroHistoriaClinica }}
+                </div>
+                <div class="col-xs-4">
+                    <b>SIS: </b>{{ $filiacion->CodigoAsegurado }}
+                </div>
+            </div>
+        </div>
+
+        {{-- DIAGNÓSTICO --}}
+        <div class="col-xs-12">
+            <b>DIAGNÓSTICOS:</b>
+
+            <div class="descrip text-justify">
+                <ul  style="padding-left: 20px;">
+                    @foreach ($evolucionDiagnosticos as $dx)
+                        <li>{{ $dx->Diagnostico->Codigo.' - '.$dx->Diagnostico->Descripcion }}</li>
+                    @endforeach
+                </ul>
+            </div>
+
+            {{-- <div class="descrip">
+                <table class="table table-condensed" style="margin-bottom: 10px">
+                    <tbody>
+                        @foreach ($evolucionDiagnosticos as $dx)
                             <tr>
-                                <th width="100">CÓDIGO</th>
-                                <th>DESCRIPCIÓN</th>
-                                <th>TIPO</th>
+                                <td width="60">{{ $dx->Diagnostico->Codigo }}</td>
+                                <td>{{ $dx->Diagnostico->Descripcion }}</td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($evolucion->evolucionDiagnosticos as $evolucionDiagnostico)
-                                <tr>
-                                    <td>{{ $evolucionDiagnostico->Diagnostico->Codigo }}</td>
-                                    <td>{{ $evolucionDiagnostico->Diagnostico->Descripcion }}</td>
-                                    <td>{{ $evolucionDiagnostico->SubClasificacionDx->Descripcion }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div> --}}
+        </div>
+
+        {{-- 1. ANAMNESIS --}}
+        <div class="col-xs-12">
+            <b>1. ANAMNESIS:</b>
+
+            <div class="descrip text-justify">
+                <p>Subjetivo: {{$evolucion->Subjetivo }}</p>
             </div>
         </div>
 
-        {{-- EXAMENES AUXILIARES --}}
-        <div class="col-sm-12">
-            <div class="panel panel-default" >
-                <div class="panel-heading">EXAMENES AUXILIARES</div>
-                <div class="panel-body" style="padding: 0">
-                    <table class="table table-condensed" style="margin-bottom: 0">
-                        <thead>
+        {{-- 2. EXAMEN FISICO --}}
+        <div class="col-xs-12">
+            <b>2. EXAMEN FISICO:</b>
+
+            <div class="descrip text-justify">
+                @if ($evolucion->EFGeneral)
+                    <p>General: {{$evolucion->EFGeneral}} </p>
+                @endif
+                @if ($evolucion->EFRespiratorio)
+                    <p>Respiratorio: {{$evolucion->EFRespiratorio}} </p>
+                @endif
+                @if ($evolucion->EFCardiovascular)
+                    <p>Cardiovascular: {{$evolucion->EFCardiovascular}} </p>
+                @endif
+                @if ($evolucion->EFAbdomen)
+                    <p>Abdomen: {{$evolucion->EFAbdomen}} </p>
+                @endif
+                @if ($evolucion->EFNeurologico)
+                    <p>Neurologico: {{$evolucion->EFNeurologico}} </p>
+                @endif
+                @if ($evolucion->EFLocomotor)
+                    <p>Locomotor: {{$evolucion->EFLocomotor}} </p>
+                @endif
+                @if ($evolucion->Otros)
+                    <p>Otros: {{$evolucion->Otros}} </p>
+                @endif
+            </div>
+        </div>
+
+        {{-- 3. APRECIACION --}}
+        <div class="col-xs-12">
+            <b>3. APRECIACION:</b>
+            <div class="descrip text-justify">
+                {{ $evolucion->Apreciacion }}
+            </div>
+        </div>
+
+        {{-- 4. PLAN --}}
+        <div class="col-xs-12">
+            <b>4. PLAN:</b>
+            <div class="descrip">
+                {{-- Dieta --}}
+                <table class="table table-condensed table-unbreaker" style="margin-bottom: 10px">
+                    <thead>
+                        <tr>
+                            <th>Dieta</th>
+                            <th>Descripcion</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($dietas as $dieta)
                             <tr>
-                                <th width="100">CÓDIGO</th>
-                                <th>DESCRIPCIÓN</th>
-                                <th>AREA</th>
+                                <td>{{ $dieta->TipoRacion->Descripcion }}</td>
+                                <td>{{ $dieta->DietaDescripcion }}</td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($evolucion->recetasServ as $recetaServ)
-                                @foreach ($recetaServ->Detalles as $detalle)
-                                    <tr>
-                                        <td>{{ $detalle->Item->Codigo }}</td>
-                                        <td>{{ $detalle->Item->Nombre }}</td>
-                                        <td>{{ $recetaServ->PuntoCarga->Descripcion }}</td>
-                                    </tr>
-                                @endforeach
-
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        {{-- MEDICAMENTOS --}}
-        <div class="col-sm-12">
-            <div class="panel panel-default" >
-                <div class="panel-heading">MEDICAMENTOS</div>
-                <div class="panel-body" style="padding: 0">
-                    <table class="table table-condensed" style="margin-bottom: 0">
-                        <thead>
+                        @endforeach
+                    </tbody>
+                </table>
+    
+                {{-- Examenes --}}
+                <table class="table table-condensed table-unbreaker" style="margin-bottom: 10px">
+                    <thead>
+                        <tr>
+                            {{-- <th>Codigo</th> --}}
+                            <th>Examenes</th>
+                            <th>Observacion</th>
+                            <th>Area</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($recetasDetallesServ as $detalle)
                             <tr>
-                                <th width="100">CÓDIGO</th>
-                                <th>DÉSCRIPCION</th>
-                                <th>VÍA</th>
-                                <th>DOSIS</th>
-                                <th>FRECUENCIA</th>
+                                {{-- <td>{{ $detalle->Item->Codigo }}</td> --}}
+                                <td>{{ $detalle->Item->Codigo.' - '.$detalle->Item->Nombre }}</td>
+                                <td>{{ $detalle->observaciones }}</td>
+                                <td>{{ $detalle->RecetaServ->PuntoCarga->Descripcion }}</td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($evolucion->recetasFarm as $recetaFarm)
-                                @foreach ($recetaFarm->Detalles as $detalle)
-                                    <tr>
-                                        <td>{{ $detalle->Item->Codigo }}</td>
-                                        <td>{{ $detalle->Item->Nombre }}</td>
-                                        <td>{{ $detalle->Via->Descripcion }}</td>
-                                        <td class="text-center">{{ $detalle->Dosis->NumeroDosis }}</td>
-                                        <td>{{ $detalle->Frecuencia }}</td>
-                                    </tr>
-                                @endforeach
-
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        {{-- DIETA --}}
-        <div class="col-sm-12">
-            <div class="panel panel-default" >
-                <div class="panel-heading">DIETAS</div>
-                <div class="panel-body" style="padding: 0">
-                    <table class="table table-condensed" style="margin-bottom: 0">
-                        <thead>
+                        @endforeach
+                    </tbody>
+                </table>
+    
+                {{-- Medicamentos --}}
+                <table class="table table-condensed table-unbreaker" style="margin-bottom: 10px;">
+                    <thead>
+                        <tr>
+                            {{-- <th>Codigo</th> --}}
+                            <th>Medicamentos</th>
+                            <th>Via</th>
+                            <th>Dosis</th>
+                            <th>Frecuencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($recetasDetallesFarm as $detalle)
                             <tr>
-                                <th width="100">TIPO</th>
-                                <th>DIETA/</th>
+                                {{-- <td>{{ $detalle->Item->Codigo }}</td> --}}
+                                <td>{{ $detalle->Item->Nombre }}</td>
+                                <td>{{ $detalle->Via->Descripcion }}</td>
+                                <td>{{ $detalle->Dosis->NumeroDosis }}</td>
+                                <td>{{ $detalle->Frecuencia }}</td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($evolucion->evolucionDietas as $evolucionDietas)
-                                <tr>
-                                    <td>{{ $evolucionDietas->TipoRacion->Descripcion }}</td>
-                                    <td>{{ $evolucionDietas->DietaDescripcion }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        {{-- INTERCONSULTAS --}}
-        <div class="col-sm-12">
-            <div class="panel panel-default" >
-                <div class="panel-heading">INTERCONSULTAS</div>
-                <div class="panel-body" style="padding: 0">
-                    <table class="table table-condensed" style="margin-bottom: 0">
-                        <thead>
+                        @endforeach
+                    </tbody>
+                </table>
+    
+                {{-- Interconsultas --}}
+                <table class="table table-condensed table-unbreaker" style="margin-bottom: 10px">
+                    <thead>
+                        <tr>
+                            <th>Interconsultas</th>
+                            <th>Motivo</th>
+                            <th>Resumen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($interconsultas as $interconsulta)
                             <tr>
-                                <th>Especialidad</th>
-                                <th>Motivo</th>
+                                <td>{{ $interconsulta->EspecialidadSolicitada->Nombre }}</td>
+                                <td>{{ $interconsulta->MotivoInterconsulta->Descripcion }}</td>
+                                <td>{{ $interconsulta->Resumen }}</td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($evolucion->evolucionInterconsultas as $evolucionInterconsulta)
-                                <tr>
-                                    <td>{{ $evolucionInterconsulta->EspecialidadSolicitada->Nombre }}</td>
-                                    <td>{{ $evolucionInterconsulta->MotivoInterconsulta->Descripcion }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
+                        @endforeach
+                    </tbody>
+                </table>
             </div>
         </div>
 
-
-
+        <div class="col-xs-12">
+            <b>MEDICO:</b> {{ $evolucion->Medico->Empleado->ApellidosNombres }}
+        </div>
     </div>
 </div>
+
 @endsection
 
 <style>
     th, td {
-        /* padding: 2px !important; */
+        padding: 2px !important;
     }
 </style>

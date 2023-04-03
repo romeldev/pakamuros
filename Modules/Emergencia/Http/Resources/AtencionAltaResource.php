@@ -12,6 +12,8 @@ class AtencionAltaResource extends JsonResource
      * @param  \Illuminate\Http\Request  $request
      * @return array
      */
+
+
     public function toArray($request)
     {
         return [
@@ -23,6 +25,7 @@ class AtencionAltaResource extends JsonResource
             'FechaHoraAlta' => $this->FechaHoraAlta,
             'FechaHoraEgresoAdm' => $this->FechaHoraEgresoAdministrativo,
             'FechaHoraEgreso' => $this->FechaHoraEgreso,
+            'FechaHoraIngreso' => $this->FechaHoraIngreso,
             'IdServicioEgreso' => $this->IdServicioEgreso,
             'IdMedicoEgreso' => $this->IdMedicoEgreso,
             'IdCamaEgreso' => $this->IdCamaEgreso,

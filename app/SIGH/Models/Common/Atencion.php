@@ -37,6 +37,7 @@ class Atencion extends ModelSIGH {
 	const TC_CONTINUADOR = 3;
 
     protected $fillable = [
+        'IdCuentaAtencion',
         'IdPaciente',
         'Edad',
         'FechaIngreso',
@@ -60,7 +61,6 @@ class Atencion extends ModelSIGH {
         'IdCamaEgreso',
         'IdTipoGravedad',
         'IdTipoEdad',
-        'IdCuentaAtencion',
         'IdTipoServicio',
         'IdFormaPago',
         'idFuenteFinanciamiento',
@@ -172,6 +172,16 @@ class Atencion extends ModelSIGH {
         $this->attributes['IdFormaPago'] = $value;
     }
 
+    // public function getIdFuenteFinanciamientoAttribute()
+    // {
+    //     return $this->attributes['idFuenteFinanciamiento'];
+    // }
+
+    // public function setIdFuenteFinanciamientoAttribute($value)
+    // {
+    //     $this->attributes['idFuenteFinanciamiento'] = $value;
+    // }
+
     public function getIdCuentaAttribute()
     {
         return $this->IdCuentaAtencion;
@@ -242,6 +252,16 @@ class Atencion extends ModelSIGH {
         return $this->hasMany(Receta::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
+    public function camaIngreso()
+    {
+        return $this->belongsTo(Cama::class, 'IdCamaIngreso', 'IdCama');
+    }
+
+    public function camaEgreso()
+    {
+        return $this->belongsTo(Cama::class, 'IdCamaEgreso', 'IdCama');
+    }
+
     public function visitas()
     {
         return $this->hasMany(Visita::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
@@ -291,7 +311,7 @@ class Atencion extends ModelSIGH {
 
     public function paciente(): BelongsTo
     {
-        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
     }
 
     // TODO: deprecated
@@ -346,6 +366,13 @@ class Atencion extends ModelSIGH {
             ->whereIn('IdClasificacionDx', [3, 4, 5]);
     }
 
+    public function diagnosticosIngreso(): HasMany
+    {
+        return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')
+            ->where('IdClasificacionDx', ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA)
+            ;
+    }
+
     //TODO: deprecated
     public function factOrdenServicio()
     {
@@ -387,6 +414,13 @@ class Atencion extends ModelSIGH {
         return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
     }
 
+    public function evolucionActual()
+    {
+        return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
+            ->orderByDesc('SecuenciaEstancia')
+            ->orderByDesc('IdEvolucion');
+    }
+
     public function visitasEnfermeria(): HasMany
     {
         return $this->hasMany(Visita::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
@@ -395,6 +429,11 @@ class Atencion extends ModelSIGH {
     public function evoluciones(): HasMany
     {
         return $this->hasMany(Evolucion::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function alta()
+    {
+        return $this->hasOne(Alta::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function evolucionDiagnosticos()
@@ -455,6 +494,34 @@ class Atencion extends ModelSIGH {
             'IdAtencion',
             'IdEvolucion'
         );
+    }
+
+    public function recetasDetallesFarm()
+    {
+        return $this->hasManyThrough(
+            RecetaDetalleFarm::class,
+            RecetaFarm::class,
+            'IdCuentaAtencion',   // Foreign key on the RecetaFarm table IdAtencion/IdCuenta
+            'idReceta',     // Foreign key on the RecetaDetalleFarm table
+            'IdCuentaAtencion',   // Local key on the Atencion table
+            'idReceta'   // Local key on the RecetaFarm table
+        )
+        ->where('recetaCabecera.IdPuntoCarga', 5)
+        ;
+    }
+
+    public function recetasDetallesServ()
+    {
+        return $this->hasManyThrough(
+            RecetaDetalleServ::class,
+            RecetaServ::class,
+            'IdCuentaAtencion',   // Foreign key on the RecetaFarm table IdAtencion/IdCuenta
+            'idReceta',     // Foreign key on the RecetaDetalleFarm table
+            'IdCuentaAtencion',   // Local key on the Atencion table
+            'idReceta'   // Local key on the RecetaFarm table
+        )
+        ->where('recetaCabecera.IdPuntoCarga', '<>', 5)
+        ;
     }
 
     public function recetasServ()

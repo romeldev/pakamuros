@@ -8,7 +8,11 @@ use function App\SIGH\SIGHCommon\dd;
 class AtencionHijoMadre extends ModelSIGH {
 
     protected $table = 'AtencionesHijoMadre';
-    protected $primaryKey = 'idAtencion';
+
+    // protected $primaryKey = 'idAtencion';
+    protected $primaryKey = null;
+
+    public $incrementing = false;
 
     protected $fillable = [
         'idAtencion',

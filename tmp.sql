@@ -1,17 +1,69 @@
--- Nuevas flujo de migraciones inicial para triaje emergencia
+ALTER PROCEDURE [dbo].[MedicosFiltrarPorProgramacion1] (
+    @idespecialidad int
+) AS
 
--- ELIMINAR TABLAS PAR NUEVA MIGRACION
-drop table em_triaje_diagnosticos
-drop table em_triajes
-drop table visita_diagnosticos
-drop table visitas_medicas
-drop table triaje_parametros
+if @idespecialidad = 128
+or @idespecialidad = 181
+or @idespecialidad = 43
+OR @idespecialidad = 9
+or @idespecialidad = 160
+or @idespecialidad = 172
+or @idespecialidad = 38
+OR @idespecialidad = 30
+or @idespecialidad = 181
+    SELECT
+        DISTINCT dbo.Medicos.IdMedico,
+        dbo.Empleados.ApellidoPaterno,
+        dbo.Empleados.ApellidoMaterno,
+        dbo.Empleados.Nombres,
+        dbo.MedicosEspecialidad.IdEspecialidad,
+        dbo.Empleados.CodigoPlanilla,
+        dbo.Especialidades.Nombre Especialidad
+    FROM
+        dbo.Medicos
+        inner join dbo.Empleados ON dbo.Medicos.IdEmpleado = dbo.Empleados.IdEmpleado
+        inner join dbo.MedicosEspecialidad on dbo.MedicosEspecialidad.IdMedico = dbo.Medicos.IdMedico
+        inner join dbo.Especialidades on dbo.Especialidades.IdEspecialidad = dbo.MedicosEspecialidad.IdEspecialidad
+    wHERE
+        dbo.MedicosEspecialidad.IdEspecialidad = @idespecialidad
+        and dbo.Empleados.esActivo = 1
 
--- ELIMINAR EL REGISTRO DE MIGRACIONES
-delete from migrations where batch = 67
-select * from migrations where batch = 67
-
-
-php artisan migrate --path="Modules\Emergencia\Database\Migrations\2022_10_24_085923_update_pacientes_table.php"
-php artisan migrate --path="Modules\Emergencia\Database\Migrations\2022_10_24_085924_update_servicios_table.php"
-php artisan module:migrate Emergencia
+else if @idespecialidad <> 188
+    and @idespecialidad <> 154
+    and @idespecialidad <> 155
+    and @idespecialidad <> 140
+    and @idespecialidad <> 204
+    SELECT
+        DISTINCT dbo.Medicos.IdMedico,
+        dbo.Empleados.ApellidoPaterno,
+        dbo.Empleados.ApellidoMaterno,
+        dbo.Empleados.Nombres,
+        dbo.ProgramacionMedica.IdEspecialidad,
+        dbo.Empleados.CodigoPlanilla,
+        dbo.Especialidades.Nombre Especialidad
+    FROM
+        dbo.Medicos
+        left join dbo.ProgramacionMedica ON dbo.Medicos.IdMedico = dbo.ProgramacionMedica.IdMedico
+        INNER JOIN dbo.Empleados ON dbo.Medicos.IdEmpleado = dbo.Empleados.IdEmpleado
+        inner join dbo.Especialidades ON dbo.ProgramacionMedica.IdEspecialidad = dbo.Especialidades.IdEspecialidad
+    wHERE
+        convert(varchar(10), Fecha, 103) = CONVERT(varchar(10), getdate(), 103)
+        and dbo.ProgramacionMedica.IdEspecialidad = @idespecialidad
+        and dbo.Empleados.esActivo = 1
+else
+    SELECT
+        DISTINCT dbo.Medicos.IdMedico,
+        dbo.Empleados.ApellidoPaterno,
+        dbo.Empleados.ApellidoMaterno,
+        dbo.Empleados.Nombres,
+        dbo.MedicosEspecialidad.IdEspecialidad,
+        dbo.Empleados.CodigoPlanilla,
+        dbo.Especialidades.Nombre Especialidad
+    FROM
+        dbo.Medicos
+        inner join dbo.Empleados ON dbo.Medicos.IdEmpleado = dbo.Empleados.IdEmpleado
+        inner join dbo.MedicosEspecialidad on dbo.MedicosEspecialidad.IdMedico = dbo.Medicos.IdMedico
+        inner join dbo.Especialidades on dbo.Especialidades.IdEspecialidad = dbo.MedicosEspecialidad.IdEspecialidad
+    wHERE
+        dbo.MedicosEspecialidad.IdEspecialidad = @idespecialidad
+        and dbo.Empleados.esActivo = 1
