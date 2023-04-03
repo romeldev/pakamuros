@@ -70,7 +70,7 @@ export default {
                 return this.defaultPrinter;
             },
             set(value) {
-                this.setDefaultPrinter(value);
+                this.setDefaultPrinterFormat(value);
             },
         },
         fmt() {
@@ -102,7 +102,7 @@ export default {
     },
     methods: {
         ...mapMutations({
-            setDefaultPrinter: "caja/config/SET_DEFAULT_PRINTER",
+            setDefaultPrinterFormat: "caja/config/SET_DEFAULT_PRINTER_FORMAT",
         }),
         open(url) {
             this.$nextTick(() => {

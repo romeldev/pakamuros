@@ -17,11 +17,13 @@
             </div>
         </v-card-title>
         <v-card-text>
-            <iframe type="application/pdf" id="printf" name="printf" :title="title" frameborder="0"
+            <PDFViewer :url="url_formatted" @click:close="closeForm()" id="printf"></PDFViewer>
+            <!--<iframe type="application/pdf" id="printf" name="printf" :title="title" frameborder="0"
                 :style="`overflow: hidden; height: ${height}; width: 100%;`" width="100%" height="500px"
                 :src="url_formatted">
-            </iframe>
+            </iframe>-->
         </v-card-text>
+        <AlertPrint ref="AlertPrint" />
     </v-card>
 </template>
 
@@ -46,7 +48,7 @@ export default {
                 return this.defaultPrinter;
             },
             set(value) {
-                this.setDefaultPrinter(value);
+                this.setDefaultPrinterFormat(value);
             },
         },
         fmt() {
@@ -59,14 +61,20 @@ export default {
     },
     methods: {
         ...mapMutations({
-            setDefaultPrinter: "caja/config/SET_DEFAULT_PRINTER",
+            setDefaultPrinterFormat: "caja/config/SET_DEFAULT_PRINTER_FORMAT",
+            setPrinterConfig: "SET_CONFIG"
         }),
         open(url) {
             this.url = url;
         },
         print() {
+            let printName = `emergencia.triaje2`
+            var baseUrl = window.location.origin;
+            let url = `${baseUrl}${this.url_formatted}`;
+            printName = null;
+            this.$store.dispatch('printserver/open', { url, printName })
             this.$emit("printed");
-            window.frames["printf"].print();
+            //window.frames["printf"].print();
         },
     },
 };

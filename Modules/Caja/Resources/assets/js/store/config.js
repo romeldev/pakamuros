@@ -11,7 +11,7 @@ export default {
         servicios: [],
     }),
     mutations: {
-        SET_DEFAULT_PRINTER(state, value) {
+        SET_DEFAULT_PRINTER_FORMAT(state, value) {
             state.defaultPrinter = value;
         },
         SET_CAJAS(state, value) {

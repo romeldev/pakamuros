@@ -17,4 +17,9 @@ export default [
         component: require('./views/solicitud/Index.vue').default,
         props: { clave: "SOSOL" },
     },
+    {
+        path: "/spa/soporte/impresoras",
+        name: "soporte.impresoras",
+        component: require('./views/impresoras/Index.vue').default,
+    },
 ];

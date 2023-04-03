@@ -21,5 +21,10 @@ export default {
             to: { name: "soporte.solicitud" },
             clave: "SOSOL",
         },
+        {
+            icon: "mdi-printer-wireless",
+            title: "Printers",
+            to: { name: "soporte.impresoras" }
+        },
     ],
 };

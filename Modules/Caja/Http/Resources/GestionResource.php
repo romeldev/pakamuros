@@ -21,6 +21,7 @@ class GestionResource extends JsonResource
             'IdTurno' => $this->IdTurno,
             'turnoText' => $this->turno->Descripcion,
             'IdTipoComprobante' => $this->caja->idTipoComprobante,
+            'ImpresoraDefault' => $this->caja->ImpresoraDefault,
             'IdCajero' => $this->IdCajero,
             'cajeroText' => $this->cajero->FullName,
             'FechaApertura' => $this->FechaApertura->format('d-m-Y H:i:s'),
