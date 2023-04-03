@@ -28,7 +28,7 @@
                     
 
                     <iframe
-                        src="http://app.sis.gob.pe/SisConsultaEnLinea/Consulta/frmConsultaEnLinea.aspx"
+                        :src="url"
                         width="100%"
                         title="description"
                         height="500px"
@@ -51,6 +51,8 @@ export default {
 
     data() {
         return {
+            // url: 'http://app.sis.gob.pe/SisConsultaEnLinea/Consulta/frmConsultaEnLinea.aspx',
+            url: 'https://contingenciasis.minsa.gob.pe/frmConsultaContingencia.aspx',
             icon: 'mdi-card-account-details',
             title: 'CONSULTA AFILIADO SIS',
             loading: false,
