@@ -8,7 +8,6 @@ const mixin = {
 
         $isIcon(value) {
             let parts = value.split('-');
-
             if(parts.length && parts[0]=='mdi') {
                 return true;
             }else {
@@ -18,14 +17,21 @@ const mixin = {
 
         $imgIcon(value) {
             let parts = value.split('-');
-
             if(parts.length>1) parts.shift();
-
             return `/img/icon/${parts.join('-')}.png`
         },
 
-        $pay(value) {
-            console.log('play song', value)
+        async $play(value='default') {
+            return new Promise((resolve, reject) => {
+                var audio = new Audio(`/media/sounds/${value}.mp3`)
+
+                audio.addEventListener('ended', () => {
+                    resolve();
+                });
+                audio.play().catch(error => {
+                    reject(error);
+                });
+            });
         }
     }
 }

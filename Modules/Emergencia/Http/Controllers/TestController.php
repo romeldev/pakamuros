@@ -39,9 +39,7 @@ class TestController extends Controller
     public function index(Request $request)
     {
         $triaje = Triaje::find('2754');
-
         GenericEvent::dispatch('auth', 'nuevo-triaje', $triaje);
-
     }
 
     public function examenesImagens()

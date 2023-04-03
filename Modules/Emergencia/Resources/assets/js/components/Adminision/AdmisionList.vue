@@ -262,10 +262,13 @@ export default {
     },
 
     methods: {
-
         startSocket() {
-            Echo.private("auth").listen(".nuevo-triaje", (e) => {
-                console.log('auth > nuevo-triaje', e)
+            Echo.private('auth').listen('.nuevo-triaje', (e) => {
+                const data = e.payload
+                this.$play();
+                this.$toast('info', `Nuevo triaje registrado. Codigo: ${data.IdTriaje}`, {
+                    timeout: 5000,
+                })
             })
         },
 

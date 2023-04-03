@@ -123,12 +123,25 @@ export default {
                 return
             }
 
+            // si es el primer diagnostico agregar la subclasificacion y orden por defecto
+            let IdSubclasificacionDx = null
+            let IdOrdenDx = null
+            if(this.items.length == 0){
+                const tipo = this.subclasificacionesDx.find(x => x.text==='Definitivo')
+                const orden = this.ordenesDx.find(x => x.text==='Principal')
+                IdSubclasificacionDx = tipo? tipo.value: null
+                IdOrdenDx = orden? orden.value: null
+            }else {
+                const orden = this.ordenesDx.find(x => x.text==='Secundario')
+                IdOrdenDx = orden? orden.value: null
+            }
+
             this.items.push({
                 IdDiagnostico: item.IdDiagnostico,
                 CodigoDiagnostico: item.Codigo,
                 Diagnostico: item.Descripcion,
-                IdSubclasificacionDx: null,
-                IdOrdenDx: null,
+                IdSubclasificacionDx: this.form.TipoAtencion==1? IdSubclasificacionDx: null,
+                IdOrdenDx: IdOrdenDx,
             })
         },
 
