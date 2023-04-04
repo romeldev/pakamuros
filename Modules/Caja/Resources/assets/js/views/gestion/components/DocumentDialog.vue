@@ -6,7 +6,7 @@
     :max-width="width"
   >
     <v-card>
-      <Document ref="refDoc"></Document>
+      <Document ref="refDoc" fmtUrl printable></Document>
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn color="blue darken-1" text @click="close()"> Cerrar</v-btn>
@@ -16,7 +16,6 @@
 </template>
 
 <script>
-import { mapMutations, mapActions, mapState } from "vuex";
 import Document from "./Document";
 export default {
   props: {
@@ -36,7 +35,7 @@ export default {
     open(url) {
       this.showModal = true;
       this.$nextTick(() => {
-        this.$refs.refDoc.open(url);
+        this.$refs.refDoc.setUrl(url);
       });
     },
     close() {

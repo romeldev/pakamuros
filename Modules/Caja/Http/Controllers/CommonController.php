@@ -8,7 +8,7 @@ use App\Models\Paciente;
 use App\Models\Parametros;
 use App\Models\TipoFinanciamiento;
 use App\Services\ServicePersonData;
-use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Illuminate\Routing\Controller;
@@ -115,8 +115,8 @@ class CommonController extends Controller
     {
         //SOLO PARA RECETAS QUE NO SON DE FARMACIA
         $idReceta = $request->idReceta;
-        $receta = Receta::with(['estado', 'puntoCarga', 'atencion.paciente', 'detalles' => function ($q) {
-            $q->where('idEstadoDetalle', 1)->with('itemServ');
+        $receta = RecetaServ::with(['estado', 'puntoCarga', 'atencion.paciente', 'detalles' => function ($q) {
+            $q->where('idEstadoDetalle', 1)->with('item');
         }])->find($idReceta);
         //dd($receta->toArray());
         if ($receta) {
@@ -135,11 +135,11 @@ class CommonController extends Controller
     public function getRecetasPedientesPago(Request $request)
     {
         //SOLO PARA RECETAS QUE NO SON DE FARMACIA
-        $query = Receta::where('IdPuntoCarga', '!=', 5)->where('idEstado', 1)
+        $query = RecetaServ::where('IdPuntoCarga', '!=', 5)->where('idEstado', 1)
             ->whereDate('FechaReceta', '>=', $request->date_start)
             ->whereDate('FechaReceta', '<=', $request->date_end)
             ->with(['estado', 'puntoCarga', 'atencion.paciente', 'detalles' => function ($q) {
-                $q->where('idEstadoDetalle', 1)->with('itemServ');
+                $q->where('idEstadoDetalle', 1)->with('item');
             }])->orderBy('FechaReceta', 'desc');
 
         isset($request->historiaClinica) && $query->whereHas('atencion.paciente', function ($q) use ($request) {

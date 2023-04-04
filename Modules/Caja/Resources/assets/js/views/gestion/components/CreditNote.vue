@@ -1,19 +1,5 @@
 <template>
     <div class="row">
-        <template v-if="haveCreditNote">
-            <div class="col-9">
-                <v-tabs v-model="tab" center-active>
-                    <v-tab>FORMATO (80MM)</v-tab>
-                    <v-tab>FORMATO (50MM)</v-tab>
-                    <v-tab v-show="false">FORMATO (50MM)</v-tab>
-                </v-tabs>
-            </div>
-            <div class="col-3">
-                <v-btn outlined color="primary" @click="print()">
-                    <v-icon>mdi-printer</v-icon>IMPRIMIR
-                </v-btn>
-            </div>
-        </template>
         <template v-if="showForm">
             <div class="col-md-6">
                 <div class="row mt-4">
@@ -34,7 +20,7 @@
             </div>
         </template>
         <div :class="!showForm ? 'col-12' : 'col-md-6'">
-            <Document ref="refCDoc" hidenHeader></Document>
+            <Document ref="refCDoc" :printable="haveCreditNote"></Document>
         </div>
     </div>
 </template>
@@ -79,7 +65,6 @@ export default {
             },
         },
         fmt() {
-            console.log(this.tab);
             return this.tab == 0 ? "ticket" : "ticket_50";
         },
         url() {
@@ -98,7 +83,7 @@ export default {
     watch: {
         tab() {
             console.log(this.url);
-            this.$refs.refCDoc?.open(this.url);
+            this.$refs.refCDoc?.setUrl(this.url);
         },
     },
     created() {
@@ -109,11 +94,11 @@ export default {
     },
     methods: {
         ...mapMutations({
-            setDefaultPrinterFormat: "caja/config/SET_DEFAULT_PRINTER_FORMAT",
+            setDefaultPrinterFormat: "caja/config/SET_DEF_PRINT_FMT",
         }),
         open(url) {
             this.$nextTick(() => {
-                this.$refs.refCDoc.open(url);
+                this.$refs.refCDoc.setUrl(url);
             });
         },
         clear() {
@@ -130,7 +115,7 @@ export default {
                 } else {
                     url = `/caja/document/print/${document.IdComprobantePago}/70`;
                 }
-                this.$refs.refCDoc.open(url);
+                this.$refs.refCDoc.setUrl(url);
             });
         },
         emitirNotaCredito() {
@@ -145,7 +130,7 @@ export default {
                         .then(({ data }) => {
                             this.$store.dispatch("SHOW_SUCCESS", "Nota de crédito emitida correctamente");
                             this.document = data;
-                            this.$refs.refCDoc.open(data.NotaCreditoUrl);
+                            this.$refs.refCDoc.setUrl(data.NotaCreditoUrl);
                             this.$emit("event:succes", data);
                         })
                         .catch((error) => {

@@ -1,6 +1,6 @@
 <template>
-    <v-dialog v-model="showModal" :persistent="persistent" :fullscreen="fullscreen" :max-width="width">
-        <v-card>
+    <v-dialog v-model="showModal" :persistent="persistent" :fullscreen="fullscreen">
+        <v-card :width="width">
             <v-card-title class="text-h5">{{ title }}</v-card-title>
             <v-card-text>
                 <CreditNote ref="refForm" @event:succes="handleComprobante" />
@@ -18,7 +18,7 @@ import CreditNote from "./CreditNote";
 export default {
     props: {
         title: { type: String, default: "" },
-        width: { type: String, default: "200mm" },
+        width: { type: String, default: "50rem" },
         height: { type: String, default: "32rem" },
         fullscreen: { type: Boolean, default: false },
         persistent: { type: Boolean, default: true },
