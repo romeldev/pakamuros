@@ -72,7 +72,7 @@ export default {
                     return item.name
                 });
             } catch (error) {
-                this.$store.dispatch('notification/error', error);
+                this.$store.dispatch('notification/SHOW_ERROR', error);
             }
         },
         save() {
@@ -83,7 +83,7 @@ export default {
             this.form.post(url)
                 .then(({ data }) => {
                     this.$emit('event:saved', data);
-                    this.$store.dispatch('notification/success', 'Registro guardado correctamente');
+                    this.$store.dispatch('notification/SHOW_SUCCESS', 'Registro guardado correctamente');
                     this.close();
                 })
                 .catch(error => {
