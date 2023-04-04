@@ -11,8 +11,8 @@
                     :IdPuntoCarga="this.form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     @click:row="handleBuscar"
-
                     title="Farmacia"
+                    v-if="readonly==false"
                 />
 
                 <v-spacer></v-spacer>
@@ -39,6 +39,7 @@
                                 'input-invalid': form.errors.has(`Detalles.${index}.IdDiagnostico`)
                             }"
                             :title="form.errors.get(`Detalles.${index}.IdDiagnostico`) || '' "
+                            :disabled="readonly"
                         >
                             <option :value="null">Select</option>
                             <option
@@ -53,7 +54,7 @@
 
                     <!-- Hay -->
                     <template v-slot:[`item.Hay`]="{ item }" >
-                        <input type="checkbox" v-model="item.Hay" tabindex="-1">
+                        <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly">
                     </template>
 
                     <!-- IdVia -->
@@ -64,6 +65,7 @@
                                 'input-cell': true,
                                 'input-invalid': form.errors.has(`Detalles.${index}.IdVia`)
                             }"
+                            :disabled="readonly"
                         >
                             <option :value="null">Select</option>
                             <option
@@ -84,6 +86,7 @@
                                 'input-invalid': form.errors.has(`Detalles.${index}.IdDosis`)
                             }"
                             @change="calcularCantidad(item)"
+                            :disabled="readonly"
                         >
                             <option :value="null">Select</option>
                             <option
@@ -104,6 +107,7 @@
                                 'input-invalid': form.errors.has(`Detalles.${index}.IdFrecuencia`)
                             }"
                             @change="changeFrecuencia(item)"
+                            :disabled="readonly"
                         >
                             <option
                                 v-for="(x, key) in meta.frecuencias"
@@ -132,12 +136,13 @@
                                 'input-invalid': form.errors.has(`Detalles.${index}.Cantidad`)
                             }"
                             :title="form.errors.get(`Detalles.${index}.Cantidad`) || '' "
+                            :disabled="readonly"
                         >
                     </template>
 
                     <!-- Actions -->
                     <template v-slot:[`item.actions`]="{ item, index }" >
-                        <v-btn @click="removeItem(item, index )" icon small tabindex="-1">
+                        <v-btn @click="removeItem(item, index )" icon small tabindex="-1" v-if="!readonly">
                             <v-icon small>mdi-delete</v-icon>
                         </v-btn>
                     </template>
@@ -255,16 +260,6 @@ export default {
             },
             metaLoaded: false,
             loadingMeta: false,
-
-            frecuencias: [
-                { Descripcion: '---', Factor: null },
-                { Descripcion: 'C/ 2 Horas', Factor: 2 },
-                { Descripcion: 'C/ 4 Horas', Factor: 4 },
-                { Descripcion: 'C/ 6 Horas', Factor: 6 },
-                { Descripcion: 'C/ 8 Horas', Factor: 8 },
-                { Descripcion: 'C/ 12 Horas', Factor: 12 },
-                { Descripcion: 'C/ 24 Horas', Factor: 24 },
-            ],
         }
     },
 
@@ -275,6 +270,10 @@ export default {
 
         _puntoCarga() {
             return this.puntosOrdenesMedicas.find(x => x.IdPuntoCarga == this.form.IdPuntoCarga) || {}
+        },
+
+        readonly(){
+            return ['delete', 'show'].includes(this.action)
         }
     },
 
@@ -282,16 +281,14 @@ export default {
         'form.Detalles': {
             deep: true,
             handler(Detalles) {
-                Detalles.map(detalle => {
-
-                    const factor = this.frecuencias.find(x => x.Descripcion == detalle.Frecuencia)?.Factor
-
-                    if(factor) {
-                        detalle.Cantidad = detalle.IdDosis * (24/factor)
-                    }else {
-                        // detalle.Cantidad = 0
-                    }
-                })
+                // Detalles.map(detalle => {
+                //     const factor = this.frecuencias.find(x => x.Descripcion == detalle.Frecuencia)?.Factor
+                //     if(factor) {
+                //         detalle.Cantidad = detalle.IdDosis * (24/factor)
+                //     }else {
+                //         // detalle.Cantidad = 0
+                //     }
+                // })
             }
         }
     },
@@ -410,7 +407,7 @@ export default {
             this.action = action
             this.index = index
 
-            console.log('openForm', item)
+            console.log('action', this.action)
             this.form.fill(item)
 
             if(!this.loadedMeta){

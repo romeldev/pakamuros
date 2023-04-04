@@ -1,11 +1,7 @@
 <template>
     <v-card class="mt-3 pa-3 mx-auto" width="500" outlined  >
 
-        <IframeConsultaSIS  show-open-btn ref="IframeConsultaSIS"/>
-
         <v-btn @click="clickPlay()" :loading="playing">play</v-btn>
-
-
 
 
         <v-text-field dense outlined
@@ -49,10 +45,6 @@ export default {
             this.$toast('info', `Nuevo triaje registrado. Codigo: ${data.IdTriaje}`, {
                 timeout: 5000,
             })
-        })
-
-        this.$nextTick( () => {
-            this.$refs.IframeConsultaSIS.openForm()
         })
     },
 
