@@ -41,9 +41,10 @@ export default {
                 { value: "60", text: "60MM" },
             ]
         },
+        url: { type: String, required: true },
     },
     data: () => ({
-        url: null,
+        //url: null,
     }),
     computed: {
         ...mapState({
@@ -69,9 +70,6 @@ export default {
             setDefPrintFmt: "caja/config/SET_DEF_PRINT_FMT",
             setPrinterConfig: "SET_CONFIG"
         }),
-        setUrl(url) {
-            this.url = url;
-        },
         print() {
             let printName = this.impresoraDefault;
             var baseUrl = window.location.origin;
