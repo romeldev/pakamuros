@@ -97,6 +97,7 @@ export default {
     },
     watch: {
         tab() {
+            console.log(this.url);
             this.$refs.refCDoc?.open(this.url);
         },
     },
