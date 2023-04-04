@@ -331,7 +331,7 @@
       :ordenId="idOrdenSelected"
     />
     <LabForm ref="LabFormRef"></LabForm>
-    <PDFViewer ref="pdfViewer"></PDFViewer>
+    <PDFDialog ref="pdfDialog"></PDFDialog>
   </v-card>
 </template>
 
@@ -736,7 +736,7 @@ export default {
     },
     verReporte(item) {
       let url = `/laboratorio/orden/resultado/exportar/${item.IdOrdenLaboratorio}?onlyview=1`;
-      this.$refs.pdfViewer.openForm(url);
+      this.$refs.pdfDialog.openForm(url);
     },
     downloadInformePaciente(item) {
       this.showFormPersonaRecoge = true;

@@ -33,9 +33,9 @@ class RecetaDetalleResource extends JsonResource
             'DocumentoDespacho'     => needle($this->detalleItem)->DocumentoDespacho,
             //BIEN
             'IdProducto'            => $this->idItem,
-            'Codigo'                => needle($this->itemServ)->Codigo,
+            'Codigo'                => needle($this->item)->Codigo,
             'Cantidad'              => (int)$this->CantidadPedida,
-            'Nombre'                => needle($this->itemServ)->Nombre,
+            'Nombre'                => needle($this->item)->Nombre,
         ];
     }
 }

@@ -16,7 +16,8 @@ use Illuminate\Support\Facades\DB;
 use Jenssegers\Agent\Agent;
 
 
-function imgB64($path){
+function imgB64($path)
+{
 
     $contents = file_get_contents($path);
 
@@ -64,7 +65,7 @@ if (!function_exists('paginate')) {
 }
 
 if (!function_exists('mpdfclass')) {
-    function mpdfclass($config = [], $style=true)
+    function mpdfclass($config = [], $style = true)
     {
         return new MPDFClass($config, $style);
     }
@@ -85,7 +86,7 @@ if (!function_exists('getDatosEncabezadoPdf')) {
         $cabecera["direccion"]              = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 206")[0]->ValorTexto;
         $cabecera["telefono"]              = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 207")[0]->ValorTexto;
         $cabecera["ruc"]                    = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 339")[0]->ValorTexto;
-        $cabecera["usuario"]                = auth()->user()->FullName;
+        $cabecera["usuario"]                = optional(auth()->user())->FullName;
         return (object) $cabecera;
     }
 }
@@ -148,11 +149,11 @@ function deviceName()
     // return request()->header('User-Agent');
     $agent = new Agent();
     // dd($agent->device(), $agent->platform(), $agent->browser());
-    return $agent->platform().' - '.request()->ip();
+    return $agent->platform() . ' - ' . request()->ip();
 }
 
 if (!function_exists('auditoria')) {
-    function auditoria($Tabla, $IdRegistro, $Accion, $Observaciones=null, $IdListItem=null, $IdEmpleado=null, $NombrePc=null)
+    function auditoria($Tabla, $IdRegistro, $Accion, $Observaciones = null, $IdListItem = null, $IdEmpleado = null, $NombrePc = null)
     {
         return CommonAuditoria::registrar($Tabla, $IdRegistro, $Accion, $Observaciones, $IdListItem, $IdEmpleado, $NombrePc);
     }
@@ -188,7 +189,7 @@ if (!function_exists('commonExport')) {
 if (!function_exists('formatMoney')) {
     function formatMoney($value)
     {
-        $value = $value ? number_format($value, 2,'.','') : $value;
+        $value = $value ? number_format($value, 2, '.', '') : $value;
         return (float)$value;
     }
 }
@@ -206,7 +207,7 @@ if (!function_exists('formatMoneyToLetter')) {
         //completed with 2 digits
         $decimal = str_pad($decimal, 2, '0', STR_PAD_LEFT);
         //upper case all letters
-        return strtoupper($f->format($value)) ." CON $decimal/100";
+        return strtoupper($f->format($value)) . " CON $decimal/100";
     }
 }
 
@@ -247,10 +248,10 @@ if (!function_exists('decimalToFractions')) {
 
 
 if (!function_exists('htmlStyle')) {
-    function htmlStyle($array=[])
+    function htmlStyle($array = [])
     {
         $styles = "";
-        foreach($array as $key => $value){
+        foreach ($array as $key => $value) {
             $styles .= "$key: $value; ";
         }
 

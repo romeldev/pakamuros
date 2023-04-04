@@ -2,6 +2,7 @@ import store from '../config/store/'
 export default {
     install(Vue, options) {
         Vue.prototype.barItem = function (value) {
+            if (!value) { return true; }
             const ObPermissions = store.getters.GET_ITEMS;
             var permissions = [];
             for (var i = 0; i < ObPermissions.length; i++) {

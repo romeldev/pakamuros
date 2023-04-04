@@ -3,6 +3,7 @@ export default {
     state: () => ({
         loading: false,
         IdGestionCaja: null,
+        ImpresoraDefault: null,
         IdTurno: null,
         IdCaja: null,
         IdTipoComprobante: null,
@@ -31,6 +32,9 @@ export default {
             state.IdGestionCaja = value.IdGestionCaja;
             state.IdTurno = value.IdTurno;
             state.IdCaja = value.IdCaja;
+        },
+        SET_IMPRESION_DEFAULT(state, value) {
+            state.ImpresoraDefault = value;
         }
     },
     actions: {
@@ -44,6 +48,7 @@ export default {
                 commit("SET_ID_CAJA", data.IdCaja);
                 commit("SET_ID_TIPO_COMPROBANTE", data.IdTipoComprobante);
                 commit("SET_DOCUMENTOS", data.documentos);
+                commit("SET_IMPRESION_DEFAULT", data.ImpresoraDefault);
                 commit("SET_LOADING", false);
                 return data;
             } catch (error) {
@@ -82,6 +87,9 @@ export default {
         },
         GET_LOADING(state) {
             return state.loading;
+        },
+        GET_IMPRESORA_DEFAULT(state) {
+            return state.ImpresoraDefault;
         }
     }
 }
