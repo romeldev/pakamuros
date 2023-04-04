@@ -4,7 +4,10 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\SIGH\Models\Common\Alta;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\AtencionEmergencia;
+use App\SIGH\Models\Maestra\ClasificacionDx;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Negocios\AltaAdmin;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -15,6 +18,7 @@ use Modules\Emergencia\Http\Requests\AtencionEmergenciaRequest;
 use Modules\Emergencia\Http\Requests\PreAltaRequest;
 use Modules\Emergencia\Http\Resources\ConsultaEmergenciaResource;
 use Modules\Emergencia\Http\Resources\AtencionAltaResource;
+use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Emergencia\Http\Resources\AtencionEnRecetaResource;
 use Modules\Emergencia\Http\Resources\AtencionFormResource;
 use Modules\Emergencia\Http\Resources\AtencionInfoEvoResource;
@@ -25,6 +29,8 @@ use Modules\Emergencia\Http\Resources\EstanciaEvolucionResource;
 use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
 use Modules\Emergencia\Http\Resources\IngresoFullResource;
 use Modules\Emergencia\Http\Resources\PreAltaResource;
+use Modules\Emergencia\Models\Triaje;
+use Modules\Emergencia\Models\TriajeDiagnostico;
 
 class AtencionController extends Controller
 {
@@ -302,5 +308,68 @@ class AtencionController extends Controller
         $pdf->setOption('footer-html', $viewFooter);
         $pdf->loadHTML($view);
         return $pdf->inline();
+    }
+
+    public function updateTriaje(Request $request, Atencion $atencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $subClasificacionesDx = SubClasificacionDx::all();
+
+            // Actualiza diagnosticos de ingreso
+            $diagnosticosIngreso = collect($request->diagnosticos)->map(function($row) use($subClasificacionesDx) {
+                $subClasificacionDx = $subClasificacionesDx->firstWhere('IdSubclasificacionDx', $row['IdSubclasificacionDx']);
+                return new AtencionDiagnostico([
+                    'IdClasificacionDx' => $subClasificacionDx->IdClasificacionDx,
+                    'IdDiagnostico' => $row['IdDiagnostico'],
+                    'IdSubclasificacionDx' => $row['IdSubclasificacionDx'],
+                    'idordenDx' => $row['IdOrdenDx'],
+                    // 'labConfHIS' => null,
+                    // 'GrupoHIS' => 0,
+                    // 'SubGrupoHIS' => 0,
+                ]);
+            });
+
+
+            dd($diagnosticosIngreso->toArray());
+
+            $atencion->diagnosticosIngreso()->delete();
+            $atencion->diagnosticosIngreso()->saveMany($diagnosticosIngreso);
+
+
+            $atencion->load([
+                'DiagnosticosIngreso.Diagnostico',
+                'DiagnosticosIngreso.SubClasificacionDx',
+                'DiagnosticosIngreso.OrdenDx',
+            ]);
+
+            $data['diagnosticosIngreso'] = AtencionDiagnosticoResource::collection($atencion->DiagnosticosIngreso);
+
+            return response()->json(['data' => $data]);
+
+
+
+            // Actualiza diagnosticos del triaje
+            $triaje = $request->IdTriaje? Triaje::find($request->IdTriaje): null;
+            if($triaje) {
+                $diagnosticosTriaje = collect($request->diagnosticos)->map(function($row) use($subClasificacionesDx) {
+                    return new TriajeDiagnostico([
+                        'IdDiagnostico' => $row['IdDiagnostico'],
+                        'IdSubclasificacionDx' => $row['IdSubclasificacionDx'],
+                        'IdOrdenDx' => $row['IdOrdenDx'],
+                    ]);
+                });
+                $triaje->triajeDiagnosticos()->delete();
+                $triaje->triajeDiagnosticos()->saveMany($diagnosticosTriaje);
+            }
+
+
+
+
+            DB::connection('sigh')->commit();
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 }

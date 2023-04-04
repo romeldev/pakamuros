@@ -29,6 +29,18 @@
                 </v-col>
                 <v-col cols="12">
                     <v-row>
+                        <!-- IdTriaje -->
+                        <v-col cols="12" sm="6" md="4">
+                            <v-text-field dense
+                                type="search"
+                                label="Codigo Triaje"
+                                v-model="form.IdTriaje"
+                                hide-details="auto"
+                                :error="form.errors.has('IdTriaje')"
+                                :error-messages="form.errors.get('IdTriaje')"
+                                @search="onSearch()"
+                            ></v-text-field>
+                        </v-col>
                         <!-- IdIngreso -->
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense
@@ -226,6 +238,7 @@ export default {
 
             form: new Form({
                 IdIngreso: null,
+                IdTriaje: null,
                 NroDocumento: null,
                 ApellidosNombres: null,
                 IdServicioTriaje: null,

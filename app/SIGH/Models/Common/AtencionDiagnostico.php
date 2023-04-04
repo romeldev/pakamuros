@@ -31,6 +31,8 @@ class AtencionDiagnostico extends ModelSIGH {
         'idordenDx' => 'integer',
     ];
 
+    // protected $attributes
+
     public function diagnostico()
     {
         return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico')->withDefault();

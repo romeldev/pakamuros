@@ -10,6 +10,7 @@
                     :IdPuntoCarga="form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     @click:row="handleBuscar"
+                    v-if="readonly==false"
                 />
 
                 <v-spacer></v-spacer>
@@ -36,6 +37,7 @@
                                 'input-invalid': form.errors.has(`Detalles.${index}.IdDiagnostico`)
                             }"
                             :title="form.errors.get(`Detalles.${index}.IdDiagnostico`) || '' "
+                            :disabled="readonly"
                         >
                             <option :value="null">Select</option>
                             <option
@@ -57,6 +59,7 @@
                                 'input-invalid': form.errors.has(`Detalles.${index}.Cantidad`)
                             }"
                             :title="form.errors.get(`Detalles.${index}.Cantidad`) || '' "
+                            :disabled="readonly"
                         >
                     </template>
 
@@ -69,12 +72,13 @@
                                 'input-invalid': form.errors.has(`Detalles.${index}.Observaciones`)
                             }"
                             placeholder="..."
+                            :disabled="readonly"
                         />
                     </template>
 
                     <!-- Actions -->
                     <template v-slot:[`item.actions`]="{ item, index }" >
-                        <v-btn @click="removeItem(item, index )" icon small tabindex="-1">
+                        <v-btn @click="removeItem(item, index )" icon small tabindex="-1" v-if="!readonly">
                             <v-icon small>mdi-delete</v-icon>
                         </v-btn>
 
@@ -199,7 +203,11 @@ export default {
 
         _puntoCarga() {
             return this.puntosOrdenesMedicas.find(x => x.IdPuntoCarga == this.form.IdPuntoCarga) || {}
-        }
+        },
+
+        readonly(){
+            return ['delete', 'show'].includes(this.action)
+        },
     },
 
     methods: {

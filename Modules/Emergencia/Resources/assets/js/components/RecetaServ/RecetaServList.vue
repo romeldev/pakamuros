@@ -72,7 +72,7 @@
                                 <v-list-item-title>Ticket</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
-                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                                <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>

@@ -19,6 +19,7 @@ class IngresoController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'Fecha' => 'date',
+            'IdTriaje' => 'nullable|integer',
             'IdIngreso' => 'nullable|integer',
             'NroDocumento' => 'nullable|integer',
         ]);
@@ -39,7 +40,9 @@ class IngresoController extends Controller
             return $query->where('IdServicioTriaje', $request->IdServicioTriaje);
         })
         ->when($request->IdTriaje, function($query) use($request){
-            return $query->where('IdTriaje', $request->IdTriaje);
+            return $query->whereHas('Triaje', function($query) use($request) {
+                return $query->where('IdTriaje', $request->IdTriaje);
+            });
         })
         ->when($request->IdIngreso, function($query) use($request){
             return $query->where('IdIngreso', $request->IdIngreso);

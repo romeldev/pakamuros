@@ -88,11 +88,11 @@ export default {
         form: { type: Object },
         ordenesDx: { type: Array, default: () => [] },
         subclasificacionesDx: { type: Array, default: () => [] },
+        title: { type: String, default: 'DIAGNOSTICOS' },
     },
 
     data() {
         return {
-            title: 'DIAGNOSTICOS',
             loading: false,
 
             headers: [

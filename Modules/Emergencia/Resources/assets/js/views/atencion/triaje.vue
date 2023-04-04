@@ -110,14 +110,35 @@
 
                     </v-row>
                 </v-col>
+
+                <v-col cols="12">
+                    <TriajeDiagnosticos
+                        :form="form2"
+                        :subclasificacionesDx="subclasificacionesDx"
+                        :ordenesDx="ordenesDx"
+                        title="DIAGNOSTICOS DE INGRESO"
+                    />
+                </v-col>
             </v-row>
         </v-card-text>
+
+        <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn @click="onSubmit()">Guardar</v-btn>
+        </v-card-actions>
     </v-card>
         <!-- MotivoAtencion: {{ triaje.MotivoConsulta }} <br> -->
 </template>
 
 <script>
+import { mapState } from 'vuex'
+import TriajeDiagnosticos from './../../components/Ingreso/TriajeDiagnosticos.vue'
+
 export default {
+    components: {
+        TriajeDiagnosticos,
+    },
+
     data() {
         return {
             loading: false,
@@ -125,6 +146,19 @@ export default {
                 IdIngreso: null,
                 triaje: {},
                 sv: {},
+            }),
+
+            form2: new Form({
+                IdTriaje: null,
+                // IdIngreso: null,
+                // IdEmpleado: null,
+                // TipoAtencion: null,
+                // IdServicio: null,
+                // IdCama: null,
+                // IdTipoGravedad: null,
+                // IdCausaExternaMorbilidad: null,
+                // MotivoConsulta: null,
+                diagnosticos: [],
             }),
 
             headers: [
@@ -137,7 +171,36 @@ export default {
     },
 
     mounted() {
-        this.getData()
+        // asignar los diagnosticos de ingreso al triaje
+        this.form2.IdTriaje = this.atencion.Triaje?.IdTriaje
+        this.form2.diagnosticos = this.diagnosticosIngreso.map(x => {
+            return {
+                IdDiagnostico: x.IdDiagnostico,
+                CodigoDiagnostico: x.Codigo,
+                Diagnostico: x.Diagnostico,
+                IdSubclasificacionDx: x.IdSubClasificacionDx,
+                IdOrdenDx: x.IdOrdenDx
+            }
+        })
+
+        console.log(this.form2.data())
+
+
+        // this.getData()
+    },
+
+    computed: {
+        ...mapState({
+            atencion: state => state.emergencia.atencion.atencion,
+            diagnosticos: state => state.emergencia.atencion.diagnosticos,
+            ordenesDx: state => state.repo.maestras.ordenesDx,
+            subclasificacionesDx: state => state.repo.maestras.subclasificacionesDx.filter(x => x.IdClasificacionDx==2), // ingreso emer-hosp
+            
+        }),
+
+        diagnosticosIngreso() {
+            return this.diagnosticos.filter(diagnostico =>  diagnostico.IdClasificacionDx == 2)
+        }
     },
 
     methods: {
@@ -152,7 +215,25 @@ export default {
             } finally {
                 this.loading = false
             }
-        }
+        },
+
+
+        async onSubmit() {
+            try {
+                this.saving = true
+                this.form.clear()
+
+                const method = 'PUT'
+                const url = `/emergencia/atenciones/${this.atencion.IdAtencion}/triaje`
+                const { data } = await this.form2.submit(method, url)
+
+                console.log('sincronizar con la tienda de atencion')
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
     }
 }
 </script>
