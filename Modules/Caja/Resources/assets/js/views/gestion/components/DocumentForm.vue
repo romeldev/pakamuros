@@ -173,7 +173,7 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn color="primary" @click="save()"> GUARDAR</v-btn>
+                <v-btn color="primary" @click="save()" :loading="form.busy"> GUARDAR</v-btn>
             </v-card-actions>
         </v-card>
         <ModalOrdenesPendientes ref="mdlOrdenPendRef" @click:row="handleOrdenPendiente"></ModalOrdenesPendientes>

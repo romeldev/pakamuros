@@ -1,50 +1,149 @@
 <template>
-    <v-dialog v-model="showModal" :persistent="persistent" :fullscreen="fullscreen">
-        <v-card :width="width">
-            <v-card-title class="text-h5">{{ title }}</v-card-title>
+    <v-dialog v-model="showModal" width="80rem">
+        <v-card>
+            <v-fab-transition>
+                <v-btn color="error" fab small dark top right absolute @click="close()" :loading="form.busy">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-fab-transition>
+            <v-card-title>FORMULARIO NOTA CREDITO</v-card-title>
             <v-card-text>
-                <CreditNote ref="refForm" @event:succes="handleComprobante" />
+                <v-row>
+                    <template v-if="showForm">
+                        <v-col cols="6">
+                            <v-row>
+                                <v-col cols="12">
+                                    <v-select v-model="form.IdTipoNota" outlined hide-details="auto"
+                                        :items="opcionesTipoNota" label="Tipo Nota Crédito"></v-select>
+                                </v-col>
+                                <v-col cols="12">
+                                    <v-textarea v-model="form.motivoNota" outlined hide-details="auto" rows="6"
+                                        label="Motivo de Nota Crédito"></v-textarea>
+                                </v-col>
+                                <v-col cols="12" class="text-right">
+                                    <v-btn color="primary" @click="emitirNotaCredito()" :loading="form.busy">
+                                        Emitir Nota Crédito
+                                    </v-btn>
+                                </v-col>
+                            </v-row>
+                        </v-col>
+                    </template>
+                    <v-col :cols="showForm ? 6 : 12">
+                        <Document v-if="url" ref="refCDoc" :printable="haveCreditNote" :url="url"></Document>
+                    </v-col>
+                </v-row>
             </v-card-text>
-            <v-card-actions>
-                <v-spacer></v-spacer>
-                <v-btn color="error" text @click="close()"> Cerrar</v-btn>
-            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
 
 <script>
-import CreditNote from "./CreditNote";
+import Document from "./Document";
+import { mapGetters, mapMutations, mapState } from "vuex";
 export default {
-    props: {
-        title: { type: String, default: "" },
-        width: { type: String, default: "50rem" },
-        height: { type: String, default: "32rem" },
-        fullscreen: { type: Boolean, default: false },
-        persistent: { type: Boolean, default: true },
-    },
     components: {
-        CreditNote,
+        Document,
     },
     data: () => ({
+        opcionesTipoNota: [],
+        factFmtOptions: [
+            { value: "80", text: "80MM" },
+            { value: "70", text: "50MM" },
+            { value: "60", text: "50MM" },
+        ],
         showModal: false,
+        form: new Form({
+            IdTipoNota: null,
+            motivoNota: null,
+            IdComprobantePago: null,
+            IdGestionCaja: null,
+        }),
+        document: {},
     }),
+    computed: {
+        ...mapState({
+            defPrintFmt: (state) => state.caja.config.defPrintFmt,
+        }),
+        ...mapGetters({
+            idGestionCaja: "caja/opening/GET_ID_GESTION_CAJA",
+        }),
+        showForm() {
+            return !this.document.NotaCreditoUrl && this.idGestionCaja;
+        },
+        haveCreditNote() {
+            return this.document.NotaCreditoUrl ? true : false;
+        },
+        fmt() {
+            return this.defPrintFmt == 80 ? "ticket" : "ticket_50";
+        },
+        url() {
+            let url;
+            if (this.document.IdComprobantePago) {
+                if (this.document.NotaCreditoUrl) {
+                    url = this.document.NotaCreditoUrl + `/${this.fmt}`;
+                } else {
+                    var baseUrl = window.location.origin;
+                    url = `${baseUrl}/caja/document/print/${this.document.IdComprobantePago}/${this.defPrintFmt}`;
+                }
+            }
+            return url;
+        }
+    },
+    created() {
+        this.opcionesTipoNota = [
+            { value: "06", text: "Devolución total" },
+            { value: "01", text: "Anulación de la operación" },
+        ];
+    },
     methods: {
+        ...mapMutations({
+            setDefaultPrinterFormat: "caja/config/SET_DEF_PRINT_FMT",
+        }),
         open(data) {
             this.showModal = true;
             this.$nextTick(() => {
-                this.$refs.refForm.buscarComprobante(data);
+                this.document = data;
+                this.form.IdComprobantePago = data.IdComprobantePago;
             });
         },
         close() {
+            this.form.reset();
+            this.form.clear();
+            this.document = {};
             this.showModal = false;
         },
-        handleComprobante(data) {
-            this.$emit("event:succes", data);
-            this.$refs.refForm.clear();
+        emitirNotaCredito() {
+            this.$store.dispatch("SHOW_CONFIRM", {
+                title: "¿Está seguro de emitir la nota de crédito?",
+                message: "Esta acción no se puede deshacer",
+                callback: () => {
+                    this.form.IdGestionCaja = this.idGestionCaja;
+                    this.form
+                        .post("/caja/document/registrar-notacredito")
+                        .then(({ data }) => {
+                            this.$store.dispatch("SHOW_SUCCESS", "Nota de crédito emitida correctamente");
+                            this.document = data;
+                            this.$emit("event:succes", data);
+                        })
+                        .catch((error) => {
+                            this.$store.dispatch("SHOW_ERROR", error);
+                        });
+                },
+            });
+        },
+        print() {
+            let printName = this.$store.getters["caja/opening/GET_IMPRESORA_DEFAULT"];
+            let url = this.url;
+            this.$store.dispatch('printserver/open', { url, printName })
+            this.$emit("printed");
         },
     },
 };
 </script>
 
-<style></style>
+<style scoped>
+.v-btn--fab.v-size--small.v-btn--absolute.v-btn--top {
+    top: 5px;
+    right: 1px;
+}
+</style>
