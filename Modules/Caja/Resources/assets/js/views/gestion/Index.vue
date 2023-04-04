@@ -169,7 +169,8 @@ export default {
         }),
         openDoc(data) {
             //window.open(`/caja/document/${data.IdComprobantePago}`, '_blank');
-            let url = `/caja/document/print/${data.IdComprobantePago}`;
+            var baseUrl = window.location.origin;
+            let url = `${baseUrl}/caja/document/print/${data.IdComprobantePago}`;
             this.$refs.docRef.open(url);
         },
         openOpeningForm() {
