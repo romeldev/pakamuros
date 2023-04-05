@@ -4,4 +4,39 @@ export default [
         name: "enfermeria.camas",
         component: require('@moduleEnfermeria/views/camas').default,
     },
+
+    {
+        path: "/spa/enfermeria/atenciones",
+        name: "enfermeria.atenciones",
+        component: require('@moduleEnfermeria/views/atenciones').default,
+    },
+
+
+    // ANTENCION
+    {
+        path: "/spa/enfermeria/atencion/:id",
+        component: require('@moduleEnfermeria/views/atencion/index').default,
+        children: [
+            {
+                path: "",
+                redirect: "signos",
+                name: "enfermeria.atencion.index",
+            },
+            {
+                path: "signos",
+                name: "enfermeria.atencion.signos",
+                component: require('@moduleEnfermeria/views/atencion/signos').default,
+            },
+            {
+                path: "visitas",
+                name: "enfermeria.atencion.visitas",
+                component: require('@moduleEnfermeria/views/atencion/visitas').default,
+            },
+            {
+                path: "evoluciones",
+                name: "enfermeria.atencion.evoluciones",
+                component: require('@moduleEnfermeria/views/atencion/evoluciones').default,
+            },
+        ]
+    },
 ];

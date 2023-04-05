@@ -33,13 +33,15 @@ use Modules\Caja\Models\EstadoFacturacion;
 use Modules\Emergencia\Events\NuevoTriaje;
 use Modules\Emergencia\Http\Resources\EstanciaEvolucionResource;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Enfermeria\Models\SignoVital;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $triaje = Triaje::find('2754');
-        GenericEvent::dispatch('auth', 'nuevo-triaje', $triaje);
+        $x = SignoVital::all();
+
+        dd($x->toArray());
     }
 
     public function examenesImagens()

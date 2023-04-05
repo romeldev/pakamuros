@@ -58,6 +58,10 @@ router.beforeEach(async (to, from, next) => {
             const IdAtencion = parseInt(to.params.id)
             await store.dispatch('emergencia/atencion/getAtencion', IdAtencion)
             next();
+        }else if(to.name.includes('enfermeria.atencion.')){
+            const IdAtencion = parseInt(to.params.id)
+            await store.dispatch('emergencia/atencion/getAtencion', IdAtencion)
+            next();
         }else {
             // console.log('reset atencion y evolucion')
             store.dispatch('emergencia/atencion/resetState')
