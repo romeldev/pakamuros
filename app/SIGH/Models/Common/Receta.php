@@ -92,4 +92,9 @@ class Receta extends ModelSIGH {
     {
         return $this->belongsTo(Evolucion::class, 'IdEvolucion', 'IdEvolucion');
     }
+
+    public function detalles()
+    {
+        return $this->hasMany(RecetaDetalle::class, 'idReceta', 'idReceta');
+    }
 }

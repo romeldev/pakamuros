@@ -72,8 +72,7 @@ export default {
         }),
         print() {
             let printName = this.impresoraDefault;
-            var baseUrl = window.location.origin;
-            let url = `${baseUrl}${this.url_formatted}`;
+            let url = this.url_formatted;
             this.$store.dispatch('printserver/open', { url, printName })
             this.$emit("printed");
         },

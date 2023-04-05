@@ -44,7 +44,7 @@
                 </template>
             </CSlimDataTable>
         </v-card-text>
-        <PrinterForm ref="printerFormRef" :api="apiResource"></PrinterForm>
+        <PrinterForm ref="printerFormRef" :api="apiResource" @event:saved="getRecords()"></PrinterForm>
     </v-card>
 </template>
 

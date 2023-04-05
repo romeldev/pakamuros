@@ -6,6 +6,7 @@ use App\Models\Admision\FacturacionCuentaAtencion;
 use App\Models\Admision\TipoAlta;
 use App\Models\Admision\TipoEdad;
 use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Maestra\OrigenAtencion;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Hospitalizacion\Entities\AtencionEstanciaHospitalaria;
@@ -111,6 +112,11 @@ class Atencion extends Model
     public function recetas()
     {
         return $this->hasMany(Receta::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function recetasServ()
+    {
+        return $this->hasMany(RecetaServ::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
     public function getFechaHoraIngresoAttribute()
