@@ -31,7 +31,10 @@ class AtencionDiagnostico extends ModelSIGH {
         'idordenDx' => 'integer',
     ];
 
-    // protected $attributes
+    protected $attributes = [
+        'GrupoHIS' => 0,
+        'SubGrupoHIS' => 0,
+    ];
 
     public function diagnostico()
     {

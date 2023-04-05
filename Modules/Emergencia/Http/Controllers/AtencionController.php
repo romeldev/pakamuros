@@ -331,23 +331,14 @@ class AtencionController extends Controller
             });
 
 
-            dd($diagnosticosIngreso->toArray());
-
             $atencion->diagnosticosIngreso()->delete();
             $atencion->diagnosticosIngreso()->saveMany($diagnosticosIngreso);
-
 
             $atencion->load([
                 'DiagnosticosIngreso.Diagnostico',
                 'DiagnosticosIngreso.SubClasificacionDx',
                 'DiagnosticosIngreso.OrdenDx',
             ]);
-
-            $data['diagnosticosIngreso'] = AtencionDiagnosticoResource::collection($atencion->DiagnosticosIngreso);
-
-            return response()->json(['data' => $data]);
-
-
 
             // Actualiza diagnosticos del triaje
             $triaje = $request->IdTriaje? Triaje::find($request->IdTriaje): null;
@@ -363,10 +354,10 @@ class AtencionController extends Controller
                 $triaje->triajeDiagnosticos()->saveMany($diagnosticosTriaje);
             }
 
-
-
-
+            $data['diagnosticosIngreso'] = AtencionDiagnosticoResource::collection($atencion->DiagnosticosIngreso);
+            // return response()->json(['data' => $data]);
             DB::connection('sigh')->commit();
+            return response()->json(['data' => $data]);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

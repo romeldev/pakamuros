@@ -32,6 +32,7 @@
     ])->get();
 
 
+
     $recetasDetallesFarm = $evolucion->recetasDetallesFarm()
     ->with([
         'Item',
@@ -40,6 +41,7 @@
         'Diagnostico',
     ])
     ->orderBy('idReceta', 'desc')->get();
+
 
     $recetasDetallesServ = $evolucion->recetasDetallesServ()
     ->with([
@@ -50,6 +52,7 @@
     ->orderBy('idReceta', 'desc')->get();
 
 
+    // dd( $evolucion->recetasDetallesServ );
     $interconsultas = $evolucion->interconsultas()
     ->with([
         'EspecialidadSolicitada'
@@ -202,7 +205,7 @@
                         @endforeach
                     </tbody>
                 </table>
-    
+
                 {{-- Examenes --}}
                 <table class="table table-condensed table-unbreaker" style="margin-bottom: 10px">
                     <thead>
@@ -224,7 +227,7 @@
                         @endforeach
                     </tbody>
                 </table>
-    
+
                 {{-- Medicamentos --}}
                 <table class="table table-condensed table-unbreaker" style="margin-bottom: 10px;">
                     <thead>
@@ -248,7 +251,7 @@
                         @endforeach
                     </tbody>
                 </table>
-    
+
                 {{-- Interconsultas --}}
                 <table class="table table-condensed table-unbreaker" style="margin-bottom: 10px">
                     <thead>
