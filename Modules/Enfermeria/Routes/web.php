@@ -19,4 +19,11 @@ Route::prefix('enfermeria')->group(function() {
     Route::get('camas', 'GestionCamaController@index');
     Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
     Route::post('camas/recibir-transferencia', 'GestionCamaController@recibirTransferencia');
+
+
+
+    Route::apiResource('/signos-vitales', 'SignoVitalController')->parameters([
+        'signos-vitales' => 'signoVital'
+    ]);
+
 });

@@ -3,6 +3,7 @@
 namespace Modules\Enfermeria\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Empleado;
 
 class SignoVital extends ModelBase {
 
@@ -22,8 +23,8 @@ class SignoVital extends ModelBase {
         'Sato2',
         'Fc',
         'Fr',
-        'IdUsuario',
         'Fecha',
+        'IdUsuario',
     ];
 
     protected $casts = [
@@ -35,5 +36,47 @@ class SignoVital extends ModelBase {
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function usuario()
+    {
+        return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado')->withDefault();
+    }
+
+    public function getPresionSistolicaAttribute()
+    {
+        $parts = explode('/', $this->Presion);
+        return $parts[0]?? null;
+    }
+
+    public function getPresionDiastolicaAttribute()
+    {
+        $parts = explode('/', $this->Presion);
+        return $parts[1]?? null;
+    }
+
+    public function saveData($request)
+    {
+        if(!$this->IdSignoVital){
+            $this->IdAtencion = $request->IdAtencion;
+            $this->Fecha = now();
+            $this->IdUsuario = auth()->id();
+        }
+        $this->Presion = $request->PresionSistolica.'/'.$request->PresionDiastolica;
+        $this->Temp = $request->Temp;
+        $this->Peso = $request->Peso;
+        $this->Talla = $request->Talla;
+        $this->Pulso = $request->Pulso;
+        $this->Sato2 = $request->Sato2;
+        $this->Fc = $request->Fc;
+        $this->Fr = $request->Fr;
+
+        $this->save();
+        return $this;
+    }
+
+    public function deleteData()
+    {
+        return $this->delete();
     }
 }

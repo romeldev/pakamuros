@@ -1,66 +1,86 @@
 <template>
-    <v-card class="mt-3 pa-3 mx-auto" width="500" outlined  >
+    <div style="margin-top: 30px">
 
-        <v-btn @click="clickPlay()" :loading="playing">play</v-btn>
+        <v-btn x-small color="primary" @click="addDia()" title="Agregar nueva fecha">
+            <v-icon left small>mdi-calendar-plus</v-icon>
+            Dia
+        </v-btn>
+        <table style="width: 100%" border="1">
+            <thead>
+                <tr>
+                    <td>Indicaciones</td>
+                    <td>Dosis</td>
+                    <td>Via</td>
+                    <td>Frecuencia</td>
+                    <td
+                        v-for="(dia, index) in dias"
+                        :key="index"
+                        class="text-center"
+                    >
+                        <div style="background:none" class="d-flex">
+                            <span style="width: 100%">
+                                {{ dia.fecha | moment('DD-MM-YY') }}
+                            </span> 
 
+                            <button style="border-left: 1px solid black; width: 30px;" title="Agregar nuevo administracion">
+                                <v-icon small>mdi-plus</v-icon>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            </thead>
 
-        <v-text-field dense outlined
-            :label="`Medico ${form.IdMedico||''}`"
-            :value="form.Medico"
-            hide-details="auto" :error="form.errors.has('IdMedico')"
-            :error-messages="form.errors.get('IdMedico')"
-            readonly
-        >
+            <tbody>
+                <tr v-for="(item, key) in medicamentos" :key="key">
+                    <td>{{item.Nombre}}</td>
+                    <td>{{item.Dosis}}</td>
+                    <td>{{item.Via}}</td>
+                    <td>{{item.Frecuencia}}</td>
 
-            <template slot="append-outer">
-                <BuscadorMedico btnText="" btnIcon @click:row="handleBuscadorMedico"/>
-            </template>
-        </v-text-field>
-    </v-card>
+                    <td
+                        v-for="(dia, index) in item.dias"
+                        :key="index"
+                        class="text-center"
+                    >
+                        <textarea rows="1"></textarea>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </template>
 
 <script>
-
 export default {
-    components: {
-    },
-
     data() {
         return {
-            form: new Form({
-                IdMedico: null,
-                Medico: null,
-            }),
+            dias: [],
 
-
-
-            playing: false,
+            medicamentos: [
+                { Nombre: 'Amoxicilina 500 mg', Via: 'Oral', Dosis: 2, Frecuencia: 'Cada 8 horas', dias: [] },
+                { Nombre: 'Diclofenaco 200 mg', Via: 'Intramuscular', Dosis: 1, Frecuencia: 'Cada 8 horas', dias: [] },
+                { Nombre: 'Clorfenamina 10 mg', Via: 'Venosa', Dosis: 2, Frecuencia: 'Cada 8 horas', dias: [] },
+            ]
         }
     },
 
-    mounted() {
-        Echo.private('auth').listen('.nuevo-triaje', (e) => {
-            const data = e.payload
-            this.$play();
-            this.$toast('info', `Nuevo triaje registrado. Codigo: ${data.IdTriaje}`, {
-                timeout: 5000,
-            })
-        })
-    },
-
     methods: {
-        handleBuscadorMedico(medico){
-            this.form.IdMedico = medico.IdMedico
-            this.form.Medico = medico.ApellidosNombres
-        },
+        addDia() {
+            let newDate = this.dias.length > 0 ? this.$moment(this.dias[this.dias.length - 1].fecha).add(1, 'days') : this.$moment()
+            this.dias.push({
+                fecha: newDate,
+            })
 
-        async clickPlay(){
-            this.$play()
-            this.$toast('info', 'Nuevo triaje registrado', {
-                timeout: 5000,
+            this.medicamentos.map(item => {
+                item.dias.push({
+                    fecha: newDate,
+                })
             })
         },
-
     },
 }
 </script>
+
+<style>
+
+</style>

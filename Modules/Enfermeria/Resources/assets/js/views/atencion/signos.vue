@@ -1,12 +1,22 @@
 <template>
-    <div>
-        signos.vue
-    </div>
+    <SingosVitales :IdAtencion="atencion.IdAtencion" :Atencion="atencion" />
 </template>
 
 <script>
-export default {
+import SingosVitales from './../../components/SignoVital/Index.vue'
+import {mapState} from 'vuex'
 
+export default {
+    components: {
+        SingosVitales,
+    },
+
+    computed: {
+        ...mapState({
+            atencion: (state) => state.emergencia.atencion.atencion,
+
+        }),
+    },
 }
 </script>
 
