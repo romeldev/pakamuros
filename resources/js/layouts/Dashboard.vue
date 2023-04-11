@@ -130,22 +130,31 @@
       <v-spacer />
       <v-chip
         class="ma-2"
-        color="green accent-4"
+        color="#3FB27F"
         outlined
         v-if="VueEnv === 'development' ? true : false"
       >
-        <v-icon left> mdi-wrench</v-icon>
-        Desarrollador VUE
+        <v-icon left> mdi-vuejs</v-icon>
+        Dev
       </v-chip>
       <v-chip
         class="ma-2"
-        color="red darken-4"
+        color="#FF2D20"
         outlined
         v-if="LaravelEnv === 'local' ? true : false"
       >
-        <v-icon left> mdi-wrench</v-icon>
-        Desarrollador LARAVEL
+        <v-icon left> mdi-laravel</v-icon>
+        Dev
       </v-chip>
+
+
+        <ConsultaFiliacionSis ref="ConsultaFiliacion" :show-open-btn="false" hide-button-accept />
+        <v-btn icon>
+            <v-avatar color="#00609A" size="38" @click="$refs.ConsultaFiliacion.open()">
+                <span class="white--text"> <b>SIS</b></span>
+            </v-avatar>
+        </v-btn>
+
       <notifications></notifications>
       <v-btn
         @click="update"
@@ -158,6 +167,12 @@
       >
         <v-icon>mdi-refresh</v-icon>
       </v-btn>
+
+
+
+
+
+
       <!--      <v-btn icon @click.stop="rightDrawer = !rightDrawer">
               <v-icon>mdi-menu</v-icon>
             </v-btn>-->

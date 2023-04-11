@@ -17,6 +17,13 @@ class SisFiliacion extends ModelEXT {
     // protected $dateFormat = 'd-m-Y'; //pro
     // protected $dateFormat = 'Y-m-d'; //dev
 
+
+    const DOCUMENTO_TIPO_DNI = 1;
+    const DOCUMENTO_TIPO_CE = 3;
+
+    const GENERO_MASCULINO = 1;
+    const GENERO_FEMENINO = 0;
+
     public $incrementing = false;
 
     protected $fillable = [
@@ -47,6 +54,8 @@ class SisFiliacion extends ModelEXT {
     protected $casts = [
         'AfiliacionFecha' => 'date',
         'Fnacimiento' => 'date',
+        'Genero' => 'integer',
+        'DocumentoTipo' => 'integer',
     ];
 
     protected $appends = [
@@ -58,6 +67,37 @@ class SisFiliacion extends ModelEXT {
     public function getDateFormat()
     {
         return env('DEV_EXT_DATE_FORMAT', 'd-m-Y');
+    }
+
+
+    public function getApellidosNombresAttribute()
+    {
+        return str_replace("  ", " ", trim(implode(' ',[
+            $this->Paterno,
+            $this->Materno,
+            $this->Pnombre,
+            $this->Onombres,
+        ])));
+    }
+
+    public function getDocumentoTipoTextAttribute()
+    {
+        if($this->DocumentoTipo == self::DOCUMENTO_TIPO_DNI) {
+            return 'DNI';
+        }else if($this->DocumentoTipo == self::DOCUMENTO_TIPO_CE) {
+            return 'CE';
+        }
+        return null;
+    }
+
+    public function getGeneroTextAttribute()
+    {
+        if($this->Genero == self::GENERO_MASCULINO) {
+            return 'Masculino';
+        }else if($this->Genero == self::GENERO_FEMENINO) {
+            return 'Femenino';
+        }
+        return null;
     }
 
     public function distritoDomicilio()
@@ -139,6 +179,17 @@ class SisFiliacion extends ModelEXT {
         return null;
     }
 
+    public function getNroAfiliacionAttribute()
+    {
+        if($this->AfiliacionNroFormato){
+            return implode('-', [
+                $this->AfiliacionTipoFormato,
+                $this->AfiliacionNroFormato
+            ]);
+        }
+        return null;
+    }
+
     public static function buscarPorPaciente($primerNombre, $segundoNombre, $apellidoPaterno, $apellidoMaterno, $fechaNacimiento): ?SisFiliacion
     {
         $nombres = trim(implode(' ', [$primerNombre, $segundoNombre]));
@@ -185,6 +236,8 @@ class SisFiliacion extends ModelEXT {
 
     public static function registraActualiza($data): SisFiliacion
     {
+        // dd( $data );
+
         $nombres = explode(' ', $data['Nombres']);
         $Pnombre = $nombres[0];
         unset($nombres['0']);
@@ -203,10 +256,11 @@ class SisFiliacion extends ModelEXT {
         $sisFiliacion->DocumentoTipo = $data['TipoDocumento'];
         $sisFiliacion->CodigoEstablAdscripcion = substr('00000'.$data['EESS'], -5);
         $sisFiliacion->AfiliacionFecha = $AfiliacionFecha;
-        $sisFiliacion->Paterno = $data['ApePaterno'];
-        $sisFiliacion->Materno = $data['ApeMaterno'];
+        $sisFiliacion->Paterno = (String)$data['ApePaterno'];
+        $sisFiliacion->Materno = (String)$data['ApeMaterno'];
         $sisFiliacion->Pnombre = $Pnombre;
         $sisFiliacion->Onombres = $Onombres?? null;
+        // $sisFiliacion->Genero = $data['Genero']==1? 1: ($data['Genero']==2? 2: null); // GALENHOS DESKTOP LO GUARDA TAL CUAL
         $sisFiliacion->Genero = $data['Genero'];
         $sisFiliacion->Fnacimiento = Carbon::createFromFormat('Ymd', $data['FecNacimiento'])->format('d-m-Y');     // 19950815
         $sisFiliacion->IdDistritoDomicilio = $data['IdUbigeo'];
@@ -220,4 +274,11 @@ class SisFiliacion extends ModelEXT {
         // $sisFiliacion->refresh();
         return $sisFiliacion;
     }
+
+    public static function firstWord($value)
+    {
+        return explode(' ', $value)[0]?? null;
+    }
+
+
 }

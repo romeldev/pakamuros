@@ -13,17 +13,43 @@
             persistent
             scrollable
             width="500"
+            :fullscreen="$vuetify.breakpoint.smAndDown"
         >
-            <v-card>
-                <v-card-title>
+            <v-card class="overflow-hidden">
+                <v-app-bar
+                    absolute
+                    color="#00659C"
+                    dark
+                    height="80"
+                >
+                    <template v-slot:img="{ props }">
+                        <v-img
+                            v-bind="props"
+                            gradient="to top right, rgba(0, 101, 156,.7), rgba(0, 74, 114,.7)"
+                        ></v-img>
+                    </template>
+
+                    <v-app-bar-title>{{ title }}</v-app-bar-title>
+
+                    <!-- <template #img>
+                        <img :src="baner" alt="CONSULTA SIS" width="100%" height="80">
+                    </template> -->
+
+                    <v-spacer></v-spacer>
+                    <v-btn icon @click="close()">
+                        <v-icon>mdi-close</v-icon>
+                    </v-btn>
+                </v-app-bar>
+
+                <!-- <v-card-title>
                     <v-icon v-if="icon" left>{{ icon }}</v-icon>
                     {{ title }}
                     <v-spacer></v-spacer>
                     <v-btn @click="closeForm()" icon>
                         <v-icon>mdi-close</v-icon>
                     </v-btn>
-                </v-card-title>
-                <v-card-text class="pt-3">
+                </v-card-title> -->
+                <v-card-text class="pt-3" style="margin-top:80px">
                     <v-row>
                         <v-col cols="12">
                             <v-radio-group row dense
@@ -141,7 +167,7 @@
                     <v-row no-gutters>
                         <v-col cols="12" class="mb-3 d-flex">
                             <v-spacer></v-spacer>
-                            <v-btn small color="primary" class="mt-3" @click="getData()" :loading="loading">
+                            <v-btn small color="#00659C" dark class="mt-3" @click="getData()" :loading="loading">
                                 <v-icon left>mdi-magnify</v-icon>
                                 Buscar
                             </v-btn>
@@ -150,16 +176,60 @@
                         <v-col cols="12">
                             <v-card outlined :loading="loading">
                                 <v-card-text>
+                                    <table width="100%">
+                                        <tr>
+                                            <th colspan="2">DATOS PERSONALES</th>
+                                        </tr>
+                                        <tr>
+                                            <td>Apellidos y Nombres</td>
+                                            <td>{{ seguro.ApellidosNombres }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Documento</td>
+                                            <td>{{ `${seguro.DocumentoTipoText||''} ${seguro.DocumentoNumero||''}` }}</td>
+                                        </tr>
+
+                                        <tr>
+                                            <th colspan="2">DATOS DEL SEGURO</th>
+                                        </tr>
+                                        <tr>
+                                            <td>N° de afiliacion</td>
+                                            <td>{{ seguro.NroAfiliacion }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Fecha de afiliación</td>
+                                            <td>{{ seguro.AfiliacionFecha? this.$moment(seguro.AfiliacionFecha).format('DD/MM/YYYY'): '' }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Establecimiento de salud</td>
+                                            <td>
+                                                {{ seguro.CodigoEstablAdscripcion? `(RENAES: ${seguro.CodigoEstablAdscripcion})`: '' }}
+                                                {{ seguro.Establecimiento }}
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Ubicacion del Establecimiento</td>
+                                            <td>{{ seguro.DescEESSUbigeo }}</td>
+                                        </tr>
+                                    </table>
+                                </v-card-text>
+
+                            </v-card>
+                        </v-col>
+
+                        <!-- <v-col cols="12">
+                            <v-card outlined :loading="loading">
+                                <v-card-text>
                                     <pre style="margin-bottom: 0">{{ _filiacion }}</pre>
                                 </v-card-text>
                             </v-card>
-                        </v-col>
+                        </v-col> -->
                     </v-row>
                 </v-card-text>
 
                 <v-card-actions v-if="hasFiliacion">
                     <v-spacer></v-spacer>
-                    <v-btn text color="success" @click="clickAccept()">
+                    <v-btn text color="success" @click="clickAccept()" v-if="HideButtonAccept==false">
                         <v-icon left color="success">mdi-check</v-icon>
                         Aceptar
                     </v-btn>
@@ -176,12 +246,17 @@ export default {
             type: Boolean,
             default: false
         },
+        HideButtonAccept: {
+            type: Boolean,
+            default: false
+        },
     },
 
     data() {
         return {
+            baner: 'http://app.sis.gob.pe/SisConsultaEnLinea/images/banner.jpg',
             icon: 'mdi-card-account-details',
-            title: 'CONSULTA AFILIADO SIS',
+            title: 'CONSULTA SIS',
             loading: false,
             dialog: false,
             form: new Form({
@@ -207,7 +282,37 @@ export default {
             sisData: new Form({
                 status: false,
                 filiacion: null,
-            })
+            }),
+
+
+            seguro: {
+                // "idSiasis": "17249406",
+                // "Codigo": "7",
+                // "AfiliacionDisa": "160",
+                // "AfiliacionTipoFormato": "2",
+                // "AfiliacionNroFormato": "72918104",
+                // "AfiliacionNroIntegrante": null,
+                // "DocumentoTipo": "1",
+                // "CodigoEstablAdscripcion": "04210",
+                // "AfiliacionFecha": "2021-12-13T05:00:00.000000Z",
+                // "FullName": "DIAZ RAMOS ROMEL HAMMERLIN",
+                // "Paterno": "DIAZ",
+                // "Materno": "RAMOS",
+                // "Pnombre": "ROMEL",
+                // "Onombres": "HAMMERLIN",
+                // "Genero": "1",
+                // "Fnacimiento": "1995-08-15T05:00:00.000000Z",
+                // "IdDistritoDomicilio": "060801",
+                // "Estado": true,
+                // "Fbaja": null,
+                // "DocumentoNumero": "72918104",
+                // "MotivoBaja": null,
+                // "FbajaOK": null,
+                // "canal": null,
+                // "DescEESSUbigeo": "Jaen - Jaen - Cajamarca",
+                // "CodigoAsegurado": "160-2-72918104",
+                // "Establecimiento": "GRAL. JAEN"
+            },
         }
     },
 
@@ -243,6 +348,8 @@ export default {
 
     methods: {
 
+
+
         clickAccept() {
             this.$emit('click:accept', this.sisData.data())
         },
@@ -254,7 +361,16 @@ export default {
             this.form.TipoBusqueda = TipoBusquedaTmp
         },
 
+        // deprecated
         openForm() {
+            this.open()
+        },
+        // deprecated
+        closeForm() {
+            this.close()
+        },
+
+        open() {
             this.form.clear()
             this.form.reset()
             this.sisData.reset()
@@ -262,11 +378,12 @@ export default {
             !this.loadedMeta && this.getMeta()
         },
 
-        closeForm() {
+        close() {
             this.dialog = false
             this.form.clear()
             this.form.reset()
             this.sisData.reset()
+            this.seguro = {}
         },
 
         async getMeta() {
@@ -287,6 +404,7 @@ export default {
 
         async getData() {
             try {
+                this.seguro = {}
                 this.sisData.status = false
                 this.sisData.filiacion = null
                 this.form.clear()
@@ -298,6 +416,9 @@ export default {
                 this.sisData.fill(data)
                 if( !this.sisData.status ){
                     this.$toast('warning', 'No se encontraron resultados de la filiación')
+                }else {
+                    this.seguro = this.sisData.filiacion
+                    console.log
                 }
             } catch (error) {
                 this.$toast('error', error.message)
@@ -309,6 +430,8 @@ export default {
 }
 </script>
 
-<style>
-
-</style>
+<style  scoped>
+    .v-radio >>> label {
+        margin-bottom: 0px;
+    }
+</style>>
