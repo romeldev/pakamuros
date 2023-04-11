@@ -174,7 +174,7 @@
                         </v-col>
 
                         <v-col cols="12">
-                            <v-card outlined :loading="loading">
+                            <v-card outlined :loading="loading" :color="seguro.CodigoEstablAdscripcion==null? '': (seguro.CodigoEstablAdscripcion=='04210'?'blue lighten-5': 'red lighten-5')">
                                 <v-card-text>
                                     <table width="100%">
                                         <tr>
