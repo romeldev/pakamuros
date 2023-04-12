@@ -13,6 +13,7 @@ use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\OrdenDx;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use Modules\Emergencia\Models\TriajeValorNormal;
 use Modules\Repo\Http\Resources\RepoDiagnosticoResource;
 use Modules\Repo\Http\Resources\RepoEspecialidadResource;
 use Modules\Repo\Http\Resources\RepoMedicoResource;
@@ -42,6 +43,8 @@ class Repo extends ModelBase {
         $data['diagnosticos'] = RepoEspecialidadResource::collection($especialidades);
         $data['ordenesDx'] = OrdenDx::all();
         $data['subclasificacionesDx'] = SubClasificacionDx::whereNotIn('IdSubclasificacionDx', [301, 302])->get();
+
+        $data['triajeValoresNormales'] = TriajeValorNormal::all();
 
         $data['puntosOrdenesMedicas'] = PuntoCarga::recetasProcedimientos()->with('CatalogoPaquetes')->get()->map(function ($item) {
             return [

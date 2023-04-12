@@ -59,7 +59,6 @@ router.beforeEach(async (to, from, next) => {
             await store.dispatch('emergencia/atencion/getAtencion', IdAtencion)
             next();
         }else {
-            // console.log('reset atencion y evolucion')
             store.dispatch('emergencia/atencion/resetState')
             store.dispatch('emergencia/evolucion/resetState')
             next();
@@ -67,12 +66,20 @@ router.beforeEach(async (to, from, next) => {
     }
 });
 
-// router.beforeLeave( (to, from, next) => {
-//     if(!to.name.includes('emer.atencion')){
-//         console.log('saliendo de subrouter atencion')
-//     }else {
-//         next();
-//     }
-// });
+router.beforeEach(async (to, from, next) => {
+
+    if(to.name==null) {
+        next();
+    }else {
+        if(to.name.includes('enfermeria.atencion.')){
+            const IdAtencion = parseInt(to.params.id)
+            await store.dispatch('enfermeria/atencion/fetchAtencion', IdAtencion)
+            next();
+        }else {
+            store.dispatch('enfermeria/atencion/resetState')
+            next();
+        }
+    }
+});
 
 export default router;

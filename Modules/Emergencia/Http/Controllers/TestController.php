@@ -33,6 +33,7 @@ use Modules\Caja\Models\EstadoFacturacion;
 use Modules\Emergencia\Events\NuevoTriaje;
 use Modules\Emergencia\Http\Resources\EstanciaEvolucionResource;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Enfermeria\Models\SignoVital;
 
 use Goutte\Client;
 

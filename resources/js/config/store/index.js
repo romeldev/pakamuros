@@ -15,6 +15,7 @@ import { log } from './log';
 import { ceStore } from "@moduleCE/store";
 import { caja } from "@moduleCaja/store";
 import { emergencia } from '@moduleEmer/store/index';
+import enfermeria from '@moduleEnfermeria/store/index';
 import { repo } from '@moduleRepo/store/index';
 import { printserver } from './printserver';
 
@@ -38,6 +39,7 @@ export default new Vuex.Store({
         log,
         ceStore,
         emergencia,
+        enfermeria,
         repo,
         printserver,
         caja,

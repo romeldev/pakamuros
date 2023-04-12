@@ -3,6 +3,8 @@ require('./bootstrap');
 window.Vue = require('vue');
 
 
+
+
 import './mixin'
 
 const files = require.context('./components/common', true, /\.vue$/i)
@@ -48,6 +50,7 @@ Vue.use(InfiniteLoading, {
 });
 
 store.commit('SET_ENV_VUE', process.env.NODE_ENV);
+
 
 const app = new Vue({
     el: '#app',

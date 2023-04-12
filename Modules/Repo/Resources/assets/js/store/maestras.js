@@ -9,6 +9,7 @@ export default {
         ordenesDx: [],
         subclasificacionesDx: [],
         puntosOrdenesMedicas: [],
+        triajeValoresNormales: [],
         loadedData: false
     },
 
@@ -74,6 +75,9 @@ export default {
                     text: punto.Descripcion,
                 }
             })
+
+
+            state.triajeValoresNormales = data.triajeValoresNormales
 
             state.loadedData = true
         },
