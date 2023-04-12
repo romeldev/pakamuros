@@ -45,30 +45,6 @@
                             suffix="°C"
                         ></v-text-field>
                     </v-col>
-                    <!-- Peso -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
-                            type="tel"
-                            label="Peso"
-                            v-model="form.Peso"
-                            hide-details="auto"
-                            :error="form.errors.has('Peso')"
-                            :error-messages="form.errors.get('Peso')"
-                            suffix="Kg"
-                        ></v-text-field>
-                    </v-col>
-                    <!-- Talla -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
-                            type="tel"
-                            label="Talla"
-                            v-model="form.Talla"
-                            hide-details="auto"
-                            :error="form.errors.has('Talla')"
-                            :error-messages="form.errors.get('Talla')"
-                            suffix="cm"
-                        ></v-text-field>
-                    </v-col>
                     <!-- Pulso -->
                     <v-col cols="12" sm="6">
                         <v-text-field dense
@@ -78,18 +54,6 @@
                             hide-details="auto"
                             :error="form.errors.has('Pulso')"
                             :error-messages="form.errors.get('Pulso')"
-                        ></v-text-field>
-                    </v-col>
-                    <!-- Sato2 -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
-                            type="tel"
-                            :label="`SATO2 ${rangeStr(vnSAT)}`"
-                            v-model="form.Sato2"
-                            hide-details="auto"
-                            :error="form.errors.has('Sato2')"
-                            :error-messages="form.errors.get('Sato2')"
-                            suffix="%"
                         ></v-text-field>
                     </v-col>
                     <!-- Fr -->
@@ -112,6 +76,42 @@
                             hide-details="auto"
                             :error="form.errors.has('Fc')"
                             :error-messages="form.errors.get('Fc')"
+                        ></v-text-field>
+                    </v-col>
+                    <!-- Sato2 -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense
+                            type="tel"
+                            :label="`SATO2 ${rangeStr(vnSAT)}`"
+                            v-model="form.Sato2"
+                            hide-details="auto"
+                            :error="form.errors.has('Sato2')"
+                            :error-messages="form.errors.get('Sato2')"
+                            suffix="%"
+                        ></v-text-field>
+                    </v-col>
+                     <!-- Peso -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense
+                            type="tel"
+                            label="Peso"
+                            v-model="form.Peso"
+                            hide-details="auto"
+                            :error="form.errors.has('Peso')"
+                            :error-messages="form.errors.get('Peso')"
+                            suffix="Kg"
+                        ></v-text-field>
+                    </v-col>
+                    <!-- Talla -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense
+                            type="tel"
+                            label="Talla"
+                            v-model="form.Talla"
+                            hide-details="auto"
+                            :error="form.errors.has('Talla')"
+                            :error-messages="form.errors.get('Talla')"
+                            suffix="cm"
                         ></v-text-field>
                     </v-col>
                 </v-row>
@@ -274,6 +274,9 @@ export default {
             this.ingreso = ingreso
             if(action==='create'){
                 this.form.IdAtencion = item.IdAtencion
+                this.form.Peso = item.Peso
+                this.form.Talla = item.Talla
+                this.form.Sato2 = item.Sato2
             }else{
                 this.form.fill(JSON.parse(JSON.stringify(item)))
             }

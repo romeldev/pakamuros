@@ -134,6 +134,7 @@ export default {
             loading: false,
             pageCount: 0,
             itemsPerPage: 10,
+            apiResource: '/enfermeria/atenciones',
 
             form: new Form({
                 Fecha: this.$moment().format('YYYY-MM-DD'),
@@ -218,7 +219,7 @@ export default {
                     ...this.form.data(),
                     itemsPerPage: this.itemsPerPage,
                 }
-                const {data} = await this.form.get('/emergencia/atenciones', {params})
+                const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
                 this.pageCount = data.meta.last_page
             } catch (error) {
@@ -235,19 +236,6 @@ export default {
                 this.items.splice(index, 1, item)
             }else{
                 this.clearFiltro()
-            }
-        },
-
-        async getEstancia(IdEstancia) {
-            try {
-                this.loadingEstancia = true
-                const {data} = await this.form.get(`/emergencia/estancias/${IdEstancia}`)
-                return data.data
-            } catch (error) {
-                this.$toast('error', error.message)
-                return null
-            } finally {
-                this.loadingEstancia = false
             }
         },
     }

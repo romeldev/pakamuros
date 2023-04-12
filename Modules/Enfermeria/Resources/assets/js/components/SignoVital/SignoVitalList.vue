@@ -12,6 +12,7 @@
             <v-btn rounded class="ml-3" x-small color="primary"
                 @click="clickCrud('create')"
                 v-if="!readMode"
+                :disabled="!itemsLoaded"
             >
                 <v-icon small left>mdi-plus</v-icon> Nuevo
             </v-btn>
@@ -104,6 +105,7 @@ export default {
             ],
 
             items: [],
+            itemsLoaded: false,
 
             form: new Form({
 
@@ -113,18 +115,20 @@ export default {
 
     mounted() {
         this.getData()
-
-        this.$nextTick(() => {
-            this.$refs.SignosVitalesGrafica.open()
-        })
+        // this.$nextTick(() => {
+        //     this.$refs.SignosVitalesGrafica.open()
+        // })
     },
 
     methods: {
         clickCrud(action='create', item=null, index=null){
             if(action=='create') {
-                item = {
-                    IdAtencion: this.IdAtencion
-                }
+                item = [...this.items].sort( (a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
+                // item = {
+                //     IdAtencion: this.IdAtencion,
+                //     Sato2: this.IdAtencion,
+                //     Talla: this.IdAtencion,
+                // }
             }
 
             const ingreso = {
@@ -144,6 +148,7 @@ export default {
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
+                this.itemsLoaded = true
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)

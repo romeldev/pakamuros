@@ -88,12 +88,12 @@ export default {
         },
 
         ...mapState({
-            atencion: (state) => state.emergencia.atencion.atencion,
-            paciente: (state) => state.emergencia.atencion.paciente,
+            atencion: (state) => state.enfermeria.atencion.atencion,
+            paciente: (state) => state.enfermeria.atencion.paciente,
         }),
 
         ...mapGetters({
-            estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',
+            estanciaActual: 'enfermeria/atencion/GET_ESTANCIA_ACTUAL',
         }),
     },
     watch: {

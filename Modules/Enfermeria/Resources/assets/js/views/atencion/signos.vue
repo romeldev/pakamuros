@@ -13,8 +13,7 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.emergencia.atencion.atencion,
-
+            atencion: (state) => state.enfermeria.atencion.atencion,
         }),
     },
 }

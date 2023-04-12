@@ -11,7 +11,6 @@ export default [
         component: require('@moduleEnfermeria/views/atenciones').default,
     },
 
-
     // ANTENCION
     {
         path: "/spa/enfermeria/atencion/:id",
