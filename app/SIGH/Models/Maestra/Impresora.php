@@ -2,6 +2,7 @@
 
 namespace App\SIGH\Models\Maestra;
 
+use App\Models\Auditoria;
 use App\Models\ModelBase;
 use Illuminate\Support\Facades\Http;
 use Mike42\Escpos\PrintConnectors\FilePrintConnector;
@@ -47,6 +48,10 @@ class Impresora extends ModelBase {
             "debug" => false,
         ];
         // dd('body', $body, env('PRINT_SERVER_URL'));
+        $user = auth()->user();
+        if (isset($user->IdEmpleado)) {
+            Auditoria::registrar($user->IdEmpleado, 'Impresora', 'Impresion', 0,$this->Nombre);
+        }
         $res = Http::post(env('PRINT_SERVER_URL'), $body);
         // dd('message', $res->json());
         if($res->ok() && $res->status()==200){
