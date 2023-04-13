@@ -1,7 +1,9 @@
 import Vue from 'vue';
 import Vuetify from 'vuetify';
 import '@mdi/font/css/materialdesignicons.css'
-import 'vuetify/dist/vuetify.css'
+// import 'vuetify/dist/vuetify.css'
+import './customVuetify.css'
+
 
 Vue.use(Vuetify)
 
@@ -15,5 +17,19 @@ export default new Vuetify({
     lang: {
         locales: { es },
         current: 'es',
+    },
+
+    theme: {
+        themes: {
+            light: {
+                externa: '#FCB32C',
+                emergencia: '#C05461',
+                hospitalizacion: '#20A187',
+                enfermeria: '#F5A8C4',
+            },
+            options: {
+                customProperties: true,
+            },
+        },
     },
 })

@@ -85,7 +85,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-heart-pulse ',
+            icon: 'mdi-heart-pulse',
             title: 'SIGNOS VITALES',
             loading: false,
             apiResource: `/enfermeria/signos-vitales`,
@@ -101,6 +101,8 @@ export default {
                 { text: 'Sato2', value: 'Sato2' },
                 { text: 'Peso', value: 'Peso' },
                 { text: 'Talla', value: 'Talla' },
+                { text: 'Usuario', value: 'Usuario' },
+                { text: 'Evolucion', value: 'IdEvolucion' },
                 { text: '', value: 'actions' },
             ],
 

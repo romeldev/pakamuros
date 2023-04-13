@@ -1,0 +1,6 @@
+@import '~vuetify/dist/vuetify.css';
+
+
+.v-btn:not(.v-btn--outlined).emergencia, .v-btn:not(.v-btn--outlined).enfermeria, .v-btn:not(.v-btn--outlined).externa, .v-btn:not(.v-btn--outlined).hospitalizacion {
+    color: #FFFFFF;
+}

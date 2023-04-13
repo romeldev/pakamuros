@@ -33,6 +33,9 @@ export default {
             TiempoEnfermedad: null,
             Relato: null,
             Antecedentes: null,
+            
+            IdSignoVital: null,
+            SignoVital: {},
 
             Servicio: null,
             Medico: null,

@@ -51,6 +51,19 @@ class EvolucionInfoResource extends JsonResource
             'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
             'Prescripcion' => $this->Prescripcion,
             'Interconsultas' => InterconsultaSolicitudResource::collection($this->EvolucionInterconsultas),
+
+            'IdSignoVital' => $this->IdSignoVital,
+            'SignoVital' => $this->SignoVital->only([
+                'Presion',
+                'Temp',
+                'Peso',
+                'Talla',
+                'Pulso',
+                'Sato2',
+                'Fc',
+                'Fr',
+                'Fecha',
+            ]),
         ];
     }
 }

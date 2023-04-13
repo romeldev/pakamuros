@@ -21,7 +21,7 @@ class SignoVitalController extends Controller
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $data = SignoVital::where('IdAtencion', $request->IdAtencion)
-            ->with(['Usuario'])
+            ->with(['Usuario', 'Evolucion'])
             ->orderBy('Fecha', 'desc')
             ->get();
 

@@ -130,6 +130,8 @@ class EvolucionController extends Controller
             'Interconsultas.EspecialidadSolicitada',
             'Interconsultas.MedicoSolicitante.Empleado',
             'Interconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+            'SignoVital',
         ]);
         return new EvolucionInfoResource($evolucion);
     }

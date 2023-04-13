@@ -1,10 +1,25 @@
 <template>
     <div style="margin-top: 30px">
 
-        <v-btn x-small color="primary" @click="addDia()" title="Agregar nueva fecha">
-            <v-icon left small>mdi-calendar-plus</v-icon>
-            Dia
+        <v-btn class="emergencia">
+            emergencia
         </v-btn>
+
+        <v-btn class="externa">
+            externa
+        </v-btn>
+
+        <v-btn class="enfermeria">
+            enfermeria
+        </v-btn>
+
+        <v-btn color="hospitalizacion">
+            hospitalizacion
+        </v-btn>
+
+         <p class="error--emergencia">Este es un mensaje de emergencia.</p>
+
+
         <table style="width: 100%" border="1">
             <thead>
                 <tr>
@@ -52,13 +67,6 @@
 
 <script>
 export default {
-<<<<<<< HEAD
-    mounted() {
-        this.$nextTick(() => {
-            this.$refs.ConsultaFiliacionSis.open()
-        })
-    }
-=======
     data() {
         return {
             dias: [],
@@ -85,14 +93,11 @@ export default {
             })
         },
     },
->>>>>>> bcce4e74bdffb1493bb7ba200a230036bd8266bc
 }
 </script>
 
 <style>
 
-<<<<<<< HEAD
+
+
 </style>
-=======
-</style>
->>>>>>> bcce4e74bdffb1493bb7ba200a230036bd8266bc

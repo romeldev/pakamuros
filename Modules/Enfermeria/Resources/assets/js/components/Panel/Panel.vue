@@ -1,6 +1,6 @@
 <template>
     <v-card flat>
-        <v-card-subtitle class="pink lighten-2 white--text" dark>
+        <v-card-subtitle class="enfermeria white--text" dark>
             <v-row no-gutters>
                 <v-col cols="12" class="d-flex">
 

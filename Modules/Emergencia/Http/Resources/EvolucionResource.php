@@ -43,6 +43,18 @@ class EvolucionResource extends JsonResource
             // RELACIONES
             'Servicio' => $this->servicio->Nombre,
             'Medico' => $this->medico->empleado->ApellidosNombres,
+
+            'SignoVital' => $this->SignoVital->only([
+                'Presion',
+                'Temp',
+                'Peso',
+                'Talla',
+                'Pulso',
+                'Sato2',
+                'Fc',
+                'Fr',
+                'Fecha',
+            ]),
         ];
     }
 }
