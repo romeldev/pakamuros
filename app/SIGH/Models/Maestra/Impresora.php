@@ -49,7 +49,7 @@ class Impresora extends ModelBase
             "debug" => false,
         ];
         // dd('body', $body, env('PRINT_SERVER_URL'));
-        $UserId = 0;
+        $UserId = 1;
         $user = auth()->user();
         if (isset($user)){
             $UserId = auth()->user()->IdUsuario;
