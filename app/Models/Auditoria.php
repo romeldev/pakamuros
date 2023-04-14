@@ -101,24 +101,33 @@ class Auditoria extends Model
 
     public static function Registrar($idEmpleado, $tabla, $accion, $idReferencial, $detalle = null, $showDetails = true)
     {
-        if (isset($idEmpleado)) {
-            //Habilito la inserción de primary key
-            //$maxAudId = Auditoria::max('IdAuditoria');
-            //DB::unprepared('SET IDENTITY_INSERT Auditorias ON');
-            DB::table('Auditorias')->insert([
-                //  'IdAuditoria'    => (int) $maxAudId + 1,
-                'IdEmpleado'     => $idEmpleado,
-                'Tabla'          => $tabla,
-                'Accion'         => $accion,
-                'IdReferencial'  => $idReferencial,
-                'Detalle'        => $detalle,
-                'show_details'   => $showDetails,
-            ]);
-            //Deshabilito la inserción de primary key
-            //DB::unprepared('SET IDENTITY_INSERT Auditorias OFF');
-        } else {
-            throw new UserUnauthorizedException();
-        }
+        DB::table('Auditorias')->insert([
+            //  'IdAuditoria'    => (int) $maxAudId + 1,
+            'IdEmpleado'     => $idEmpleado,
+            'Tabla'          => $tabla,
+            'Accion'         => $accion,
+            'IdReferencial'  => $idReferencial,
+            'Detalle'        => $detalle,
+            'show_details'   => $showDetails,
+        ]);
+        // if (isset($idEmpleado)) {
+        //     //Habilito la inserción de primary key
+        //     //$maxAudId = Auditoria::max('IdAuditoria');
+        //     //DB::unprepared('SET IDENTITY_INSERT Auditorias ON');
+        //     DB::table('Auditorias')->insert([
+        //         //  'IdAuditoria'    => (int) $maxAudId + 1,
+        //         'IdEmpleado'     => $idEmpleado,
+        //         'Tabla'          => $tabla,
+        //         'Accion'         => $accion,
+        //         'IdReferencial'  => $idReferencial,
+        //         'Detalle'        => $detalle,
+        //         'show_details'   => $showDetails,
+        //     ]);
+        //     //Deshabilito la inserción de primary key
+        //     //DB::unprepared('SET IDENTITY_INSERT Auditorias OFF');
+        // } else {
+        //     throw new UserUnauthorizedException();
+        // }
     }
 
     public static function RegistrarSIGH($tabla, $registroId, $usuarioId = null, $accion = 'A')
