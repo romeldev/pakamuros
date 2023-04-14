@@ -100,7 +100,8 @@ export default {
                     this.$toast('error', 'No se pudo imprimir la ficha')
                 }
             } catch (error) {
-                this.$toast('error', error.message)
+                this.$store.dispatch('SHOW_ERROR', error);
+                //this.$toast('error', error.message)
             } finally {
                 this.loading = false
             }

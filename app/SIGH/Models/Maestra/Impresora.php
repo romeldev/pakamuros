@@ -45,18 +45,22 @@ class Impresora extends ModelBase
             "url" => $url,
             // "print_settings" => "noscale",
             // "print_settings" => self::fit,
-            "print_settings" => self::noscale,
-            "debug" => false,
+            "print_settings" =>  ['check-printer','scale=shrink'],
         ];
         // dd('body', $body, env('PRINT_SERVER_URL'));
         $UserId = auth()->check() ? auth()->user()->IdEmpleado : 0;
         Auditoria::registrar($UserId, 'Impresora', 'Impresion', 0, $this->Nombre);
         $res = Http::post(env('PRINT_SERVER_URL'), $body);
-        // dd('message', $res->json());
         if ($res->ok() && $res->status() == 200) {
-            return true;
+            $body = $res->json();
+            $body = $body['Result'];
+            if ($body['success']) {
+                return true;
+            }else{
+                throw new \Exception($body['error'], 1);
+            }
         } else {
-            dd($res->json(), env('PRINT_SERVER_URL'));
+            //dd($res->json(), env('PRINT_SERVER_URL'));
             return false;
         }
     }
