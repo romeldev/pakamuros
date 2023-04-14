@@ -13,6 +13,11 @@
         </v-card-title>
         <v-card-text class="py-1">
             <CSlimDataTable :respHeaders="headers" :items="records" :perPage="15">
+                <template slot="online_status" slot-scope="{ item }">
+                    <v-chip :color="item.online ? 'success' : 'error'" label small>
+                        {{ item.online_status }}
+                    </v-chip>
+                </template>
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -66,6 +71,7 @@ export default {
             { text: "Id", value: "IdImpresora" },
             { text: "Nombre", value: "Nombre" },
             { text: "Conexion", value: "Conexion" },
+            { text: "Estado", value: "online_status" },
             { text: "", value: "actions", width: "8rem" },
         ];
         this.getRecords();

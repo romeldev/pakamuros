@@ -84,4 +84,14 @@ class Impresora extends ModelBase
         }
         return $connector;
     }
+
+    public static function fetch()
+    {
+        $res = Http::get(env('PRINT_SERVER_URL'));
+        if($res->ok() && $res->status()==200){
+            return  $res->json();
+        }else {
+            throw new \Exception($res->json());
+        }
+    }
 }
