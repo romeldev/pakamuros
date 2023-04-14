@@ -52,7 +52,7 @@ class Impresora extends ModelBase
         $UserId = 1;
         $user = auth()->user();
         if (isset($user)){
-            $UserId = auth()->user()->IdUsuario;
+            $UserId = auth()->user()->IdEmpleado;
         }
         Auditoria::registrar($UserId, 'Impresora', 'Impresion', 0, $this->Nombre);
         $res = Http::post(env('PRINT_SERVER_URL'), $body);
