@@ -9,7 +9,8 @@ use Mike42\Escpos\PrintConnectors\FilePrintConnector;
 use Mike42\Escpos\PrintConnectors\NetworkPrintConnector;
 use Mike42\Escpos\PrintConnectors\WindowsPrintConnector;
 
-class Impresora extends ModelBase {
+class Impresora extends ModelBase
+{
 
     protected $table = 'Impresoras';
     public $timestamps = false;
@@ -48,15 +49,13 @@ class Impresora extends ModelBase {
             "debug" => false,
         ];
         // dd('body', $body, env('PRINT_SERVER_URL'));
-        $user = auth()->user();
-        if (isset($user->IdEmpleado)) {
-            Auditoria::registrar($user->IdEmpleado, 'Impresora', 'Impresion', 0,$this->Nombre);
-        }
+        $UserId = auth()->check() ? auth()->user()->IdUsuario : 0;
+        Auditoria::registrar($UserId, 'Impresora', 'Impresion', 0, $this->Nombre);
         $res = Http::post(env('PRINT_SERVER_URL'), $body);
         // dd('message', $res->json());
-        if($res->ok() && $res->status()==200){
+        if ($res->ok() && $res->status() == 200) {
             return true;
-        }else {
+        } else {
             dd($res->json(), env('PRINT_SERVER_URL'));
             return false;
         }
@@ -73,14 +72,14 @@ class Impresora extends ModelBase {
         // $connector = new WindowsPrintConnector("smb://Hgj0363/epsondev");
         // $connector = new WindowsPrintConnector("smb://192.168.81.37/epsondev");
         $connector = null;
-        if( $this->TipoConexion == self::CONN_TYPE_NETWORK ){
+        if ($this->TipoConexion == self::CONN_TYPE_NETWORK) {
             $meta = explode(':', $this->Conexion);
-            $ip = isset($meta[0])? trim($meta[0]): null;
-            $port = isset($meta[1])? trim($meta[1]): null;
+            $ip = isset($meta[0]) ? trim($meta[0]) : null;
+            $port = isset($meta[1]) ? trim($meta[1]) : null;
             $connector = new NetworkPrintConnector($ip, $port);
-        }else if( $this->TipoConexion == self::CONN_TYPE_WINDOWS ){
+        } else if ($this->TipoConexion == self::CONN_TYPE_WINDOWS) {
             $connector = new WindowsPrintConnector($this->Conexion);
-        }else if( $this->TipoConexion == self::CONN_TYPE_FILE ){
+        } else if ($this->TipoConexion == self::CONN_TYPE_FILE) {
             $connector = new FilePrintConnector($this->Conexion);
         }
         return $connector;
