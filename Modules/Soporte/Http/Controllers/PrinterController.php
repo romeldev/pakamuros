@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Http;
 class PrinterController extends Controller
 {
     public function form(){
-        $data = Impresora::fetch();
+        $data['printers'] = Impresora::fetch();
         return response()->json($data);
     }
 
