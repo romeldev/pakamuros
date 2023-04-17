@@ -101,7 +101,7 @@ class Auditoria extends Model
 
     public static function Registrar($idEmpleado, $tabla, $accion, $idReferencial, $detalle = null, $showDetails = true)
     {
-        if ($idEmpleado) {
+        if (isset($idEmpleado)) {
             //Habilito la inserción de primary key
             //$maxAudId = Auditoria::max('IdAuditoria');
             //DB::unprepared('SET IDENTITY_INSERT Auditorias ON');

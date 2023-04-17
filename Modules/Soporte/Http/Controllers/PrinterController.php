@@ -10,19 +10,24 @@ use Illuminate\Support\Facades\Http;
 class PrinterController extends Controller
 {
     public function form(){
-        $data = [];
-        $res = Http::get(env('PRINT_SERVER_URL'));
-        if($res->ok() && $res->status()==200){
-            $data['printers'] = $res->json();
-        }else {
-            throw new \Exception($res->json());
-        }
+        $data['printers'] = Impresora::fetch();
         return response()->json($data);
     }
 
     public function records()
     {
         $records = Impresora::get();
+        $online_data = Impresora::fetch();
+        $online_data = collect($online_data);
+        foreach ($records as &$printer) {
+            $printer->online = false;
+            $printer->online_status = 'offline';
+            $printer_online = $online_data->where('name', $printer->Conexion)->first();
+            if ($printer_online) {
+                $printer->online = $printer_online['status'] == 0;
+                $printer->online_status = $printer_online['status_text'];
+            }
+        }
         return response()->json($records);
     }
 
