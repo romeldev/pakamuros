@@ -1386,14 +1386,14 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
-  icon: "mdi-cash-register",
+  icon: "img-doctor-paciente",
   clave: "KX",
   title: "Consulta Externa",
   items: [{
-    icon: "mdi-account-tie-outline",
-    title: "Atenciones médicas",
+    icon: "mdi-clipboard-account-outline",
+    title: "Atenciones",
     to: {
-      name: "ce.atencion_medica"
+      name: "externa.atenciones"
     },
     clave: "AtencionesCE"
   }, {

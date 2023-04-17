@@ -484,16 +484,36 @@ class Atencion extends ModelSIGH {
         );
     }
 
+    // public function recetasFarm()
+    // {
+    //     return $this->hasManyThrough(
+    //         RecetaFarm::class,
+    //         Evolucion::class,
+    //         'IdAtencion',
+    //         'IdEvolucion',
+    //         'IdAtencion',
+    //         'IdEvolucion'
+    //     );
+    // }
     public function recetasFarm()
     {
-        return $this->hasManyThrough(
-            RecetaFarm::class,
-            Evolucion::class,
-            'IdAtencion',
-            'IdEvolucion',
-            'IdAtencion',
-            'IdEvolucion'
-        );
+        return $this->hasMany(RecetaFarm::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    // public function recetasServ()
+    // {
+    //     return $this->hasManyThrough(
+    //         RecetaServ::class,
+    //         Evolucion::class,
+    //         'IdAtencion',
+    //         'IdEvolucion',
+    //         'IdAtencion',
+    //         'IdEvolucion'
+    //     );
+    // }
+    public function recetasServ()
+    {
+        return $this->hasMany(RecetaServ::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
     public function recetasDetallesFarm()
@@ -524,17 +544,7 @@ class Atencion extends ModelSIGH {
         ;
     }
 
-    public function recetasServ()
-    {
-        return $this->hasManyThrough(
-            RecetaServ::class,
-            Evolucion::class,
-            'IdAtencion',
-            'IdEvolucion',
-            'IdAtencion',
-            'IdEvolucion'
-        );
-    }
+    
 
     public function financiamientoGeneraPago()
     {

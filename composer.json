@@ -33,6 +33,7 @@
         "milon/barcode": "7.*",
         "mpdf/mpdf": "^8.0",
         "nwidart/laravel-modules": "^8.2",
+        "phpseclib/phpseclib": "^3.0",
         "pusher/pusher-php-server": "^4.1",
         "react/dns": "^1.4",
         "robgridley/zebra": "^2.0"

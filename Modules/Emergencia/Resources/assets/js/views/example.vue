@@ -1,103 +1,93 @@
 <template>
-    <div style="margin-top: 30px">
+    <v-card width="500" class="mx-auto">
+        <v-card-title>
+            <v-text-field dense outlined single-line
+                placeholder="write"
+                v-model="form.cmd"
+                hide-details="auto"
+                :error="form.errors.has('cmd')"
+                :error-messages="form.errors.get('cmd')"
+                @keyup.enter="sendCommand"
+                :loading="loading"
+            ></v-text-field>
+        </v-card-title>
 
-        <v-btn class="emergencia">
-            emergencia
-        </v-btn>
-
-        <v-btn class="externa">
-            externa
-        </v-btn>
-
-        <v-btn class="enfermeria">
-            enfermeria
-        </v-btn>
-
-        <v-btn color="hospitalizacion">
-            hospitalizacion
-        </v-btn>
-
-         <p class="error--emergencia">Este es un mensaje de emergencia.</p>
-
-
-        <table style="width: 100%" border="1">
-            <thead>
-                <tr>
-                    <td>Indicaciones</td>
-                    <td>Dosis</td>
-                    <td>Via</td>
-                    <td>Frecuencia</td>
-                    <td
-                        v-for="(dia, index) in dias"
-                        :key="index"
-                        class="text-center"
-                    >
-                        <div style="background:none" class="d-flex">
-                            <span style="width: 100%">
-                                {{ dia.fecha | moment('DD-MM-YY') }}
-                            </span>
-
-                            <button style="border-left: 1px solid black; width: 30px;" title="Agregar nuevo administracion">
-                                <v-icon small>mdi-plus</v-icon>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr v-for="(item, key) in medicamentos" :key="key">
-                    <td>{{item.Nombre}}</td>
-                    <td>{{item.Dosis}}</td>
-                    <td>{{item.Via}}</td>
-                    <td>{{item.Frecuencia}}</td>
-
-                    <td
-                        v-for="(dia, index) in item.dias"
-                        :key="index"
-                        class="text-center"
-                    >
-                        <textarea rows="1"></textarea>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+        <v-card-text>
+            <div class="output" ref="scrollableDiv">
+                <template v-for="(item, key) in items" >
+                    <p :key="key">
+                        <span v-if="item.type=='cmd'">{{ `> ${item.text}` }}</span>
+                        <span v-else>{{ item.text }}</span>
+                    </p>
+                </template>
+            </div>
+        </v-card-text>
+    </v-card>
 </template>
 
 <script>
 export default {
     data() {
         return {
-            dias: [],
+            loading: false,
+            form: new Form({
+                cmd: 'ls -la',
+            }),
 
-            medicamentos: [
-                { Nombre: 'Amoxicilina 500 mg', Via: 'Oral', Dosis: 2, Frecuencia: 'Cada 8 horas', dias: [] },
-                { Nombre: 'Diclofenaco 200 mg', Via: 'Intramuscular', Dosis: 1, Frecuencia: 'Cada 8 horas', dias: [] },
-                { Nombre: 'Clorfenamina 10 mg', Via: 'Venosa', Dosis: 2, Frecuencia: 'Cada 8 horas', dias: [] },
-            ]
+            items: []
         }
     },
 
     methods: {
-        addDia() {
-            let newDate = this.dias.length > 0 ? this.$moment(this.dias[this.dias.length - 1].fecha).add(1, 'days') : this.$moment()
-            this.dias.push({
-                fecha: newDate,
+        async sendCommand() {
+
+            if(this.form.cmd == 'clear') {
+                this.items = []
+                this.form.cmd = ''
+                return
+            }
+
+            this.items.push({
+                type: 'cmd',
+                text: this.form.cmd,
             })
 
-            this.medicamentos.map(item => {
-                item.dias.push({
-                    fecha: newDate,
+
+            this.$nextTick(() => {
+                const scrollableDiv = this.$refs.scrollableDiv;
+                scrollableDiv.scrollTop = scrollableDiv.scrollHeight;
+            });
+
+            try {
+                this.loading = true
+                const {data} = await this.form.post('/common/terminal')
+                data.data.forEach(line => {
+                    this.items.push({
+                        type: 'result',
+                        text: line,
+                    })
                 })
-            })
-        },
-    },
+                this.form.cmd = ''
+
+                this.$nextTick(() => {
+                    const scrollableDiv = this.$refs.scrollableDiv;
+                    scrollableDiv.scrollTop = scrollableDiv.scrollHeight;
+                });
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        }
+    }
 }
 </script>
 
-<style>
-
-
-
+<style scoped>
+    .output {
+        height: 300px;
+        overflow-y: scroll;
+        background: black;
+        color: white;
+    }
 </style>

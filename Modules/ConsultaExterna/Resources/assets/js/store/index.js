@@ -7,7 +7,7 @@ req.keys().forEach(file => {
     }
 })
 
-export const ceStore = {
+export default  {
     namespaced: true,
     modules
 };

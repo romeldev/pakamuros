@@ -67,16 +67,30 @@ router.beforeEach(async (to, from, next) => {
 });
 
 router.beforeEach(async (to, from, next) => {
-
     if(to.name==null) {
         next();
     }else {
         if(to.name.includes('enfermeria.atencion.')){
             const IdAtencion = parseInt(to.params.id)
-            await store.dispatch('enfermeria/atencion/fetchAtencion', IdAtencion)
+            await store.dispatch('enfermeria/atencion/getAtencion', IdAtencion)
             next();
         }else {
             store.dispatch('enfermeria/atencion/resetState')
+            next();
+        }
+    }
+});
+
+router.beforeEach(async (to, from, next) => {
+    if(to.name==null) {
+        next();
+    }else {
+        if(to.name.includes('externa.atencion.')){
+            const IdAtencion = parseInt(to.params.id)
+            await store.dispatch('externa/atencion/getAtencion', IdAtencion)
+            next();
+        }else {
+            store.dispatch('externa/atencion/resetState')
             next();
         }
     }

@@ -3,6 +3,8 @@
 namespace Modules\Emergencia\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Common\Http\Resources\RecetaFarmResource;
+use Modules\Common\Http\Resources\RecetaServResource;
 
 class EvolucionInfoResource extends JsonResource
 {

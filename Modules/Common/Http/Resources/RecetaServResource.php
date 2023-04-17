@@ -1,0 +1,54 @@
+<?php
+
+namespace Modules\Common\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class RecetaServResource extends JsonResource
+{
+
+
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'IdReceta' => $this->idReceta,
+            'IdCuenta' => $this->idCuentaAtencion,
+            'IdServicio' => $this->idServicioReceta,
+            'IdMedico' => $this->idMedicoReceta,
+            'IdPuntoCarga' => $this->IdPuntoCarga,
+            'Fecha' => $this->FechaReceta,
+            'IdEstado' => $this->idEstado,
+            'IdAtencion' => $this->IdAtencion,
+            'SecuenciaEstancia' => $this->SecuenciaEstancia,
+            'IdEvolucion' => $this->IdEvolucion,
+
+            //RELACIONES
+            'Estado' => $this->Estado->Estado,
+            'EstadoColor' => $this->Estado->Color,
+            'PuntoCarga' => $this->PuntoCarga->Descripcion,
+
+            'Detalles' => $this->Detalles->map(function($detalle){
+                return [
+                    'IdItem' => $detalle->idItem,
+                    'Cantidad' => $detalle->CantidadPedida,
+                    'Precio' => $detalle->Precio,
+                    // 'IdEstadoDetalle' => $detalle->idEstadoDetalle,
+                    'IdEstado' => $detalle->IdEstado,
+                    'Observaciones' => $detalle->observaciones,
+                    'IdDiagnostico' => $detalle->idDiagnostico,
+                    //RELACIONES
+                    'Nombre' => $detalle->Item->Nombre,
+                    // 'CodigoDiagnostico' => $detalle->diagnostico->Codigo,
+                    // 'Diagnostico' => $detalle->diagnostico->Descripcion,
+                ];
+            }),
+
+        ];
+    }
+}

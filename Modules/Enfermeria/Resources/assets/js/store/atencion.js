@@ -119,5 +119,13 @@ export default {
                 commit('SET_EVOLUCIONES', data.Evoluciones)
             })
         },
+
+        getAtencion({dispatch, state}, IdAtencion) {
+            if(state.atencionLoaded) {
+                return state.atencion
+            }else {
+                return dispatch('fetchAtencion', IdAtencion)
+            }
+        },
     },
 }

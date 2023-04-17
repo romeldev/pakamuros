@@ -149,10 +149,10 @@ export default {
         return {
             icon: 'mdi-ab-testing',
             title: 'SOLICITUD',
+            apiResource: '/common/receta-servs',
             dialog: false,
             saving: false,
             loading: false,
-            loadingMeta: false,
 
             form: new Form({
                 IdReceta: null,
@@ -179,9 +179,6 @@ export default {
                 { value: 'Observaciones', text: 'OBSERVACIONES', width: '200', align: 'center' },
                 { value: 'actions', text: '', width: '50', align: 'center' },
             ],
-
-            items: [],
-            loadedItems: false,
 
             meta: {
                 vias: [],
@@ -327,7 +324,7 @@ export default {
                 this.saving = true
                 this.form.clear()
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/receta-servs`: `/emergencia/receta-servs/${this.form.IdReceta}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReceta}`
                 const {data} = await this.form.submit(method, url)
 
                 if( this.action== 'create'){

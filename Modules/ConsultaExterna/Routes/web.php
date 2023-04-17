@@ -36,3 +36,14 @@ Route::group(['prefix' => 'ce'], function () {
     Route::get('triajes/buscar/atencion-cuenta', 'TriajeController@buscarAtencionCuenta');
     Route::get('triajes/buscar/atencion-paciente/{paciente}', 'TriajeController@buscarAtencionPaciente');
 });
+
+
+Route::group(['prefix' => 'externa'], function () {
+
+    Route::get('common', 'CommonController@index');
+
+    Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
+
+    Route::put('atenciones/{atencion}/consulta', 'AtencionController@saveConsulta');
+    Route::get('atenciones/{atencion}/consulta', 'AtencionController@getConsulta');
+});

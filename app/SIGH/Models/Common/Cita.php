@@ -47,4 +47,14 @@ class Cita extends ModelSIGH {
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
     }
+
+    public function medico()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico');
+    }
+
+    public function servicio()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio');
+    }
 }

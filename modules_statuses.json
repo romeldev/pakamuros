@@ -14,5 +14,6 @@
     "AlterTriajesTable": true,
     "Farmacia": true,
     "Enfermeria": true,
-    "Imagenologia": true
+    "Imagenologia": true,
+    "Common": true
 }

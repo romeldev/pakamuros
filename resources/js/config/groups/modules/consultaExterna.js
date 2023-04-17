@@ -1,12 +1,12 @@
 export default {
-    icon: "mdi-cash-register",
+    icon: "img-doctor-paciente",
     clave: "KX",
     title: "Consulta Externa",
     items: [
         {
-            icon: "mdi-account-tie-outline",
-            title: "Atenciones médicas",
-            to: {name: "ce.atencion_medica"},
+            icon: "mdi-clipboard-account-outline",
+            title: "Atenciones",
+            to: {name: "externa.atenciones"},
             clave: "AtencionesCE",
         },
         {

@@ -39,81 +39,26 @@ use Goutte\Client;
 
 use Symfony\Component\HttpClient\HttpClient;
 
+use phpseclib\Net\SSH2;
+
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $client = new Client(HttpClient::create(['verify_peer' => false]));
-        $crawler = $client->request('GET', 'https://enfermeriaactual.com/listado-de-diagnosticos-nanda/');
+        exec('wmic printer get name, status', $output);
 
+        // Eliminar la primera línea de la salida, que contiene el encabezado de la columna
+        array_shift($output);
 
-        $x = $crawler->filter('.et_pb_section.et_pb_section_2 > .et_pb_row.et_pb_gutters2 > .et_pb_column.et_pb_column_3_4');
+        // Convertir la salida en un array de nombres de impresoras
+        $printer_array = array();
+        foreach ($output as $printer_name) {
+        $printer_array[] = trim($printer_name);
+        }
 
-        $rows = $x->children('.et_pb_equal_columns');
+        // Imprimir el array de nombres de impresoras
+        dd($printer_array);
 
-
-        $list = collect([]);
-
-        $rows->each(function ($node, $key) use($list) {
-            if($key!=0){
-                $cols = $node->children();
-                $cols->each(function ($node) use($list) {
-                    $cards = $node->children('.et_pb_module');
-
-                    $cards->each(function($node, $key) use($list) {
-                        $titleParts = explode('(', $node->filter('h5')->text());
-
-                        $body = $node->filter('.et_pb_toggle_content')->first();
-                        $ps = $body->children('p');
-                        $uls = $body->children('ul');
-                        $descripcion = $ps->eq(0)->text();
-
-
-                        $dx = (object)[];
-
-                        $dx->title = trim($titleParts[0]);
-                        $dx->codigo = trim(str_replace(')', '', $titleParts[1]) );
-                        $dx->descripcion = $descripcion;
-
-
-                        if($dx->codigo=='00146'){
-                            dd($ps->count(), $ps->text());
-                        }
-
-                        if($ps->count()==3){
-
-                            $factorTitle = (String) $ps->eq(1)->text();
-                            $caracteristicaTitle = (String) $ps->eq(2)->text();
-
-                            // if($key==1){
-                            //     dd($key==1, $factorTitle=='Factores relacionados:', $factorTitle, $caracteristicaTitle);
-                            // }
-
-                            if( strtolower($factorTitle)=='factores relacionados:'){
-                                $uls->eq(0)->children()->each(function($node) use($dx) {
-                                    $dx->factores[] = $node->text();
-                                });
-                            }
-
-                            if( strtolower($caracteristicaTitle)=='características:'){
-                                $uls->eq(1)->children()->each(function($node) use($dx) {
-                                    $dx->caracteristicas[] = $node->text();
-                                });
-                            }
-                            // if($key==1){
-                            //     dd($dx);
-                            // }
-                        }else {
-                            // dd($ps->count(), $ps->text(), $titleParts);
-                        }
-
-                        $list->push($dx);
-                    });
-                });
-            }
-        });
-
-        dd($list);
     }
 
     public function examenesImagens()
@@ -309,7 +254,6 @@ class TestController extends Controller
 
     public function corregirDiagnosticosSegunHis()
     {
-        dd('be careful');
         $diagnosticoHis = DiagnosticoHis::limit(14000)->get();
 
         $match = 0;
