@@ -12,6 +12,7 @@ export default {
             IdAtencion: null,
             IdEvolucion: null,
             IdServicio: null,
+            IdEspecialidad: null,
             IdMedico: null,
             Fecha: null,
             SecuenciaEstancia: null,

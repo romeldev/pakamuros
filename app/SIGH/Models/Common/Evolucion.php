@@ -5,7 +5,7 @@ namespace App\SIGH\Models\Common;
 use App\Models\ModelBase;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use Awobaz\Compoships\Compoships;
-use Modules\Emergencia\Models\Interconsulta;
+use Modules\Common\Models\Interconsulta;
 use Modules\Enfermeria\Models\SignoVital;
 
 class Evolucion extends ModelBase {

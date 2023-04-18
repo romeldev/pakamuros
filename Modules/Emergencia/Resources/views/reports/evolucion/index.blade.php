@@ -59,6 +59,8 @@
     ])
     ->get();
 
+    // dd('imprimir signos vitales de la evolucion', $evolucion->signoVital->toArray());
+
     // dd($interconsultas->toArray());
 @endphp
 
@@ -85,7 +87,7 @@
                 </div>
 
                 <div class="col-xs-4">
-                    <b>Fecha: </b>{{ $atencion->FechaIngreso->format('d/m/Y h:i') }}
+                    <b>Fecha: </b>{{ $evolucion->Fecha->format('d/m/Y h:i') }}
                 </div>
             </div>
         </div>
@@ -110,6 +112,48 @@
                     <b>SIS: </b>{{ $filiacion->CodigoAsegurado }}
                 </div>
             </div>
+        </div>
+
+        {{-- PACIENTE --}}
+        <div class="col-xs-12" style="margin-bottom: 10px;">
+            <table width="100%" class="table table-bordered">
+                <tr class="text-center">
+                    <th width="80px" class="text-center">T°</th>
+                    <th width="80px" class="text-center">PA</th>
+                    <th width="80px" class="text-center">FR</th>
+                    <th width="80px" class="text-center">FC</th>
+                    <th width="80px" class="text-center">O2</th>
+                    <th width="80px" class="text-center">Pulso</th>
+                    <th width="80px" class="text-center">Peso</th>
+                    <th width="80px" class="text-center">Talla</th>
+                </tr>
+                <tr class="text-center">
+                    <td>
+                        {{ $evolucion->SignoVital->Temp}} °C
+                    </td>
+                    <td>
+                        {{ $evolucion->SignoVital->Presion}} mmHg
+                    </td>
+                    <td>
+                        {{ $evolucion->SignoVital->Fc}} l.p.m
+                    </td>
+                    <td>
+                        {{ $evolucion->SignoVital->Fr}} r.p.m
+                    </td>
+                    <td>
+                        {{ $evolucion->SignoVital->Sato2}} %
+                    </td>
+                    <td>
+                        {{ $evolucion->SignoVital->Pulso}}
+                    </td>
+                    <td>
+                        {{ $evolucion->SignoVital->Peso}} kg
+                    </td>
+                    <td>
+                        {{ $evolucion->SignoVital->Talla}} cm
+                    </td>
+                </tr>
+            </table>
         </div>
 
         {{-- DIAGNÓSTICO --}}

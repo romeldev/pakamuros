@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Common\Http\Resources\InterconsultaSolicitudResource;
 use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Common\Http\Resources\RecetaServResource;
 
@@ -45,6 +46,7 @@ class EvolucionInfoResource extends JsonResource
 
             // RELACIONES
             'Servicio' => $this->Servicio->Nombre,
+            'IdEspecialidad' => $this->Servicio->IdEspecialidad,
             'Medico' => $this->Medico->Empleado->ApellidosNombres,
 
             'Diagnosticos' => EvolucionDiagnosticoResource::collection($this->EvolucionDiagnosticos),
