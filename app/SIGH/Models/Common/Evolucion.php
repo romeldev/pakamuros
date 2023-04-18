@@ -5,7 +5,8 @@ namespace App\SIGH\Models\Common;
 use App\Models\ModelBase;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use Awobaz\Compoships\Compoships;
-use Modules\Emergencia\Models\Interconsulta;
+use Modules\Common\Models\Interconsulta;
+use Modules\Enfermeria\Models\SignoVital;
 
 class Evolucion extends ModelBase {
     protected $table = 'SISJAEN.dbo.evoluciones';
@@ -55,6 +56,7 @@ class Evolucion extends ModelBase {
         'Fecha' => 'datetime',
         'Secuencia' => 'integer',
         'Prescripcion' => 'array',
+        'IdSignoVital' => 'integer',
     ];
 
     public function servicio()
@@ -80,6 +82,11 @@ class Evolucion extends ModelBase {
     public function evolucionRecetasFarm()
     {
         return $this->hasMany(RecetaFarm::class, 'IdEvolucion', 'IdEvolucion');
+    }
+
+    public function signoVital()
+    {
+        return $this->belongsTo(SignoVital::class, 'IdSignoVital', 'IdSignoVital')->withDefault();
     }
 
     public function evolucionRecetasFarmDetalles()
@@ -187,6 +194,8 @@ class Evolucion extends ModelBase {
         $this->Antecedentes = $request->Antecedentes;
         $this->Secuencia = $request->Secuencia;
         $this->Prescripcion = $request->Prescripcion;
+
+        $this->IdSignoVital = $request->IdSignoVital;
         $this->save();
 
         if($isNew) {

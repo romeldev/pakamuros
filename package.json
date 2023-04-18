@@ -41,7 +41,6 @@
         "v-autocomplete": "^1.8.2",
         "vform": "^2.1.1",
         "vue-apexcharts": "^1.6.2",
-        "vue-chartjs": "^4.1.2",
         "vue-has-error-laravel": "^0.1.16",
         "vue-infinite-loading": "^2.4.5",
         "vue-moment": "^4.1.0",

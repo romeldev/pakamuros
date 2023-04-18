@@ -16,6 +16,7 @@
         "carlos-meneses/laravel-mpdf": "^2.1",
         "doctrine/dbal": "^2.12.1",
         "econea/nusoap": "^0.9.10",
+        "fabpot/goutte": "^4.0",
         "fideloper/proxy": "^4.4",
         "fruitcake/laravel-cors": "^2.0",
         "geekcom/phpjasper": "^3.3",
@@ -32,6 +33,7 @@
         "milon/barcode": "7.*",
         "mpdf/mpdf": "^8.0",
         "nwidart/laravel-modules": "^8.2",
+        "phpseclib/phpseclib": "^3.0",
         "pusher/pusher-php-server": "^4.1",
         "react/dns": "^1.4",
         "robgridley/zebra": "^2.0"

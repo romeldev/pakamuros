@@ -12,6 +12,7 @@ export default {
             IdAtencion: null,
             IdEvolucion: null,
             IdServicio: null,
+            IdEspecialidad: null,
             IdMedico: null,
             Fecha: null,
             SecuenciaEstancia: null,
@@ -33,6 +34,9 @@ export default {
             TiempoEnfermedad: null,
             Relato: null,
             Antecedentes: null,
+            
+            IdSignoVital: null,
+            SignoVital: {},
 
             Servicio: null,
             Medico: null,

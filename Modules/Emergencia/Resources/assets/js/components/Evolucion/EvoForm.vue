@@ -1,5 +1,7 @@
 <template>
     <v-card outlined>
+        <EvolucionSV :form="form" />
+
         <v-card-subtitle class="py-2">
             <v-icon left>mdi-information</v-icon>
             <span>ATENCION</span>
@@ -136,6 +138,7 @@
 
 <script>
 import ExamenFisico from './ExamenFisico.vue'
+import EvolucionSV from './EvolucionSV.vue'
 import { mapState } from 'vuex'
 
 export default {
@@ -149,6 +152,7 @@ export default {
 
     components: {
         ExamenFisico,
+        EvolucionSV,
     },
 
     data() {

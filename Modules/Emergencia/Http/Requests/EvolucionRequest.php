@@ -30,6 +30,15 @@ class EvolucionRequest extends FormRequest
             'IdMedico' => ['required', 'integer', new MedicoPerteneceAlServicio($this->IdServicio) ],
             'Fecha' => 'required|date',
             'EFGeneral' => 'required',
+
+            'IdSignoVital' => 'required|integer',
+            // 'SignosVitales.Temp' => 'required|numeric|gte:0',
+            // 'SignosVitales.Presion' => 'required|regex:/^\d{3}\/\d{2,3}$/',
+            // 'SignosVitales.Fc' => 'required|numeric|gte:0',
+            // 'SignosVitales.Fr' => 'required|numeric|gte:0',
+            // 'SignosVitales.Sato2' => 'required|numeric|gte:0',
+            // 'SignosVitales.Peso' => 'required|numeric|gte:0',
+            // 'SignosVitales.Talla' => 'required|numeric|gte:0',
         ];
 
         $atencion = Atencion::with(['evoluciones'])->find($this->IdAtencion);

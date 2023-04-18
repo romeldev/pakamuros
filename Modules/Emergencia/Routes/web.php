@@ -72,7 +72,6 @@ Route::prefix('emergencia')->group(function() {
     Route::put('/atenciones/{atencion}/triaje', 'AtencionController@updateTriaje');
 
     Route::post('/atenciones/validate-agregar-transf', 'AtencionController@validateAddTransf');
-    Route::post('/admision/validar-infeccion-intrahos', 'AtencionControllerOId@validarInfeccionIntrahos');
 
     //OK
     Route::apiResource('/pacientes', 'PacienteController');
@@ -84,13 +83,7 @@ Route::prefix('emergencia')->group(function() {
     Route::post('/pacientes/{paciente}/antecedentes', 'PacienteController@updateAntecedentes');
     Route::get('/pacientes/{paciente}/episodios-clinicos', 'PacienteController@getEpisodiosClinicos');
 
-    // RECETAS
-    Route::apiResource('/receta-servs', 'RecetaServController');
-    Route::get('/receta-servs/{recetaServ}/ticket', 'RecetaServController@ticket');
 
-    Route::apiResource('/receta-farms', 'RecetaFarmController');
-    Route::get('/receta-farms/{recetaFarm}/ticket', 'RecetaFarmController@ticket');
-    Route::get('/receta-farms/{recetaFarm}/prescripcion', 'RecetaFarmController@prescripcion');
 
     // SOLICITUDES
     Route::get('/solicitud-procedimientos', 'SolicitudProcController@index');
@@ -136,12 +129,7 @@ Route::prefix('emergencia')->group(function() {
     ]);
 
 
-    // 2023
-    // INTERCONSULTAS
-    Route::apiResource('/interconsultas', 'InterconsultaController');
-    Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
 
-    Route::get('/interconsultas/especialidades/programadas', 'InterconsultaController@especialidadesProgramadas');
 
     // REPORTES
     Route::get('reporte/atencion-ingresos', 'ReporteController@atencionIngresos');

@@ -215,10 +215,10 @@ export default {
         return {
             icon: 'mdi-pill',
             title: 'RECETA - MEDICAMENTOS',
+            apiResource: '/common/receta-farms',
             dialog: false,
             saving: false,
             loading: false,
-            loadingMeta: false,
 
             form: new Form({
                 IdReceta: null,
@@ -249,9 +249,6 @@ export default {
                 { value: 'actions', text: '', width: '50', align: 'center'  }
             ],
 
-            items: [],
-            loadedItems: false,
-
             meta: {
                 vias: [],
                 dosis: [],
@@ -274,22 +271,6 @@ export default {
 
         readonly(){
             return ['delete', 'show'].includes(this.action)
-        }
-    },
-
-    watch: {
-        'form.Detalles': {
-            deep: true,
-            handler(Detalles) {
-                // Detalles.map(detalle => {
-                //     const factor = this.frecuencias.find(x => x.Descripcion == detalle.Frecuencia)?.Factor
-                //     if(factor) {
-                //         detalle.Cantidad = detalle.IdDosis * (24/factor)
-                //     }else {
-                //         // detalle.Cantidad = 0
-                //     }
-                // })
-            }
         }
     },
 
@@ -429,7 +410,7 @@ export default {
                 this.saving = true
                 this.form.clear()
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/receta-farms`: `/emergencia/receta-farms/${this.form.IdReceta}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReceta}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
@@ -455,8 +436,6 @@ export default {
                 this.loadingMeta = true
                 const params = {
                     service: 'getMetaFormRecetas',
-                    IdTipoServicio: this.estancia.IdTipoServicio,
-                    IdServicio: this.estancia.IdServicio,
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.meta = data

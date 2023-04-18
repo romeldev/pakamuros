@@ -143,9 +143,7 @@ Route::group(['prefix' => 'api/sis', 'namespace' => 'SSis'], function () {
     Route::post('filiacion/buscarNroContrato', 'SisFiliacionController@buscarNroContrato');
 });
 
-
-
-Route::get('common','CommonController@index');
+// Route::get('common','CommonController@index'); // se movio al modulo Common
 
 Route::get('solicitudes-interconsulta', '\Modules\Emergencia\Http\Controllers\InterconsultaController@solicitudes');
 Route::get('interconsultas/{interconsulta}/info', '\Modules\Emergencia\Http\Controllers\InterconsultaController@info');
@@ -156,8 +154,6 @@ Route::group(['prefix' => 'supervisor'], function () {
     Route::post('tokens', 'Auth\TokenController@store');
     Route::delete('tokens/{id}', 'Auth\TokenController@destroy');
 });
-
-
 
 //Facturacion
 include __DIR__ . '/modules/FacturacionRoute.php';

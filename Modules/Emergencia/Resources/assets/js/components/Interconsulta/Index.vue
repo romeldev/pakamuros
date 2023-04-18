@@ -1,6 +1,5 @@
 <template>
     <div>
-        <!-- <pre>{{ _props }}</pre> -->
         <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
             :IdTipoServicio="IdTipoServicio"

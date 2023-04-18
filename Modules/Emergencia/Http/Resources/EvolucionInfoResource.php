@@ -3,6 +3,9 @@
 namespace Modules\Emergencia\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Common\Http\Resources\InterconsultaSolicitudResource;
+use Modules\Common\Http\Resources\RecetaFarmResource;
+use Modules\Common\Http\Resources\RecetaServResource;
 
 class EvolucionInfoResource extends JsonResource
 {
@@ -43,6 +46,7 @@ class EvolucionInfoResource extends JsonResource
 
             // RELACIONES
             'Servicio' => $this->Servicio->Nombre,
+            'IdEspecialidad' => $this->Servicio->IdEspecialidad,
             'Medico' => $this->Medico->Empleado->ApellidosNombres,
 
             'Diagnosticos' => EvolucionDiagnosticoResource::collection($this->EvolucionDiagnosticos),
@@ -51,6 +55,19 @@ class EvolucionInfoResource extends JsonResource
             'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
             'Prescripcion' => $this->Prescripcion,
             'Interconsultas' => InterconsultaSolicitudResource::collection($this->EvolucionInterconsultas),
+
+            'IdSignoVital' => $this->IdSignoVital,
+            'SignoVital' => $this->SignoVital->only([
+                'Presion',
+                'Temp',
+                'Peso',
+                'Talla',
+                'Pulso',
+                'Sato2',
+                'Fc',
+                'Fr',
+                'Fecha',
+            ]),
         ];
     }
 }

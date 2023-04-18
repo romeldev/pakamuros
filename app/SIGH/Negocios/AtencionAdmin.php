@@ -21,6 +21,7 @@ use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\SIGHSis\ReglasFacturacion;
 use Carbon\Carbon;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Enfermeria\Models\SignoVital;
 
 class AtencionAdmin extends Atencion {
 
@@ -141,6 +142,23 @@ class AtencionAdmin extends Atencion {
         // dd('triajeCe', $this->triajeCe->toArray());
     }
 
+    public function copyToSignosVitalesEnfermeria($sv)
+    {
+        $signoVital = new SignoVital();
+        $signoVital->IdAtencion = $this->IdAtencion;
+        $signoVital->Fecha = $sv->FechaCreacion;
+        $signoVital->IdUsuario = $sv->IdUsuario;
+        $signoVital->Presion = $sv->Presion;
+        $signoVital->Temp = $sv->Temp;
+        $signoVital->Peso = $sv->Peso;
+        $signoVital->Talla = $sv->Talla;
+        $signoVital->Pulso = $sv->Pulso;
+        $signoVital->Sato2 = $sv->Sato2;
+        $signoVital->Fc = $sv->Fc;
+        $signoVital->Fr = $sv->Fr;
+        $signoVital->save();
+    }
+
     public function updateData($request)
     {
         $this->request = $request;
@@ -217,6 +235,7 @@ class AtencionAdmin extends Atencion {
             $triaje->update(['IdAtencion' => $this->IdAtencion]);
 
             $this->copyToTriajeCe($triaje->ingreso->signosVitales);
+            $this->copyToSignosVitalesEnfermeria($triaje->ingreso->signosVitales);
 
             $this->copyToConsultaEmergencia($triaje);
 

@@ -1,6 +1,6 @@
 <template>
     <v-card flat>
-        <v-card-subtitle class="info white--text" dark>
+        <v-card-subtitle class="emergencia white--text" dark>
             <v-row no-gutters>
                 <v-col cols="12" class="d-flex">
 

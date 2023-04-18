@@ -73,12 +73,27 @@
                     />
                 </v-tab-item>
                 <v-tab-item value="tab-interconsulta">
-                    <Interconsultas
+                    <!-- <Interconsultas
                         :readMode="inReadMode"
                         :IdEvolucion="form.IdEvolucion"
                         :IdAtencion="form.IdAtencion"
                         :IdServicio="form.IdServicio"
                         :IdPaciente="atencion.IdPaciente"
+                    /> -->
+
+                    <CommonInterconsultas
+                        :IdAtencion="atencion.IdAtencion"
+                        :IdPaciente="atencion.IdPaciente"
+                        :IdServicio="evolucion.IdServicio"
+                        :IdMedicoSolicitante="evolucion.IdMedico"
+                        :IdEspecialidadSolicitante="evolucion.IdEspecialidad"
+                        :Diagnosticos="evolucion.Diagnosticos"
+
+                        :items="evolucion.Interconsultas"
+                        :loading="loading"
+
+                        :IdTipoServicio="2"
+                        :IdEvolucion="evolucion.IdEvolucion"
                     />
                 </v-tab-item>
             </v-tabs-items>
@@ -99,6 +114,9 @@ import RecetasServ from '../RecetaServ/Index.vue'
 import Interconsultas from '../Interconsulta/Index.vue'
 
 
+import CommonInterconsultas from '@moduleCommon/components/Interconsulta/Index.vue'
+
+
 export default {
     components: {
         EvoForm,
@@ -108,6 +126,7 @@ export default {
         RecetasFarm,
         RecetasServ,
         Interconsultas,
+        CommonInterconsultas
     },
 
     data() {
@@ -192,6 +211,20 @@ export default {
                 TiempoEnfermedad: null,
                 Relato: null,
                 Antecedentes: null,
+
+
+                IdSignoVital: null,
+                SignoVital: {},
+
+                // SignosVitales: {
+                //     Temp: null,
+                //     Presion: null,
+                //     Fc: null,
+                //     Fr: null,
+                //     Sato2: null,
+                //     Peso: null,
+                //     Talla: null,
+                // },
             }),
 
             action: null,
@@ -267,6 +300,8 @@ export default {
                     this.$toast('error', 'Error al cargar la evolucion')
                     return
                 }
+
+                console.log('this.evolucion', this.evolucion)
 
                 this.form.fill(this.evolucion.data())
                 this.form.Fecha = this.$moment(this.form.Fecha).format('YYYY-MM-DDTHH:mm')

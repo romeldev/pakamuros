@@ -33,13 +33,32 @@ use Modules\Caja\Models\EstadoFacturacion;
 use Modules\Emergencia\Events\NuevoTriaje;
 use Modules\Emergencia\Http\Resources\EstanciaEvolucionResource;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Enfermeria\Models\SignoVital;
+
+use Goutte\Client;
+
+use Symfony\Component\HttpClient\HttpClient;
+
+use phpseclib\Net\SSH2;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $triaje = Triaje::find('2754');
-        GenericEvent::dispatch('auth', 'nuevo-triaje', $triaje);
+        exec('wmic printer get name, status', $output);
+
+        // Eliminar la primera línea de la salida, que contiene el encabezado de la columna
+        array_shift($output);
+
+        // Convertir la salida en un array de nombres de impresoras
+        $printer_array = array();
+        foreach ($output as $printer_name) {
+        $printer_array[] = trim($printer_name);
+        }
+
+        // Imprimir el array de nombres de impresoras
+        dd($printer_array);
+
     }
 
     public function examenesImagens()
@@ -235,7 +254,6 @@ class TestController extends Controller
 
     public function corregirDiagnosticosSegunHis()
     {
-        dd('be careful');
         $diagnosticoHis = DiagnosticoHis::limit(14000)->get();
 
         $match = 0;
