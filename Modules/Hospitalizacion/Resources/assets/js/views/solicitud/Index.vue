@@ -143,16 +143,10 @@ export default {
         value: "especialista_text",
       },
       {
-        text: "F.Hosp.",
+        text: "F.H.Hosp.",
         align: "start",
         sortable: false,
-        value: "fecha_hospitalizacion",
-      },
-      {
-        text: "H.Hosp.",
-        align: "start",
-        sortable: false,
-        value: "hora_hospitalizacion",
+        value: "hosp_date",
       },
       {
         text: "F.Cirugía",

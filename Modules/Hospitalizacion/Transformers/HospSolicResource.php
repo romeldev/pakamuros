@@ -30,6 +30,7 @@ class HospSolicResource extends JsonResource
             'atencion_id' => $this->atencion_id,
             'fecha_hospitalizacion' => dateFormat($this->fecha_hospitalizacion, 'Y-m-d'),
             'hora_hospitalizacion' => dateFormat($this->hora_hospitalizacion, 'H:i:s'),
+            'hosp_date' => dateFormat($this->fecha_hospitalizacion, 'Y-m-d') . ' ' . dateFormat($this->hora_hospitalizacion, 'H:i:s'),
             'fecha_estimada_qx' => dateFormat($this->fecha_estimada_qx, 'Y-m-d'),
             'apoderado' => $this->apoderado,
             'telefono_apoderado' => $this->telefono_apoderado,
