@@ -106,8 +106,7 @@ class AtencionInfoResource extends JsonResource
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
 
-            // 'EvolucionActual' => $this->EvolucionActual,
-            'EvolucionActual' => $this->Evoluciones->sortByDesc('IdEvolucion')->values()->first(),
+            'IdEvolucionActual' => $this->EvolucionActual? $this->EvolucionActual->IdEvolucion : null,
             'Evoluciones' => $this->Evoluciones->map(function ($evolucion) {
                 return [
                     'IdEvolucion' => $evolucion->IdEvolucion,

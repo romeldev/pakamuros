@@ -57,30 +57,60 @@ export default [
                 component: require('@moduleEmer/views/atencion/consulta').default,
             },
             {
-                path: "enfermeria",
-                name: "emer.atencion.enfermeria",
-                component: require('@moduleEmer/views/atencion/enfermeria').default,
-            },
-            {
                 path: "derivacion",
                 name: "emer.atencion.derivacion",
                 component: require('@moduleEmer/views/atencion/derivacion').default,
             },
             {
-                path: "evolucion",
-                name: "emer.atencion.evolucion",
-                component: require('@moduleEmer/views/atencion/evolucion').default,
-            },
-            {
-                path: "evoluciones",
-                name: "emer.atencion.evoluciones",
-                component: require('@moduleEmer/views/atencion/evoluciones').default,
-            },
-
-            {
                 path: "alta",
                 name: "emer.atencion.alta",
                 component: require('@moduleEmer/views/atencion/alta').default,
+            },
+            {
+                path: "evoluciones/:IdEvolucion",
+                component: require('@moduleEmer/views/evolucion/index').default,
+                children: [
+                    {
+                        path: "",
+                        name: "emer.atencion.evolucion.blank",
+                        component: require('@moduleEmer/views/evolucion/blank').default,
+                    },
+                    {
+                        path: "consulta",
+                        name: "emer.atencion.evolucion.consulta",
+                        component: require('@moduleEmer/views/evolucion/consulta').default,
+                    },
+                    {
+                        path: "diagnosticos",
+                        name: "emer.atencion.evolucion.diagnosticos",
+                        component: require('@moduleEmer/views/evolucion/diagnosticos').default,
+                    },
+                    {
+                        path: "prescripcion",
+                        name: "emer.atencion.evolucion.prescripcion",
+                        component: require('@moduleEmer/views/evolucion/prescripcion').default,
+                    },
+                    {
+                        path: "dietas",
+                        name: "emer.atencion.evolucion.dietas",
+                        component: require('@moduleEmer/views/evolucion/dietas').default,
+                    },
+                    {
+                        path: "recetas",
+                        name: "emer.atencion.evolucion.recetas",
+                        component: require('@moduleEmer/views/evolucion/recetas').default,
+                    },
+                    {
+                        path: "solicitudes",
+                        name: "emer.atencion.evolucion.solicitudes",
+                        component: require('@moduleEmer/views/evolucion/solicitudes').default,
+                    },
+                    {
+                        path: "interconsultas",
+                        name: "emer.atencion.evolucion.interconsultas",
+                        component: require('@moduleEmer/views/evolucion/interconsultas').default,
+                    },
+                ]
             },
         ]
     },

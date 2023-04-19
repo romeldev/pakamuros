@@ -20,15 +20,29 @@
                     </span>
                     <v-spacer/>
 
-                    <v-btn icon dark
-                        v-for="(menu, key) in menus"
-                        :key="key"
-                        :to="{name: menu.path }"
-                        router
-                        :title="menu.text"
-                    >
-                        <v-icon>{{menu.icon}}</v-icon>
-                    </v-btn>
+
+                    <template v-for="(menu, key) in menus">
+
+                        <v-btn icon dark v-if="menu.path=='emer.atencion.evolucion'"
+                            :key="key"
+                            :to="defaultRouteEvolucion"
+                            router
+                            :title="menu.text"
+                            :loading="navigationLoading"
+                        >
+                            <v-icon>{{menu.icon}}</v-icon>
+                        </v-btn>
+
+                        <v-btn icon dark v-else
+                            :key="key"
+                            :to="{name: menu.path}"
+                            router
+                            :title="menu.text"
+                        >
+                            <v-icon>{{menu.icon}}</v-icon>
+                        </v-btn>
+                    </template>
+
                 </v-col>
                 <v-col cols="12" md="6">
                     <InfoLine
@@ -36,12 +50,6 @@
                         :paciente="paciente"
                         :estanciaActual="estanciaActual"
                     />
-                </v-col>
-                <v-col cols="12" md="6">
-                    <!-- <PanelEvolucion eager
-                        ref="PanelEvolucion"
-                        v-if="$route.name==='emer.atencion.evolucion'"
-                    /> -->
                 </v-col>
             </v-row>
         </v-card-subtitle>
@@ -68,13 +76,9 @@ export default {
 
             menus: [
                 { text: 'FILIACIÓN', path: 'emer.atencion.filiacion', icon: 'mdi-information-outline' },
-                // { text: 'ADMISION', path: 'emer.atencion.admision', icon: 'mdi-file' },
                 { text: 'TRIAJE', path: 'emer.atencion.triaje', icon: 'mdi-stethoscope' },
-                // { text: 'CONSULTA RAPIDA', path: 'emer.atencion.consulta', icon: 'mdi-clipboard-text-outline' },
-                // { text: 'EVOLUCIÓN', path: 'emer.atencion.evolucion', icon: 'mdi-chart-line-variant' },
                 { text: 'EVOLUCIÓN', path: 'emer.atencion.evolucion', icon: 'mdi-clipboard-edit-outline' },
                 { text: 'DERIVACION', path: 'emer.atencion.derivacion', icon: 'mdi-swap-horizontal' },
-                // { text: 'ENFERMERIA', path: 'emer.atencion.enfermeria', icon: 'mdi-bed' },
                 { text: 'ALTA MÉDICA', path: 'emer.atencion.alta', icon: 'mdi-door-open' },
             ],
         }
@@ -96,11 +100,25 @@ export default {
         ...mapState({
             atencion: (state) => state.emergencia.atencion.atencion,
             paciente: (state) => state.emergencia.atencion.paciente,
+
+            navigationLoading: state => state.config.navigationLoading,
+            navigationIdEvolucion: state => state.config.navigationIdEvolucion,
         }),
 
         ...mapGetters({
             estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',
+            evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
         }),
+
+        defaultRouteEvolucion() {
+            const IdEvolucionActual = this.evolucionActual.IdEvolucion || 0
+            return {
+                name: `emer.atencion.evolucion.${IdEvolucionActual? 'consulta': 'blank'}`,
+                params: {
+                    IdEvolucion: IdEvolucionActual
+                },
+            }
+        }
     },
     watch: {
         group () {

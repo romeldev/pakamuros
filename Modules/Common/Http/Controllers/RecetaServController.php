@@ -17,6 +17,7 @@ class RecetaServController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'IdAtencion' => 'required',
+            'IdEvolucion' => 'nullable|required',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
@@ -29,6 +30,9 @@ class RecetaServController extends Controller
         ])
         ->whereHas('atencion', function ($query) use ($request) {
             $query->where('IdAtencion', $request->IdAtencion);
+        })
+        ->when($request->IdEvolucion, function ($query) use ($request) {
+            $query->where('IdEvolucion', $request->IdEvolucion);
         })
         ->orderby('FechaReceta', 'desc')
         ->get();

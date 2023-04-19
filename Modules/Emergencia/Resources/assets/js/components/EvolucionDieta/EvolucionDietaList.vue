@@ -69,19 +69,19 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
 
 export default {
     props: {
-        IdEvolucion: { type: Number },
         readMode: { type: Boolean, default: false },
+        IdEvolucion: { type: Number },
+        items: { type: Array, default: () => [] },
+        loading: { type: Boolean, default: false },
     },
 
     data() {
         return {
             icon: 'mdi-food',
             title: 'DIETAS',
-            loading: false,
 
             headers: [
                 { text: 'Codigo', value: 'IdEvolucionDieta' },
@@ -90,12 +90,6 @@ export default {
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
         }
-    },
-
-    computed: {
-        ...mapState({
-            items: state => state.emergencia.evolucion.form.Dietas,
-        }),
     },
 
     methods: {
@@ -116,10 +110,10 @@ export default {
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(item => item.IdDieta == item.IdDieta)
+                const foundIndex = this.items.findIndex(x => x.IdEvolucionDieta == item.IdEvolucionDieta)
                 this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(item => item.IdDieta == item.IdDieta)
+                const foundIndex = this.items.findIndex(x => x.IdEvolucionDieta == item.IdEvolucionDieta)
                 this.items.splice(foundIndex, 1, item)
             }
         },

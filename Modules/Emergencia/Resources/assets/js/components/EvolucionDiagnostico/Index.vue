@@ -1,15 +1,20 @@
 <template>
     <div>
-        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"
+        <ResourceForm ref="ResourceForm"
+            @submited="$refs.ResourceList.updateItem($event)"
             :IdClasificacion="IdClasificacion"
             :readMode="readMode"
         />
 
-        <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)"
+        <ResourceList ref="ResourceList"
+            @click:crud="$refs.ResourceForm.openForm($event)"
+            
+            :readMode="readMode"
             :IdEvolucion="IdEvolucion"
             :IdClasificacion="IdClasificacion"
-            @update:diagnosticos="$emit('update:diagnosticos', $event)"
-            :readMode="readMode"
+
+            :items="items"
+            :loading="loading"
         />
     </div>
 </template>
@@ -21,19 +26,17 @@ import ResourceList from './EvolucionDiagnosticoList.vue'
 
 export default {
     props: {
-        IdEvolucion: { type: Number },
         readMode: { type: Boolean },
+        IdClasificacion: { type: Number },
+        IdEvolucion: { type: Number },
+
+        items: { type: Array, default: () => [] },
+        loading: { type: Boolean, default: false },
     },
 
     components: {
         ResourceForm,
         ResourceList,
-    },
-
-    data() {
-        return {
-            IdClasificacion: 7, // Evolucion Medica
-        }
     },
 }
 </script>
