@@ -32,7 +32,8 @@ class SolicitudController extends Controller
         $periodo = (perdiodohelper($request->all()))->getPeriod('Y-m-d');
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
-        $query = HospSolicitud::orderBy("fecha_hospitalizacion", "DESC");
+        $query = HospSolicitud::with(['paciente.TipoDocIdentidad', 'servicio', 'especialista', 'cama_sgh.servicioUbicacionActual'])
+            ->orderBy("fecha_hospitalizacion", "DESC");
         $query = $query->whereBetween('fecha_hospitalizacion', [$d_start, $d_end]);
         return $query;
     }

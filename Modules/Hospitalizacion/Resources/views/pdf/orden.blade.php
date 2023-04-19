@@ -10,29 +10,36 @@
                     SERVICIOS DE ASISTENCIAL Y EMERGENCIA </strong></td>
         </tr>
         <tr>
-            <td colspan="4">PACIENTE: {{ $orden->paciente_text }}</td>
-            <td colspan="2">{{ $orden->doc_text . ': ' . $orden->NroDocumento }}</td>
+            <td width="14%"><strong>PACIENTE:</strong></td>
+            <td colspan="3">{{ $orden->paciente_text }}</td>
+            <td width="15%"><strong>{{ $orden->doc_text }}:</strong></td>
+            <td width="15%">{{ $orden->NroDocumento }}</td>
         </tr>
         <tr>
-            <td colspan="4">DIRECCION DOMICILIO: {{ $orden->DireccionDomicilio }}</td>
-            <td colspan="2">EDAD: {{$orden->edad_text}}</td>
+            <td><strong>DIR.DOMICILIO:</strong></td>
+            <td colspan="3"> {{ $orden->DireccionDomicilio }}</td>
+            <td><strong>EDAD:</strong></td>
+            <td> {{ $orden->edad_text }}</td>
         </tr>
         <tr>
-            <td colspan="4">SERVICIO: {{ $orden->servicio_text }}</td>
-            <td colspan="2">CAMA: {{ $orden->cama }}</td>
+            <td><strong>SERVICIO:</strong></td>
+            <td colspan="5">{{ $orden->servicio_text }}</td>
         </tr>
         <tr>
-            <td colspan="2">FECHA HOSP.: {{ $orden->fecha_hospitalizacion }}</td>
-            <td colspan="2">HORA HOSP.: {{ $orden->hora_hospitalizacion }}</td>
-            <td colspan="2">FECHA CIRUGIA: {{ $orden->fecha_estimada_qx }}</td>
+            <td><strong>CAMA:</strong></td>
+            <td colspan="5"> {{ $orden->cama }} </td>
         </tr>
         <tr>
-            <td colspan="4">
-                APODERADO: {{ $orden->apoderado }}
-            </td>
-            <td colspan="2">
-                TELEFONO: {{ $orden->telefono_apoderado }}
-            </td>
+            <td><strong>FECHA HOSP.:</strong></td>
+            <td colspan="3">{{ $orden->fecha_hospitalizacion }} {{ $orden->hora_hospitalizacion }}</td>
+            <td><strong>FECHA CIRUGIA:</strong></td>
+            <td>{{ $orden->fecha_estimada_qx }}</td>
+        </tr>
+        <tr>
+            <td><strong>APODERADO:</strong></td>
+            <td colspan="3"> {{ $orden->apoderado }} </td>
+            <td><strong>TELEFONO:</strong></td>
+            <td> {{ $orden->telefono_apoderado }} </td>
         </tr>
     </table>
     <table width="100%">
@@ -59,11 +66,11 @@
     <table width="100%">
         <tr>
             <td width="60%" class="height-45"></td>
-            <td width="30%" ></td>
+            <td width="30%"></td>
         </tr>
         <tr>
             <td></td>
-            <td class="border-top dotted text-center">{{$orden->especialista_text}}</td>
+            <td class="border-top dotted text-center">{{ $orden->especialista_text }}</td>
         </tr>
         <tr>
             <td></td>

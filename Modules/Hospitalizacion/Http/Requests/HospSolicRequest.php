@@ -26,7 +26,7 @@ class HospSolicRequest extends FormRequest
             "apoderado" => "required",
             "telefono_apoderado" => "required",
             "diagnosticos" => "required",
-            "cama" => "nullable",
+            "cama_id" => "nullable",
             "observacion" => "nullable",
 
         ];

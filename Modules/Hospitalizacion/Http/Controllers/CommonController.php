@@ -4,8 +4,10 @@ namespace Modules\Hospitalizacion\Http\Controllers;
 
 use App\Models\Diagnostico;
 use App\Models\Servicio;
+use App\SIGH\Models\Common\Cama;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Hospitalizacion\Http\Resources\CamaDisponibleResource;
 
 class CommonController extends Controller
 {
@@ -24,6 +26,18 @@ class CommonController extends Controller
     {
         $meta['servicios'] = Servicio::DisplaySelect();
         $meta['diagnosticos'] = Diagnostico::DisplaySelect();
+
         return response()->json($meta);
+    }
+
+    private function getCamasDisponibles(Request $request)
+    {
+        $camas = Cama::where('IdEstadoCama', 1)->with('servicioUbicacionActual')
+            ->get();
+        //sort by servicio name
+        $camas = $camas->sortBy(function ($cama) {
+            return $cama->servicioUbicacionActual->Nombre;
+        });
+        return response()->json(CamaDisponibleResource::collection($camas));
     }
 }

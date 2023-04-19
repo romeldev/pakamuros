@@ -24,7 +24,7 @@ class Servicio extends Model
 
     public function especialidad()
     {
-        return $this->hasOne('App\Models\Especialidad', 'IdEspecialidad', 'IdEspecialidad')->with('departamentoHospital');
+        return $this->hasOne(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad')->with('departamentoHospital');
     }
     public function tipoServicio()
     {

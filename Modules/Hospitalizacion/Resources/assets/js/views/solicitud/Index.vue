@@ -12,7 +12,7 @@
         @crudClicked="$refs.frmRef.openForm($event)"
       >
         <template v-slot:title> SOLICITUD DE HOSPITALIZACIÓN </template>
-        <template slot="filters" slot-scope="{ meta }">
+        <template slot="filters">
           <div class="col-md-4 col-lg-4">
             <v-text-field
               label="Paciente"
@@ -91,9 +91,9 @@ export default {
     filters: {
       period: "between_dates",
       tipo_periodo: "fecha_admision",
-      date_start: Moment().startOf("month").format("YYYY-MM-DD"),
+      date_start: Moment().format("YYYY-MM-DD"),
       time_start: null,
-      date_end: Moment().format("YYYY-MM-DD"),
+      date_end: Moment().endOf("month").format("YYYY-MM-DD"),
       time_end: null,
       month_start: Moment().format("YYYY-MM"),
       month_end: Moment().format("YYYY-MM"),

@@ -6,6 +6,7 @@ use App\Models\Admision\TipoEdad;
 use App\Models\Atencion;
 use App\Models\Paciente;
 use App\Models\Servicio;
+use App\SIGH\Models\Common\Cama;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 
@@ -26,7 +27,8 @@ class HospSolicitud extends Model
         "hora_hospitalizacion",
         "fecha_estimada_qx",
         "apoderado",
-        "cama",
+        // "cama",deprecated
+        "cama_id",
         "telefono_apoderado",
         "observacion"
     ];
@@ -66,8 +68,21 @@ class HospSolicitud extends Model
         return $this->belongsTo(TipoEdad::class, 'tipo_edad_id');
     }
 
+    public function cama_sgh()
+    {
+        return $this->belongsTo(Cama::class, 'cama_id');
+    }
+
     public function getEdadTextAttribute()
     {
         return $this->edad . ' ' . needle($this->tipo_edad)->Descripcion;
+    }
+
+    public function getCamaTextAttribute()
+    {
+        return isset($this->cama_sgh) ? trim(implode('-', [
+            "CAMA ".$this->cama_sgh->Codigo,
+            $this->cama_sgh->servicioUbicacionActual->Nombre,
+        ])) : $this->cama;
     }
 }
