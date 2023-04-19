@@ -5,7 +5,7 @@
         <template v-slot:body>
             <div class="row">
                 <div class="col-sm-3">
-                    <search-nro-cuenta :error="form.errors.has('atencion_id')"
+                    <search-nro-cuenta :error="form.errors.has('atencion_id')" :disabled="readonly_edit"
                         :errorMessages="form.errors.get('atencion_id')" ref="nroCuentaRef" @selected="handleAtencion"
                         @cleared="cleared"></search-nro-cuenta>
                 </div>
@@ -28,7 +28,7 @@
                         :error="form.errors.has('edad')" :error-messages="form.errors.get('edad')"></v-text-field>
                 </div>
                 <div class="col-4">
-                    <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen" :readonly="readonly"
+                    <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen" :readonly="readonly || readonly_edit"
                         v-model="form.servicio_id" :items="meta.servicios" :error="form.errors.has('servicio_id')"
                         :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
                 </div>
@@ -65,7 +65,8 @@
                         :error-messages="form.errors.get('apoderado')"></v-text-field>
                 </div>
                 <div class="col-6">
-                    <search-diagnostico @selected="cargaDiagnostico($event)"></search-diagnostico>
+                    <!-- <search-diagnostico @selected="handleDiagnostico($event)"></search-diagnostico> -->
+                    <BuscadorDiagnostico @selected="handleDiagnostico"></BuscadorDiagnostico>
                 </div>
                 <div class="col-12">
                     <c-slim-data-table :respHeaders.sync="RespHeaders" :items="form.diagnosticos"></c-slim-data-table>
@@ -78,13 +79,10 @@
     </c-resource-form>
 </template>
 <script>
-import CSlimDataTable from "../../../../../../../../resources/js/components/common/CSlimDataTable.vue";
-import SearchNroCuenta from "../../../../../../../../resources/js/components/common/SearchNroCuenta.vue";
 import { mapGetters, mapActions } from "vuex";
 //import FormItemExamenesPreDonacion from './FormItemExamenLab.vue';
 export default {
     props: { apiResource: { type: String } },
-    components: { SearchNroCuenta, CSlimDataTable },
     data: () => ({
         icon: "mdi-clipboard-list",
         title: "SOLICITUD DE HOSPITALIZACIÓN",
@@ -132,6 +130,9 @@ export default {
     computed: {
         readonly() {
             return this.action === "delete" || this.action === "show";
+        },
+        readonly_edit() {
+            return this.action === "edit";
         },
         serv_dest() {
             if (this.meta.servicios) {
@@ -226,11 +227,11 @@ export default {
             this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
             this.form.paciente_id = data.paciente.IdPaciente;
         },
-        cargaDiagnostico(data) {
+        handleDiagnostico({item}) {
             let temp = {
-                IdDiagnostico: data.IdDiagnostico,
-                CodigoCIE10: data.CodigoCIE10,
-                Descripcion: data.Descripcion,
+                IdDiagnostico: item.IdDiagnostico,
+                CodigoCIE10: item.Codigo,
+                Descripcion: item.Descripcion,
             };
             this.form.diagnosticos.push(temp);
         },
