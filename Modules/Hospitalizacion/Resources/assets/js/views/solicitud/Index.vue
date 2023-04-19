@@ -28,12 +28,12 @@
                                 </v-icon></v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="$refs.frmRef.openForm({ action: 'edit', item: item })">
+                            <!-- <v-list-item @click="$refs.frmRef.openForm({ action: 'edit', item: item })">
                                 <v-list-item-title class="primary--text">
                                     <v-icon left x-small color="primary"> mdi-pencil </v-icon>
                                     EDITAR
                                 </v-list-item-title>
-                            </v-list-item>
+                            </v-list-item> -->
                             <v-list-item @click="print(item)">
                                 <v-list-item-title class="success--text">
                                     <v-icon left x-small color="success"> mdi-printer </v-icon>
@@ -102,10 +102,16 @@ export default {
                 value: "paciente_text",
             },
             {
-                text: "Servicio",
+                text: "Serv.Origen",
                 align: "start",
                 sortable: false,
                 value: "servicio_text",
+            },
+            {
+                text: "Serv.Destino",
+                align: "start",
+                sortable: false,
+                value: "serv_dest_text",
             },
             {
                 text: "Especialista",

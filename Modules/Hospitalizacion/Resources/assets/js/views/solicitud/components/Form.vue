@@ -27,18 +27,16 @@
                     <v-text-field dense outlined readonly hide-details="auto" label="EDAD" v-model="form.edad_text"
                         :error="form.errors.has('edad')" :error-messages="form.errors.get('edad')"></v-text-field>
                 </div>
-                <div class="col-6">
-                    <v-autocomplete dense outlined hide-details="auto" label="Servicio" :readonly="readonly"
+                <div class="col-4">
+                    <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen" :readonly="readonly"
                         v-model="form.servicio_id" :items="meta.servicios" :error="form.errors.has('servicio_id')"
                         :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
                 </div>
 
-                <div class="col-sm-3">
-                    <v-autocomplete dense outlined hide-details="auto" label="CAMA" v-model="form.cama_id" :items="camas"
-                        item-value="IdCama" :error="form.errors.has('cama_id')"
-                        :error-messages="form.errors.get('cama_id')"></v-autocomplete>
-                    <!-- <v-text-field dense outlined hide-details="auto" label="CAMA" v-model="form.cama"
-                        :error="form.errors.has('cama')" :error-messages="form.errors.get('cama')"></v-text-field> -->
+                <div class="col-5">
+                    <v-autocomplete dense outlined hide-details="auto" label="Serv.Destino" v-model="form.serv_dest_id"
+                        :items="serv_dest" :error="form.errors.has('serv_dest_id')"
+                        :error-messages="form.errors.get('serv_dest_id')"></v-autocomplete>
                 </div>
                 <div class="col-sm-4">
                     <v-text-field dense outlined hide-details="auto" type="date" label="FECHA (HOSPITALIZACIÓN)"
@@ -113,6 +111,7 @@ export default {
             apoderado: null,
             telefono_apoderado: null,
             cama_id: null,
+            serv_dest_id: null,
             diagnosticos: [],
             observacion: null,
         }),
@@ -142,6 +141,12 @@ export default {
         readonly() {
             return this.action === "delete" || this.action === "show";
         },
+        serv_dest() {
+            if (this.meta.servicios) {
+                return this.meta.servicios.filter(x => [2, 3, 4].includes(x.IdTipoServicio));
+            }
+            return [];
+        }
     },
     created() {
         this.getMeta();
@@ -213,21 +218,7 @@ export default {
                 this.$emit("submited", data);
                 success = true;
             } catch (error) {
-                if (
-                    !error.response ||
-                    (error.response && error.response.status !== 422)
-                ) {
-                    this.$store.dispatch("SWAL_MESSAGE", {
-                        message: error.response.data,
-                    });
-                }
-
-                if (error.response && error.response.status === 422) {
-                    if (this.form.errors.has("box_error"))
-                        this.$store.dispatch("SWAL_MESSAGE", {
-                            message: this.form.errors.get("box_error"),
-                        });
-                }
+                this.$store.dispatch("SHOW_ERROR", error);
             } finally {
                 this.saving = false;
             }

@@ -11,13 +11,18 @@ class Servicio extends Model
     protected $primaryKey = 'IdServicio';
     protected $connection = 'sqlsrv_sigh';
 
+    protected $casts = [
+        'IdTipoServicio' => 'integer',
+    ];
+
 
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdServicio,
-                'text'  => $item->Nombre
+                'text'  => $item->Nombre,
+                'IdTipoServicio' => $item->IdTipoServicio,
             ];
         });
     }

@@ -28,9 +28,10 @@ class HospSolicitud extends Model
         "fecha_estimada_qx",
         "apoderado",
         // "cama",deprecated
-        "cama_id",
+        // "cama_id",deprecated
+        "serv_dest_id",
         "telefono_apoderado",
-        "observacion"
+        "observacion",
     ];
     protected $casts = [
         'fecha_hospitalizacion' => 'date:Y-m-d',
@@ -51,6 +52,11 @@ class HospSolicitud extends Model
     public function servicio()
     {
         return $this->belongsTo(Servicio::class, 'servicio_id');
+    }
+
+    public function servicio_destino()
+    {
+        return $this->belongsTo(Servicio::class, 'serv_dest_id');
     }
 
     public function diagnosticos()

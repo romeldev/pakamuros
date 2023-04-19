@@ -22,12 +22,12 @@
             <td> {{ $orden->edad_text }}</td>
         </tr>
         <tr>
-            <td><strong>SERVICIO:</strong></td>
+            <td><strong>SERV.ORIGEN:</strong></td>
             <td colspan="5">{{ $orden->servicio_text }}</td>
         </tr>
         <tr>
-            <td><strong>CAMA:</strong></td>
-            <td colspan="5"> {{ $orden->cama }} </td>
+            <td><strong>SERV.DESTINO:</strong></td>
+            <td colspan="5"> {{ $orden->serv_dest_text }} </td>
         </tr>
         <tr>
             <td><strong>FECHA HOSP.:</strong></td>

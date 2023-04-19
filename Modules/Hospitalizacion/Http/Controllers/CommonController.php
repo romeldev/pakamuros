@@ -24,7 +24,7 @@ class CommonController extends Controller
 
     private function getMetaCRUDOrdenHosp(Request $request)
     {
-        $meta['servicios'] = Servicio::DisplaySelect();
+        $meta['servicios'] = Servicio::orderBy('Nombre')->DisplaySelect();
         $meta['diagnosticos'] = Diagnostico::DisplaySelect();
 
         return response()->json($meta);

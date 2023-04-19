@@ -26,7 +26,7 @@ class AddCamaToHospSolicitudesTable extends Migration
     public function down()
     {
         Schema::table('hosp_solicitudes', function (Blueprint $table) {
-
+            $table->dropColumn('cama_id');
         });
     }
 }
