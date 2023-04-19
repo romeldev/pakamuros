@@ -33,7 +33,7 @@ class SolicitudController extends Controller
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
         $query = HospSolicitud::with(['paciente.TipoDocIdentidad', 'servicio', 'especialista', 'cama_sgh.servicioUbicacionActual'])
-            ->orderBy("fecha_hospitalizacion", "DESC");
+            ->orderBy("fecha_hospitalizacion", "ASC");
         $query = $query->whereBetween('fecha_hospitalizacion', [$d_start, $d_end]);
         return $query;
     }
