@@ -34,9 +34,9 @@
                 </div>
 
                 <div class="col-sm-3">
-                    <v-select dense outlined hide-details="auto" label="CAMA" v-model="form.cama_id" :items="camas"
+                    <v-autocomplete dense outlined hide-details="auto" label="CAMA" v-model="form.cama_id" :items="camas"
                         item-value="IdCama" :error="form.errors.has('cama_id')"
-                        :error-messages="form.errors.get('cama_id')"></v-select>
+                        :error-messages="form.errors.get('cama_id')"></v-autocomplete>
                     <!-- <v-text-field dense outlined hide-details="auto" label="CAMA" v-model="form.cama"
                         :error="form.errors.has('cama')" :error-messages="form.errors.get('cama')"></v-text-field> -->
                 </div>
