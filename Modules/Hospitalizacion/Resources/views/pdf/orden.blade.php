@@ -12,7 +12,7 @@
         <tr>
             <td width="14%"><strong>PACIENTE:</strong></td>
             <td colspan="3">{{ $orden->paciente_text }}</td>
-            <td width="15%"><strong>{{ $orden->doc_text }}:</strong></td>
+            <td width="15%"><strong>{{ $orden->tipoDocIdentidad }}:</strong></td>
             <td width="15%">{{ $orden->NroDocumento }}</td>
         </tr>
         <tr>
@@ -57,8 +57,8 @@
             @foreach ($orden->diagnosticos as $detalle)
                 <tr>
                     <td class="text-center">{{ $loop->iteration }}</td>
-                    <td class="text-center">{{ $detalle->diagnostico->CodigoCIE10 }}</td>
-                    <td>{{ $detalle->diagnostico->Descripcion }}</td>
+                    <td class="text-center">{{ $detalle->CodigoCIE10 }}</td>
+                    <td>{{ $detalle->Descripcion }}</td>
                 </tr>
             @endforeach
         </tbody>

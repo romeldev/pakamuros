@@ -37,6 +37,12 @@ class HospSolicitud extends Model
         'fecha_hospitalizacion' => 'date:Y-m-d',
         'fecha_estimada_qx' => 'date:Y-m-d',
         'hora_hospitalizacion' => 'time:H:i:s',
+        'serv_dest_id' => 'integer',
+        'especialista_id' => 'integer',
+        'paciente_id' => 'integer',
+        'servicio_id' => 'integer',
+        'atencion_id' => 'integer',
+        'tipo_edad_id' => 'integer',
     ];
 
     public function atencion()

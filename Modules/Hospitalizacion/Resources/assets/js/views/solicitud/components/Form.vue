@@ -1,5 +1,5 @@
 <template>
-    <c-resource-form :icon="icon" :title="title" :dialogWidth="dialogWidth" :loading="loading" :saving="saving"
+    <c-resource-form :icon="icon" :title="title" :dialogWidth="dialogWidth" :loading="loading" :saving="form.busy"
         :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit">
         <template v-slot:titleappend> </template>
         <template v-slot:body>
@@ -94,7 +94,6 @@ export default {
         meta: [],
         camas: [],
         loading: false,
-        saving: false,
         action: "create",
         form: new Form({
             id: null,
@@ -124,15 +123,8 @@ export default {
             Edad: null,
             TipoEdad: null,
         }),
-        atencion: new Form({
-            IdAtencion: null,
-            FechaAtencion: null,
-            NroAtencion: null,
-            IdPaciente: null,
-            ApellidosNombres: null,
-        }),
         RespHeaders: [
-            { text: "CIE10", value: "CodigoCIE10", sortable: false },
+            { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem"  },
             { text: "Nombre", value: "Descripcion", sortable: false },
             { text: "", value: "actions", sortable: false, width: "5rem" },
         ],
@@ -155,13 +147,15 @@ export default {
         ...mapActions({
             fetchHospCommon: "hosp/config/FETCH_TO_COMMON",
         }),
+        closeForm() {
+            this.dialog = false;
+            this.cleanForm();
+        },
         cleanForm() {
             this.form.clear();
             this.paciente.clear();
-            this.atencion.clear();
             this.form.reset();
             this.paciente.reset();
-            this.atencion.reset();
             this.$refs.nroCuentaRef.limpiarInput();
         },
         async openForm(data) {
@@ -172,8 +166,12 @@ export default {
             this.action = data.action;
             this.dialog = true;
             if (data.item) {
-                console.log(data.item);
-                this.form.innerAssignForm(data.item);
+                this.$nextTick(() => {
+                    console.log(data.item);
+                    this.form.innerAssignForm(data.item);
+                    this.paciente.innerAssignForm(data.item);
+                    this.paciente.ApellidosNombres = data.item.paciente_text;
+                });
             }
         },
         async getMeta() {
@@ -189,8 +187,6 @@ export default {
         async submit(data) {
             let success = false;
             try {
-                this.saving = true;
-
                 if (
                     this.action === "delete" &&
                     !confirm("¿Realmente desea eliminar el registro?")
@@ -203,26 +199,19 @@ export default {
 
                 if (this.action === "create") {
                     Toastr.success("registro creado!");
-                    this.form.clear();
-                    this.cleanForm();
                 }
                 if (this.action === "edit") {
                     Toastr.success("registro actualizado!");
                 }
                 if (this.action === "delete") {
                     Toastr.success("registro eliminado!");
-                    this.form.clear();
-                    this.cleanForm();
                 }
 
                 this.$emit("submited", data);
-                success = true;
+                this.closeForm();
             } catch (error) {
                 this.$store.dispatch("SHOW_ERROR", error);
-            } finally {
-                this.saving = false;
             }
-            return success;
         },
         closeForm() {
             this.dialog = false;
@@ -230,7 +219,6 @@ export default {
         },
         handleAtencion(data) {
             this.paciente.innerAssignForm(data.paciente);
-            this.atencion.innerAssignForm(data.atencion);
             this.form.servicio_id = data.atencion.IdServicioIngreso;
             this.form.atencion_id = data.atencion.IdAtencion;
             this.form.tipo_edad_id = data.paciente.IdTipoEdad;
@@ -254,8 +242,6 @@ export default {
             this.form.reset();
             this.paciente.clear();
             this.paciente.reset();
-            this.atencion.clear();
-            this.atencion.reset();
         },
     },
 };

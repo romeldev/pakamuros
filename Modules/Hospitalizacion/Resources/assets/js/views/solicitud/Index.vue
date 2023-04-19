@@ -28,12 +28,12 @@
                                 </v-icon></v-btn>
                         </template>
                         <v-list dense>
-                            <!-- <v-list-item @click="$refs.frmRef.openForm({ action: 'edit', item: item })">
+                            <v-list-item @click="$refs.frmRef.openForm({ action: 'edit', item: item })">
                                 <v-list-item-title class="primary--text">
                                     <v-icon left x-small color="primary"> mdi-pencil </v-icon>
                                     EDITAR
                                 </v-list-item-title>
-                            </v-list-item> -->
+                            </v-list-item>
                             <v-list-item @click="print(item)">
                                 <v-list-item-title class="success--text">
                                     <v-icon left x-small color="success"> mdi-printer </v-icon>

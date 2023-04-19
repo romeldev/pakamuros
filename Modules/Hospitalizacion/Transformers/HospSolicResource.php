@@ -22,7 +22,7 @@ class HospSolicResource extends JsonResource
             'especialista_text' => $this->especialista->FullName,
             'paciente_id' => $this->paciente_id,
             'paciente_text' => $paciente->FullName,
-            'doc_text' => needle($paciente->TipoDocIdentidad)->Descripcion,
+            'tipoDocIdentidad' => needle($paciente->TipoDocIdentidad)->Descripcion,
             'NroDocumento' => needle($paciente)->NroDocumento ?? 'S/N',
             'DireccionDomicilio' => $paciente->DireccionDomicilio,
             'servicio_id' => $this->servicio_id,
@@ -43,7 +43,13 @@ class HospSolicResource extends JsonResource
             'tipo_edad_id' => $this->tipo_edad_id,
             'edad_text' => $this->edad_text,
             'observacion' => $this->observacion,
-            'diagnosticos' => $this->diagnosticos,
+            'diagnosticos' => $this->diagnosticos->map(function ($item) {
+                return (object)[
+                    'IdDiagnostico' => $item->diagnostico_id,
+                    'CodigoCIE10' => $item->diagnostico->CodigoCIE10,
+                    'Descripcion' => $item->diagnostico->Descripcion,
+                ];
+            }),
             'created_at' => dateFormat($this->created_at, 'Y-m-d H:i:s'),
             'updated_at' => $this->updated_at,
         ];
