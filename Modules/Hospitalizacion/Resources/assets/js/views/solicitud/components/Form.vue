@@ -97,7 +97,6 @@ export default {
         camas: [],
         loading: false,
         saving: false,
-        item: null,
         action: "create",
         form: new Form({
             id: null,
@@ -168,8 +167,8 @@ export default {
             this.action = data.action;
             this.dialog = true;
             if (data.item) {
-                this.item = data.item.examenPreDonacion;
-                this.form.innerAssignForm(this.item);
+                console.log(data.item);
+                this.form.innerAssignForm(data.item);
             }
         },
         async getMeta() {

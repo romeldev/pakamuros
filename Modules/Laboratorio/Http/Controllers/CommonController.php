@@ -10,6 +10,7 @@ use App\Models\ExamenPlantilla;
 use App\Models\Medico;
 use App\Models\Servicio;
 use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\RecetaServ;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -80,8 +81,8 @@ class CommonController extends Controller
     public function getOrdenMedica($request)
     {
         $ordenId = $request->ordenId;
-        $orden = Receta::where('idReceta', $ordenId)
-            ->with(['detalles.itemServ', 'atencion', 'medico', 'servicio'])->first();
+        $orden = RecetaServ::where('idReceta', $ordenId)
+            ->with(['detalles.item', 'atencion', 'medico', 'servicio'])->first();
         if ($orden) {
             $data = [];
             $data['orden'] = new OrdenMedResources($orden);
