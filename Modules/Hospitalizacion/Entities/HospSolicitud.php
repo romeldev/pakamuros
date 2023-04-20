@@ -6,6 +6,7 @@ use App\Models\Admision\TipoEdad;
 use App\Models\Atencion;
 use App\Models\Paciente;
 use App\Models\Servicio;
+use App\SIGH\Models\Common\Cama;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 
@@ -26,14 +27,22 @@ class HospSolicitud extends Model
         "hora_hospitalizacion",
         "fecha_estimada_qx",
         "apoderado",
-        "cama",
+        // "cama",deprecated
+        // "cama_id",deprecated
+        "serv_dest_id",
         "telefono_apoderado",
-        "observacion"
+        "observacion",
     ];
     protected $casts = [
         'fecha_hospitalizacion' => 'date:Y-m-d',
         'fecha_estimada_qx' => 'date:Y-m-d',
         'hora_hospitalizacion' => 'time:H:i:s',
+        'serv_dest_id' => 'integer',
+        'especialista_id' => 'integer',
+        'paciente_id' => 'integer',
+        'servicio_id' => 'integer',
+        'atencion_id' => 'integer',
+        'tipo_edad_id' => 'integer',
     ];
 
     public function atencion()
@@ -51,6 +60,11 @@ class HospSolicitud extends Model
         return $this->belongsTo(Servicio::class, 'servicio_id');
     }
 
+    public function servicio_destino()
+    {
+        return $this->belongsTo(Servicio::class, 'serv_dest_id');
+    }
+
     public function diagnosticos()
     {
         return $this->hasMany(HospDiagnosticoSolicitud::class, 'solicitud_id');
@@ -66,8 +80,21 @@ class HospSolicitud extends Model
         return $this->belongsTo(TipoEdad::class, 'tipo_edad_id');
     }
 
+    public function cama_sgh()
+    {
+        return $this->belongsTo(Cama::class, 'cama_id');
+    }
+
     public function getEdadTextAttribute()
     {
         return $this->edad . ' ' . needle($this->tipo_edad)->Descripcion;
+    }
+
+    public function getCamaTextAttribute()
+    {
+        return isset($this->cama_sgh) ? trim(implode('-', [
+            "CAMA ".$this->cama_sgh->Codigo,
+            $this->cama_sgh->servicioUbicacionActual->Nombre,
+        ])) : $this->cama;
     }
 }

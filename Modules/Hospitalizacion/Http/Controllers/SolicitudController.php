@@ -2,6 +2,7 @@
 
 namespace Modules\Hospitalizacion\Http\Controllers;
 
+use App\Models\Auditoria;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -32,7 +33,11 @@ class SolicitudController extends Controller
         $periodo = (perdiodohelper($request->all()))->getPeriod('Y-m-d');
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
-        $query = HospSolicitud::orderBy("fecha_hospitalizacion", "DESC");
+        $query = HospSolicitud::with([
+            'paciente.TipoDocIdentidad', 'servicio', 'especialista',
+            'cama_sgh.servicioUbicacionActual', 'diagnosticos.diagnostico'
+        ])
+            ->orderBy("fecha_hospitalizacion", "ASC");
         $query = $query->whereBetween('fecha_hospitalizacion', [$d_start, $d_end]);
         return $query;
     }
@@ -40,7 +45,8 @@ class SolicitudController extends Controller
     public function store(HospSolicRequest $request)
     {
         $orden = new HospSolicitud();
-        $request->merge(['especialista_id' => auth()->user()->IdEmpleado]);
+        $user_id = auth()->user()->IdEmpleado;
+        $request->merge(['especialista_id' => $user_id]);
         $orden->fill($request->all());
         $orden->save();
         $diagnosticos = collect($request->diagnosticos)->map(function ($item) {
@@ -49,7 +55,31 @@ class SolicitudController extends Controller
             ]);
         });
         $orden->diagnosticos()->saveMany($diagnosticos);
+        Auditoria::Registrar($user_id, 'hosp_solicitudes', 'Registrar', $orden->id, $request->ip());
         return response()->json(new HospSolicResource($orden));
+    }
+    //update
+    public function update(HospSolicRequest $request,HospSolicitud $solicitud)
+    {
+        $user_id = auth()->user()->IdEmpleado;
+        $solicitud->servicio_id = $request->servicio_id;
+        $solicitud->serv_dest_id = $request->serv_dest_id;
+        $solicitud->fecha_hospitalizacion = $request->fecha_hospitalizacion;
+        $solicitud->hora_hospitalizacion = $request->hora_hospitalizacion;
+        $solicitud->fecha_estimada_qx = $request->fecha_estimada_qx;
+        $solicitud->telefono_apoderado = $request->telefono_apoderado;
+        $solicitud->apoderado = $request->apoderado;
+        $solicitud->save();
+        //update diagnosticos
+        $solicitud->diagnosticos()->delete();
+        $diagnosticos = collect($request->diagnosticos)->map(function ($item) {
+            return new HospDiagnosticoSolicitud([
+                'diagnostico_id' => $item['IdDiagnostico']
+            ]);
+        });
+        $solicitud->diagnosticos()->saveMany($diagnosticos);
+        Auditoria::Registrar($user_id, 'hosp_solicitudes', 'Editar', $solicitud->id, $request->ip());
+        return response()->json(new HospSolicResource($solicitud));
     }
     //print
     public function print(HospSolicitud $orden)

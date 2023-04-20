@@ -28,6 +28,7 @@ Route::group(['prefix' => 'hospitalizacion'], function () {
         Route::get('filter', 'SolicitudController@filter');
         Route::get('records', 'SolicitudController@records');
         Route::post('/', 'SolicitudController@store');
+        Route::put('{solicitud}', 'SolicitudController@update');
         Route::get('print/{orden}', 'SolicitudController@print')->middleware('auth');
         // Peticiones asociadas a reporte notas salida por
     });

@@ -19,6 +19,7 @@ import externa from '@moduleCE/store/index';
 import ceStore from "@moduleCE/store";
 import { repo } from '@moduleRepo/store/index';
 import { printserver } from './printserver';
+import hosp from '@moduleHosp/store';
 
 
 const dataState = new createPersistedState({
@@ -46,6 +47,7 @@ export default new Vuex.Store({
         repo,
         printserver,
         caja,
+        hosp
     },
     plugins: [dataState],
 });

@@ -44,7 +44,7 @@
                                             ref="descripcion"
                                         ></v-text-field>
                                     </v-col>
-                            
+
                                     <v-col cols="2">
                                         <v-btn-toggle dense>
                                             <v-btn @click="onSearch()">
