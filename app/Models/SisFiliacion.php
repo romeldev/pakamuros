@@ -165,34 +165,68 @@ class SisFiliacion extends Model
         $xml = (new SOAPPost(null, null))->createXmlUnsigned('SISByFiliacion', $parametros);
 
         $fetchService = config('app.fetch_bridge');
+        // $fetchService = 'https://google.com';
 
-        $response = Http::post($fetchService, [
-            'url' => 'http://app.sis.gob.pe/edi/RecepcionTrama.asmx',
-            'method' => 'POST',
-            'body' => $xml,
-            'headers' => [
-                'content-type' => 'text/xml; charset=utf-8',
-                "SOAPAction" => "http://www.sis.gob.pe/BuscarAsegurados",
-            ]
-        ]);
+        try {
+            $response = Http::post($fetchService, [
+                'url' => 'http://app.sis.gob.pe/edi/RecepcionTrama.asmx',
+                'method' => 'POST',
+                'body' => $xml,
+                'headers' => [
+                    'content-type' => 'text/xml; charset=utf-8',
+                    "SOAPAction" => "http://www.sis.gob.pe/BuscarAsegurados",
+                ]
+            ]);
 
-        if ($response->status() == 200) {
-            $xml = $response->json();
-            $xml = str_replace('soap:', '', $xml);
-            $xml = simplexml_load_string($xml);
+            if ($response->status()===200) {
 
-            $respuesta = $xml->Body->BuscarAseguradosResponse->BuscarAseguradosResult;
-            if (count($respuesta) > 0) {
-                $respuesta = utf8_encode($respuesta);
-                $respuestaArray = explode('|', $respuesta);
-                $data = ($respuestaArray[0] == "-1") ? null : $respuestaArray;
-                return $data;
-            } else {
-                return null;
+                $xml = $response->json();
+                $xml = str_replace('soap:', '', $xml);
+                $xml = simplexml_load_string($xml);
+
+
+                $respuesta = ((array) $xml->Body->BuscarAseguradosResponse->BuscarAseguradosResult)[0]?? null;
+
+
+
+                if ( $respuesta ) {
+                    $respuesta = utf8_encode($respuesta);
+                    $respuestaArray = explode('|', $respuesta);
+                    $data = ($respuestaArray[0] == "-1") ? null : $respuestaArray;
+
+                    if($data){
+                        $result = [
+                            'success' => true,
+                            'data' => $data,
+                        ];
+                    }else {
+                        $result = [
+                            'success' => false,
+                            'error' => 'NO SE ENCONTRO AFILIACION',
+                        ];
+                    }
+                } else {
+                    $respuestaError = ((array) $xml->Body->Fault->faultstring)[0]?? null;
+                    $result = [
+                        'success' => false,
+                        'error' => $respuestaError,
+                    ];
+                }
+            }else {
+                $result = [
+                    'success' => false,
+                    'error' => 'Error ['.$response->status().'] en la respuesta del servicio',
+                ];
             }
-        } else {
-            return null;
+        } catch (\Exception $e) {
+            $result = [
+                'success' => false,
+                'error' => $e->getMessage()
+            ];
         }
+
+        // dd($result);
+        return $result;
     }
 
     // NOTE: Deprecated

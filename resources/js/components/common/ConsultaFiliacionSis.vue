@@ -270,6 +270,9 @@ export default {
                 Disa: null,
                 NroContrato: null,
                 Correlativo: null,
+
+
+                IncluirBusquedaLocal: false,
             }),
 
             meta: {
@@ -414,11 +417,10 @@ export default {
                 }
                 const {data} = await this.form.get('/buscar/filiacion-sis', {params})
                 this.sisData.fill(data)
-                if( !this.sisData.status ){
-                    this.$toast('warning', 'No se encontraron resultados de la filiación')
-                }else {
-                    this.seguro = this.sisData.filiacion
-                    console.log
+                if(data.status) {
+                    this.seguro = data.filiacion
+                }else{
+                    this.$toast('warning', data.error)
                 }
             } catch (error) {
                 this.$toast('error', error.message)
@@ -434,4 +436,9 @@ export default {
     .v-radio >>> label {
         margin-bottom: 0px;
     }
+
+    .check-local >>> label {
+        margin-bottom: 0px;
+    }
+
 </style>>

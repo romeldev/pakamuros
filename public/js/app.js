@@ -59920,7 +59920,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         TipoFormato: 2,
         Disa: null,
         NroContrato: null,
-        Correlativo: null
+        Correlativo: null,
+        IncluirBusquedaLocal: false
       }),
       meta: {
         documentos: [],
@@ -60081,11 +60082,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _yield$_this2$form$ge = _context2.sent;
               data = _yield$_this2$form$ge.data;
               _this2.sisData.fill(data);
-              if (!_this2.sisData.status) {
-                _this2.$toast('warning', 'No se encontraron resultados de la filiación');
+              if (data.status) {
+                _this2.seguro = data.filiacion;
               } else {
-                _this2.seguro = _this2.sisData.filiacion;
-                console.log;
+                _this2.$toast('warning', data.error);
               }
               _context2.next = 18;
               break;
@@ -159641,7 +159641,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n.v-radio[data-v-21bc7d35] label {\n    margin-bottom: 0px;\n}\n", ""]);
+exports.push([module.i, "\n.v-radio[data-v-21bc7d35] label {\n    margin-bottom: 0px;\n}\n.check-local[data-v-21bc7d35] label {\n    margin-bottom: 0px;\n}\n\n", ""]);
 
 // exports
 
