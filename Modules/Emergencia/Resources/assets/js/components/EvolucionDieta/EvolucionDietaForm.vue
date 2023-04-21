@@ -142,10 +142,6 @@
 <script>
 
 export default {
-    props: {
-        IdEvolucion: { type: Number },
-    },
-
     data() {
         return {
             icon: 'mdi-food',
@@ -153,7 +149,7 @@ export default {
             dialog: false,
             saving: false,
             form: new Form({
-                IdEvolucion: this.IdEvolucion,
+                IdEvolucion: null,
                 IdEvolucionDieta: null,
                 IdDietaTipoRacion: null,
                 IdDietaConsistencia: null,

@@ -1,12 +1,15 @@
 <template>
     <div>
-        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"
-            :IdEvolucion="IdEvolucion"
+        <ResourceForm ref="ResourceForm"
+            @submited="$refs.ResourceList.updateItem($event)"
         />
 
-        <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)"
-            :IdEvolucion="IdEvolucion"
+        <ResourceList ref="ResourceList"
+            @click:crud="$refs.ResourceForm.openForm($event)"
             :readMode="readMode"
+            :IdEvolucion="IdEvolucion"
+            :items="items"
+            :loading="loading"
         />
     </div>
 </template>
@@ -18,8 +21,10 @@ import ResourceList from './EvolucionDietaList.vue'
 
 export default {
     props: {
-        IdEvolucion: { type: Number },
         readMode: { type: Boolean, default: false },
+        IdEvolucion: { type: Number },
+        items: { type: Array, default: () => [] },
+        loading: { type: Boolean, default: false },
     },
 
     components: {

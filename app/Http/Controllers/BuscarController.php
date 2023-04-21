@@ -711,7 +711,8 @@ class BuscarController extends Controller
     public function consultaFiliacionSis(ConsultaFiliacionSisRequest $request)
     {
         $filiacion = null;
-        $status = false;
+        $success = false;
+        $error = false;
 
         if($request->TipoBusqueda=='PorDocumento'){
             $params = [
@@ -719,12 +720,15 @@ class BuscarController extends Controller
                 'NroDocumento' => $request->NroDocumento,
             ];
 
-            $original = SISFiliacionService::consulta(1, $params);
+            $res = SISFiliacionService::consulta(1, $params);
+            $success = $res['success']?? false;
+            $data = $res['data']?? null;
+            $error = $res['error']?? null;
 
-            if($original && $original['IdError']==='0'){
-                $status = true;
-                $filiacion = SisFiliacion::registraActualiza($original);
+            if($success){
+                $filiacion = SisFiliacion::registraActualiza($data);
             }
+
         }else if($request->TipoBusqueda=='PorIdPaciente'){
             $paciente = Paciente::find($request->IdPaciente);
             $params = [
@@ -732,16 +736,18 @@ class BuscarController extends Controller
                 'NroDocumento' => $paciente->NroDocumento,
             ];
 
-            $original = SISFiliacionService::consulta(1, $params);
+            $res = SISFiliacionService::consulta(1, $params);
+            $success = $res['success']?? false;
+            $data = $res['data']?? null;
+            $error = $res['error']?? null;
 
-            if($original && $original['IdError']==='0'){
-                $status = true;
-                $filiacion = SisFiliacion::registraActualiza($original);
+            if($success){
+                $filiacion = SisFiliacion::registraActualiza($data);
             }
         }else {
             $codigoTabla = explode('-', $request->Tabla)[1];
 
-            $original = ModelsSisFiliacion::buscarAsegurados(
+            $res = ModelsSisFiliacion::buscarAsegurados(
                 $request->Disa,
                 $codigoTabla,
                 $request->TipoFormato,
@@ -749,15 +755,19 @@ class BuscarController extends Controller
                 null
             );
 
-            if($original!=null) {
-                $status = true;
-                $filiacion = SisFiliacion::registraActualizaOld($original);
+            $success = $res['success']?? false;
+            $data = $res['data']?? null;
+            $error = $res['error']?? null;
+
+            if($success) {
+                $filiacion = SisFiliacion::registraActualizaOld($data);
             }
         }
 
         return response()->json([
-            'status' => $status,
-            'filiacion' => $status? new ConsultaFiliacionSisResource($filiacion): null,
+            'status' => $success,
+            'error' => $error,
+            'filiacion' => $success? new ConsultaFiliacionSisResource($filiacion): null,
         ]);
     }
 

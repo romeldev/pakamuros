@@ -35,8 +35,7 @@
                     <!-- IdOrdenDx -->
                     <v-col cols="12" sm="6">
                         <v-select dense
-                            :items="meta.ordenesDx"
-                            item-text="text2"
+                            :items="ordenesDx"
                             label="Orden"
                             v-model="form.IdOrdenDx"
                             hide-details="auto"
@@ -49,7 +48,6 @@
                     <v-col cols="12" sm="6">
                         <v-select dense
                             :items="_subClasificacionesDX"
-                            item-text="text2"
                             :label="`Tipo`"
                             v-model="form.IdSubClasificacionDx"
                             hide-details="auto"
@@ -90,6 +88,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 
 export default {
     props: {
@@ -118,21 +117,7 @@ export default {
 
             action: null,
             itemIndex: null,
-            buscandoDx: false,
-
-            meta: {
-                ordenesDx: [],
-                subClasificacionesDX: [],
-            },
-            loadingMeta: false,
-            loadedMeta: false,
-
-            tiposDx: [],
         }
-    },
-
-    mounted() {
-
     },
 
     computed: {
@@ -140,8 +125,13 @@ export default {
             return this.action == 'delete'
         },
 
+        ...mapState({
+            ordenesDx: state => state.repo.maestras.ordenesDx,
+            subClasificacionesDX: state => state.repo.maestras.subclasificacionesDx,
+        }),
+
         _subClasificacionesDX() {
-            return this.meta.subClasificacionesDX.filter(x => x.IdClasificacionDx==this.IdClasificacion)
+            return this.subClasificacionesDX.filter(x => x.IdClasificacionDx==this.IdClasificacion)
         },
 
         _codigoDiagnostico() {
@@ -164,8 +154,6 @@ export default {
             this.action = action
             this.itemIndex = index
 
-            if(!this.loadedMeta) this.getMeta()
-
             if(action!='create'){
                 this.form.fill(JSON.parse(JSON.stringify(item)))
             }else {
@@ -187,42 +175,6 @@ export default {
             this.form.Codigo = item.CodigoCIE10.trim()
             this.form.Diagnostico = item.Descripcion
             this.$refs.BuscarDiagnostico.closeForm()
-        },
-
-        async buscarDxPorCodigo() {
-            try {
-                this.buscandoDx = true
-                const data = await this.$store.dispatch('repo/main/diagnosticoPorCodigo', { Codigo: this.form.Codigo })
-                if(data){
-                    this.form.IdDiagnostico = data.IdDiagnostico
-                    this.form.Codigo = data.CodigoCIE10.trim()
-                    this.form.Diagnostico = data.Descripcion
-                }else{
-                    this.$toast('warning', 'El diagnostico no existe')
-                }
-            } catch (error) {
-                if(error.response && error.response.status==422){
-                    console.log(error.response)
-                }else{
-                    this.$toast('error', error.message)
-                }
-            } finally {
-                this.buscandoDx = false
-            }
-        },
-
-        async getMeta() {
-            try {
-                this.loadingMeta = true
-                const params = { service: 'getMetaAtencionDiagnosticoForm' }
-                const {data} = await this.form.get('/emergencia/common', {params})
-                this.meta = data
-                this.loadedMeta = true
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingMeta = false
-            }
         },
 
         async onSubmit() {

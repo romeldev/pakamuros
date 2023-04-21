@@ -118,6 +118,13 @@ export default {
             state.alergiasLoaded = true
         },
 
+        SET_PRESCRIPCION: (state, {IdEvolucion, Prescripcion}) => {
+            let item = state.evoluciones.find(x => x.IdEvolucion == IdEvolucion)
+            if( item) {
+                item.Prescripcion = Prescripcion
+            }
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -173,7 +180,7 @@ export default {
                 Fecha: value.Fecha,
                 SecuenciaEstancia: value.SecuenciaEstancia,
                 Medico: value.Medico,
-                Prescripcion: value.Prescripcion?? [],
+                Prescripcion: value.Prescripcion,
             })
         },
     },

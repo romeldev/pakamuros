@@ -10,6 +10,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\EvolucionRequest;
 use Illuminate\Support\Facades\Validator;
+use Modules\Emergencia\Http\Requests\EvolucionStoreRequest;
 use Modules\Emergencia\Http\Resources\EvolucionInfoResource;
 use Modules\Emergencia\Http\Resources\EvolucionPrescripcionResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaDetalleResource;
@@ -38,8 +39,9 @@ class EvolucionController extends Controller
         return EvolucionResource::collection($data);
     }
 
-    public function store(EvolucionRequest $request)
+    public function store(EvolucionStoreRequest $request)
     {
+
         DB::beginTransaction();
         try {
             $evolucion = (new Evolucion())->saveData($request);
@@ -86,7 +88,7 @@ class EvolucionController extends Controller
     {
         DB::beginTransaction();
         try {
-            $evolucion->saveData($request);
+            $evolucion->updateData($request);
             // return new EvolucionResource($evolucion);
             DB::commit();
             return new EvolucionResource($evolucion);
@@ -97,11 +99,6 @@ class EvolucionController extends Controller
     }
 
     public function show(Evolucion $evolucion)
-    {
-        return new EvolucionResource($evolucion);
-    }
-
-    public function info(Evolucion $evolucion)
     {
         $evolucion->load([
             'Servicio',

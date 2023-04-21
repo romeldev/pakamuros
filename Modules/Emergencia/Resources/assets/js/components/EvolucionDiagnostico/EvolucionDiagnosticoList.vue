@@ -32,20 +32,20 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
-
 export default {
     props: {
+        readMode: { type: Boolean },
         IdClasificacion: { type: Number },
         IdEvolucion: { type: Number },
-        readMode: { type: Boolean },
+
+        items: { type: Array, default: () => [] },
+        loading: { type: Boolean, default: false },
     },
 
     data() {
         return {
             icon: 'mdi-emoticon-sick-outline',
             title: 'DIAGNOSTICOS',
-            loading: false,
 
             headers: [
                 { text: 'Orden', value: 'OrdenDx' },
@@ -57,11 +57,6 @@ export default {
         }
     },
 
-    computed: {
-        ...mapState({
-            items: state => state.emergencia.evolucion.form.Diagnosticos,
-        }),
-    },
 
     methods: {
         openForm(action='create', item=null, index=null) {

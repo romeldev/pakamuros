@@ -75,7 +75,6 @@ export default {
     computed: {
         ...mapState({
             evoluciones: state => state.emergencia.atencion.atencion.Evoluciones,
-
             estancias: state => state.emergencia.atencion.atencion.Estancias,
         }),
 

@@ -165,7 +165,22 @@ class Evolucion extends ModelBase {
         return $this->hasMany(RecetaServ::class, 'IdEvolucion', 'IdEvolucion');
     }
 
+
     public function saveData($request)
+    {
+        $this->Fecha = $request->Fecha;
+        $this->IdAtencion = $request->IdAtencion;
+        $this->SecuenciaEstancia = $request->SecuenciaEstancia;
+        $this->IdServicio = $request->IdServicio;
+        $this->IdMedico = $request->IdMedico;
+        $this->save();
+
+        $this->copiarDiagnosticosPrevios();
+
+        return $this;
+    }
+
+    public function updateData($request)
     {
         $isNew = !$this->IdEvolucion;
         if($isNew) {

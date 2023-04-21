@@ -16,11 +16,15 @@ class EvolucionDietaController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'IdAtencion' => 'required',
+            'IdEvolucion' => 'nullable',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $data = EvolucionDieta::whereHas('evolucion', function ($query) use ($request) {
             $query->where('IdAtencion', $request->IdAtencion);
+        })
+        ->when($request->IdEvolucion, function ($query) use ($request) {
+            $query->where('IdEvolucion', $request->IdEvolucion);
         })
         ->with([
             'evolucion.medico.empleado',

@@ -2,6 +2,9 @@ export const config = {
     state: {
         VueEnv: 'development',
         LaravelEnv: 'local',
+
+        navigationLoading: false,
+        navigationIdEvolucion: null,
     },
     getters: {
         GET_ENV_VUE: (state) => {

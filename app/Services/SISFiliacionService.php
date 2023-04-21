@@ -33,8 +33,6 @@ class SISFiliacionService {
         return $data;
     }
 
-
-
     public function getData($autorization, $dni, $opcion, $params=[])
     {
         $data = [
@@ -58,57 +56,88 @@ class SISFiliacionService {
             ]
         ]);
 
-        $xml = json_decode($response->body());
-        $xml = str_replace('soap:', '', $xml);
-        $xml = simplexml_load_string($xml);
 
-        $data = null;
-        if($response->status()==200) {
-            $data = (array) $xml->Body->ConsultarAfiliadoFuaEResponse->ConsultarAfiliadoFuaEResult?? null;
+        // dd(
+        //     [
+        //         'body' => $response->body(),
+        //         'status' => $response->status(),
+        //         'ok' => $response->ok(),
+        //         'successful' => $response->successful(),
+        //         'failed' => $response->failed(),
+        //         'serverError' => $response->serverError(),
+        //         'clientError' => $response->clientError(),
+        //         'headers' => $response->headers(),
+        //     ]
+        // );
+
+
+
+        try {
+            $xml = json_decode($response->body());
+
+
+            $xml = str_replace('soap:', '', $xml);
+            $xml = simplexml_load_string($xml);
+
+            $data = null;
+            if($response->status()==200) {
+                $data = (array) $xml->Body->ConsultarAfiliadoFuaEResponse->ConsultarAfiliadoFuaEResult?? null;
+
+                if($data['IdError']==='0'){
+                    $result = [
+                        'success' => true,
+                        'data' => $data,
+                    ];
+                }else {
+                    $result = [
+                        'success' => false,
+                        'error' => $data['Resultado'],
+                    ];
+                }
+            }else {
+                $result = [
+                    'success' => false,
+                    'error' => 'Error ['.$response->status().'] en la respuesta del servicio',
+                ];
+            }
+        } catch (\Exception $e) {
+            $result = [
+                'success' => false,
+                'error' => $e->getMessage(),
+            ];
         }
 
-        return $data;
-        // $client = new Client();
-        // $headers = [
-        //     'Content-Type' => 'text/xml; charset=utf-8',
-        //     'SOAPAction' => 'http://sis.gob.pe/ConsultarAfiliadoFuaE',
-        // ];
-        // $body = $this->buildData($autorization, $dni, $opcion, $params);
-        // $request = new Request('POST', 'http://app.sis.gob.pe/sisWSAFI/Service.asmx', $headers, $body);
-        // // $res = $client->sendAsync($request)->wait();
-        // $res = $client->sendAsync($request, ['timeout' => '45'])->wait(true);
-
-        // $xml = str_replace('soap:', '', $res->getBody());
-        // $xml = simplexml_load_string($xml);
-        // $json = json_encode($xml);
-        // $array = json_decode($json, true);
-        // $data = $array['Body']['ConsultarAfiliadoFuaEResponse']['ConsultarAfiliadoFuaEResult']?? null;
-        // return $data;
+        return $result;
     }
 
     public function getAutorization($usuario, $clave)
     {
-        $xml = $this->buildCredenciales($usuario, $clave);
+        try {
+            $xml = $this->buildCredenciales($usuario, $clave);
 
-        $fetchService = config('app.fetch_bridge');
+            $fetchService = config('app.fetch_bridge');
+            // $fetchService = 'http://laravel.com';
 
-        $response = Http::post($fetchService, [
-            'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
-            'method' => 'POST',
-            'body' => $xml,
-            'headers' => [
-                'content-type' => 'text/xml; charset=utf-8',
-                "SOAPAction" => "http://sis.gob.pe/GetSession",
-            ]
-        ]);
+            $response = Http::post($fetchService, [
+                'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
+                'method' => 'POST',
+                'body' => $xml,
+                'headers' => [
+                    'content-type' => 'text/xml; charset=utf-8',
+                    "SOAPAction" => "http://sis.gob.pe/GetSession",
+                ]
+            ]);
 
-        $xml = json_decode($response->body());
-        $xml = str_replace('soap:', '', $xml);
-        $xml = simplexml_load_string($xml);
+            $xml = json_decode($response->body());
 
-        $session = (string) $xml->Body->GetSessionResponse->GetSessionResult;
+            $xml = str_replace('soap:', '', $xml);
 
-        return $session;
+            $xml = simplexml_load_string($xml);
+            $session = (string) $xml->Body->GetSessionResponse->GetSessionResult;
+            return $session;
+        } catch (\Exception $e) {
+            return null;
+        }
     }
 
     public function buildData($autorization, $dni, $opcion, $params)

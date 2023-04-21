@@ -1,11 +1,13 @@
 <template>
     <v-row>
         <v-col cols="12" sm="4">
-            <EvolucionList ref="EvolucionList"
+
+            <PanelEvolucion />
+            <!-- <EvolucionList ref="EvolucionList"
                 :IdAtencion="atencion.IdAtencion"
                 @click:crud="handleCrud"
                 @unselect="handleUnselect"
-            />
+            /> -->
         </v-col>
 
         <v-col cols="12" sm="8">
@@ -19,8 +21,9 @@
 
 <script>
 
-import EvolucionForm from '../../components/Evolucion/EvolucionForm.vue'
+import EvolucionForm from '../../components/Evolucion/_EvolucionForm.vue'
 import EvolucionList from '../../components/Evolucion/EvolucionList.vue'
+import PanelEvolucion from '../../components/Panel/PanelEvolucion.vue'
 
 import { mapState } from 'vuex'
 
@@ -28,6 +31,7 @@ export default {
     components: {
         EvolucionForm,
         EvolucionList,
+        PanelEvolucion,
     },
 
     data() {
