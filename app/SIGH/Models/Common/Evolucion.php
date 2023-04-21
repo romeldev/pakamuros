@@ -260,8 +260,6 @@ class Evolucion extends ModelBase {
         ->orderBy('IdEvolucion', 'desc')
         ->first();
 
-        // dd('ultimaEvolucion', $this->ultimateEvolucion);
-
 
         if($ultimaEvolucion) {
             // dd('copiar diagnosticos de visita anterior para las visitas posteriores');
@@ -278,6 +276,8 @@ class Evolucion extends ModelBase {
             //copiar diagnosticos de la consulta (solo para la primera visita)
 
             $consultaDiagnosticos = AtencionDiagnostico::with('subClasificacionDx')->where('IdAtencion', $this->IdAtencion)->get();
+
+            // dd($consultaDiagnosticos->toArray());
 
 
             $diagnosticosPrevios = $consultaDiagnosticos->map(function($consultaDiagnostico) {
