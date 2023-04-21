@@ -3,13 +3,12 @@
 namespace Modules\Hospitalizacion\Http\Controllers;
 
 use App\Models\Auditoria;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Hospitalizacion\Entities\HospDiagnosticoSolicitud;
 use Modules\Hospitalizacion\Entities\HospSolicitud;
 use Modules\Hospitalizacion\Http\Requests\HospSolicRequest;
-use Modules\Hospitalizacion\Transformers\HospSolicResource;
+use Modules\Hospitalizacion\Http\Resources\HospSolicResource;
 
 class SolicitudController extends Controller
 {

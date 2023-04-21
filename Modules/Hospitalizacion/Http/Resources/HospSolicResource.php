@@ -1,8 +1,7 @@
 <?php
 
-namespace Modules\Hospitalizacion\Transformers;
+namespace Modules\Hospitalizacion\Http\Resources;
 
-use DateTime;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class HospSolicResource extends JsonResource

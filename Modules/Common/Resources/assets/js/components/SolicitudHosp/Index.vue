@@ -34,6 +34,14 @@
                                     EDITAR
                                 </v-list-item-title>
                             </v-list-item>
+                            <v-list-item @click="$refs.frmSalaOpeRef.openForm({ item: item })">
+                                <v-list-item-action style="margin-right:1px!important;">
+                                    <img :src="$imgIcon('img-sala-de-operaciones')" width="16" height="16" />
+                                </v-list-item-action>
+                                <v-list-item-title class="error--text">
+                                    SOLICITAR SALA OPERACION
+                                </v-list-item-title>
+                            </v-list-item>
                             <v-list-item @click="print(item)">
                                 <v-list-item-title class="success--text">
                                     <v-icon left x-small color="success"> mdi-printer </v-icon>
@@ -48,13 +56,15 @@
         <c-modal-paciente ref="don_mdl_don" @selected="cargarPaciente($event)"></c-modal-paciente>
         <SolicitudHospForm :apiResource="apiResource" @submited="$refs.seleccionfiltersref.getRecordsByFilter()"
             ref="frmRef"></SolicitudHospForm>
+        <SolicitudSalaOperacionForm ref="frmSalaOpeRef"></SolicitudSalaOperacionForm>
     </v-card>
 </template>
 
 <script>
 import SolicitudHospForm from "./SolicitudHospForm.vue";
+import SolicitudSalaOperacionForm from "@moduleCommon/components/SolicitudSalaOperacion/SolicitudSalaOperacionForm.vue"
 export default {
-    components: { SolicitudHospForm },
+    components: { SolicitudHospForm, SolicitudSalaOperacionForm },
     data: () => ({
         donwload: false,
         apiResource: "hospitalizacion/solicitud",
