@@ -45,20 +45,29 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        exec('wmic printer get name, status', $output);
+        $items = DB::table('tmp_nic')->get();
 
-        // Eliminar la primera línea de la salida, que contiene el encabezado de la columna
-        array_shift($output);
+        $campos = [];
 
-        // Convertir la salida en un array de nombres de impresoras
-        $printer_array = array();
-        foreach ($output as $printer_name) {
-        $printer_array[] = trim($printer_name);
+        $campoIndex = 0;
+        foreach($items as $key => $item){
+            if($this->esCampoTitulo($item->Campo)){
+                $campoIndex++;
+                $campos[] = [
+                    'id' => $campoIndex,
+                    'name' => $item->Campo,
+                ];
+            }
         }
 
-        // Imprimir el array de nombres de impresoras
-        dd($printer_array);
+        dd($campos);
+    }
 
+
+    public function esCampoTitulo($text)
+    {
+        $num = str_replace('.', '', explode(' ', $text)[0]);
+        return is_numeric($num);
     }
 
     public function examenesImagens()

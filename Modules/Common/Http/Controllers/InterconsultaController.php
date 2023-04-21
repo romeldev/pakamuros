@@ -18,29 +18,6 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class InterconsultaController extends Controller
 {
-    public function solicitudes(Request $request)
-    {
-        $data = Interconsulta::with([
-            'Servicio',
-            'EspecialidadSolicitante',
-            'MedicoSolicitante.empleado',
-            'EspecialidadSolicitada',
-            'MedicoSolicitado.empleado',
-            'MotivoInterconsulta',
-            'TipoInterconsulta',
-            'InterconsultaDiagnosticos.Diagnostico',
-            'InterconsultaDiagnosticos.SubclasificacionDx',
-        ])
-        ->when($request->IdEspecialidad, function ($query) use ($request) {
-            return $query->where('IdEspecialidadSolicitada', $request->IdEspecialidad);
-        })
-        ->when($request->Fecha, function ($query) use ($request) {
-            return $query->whereDate('FechaSolicitud', $request->Fecha);
-        })
-        ->paginate($request->itemsPerPage?? 10);
-
-        return InterconsultaResource::collection($data);
-    }
 
 
     public function showInfo(Request $request)
@@ -174,6 +151,30 @@ class InterconsultaController extends Controller
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function solicitudes(Request $request)
+    {
+        $data = Interconsulta::with([
+            'Servicio',
+            'EspecialidadSolicitante',
+            'MedicoSolicitante.empleado',
+            'EspecialidadSolicitada',
+            'MedicoSolicitado.empleado',
+            'MotivoInterconsulta',
+            'TipoInterconsulta',
+            'InterconsultaDiagnosticos.Diagnostico',
+            'InterconsultaDiagnosticos.SubclasificacionDx',
+        ])
+        ->when($request->IdEspecialidad, function ($query) use ($request) {
+            return $query->where('IdEspecialidadSolicitada', $request->IdEspecialidad);
+        })
+        ->when($request->Fecha, function ($query) use ($request) {
+            return $query->whereDate('FechaSolicitud', $request->Fecha);
+        })
+        ->paginate($request->itemsPerPage?? 10);
+
+        return InterconsultaResource::collection($data);
     }
 
     public function saveRespuesta(InterconsultaRespuestaRequest $request, Interconsulta $interconsulta)

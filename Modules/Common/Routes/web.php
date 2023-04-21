@@ -27,8 +27,11 @@ Route::prefix('common')->group(function() {
 
 
     // INTERCONSULTAS
+    Route::get('/interconsultas/solicitudes', 'InterconsultaController@solicitudes');
     Route::apiResource('/interconsultas', 'InterconsultaController');
+
     Route::get('/interconsultas/{interconsulta}/print', 'InterconsultaController@print');
     Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
     Route::get('/interconsultas/especialidades/programadas', 'InterconsultaController@especialidadesProgramadas');
+    Route::get('/interconsultas/{interconsulta}/info', 'InterconsultaController@info');
 });

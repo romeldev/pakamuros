@@ -219,7 +219,7 @@ export default {
                 this.form.IdServicioS = item.IdServicioS
             }else {
                 this.loading = true
-                const {data} = await axios.get(`/interconsultas/${item.IdInterconsulta}/info`)
+                const {data} = await axios.get(`/common/interconsultas/${item.IdInterconsulta}/info`)
                 this.interconsulta = data.data
                 this.loading = false
 

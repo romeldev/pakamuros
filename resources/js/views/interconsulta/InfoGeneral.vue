@@ -101,7 +101,14 @@
                         </tr>
                         <tr>
                             <th style="vertical-align:top;">Prescripcion:</th>
-                            <td>{{Evolucion.Prescripcion}}</td>
+                            <td>
+                                <ul style="margin-bottom: 0" v-if="Array.isArray(Evolucion.Prescripcion)">
+                                    <li
+                                        v-for="(item, key) in Evolucion.Prescripcion"
+                                        :key="key"
+                                    >{{ item.text }}</li>
+                                </ul>
+                            </td>
                         </tr>
                     </table>
                 </v-card-text>
@@ -109,7 +116,7 @@
         </v-col>
 
         <!-- ESTANCIA -->
-        <v-col cols="12">
+        <!-- <v-col cols="12">
             <v-card outlined>
                 <v-card-subtitle class="py-2">
                     ESTANCIA
@@ -118,7 +125,7 @@
                     <pre>{{ Estancia }}</pre>
                 </v-card-text>
             </v-card>
-        </v-col>
+        </v-col> -->
     </v-row>
 </template>
 

@@ -93,6 +93,7 @@ export default {
             icon: 'mdi-handshake',
             title: 'INTERCONSULTAS',
             loading: false,
+            apiResource: '/common/interconsultas/solicitudes',
 
             headers: [
                 { text: 'ID', value: 'IdInterconsulta' },
@@ -196,7 +197,7 @@ export default {
                     page: this.page,
                     itemsPerPage: this.itemsPerPage,
                 }
-                const {data} = await this.form.get('/solicitudes-interconsulta', {params})
+                const {data} = await this.form.get(`${this.apiResource}`, {params})
                 this.items = data.data
             } catch (error) {
                 this.$toast('error', error.message)
