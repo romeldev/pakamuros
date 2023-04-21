@@ -229,7 +229,7 @@ class EvolucionController extends Controller
         $view = view('emergencia::reports.evolucion.index', compact('evolucion'))->render();
         // return $view;
 
-        if($request->format!='pdf') {
+        if($request->format=='html') {
             return $view;
         }
 
