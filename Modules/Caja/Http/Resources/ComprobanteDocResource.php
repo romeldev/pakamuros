@@ -51,6 +51,8 @@ class ComprobanteDocResource extends JsonResource
             'NotaCreditoUrl' => $this->UrlAnulacionFactControl,
             'NotaCreditoNumero' => $this->NumeroNotaCredito,
             'NotaCreditoFilename' => $this->FileNameNotaCredito,
+            'IdPreventa' => $this->IdPreventa,
+            'IdOrdenPago' => $this->IdOrdenPago,
             //'Total' => sunatMoney($this->Total),
         ];
         return parent::toArray($request);

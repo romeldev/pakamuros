@@ -5,7 +5,7 @@
 
 <body>
     @if ($document->IdEstadoComprobante != 4)
-        <watermarktext content="{{ $resource->estadoComprobante_text }}" alpha="0.5"/>
+        <watermarktext content="{{ $resource->estadoComprobante_text }}" alpha="0.5" />
     @endif
     @include('pdf.common.header_ticket')
     <table width="100%">
@@ -20,12 +20,13 @@
         <tr>
             <td colspan="2">
                 <span class="font-size-9">F.H.EMISIÓN:
-                    {{ date('d-m-Y h:i A', strtotime($resource->FechaCobranza)) }}</span>
+                    {{ date('d-m-Y h:i A', strtotime($resource->FechaCobranza)) }}
+                </span>
             </td>
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-9">{{ $document->TipDoc . ": ". $document->NumDocRaw}}</span>
+                <span class="font-size-9">{{ $document->TipDoc . ': ' . $document->NumDocRaw }}</span>
             </td>
         </tr>
         <tr>
@@ -105,6 +106,18 @@
             </tr>
             <tr>
                 <td class="font-size-9">CAJA: {{ $resource->caja_text }}</td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="ml-2">
+                        @if ($resource->IdPreventa && $resource->idFarmacia)
+                            PV: {{ $resource->IdPreventa }}F
+                        @endif
+                        @if ($resource->IdOrdenPago)
+                            OP: {{ $resource->IdOrdenPago }}
+                        @endif
+                    </span>
+                </td>
             </tr>
             <tr>
                 <td class="text-center pt-20">

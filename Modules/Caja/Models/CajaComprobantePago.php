@@ -341,4 +341,5 @@ class CajaComprobantePago extends ModelSIGH
     {
         return (new ComprobanteDocResource($this))->toArray(null);
     }
+
 }
