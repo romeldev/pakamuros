@@ -64,14 +64,25 @@ class SolicitudSalaOperacionController extends Controller
         return response()->json(new SolicitudSalaOperacionResource($solicitud));
     }
 
-    public function print(SolicitudSalaOperacion $solicitud){
-        $solicitud = (new SolicitudSalaOperacionResource($solicitud))->resolve();
-        $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15, "format" => "A5", "title" => "SOLICITUD SALA OPEREACIONES", 'orientation' => 'L']);
-        $pdf->loadHeaderView('pdf.common.header_landscape');
+    public function print(SolicitudSalaOperacion $solicitud, Request $request)
+    {
+        if (isset($request->tipo) && $request->tipo == 'consentimiento') {
+            $solicitud = (new SolicitudSalaOperacionResource($solicitud))->resolve();
+            $pdf = mpdfclass();
+            $pdf->loadHeaderView('pdf.common.header_landscape');
 
-        $pdf->loadView('centroquirurgico::pdf.solicSalaOpe', compact('solicitud'));
-        // return view('centroquirurgico::pdf.solicSalaOpe', compact('solicitud'));
-        $pdf->addView('centroquirurgico::pdf.solicSalaOpe', compact('solicitud'));
-        return $pdf->stream();
+            // $pdf->loadView('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
+            // $pdf->addView('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
+            return $pdf->stream();
+
+        } else {
+            $solicitud = (new SolicitudSalaOperacionResource($solicitud))->resolve();
+            $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15, "format" => "A5", "title" => "SOLICITUD SALA OPEREACIONES", 'orientation' => 'L']);
+            $pdf->loadHeaderView('pdf.common.header_landscape');
+
+            $pdf->loadView('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
+            $pdf->addView('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
+            return $pdf->stream();
+        }
     }
 }

@@ -170,9 +170,6 @@ export default {
     },
     methods: {
         print(solicitud) {
-            /*this.$refs.don_mdl_rep_vw.openModal(
-              `/${this.apiResource}/print/${solicitud.id}`
-            );*/
             window.open(`/${this.apiResource}/print/${solicitud.id}`, "_blank");
         },
         clearPaciente() {
@@ -190,7 +187,7 @@ export default {
             let tmp = Object.assign({}, item);
             tmp.solicitud_hosp_id = tmp.id;
             delete tmp.id;
-            this.$refs.frmSalaOpeRef.openForm({ item: tmp })
+            this.$refs.frmSalaOpeRef.openForm({ hosp: tmp })
         },
     },
 };

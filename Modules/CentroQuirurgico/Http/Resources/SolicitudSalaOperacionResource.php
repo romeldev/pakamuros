@@ -43,6 +43,7 @@ class SolicitudSalaOperacionResource extends JsonResource
             'fecha_estimada_qx'     => $this->fecha_estimada_qx,
             'hemoglobina'           => $this->hemoglobina,
             'grupo_sanguineo'       => $this->grupo_sanguineo,
+            'factor_rh'             => $this->factor_rh,
             'diagnosticos'          => $this->diagnosticosPivot->map(function ($item) {
                 return (object)[
                     'IdDiagnostico' => $item->diagnostico_id,

@@ -47,6 +47,8 @@ class CajaComprobantePago extends ModelSIGH
         "idTipoFinanciamiento",
         'fact_doc_id',
         'idsis',
+        "IdPreventa",
+        "IdOrdenPago",
         /*"fechaEmision",
         "DNI",
         "TieneCredito"*/

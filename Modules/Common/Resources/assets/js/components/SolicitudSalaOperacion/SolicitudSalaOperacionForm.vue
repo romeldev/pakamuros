@@ -1,5 +1,5 @@
 <template>
-    <c-resource-form :icon="icon" :title="title" :dialogWidth="dialogWidth" :loading="form.busy" :saving="form.busy"
+    <CResourceForm :icon="icon" :title="title" :dialogWidth="dialogWidth" :loading="form.busy" :saving="form.busy"
         :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit">
         <template v-slot:titleappend>
         </template>
@@ -96,21 +96,35 @@
                         :error-messages="form.errors.get('tiempo_operatorio')"
                         v-model="form.tiempo_operatorio"></v-text-field>
                 </v-col>
-                <v-col sm="6">
+                <v-col sm="4">
                     <v-text-field dense outlined hide-details="auto" label="HEMOGLOBINA" v-model="form.hemoglobina"
-                        :error-messages="form.errors.get('hemoglobina')"></v-text-field>
+                        :error-messages="form.errors.get('hemoglobina')" :loading="loadingPacDetalle"></v-text-field>
                 </v-col>
-                <v-col sm="6">
+                <v-col sm="4">
                     <v-text-field dense outlined hide-details="auto" label="GRUPO SANGUINEO" v-model="form.grupo_sanguineo"
-                        :error-messages="form.errors.get('grupo_sanguineo')"></v-text-field>
+                        :error-messages="form.errors.get('grupo_sanguineo')" :loading="loadingPacDetalle"></v-text-field>
+                </v-col>
+                <v-col sm="4">
+                    <v-text-field dense outlined hide-details="auto" label="FACTOR RH" v-model="form.factor_rh"
+                        :error-messages="form.errors.get('factor_rh')" :loading="loadingPacDetalle"></v-text-field>
                 </v-col>
                 <v-col cols="12">
-                    <v-textarea dense outlined hide-details="auto" label="OBSERVACIONES" rows="2"
-                        v-model="form.grupo_sanguineo" :error-messages="form.errors.get('grupo_sanguineo')"></v-textarea>
+                    <v-textarea dense outlined hide-details="auto" label="OBSERVACIONES" rows="2" v-model="form.observacion"
+                        :error-messages="form.errors.get('observacion')"></v-textarea>
                 </v-col>
             </v-row>
         </template>
-    </c-resource-form>
+        <template #actionsprependspacer>
+            <v-btn color="primary" @click="print('consentimiento')" :disabled="!form.id">
+                <v-icon>mdi-printer</v-icon>
+                <span>CONSENTIMIENTO</span>
+            </v-btn>
+            <v-btn color="primary" @click="print()" :disabled="!form.id">
+                <v-icon>mdi-printer</v-icon>
+                <span>SOLICITUD</span>
+            </v-btn>
+        </template>
+    </CResourceForm>
 </template>
 <script>
 import { mapGetters, mapActions } from "vuex";
@@ -123,9 +137,9 @@ export default {
         apiResource: "cq/salaoperacion/solicitud",
         metaService: "getMetaCRUDSolicitudSalaOpe", //si es null no hace request
         meta: [],
-        camas: [],
         selectedDiag: [],
         action: "create",
+        loadingPacDetalle: false,
         form: new Form({
             id: null,
             usuario_id: null,
@@ -143,6 +157,7 @@ export default {
             fecha_estimada_qx: null,
             hemoglobina: null,
             grupo_sanguineo: null,
+            factor_rh: null,
 
             diagnosticos: [],
             intervenciones: [],
@@ -186,7 +201,7 @@ export default {
         }
     },
     created() {
-        this.getMeta();
+        this.fetchMeta();
     },
     methods: {
         ...mapActions({
@@ -198,33 +213,56 @@ export default {
             this.cleanForm();
         },
         cleanForm() {
-            this.form.clear();
-            this.paciente.clear();
-            this.form.reset();
-            this.paciente.reset();
+            this.cleared();
             this.$refs.nroCuentaRef.limpiarInput();
             this.selectedDiag = [];
         },
-        async openForm({ action = 'create', item }) {
+        print(type) {
+            window.open(`/${this.apiResource}/print/${this.form.id}?tipo=${type}`, "_blank");
+        },
+        async openForm({ action = 'create', item, hosp }) {
             this.form.clear();
             this.form.reset();
-            await this.getMeta();
+            await this.fetchMeta();
             this.action = action;
             this.dialog = true;
             if (item) {
                 this.$nextTick(() => {
                     this.form.innerAssignForm(item);
-                    this.atencionData();
+                    this.fetchAtencionData();
+                });
+            }
+            if (hosp) {
+                this.$nextTick(() => {
+                    this.form.innerAssignForm(hosp);
+                    this.fetchAtencionData();
+                    this.fetchPacienteDatosAdicionales(hosp.paciente_id);
                 });
             }
         },
-        async getMeta() {
+        async fetchMeta() {
             if (!this.metaService) return;
             if (this.meta.length != 0) return;
             const { data } = await this.fetchCQXCommon(this.metaService);
             this.meta = data;
         },
-        async atencionData() {
+        async fetchPacienteDatosAdicionales(paciente_id) {
+            let params = {
+                service: "getPacienteDatosAdicionales",
+                params: { paciente_id: paciente_id }
+            }
+            this.loadingPacDetalle = true;
+            try {
+                const { data } = await this.fetchCQXCommon(params);
+                this.form.grupo_sanguineo = data.GrupoSanguineo;
+                this.form.factor_rh = data.FactorRH;
+                this.form.hemoglobina = data.Hemoglobina;
+
+            } finally {
+                this.loadingPacDetalle = false;
+            }
+        },
+        async fetchAtencionData() {
             let params = {
                 service: "getAtencionesFullData",
                 params: { atencion_id: this.form.atencion_id }
@@ -234,28 +272,27 @@ export default {
         },
         async submit(data) {
             try {
-                if (
-                    this.action === "delete" &&
-                    !confirm("¿Realmente desea eliminar el registro?")
-                )
-                    return;
-                const { data } = await this.form.req(
-                    `/${this.apiResource}`,
-                    this.action
-                );
+                let action = this.action;
+                let msg_confirm = '¿Realmente desea crear el registro?';
 
-                if (this.action === "create") {
+                if (action === "delete" && !confirm(msg_confirm)) return;
+
+                const { data } = await this.form.req(`/${this.apiResource}`, action);
+
+                if (action === "create") {
                     Toastr.success("registro creado!");
+                    this.action = "edit";
+                    this.form.id = data.id;
                 }
-                if (this.action === "edit") {
+                if (action === "edit") {
                     Toastr.success("registro actualizado!");
                 }
-                if (this.action === "delete") {
+                if (action === "delete") {
                     Toastr.success("registro eliminado!");
+                    this.closeForm();
                 }
 
                 this.$emit("submited", data);
-                this.closeForm();
             } catch (error) {
                 this.$store.dispatch("SHOW_ERROR", error);
             }

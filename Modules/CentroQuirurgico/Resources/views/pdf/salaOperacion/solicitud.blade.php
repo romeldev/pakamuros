@@ -127,6 +127,7 @@
             </td>
             <td>
                 {{ $solicitud->grupo_sanguineo }}
+                {{ $solicitud->factor_rh }}
             </td>
         </tr>
         <tr>

@@ -120,6 +120,11 @@ class Atencion extends Model
         return $this->hasMany(RecetaServ::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
+    public function ordenesLaboratorio()
+    {
+        return $this->hasMany(OrdenLaboratorio::class, 'id_atencion');
+    }
+
     public function getFechaHoraIngresoAttribute()
     {
         return (dateFormat($this->FechaIngreso, 'Y-m-d') . ' ' . dateFormat($this->HoraIngreso, 'H:i:s'));

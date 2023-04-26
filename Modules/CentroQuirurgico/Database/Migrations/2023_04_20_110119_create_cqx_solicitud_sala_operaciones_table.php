@@ -30,6 +30,7 @@ class CreateCqxSolicitudSalaOperacionesTable extends Migration
             $table->date('fecha_estimada_qx')->nullable();
             $table->string("hemoglobina")->nullable();
             $table->string("grupo_sanguineo")->nullable();
+            $table->string("factor_rh")->nullable();
             $table->text('observacion')->nullable();
 
             $table->timestamps();

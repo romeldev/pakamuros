@@ -3,10 +3,12 @@
 namespace Modules\CentroQuirurgico\Http\Controllers;
 
 use App\Models\Configuracion\FactCatalogoServicios;
+use App\Models\Paciente;
 use App\Models\Servicio;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\CentroQuirurgico\Http\Resources\PacienteCQXDatosResource;
 
 class CommonController extends Controller
 {
@@ -46,5 +48,36 @@ class CommonController extends Controller
         }
         $servicios = $query->orderBy('Nombre', 'ASC')->get();
         return response()->json($servicios);
+    }
+
+
+    private function getPacienteDatosAdicionales($request)
+    {
+        //create callback
+        $callbackPrueba =  function ($qwr) {
+            //hemoglobina, factorRh, grupoSanguineo
+            $qwr->whereIn('clave_p', [18,31, 32]);
+        };
+        $callbackExamen = function ($qwr) use ($callbackPrueba) {
+            $qwr->with(['subexamenes', 'pruebas' => $callbackPrueba])->whereHas('pruebas', $callbackPrueba);
+        };
+        $callbackOrdenLab = function ($qwr) use ($callbackExamen) {
+            $qwr->with(['examenes' => $callbackExamen])->whereHas('examenes', $callbackExamen);
+            $qwr->orderBy('FechaCreacion', 'desc');
+        };
+        $callbackAtencion = function ($qwr) use ($callbackOrdenLab) {
+            $qwr->with(['ordenesLaboratorio' => $callbackOrdenLab]);
+            $qwr->orderBy('FechaIngreso', 'desc');
+        };
+        //atenciones.ordenesLaboratorio.examenes
+        $paciente = Paciente::with(['atenciones' => $callbackAtencion])
+            ->find($request->paciente_id);
+        if (!$paciente) throw new \Exception("No se encontró al paciente");
+        $atenciones = $paciente->atenciones->filter(function ($item){
+            return $item->ordenesLaboratorio->count() > 0;
+        });
+        $paciente->setRelation('atenciones', $atenciones);
+
+        return response()->json(new PacienteCQXDatosResource($paciente));
     }
 }

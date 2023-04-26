@@ -77,6 +77,12 @@
                 </div>
             </div>
         </template>
+        <template #actionsprependspacer>
+            <v-btn color="primary" @click="print" :disabled="!form.id">
+                <v-icon>mdi-printer</v-icon>
+                <span>IMPRIMIR</span>
+            </v-btn>
+        </template>
     </c-resource-form>
 </template>
 <script>
@@ -160,6 +166,9 @@ export default {
             this.paciente.reset();
             this.$refs.nroCuentaRef.limpiarInput();
         },
+        print() {
+            window.open(`/${this.apiResource}/print/${this.form.id}`, "_blank");
+        },
         async openForm(data) {
             this.form.clear();
             this.form.reset();
@@ -201,16 +210,17 @@ export default {
 
                 if (this.action === "create") {
                     Toastr.success("registro creado!");
+                    this.form.id = data.id;
                 }
                 if (this.action === "edit") {
                     Toastr.success("registro actualizado!");
                 }
                 if (this.action === "delete") {
                     Toastr.success("registro eliminado!");
+                    this.closeForm();
                 }
 
                 this.$emit("submited", data);
-                this.closeForm();
             } catch (error) {
                 this.$store.dispatch("SHOW_ERROR", error);
             }

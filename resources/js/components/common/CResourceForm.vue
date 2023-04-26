@@ -32,7 +32,9 @@
             <v-divider></v-divider>
 
             <v-card-actions>
+                <slot name="actionsprependspacer"></slot>
                 <v-spacer></v-spacer>
+                <slot name="actionsprepend"></slot>
                 <slot name="actions">
                     <v-btn text @click="$emit('click-submit', 'create')" color="primary" v-if="action === 'create'"
                         :disabled="saving" :loading="saving">Crear</v-btn>
@@ -41,6 +43,7 @@
                     <v-btn text @click="$emit('click-submit', 'edit')" color="success" v-if="action === 'edit'"
                         :disabled="saving" :loading="saving">Editar</v-btn>
                 </slot>
+                <slot name="actionsappend"></slot>
             </v-card-actions>
         </v-card>
     </v-dialog>

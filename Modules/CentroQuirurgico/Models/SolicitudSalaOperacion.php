@@ -32,6 +32,7 @@ class SolicitudSalaOperacion extends Model
         'fecha_estimada_qx',
         'hemoglobina',
         'grupo_sanguineo',
+        'factor_rh',
         'observacion',
     ];
 
@@ -41,15 +42,16 @@ class SolicitudSalaOperacion extends Model
      * @var array
      */
     protected $casts = [
-        'tipo_solicitud' => 'boolean',
-        'usuario_id' => 'integer',
+        'es_emergencia'   => 'boolean',
+        'tipo_solicitud'  => 'boolean',
+        'usuario_id'      => 'integer',
         'especialista_id' => 'integer',
-        'asistente_id' => 'integer',
-        'paciente_id' => 'integer',
-        'servicio_id' => 'integer',
-        'atencion_id' => 'integer',
-        'tipo_edad_id' => 'integer',
-        'orden_hosp_id' => 'integer',
+        'asistente_id'    => 'integer',
+        'paciente_id'     => 'integer',
+        'servicio_id'     => 'integer',
+        'atencion_id'     => 'integer',
+        'tipo_edad_id'    => 'integer',
+        'orden_hosp_id'   => 'integer',
     ];
 
     public function setTiempoOperatorioAttribute($value)
