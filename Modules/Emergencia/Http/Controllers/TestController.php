@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Events\GenericEvent;
+use App\Imports\ReadImport;
 use App\Models\TipoFinanciamiento;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cama;
@@ -36,7 +37,10 @@ use Modules\Emergencia\Models\Triaje;
 use Modules\Enfermeria\Models\SignoVital;
 
 use Goutte\Client;
-
+use Maatwebsite\Excel\Facades\Excel;
+use Modules\Enfermeria\Models\NandaClase;
+use Modules\Enfermeria\Models\NicCampo;
+use Modules\Enfermeria\Models\NocClase;
 use Symfony\Component\HttpClient\HttpClient;
 
 use phpseclib\Net\SSH2;
@@ -45,22 +49,10 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $items = DB::table('tmp_nic')->get();
+        // $clases = NandaClase::with(['NandaDiagnosticos.Diagnostico', 'Diagnosticos'])->get();
+        // dd($clases->toArray());
 
-        $campos = [];
-
-        $campoIndex = 0;
-        foreach($items as $key => $item){
-            if($this->esCampoTitulo($item->Campo)){
-                $campoIndex++;
-                $campos[] = [
-                    'id' => $campoIndex,
-                    'name' => $item->Campo,
-                ];
-            }
-        }
-
-        dd($campos);
+        $nocClases = NocClase::get();
     }
 
 

@@ -8,6 +8,15 @@ use App\SIGH\Models\Maestra\CondicionOcupacion;
 use App\SIGH\Models\Maestra\EstadoCama;
 use App\SIGH\Models\Maestra\TipoCama;
 use Illuminate\Http\Request;
+use Modules\Enfermeria\Models\NandaClase;
+use Modules\Enfermeria\Models\NandaDiagnostico;
+use Modules\Enfermeria\Models\NandaDominio;
+use Modules\Enfermeria\Models\NicCampo;
+use Modules\Enfermeria\Models\NicClase;
+use Modules\Enfermeria\Models\NicIntervencion;
+use Modules\Enfermeria\Models\NocClase;
+use Modules\Enfermeria\Models\NocDominio;
+use Modules\Enfermeria\Models\NocResultado;
 
 class CommonController extends Controller
 {
@@ -27,6 +36,107 @@ class CommonController extends Controller
         $data['TiposCama'] = TipoCama::all();
         $data['EstadosCama'] = EstadoCama::all();
         $data['ServiciosConCamas'] = Servicio::whereHas('camas')->get();
+
+        return response()->json($data);
+    }
+
+
+    public function getMetaEvolucionForm($request)
+    {
+        $data['NandaDominios'] = NandaDominio::all();
+        $data['NandaClases'] = NandaClase::all();
+        $data['NandaDiagnosticos'] = NandaDiagnostico::all();
+
+        $data['NocDominios'] = NocDominio::all();
+        $data['NocClases'] = NocClase::all();
+        $data['NocResultados'] = NocResultado::all();
+
+        $data['NicCampos'] = NicCampo::all();
+        $data['NicClases'] = NicClase::all();
+        $data['NicIntervenciones'] = NicIntervencion::all();
+
+        return response()->json($data);
+
+
+        $data['NandaDominios'] = NandaDominio::all()->map(function($item) {
+            return [
+                $item->IdDominio,
+                $item->Nombre,
+                $item->Descripcion
+            ];
+        });
+
+        $data['NandaClases'] = NandaClase::all()->map(function($item) {
+            return [
+                $item->IdClase,
+                $item->IdDominio,
+                $item->Nombre,
+                $item->Descripcion
+            ];
+        });
+
+        $data['NandaDiagnosticos'] = NandaDiagnostico::all()->map(function($item) {
+            return [
+                $item->IdDiagnostico,
+                $item->IdClase,
+                $item->Codigo,
+                $item->Nombre,
+            ];
+        });
+
+        $data['NocDominios'] = NocDominio::all()->map(function($item) {
+            return [
+                $item->IdDominio,
+                $item->Nombre,
+                $item->Descripcion
+            ];
+        });
+
+        $data['NocClases'] = NocClase::all()->map(function($item) {
+            return [
+                $item->IdClase,
+                $item->IdDominio,
+                $item->Codigo,
+                $item->Nombre,
+                $item->Descripcion
+            ];
+        });
+
+        $data['NocResultados'] = NocResultado::all()->map(function($item) {
+            return [
+                $item->IdResultado,
+                $item->IdClase,
+                $item->Codigo,
+                $item->Nombre,
+            ];
+        });
+
+        $data['NicCampos'] = NicCampo::all()->map(function($item) {
+            return [
+                $item->IdCampo,
+                $item->Nombre,
+                $item->Descripcion
+            ];
+        });
+
+        $data['NicClases'] = NicClase::all()->map(function($item) {
+            return [
+                $item->IdClase,
+                $item->IdCampo,
+                $item->Codigo,
+                $item->Nombre,
+                $item->Descripcion
+            ];
+        });
+
+        $data['NicIntervenciones'] = NicIntervencion::all()->map(function($item) {
+            return [
+                $item->IdIntervencion,
+                $item->IdClase,
+                $item->Codigo,
+                $item->Nombre,
+            ];
+        });
 
         return response()->json($data);
     }

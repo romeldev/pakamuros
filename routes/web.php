@@ -137,6 +137,7 @@ Route::group(['prefix' => 'buscarV2'], function () {
 
     Route::get('medicos', 'BuscarV2Controller@medicos');
 
+    Route::get('catalogo/insumos', 'BuscarV2Controller@catalogoInsumos');
 });
 
 Route::group(['prefix' => 'api/sis', 'namespace' => 'SSis'], function () {

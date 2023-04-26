@@ -36,6 +36,16 @@ export default [
                 name: "enfermeria.atencion.evoluciones",
                 component: require('@moduleEnfermeria/views/atencion/evoluciones').default,
             },
+            {
+                path: "insumos",
+                name: "enfermeria.atencion.insumos",
+                component: require('@moduleEnfermeria/views/atencion/insumos').default,
+            },
+            {
+                path: "kardex",
+                name: "enfermeria.atencion.kardex",
+                component: require('@moduleEnfermeria/views/atencion/kardex').default,
+            },
         ]
     },
 ];

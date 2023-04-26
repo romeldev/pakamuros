@@ -246,4 +246,43 @@ class BuscarV2Controller extends Controller
 
         return CatalogoPaqueteServicioResource::collection($data);
     }
+
+
+
+    public function catalogoInsumos(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            // 'search' => 'required|min:3',
+            'IdFarmacia' => 'required|integer',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $IdFarmacia = $request->IdFarmacia;
+
+        $data = CatalogoBienInsumo::query()
+        ->where('TipoProducto', 1)
+        ->when($request->search, function($query, $search) {
+            return $query->where('Nombre', 'like', "%{$search}%");
+        })
+        ->whereHas('Saldos', function($query) use($IdFarmacia) {
+            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+                return $query->where([
+                    'idTipoLocales' => 'F',
+                    // 'idAlmacen' => $IdFarmacia,
+                ]);
+            });
+        })
+        ->with(['Saldos' => function($query) use($IdFarmacia) {
+            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+                return $query->where([
+                    'idTipoLocales' => 'F',
+                    // 'idAlmacen' => $IdFarmacia,
+                ]);
+            });
+        }])
+        ->orderBy('Nombre')
+        ->paginate($request->itemsPerPage?? 10);
+
+        return CatalogoMedicamentoResource::collection($data);
+    }
 }

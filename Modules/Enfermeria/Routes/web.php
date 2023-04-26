@@ -10,8 +10,17 @@ Route::prefix('enfermeria')->group(function() {
 
     Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
 
-    Route::apiResource('/signos-vitales', 'SignoVitalController')->parameters([
+    Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'
+    ]);
+
+
+    Route::apiResource('evoluciones', 'EvolucionController')->parameters([
+        'evoluciones' => 'evolucion'
+    ]);
+
+    Route::apiResource('solicitudes-insumos', 'SolicitudInsumoController')->parameters([
+        'solicitudes-insumos' => 'solicitudInsumo'
     ]);
 
 });
