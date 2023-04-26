@@ -243,6 +243,7 @@ class DocumentController extends Controller
                 $ordenSrvPago->save();
                 //(SGH)UPDATE CAJACOMPROBANTEPAGO
                 $comprobante->IdOrdenPago = $ordenSrvPago->idOrdenPago;
+                $comprobante->save();
                 //DETALLES
                 foreach ($detalles as $detalle) {
                     //FacturacionServicioDespachoAgregar
