@@ -9,4 +9,17 @@ class SeguroSis extends Model
     protected $table        = "SeguroSis";
     public $timestamps      = false;
     protected $primaryKey   = "id";
+
+
+    protected $casts = [
+        'estado' => 'boolean',
+        'idNumReg' => 'integer',
+        // 'fecCaducidad' => 'date',
+        'fecAfiliacion' => 'date:d-m-Y',
+    ];
+
+    public function getSisTextAttribute()
+    {
+        return implode('-', [$this->disa, $this->tipoFormato, $this->nroContrato]);
+    }
 }

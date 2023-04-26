@@ -34,7 +34,7 @@
                                     EDITAR
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="$refs.frmSalaOpeRef.openForm({ item: item })">
+                            <v-list-item @click="openSalaOpeForm(item)">
                                 <v-list-item-action style="margin-right:1px!important;">
                                     <img :src="$imgIcon('img-sala-de-operaciones')" width="16" height="16" />
                                 </v-list-item-action>
@@ -45,7 +45,7 @@
                             <v-list-item @click="print(item)">
                                 <v-list-item-title class="success--text">
                                     <v-icon left x-small color="success"> mdi-printer </v-icon>
-                                    GENERAR ORDEN
+                                    GENERAR SOLICITUD
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -185,6 +185,12 @@ export default {
                 this.paciente.fillForce(value);
                 this.filters.paciente_id = value.IdPaciente;
             }
+        },
+        openSalaOpeForm(item) {
+            let tmp = Object.assign({}, item);
+            tmp.solicitud_hosp_id = tmp.id;
+            delete tmp.id;
+            this.$refs.frmSalaOpeRef.openForm({ item: tmp })
         },
     },
 };

@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class CBasicSeguroSisResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'id'             => $this->id,
+            'descTipoSeguro' => $this->descTipoSeguro,
+            'fecCaducidad'   => dateFormat($this->fecCaducidad, 'd-m-Y'),
+            'estado'         => $this->estado,
+            'idNumReg'       => $this->idNumReg,
+            'disa'           => $this->disa,
+            'tipoFormato'    => $this->tipoFormato,
+            'nroContrato'    => $this->nroContrato,
+            'sis'            => $this->SisText,
+        ];
+    }
+}

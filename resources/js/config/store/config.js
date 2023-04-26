@@ -17,23 +17,9 @@ export const config = {
     actions: {
         FETCH_TO_COMMON: async ({ dispatch }, values) => {
             let { FETCH } = providers;
-            let service = values;
-            let params = {};
-            if (typeof values === 'object') {
-                service = values.service;
-                params = values.params;
-            }
-            return new Promise((resolve, reject) => {
-                FETCH['FETCH_TO_COMMON']('/common', service, params)
-                    .then((response) => {
-                        resolve(response);
-                    })
-                    .catch((error) => {
-                        dispatch("SHOW_ERROR", error);
-                        reject(error);
-                    });
-            });
-        }
+            let fallback = (error) => { dispatch("SHOW_ERROR", error) }
+            return FETCH['COMMON_V2']('/common', values, fallback);
+        },
     },
     mutations: {
         SET_ENV_VUE(state, value) {

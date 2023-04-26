@@ -2,6 +2,8 @@
 
 namespace App\Models\Configuracion;
 
+use App\Models\Mantenimiento\FactCatalogoServiciosPtos;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 use Illuminate\Database\Eloquent\Model;
 
 class FactCatalogoServicios extends Model
@@ -32,4 +34,35 @@ class FactCatalogoServicios extends Model
         "idProveedor",
         "equipoCodigo",
     ];
+
+    protected $casts = [
+        'IdProducto' => 'integer',
+        'IdServicioGrupo' => 'integer',
+        'IdServicioSubGrupo' => 'integer',
+        'IdServicioSeccion' => 'integer',
+        'IdServicioSubSeccion' => 'integer',
+        'IdPartida' => 'integer',
+        'IdCentroCosto' => 'integer',
+        'idOpcs' => 'integer',
+        'idEstado' => 'integer',
+        'idProveedor' => 'integer',
+    ];
+
+    public function puntosCargaPivot()
+    {
+        return $this->hasMany(FactCatalogoServiciosPtos::class, 'idProducto');
+    }
+
+    public function puntosCarga()
+    {
+        //create puntosCarga relationship
+        return $this->hasManyThrough(
+            PuntoCarga::class,
+            FactCatalogoServiciosPtos::class,
+            'idProducto',
+            'IdPuntoCarga',
+            'IdProducto',
+            'IdPuntoCarga'
+        );
+    }
 }

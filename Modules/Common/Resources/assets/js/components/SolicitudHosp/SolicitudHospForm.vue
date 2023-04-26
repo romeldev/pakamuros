@@ -28,8 +28,9 @@
                         :error="form.errors.has('edad')" :error-messages="form.errors.get('edad')"></v-text-field>
                 </div>
                 <div class="col-4">
-                    <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen" :readonly="readonly || readonly_edit"
-                        v-model="form.servicio_id" :items="meta.servicios" :error="form.errors.has('servicio_id')"
+                    <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen"
+                        :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="meta.servicios"
+                        :error="form.errors.has('servicio_id')"
                         :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
                 </div>
 
@@ -122,7 +123,7 @@ export default {
             TipoEdad: null,
         }),
         RespHeaders: [
-            { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem"  },
+            { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
             { text: "Nombre", value: "Descripcion", sortable: false },
             { text: "", value: "actions", sortable: false, width: "5rem" },
         ],
@@ -227,7 +228,9 @@ export default {
             this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
             this.form.paciente_id = data.paciente.IdPaciente;
         },
-        handleDiagnostico({item}) {
+        handleDiagnostico({ item }) {
+            if (this.form.diagnosticos.find((x) => x.CodigoCIE10 == item.Codigo))
+                return;
             let temp = {
                 IdDiagnostico: item.IdDiagnostico,
                 CodigoCIE10: item.Codigo,

@@ -15,7 +15,7 @@
             </c-basic-filters>
         </v-card-title>
         <v-card-text>
-            <c-simple-data-table :apiResource="apiResource" :headers="headers" ref="seleccionfiltersref">
+            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" ref="seleccionfiltersref">
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -35,7 +35,7 @@
                             <v-list-item @click="print(item)">
                                 <v-list-item-title class="success--text">
                                     <v-icon left x-small color="success"> mdi-printer </v-icon>
-                                    GENERAR ORDEN
+                                    GENERAR SOLICITUD
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -67,7 +67,57 @@ export default {
         },
         paciente: {},
     }),
+    created() {
+        this.headers = [
+            {
+                text: "N° Cuenta",
+                align: "start",
+                sortable: false,
+                value: "atencion_id",
+            },
+            {
+                text: "Paciente",
+                align: "start",
+                sortable: false,
+                value: "paciente_text",
+            },
+            {
+                text: "Serv.Origen",
+                align: "start",
+                sortable: false,
+                value: "servicio_text",
+            },
+            {
+                text: "Cirujano",
+                align: "start",
+                sortable: false,
+                value: "especialista_text",
+            },
+            {
+                text: "F.Cirugía",
+                align: "start",
+                sortable: false,
+                value: "fecha_estimada_qx",
+            },
+            {
+                text: "Reg.",
+                align: "start",
+                sortable: false,
+                value: "created_at",
+            },
+            {
+                text: "",
+                align: "start",
+                sortable: false,
+                value: "actions",
+                width: "5",
+            },
+        ];
+    },
     methods: {
+        print(item) {
+            window.open(`/${this.apiResource}/print/${item.id}`, "_blank");
+        },
         handlePaciente(paciente) {
 
         },

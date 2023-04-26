@@ -23,7 +23,7 @@ export default {
         errorMessages: { type: Array / String, default: () => Array() },
         dialogWidth: { type: String, default: "80rem" },
         apiResource: { type: String, default: "/common" },
-        metaService: { type: String, default: "getAtencionesByNroCuenta" },
+        metaService: { type: String, default: "getAtencionesFullData" },
         apiPacienteResource: { type: String, default: "common" },
         metaPacienteService: { type: String, default: "getPacientes" },
         apiAtencionResource: { type: String, default: "/common" },

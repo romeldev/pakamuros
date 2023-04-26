@@ -24,6 +24,7 @@ class Atencion extends Model
         'IdMedicoIngreso' => 'integer',
         'idFuenteFinanciamiento' => 'integer',
         'IdPaciente' => 'integer',
+        'IdCuentaAtencion' => 'integer',
     ];
 
     /**

@@ -4,99 +4,127 @@
         <template v-slot:titleappend>
         </template>
         <template v-slot:body>
-            <div class="row">
-                <div class="col-sm-3">
+            <v-row dense>
+                <v-col sm="3">
                     <search-nro-cuenta :error="form.errors.has('atencion_id')" :disabled="readonly_edit"
                         :errorMessages="form.errors.get('atencion_id')" ref="nroCuentaRef" @selected="handleAtencion"
                         @cleared="cleared"></search-nro-cuenta>
-                </div>
-                <div class="col-sm-9">
+                </v-col>
+                <v-col sm="9">
                     <v-text-field dense outlined hide-details="auto" label="APELLIDOS Y NOMBRES (PACIENTE)"
-                        v-model="paciente.ApellidosNombres" readonly :error="form.errors.has('tomo_prueba_id')"
-                        :error-messages="form.errors.get('tomo_prueba_id')"></v-text-field>
-                </div>
-                <div class="col-sm-3">
+                        v-model="paciente.ApellidosNombres" readonly></v-text-field>
+                </v-col>
+                <v-col sm="3">
                     <v-text-field dense outlined hide-details="auto" :label="paciente.tipoDocIdentidad"
                         v-model="paciente.NroDocumento" readonly></v-text-field>
-                </div>
-                <div class="col-sm-3">
+                </v-col>
+                <v-col sm="3">
                     <v-text-field dense outlined readonly hide-details="auto" label="EDAD" v-model="form.edad_text"
                         :error="form.errors.has('edad')" :error-messages="form.errors.get('edad')"></v-text-field>
-                </div>
-                <div class="col-sm-3">
-                    <v-text-field dense outlined readonly hide-details="auto" label="H.C." v-model="paciente.NroHistoriaClinica">
+                </v-col>
+                <v-col sm="3">
+                    <v-text-field dense outlined readonly hide-details="auto" label="H.C."
+                        v-model="paciente.NroHistoriaClinica">
                     </v-text-field>
-                </div>
-                <div class="col-sm-3">
-                    <v-text-field dense outlined readonly hide-details="auto" label="SIS" v-model="paciente.SIS"
-                        :error="form.errors.has('IdSiaSis')" :error-messages="form.errors.get('IdSiaSis')"></v-text-field>
-                </div>
-                <div class="col-4">
+                </v-col>
+                <v-col sm="3">
+                    <v-text-field dense outlined readonly hide-details="auto" v-model="paciente.seguroSis.sis"
+                        :label="paciente.seguroSis.id ? paciente.seguroSis.descTipoSeguro : 'SIS'"
+                        :error-messages="form.errors.get('IdSiaSis')">
+                    </v-text-field>
+                </v-col>
+                <v-col cols="4">
                     <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen"
                         :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="meta.servicios"
-                        :error="form.errors.has('servicio_id')"
                         :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
-                </div>
-                <div class="col-sm-4">
+                </v-col>
+                <v-col sm="4">
                     <v-text-field dense outlined hide-details="auto" type="date" label="FECHA (CIRUGÍA)"
-                        v-model="form.fecha_estimada_qx" :error="form.errors.has('fecha_estimada_qx')"
-                        :error-messages="form.errors.get('fecha_estimada_qx')"></v-text-field>
-                </div>
-                <div class="col-6">
+                        :error-messages="form.errors.get('fecha_estimada_qx')"
+                        v-model="form.fecha_estimada_qx"></v-text-field>
+                </v-col>
+                <v-col sm="4">
+                    <v-radio-group v-model="form.es_emergencia" row :error-messages="form.errors.get('es_emergencia')">
+                        <v-radio label="EMERGENCIA" :value="true" class="fix_radio"></v-radio>
+                        <v-radio label="ELECTIVA" :value="false" class="fix_radio"></v-radio>
+                    </v-radio-group>
+                </v-col>
+                <v-col cols="6">
                     <BuscadorDiagnostico @selected="handleDiagnostico"></BuscadorDiagnostico>
-                </div>
-                <div class="col-12">
-                    <c-slim-data-table :respHeaders.sync="RespHeaders" :items="form.diagnosticos"></c-slim-data-table>
-                </div>
-                <div v-if="form.errors.has('diagnosticos')" class="col-12">
-                    <span class="red--text">*{{ form.errors.get("diagnosticos") }}</span>
-                </div>
-                <div class="col-sm-4">
+                </v-col>
+                <v-col cols="12">
+                    <CSlimDataTable :respHeaders.sync="headerDiagnosticos" :items="form.diagnosticos" showSelect
+                        singleSelect itemKey="CodigoCIE10" :selected.sync="selectedDiag" @removed="rmDiagnostico">
+                    </CSlimDataTable>
+                </v-col>
+                <v-col v-if="form.errors.has('diagnosticos')" cols="12">
+                    <v-alert dense type="error" outlined>
+                        {{ form.errors.get('diagnosticos') }}
+                    </v-alert>
+                </v-col>
+                <template v-if="form.diagnosticos.length > 0">
+                    <v-col cols="6">
+                        <BuscadorCatalogoServicio @selected="handleProducto" ptsCarga="7,8,10,506,507,553,555,556,570,622">
+                        </BuscadorCatalogoServicio>
+                    </v-col>
+                    <v-col cols="12">
+                        <CSlimDataTable :respHeaders.sync="headerIntervenciones" :items="form.intervenciones">
+                            <template slot="CodigoCIE10" slot-scope="{ item, index }">
+                                <v-select :items="form.diagnosticos" item-text="CodigoCIE10" item-value="CodigoCIE10"
+                                    :error-messages="form.errors.get(`intervenciones.${index}.CodigoCIE10`)"
+                                    v-model="item.CodigoCIE10" hide-details="auto" dense>
+                                </v-select>
+                            </template>
+                        </CSlimDataTable>
+                    </v-col>
+                    <v-col v-if="form.errors.has('intervenciones')" cols="12">
+                        <v-alert dense type="error" outlined>
+                            {{ form.errors.get('intervenciones') }}
+                        </v-alert>
+                    </v-col>
+                </template>
+                <v-col sm="4">
+                    <v-autocomplete dense outlined hide-details="auto" label="CIRUJANO" v-model="form.especialista_id"
+                        :items="meta.usuarios" :error-messages="form.errors.get('especialista_id')"></v-autocomplete>
+                </v-col>
+                <v-col sm="4">
+                    <v-autocomplete dense outlined hide-details="auto" label="ASISTENTE" v-model="form.asistente_id"
+                        :items="meta.usuarios" :error-messages="form.errors.get('asistente_id')"></v-autocomplete>
+                </v-col>
+                <v-col sm="4">
                     <v-text-field dense outlined hide-details="auto" type="time" label="TIEMPO OPERATORIO"
-                        v-model="form.tiempo_operatorio" :error="form.errors.has('tiempo_operatorio')"
-                        :error-messages="form.errors.get('tiempo_operatorio')"></v-text-field>
-                </div>
-                <div class="col-sm-4">
-                    <v-text-field dense outlined hide-details="auto" label="CIRUJANO" v-model="form.especialista_id"
-                        :error="form.errors.has('especialista_id')"
-                        :error-messages="form.errors.get('especialista_id')"></v-text-field>
-                </div>
-                <div class="col-sm-4">
-                    <v-text-field dense outlined hide-details="auto" label="ASISTENTE" v-model="form.asistente_id"
-                        :error="form.errors.has('asistente_id')"
-                        :error-messages="form.errors.get('asistente_id')"></v-text-field>
-                </div>
-                <div class="col-sm-6">
+                        :error-messages="form.errors.get('tiempo_operatorio')"
+                        v-model="form.tiempo_operatorio"></v-text-field>
+                </v-col>
+                <v-col sm="6">
                     <v-text-field dense outlined hide-details="auto" label="HEMOGLOBINA" v-model="form.hemoglobina"
-                        :error="form.errors.has('hemoglobina')"
                         :error-messages="form.errors.get('hemoglobina')"></v-text-field>
-                </div>
-                <div class="col-sm-6">
+                </v-col>
+                <v-col sm="6">
                     <v-text-field dense outlined hide-details="auto" label="GRUPO SANGUINEO" v-model="form.grupo_sanguineo"
-                        :error="form.errors.has('grupo_sanguineo')"
                         :error-messages="form.errors.get('grupo_sanguineo')"></v-text-field>
-                </div>
-                <div class="col-12">
+                </v-col>
+                <v-col cols="12">
                     <v-textarea dense outlined hide-details="auto" label="OBSERVACIONES" rows="2"
-                        v-model="form.grupo_sanguineo" :error="form.errors.has('grupo_sanguineo')"
-                        :error-messages="form.errors.get('grupo_sanguineo')"></v-textarea>
-                </div>
-            </div>
+                        v-model="form.grupo_sanguineo" :error-messages="form.errors.get('grupo_sanguineo')"></v-textarea>
+                </v-col>
+            </v-row>
         </template>
     </c-resource-form>
 </template>
 <script>
 import { mapGetters, mapActions } from "vuex";
 export default {
-    props: { apiResource: { type: String } },
     data: () => ({
         icon: "mdi-clipboard-list",
         title: "SOLICITUD SALA OPERACIÓN",
-        dialog: true,
+        dialog: false,
         dialogWidth: "60rem",
+        apiResource: "cq/salaoperacion/solicitud",
         metaService: "getMetaCRUDSolicitudSalaOpe", //si es null no hace request
         meta: [],
         camas: [],
+        selectedDiag: [],
         action: "create",
         form: new Form({
             id: null,
@@ -107,16 +135,17 @@ export default {
             asistente_id: null,
             servicio_id: null,
             tipo_edad_id: null,
+            edad: null,
             solicitud_hosp_id: null,
             IdSiaSis: null,
-            edad: null,
-            tipo_solicitud: null,
+            es_emergencia: null,
             tiempo_operatorio: null,
             fecha_estimada_qx: null,
             hemoglobina: null,
             grupo_sanguineo: null,
 
             diagnosticos: [],
+            intervenciones: [],
             observacion: null,
         }),
         paciente: new Form({
@@ -128,9 +157,15 @@ export default {
             NroHistoriaClinica: null,
             Edad: null,
             TipoEdad: null,
-            SIS: null,
+            seguroSis: {}
         }),
-        RespHeaders: [
+        headerDiagnosticos: [
+            { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
+            { text: "Nombre", value: "Descripcion", sortable: false },
+            { text: "", value: "actions", sortable: false, width: "5rem" },
+        ],
+        headerIntervenciones: [
+            { text: "Codigo", value: "Codigo", sortable: false, width: "4rem" },
             { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
             { text: "Nombre", value: "Descripcion", sortable: false },
             { text: "", value: "actions", sortable: false, width: "5rem" },
@@ -156,6 +191,7 @@ export default {
     methods: {
         ...mapActions({
             fetchCQXCommon: "cqx/config/FETCH_TO_COMMON",
+            fetchCommon: "FETCH_TO_COMMON",
         }),
         closeForm() {
             this.dialog = false;
@@ -167,19 +203,18 @@ export default {
             this.form.reset();
             this.paciente.reset();
             this.$refs.nroCuentaRef.limpiarInput();
+            this.selectedDiag = [];
         },
-        async openForm(data) {
+        async openForm({ action = 'create', item }) {
             this.form.clear();
             this.form.reset();
             await this.getMeta();
-            this.action = data.action;
+            this.action = action;
             this.dialog = true;
-            if (data.item) {
+            if (item) {
                 this.$nextTick(() => {
-                    console.log(data.item);
-                    this.form.innerAssignForm(data.item);
-                    this.paciente.innerAssignForm(data.item);
-                    this.paciente.ApellidosNombres = data.item.paciente_text;
+                    this.form.innerAssignForm(item);
+                    this.atencionData();
                 });
             }
         },
@@ -188,6 +223,14 @@ export default {
             if (this.meta.length != 0) return;
             const { data } = await this.fetchCQXCommon(this.metaService);
             this.meta = data;
+        },
+        async atencionData() {
+            let params = {
+                service: "getAtencionesFullData",
+                params: { atencion_id: this.form.atencion_id }
+            }
+            const { data } = await this.fetchCommon(params);
+            this.handleAtencion(data);
         },
         async submit(data) {
             try {
@@ -229,8 +272,16 @@ export default {
             this.form.edad = data.paciente.Edad;
             this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
             this.form.paciente_id = data.paciente.IdPaciente;
+            this.form.IdSiaSis = data.atencion.IdSiaSis;
+            this.$refs.nroCuentaRef.nroCuenta = data.atencion.IdCuentaAtencion;
+            if (data.atencion.seguroSis != null) {
+                this.paciente.seguroSis = data.atencion.seguroSis;
+            }
         },
         handleDiagnostico({ item }) {
+            //prevent duplicate
+            if (this.form.diagnosticos.find((x) => x.CodigoCIE10 == item.Codigo))
+                return;
             let temp = {
                 IdDiagnostico: item.IdDiagnostico,
                 CodigoCIE10: item.Codigo,
@@ -238,8 +289,24 @@ export default {
             };
             this.form.diagnosticos.push(temp);
         },
-        removeItem(index) {
-            this.form.diagnosticos.splice(index, 1);
+        handleProducto({ item }) {
+            //prevent duplicate
+            if (this.form.intervenciones.find((x) => x.Codigo == item.Codigo))
+                return;
+            let CodigoCIE10 = this.selectedDiag.length > 0 ? this.selectedDiag[0].CodigoCIE10 : null;
+            let temp = {
+                IdProducto: item.IdProducto,
+                Codigo: item.Codigo,
+                CodigoCIE10: CodigoCIE10,
+                Descripcion: item.Nombre,
+            };
+            this.form.intervenciones.push(temp);
+        },
+        rmDiagnostico(item) {
+            //remove intervenciones with CodigoCIE10
+            this.form.intervenciones = this.form.intervenciones.filter(
+                (x) => x.CodigoCIE10 != item.CodigoCIE10
+            );
         },
         cleared() {
             this.form.clear();
@@ -250,5 +317,8 @@ export default {
     },
 };
 </script>
-
-<style></style>
+<style scoped>
+.v-radio>>>label {
+    margin-bottom: 0 !important;
+}
+</style>

@@ -15,8 +15,10 @@ class CAtencionResource extends JsonResource
      */
     public function toArray($request)
     {
+
         $medico = needle($this->medico);
         $fuenteFinaciamiento = needle($this->fuenteFinanciamiento_sgh);
+        $datosAdicionales = needle($this->datosAdicionales);
         return [
             'IdAtencion'              => $this->IdAtencion,
             'IdCuentaAtencion'        => $this->IdCuentaAtencion,
@@ -30,12 +32,13 @@ class CAtencionResource extends JsonResource
             'medicoText'              => $medico->empleado->FullName,
             'IdFuenteFinanciamiento'  => $this->idFuenteFinanciamiento,
             'IdTipoFinanciamiento'    => $fuenteFinaciamiento->IdTipoFinanciamiento,
-            'IdSiaSis'                => needle($this->datosAdicionales)->IdSiaSis,
             'fuenteFinanciamientoText'=> $this->fuenteFinanciamientoText,
             'servicioIngresoText'     => $this->servicioIngresoText,
             'estadoCuentaText'        => $this->estadoCuentaText,
-            'id_estado_cuenta'        => $this->facturacionCuentasAtencion->IdEstado
+            'id_estado_cuenta'        => $this->facturacionCuentasAtencion->IdEstado,
+            //SIS FILIACION
+            'IdSiaSis'                => $datosAdicionales->IdSiaSis,
+            'seguroSis'               => new CBasicSeguroSisResource($datosAdicionales->SeguroSis),
         ];
-        return parent::toArray($request);
     }
 }

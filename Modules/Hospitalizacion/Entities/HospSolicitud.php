@@ -65,7 +65,7 @@ class HospSolicitud extends Model
         return $this->belongsTo(Servicio::class, 'serv_dest_id');
     }
 
-    public function diagnosticos()
+    public function diagnosticosPivot()
     {
         return $this->hasMany(HospDiagnosticoSolicitud::class, 'solicitud_id');
     }

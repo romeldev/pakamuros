@@ -6,6 +6,8 @@ use App\Classes\RENIEC;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\CAtencionResource;
 use App\Http\Resources\CDiagnosticoResource;
+use App\Http\Resources\CFullAtencionResource;
+use App\Http\Resources\CFullPacienteResource;
 use App\Http\Resources\CTratamientoResource;
 use App\Http\Resources\Farm\InsumosResource;
 use App\Http\Resources\PacienteResource;
@@ -143,9 +145,16 @@ class CommonController extends Controller
         isset($hideFutures) && $hideFutures && $atenciones->whereDate('FechaIngreso', '<=', date('Y-m-d'));
         return response()->json(CAtencionResource::collection($atenciones->get()));
     }
-    private function getAtencionesByNroCuenta(Request $request)
+
+    private function getAtencionesFullData(Request $request)
     {
-        $atencion = Atencion::where('IdCuentaAtencion', $request->nroCuenta)->first();
+        if (!(isset($request->nroCuenta) || isset($request->atencion_id))) {
+            throw new \Exception("nroCuenta or atencion_id param not found", 1);
+        }
+        $query = Atencion::query();
+        isset($request->nroCuenta) && $query->where('IdCuentaAtencion', $request->nroCuenta);
+        isset($request->atencion_id) && $query->where('IdAtencion', $request->atencion_id);
+        $atencion = $query->first();
         if ($atencion) {
             $paciente = $atencion->paciente;
             $meta['atencion'] = new CAtencionResource($atencion);

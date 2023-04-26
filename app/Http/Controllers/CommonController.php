@@ -36,6 +36,8 @@ use Modules\BancoSangre\Models\TiposDonante;
 use App\SIGH\Models\Maestra\Especialidad;
 
 use App\Http\Requests\SelectEspecialidadMedicosResource;
+use App\Http\Resources\CFullAtencionResource;
+use App\Http\Resources\CFullPacienteResource;
 use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
@@ -148,6 +150,7 @@ class CommonController extends Controller
         isset($hideFutures) && $hideFutures && $atenciones->whereDate('FechaIngreso', '<=', date('Y-m-d'));
         return response()->json(CAtencionResource::collection($atenciones->get()));
     }
+
     private function getAtencionesByNroCuenta(Request $request)
     {
         $atencion = Atencion::where('IdCuentaAtencion', $request->nroCuenta)->first();

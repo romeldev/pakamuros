@@ -12,7 +12,8 @@ class AtencionDatosAdicionales extends Model
     protected $primaryKey = 'idAtencion';
     protected $connection = 'sqlsrv_sigh';
 
-    public function SeguroSis(){
+    public function SeguroSis()
+    {
         return $this->HasOne(SeguroSis::class, 'idNumReg', 'IdSiaSis');
     }
 }

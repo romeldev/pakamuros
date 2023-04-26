@@ -6,30 +6,32 @@ use App\Models\Admision\TipoEdad;
 use App\Models\Atencion;
 use App\Models\Paciente;
 use App\Models\Servicio;
+use App\Models\Sis\SeguroSis;
 use App\User;
-use Modules\Hospitalizacion\Entities\HospSolicitud;
 use Illuminate\Database\Eloquent\Model;
 
 class SolicitudSalaOperacion extends Model
 {
+
+    protected $dateFormat = "d-m-Y H:i:s";
     protected $table = 'cqx_solicitud_sala_operaciones';
 
     protected $fillable = [
         'usuario_id',
-        'atencion_id',
-        'paciente_id',
         'especialista_id',
         'asistente_id',
+        'paciente_id',
         'servicio_id',
-        'tipo_edad_id',
+        'atencion_id',
         'solicitud_hosp_id',
+        'tipo_edad_id',
+        'IdSiaSis',
         'edad',
-        'tipo_solicitud',
+        'es_emergencia',
         'tiempo_operatorio',
         'fecha_estimada_qx',
         'hemoglobina',
         'grupo_sanguineo',
-        'IdSiaSis',
         'observacion',
     ];
 
@@ -52,29 +54,23 @@ class SolicitudSalaOperacion extends Model
 
     public function setTiempoOperatorioAttribute($value)
     {
-        //transform time to minutes
-        $this->attributes['tiempo_operatorio'] = $value ? $value * 60 : null;
+        //convert time to integer
+        $parts = explode(':', $value);
+        $value = (int) $parts[0] * 60 + (int) $parts[1];
+        $this->attributes['tiempo_operatorio'] = $value;
     }
 
     public function getTiempoOperatorioAttribute($value)
     {
-        //transform integer to time format
-        return $value ? $value / 60 : null;
+        //convert integer to time
+        $hours = floor($value / 60);
+        $minutes = ($value % 60);
+        return sprintf("%02d:%02d", $hours, $minutes);
     }
 
-    public function usuario()
+    public function atencion()
     {
-        return $this->belongsTo(User::class, 'usuario_id');
-    }
-
-    public function especialista()
-    {
-        return $this->belongsTo(User::class, 'especialista_id');
-    }
-
-    public function asistente()
-    {
-        return $this->belongsTo(User::class, 'asistente_id');
+        return $this->belongsTo(Atencion::class, 'atencion_id');
     }
 
     public function paciente()
@@ -87,9 +83,29 @@ class SolicitudSalaOperacion extends Model
         return $this->belongsTo(Servicio::class, 'servicio_id');
     }
 
-    public function atencion()
+    public function servicio_destino()
     {
-        return $this->belongsTo(Atencion::class, 'atencion_id');
+        return $this->belongsTo(Servicio::class, 'serv_dest_id');
+    }
+
+    public function diagnosticosPivot()
+    {
+        return $this->hasMany(DiagnosticoSolicitudSalaOperacion::class, 'solicitud_id');
+    }
+
+    public function intervencionesPivot()
+    {
+        return $this->hasMany(IntervencionSolicitudSalaOperacion::class, 'solicitud_id');
+    }
+
+    public function especialista()
+    {
+        return $this->belongsTo(User::class, 'especialista_id');
+    }
+
+    public function asistente()
+    {
+        return $this->belongsTo(User::class, 'asistente_id');
     }
 
     public function tipo_edad()
@@ -97,9 +113,20 @@ class SolicitudSalaOperacion extends Model
         return $this->belongsTo(TipoEdad::class, 'tipo_edad_id');
     }
 
-    public function solicitud_hosp()
-    {
-        return $this->belongsTo(HospSolicitud::class, 'solicitud_hosp_id');
+    public function seguroSis(){
+        return $this->belongsTo(SeguroSis::class, 'IdSiaSis','idNumReg');
     }
 
+    public function getEdadTextAttribute()
+    {
+        return $this->edad . ' ' . needle($this->tipo_edad)->Descripcion;
+    }
+
+    public function getCamaTextAttribute()
+    {
+        return isset($this->cama_sgh) ? trim(implode('-', [
+            "CAMA ".$this->cama_sgh->Codigo,
+            $this->cama_sgh->servicioUbicacionActual->Nombre,
+        ])) : $this->cama;
+    }
 }

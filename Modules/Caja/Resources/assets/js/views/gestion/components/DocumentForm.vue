@@ -514,7 +514,7 @@ export default {
         },
         searchNroCuenta(event) {
             this.fetchRootCommon({
-                service: "getAtencionesByNroCuenta",
+                service: "getAtencionesFullData",
                 params: { nroCuenta: event.target.value },
             }).then(({ data }) => {
                 let paciente = data.paciente;
