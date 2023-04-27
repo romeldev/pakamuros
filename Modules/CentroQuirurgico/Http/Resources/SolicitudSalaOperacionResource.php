@@ -16,6 +16,13 @@ class SolicitudSalaOperacionResource extends JsonResource
     public function toArray($request)
     {
         $paciente = $this->paciente;
+        $callDiag = function ($item) {
+            return (object)[
+                'IdDiagnostico' => $item->IdDiagnostico,
+                'CodigoCIE10'   => trim($item->CodigoCIE10),
+                'Descripcion'   => $item->Descripcion
+            ];
+        };
         return [
             'id'                    => $this->id,
             'atencion_id'           => $this->atencion_id,
@@ -44,13 +51,8 @@ class SolicitudSalaOperacionResource extends JsonResource
             'hemoglobina'           => $this->hemoglobina,
             'grupo_sanguineo'       => $this->grupo_sanguineo,
             'factor_rh'             => $this->factor_rh,
-            'diagnosticos'          => $this->diagnosticosPivot->map(function ($item) {
-                return (object)[
-                    'IdDiagnostico' => $item->diagnostico_id,
-                    'CodigoCIE10'   => trim($item->diagnostico->CodigoCIE10),
-                    'Descripcion'   => $item->diagnostico->Descripcion,
-                ];
-            }),
+            'diagnosticos'          => $this->diagnosticos->map($callDiag),
+            'comorbilidades'          => $this->comorbilidades->map($callDiag),
             'intervenciones'        => $this->intervencionesPivot->map(function ($item) {
                 return (object)[
                     'IdProducto'    => $item->producto_id,
@@ -59,6 +61,7 @@ class SolicitudSalaOperacionResource extends JsonResource
                     'Descripcion'   => $item->producto->Nombre,
                 ];
             }),
+            'usuario_id'            => $this->usuario_id,
             'observacion'           => $this->observacion,
             'created_at'            => dateFormat($this->created_at, 'Y-m-d H:i:s'),
             'updated_at'            => $this->updated_at,

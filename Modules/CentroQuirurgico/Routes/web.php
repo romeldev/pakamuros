@@ -20,6 +20,8 @@ Route::prefix('cq')->group(function() {
         Route::get('records', 'SolicitudSalaOperacionController@records');
         Route::get('filter', 'SolicitudSalaOperacionController@filter');
         Route::get('print/{solicitud}', 'SolicitudSalaOperacionController@print');
+        Route::get('/{solicitud}', 'SolicitudSalaOperacionController@show');
         Route::post('/', 'SolicitudSalaOperacionController@store');
+        Route::put('/{solicitud}', 'SolicitudSalaOperacionController@update');
     });
 });

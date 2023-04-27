@@ -7,6 +7,7 @@ use App\Models\Atencion;
 use App\Models\Paciente;
 use App\Models\Servicio;
 use App\Models\Sis\SeguroSis;
+use App\Models\Diagnostico;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 
@@ -90,9 +91,15 @@ class SolicitudSalaOperacion extends Model
         return $this->belongsTo(Servicio::class, 'serv_dest_id');
     }
 
-    public function diagnosticosPivot()
+    public function diagnosticos()
     {
-        return $this->hasMany(DiagnosticoSolicitudSalaOperacion::class, 'solicitud_id');
+        $database = $this->getConnection()->getDatabaseName();
+        return $this->belongsToMany(Diagnostico::class, $database.'.dbo.cqx_diagnostico_solicitud_sala_operacion', 'solicitud_id', 'diagnostico_id');
+    }
+
+    public function comorbilidades(){
+        $database = $this->getConnection()->getDatabaseName();
+        return $this->belongsToMany(Diagnostico::class,$database.'.dbo.cqx_comorbilidad_solicitud_sala_operacion','solicitud_id','diagnostico_id');
     }
 
     public function intervencionesPivot()

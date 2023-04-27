@@ -6,9 +6,9 @@
         <template v-slot:body>
             <v-row dense>
                 <v-col sm="3">
-                    <search-nro-cuenta :error="form.errors.has('atencion_id')" :disabled="readonly_edit"
+                    <SearchNroCuenta :error="form.errors.has('atencion_id')" :disabled="readonly_edit"
                         :errorMessages="form.errors.get('atencion_id')" ref="nroCuentaRef" @selected="handleAtencion"
-                        @cleared="cleared"></search-nro-cuenta>
+                        @cleared="cleared"></SearchNroCuenta>
                 </v-col>
                 <v-col sm="9">
                     <v-text-field dense outlined hide-details="auto" label="APELLIDOS Y NOMBRES (PACIENTE)"
@@ -60,6 +60,20 @@
                 <v-col v-if="form.errors.has('diagnosticos')" cols="12">
                     <v-alert dense type="error" outlined>
                         {{ form.errors.get('diagnosticos') }}
+                    </v-alert>
+                </v-col>
+                <v-col cols="6">
+                    <BuscadorDiagnostico @selected="handleComorbilidad" placeholder="Buscar comorbilidad">
+                    </BuscadorDiagnostico>
+                </v-col>
+                <v-col cols="12">
+                    <CSlimDataTable :respHeaders.sync="headerDiagnosticos" :items="form.comorbilidades"
+                        itemKey="CodigoCIE10" :selected.sync="selectedDiag" @removed="rmDiagnostico">
+                    </CSlimDataTable>
+                </v-col>
+                <v-col v-if="form.errors.has('comorbilidades')" cols="12">
+                    <v-alert dense type="error" outlined>
+                        {{ form.errors.get('comorbilidades') }}
                     </v-alert>
                 </v-col>
                 <template v-if="form.diagnosticos.length > 0">
@@ -160,6 +174,7 @@ export default {
             factor_rh: null,
 
             diagnosticos: [],
+            comorbilidades: [],
             intervenciones: [],
             observacion: null,
         }),
@@ -191,7 +206,7 @@ export default {
             return this.action === "delete" || this.action === "show";
         },
         readonly_edit() {
-            return this.action === "edit";
+            return this.form.id !== null;
         },
         serv_dest() {
             if (this.meta.servicios) {
@@ -228,14 +243,13 @@ export default {
             this.dialog = true;
             if (item) {
                 this.$nextTick(() => {
-                    this.form.innerAssignForm(item);
-                    this.fetchAtencionData();
+                    this.fetchSolicitud(item.id);
                 });
             }
             if (hosp) {
                 this.$nextTick(() => {
                     this.form.innerAssignForm(hosp);
-                    this.fetchAtencionData();
+                    this.fetchAtencionData(hosp.atencion_id);
                     this.fetchPacienteDatosAdicionales(hosp.paciente_id);
                 });
             }
@@ -262,13 +276,23 @@ export default {
                 this.loadingPacDetalle = false;
             }
         },
-        async fetchAtencionData() {
+        async fetchAtencionData(atencion_id) {
             let params = {
                 service: "getAtencionesFullData",
-                params: { atencion_id: this.form.atencion_id }
+                params: { atencion_id: atencion_id }
             }
             const { data } = await this.fetchCommon(params);
             this.handleAtencion(data);
+        },
+        async fetchSolicitud(id) {
+            try {
+                axios.get(`/${this.apiResource}/${id}`).then(({ data }) => {
+                    this.form.innerAssignForm(data);
+                    this.fetchAtencionData(data.atencion_id);
+                });
+            } catch (error) {
+                this.$store.dispatch("SHOW_ERROR", error);
+            }
         },
         async submit(data) {
             try {
@@ -325,6 +349,17 @@ export default {
                 Descripcion: item.Descripcion,
             };
             this.form.diagnosticos.push(temp);
+        },
+        handleComorbilidad({ item }) {
+            //prevent duplicate
+            if (this.form.comorbilidades.find((x) => x.CodigoCIE10 == item.Codigo))
+                return;
+            let temp = {
+                IdDiagnostico: item.IdDiagnostico,
+                CodigoCIE10: item.Codigo,
+                Descripcion: item.Descripcion,
+            };
+            this.form.comorbilidades.push(temp);
         },
         handleProducto({ item }) {
             //prevent duplicate

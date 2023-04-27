@@ -4,7 +4,8 @@
             <v-text-field dense outlined shaped v-model="nroCuenta" label="N° Cuenta" hide-details="auto" :error="error"
                 :error-messages="errorMessages" append-icon="mdi-account-search-outline" clearable
                 clear-icon="mdi-close-circle" @click:append="buscarInterfaz" @click:clear="limpiarVista"
-                v-on:keyup.enter="buscarInterfaz" @change="form.isUpdated = true"></v-text-field>
+                v-on:keyup.enter="buscarInterfaz" @change="form.isUpdated = true" :disabled="disabled">
+            </v-text-field>
         </div>
         <c-modal-paciente ref="pacienteRef" :apiResource="apiPacienteResource" :metaService="metaPacienteService"
             @selected="cargarPaciente($event)"></c-modal-paciente>
