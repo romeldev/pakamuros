@@ -102,16 +102,16 @@ class SolicitudSalaOperacionController extends Controller
     {
         $solicitud = (new SolicitudSalaOperacionResource($solicitud))->resolve();
         $diagnosticos = $solicitud['diagnosticos'];
+        $pdf_config = ["margin_top" => 18, "margin_bottom" => 15];
         if (isset($request->tipo) && $request->tipo == 'consentimiento') {
-            $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15]);
+            $pdf = mpdfclass($pdf_config);
             $pdf->loadHeaderView('pdf.common.header_landscape');
-
             $pdf->loadView('centroquirurgico::pdf.salaOperacion.consentimiento', compact('solicitud'));
-            // return view('centroquirurgico::pdf.salaOperacion.consentimiento', compact('solicitud'));
-            // $pdf->addView('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
             return $pdf->stream();
         } else {
-            $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15, "format" => "A5", "title" => "SOLICITUD SALA OPEREACIONES", 'orientation' => 'L']);
+            $pdf_config['format'] = 'A5';
+            $pdf_config['orientation'] = 'L';
+            $pdf = mpdfclass($pdf_config);
             $pdf->loadHeaderView('pdf.common.header_landscape');
 
             $pdf->loadView('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));

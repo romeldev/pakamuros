@@ -21,28 +21,31 @@
         </tr>
         <tr>
             <td colspan="2"><strong>SERV.PROCED:</strong></td>
-            <td colspan="10">{{ $solicitud->servicio_text }}</td>
+            <td colspan="7">{{ $solicitud->servicio_text }}</td>
+            <td colspan="3">
+                <div>
+                    <svg viewBox="0 0 200 20" style="width: 100px; height: 100px;">
+                        <rect x="82" y="2" width="16" height="16" stroke="black" fill="white">
+                        </rect>
+                        <text x="0" y="15" font-weight="bold">EMERGENCIA</text>
+                        @if ($solicitud->es_emergencia)
+                            <text x="86" y="15" font-weight="bold">X</text>
+                        @endif
+                        <rect x="172" y="2" width="16" height="16" stroke="black" fill="white">
+                        </rect>
+                        <text x="110" y="15" font-weight="bold">ELECTIVA</text>
+                        @if (!$solicitud->es_emergencia)
+                            <text x="176" y="15" font-weight="bold">X</text>
+                        @endif
+                    </svg>
+                </div>
+            </td>
         </tr>
         <tr>
             <td colspan="2"><strong>PACIENTE:</strong></td>
             <td colspan="7">{{ $solicitud->paciente_text }}</td>
-            <td><strong>EDAD:</strong></td>
+            <td><strong>Edad</strong></td>
             <td colspan="2">{{ $solicitud->edad_text }}</td>
-        </tr>
-        <tr>
-            <td colspan="2"><strong>EMERGENCIA:</strong></td>
-            <td width="5%" class="border-box text-center">
-                @if ($solicitud->es_emergencia)
-                    <strong>X</strong>
-                @endif
-            </td>
-            <td colspan="2"><strong>ELECTIVA:</strong></td>
-            <td width="5%" class="border-box text-center">
-                @if (!$solicitud->es_emergencia)
-                    <strong>X</strong>
-                @endif
-            </td>
-            <td colspan="6"></td>
         </tr>
     </table>
     <table width="100%" class="mt-2">
@@ -95,34 +98,26 @@
     <table width="100%" class="mt-2">
         <tr>
             <td width="20%">
-                <strong>TIEMPO OPER:</strong>
-            </td>
-            <td colspan="3">
-                {{ $solicitud->tiempo_operatorio }}
-            </td>
-        </tr>
-        <tr>
-            <td width="20%">
                 <strong>CIRUJANO:</strong>
             </td>
-            <td>
+            <td width="30%">
                 {{ $solicitud->especialista_text }}
             </td>
             <td width="20%">
                 <strong>ASISTENTE:</strong>
             </td>
-            <td>
+            <td  width="30%">
                 {{ $solicitud->asistente_text }}
             </td>
         </tr>
         <tr>
-            <td width="20%">
+            <td>
                 <strong>HEMOGLOBINA:</strong>
             </td>
             <td>
                 {{ $solicitud->hemoglobina }}
             </td>
-            <td width="20%">
+            <td>
                 <strong>GRUPO SANGUINEO:</strong>
             </td>
             <td>
@@ -131,26 +126,26 @@
             </td>
         </tr>
         <tr>
-            <td width="20%">
-                <strong>OBSERVACIONES:</strong>
+            <td colspan="2" rowspan="2">
+                <strong>Observaciones:</strong>
+                {{ $solicitud->observacion }}
             </td>
-            <td colspan="3">
-                {{ $solicitud->observaciones }}
+            <td>
+                <strong>TIEMPO OPER:</strong>
+            </td>
+            <td>
+                {{ $solicitud->tiempo_operatorio }}
             </td>
         </tr>
-    </table>
-    <table width="100%">
         <tr>
-            <td width="60%" class="height-45"></td>
-            <td width="30%"></td>
-        </tr>
-        <tr>
-            <td></td>
-            <td class="border-top dotted text-center">{{ $solicitud->especialista_text }}</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td class="text-center">FIRMA Y SELLO</td>
+            <td  colspan="2">
+                <svg viewBox="0 0 240 80">
+                    <line x1="0" y1="47" x2="230" y2="47" stroke="black" stroke-width="1px"
+                        stroke-dasharray="5,5" />
+                    <text x="10" y="60">{{ $solicitud->especialista_text }}</text>
+                    <text x="10" y="75">FIRMA Y SELLO</text>
+                </svg>
+            </td>
         </tr>
     </table>
 </body>

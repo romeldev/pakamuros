@@ -21,7 +21,7 @@ Route::prefix('cq')->group(function() {
         Route::get('filter', 'SolicitudSalaOperacionController@filter');
         Route::get('print/{solicitud}', 'SolicitudSalaOperacionController@print');
         Route::get('/{solicitud}', 'SolicitudSalaOperacionController@show');
-        Route::post('/', 'SolicitudSalaOperacionController@store');
         Route::put('/{solicitud}', 'SolicitudSalaOperacionController@update');
+        Route::post('/', 'SolicitudSalaOperacionController@store');
     });
 });

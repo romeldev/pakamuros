@@ -37,8 +37,10 @@
             {{ str_repeat('. ', 270) }}</p>
         <p>He realizado las preguntas que conside´re oportunas, todas las cuales han sido absueltas y con respuestas que
             considero suficiente y aceptables.</p>
-        <p>Por lo tanto, <strong>en forma conciente y voluntaria doy mi consentimiento</strong> para que se me realice
-            {{ str_repeat('. ', 340) }}
+        <p>Por lo tanto, <strong>en forma conciente y voluntaria doy mi consentimiento</strong> para que se me realice: <br>
+            <span
+                class="cqx_csnmt_dotted">{{ $solicitud->diagnosticos->map(function ($item) {return '(' . $item->CodigoCIE10 . ') ' . $item->Descripcion;})->implode(', ') }}.
+            </span>
         </p>
         <p>teniendo pleno conocimiento de los posibles riesgos, complicaciones y beneficios que podrán desprenderse de
             dicho acto.</p>
