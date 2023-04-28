@@ -33,8 +33,10 @@ class SolicitudController extends Controller
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
         $query = HospSolicitud::with([
-            'paciente.TipoDocIdentidad', 'servicio', 'especialista', 'diagnosticosPivot.diagnostico'
+            'paciente.TipoDocIdentidad', 'servicio', 'especialista',
+            'diagnosticosPivot.diagnostico',
         ])
+            ->withCount('solicitudesSalaOperacion')
             ->orderBy("fecha_hospitalizacion", "ASC");
         $query = $query->whereBetween('fecha_hospitalizacion', [$d_start, $d_end]);
         return $query;

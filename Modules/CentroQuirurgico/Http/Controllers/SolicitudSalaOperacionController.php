@@ -55,7 +55,7 @@ class SolicitudSalaOperacionController extends Controller
         $request->merge(['usuario_id' => $user_id]);
         $solic->fill($request->all());
         $solic->save();
-        $callDiag = function ($item){
+        $callDiag = function ($item) {
             return $item['IdDiagnostico'];
         };
         $diagnosticos = collect($request->diagnosticos)->map($callDiag);
@@ -79,7 +79,7 @@ class SolicitudSalaOperacionController extends Controller
         // $request->merge(['usuario_id' => $user_id]);
         $solicitud->fill($request->all());
         $solicitud->save();
-        $callDiag = function ($item){
+        $callDiag = function ($item) {
             return $item['IdDiagnostico'];
         };
         $diagnosticos = collect($request->diagnosticos)->map($callDiag);

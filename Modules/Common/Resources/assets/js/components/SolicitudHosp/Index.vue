@@ -142,6 +142,12 @@ export default {
                 value: "fecha_estimada_qx",
             },
             {
+                text: "N° Solic. Sala Operación",
+                align: "start",
+                sortable: false,
+                value: "solSalaOpeCount",
+            },
+            {
                 text: "Apoderado",
                 align: "start",
                 sortable: false,
