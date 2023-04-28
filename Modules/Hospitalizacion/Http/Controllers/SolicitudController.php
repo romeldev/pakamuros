@@ -33,8 +33,7 @@ class SolicitudController extends Controller
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
         $query = HospSolicitud::with([
-            'paciente.TipoDocIdentidad', 'servicio', 'especialista',
-            'cama_sgh.servicioUbicacionActual', 'diagnosticosPivot.diagnostico'
+            'paciente.TipoDocIdentidad', 'servicio', 'especialista', 'diagnosticosPivot.diagnostico'
         ])
             ->orderBy("fecha_hospitalizacion", "ASC");
         $query = $query->whereBetween('fecha_hospitalizacion', [$d_start, $d_end]);
@@ -58,7 +57,7 @@ class SolicitudController extends Controller
         return response()->json(new HospSolicResource($orden));
     }
     //update
-    public function update(HospSolicRequest $request,HospSolicitud $solicitud)
+    public function update(HospSolicRequest $request, HospSolicitud $solicitud)
     {
         $user_id = auth()->user()->IdEmpleado;
         $solicitud->servicio_id = $request->servicio_id;

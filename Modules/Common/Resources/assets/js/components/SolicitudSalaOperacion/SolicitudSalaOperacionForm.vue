@@ -123,7 +123,7 @@
                         :error-messages="form.errors.get('factor_rh')" :loading="loadingPacDetalle"></v-text-field>
                 </v-col>
                 <v-col cols="12">
-                    <v-textarea dense outlined hide-details="auto" label="OBSERVACIONES" rows="2" v-model="form.observacion"
+                    <v-textarea dense outlined hide-details="auto" label="OBSERVACIONES" rows="4" v-model="form.observacion"
                         :error-messages="form.errors.get('observacion')"></v-textarea>
                 </v-col>
             </v-row>

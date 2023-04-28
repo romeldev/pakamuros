@@ -39,7 +39,7 @@
             considero suficiente y aceptables.</p>
         <p>Por lo tanto, <strong>en forma conciente y voluntaria doy mi consentimiento</strong> para que se me realice: <br>
             <span
-                class="cqx_csnmt_dotted">{{ $solicitud->diagnosticos->map(function ($item) {return '(' . $item->CodigoCIE10 . ') ' . $item->Descripcion;})->implode(', ') }}.
+                class="cqx_csnmt_dotted">{{ $solicitud->intervenciones->map(function ($item) {return '(' . $item->Codigo . ') ' . $item->Descripcion;})->implode(', ') }}.
             </span>
         </p>
         <p>teniendo pleno conocimiento de los posibles riesgos, complicaciones y beneficios que podrán desprenderse de
