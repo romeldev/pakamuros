@@ -102,7 +102,8 @@
                             </v-col>
                             <v-col cols="12">
                                 <v-textarea v-model="form.Observaciones" label="Observación" rows="1" dense hide-details
-                                    clearable background-color="blue lighten-5"></v-textarea>
+                                    :error-messages="form.errors.get('Observaciones')" clearable
+                                    background-color="blue lighten-5"></v-textarea>
                             </v-col>
                         </v-row>
 
