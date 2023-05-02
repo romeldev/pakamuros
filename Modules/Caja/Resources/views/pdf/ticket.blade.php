@@ -120,6 +120,11 @@
                 </td>
             </tr>
             <tr>
+                <td  class="font-size-9">
+                    OBSERVACIONES: {{ $document->Observaciones }}
+                </td>
+            </tr>
+            <tr>
                 <td class="text-center pt-20">
                     <img src={{ 'data:image/png;base64,' . DNS2D::getBarcodePNG($document->getQRInformation(), 'QRCODE') }}
                         alt="QRCODE" width="150" height="150" style="vertical-align:bottom" />

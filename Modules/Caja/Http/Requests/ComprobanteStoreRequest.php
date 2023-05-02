@@ -26,7 +26,7 @@ class  ComprobanteStoreRequest extends FormRequest
             "Efectivo"              => "required",
             "FechaCobranza"         => "nullable",
             "TipoCambio"            => "nullable",
-            "Observaciones"         => "nullable|max:100",
+            "Observaciones"         => "nullable|max:300",
             "IdTipoComprobante"     => "required",
             "IdCuentaAtencion"      => "nullable",
             "IdEstadoComprobante"   => "required",
