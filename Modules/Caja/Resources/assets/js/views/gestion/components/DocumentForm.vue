@@ -90,19 +90,20 @@
                             </template>
                             <v-col cols="4" md="4">
                                 <v-select v-model="form.IdTipoComprobante" :items="rawDocuments" label="Tipo Documento"
-                                    dense hide-details></v-select>
+                                    dense hide-details="auto"></v-select>
                             </v-col>
                             <v-col cols="4" md="4">
-                                <v-text-field v-model="comprobante.NroSerie" label="N°Serie" dense hide-details
-                                    readonly></v-text-field>
+                                <v-text-field v-model="comprobante.NroSerie" label="N°Serie" dense hide-details="auto"
+                                    readonly :error-messages="form.errors.get('NroSerie')"></v-text-field>
                             </v-col>
                             <v-col cols="4" md="4">
-                                <v-text-field v-model="comprobante.NroDocumento" label="N°Comprobante" dense hide-details
-                                    readonly></v-text-field>
+                                <v-text-field v-model="comprobante.NroDocumento" label="N°Comprobante" dense
+                                    hide-details="auto" readonly
+                                    :error-messages="form.errors.get('NroComprobante')"></v-text-field>
                             </v-col>
                             <v-col cols="12">
-                                <v-textarea v-model="form.Observaciones" label="Observación" rows="1" dense hide-details
-                                    :error-messages="form.errors.get('Observaciones')" clearable
+                                <v-textarea v-model="form.Observaciones" label="Observación" rows="3" dense
+                                    hide-details="auto" :error-messages="form.errors.get('Observaciones')" clearable
                                     background-color="blue lighten-5"></v-textarea>
                             </v-col>
                         </v-row>
