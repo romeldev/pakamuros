@@ -33,6 +33,7 @@ class SolicSalaOpeRequest extends FormRequest
             "diagnosticos"      => "required|array|min:1",
             "intervenciones"    => "required|array|min:1",
             "intervenciones.*.CodigoCIE10" => "required",
+            "intervenciones.*.tipo"        => "required",
         ];
     }
 
@@ -44,6 +45,7 @@ class SolicSalaOpeRequest extends FormRequest
         $intervenciones = (array)$this->request->get('intervenciones');
         foreach ($intervenciones as $key => $value) {
             $attr["intervenciones.$key.CodigoCIE10"] = "CIE10";
+            $attr["intervenciones.$key.tipo"] = "tipo";
         }
 
         return $attr;

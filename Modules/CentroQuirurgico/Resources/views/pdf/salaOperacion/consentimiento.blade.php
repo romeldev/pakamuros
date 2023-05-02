@@ -35,7 +35,7 @@
         <p>Me ha informado de los riesgos, ventajas y beneficios del procedimiento, así como sobre la posibilidad de
             tratamientos alternativos {{ str_repeat('. ', 315) }} y se ha referido a las consecuencias de no tratamiento
             {{ str_repeat('. ', 270) }}</p>
-        <p>He realizado las preguntas que conside´re oportunas, todas las cuales han sido absueltas y con respuestas que
+        <p>He realizado las preguntas que consideré oportunas, todas las cuales han sido absueltas y con respuestas que
             considero suficiente y aceptables.</p>
         <p>Por lo tanto, <strong>en forma conciente y voluntaria doy mi consentimiento</strong> para que se me realice: <br>
             <span

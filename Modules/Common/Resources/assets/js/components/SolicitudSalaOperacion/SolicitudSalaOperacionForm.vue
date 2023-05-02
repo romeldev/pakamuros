@@ -89,6 +89,12 @@
                                     v-model="item.CodigoCIE10" hide-details="auto" dense>
                                 </v-select>
                             </template>
+                            <template slot="tipo" slot-scope="{ item, index }">
+                                <v-select :items="meta.tipos_interv"
+                                    :error-messages="form.errors.get(`intervenciones.${index}.tipo`)" v-model="item.tipo"
+                                    hide-details="auto" dense>
+                                </v-select>
+                            </template>
                         </CSlimDataTable>
                     </v-col>
                     <v-col v-if="form.errors.has('intervenciones')" cols="12">
@@ -197,6 +203,7 @@ export default {
         headerIntervenciones: [
             { text: "Codigo", value: "Codigo", sortable: false, width: "4rem" },
             { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
+            { text: "Tipo", value: "tipo", sortable: false, width: "4rem" },
             { text: "Nombre", value: "Descripcion", sortable: false },
             { text: "", value: "actions", sortable: false, width: "5rem" },
         ],

@@ -17,6 +17,7 @@ class CreateCqxIntervencionSolicitudSalaOperacionTable extends Migration
             $table->id();
             $table->bigInteger('producto_id')->unsigned();
             $table->string('CodigoCIE10', 10)->nullable();
+            $table->char('tipo',1);
             $table->foreignId('solicitud_id')->constrained('hosp_solicitudes');
         });
     }

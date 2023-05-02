@@ -72,12 +72,13 @@
     <table width="100%" class="mt-2">
         <thead>
             <tr>
-                <td colspan="4" class="title text-left">INTERVENCIONES QUIRÚRGICAS</td>
+                <td colspan="5" class="title text-left">INTERVENCIONES QUIRÚRGICAS</td>
             </tr>
             <tr>
                 <th width="5%">#</th>
                 <th width="10%">Codigo</th>
                 <th width="10%">CIE10</th>
+                <th width="5%">Tipo</th>
                 <th>Nombre</th>
             </tr>
         </thead>
@@ -90,6 +91,7 @@
                     <td class="text-center">{{ $loop->iteration }}</td>
                     <td class="text-center">{{ $detalle->Codigo }}</td>
                     <td class="text-center">{{ $detalle->CodigoCIE10 }}</td>
+                    <td class="text-center">{{ $detalle->tipo }}</td>
                     <td>{{ $detalle->Descripcion }}</td>
                 </tr>
             @endforeach

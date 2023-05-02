@@ -58,6 +58,7 @@ class SolicitudSalaOperacionResource extends JsonResource
                     'IdProducto'    => $item->producto_id,
                     'Codigo'        => $item->producto->Codigo,
                     'CodigoCIE10'   => $item->CodigoCIE10,
+                    'tipo'          => $item->tipo,
                     'Descripcion'   => $item->producto->Nombre,
                 ];
             }),

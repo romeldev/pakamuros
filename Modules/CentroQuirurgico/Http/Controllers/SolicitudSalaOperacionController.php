@@ -66,6 +66,7 @@ class SolicitudSalaOperacionController extends Controller
             return new IntervencionSolicitudSalaOperacion([
                 'producto_id' => $item['IdProducto'],
                 'CodigoCIE10' => trim($item['CodigoCIE10']),
+                'tipo' => $item['tipo'],
             ]);
         });
         $solic->intervencionesPivot()->saveMany($intervenciones);
@@ -90,6 +91,7 @@ class SolicitudSalaOperacionController extends Controller
             return new IntervencionSolicitudSalaOperacion([
                 'producto_id' => $item['IdProducto'],
                 'CodigoCIE10' => trim($item['CodigoCIE10']),
+                'tipo' => $item['tipo'],
             ]);
         });
         $solicitud->intervencionesPivot()->delete();

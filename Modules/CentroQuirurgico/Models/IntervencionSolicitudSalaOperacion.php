@@ -11,6 +11,7 @@ class IntervencionSolicitudSalaOperacion extends Model
     protected $fillable = [
         "producto_id",
         "CodigoCIE10",
+        "tipo",
         "solicitud_id"
     ];
 

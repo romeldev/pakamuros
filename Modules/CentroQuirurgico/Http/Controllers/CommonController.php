@@ -27,6 +27,7 @@ class CommonController extends Controller
     {
         $meta['servicios'] = Servicio::orderBy('Nombre')->DisplaySelect();
         $meta['usuarios'] = User::DisplaySelect();
+        $meta['tipos_interv'] = ['A', 'B', 'C', 'D'];
 
         return response()->json($meta);
     }
@@ -35,7 +36,7 @@ class CommonController extends Controller
     {
         $query = FactCatalogoServicios::select("IdProducto", "Codigo", "Nombre", "NoCubreSIS")
             ->where('idEstado', '<>', 0);
-        if (isset($request->ptsCarga)){
+        if (isset($request->ptsCarga)) {
             $pto_carga = explode(',', $request->ptsCarga);
             $query->whereHas('puntosCargaPivot', function ($q) use ($request, $pto_carga) {
                 $q->whereIn('idPuntoCarga', $pto_carga);
@@ -56,7 +57,7 @@ class CommonController extends Controller
         //create callback
         $callbackPrueba =  function ($qwr) {
             //hemoglobina, factorRh, grupoSanguineo
-            $qwr->whereIn('clave_p', [18,31, 32]);
+            $qwr->whereIn('clave_p', [18, 31, 32]);
         };
         $callbackExamen = function ($qwr) use ($callbackPrueba) {
             $qwr->with(['subexamenes', 'pruebas' => $callbackPrueba])->whereHas('pruebas', $callbackPrueba);
@@ -73,7 +74,7 @@ class CommonController extends Controller
         $paciente = Paciente::with(['atenciones' => $callbackAtencion])
             ->find($request->paciente_id);
         if (!$paciente) throw new \Exception("No se encontró al paciente");
-        $atenciones = $paciente->atenciones->filter(function ($item){
+        $atenciones = $paciente->atenciones->filter(function ($item) {
             return $item->ordenesLaboratorio->count() > 0;
         });
         $paciente->setRelation('atenciones', $atenciones);
