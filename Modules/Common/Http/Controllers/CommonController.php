@@ -146,6 +146,18 @@ class CommonController extends Controller
         return response()->json(CAtencionResource::collection($atenciones->get()));
     }
 
+    private function getAtencionesByNroCuenta(Request $request)
+    {
+        $atencion = Atencion::where('IdCuentaAtencion', $request->nroCuenta)->first();
+        if ($atencion) {
+            $paciente = $atencion->paciente;
+            $meta['atencion'] = new CAtencionResource($atencion);
+            $meta['paciente'] = new PacienteResource($paciente);
+            return response()->json($meta);
+        }
+        return response()->json("No se encontró la atención", 422);
+    }
+
     private function getAtencionesFullData(Request $request)
     {
         if (!(isset($request->nroCuenta) || isset($request->atencion_id))) {

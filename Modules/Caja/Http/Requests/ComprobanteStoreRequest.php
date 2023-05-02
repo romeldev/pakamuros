@@ -4,7 +4,7 @@ namespace Modules\Caja\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class ComprobanteStoreRequest extends FormRequest
+class  ComprobanteStoreRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.
@@ -26,7 +26,7 @@ class ComprobanteStoreRequest extends FormRequest
             "Efectivo"              => "required",
             "FechaCobranza"         => "nullable",
             "TipoCambio"            => "nullable",
-            "Observaciones"         => "nullable",
+            "Observaciones"         => "nullable|max:100",
             "IdTipoComprobante"     => "required",
             "IdCuentaAtencion"      => "nullable",
             "IdEstadoComprobante"   => "required",
