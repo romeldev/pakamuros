@@ -102,7 +102,7 @@
     <table class="mt-10" width="100%">
         <tbody>
             <tr>
-                <td class="font-size-9">CAJERO(A): {{ $resource->cajero_text }}</td>
+                <td class="font-size-9">CAJERO(A): {{ $resource->cajero_abrev }}</td>
             </tr>
             <tr>
                 <td class="font-size-9">CAJA: {{ $resource->caja_text }}</td>

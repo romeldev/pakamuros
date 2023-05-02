@@ -28,6 +28,7 @@ class ComprobanteDocResource extends JsonResource
             'caja_text'             => $this->caja->Descripcion,
             'IdCajero'              => $this->IdCajero,
             'cajero_text'           => $this->cajero->FullName,
+            'cajero_abrev'         => $this->cajero->AbreviaturaFormal,
             'idFormaPago'           => $this->idFormaPago,
             'formaPago_text'        => $this->formaPago->Descripcion,
             'paciente_text'         => $paciente->FullName,
