@@ -1,0 +1,61 @@
+<?php
+
+namespace Modules\Soporte\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\Models\Atencion;
+use App\Models\AtencionDatosAdicionales;
+use App\Models\SisFiliacion;
+use App\SIGH\Models\Maestra\Establecimiento;
+use Illuminate\Http\Request;
+use phpDocumentor\Reflection\Types\Null_;
+
+class CommonController extends Controller
+{
+
+    public function index(Request $request)
+    {
+        $func = $request->service;
+        try {
+            if (!function_exists($func)) {
+                return $this->$func($request);
+            }
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function fixAtencionSis(Request $request)
+    {
+        $nro_cuenta = $request->nro_cuenta;
+        $callValidate = function ($data, $mssg) {
+            if (!$data) {
+                throw new \Exception($mssg, 1);
+            }
+        };
+        $atencion = Atencion::where('IdCuentaAtencion', $nro_cuenta)
+            ->with('paciente')->first();
+        $callValidate($atencion, "N° Cuenta no existe");
+        $paciente = $atencion->paciente;
+        $sisFiliacion = SisFiliacion::where('DocumentoNumero', $paciente->NroDocumento)
+            ->whereDate('Fnacimiento', $paciente->FechaNacimiento)
+            ->whereEstado(true)->first();
+        $callValidate($sisFiliacion, "Paciente no cuenta con sis vigente");
+        $codigo = substr($sisFiliacion->CodigoEstablAdscripcion, -5);
+        $establecimientoTarget = Establecimiento::whereCodigo($codigo)->first();
+        $callValidate($establecimientoTarget, "Establecimiento no existe en BD");
+        $idEstablecimiento = $establecimientoTarget->IdEstablecimiento;
+        //reviso si es el mismo establecimiento
+        $establecimiento = establecimiento();
+        if ($establecimiento->codigo == $establecimientoTarget->Codigo) {
+            $idEstablecimiento = Null;
+        }
+        AtencionDatosAdicionales::where('idAtencion', $atencion->IdAtencion)
+            ->update([
+                'IdSiaSis'                  => $sisFiliacion->idSiasis,
+                'IdEstablecimientoOrigen'   => $idEstablecimiento,
+                'SisCodigo'                 => $sisFiliacion->Codigo,
+            ]);
+        return response("OK", 200);
+    }
+}

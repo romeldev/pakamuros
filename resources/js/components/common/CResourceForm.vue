@@ -13,11 +13,12 @@
                 <slot name="titleappend"></slot>
                 <v-spacer></v-spacer>
 
-                <v-btn elevation="0" x-small fab @click="$emit('click-close')" :disabled="saving" color="error"
+                <v-btn elevation="0" fix x-small fab @click="$emit('click-close')" :disabled="saving" color="error"
                     title="Cerrar">
                     <v-icon color="white">mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
+            <slot name="extratitleappend"></slot>
             <hr class="my-0" />
             <v-card-text class="pt-5">
                 <div class="row">
