@@ -111,7 +111,7 @@
                             </v-card-text>
                             <v-card-actions>
                                 <v-spacer></v-spacer>
-                                <v-btn @click="fixIdSiaSis" :loading="loading_fix_idsiasis">
+                                <v-btn @click="fixIdSiaSis" :loading="loading_fix_idsiasis" color="primary" outlined>
                                     <v-icon>mdi-wrench-cog-outline</v-icon>
                                     Corregir IdSiaSis
                                 </v-btn>
@@ -173,7 +173,7 @@ export default {
             this.$refs.nroCuentaRef.limpiarInput();
             this.$emit("cleared");
         },
-        fixIdSiaSis() {
+        async fixIdSiaSis() {
             try {
                 this.loading_fix_idsiasis = true;
                 let params = {
@@ -182,7 +182,7 @@ export default {
                         nro_cuenta: this.form.IdCuentaAtencion,
                     }
                 }
-                this.fetch_common(params)
+                await this.fetch_common(params)
                 this.$toast('success', "IdSiaSis corregido");
                 this.$refs.nroCuentaRef.buscarInterfaz();
             } finally {

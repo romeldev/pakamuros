@@ -51,11 +51,11 @@ class CommonController extends Controller
             $idEstablecimiento = Null;
         }
         AtencionDatosAdicionales::where('idAtencion', $atencion->IdAtencion)
-            ->update([
-                'IdSiaSis'                  => $sisFiliacion->idSiasis,
-                'IdEstablecimientoOrigen'   => $idEstablecimiento,
-                'SisCodigo'                 => $sisFiliacion->Codigo,
-            ]);
-        return response("OK", 200);
+        ->update([
+            'IdSiaSis'                  => $sisFiliacion->idSiasis,
+            'IdEstablecimientoOrigen'   => $idEstablecimiento,
+            'SisCodigo'                 => $sisFiliacion->Codigo,
+        ]);
+        return response()->json("OK");
     }
 }
