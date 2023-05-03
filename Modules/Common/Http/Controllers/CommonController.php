@@ -163,13 +163,16 @@ class CommonController extends Controller
         if (!(isset($request->nroCuenta) || isset($request->atencion_id))) {
             throw new \Exception("nroCuenta or atencion_id param not found", 1);
         }
-        $query = Atencion::query();
+        $query = Atencion::with([
+            'paciente', 'medico.empleado', 'fuenteFinanciamiento_sgh',
+            'datosAdicionales.SeguroSis', 'tipoServicio', 'facturacionCuentasAtencion'
+        ]);
         isset($request->nroCuenta) && $query->where('IdCuentaAtencion', $request->nroCuenta);
         isset($request->atencion_id) && $query->where('IdAtencion', $request->atencion_id);
         $atencion = $query->first();
         if ($atencion) {
             $paciente = $atencion->paciente;
-            $meta['atencion'] = new CAtencionResource($atencion);
+            $meta['atencion'] = new CFullAtencionResource($atencion);
             $meta['paciente'] = new PacienteResource($paciente);
             return response()->json($meta);
         }

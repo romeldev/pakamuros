@@ -75,6 +75,14 @@
                                             </tr>
                                             <tr>
                                                 <td>
+                                                    Tipo Servicio:
+                                                </td>
+                                                <td>
+                                                    {{ form.TipoServicioText }}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
                                                     Medico:
                                                 </td>
                                                 <td>
@@ -149,6 +157,8 @@ export default {
             IdSiaSis: null,
             seguroSis: {},
             servicioIngresoText: null,
+            TipoServicioText: null,
+            TipoServicioAbreviatura: null,
         }),
         readonly_edit: false,
         loading_fix_idsiasis: false,

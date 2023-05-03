@@ -25,6 +25,8 @@ class CFullAtencionResource extends JsonResource
             'IdMedicoIngreso'         => $this->IdMedicoIngreso,
             'IdServicioIngreso'       => $this->IdServicioIngreso,
             'IdTipoServicio'          => $this->tipoServicio->IdTipoServicio,
+            'TipoServicioText'        => strtoupper($this->tipoServicio->Descripcion),
+            'TipoServicioAbreviatura' => strtoupper($this->tipoServicio->Abreviatura),
             'FechaHoraIngreso'        => Carbon::parse($this->FechaHoraIngreso)->format('d/m/Y H:i'),
             'FechaHoraEgreso'         => dateFormat($this->FechaEgresoAdministrativo, 'd/m/Y H:i'),
             'EdadText'                => $this->EdadText,

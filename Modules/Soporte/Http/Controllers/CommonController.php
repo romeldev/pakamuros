@@ -34,7 +34,7 @@ class CommonController extends Controller
             }
         };
         $atencion = Atencion::where('IdCuentaAtencion', $nro_cuenta)
-            ->with('paciente')->first();
+            ->with('paciente', 'tipoServicio')->first();
         $callValidate($atencion, "N° Cuenta no existe");
         $paciente = $atencion->paciente;
         $sisFiliacion = SisFiliacion::where('DocumentoNumero', $paciente->NroDocumento)
@@ -47,15 +47,16 @@ class CommonController extends Controller
         $idEstablecimiento = $establecimientoTarget->IdEstablecimiento;
         //reviso si es el mismo establecimiento
         $establecimiento = establecimiento();
-        if ($establecimiento->codigo == $establecimientoTarget->Codigo) {
+        $tipoSrv = $atencion->tipoServicio;
+        if ($establecimiento->codigo == $establecimientoTarget->Codigo || $tipoSrv->Abreviatura == 'EMER') {
             $idEstablecimiento = Null;
         }
         AtencionDatosAdicionales::where('idAtencion', $atencion->IdAtencion)
-        ->update([
-            'IdSiaSis'                  => $sisFiliacion->idSiasis,
-            'IdEstablecimientoOrigen'   => $idEstablecimiento,
-            'SisCodigo'                 => $sisFiliacion->Codigo,
-        ]);
+            ->update([
+                'IdSiaSis'                  => $sisFiliacion->idSiasis,
+                'IdEstablecimientoOrigen'   => $idEstablecimiento,
+                'SisCodigo'                 => $sisFiliacion->Codigo,
+            ]);
         return response()->json("OK");
     }
 }
