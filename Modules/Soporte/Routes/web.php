@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'soporte'], function () {
     Route::post('reprogramacion', 'ReprogramacionController@reprogramacion_cita');
+    Route::get('common', 'CommonController@index');
 
     Route::group(['prefix' => 'solicitud'], function () {
         Route::get('filter', 'SolicitudController@filter');

@@ -119,11 +119,19 @@
                     </span>
                 </td>
             </tr>
+        </tbody>
+    </table>
+    <table class="mt-10" width="100%">
+        <tbody>
             <tr>
-                <td  class="font-size-9">
+                <td class="font-size-9">
                     OBSERVACIONES: {{ $document->Observaciones }}
                 </td>
             </tr>
+        </tbody>
+    </table>
+    <table class="mt-10" width="100%">
+        <tbody>
             <tr>
                 <td class="text-center pt-20">
                     <img src={{ 'data:image/png;base64,' . DNS2D::getBarcodePNG($document->getQRInformation(), 'QRCODE') }}

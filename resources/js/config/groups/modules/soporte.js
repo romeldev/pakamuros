@@ -26,5 +26,10 @@ export default {
             title: "Printers",
             to: { name: "soporte.impresoras" }
         },
+        {
+            icon: "mdi-progress-wrench",
+            title: "Fix Atencion SIS",
+            to: { name: "soporte.sis_atencion_fix" }
+        },
     ],
 };
