@@ -25,6 +25,17 @@ class ComprobanteDetalleController extends Controller
         return ComprobanteDetalleResource::collection($query->paginate());
     }
 
+    public function pdf(Request $request)
+    {
+        $query = $this->getData($request);
+        $data = ComprobanteDetalleResource::collection($query->get())->resolve();
+        $data = collect($data)->groupBy('IdComprobantePago')->toArray();
+        $mpdf = mpdfclass();
+        $mpdf->loadHeaderView('pdf.common.header_landscape');
+        $mpdf->loadView('caja::pdf.comprobante_detalle', compact('data'));
+        return $mpdf->stream();
+    }
+
     public function excel(Request $request)
     {
 

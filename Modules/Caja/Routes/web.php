@@ -31,6 +31,7 @@ Route::prefix('caja')->group(function() {
         Route::get('filter', 'ComprobanteDetalleController@filter');
         Route::get('records', 'ComprobanteDetalleController@records');
         Route::get('excel', 'ComprobanteDetalleController@excel');
+        Route::get('pdf', 'ComprobanteDetalleController@pdf');
     });
 
     Route::group(['prefix' => 'gestion'], function () {

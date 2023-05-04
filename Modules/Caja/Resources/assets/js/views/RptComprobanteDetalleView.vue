@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <CBasicFilters :form.sync="filters" :resource="apiResource" :pdf="false" donwload
+            <CBasicFilters :form.sync="filters" :resource="apiResource" donwload
                 @clicked="$refs.seleccionfiltersref.getRecordsByFilter()" @crudClicked="$refs.frmRef.openForm($event)">
                 <template v-slot:title> DETALLES DE COMPROBANTES </template>
                 <template slot="filters"  slot-scope="{ meta }">
