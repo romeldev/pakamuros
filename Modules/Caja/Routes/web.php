@@ -27,6 +27,12 @@ Route::prefix('caja')->group(function() {
         Route::get('reporte_diario_caja/{idCaja}/{fecha}', 'ReporteCajaController@pdf_reporte_diario_caja')->middleware('auth')->name('pdf_reporte_diario_caja');
     });
 
+    Route::group(['prefix' => 'comprobante/detalle'], function () {
+        Route::get('filter', 'ComprobanteDetalleController@filter');
+        Route::get('records', 'ComprobanteDetalleController@records');
+        Route::get('excel', 'ComprobanteDetalleController@excel');
+    });
+
     Route::group(['prefix' => 'gestion'], function () {
         Route::get('document', 'GestionController@document');
         Route::get('filter', 'GestionController@filter');

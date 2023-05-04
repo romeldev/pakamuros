@@ -2,6 +2,7 @@
 
 namespace Modules\Caja\Models;
 
+use App\User;
 use Illuminate\Database\Eloquent\Model;
 
 class ComprobantePagoDetalle extends Model
@@ -35,4 +36,20 @@ class ComprobantePagoDetalle extends Model
         'IdOrden'             => 'integer',
         'IdPreventa'          => 'integer',
     ];
+
+
+    public function estadoComprobante()
+    {
+        return $this->belongsTo(CajaEstadoComprobante::class, 'IdEstadoComprobante', 'IdEstadoComprobante');
+    }
+
+    public function turno()
+    {
+        return $this->belongsTo(CajaTurno::class, 'IdTurno', 'IdTurno');
+    }
+
+    public function cajero()
+    {
+        return $this->belongsTo(User::class, 'IdCajero', 'IdEmpleado');
+    }
 }
