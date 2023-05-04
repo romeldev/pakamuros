@@ -293,7 +293,7 @@ class CommonController extends Controller
                     $person->province_id = $data->ubigeo[1];
                     $person->district_id = $data->ubigeo[2];
                     $person->address = $data->direccion ?? "";
-                    $person->full_address = $data->direccion_completa;
+                    $person->full_address = $data->direccion_completa ?? "";
                     $person->condition = $data->condicion ?? 'HABIDO';
                     $person->state = $data->estado ?? 'ACTIVO';
                     $person->save();
