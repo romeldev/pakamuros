@@ -11,6 +11,7 @@ SELECT  /*CAJACOMPROBANTE*/
         /*BIEN SERVICIO*/
         case when CatalogoSrv.IdProducto is not null then CatalogoSrv.IdProducto else null end as IdProductoSrv,
         case when CatalogoBien.IdProducto is not null then CatalogoBien.IdProducto else null end as IdProducto,
+        case when CatalogoSrv.IdProducto is not null then CatalogoSrv.Codigo else CatalogoBien.Codigo end as CodigoUnificado,
         case when CatalogoSrv.IdProducto is not null then CatalogoSrv.Codigo else null end as CodigoCPT,
         case when CatalogoBien.IdProducto is not null then CatalogoBien.Codigo else null end as Codigo,
         case when CatalogoSrv.IdProducto is not null then CatalogoSrv.Nombre else CatalogoBien.Nombre end as Nombre,

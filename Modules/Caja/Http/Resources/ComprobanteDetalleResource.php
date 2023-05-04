@@ -39,6 +39,7 @@ class ComprobanteDetalleResource extends JsonResource
             'Caja'                 => $this->Caja,
             'IdProductoSrv'        => $this->IdProductoSrv,
             'IdProducto'           => $this->IdProducto,
+            'CodigoUnificado'      => $this->CodigoUnificado,
             'CodigoCPT'            => $this->CodigoCPT,
             'Codigo'               => $this->Codigo,
             'Nombre'               => $this->Nombre,
