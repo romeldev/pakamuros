@@ -32,6 +32,11 @@ class ComprobanteDetalleController extends Controller
         $query = $this->getData($request);
         $data = ComprobanteDetalleResource::collection($query->get())->resolve();
         $data = collect($data)->groupBy('CodigoUnificado')->toArray();
+        //short by value of sum cantidad in each group
+        usort($data, function ($a, $b) {
+            return array_sum(array_column($b, 'Cantidad')) <=> array_sum(array_column($a, 'Cantidad'));
+        });
+
         $mpdf = mpdfclass(['margin_top'=> 20]);
         $mpdf->loadHeaderView('pdf.common.header_landscape');
         $mpdf->loadView('caja::pdf.comprobante_detalle', compact('data'));
