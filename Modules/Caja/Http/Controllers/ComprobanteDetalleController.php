@@ -27,6 +27,8 @@ class ComprobanteDetalleController extends Controller
 
     public function pdf(Request $request)
     {
+        //fix pcre.backtrack_limit 1000000
+        ini_set('pcre.backtrack_limit', 10000000);
         $query = $this->getData($request);
         $data = ComprobanteDetalleResource::collection($query->get())->resolve();
         $data = collect($data)->groupBy('CodigoUnificado')->toArray();
