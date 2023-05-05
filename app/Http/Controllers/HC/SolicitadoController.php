@@ -119,7 +119,8 @@ class SolicitadoController extends Controller
         }
 
         if (needle($request)->type == 'pdf-admision') {
-            $newCols = ['at_previa.FechaIngresoFmt', 'at_previa.ServicioIngreso'];
+            $newCols = ['at_previa.FechaIngresoFmt', 'at_previa.ServicioIngreso','at_previa.IdAtencion as IdAtencionPrevia',
+            DB::raw("CASE WHEN mov_hc.IdAtencion IS NOT NULL THEN 'SI' ELSE 'NO' END AS Devuelto")];
             $columns = array_merge($columns, $newCols);
         }
 
@@ -140,6 +141,10 @@ class SolicitadoController extends Controller
 
         if (needle($request)->type == 'pdf-admision') {
             $query->leftJoin("SISJAEN.dbo.HGJ_ULTIMA_ATENCION_COMPLETADA_VIEW as at_previa", "at.IdPaciente", "=", "at_previa.IdPaciente");
+            $query->leftJoin('MovimientosHistoriaClinica AS mov_hc', function($join){
+                $join->on('mov_hc.IdAtencion', '=', 'at_previa.IdAtencion');
+                $join->where('mov_hc.IdMotivo', '=', 9);
+            });
         }
 
         if ($serviciosId) {

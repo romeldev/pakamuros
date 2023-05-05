@@ -32,11 +32,11 @@
                                 <th class="border-box" width="7%">N° H.C.</th>
                                 <th class="border-box" width="25%">Apell. y Nomb.</th>
                                 <th style="font-weight: bold;" width="7%">DNI/CE.</th>
-                                <th style="font-weight: bold;" width="5%">EDAD</th>
                                 <th class="border-box" width="8%">F.Finan.</th>
                                 <th class="border-box" width="8%">N° Cuenta</th>
                                 <th class="border-box" width="13%">F.Att.Previa</th>
                                 <th class="border-box" width="20%">Srv.Previo</th>
+                                <th style="font-weight: bold;" width="5%">Devuelto</th>
                             </tr>
                         </thead>
                         <tbody class="border-box">
@@ -48,13 +48,13 @@
                                         {{ $hc->ApellidoPaterno . ' ' . $hc->ApellidoMaterno . ' ' . $hc->PrimerNombre . ' ' . $hc->SegundoNombre }}
                                     </td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->NroDocumento }}</td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->Edad }}</td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->FuenteFinanciamiento }}
                                     </td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->IdCuentaAtencion }}
                                     </td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->FechaIngresoFmt }}</td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->ServicioIngreso }}</td>
+                                    <td class="border-box" style="font-size: 10px;">{{ $hc->Devuelto }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
