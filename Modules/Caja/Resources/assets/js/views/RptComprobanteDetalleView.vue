@@ -27,12 +27,15 @@
             </c-simple-data-table>
         </v-card-text>
         <CModalPaciente ref="mdlPacienteRef" @selected="handlePaciente"></CModalPaciente>
+        <ModalChartLine/>
     </v-card>
 </template>
 
 <script>
+import ModalChartLine from "./ModalChartLine";
 export default {
     components: {
+        ModalChartLine
     },
     data: () => ({
         apiResource: "caja/comprobante/detalle",
