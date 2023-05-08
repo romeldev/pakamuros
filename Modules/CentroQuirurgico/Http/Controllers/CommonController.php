@@ -28,6 +28,7 @@ class CommonController extends Controller
         $meta['servicios'] = Servicio::orderBy('Nombre')->DisplaySelect();
         $meta['usuarios'] = User::DisplaySelect();
         $meta['tipos_interv'] = ['A', 'B', 'C', 'D'];
+        $meta['complicaciones'] = [];
 
         return response()->json($meta);
     }
