@@ -22,5 +22,16 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('solicitudes-insumos', 'SolicitudInsumoController')->parameters([
         'solicitudes-insumos' => 'solicitudInsumo'
     ]);
+    Route::get('solicitudes-insumos/{solicitudInsumo}/ticket', 'SolicitudInsumoController@ticket');
+
+    Route::get('kardex-recetas', 'KardexController@recetas');
+
+    Route::apiResource('kardex', 'KardexController')->parameters([
+        'kardex' => 'kardex'
+    ]);
+
+    Route::apiResource('kardex-registros', 'KardexRegistroController')->parameters([
+        'kardex-registros' => 'kardexRegistro'
+    ]);
 
 });

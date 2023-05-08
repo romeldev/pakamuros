@@ -8,7 +8,6 @@
             <v-btn rounded class="ml-3" x-small color="primary"
                 @click="clickCrud('create')"
                 v-if="!readMode"
-                :disabled="!itemsLoaded"
             >
                 <v-icon small left>mdi-plus</v-icon> Nuevo
             </v-btn>
@@ -56,6 +55,12 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
+                            <v-list-item @click="onPrint(item)">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-printer</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Imprimir</v-list-item-title>
+                            </v-list-item>
                         </v-list>
                     </v-menu>
                 </template>
@@ -76,15 +81,15 @@ export default {
     data() {
         return {
             icon: 'mdi-file-document-arrow-right-outline',
-            title: 'INSUMOS',
+            title: 'SOLICITUDES DE INSUMOS',
             loading: false,
             apiResource: `/enfermeria/solicitudes-insumos`,
 
             headers: [
-                { text: 'ID', value: 'IdEvolucion' },
+                { text: 'ID', value: 'IdSolicitudInsumo' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Servicio', value: 'Servicio' },
-                { text: 'Empleado', value: 'Responsable' },
+                { text: 'Responsable', value: 'Empleado' },
                 { text: '', value: 'actions' },
             ],
 
@@ -143,13 +148,17 @@ export default {
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
+                const foundIndex = this.items.findIndex(x => x.IdSolicitudInsumo == item.IdSolicitudInsumo)
                 this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
+                const foundIndex = this.items.findIndex(x => x.IdSolicitudInsumo == item.IdSolicitudInsumo)
                 this.items.splice(foundIndex, 1, item)
             }
         },
+
+        onPrint(item){
+            window.open(`/enfermeria/solicitudes-insumos/${item.IdSolicitudInsumo}/ticket`,'_blank');
+        }
     }
 }
 </script>

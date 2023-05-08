@@ -6,6 +6,8 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\RecetaDosis;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\RecetaVia;
+use Modules\Enfermeria\Models\KardexDetalle;
+use Modules\Enfermeria\Models\KardexRegistro;
 
 class RecetaDetalleFarm extends RecetaDetalle {
 
@@ -42,5 +44,13 @@ class RecetaDetalleFarm extends RecetaDetalle {
     public function frecuencia()
     {
         return $this->belongsTo(RecetaFrecuencia::class, 'IdFrecuencia', 'IdFrecuencia')->withDefault();
+    }
+
+    public function kardexRegistros()
+    {
+        return $this->hasMany(KardexRegistro::class,
+            ['IdRecurso', 'IdItem'],
+            ['idReceta', 'idItem'],
+        )->where('TipoRecurso', 'RecetaDetalleFarm');
     }
 }

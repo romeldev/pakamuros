@@ -28,9 +28,10 @@
                             hide-details="auto"
                             :error="form.errors.has('Fecha')"
                             :error-messages="form.errors.get('Fecha')"
+                            readonly
                         ></v-text-field>
                     </v-col>
-                  
+
                     <!-- Insumos -->
                     <v-col cols="12">
                         <v-data-table
@@ -42,7 +43,7 @@
                             hide-default-footer
                         >
                             <template v-slot:[`item.Cantidad`]="{ item, index }">
-                                <v-text-field dense outlined
+                                <v-text-field dense outlined class="text-center"
                                     type="number"
                                     v-model="item.Cantidad"
                                     hide-details="auto"
@@ -50,9 +51,9 @@
                                     :error-messages="form.errors.get(`Insumos.${index}.Cantidad`)"
                                 ></v-text-field>
                             </template>
-                            <template v-slot:[`item.accion`]="{ item, index }">
+                            <template v-slot:[`item.actions`]="{ item, index }">
                                 <v-btn icon @click="removeItem(item, index)">
-                                    <v-icon>mdi-close</v-icon>
+                                    <v-icon>mdi-delete</v-icon>
                                 </v-btn>
                             </template>
                         </v-data-table>
@@ -104,6 +105,7 @@ export default {
                 IdAtencion: null,
                 IdEmpleado: null,
                 SecuenciaEstancia: null,
+                Fecha: null,
                 Insumos: [],
             }),
 
@@ -111,24 +113,24 @@ export default {
             action: null,
 
             headers: [
-                { text: 'CODIGO', value: 'CodigoInsumo', align: 'center' },
-                { text: 'NOMBRE', value: 'NombreInsumo', align: 'center' },
-                { text: 'CANTIDAD', value: 'Cantidad', align: 'center' },
+                { text: 'CODIGO', value: 'CodigoInsumo' },
+                { text: 'NOMBRE', value: 'NombreInsumo' },
+                { text: 'CANTIDAD', value: 'Cantidad', align: 'center', width: '110' },
                 { text: '', value: 'actions' },
             ],
         }
     },
 
     mounted() {
-        this.open({
-            action: 'create',
-            item: {
-                IdAtencion: 460407,
-                IdEmpleado: 4792,
-                SecuenciaEstancia: 2,
-            },
-            index: 0,
-        })
+        // this.open({
+        //     action: 'create',
+        //     item: {
+        //         IdAtencion: 460407,
+        //         IdEmpleado: 4792,
+        //         SecuenciaEstancia: 2,
+        //     },
+        //     index: 0,
+        // })
     },
 
     methods: {
@@ -137,10 +139,15 @@ export default {
             this.addItem(item)
         },
 
-        
         addItem(item) {
+            const index = this.form.Insumos.find(i => i.IdProducto == item.IdProducto)
+            if(index){
+                this.$toast('error', 'El insumo ya se encuentra en la lista')
+                return
+            }
+
             this.form.Insumos.push({
-                IdInsumo: item.IdProducto,
+                IdProducto: item.IdProducto,
                 NombreInsumo: item.Nombre,
                 CodigoInsumo: item.Codigo,
                 Cantidad: 1,
@@ -201,20 +208,19 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdSignoVital}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdSolicitudInsumo}`
                 const { data } = await this.form.submit(method, url)
-                return
+                // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Evolucion Registrados!')
+                    this.$toast('success', 'Solicitud de insumos registrada!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Evolucion Actualizados!')
+                    this.$toast('success', 'Solicitud de insumos actualizada!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Evolucion Eliminados!')
+                    this.$toast('info', 'Solicitud de insumos eliminada!')
                     this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
                 }
-
                 this.$emit('submited', { item: data.data })
                 this.close()
             } catch (error) {
@@ -227,6 +233,8 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+    .text-center >>> input {
+        text-align: center
+    }
 </style>

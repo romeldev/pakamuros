@@ -15,6 +15,8 @@ use Modules\ConsultaExterna\Models\Odonto\NivelRiesgoCaries;
 use Modules\ConsultaExterna\Models\Odonto\Odontograma;
 use Modules\ConsultaExterna\Models\Odonto\PlantillaIndHigOralSimp;
 use Modules\ConsultaExterna\Models\Odonto\TipoSeccionDental;
+use Modules\ConsultaExterna\Models\Terapia;
+use Modules\ConsultaExterna\Models\TipoTerapia;
 
 class CommonController extends Controller
 {
@@ -76,6 +78,13 @@ class CommonController extends Controller
         $data['condiciones'] = Condicion::DisplaySelect();
         $data['secciones'] = TipoSeccionDental::get();
 
+        return $data;
+    }
+
+    private function getMetaTerapiaForm($request)
+    {
+        $data['tiposTerapias'] = TipoTerapia::get();
+        $data['terapias'] = Terapia::get();
         return $data;
     }
 }

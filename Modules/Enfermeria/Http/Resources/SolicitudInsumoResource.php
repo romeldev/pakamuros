@@ -15,7 +15,28 @@ class SolicitudInsumoResource extends JsonResource
     public function toArray($request)
     {
         return [
-        
+            'IdSolicitudInsumo' => $this->IdSolicitudInsumo,
+            'IdAtencion' => $this->IdAtencion,
+            'IdEmpleado' => $this->IdEmpleado,
+            'IdServicio' => $this->IdServicio,
+            'SecuenciaEstancia' => $this->SecuenciaEstancia,
+            'Fecha' => $this->Fecha,
+            'Observacion' => $this->Observacion,
+
+            'IdServicio' => $this->Estancia->IdServicio,
+            'Servicio' => $this->Estancia->Servicio->Nombre,
+
+            'Empleado' => $this->Empleado->ApellidosNombres,
+
+            'Insumos' => $this->SolicitudInsumoDetalles->map(function($solicitudInsumoDetalle) {
+                return [
+                    'IdSolicitudInsumoDetalle' => $solicitudInsumoDetalle->IdSolicitudInsumoDetalle,
+                    'IdProducto' => $solicitudInsumoDetalle->IdProducto,
+                    'Cantidad' => $solicitudInsumoDetalle->Cantidad,
+                    'NombreInsumo' => $solicitudInsumoDetalle->Producto->Nombre,
+                    'CodigoInsumo' => $solicitudInsumoDetalle->Producto->Codigo,
+                ];
+            }),
         ];
     }
 }

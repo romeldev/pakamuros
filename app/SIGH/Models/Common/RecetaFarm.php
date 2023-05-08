@@ -2,6 +2,8 @@
 
 namespace App\SIGH\Models\Common;
 
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+
 class RecetaFarm extends Receta {
 
     protected static function booted()
@@ -14,6 +16,46 @@ class RecetaFarm extends Receta {
     public function detalles()
     {
         return $this->hasMany(RecetaDetalleFarm::class, 'idReceta', 'idReceta');
+    }
+
+    public function items()
+    {
+        // return $this->hasManyThrough(
+        //     CatalogoBienInsumo::class,
+        //     RecetaDetalleFarm::class,
+        //     'idReceta', // Foreign key on RecetaDetalleFarm table...
+        //     'IdProducto', // Foreign key on CatalogoBienInsumo table...
+        //     'idReceta', // Local key on RecetaFarm table...
+        //     'idItem' // Local key on RecetaDetalleFarm table...
+        // )
+        // ->withPivot([
+        //     'CantidadPedida',
+        //     'Precio',
+        //     'Total',
+        //     'SaldoEnRegistroReceta',
+        //     'idDosisRecetada',
+        //     'idEstadoDetalle',
+        //     'IdViaAdministracion',
+        //     'idDiagnostico',
+        //     'IdFrecuencia',
+        //     'observaciones',
+        // ])
+        // ;
+
+        return $this->belongsToMany(CatalogoBienInsumo::class, 'RecetaDetalle', 'idReceta', 'idItem', 'idReceta', 'IdProducto')
+        // ->withPivot([
+        //     'CantidadPedida',
+        //     'Precio',
+        //     'Total',
+        //     'SaldoEnRegistroReceta',
+        //     'idDosisRecetada',
+        //     'idEstadoDetalle',
+        //     'IdViaAdministracion',
+        //     'idDiagnostico',
+        //     'IdFrecuencia',
+        //     'observaciones',
+        // ])
+        ;
     }
 
     public function saveData($request)
@@ -33,10 +75,35 @@ class RecetaFarm extends Receta {
             $this->IdEvolucion = $request->IdEvolucion;
             $this->save();
         }else{
-            $this->detalles()->delete();
+            // $this->detalles()->delete();
         }
+        // $this->saveDetalles($request->Detalles);
 
-        $this->saveDetalles($request->Detalles);
+
+        $data = collect($request->Detalles);
+
+        $data = $data->mapWithKeys(function($row){
+            return [
+                $row['IdItem'] => [
+                    'CantidadPedida' => $row['Cantidad'],
+                    'Precio' => $row['Precio'],
+                    'Total' => $row['Precio'] * $row['Cantidad'],
+                    'SaldoEnRegistroReceta' => $row['Hay'],
+                    // 'SaldoEnDespachoReceta' => null,
+                    // 'CantidadDespachada' => null,
+                    'idDosisRecetada' => $row['IdDosis'],
+                    'idEstadoDetalle' => $row['IdEstadoDetalle'], //RecetaDetalle::ESTADO_RECETADO,
+                    // 'MotivoAnulacionMedico' => null,
+                    'IdViaAdministracion' => $row['IdVia'],
+                    'idDiagnostico' => $row['IdDiagnostico'],
+                    'IdFrecuencia' => $row['IdFrecuencia'],
+                    'observaciones' => $row['Observaciones'],
+                ]
+            ];
+        })->toArray();
+
+        $x = $this->items()->sync($data);
+        // dd($x, $this->items->toArray());
         // dd('RecetaFarm', $this->toArray());
         return $this;
     }

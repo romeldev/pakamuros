@@ -1,112 +1,221 @@
-exec ServiciosSeleccionarPorId 252
+exec FactCatalogoServiciosXcodigoSIS '87185'
 go
-exec ParametrosSeleccionarPorId 273
+exec sp_reset_connection
 go
-exec SisFuaAtencionSeleccionarPorId 458497
+exec FactCatalogoServiciosModificar 1,17,1032,72,5,1,'ESTUDIOS72918104','87185',3898,1,'ESTUDIOS72918104',1,'87185',4768
 go
-exec ParametrosSeleccionarPorId 362
+exec FactCatalogoServiciosPtosEliminar 3898
 go
-exec PerinatalAtencionProcedimientoOrdenServicioInmunizaciones 1,458497
+exec FactCatalogoServiciosPtosAgregar 8,3898,0
+exec FactCatalogoServiciosPtosAgregar 10,3898,0
+exec FactCatalogoServiciosPtosAgregar 506,3898,0
+exec FactCatalogoServiciosPtosAgregar 507,3898,0
+exec FactCatalogoServiciosPtosAgregar 511,3898,0
+exec FactCatalogoServiciosPtosAgregar 535,3898,0
+exec FactCatalogoServiciosPtosAgregar 536,3898,0
+exec FactCatalogoServiciosPtosAgregar 537,3898,0
+exec FactCatalogoServiciosPtosAgregar 539,3898,0
+exec FactCatalogoServiciosPtosAgregar 540,3898,0
+exec FactCatalogoServiciosPtosAgregar 555,3898,0
+exec FactCatalogoServiciosPtosAgregar 555,3898,0
+exec FactCatalogoServiciosPtosAgregar 556,3898,0
+exec FactCatalogoServiciosPtosAgregar 566,3898,0
+exec FactCatalogoServiciosPtosAgregar 568,3898,0
+exec FactCatalogoServiciosPtosAgregar 570,3898,0
+exec FactCatalogoServiciosPtosAgregar 571,3898,0
+exec FactCatalogoServiciosPtosAgregar 574,3898,0
+exec FactCatalogoServiciosPtosAgregar 575,3898,0
+exec FactCatalogoServiciosPtosAgregar 578,3898,0
+exec FactCatalogoServiciosPtosAgregar 588,3898,0
+exec FactCatalogoServiciosPtosAgregar 605,3898,0
+exec FactCatalogoServiciosPtosAgregar 618,3898,0
+exec FactCatalogoServiciosPtosAgregar 627,3898,0
+exec FactCatalogoServiciosPtosAgregar 629,3898,0
+exec FactCatalogoServiciosPtosAgregar 630,3898,0
+exec FactCatalogoServiciosPtosAgregar 631,3898,0
+exec FactCatalogoServiciosPtosAgregar 632,3898,0
+exec FactCatalogoServiciosPtosAgregar 633,3898,0
+exec FactCatalogoServiciosPtosAgregar 634,3898,0
+exec FactCatalogoServiciosPtosAgregar 635,3898,0
+exec FactCatalogoServiciosPtosAgregar 636,3898,0
+exec FactCatalogoServiciosPtosAgregar 637,3898,0
+exec FactCatalogoServiciosPtosAgregar 639,3898,0
+exec FactCatalogoServiciosPtosAgregar 640,3898,0
+exec FactCatalogoServiciosPtosAgregar 641,3898,0
+exec FactCatalogoServiciosPtosAgregar 642,3898,0
+exec FactCatalogoServiciosPtosAgregar 643,3898,0
+exec FactCatalogoServiciosPtosAgregar 644,3898,0
+exec FactCatalogoServiciosPtosAgregar 645,3898,0
+exec FactCatalogoServiciosPtosAgregar 646,3898,0
+exec FactCatalogoServiciosPtosAgregar 647,3898,0
+exec FactCatalogoServiciosPtosAgregar 648,3898,0
+exec FactCatalogoServiciosPtosAgregar 649,3898,0
+exec FactCatalogoServiciosPtosAgregar 650,3898,0
+exec FactCatalogoServiciosPtosAgregar 651,3898,0
+exec FactCatalogoServiciosPtosAgregar 652,3898,0
+exec FactCatalogoServiciosPtosAgregar 653,3898,0
+exec FactCatalogoServiciosPtosAgregar 654,3898,0
+exec FactCatalogoServiciosPtosAgregar 655,3898,0
+exec FactCatalogoServiciosPtosAgregar 656,3898,0
+exec FactCatalogoServiciosPtosAgregar 657,3898,0
+exec FactCatalogoServiciosPtosAgregar 658,3898,0
+exec FactCatalogoServiciosPtosAgregar 659,3898,0
+exec FactCatalogoServiciosPtosAgregar 660,3898,0
+exec FactCatalogoServiciosPtosAgregar 661,3898,0
+exec FactCatalogoServiciosPtosAgregar 662,3898,0
+exec FactCatalogoServiciosPtosAgregar 663,3898,0
+exec FactCatalogoServiciosPtosAgregar 665,3898,0
+exec FactCatalogoServiciosPtosAgregar 669,3898,0
+exec FactCatalogoServiciosPtosAgregar 670,3898,0
+exec FactCatalogoServiciosPtosAgregar 671,3898,0
+exec FactCatalogoServiciosPtosAgregar 672,3898,0
+exec FactCatalogoServiciosPtosAgregar 673,3898,0
+exec FactCatalogoServiciosPtosAgregar 674,3898,0
+exec FactCatalogoServiciosPtosAgregar 675,3898,0
+exec FactCatalogoServiciosPtosAgregar 676,3898,0
+exec FactCatalogoServiciosPtosAgregar 677,3898,0
+exec FactCatalogoServiciosPtosAgregar 678,3898,0
+exec FactCatalogoServiciosPtosAgregar 679,3898,0
+exec FactCatalogoServiciosPtosAgregar 685,3898,0
+exec FactCatalogoServiciosPtosAgregar 692,3898,0
+exec FactCatalogoServiciosPtosAgregar 693,3898,0
+exec FactCatalogoServiciosPtosAgregar 694,3898,0
+exec FactCatalogoServiciosPtosAgregar 695,3898,0
+exec FactCatalogoServiciosPtosAgregar 713,3898,0
+exec FactCatalogoServiciosPtosAgregar 716,3898,0
+exec FactCatalogoServiciosPtosAgregar 718,3898,0
+exec FactCatalogoServiciosPtosAgregar 719,3898,0
+exec FactCatalogoServiciosPtosAgregar 730,3898,0
+exec FactCatalogoServiciosPtosAgregar 731,3898,0
+exec FactCatalogoServiciosPtosAgregar 738,3898,0
+exec FactCatalogoServiciosPtosAgregar 739,3898,0
+exec FactCatalogoServiciosPtosAgregar 740,3898,0
+exec FactCatalogoServiciosPtosAgregar 741,3898,0
+exec FactCatalogoServiciosPtosAgregar 742,3898,0
+exec FactCatalogoServiciosPtosAgregar 745,3898,0
+exec FactCatalogoServiciosPtosAgregar 746,3898,0
+exec FactCatalogoServiciosPtosAgregar 747,3898,0
+exec FactCatalogoServiciosPtosAgregar 748,3898,0
+exec FactCatalogoServiciosPtosAgregar 750,3898,0
+exec FactCatalogoServiciosPtosAgregar 751,3898,0
+exec FactCatalogoServiciosPtosAgregar 752,3898,0
+exec FactCatalogoServiciosPtosAgregar 753,3898,0
+exec FactCatalogoServiciosPtosAgregar 756,3898,0
+exec FactCatalogoServiciosPtosAgregar 759,3898,0
+exec FactCatalogoServiciosPtosAgregar 760,3898,0
+exec FactCatalogoServiciosPtosAgregar 762,3898,0
+exec FactCatalogoServiciosPtosAgregar 763,3898,0
+exec FactCatalogoServiciosPtosAgregar 764,3898,0
+exec FactCatalogoServiciosPtosAgregar 765,3898,0
+exec FactCatalogoServiciosPtosAgregar 766,3898,0
+exec FactCatalogoServiciosPtosAgregar 767,3898,0
+exec FactCatalogoServiciosPtosAgregar 768,3898,0
+exec FactCatalogoServiciosPtosAgregar 769,3898,0
+exec FactCatalogoServiciosPtosAgregar 769,3898,0
+exec FactCatalogoServiciosPtosAgregar 770,3898,0
+exec FactCatalogoServiciosPtosAgregar 771,3898,0
+exec FactCatalogoServiciosPtosAgregar 772,3898,0
+exec FactCatalogoServiciosPtosAgregar 774,3898,0
+exec FactCatalogoServiciosPtosAgregar 775,3898,0
+exec FactCatalogoServiciosPtosAgregar 776,3898,0
+exec FactCatalogoServiciosPtosAgregar 777,3898,0
+exec FactCatalogoServiciosPtosAgregar 778,3898,0
+exec FactCatalogoServiciosPtosAgregar 779,3898,0
+exec FactCatalogoServiciosPtosAgregar 780,3898,0
+exec FactCatalogoServiciosPtosAgregar 783,3898,0
+exec FactCatalogoServiciosPtosAgregar 784,3898,0
+exec FactCatalogoServiciosPtosAgregar 785,3898,0
+exec FactCatalogoServiciosPtosAgregar 786,3898,0
+exec FactCatalogoServiciosPtosAgregar 787,3898,0
+exec FactCatalogoServiciosPtosAgregar 788,3898,0
+exec FactCatalogoServiciosPtosAgregar 789,3898,0
+exec FactCatalogoServiciosPtosAgregar 790,3898,0
+exec FactCatalogoServiciosPtosAgregar 793,3898,0
+exec FactCatalogoServiciosPtosAgregar 794,3898,0
+exec FactCatalogoServiciosPtosAgregar 796,3898,0
+exec FactCatalogoServiciosPtosAgregar 797,3898,0
+exec FactCatalogoServiciosPtosAgregar 798,3898,0
+exec FactCatalogoServiciosPtosAgregar 799,3898,0
+exec FactCatalogoServiciosPtosAgregar 800,3898,0
+exec FactCatalogoServiciosPtosAgregar 801,3898,0
+exec FactCatalogoServiciosPtosAgregar 807,3898,0
+exec FactCatalogoServiciosPtosAgregar 808,3898,0
 go
-exec RetornaFechaServidorSQL 
+exec AuditoriaAgregarV 4768,'M',3898,'FactCatalogoServicios                             ',610,'HGJ0176                       ','87185 ESTUDIOS72918104                                                                              '
 go
-exec AtencionesModificar '18:00','2023-04-14 00:00:00',1,24157,458497,3,NULL,NULL,NULL,NULL,NULL,NULL,1,12,10,NULL,3,'16:29','2023-04-14 00:00:00',NULL,34,164,159,252,NULL,458497,2,4792,3,1,0,39517,3
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,26
 go
-exec AuditoriaAgregarV 4792,'M',458497,'Atenciones                                        ',103,'PRUEBA01                      ','                                                                                                    '
+exec sp_reset_connection
 go
-exec AtencionesDatosAdicionalesModificar 458497,'CASERIO LA LAGUNA',NULL,NULL,NULL,0,16783900,'071','7',NULL,1,NULL,8449,NULL,NULL,NULL,NULL,NULL,NULL,'000000980',NULL,0
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,12
 go
-exec AtencionesDiagnosticosEliminarXIdAtencion 458497
+exec sp_reset_connection
 go
-declare @p4 int
-set @p4=126032
-exec AtencionesDiagnosticosAgregar 101,1,3920,@p4 output,458497,NULL,0,0,4792,NULL
-select @p4
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,18
 go
-exec AtencionesEpisodiosDetalleSeleccionarXpaciente 24157
+exec sp_reset_connection
 go
-exec AtencionesEpisodiosCabeceraSeleccionarPorId 24157
+exec FactCatalogoServiciosHospSeleccionarPorId 158802
 go
-exec AtencionesEpisodiosCabeceraModificar 24157,7,'2023-04-14 00:00:00','2023-04-14 00:00:00',1
+exec FactCatalogoServiciosHospModificar 158802,50.8300,3898,18,1,0,0
 go
-exec AtencionesDiagnosticosSeleccionarPorAtencion 458497,1
+exec sp_reset_connection
 go
-exec RetornaFechaServidorSQL 
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,4
 go
-exec ParametrosSeleccionarPorId 273
+exec sp_reset_connection
 go
-exec atencionesCESeleccionarPorId 458497
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,25
 go
-exec ParametrosSeleccionarPorId 273
+exec sp_reset_connection
 go
-exec atencionesCEModificar 458497,23183,NULL,'2023-04-14 18:00:00','Lopez CORREA MARIO STIVEN','TERAPIA FISICA 3',252,'motivo..','clinico...','(K29.0-P -Gastritis aguda hemorragica) 
-¨',NULL,NULL,NULL,'2023-04-14 16:29:00',4792,'34',NULL,NULL,NULL,NULL,'2023-03-14 07:46:00',4203,NULL,NULL,NULL,NULL,NULL,NULL,98,4792
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,16
 go
-exec AuditoriaAgregarV 4792,'M',458497,'AtencionesCE                                      ',103,'PRUEBA01                      ','IdAtencion: 458497(desde Atención)                                                                  '
+exec sp_reset_connection
 go
-exec PacientesDatosAdicionalesModificar 24157,'romel otros....','romel aler....','romel obst....','romel quir...','romel familiares...','romel pato...',4792
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,20
 go
-exec RetornaFechaServidorSQL 
+exec sp_reset_connection
 go
-exec AuditoriaAgregarV 4792,'M',458497,'RecetaCabecera                                    ',103,'PRUEBA01                      ','() Paciente : CUBAS ALEJANDRIA JOSE                                                                 '
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,11
 go
-exec RecetaDetalleEliminar 0,4792
+exec sp_reset_connection
 go
-exec RecetaDetalleEliminar 0,4792
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,1
 go
-exec RecetaDetalleEliminar 0,4792
+exec sp_reset_connection
 go
-exec RecetaDetalleEliminar 0,4792
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,24
 go
-exec RecetaDetalleEliminar 0,4792
+exec sp_reset_connection
 go
-exec RecetaDetalleEliminar 0,4792
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,23
 go
-exec RecetaDetalleEliminar 0,4792
+exec sp_reset_connection
 go
-exec RecetaDetalleEliminar 0,4792
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,22
 go
-exec ParametrosSeleccionarPorId 245
+exec sp_reset_connection
 go
-exec FacturacionCuentasAtencionxIdCuentaAtencion 0,458497
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,19
 go
-exec FacturacionCuentasAtencionPtosEliminarXcuenta 458497
+exec sp_reset_connection
 go
-exec FacturacionServicioFinanciamientosConsultarXIdCuentaAtencion 458497
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,21
 go
-exec FacturacionCuentasAtencionPtosXIdCuenta 458497
+exec sp_reset_connection
 go
-exec FacturacionCuentasAtencionPtosActualizar 1,458497,6,8.3900,0.0000,0.0000
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,9
 go
-exec FacturacionfarmMovimientoVentasConsultarXIdCuentaAtencion 458497
+exec sp_reset_connection
 go
-exec FacturacionCajaComprobantesPagoConsultarXIdCuentaAtencion 458497
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,2
 go
-exec FacturacionReembolsosXcuentaAtencion 458497
+exec sp_reset_connection
 go
-exec FacturacionCuentasAtencionActualizaImportes 458497,0.0000,8.3900,0.0000,8.3900
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,3
 go
-exec ParametrosSeleccionarPorId 273
+exec sp_reset_connection
 go
-exec ParametrosSeleccionarPorId 273
-go
-exec SisFuaAtencionSeleccionarPorId 458497
-go
-exec ServiciosAtenSimultaneaFuaXcorrelativo 0
-go
-exec ServiciosAtenSimultaneaFuaElimXatencion 0,458497
-go
-exec ServiciosAtenSimultaneaMovXcorrelativo 0,0
-go
-exec ServiciosAtenSimultaneaFuaAgregar 0,458497,3920,3,1,NULL,''
-go
-exec ListarOtrosProcedimientos 458497
-go
-exec AtencionesSeleccionarCEPorCuentaPorHistoriaPorApellidosPorServicio ' WHERE dbo.Atenciones.IdCuentaAtencion=458497      and dbo.Atenciones.IdServicioIngreso=252      and dbo.Atenciones.idTipoServicio=1  and dbo.Atenciones.esPacienteExterno<>1 order by Atenciones.FechaIngreso asc, Atenciones.HoraIngreso asc, Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre'
-go
-exec ServiciosSeleccionarXidentificador 252
-go
-exec atencionesCExServicio 252,'2023-04-14 00:00:00'
-go
-exec AtencionesParaAtencionPagantesDelMedico '2023-04-14 00:00:00',252
+exec CatalogoServiciosHospSeleccionarXidProductoIdTipoFinanciamiento 3898,14
 go

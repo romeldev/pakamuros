@@ -258,17 +258,17 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdSignoVital}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdEvolucion}`
                 const { data } = await this.form.submit(method, url)
-                return
+                // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Evolucion Registrados!')
+                    this.$toast('success', 'Evolucion Registrada!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Evolucion Actualizados!')
+                    this.$toast('success', 'Evolucion Actualizada!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Evolucion Eliminados!')
+                    this.$toast('info', 'Evolucion Eliminada!')
                     this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
                 }
 

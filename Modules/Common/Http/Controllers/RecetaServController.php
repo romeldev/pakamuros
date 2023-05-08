@@ -17,7 +17,7 @@ class RecetaServController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'IdAtencion' => 'required',
-            'IdEvolucion' => 'nullable|required',
+            'IdEvolucion' => 'nullable',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 

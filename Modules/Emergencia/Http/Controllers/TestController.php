@@ -13,6 +13,7 @@ use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\RecetaDetalleFarm;
+use App\SIGH\Models\Common\RecetaFarm;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -38,21 +39,35 @@ use Modules\Enfermeria\Models\SignoVital;
 
 use Goutte\Client;
 use Maatwebsite\Excel\Facades\Excel;
+use Modules\ConsultaExterna\Models\AtencionTerapia;
+use Modules\ConsultaExterna\Models\AtencionTerapiaDetalle;
+use Modules\ConsultaExterna\Models\TerapiaSesion;
 use Modules\Enfermeria\Models\NandaClase;
 use Modules\Enfermeria\Models\NicCampo;
 use Modules\Enfermeria\Models\NocClase;
+use PHPExcel_IOFactory;
 use Symfony\Component\HttpClient\HttpClient;
 
 use phpseclib\Net\SSH2;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // $clases = NandaClase::with(['NandaDiagnosticos.Diagnostico', 'Diagnosticos'])->get();
-        // dd($clases->toArray());
 
-        $nocClases = NocClase::get();
+        $spreadsheet = IOFactory::load('C:/laragon/www/FormatoPrueba.xlsx');
+
+        $hoja1 = $spreadsheet->getSheet(0);
+
+        $hoja1->setCellValue('nombre', 'Romel Diaz Ramos');
+        $hoja1->setCellValue('edad', '27 años');
+
+        // Guardar cambios en el archivo
+        $writer = new Xlsx($spreadsheet);
+        $writer->save( __DIR__. '\\MiFua.xlsx');
+        dd('ok');
     }
 
 
@@ -62,30 +77,6 @@ class TestController extends Controller
         return is_numeric($num);
     }
 
-    public function examenesImagens()
-    {
-
-        $this->crearOrdenServicio(
-            $atencion->IdCuenta,
-            $servicio->IdProducto,
-            $atencion->IdServicioIngreso
-        );
-               // $itemsCpt = ItemCpt::with([
-        //     'ItemGrupo',
-        //     'Item',
-        //     'Grupo',
-        //     'ProductoCpt',
-        // ])->where('idProductoCpt', 3278)->get();
-        // dd($itemsCpt->toArray());
-
-        // $resultados = ResultadoItem::with([
-        //     'ItemCpt',
-        // ])->where([
-        //     'idOrden' => 78353,
-        //     'idProductoCpt' => 3278,
-        // ])->get();
-        // dd($resultados->toArray());
-    }
 
     public function crearOrdenServicio($IdCuenta, $IdProducto, $IdServicioPaciente)
     {

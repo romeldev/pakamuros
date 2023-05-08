@@ -20,7 +20,6 @@ export default [
         name: "ce.triajes",
         component: require('./views/triajes.vue').default,
     },
-
     {
         path: "/spa/externa/atenciones",
         name: "externa.atenciones",
@@ -67,6 +66,16 @@ export default [
                 name: "externa.atencion.diagnosticos",
                 component: require('@moduleCE/views/atencion/diagnosticos').default,
             },
-        ]
+            {
+                path: "terapias",
+                name: "externa.atencion.terapias",
+                component: require('@moduleCE/views/atencion/terapias').default,
+            },
+        ],
+    },
+    {
+        path: "/spa/externa/terapias-ordenes",
+        name: "externa.terapias",
+        component: require('@moduleCE/views/terapias-ordenes').default,
     },
 ];

@@ -20,6 +20,9 @@ export default {
 
         interconsultas: [],
         interconsultasLoaded: false,
+
+        terapias: [],
+        terapiasLoaded: false,
     },
 
     getters: {
@@ -66,6 +69,11 @@ export default {
             state.consultaLoaded = true
         },
 
+        SET_TERAPIAS: (state, value) => {
+            state.terapias = value
+            state.terapiasLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -85,6 +93,9 @@ export default {
 
             state.consulta = {}
             state.consultaLoaded = false
+
+            state.terapias = []
+            state.terapiasLoaded = false
         },
     },
 
@@ -154,6 +165,19 @@ export default {
             })
         },
 
+        fetchTerapias({ state, dispatch, commit }) {
+            return new Promise((resolve, reject) => {
+                axios.get(`/externa/terapias-planes?IdAtencion=${state.IdAtencion}`)
+                .then( ({data}) => {
+                    commit('SET_TERAPIAS', data.data)
+                    resolve(data.data)
+                }, error => {
+                    console.error('fetchTerapias', error.message)
+                    reject([])
+                })
+            })
+        },
+
 
         // GET DE DATOS
 
@@ -194,6 +218,14 @@ export default {
                 return state.consulta
             }else {
                 return dispatch('fetchConsulta')
+            }
+        },
+
+        getTerapias({dispatch, state}) {
+            if(state.terapiasLoaded) {
+                return state.terapias
+            }else {
+                return dispatch('fetchTerapias')
             }
         },
     },

@@ -1,20 +1,47 @@
 <template>
-    <v-card class="mx-auto mt-3" outlined tile flat width="360">
-        <AppMovil />
-    </v-card>
-
-    
+  <table border="1">
+    <tr>
+        <td>uno</td>
+        <td>dos</td>
+        <td>tres</td>
+    </tr>
+    <tr>
+        <td>uno</td>
+        <td>
+            <table border=1>
+                <tr>
+                    <td>rojo</td>
+                    <td>verde</td>
+                    <td>azul</td>
+                </tr>
+                <tr>
+                    <td>rojo</td>
+                    <td>verde</td>
+                    <td>azul</td>
+                </tr>
+            </table>
+        </td>
+        <td>tres</td>
+    </tr>
+    <tr>
+        <td>uno</td>
+        <td>dos</td>
+        <td>tres</td>
+    </tr>
+  </table>
 </template>
 
 <script>
-import AppMovil from './AppMovil.vue'
 export default {
-    components: {
-        AppMovil,
-    },
+
 }
 </script>
 
-<style>
+<style scoped>
+    table {
+        width: 100%;
+        border-spacing: 0;
+    }
 
+   
 </style>

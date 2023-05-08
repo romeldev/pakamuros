@@ -46,6 +46,11 @@ export default [
                 name: "enfermeria.atencion.kardex",
                 component: require('@moduleEnfermeria/views/atencion/kardex').default,
             },
+            {
+                path: "kardex-recetas",
+                name: "enfermeria.atencion.kardex-recetas",
+                component: require('@moduleEnfermeria/views/atencion/kardex-recetas').default,
+            },
         ]
     },
 ];

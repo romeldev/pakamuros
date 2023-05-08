@@ -10,6 +10,7 @@ export default {
         subclasificacionesDx: [],
         puntosOrdenesMedicas: [],
         triajeValoresNormales: [],
+        tiposTerapias: [],
         loadedData: false
     },
 

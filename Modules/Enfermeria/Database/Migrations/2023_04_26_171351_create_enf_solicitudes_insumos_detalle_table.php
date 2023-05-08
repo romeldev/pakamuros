@@ -29,6 +29,6 @@ class CreateEnfSolicitudesInsumosDetalleTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('enf_solicitudes_insumos_detalle');
+        Schema::dropIfExists('enf_solicitudes_insumos_detalles');
     }
 }

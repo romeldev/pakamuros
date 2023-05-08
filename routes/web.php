@@ -93,6 +93,7 @@ Route::group(['prefix' => 'hc','namespace' => 'HC'], function () {
     });
 });
 
+Route::get('fua/{atencion}/print', 'FuaController@print');
 
 
 Route::group(['prefix' => 'buscar'], function () {

@@ -31,6 +31,8 @@
         "@fortawesome/fontawesome-free": "^5.15.1",
         "apexcharts": "^3.36.0",
         "chart.js": "^2.9.4",
+        "datatables.net-dt": "^1.13.4",
+        "datatables.net-responsive-dt": "^2.4.1",
         "moment": "^2.29.1",
         "path": "^0.12.7",
         "query-string": "^7.0.1",

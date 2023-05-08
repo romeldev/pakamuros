@@ -2,6 +2,7 @@
 
 namespace Modules\Enfermeria\Http\Controllers;
 
+use App\Services\TicketGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -20,11 +21,11 @@ class SolicitudInsumoController extends Controller
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $data = SolicitudInsumo::where('IdAtencion', $request->IdAtencion)
-            // ->with([
-            //     'Empleado',
-            //     'Estancia.Servicio',
-            //     'SolicitudInsumos',
-            // ])
+            ->with([
+                'Empleado',
+                'Estancia.Servicio',
+                'SolicitudInsumoDetalles.Producto',
+            ])
             ->orderBy('Fecha', 'desc')
             ->get();
 
@@ -76,5 +77,13 @@ class SolicitudInsumoController extends Controller
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+
+    public function ticket(SolicitudInsumo $solicitudInsumo)
+    {
+        $view = view('enfermeria::reports.solicitudInsumo.ticket', compact('solicitudInsumo'))->render();
+        // return $view;
+        return TicketGenerator::make($view, 80, 90);
     }
 }
