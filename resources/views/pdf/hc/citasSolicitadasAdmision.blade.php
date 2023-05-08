@@ -34,8 +34,8 @@
                                 <th style="font-weight: bold;" width="7%">DNI/CE.</th>
                                 <th class="border-box" width="8%">F.Finan.</th>
                                 <th class="border-box" width="8%">N° Cuenta</th>
-                                <th class="border-box" width="13%">F.Att.Previa</th>
-                                <th class="border-box" width="20%">Srv.Previo</th>
+                                <th class="border-box" width="8%">F.Att.Previa</th>
+                                <th class="border-box" width="25%">Srv.Previo</th>
                                 <th style="font-weight: bold;" width="5%">Devuelto</th>
                             </tr>
                         </thead>
@@ -52,7 +52,7 @@
                                     </td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->IdCuentaAtencion }}
                                     </td>
-                                    <td class="border-box" style="font-size: 10px;">{{ $hc->FechaIngresoFmt }}</td>
+                                    <td class="border-box" style="font-size: 10px;">{{ dateFormat($hc->FechaIngresoFmt,'Y-m-d H:i')}}</td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->ServicioIngreso }}</td>
                                     <td class="border-box" style="font-size: 10px;">{{ $hc->Devuelto }}</td>
                                 </tr>
