@@ -71,7 +71,7 @@ class SolicitadoController extends Controller
                 break;
             default:
                 $records = $query->get();
-                return Excel::download(new CitasSolicitadasExport(collect($records)), "CITAS-SOLICITADAS.xlsx");
+                return Excel::download(new CitasSolicitadasExport(collect($records),$type), "CITAS-SOLICITADAS.xlsx");
                 break;
         }
     }
