@@ -1,11 +1,16 @@
 <template>
     <div>
-        <ResourceList ref="ResourceList"
-            @click:crud="$refs.ResourceForm.open($event)"
+        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"
+            :Diagnosticos="Diagnosticos"
         />
 
-        <ResourceForm ref="ResourceForm"
-            @submited="$refs.ResourceList.updateItem($event)"
+        <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.open($event)"
+            :readMode="readMode"
+            :IdAtencion="IdAtencion"
+            :IdServicio="IdServicio"
+            :IdMedico="IdMedico"
+            :items="items"
+            :loading="loading"
         />
     </div>
 </template>
@@ -16,6 +21,18 @@ import ResourceForm from './TerapiaOrdenForm.vue'
 import ResourceList from './TerapiaOrdenList.vue'
 
 export default {
+    props: {
+        readMode: { type: Boolean, default: false },
+        IdAtencion: { type: Number },
+        IdServicio: { type: Number },
+        IdMedico: { type: Number },
+
+        items: { type: Array, default: () => [] },
+        loading: { type: Boolean, default: () => [] },
+
+        Diagnosticos: { type: Array, default: () => [] },
+    },
+
     components: {
         ResourceForm,
         ResourceList,

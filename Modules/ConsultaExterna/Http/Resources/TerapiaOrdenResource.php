@@ -16,19 +16,20 @@ class TerapiaOrdenResource extends JsonResource
     {
         return [
             'IdOrden' => $this->IdOrden,
+            'Estado' => $this->Estado,
+            'IdAtencion' => $this->IdAtencion,
+            'IdServicio' => $this->IdServicio,
+            'IdMedico' => $this->IdMedico,
+            'Fecha' => $this->Fecha,
+            'Indicaciones' => $this->Indicaciones,
+            'IdTipoTerapia' => $this->Terapia->IdTipoTerapia,
             'IdTerapia' => $this->IdTerapia,
             'Cantidad' => $this->Cantidad,
-            'Estado' => $this->Estado,
-            'FechaRegistro' => $this->TerapiaPlan->Fecha,
+            'Frecuencia' => $this->Frecuencia,
 
-            'CodigoTerapia' => $this->Terapia->Codigo,
             'Terapia' => $this->Terapia->Descripcion,
             'TipoTerapia' => $this->Terapia->TipoTerapia->Descripcion,
-
-            'NroCuenta' => $this->Atencion->IdCuenta,
-            'Paciente' => $this->Atencion->Paciente->ApellidosNombres,
-            'Cantidad' => $this->Cantidad,
-            'NroSesiones' => $this->Sesiones->count(),
+            'EstadoText' => $this->EstadoText,
         ];
     }
 }

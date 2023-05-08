@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="512" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -11,95 +11,101 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12">
-                        <v-alert text color="info" style="margin-bottom: 0px;">
-                            <b>{{ form.TipoTerapia }}:</b> {{ form.Terapia }} ({{ form.CodigoTerapia }})
-                        </v-alert>
-                    </v-col>
-
-                    <v-col cols="12" sm="6">
-                        <b>F.Registro:</b> {{ form.Info.FechaRegistro? $moment(form.Info.FechaRegistro).format('DD/MM/YYYY HH:mm A'): '' }} <br>
-                        <b>Paciente:</b> {{ form.Info.Paciente?.ApellidosNombres }} <br>
-                        <b>Diagnósticos:</b> <br>
+                    <!-- Diagnosticos -->
+                    <!-- <v-col cols="12">
                         <ul>
-                            <li v-for="(dx, key) in form.Info.Diagnosticos" :key="key">
-                                {{ dx.CodigoDiagnostico }} - {{ dx.Descripcion }}
+                            <b>DX:</b>
+                            <li v-for="(dx, key) in Diagnosticos" :key="key">
+                                <i>
+                                    {{ dx.Codigo }} - {{ dx.Diagnostico }} ({{dx.SubClasificacionDx}})
+                                </i>
                             </li>
                         </ul>
-                    </v-col>
+                    </v-col> -->
 
-                    <v-col cols="12" sm="6">
-                        <b>Medico:</b> {{ form.Info.Medico?.ApellidosNombres }} <br>
-                        <b>Indicaciones:</b> <br>
-                        {{ form.Info.Indicaciones }}
-                        <br>
-                        <b>Progreso:</b> {{ form.Sesiones.length }}/{{ form.Cantidad}}
-                    </v-col>
-                </v-row>
-
-                <v-row>
-                    <!-- Estado -->
-                    <v-col cols="6">
-                        <v-select dense outlined
-                            :items="tiposEstados"
-                            label="Estado"
-                            v-model="form.Estado"
-                            hide-details="auto"
-                            :error="form.errors.has('Estado')"
-                            :error-messages="form.errors.get('Estado')"
-                        ></v-select>
-                    </v-col>
-
-                    <!-- Evolucion -->
-                    <v-col cols="6">
-                        <v-select dense outlined
-                            :items="tiposEvoluciones"
-                            label="Evolucion"
-                            v-model="form.Evolucion"
-                            hide-details="auto"
-                            :error="form.errors.has('Evolucion')"
-                            :error-messages="form.errors.get('Evolucion')"
-                        ></v-select>
-                    </v-col>
-
-                    <!-- Observacion -->
+                    <!-- Fecha -->
                     <v-col cols="12">
-                        <v-textarea dense outlined rows="2"
-                            label="Observacion"
-                            v-model="form.Observacion"
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            label="Fecha"
+                            v-model="form.Fecha"
                             hide-details="auto"
-                            :error="form.errors.has('Observacion')"
-                            :error-messages="form.errors.get('Observacion')"
+                            :error="form.errors.has('Fecha')"
+                            :error-messages="form.errors.get('Fecha')"
+                            readonly
+                        ></v-text-field>
+                    </v-col>
+
+                    <!-- TipoTerapia -->
+                    <v-col cols="12">
+                        <v-select dense outlined
+                            :items="meta.tiposTerapias"
+                            item-value="IdTipoTerapia"
+                            item-text="Descripcion"
+                            label="Tipo de terapia"
+                            v-model="form.IdTipoTerapia"
+                            hide-details="auto"
+                            :error="form.errors.has('IdTipoTerapia')"
+                            :error-messages="form.errors.get('IdTipoTerapia')"
+                            @change="form.IdTerpia=null"
+                        ></v-select>
+                    </v-col>
+
+                    <!-- IdTerapia -->
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined
+                            :items="meta.terapias.filter(x => x.IdTipoTerapia==form.IdTipoTerapia)"
+                            item-value="IdTerapia"
+                            item-text="Descripcion"
+                            label="Terapia/Procedimiento"
+                            v-model="form.IdTerapia"
+                            hide-details="auto"
+                            :error="form.errors.has('IdTerapia')"
+                            :error-messages="form.errors.get('IdTerapia')"
+                        ></v-autocomplete>
+                    </v-col>
+
+                    <!-- Frecuencia -->
+                    <v-col cols="12">
+                        <v-text-field dense outlined
+                            label="Frecuencia"
+                            v-model="form.Frecuencia"
+                            hide-details="auto"
+                            :error="form.errors.has('Frecuencia')"
+                            :error-messages="form.errors.get('Frecuencia')"
+                        ></v-text-field>
+                    </v-col>
+
+                    <!-- Cantidad -->
+                    <v-col cols="12">
+                        <v-text-field dense outlined
+                            label="Número de sesiones"
+                            v-model="form.Cantidad"
+                            hide-details="auto"
+                            :error="form.errors.has('Cantidad')"
+                            :error-messages="form.errors.get('Cantidad')"
+                        ></v-text-field>
+                    </v-col>
+
+                    <!-- Indicaciones -->
+                    <v-col cols="12">
+                        <v-textarea dense outlined rows="5"
+                            label="Indicaciones"
+                            v-model="form.Indicaciones"
+                            hide-details="auto"
+                            :error="form.errors.has('Indicaciones')"
+                            :error-messages="form.errors.get('Indicaciones')"
                         ></v-textarea>
                     </v-col>
-
-                    <v-col cols="12" class="d-flex pt-0 mb-3">
-                        <v-spacer></v-spacer>
-                        <v-btn small text color="success" @click="onSubmit()" :loading="saving">Actualizar datos</v-btn>
-                    </v-col>
-
                 </v-row>
-                    <Sesiones
-                        :IdOrden="form.IdOrden"
-                        :items="form.Sesiones"
-                        @update:items="handleUpdateSesiones"
-                    />
             </v-card-text>
             <v-card-actions>
-                <v-btn color="info"
-                    @click="onPrint()" icon
-                    title="Imprimir hora de terapia"
-                    v-if="form.IdOrden"
-                >
-                    <v-icon>mdi-printer</v-icon>
-                </v-btn>
-
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
                     v-if="action=='create'"
                     :loading="saving"
-                >Registrar</v-btn>
+                >Guardar</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"
@@ -116,17 +122,15 @@
 </template>
 
 <script>
-import Sesiones from './../TerapiaSesion/Index.vue'
 export default {
     props: {
         readMode: { type: Boolean, default: false },
+        Diagnosticos: { type: Array, default: () => [] },
     },
-    components: {
-        Sesiones,
-    },
+
     data() {
         return {
-            icon: 'mdi-file-document-outline',
+            icon: 'mdi-gymnastics',
             title: 'ORDEN DE TERAPIA',
             dialog: false,
             saving: false,
@@ -140,35 +144,28 @@ export default {
 
             form: new Form({
                 IdOrden: null,
-                IdPlan: null,
+                Estado: 1, // REGISTRADO
+                IdAtencion: null,
+                IdServicio: null,
+                IdMedico: null,
+                Fecha: null,
+                Indicaciones: null,
+
+                IdTipoTerapia: null,
                 IdTerapia: null,
                 Cantidad: null,
-                CodigoTerapia: null,
-                Terapia: null,
-                TipoTerapia: null,
-                Info: {},
-                Sesiones: [],
-
-                Estado: null,
-                Evolucion: null,
-                Observacion: null,
+                Frecuencia: null,
             }),
 
             index: null,
             action: null,
 
-            tiposEstados: [
-                { value: 1, text: 'REGISTRADO' },
-                // { value: 2, text: 'INICIADO' },
-                { value: 3, text: 'FINALIZADO' },
-                // { value: 4, text: 'CANCELADO' },
-            ],
-
-            tiposEvoluciones: [
-                { value: 1, text: 'FAVORABLE' },
-                { value: 2, text: 'ESTACIONARIO' },
-                { value: 3, text: 'DESFAVORABLE' },
-            ],
+            meta: {
+                tiposTerapias: [],
+                terapias: [],
+            },
+            loadingMeta: false,
+            loadedMeda: false,
         }
     },
 
@@ -185,22 +182,27 @@ export default {
     },
 
     methods: {
-        handleUpdateSesiones(data) {
-            // console.log('handleUpdateSesiones', data)
-            this.$emit('submited', { action: 'edit', item: this.form.data(), index: this.index })
-        },
+
 
         async open({action='create', item=null, index=null}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
+            if(action==='create'){
+                this.form.IdAtencion = item.IdAtencion
+                this.form.IdServicio = item.IdServicio
+                this.form.IdMedico = item.IdMedico
+                this.form.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm')
+            }else{
+                const itemTmp = JSON.parse(JSON.stringify(item))
+                itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
+                this.form.fill(itemTmp)
+            }
 
-
-            this.loading = true
-            const { data } = await axios.get(`${this.apiResource}/${item.IdOrden}`)
-            this.loading = false
-            this.form.fill(data.data)
+            if(!this.loadedMeta){
+                await this.getMeta()
+            }
         },
 
         close(){
@@ -212,25 +214,50 @@ export default {
             this.dialog = false
         },
 
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaTerapiaForm',
+                }
+                const {data} = await axios.get(`/externa/common`, {params})
+                this.meta = data
+                this.loadedMeta = true
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los datos meta')
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+
         async onSubmit() {
             try {
                 this.saving = true
                 this.form.clear()
-                const method = 'PUT'
-                const url = `${this.apiResource}/${this.form.IdOrden}`
+
+                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdOrden}`
                 const { data } = await this.form.submit(method, url)
-                this.$toast('success', 'Informacion actualizada!')
-                this.$emit('submited', { action: 'edit', item: data.data, index: this.index })
+                // return
+                if( this.action== 'create'){
+                    this.$toast('success', 'Terapia registrada!')
+                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                }else if( this.action== 'edit'){
+                    this.$toast('success', 'Terapia actualizada!')
+                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                }else if( this.action== 'delete'){
+                    this.$toast('info', 'Terapia eliminada!')
+                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                }
+                this.$emit('submited', { item: data.data })
+                this.close()
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
             }
         },
-
-        onPrint(){
-            window.open(`/externa/terapias-ordenes/${this.form.IdOrden}/report`,'_blank');
-        }
     }
 }
 </script>

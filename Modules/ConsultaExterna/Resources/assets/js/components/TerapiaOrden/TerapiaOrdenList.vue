@@ -1,216 +1,172 @@
 <template>
     <v-card outlined>
-       <v-card-title>
+        <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-            <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
-                <v-icon >mdi-magnify</v-icon>
-            </v-btn>
+
             <v-spacer></v-spacer>
-        </v-card-title>
-
+            <v-btn rounded class="ml-3" x-small color="primary"
+                @click="clickCrud('create')"
+                v-if="!readMode"
+            >
+                <v-icon small left>mdi-plus</v-icon> Nuevo
+            </v-btn>
+        </v-card-subtitle>
         <v-card-text class="pa-0">
-            <v-row class="pa-3 mb-3">
-                <!-- Fecha -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense clearable outlined
-                        type="date"
-                        label="Fecha"
-                        v-model="form.Fecha"
-                        hide-details="auto"
-                        :error="form.errors.has('Fecha')"
-                        :error-messages="form.errors.get('Fecha')"
-                        @change="getData()"
-                    ></v-text-field>
-                </v-col>
-
-                <!-- IdServicio -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-select dense outlined clearable
-                        :items="tiposTerapias"
-                        label="Tipo de terapia"
-                        v-model="form.IdServicio"
-                        hide-details="auto"
-                        :error="form.errors.has('IdServicio')"
-                        :error-messages="form.errors.get('IdServicio')"
-                        @change="getData()"
-                    ></v-select>
-                </v-col>
-
-                <!-- BuscarTexto / BuscarPor -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense outlined
-                        type="search"
-                        placeholder="Buscar filtro"
-                        v-model="form.BuscarTexto"
-                        hide-details="auto"
-                        :error="form.errors.has('BuscarTexto')"
-                        :error-messages="form.errors.get('BuscarTexto')"
-                        @search="getData()"
-                        class="input-prepend"
-                    >
-                        <template #prepend>
-                            <div style="width: 150px;">
-                                <v-select dense outlined
-                                    :items="filtros"
-                                    placeholder="Filtro"
-                                    v-model="form.BuscarPor"
-                                    hide-details="auto"
-                                    :error="form.errors.has('BuscarPor')"
-                                    :error-messages="form.errors.get('BuscarPor')"
-                                    @search="getData()"
-                                ></v-select>
-                            </div>
-                        </template>
-                    </v-text-field>
-                </v-col>
-            </v-row>
-
-            <v-data-table
+            <v-data-table dense
                 :headers="headers"
                 :items="items"
-                :loading="loading"
-                disable-sort
                 disable-filtering
                 disable-pagination
+                disable-sort
                 hide-default-footer
-                mobile-breakpoint="0"
+                :loading="loading"
             >
-                <template v-slot:[`item.Progreso`]="{ item }" >
-                    {{ item.NroSesiones }} / {{ item.Cantidad }}
-                </template>
-
-                <template v-slot:[`item.FechaRegistro`]="{ item }" >
-                    {{ item.FechaRegistro | moment('DD/MM/YYYY HH:mm') }}
+                <template v-slot:[`item.Fecha`]="{ item }" >
+                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn x-small rounded outlined
-                        color="info"
-                        @click="clickCrud('show', item, index)"
-                    >
-                        Ver
-                    </v-btn>
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small
+                                v-bind="attrs"
+                                v-on="on"
+                            >
+                                 <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list dense>
+                            <v-list-item @click="clickCrud('show', item, index )">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-eye</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Ver</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-pencil</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Editar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
+                                <v-list-item-icon>
+                                    <v-icon color="error">mdi-delete</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Eliminar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="onPrint(item)">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-printer</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Imprimir</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
                 </template>
             </v-data-table>
         </v-card-text>
-
-        <v-card-actions>
-            <div style="width: 120px;">
-                <v-select dense outlined
-                    v-model="form.itemsPerPage"
-                    :items="[10, 25, 50, 100]"
-                    label="Item por pagina"
-                    hide-details="auto"
-                    @change="getData()"
-                ></v-select>
-            </div>
-            <v-pagination class="mx-auto"
-                v-model="form.page"
-                :length="pageCount"
-                total-visible="7"
-                @input="getData(false)"
-            ></v-pagination>
-        </v-card-actions>
     </v-card>
 </template>
 
 <script>
 export default {
+    props: {
+        readMode: { type: Boolean, default: false },
+        IdAtencion: { type: Number },
+        IdServicio: { type: Number },
+        IdMedico: { type: Number },
+        items: { type: Array, default: () => [] },
+        loading: { type: Boolean },
+    },
+
     data() {
         return {
-            icon: 'mdi-file-document-outline',
-            title: 'ORDENES DE TERAPIAS',
-            loading: false,
+            icon: 'mdi-gymnastics',
+            title: 'ORDENES DE TERAPIA',
+            // loading: false,
             apiResource: `/externa/terapias-ordenes`,
-            pageCount: 0,
-
-            form: new Form({
-                Fecha: this.$moment().format('YYYY-MM-DD'),
-                // Fecha: null,
-                BuscarPor: 'NroCuenta',
-                BuscarTexto: null,
-                IdServicio: null,
-                page: 1,
-                itemsPerPage: 10,
-            }),
-
-            filtros: [
-                { text: 'Cuenta', value: 'NroCuenta' },
-                { text: 'Orden', value: 'NroOrden' },
-                { text: 'Documento', value: 'NroDocumento' },
-                // { text: 'Historia', value: 'NroHistoriaClinica' },
-                // { text: 'Apellidos', value: 'ApellidosNombres' },
-            ],
 
             headers: [
-                { text: 'Orden', value: 'IdOrden' },
+                { text: 'ID', value: 'IdOrden' },
+                { text: 'Fecha', value: 'Fecha' },
                 { text: 'Tipo', value: 'TipoTerapia' },
-                { text: 'Terpia', value: 'Terapia' },
-                { text: 'F.Registro', value: 'FechaRegistro' },
-                { text: 'Progreso', value: 'Progreso' },
-                { text: 'Estado', value: 'Estado' },
-                { text: 'Paciente', value: 'Paciente' },
-                { text: '', value: 'actions' },
+                { text: 'Terapia', value: 'Terapia' },
+                { text: 'Estado', value: 'EstadoText' },
+                { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
-            items: [],
+            // items: [],
+
+            form: new Form({
+
+            })
         }
     },
 
     mounted() {
-        this.getData()
-    },
-
-    computed: {
-        tiposTerapias() {
-            return []
-        }
+        // this.getData()
     },
 
     methods: {
         clickCrud(action='create', item=null, index=null){
+            if(action=='create') {
+                item = {
+                    IdAtencion: this.IdAtencion,
+                    IdServicio: this.IdServicio,
+                    IdMedico: this.IdMedico,
+                }
+
+                console.log('create', item)
+            }
             this.$emit('click:crud', {action, item, index})
         },
 
-        clearFiltro() {
-            this.form.clear()
-            this.form.reset()
-            this.getData()
-        },
-
-        async getData(resetPage=true) {
-            if(resetPage) this.form.page = 1
+        async getData() {
             try {
                 this.loading = true
                 const params = {
-                    ...this.form.data(),
-                    itemsPerPage: this.itemsPerPage,
+                    BuscarPor: 'IdAtencion',
+                    BuscarTexto: this.IdAtencion
                 }
-                const {data} = await this.form.get(`${this.apiResource}`, {params})
+                const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
-                this.pageCount = data.meta.last_page
             } catch (error) {
+                console.error(error.message)
                 this.$toast('error', error.message)
             } finally {
                 this.loading = false
             }
         },
 
-        updateItem({action, item, index}){
+        openForm(action='create', item=null, index=null) {
+            if(action=='create') {
+                item = {
+                    IdEvolucion: this.IdEvolucion
+                }
+            }
+            this.$emit('click:crud',{action, item, index})
+        },
 
-            if(action=='edit'){
-                let foundItem = this.items.find(x => x.IdOrden==item.IdOrden)
-                foundItem.Estado = item.Estado
-                foundItem.NroSesiones = item.Sesiones.length
+        updateItem({action, item, index}){
+            if(action=='create'){
+                this.items.unshift(item)
+            } else if(action=='delete'){
+                const foundIndex = this.items.findIndex(x => x.IdOrden == item.IdOrden)
+                this.items.splice(foundIndex, 1)
+            } else if(action=='edit'){
+                const foundIndex = this.items.findIndex(x => x.IdOrden == item.IdOrden)
+                this.items.splice(foundIndex, 1, item)
             }
         },
+
+        onPrint(item){
+            window.open(`/externa/terapias-ordenes/${item.IdOrden}/report`,'_blank');
+        }
     }
 }
 </script>
 
-<style scoped>
-    .input-prepend >>> .v-input__prepend-outer {
-        margin-top: 0px !important;
-    }
+<style>
+
 </style>

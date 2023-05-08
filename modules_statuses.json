@@ -15,5 +15,6 @@
     "Farmacia": true,
     "Enfermeria": true,
     "Imagenologia": true,
-    "Common": true
+    "Common": true,
+    "SIS": true
 }

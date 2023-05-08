@@ -53,9 +53,10 @@ Route::group(['prefix' => 'externa'], function () {
 
     Route::get('terapias-planes/{terapiaPlan}/report', 'TerapiaPlanController@report');
 
-    Route::get('terapias-ordenes', 'TerapiaOrdenController@index');
-    Route::get('terapias-ordenes/{terapiaOrden}', 'TerapiaOrdenController@show');
-    Route::put('terapias-ordenes/{terapiaOrden}', 'TerapiaOrdenController@update');
+
+    Route::apiResource('terapias-ordenes', 'TerapiaOrdenController')->parameters([
+        'terapias-ordenes' => 'terapiaOrden'
+    ]);
     Route::get('terapias-ordenes/{terapiaOrden}/report', 'TerapiaOrdenController@report');
 
     Route::apiResource('terapias-sesiones', 'TerapiaSesionController')->parameters([

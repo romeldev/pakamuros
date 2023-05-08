@@ -22,10 +22,16 @@ class TerapiaOrdenRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'IdOrden' => 'required',
-            'Estado' => 'required',
-            // 'Evolucion' => 'required',
-            // 'Observacion' => 'required',
+            'IdAtencion' => 'required|integer',
+            'IdServicio' => 'required|integer',
+            'IdMedico' => 'required|integer',
+            'Fecha' => 'required|date',
+            'Estado' => 'required|integer',
+
+            'IdTerapia' => 'required|integer',
+            'Cantidad' => 'required|integer',
+            'Frecuencia' => 'required',
+            'Indicaciones' => 'required',
         ];
 
         return $rules;

@@ -21,6 +21,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
 use Modules\Emergencia\Models\Interconsulta;
 use Modules\Emergencia\Models\Triaje;
+use Modules\SIS\Models\FuaAtencion;
 
 class Atencion extends ModelSIGH {
 
@@ -191,6 +192,46 @@ class Atencion extends ModelSIGH {
     {
         $this->attributes['IdCuentaAtencion'] = $value;
     }
+
+    public function fuaAtencion()
+    {
+        return $this->hasOne(FuaAtencion::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function fuaAtencionDias()
+    {
+        return $this->hasMany(FuaAtencionDia::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function fuaAtencionFuas()
+    {
+        return $this->hasOne(FuaAtencionFuas::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    // insumos
+    public function fuaAtencionInss()
+    {
+        return $this->hasMany(FuaAtencionIns::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    // medicamentos
+    public function FuaAtencionMeds()
+    {
+        return $this->hasMany(FuaAtencionMed::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    // medicamentos
+    public function FuaAtencionPros()
+    {
+        return $this->hasMany(FuaAtencionPro::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    // contexto?
+    public function FuaAtencionSmis()
+    {
+        return $this->hasMany(FuaAtencionSmi::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
 
     public function movimientoHistoriaClinia()
     {
@@ -544,7 +585,7 @@ class Atencion extends ModelSIGH {
         ;
     }
 
-    
+
 
     public function financiamientoGeneraPago()
     {

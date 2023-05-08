@@ -15,10 +15,18 @@ class CreateCeTerapiasOrdenesTable extends Migration
     {
         Schema::create('ce_terapias_ordenes', function (Blueprint $table) {
             $table->id('IdOrden');
-            $table->foreignId('IdPlan')->constrained('ce_terapias_planes', 'IdPlan');
+
+            $table->foreignId('IdAtencion');
+            $table->foreignId('IdServicio')->nullable();
+            $table->foreignId('IdMedico');
+            $table->datetime('Fecha');
+            $table->integer('Estado');
+
             $table->foreignId('IdTerapia')->constrained('ce_terapias', 'IdTerapia');
             $table->integer('Cantidad');
-            $table->integer('Estado')->nullable();
+            $table->text('Frecuencia');
+            $table->text('Indicaciones')->nullable();
+
             $table->integer('Evolucion')->nullable();
             $table->text('Observacion')->nullable();
         });

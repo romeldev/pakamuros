@@ -4,6 +4,8 @@ namespace Modules\ConsultaExterna\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\Servicio;
 
 class TerapiaOrden extends ModelBase {
 
@@ -25,28 +27,56 @@ class TerapiaOrden extends ModelBase {
     const EVOLUCION_DESFAVORABLE = 3;
 
     protected $fillable = [
-        'IdPlan',
+        'IdAtencion',
+        'IdServicio',
+        'IdMedico',
+        'Fecha',
+        'Estado',
+
         'IdTerapia',
         'Cantidad',
-        'Estado',
+        'Frecuencia',
+        'Indicaciones',
+
         'Evolucion',
         'Observacion',
     ];
 
+
     protected $casts = [
-        'IdPlan' => 'integer',
+        'IdAtencion' => 'integer',
+        'IdServicio' => 'integer',
+        'IdMedico' => 'integer',
+        'Fecha' => 'datetime',
+        'Estado' => 'integer',
+
         'IdTerapia' => 'integer',
         'Cantidad' => 'integer',
-        'Estado' => 'integer',
+
         'Evolucion' => 'integer',
     ];
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function servicio()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
+    }
+
+    public function medico()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico')->withDefault();
+    }
 
     public static function tiposEstados()
     {
         return collect([
             (object) [ 'value' => self::ESTADO_REGISTRADO, 'text' => 'REGISTRADO' ],
             (object) [ 'value' => self::ESTADO_INICIADO, 'text' => 'INICIADO' ],
-            (object) [ 'value' => self::ESTADO_FINALIZADO, 'text' => 'REGISTRADO' ],
+            (object) [ 'value' => self::ESTADO_FINALIZADO, 'text' => 'FINALIZADO' ],
             (object) [ 'value' => self::ESTADO_CANCELADO, 'text' => 'CANCELADO' ],
         ]);
     }
@@ -72,39 +102,36 @@ class TerapiaOrden extends ModelBase {
         return $item? $item->text: '';
     }
 
-    public function terapiaPlan()
-    {
-        return $this->belongsTo(TerapiaPlan::class, 'IdPlan', 'IdPlan');
-    }
-
-    public function atencion()
-    {
-        return $this->hasOneThrough(
-            Atencion::class,
-            TerapiaPlan::class,
-            'IdPlan',
-            'IdAtencion',
-            'IdPlan',
-            'IdAtencion'
-        );
-    }
 
     public function terapia()
     {
         return $this->belongsTo(Terapia::class, 'IdTerapia', 'IdTerapia');
     }
 
-    // public function sesiones()
-    // {
-    //     return $this->hasMany(TerapiaSesion::class,
-    //         ['IdAtencionTerapia', 'IdTerapia'],
-    //         ['IdAtencionTerapia', 'IdTerapia']
-    //     );
-    // }
-
     public function sesiones()
     {
         return $this->hasMany(TerapiaSesion::class, 'IdOrden', 'IdOrden');
+    }
+
+    public function saveData($request)
+    {
+        $this->IdAtencion = $request->IdAtencion;
+        $this->IdServicio = $request->IdServicio;
+        $this->IdMedico = $request->IdMedico;
+        $this->Fecha = $request->Fecha;
+        $this->Estado = $request->Estado;
+        $this->IdTerapia = $request->IdTerapia;
+        $this->Cantidad = $request->Cantidad;
+        $this->Frecuencia = $request->Frecuencia;
+        $this->Indicaciones = $request->Indicaciones;
+        $this->save();
+        return $this;
+    }
+
+    public function removeData()
+    {
+        $this->sesiones()->delete();
+        return $this->delete();
     }
 }
 
