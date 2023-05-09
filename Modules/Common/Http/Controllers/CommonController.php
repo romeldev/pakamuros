@@ -323,4 +323,18 @@ class CommonController extends Controller
         $data['tiposInterconsulta'] = TipoInterconsulta::displaySelect();
         return response()->json($data);
     }
+
+    public function getFua(){
+        $pdf = snappy([
+            "title" => "FICHA EVALUCIÓN ODONTOLÓGICA",
+            "page-size" => "A4",
+            "margin-top" => "0mm",
+            "margin-bottom" => "0mm",
+            "margin-right" => "0mm",
+            "margin-left" => "0mm",
+        ]);
+        $pdf->loadView('common::fua');
+        // return view('common::fua');
+        return $pdf->stream();
+    }
 }
