@@ -62,7 +62,23 @@ class SolicitudSalaOperacionResource extends JsonResource
                     'Descripcion'   => $item->producto->Nombre,
                 ];
             }),
+            'tratamientos_alt'        => $this->tratamientos_alt->map(function ($item) {
+                return (object)[
+                    'IdProducto'    => $item->IdProducto,
+                    'Codigo'        => $item->Codigo,
+                    'CodigoCIE10'   => $item->pivot->CodigoCIE10,
+                    'tipo'          => $item->pivot->tipo,
+                    'Descripcion'   => $item->Nombre,
+                ];
+            }),
+            'complicaciones'        => $this->complicaciones->map(function ($item) {
+                return (object)[
+                    'complicacion_id'   => $item->id,
+                    'Descripcion'       => strtoupper($item->descripcion),
+                ];
+            }),
             'usuario_id'            => $this->usuario_id,
+            'consecuencias_no_trat' => $this->consecuencias_no_trat,
             'observacion'           => $this->observacion,
             'created_at'            => dateFormat($this->created_at, 'Y-m-d H:i:s'),
             'updated_at'            => $this->updated_at,

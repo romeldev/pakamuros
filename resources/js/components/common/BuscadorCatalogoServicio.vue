@@ -1,6 +1,6 @@
 <template>
     <v-card flat class="d-flex">
-        <v-autocomplete dense solo :items="items" placeholder="Buscar intervención" hide-details="auto" :loading="form.busy"
+        <v-autocomplete dense solo :items="items" :placeholder="placeholder" hide-details="auto" :loading="form.busy"
             :search-input.sync="search" @change="selectItem" ref="autocomplete" return-object class="select-prepend"
             :append-outer-icon="showBtnClose ? 'mdi-close' : ''" @click:append-outer="$emit('onClose')">
             <template #prepend>

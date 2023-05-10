@@ -49,60 +49,124 @@
                         <v-radio label="ELECTIVA" :value="false" class="fix_radio"></v-radio>
                     </v-radio-group>
                 </v-col>
-                <v-col cols="6">
-                    <BuscadorDiagnostico @selected="handleDiagnostico"></BuscadorDiagnostico>
-                </v-col>
                 <v-col cols="12">
-                    <CSlimDataTable :respHeaders.sync="headerDiagnosticos" :items="form.diagnosticos" showSelect
-                        singleSelect itemKey="CodigoCIE10" :selected.sync="selectedDiag" @removed="rmDiagnostico">
-                    </CSlimDataTable>
+                    <v-tabs v-model="tab" centered dense>
+                        <v-tabs-slider></v-tabs-slider>
+                        <v-tab href="#tab-1">
+                            <v-icon v-if="form.errors.has('diagnosticos') || form.errors.has('intervenciones')" left
+                                color="error">
+                                mdi-alert</v-icon>
+                            DIAGNOSTICOS/INTERVENCIÓN
+                        </v-tab>
+                        <v-tab href="#tab-2">
+                            <v-icon v-if="form.errors.has('comorbilidades')" left color="error">mdi-alert</v-icon>
+                            COMORBILIDADES/COMPLICACIONES
+                        </v-tab>
+                    </v-tabs>
+                    <v-tabs-items v-model="tab">
+                        <v-tab-item value="tab-1">
+                            <v-row>
+                                <v-col cols="6">
+                                    <BuscadorDiagnostico @selected="handleDiagnostico"></BuscadorDiagnostico>
+                                </v-col>
+                                <v-col cols="12">
+                                    <CSlimDataTable :respHeaders.sync="headerDiagnosticos" :items="form.diagnosticos"
+                                        showSelect singleSelect itemKey="CodigoCIE10" :selected.sync="selectedDiag"
+                                        @removed="rmDiagnostico">
+                                    </CSlimDataTable>
+                                    <v-alert v-if="form.errors.has('diagnosticos')" dense type="error" outlined>
+                                        {{ form.errors.get('diagnosticos') }}
+                                    </v-alert>
+                                </v-col>
+                                <template v-if="form.diagnosticos.length > 0">
+                                    <v-col cols="6">
+                                        <BuscadorCatalogoServicio @selected="handleProducto" placeholder="Tratamiento"
+                                            ptsCarga="7,8,10,506,507,553,555,556,570,622">
+                                        </BuscadorCatalogoServicio>
+                                    </v-col>
+                                    <v-col cols="12">
+                                        <CSlimDataTable :respHeaders.sync="headerIntervenciones"
+                                            :items="form.intervenciones">
+                                            <template slot="CodigoCIE10" slot-scope="{ item, index }">
+                                                <v-select :items="form.diagnosticos" item-text="CodigoCIE10"
+                                                    item-value="CodigoCIE10"
+                                                    :error-messages="form.errors.get(`intervenciones.${index}.CodigoCIE10`)"
+                                                    v-model="item.CodigoCIE10" hide-details="auto" dense>
+                                                </v-select>
+                                            </template>
+                                            <template slot="tipo" slot-scope="{ item, index }">
+                                                <v-select :items="meta.tipos_interv"
+                                                    :error-messages="form.errors.get(`intervenciones.${index}.tipo`)"
+                                                    v-model="item.tipo" hide-details="auto" dense>
+                                                </v-select>
+                                            </template>
+                                        </CSlimDataTable>
+                                        <v-alert v-if="form.errors.has('intervenciones')" dense type="error" outlined>
+                                            {{ form.errors.get('intervenciones') }}
+                                        </v-alert>
+                                    </v-col>
+                                </template>
+                                <v-col cols="6">
+                                    <BuscadorCatalogoServicio @selected="handleTratamientoAlt"
+                                        placeholder="Tratamiento alternativo" ptsCarga="7,8,10,506,507,553,555,556,570,622">
+                                    </BuscadorCatalogoServicio>
+                                </v-col>
+                                <v-col cols="12">
+                                    <CSlimDataTable :respHeaders.sync="headerIntervenciones" :items="form.tratamientos_alt">
+                                        <template slot="CodigoCIE10" slot-scope="{ item, index }">
+                                            <v-select :items="form.diagnosticos" item-text="CodigoCIE10"
+                                                item-value="CodigoCIE10"
+                                                :error-messages="form.errors.get(`intervenciones.${index}.CodigoCIE10`)"
+                                                v-model="item.CodigoCIE10" hide-details="auto" dense>
+                                            </v-select>
+                                        </template>
+                                        <template slot="tipo" slot-scope="{ item, index }">
+                                            <v-select :items="meta.tipos_interv"
+                                                :error-messages="form.errors.get(`intervenciones.${index}.tipo`)"
+                                                v-model="item.tipo" hide-details="auto" dense>
+                                            </v-select>
+                                        </template>
+                                    </CSlimDataTable>
+                                    <v-alert v-if="form.errors.has('intervenciones')" dense type="error" outlined>
+                                        {{ form.errors.get('intervenciones') }}
+                                    </v-alert>
+                                </v-col>
+                            </v-row>
+                        </v-tab-item>
+                        <v-tab-item value="tab-2">
+                            <v-col cols="6">
+                                <BuscadorDiagnostico @selected="handleComorbilidad" placeholder="Buscar comorbilidad">
+                                </BuscadorDiagnostico>
+                            </v-col>
+                            <v-col cols="12">
+                                <CSlimDataTable :respHeaders.sync="headerDiagnosticos" :items="form.comorbilidades"
+                                    itemKey="CodigoCIE10" :selected.sync="selectedDiag" @removed="rmDiagnostico">
+                                </CSlimDataTable>
+                                <v-alert v-if="form.errors.has('comorbilidades')" dense type="error" outlined>
+                                    {{ form.errors.get('comorbilidades') }}
+                                </v-alert>
+                            </v-col>
+                            <v-col cols="6">
+                                <v-autocomplete :items="complicaciones" dense hide-details="auto" v-model="complic_selected"
+                                    append-outer-icon="mdi-plus-circle-outline" @click:append-outer="addComplicacion"
+                                    label="Buscar complicacion" outlined></v-autocomplete>
+                            </v-col>
+                            <v-col cols="12">
+                                <CSlimDataTable :respHeaders.sync="headerComplicaciones" :items="form.complicaciones"
+                                    @removed="rmComplicacion">
+                                </CSlimDataTable>
+                                <v-alert v-if="form.errors.has('complicaciones')" dense type="error" outlined>
+                                    {{ form.errors.get('complicaciones') }}
+                                </v-alert>
+                            </v-col>
+                            <v-col cols="12">
+                                <v-textarea dense outlined hide-details="auto" label="CONSECUENCIAS DE NO TRATAMIENTO"
+                                    rows="4" v-model="form.consecuencias_no_trat"
+                                    :error-messages="form.errors.get('consecuencias_no_trat')"></v-textarea>
+                            </v-col>
+                        </v-tab-item>
+                    </v-tabs-items>
                 </v-col>
-                <v-col v-if="form.errors.has('diagnosticos')" cols="12">
-                    <v-alert dense type="error" outlined>
-                        {{ form.errors.get('diagnosticos') }}
-                    </v-alert>
-                </v-col>
-                <v-col cols="6">
-                    <BuscadorDiagnostico @selected="handleComorbilidad" placeholder="Buscar comorbilidad">
-                    </BuscadorDiagnostico>
-                </v-col>
-                <v-col cols="12">
-                    <CSlimDataTable :respHeaders.sync="headerDiagnosticos" :items="form.comorbilidades"
-                        itemKey="CodigoCIE10" :selected.sync="selectedDiag" @removed="rmDiagnostico">
-                    </CSlimDataTable>
-                </v-col>
-                <v-col v-if="form.errors.has('comorbilidades')" cols="12">
-                    <v-alert dense type="error" outlined>
-                        {{ form.errors.get('comorbilidades') }}
-                    </v-alert>
-                </v-col>
-                <template v-if="form.diagnosticos.length > 0">
-                    <v-col cols="6">
-                        <BuscadorCatalogoServicio @selected="handleProducto" ptsCarga="7,8,10,506,507,553,555,556,570,622">
-                        </BuscadorCatalogoServicio>
-                    </v-col>
-                    <v-col cols="12">
-                        <CSlimDataTable :respHeaders.sync="headerIntervenciones" :items="form.intervenciones">
-                            <template slot="CodigoCIE10" slot-scope="{ item, index }">
-                                <v-select :items="form.diagnosticos" item-text="CodigoCIE10" item-value="CodigoCIE10"
-                                    :error-messages="form.errors.get(`intervenciones.${index}.CodigoCIE10`)"
-                                    v-model="item.CodigoCIE10" hide-details="auto" dense>
-                                </v-select>
-                            </template>
-                            <template slot="tipo" slot-scope="{ item, index }">
-                                <v-select :items="meta.tipos_interv"
-                                    :error-messages="form.errors.get(`intervenciones.${index}.tipo`)" v-model="item.tipo"
-                                    hide-details="auto" dense>
-                                </v-select>
-                            </template>
-                        </CSlimDataTable>
-                    </v-col>
-                    <v-col v-if="form.errors.has('intervenciones')" cols="12">
-                        <v-alert dense type="error" outlined>
-                            {{ form.errors.get('intervenciones') }}
-                        </v-alert>
-                    </v-col>
-                </template>
                 <v-col sm="4">
                     <v-autocomplete dense outlined hide-details="auto" label="CIRUJANO" v-model="form.especialista_id"
                         :items="meta.usuarios" :error-messages="form.errors.get('especialista_id')"></v-autocomplete>
@@ -159,7 +223,9 @@ export default {
         meta: [],
         selectedDiag: [],
         action: "create",
+        tab: "tab-1",
         loadingPacDetalle: false,
+        complic_selected: null,
         form: new Form({
             id: null,
             usuario_id: null,
@@ -182,7 +248,10 @@ export default {
             diagnosticos: [],
             comorbilidades: [],
             intervenciones: [],
+            complicaciones: [],
+            tratamientos_alt: [],
             observacion: null,
+            consecuencias_no_trat: "Progresión de la enfermedad",
         }),
         paciente: new Form({
             IdPaciente: null,
@@ -197,6 +266,10 @@ export default {
         }),
         headerDiagnosticos: [
             { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
+            { text: "Nombre", value: "Descripcion", sortable: false },
+            { text: "", value: "actions", sortable: false, width: "5rem" },
+        ],
+        headerComplicaciones: [
             { text: "Nombre", value: "Descripcion", sortable: false },
             { text: "", value: "actions", sortable: false, width: "5rem" },
         ],
@@ -220,6 +293,10 @@ export default {
                 return this.meta.servicios.filter(x => [2, 3, 4].includes(x.IdTipoServicio));
             }
             return [];
+        },
+        complicaciones() {
+            if (!this.meta.complicaciones || this.form.complicaciones.length === 0) return [];
+            return this.meta.complicaciones.filter(x => !this.form.complicaciones.find(y => y.value === x.value));
         }
     },
     created() {
@@ -265,6 +342,7 @@ export default {
             if (!this.metaService) return;
             if (this.meta.length != 0) return;
             const { data } = await this.fetchCQXCommon(this.metaService);
+            this.addComplicaciones(data.complicaciones);
             this.meta = data;
         },
         async fetchPacienteDatosAdicionales(paciente_id) {
@@ -381,11 +459,51 @@ export default {
             };
             this.form.intervenciones.push(temp);
         },
+        handleTratamientoAlt({ item }) {
+            //prevent duplicate
+            if (this.form.intervenciones.find((x) => x.Codigo == item.Codigo))
+                return;
+            let CodigoCIE10 = this.selectedDiag.length > 0 ? this.selectedDiag[0].CodigoCIE10 : null;
+            let temp = {
+                IdProducto: item.IdProducto,
+                Codigo: item.Codigo,
+                CodigoCIE10: CodigoCIE10,
+                Descripcion: item.Nombre,
+            };
+            this.form.tratamientos_alt.push(temp);
+        },
         rmDiagnostico(item) {
             //remove intervenciones with CodigoCIE10
             this.form.intervenciones = this.form.intervenciones.filter(
                 (x) => x.CodigoCIE10 != item.CodigoCIE10
             );
+        },
+        addComplicacion() {
+            let item = this.meta.complicaciones.find(x => x.value === this.complic_selected);
+            //remove intervenciones with CodigoCIE10
+            this.form.complicaciones.push(
+                {
+                    complicacion_id: item.value,
+                    Descripcion: item.text,
+                }
+            );
+        },
+        rmComplicacion(item) {
+            //remove intervenciones with CodigoCIE10
+            this.form.complicaciones = this.form.complicaciones.filter(
+                (x) => x.complicacion_id != item.value
+            );
+        },
+        addComplicaciones(items) {
+            if (!items) return;
+            let temps = items.map((x) => {
+                return {
+                    complicacion_id: x.value,
+                    Descripcion: x.text,
+                };
+            });
+            // console.log(this.form)
+            this.form.originalData.complicaciones = temps;
         },
         cleared() {
             this.form.clear();

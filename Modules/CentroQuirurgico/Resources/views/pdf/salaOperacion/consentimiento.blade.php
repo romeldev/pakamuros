@@ -12,7 +12,7 @@
         </tr>
     </table>
     <div>
-        <p>Establecimiento de salud <strong  class="cqx_csnmt_dotted">{{ $establecimiento->nombre }}</strong> Fecha
+        <p>Establecimiento de salud <strong class="cqx_csnmt_dotted">{{ $establecimiento->nombre }}</strong> Fecha
             <strong class="cqx_csnmt_dotted">{{ \Illuminate\Support\Carbon::now()->format('d-m-Y') }}</strong>.
         </p>
         <p>Yo <strong class="cqx_csnmt_dotted">{{ $solicitud->paciente_text }}</strong> identificado con Documento
@@ -32,12 +32,24 @@
                 class="cqx_csnmt_dotted">{{ $solicitud->intervenciones->map(function ($item) {return '(' . $item->Codigo . ') ' . $item->Descripcion;})->implode(', ') }}
             </span>.
         </p>
-        <p>Me ha informado de los riesgos, ventajas y beneficios del procedimiento, así como sobre la posibilidad de
-            tratamientos alternativos {{ str_repeat('. ', 315) }} y se ha referido a las consecuencias de no tratamiento
-            {{ str_repeat('. ', 270) }}</p>
+        <p>Me ha informado de los riesgos, ventajas y beneficios del procedimiento;
+            <span
+                class="cqx_csnmt_dotted">{{ $solicitud->complicaciones->map(function ($item) {return $item->Descripcion;})->implode(', ') }}
+            </span>
+            , así como sobre la posibilidad de
+            tratamientos alternativos
+            <span class="cqx_csnmt_dotted">
+                {{ $solicitud->tratamientos_alt->map(function ($item) {return '(' . $item->Codigo . ') ' . $item->Descripcion;})->implode(', ') }}
+            </span>
+        </p>
+        <p> y se ha referido a las consecuencias de no tratamiento;
+            <span class="cqx_csnmt_dotted">{{ $solicitud->consecuencias_no_trat }}
+            </span>
+        </p>
         <p>He realizado las preguntas que consideré oportunas, todas las cuales han sido absueltas y con respuestas que
             considero suficiente y aceptables.</p>
-        <p>Por lo tanto, <strong>en forma conciente y voluntaria doy mi consentimiento</strong> para que se me realice: <br>
+        <p>Por lo tanto, <strong>en forma conciente y voluntaria doy mi consentimiento</strong> para que se me realice:
+            <br>
             <span
                 class="cqx_csnmt_dotted">{{ $solicitud->intervenciones->map(function ($item) {return '(' . $item->Codigo . ') ' . $item->Descripcion;})->implode(', ') }}.
             </span>

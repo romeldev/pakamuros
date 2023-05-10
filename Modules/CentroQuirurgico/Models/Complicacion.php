@@ -14,9 +14,11 @@ class Complicacion extends Model
 
     public function scopeDisplaySelect($query)
     {
-        return $query->orderBy('descripcion')->get()->map(function ($row) {
-            $row->descripcion = $row->tipoComplicacion->descripcion . ' - ' . $row->descripcion;
-            return $row;
+        return $query->orderBy('descripcion')->get()->transform(function ($row) {
+            return [
+                'value' => $row->id,
+                'text' =>  $row->descripcion . ' - ' . $row->tipoComplicacion->descripcion
+            ];
         });
     }
 

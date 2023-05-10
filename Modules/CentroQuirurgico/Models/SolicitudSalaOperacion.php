@@ -2,6 +2,7 @@
 
 namespace Modules\CentroQuirurgico\Models;
 
+use App\Models\Configuracion\FactCatalogoServicios;
 use App\Models\Admision\TipoEdad;
 use App\Models\Atencion;
 use App\Models\Paciente;
@@ -35,6 +36,7 @@ class SolicitudSalaOperacion extends Model
         'grupo_sanguineo',
         'factor_rh',
         'observacion',
+        'consecuencias_no_trat',
     ];
 
     /**
@@ -94,12 +96,25 @@ class SolicitudSalaOperacion extends Model
     public function diagnosticos()
     {
         $database = $this->getConnection()->getDatabaseName();
-        return $this->belongsToMany(Diagnostico::class, $database.'.dbo.cqx_diagnostico_solicitud_sala_operacion', 'solicitud_id', 'diagnostico_id');
+        return $this->belongsToMany(Diagnostico::class, $database . '.dbo.cqx_diagnostico_solicitud_sala_operacion', 'solicitud_id', 'diagnostico_id');
     }
 
-    public function comorbilidades(){
+    public function complicaciones()
+    {
+        return $this->belongsToMany(Complicacion::class, 'cqx_complicacion_solicitud_sala_operacion', 'solicitud_id', 'complicacion_id');
+    }
+
+    public function comorbilidades()
+    {
         $database = $this->getConnection()->getDatabaseName();
-        return $this->belongsToMany(Diagnostico::class,$database.'.dbo.cqx_comorbilidad_solicitud_sala_operacion','solicitud_id','diagnostico_id');
+        return $this->belongsToMany(Diagnostico::class, $database . '.dbo.cqx_comorbilidad_solicitud_sala_operacion', 'solicitud_id', 'diagnostico_id');
+    }
+
+    public function tratamientos_alt()
+    {
+        $database = $this->getConnection()->getDatabaseName();
+        return $this->belongsToMany(FactCatalogoServicios::class, $database . '.dbo.cqx_tratamientos_alt_solicitud_sala_operacion', 'solicitud_id', 'producto_id')
+            ->withPivot('tipo','CodigoCIE10');
     }
 
     public function intervencionesPivot()
@@ -122,8 +137,9 @@ class SolicitudSalaOperacion extends Model
         return $this->belongsTo(TipoEdad::class, 'tipo_edad_id');
     }
 
-    public function seguroSis(){
-        return $this->belongsTo(SeguroSis::class, 'IdSiaSis','idNumReg');
+    public function seguroSis()
+    {
+        return $this->belongsTo(SeguroSis::class, 'IdSiaSis', 'idNumReg');
     }
 
     public function getEdadTextAttribute()
@@ -134,7 +150,7 @@ class SolicitudSalaOperacion extends Model
     public function getCamaTextAttribute()
     {
         return isset($this->cama_sgh) ? trim(implode('-', [
-            "CAMA ".$this->cama_sgh->Codigo,
+            "CAMA " . $this->cama_sgh->Codigo,
             $this->cama_sgh->servicioUbicacionActual->Nombre,
         ])) : $this->cama;
     }

@@ -9,6 +9,7 @@ use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\CentroQuirurgico\Http\Resources\PacienteCQXDatosResource;
+use Modules\CentroQuirurgico\Models\Complicacion;
 
 class CommonController extends Controller
 {
@@ -28,7 +29,7 @@ class CommonController extends Controller
         $meta['servicios'] = Servicio::orderBy('Nombre')->DisplaySelect();
         $meta['usuarios'] = User::DisplaySelect();
         $meta['tipos_interv'] = ['A', 'B', 'C', 'D'];
-        $meta['complicaciones'] = [];
+        $meta['complicaciones'] = Complicacion::DisplaySelect();
 
         return response()->json($meta);
     }

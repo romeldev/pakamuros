@@ -31,6 +31,7 @@ class CreateCqxSolicitudSalaOperacionesTable extends Migration
             $table->string("hemoglobina")->nullable();
             $table->string("grupo_sanguineo")->nullable();
             $table->string("factor_rh")->nullable();
+            $table->text('consecuencias_no_trat')->nullable();
             $table->text('observacion')->nullable();
 
             $table->timestamps();
