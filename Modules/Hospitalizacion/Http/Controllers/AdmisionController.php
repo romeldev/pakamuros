@@ -20,8 +20,7 @@ class AdmisionController extends Controller
     {
         $data['tipos_servicio'] = TipoServicio::DisplaySelect();
         $data['tipos_alta'] = TipoAlta::DisplaySelect();
-        $data['admisionistas'] = User::Orderby('ApellidoPaterno')->Orderby('ApellidoMaterno')
-            ->CanBarItem(['AdmisionConsultorioEmerg', 'AdmisionHospitalizacion', 'AdmisionCE'])->DisplaySelect();
+        $data['admisionistas'] = User::CanBarItem(['AdmisionConsultorioEmerg', 'AdmisionHospitalizacion', 'AdmisionCE'])->DisplaySelect();
         return  $data;
     }
     public function records(Request $request)
