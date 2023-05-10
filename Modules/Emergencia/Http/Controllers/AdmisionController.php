@@ -81,6 +81,7 @@ class AdmisionController extends Controller
             return new AtencionResource($atencion);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
+            DB::connection('sigh')->select("EXEC HGJ_HOMOLOGAR_ID_CUENTA_ATENCION");
             return response()->json($e->getMessage(), 500);
         }
     }
