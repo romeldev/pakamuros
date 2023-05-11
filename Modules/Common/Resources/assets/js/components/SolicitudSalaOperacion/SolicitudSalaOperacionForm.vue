@@ -305,8 +305,9 @@ export default {
         "form.es_emergencia": {
             deep: true,
             handler(val) {
-                console.log(val);
-                this.form.fecha_estimada_qx = Moment().format("YYYY-MM-DD");
+                if (val) {
+                    this.form.fecha_estimada_qx = Moment().format("YYYY-MM-DD");
+                }
             }
         }
 
