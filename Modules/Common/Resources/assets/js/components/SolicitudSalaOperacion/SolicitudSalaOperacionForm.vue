@@ -80,7 +80,7 @@
                                 </v-col>
                                 <template v-if="form.diagnosticos.length > 0">
                                     <v-col cols="6">
-                                        <BuscadorCatalogoServicio @selected="handleProducto" placeholder="Tratamiento"
+                                        <BuscadorCatalogoServicio @selected="handleProducto" placeholder="Intervención Quirurgica"
                                             ptsCarga="7,8,10,506,507,553,555,556,570,622">
                                         </BuscadorCatalogoServicio>
                                     </v-col>
@@ -108,7 +108,7 @@
                                 </template>
                                 <v-col cols="6">
                                     <BuscadorCatalogoServicio @selected="handleTratamientoAlt"
-                                        placeholder="Tratamiento alternativo" ptsCarga="7,8,10,506,507,553,555,556,570,622">
+                                        placeholder="Tratamiento Quirúrgico alternativo" ptsCarga="7,8,10,506,507,553,555,556,570,622">
                                     </BuscadorCatalogoServicio>
                                 </v-col>
                                 <v-col cols="12">
@@ -295,8 +295,8 @@ export default {
             return [];
         },
         complicaciones() {
-            if (!this.meta.complicaciones || this.form.complicaciones.length === 0) return [];
-            return this.meta.complicaciones.filter(x => !this.form.complicaciones.find(y => y.value === x.value));
+            if (!this.meta.complicaciones) return [];
+            return this.meta.complicaciones.filter(x => !this.form.complicaciones.find(y => y.complicacion_id === x.value));
         }
     },
     created() {
