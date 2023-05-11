@@ -39,15 +39,15 @@
                         :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
                 </v-col>
                 <v-col sm="4">
-                    <v-text-field dense outlined hide-details="auto" type="date" label="FECHA (CIRUGÍA)"
-                        :error-messages="form.errors.get('fecha_estimada_qx')"
-                        v-model="form.fecha_estimada_qx"></v-text-field>
-                </v-col>
-                <v-col sm="4">
                     <v-radio-group v-model="form.es_emergencia" row :error-messages="form.errors.get('es_emergencia')">
                         <v-radio label="EMERGENCIA" :value="true" class="fix_radio"></v-radio>
                         <v-radio label="ELECTIVA" :value="false" class="fix_radio"></v-radio>
                     </v-radio-group>
+                </v-col>
+                <v-col sm="4">
+                    <v-text-field dense outlined hide-details="auto" type="date" label="FECHA (CIRUGÍA)"
+                        :error-messages="form.errors.get('fecha_estimada_qx')" :disabled="form.es_emergencia"
+                        v-model="form.fecha_estimada_qx"></v-text-field>
                 </v-col>
                 <v-col cols="12">
                     <v-tabs v-model="tab" centered dense>
@@ -80,7 +80,8 @@
                                 </v-col>
                                 <template v-if="form.diagnosticos.length > 0">
                                     <v-col cols="6">
-                                        <BuscadorCatalogoServicio @selected="handleProducto" placeholder="Intervención Quirurgica"
+                                        <BuscadorCatalogoServicio @selected="handleProducto"
+                                            placeholder="Intervención Quirurgica"
                                             ptsCarga="7,8,10,506,507,553,555,556,570,622">
                                         </BuscadorCatalogoServicio>
                                     </v-col>
@@ -108,7 +109,8 @@
                                 </template>
                                 <v-col cols="6">
                                     <BuscadorCatalogoServicio @selected="handleTratamientoAlt"
-                                        placeholder="Tratamiento Quirúrgico alternativo" ptsCarga="7,8,10,506,507,553,555,556,570,622">
+                                        placeholder="Tratamiento Quirúrgico alternativo"
+                                        ptsCarga="7,8,10,506,507,553,555,556,570,622">
                                     </BuscadorCatalogoServicio>
                                 </v-col>
                                 <v-col cols="12">
@@ -240,7 +242,7 @@ export default {
             IdSiaSis: null,
             es_emergencia: null,
             tiempo_operatorio: null,
-            fecha_estimada_qx: null,
+            fecha_estimada_qx: Moment().format("YYYY-MM-DD"),
             hemoglobina: null,
             grupo_sanguineo: null,
             factor_rh: null,
@@ -299,6 +301,16 @@ export default {
             return this.meta.complicaciones.filter(x => !this.form.complicaciones.find(y => y.complicacion_id === x.value));
         }
     },
+    watch: {
+        "form.es_emergencia": {
+            deep: true,
+            handler(val) {
+                console.log(val);
+                this.form.fecha_estimada_qx = Moment().format("YYYY-MM-DD");
+            }
+        }
+
+    },
     created() {
         this.fetchMeta();
     },
@@ -342,7 +354,7 @@ export default {
             if (!this.metaService) return;
             if (this.meta.length != 0) return;
             const { data } = await this.fetchCQXCommon(this.metaService);
-            this.addComplicaciones(data.complicaciones);
+            // this.addComplicaciones(data.complicaciones);
             this.meta = data;
         },
         async fetchPacienteDatosAdicionales(paciente_id) {
