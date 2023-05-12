@@ -127,6 +127,7 @@ export default {
             time_end: null,
             month_start: Moment().format("YYYY-MM"),
             month_end: Moment().format("YYYY-MM"),
+            razon: null,
             serie: null,
             numero: null,
             RUC: null,
