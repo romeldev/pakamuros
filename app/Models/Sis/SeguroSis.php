@@ -15,7 +15,7 @@ class SeguroSis extends Model
         'estado' => 'boolean',
         'idNumReg' => 'integer',
         // 'fecCaducidad' => 'date',
-        // 'fecAfiliacion' => 'date:d-m-Y',
+        'fecAfiliacion' => 'date:d-m-Y',
     ];
 
     public function getSisTextAttribute()
