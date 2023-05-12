@@ -53,6 +53,9 @@
                             dense clearable />
                     </div>
                     <div class="col-md-2 col-lg-2">
+                        <v-text-field v-model="filters.razon" label="Raz.Social" hide-details outlined dense clearable />
+                    </div>
+                    <div class="col-md-2 col-lg-2">
                         <v-select v-model="filters.estado_id" :items="meta['estados']" label="Estado" hide-details outlined
                             dense clearable />
                     </div>
