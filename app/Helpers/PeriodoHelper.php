@@ -56,7 +56,7 @@ class PeriodoHelper extends Needle
                 break;
             case 'date':
                 $d_start = Carbon::parse($this->date_start . " $time_s")->format($format);
-                $d_end   = Carbon::parse($this->date_end . " $time_e")->format($format);
+                $d_end   = Carbon::parse($this->date_start . " $time_e")->format($format);
                 break;
             case 'between_dates':
                 $d_start = Carbon::parse($this->date_start . " $time_s")->format($format);

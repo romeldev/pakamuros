@@ -11,2646 +11,2695 @@
 <body class="svg-container">
     {{-- <svg xmlns='http://www.w3.org/2000/svg'> --}}
     {{-- <svg xmlns='http://www.w3.org/2000/svg'> --}}
-        <svg xmlns='http://www.w3.org/2000/svg' viewBox="0 0 2040 2700" preserveAspectRatio="none"
-    xmlns:xlink="http://www.w3.org/1999/xlink">
-    <rect width="2040" height="2600" fill="#ffffff" />
-    <g transform="translate(50 50)">
-        <style>
-            .box-gris {
-                fill: #e9e9e9;
-                stroke: #000000;
-                stroke-width: 2;
-            }
+    <svg xmlns='http://www.w3.org/2000/svg' viewBox="0 0 2040 2700" preserveAspectRatio="none"
+        xmlns:xlink="http://www.w3.org/1999/xlink">
+        <rect width="2040" height="2600" fill="#ffffff" />
+        <g transform="translate(50 50)">
+            <style>
+                .box-gris {
+                    fill: #e9e9e9;
+                    stroke: #000000;
+                    stroke-width: 2;
+                }
 
-            .box-white {
-                fill: #ffffff;
-                stroke: #000000;
-                stroke-width: 2;
-            }
+                .box-white {
+                    fill: #ffffff;
+                    stroke: #000000;
+                    stroke-width: 2;
+                }
 
-            .text-bold {
-                font-weight: bold;
-            }
-        </style>
-        <g>
-            <rect width="1940" height="70" class="box-white" />
-            <rect y="70" width="1940" height="30" class="box-gris" />
-            <use xlink:href="#escudo" transform="scale(1.5 1) translate(10 10)"/>
-            <rect x="100" width="100" height="70" fill="#000000"/>
-            <rect x="200" width="200" height="70" fill="#4C4C4C"/>
-            <rect x="400" width="350" height="70" fill="#B2B2B2"/>
-            <text x="105" y="45"  font-size="30" fill="#ffffff" class="text-bold">PERÚ</text>
-            <text x="250" y="30"  font-size="20" fill="#ffffff" class="text-bold">MINISTERIO</text>
-            <text x="250" y="50"  font-size="20" fill="#ffffff" class="text-bold">DE SALUD</text>
-            <text x="410" y="45"  font-size="20" fill="#ffffff" class="text-bold">SEGURO INTEGRAL DE SALUD</text>
-        </g>
-        <g>
-            <!-- ACTIVIDADES PREVENTIVAS Y OTROS -->
+                .text-bold {
+                    font-weight: bold;
+                }
+            </style>
             <g>
-                <rect y="1460" width="1210" height="380" class="box-white" />
-                <rect y="1460" width="1210" height="30" class="box-gris" />
-                <text x="390" y="1480" font-size="20" class="text-bold">ACTIVIDADES
-                    PREVENTIVAS Y OTROS</text>
                 <g>
-                    <g>
-                        <rect y="1490" width="270" height="30" class="box-gris" />
-                        <text x="90" y="1510" font-size="20" class="text-bold">PESO
-                            (Kg)</text>
-                        <rect x="270" y="1490" width="120" height="30" class="box-white" />
-                    </g>
-                    <g>
-                        <rect x="390" y="1490" width="270" height="30" class="box-gris" />
-                        <text x="480" y="1510" font-size="20" class="text-bold">TALLA
-                            (cm)</text>
-                        <rect x="660" y="1490" width="120" height="30" class="box-white" />
-                    </g>
-                    <g>
-                        <rect x="780" y="1490" width="270" height="30" class="box-gris" />
-                        <text x="870" y="1510" font-size="20" class="text-bold">P.A.(mmHg)</text>
-                        <rect x="1050" y="1490" width="160" height="30" class="box-white" />
-                    </g>
+                    <rect width="1940" height="70" class="box-white" />
+                    <use xlink:href="#escudo" transform="scale(1.5 1) translate(10 10)" />
+                    <rect x="100" width="100" height="70" fill="#000000" />
+                    <rect x="200" width="200" height="70" fill="#4C4C4C" />
+                    <rect x="400" width="350" height="70" fill="#B2B2B2" />
+                    <text x="105" y="45" font-size="30" fill="#ffffff" class="text-bold">PERÚ</text>
+                    <text x="250" y="30" font-size="20" fill="#ffffff"
+                        class="text-bold">MINISTERIO</text>
+                    <text x="250" y="50" font-size="20" fill="#ffffff" class="text-bold">DE SALUD</text>
+                    <text x="410" y="45" font-size="20" fill="#ffffff" class="text-bold">SEGURO INTEGRAL
+                        DE SALUD</text>
+                    <text x="1800" y="60" font-size="17">Cta:</text>
                 </g>
-                <!-- DE LA GESTANTE -->
                 <g>
-                    <rect id="ges-head" y="1520" width="223" height="45" class="box-gris" />
-                    <text x="10" y="1550" font-size="20" class="text-bold">DE LA GESTANTE</text>
+                    <rect y="70" width="1940" height="30" class="box-gris" />
+                    <text x="800" y="90" font-size="20" class="text-bold">FORMATO UNICO DE ATENCIÓN -
+                        FUA</text>
+                </g>
+                <g>
+                    <rect x="445" y="100" width="1050" height="20" class="box-gris" />
+                    <text x="900" y="117" font-size="15" class="text-bold">NUMERO DE FORMATO</text>
+                    <!-- GRILLA N° FORMATO -->
+                    <rect id="nf-val" x="445" y="120" width="350" height="50"
+                        class="box-white" />
+                    <use xlink:href="#nf-val" transform="translate(350 0)" />
+                    <use xlink:href="#nf-val" transform="translate(700 0)" />
+                    <!-- LABELS AND VALUE -->
+                    <text x="550" y="155" font-size="30" class="text-bold">00004210</text>
+                    <text x="950" y="155" font-size="30" class="text-bold">22</text>
+                    <text x="1280" y="155" font-size="30" class="text-bold">163901</text>
+                </g>
+            </g>
+            <g>
+                <!-- ACTIVIDADES PREVENTIVAS Y OTROS -->
+                <g>
+                    <rect y="1460" width="1210" height="380" class="box-white" />
+                    <rect y="1460" width="1210" height="30" class="box-gris" />
+                    <text x="390" y="1480" font-size="20" class="text-bold">ACTIVIDADES
+                        PREVENTIVAS Y OTROS</text>
                     <g>
-                        <g id="apo-gest-lblval">
-                            <rect y="1565" width="170" height="54" class="box-gris" />
-                            <rect x="170" y="1565" width="53" height="54" class="box-white" />
+                        <g>
+                            <rect y="1490" width="270" height="30" class="box-gris" />
+                            <text x="90" y="1510" font-size="20" class="text-bold">PESO
+                                (Kg)</text>
+                            <rect x="270" y="1490" width="120" height="30" class="box-white" />
                         </g>
-                        <text x="10" y="1600" font-size="14" class="text-bold">CPN (N°)</text>
-                    </g>
-                    <g>
-                        <use xlink:href="#apo-gest-lblval" transform="scale(1 1) translate(0 54)" />
-                        <text x="10" y="1650" font-size="14" class="text-bold">EDAD GEST</text>
-                    </g>
-                    <g>
-                        <use xlink:href="#apo-gest-lblval" transform="scale(1 1) translate(0 108)" />
-                        <text x="10" y="1710" font-size="14" class="text-bold">ALTURA
-                            UTERINA</text>
-                    </g>
-                    <g>
-                        <use xlink:href="#apo-gest-lblval" transform="scale(1 1) translate(0 162)" />
-                        <text x="10" y="1760" font-size="14" class="text-bold">PARTO
-                            VERTICAL</text>
-                    </g>
-                    <g>
-                        <use xlink:href="#apo-gest-lblval" transform="scale(1 1) translate(0 216)" />
-                        <text x="10" y="1810" font-size="14" class="text-bold">CONTROL PUERP
-                            (N°)</text>
-                    </g>
-                </g>
-                <!-- DEL RECIEN NACIDO -->
-                <g>
-                    <g>
-                        <use xlink:href="#ges-head" transform="scale(1.18 1) translate(189 0)" />
-                        <text x="260" y="1550" font-size="20" class="text-bold">DEL RECIEN
-                            NACIDO</text>
-                    </g>
-                    <g>
-                        <g id="apo-rn-lblval">
-                            <rect x="223" y="1565" width="170" height="54" class="box-gris" />
-                            <rect x="393" y="1565" width="93" height="54" class="box-white" />
+                        <g>
+                            <rect x="390" y="1490" width="270" height="30" class="box-gris" />
+                            <text x="480" y="1510" font-size="20" class="text-bold">TALLA
+                                (cm)</text>
+                            <rect x="660" y="1490" width="120" height="30" class="box-white" />
                         </g>
-                        <text x="233" y="1600" font-size="14" class="text-bold">EDAD GEST RN
-                            (SEM)</text>
+                        <g>
+                            <rect x="780" y="1490" width="270" height="30" class="box-gris" />
+                            <text x="870" y="1510" font-size="20" class="text-bold">P.A.(mmHg)</text>
+                            <rect x="1050" y="1490" width="160" height="30" class="box-white" />
+                        </g>
                     </g>
+                    <!-- DE LA GESTANTE -->
                     <g>
-                        <rect id="rn-apgar-lbl" x="223" y="1619" width="73" height="100" class="box-white" />
-                        <text x="230" y="1670" font-size="14" class="text-bold">APGAR</text>
-                        <rect id="rn-apgar" x="293" y="1619" width="40" height="100" class="box-gris" />
-                        <text x="310" y="1670" font-size="14" class="text-bold">1°</text>
-                        <use xlink:href="#rn-apgar" transform="translate(40 0)" class="box-white" />
-                        <use xlink:href="#rn-apgar" transform="translate(80 0)" />
-                        <text x="390" y="1670" font-size="14" class="text-bold">5°</text>
-                        <use xlink:href="#rn-apgar-lbl" transform="translate(190 0)" />
-                    </g>
-                    <g>
-                        <use xlink:href="#apo-rn-lblval" transform="translate(0 154)" />
-                        <text x="245" y="1740" font-size="14" class="text-bold">CORTE TARDIO
-                            DE</text>
-                        <text x="240" y="1755" font-size="14" class="text-bold">CORDON (2 A 3
-                            MIN)</text>
-                    </g>
-                </g>
-                <!-- GEST/RN/NIÑO/ADOLESCENTE/JOVEN/ADULT -->
-                <g>
-                    <g>
-                        <rect x="486" y="1520" width="480" height="45" class="box-gris" />
-                        <text x="490" y="1540" font-size="20" class="text-bold">GESTANTE/RN/NIÑO/ADOLESCENTE/JOVEN Y
-                        </text>
-                        <text x="650" y="1560" font-size="20" class="text-bold">ADULTO MAYOR</text>
-                    </g>
-                    <g>
-                        <g id="apo-grna-row">
-                            <g id="apo-grna-lblval">
-                                <rect x="486" y="1565" width="165" height="54" class="box-gris" />
-                                <rect x="651" y="1565" width="75" height="54" class="box-white" />
+                        <rect id="ges-head" y="1520" width="223" height="45" class="box-gris" />
+                        <text x="10" y="1550" font-size="20" class="text-bold">DE LA GESTANTE</text>
+                        <g>
+                            <g id="apo-gest-lblval">
+                                <rect y="1565" width="170" height="54" class="box-gris" />
+                                <rect x="170" y="1565" width="53" height="54"
+                                    class="box-white" />
                             </g>
-                            <use xlink:href="#apo-grna-lblval" transform="translate(240 0)" />
+                            <text x="10" y="1600" font-size="14" class="text-bold">CPN (N°)</text>
                         </g>
                         <g>
-                            <text x="540" y="1600" font-size="14" class="text-bold">CRED N°</text>
+                            <use xlink:href="#apo-gest-lblval" transform="scale(1 1) translate(0 54)" />
+                            <text x="10" y="1650" font-size="14" class="text-bold">EDAD GEST</text>
                         </g>
                         <g>
-                            <text x="780" y="1600" font-size="14" class="text-bold">PAB(cm)</text>
+                            <use xlink:href="#apo-gest-lblval" transform="scale(1 1) translate(0 108)" />
+                            <text x="10" y="1710" font-size="14" class="text-bold">ALTURA
+                                UTERINA</text>
                         </g>
+                        <g>
+                            <use xlink:href="#apo-gest-lblval" transform="scale(1 1) translate(0 162)" />
+                            <text x="10" y="1760" font-size="14" class="text-bold">PARTO
+                                VERTICAL</text>
+                        </g>
+                        <g>
+                            <use xlink:href="#apo-gest-lblval" transform="scale(1 1) translate(0 216)" />
+                            <text x="10" y="1810" font-size="14" class="text-bold">CONTROL PUERP
+                                (N°)</text>
+                        </g>
+                    </g>
+                    <!-- DEL RECIEN NACIDO -->
+                    <g>
+                        <g>
+                            <use xlink:href="#ges-head" transform="scale(1.18 1) translate(189 0)" />
+                            <text x="260" y="1550" font-size="20" class="text-bold">DEL RECIEN
+                                NACIDO</text>
+                        </g>
+                        <g>
+                            <g id="apo-rn-lblval">
+                                <rect x="223" y="1565" width="170" height="54"
+                                    class="box-gris" />
+                                <rect x="393" y="1565" width="93" height="54"
+                                    class="box-white" />
+                            </g>
+                            <text x="233" y="1600" font-size="14" class="text-bold">EDAD GEST RN
+                                (SEM)</text>
+                        </g>
+                        <g>
+                            <rect id="rn-apgar-lbl" x="223" y="1619" width="73" height="100"
+                                class="box-white" />
+                            <text x="230" y="1670" font-size="14" class="text-bold">APGAR</text>
+                            <rect id="rn-apgar" x="293" y="1619" width="40" height="100"
+                                class="box-gris" />
+                            <text x="310" y="1670" font-size="14" class="text-bold">1°</text>
+                            <use xlink:href="#rn-apgar" transform="translate(40 0)" class="box-white" />
+                            <use xlink:href="#rn-apgar" transform="translate(80 0)" />
+                            <text x="390" y="1670" font-size="14" class="text-bold">5°</text>
+                            <use xlink:href="#rn-apgar-lbl" transform="translate(190 0)" />
+                        </g>
+                        <g>
+                            <use xlink:href="#apo-rn-lblval" transform="translate(0 154)" />
+                            <text x="245" y="1740" font-size="14" class="text-bold">CORTE TARDIO
+                                DE</text>
+                            <text x="240" y="1755" font-size="14" class="text-bold">CORDON (2 A 3
+                                MIN)</text>
+                        </g>
+                    </g>
+                    <!-- GEST/RN/NIÑO/ADOLESCENTE/JOVEN/ADULT -->
+                    <g>
+                        <g>
+                            <rect x="486" y="1520" width="480" height="45" class="box-gris" />
+                            <text x="490" y="1540" font-size="20"
+                                class="text-bold">GESTANTE/RN/NIÑO/ADOLESCENTE/JOVEN Y
+                            </text>
+                            <text x="650" y="1560" font-size="20" class="text-bold">ADULTO MAYOR</text>
+                        </g>
+                        <g>
+                            <g id="apo-grna-row">
+                                <g id="apo-grna-lblval">
+                                    <rect x="486" y="1565" width="165" height="54"
+                                        class="box-gris" />
+                                    <rect x="651" y="1565" width="75" height="54"
+                                        class="box-white" />
+                                </g>
+                                <use xlink:href="#apo-grna-lblval" transform="translate(240 0)" />
+                            </g>
+                            <g>
+                                <text x="540" y="1600" font-size="14" class="text-bold">CRED N°</text>
+                            </g>
+                            <g>
+                                <text x="780" y="1600" font-size="14" class="text-bold">PAB(cm)</text>
+                            </g>
+                        </g>
+                        <g>
+                            <use xlink:href="#apo-grna-row" transform="translate(0 54)" />
+                            <g>
+                                <text x="510" y="1654" font-size="14" class="text-bold">R.N.
+                                    PREMATURO</text>
+                            </g>
+                            <g>
+                                <text x="745" y="1654" font-size="14" class="text-bold">TAP/EEDO O
+                                    TEPSI</text>
+                            </g>
+                        </g>
+                        <g>
+                            <use xlink:href="#apo-grna-row" transform="translate(0 108)" />
+                            <g>
+                                <text x="490" y="1708" font-size="14" class="text-bold">BAJO PESO AL
+                                    NACER</text>
+                            </g>
+                            <g>
+                                <text x="760" y="1700" font-size="14"
+                                    class="text-bold">CONSEJERIA</text>
+                                <text x="755" y="1720" font-size="14"
+                                    class="text-bold">NUTRUCIONAL</text>
+                            </g>
+                        </g>
+                        <g>
+                            <use xlink:href="#apo-grna-row" transform="translate(0 162)" />
+                            <g>
+                                <text x="500" y="1750" font-size="14" class="text-bold">ENFER.
+                                    CONGENITA/</text>
+                                <text x="498" y="1770" font-size="14" class="text-bold">SECUELA AL
+                                    NACER</text>
+                            </g>
+                            <g>
+                                <text x="760" y="1754" font-size="14"
+                                    class="text-bold">CONSEJERIA</text>
+                                <text x="770" y="1776" font-size="14" class="text-bold">INTEGRAL</text>
+                            </g>
+                        </g>
+                        <g>
+                            <use xlink:href="#apo-grna-row" transform="translate(0 216)" />
+                            <g>
+                                <text x="500" y="1800" font-size="14" class="text-bold">N° FAMILIARES
+                                    DE</text>
+                                <text x="488" y="1820" font-size="14" class="text-bold">GEST/PERP. CASA
+                                    MAT.</text>
+                            </g>
+                            <g>
+                                <text x="760" y="1810" font-size="14" class="text-bold">IMC (Kg/M
+                                    )</text>
+                                <text x="832" y="1805" font-size="10" class="text-bold">2</text>
+                            </g>
+                        </g>
+                    </g>
+                    <!--JOVEN Y ADULTO-->
+                    <g>
+                        <rect x="966" y="1520" width="244" height="45" class="box-gris" />
+                        <text x="1000" y="1550" font-size="20" class="text-bold">JOVEN Y ADULTO</text>
                     </g>
                     <g>
-                        <use xlink:href="#apo-grna-row" transform="translate(0 54)" />
-                        <g>
-                            <text x="510" y="1654" font-size="14" class="text-bold">R.N. PREMATURO</text>
+                        <g id="apo-ja-lbl-value">
+                            <rect x="966" y="1565" width="164" height="54" class="box-gris" />
+                            <rect x="1130" y="1565" width="80" height="54" class="box-white" />
                         </g>
-                        <g>
-                            <text x="745" y="1654" font-size="14" class="text-bold">TAP/EEDO O TEPSI</text>
-                        </g>
+                        <text x="970" y="1600" font-size="14" class="text-bold">EVALUCIÓN
+                            INTEGRAL</text>
                     </g>
                     <g>
-                        <use xlink:href="#apo-grna-row" transform="translate(0 108)" />
-                        <g>
-                            <text x="490" y="1708" font-size="14" class="text-bold">BAJO PESO AL NACER</text>
-                        </g>
-                        <g>
-                            <text x="760" y="1700" font-size="14" class="text-bold">CONSEJERIA</text>
-                            <text x="755" y="1720" font-size="14" class="text-bold">NUTRUCIONAL</text>
-                        </g>
+                        <rect x="966" y="1619" width="244" height="54" class="box-gris" />
+                        <text x="1000" y="1650" font-size="20" class="text-bold">ADULTO MAYOR</text>
                     </g>
                     <g>
-                        <use xlink:href="#apo-grna-row" transform="translate(0 162)" />
-                        <g>
-                            <text x="500" y="1750" font-size="14" class="text-bold">ENFER. CONGENITA/</text>
-                            <text x="498" y="1770" font-size="14" class="text-bold">SECUELA AL NACER</text>
-                        </g>
-                        <g>
-                            <text x="760" y="1754" font-size="14" class="text-bold">CONSEJERIA</text>
-                            <text x="770" y="1776" font-size="14" class="text-bold">INTEGRAL</text>
-                        </g>
+                        <use xlink:href="#apo-ja-lbl-value" transform="translate(0 108)" />
+                        <text x="1025" y="1700" font-size="14" class="text-bold">VACAM</text>
                     </g>
                     <g>
-                        <use xlink:href="#apo-grna-row" transform="translate(0 216)" />
-                        <g>
-                            <text x="500" y="1800" font-size="14" class="text-bold">N° FAMILIARES DE</text>
-                            <text x="488" y="1820" font-size="14" class="text-bold">GEST/PERP. CASA MAT.</text>
+                        <use xlink:href="#apo-ja-lbl-value" transform="translate(0 162)" />
+                        <text x="1000" y="1750" font-size="14" class="text-bold">TAMIZAJE DE</text>
+                        <text x="993" y="1770" font-size="14" class="text-bold">SALUD MENTAL</text>
+                    </g>
+                    <text x="1120" y="1795" font-size="14">PAT. O NOR.</text>
+                </g>
+                <!-- VACUNAS Y N° DE DOSIS -->
+                <g>
+                    <rect x="1220" y="1460" width="708" height="380" class="box-white" />
+                    <rect x="1220" y="1460" width="708" height="30" class="box-gris" />
+                    <text x="1450" y="1480" font-size="20" class="text-bold">VACUNAS N° DE DOSIS</text>
+                    <!-- VACUNAS GRILLA -->
+                    <g>
+                        <g id="vd-row">
+                            <g id="vd-lblval">
+                                <rect x="1220" y="1490" width="140" height="38"
+                                    class="box-gris" />
+                                <rect x="1360" y="1490" width="96" height="38"
+                                    class="box-white" />
+                            </g>
+                            <use xlink:href="#vd-lblval" transform="translate(236 0)" />
+                            <use xlink:href="#vd-lblval" transform="translate(472 0)" />
                         </g>
-                        <g>
-                            <text x="760" y="1810" font-size="14" class="text-bold">IMC (Kg/M )</text>
-                            <text x="832" y="1805" font-size="10" class="text-bold">2</text>
-                        </g>
+                        <use xlink:href="#vd-row" transform="translate(0 38)" />
+                        <use xlink:href="#vd-row" transform="translate(0 76)" />
+                        <use xlink:href="#vd-row" transform="translate(0 114)" />
+                        <use xlink:href="#vd-row" transform="translate(0 152)" />
+                        <use xlink:href="#vd-row" transform="translate(0 190)" />
+                        <use xlink:href="#vd-row" transform="translate(0 228)" />
+                        <rect x="1220" y="1756" width="140" height="84" class="box-gris" />
+                        <rect x="1360" y="1756" width="96" height="84" class="box-white" />
+                    </g>
+                    <!-- VACUNAS LABELS -->
+                    <g>
+                        <!-- 1° FILA -->
+                        <text x="1270" y="1515" font-size="14" class="text-bold">BCG</text>
+                        <text x="1490" y="1515" font-size="14" class="text-bold">INFLUENZA</text>
+                        <text x="1710" y="1515" font-size="14" class="text-bold">ANTIAMARILICA</text>
+                        <!-- 2° FILA -->
+                        <text x="1270" y="1553" font-size="14" class="text-bold">DPT</text>
+                        <text x="1490" y="1553" font-size="14" class="text-bold">PAROTID</text>
+                        <text x="1710" y="1553" font-size="14" class="text-bold">ANTINEUMOC</text>
+                        <!-- 3° FILA -->
+                        <text x="1270" y="1591" font-size="14" class="text-bold">APO</text>
+                        <text x="1490" y="1591" font-size="14" class="text-bold">RUBEOLA</text>
+                        <text x="1710" y="1591" font-size="14" class="text-bold">ANTITETANICA</text>
+                        <!-- 4° FILA -->
+                        <text x="1270" y="1629" font-size="14" class="text-bold">ASA</text>
+                        <text x="1490" y="1629" font-size="14" class="text-bold">ROTAVIRUS</text>
+                        <text x="1710" y="1620" font-size="14" class="text-bold">COMPLETAS</text>
+                        <text x="1710" y="1635" font-size="14" class="text-bold">PARA LA EDAD</text>
+                        <!-- 5° FILA -->
+                        <text x="1270" y="1667" font-size="14" class="text-bold">SPR</text>
+                        <text x="1490" y="1660" font-size="14" class="text-bold">DT ADULTO</text>
+                        <text x="1490" y="1675" font-size="14" class="text-bold">(N°DOSIS)</text>
+                        <text x="1710" y="1667" font-size="14" class="text-bold">VPH</text>
+                        <!-- 6° FILA -->
+                        <text x="1270" y="1705" font-size="14" class="text-bold">SR</text>
+                        <text x="1490" y="1705" font-size="14" class="text-bold">IPV</text>
+                        <text x="1710" y="1705" font-size="14" class="text-bold">OTRA VACUNA</text>
+                        <!-- 7° FILA -->
+                        <text x="1270" y="1743" font-size="14" class="text-bold">HVB</text>
+                        <text x="1490" y="1743" font-size="14" class="text-bold">PENTAVAL</text>
+                        <!-- 8° FILA -->
+                        <text x="1225" y="1791" font-size="14" class="text-bold">GRUPO DE RIESGO</text>
+                        <text x="1270" y="1806" font-size="14" class="text-bold">HVB</text>
+                        <text x="1470" y="1770" font-size="14">GRUPO DE RIESGO HVB: 1.TRABAJADOR DE
+                            SALUD</text>
+                        <text x="1470" y="1785" font-size="14">2.TRABAJADOR SEXUAL 3.HSH 4.PRIVADO
+                            LIBERTAD 5.FF.AA.</text>
+                        <text x="1470" y="1800" font-size="14">6.POLICIA NACIONAL 7.ESTUDIANTES DE
+                            SALUD</text>
+                        <text x="1470" y="1815" font-size="14">8.POLITRANFUNDIDOSL 9.DROGO
+                            PRENDIENTES</text>
                     </g>
                 </g>
-                <!--JOVEN Y ADULTO-->
-                <g>
-                    <rect x="966" y="1520" width="244" height="45" class="box-gris" />
-                    <text x="1000" y="1550" font-size="20" class="text-bold">JOVEN Y ADULTO</text>
-                </g>
-                <g>
-                    <g id="apo-ja-lbl-value">
-                        <rect x="966" y="1565" width="164" height="54" class="box-gris" />
-                        <rect x="1130" y="1565" width="80" height="54" class="box-white" />
-                    </g>
-                    <text x="970" y="1600" font-size="14" class="text-bold">EVALUCIÓN INTEGRAL</text>
-                </g>
-                <g>
-                    <rect x="966" y="1619" width="244" height="54" class="box-gris" />
-                    <text x="1000" y="1650" font-size="20" class="text-bold">ADULTO MAYOR</text>
-                </g>
-                <g>
-                    <use xlink:href="#apo-ja-lbl-value" transform="translate(0 108)" />
-                    <text x="1025" y="1700" font-size="14" class="text-bold">VACAM</text>
-                </g>
-                <g>
-                    <use xlink:href="#apo-ja-lbl-value" transform="translate(0 162)" />
-                    <text x="1000" y="1750" font-size="14" class="text-bold">TAMIZAJE DE</text>
-                    <text x="993" y="1770" font-size="14" class="text-bold">SALUD MENTAL</text>
-                </g>
-                <text x="1120" y="1795" font-size="14">PAT. O NOR.</text>
             </g>
-            <!-- VACUNAS Y N° DE DOSIS -->
+            <!-- ESCUDO DEL PERU -->
             <g>
-                <rect x="1220" y="1460" width="708" height="380" class="box-white" />
-                <rect x="1220" y="1460" width="708" height="30" class="box-gris" />
-                <text x="1450" y="1480" font-size="20" class="text-bold">VACUNAS N° DE DOSIS</text>
-                <!-- VACUNAS GRILLA -->
-                <g>
-                    <g id="vd-row">
-                        <g id="vd-lblval">
-                            <rect x="1220" y="1490" width="140" height="38" class="box-gris" />
-                            <rect x="1360" y="1490" width="96" height="38" class="box-white" />
+                <def>
+                    <svg id="escudo" width="40pt" height="40pt" viewBox="0 0 525 600" version="1.1"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <g id="#002815ff">
+                            <path fill="#002815" opacity="1.00"
+                                d=" M 243.82 0.00 L 245.89 0.00 C 245.76 1.36 245.77 2.78 245.23 4.06 C 245.17 3.45 245.07 2.22 245.01 1.60 C 243.23 2.67 241.18 3.52 239.90 5.23 C 238.43 6.71 241.24 7.74 242.07 8.61 C 241.77 8.80 241.17 9.17 240.87 9.36 C 240.33 11.95 238.64 13.80 236.24 14.86 C 236.93 15.34 238.31 16.29 239.01 16.77 C 239.42 16.29 240.25 15.34 240.66 14.86 C 240.50 16.26 240.36 17.65 240.23 19.05 C 241.65 17.29 243.04 15.50 244.37 13.65 L 242.89 13.79 C 243.47 13.00 244.02 12.20 244.59 11.39 C 247.31 12.67 251.10 10.16 249.41 7.10 C 249.38 6.68 249.31 5.83 249.28 5.41 C 252.65 5.14 255.99 4.59 259.32 4.00 C 259.02 4.93 258.68 5.85 258.33 6.76 C 257.91 6.35 257.06 5.53 256.64 5.12 C 255.59 6.57 254.53 8.01 253.47 9.46 C 251.71 10.28 249.96 11.15 248.23 12.05 C 248.33 12.42 248.51 13.17 248.60 13.54 C 245.21 14.57 242.62 17.20 241.46 20.53 C 240.57 21.14 239.70 21.76 238.84 22.41 C 239.57 22.62 241.04 23.04 241.77 23.25 C 242.56 23.31 244.15 23.42 244.94 23.48 L 244.07 24.29 C 243.44 24.71 242.79 25.11 242.15 25.51 C 239.59 24.72 236.87 25.24 234.30 24.77 C 233.42 21.84 232.40 18.95 230.63 16.43 C 229.64 14.53 227.48 11.87 229.71 10.02 C 229.54 13.08 230.81 15.86 232.94 18.01 C 233.19 15.46 233.52 12.63 231.16 10.96 C 231.89 11.11 233.35 11.41 234.09 11.56 C 235.64 8.87 236.91 6.01 237.47 2.93 C 237.72 3.45 238.22 4.49 238.48 5.01 C 239.56 4.15 240.57 3.20 241.60 2.28 C 239.79 2.09 237.99 1.90 236.18 1.70 C 238.74 1.12 241.58 1.65 243.82 0.00 M 250.24 6.76 C 250.60 8.54 254.30 8.04 253.65 6.20 C 252.75 5.42 250.43 5.22 250.24 6.76 M 235.45 12.05 C 236.33 12.09 238.10 12.15 238.98 12.18 C 239.37 10.64 239.76 9.11 240.15 7.58 C 237.24 7.00 236.31 9.96 235.45 12.05 M 234.06 20.08 L 234.78 19.84 C 234.82 21.38 234.89 22.92 234.98 24.46 C 237.67 23.80 239.54 21.18 239.09 18.39 C 237.72 17.05 236.43 15.65 234.98 14.40 C 233.52 15.96 234.18 18.17 234.06 20.08 Z" />
                         </g>
-                        <use xlink:href="#vd-lblval" transform="translate(236 0)" />
-                        <use xlink:href="#vd-lblval" transform="translate(472 0)" />
-                    </g>
-                    <use xlink:href="#vd-row" transform="translate(0 38)" />
-                    <use xlink:href="#vd-row" transform="translate(0 76)" />
-                    <use xlink:href="#vd-row" transform="translate(0 114)" />
-                    <use xlink:href="#vd-row" transform="translate(0 152)" />
-                    <use xlink:href="#vd-row" transform="translate(0 190)" />
-                    <use xlink:href="#vd-row" transform="translate(0 228)" />
-                    <rect x="1220" y="1756" width="140" height="84" class="box-gris" />
-                    <rect x="1360" y="1756" width="96" height="84" class="box-white" />
-                </g>
-                <!-- VACUNAS LABELS -->
-                <g>
-                    <!-- 1° FILA -->
-                    <text x="1270" y="1515" font-size="14" class="text-bold">BCG</text>
-                    <text x="1490" y="1515" font-size="14" class="text-bold">INFLUENZA</text>
-                    <text x="1710" y="1515" font-size="14" class="text-bold">ANTIAMARILICA</text>
-                    <!-- 2° FILA -->
-                    <text x="1270" y="1553" font-size="14" class="text-bold">DPT</text>
-                    <text x="1490" y="1553" font-size="14" class="text-bold">PAROTID</text>
-                    <text x="1710" y="1553" font-size="14" class="text-bold">ANTINEUMOC</text>
-                    <!-- 3° FILA -->
-                    <text x="1270" y="1591" font-size="14" class="text-bold">APO</text>
-                    <text x="1490" y="1591" font-size="14" class="text-bold">RUBEOLA</text>
-                    <text x="1710" y="1591" font-size="14" class="text-bold">ANTITETANICA</text>
-                    <!-- 4° FILA -->
-                    <text x="1270" y="1629" font-size="14" class="text-bold">ASA</text>
-                    <text x="1490" y="1629" font-size="14" class="text-bold">ROTAVIRUS</text>
-                    <text x="1710" y="1620" font-size="14" class="text-bold">COMPLETAS</text>
-                    <text x="1710" y="1635" font-size="14" class="text-bold">PARA LA EDAD</text>
-                    <!-- 5° FILA -->
-                    <text x="1270" y="1667" font-size="14" class="text-bold">SPR</text>
-                    <text x="1490" y="1660" font-size="14" class="text-bold">DT ADULTO</text>
-                    <text x="1490" y="1675" font-size="14" class="text-bold">(N°DOSIS)</text>
-                    <text x="1710" y="1667" font-size="14" class="text-bold">VPH</text>
-                    <!-- 6° FILA -->
-                    <text x="1270" y="1705" font-size="14" class="text-bold">SR</text>
-                    <text x="1490" y="1705" font-size="14" class="text-bold">IPV</text>
-                    <text x="1710" y="1705" font-size="14" class="text-bold">OTRA VACUNA</text>
-                    <!-- 7° FILA -->
-                    <text x="1270" y="1743" font-size="14" class="text-bold">HVB</text>
-                    <text x="1490" y="1743" font-size="14" class="text-bold">PENTAVAL</text>
-                    <!-- 8° FILA -->
-                    <text x="1225" y="1791" font-size="14" class="text-bold">GRUPO DE RIESGO</text>
-                    <text x="1270" y="1806" font-size="14" class="text-bold">HVB</text>
-                    <text x="1470" y="1770" font-size="14">GRUPO DE RIESGO HVB: 1.TRABAJADOR DE SALUD</text>
-                    <text x="1470" y="1785" font-size="14">2.TRABAJADOR SEXUAL 3.HSH 4.PRIVADO LIBERTAD 5.FF.AA.</text>
-                    <text x="1470" y="1800" font-size="14">6.POLICIA NACIONAL 7.ESTUDIANTES DE SALUD</text>
-                    <text x="1470" y="1815" font-size="14">8.POLITRANFUNDIDOSL 9.DROGO PRENDIENTES</text>
-                </g>
+                        <g id="#001c0eff">
+                            <path fill="#001c0e" opacity="1.00"
+                                d=" M 278.88 0.00 L 281.13 0.00 C 283.52 1.43 286.34 1.15 288.97 1.67 C 287.11 1.83 285.25 1.96 283.40 2.09 C 284.35 3.13 285.30 4.16 286.26 5.19 C 286.72 4.46 287.18 3.74 287.65 3.02 C 288.09 6.07 289.32 8.91 290.90 11.54 C 291.65 11.41 293.15 11.15 293.90 11.02 C 291.29 12.53 291.68 15.44 292.04 18.04 C 293.87 16.12 295.00 13.71 295.68 11.17 C 294.77 10.46 293.86 9.74 292.96 9.02 C 292.39 6.83 291.40 4.78 290.12 2.91 C 293.73 4.24 292.87 8.68 295.96 10.40 C 296.31 15.58 291.83 19.18 290.77 24.03 C 293.98 24.93 297.21 25.80 300.41 26.76 C 300.99 25.86 301.54 24.93 302.06 23.99 C 301.46 22.53 300.61 21.19 299.77 19.86 C 300.83 20.77 301.93 21.65 303.04 22.52 C 304.11 19.65 305.83 16.32 303.54 13.56 C 307.17 13.02 305.20 8.86 303.34 7.32 C 306.81 7.61 304.97 3.68 305.27 1.61 C 304.49 2.36 303.70 3.10 302.92 3.84 C 303.05 3.15 303.32 1.77 303.45 1.08 C 306.70 -0.33 307.87 3.25 309.40 5.32 C 310.58 6.61 311.98 7.68 313.35 8.78 C 312.90 6.41 312.38 4.06 311.81 1.71 C 311.05 2.53 310.32 3.35 309.60 4.19 C 309.90 2.62 309.89 0.59 311.86 0.21 C 314.26 0.76 315.07 3.27 316.23 5.13 C 315.62 4.78 314.42 4.08 313.82 3.73 C 313.39 3.38 313.39 3.38 313.82 3.73 C 314.20 5.83 314.64 7.91 315.13 9.99 C 316.04 9.65 316.95 9.30 317.86 8.95 C 316.19 11.32 315.90 14.13 316.65 16.89 C 317.09 16.83 317.96 16.72 318.40 16.67 C 318.83 17.07 319.69 17.87 320.12 18.28 C 319.89 18.51 319.45 18.97 319.22 19.20 C 319.42 20.76 319.99 22.30 319.80 23.89 C 317.94 26.57 315.51 28.89 314.40 32.05 C 317.04 33.53 319.67 35.04 322.28 36.59 C 322.86 35.33 323.44 34.08 323.99 32.81 C 325.69 29.66 326.26 26.10 325.56 22.59 C 327.59 19.46 325.81 16.12 323.17 14.12 C 324.07 14.42 324.99 14.72 325.90 15.02 C 325.92 13.72 325.98 12.41 326.06 11.11 L 326.87 10.51 C 326.98 12.58 327.18 14.65 327.38 16.72 C 328.22 16.50 329.06 16.28 329.91 16.06 C 328.25 18.12 327.74 20.67 327.79 23.27 C 328.30 23.26 329.31 23.24 329.81 23.22 C 327.66 25.96 326.29 29.37 326.79 32.90 C 325.57 34.23 324.52 35.69 323.45 37.13 C 326.75 39.65 329.92 42.33 333.15 44.95 C 333.37 43.50 333.64 42.04 333.32 40.59 C 335.60 37.68 335.76 33.20 333.30 30.34 C 333.65 30.01 334.35 29.35 334.70 29.03 C 334.23 27.41 333.74 25.81 333.22 24.22 C 332.99 23.93 332.76 23.64 332.53 23.36 C 331.63 22.08 329.77 20.98 330.29 19.15 C 330.93 18.01 331.74 16.98 332.51 15.92 C 331.19 14.82 329.71 13.81 328.96 12.20 C 333.05 13.92 335.15 17.78 337.86 21.00 C 335.70 20.07 334.31 18.10 332.75 16.44 C 333.34 19.03 334.09 21.58 334.94 24.11 C 335.84 23.76 336.74 23.41 337.65 23.05 C 336.80 24.56 335.41 26.06 335.97 27.94 C 337.06 32.41 336.32 36.96 336.33 41.49 C 335.51 42.91 334.64 44.36 334.36 46.00 C 335.90 48.16 337.86 49.98 339.67 51.92 C 340.06 50.93 340.45 49.95 340.84 48.96 C 339.90 46.48 337.35 42.31 341.63 41.46 C 340.44 40.57 339.21 39.74 337.93 38.99 C 338.31 38.37 338.68 37.74 339.06 37.11 C 338.71 35.57 338.37 34.02 338.04 32.48 C 338.67 32.24 339.94 31.78 340.57 31.55 C 340.76 31.01 341.13 29.92 341.32 29.38 C 341.79 29.64 342.73 30.18 343.20 30.45 C 343.03 28.11 342.72 25.75 341.72 23.61 C 341.32 24.73 340.92 25.85 340.53 26.97 C 340.14 26.39 339.37 25.23 338.98 24.65 C 339.43 23.78 339.87 22.91 340.30 22.03 C 341.67 22.59 343.09 23.04 344.42 23.73 C 345.84 25.97 346.81 28.56 348.92 30.30 C 346.32 29.60 345.17 27.11 343.78 25.07 C 344.05 27.45 344.37 29.81 344.76 32.17 C 345.75 31.81 346.74 31.44 347.74 31.08 C 345.37 33.14 344.65 36.07 344.86 39.12 C 345.33 38.93 346.28 38.56 346.75 38.37 C 346.75 38.91 346.75 40.00 346.75 40.54 C 348.58 40.26 349.30 38.88 349.58 37.21 C 349.90 37.18 350.56 37.12 350.88 37.09 C 350.28 38.45 349.75 39.86 349.26 41.27 C 348.59 41.11 347.24 40.81 346.57 40.66 C 347.02 42.45 347.68 44.19 348.68 45.76 C 348.43 46.43 348.19 47.11 347.97 47.80 C 347.57 47.35 346.78 46.45 346.39 46.01 C 346.69 44.01 346.19 42.02 345.76 40.09 C 344.38 42.34 343.84 44.93 343.47 47.51 L 345.28 47.00 C 343.31 48.75 341.68 50.86 340.55 53.24 C 340.32 53.72 339.88 54.68 339.65 55.16 C 337.61 51.82 333.79 50.75 330.11 50.60 C 328.17 47.60 324.94 49.74 322.54 50.87 C 322.17 50.57 321.43 49.96 321.06 49.66 C 322.51 49.24 323.95 48.80 325.41 48.36 C 322.60 47.76 319.74 47.94 317.02 48.83 C 317.29 48.38 317.83 47.48 318.10 47.03 C 314.30 46.83 310.25 46.55 307.08 49.05 C 307.34 48.49 307.85 47.36 308.10 46.79 C 305.28 46.82 302.46 46.87 299.64 46.94 L 299.68 47.64 C 300.77 48.11 301.84 48.62 302.90 49.17 C 300.92 48.80 298.99 48.23 297.31 47.09 C 297.49 46.58 297.84 45.55 298.01 45.04 C 297.02 44.69 296.04 44.35 295.05 44.01 C 296.24 44.01 297.44 43.98 298.64 43.93 C 299.78 42.54 300.97 40.57 302.99 41.84 C 302.54 41.86 301.66 41.89 301.21 41.91 C 300.81 42.52 300.00 43.75 299.60 44.36 C 301.51 44.13 303.44 43.94 305.34 43.56 C 303.03 44.37 300.71 45.15 298.40 45.95 C 302.75 46.37 307.12 46.18 311.43 45.56 C 312.23 45.64 313.04 45.72 313.84 45.79 C 316.43 46.12 319.03 45.88 321.56 45.27 C 321.34 44.44 320.89 42.79 320.67 41.96 C 319.46 42.25 318.24 42.54 317.05 42.87 C 318.05 41.74 319.50 41.46 320.94 41.31 C 321.46 42.41 322.02 43.49 322.62 44.56 C 324.03 44.80 325.46 44.49 326.89 44.47 C 327.12 44.51 327.59 44.60 327.83 44.64 C 326.15 45.08 324.52 45.70 323.02 46.57 C 325.87 47.46 328.84 47.87 331.84 47.76 C 332.95 48.57 334.12 49.31 335.30 50.03 C 332.54 46.71 329.44 43.64 325.98 41.04 C 323.77 39.28 320.77 39.37 318.13 39.76 C 318.24 38.66 318.39 37.54 318.29 36.42 L 317.84 35.51 C 314.32 33.70 310.82 31.68 306.96 30.70 C 303.96 31.46 301.00 33.08 299.67 36.02 C 301.07 35.76 302.49 35.48 303.90 35.20 C 302.78 36.27 301.22 36.53 299.79 36.92 L 299.53 38.08 L 299.45 38.09 C 297.18 37.72 294.82 37.61 292.75 38.78 C 292.74 38.38 292.73 37.60 292.73 37.20 C 295.51 37.61 298.04 36.51 299.58 34.18 C 297.79 34.44 296.00 34.94 294.19 34.73 C 295.66 33.62 297.52 33.25 299.20 32.60 C 299.18 32.26 299.13 31.59 299.10 31.26 C 301.22 31.59 303.24 30.93 305.12 29.99 C 302.53 28.73 299.78 27.60 296.84 27.86 C 294.39 28.77 292.18 30.20 290.32 32.02 C 287.70 31.27 285.24 32.51 282.92 33.57 C 278.98 33.01 274.86 32.98 271.15 34.60 C 272.15 34.78 274.15 35.15 275.15 35.33 C 273.80 35.73 272.45 36.15 271.11 36.58 C 273.46 37.18 275.90 37.18 278.31 37.09 C 278.25 36.61 278.14 35.64 278.09 35.16 C 280.89 37.02 284.22 36.44 287.34 35.96 C 287.07 35.53 286.54 34.67 286.27 34.25 C 288.48 34.66 290.69 34.97 292.92 35.28 C 292.23 35.85 291.54 36.40 290.84 36.95 C 289.52 37.89 289.55 38.77 290.93 39.60 C 289.90 40.12 288.91 40.70 287.94 41.30 C 287.86 40.94 287.71 40.24 287.63 39.88 C 287.62 38.85 287.63 37.82 287.67 36.79 C 284.36 37.20 281.23 38.37 278.28 39.86 C 278.57 39.40 279.15 38.48 279.44 38.01 C 276.49 37.85 273.54 37.70 270.59 37.58 L 270.54 38.68 C 273.50 39.15 276.14 40.56 278.53 42.31 C 277.73 42.37 276.92 42.29 276.27 41.78 C 273.44 39.76 269.70 39.63 267.08 37.26 C 267.72 37.16 269.00 36.95 269.64 36.84 C 269.71 35.78 269.78 34.72 269.87 33.66 C 267.93 33.70 265.95 33.73 264.16 34.56 C 262.47 35.02 260.77 35.42 259.11 35.94 C 259.48 35.43 260.23 34.42 260.61 33.91 C 258.85 33.87 257.10 33.84 255.34 33.82 C 255.33 34.93 255.31 36.04 255.24 37.15 C 255.13 37.29 254.91 37.57 254.80 37.72 C 250.13 37.16 245.45 39.16 240.86 37.72 C 239.59 37.46 238.33 37.20 237.07 36.95 C 237.30 37.87 237.54 38.80 237.77 39.73 C 236.94 39.21 236.15 38.64 235.39 38.03 C 235.06 37.74 234.38 37.17 234.04 36.88 C 231.58 35.37 228.69 34.89 225.89 34.43 C 227.08 36.94 229.67 37.54 232.20 37.23 C 232.20 37.65 232.18 38.48 232.17 38.90 C 230.10 37.72 227.71 37.68 225.40 37.95 C 227.62 39.14 230.00 39.99 232.45 40.59 C 230.77 40.75 229.01 40.73 227.52 41.63 C 225.13 39.51 221.99 39.00 218.90 38.85 C 219.07 39.36 219.41 40.37 219.58 40.88 C 218.11 40.19 216.62 39.52 215.15 38.84 C 214.83 38.59 214.18 38.08 213.86 37.82 C 215.23 37.66 216.61 37.53 217.99 37.65 C 220.72 37.80 223.90 38.95 226.24 36.91 C 224.77 36.74 223.31 36.55 221.85 36.34 C 221.62 36.03 221.16 35.40 220.93 35.08 C 222.29 35.54 223.68 35.91 225.08 36.28 C 224.86 35.80 224.41 34.85 224.19 34.37 C 225.19 34.18 227.18 33.80 228.18 33.61 C 231.62 34.72 235.27 35.46 238.81 34.31 C 238.54 34.72 237.99 35.54 237.71 35.95 C 240.80 36.52 244.19 37.30 246.87 35.14 C 246.85 35.64 246.81 36.65 246.78 37.16 C 249.02 37.13 251.26 37.05 253.49 36.85 C 249.92 35.06 246.30 32.07 242.07 33.59 C 239.15 31.79 235.84 31.56 232.63 32.66 L 232.00 32.19 C 232.65 32.15 233.93 32.06 234.58 32.02 C 232.98 30.32 231.03 29.02 228.87 28.16 C 225.81 27.38 222.88 28.72 220.09 29.78 C 220.72 30.25 221.96 31.20 222.59 31.67 C 222.79 32.00 223.19 32.65 223.39 32.98 C 221.62 32.16 219.86 31.30 217.99 30.77 C 214.02 32.00 210.00 33.65 206.82 36.38 C 206.66 36.53 206.34 36.83 206.17 36.97 C 206.77 37.72 207.37 38.47 207.97 39.22 C 208.26 39.67 208.85 40.56 209.14 41.00 C 208.69 40.83 207.78 40.48 207.33 40.31 C 204.23 38.93 200.49 39.54 198.02 41.87 C 195.01 44.33 192.10 46.97 189.88 50.18 C 191.29 49.20 192.64 48.15 194.01 47.11 C 197.84 49.00 202.25 46.55 205.52 44.44 C 205.60 44.85 205.74 45.68 205.82 46.10 C 207.67 46.02 209.53 45.96 211.39 45.82 C 212.08 45.72 212.77 45.59 213.46 45.44 C 217.72 46.29 222.09 46.24 226.41 45.89 C 224.52 45.25 222.61 44.64 220.70 44.09 C 222.36 44.20 224.02 44.27 225.69 44.28 C 224.67 43.11 223.66 41.78 221.97 41.67 C 224.01 40.67 225.25 42.47 226.33 43.92 C 227.04 44.00 228.45 44.16 229.16 44.23 C 228.67 44.45 227.68 44.87 227.19 45.08 C 227.13 45.82 227.02 47.31 226.96 48.06 C 225.34 48.45 223.71 48.84 222.10 49.25 C 223.34 48.45 224.63 47.73 225.92 46.99 C 222.90 46.91 219.87 46.87 216.85 46.88 C 217.13 47.43 217.68 48.52 217.95 49.06 C 214.82 46.72 210.92 46.80 207.20 47.04 C 207.34 47.46 207.62 48.31 207.76 48.73 C 205.10 48.08 202.35 47.95 199.62 48.15 C 201.91 48.91 204.19 49.73 206.37 50.77 C 205.01 50.53 203.69 49.79 202.30 49.91 C 202.47 50.37 202.82 51.30 202.99 51.77 C 200.42 49.95 196.82 47.45 194.32 50.81 C 190.73 50.60 187.30 52.27 185.26 55.22 C 185.05 54.74 184.65 53.80 184.45 53.32 C 183.34 50.91 181.68 48.81 179.72 47.04 L 181.54 47.48 C 181.13 44.94 180.57 42.39 179.26 40.14 C 178.81 42.07 178.29 44.06 178.65 46.06 C 178.26 46.49 177.49 47.36 177.11 47.79 C 176.86 47.12 176.61 46.46 176.35 45.79 C 177.22 44.25 177.89 42.62 178.47 40.95 C 177.76 40.93 176.35 40.89 175.64 40.87 C 175.20 39.73 174.73 38.61 174.18 37.52 C 176.05 37.38 176.87 35.74 177.53 34.23 L 178.02 34.65 C 177.23 36.58 176.32 38.46 175.54 40.39 C 176.79 40.03 177.95 39.43 178.86 38.48 C 179.18 38.63 179.83 38.94 180.15 39.09 C 180.16 36.61 179.77 34.14 178.30 32.08 C 178.83 31.96 179.89 31.71 180.42 31.58 C 180.75 29.53 181.10 27.48 181.49 25.44 C 181.78 27.19 182.02 28.95 182.26 30.71 C 182.61 30.54 183.30 30.21 183.65 30.04 C 183.77 30.29 184.02 30.80 184.15 31.05 C 181.37 31.68 179.87 37.51 183.53 37.46 C 180.65 40.62 182.42 45.02 183.85 48.43 C 184.34 49.61 184.84 50.77 185.35 51.94 C 187.21 49.99 189.05 48.00 190.90 46.04 C 190.16 44.50 189.41 42.97 188.55 41.50 C 188.83 38.08 188.56 34.63 187.31 31.41 C 190.57 29.79 188.90 25.36 187.33 23.00 C 188.21 23.38 189.09 23.76 189.97 24.13 C 190.76 21.69 191.53 19.24 192.26 16.77 C 191.66 17.09 190.47 17.72 189.87 18.04 C 190.71 15.07 193.63 13.82 195.99 12.28 C 195.27 13.88 193.77 14.87 192.48 15.96 C 193.65 17.54 194.85 19.23 194.70 21.31 C 194.39 20.52 193.79 18.95 193.49 18.17 C 192.50 19.57 192.19 21.22 192.22 22.90 C 191.99 23.43 191.77 23.96 191.54 24.48 C 190.53 26.40 190.85 28.50 191.20 30.52 C 189.90 33.72 188.98 37.98 191.72 40.70 C 191.37 42.11 191.57 43.56 191.72 44.99 C 194.99 42.55 198.02 39.79 201.42 37.53 C 200.57 36.12 199.72 34.70 198.71 33.40 C 198.34 29.74 197.55 26.06 195.21 23.12 C 195.70 23.16 196.70 23.24 197.20 23.28 C 197.20 20.74 196.75 18.23 195.24 16.14 C 196.04 16.30 196.84 16.47 197.65 16.64 C 197.88 14.22 198.13 11.80 198.35 9.38 L 196.78 9.83 C 197.12 8.01 198.70 6.81 200.53 7.48 C 201.67 9.19 202.24 11.19 203.06 13.06 C 202.00 11.83 201.09 10.48 200.17 9.16 C 199.16 11.00 198.95 13.09 198.80 15.15 C 199.76 14.81 200.72 14.47 201.68 14.12 C 199.16 16.13 198.11 19.09 198.45 22.27 C 199.06 22.06 200.29 21.64 200.90 21.44 C 197.90 24.74 198.89 29.47 201.17 32.89 C 201.59 34.19 202.10 35.46 202.61 36.74 C 205.27 35.20 207.93 33.65 210.60 32.11 C 209.69 30.15 208.75 28.16 207.27 26.55 C 209.25 24.25 207.76 20.89 207.72 18.20 C 206.42 20.18 205.87 22.49 205.71 24.83 C 204.54 22.89 205.64 20.79 205.99 18.78 C 206.09 18.26 206.29 17.20 206.39 16.67 C 208.75 17.62 208.85 14.72 208.99 13.10 C 208.51 11.67 207.71 10.39 206.99 9.08 C 207.95 9.53 208.91 9.97 209.88 10.42 C 210.44 8.04 210.93 5.64 211.35 3.24 C 211.45 3.16 211.66 3.00 211.76 2.92 L 211.35 3.24 C 210.72 3.72 209.46 4.70 208.83 5.18 C 209.91 3.31 210.70 0.83 213.10 0.31 C 215.40 0.95 215.24 3.65 216.01 5.47 C 216.69 3.99 217.37 2.51 218.06 1.03 C 219.22 1.10 220.37 1.18 221.53 1.26 C 221.66 1.91 221.93 3.21 222.06 3.86 C 221.29 3.14 220.53 2.40 219.78 1.66 C 219.66 3.53 219.54 5.39 219.42 7.26 C 220.02 7.22 221.22 7.14 221.82 7.09 C 219.99 8.70 217.59 13.07 221.43 13.59 C 220.43 15.30 220.63 20.42 217.59 18.39 C 217.26 19.62 216.93 20.85 216.58 22.08 C 216.02 20.44 216.54 18.73 216.80 17.09 C 216.42 16.82 215.67 16.28 215.30 16.01 C 215.03 16.52 214.48 17.56 214.21 18.08 C 213.65 15.16 213.36 12.21 213.19 9.24 C 210.70 10.27 208.48 14.93 211.44 16.45 C 209.09 19.28 209.86 23.09 209.97 26.46 C 210.51 26.13 211.59 25.47 212.13 25.14 C 210.91 27.14 211.02 29.40 211.71 31.56 C 215.54 30.00 219.41 28.52 223.28 27.05 C 222.05 25.73 220.80 24.40 219.22 23.49 C 219.40 22.51 219.75 20.53 219.93 19.55 C 220.86 20.40 221.61 21.41 222.37 22.42 C 223.37 21.55 224.37 20.68 225.36 19.79 C 224.48 21.16 223.63 22.55 222.77 23.94 C 223.31 24.87 223.86 25.81 224.41 26.74 C 227.24 26.16 230.01 24.75 232.95 25.12 C 231.81 26.24 230.36 26.98 229.10 27.95 C 231.98 28.59 234.61 27.43 237.20 26.37 C 238.80 25.58 239.97 27.46 241.23 28.10 C 241.74 28.12 242.76 28.15 243.27 28.16 C 242.33 28.41 241.40 28.66 240.47 28.91 C 239.62 28.17 238.76 27.46 237.87 26.79 C 236.43 27.30 235.15 28.14 233.84 28.91 C 237.83 30.44 242.17 31.85 246.46 30.69 C 248.85 33.57 253.45 32.46 256.01 30.30 C 255.75 31.11 255.49 31.93 255.23 32.75 C 258.23 33.08 261.22 33.45 264.23 33.60 C 263.25 32.55 262.19 31.59 260.94 30.88 C 262.71 30.81 264.46 30.57 266.18 30.15 C 265.67 30.67 264.66 31.70 264.16 32.22 C 265.98 32.50 267.82 32.73 269.66 32.94 C 269.44 32.04 269.22 31.14 269.01 30.23 C 271.60 32.37 276.11 33.40 278.61 30.65 C 283.06 31.65 287.63 30.46 291.56 28.32 C 292.84 27.80 295.17 28.61 295.62 26.88 C 291.06 25.01 285.05 23.31 280.86 26.89 C 283.22 30.79 286.19 24.13 289.10 26.82 C 288.36 26.87 286.87 26.98 286.13 27.03 C 285.83 27.51 285.22 28.48 284.92 28.96 C 282.68 28.65 280.43 27.95 278.15 28.22 C 276.19 28.76 274.22 29.78 272.18 28.85 C 272.59 28.75 273.42 28.55 273.83 28.45 C 276.13 27.90 278.37 27.17 280.56 26.28 C 279.53 26.16 277.47 25.91 276.44 25.78 L 277.62 25.34 C 278.22 25.18 279.41 24.87 280.00 24.72 C 278.87 23.63 277.74 22.54 276.54 21.55 C 276.16 21.41 275.41 21.14 275.03 21.00 C 273.54 20.84 272.06 20.74 270.58 20.56 C 272.48 20.30 274.38 20.03 276.30 19.81 C 277.23 20.12 278.16 20.43 279.09 20.76 C 280.31 21.27 281.54 21.77 282.77 22.28 C 281.98 22.67 280.39 23.47 279.60 23.87 C 281.83 23.89 284.03 23.42 286.14 22.70 C 285.33 21.95 284.51 21.21 283.67 20.50 C 285.30 18.21 285.01 15.81 282.97 13.94 C 284.17 14.77 285.29 15.70 286.39 16.67 C 287.64 17.82 289.02 18.80 290.47 19.67 C 290.50 18.08 290.52 16.49 290.53 14.90 L 289.20 14.67 C 286.59 13.95 284.55 12.23 284.17 9.45 C 282.58 8.73 281.33 7.56 280.65 5.93 C 281.70 6.75 282.77 7.54 283.84 8.33 C 284.38 7.70 285.45 6.44 285.99 5.80 C 284.16 4.15 282.15 2.69 279.97 1.53 C 279.92 2.18 279.82 3.46 279.76 4.10 C 279.35 2.76 279.13 1.38 278.88 0.00 M 213.53 1.54 C 212.68 3.88 212.04 6.29 211.65 8.75 C 214.91 7.66 215.55 4.13 213.53 1.54 M 213.75 8.69 C 217.77 9.88 213.40 16.12 218.23 15.35 C 218.14 13.33 217.90 11.32 217.16 9.43 C 217.98 8.15 218.34 6.72 218.22 5.13 C 216.45 5.94 214.76 6.97 213.75 8.69 M 306.80 5.04 C 306.45 6.90 306.89 8.27 308.12 9.17 C 306.81 11.22 306.04 14.23 308.22 16.02 C 310.21 13.77 307.86 10.02 311.31 8.68 C 310.30 6.93 308.57 5.89 306.80 5.04 M 284.95 7.48 C 285.28 9.06 285.63 10.64 285.98 12.22 C 286.87 12.20 288.66 12.15 289.56 12.13 C 288.79 9.99 287.88 6.92 284.95 7.48 M 311.50 9.32 C 312.14 12.26 310.88 15.07 310.97 17.99 C 310.65 17.50 309.99 16.53 309.67 16.04 C 309.27 16.31 308.49 16.84 308.09 17.11 C 308.42 18.61 308.72 20.12 308.99 21.63 L 308.19 22.05 C 308.05 20.27 307.96 18.29 306.27 17.25 C 305.66 19.28 305.11 21.32 304.62 23.38 L 306.10 23.13 C 304.79 24.17 301.64 25.30 302.54 27.32 C 306.09 28.69 309.67 29.97 313.18 31.43 C 314.14 29.34 314.17 27.00 312.83 25.07 C 313.34 25.39 314.37 26.03 314.88 26.35 C 315.33 22.42 316.02 17.71 312.25 15.17 C 313.21 15.51 314.17 15.84 315.14 16.17 C 314.54 13.67 314.91 9.70 311.50 9.32 M 214.30 11.40 C 213.35 12.61 213.54 13.34 214.85 13.58 C 215.80 12.36 215.62 11.63 214.30 11.40 M 310.05 11.51 C 308.53 14.56 313.31 11.79 310.05 11.51 M 285.49 18.22 C 285.81 20.89 286.98 23.60 289.88 24.13 C 290.01 23.32 290.26 21.72 290.38 20.92 C 289.40 19.19 287.14 18.97 285.49 18.22 M 316.82 25.87 C 317.87 25.08 318.78 24.14 319.54 23.06 C 318.90 21.51 318.27 19.96 317.66 18.41 C 316.46 20.70 316.88 23.38 316.82 25.87 M 331.13 19.31 C 330.81 20.77 331.31 21.32 332.64 20.96 C 332.95 19.50 332.45 18.95 331.13 19.31 M 340.80 31.81 L 340.68 32.99 C 338.79 31.33 337.76 35.52 340.10 35.39 C 338.82 38.29 342.01 40.07 342.22 42.79 C 341.61 42.90 340.39 43.12 339.78 43.24 C 339.70 44.93 340.91 46.21 341.76 47.54 C 342.49 44.16 344.33 39.92 341.22 37.18 C 341.82 37.23 343.00 37.34 343.59 37.39 C 343.19 35.37 344.33 30.82 340.80 31.81 M 251.15 34.07 C 251.51 37.28 254.19 32.50 251.15 34.07 M 204.36 37.22 C 204.92 37.78 204.92 37.78 204.36 37.22 M 320.16 37.17 C 320.71 37.75 320.71 37.75 320.16 37.17 Z" />
+                        </g>
+                        <g id="#009f4fff">
+                            <path fill="#009f4f" opacity="1.00"
+                                d=" M 213.53 1.54 C 215.55 4.13 214.91 7.66 211.65 8.75 C 212.04 6.29 212.68 3.88 213.53 1.54 Z" />
+                            <path fill="#009f4f" opacity="1.00"
+                                d=" M 166.39 78.07 C 167.27 78.05 169.04 78.00 169.93 77.97 C 169.95 79.41 169.96 80.85 169.96 82.29 C 168.57 81.06 167.36 79.65 166.39 78.07 Z" />
+                            <path fill="#009f4f" opacity="1.00"
+                                d=" M 355.16 117.13 C 358.30 117.01 361.47 116.94 364.54 116.13 C 362.83 117.95 360.85 119.54 358.60 120.66 C 357.64 120.73 357.17 119.54 356.44 119.06 C 356.70 123.00 353.05 124.32 350.15 125.75 C 350.03 125.26 349.78 124.28 349.66 123.80 C 348.24 125.54 346.94 127.55 344.65 128.22 L 344.88 126.72 L 345.00 126.24 C 346.29 122.46 350.12 121.68 353.66 121.67 C 354.05 120.15 353.71 118.17 355.16 117.13 Z" />
+                        </g>
+                        <g id="#00a854ff">
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 219.78 1.66 C 220.53 2.40 221.29 3.14 222.06 3.86 C 222.39 4.18 223.07 4.80 223.40 5.11 C 223.68 6.87 223.48 8.62 222.88 10.29 C 223.34 11.25 223.81 12.21 224.29 13.16 C 223.77 14.70 223.25 16.24 222.74 17.78 C 223.36 17.91 224.59 18.17 225.21 18.30 L 226.02 18.91 L 225.36 19.79 C 224.37 20.68 223.37 21.55 222.37 22.42 C 221.61 21.41 220.86 20.40 219.93 19.55 C 219.75 20.53 219.40 22.51 219.22 23.49 C 218.56 23.14 217.24 22.43 216.58 22.08 C 216.93 20.85 217.26 19.62 217.59 18.39 C 220.63 20.42 220.43 15.30 221.43 13.59 C 217.59 13.07 219.99 8.70 221.82 7.09 C 221.22 7.14 220.02 7.22 219.42 7.26 C 219.54 5.39 219.66 3.53 219.78 1.66 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 302.92 3.84 C 303.70 3.10 304.49 2.36 305.27 1.61 C 304.97 3.68 306.81 7.61 303.34 7.32 C 305.20 8.86 307.17 13.02 303.54 13.56 C 305.83 16.32 304.11 19.65 303.04 22.52 C 301.93 21.65 300.83 20.77 299.77 19.86 L 298.98 18.91 L 299.78 18.27 C 300.41 18.15 301.66 17.92 302.29 17.80 C 301.84 16.29 301.41 14.79 301.01 13.27 C 302.24 10.67 301.49 7.83 301.57 5.08 C 301.91 4.77 302.58 4.15 302.92 3.84 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 313.82 3.73 C 314.42 4.08 315.62 4.78 316.23 5.13 C 316.50 5.42 317.05 6.00 317.32 6.29 L 317.54 6.52 L 317.87 6.65 C 318.66 6.94 320.24 7.53 321.03 7.82 C 320.43 10.01 318.23 12.11 319.16 14.45 C 319.77 15.60 320.45 16.71 321.12 17.83 L 320.12 18.28 C 319.69 17.87 318.83 17.07 318.40 16.67 C 317.96 16.72 317.09 16.83 316.65 16.89 C 315.90 14.13 316.19 11.32 317.86 8.95 C 316.95 9.30 316.04 9.65 315.13 9.99 C 314.64 7.91 314.20 5.83 313.82 3.73 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 189.87 18.04 C 190.47 17.72 191.66 17.09 192.26 16.77 C 191.53 19.24 190.76 21.69 189.97 24.13 C 189.09 23.76 188.21 23.38 187.33 23.00 C 188.90 25.36 190.57 29.79 187.31 31.41 C 188.56 34.63 188.83 38.08 188.55 41.50 C 188.18 40.90 187.44 39.70 187.08 39.10 C 186.56 37.93 186.12 36.73 185.67 35.53 C 187.07 34.53 187.16 33.53 185.93 32.51 C 185.48 32.15 184.59 31.42 184.15 31.05 C 184.02 30.80 183.77 30.29 183.65 30.04 C 183.30 30.21 182.61 30.54 182.26 30.71 C 182.02 28.95 181.78 27.19 181.49 25.44 C 181.10 27.48 180.75 29.53 180.42 31.58 C 179.89 31.71 178.83 31.96 178.30 32.08 C 179.77 34.14 180.16 36.61 180.15 39.09 C 179.83 38.94 179.18 38.63 178.86 38.48 C 177.95 39.43 176.79 40.03 175.54 40.39 C 176.32 38.46 177.23 36.58 178.02 34.65 L 177.53 34.23 C 177.11 33.88 176.27 33.19 175.85 32.84 C 175.77 32.30 175.63 31.22 175.56 30.68 L 175.90 30.04 C 176.45 29.79 177.53 29.28 178.08 29.02 C 178.27 28.77 178.67 28.27 178.86 28.02 C 180.19 27.31 180.53 26.25 179.90 24.86 C 180.13 24.63 180.59 24.15 180.81 23.91 C 181.77 24.13 182.74 24.35 183.71 24.57 C 183.95 25.41 184.19 26.25 184.43 27.09 C 184.58 27.52 184.88 28.38 185.02 28.80 C 187.29 28.74 187.39 25.97 186.06 24.66 C 185.67 23.95 185.28 23.23 184.90 22.51 C 186.35 21.78 187.95 21.18 189.02 19.88 C 189.23 19.42 189.66 18.50 189.87 18.04 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 286.13 27.03 C 286.87 26.98 288.36 26.87 289.10 26.82 C 289.72 27.19 290.95 27.94 291.56 28.32 C 287.63 30.46 283.06 31.65 278.61 30.65 C 276.11 33.40 271.60 32.37 269.01 30.23 C 269.22 31.14 269.44 32.04 269.66 32.94 C 267.82 32.73 265.98 32.50 264.16 32.22 C 264.66 31.70 265.67 30.67 266.18 30.15 L 267.41 29.62 C 268.99 29.33 270.58 29.07 272.18 28.85 C 274.22 29.78 276.19 28.76 278.15 28.22 C 280.43 27.95 282.68 28.65 284.92 28.96 C 285.22 28.48 285.83 27.51 286.13 27.03 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 352.95 33.89 C 353.49 33.67 354.56 33.23 355.09 33.01 C 356.00 35.11 356.97 37.19 358.11 39.18 C 358.26 39.46 358.56 40.03 358.72 40.31 C 359.05 41.35 359.56 42.28 360.27 43.11 C 359.89 43.27 359.13 43.60 358.76 43.76 C 358.34 43.94 357.50 44.30 357.09 44.48 C 356.87 46.19 356.78 47.92 356.55 49.63 C 355.58 49.45 354.63 49.24 353.68 49.00 C 353.93 46.13 355.30 43.67 357.90 42.30 C 357.00 42.18 356.12 42.05 355.24 41.93 C 355.20 40.00 355.15 38.08 355.08 36.16 C 354.56 37.42 354.05 38.67 353.55 39.94 C 352.72 39.60 351.89 39.27 351.07 38.94 C 353.01 41.28 354.41 45.53 351.16 47.43 C 351.11 50.65 350.33 53.80 348.04 56.19 C 347.69 54.93 347.36 53.67 347.03 52.41 C 347.92 52.26 349.69 51.97 350.58 51.83 C 350.06 50.90 349.52 49.99 348.95 49.10 C 348.70 48.77 348.21 48.12 347.97 47.80 C 348.19 47.11 348.43 46.43 348.68 45.76 C 349.04 45.29 349.75 44.35 350.10 43.87 C 351.55 43.21 351.53 42.58 350.04 41.98 L 349.26 41.27 C 349.75 39.86 350.28 38.45 350.88 37.09 C 351.18 36.82 351.78 36.29 352.07 36.03 C 352.29 35.50 352.73 34.43 352.95 33.89 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 168.84 35.56 C 169.35 37.74 169.77 39.94 170.10 42.15 C 169.35 42.15 167.84 42.15 167.09 42.15 C 169.12 43.60 170.95 45.40 170.97 48.09 C 171.05 51.57 174.80 54.13 174.25 57.55 L 173.23 57.03 C 173.17 55.60 172.44 54.84 171.01 54.75 L 170.96 54.44 C 170.24 54.93 169.52 55.41 168.80 55.90 C 167.04 56.50 168.28 58.37 169.68 58.27 C 170.09 58.44 170.91 58.78 171.32 58.96 C 171.25 59.72 171.11 61.24 171.04 62.00 C 170.62 62.99 170.23 63.99 169.85 65.00 C 170.43 65.36 171.60 66.07 172.18 66.43 C 172.07 67.73 171.94 69.02 171.82 70.32 C 169.75 67.31 167.42 63.88 168.93 60.09 C 168.48 60.29 167.57 60.70 167.12 60.91 C 166.81 59.30 166.50 57.70 166.19 56.10 C 166.91 55.03 167.63 53.97 168.35 52.90 C 167.80 53.18 166.69 53.73 166.13 54.01 C 165.60 51.82 165.22 49.60 164.94 47.37 C 166.91 49.52 168.96 51.62 171.35 53.32 C 171.45 51.21 169.65 50.36 168.10 49.46 C 168.11 48.00 168.18 46.54 168.08 45.08 C 167.16 44.10 166.05 43.32 165.01 42.48 C 165.40 41.70 165.80 40.92 166.21 40.15 C 166.42 39.94 166.83 39.52 167.03 39.31 L 167.69 38.61 C 167.98 37.85 168.55 36.32 168.84 35.56 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 205.06 64.22 C 206.82 62.32 210.10 63.35 212.46 62.92 C 212.07 63.48 211.30 64.60 210.91 65.17 C 210.71 65.40 210.31 65.86 210.11 66.09 C 208.81 66.79 207.50 67.52 206.05 67.86 C 204.11 67.56 202.24 66.11 200.23 66.73 C 199.22 67.71 198.28 68.75 197.16 69.60 C 194.24 70.03 191.38 69.04 188.57 68.42 C 188.57 69.17 188.56 70.68 188.56 71.43 C 186.16 71.16 183.76 70.96 181.36 70.79 C 184.06 69.27 186.75 67.41 189.91 67.05 C 191.93 67.01 193.91 67.48 195.89 67.85 C 195.50 67.30 194.72 66.18 194.33 65.63 C 198.15 64.43 202.20 64.44 205.90 66.07 C 205.69 65.60 205.27 64.68 205.06 64.22 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 312.39 62.87 C 315.12 62.97 317.85 63.18 320.56 63.49 C 320.14 64.13 319.29 65.41 318.87 66.04 C 322.65 64.27 326.88 63.99 330.75 65.70 C 330.37 66.20 329.62 67.20 329.25 67.70 C 334.32 66.06 339.53 67.70 343.67 70.79 C 341.51 70.90 339.36 70.97 337.21 71.03 C 337.13 70.23 336.98 68.63 336.90 67.83 C 333.35 68.39 329.56 69.72 326.08 68.13 C 325.74 67.76 325.06 67.02 324.72 66.65 C 322.29 66.13 320.09 67.74 317.81 68.28 L 317.09 68.17 C 317.30 66.77 316.66 65.95 315.17 65.69 C 314.91 65.54 314.40 65.25 314.14 65.11 C 313.70 64.55 312.83 63.43 312.39 62.87 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 190.22 75.43 C 190.75 73.69 191.26 71.95 191.78 70.21 C 194.62 70.91 197.57 71.94 200.49 70.97 C 201.47 70.99 203.42 71.02 204.40 71.03 C 201.45 72.59 198.35 73.84 195.23 74.99 C 194.89 74.45 194.23 73.37 193.90 72.83 C 193.43 74.09 192.96 75.35 192.50 76.61 C 190.09 77.72 187.65 78.76 185.21 79.78 C 184.89 79.29 184.25 78.30 183.93 77.81 C 183.85 77.32 183.68 76.35 183.59 75.86 C 185.76 75.35 188.01 75.48 190.22 75.43 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 319.01 71.75 C 321.71 72.91 324.40 74.10 327.07 75.34 C 326.21 75.91 325.35 76.47 324.50 77.04 C 328.10 76.69 331.63 77.43 334.73 79.29 C 334.50 79.84 334.05 80.94 333.82 81.49 C 332.47 81.46 331.12 81.44 329.78 81.42 C 329.45 80.91 328.80 79.88 328.47 79.37 C 326.91 79.57 325.35 79.78 323.80 80.01 C 321.97 77.40 320.67 74.46 319.01 71.75 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 199.09 82.09 C 200.72 81.78 202.33 81.36 203.99 81.18 C 205.24 81.46 205.76 82.85 206.66 83.65 C 206.26 84.02 205.46 84.75 205.06 85.12 C 204.34 86.61 203.89 88.21 203.40 89.78 C 201.33 89.83 199.26 89.85 197.20 89.90 C 196.60 91.38 196.27 93.02 195.29 94.30 C 193.22 95.05 190.95 94.85 188.80 95.05 C 188.81 96.27 188.82 97.49 188.84 98.71 C 187.14 99.09 185.46 99.49 183.76 99.88 C 183.25 99.98 182.23 100.19 181.72 100.29 C 183.63 97.76 185.42 94.88 188.34 93.40 C 190.31 92.89 192.36 92.80 194.37 92.54 C 192.93 92.21 191.48 91.88 190.04 91.55 C 193.44 88.59 197.71 87.10 202.23 87.75 C 201.04 87.27 199.85 86.78 198.66 86.30 C 200.74 84.92 202.82 83.53 204.77 81.97 C 201.48 82.86 198.44 84.42 195.46 86.04 C 195.16 85.41 194.54 84.16 194.23 83.53 C 194.14 84.40 193.94 86.13 193.85 87.00 C 191.21 88.80 188.40 90.35 185.51 91.71 C 185.46 91.22 185.37 90.24 185.32 89.75 C 185.29 89.31 185.22 88.42 185.19 87.98 C 187.13 87.67 189.11 87.56 191.02 87.08 C 192.19 85.67 191.90 83.68 192.27 82.00 C 193.36 82.09 194.46 82.18 195.56 82.25 C 196.73 82.28 197.92 82.32 199.09 82.09 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 318.32 83.75 C 319.21 82.90 319.77 81.46 321.08 81.17 C 322.74 81.33 324.35 81.79 325.99 82.12 C 328.37 82.04 330.73 81.69 333.11 81.53 C 333.25 83.26 333.39 84.99 333.72 86.70 C 335.71 87.38 337.78 87.69 339.86 87.96 C 339.45 89.31 339.05 90.65 338.66 92.00 C 338.45 91.52 338.03 90.57 337.82 90.10 C 337.43 90.19 336.65 90.36 336.26 90.45 C 334.62 89.26 332.98 88.06 331.38 86.82 C 331.05 85.68 330.73 84.54 330.40 83.41 C 330.21 84.06 329.83 85.38 329.64 86.04 C 326.65 84.38 323.60 82.75 320.29 81.81 C 322.03 83.35 324.00 84.58 325.94 85.86 C 324.92 86.61 323.84 87.26 322.80 87.94 C 327.28 87.02 331.58 88.46 334.85 91.58 C 333.43 91.82 332.02 92.06 330.60 92.31 C 332.83 92.77 335.17 92.92 337.30 93.78 C 339.55 95.02 340.97 97.27 342.50 99.26 C 340.42 99.10 338.35 98.94 336.28 98.77 C 336.25 97.47 336.22 96.18 336.20 94.89 C 334.21 94.76 332.23 94.62 330.25 94.49 C 329.41 93.34 328.57 92.18 327.74 91.03 C 327.52 90.73 327.09 90.12 326.87 89.82 C 325.65 88.13 323.34 89.39 322.04 90.30 C 321.74 90.00 321.16 89.41 320.87 89.11 C 321.28 87.77 321.57 85.90 320.07 85.12 C 319.63 84.78 318.76 84.09 318.32 83.75 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 155.23 82.37 C 156.48 84.50 157.75 86.63 158.99 88.76 C 157.97 88.99 156.96 89.22 155.94 89.45 C 159.23 89.55 164.97 93.41 161.10 96.64 C 160.64 96.73 159.72 96.91 159.27 97.00 C 159.01 95.24 159.34 93.27 158.56 91.65 C 157.13 91.01 155.62 90.58 154.14 90.09 C 155.10 87.63 155.37 85.00 155.23 82.37 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 200.13 98.58 C 202.10 96.89 204.08 95.23 206.08 93.58 C 205.95 96.27 205.84 98.97 205.75 101.66 C 203.91 101.87 202.07 102.08 200.24 102.30 C 200.05 104.05 199.86 105.79 199.68 107.53 C 197.36 108.15 194.93 108.73 193.16 110.46 L 194.12 110.32 L 195.81 111.72 C 195.27 114.88 191.08 114.87 188.64 115.78 C 189.63 113.20 190.38 110.37 192.35 108.32 C 194.17 107.07 196.52 106.84 198.34 105.55 C 196.87 105.59 195.40 105.68 193.93 105.79 C 196.27 102.16 199.99 100.04 204.23 99.44 C 202.86 99.15 201.49 98.87 200.13 98.58 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 318.87 93.56 C 320.97 95.13 322.95 96.86 324.84 98.68 C 323.45 98.91 322.07 99.15 320.69 99.40 C 322.72 100.06 324.86 100.42 326.84 101.23 C 328.53 102.49 329.71 104.28 331.04 105.89 C 329.65 105.67 328.26 105.46 326.87 105.29 C 328.48 106.90 330.95 106.94 332.70 108.28 C 334.47 110.41 335.94 113.00 335.83 115.86 C 335.40 115.64 334.54 115.19 334.11 114.96 C 332.78 114.25 331.48 113.51 330.17 112.78 C 330.56 111.55 330.95 110.31 331.33 109.07 C 330.68 109.08 329.38 109.09 328.72 109.09 L 327.87 109.08 C 326.96 108.34 326.04 107.61 325.13 106.88 C 325.02 105.33 324.92 103.77 324.80 102.22 C 322.94 102.05 321.09 101.90 319.24 101.76 C 319.21 99.02 319.10 96.29 318.87 93.56 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 159.48 116.23 C 163.07 116.85 166.77 116.72 170.32 117.57 C 170.80 118.93 171.12 120.34 171.49 121.74 C 173.57 122.18 175.92 122.03 177.76 123.24 C 178.90 124.76 179.38 126.64 180.00 128.40 C 178.14 127.20 176.67 125.54 175.31 123.82 C 175.19 124.32 174.95 125.34 174.83 125.84 C 173.01 124.83 171.19 123.81 169.39 122.78 C 169.06 121.43 168.74 120.09 168.42 118.74 C 167.84 119.48 167.26 120.22 166.69 120.96 C 164.42 119.30 162.08 117.72 159.50 116.57 C 161.77 119.49 164.97 121.42 167.97 123.50 C 167.33 123.83 166.07 124.48 165.44 124.81 C 169.15 124.73 172.90 125.64 175.32 128.63 C 178.45 129.56 181.68 130.20 184.64 131.60 C 185.00 133.27 181.98 132.62 181.03 133.34 C 181.81 134.40 182.49 135.61 183.71 136.23 C 184.25 136.11 185.34 135.85 185.88 135.73 C 189.20 135.89 191.38 138.37 192.32 141.38 C 190.42 140.40 188.72 139.13 187.12 137.74 C 187.30 138.27 187.65 139.33 187.82 139.87 C 184.42 138.99 180.36 138.13 179.33 134.20 C 178.87 134.84 178.42 135.48 177.96 136.12 C 175.54 134.94 173.10 133.79 170.56 132.91 C 173.06 135.62 176.57 136.93 179.86 138.39 C 178.95 139.12 178.04 139.85 177.13 140.58 C 180.61 139.82 184.19 140.04 187.54 141.29 C 187.50 141.70 187.43 142.52 187.40 142.93 C 190.56 143.04 193.73 143.20 196.89 143.41 C 195.71 142.50 194.50 141.63 193.38 140.65 C 193.84 140.18 194.76 139.25 195.22 138.79 C 197.44 139.65 199.40 140.98 201.29 142.41 C 200.07 142.56 198.85 142.71 197.64 142.86 C 198.07 143.38 198.93 144.42 199.36 144.94 C 197.22 145.30 195.08 145.69 192.96 146.12 C 192.68 145.78 192.13 145.10 191.86 144.76 C 191.08 143.16 188.80 143.37 188.09 144.90 C 187.81 145.25 187.25 145.94 186.97 146.28 C 186.07 145.38 184.91 144.83 183.81 144.24 C 183.62 143.84 183.25 143.04 183.06 142.64 C 180.97 141.19 178.34 142.44 176.01 142.28 C 175.41 141.09 174.95 139.84 174.40 138.63 L 173.86 137.95 C 173.66 137.71 173.26 137.23 173.06 136.99 C 172.72 136.68 172.04 136.05 171.70 135.73 L 170.84 136.09 C 170.62 135.82 170.16 135.29 169.93 135.02 C 170.03 134.32 170.23 132.92 170.33 132.22 C 172.25 132.33 174.18 132.49 176.11 132.34 L 176.97 132.18 C 178.05 132.41 179.13 132.64 180.22 132.88 C 179.42 131.95 178.65 131.00 177.77 130.15 C 175.42 130.31 173.07 130.91 170.72 130.42 C 170.58 129.74 170.31 128.39 170.18 127.71 C 168.07 126.51 165.59 126.94 163.28 126.86 C 162.89 124.82 163.40 122.21 161.42 120.90 C 160.52 120.25 159.64 119.60 158.75 118.95 C 158.94 118.27 159.30 116.91 159.48 116.23 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 356.88 123.67 C 359.30 121.84 361.77 120.09 364.36 118.49 L 364.50 120.38 C 364.15 120.74 363.44 121.44 363.09 121.79 L 362.41 122.49 C 362.17 123.93 362.02 125.38 361.85 126.83 C 359.53 126.92 357.02 126.40 354.92 127.66 C 354.72 128.28 354.30 129.51 354.10 130.12 C 353.11 130.45 352.13 130.78 351.17 131.14 C 348.55 128.79 346.08 130.96 344.04 132.75 C 345.59 132.62 347.16 132.49 348.72 132.35 C 350.46 132.28 352.19 132.23 353.94 132.16 C 354.42 133.10 354.91 134.03 355.40 134.97 C 355.05 135.22 354.35 135.71 354.00 135.95 L 353.15 135.68 C 352.84 136.01 352.21 136.68 351.90 137.02 C 351.71 137.22 351.34 137.63 351.16 137.84 L 350.36 138.71 C 350.02 139.86 349.71 141.01 349.44 142.17 C 346.91 142.16 344.08 140.88 341.82 142.52 C 341.69 142.94 341.42 143.79 341.29 144.21 C 339.90 144.02 339.18 144.62 339.11 146.02 C 338.54 145.80 337.40 145.37 336.82 145.16 C 336.27 143.40 333.97 143.02 333.10 144.75 C 332.82 145.06 332.26 145.68 331.98 146.00 C 329.96 145.55 327.92 145.17 325.89 144.81 C 326.34 144.28 327.22 143.23 327.66 142.70 C 326.31 142.53 324.96 142.37 323.61 142.21 C 324.14 141.81 325.21 141.02 325.74 140.62 C 327.11 140.26 328.49 139.95 329.88 139.65 C 330.16 140.09 330.70 140.95 330.98 141.39 C 330.22 141.85 328.69 142.79 327.93 143.26 C 331.20 143.19 334.47 143.07 337.74 142.94 C 337.65 142.50 337.46 141.61 337.37 141.17 C 340.56 140.26 343.87 139.93 347.18 139.91 C 346.49 139.39 345.80 138.87 345.11 138.35 C 348.05 137.13 351.02 135.81 353.41 133.64 C 351.21 134.30 349.07 135.12 346.96 136.01 C 346.51 135.39 346.06 134.76 345.61 134.13 C 344.70 137.86 340.86 139.03 337.55 139.71 C 337.57 139.23 337.60 138.25 337.62 137.77 C 336.17 139.07 334.64 140.29 333.04 141.41 C 333.40 139.92 333.79 138.44 334.25 136.98 C 334.55 136.64 335.15 135.96 335.45 135.62 C 337.85 136.13 340.30 136.31 342.75 136.11 C 342.86 135.37 343.07 133.88 343.17 133.14 C 342.07 132.62 340.98 132.12 339.89 131.60 C 343.37 130.27 346.95 129.18 350.67 128.78 C 350.58 128.40 350.40 127.64 350.31 127.27 C 353.32 125.49 356.75 124.88 360.17 124.51 C 359.35 124.30 357.70 123.88 356.88 123.67 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 198.23 148.97 C 199.86 149.26 201.51 149.57 203.19 149.57 C 203.36 150.08 203.71 151.11 203.89 151.62 C 206.58 152.30 209.27 151.20 211.90 150.68 C 212.61 151.52 213.33 152.35 214.07 153.17 C 215.44 155.03 217.44 152.91 219.06 152.48 C 220.54 153.12 222.01 153.78 223.52 154.38 C 218.78 155.26 213.48 155.65 209.24 152.93 C 209.39 153.46 209.69 154.52 209.84 155.05 C 206.18 154.65 202.15 154.16 199.88 150.86 C 199.88 151.46 199.87 152.64 199.87 153.24 C 197.08 152.69 194.28 152.21 191.45 152.00 C 194.73 153.83 198.48 154.35 202.09 155.16 C 201.74 155.67 201.02 156.69 200.67 157.20 C 203.93 156.51 209.04 154.24 211.26 157.80 C 214.61 157.03 218.13 155.97 221.52 157.16 C 223.56 158.08 225.51 156.85 227.37 156.11 C 228.88 156.26 230.28 156.83 231.64 157.48 C 225.55 160.74 218.78 157.90 212.32 158.11 C 214.90 159.20 217.59 159.99 220.31 160.66 C 218.47 160.79 216.64 160.91 214.81 161.06 C 214.15 160.85 212.82 160.44 212.16 160.24 C 211.61 160.62 210.51 161.39 209.96 161.77 C 208.42 160.56 207.24 158.17 204.97 158.41 C 202.89 158.93 200.85 159.66 198.70 159.86 C 197.93 156.19 194.40 154.97 191.27 153.96 C 191.28 153.31 191.29 152.00 191.29 151.35 C 192.89 150.92 194.51 150.51 196.06 149.91 C 196.60 149.67 197.69 149.20 198.23 148.97 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 369.93 248.71 C 374.50 247.50 378.34 243.87 383.27 244.19 C 381.77 246.07 379.97 247.69 378.07 249.15 L 377.50 249.08 C 374.99 248.71 372.45 248.64 369.93 248.71 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 281.24 257.16 C 282.51 256.31 283.30 256.52 283.61 257.78 C 282.33 258.62 281.54 258.41 281.24 257.16 Z" />
+                            <path fill="#00a854" opacity="1.00"
+                                d=" M 363.20 265.04 C 366.15 263.39 363.58 268.29 363.20 265.04 Z" />
+                        </g>
+                        <g id="#00a251ff">
+                            <path fill="#00a251" opacity="1.00"
+                                d=" M 236.18 1.70 C 237.99 1.90 239.79 2.09 241.60 2.28 C 240.57 3.20 239.56 4.15 238.48 5.01 C 238.22 4.49 237.72 3.45 237.47 2.93 C 236.91 6.01 235.64 8.87 234.09 11.56 C 233.35 11.41 231.89 11.11 231.16 10.96 C 233.52 12.63 233.19 15.46 232.94 18.01 C 230.81 15.86 229.54 13.08 229.71 10.02 C 230.67 9.75 231.63 9.46 232.59 9.15 C 232.69 7.85 232.80 6.55 232.92 5.26 C 233.57 4.53 234.22 3.81 234.88 3.09 C 235.21 2.74 235.86 2.05 236.18 1.70 Z" />
+                            <path fill="#00a251" opacity="1.00"
+                                d=" M 239.90 5.23 C 241.18 3.52 243.23 2.67 245.01 1.60 C 245.07 2.22 245.17 3.45 245.23 4.06 C 244.97 4.57 244.45 5.58 244.19 6.09 C 243.85 6.39 243.16 7.01 242.82 7.32 L 243.04 8.14 L 242.07 8.61 C 241.24 7.74 238.43 6.71 239.90 5.23 Z" />
+                            <path fill="#00a251" opacity="1.00"
+                                d=" M 283.40 2.09 C 285.25 1.96 287.11 1.83 288.97 1.67 C 289.26 1.98 289.83 2.60 290.12 2.91 C 291.40 4.78 292.39 6.83 292.96 9.02 C 293.86 9.74 294.77 10.46 295.68 11.17 C 295.00 13.71 293.87 16.12 292.04 18.04 C 291.68 15.44 291.29 12.53 293.90 11.02 C 293.15 11.15 291.65 11.41 290.90 11.54 C 289.32 8.91 288.09 6.07 287.65 3.02 C 287.18 3.74 286.72 4.46 286.26 5.19 C 285.30 4.16 284.35 3.13 283.40 2.09 Z" />
+                            <path fill="#00a251" opacity="1.00"
+                                d=" M 180.69 128.58 C 182.05 127.88 183.43 127.20 184.82 126.55 C 185.15 126.88 185.79 127.54 186.11 127.87 C 186.21 128.45 186.41 129.62 186.51 130.21 C 184.56 129.69 182.62 129.15 180.69 128.58 Z" />
+                        </g>
+                        <g id="#00a452ff">
+                            <path fill="#00a452" opacity="1.00"
+                                d=" M 279.97 1.53 C 282.15 2.69 284.16 4.15 285.99 5.80 C 285.45 6.44 284.38 7.70 283.84 8.33 C 282.77 7.54 281.70 6.75 280.65 5.93 C 280.43 5.47 279.99 4.56 279.76 4.10 C 279.82 3.46 279.92 2.18 279.97 1.53 Z" />
+                            <path fill="#00a452" opacity="1.00"
+                                d=" M 297.23 152.86 C 297.55 151.30 300.23 150.62 301.64 151.15 C 301.40 152.76 298.62 153.42 297.23 152.86 Z" />
+                        </g>
+                        <g id="#009c4eff">
+                            <path fill="#009c4e" opacity="1.00"
+                                d=" M 309.60 4.19 C 310.32 3.35 311.05 2.53 311.81 1.71 C 312.38 4.06 312.90 6.41 313.35 8.78 C 311.98 7.68 310.58 6.61 309.40 5.32 L 309.60 4.19 Z" />
+                            <path fill="#009c4e" opacity="1.00"
+                                d=" M 313.82 3.73 C 313.39 3.38 313.39 3.38 313.82 3.73 Z" />
+                            <path fill="#009c4e" opacity="1.00"
+                                d=" M 275.11 17.27 C 275.55 17.59 275.55 17.59 275.11 17.27 Z" />
+                            <path fill="#009c4e" opacity="1.00"
+                                d=" M 233.84 28.91 C 235.15 28.14 236.43 27.30 237.87 26.79 C 238.76 27.46 239.62 28.17 240.47 28.91 C 241.40 28.66 242.33 28.41 243.27 28.16 L 244.79 27.82 C 246.71 28.09 248.51 28.85 250.38 29.32 C 252.75 29.36 255.19 28.78 257.48 29.70 C 258.64 30.09 259.79 30.48 260.94 30.88 C 262.19 31.59 263.25 32.55 264.23 33.60 C 261.22 33.45 258.23 33.08 255.23 32.75 C 255.49 31.93 255.75 31.11 256.01 30.30 C 253.45 32.46 248.85 33.57 246.46 30.69 C 242.17 31.85 237.83 30.44 233.84 28.91 Z" />
+                            <path fill="#009c4e" opacity="1.00"
+                                d=" M 201.80 55.00 C 205.01 54.98 208.36 54.65 211.39 55.96 C 211.75 56.32 212.48 57.04 212.85 57.39 C 212.62 56.77 212.16 55.52 211.93 54.90 C 214.47 54.96 217.02 55.07 219.55 55.28 C 218.86 55.70 217.46 56.55 216.77 56.98 C 216.34 57.24 215.48 57.77 215.05 58.04 C 213.63 58.55 212.21 59.03 210.76 59.41 C 210.35 59.01 209.54 58.21 209.13 57.81 L 208.27 56.96 C 205.93 57.45 201.87 57.38 201.30 60.35 C 205.36 60.80 209.48 60.69 213.49 61.55 C 209.03 62.19 204.51 62.21 200.07 63.07 C 200.25 62.54 200.59 61.50 200.76 60.97 C 197.97 63.18 194.58 64.31 191.13 65.02 C 191.05 64.53 190.88 63.56 190.80 63.07 C 187.96 66.32 183.71 67.54 179.86 69.15 L 180.05 67.94 C 181.51 65.05 185.06 65.17 187.82 64.83 C 187.94 63.63 188.07 62.42 188.20 61.22 C 190.79 61.62 193.39 61.93 196.01 62.15 C 196.28 61.65 196.81 60.67 197.07 60.17 C 197.35 59.92 197.91 59.42 198.19 59.17 C 201.22 59.22 199.00 55.99 197.13 57.11 L 196.64 57.35 L 195.69 57.81 C 193.76 59.11 191.14 59.59 189.55 57.52 C 193.84 56.30 198.47 55.30 202.80 56.93 C 202.55 56.45 202.05 55.48 201.80 55.00 Z" />
+                            <path fill="#009c4e" opacity="1.00"
+                                d=" M 206.10 142.14 C 206.64 142.67 206.64 142.67 206.10 142.14 Z" />
+                        </g>
+                        <g id="#009e4fff">
+                            <path fill="#009e4f" opacity="1.00"
+                                d=" M 211.76 2.92 C 211.66 3.00 211.45 3.16 211.35 3.24 L 211.76 2.92 Z" />
+                            <path fill="#009e4f" opacity="1.00"
+                                d=" M 264.30 18.35 C 265.65 17.57 266.99 15.96 268.74 16.37 C 271.44 17.07 273.79 18.64 276.30 19.81 C 274.38 20.03 272.48 20.30 270.58 20.56 C 270.49 20.09 270.32 19.15 270.23 18.68 C 268.25 18.67 266.26 18.67 264.30 18.35 Z" />
+                            <path fill="#009e4f" opacity="1.00"
+                                d=" M 244.07 24.29 C 245.37 23.64 246.67 22.98 247.97 22.33 C 249.15 22.80 250.29 23.90 251.65 23.45 C 252.39 23.02 253.87 22.15 254.61 21.72 C 258.15 22.92 261.76 22.23 265.24 21.24 C 265.54 21.29 266.14 21.38 266.44 21.43 C 268.14 22.26 269.84 23.10 271.54 23.94 C 268.90 24.00 266.04 25.02 263.55 23.73 C 260.65 25.73 257.14 24.41 253.91 24.94 C 250.61 25.43 247.25 25.30 244.07 24.29 Z" />
+                            <path fill="#009e4f" opacity="1.00"
+                                d=" M 264.16 34.56 C 265.95 33.73 267.93 33.70 269.87 33.66 C 269.78 34.72 269.71 35.78 269.64 36.84 C 269.00 36.95 267.72 37.16 267.08 37.26 C 266.09 36.37 265.12 35.47 264.16 34.56 Z" />
+                            <path fill="#009e4f" opacity="1.00"
+                                d=" M 157.32 62.27 C 158.14 64.59 158.89 66.93 159.55 69.30 C 158.89 69.29 157.58 69.27 156.92 69.25 C 159.48 70.86 161.61 73.02 162.91 75.77 C 161.52 76.36 160.14 76.95 158.76 77.55 C 158.56 75.58 159.96 72.65 157.43 71.81 C 156.65 71.65 155.10 71.34 154.33 71.18 C 156.21 68.56 157.06 65.45 157.32 62.27 Z" />
+                            <path fill="#009e4f" opacity="1.00"
+                                d=" M 355.03 77.98 C 355.91 78.01 357.69 78.08 358.57 78.11 C 357.54 79.57 356.37 80.94 355.09 82.19 C 355.05 80.79 355.03 79.39 355.03 77.98 Z" />
+                            <path fill="#009e4f" opacity="1.00"
+                                d=" M 179.72 87.98 C 182.69 84.58 186.37 80.72 191.36 81.87 C 191.24 84.11 188.84 83.18 187.47 83.58 C 187.55 87.80 182.84 87.95 179.72 87.98 Z" />
+                            <path fill="#009e4f" opacity="1.00"
+                                d=" M 333.62 82.45 C 338.47 80.07 342.40 84.86 345.29 88.06 C 342.06 87.83 338.15 87.23 337.30 83.47 C 336.16 83.33 335.04 83.20 333.92 83.07 L 333.62 82.45 Z" />
+                            <path fill="#009e4f" opacity="1.00"
+                                d=" M 320.82 151.64 C 322.37 149.74 324.30 148.25 326.93 148.83 C 327.46 149.06 328.52 149.54 329.05 149.77 C 330.49 150.45 331.94 151.12 333.40 151.77 C 330.63 152.28 327.87 152.78 325.10 153.23 C 325.10 152.63 325.10 151.41 325.10 150.80 C 322.88 154.17 318.85 154.45 315.21 154.92 C 315.37 154.06 315.55 153.20 315.72 152.35 C 311.84 156.36 305.95 154.80 301.01 154.72 C 302.62 153.90 304.24 153.09 305.92 152.42 L 306.49 152.46 C 307.79 153.41 309.30 154.77 310.83 153.35 C 311.59 152.43 312.34 151.50 313.10 150.56 C 315.63 150.93 318.27 152.22 320.82 151.64 Z" />
+                        </g>
+                        <g id="#00120977">
+                            <path fill="#001209" opacity="0.47"
+                                d=" M 231.35 4.66 C 232.53 4.15 233.72 3.66 234.88 3.09 C 234.22 3.81 233.57 4.53 232.92 5.26 L 232.81 5.47 C 232.32 6.53 231.88 7.61 231.39 8.66 C 231.34 7.33 231.35 5.99 231.35 4.66 Z" />
+                        </g>
+                        <g id="#00994dfd">
+                            <path fill="#00994d" opacity="1.00"
+                                d=" M 208.83 5.18 C 209.46 4.70 210.72 3.72 211.35 3.24 C 210.93 5.64 210.44 8.04 209.88 10.42 C 208.91 9.97 207.95 9.53 206.99 9.08 C 207.71 10.39 208.51 11.67 208.99 13.10 C 208.85 14.72 208.75 17.62 206.39 16.67 C 206.29 17.20 206.09 18.26 205.99 18.78 C 205.48 18.59 204.44 18.21 203.92 18.01 C 204.57 16.83 205.23 15.65 205.84 14.44 C 205.85 13.92 205.88 12.88 205.90 12.37 C 205.60 10.99 205.25 9.63 204.89 8.26 C 205.50 8.02 206.71 7.53 207.32 7.28 C 207.53 7.01 207.93 6.46 208.13 6.19 C 208.31 5.94 208.65 5.44 208.83 5.18 Z" />
+                        </g>
+                        <g id="#00351bff">
+                            <path fill="#00351b" opacity="1.00"
+                                d=" M 265.53 4.02 C 268.94 4.51 272.33 5.09 275.77 5.41 C 275.74 6.05 275.68 7.33 275.65 7.96 C 275.22 9.26 275.58 10.72 277.03 11.16 C 277.58 11.62 279.78 11.99 278.80 10.65 C 278.36 10.14 277.50 9.12 277.06 8.61 C 279.43 9.19 280.62 11.23 281.84 13.12 C 280.26 15.04 283.45 16.66 284.07 18.41 C 281.94 17.50 280.26 15.92 278.71 14.25 C 278.08 14.16 276.82 13.98 276.19 13.90 C 276.35 13.42 276.66 12.47 276.81 12.00 C 275.24 11.20 273.65 10.41 272.07 9.63 C 272.45 10.67 272.85 11.70 273.22 12.75 C 272.83 12.80 272.06 12.90 271.67 12.96 C 269.28 10.93 266.14 10.32 263.12 9.96 C 264.27 11.93 266.62 12.01 268.60 12.48 C 267.45 12.74 266.30 13.01 265.16 13.29 C 265.39 13.68 265.85 14.47 266.08 14.86 C 263.36 13.88 260.44 14.09 258.35 16.27 C 256.51 16.57 254.67 16.85 252.85 17.19 C 253.71 16.35 254.55 15.50 255.38 14.62 C 254.71 13.22 253.20 12.79 251.90 12.20 C 252.76 12.03 253.61 11.85 254.47 11.66 C 255.30 10.51 256.16 9.38 257.08 8.29 C 256.95 8.74 256.68 9.63 256.55 10.08 C 259.35 9.40 262.23 9.35 265.09 9.27 C 266.23 9.66 267.36 10.05 268.50 10.43 C 268.28 9.85 267.82 8.70 267.59 8.12 C 268.42 8.70 269.27 9.25 270.15 9.76 C 271.82 7.93 268.66 5.38 266.97 6.90 C 266.48 5.94 266.00 4.98 265.53 4.02 M 271.36 6.19 C 270.69 7.99 274.39 8.49 274.73 6.73 C 274.63 5.13 272.22 5.37 271.36 6.19 M 255.97 11.34 C 257.04 12.04 258.05 12.82 258.19 14.22 C 259.76 13.79 261.28 13.19 262.52 12.11 C 261.93 12.05 260.76 11.94 260.17 11.88 C 260.51 11.34 261.18 10.27 261.52 9.73 C 259.63 10.13 257.79 10.72 255.97 11.34 Z" />
+                        </g>
+                        <g id="#002613bf">
+                            <path fill="#002613" opacity="0.75"
+                                d=" M 223.40 5.11 C 225.34 6.39 224.90 8.32 224.05 10.16 C 225.31 12.31 224.92 14.63 224.22 16.89 C 224.46 17.24 224.96 17.94 225.21 18.30 C 224.59 18.17 223.36 17.91 222.74 17.78 C 223.25 16.24 223.77 14.70 224.29 13.16 C 223.81 12.21 223.34 11.25 222.88 10.29 C 223.48 8.62 223.68 6.87 223.40 5.11 Z" />
+                        </g>
+                        <g id="#00944afe">
+                            <path fill="#00944a" opacity="1.00"
+                                d=" M 253.47 9.46 C 254.53 8.01 255.59 6.57 256.64 5.12 C 257.06 5.53 257.91 6.35 258.33 6.76 C 258.02 7.14 257.39 7.91 257.08 8.29 C 256.16 9.38 255.30 10.51 254.47 11.66 C 253.61 11.85 252.76 12.03 251.90 12.20 C 251.32 13.40 250.75 14.59 250.18 15.79 C 251.91 15.40 253.64 15.02 255.38 14.62 C 254.55 15.50 253.71 16.35 252.85 17.19 C 252.30 17.34 251.19 17.65 250.63 17.80 C 250.04 17.85 248.86 17.93 248.26 17.97 L 248.54 16.38 C 248.02 16.42 246.98 16.51 246.47 16.55 C 246.46 17.28 246.45 18.72 246.45 19.44 C 244.78 19.79 243.11 20.14 241.46 20.53 C 242.62 17.20 245.21 14.57 248.60 13.54 C 248.51 13.17 248.33 12.42 248.23 12.05 C 249.96 11.15 251.71 10.28 253.47 9.46 Z" />
+                            <path fill="#00944a" opacity="1.00"
+                                d=" M 332.75 16.44 C 334.31 18.10 335.70 20.07 337.86 21.00 C 338.47 21.26 339.69 21.77 340.30 22.03 C 339.87 22.91 339.43 23.78 338.98 24.65 C 337.67 25.87 337.73 27.88 339.20 28.94 C 339.54 28.45 340.20 27.47 340.53 26.97 C 340.92 25.85 341.32 24.73 341.72 23.61 C 342.72 25.75 343.03 28.11 343.20 30.45 C 342.73 30.18 341.79 29.64 341.32 29.38 C 341.13 29.92 340.76 31.01 340.57 31.55 C 339.94 31.78 338.67 32.24 338.04 32.48 C 338.37 34.02 338.71 35.57 339.06 37.11 C 338.68 37.74 338.31 38.37 337.93 38.99 C 337.53 39.62 336.73 40.86 336.33 41.49 C 336.32 36.96 337.06 32.41 335.97 27.94 C 335.41 26.06 336.80 24.56 337.65 23.05 C 336.74 23.41 335.84 23.76 334.94 24.11 C 334.09 21.58 333.34 19.03 332.75 16.44 Z" />
+                            <path fill="#00944a" opacity="1.00"
+                                d=" M 354.14 53.13 C 356.13 51.20 358.08 49.24 360.06 47.30 C 359.42 49.36 360.57 53.65 357.18 53.28 C 359.04 55.52 358.56 58.35 357.99 60.97 C 357.46 60.72 356.40 60.22 355.87 59.97 C 356.24 61.49 356.60 63.02 356.93 64.55 C 354.31 63.30 353.66 60.30 354.86 57.80 C 355.05 57.27 355.42 56.22 355.61 55.69 L 355.64 55.60 L 355.52 55.49 C 355.28 55.26 354.80 54.80 354.55 54.56 C 354.08 54.99 353.14 55.85 352.67 56.28 C 352.55 56.36 352.32 56.54 352.20 56.62 L 351.70 56.94 L 349.83 57.22 C 350.95 54.88 352.27 52.65 353.74 50.52 C 353.84 51.17 354.04 52.48 354.14 53.13 Z" />
+                        </g>
+                        <g id="#003018cc">
+                            <path fill="#003018" opacity="0.80"
+                                d=" M 300.97 10.12 C 300.17 8.34 299.65 6.35 301.57 5.08 C 301.49 7.83 302.24 10.67 301.01 13.27 C 301.41 14.79 301.84 16.29 302.29 17.80 C 301.66 17.92 300.41 18.15 299.78 18.27 C 300.05 17.90 300.57 17.15 300.83 16.78 C 300.05 14.55 299.65 12.24 300.97 10.12 Z" />
+                        </g>
+                        <g id="#003319c6">
+                            <path fill="#003319" opacity="0.78"
+                                d=" M 203.79 7.46 C 205.24 7.04 206.69 6.62 208.13 6.19 C 207.93 6.46 207.53 7.01 207.32 7.28 C 206.71 7.53 205.50 8.02 204.89 8.26 C 205.25 9.63 205.60 10.99 205.90 12.37 C 204.84 10.89 203.94 9.31 203.79 7.46 Z" />
+                        </g>
+                        <g id="#00984cff">
+                            <path fill="#00984c" opacity="1.00"
+                                d=" M 213.75 8.69 C 214.76 6.97 216.45 5.94 218.22 5.13 C 218.34 6.72 217.98 8.15 217.16 9.43 C 217.90 11.32 218.14 13.33 218.23 15.35 C 213.40 16.12 217.77 9.88 213.75 8.69 Z" />
+                            <path fill="#00984c" opacity="1.00"
+                                d=" M 263.12 9.96 C 266.14 10.32 269.28 10.93 271.67 12.96 L 270.25 13.29 C 267.88 14.83 265.42 16.26 262.58 16.68 L 262.26 16.94 C 261.92 17.27 261.24 17.92 260.90 18.25 C 258.80 18.28 256.70 18.31 254.61 18.36 C 254.23 18.95 253.46 20.12 253.08 20.71 C 251.66 20.26 250.24 19.81 248.83 19.35 C 250.19 18.66 251.52 17.94 252.85 17.19 C 254.67 16.85 256.51 16.57 258.35 16.27 C 260.44 14.09 263.36 13.88 266.08 14.86 C 265.85 14.47 265.39 13.68 265.16 13.29 C 266.30 13.01 267.45 12.74 268.60 12.48 C 266.62 12.01 264.27 11.93 263.12 9.96 Z" />
+                            <path fill="#00984c" opacity="1.00"
+                                d=" M 332.05 32.80 C 328.18 30.90 330.74 26.19 333.22 24.22 C 333.74 25.81 334.23 27.41 334.70 29.03 C 334.35 29.35 333.65 30.01 333.30 30.34 C 335.76 33.20 335.60 37.68 333.32 40.59 C 332.85 39.92 331.89 38.58 331.41 37.91 C 332.62 36.31 335.39 33.83 332.05 32.80 Z" />
+                            <path fill="#00984c" opacity="1.00"
+                                d=" M 321.44 60.22 C 323.61 59.55 325.96 58.25 328.07 59.82 C 328.31 60.18 328.80 60.90 329.05 61.26 C 330.14 63.14 332.60 62.32 333.93 61.18 L 335.12 60.85 C 335.63 60.82 336.64 60.74 337.14 60.71 C 337.19 62.11 337.23 63.51 337.28 64.91 C 339.18 64.91 341.08 64.89 342.98 64.87 C 343.27 65.17 343.86 65.76 344.15 66.06 C 344.41 66.45 344.93 67.24 345.19 67.64 L 345.16 69.09 C 341.32 67.58 337.20 66.31 334.28 63.23 C 334.16 63.67 333.92 64.56 333.80 65.00 C 330.99 64.32 328.25 63.43 325.59 62.32 C 320.89 63.00 316.18 61.72 311.46 61.79 C 314.57 60.26 318.20 61.28 321.44 60.22 Z" />
+                            <path fill="#00984c" opacity="1.00"
+                                d=" M 225.10 135.18 C 226.41 134.73 227.48 136.97 225.84 137.25 C 224.42 137.82 223.42 135.45 225.10 135.18 Z" />
+                            <path fill="#00984c" opacity="1.00"
+                                d=" M 331.14 193.23 L 331.28 193.28 C 331.71 193.40 332.55 193.64 332.98 193.76 C 336.19 192.91 339.04 194.34 341.52 196.29 C 337.36 198.40 332.97 196.50 328.74 195.86 L 328.92 195.61 C 329.63 194.79 330.37 194.00 331.14 193.23 Z" />
+                        </g>
+                        <g id="#001e0fc5">
+                            <path fill="#001e0f" opacity="0.77"
+                                d=" M 242.82 7.32 C 243.16 7.01 243.85 6.39 244.19 6.09 C 243.90 6.60 243.33 7.62 243.04 8.14 L 242.82 7.32 Z" />
+                        </g>
+                        <g id="#00994cff">
+                            <path fill="#00994c" opacity="1.00"
+                                d=" M 250.24 6.76 C 250.43 5.22 252.75 5.42 253.65 6.20 C 254.30 8.04 250.60 8.54 250.24 6.76 Z" />
+                            <path fill="#00994c" opacity="1.00"
+                                d=" M 266.97 6.90 C 268.66 5.38 271.82 7.93 270.15 9.76 C 269.27 9.25 268.42 8.70 267.59 8.12 C 267.44 7.81 267.13 7.20 266.97 6.90 Z" />
+                            <path fill="#00994c" opacity="1.00"
+                                d=" M 163.19 77.40 C 164.93 79.18 166.59 81.02 168.17 82.95 C 167.62 82.98 166.52 83.03 165.98 83.06 C 164.85 82.59 163.81 81.95 162.80 81.28 C 162.90 80.31 163.10 78.37 163.19 77.40 Z" />
+                            <path fill="#00994c" opacity="1.00"
+                                d=" M 173.51 114.19 C 175.00 114.06 176.49 113.93 177.99 113.82 C 178.38 114.51 179.15 115.91 179.54 116.61 C 177.14 117.28 175.31 115.43 173.51 114.19 Z" />
+                        </g>
+                        <g id="#00964bff">
+                            <path fill="#00964b" opacity="1.00"
+                                d=" M 271.36 6.19 C 272.22 5.37 274.63 5.13 274.73 6.73 C 274.39 8.49 270.69 7.99 271.36 6.19 Z" />
+                            <path fill="#00964b" opacity="1.00"
+                                d=" M 225.40 37.95 C 227.71 37.68 230.10 37.72 232.17 38.90 L 233.00 39.31 C 234.09 39.84 235.18 40.38 236.27 40.93 C 235.46 41.03 233.86 41.24 233.06 41.35 C 234.14 41.71 235.22 42.07 236.31 42.43 C 234.09 42.81 231.87 43.26 229.76 44.05 L 229.16 44.23 C 228.45 44.16 227.04 44.00 226.33 43.92 C 225.25 42.47 224.01 40.67 221.97 41.67 L 221.10 41.83 C 218.37 42.69 216.27 41.29 215.15 38.84 C 216.62 39.52 218.11 40.19 219.58 40.88 C 219.41 40.37 219.07 39.36 218.90 38.85 C 221.99 39.00 225.13 39.51 227.52 41.63 C 229.01 40.73 230.77 40.75 232.45 40.59 C 230.00 39.99 227.62 39.14 225.40 37.95 Z" />
+                            <path fill="#00964b" opacity="1.00"
+                                d=" M 183.13 92.89 C 183.46 92.99 184.12 93.19 184.45 93.29 C 184.80 94.27 183.19 95.98 182.21 95.46 C 182.12 95.11 181.94 94.40 181.85 94.05 C 182.17 93.76 182.81 93.18 183.13 92.89 Z" />
+                            <path fill="#00964b" opacity="1.00"
+                                d=" M 283.83 232.52 C 285.24 234.41 286.08 236.63 286.80 238.86 L 286.22 239.06 C 286.86 240.46 287.62 241.89 287.46 243.49 C 287.55 243.98 287.72 244.94 287.81 245.43 L 286.60 245.01 C 282.77 242.31 282.71 236.68 283.83 232.52 Z" />
+                        </g>
+                        <g id="#00974cff">
+                            <path fill="#00974c" opacity="1.00"
+                                d=" M 306.80 5.04 C 308.57 5.89 310.30 6.93 311.31 8.68 C 307.86 10.02 310.21 13.77 308.22 16.02 C 306.04 14.23 306.81 11.22 308.12 9.17 C 306.89 8.27 306.45 6.90 306.80 5.04 Z" />
+                            <path fill="#00974c" opacity="1.00"
+                                d=" M 236.30 154.50 C 237.15 153.49 239.73 154.42 238.83 155.84 C 237.96 157.02 235.25 155.98 236.30 154.50 Z" />
+                        </g>
+                        <g id="#00150ac5">
+                            <path fill="#00150a" opacity="0.77"
+                                d=" M 317.32 6.29 C 317.46 6.38 317.73 6.56 317.87 6.65 L 317.54 6.52 L 317.32 6.29 Z" />
+                        </g>
+                        <g id="#00190c99">
+                            <path fill="#00190c" opacity="0.60"
+                                d=" M 323.69 7.17 C 324.88 7.27 326.08 7.37 327.26 7.61 C 326.60 7.86 325.27 8.35 324.61 8.60 C 323.85 10.19 323.14 11.84 321.94 13.16 C 322.58 11.18 323.13 9.17 323.69 7.17 Z" />
+                        </g>
+                        <g id="#00a753ff">
+                            <path fill="#00a753" opacity="1.00"
+                                d=" M 235.45 12.05 C 236.31 9.96 237.24 7.00 240.15 7.58 C 239.76 9.11 239.37 10.64 238.98 12.18 C 238.10 12.15 236.33 12.09 235.45 12.05 Z" />
+                            <path fill="#00a753" opacity="1.00"
+                                d=" M 288.19 190.41 C 289.47 190.68 289.69 191.45 288.85 192.71 C 287.56 192.43 287.34 191.66 288.19 190.41 Z" />
+                        </g>
+                        <g id="#008141fd">
+                            <path fill="#008141" opacity="1.00"
+                                d=" M 249.41 7.10 C 251.10 10.16 247.31 12.67 244.59 11.39 C 244.87 10.99 245.44 10.18 245.73 9.78 C 246.30 9.60 247.44 9.24 248.01 9.06 C 248.36 8.57 249.06 7.59 249.41 7.10 Z" />
+                        </g>
+                        <g id="#008e47ff">
+                            <path fill="#008e47" opacity="1.00"
+                                d=" M 277.03 11.16 C 275.58 10.72 275.22 9.26 275.65 7.96 C 276.00 8.13 276.71 8.45 277.06 8.61 C 277.50 9.12 278.36 10.14 278.80 10.65 C 279.78 11.99 277.58 11.62 277.03 11.16 Z" />
+                            <path fill="#008e47" opacity="1.00"
+                                d=" M 328.57 181.72 C 329.24 179.93 330.38 178.40 331.52 176.90 C 332.05 177.42 333.09 178.45 333.61 178.97 C 332.03 181.86 330.50 184.77 328.73 187.54 C 328.64 185.60 328.58 183.66 328.57 181.72 Z" />
+                            <path fill="#008e47" opacity="1.00"
+                                d=" M 305.92 202.11 C 306.27 201.93 306.97 201.58 307.33 201.41 C 307.92 205.25 310.38 208.90 309.04 212.87 C 307.59 211.30 306.25 209.56 305.67 207.46 C 305.72 205.67 305.82 203.89 305.92 202.11 Z" />
+                        </g>
+                        <g id="#00a653ff">
+                            <path fill="#00a653" opacity="1.00"
+                                d=" M 284.95 7.48 C 287.88 6.92 288.79 9.99 289.56 12.13 C 288.66 12.15 286.87 12.20 285.98 12.22 C 285.63 10.64 285.28 9.06 284.95 7.48 Z" />
+                            <path fill="#00a653" opacity="1.00"
+                                d=" M 178.24 106.27 C 178.75 106.82 178.75 106.82 178.24 106.27 Z" />
+                            <path fill="#00a653" opacity="1.00"
+                                d=" M 196.51 124.60 C 197.24 127.12 197.00 129.76 196.91 132.34 C 193.78 130.57 195.34 127.10 196.51 124.60 Z" />
+                            <path fill="#00a653" opacity="1.00"
+                                d=" M 328.03 124.89 L 328.85 124.84 C 329.69 127.36 331.04 130.62 328.08 132.30 C 327.99 129.83 328.00 127.36 328.03 124.89 Z" />
+                            <path fill="#00a653" opacity="1.00"
+                                d=" M 334.05 176.24 C 337.32 176.37 332.55 179.27 334.05 176.24 Z" />
+                            <path fill="#00a653" opacity="1.00"
+                                d=" M 279.35 259.19 C 280.62 258.34 281.38 258.56 281.63 259.85 C 280.35 260.69 279.59 260.47 279.35 259.19 Z" />
+                        </g>
+                        <g id="#00a553ff">
+                            <path fill="#00a553" opacity="1.00"
+                                d=" M 324.61 8.60 C 325.27 8.35 326.60 7.86 327.26 7.61 C 327.46 8.12 327.85 9.15 328.04 9.66 C 327.75 9.87 327.16 10.30 326.87 10.51 L 326.06 11.11 C 325.98 12.41 325.92 13.72 325.90 15.02 C 324.99 14.72 324.07 14.42 323.17 14.12 C 325.81 16.12 327.59 19.46 325.56 22.59 C 326.26 26.10 325.69 29.66 323.99 32.81 C 323.73 32.34 323.19 31.41 322.93 30.94 C 322.98 30.28 323.09 28.98 323.15 28.32 C 323.79 27.48 325.36 26.83 324.88 25.51 C 324.40 25.10 323.44 24.28 322.96 23.87 C 322.69 23.65 322.16 23.20 321.89 22.98 C 321.95 22.52 322.07 21.59 322.13 21.13 C 322.77 19.88 324.10 18.50 323.18 17.03 C 322.66 17.23 321.63 17.63 321.12 17.83 C 320.45 16.71 319.77 15.60 319.16 14.45 C 320.24 14.35 321.16 13.92 321.94 13.16 C 323.14 11.84 323.85 10.19 324.61 8.60 Z" />
+                            <path fill="#00a553" opacity="1.00"
+                                d=" M 209.04 35.79 C 210.61 35.14 212.37 35.13 213.93 35.87 C 212.50 37.23 210.41 37.21 209.04 35.79 Z" />
+                        </g>
+                        <g id="#002312ca">
+                            <path fill="#002312" opacity="0.79"
+                                d=" M 245.73 9.78 C 246.30 9.60 247.44 9.24 248.01 9.06 C 247.44 9.24 246.30 9.60 245.73 9.78 Z" />
+                        </g>
+                        <g id="#008f48fc">
+                            <path fill="#008f48" opacity="1.00"
+                                d=" M 196.78 9.83 L 198.35 9.38 C 198.13 11.80 197.88 14.22 197.65 16.64 C 196.84 16.47 196.04 16.30 195.24 16.14 C 196.75 18.23 197.20 20.74 197.20 23.28 C 196.70 23.24 195.70 23.16 195.21 23.12 C 197.55 26.06 198.34 29.74 198.71 33.40 C 197.77 32.54 196.79 31.71 195.87 30.84 C 195.83 29.24 195.89 27.63 195.94 26.03 C 194.70 24.99 193.44 23.96 192.22 22.90 C 192.19 21.22 192.50 19.57 193.49 18.17 C 193.79 18.95 194.39 20.52 194.70 21.31 C 194.85 19.23 193.65 17.54 192.48 15.96 C 193.77 14.87 195.27 13.88 195.99 12.28 C 196.19 11.67 196.59 10.44 196.78 9.83 Z" />
+                        </g>
+                        <g id="#009148fc">
+                            <path fill="#009148" opacity="1.00"
+                                d=" M 198.80 15.15 C 198.95 13.09 199.16 11.00 200.17 9.16 C 201.09 10.48 202.00 11.83 203.06 13.06 C 203.81 13.86 204.73 14.32 205.84 14.44 C 205.23 15.65 204.57 16.83 203.92 18.01 C 203.10 17.71 202.28 17.41 201.46 17.11 C 201.49 17.68 201.54 18.83 201.57 19.40 C 201.94 19.80 202.68 20.61 203.05 21.01 C 203.07 21.49 203.11 22.45 203.13 22.94 C 202.82 23.20 202.20 23.73 201.88 24.00 C 199.69 25.06 199.63 27.43 201.95 28.38 C 201.99 29.01 202.07 30.29 202.11 30.92 C 201.87 31.42 201.40 32.40 201.17 32.89 C 198.89 29.47 197.90 24.74 200.90 21.44 C 200.29 21.64 199.06 22.06 198.45 22.27 C 198.11 19.09 199.16 16.13 201.68 14.12 C 200.72 14.47 199.76 14.81 198.80 15.15 Z" />
+                        </g>
+                        <g id="#009a4dff">
+                            <path fill="#009a4d" opacity="1.00"
+                                d=" M 211.44 16.45 C 208.48 14.93 210.70 10.27 213.19 9.24 C 213.36 12.21 213.65 15.16 214.21 18.08 C 213.57 18.38 212.29 18.97 211.65 19.27 C 209.49 20.49 212.41 22.58 213.28 23.73 C 212.99 24.09 212.42 24.79 212.13 25.14 C 211.59 25.47 210.51 26.13 209.97 26.46 C 209.86 23.09 209.09 19.28 211.44 16.45 Z" />
+                            <path fill="#009a4d" opacity="1.00"
+                                d=" M 290.32 32.02 C 292.78 33.03 294.60 30.79 296.43 29.56 C 297.10 29.99 298.44 30.83 299.10 31.26 C 299.13 31.59 299.18 32.26 299.20 32.60 C 297.52 33.25 295.66 33.62 294.19 34.73 C 296.00 34.94 297.79 34.44 299.58 34.18 C 298.04 36.51 295.51 37.61 292.73 37.20 C 292.26 37.14 291.32 37.01 290.84 36.95 C 291.54 36.40 292.23 35.85 292.92 35.28 C 290.69 34.97 288.48 34.66 286.27 34.25 C 286.54 34.67 287.07 35.53 287.34 35.96 C 284.22 36.44 280.89 37.02 278.09 35.16 C 278.14 35.64 278.25 36.61 278.31 37.09 C 275.90 37.18 273.46 37.18 271.11 36.58 C 272.45 36.15 273.80 35.73 275.15 35.33 C 274.15 35.15 272.15 34.78 271.15 34.60 C 274.86 32.98 278.98 33.01 282.92 33.57 C 285.24 32.51 287.70 31.27 290.32 32.02 Z" />
+                            <path fill="#009a4d" opacity="1.00"
+                                d=" M 225.89 34.43 C 228.69 34.89 231.58 35.37 234.04 36.88 C 233.58 36.97 232.66 37.14 232.20 37.23 C 229.67 37.54 227.08 36.94 225.89 34.43 Z" />
+                            <path fill="#009a4d" opacity="1.00"
+                                d=" M 365.94 88.85 C 367.25 86.43 368.55 84.00 370.02 81.67 C 369.65 84.49 369.55 87.38 370.88 89.97 C 369.32 90.48 367.74 90.97 366.18 91.45 C 366.04 93.09 365.93 94.73 365.84 96.38 C 365.22 96.29 363.98 96.12 363.36 96.03 C 363.32 94.84 362.76 93.55 363.32 92.41 C 364.32 90.45 366.68 90.11 368.51 89.30 C 367.86 89.19 366.58 88.96 365.94 88.85 Z" />
+                            <path fill="#009a4d" opacity="1.00"
+                                d=" M 353.27 98.36 C 353.89 96.44 356.00 95.66 357.82 96.33 C 356.74 97.69 355.24 98.94 353.42 98.96 L 353.27 98.36 Z" />
+                            <path fill="#009a4d" opacity="1.00"
+                                d=" M 359.78 101.85 C 361.41 101.74 363.06 101.59 364.70 101.45 C 363.60 102.86 362.47 104.24 361.30 105.59 C 360.80 105.18 359.82 104.36 359.32 103.95 C 359.81 106.96 358.00 111.49 354.28 110.37 C 353.64 111.56 353.01 112.74 352.35 113.91 C 352.14 112.22 351.95 110.52 351.78 108.82 C 352.40 108.57 353.66 108.08 354.29 107.83 C 357.46 108.62 358.19 105.24 356.71 103.05 C 357.52 102.76 359.13 102.17 359.93 101.87 L 359.78 101.85 Z" />
+                        </g>
+                        <g id="#008a45ff">
+                            <path fill="#008a45" opacity="1.00"
+                                d=" M 255.97 11.34 C 257.79 10.72 259.63 10.13 261.52 9.73 C 261.18 10.27 260.51 11.34 260.17 11.88 C 260.76 11.94 261.93 12.05 262.52 12.11 C 261.28 13.19 259.76 13.79 258.19 14.22 C 258.05 12.82 257.04 12.04 255.97 11.34 Z" />
+                            <path fill="#008a45" opacity="1.00"
+                                d=" M 305.96 201.36 C 305.91 199.52 306.36 197.75 307.28 196.17 C 310.70 199.57 314.26 203.74 313.87 208.92 C 313.35 211.67 312.36 214.37 312.56 217.22 L 312.27 217.01 C 311.22 215.60 310.19 214.19 309.04 212.87 C 310.38 208.90 307.92 205.25 307.33 201.41 C 306.97 201.58 306.27 201.93 305.92 202.11 L 305.96 201.36 Z" />
+                            <path fill="#008a45" opacity="1.00"
+                                d=" M 294.46 236.55 C 296.14 241.76 297.50 247.14 298.31 252.56 C 292.89 249.19 292.55 242.03 294.46 236.55 Z" />
+                        </g>
+                        <g id="#00954aff">
+                            <path fill="#00954a" opacity="1.00"
+                                d=" M 272.07 9.63 C 273.65 10.41 275.24 11.20 276.81 12.00 C 276.66 12.47 276.35 13.42 276.19 13.90 C 276.82 13.98 278.08 14.16 278.71 14.25 C 280.26 15.92 281.94 17.50 284.07 18.41 C 283.45 16.66 280.26 15.04 281.84 13.12 L 282.97 13.94 C 285.01 15.81 285.30 18.21 283.67 20.50 C 282.06 20.07 280.43 19.74 278.82 19.34 C 278.74 18.70 278.59 17.42 278.51 16.79 L 278.44 16.36 C 277.33 15.96 276.21 15.60 275.09 15.23 C 275.10 15.74 275.11 16.76 275.11 17.27 C 273.75 16.90 272.42 16.40 271.19 15.71 L 270.74 14.59 C 271.51 14.56 273.04 14.49 273.81 14.46 C 273.66 14.03 273.37 13.18 273.22 12.75 C 272.85 11.70 272.45 10.67 272.07 9.63 Z" />
+                        </g>
+                        <g id="#009e4ffe">
+                            <path fill="#009e4f" opacity="1.00"
+                                d=" M 311.50 9.32 C 314.91 9.70 314.54 13.67 315.14 16.17 C 314.17 15.84 313.21 15.51 312.25 15.17 C 316.02 17.71 315.33 22.42 314.88 26.35 C 314.37 26.03 313.34 25.39 312.83 25.07 C 312.54 24.72 311.95 24.02 311.66 23.67 C 312.68 22.64 315.46 20.51 313.31 19.27 C 312.73 18.95 311.56 18.31 310.97 17.99 C 310.88 15.07 312.14 12.26 311.50 9.32 Z" />
+                        </g>
+                        <g id="#00954afe">
+                            <path fill="#00954a" opacity="1.00"
+                                d=" M 326.87 10.51 C 327.16 10.30 327.75 9.87 328.04 9.66 C 328.27 10.30 328.73 11.57 328.96 12.20 C 329.71 13.81 331.19 14.82 332.51 15.92 C 331.74 16.98 330.93 18.01 330.29 19.15 C 329.77 20.98 331.63 22.08 332.53 23.36 C 331.55 24.33 330.61 25.32 329.68 26.32 C 330.36 29.11 329.37 31.53 326.79 32.90 C 326.29 29.37 327.66 25.96 329.81 23.22 C 329.31 23.24 328.30 23.26 327.79 23.27 C 327.74 20.67 328.25 18.12 329.91 16.06 C 329.06 16.28 328.22 16.50 327.38 16.72 C 327.18 14.65 326.98 12.58 326.87 10.51 Z" />
+                            <path fill="#00954a" opacity="1.00"
+                                d=" M 317.05 42.87 C 318.24 42.54 319.46 42.25 320.67 41.96 C 320.89 42.79 321.34 44.44 321.56 45.27 C 319.03 45.88 316.43 46.12 313.84 45.79 C 314.39 45.27 314.95 44.75 315.51 44.23 C 315.90 43.89 316.66 43.21 317.05 42.87 Z" />
+                        </g>
+                        <g id="#00040144">
+                            <path fill="#000401" opacity="0.27"
+                                d=" M 214.30 11.40 C 215.62 11.63 215.80 12.36 214.85 13.58 C 213.54 13.34 213.35 12.61 214.30 11.40 Z" />
+                        </g>
+                        <g id="#0002022c">
+                            <path fill="#000202" opacity="0.17"
+                                d=" M 310.05 11.51 C 313.31 11.79 308.53 14.56 310.05 11.51 Z" />
+                        </g>
+                        <g id="#001b0ea3">
+                            <path fill="#001b0e" opacity="0.64"
+                                d=" M 250.18 15.79 C 250.75 14.59 251.32 13.40 251.90 12.20 C 253.20 12.79 254.71 13.22 255.38 14.62 C 253.64 15.02 251.91 15.40 250.18 15.79 Z" />
+                        </g>
+                        <g id="#00331af2">
+                            <path fill="#00331a" opacity="0.95"
+                                d=" M 262.58 16.68 C 265.42 16.26 267.88 14.83 270.25 13.29 C 270.37 13.62 270.61 14.27 270.74 14.59 L 271.19 15.71 C 272.42 16.40 273.75 16.90 275.11 17.27 C 275.55 17.59 275.55 17.59 275.11 17.27 C 275.11 16.76 275.10 15.74 275.09 15.23 C 276.21 15.60 277.33 15.96 278.44 16.36 L 278.51 16.79 C 277.98 16.79 276.92 16.80 276.38 16.81 C 277.26 18.14 278.14 19.48 279.09 20.76 C 278.16 20.43 277.23 20.12 276.30 19.81 C 273.79 18.64 271.44 17.07 268.74 16.37 C 266.99 15.96 265.65 17.57 264.30 18.35 C 263.61 17.89 262.93 17.42 262.26 16.94 L 262.58 16.68 Z" />
+                        </g>
+                        <g id="#009048fe">
+                            <path fill="#009048" opacity="1.00"
+                                d=" M 240.66 14.86 C 241.22 14.59 242.33 14.06 242.89 13.79 L 244.37 13.65 C 243.04 15.50 241.65 17.29 240.23 19.05 C 240.36 17.65 240.50 16.26 240.66 14.86 Z" />
+                            <path fill="#009048" opacity="1.00"
+                                d=" M 162.62 96.24 C 165.62 95.87 167.57 99.05 169.53 100.81 C 167.64 101.13 165.99 99.92 164.28 99.36 C 163.86 98.58 163.03 97.02 162.62 96.24 Z" />
+                            <path fill="#009048" opacity="1.00"
+                                d=" M 354.82 101.59 C 356.59 99.17 358.91 97.22 361.55 95.80 C 360.70 98.18 359.09 100.14 356.81 101.27 C 356.31 101.35 355.32 101.51 354.82 101.59 Z" />
+                            <path fill="#009048" opacity="1.00"
+                                d=" M 366.40 100.88 C 366.64 101.38 367.13 102.38 367.38 102.87 C 366.96 103.40 366.13 104.45 365.71 104.98 C 364.18 106.07 364.55 108.24 366.25 108.93 L 366.29 110.34 C 365.95 110.44 365.29 110.64 364.96 110.73 C 363.41 110.92 361.86 111.05 360.32 111.19 C 359.83 112.91 359.33 114.63 358.83 116.35 C 357.98 115.51 356.01 115.22 356.28 113.70 C 356.44 110.53 360.38 110.05 362.67 108.90 C 362.33 108.61 361.65 108.02 361.31 107.73 C 363.15 105.56 364.85 103.27 366.40 100.88 Z" />
+                            <path fill="#009048" opacity="1.00"
+                                d=" M 232.25 146.19 C 233.41 147.26 234.21 149.15 232.98 150.50 C 232.47 150.16 231.46 149.46 230.95 149.12 C 231.17 148.05 231.61 147.07 232.25 146.19 Z" />
+                        </g>
+                        <g id="#00803fff">
+                            <path fill="#00803f" opacity="1.00"
+                                d=" M 234.06 20.08 C 234.18 18.17 233.52 15.96 234.98 14.40 C 236.43 15.65 237.72 17.05 239.09 18.39 C 237.65 18.86 236.22 19.36 234.78 19.84 L 234.06 20.08 Z" />
+                            <path fill="#00803f" opacity="1.00"
+                                d=" M 175.55 69.88 C 176.04 68.61 176.52 67.34 177.02 66.09 C 178.42 67.96 176.98 70.13 176.67 72.09 C 176.29 71.35 175.92 70.61 175.55 69.88 Z" />
+                            <path fill="#00803f" opacity="1.00"
+                                d=" M 346.82 67.08 L 348.21 66.71 C 348.42 67.27 348.83 68.40 349.04 68.96 C 349.22 69.55 349.59 70.71 349.77 71.30 L 349.79 72.89 C 350.32 77.34 352.31 81.96 350.39 86.35 C 350.10 83.06 350.07 79.72 349.26 76.50 C 349.22 76.24 349.13 75.71 349.09 75.44 C 348.92 72.52 347.97 69.75 346.82 67.08 Z" />
+                            <path fill="#00803f" opacity="1.00"
+                                d=" M 178.78 110.86 C 178.71 109.45 179.13 108.21 180.02 107.14 C 180.25 107.87 180.70 109.34 180.93 110.07 C 181.02 111.61 181.39 113.72 183.32 113.85 C 183.51 114.41 183.89 115.53 184.08 116.09 C 184.96 118.45 185.54 121.17 187.88 122.55 C 188.18 122.88 188.79 123.53 189.09 123.86 C 188.52 123.61 187.39 123.11 186.82 122.86 C 186.85 123.41 186.89 124.50 186.91 125.05 C 186.33 124.14 185.78 123.24 185.25 122.31 C 185.13 121.78 184.87 120.71 184.75 120.17 C 184.27 119.91 183.32 119.40 182.84 119.14 C 182.67 118.61 182.31 117.55 182.14 117.02 C 181.83 116.52 181.22 115.53 180.91 115.03 C 180.63 114.52 180.06 113.48 179.78 112.97 C 179.53 112.44 179.03 111.39 178.78 110.86 Z" />
+                            <path fill="#00803f" opacity="1.00"
+                                d=" M 361.02 205.20 C 364.03 204.43 366.81 202.65 369.99 202.61 C 374.23 202.87 377.92 205.53 380.56 208.71 C 376.64 210.60 371.96 212.09 367.73 210.38 C 365.28 209.07 363.30 207.05 361.08 205.40 L 361.02 205.20 M 365.95 204.41 C 367.80 206.29 370.35 205.70 372.51 204.71 C 370.35 204.22 368.13 204.69 365.95 204.41 Z" />
+                        </g>
+                        <g id="#009349fb">
+                            <path fill="#009349" opacity="1.00"
+                                d=" M 286.39 16.67 C 287.09 16.17 288.50 15.17 289.20 14.67 L 290.53 14.90 C 290.52 16.49 290.50 18.08 290.47 19.67 C 289.02 18.80 287.64 17.82 286.39 16.67 Z" />
+                        </g>
+                        <g id="#002c16c6">
+                            <path fill="#002c16" opacity="0.78"
+                                d=" M 254.61 18.36 C 256.70 18.31 258.80 18.28 260.90 18.25 C 258.73 19.65 255.02 17.98 254.23 21.17 C 257.90 21.23 261.61 20.37 265.24 21.24 C 261.76 22.23 258.15 22.92 254.61 21.72 C 252.74 21.34 250.84 21.06 248.94 20.82 C 249.84 21.70 250.74 22.58 251.65 23.45 C 250.29 23.90 249.15 22.80 247.97 22.33 C 246.67 22.98 245.37 23.64 244.07 24.29 L 244.94 23.48 C 244.15 23.42 242.56 23.31 241.77 23.25 C 243.90 21.59 246.17 20.02 248.83 19.35 C 250.24 19.81 251.66 20.26 253.08 20.71 C 253.46 20.12 254.23 18.95 254.61 18.36 Z" />
+                        </g>
+                        <g id="#009c4efe">
+                            <path fill="#009c4e" opacity="1.00"
+                                d=" M 306.27 17.25 C 307.96 18.29 308.05 20.27 308.19 22.05 C 307.67 22.32 306.62 22.86 306.10 23.13 L 304.62 23.38 C 305.11 21.32 305.66 19.28 306.27 17.25 Z" />
+                        </g>
+                        <g id="#009f4ffe">
+                            <path fill="#009f4f" opacity="1.00"
+                                d=" M 205.71 24.83 C 205.87 22.49 206.42 20.18 207.72 18.20 C 207.76 20.89 209.25 24.25 207.27 26.55 C 206.88 26.12 206.10 25.26 205.71 24.83 Z" />
+                            <path fill="#009f4f" opacity="1.00"
+                                d=" M 343.78 25.07 C 345.17 27.11 346.32 29.60 348.92 30.30 L 349.50 30.61 C 349.40 31.13 349.20 32.16 349.10 32.68 C 348.82 33.05 348.28 33.80 348.01 34.17 C 346.52 34.63 346.43 35.28 347.74 36.14 C 348.20 36.41 349.12 36.94 349.58 37.21 C 349.30 38.88 348.58 40.26 346.75 40.54 C 346.75 40.00 346.75 38.91 346.75 38.37 C 346.28 38.56 345.33 38.93 344.86 39.12 C 344.65 36.07 345.37 33.14 347.74 31.08 C 346.74 31.44 345.75 31.81 344.76 32.17 C 344.37 29.81 344.05 27.45 343.78 25.07 Z" />
+                            <path fill="#009f4f" opacity="1.00"
+                                d=" M 320.50 92.86 C 321.11 92.89 322.32 92.94 322.93 92.96 C 323.22 93.20 323.80 93.67 324.08 93.90 C 325.91 96.39 329.15 95.90 331.86 96.15 C 331.87 97.82 331.84 99.52 332.26 101.15 C 332.96 101.33 334.36 101.67 335.05 101.84 C 335.95 102.63 337.30 103.37 336.64 104.78 C 333.54 105.83 331.06 102.91 329.17 100.88 C 329.45 99.70 329.72 98.52 330.01 97.35 C 329.12 97.83 328.29 98.44 327.33 98.75 C 324.75 97.16 322.63 94.97 320.50 92.86 Z" />
+                        </g>
+                        <g id="#00170ba2">
+                            <path fill="#00170b" opacity="0.64"
+                                d=" M 213.28 23.73 C 212.41 22.58 209.49 20.49 211.65 19.27 C 212.77 20.35 214.96 22.19 213.28 23.73 Z" />
+                        </g>
+                        <g id="#0000000b">
+                            <path fill="#000000" opacity="0.04"
+                                d=" M 234.78 19.84 C 236.22 19.36 237.65 18.86 239.09 18.39 C 239.54 21.18 237.67 23.80 234.98 24.46 C 234.89 22.92 234.82 21.38 234.78 19.84 Z" />
+                        </g>
+                        <g id="#0000000f">
+                            <path fill="#000000" opacity="0.06"
+                                d=" M 285.49 18.22 C 287.14 18.97 289.40 19.19 290.38 20.92 C 290.26 21.72 290.01 23.32 289.88 24.13 C 286.98 23.60 285.81 20.89 285.49 18.22 Z" />
+                        </g>
+                        <g id="#00180da4">
+                            <path fill="#00180d" opacity="0.64"
+                                d=" M 313.31 19.27 C 315.46 20.51 312.68 22.64 311.66 23.67 C 310.07 22.12 312.22 20.34 313.31 19.27 Z" />
+                        </g>
+                        <g id="#00a754ff">
+                            <path fill="#00a754" opacity="1.00"
+                                d=" M 316.82 25.87 C 316.88 23.38 316.46 20.70 317.66 18.41 C 318.27 19.96 318.90 21.51 319.54 23.06 C 318.78 24.14 317.87 25.08 316.82 25.87 Z" />
+                            <path fill="#00a754" opacity="1.00"
+                                d=" M 342.23 205.27 C 345.50 205.35 340.84 208.36 342.23 205.27 Z" />
+                            <path fill="#00a754" opacity="1.00"
+                                d=" M 373.52 242.49 C 373.82 241.02 375.45 240.93 376.65 240.85 C 378.15 241.07 379.65 241.31 381.15 241.56 C 377.41 244.02 373.27 245.79 368.91 246.85 C 369.66 245.98 370.00 244.36 371.36 244.32 C 372.47 244.18 373.19 243.57 373.52 242.49 Z" />
+                            <path fill="#00a754" opacity="1.00"
+                                d=" M 297.25 273.13 C 300.27 271.59 297.39 276.42 297.25 273.13 Z" />
+                            <path fill="#00a754" opacity="1.00"
+                                d=" M 312.20 277.40 C 313.47 277.68 313.64 278.45 312.74 279.70 C 311.47 279.42 311.29 278.65 312.20 277.40 Z" />
+                        </g>
+                        <g id="#009249ff">
+                            <path fill="#009249" opacity="1.00"
+                                d=" M 331.13 19.31 C 332.45 18.95 332.95 19.50 332.64 20.96 C 331.31 21.32 330.81 20.77 331.13 19.31 Z" />
+                            <path fill="#009249" opacity="1.00"
+                                d=" M 297.32 195.24 C 297.61 195.23 298.19 195.21 298.48 195.20 C 298.43 196.66 298.44 198.22 299.53 199.36 C 299.67 200.81 299.87 202.25 300.11 203.71 C 299.10 202.74 298.10 201.78 297.11 200.80 C 297.20 198.94 297.27 197.09 297.32 195.24 Z" />
+                        </g>
+                        <g id="#002613cb">
+                            <path fill="#002613" opacity="0.80"
+                                d=" M 183.50 22.50 C 185.22 21.39 187.08 20.53 189.02 19.88 C 187.95 21.18 186.35 21.78 184.90 22.51 C 185.28 23.23 185.67 23.95 186.06 24.66 C 185.66 25.27 184.84 26.48 184.43 27.09 C 184.19 26.25 183.95 25.41 183.71 24.57 C 182.74 24.35 181.77 24.13 180.81 23.91 L 181.42 23.32 C 181.94 23.11 182.98 22.71 183.50 22.50 Z" />
+                        </g>
+                        <g id="#00070476">
+                            <path fill="#000704" opacity="0.46"
+                                d=" M 203.05 21.01 C 204.52 21.61 204.55 22.25 203.13 22.94 C 203.11 22.45 203.07 21.49 203.05 21.01 Z" />
+                        </g>
+                        <g id="#00080379">
+                            <path fill="#000803" opacity="0.47"
+                                d=" M 321.89 22.98 C 320.48 22.18 320.56 21.56 322.13 21.13 C 322.07 21.59 321.95 22.52 321.89 22.98 Z" />
+                        </g>
+                        <g id="#002412ff">
+                            <path fill="#002412" opacity="1.00"
+                                d=" M 266.44 21.43 C 269.33 20.99 272.03 22.01 274.67 23.05 C 273.95 23.68 273.24 24.33 272.54 24.99 C 274.23 25.11 275.93 25.23 277.62 25.34 L 276.44 25.78 C 275.38 25.95 274.31 26.12 273.25 26.28 C 273.40 26.82 273.69 27.91 273.83 28.45 C 273.42 28.55 272.59 28.75 272.18 28.85 C 270.58 29.07 268.99 29.33 267.41 29.62 C 267.01 29.52 266.20 29.33 265.80 29.24 C 267.05 27.77 268.29 26.28 269.49 24.76 C 267.22 24.89 265.05 25.56 263.02 26.56 C 259.95 25.74 256.76 25.66 254.02 27.47 C 256.47 27.91 258.92 28.29 261.40 28.54 C 260.08 28.90 258.78 29.30 257.48 29.70 C 255.19 28.78 252.75 29.36 250.38 29.32 C 248.51 28.85 246.71 28.09 244.79 27.82 C 243.93 27.03 243.05 26.26 242.15 25.51 C 242.79 25.11 243.44 24.71 244.07 24.29 C 247.25 25.30 250.61 25.43 253.91 24.94 C 257.14 24.41 260.65 25.73 263.55 23.73 C 266.04 25.02 268.90 24.00 271.54 23.94 C 269.84 23.10 268.14 22.26 266.44 21.43 M 244.59 26.10 C 246.46 27.25 251.29 29.69 251.98 26.30 C 249.52 26.11 247.05 25.99 244.59 26.10 Z" />
+                        </g>
+                        <g id="#00994cfd">
+                            <path fill="#00994c" opacity="1.00"
+                                d=" M 274.67 23.05 C 275.14 22.67 276.07 21.92 276.54 21.55 C 277.74 22.54 278.87 23.63 280.00 24.72 C 279.41 24.87 278.22 25.18 277.62 25.34 C 275.93 25.23 274.23 25.11 272.54 24.99 C 273.24 24.33 273.95 23.68 274.67 23.05 Z" />
+                        </g>
+                        <g id="#003d1ee0">
+                            <path fill="#003d1e" opacity="0.88"
+                                d=" M 191.54 24.48 C 191.77 23.96 191.99 23.43 192.22 22.90 C 193.44 23.96 194.70 24.99 195.94 26.03 C 195.89 27.63 195.83 29.24 195.87 30.84 C 195.52 31.08 194.81 31.57 194.46 31.81 C 193.99 29.22 193.94 26.13 191.54 24.48 Z" />
+                        </g>
+                        <g id="#002311bc">
+                            <path fill="#002311" opacity="0.74"
+                                d=" M 201.95 28.38 C 199.63 27.43 199.69 25.06 201.88 24.00 C 201.78 24.97 200.69 26.26 202.02 26.98 C 203.57 28.01 202.80 29.66 202.11 30.92 C 202.07 30.29 201.99 29.01 201.95 28.38 Z" />
+                        </g>
+                        <g id="#002512bd">
+                            <path fill="#002512" opacity="0.74"
+                                d=" M 322.96 23.87 C 323.44 24.28 324.40 25.10 324.88 25.51 C 325.36 26.83 323.79 27.48 323.15 28.32 C 323.09 28.98 322.98 30.28 322.93 30.94 C 321.29 29.12 322.07 27.11 324.00 25.94 C 323.74 25.42 323.22 24.39 322.96 23.87 Z" />
+                        </g>
+                        <g id="#002412ca">
+                            <path fill="#002412" opacity="0.79"
+                                d=" M 178.86 28.02 C 178.49 26.74 178.84 25.68 179.90 24.86 C 180.53 26.25 180.19 27.31 178.86 28.02 Z" />
+                        </g>
+                        <g id="#00180ca8">
+                            <path fill="#00180c" opacity="0.66"
+                                d=" M 184.43 27.09 C 184.84 26.48 185.66 25.27 186.06 24.66 C 187.39 25.97 187.29 28.74 185.02 28.80 C 184.88 28.38 184.58 27.52 184.43 27.09 Z" />
+                        </g>
+                        <g id="#00994dff">
+                            <path fill="#00994d" opacity="1.00"
+                                d=" M 191.54 24.48 C 193.94 26.13 193.99 29.22 194.46 31.81 C 194.10 32.06 193.38 32.54 193.01 32.79 C 192.52 33.02 191.52 33.50 191.03 33.74 C 191.70 35.24 192.62 36.60 193.49 37.99 C 193.04 38.67 192.16 40.02 191.72 40.70 C 188.98 37.98 189.90 33.72 191.20 30.52 C 190.85 28.50 190.53 26.40 191.54 24.48 Z" />
+                            <path fill="#00994d" opacity="1.00"
+                                d=" M 347.00 113.80 C 348.46 113.92 349.92 114.05 351.38 114.20 C 349.63 115.53 347.74 117.07 345.38 116.60 C 345.78 115.90 346.59 114.50 347.00 113.80 Z" />
+                        </g>
+                        <g id="#007d3ffe">
+                            <path fill="#007d3f" opacity="1.00"
+                                d=" M 263.02 26.56 C 265.05 25.56 267.22 24.89 269.49 24.76 C 268.29 26.28 267.05 27.77 265.80 29.24 C 264.35 28.89 262.88 28.64 261.40 28.54 C 258.92 28.29 256.47 27.91 254.02 27.47 C 256.76 25.66 259.95 25.74 263.02 26.56 Z" />
+                        </g>
+                        <g id="#00180ca9">
+                            <path fill="#00180c" opacity="0.66"
+                                d=" M 339.20 28.94 C 337.73 27.88 337.67 25.87 338.98 24.65 C 339.37 25.23 340.14 26.39 340.53 26.97 C 340.20 27.47 339.54 28.45 339.20 28.94 Z" />
+                        </g>
+                        <g id="#007c3efe">
+                            <path fill="#007c3e" opacity="1.00"
+                                d=" M 244.59 26.10 C 247.05 25.99 249.52 26.11 251.98 26.30 C 251.29 29.69 246.46 27.25 244.59 26.10 Z" />
+                        </g>
+                        <g id="#008542ff">
+                            <path fill="#008542" opacity="1.00"
+                                d=" M 273.25 26.28 C 274.31 26.12 275.38 25.95 276.44 25.78 C 277.47 25.91 279.53 26.16 280.56 26.28 C 278.37 27.17 276.13 27.90 273.83 28.45 C 273.69 27.91 273.40 26.82 273.25 26.28 Z" />
+                        </g>
+                        <g id="#001d0eab">
+                            <path fill="#001d0e" opacity="0.67"
+                                d=" M 228.87 28.16 C 231.03 29.02 232.98 30.32 234.58 32.02 C 233.93 32.06 232.65 32.15 232.00 32.19 C 231.20 31.56 230.38 30.95 229.55 30.35 C 227.74 30.10 226.46 31.75 225.09 32.64 C 225.86 32.88 227.41 33.37 228.18 33.61 C 227.18 33.80 225.19 34.18 224.19 34.37 C 223.99 34.02 223.59 33.33 223.39 32.98 C 223.19 32.65 222.79 32.00 222.59 31.67 C 224.90 31.06 227.85 30.71 228.87 28.16 Z" />
+                        </g>
+                        <g id="#00160b81">
+                            <path fill="#00160b" opacity="0.51"
+                                d=" M 290.32 32.02 C 292.18 30.20 294.39 28.77 296.84 27.86 C 296.73 28.28 296.53 29.14 296.43 29.56 C 294.60 30.79 292.78 33.03 290.32 32.02 Z" />
+                        </g>
+                        <g id="#00170bac">
+                            <path fill="#00170b" opacity="0.67"
+                                d=" M 175.90 30.04 C 176.45 29.79 177.53 29.28 178.08 29.02 C 177.53 29.28 176.45 29.79 175.90 30.04 Z" />
+                        </g>
+                        <g id="#00a050ff">
+                            <path fill="#00a050" opacity="1.00"
+                                d=" M 225.09 32.64 C 226.46 31.75 227.74 30.10 229.55 30.35 C 230.38 30.95 231.20 31.56 232.00 32.19 L 232.63 32.66 C 235.84 31.56 239.15 31.79 242.07 33.59 C 246.30 32.07 249.92 35.06 253.49 36.85 C 251.26 37.05 249.02 37.13 246.78 37.16 C 246.81 36.65 246.85 35.64 246.87 35.14 C 244.19 37.30 240.80 36.52 237.71 35.95 C 237.99 35.54 238.54 34.72 238.81 34.31 C 235.27 35.46 231.62 34.72 228.18 33.61 C 227.41 33.37 225.86 32.88 225.09 32.64 Z" />
+                            <path fill="#00a050" opacity="1.00"
+                                d=" M 197.88 75.49 C 200.54 74.02 203.34 72.81 206.24 71.87 C 204.44 74.27 203.00 76.90 201.97 79.72 C 199.79 79.63 197.08 78.12 195.34 79.99 C 193.84 82.11 191.13 80.68 189.03 80.65 C 192.20 77.47 196.67 76.17 201.00 77.59 C 199.96 76.89 198.92 76.19 197.88 75.49 Z" />
+                            <path fill="#00a050" opacity="1.00"
+                                d=" M 200.88 114.00 C 201.69 111.57 202.57 109.17 203.50 106.79 C 204.21 109.69 205.17 112.54 206.67 115.13 C 206.28 115.33 205.51 115.71 205.13 115.90 C 204.11 116.52 202.50 116.68 202.23 118.08 C 202.60 119.20 203.12 120.26 203.62 121.34 C 203.44 122.00 203.25 122.67 203.05 123.33 C 202.45 123.81 201.25 124.76 200.65 125.23 L 199.91 125.83 C 200.18 126.93 200.99 127.74 201.72 128.56 C 201.59 129.42 201.45 130.28 201.30 131.14 C 200.91 131.74 200.12 132.94 199.72 133.55 C 198.54 129.31 198.06 124.17 201.88 121.11 C 200.86 121.38 199.85 121.64 198.84 121.89 C 199.33 118.33 201.09 115.24 204.30 113.47 C 203.16 113.65 202.02 113.83 200.88 114.00 Z" />
+                            <path fill="#00a050" opacity="1.00"
+                                d=" M 284.23 255.30 C 285.46 254.39 286.25 254.56 286.61 255.81 C 285.36 256.72 284.57 256.55 284.23 255.30 Z" />
+                        </g>
+                        <g id="#003c1ecf">
+                            <path fill="#003c1e" opacity="0.81"
+                                d=" M 175.85 32.84 C 173.94 33.25 173.33 30.25 175.56 30.68 C 175.63 31.22 175.77 32.30 175.85 32.84 Z" />
+                        </g>
+                        <g id="#00391ccd">
+                            <path fill="#00391c" opacity="0.80"
+                                d=" M 349.50 30.61 C 351.72 30.29 350.99 33.42 349.10 32.68 C 349.20 32.16 349.40 31.13 349.50 30.61 Z" />
+                        </g>
+                        <g id="#009d4fff">
+                            <path fill="#009d4f" opacity="1.00"
+                                d=" M 183.53 37.46 C 179.87 37.51 181.37 31.68 184.15 31.05 C 184.07 33.41 184.49 35.74 185.17 38.00 C 184.42 39.23 183.58 40.42 183.05 41.77 C 183.99 43.08 184.96 44.38 185.59 45.88 C 185.15 46.52 184.28 47.80 183.85 48.43 C 182.42 45.02 180.65 40.62 183.53 37.46 Z" />
+                            <path fill="#009d4f" opacity="1.00"
+                                d=" M 321.32 71.11 C 322.03 71.06 323.43 70.96 324.14 70.91 L 324.90 71.15 C 327.41 72.41 330.17 71.53 332.75 71.01 C 333.46 72.58 333.51 74.72 334.94 75.84 C 337.03 76.11 339.14 76.03 341.25 76.05 C 341.13 76.47 340.89 77.30 340.77 77.72 C 340.55 78.24 340.10 79.29 339.87 79.82 C 337.42 78.78 334.98 77.70 332.60 76.51 C 332.18 75.43 331.74 74.36 331.28 73.30 C 330.63 73.78 330.00 74.27 329.40 74.78 C 326.59 73.83 323.87 72.62 321.32 71.11 Z" />
+                        </g>
+                        <g id="#002412cb">
+                            <path fill="#002412" opacity="0.80"
+                                d=" M 184.15 31.05 C 184.59 31.42 185.48 32.15 185.93 32.51 C 184.61 33.35 184.52 34.35 185.67 35.53 C 186.12 36.73 186.56 37.93 187.08 39.10 C 185.96 39.84 184.84 40.59 183.73 41.33 C 185.73 42.26 186.44 43.88 185.59 45.88 C 184.96 44.38 183.99 43.08 183.05 41.77 C 183.58 40.42 184.42 39.23 185.17 38.00 C 184.49 35.74 184.07 33.41 184.15 31.05 Z" />
+                        </g>
+                        <g id="#00a150ff">
+                            <path fill="#00a150" opacity="1.00"
+                                d=" M 340.80 31.81 C 344.33 30.82 343.19 35.37 343.59 37.39 C 343.00 37.34 341.82 37.23 341.22 37.18 C 344.33 39.92 342.49 44.16 341.76 47.54 C 340.91 46.21 339.70 44.93 339.78 43.24 C 340.39 43.12 341.61 42.90 342.22 42.79 C 342.01 40.07 338.82 38.29 340.10 35.39 C 340.24 34.79 340.53 33.59 340.68 32.99 L 340.80 31.81 Z" />
+                            <path fill="#00a150" opacity="1.00"
+                                d=" M 218.13 33.89 C 218.61 33.89 219.58 33.88 220.06 33.88 C 220.28 34.18 220.71 34.78 220.93 35.08 C 221.16 35.40 221.62 36.03 221.85 36.34 C 223.31 36.55 224.77 36.74 226.24 36.91 C 223.90 38.95 220.72 37.80 217.99 37.65 C 218.26 37.33 218.81 36.70 219.09 36.38 C 218.44 36.11 217.13 35.56 216.47 35.29 C 216.89 34.94 217.72 34.24 218.13 33.89 Z" />
+                            <path fill="#00a150" opacity="1.00"
+                                d=" M 255.34 33.82 C 257.10 33.84 258.85 33.87 260.61 33.91 C 260.23 34.42 259.48 35.43 259.11 35.94 C 258.82 36.28 258.25 36.96 257.97 37.30 C 257.29 37.26 255.93 37.18 255.24 37.15 C 255.31 36.04 255.33 34.93 255.34 33.82 Z" />
+                            <path fill="#00a150" opacity="1.00"
+                                d=" M 339.91 126.77 C 341.56 126.64 342.90 127.65 344.19 128.53 C 342.29 129.12 340.39 129.67 338.47 130.16 C 338.54 129.58 338.70 128.42 338.78 127.84 C 339.06 127.57 339.63 127.04 339.91 126.77 Z" />
+                            <path fill="#00a150" opacity="1.00"
+                                d=" M 216.49 129.56 C 217.21 130.92 217.78 132.35 218.21 133.83 C 217.07 134.34 215.94 134.84 214.80 135.34 C 215.32 133.40 215.87 131.47 216.49 129.56 Z" />
+                        </g>
+                        <g id="#002e17ff">
+                            <path fill="#002e17" opacity="1.00"
+                                d=" M 168.12 33.14 C 169.25 33.15 170.38 33.19 171.51 33.24 C 171.64 33.42 171.88 33.78 172.00 33.97 C 169.83 35.41 171.13 38.24 170.94 40.34 C 171.89 39.88 172.84 39.42 173.79 38.95 C 171.77 41.35 170.62 45.50 173.64 47.61 C 173.74 50.91 174.77 54.06 177.01 56.53 C 177.36 55.15 177.69 53.77 178.02 52.38 C 177.15 52.22 175.40 51.90 174.52 51.74 C 175.02 50.86 175.55 50.00 176.10 49.15 C 175.95 49.67 175.64 50.71 175.49 51.23 C 176.27 51.35 177.83 51.60 178.61 51.72 C 178.43 54.65 177.26 57.97 179.57 60.37 C 179.96 59.79 180.72 58.64 181.11 58.06 C 181.50 58.21 182.30 58.51 182.69 58.66 C 183.07 58.29 183.81 57.55 184.19 57.18 L 183.79 58.47 C 187.65 56.63 190.34 51.38 195.21 52.69 C 192.81 52.94 190.65 54.04 188.75 55.47 C 192.33 56.00 195.73 54.54 199.05 53.42 C 201.13 53.88 203.26 53.94 205.37 53.61 C 207.10 53.37 208.88 53.42 210.49 54.21 C 210.71 54.65 211.16 55.52 211.39 55.96 C 208.36 54.65 205.01 54.98 201.80 55.00 C 202.05 55.48 202.55 56.45 202.80 56.93 C 198.47 55.30 193.84 56.30 189.55 57.52 C 191.14 59.59 193.76 59.11 195.69 57.81 L 196.64 57.35 C 195.20 59.71 192.37 59.75 190.16 60.94 C 192.48 61.33 195.12 61.87 197.07 60.17 C 196.81 60.67 196.28 61.65 196.01 62.15 C 193.39 61.93 190.79 61.62 188.20 61.22 C 188.07 62.42 187.94 63.63 187.82 64.83 C 185.06 65.17 181.51 65.05 180.05 67.94 C 179.65 68.83 179.27 69.73 178.92 70.63 C 179.53 70.67 180.75 70.75 181.36 70.79 C 183.76 70.96 186.16 71.16 188.56 71.43 C 184.09 72.15 177.27 70.12 175.87 76.08 C 175.86 75.44 175.85 74.14 175.84 73.50 C 173.68 77.40 172.98 82.23 174.51 86.48 C 174.86 83.17 174.97 79.82 175.79 76.57 C 175.67 81.03 175.31 85.51 175.80 89.96 C 178.07 87.62 179.04 84.47 180.50 81.64 C 180.36 82.87 180.23 84.10 180.10 85.34 C 181.82 83.94 183.67 82.52 184.40 80.33 C 184.28 79.70 184.05 78.44 183.93 77.81 C 184.25 78.30 184.89 79.29 185.21 79.78 C 187.65 78.76 190.09 77.72 192.50 76.61 C 192.96 75.35 193.43 74.09 193.90 72.83 C 194.23 73.37 194.89 74.45 195.23 74.99 C 198.35 73.84 201.45 72.59 204.40 71.03 C 203.42 71.02 201.47 70.99 200.49 70.97 C 202.52 70.41 205.46 69.08 206.93 71.32 C 206.42 74.41 203.79 76.76 203.02 79.85 C 205.17 79.95 208.08 80.96 206.66 83.65 C 205.76 82.85 205.24 81.46 203.99 81.18 C 202.33 81.36 200.72 81.78 199.09 82.09 C 199.52 81.59 200.39 80.61 200.83 80.12 C 199.83 79.97 197.83 79.67 196.83 79.52 C 196.51 80.21 195.88 81.57 195.56 82.25 C 194.46 82.18 193.36 82.09 192.27 82.00 C 191.90 83.68 192.19 85.67 191.02 87.08 C 189.11 87.56 187.13 87.67 185.19 87.98 C 185.22 88.42 185.29 89.31 185.32 89.75 C 184.79 89.42 183.72 88.76 183.19 88.43 C 181.76 88.57 180.33 88.70 178.90 88.84 C 177.85 90.75 175.79 92.60 176.50 94.99 C 176.80 97.45 177.68 99.78 178.62 102.06 C 179.74 99.41 180.64 96.67 181.85 94.05 C 181.94 94.40 182.12 95.11 182.21 95.46 C 183.19 95.98 184.80 94.27 184.45 93.29 C 184.12 93.19 183.46 92.99 183.13 92.89 C 183.92 92.49 184.71 92.10 185.51 91.71 C 188.40 90.35 191.21 88.80 193.85 87.00 C 193.94 86.13 194.14 84.40 194.23 83.53 C 194.54 84.16 195.16 85.41 195.46 86.04 C 198.44 84.42 201.48 82.86 204.77 81.97 C 202.82 83.53 200.74 84.92 198.66 86.30 C 199.85 86.78 201.04 87.27 202.23 87.75 C 197.71 87.10 193.44 88.59 190.04 91.55 C 191.48 91.88 192.93 92.21 194.37 92.54 C 192.36 92.80 190.31 92.89 188.34 93.40 C 185.42 94.88 183.63 97.76 181.72 100.29 C 180.02 102.23 178.65 104.60 180.02 107.14 C 179.13 108.21 178.71 109.45 178.78 110.86 C 177.74 108.63 176.79 106.36 175.90 104.07 C 172.58 102.18 168.78 100.96 164.95 101.89 C 163.41 101.80 161.91 101.40 160.38 101.34 C 161.12 102.87 162.37 104.12 163.35 105.52 C 164.13 105.21 164.88 104.81 165.66 104.48 C 165.58 107.24 167.12 111.98 170.70 110.36 C 171.38 111.73 172.08 113.09 172.85 114.42 C 172.96 112.52 173.02 110.63 173.07 108.73 L 173.70 109.27 C 173.82 110.58 173.92 111.90 174.01 113.22 C 175.21 113.19 176.41 113.19 177.62 113.21 L 177.99 113.82 C 176.49 113.93 175.00 114.06 173.51 114.19 C 175.31 115.43 177.14 117.28 179.54 116.61 C 180.41 117.73 181.57 118.54 182.84 119.14 C 183.32 119.40 184.27 119.91 184.75 120.17 C 184.87 120.71 185.13 121.78 185.25 122.31 C 182.41 119.59 178.33 119.79 174.71 119.21 C 175.44 119.11 176.89 118.91 177.62 118.81 C 174.34 116.63 170.79 114.80 167.98 111.99 C 166.50 110.40 164.40 109.81 162.39 109.23 C 162.63 108.55 162.87 107.86 163.12 107.18 C 161.46 105.02 159.81 102.86 158.10 100.75 C 158.04 101.35 157.92 102.54 157.86 103.14 C 157.54 102.17 157.25 101.19 156.99 100.20 C 159.16 99.73 161.27 100.14 163.07 101.49 C 163.48 100.78 163.88 100.07 164.28 99.36 C 165.99 99.92 167.64 101.13 169.53 100.81 C 167.57 99.05 165.62 95.87 162.62 96.24 C 162.24 96.34 161.48 96.54 161.10 96.64 C 164.97 93.41 159.23 89.55 155.94 89.45 C 156.96 89.22 157.97 88.99 158.99 88.76 C 157.75 86.63 156.48 84.50 155.23 82.37 C 155.37 85.00 155.10 87.63 154.14 90.09 C 155.62 90.58 157.13 91.01 158.56 91.65 C 159.34 93.27 159.01 95.24 159.27 97.00 L 158.23 97.16 C 158.22 95.50 158.21 93.84 158.20 92.18 C 156.59 91.72 154.95 91.36 153.42 90.67 C 153.03 88.76 154.81 87.02 154.29 85.10 C 154.23 83.42 152.65 80.71 154.99 79.86 C 156.12 79.10 157.12 80.29 158.02 80.84 C 157.47 80.81 156.35 80.77 155.80 80.74 C 156.97 82.85 158.21 84.92 159.51 86.95 C 159.82 86.47 160.43 85.49 160.74 85.01 C 160.59 87.78 161.46 90.36 163.16 92.54 C 163.52 92.45 164.24 92.27 164.60 92.18 C 165.26 93.59 165.93 95.02 166.83 96.30 C 168.44 97.67 170.16 98.91 171.90 100.12 C 171.91 99.59 171.95 98.54 171.96 98.01 C 172.61 99.75 173.69 101.28 175.10 102.50 C 175.09 101.92 175.08 100.76 175.07 100.17 C 175.95 101.54 176.89 102.87 177.83 104.19 C 176.79 98.76 174.71 93.51 174.86 87.90 L 173.78 87.82 C 174.09 91.95 174.66 96.05 175.07 100.17 C 173.37 96.03 173.34 91.54 172.78 87.17 C 171.41 84.74 168.30 84.23 165.98 83.06 C 166.52 83.03 167.62 82.98 168.17 82.95 C 166.59 81.02 164.93 79.18 163.19 77.40 C 163.10 78.37 162.90 80.31 162.80 81.28 C 162.61 80.58 162.23 79.19 162.04 78.49 C 160.45 78.20 158.86 77.92 157.27 77.62 C 157.59 76.38 157.92 75.15 158.26 73.92 C 158.05 73.39 157.63 72.34 157.43 71.81 C 159.96 72.65 158.56 75.58 158.76 77.55 C 160.14 76.95 161.52 76.36 162.91 75.77 C 161.61 73.02 159.48 70.86 156.92 69.25 C 157.58 69.27 158.89 69.29 159.55 69.30 C 158.89 66.93 158.14 64.59 157.32 62.27 C 157.06 65.45 156.21 68.56 154.33 71.18 C 153.83 68.91 155.96 67.22 156.06 65.04 C 156.22 63.39 156.24 61.72 156.32 60.07 C 158.14 60.24 159.89 60.77 161.52 61.62 C 161.80 60.46 162.09 59.30 162.38 58.13 L 163.06 58.41 C 162.76 60.29 162.35 62.16 161.94 64.03 C 162.73 64.02 164.30 64.00 165.09 63.99 C 164.87 63.56 164.42 62.70 164.20 62.26 C 164.68 62.20 165.65 62.08 166.13 62.02 C 165.37 59.46 163.98 57.18 162.13 55.27 C 162.73 55.32 163.91 55.43 164.50 55.49 C 164.30 53.01 164.01 50.54 163.65 48.09 C 163.13 51.46 161.35 54.36 159.28 56.99 C 158.40 54.76 160.87 53.62 161.66 51.84 C 162.08 50.43 162.32 48.97 162.78 47.57 C 163.51 45.29 166.39 47.06 168.02 46.85 C 166.56 45.10 165.00 43.43 163.72 41.54 C 164.34 41.19 165.59 40.50 166.21 40.15 C 165.80 40.92 165.40 41.70 165.01 42.48 C 166.05 43.32 167.16 44.10 168.08 45.08 C 168.18 46.54 168.11 48.00 168.10 49.46 C 169.65 50.36 171.45 51.21 171.35 53.32 C 168.96 51.62 166.91 49.52 164.94 47.37 C 165.22 49.60 165.60 51.82 166.13 54.01 C 166.69 53.73 167.80 53.18 168.35 52.90 C 167.63 53.97 166.91 55.03 166.19 56.10 C 166.50 57.70 166.81 59.30 167.12 60.91 C 167.57 60.70 168.48 60.29 168.93 60.09 C 167.42 63.88 169.75 67.31 171.82 70.32 C 171.94 69.02 172.07 67.73 172.18 66.43 C 171.60 66.07 170.43 65.36 169.85 65.00 C 170.62 65.05 172.17 65.15 172.94 65.21 C 172.82 68.12 172.49 71.16 173.99 73.82 C 174.52 72.51 175.04 71.20 175.55 69.88 C 175.92 70.61 176.29 71.35 176.67 72.09 C 176.98 70.13 178.42 67.96 177.02 66.09 C 177.13 65.82 177.35 65.28 177.46 65.01 C 177.95 65.39 178.91 66.13 179.40 66.50 C 181.60 64.89 184.24 64.38 186.92 64.34 C 187.20 62.38 187.01 59.78 189.98 60.37 C 189.96 59.90 189.93 58.97 189.91 58.51 C 185.95 58.58 181.44 59.71 180.31 64.08 C 180.01 63.43 179.41 62.13 179.11 61.48 C 177.64 60.00 176.01 58.67 174.25 57.55 C 174.80 54.13 171.05 51.57 170.97 48.09 C 170.95 45.40 169.12 43.60 167.09 42.15 C 167.84 42.15 169.35 42.15 170.10 42.15 C 169.77 39.94 169.35 37.74 168.84 35.56 C 168.55 36.32 167.98 37.85 167.69 38.61 L 167.03 39.31 C 167.36 37.25 167.71 35.19 168.12 33.14 M 158.75 61.25 C 159.05 63.43 159.58 65.58 160.27 67.67 C 161.14 67.02 162.01 66.37 162.88 65.71 C 160.90 68.37 161.64 71.31 163.21 73.94 C 163.65 73.74 164.52 73.33 164.96 73.13 C 165.01 74.57 165.09 76.00 165.18 77.44 C 166.83 76.06 167.16 73.95 167.47 71.95 C 168.74 73.28 167.33 75.53 167.14 77.16 C 168.28 77.26 169.41 77.37 170.55 77.49 C 170.88 80.13 170.30 83.37 172.86 85.07 C 173.31 81.75 173.45 78.39 173.81 75.05 C 172.01 73.23 170.00 71.61 167.79 70.32 L 169.53 70.46 C 168.68 68.32 167.60 66.27 166.20 64.44 C 166.01 66.04 165.84 67.64 165.69 69.24 L 164.23 68.53 C 164.70 69.16 165.63 70.43 166.10 71.07 C 162.52 70.85 164.40 67.28 165.09 65.29 C 163.94 65.02 162.79 64.74 161.64 64.46 C 160.70 63.37 159.74 62.30 158.75 61.25 M 197.88 75.49 C 198.92 76.19 199.96 76.89 201.00 77.59 C 196.67 76.17 192.20 77.47 189.03 80.65 C 191.13 80.68 193.84 82.11 195.34 79.99 C 197.08 78.12 199.79 79.63 201.97 79.72 C 203.00 76.90 204.44 74.27 206.24 71.87 C 203.34 72.81 200.54 74.02 197.88 75.49 M 166.39 78.07 C 167.36 79.65 168.57 81.06 169.96 82.29 C 169.96 80.85 169.95 79.41 169.93 77.97 C 169.04 78.00 167.27 78.05 166.39 78.07 M 179.72 87.98 C 182.84 87.95 187.55 87.80 187.47 83.58 C 188.84 83.18 191.24 84.11 191.36 81.87 C 186.37 80.72 182.69 84.58 179.72 87.98 M 188.20 84.34 C 186.79 85.70 189.35 87.72 190.55 86.34 C 192.25 84.91 189.48 83.05 188.20 84.34 M 178.24 106.27 C 178.75 106.82 178.75 106.82 178.24 106.27 Z" />
+                            <path fill="#002e17" opacity="1.00"
+                                d=" M 306.19 36.07 C 307.79 36.45 309.38 36.84 311.00 37.16 C 310.86 37.52 310.57 38.23 310.43 38.58 C 308.71 39.26 307.02 40.00 305.38 40.84 C 305.54 40.34 305.85 39.34 306.01 38.84 C 302.73 38.87 299.50 39.64 297.10 41.98 C 297.03 41.58 296.89 40.77 296.82 40.36 C 295.06 40.57 293.31 40.76 291.56 40.93 C 294.17 39.95 296.81 39.01 299.45 38.09 L 299.53 38.08 C 301.97 37.99 304.42 37.96 306.86 37.91 C 306.69 37.45 306.36 36.53 306.19 36.07 Z" />
+                        </g>
+                        <g id="#000b056e">
+                            <path fill="#000b05" opacity="0.43"
+                                d=" M 185.67 35.53 C 184.52 34.35 184.61 33.35 185.93 32.51 C 187.16 33.53 187.07 34.53 185.67 35.53 Z" />
+                        </g>
+                        <g id="#002914cc">
+                            <path fill="#002914" opacity="0.80"
+                                d=" M 191.03 33.74 C 191.52 33.50 192.52 33.02 193.01 32.79 C 192.74 33.20 192.20 34.01 191.93 34.42 C 193.66 34.97 194.37 36.38 193.49 37.99 C 192.62 36.60 191.70 35.24 191.03 33.74 Z" />
+                        </g>
+                        <g id="#001409a6">
+                            <path fill="#001409" opacity="0.65"
+                                d=" M 218.13 33.89 C 218.76 32.44 219.41 32.44 220.06 33.88 C 219.58 33.88 218.61 33.89 218.13 33.89 Z" />
+                        </g>
+                        <g id="#00170bb3">
+                            <path fill="#00170b" opacity="0.70"
+                                d=" M 304.96 33.80 C 305.77 32.42 306.40 32.49 306.86 34.02 C 306.39 33.97 305.44 33.86 304.96 33.80 Z" />
+                        </g>
+                        <g id="#002915cd">
+                            <path fill="#002915" opacity="0.80"
+                                d=" M 332.05 32.80 C 335.39 33.83 332.62 36.31 331.41 37.91 C 330.53 36.31 331.50 35.03 333.02 34.35 C 332.78 33.96 332.29 33.19 332.05 32.80 Z" />
+                        </g>
+                        <g id="#002914c3">
+                            <path fill="#002914" opacity="0.76"
+                                d=" M 355.09 33.01 C 355.54 33.05 356.45 33.13 356.90 33.17 C 357.41 35.15 357.71 37.17 358.11 39.18 C 356.97 37.19 356.00 35.11 355.09 33.01 Z" />
+                        </g>
+                        <g id="#00a352ff">
+                            <path fill="#00a352" opacity="1.00"
+                                d=" M 251.15 34.07 C 254.19 32.50 251.51 37.28 251.15 34.07 Z" />
+                            <path fill="#00a352" opacity="1.00"
+                                d=" M 163.65 48.09 C 164.01 50.54 164.30 53.01 164.50 55.49 C 163.91 55.43 162.73 55.32 162.13 55.27 C 163.98 57.18 165.37 59.46 166.13 62.02 C 165.65 62.08 164.68 62.20 164.20 62.26 C 164.42 62.70 164.87 63.56 165.09 63.99 C 164.30 64.00 162.73 64.02 161.94 64.03 C 162.35 62.16 162.76 60.29 163.06 58.41 L 162.38 58.13 C 161.60 57.85 160.05 57.28 159.28 56.99 C 161.35 54.36 163.13 51.46 163.65 48.09 Z" />
+                            <path fill="#00a352" opacity="1.00"
+                                d=" M 353.65 69.56 C 351.84 69.15 352.72 65.06 354.70 66.11 C 355.46 67.23 354.60 68.84 353.65 69.56 Z" />
+                        </g>
+                        <g id="#00944afc">
+                            <path fill="#00944a" opacity="1.00"
+                                d=" M 303.90 35.20 C 304.16 34.85 304.70 34.15 304.96 33.80 C 305.44 33.86 306.39 33.97 306.86 34.02 C 309.52 37.13 313.64 34.15 316.89 35.93 C 315.24 37.38 313.03 37.26 311.00 37.16 C 309.38 36.84 307.79 36.45 306.19 36.07 C 306.36 36.53 306.69 37.45 306.86 37.91 C 304.42 37.96 301.97 37.99 299.53 38.08 L 299.79 36.92 C 301.22 36.53 302.78 36.27 303.90 35.20 Z" />
+                        </g>
+                        <g id="#002211e1">
+                            <path fill="#002211" opacity="0.88"
+                                d=" M 347.74 36.14 C 346.43 35.28 346.52 34.63 348.01 34.17 C 347.94 34.66 347.81 35.65 347.74 36.14 Z" />
+                        </g>
+                        <g id="#001209b4">
+                            <path fill="#001209" opacity="0.71"
+                                d=" M 352.07 36.03 C 352.29 35.50 352.73 34.43 352.95 33.89 C 352.73 34.43 352.29 35.50 352.07 36.03 Z" />
+                        </g>
+                        <g id="#00964bfe">
+                            <path fill="#00964b" opacity="1.00"
+                                d=" M 170.94 40.34 C 171.13 38.24 169.83 35.41 172.00 33.97 C 172.74 35.14 173.47 36.33 174.18 37.52 C 174.73 38.61 175.20 39.73 175.64 40.87 L 175.22 42.14 C 173.58 42.51 173.47 43.10 174.91 43.93 C 175.27 44.39 175.99 45.33 176.35 45.79 C 176.61 46.46 176.86 47.12 177.11 47.79 C 176.86 48.13 176.35 48.81 176.10 49.15 C 175.55 50.00 175.02 50.86 174.52 51.74 C 175.40 51.90 177.15 52.22 178.02 52.38 C 177.69 53.77 177.36 55.15 177.01 56.53 C 174.77 54.06 173.74 50.91 173.64 47.61 C 170.62 45.50 171.77 41.35 173.79 38.95 C 172.84 39.42 171.89 39.88 170.94 40.34 Z" />
+                            <path fill="#00964b" opacity="1.00"
+                                d=" M 295.13 155.99 C 296.34 156.00 297.55 156.04 298.76 156.11 C 299.18 156.30 300.03 156.68 300.46 156.87 C 301.40 157.52 302.34 158.19 303.27 158.87 C 300.00 160.49 296.72 157.72 293.36 158.83 C 293.99 157.91 294.58 156.96 295.13 155.99 Z" />
+                        </g>
+                        <g id="#004523e8">
+                            <path fill="#004523" opacity="0.91"
+                                d=" M 213.93 35.87 C 214.78 35.69 215.63 35.50 216.47 35.29 C 217.13 35.56 218.44 36.11 219.09 36.38 C 218.81 36.70 218.26 37.33 217.99 37.65 C 216.61 37.53 215.23 37.66 213.86 37.82 C 214.18 38.08 214.83 38.59 215.15 38.84 C 216.27 41.29 218.37 42.69 221.10 41.83 C 220.71 42.32 219.93 43.30 219.55 43.80 C 217.18 42.63 215.11 43.58 213.46 45.44 C 212.77 45.59 212.08 45.72 211.39 45.82 C 210.11 45.01 208.84 44.20 207.59 43.36 C 210.78 44.91 213.80 43.06 216.27 41.08 C 214.05 38.95 212.31 42.10 210.01 41.34 C 211.30 41.45 213.38 39.34 211.10 38.97 C 210.32 39.03 208.76 39.16 207.97 39.22 C 207.37 38.47 206.77 37.72 206.17 36.97 C 206.34 36.83 206.66 36.53 206.82 36.38 C 207.38 36.23 208.48 35.94 209.04 35.79 C 210.41 37.21 212.50 37.23 213.93 35.87 Z" />
+                        </g>
+                        <g id="#004724f8">
+                            <path fill="#004724" opacity="0.97"
+                                d=" M 316.89 35.93 C 317.24 36.05 317.94 36.30 318.29 36.42 C 318.39 37.54 318.24 38.66 318.13 39.76 L 317.02 40.24 C 315.80 38.48 313.58 39.12 311.92 39.70 C 311.39 39.80 310.35 39.99 309.83 40.09 L 310.43 38.58 C 310.57 38.23 310.86 37.52 311.00 37.16 C 313.03 37.26 315.24 37.38 316.89 35.93 Z" />
+                        </g>
+                        <g id="#00010136">
+                            <path fill="#000101" opacity="0.21"
+                                d=" M 204.36 37.22 C 204.92 37.78 204.92 37.78 204.36 37.22 Z" />
+                        </g>
+                        <g id="#00190d8f">
+                            <path fill="#00190d" opacity="0.56"
+                                d=" M 232.20 37.23 C 232.66 37.14 233.58 36.97 234.04 36.88 C 234.38 37.17 235.06 37.74 235.39 38.03 C 234.80 38.35 233.60 38.99 233.00 39.31 L 232.17 38.90 C 232.18 38.48 232.20 37.65 232.20 37.23 Z" />
+                        </g>
+                        <g id="#008a45fe">
+                            <path fill="#008a45" opacity="1.00"
+                                d=" M 237.07 36.95 C 238.33 37.20 239.59 37.46 240.86 37.72 C 245.45 39.16 250.13 37.16 254.80 37.72 L 253.96 38.48 C 251.57 39.36 249.29 40.49 247.25 42.01 C 244.56 39.71 241.20 39.04 237.77 39.73 C 237.54 38.80 237.30 37.87 237.07 36.95 Z" />
+                        </g>
+                        <g id="#002512a9">
+                            <path fill="#002512" opacity="0.66"
+                                d=" M 255.24 37.15 C 255.93 37.18 257.29 37.26 257.97 37.30 C 255.48 39.85 251.65 39.90 248.94 42.10 C 246.98 43.72 244.96 41.31 243.15 40.64 C 241.62 39.57 239.78 40.57 238.14 40.76 C 236.90 44.46 232.81 43.62 229.76 44.05 C 231.87 43.26 234.09 42.81 236.31 42.43 C 235.22 42.07 234.14 41.71 233.06 41.35 C 233.86 41.24 235.46 41.03 236.27 40.93 C 235.18 40.38 234.09 39.84 233.00 39.31 C 233.60 38.99 234.80 38.35 235.39 38.03 C 236.15 38.64 236.94 39.21 237.77 39.73 C 241.20 39.04 244.56 39.71 247.25 42.01 C 249.29 40.49 251.57 39.36 253.96 38.48 L 254.80 37.72 C 254.91 37.57 255.13 37.29 255.24 37.15 Z" />
+                        </g>
+                        <g id="#008743fa">
+                            <path fill="#008743" opacity="0.98"
+                                d=" M 278.28 39.86 C 281.23 38.37 284.36 37.20 287.67 36.79 C 287.63 37.82 287.62 38.85 287.63 39.88 C 284.30 39.47 280.99 39.82 278.53 42.31 C 276.14 40.56 273.50 39.15 270.54 38.68 L 270.59 37.58 C 273.54 37.70 276.49 37.85 279.44 38.01 C 279.15 38.48 278.57 39.40 278.28 39.86 Z" />
+                        </g>
+                        <g id="#00170b90">
+                            <path fill="#00170b" opacity="0.56"
+                                d=" M 290.93 39.60 C 289.55 38.77 289.52 37.89 290.84 36.95 C 291.32 37.01 292.26 37.14 292.73 37.20 C 292.73 37.60 292.74 38.38 292.75 38.78 C 292.29 38.98 291.38 39.39 290.93 39.60 Z" />
+                        </g>
+                        <g id="#00000039">
+                            <path fill="#000000" opacity="0.22"
+                                d=" M 320.16 37.17 C 320.71 37.75 320.71 37.75 320.16 37.17 Z" />
+                        </g>
+                        <g id="#003d1fff">
+                            <path fill="#003d1f" opacity="1.00"
+                                d=" M 353.55 39.94 C 354.05 38.67 354.56 37.42 355.08 36.16 C 355.15 38.08 355.20 40.00 355.24 41.93 C 356.12 42.05 357.00 42.18 357.90 42.30 C 355.30 43.67 353.93 46.13 353.68 49.00 C 354.63 49.24 355.58 49.45 356.55 49.63 C 356.78 47.92 356.87 46.19 357.09 44.48 C 357.50 44.30 358.34 43.94 358.76 43.76 C 358.19 44.82 357.65 45.88 357.12 46.95 C 358.38 46.67 359.66 46.47 360.95 46.34 C 362.66 46.67 362.39 48.66 362.86 49.92 C 363.06 52.55 365.54 54.08 366.23 56.52 L 365.48 56.87 C 363.44 54.06 361.79 50.99 361.28 47.50 C 360.99 50.22 360.69 52.94 360.37 55.66 C 360.85 55.68 361.82 55.71 362.30 55.72 C 360.69 57.56 359.40 59.64 358.70 61.99 C 359.29 62.02 360.49 62.10 361.08 62.13 C 360.75 62.60 360.09 63.52 359.76 63.99 C 360.58 64.00 362.22 64.03 363.04 64.04 C 362.63 62.18 362.21 60.32 361.92 58.45 L 362.59 58.13 C 362.88 59.28 363.17 60.43 363.47 61.58 C 365.11 60.74 366.88 60.20 368.72 60.01 C 368.82 62.38 368.86 64.76 368.89 67.13 L 368.28 66.61 C 368.05 65.18 367.84 63.74 367.67 62.31 C 366.85 64.56 366.13 66.85 365.54 69.17 C 366.19 69.18 367.49 69.21 368.13 69.22 C 365.00 71.07 361.81 73.93 362.77 77.97 C 361.73 78.85 361.59 79.89 362.35 81.09 C 359.37 83.81 354.52 83.66 352.15 87.08 C 351.76 89.82 351.64 92.60 351.12 95.33 C 351.15 92.48 350.93 89.64 350.53 86.83 C 350.22 92.74 348.45 98.38 347.13 104.10 C 348.08 102.72 349.01 101.33 349.90 99.91 C 349.89 100.56 349.88 101.86 349.87 102.50 C 350.83 101.44 351.77 100.36 352.69 99.26 C 352.90 99.30 353.32 99.37 353.53 99.41 L 353.42 98.96 C 355.24 98.94 356.74 97.69 357.82 96.33 C 358.99 95.09 359.71 93.55 360.40 92.01 C 360.75 92.16 361.44 92.45 361.78 92.60 C 363.48 90.31 364.32 87.63 364.13 84.78 C 364.50 85.29 365.22 86.30 365.58 86.81 C 366.62 84.75 368.91 82.60 367.50 80.16 C 369.18 78.87 372.07 80.17 371.16 82.42 C 370.16 85.19 370.82 87.95 371.94 90.56 C 370.26 91.06 368.57 91.56 366.89 92.05 C 366.80 93.61 366.79 95.18 366.56 96.73 C 365.36 97.69 363.54 96.96 362.12 97.13 C 361.34 98.11 360.55 99.09 359.76 100.05 C 360.21 100.54 360.67 101.02 361.13 101.50 C 363.25 100.39 365.52 99.46 367.94 100.14 C 367.77 101.05 367.58 101.96 367.38 102.87 C 367.13 102.38 366.64 101.38 366.40 100.88 C 364.85 103.27 363.15 105.56 361.31 107.73 C 361.65 108.02 362.33 108.61 362.67 108.90 C 360.38 110.05 356.44 110.53 356.28 113.70 C 356.01 115.22 357.98 115.51 358.83 116.35 C 359.33 114.63 359.83 112.91 360.32 111.19 C 361.86 111.05 363.41 110.92 364.96 110.73 C 363.54 111.14 362.11 111.51 360.69 111.88 C 360.52 112.89 360.18 114.92 360.01 115.93 C 362.15 116.04 365.18 114.12 366.74 116.31 C 367.31 118.15 365.56 119.22 364.50 120.38 L 364.36 118.49 C 361.77 120.09 359.30 121.84 356.88 123.67 C 357.70 123.88 359.35 124.30 360.17 124.51 C 356.75 124.88 353.32 125.49 350.31 127.27 C 350.40 127.64 350.58 128.40 350.67 128.78 C 346.95 129.18 343.37 130.27 339.89 131.60 C 340.98 132.12 342.07 132.62 343.17 133.14 C 343.07 133.88 342.86 135.37 342.75 136.11 C 340.30 136.31 337.85 136.13 335.45 135.62 C 338.02 135.20 341.25 136.50 342.85 133.72 C 338.98 132.86 334.57 131.66 330.89 133.75 C 328.40 132.24 327.03 135.36 325.77 136.92 L 327.16 137.36 C 326.53 137.91 325.90 138.45 325.26 138.98 C 324.98 138.39 324.41 137.21 324.13 136.62 C 326.58 133.56 322.63 130.78 322.13 127.71 C 322.78 127.39 324.07 126.73 324.72 126.40 C 323.58 125.36 322.44 124.31 321.31 123.26 C 321.07 123.87 320.59 125.09 320.34 125.71 C 319.40 123.59 318.37 121.51 317.25 119.49 C 316.83 120.99 316.43 122.51 316.02 124.02 C 316.51 124.11 317.50 124.29 317.99 124.38 C 316.44 125.90 315.34 127.78 314.81 129.89 C 315.30 129.96 316.27 130.10 316.76 130.17 C 314.68 133.04 315.45 136.58 316.96 139.52 C 317.18 139.97 317.61 140.86 317.83 141.31 L 318.80 141.09 C 318.58 141.60 318.13 142.61 317.91 143.12 C 318.33 143.07 319.16 142.97 319.57 142.92 C 320.92 142.75 322.29 142.58 323.61 142.21 C 324.96 142.37 326.31 142.53 327.66 142.70 C 327.22 143.23 326.34 144.28 325.89 144.81 C 327.92 145.17 329.96 145.55 331.98 146.00 C 326.80 146.93 321.95 143.11 316.69 144.62 C 316.17 144.37 315.13 143.87 314.61 143.62 C 315.12 143.25 316.14 142.49 316.64 142.11 C 315.91 141.27 315.21 140.42 314.47 139.60 C 314.41 137.20 313.92 134.84 313.41 132.51 C 313.94 130.57 313.91 128.57 313.61 126.60 C 314.70 124.45 315.53 122.17 316.10 119.83 C 315.55 120.21 314.44 120.96 313.88 121.34 C 314.60 119.84 315.52 117.62 317.64 118.30 C 318.65 119.76 319.31 121.42 320.11 123.00 C 320.71 121.20 321.40 119.42 322.15 117.67 C 321.38 117.12 320.61 116.58 319.84 116.05 C 320.63 116.15 322.21 116.35 323.00 116.45 C 322.55 118.25 322.04 120.05 321.44 121.81 C 322.78 123.23 324.15 124.63 325.30 126.22 C 324.64 127.07 323.94 127.90 323.20 128.69 C 324.08 129.96 324.97 131.23 325.89 132.48 C 326.00 129.75 326.01 127.01 325.93 124.28 C 324.94 123.23 323.96 122.18 322.99 121.12 C 324.04 121.38 325.10 121.63 326.16 121.89 C 325.58 118.36 323.96 115.17 320.90 113.19 C 321.95 113.42 323.01 113.65 324.08 113.88 C 323.27 111.51 322.45 109.15 321.65 106.78 C 320.72 109.62 319.70 112.44 318.42 115.13 C 318.02 112.03 320.38 109.31 320.55 106.21 C 321.75 106.17 322.96 106.13 324.17 106.10 C 324.17 105.30 324.19 103.70 324.19 102.90 C 322.28 102.75 320.37 102.59 318.47 102.42 C 318.47 99.21 317.83 96.06 317.72 92.87 C 319.08 91.17 321.49 91.66 322.93 92.96 C 322.32 92.94 321.11 92.89 320.50 92.86 C 322.63 94.97 324.75 97.16 327.33 98.75 C 328.29 98.44 329.12 97.83 330.01 97.35 C 329.72 98.52 329.45 99.70 329.17 100.88 C 331.06 102.91 333.54 105.83 336.64 104.78 C 337.30 103.37 335.95 102.63 335.05 101.84 C 335.84 102.03 337.42 102.40 338.20 102.58 C 337.50 104.22 336.60 105.76 335.60 107.24 C 336.58 107.78 337.56 108.31 338.55 108.85 C 338.61 112.19 338.47 115.62 339.74 118.78 C 339.84 119.13 340.04 119.81 340.14 120.15 C 341.41 118.46 342.66 116.75 343.78 114.96 C 343.63 115.96 343.33 117.98 343.18 118.98 C 343.93 118.20 344.66 117.41 345.38 116.60 C 347.74 117.07 349.63 115.53 351.38 114.20 C 349.92 114.05 348.46 113.92 347.00 113.80 L 347.39 113.18 C 348.59 113.16 349.79 113.17 351.00 113.19 C 351.07 111.93 351.16 110.66 351.28 109.41 L 351.78 108.82 C 351.95 110.52 352.14 112.22 352.35 113.91 C 353.01 112.74 353.64 111.56 354.28 110.37 C 358.00 111.49 359.81 106.96 359.32 103.95 C 359.82 104.36 360.80 105.18 361.30 105.59 C 362.47 104.24 363.60 102.86 364.70 101.45 C 363.06 101.59 361.41 101.74 359.78 101.85 C 358.78 101.65 357.79 101.46 356.81 101.27 C 359.09 100.14 360.70 98.18 361.55 95.80 C 358.91 97.22 356.59 99.17 354.82 101.59 C 352.84 102.22 350.95 103.10 349.08 104.00 C 348.15 106.37 347.12 108.70 346.07 111.02 C 346.44 108.99 346.80 106.86 345.97 104.88 C 345.43 103.32 344.81 101.57 343.35 100.64 C 340.40 99.81 337.30 99.68 334.38 98.71 C 334.78 97.60 335.18 96.49 335.59 95.38 C 334.92 95.38 333.58 95.39 332.91 95.39 C 332.73 97.31 332.52 99.24 332.26 101.15 C 331.84 99.52 331.87 97.82 331.86 96.15 C 329.15 95.90 325.91 96.39 324.08 93.90 C 325.65 94.51 327.25 95.00 328.86 95.51 C 328.50 94.01 328.14 92.51 327.74 91.03 C 328.57 92.18 329.41 93.34 330.25 94.49 C 332.23 94.62 334.21 94.76 336.20 94.89 C 336.22 96.18 336.25 97.47 336.28 98.77 C 338.35 98.94 340.42 99.10 342.50 99.26 C 340.97 97.27 339.55 95.02 337.30 93.78 C 335.17 92.92 332.83 92.77 330.60 92.31 C 332.02 92.06 333.43 91.82 334.85 91.58 C 331.58 88.46 327.28 87.02 322.80 87.94 C 323.84 87.26 324.92 86.61 325.94 85.86 C 324.00 84.58 322.03 83.35 320.29 81.81 C 323.60 82.75 326.65 84.38 329.64 86.04 C 329.83 85.38 330.21 84.06 330.40 83.41 C 330.73 84.54 331.05 85.68 331.38 86.82 C 332.98 88.06 334.62 89.26 336.26 90.45 C 336.65 90.36 337.43 90.19 337.82 90.10 C 338.03 90.57 338.45 91.52 338.66 92.00 C 339.05 90.65 339.45 89.31 339.86 87.96 C 337.78 87.69 335.71 87.38 333.72 86.70 C 335.30 86.64 336.64 86.06 337.75 84.97 C 336.56 84.52 335.38 84.06 334.22 83.58 L 333.92 83.07 C 335.04 83.20 336.16 83.33 337.30 83.47 C 338.15 87.23 342.06 87.83 345.29 88.06 C 342.40 84.86 338.47 80.07 333.62 82.45 L 333.82 81.49 C 334.05 80.94 334.50 79.84 334.73 79.29 C 331.63 77.43 328.10 76.69 324.50 77.04 C 325.35 76.47 326.21 75.91 327.07 75.34 C 324.40 74.10 321.71 72.91 319.01 71.75 C 320.67 74.46 321.97 77.40 323.80 80.01 C 324.35 80.53 325.45 81.59 325.99 82.12 C 324.35 81.79 322.74 81.33 321.08 81.17 C 319.77 81.46 319.21 82.90 318.32 83.75 C 318.22 82.65 318.17 81.55 318.12 80.45 C 319.43 80.31 320.75 80.18 322.07 80.05 C 321.46 76.41 317.38 73.72 318.60 69.86 C 320.46 70.06 322.37 70.23 324.14 70.91 C 323.43 70.96 322.03 71.06 321.32 71.11 C 323.87 72.62 326.59 73.83 329.40 74.78 C 330.00 74.27 330.63 73.78 331.28 73.30 C 331.74 74.36 332.18 75.43 332.60 76.51 C 334.98 77.70 337.42 78.78 339.87 79.82 C 340.10 79.29 340.55 78.24 340.77 77.72 C 340.89 78.52 341.14 80.12 341.27 80.92 C 341.48 82.65 343.70 85.56 345.44 83.68 C 346.27 86.01 347.61 88.10 349.21 89.97 C 349.69 85.49 349.29 80.99 349.26 76.50 C 350.07 79.72 350.10 83.06 350.39 86.35 C 352.31 81.96 350.32 77.34 349.79 72.89 C 353.79 72.84 351.64 68.00 352.09 65.42 C 352.70 65.26 353.94 64.95 354.56 64.80 C 353.78 62.42 351.98 59.49 354.86 57.80 C 353.66 60.30 354.31 63.30 356.93 64.55 C 356.60 63.02 356.24 61.49 355.87 59.97 C 356.40 60.22 357.46 60.72 357.99 60.97 C 358.56 58.35 359.04 55.52 357.18 53.28 C 360.57 53.65 359.42 49.36 360.06 47.30 C 358.08 49.24 356.13 51.20 354.14 53.13 C 354.04 52.48 353.84 51.17 353.74 50.52 C 352.27 52.65 350.95 54.88 349.83 57.22 L 351.70 56.94 C 349.64 58.15 347.76 59.62 345.94 61.17 C 346.71 63.01 347.50 64.84 348.21 66.71 L 346.82 67.08 C 347.97 69.75 348.92 72.52 349.09 75.44 C 348.20 73.84 347.13 72.27 345.26 71.76 C 345.59 70.92 345.91 70.09 346.23 69.24 C 345.97 68.84 345.45 68.04 345.19 67.64 C 344.93 67.24 344.41 66.45 344.15 66.06 L 345.85 66.75 C 344.86 64.58 344.08 62.24 342.53 60.39 C 340.70 58.84 338.17 58.92 335.93 58.69 C 332.06 55.62 326.59 55.55 322.05 56.96 C 322.31 56.47 322.85 55.49 323.12 55.00 C 319.36 54.78 315.43 54.75 312.24 57.02 C 312.46 56.44 312.89 55.27 313.11 54.69 C 310.54 54.74 307.98 54.84 305.42 55.00 C 306.36 55.66 307.31 56.31 308.27 56.96 C 306.45 56.61 304.68 56.10 303.00 55.32 L 303.10 53.88 C 307.29 53.90 311.47 53.56 315.63 53.08 C 315.35 51.96 315.09 50.83 314.83 49.71 C 316.10 50.26 317.37 50.81 318.61 51.45 L 319.08 52.06 C 318.48 52.12 317.28 52.24 316.68 52.30 C 319.30 53.58 322.19 53.99 325.08 54.14 C 324.91 53.64 324.59 52.63 324.43 52.13 C 328.02 54.38 332.15 55.43 336.29 56.09 L 336.03 54.77 C 337.65 56.06 339.29 57.50 341.43 57.81 C 342.32 58.07 343.22 58.31 344.11 58.59 C 344.75 59.15 345.39 59.72 346.05 60.28 C 347.29 57.53 346.68 54.53 346.42 51.65 C 347.19 51.53 348.74 51.28 349.51 51.15 C 349.37 50.64 349.09 49.61 348.95 49.10 C 349.52 49.99 350.06 50.90 350.58 51.83 C 349.69 51.97 347.92 52.26 347.03 52.41 C 347.36 53.67 347.69 54.93 348.04 56.19 C 350.33 53.80 351.11 50.65 351.16 47.43 C 354.41 45.53 353.01 41.28 351.07 38.94 C 351.89 39.27 352.72 39.60 353.55 39.94 M 359.90 65.34 C 360.86 67.36 362.40 70.90 358.78 71.06 C 359.28 70.40 360.28 69.09 360.78 68.43 L 359.23 69.20 C 359.09 67.61 358.95 66.01 358.80 64.42 C 357.39 66.20 356.39 68.25 355.63 70.37 L 357.25 70.22 C 355.00 71.52 352.96 73.14 351.17 75.02 C 351.88 78.33 350.94 82.03 352.75 85.04 C 354.40 82.85 354.19 80.06 354.44 77.47 C 355.57 77.36 356.71 77.24 357.86 77.14 C 357.66 75.48 356.25 73.17 357.56 71.84 C 357.88 73.86 358.11 76.06 359.89 77.38 C 359.92 75.89 359.93 74.40 359.93 72.91 C 360.39 73.13 361.30 73.58 361.76 73.81 C 363.27 71.18 364.05 68.30 362.15 65.61 C 362.96 66.27 363.77 66.94 364.58 67.60 C 365.31 65.59 365.87 63.53 366.22 61.42 C 364.54 63.38 362.67 65.27 359.90 65.34 M 353.65 69.56 C 354.60 68.84 355.46 67.23 354.70 66.11 C 352.72 65.06 351.84 69.15 353.65 69.56 M 355.03 77.98 C 355.03 79.39 355.05 80.79 355.09 82.19 C 356.37 80.94 357.54 79.57 358.57 78.11 C 357.69 78.08 355.91 78.01 355.03 77.98 M 365.94 88.85 C 366.58 88.96 367.86 89.19 368.51 89.30 C 366.68 90.11 364.32 90.45 363.32 92.41 C 362.76 93.55 363.32 94.84 363.36 96.03 C 363.98 96.12 365.22 96.29 365.84 96.38 C 365.93 94.73 366.04 93.09 366.18 91.45 C 367.74 90.97 369.32 90.48 370.88 89.97 C 369.55 87.38 369.65 84.49 370.02 81.67 C 368.55 84.00 367.25 86.43 365.94 88.85 M 340.76 88.35 C 340.36 89.49 339.97 90.64 339.59 91.79 C 340.16 92.07 341.30 92.64 341.87 92.93 C 341.54 92.99 340.89 93.10 340.56 93.16 C 340.18 94.23 341.80 95.92 342.88 95.45 C 342.93 95.10 343.03 94.39 343.09 94.03 C 344.74 96.44 344.59 99.82 346.90 101.84 C 347.56 98.96 348.38 96.11 348.70 93.18 C 348.08 91.53 346.98 90.14 345.99 88.72 C 344.24 88.60 342.50 88.47 340.76 88.35 M 318.87 93.56 C 319.10 96.29 319.21 99.02 319.24 101.76 C 321.09 101.90 322.94 102.05 324.80 102.22 C 324.92 103.77 325.02 105.33 325.13 106.88 C 326.04 107.61 326.96 108.34 327.87 109.08 C 325.66 109.17 327.16 112.22 328.74 111.67 C 330.00 111.35 330.07 109.36 328.72 109.09 C 329.38 109.09 330.68 109.08 331.33 109.07 C 330.95 110.31 330.56 111.55 330.17 112.78 C 331.48 113.51 332.78 114.25 334.11 114.96 L 332.98 114.39 C 332.53 114.80 331.63 115.60 331.18 116.01 C 331.08 115.62 330.89 114.85 330.79 114.47 C 326.93 113.23 325.32 109.61 322.93 106.73 C 323.95 109.79 325.10 112.81 326.26 115.82 C 327.11 115.59 327.94 115.35 328.78 115.08 C 328.16 116.04 327.49 116.97 327.03 118.02 C 327.10 120.05 326.62 124.08 329.80 122.43 C 329.79 122.94 329.77 123.94 329.76 124.44 C 331.87 124.29 332.44 122.27 331.20 120.75 C 332.55 121.22 332.87 122.52 333.18 123.76 C 332.00 124.41 330.81 125.07 329.64 125.74 C 330.07 126.51 330.93 128.05 331.35 128.81 C 332.31 127.90 333.29 127.00 334.21 126.04 C 333.20 128.03 331.72 129.75 330.91 131.84 C 331.98 131.29 333.06 130.72 334.09 130.08 L 333.44 130.99 C 335.86 131.36 337.23 129.28 338.78 127.84 C 338.70 128.42 338.54 129.58 338.47 130.16 C 340.39 129.67 342.29 129.12 344.19 128.53 C 342.90 127.65 341.56 126.64 339.91 126.77 C 341.27 124.99 343.21 127.45 344.88 126.72 L 344.65 128.22 C 346.94 127.55 348.24 125.54 349.66 123.80 C 349.78 124.28 350.03 125.26 350.15 125.75 C 353.05 124.32 356.70 123.00 356.44 119.06 C 357.17 119.54 357.64 120.73 358.60 120.66 C 360.85 119.54 362.83 117.95 364.54 116.13 C 361.47 116.94 358.30 117.01 355.16 117.13 C 353.71 118.17 354.05 120.15 353.66 121.67 C 350.12 121.68 346.29 122.46 345.00 126.24 C 345.47 124.83 345.31 122.82 346.91 122.08 C 349.16 120.50 354.01 122.87 353.41 118.63 C 352.79 118.73 351.55 118.92 350.93 119.02 C 352.66 118.22 353.65 116.53 354.29 114.81 C 351.70 115.82 349.34 117.29 347.02 118.78 C 347.81 118.87 349.41 119.04 350.21 119.13 C 347.22 119.74 343.86 119.35 341.21 121.09 C 340.08 122.34 339.10 123.70 338.06 125.02 C 338.45 123.92 338.79 122.80 339.08 121.67 C 337.98 122.31 336.87 122.96 335.86 123.73 C 337.59 121.55 338.39 117.71 335.83 115.86 C 335.94 113.00 334.47 110.41 332.70 108.28 C 330.95 106.94 328.48 106.90 326.87 105.29 C 328.26 105.46 329.65 105.67 331.04 105.89 C 329.71 104.28 328.53 102.49 326.84 101.23 C 324.86 100.42 322.72 100.06 320.69 99.40 C 322.07 99.15 323.45 98.91 324.84 98.68 C 322.95 96.86 320.97 95.13 318.87 93.56 M 336.36 109.09 C 335.66 109.98 336.54 112.14 337.80 111.64 C 338.64 110.73 337.67 108.44 336.36 109.09 M 328.03 124.89 C 328.00 127.36 327.99 129.83 328.08 132.30 C 331.04 130.62 329.69 127.36 328.85 124.84 L 328.03 124.89 Z" />
+                            <path fill="#003d1f" opacity="1.00"
+                                d=" M 202.10 92.95 C 203.48 91.88 206.78 91.22 207.27 93.39 C 207.03 96.17 206.76 98.95 206.56 101.74 C 205.12 103.28 202.70 102.57 200.84 102.96 C 200.83 103.75 200.81 105.33 200.80 106.12 C 202.01 106.16 203.22 106.21 204.43 106.26 C 204.68 109.35 206.82 112.02 206.67 115.13 C 205.17 112.54 204.21 109.69 203.50 106.79 C 202.57 109.17 201.69 111.57 200.88 114.00 C 202.02 113.83 203.16 113.65 204.30 113.47 C 201.09 115.24 199.33 118.33 198.84 121.89 C 199.85 121.64 200.86 121.38 201.88 121.11 C 198.06 124.17 198.54 129.31 199.72 133.55 C 199.99 134.64 200.35 135.71 200.78 136.75 C 200.52 137.27 200.01 138.29 199.76 138.80 C 199.19 138.32 198.62 137.83 198.06 137.35 C 199.34 135.47 196.49 132.48 194.61 133.97 C 190.94 131.79 186.57 132.94 182.63 133.55 C 182.90 134.22 183.44 135.56 183.71 136.23 C 182.49 135.61 181.81 134.40 181.03 133.34 C 181.98 132.62 185.00 133.27 184.64 131.60 C 181.68 130.20 178.45 129.56 175.32 128.63 C 172.90 125.64 169.15 124.73 165.44 124.81 C 166.07 124.48 167.33 123.83 167.97 123.50 C 164.97 121.42 161.77 119.49 159.50 116.57 C 162.08 117.72 164.42 119.30 166.69 120.96 C 167.26 120.22 167.84 119.48 168.42 118.74 C 168.74 120.09 169.06 121.43 169.39 122.78 C 171.19 123.81 173.01 124.83 174.83 125.84 C 174.95 125.34 175.19 124.32 175.31 123.82 C 176.67 125.54 178.14 127.20 180.00 128.40 C 179.38 126.64 178.90 124.76 177.76 123.24 C 175.92 122.03 173.57 122.18 171.49 121.74 C 171.12 120.34 170.80 118.93 170.32 117.57 C 166.77 116.72 163.07 116.85 159.48 116.23 C 159.30 116.91 158.94 118.27 158.75 118.95 C 158.52 117.75 158.39 116.54 158.26 115.34 C 160.50 115.45 162.74 115.66 164.97 115.90 C 164.80 114.87 164.44 112.80 164.26 111.77 C 162.67 111.56 161.08 111.36 159.50 111.10 C 159.42 110.85 159.25 110.36 159.17 110.11 C 160.98 110.61 162.83 110.97 164.67 111.35 C 165.13 112.92 165.59 114.49 166.06 116.06 C 167.30 115.63 168.54 115.19 169.79 114.75 C 171.11 116.23 172.43 117.72 173.86 119.09 C 173.26 119.00 172.06 118.83 171.46 118.75 C 171.45 122.81 176.28 120.64 178.55 122.45 C 179.51 123.88 180.10 125.51 180.81 127.07 C 181.85 126.67 182.91 126.28 183.98 125.92 C 184.19 126.07 184.61 126.39 184.82 126.55 C 183.43 127.20 182.05 127.88 180.69 128.58 C 182.62 129.15 184.56 129.69 186.51 130.21 C 186.41 129.62 186.21 128.45 186.11 127.87 C 187.59 129.42 189.33 130.69 191.24 131.68 L 190.96 130.12 C 191.99 130.70 193.04 131.24 194.09 131.79 C 193.74 131.01 193.40 130.23 193.04 129.47 C 193.83 128.22 194.63 126.98 195.42 125.75 C 194.29 125.22 193.15 124.70 192.02 124.19 C 192.13 122.86 192.41 121.50 193.72 120.83 C 193.34 121.99 193.00 123.15 192.68 124.33 C 193.93 124.07 195.07 123.52 195.94 122.57 C 196.36 122.60 197.21 122.64 197.64 122.66 C 198.06 119.96 198.02 117.21 196.25 114.97 C 197.10 115.25 197.95 115.54 198.81 115.82 C 199.89 112.81 200.99 109.81 202.03 106.79 C 201.04 107.92 200.05 109.05 199.05 110.16 L 199.38 108.51 C 197.62 109.10 195.88 109.73 194.12 110.32 L 193.16 110.46 C 194.93 108.73 197.36 108.15 199.68 107.53 C 199.86 105.79 200.05 104.05 200.24 102.30 C 202.07 102.08 203.91 101.87 205.75 101.66 C 205.84 98.97 205.95 96.27 206.08 93.58 C 204.08 95.23 202.10 96.89 200.13 98.58 C 201.49 98.87 202.86 99.15 204.23 99.44 C 199.99 100.04 196.27 102.16 193.93 105.79 C 195.40 105.68 196.87 105.59 198.34 105.55 C 196.52 106.84 194.17 107.07 192.35 108.32 C 190.38 110.37 189.63 113.20 188.64 115.78 C 187.74 117.93 187.24 120.25 187.88 122.55 C 185.54 121.17 184.96 118.45 184.08 116.09 C 184.57 116.60 185.54 117.63 186.03 118.15 C 186.25 115.12 186.34 112.09 186.51 109.07 C 187.59 108.19 188.65 107.31 189.71 106.41 C 189.82 106.48 190.03 106.62 190.14 106.70 C 192.09 104.83 194.00 102.92 195.83 100.94 C 195.58 99.76 195.33 98.59 195.07 97.42 C 195.93 97.91 196.78 98.43 197.68 98.84 C 200.22 97.25 202.32 95.08 204.46 93.01 C 203.87 92.99 202.69 92.96 202.10 92.95 M 187.43 109.24 C 186.54 110.32 186.47 111.44 187.23 112.58 C 189.06 112.92 189.87 107.87 187.43 109.24 M 196.51 124.60 C 195.34 127.10 193.78 130.57 196.91 132.34 C 197.00 129.76 197.24 127.12 196.51 124.60 Z" />
+                            <path fill="#003d1f" opacity="1.00"
+                                d=" M 344.10 207.24 C 347.37 207.37 342.59 210.28 344.10 207.24 Z" />
+                            <path fill="#003d1f" opacity="1.00"
+                                d=" M 282.02 246.88 C 282.45 246.97 283.31 247.14 283.74 247.23 L 283.95 248.01 C 283.47 247.73 282.50 247.16 282.02 246.88 Z" />
+                        </g>
+                        <g id="#008f47fe">
+                            <path fill="#008f47" opacity="1.00"
+                                d=" M 292.75 38.78 C 294.82 37.61 297.18 37.72 299.45 38.09 C 296.81 39.01 294.17 39.95 291.56 40.93 C 293.31 40.76 295.06 40.57 296.82 40.36 C 296.89 40.77 297.03 41.58 297.10 41.98 C 299.50 39.64 302.73 38.87 306.01 38.84 C 305.85 39.34 305.54 40.34 305.38 40.84 C 307.02 40.00 308.71 39.26 310.43 38.58 L 309.83 40.09 C 309.63 40.56 309.22 41.48 309.01 41.95 C 307.01 42.44 304.94 42.58 302.99 41.84 C 300.97 40.57 299.78 42.54 298.64 43.93 C 297.44 43.98 296.24 44.01 295.05 44.01 C 292.83 43.54 290.58 43.23 288.36 42.81 C 288.26 42.44 288.05 41.68 287.94 41.30 C 288.91 40.70 289.90 40.12 290.93 39.60 C 291.38 39.39 292.29 38.98 292.75 38.78 Z" />
+                        </g>
+                        <g id="#009d4efe">
+                            <path fill="#009d4e" opacity="1.00"
+                                d=" M 207.97 39.22 C 208.76 39.16 210.32 39.03 211.10 38.97 C 213.38 39.34 211.30 41.45 210.01 41.34 L 209.14 41.00 C 208.85 40.56 208.26 39.67 207.97 39.22 Z" />
+                            <path fill="#009d4e" opacity="1.00"
+                                d=" M 305.42 55.00 C 307.98 54.84 310.54 54.74 313.11 54.69 C 312.89 55.27 312.46 56.44 312.24 57.02 C 315.43 54.75 319.36 54.78 323.12 55.00 C 322.85 55.49 322.31 56.47 322.05 56.96 C 326.59 55.55 332.06 55.62 335.93 58.69 L 334.38 59.15 C 333.12 59.09 331.88 59.02 330.64 58.92 C 329.54 55.50 326.26 57.74 324.03 58.36 C 321.28 59.48 318.55 55.35 315.97 57.65 C 315.52 58.08 314.61 58.94 314.16 59.37 C 312.77 58.96 311.39 58.53 310.02 58.07 C 309.58 57.79 308.70 57.24 308.27 56.96 C 307.31 56.31 306.36 55.66 305.42 55.00 Z" />
+                        </g>
+                        <g id="#00a050fe">
+                            <path fill="#00a050" opacity="1.00"
+                                d=" M 311.92 39.70 C 313.58 39.12 315.80 38.48 317.02 40.24 C 316.47 40.47 315.36 40.94 314.81 41.18 C 314.33 41.12 313.37 41.00 312.89 40.94 C 312.65 40.63 312.16 40.01 311.92 39.70 Z" />
+                        </g>
+                        <g id="#00010118">
+                            <path fill="#000101" opacity="0.09"
+                                d=" M 210.01 41.34 C 212.31 42.10 214.05 38.95 216.27 41.08 C 213.80 43.06 210.78 44.91 207.59 43.36 C 207.53 42.60 207.40 41.07 207.33 40.31 C 207.78 40.48 208.69 40.83 209.14 41.00 L 210.01 41.34 Z" />
+                        </g>
+                        <g id="#003419d7">
+                            <path fill="#003419" opacity="0.84"
+                                d=" M 358.72 40.31 C 360.36 39.92 362.51 42.34 360.27 43.11 C 359.56 42.28 359.05 41.35 358.72 40.31 Z" />
+                        </g>
+                        <g id="#008341fb">
+                            <path fill="#008341" opacity="1.00"
+                                d=" M 179.26 40.14 C 180.57 42.39 181.13 44.94 181.54 47.48 L 179.72 47.04 L 178.65 46.06 C 178.29 44.06 178.81 42.07 179.26 40.14 Z" />
+                        </g>
+                        <g id="#00140987">
+                            <path fill="#001409" opacity="0.53"
+                                d=" M 203.54 41.64 C 204.80 41.20 206.07 40.75 207.33 40.31 C 207.40 41.07 207.53 42.60 207.59 43.36 C 206.76 42.79 205.93 42.22 205.11 41.65 C 204.35 42.49 203.60 43.32 202.85 44.16 C 203.02 43.53 203.37 42.27 203.54 41.64 Z" />
+                        </g>
+                        <g id="#00150aa1">
+                            <path fill="#00150a" opacity="0.63"
+                                d=" M 312.89 40.94 C 313.37 41.00 314.33 41.12 314.81 41.18 C 314.07 42.55 313.43 42.47 312.89 40.94 Z" />
+                            <path fill="#00150a" opacity="0.63"
+                                d=" M 312.03 145.08 C 312.54 144.75 313.55 144.07 314.06 143.74 C 313.55 144.07 312.54 144.75 312.03 145.08 Z" />
+                        </g>
+                        <g id="#008241fa">
+                            <path fill="#008241" opacity="0.98"
+                                d=" M 343.47 47.51 C 343.84 44.93 344.38 42.34 345.76 40.09 C 346.19 42.02 346.69 44.01 346.39 46.01 L 345.28 47.00 L 343.47 47.51 Z" />
+                        </g>
+                        <g id="#001208c5">
+                            <path fill="#001208" opacity="0.77"
+                                d=" M 174.91 43.93 C 173.47 43.10 173.58 42.51 175.22 42.14 C 175.14 42.59 174.99 43.48 174.91 43.93 Z" />
+                        </g>
+                        <g id="#009249fc">
+                            <path fill="#009249" opacity="1.00"
+                                d=" M 202.85 44.16 C 203.60 43.32 204.35 42.49 205.11 41.65 C 205.93 42.22 206.76 42.79 207.59 43.36 C 208.84 44.20 210.11 45.01 211.39 45.82 C 209.53 45.96 207.67 46.02 205.82 46.10 C 205.74 45.68 205.60 44.85 205.52 44.44 C 202.25 46.55 197.84 49.00 194.01 47.11 C 195.02 46.34 196.02 45.55 197.01 44.74 C 197.76 44.84 199.28 45.04 200.03 45.13 C 200.51 45.13 201.48 45.12 201.97 45.12 C 202.19 44.88 202.63 44.40 202.85 44.16 Z" />
+                        </g>
+                        <g id="#00020120">
+                            <path fill="#000201" opacity="0.13"
+                                d=" M 221.10 41.83 L 221.97 41.67 C 223.66 41.78 224.67 43.11 225.69 44.28 C 224.02 44.27 222.36 44.20 220.70 44.09 L 219.55 43.80 C 219.93 43.30 220.71 42.32 221.10 41.83 Z" />
+                        </g>
+                        <g id="#004c26ec">
+                            <path fill="#004c26" opacity="0.93"
+                                d=" M 308.51 42.68 C 308.88 42.59 309.61 42.41 309.97 42.33 C 311.83 42.92 313.65 43.62 315.51 44.23 C 314.95 44.75 314.39 45.27 313.84 45.79 C 313.04 45.72 312.23 45.64 311.43 45.56 C 310.45 44.60 309.48 43.64 308.51 42.68 Z" />
+                        </g>
+                        <g id="#001109c6">
+                            <path fill="#001109" opacity="0.78"
+                                d=" M 350.04 41.98 C 351.53 42.58 351.55 43.21 350.10 43.87 C 350.08 43.40 350.06 42.46 350.04 41.98 Z" />
+                        </g>
+                        <g id="#00974bff">
+                            <path fill="#00974b" opacity="1.00"
+                                d=" M 213.46 45.44 C 215.11 43.58 217.18 42.63 219.55 43.80 L 220.70 44.09 C 222.61 44.64 224.52 45.25 226.41 45.89 C 222.09 46.24 217.72 46.29 213.46 45.44 Z" />
+                            <path fill="#00974b" opacity="1.00"
+                                d=" M 155.80 80.74 C 156.35 80.77 157.47 80.81 158.02 80.84 C 158.27 81.12 158.78 81.67 159.03 81.95 C 159.70 83.16 160.70 83.51 162.03 82.99 C 162.47 83.22 163.36 83.67 163.81 83.90 C 163.77 84.28 163.69 85.04 163.65 85.42 C 163.36 86.58 163.15 87.76 163.01 88.95 C 164.31 89.57 165.67 90.00 167.02 90.50 C 167.01 92.43 166.94 94.36 166.83 96.30 C 165.93 95.02 165.26 93.59 164.60 92.18 C 164.24 92.27 163.52 92.45 163.16 92.54 C 161.46 90.36 160.59 87.78 160.74 85.01 C 160.43 85.49 159.82 86.47 159.51 86.95 C 158.21 84.92 156.97 82.85 155.80 80.74 Z" />
+                            <path fill="#00974b" opacity="1.00"
+                                d=" M 367.50 80.16 C 368.91 82.60 366.62 84.75 365.58 86.81 C 365.22 86.30 364.50 85.29 364.13 84.78 C 364.32 87.63 363.48 90.31 361.78 92.60 C 361.44 92.45 360.75 92.16 360.40 92.01 C 359.71 93.55 358.99 95.09 357.82 96.33 C 357.90 93.74 357.67 90.79 359.98 89.05 L 360.96 88.75 C 362.74 88.73 362.52 86.46 361.12 85.97 C 361.13 85.48 361.13 84.49 361.14 83.99 C 362.94 84.61 364.77 83.67 365.75 82.13 C 366.18 81.64 367.06 80.65 367.50 80.16 Z" />
+                            <path fill="#00974b" opacity="1.00"
+                                d=" M 340.56 93.16 C 340.89 93.10 341.54 92.99 341.87 92.93 C 342.17 93.20 342.78 93.76 343.09 94.03 C 343.03 94.39 342.93 95.10 342.88 95.45 C 341.80 95.92 340.18 94.23 340.56 93.16 Z" />
+                            <path fill="#00974b" opacity="1.00"
+                                d=" M 307.40 134.62 C 306.91 132.77 307.49 131.01 308.37 129.38 C 309.07 131.26 309.75 133.15 310.45 135.03 C 309.36 135.48 308.27 135.93 307.18 136.39 C 307.41 137.36 307.63 138.34 307.84 139.32 L 307.78 140.01 C 306.51 140.76 305.25 141.50 303.98 142.24 C 304.40 141.34 304.85 140.45 305.28 139.56 C 304.56 137.45 305.62 135.72 307.40 134.62 Z" />
+                        </g>
+                        <g id="#009249fe">
+                            <path fill="#009249" opacity="1.00"
+                                d=" M 305.34 43.56 C 306.38 43.24 307.44 42.93 308.51 42.68 C 309.48 43.64 310.45 44.60 311.43 45.56 C 307.12 46.18 302.75 46.37 298.40 45.95 C 300.71 45.15 303.03 44.37 305.34 43.56 Z" />
+                        </g>
+                        <g id="#000c067b">
+                            <path fill="#000c06" opacity="0.48"
+                                d=" M 197.01 44.74 C 197.76 43.47 199.75 43.50 200.03 45.13 C 199.28 45.04 197.76 44.84 197.01 44.74 Z" />
+                        </g>
+                        <g id="#00954bfc">
+                            <path fill="#00954b" opacity="1.00"
+                                d=" M 323.02 46.57 C 324.52 45.70 326.15 45.08 327.83 44.64 C 329.18 45.65 330.50 46.72 331.84 47.76 C 328.84 47.87 325.87 47.46 323.02 46.57 Z" />
+                        </g>
+                        <g id="#009b4dfe">
+                            <path fill="#009b4d" opacity="1.00"
+                                d=" M 207.20 47.04 C 210.92 46.80 214.82 46.72 217.95 49.06 C 217.68 48.52 217.13 47.43 216.85 46.88 C 219.87 46.87 222.90 46.91 225.92 46.99 C 224.63 47.73 223.34 48.45 222.10 49.25 C 221.79 49.45 221.18 49.87 220.88 50.08 C 218.78 50.97 216.48 51.09 214.40 50.12 C 213.86 48.64 210.09 48.30 211.50 50.43 C 211.89 50.64 212.66 51.06 213.04 51.27 C 215.51 52.20 218.07 52.82 220.60 53.54 C 217.06 54.13 213.50 53.46 209.97 53.12 C 210.02 52.27 210.13 50.58 210.19 49.74 C 209.51 50.09 208.16 50.81 207.48 51.16 C 207.20 51.06 206.65 50.87 206.37 50.77 C 204.19 49.73 201.91 48.91 199.62 48.15 C 202.35 47.95 205.10 48.08 207.76 48.73 C 207.62 48.31 207.34 47.46 207.20 47.04 Z" />
+                        </g>
+                        <g id="#009a4dfe">
+                            <path fill="#009a4d" opacity="1.00"
+                                d=" M 299.64 46.94 C 302.46 46.87 305.28 46.82 308.10 46.79 C 307.85 47.36 307.34 48.49 307.08 49.05 C 310.25 46.55 314.30 46.83 318.10 47.03 C 317.83 47.48 317.29 48.38 317.02 48.83 C 319.74 47.94 322.60 47.76 325.41 48.36 C 323.95 48.80 322.51 49.24 321.06 49.66 C 320.45 50.11 319.22 51.00 318.61 51.45 C 317.37 50.81 316.10 50.26 314.83 49.71 C 315.09 50.83 315.35 51.96 315.63 53.08 C 311.47 53.56 307.29 53.90 303.10 53.88 L 303.87 53.26 C 306.58 52.80 309.31 52.36 311.91 51.45 C 313.11 51.08 313.75 50.27 313.86 49.00 C 312.33 48.46 310.77 49.18 309.74 50.31 C 307.95 51.25 305.97 50.63 304.19 50.02 C 303.87 49.81 303.22 49.39 302.90 49.17 C 301.84 48.62 300.77 48.11 299.68 47.64 L 299.64 46.94 Z" />
+                        </g>
+                        <g id="#009b4eff">
+                            <path fill="#009b4e" opacity="1.00"
+                                d=" M 361.28 47.50 C 361.79 50.99 363.44 54.06 365.48 56.87 C 364.76 57.19 363.31 57.82 362.59 58.13 L 361.92 58.45 C 362.21 60.32 362.63 62.18 363.04 64.04 C 362.22 64.03 360.58 64.00 359.76 63.99 C 360.09 63.52 360.75 62.60 361.08 62.13 C 360.49 62.10 359.29 62.02 358.70 61.99 C 359.40 59.64 360.69 57.56 362.30 55.72 C 361.82 55.71 360.85 55.68 360.37 55.66 C 360.69 52.94 360.99 50.22 361.28 47.50 Z" />
+                            <path fill="#009b4e" opacity="1.00"
+                                d=" M 158.75 61.25 C 159.74 62.30 160.70 63.37 161.64 64.46 C 162.79 64.74 163.94 65.02 165.09 65.29 C 164.40 67.28 162.52 70.85 166.10 71.07 C 166.44 71.29 167.13 71.73 167.47 71.95 C 167.16 73.95 166.83 76.06 165.18 77.44 C 165.09 76.00 165.01 74.57 164.96 73.13 C 164.52 73.33 163.65 73.74 163.21 73.94 C 161.64 71.31 160.90 68.37 162.88 65.71 C 162.01 66.37 161.14 67.02 160.27 67.67 C 159.58 65.58 159.05 63.43 158.75 61.25 Z" />
+                            <path fill="#009b4e" opacity="1.00"
+                                d=" M 199.05 110.16 C 200.05 109.05 201.04 107.92 202.03 106.79 C 200.99 109.81 199.89 112.81 198.81 115.82 C 197.95 115.54 197.10 115.25 196.25 114.97 C 198.02 117.21 198.06 119.96 197.64 122.66 C 197.21 122.64 196.36 122.60 195.94 122.57 C 195.07 123.52 193.93 124.07 192.68 124.33 C 193.00 123.15 193.34 121.99 193.72 120.83 C 194.07 120.60 194.78 120.13 195.13 119.90 C 196.76 119.47 196.37 117.38 194.90 117.05 C 194.44 116.69 193.52 115.97 193.07 115.61 C 194.89 113.61 197.27 112.21 199.05 110.16 Z" />
+                        </g>
+                        <g id="#008f48fe">
+                            <path fill="#008f48" opacity="1.00"
+                                d=" M 194.32 50.81 C 196.82 47.45 200.42 49.95 202.99 51.77 L 203.75 52.27 C 204.15 52.60 204.96 53.28 205.37 53.61 C 203.26 53.94 201.13 53.88 199.05 53.42 C 195.73 54.54 192.33 56.00 188.75 55.47 C 190.65 54.04 192.81 52.94 195.21 52.69 C 195.71 52.73 196.70 52.82 197.19 52.86 C 199.29 52.89 197.59 50.13 196.19 50.83 L 194.32 50.81 Z" />
+                        </g>
+                        <g id="#00140aad">
+                            <path fill="#00140a" opacity="0.68"
+                                d=" M 211.50 50.43 C 210.09 48.30 213.86 48.64 214.40 50.12 C 214.06 50.41 213.38 50.98 213.04 51.27 C 212.66 51.06 211.89 50.64 211.50 50.43 Z" />
+                        </g>
+                        <g id="#001c0daf">
+                            <path fill="#001c0d" opacity="0.69"
+                                d=" M 309.74 50.31 C 310.77 49.18 312.33 48.46 313.86 49.00 C 313.75 50.27 313.11 51.08 311.91 51.45 C 311.37 51.16 310.28 50.59 309.74 50.31 Z" />
+                        </g>
+                        <g id="#008944fc">
+                            <path fill="#008944" opacity="1.00"
+                                d=" M 322.54 50.87 C 324.94 49.74 328.17 47.60 330.11 50.60 C 329.23 50.83 327.47 51.30 326.59 51.53 C 328.04 53.85 330.95 52.70 333.19 52.84 C 334.18 53.42 335.15 54.03 336.03 54.77 L 336.29 56.09 C 332.15 55.43 328.02 54.38 324.43 52.13 C 324.59 52.63 324.91 53.64 325.08 54.14 C 322.19 53.99 319.30 53.58 316.68 52.30 C 317.28 52.24 318.48 52.12 319.08 52.06 C 320.41 52.17 321.56 51.78 322.54 50.87 Z" />
+                            <path fill="#008944" opacity="1.00"
+                                d=" M 345.26 106.97 C 345.44 106.45 345.79 105.40 345.97 104.88 C 346.80 106.86 346.44 108.99 346.07 111.02 C 345.86 111.52 345.43 112.50 345.21 112.99 C 344.85 113.48 344.14 114.47 343.78 114.96 C 342.66 116.75 341.41 118.46 340.14 120.15 C 340.04 119.81 339.84 119.13 339.74 118.78 C 339.95 118.02 340.38 116.49 340.59 115.73 C 342.51 115.75 343.03 113.66 343.16 112.13 C 343.28 111.57 343.51 110.47 343.62 109.92 C 345.01 109.43 345.55 108.45 345.26 106.97 Z" />
+                        </g>
+                        <g id="#005329f7">
+                            <path fill="#005329" opacity="0.97"
+                                d=" M 207.48 51.16 C 208.16 50.81 209.51 50.09 210.19 49.74 C 210.13 50.58 210.02 52.27 209.97 53.12 C 213.50 53.46 217.06 54.13 220.60 53.54 C 220.82 54.33 221.03 55.13 221.23 55.93 C 219.76 56.35 218.26 56.67 216.77 56.98 C 217.46 56.55 218.86 55.70 219.55 55.28 C 217.02 55.07 214.47 54.96 211.93 54.90 C 212.16 55.52 212.62 56.77 212.85 57.39 C 212.48 57.04 211.75 56.32 211.39 55.96 C 211.16 55.52 210.71 54.65 210.49 54.21 C 208.88 53.42 207.10 53.37 205.37 53.61 C 204.96 53.28 204.15 52.60 203.75 52.27 C 205.04 52.12 206.29 51.70 207.48 51.16 Z" />
+                        </g>
+                        <g id="#002412b3">
+                            <path fill="#002412" opacity="0.70"
+                                d=" M 214.40 50.12 C 216.48 51.09 218.78 50.97 220.88 50.08 C 220.26 50.57 219.64 51.07 219.03 51.58 C 220.90 52.30 222.40 53.45 222.08 55.66 L 221.23 55.93 C 221.03 55.13 220.82 54.33 220.60 53.54 C 218.07 52.82 215.51 52.20 213.04 51.27 C 213.38 50.98 214.06 50.41 214.40 50.12 Z" />
+                        </g>
+                        <g id="#002d16c4">
+                            <path fill="#002d16" opacity="0.77"
+                                d=" M 304.19 50.02 C 305.97 50.63 307.95 51.25 309.74 50.31 C 310.28 50.59 311.37 51.16 311.91 51.45 C 309.31 52.36 306.58 52.80 303.87 53.26 C 304.41 52.83 305.48 51.97 306.02 51.53 C 305.41 51.02 304.80 50.52 304.19 50.02 Z" />
+                        </g>
+                        <g id="#0011097d">
+                            <path fill="#001109" opacity="0.49"
+                                d=" M 318.61 51.45 C 319.22 51.00 320.45 50.11 321.06 49.66 C 321.43 49.96 322.17 50.57 322.54 50.87 C 321.56 51.78 320.41 52.17 319.08 52.06 L 318.61 51.45 Z" />
+                        </g>
+                        <g id="#0003012c">
+                            <path fill="#000301" opacity="0.17"
+                                d=" M 185.26 55.22 C 187.30 52.27 190.73 50.60 194.32 50.81 L 196.19 50.83 C 196.44 51.34 196.94 52.35 197.19 52.86 C 196.70 52.82 195.71 52.73 195.21 52.69 C 190.34 51.38 187.65 56.63 183.79 58.47 L 184.19 57.18 C 184.45 56.69 184.99 55.71 185.26 55.22 Z" />
+                        </g>
+                        <g id="#001b0dcf">
+                            <path fill="#001b0d" opacity="0.81"
+                                d=" M 196.19 50.83 C 197.59 50.13 199.29 52.89 197.19 52.86 C 196.94 52.35 196.44 51.34 196.19 50.83 Z" />
+                        </g>
+                        <g id="#0013099c">
+                            <path fill="#001309" opacity="0.61"
+                                d=" M 326.59 51.53 C 327.47 51.30 329.23 50.83 330.11 50.60 C 330.97 51.55 332.09 52.20 333.19 52.84 C 330.95 52.70 328.04 53.85 326.59 51.53 Z" />
+                        </g>
+                        <g id="#00020127">
+                            <path fill="#000201" opacity="0.15"
+                                d=" M 330.11 50.60 C 333.79 50.75 337.61 51.82 339.65 55.16 C 340.10 55.82 340.98 57.15 341.43 57.81 C 339.29 57.50 337.65 56.06 336.03 54.77 C 335.15 54.03 334.18 53.42 333.19 52.84 C 332.09 52.20 330.97 51.55 330.11 50.60 Z" />
+                        </g>
+                        <g id="#00371bd0">
+                            <path fill="#00371b" opacity="0.82"
+                                d=" M 181.11 58.06 C 182.17 56.45 183.30 54.88 184.45 53.32 C 184.65 53.80 185.05 54.74 185.26 55.22 C 184.99 55.71 184.45 56.69 184.19 57.18 C 183.81 57.55 183.07 58.29 182.69 58.66 C 182.30 58.51 181.50 58.21 181.11 58.06 Z" />
+                        </g>
+                        <g id="#003c1dd7">
+                            <path fill="#003c1d" opacity="0.84"
+                                d=" M 339.65 55.16 C 339.88 54.68 340.32 53.72 340.55 53.24 C 341.78 54.99 342.94 56.79 344.11 58.59 C 343.22 58.31 342.32 58.07 341.43 57.81 C 340.98 57.15 340.10 55.82 339.65 55.16 Z" />
+                        </g>
+                        <g id="#004823e4">
+                            <path fill="#004823" opacity="0.89"
+                                d=" M 171.01 54.75 C 172.44 54.84 173.17 55.60 173.23 57.03 C 171.83 56.89 171.10 56.13 171.01 54.75 Z" />
+                        </g>
+                        <g id="#00130ac5">
+                            <path fill="#00130a" opacity="0.77"
+                                d=" M 355.52 55.49 L 355.64 55.60 L 355.61 55.69 C 355.59 55.64 355.54 55.54 355.52 55.49 Z" />
+                        </g>
+                        <g id="#004e27e5">
+                            <path fill="#004e27" opacity="0.90"
+                                d=" M 169.68 58.27 C 168.28 58.37 167.04 56.50 168.80 55.90 C 169.02 56.49 169.46 57.68 169.68 58.27 Z" />
+                        </g>
+                        <g id="#001409be">
+                            <path fill="#001409" opacity="0.75"
+                                d=" M 352.20 56.62 C 352.32 56.54 352.55 56.36 352.67 56.28 C 352.55 56.36 352.32 56.54 352.20 56.62 Z" />
+                        </g>
+                        <g id="#002512da">
+                            <path fill="#002512" opacity="0.85"
+                                d=" M 197.13 57.11 C 199.00 55.99 201.22 59.22 198.19 59.17 C 197.92 58.66 197.40 57.63 197.13 57.11 Z" />
+                        </g>
+                        <g id="#002412b2">
+                            <path fill="#002412" opacity="0.70"
+                                d=" M 201.30 60.35 C 201.87 57.38 205.93 57.45 208.27 56.96 L 209.13 57.81 C 206.83 57.30 204.89 58.34 203.31 59.92 C 205.80 60.15 208.35 60.19 210.76 59.41 C 212.21 59.03 213.63 58.55 215.05 58.04 C 214.61 58.47 213.74 59.34 213.30 59.77 C 213.77 60.31 214.71 61.39 215.18 61.93 C 214.76 61.83 213.92 61.64 213.49 61.55 C 209.48 60.69 205.36 60.80 201.30 60.35 Z" />
+                        </g>
+                        <g id="#002412b5">
+                            <path fill="#002412" opacity="0.71"
+                                d=" M 315.97 57.65 C 318.55 55.35 321.28 59.48 324.03 58.36 C 326.26 57.74 329.54 55.50 330.64 58.92 C 331.88 59.02 333.12 59.09 334.38 59.15 C 331.73 60.64 329.20 59.51 327.39 57.30 C 327.56 57.93 327.90 59.19 328.07 59.82 C 325.96 58.25 323.61 59.55 321.44 60.22 C 318.20 61.28 314.57 60.26 311.46 61.79 C 311.22 62.30 310.74 63.30 310.50 63.80 C 309.49 62.20 310.80 60.88 311.69 59.58 C 311.27 59.21 310.43 58.45 310.02 58.07 C 311.39 58.53 312.77 58.96 314.16 59.37 C 316.59 60.24 319.19 60.14 321.72 59.91 C 320.15 58.36 318.27 57.18 315.97 57.65 Z" />
+                        </g>
+                        <g id="#00020118">
+                            <path fill="#000201" opacity="0.09"
+                                d=" M 203.31 59.92 C 204.89 58.34 206.83 57.30 209.13 57.81 C 209.54 58.21 210.35 59.01 210.76 59.41 C 208.35 60.19 205.80 60.15 203.31 59.92 Z" />
+                        </g>
+                        <g id="#00020116">
+                            <path fill="#000201" opacity="0.09"
+                                d=" M 314.16 59.37 C 314.61 58.94 315.52 58.08 315.97 57.65 C 318.27 57.18 320.15 58.36 321.72 59.91 C 319.19 60.14 316.59 60.24 314.16 59.37 Z" />
+                        </g>
+                        <g id="#002211e0">
+                            <path fill="#002211" opacity="0.88"
+                                d=" M 171.32 58.96 C 172.99 59.32 172.32 61.58 171.04 62.00 C 171.11 61.24 171.25 59.72 171.32 58.96 Z" />
+                        </g>
+                        <g id="#0010088f">
+                            <path fill="#001008" opacity="0.56"
+                                d=" M 335.12 60.85 C 335.77 59.44 336.45 59.39 337.14 60.71 C 336.64 60.74 335.63 60.82 335.12 60.85 Z" />
+                        </g>
+                        <g id="#003b1efa">
+                            <path fill="#003b1e" opacity="0.98"
+                                d=" M 191.13 65.02 C 194.58 64.31 197.97 63.18 200.76 60.97 C 200.59 61.50 200.25 62.54 200.07 63.07 C 204.51 62.21 209.03 62.19 213.49 61.55 C 213.92 61.64 214.76 61.83 215.18 61.93 C 214.77 64.02 212.48 64.28 210.91 65.17 C 211.30 64.60 212.07 63.48 212.46 62.92 C 210.10 63.35 206.82 62.32 205.06 64.22 C 205.27 64.68 205.69 65.60 205.90 66.07 C 202.20 64.44 198.15 64.43 194.33 65.63 C 194.72 66.18 195.50 67.30 195.89 67.85 C 193.91 67.48 191.93 67.01 189.91 67.05 C 186.75 67.41 184.06 69.27 181.36 70.79 C 180.75 70.75 179.53 70.67 178.92 70.63 C 179.27 69.73 179.65 68.83 180.05 67.94 L 179.86 69.15 C 183.71 67.54 187.96 66.32 190.80 63.07 C 190.88 63.56 191.05 64.53 191.13 65.02 Z" />
+                        </g>
+                        <g id="#001f10c0">
+                            <path fill="#001f10" opacity="0.75"
+                                d=" M 329.05 61.26 C 330.60 60.56 332.32 60.84 333.93 61.18 C 332.60 62.32 330.14 63.14 329.05 61.26 Z" />
+                        </g>
+                        <g id="#00150ba8">
+                            <path fill="#00150b" opacity="0.66"
+                                d=" M 337.14 60.71 C 337.53 61.77 337.92 62.84 338.32 63.91 C 339.87 64.20 341.45 64.45 342.98 64.87 C 341.08 64.89 339.18 64.91 337.28 64.91 C 337.23 63.51 337.19 62.11 337.14 60.71 Z" />
+                        </g>
+                        <g id="#004623da">
+                            <path fill="#004623" opacity="0.85"
+                                d=" M 177.46 65.01 C 177.99 63.83 178.54 62.65 179.11 61.48 C 179.41 62.13 180.01 63.43 180.31 64.08 C 180.08 64.68 179.62 65.89 179.40 66.50 C 178.91 66.13 177.95 65.39 177.46 65.01 Z" />
+                        </g>
+                        <g id="#00341ae4">
+                            <path fill="#00341a" opacity="0.89"
+                                d=" M 310.50 63.80 C 310.74 63.30 311.22 62.30 311.46 61.79 C 316.18 61.72 320.89 63.00 325.59 62.32 C 328.25 63.43 330.99 64.32 333.80 65.00 C 333.92 64.56 334.16 63.67 334.28 63.23 C 337.20 66.31 341.32 67.58 345.16 69.09 L 345.19 67.64 C 345.45 68.04 345.97 68.84 346.23 69.24 C 345.91 70.09 345.59 70.92 345.26 71.76 C 342.33 71.73 339.40 71.76 336.47 71.65 C 336.33 70.94 336.06 69.52 335.92 68.81 C 335.21 68.87 333.79 68.99 333.08 69.05 C 333.72 71.05 334.33 73.06 334.95 75.07 C 336.87 75.13 338.81 75.17 340.74 75.31 L 341.25 76.05 C 339.14 76.03 337.03 76.11 334.94 75.84 C 333.51 74.72 333.46 72.58 332.75 71.01 C 330.17 71.53 327.41 72.41 324.90 71.15 C 326.71 71.20 328.52 71.00 330.32 70.77 C 328.84 70.00 327.19 69.43 326.08 68.13 C 329.56 69.72 333.35 68.39 336.90 67.83 C 336.98 68.63 337.13 70.23 337.21 71.03 C 339.36 70.97 341.51 70.90 343.67 70.79 C 339.53 67.70 334.32 66.06 329.25 67.70 C 329.62 67.20 330.37 66.20 330.75 65.70 C 326.88 63.99 322.65 64.27 318.87 66.04 C 319.29 65.41 320.14 64.13 320.56 63.49 C 317.85 63.18 315.12 62.97 312.39 62.87 C 312.83 63.43 313.70 64.55 314.14 65.11 C 312.93 64.66 311.72 64.23 310.50 63.80 Z" />
+                        </g>
+                        <g id="#00994cfe">
+                            <path fill="#00994c" opacity="1.00"
+                                d=" M 359.90 65.34 C 362.67 65.27 364.54 63.38 366.22 61.42 C 365.87 63.53 365.31 65.59 364.58 67.60 C 363.77 66.94 362.96 66.27 362.15 65.61 C 364.05 68.30 363.27 71.18 361.76 73.81 C 361.30 73.58 360.39 73.13 359.93 72.91 C 359.93 74.40 359.92 75.89 359.89 77.38 C 358.11 76.06 357.88 73.86 357.56 71.84 C 357.87 71.64 358.48 71.25 358.78 71.06 C 362.40 70.90 360.86 67.36 359.90 65.34 Z" />
+                            <path fill="#00994c" opacity="1.00"
+                                d=" M 166.20 64.44 C 167.60 66.27 168.68 68.32 169.53 70.46 L 167.79 70.32 C 167.26 70.05 166.21 69.51 165.69 69.24 C 165.84 67.64 166.01 66.04 166.20 64.44 Z" />
+                        </g>
+                        <g id="#00944aff">
+                            <path fill="#00944a" opacity="1.00"
+                                d=" M 365.54 69.17 C 366.13 66.85 366.85 64.56 367.67 62.31 C 367.84 63.74 368.05 65.18 368.28 66.61 L 368.89 67.13 C 369.23 67.41 369.92 67.95 370.26 68.23 C 369.40 69.37 368.78 70.67 368.16 71.95 L 367.02 72.26 C 364.95 72.58 365.79 75.24 367.10 76.01 C 367.05 76.42 366.94 77.26 366.88 77.68 C 365.51 77.79 364.14 77.89 362.77 77.97 C 361.81 73.93 365.00 71.07 368.13 69.22 C 367.49 69.21 366.19 69.18 365.54 69.17 Z" />
+                            <path fill="#00944a" opacity="1.00"
+                                d=" M 293.04 135.05 C 294.82 134.71 296.61 134.37 298.40 134.04 C 297.66 135.07 296.93 136.11 296.19 137.14 C 295.71 136.85 294.73 136.28 294.24 135.99 C 294.00 138.24 293.58 140.47 292.94 142.64 C 292.50 142.47 291.61 142.13 291.17 141.97 C 290.79 144.65 290.24 147.31 289.49 149.92 C 288.83 148.64 288.18 147.36 287.51 146.09 C 288.00 145.77 288.98 145.11 289.47 144.78 L 290.05 144.38 C 289.83 143.28 289.56 142.19 289.35 141.09 C 289.48 140.79 289.74 140.20 289.87 139.90 C 290.50 139.67 291.76 139.21 292.39 138.98 C 292.66 137.68 292.84 136.36 293.04 135.05 Z" />
+                        </g>
+                        <g id="#00984cfe">
+                            <path fill="#00984c" opacity="1.00"
+                                d=" M 355.63 70.37 C 356.39 68.25 357.39 66.20 358.80 64.42 C 358.95 66.01 359.09 67.61 359.23 69.20 C 358.74 69.46 357.74 69.97 357.25 70.22 L 355.63 70.37 Z" />
+                        </g>
+                        <g id="#002e17af">
+                            <path fill="#002e17" opacity="0.69"
+                                d=" M 200.23 66.73 C 202.24 66.11 204.11 67.56 206.05 67.86 C 207.50 67.52 208.81 66.79 210.11 66.09 C 209.01 67.32 207.97 69.06 206.05 68.89 C 204.01 68.44 202.12 67.55 200.23 66.73 Z" />
+                        </g>
+                        <g id="#003319ca">
+                            <path fill="#003319" opacity="0.79"
+                                d=" M 315.17 65.69 C 316.66 65.95 317.30 66.77 317.09 68.17 C 315.81 67.93 315.17 67.10 315.17 65.69 Z" />
+                        </g>
+                        <g id="#002b16b5">
+                            <path fill="#002b16" opacity="0.71"
+                                d=" M 317.81 68.28 C 320.09 67.74 322.29 66.13 324.72 66.65 C 322.53 67.53 320.26 69.07 317.81 68.28 Z" />
+                        </g>
+                        <g id="#003018c9">
+                            <path fill="#003018" opacity="0.79"
+                                d=" M 370.26 68.23 C 372.70 69.70 370.28 72.23 368.16 71.95 C 368.78 70.67 369.40 69.37 370.26 68.23 Z" />
+                        </g>
+                        <g id="#000e07a0">
+                            <path fill="#000e07" opacity="0.63"
+                                d=" M 349.04 68.96 C 349.22 69.55 349.59 70.71 349.77 71.30 C 349.59 70.71 349.22 69.55 349.04 68.96 Z" />
+                        </g>
+                        <g id="#002b15de">
+                            <path fill="#002b15" opacity="0.87"
+                                d=" M 367.10 76.01 C 365.79 75.24 364.95 72.58 367.02 72.26 C 367.37 73.49 367.40 74.74 367.10 76.01 Z" />
+                        </g>
+                        <g id="#584d00e3">
+                            <path fill="#584d00" opacity="0.89"
+                                d=" M 64.90 73.69 C 70.93 74.55 76.90 75.78 82.84 77.13 C 84.73 80.92 86.52 84.75 88.32 88.59 C 89.21 88.97 90.10 89.36 90.98 89.77 C 89.09 89.78 86.23 90.36 86.98 92.93 C 86.67 95.46 90.05 95.61 91.59 94.55 C 91.89 93.38 92.06 92.20 92.10 90.99 C 93.33 92.50 94.50 94.05 95.79 95.52 C 94.86 95.00 93.93 94.50 93.00 94.00 C 92.62 94.51 91.85 95.52 91.47 96.03 C 90.37 96.08 89.26 96.12 88.16 96.15 C 86.91 95.27 86.27 93.91 85.96 92.45 C 85.68 89.63 82.93 88.36 80.99 86.75 C 76.51 83.57 72.54 79.68 67.73 76.96 C 68.60 79.35 69.46 81.74 70.28 84.15 C 68.19 80.82 66.52 77.26 64.90 73.69 M 67.65 75.38 C 74.35 79.98 80.37 85.57 87.13 90.04 C 86.96 85.84 83.76 82.32 82.50 78.34 C 77.65 76.98 72.68 75.66 67.65 75.38 Z" />
+                        </g>
+                        <g id="#008341fe">
+                            <path fill="#008341" opacity="1.00"
+                                d=" M 174.51 86.48 C 172.98 82.23 173.68 77.40 175.84 73.50 C 175.85 74.14 175.86 75.44 175.87 76.08 L 175.79 76.57 C 174.97 79.82 174.86 83.17 174.51 86.48 Z" />
+                        </g>
+                        <g id="#00743aff">
+                            <path fill="#00743a" opacity="1.00"
+                                d=" M 442.17 77.23 C 448.09 76.01 453.97 74.54 459.99 73.91 C 458.36 77.29 456.70 80.66 454.84 83.93 C 455.76 81.54 456.71 79.16 457.61 76.77 C 452.68 79.13 448.88 83.16 444.44 86.27 C 442.37 88.11 439.15 89.36 438.87 92.49 C 438.49 93.73 438.41 95.35 436.83 95.61 C 436.17 95.76 434.85 96.05 434.20 96.19 C 434.05 96.37 433.75 96.72 433.61 96.89 C 412.39 114.30 391.37 131.98 369.94 149.13 C 376.50 158.10 383.83 166.50 390.65 175.28 C 391.55 176.97 393.39 177.07 395.04 176.55 C 394.56 176.93 393.62 177.71 393.14 178.10 C 401.08 187.94 409.03 197.78 416.88 207.69 C 411.63 212.58 407.01 218.16 403.52 224.44 L 404.99 223.78 C 400.25 228.11 398.09 234.30 395.85 240.13 C 392.60 249.40 390.17 259.12 390.29 268.99 C 390.25 273.01 390.36 277.03 390.50 281.04 C 402.98 275.68 415.05 269.41 427.23 263.38 C 435.75 259.05 444.22 254.57 452.28 249.42 C 456.30 246.93 459.68 243.58 463.54 240.86 C 459.50 245.44 454.36 248.84 449.20 252.02 C 430.41 263.32 410.23 272.06 390.75 282.02 C 390.07 285.75 391.07 289.49 391.41 293.21 C 393.39 315.33 401.35 336.24 408.57 357.05 C 412.49 355.58 416.68 353.90 420.90 355.21 C 421.33 355.29 422.19 355.44 422.62 355.51 C 426.83 354.97 430.62 352.93 434.36 351.04 C 435.53 341.35 435.99 331.58 437.61 321.95 C 437.38 331.18 435.44 340.29 435.27 349.54 C 439.79 347.20 441.78 341.91 446.59 339.97 C 446.44 329.46 448.27 319.05 450.67 308.86 C 449.48 319.32 446.35 329.66 447.28 340.31 C 452.01 339.65 456.73 338.35 460.46 335.21 C 460.00 326.09 460.60 316.94 459.76 307.84 C 461.79 316.41 460.02 325.31 461.04 334.00 C 463.40 331.09 464.73 327.17 468.18 325.30 C 471.12 323.59 474.10 321.86 476.34 319.26 C 475.30 314.27 473.34 309.59 471.26 304.97 C 473.65 308.36 474.76 312.39 476.53 316.10 C 476.90 315.35 477.64 313.84 478.01 313.09 C 475.60 320.63 478.48 328.41 478.15 336.10 L 477.25 335.34 C 477.27 330.48 476.96 325.62 476.12 320.83 C 473.99 322.50 471.73 323.99 469.39 325.32 C 465.04 327.44 463.21 332.22 460.86 336.12 C 460.31 340.91 462.78 345.37 462.80 350.12 C 462.84 353.52 462.84 356.93 462.55 360.32 C 462.01 355.72 462.68 351.03 461.60 346.48 C 460.77 343.18 460.08 339.84 459.88 336.43 C 456.31 339.27 451.80 340.15 447.42 340.89 C 447.79 343.26 448.24 345.63 449.01 347.92 C 451.41 355.36 450.77 363.29 450.88 370.99 L 450.11 370.95 C 450.04 363.23 450.62 355.28 448.18 347.82 C 447.43 345.46 446.96 343.02 446.46 340.61 C 441.97 343.07 439.57 347.88 435.43 350.80 C 435.17 351.00 434.63 351.38 434.36 351.58 C 430.76 353.92 426.70 355.47 422.47 356.20 C 421.75 362.13 422.77 368.04 422.35 373.98 C 422.17 375.94 423.12 377.73 423.67 379.56 C 420.18 376.64 422.10 371.92 421.70 368.05 C 421.15 364.00 421.54 359.94 421.63 355.89 C 417.28 354.71 412.81 355.73 408.95 357.87 C 414.90 375.34 418.92 393.56 420.01 412.01 C 420.96 430.02 415.42 448.26 404.66 462.73 C 403.17 464.71 401.67 466.70 400.20 468.71 C 405.45 469.56 410.62 470.97 415.96 471.12 C 417.86 468.07 419.51 464.87 420.73 461.48 C 422.63 456.38 426.52 452.27 428.12 447.04 C 429.80 442.28 430.42 437.15 432.84 432.68 C 431.91 437.54 430.32 442.24 428.95 446.99 C 427.41 452.29 423.53 456.45 421.55 461.55 C 420.28 464.88 418.71 468.08 417.01 471.21 C 422.01 471.91 426.93 473.01 431.84 474.20 C 433.64 468.28 435.27 462.30 437.58 456.55 C 441.03 447.26 441.42 437.16 444.62 427.84 C 443.19 437.26 441.38 446.68 438.65 455.82 C 436.25 462.01 434.34 468.36 432.52 474.74 C 437.40 475.90 442.42 476.12 447.38 476.76 C 450.05 465.50 451.61 453.99 454.82 442.86 C 455.16 441.68 455.78 440.62 456.40 439.58 C 453.00 451.86 450.88 464.43 448.16 476.87 C 452.13 477.04 456.03 477.81 459.97 478.28 C 462.00 474.00 463.94 469.60 464.56 464.87 C 466.49 452.18 468.18 439.44 470.69 426.85 C 471.12 424.65 471.60 422.42 472.77 420.49 C 469.66 435.15 467.50 450.00 465.35 464.83 C 464.71 469.71 462.73 474.25 460.66 478.68 C 464.82 479.20 468.95 479.92 473.02 480.95 C 479.94 471.49 481.71 459.71 483.67 448.46 C 484.47 444.82 484.60 440.94 486.32 437.58 C 485.48 444.10 483.97 450.52 482.89 457.01 C 481.48 465.41 478.96 473.67 474.10 480.75 L 474.84 481.24 C 474.29 481.58 473.18 482.25 472.63 482.59 C 472.09 482.01 471.56 481.44 471.04 480.87 C 467.36 480.35 463.71 479.71 460.04 479.27 C 457.82 483.19 455.35 487.01 452.15 490.21 C 454.63 486.41 457.62 482.94 459.69 478.87 C 455.90 478.32 452.12 477.77 448.33 477.34 C 446.85 477.14 445.38 476.94 443.92 476.80 C 434.15 477.13 425.31 471.84 415.58 472.08 C 410.27 471.27 405.03 470.11 399.74 469.20 C 397.64 470.59 396.14 472.66 394.36 474.40 C 381.26 487.53 364.45 497.23 346.09 500.53 C 332.52 502.90 318.70 503.39 304.95 503.66 C 296.31 504.71 287.19 503.93 279.15 507.86 C 277.62 508.74 275.28 509.28 275.21 511.41 C 274.69 511.59 273.65 511.94 273.13 512.12 C 271.98 515.41 274.38 518.76 275.00 522.01 C 273.58 519.11 272.58 516.02 271.82 512.89 C 269.11 515.23 266.62 517.80 263.92 520.15 C 269.61 512.76 277.42 506.36 286.86 504.81 C 300.50 502.69 314.35 503.33 328.07 502.05 C 345.35 501.31 362.88 497.12 377.36 487.33 C 392.75 477.25 405.99 463.22 413.24 446.15 C 417.47 436.02 419.71 425.00 419.34 414.01 C 418.64 396.28 414.86 378.77 409.51 361.89 C 403.46 343.37 396.06 325.17 392.62 305.90 C 391.08 297.01 389.86 288.01 389.84 278.97 C 389.57 270.60 389.42 262.11 391.35 253.89 C 394.98 236.68 402.81 219.83 415.81 207.71 C 400.13 187.62 383.84 168.01 368.04 148.02 C 366.99 146.68 365.90 145.36 364.71 144.14 C 365.97 144.71 367.21 145.52 368.66 145.46 C 367.73 146.71 368.77 147.84 369.42 148.93 C 390.43 131.73 411.33 114.40 432.34 97.20 C 432.53 96.90 432.90 96.29 433.08 95.99 C 432.76 94.95 432.18 94.06 431.34 93.33 C 431.89 92.57 432.44 91.81 433.00 91.04 C 432.88 91.87 432.65 93.53 432.53 94.36 C 434.40 95.34 438.08 96.20 438.23 93.06 C 439.12 90.35 435.94 89.74 434.03 89.62 C 434.91 89.32 435.81 89.02 436.71 88.75 C 438.50 84.89 440.32 81.05 442.17 77.23 M 446.00 77.17 C 444.62 77.59 442.66 77.58 442.07 79.17 C 440.44 82.84 438.13 86.30 437.48 90.32 C 441.82 87.86 445.46 84.37 449.48 81.43 C 452.22 79.48 454.58 76.62 458.09 76.12 L 456.93 75.22 C 453.24 75.54 449.66 76.63 446.00 77.17 Z" />
+                            <path fill="#00743a" opacity="1.00"
+                                d=" M 357.20 95.13 C 357.18 92.72 356.51 89.12 359.98 89.05 C 357.67 90.79 357.90 93.74 357.82 96.33 C 356.00 95.66 353.89 96.44 353.27 98.36 C 353.25 97.44 353.35 96.54 353.60 95.65 C 354.78 95.38 355.98 95.21 357.20 95.13 Z" />
+                            <path fill="#00743a" opacity="1.00"
+                                d=" M 303.98 142.24 C 305.25 141.50 306.51 140.76 307.78 140.01 L 307.65 140.80 C 306.98 141.43 306.30 142.05 305.62 142.67 C 306.43 144.89 305.01 146.77 304.02 148.62 C 303.21 146.53 302.77 144.28 303.98 142.24 Z" />
+                            <path fill="#00743a" opacity="1.00"
+                                d=" M 428.19 151.91 C 428.40 148.51 428.68 145.11 428.94 141.71 C 429.09 142.16 429.38 143.05 429.53 143.50 C 428.66 158.39 427.92 173.28 426.92 188.16 C 434.00 180.27 445.89 180.17 455.31 183.21 C 454.42 178.54 453.37 173.90 452.43 169.24 L 453.40 168.98 C 454.44 174.65 455.68 180.29 457.19 185.86 L 456.23 185.05 C 451.99 181.64 446.09 182.13 440.98 182.21 C 435.28 182.32 430.02 185.33 426.56 189.77 C 426.62 195.36 425.44 200.88 425.60 206.48 L 425.03 207.50 C 424.96 203.93 425.11 200.36 425.57 196.82 C 426.26 191.22 425.77 185.56 426.44 179.96 C 426.89 176.31 427.06 172.63 427.04 168.95 C 426.98 163.49 428.09 158.11 428.07 152.65 C 416.89 160.37 406.13 168.69 395.04 176.55 C 396.49 174.88 398.12 173.35 399.97 172.12 C 409.48 165.53 418.47 158.20 428.19 151.91 Z" />
+                            <path fill="#00743a" opacity="1.00"
+                                d=" M 211.17 145.77 C 212.60 145.85 214.37 146.59 214.33 148.30 C 212.90 148.20 211.45 147.23 211.17 145.77 Z" />
+                            <path fill="#00743a" opacity="1.00"
+                                d=" M 331.52 176.90 C 333.51 175.25 335.68 173.83 337.99 172.68 C 337.92 175.89 338.45 179.33 337.00 182.32 C 336.87 180.64 336.76 178.96 336.66 177.28 C 335.93 178.64 335.21 180.00 334.47 181.36 C 334.52 181.64 334.61 182.21 334.65 182.50 C 333.65 183.38 332.64 184.27 331.65 185.16 C 333.26 184.76 334.87 184.35 336.48 183.93 C 335.01 186.54 332.48 188.25 329.84 189.50 L 328.84 189.02 C 328.81 188.65 328.76 187.91 328.73 187.54 C 330.50 184.77 332.03 181.86 333.61 178.97 C 333.09 178.45 332.05 177.42 331.52 176.90 M 334.05 176.24 C 332.55 179.27 337.32 176.37 334.05 176.24 Z" />
+                            <path fill="#00743a" opacity="1.00"
+                                d=" M 350.99 214.63 C 352.12 213.44 353.28 212.27 354.52 211.19 C 354.67 211.85 354.97 213.17 355.12 213.82 C 358.30 213.78 361.84 213.43 364.62 215.33 C 367.56 217.50 369.33 220.79 370.94 224.00 C 367.04 224.03 362.58 224.50 359.36 221.84 C 356.36 219.67 355.55 215.78 352.96 213.24 C 352.47 213.59 351.48 214.28 350.99 214.63 Z" />
+                            <path fill="#00743a" opacity="1.00"
+                                d=" M 336.78 259.56 C 336.95 261.05 337.10 262.54 337.32 264.03 L 337.46 264.80 L 337.75 265.37 C 336.97 265.79 336.12 265.96 335.22 265.89 C 334.85 264.74 334.69 263.58 334.41 262.43 C 335.20 261.47 335.99 260.52 336.78 259.56 Z" />
+                            <path fill="#00743a" opacity="1.00"
+                                d=" M 321.95 278.02 C 322.79 283.29 322.14 288.66 322.34 293.97 C 322.19 300.37 322.98 306.92 321.22 313.17 C 322.66 301.51 321.73 289.74 321.95 278.02 Z" />
+                            <path fill="#00743a" opacity="1.00"
+                                d=" M 91.72 352.16 C 95.29 353.21 98.65 354.94 102.35 355.54 C 102.78 355.46 103.66 355.31 104.10 355.23 C 107.15 354.34 110.32 354.66 113.12 356.17 C 109.91 355.39 106.59 355.15 103.34 355.90 C 103.96 362.29 102.97 368.65 103.43 375.04 C 103.67 376.86 102.43 378.28 101.34 379.57 C 101.86 377.74 102.80 375.97 102.65 374.02 C 102.25 368.07 103.24 362.15 102.53 356.20 C 98.72 355.50 94.97 354.30 91.72 352.16 Z" />
+                        </g>
+                        <g id="#e7ca00ff">
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 67.65 75.38 C 72.68 75.66 77.65 76.98 82.50 78.34 C 83.76 82.32 86.96 85.84 87.13 90.04 C 80.37 85.57 74.35 79.98 67.65 75.38 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 446.00 77.17 C 449.66 76.63 453.24 75.54 456.93 75.22 L 458.09 76.12 C 454.58 76.62 452.22 79.48 449.48 81.43 C 445.46 84.37 441.82 87.86 437.48 90.32 C 438.13 86.30 440.44 82.84 442.07 79.17 C 442.66 77.58 444.62 77.59 446.00 77.17 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 67.73 76.96 C 72.54 79.68 76.51 83.57 80.99 86.75 C 82.93 88.36 85.68 89.63 85.96 92.45 C 81.75 91.25 77.33 90.93 73.16 89.64 C 71.91 87.98 71.16 86.01 70.28 84.15 C 69.46 81.74 68.60 79.35 67.73 76.96 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 444.44 86.27 C 448.88 83.16 452.68 79.13 457.61 76.77 C 456.71 79.16 455.76 81.54 454.84 83.93 C 453.90 85.86 453.13 87.91 451.83 89.64 C 447.63 91.02 443.15 91.34 438.87 92.49 C 439.15 89.36 442.37 88.11 444.44 86.27 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 2.82 89.08 C 7.46 89.40 11.96 90.67 16.51 91.55 C 19.26 94.98 20.88 99.43 22.42 103.58 C 21.19 103.19 20.08 102.59 19.09 101.78 C 13.72 97.48 8.20 93.37 2.82 89.08 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 506.88 91.91 C 511.97 90.84 517.05 89.70 522.21 89.00 C 515.71 93.96 509.61 99.55 502.59 103.76 C 503.63 100.16 505.65 96.93 506.44 93.25 C 506.55 92.92 506.77 92.25 506.88 91.91 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 86.98 92.93 C 86.23 90.36 89.09 89.78 90.98 89.77 C 91.26 90.07 91.82 90.68 92.10 90.99 C 92.06 92.20 91.89 93.38 91.59 94.55 C 90.05 95.61 86.67 95.46 86.98 92.93 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 434.03 89.62 C 435.94 89.74 439.12 90.35 438.23 93.06 C 438.08 96.20 434.40 95.34 432.53 94.36 C 432.65 93.53 432.88 91.87 433.00 91.04 C 433.25 90.69 433.77 89.98 434.03 89.62 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 2.27 90.21 C 8.91 94.93 15.56 99.75 21.48 105.35 C 16.57 104.79 11.49 104.30 6.98 102.10 C 6.80 101.60 6.44 100.60 6.26 100.09 C 5.22 96.69 3.63 93.49 2.27 90.21 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 503.48 105.48 C 509.27 99.75 516.09 95.15 522.56 90.21 C 522.43 90.98 522.17 92.52 522.04 93.29 L 521.87 93.62 C 520.46 95.60 519.38 97.78 518.74 100.13 C 518.58 100.61 518.24 101.57 518.07 102.05 C 513.54 104.32 508.43 104.88 503.48 105.48 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 93.00 94.00 C 93.93 94.50 94.86 95.00 95.79 95.52 L 96.09 95.71 C 96.57 96.09 97.53 96.84 98.00 97.22 C 98.19 97.38 98.57 97.70 98.76 97.85 C 100.24 99.64 102.05 101.10 104.11 102.18 C 104.33 102.39 104.76 102.80 104.98 103.00 C 105.57 104.73 107.02 105.83 108.75 106.27 C 109.00 106.41 109.50 106.69 109.75 106.83 C 111.22 108.66 113.03 110.16 115.12 111.23 C 115.28 111.38 115.61 111.70 115.77 111.85 C 117.25 113.67 119.10 115.12 121.17 116.22 C 121.37 116.42 121.79 116.84 122.00 117.04 C 122.61 118.73 124.01 119.84 125.73 120.26 C 125.97 120.40 126.44 120.66 126.68 120.79 C 128.15 122.61 129.96 124.10 132.05 125.17 C 132.22 125.33 132.56 125.65 132.72 125.81 C 134.19 127.62 136.02 129.08 138.09 130.15 C 138.32 130.37 138.77 130.81 139.00 131.03 C 139.57 132.73 140.99 133.82 142.70 134.23 C 142.95 134.37 143.43 134.65 143.68 134.78 C 145.16 136.62 147.00 138.12 149.11 139.21 C 149.27 139.37 149.59 139.69 149.76 139.85 C 151.23 141.66 153.08 143.09 155.10 144.24 C 155.36 144.55 155.89 145.19 156.16 145.50 C 156.41 145.83 156.93 146.49 157.19 146.82 C 156.72 147.26 155.77 148.12 155.30 148.56 C 134.01 131.06 112.75 113.53 91.47 96.03 C 91.85 95.52 92.62 94.51 93.00 94.00 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 431.34 93.33 C 432.18 94.06 432.76 94.95 433.08 95.99 C 432.90 96.29 432.53 96.90 432.34 97.20 C 411.33 114.40 390.43 131.73 369.42 148.93 C 368.77 147.84 367.73 146.71 368.66 145.46 C 368.97 145.14 369.58 144.51 369.88 144.19 C 371.98 143.14 373.81 141.64 375.28 139.82 C 375.43 139.68 375.73 139.40 375.88 139.26 C 377.99 138.17 379.83 136.65 381.32 134.80 C 381.56 134.66 382.04 134.39 382.28 134.26 C 383.90 133.73 385.79 132.85 385.86 130.88 C 386.12 130.72 386.65 130.41 386.92 130.25 C 389.01 129.17 390.78 127.60 392.30 125.81 C 392.45 125.67 392.76 125.38 392.92 125.23 C 395.00 124.15 396.81 122.63 398.30 120.82 C 398.54 120.68 399.02 120.41 399.25 120.28 C 401.00 119.85 402.42 118.71 403.04 117.00 C 403.26 116.79 403.70 116.38 403.92 116.17 C 405.99 115.11 407.80 113.64 409.27 111.83 C 409.44 111.67 409.77 111.36 409.94 111.20 C 412.02 110.14 413.81 108.64 415.29 106.83 C 415.53 106.69 416.01 106.42 416.25 106.29 C 417.99 105.86 419.39 104.72 420.02 103.02 C 420.25 102.80 420.71 102.37 420.94 102.15 C 423.44 100.86 425.58 99.02 427.35 96.84 C 427.54 96.69 427.92 96.41 428.11 96.27 C 428.62 95.92 429.64 95.24 430.15 94.89 C 430.45 94.50 431.04 93.72 431.34 93.33 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 22.10 103.95 C 23.39 103.84 24.69 103.76 25.98 103.70 C 26.25 104.00 26.79 104.59 27.05 104.88 C 27.09 105.67 27.17 107.26 27.21 108.05 C 25.82 108.48 24.43 108.90 23.02 109.26 C 22.75 108.96 22.20 108.34 21.92 108.04 C 21.96 106.67 22.02 105.31 22.10 103.95 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 497.58 108.42 C 498.20 106.80 497.83 104.09 500.11 103.82 C 500.87 103.83 502.38 103.83 503.14 103.83 C 503.00 105.58 502.88 107.37 502.15 108.99 C 501.43 109.01 499.99 109.05 499.28 109.06 C 491.41 115.99 483.14 122.43 475.10 129.15 C 466.38 136.19 457.91 143.55 449.05 150.41 C 449.04 149.59 449.04 147.93 449.04 147.11 C 450.50 145.74 451.91 144.32 453.30 142.87 C 453.55 142.72 454.04 142.41 454.29 142.26 C 456.00 141.82 457.39 140.71 458.01 139.03 C 458.24 138.82 458.68 138.39 458.90 138.17 C 461.01 137.12 462.83 135.61 464.32 133.79 C 464.53 133.65 464.95 133.38 465.16 133.25 C 465.71 132.86 466.80 132.08 467.34 131.69 C 467.42 131.47 467.60 131.05 467.68 130.84 C 469.25 131.00 470.00 130.29 469.91 128.71 C 470.25 128.61 470.91 128.42 471.25 128.32 C 473.06 128.05 474.28 126.62 475.01 125.03 C 475.22 124.83 475.65 124.42 475.87 124.21 C 477.98 123.13 479.84 121.63 481.34 119.78 C 481.55 119.64 481.99 119.36 482.21 119.23 C 482.75 118.83 483.84 118.05 484.39 117.66 C 484.45 117.46 484.58 117.07 484.64 116.88 C 486.07 117.03 486.88 116.35 487.06 114.82 C 487.34 114.68 487.90 114.39 488.18 114.24 C 489.88 113.82 491.82 112.90 491.87 110.87 C 492.15 110.71 492.70 110.40 492.98 110.24 C 494.10 109.58 495.23 108.91 496.35 108.24 C 496.66 108.29 497.28 108.38 497.58 108.42 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 27.84 107.73 C 29.22 108.54 30.60 109.35 31.98 110.16 C 32.27 110.33 32.86 110.68 33.15 110.85 C 33.13 112.83 35.07 113.69 36.67 114.23 C 36.92 114.36 37.43 114.62 37.69 114.75 C 39.07 116.70 41.01 118.11 43.10 119.22 C 43.25 119.37 43.55 119.65 43.69 119.79 C 45.16 121.63 47.02 123.07 49.10 124.16 C 49.31 124.41 49.73 124.91 49.94 125.16 C 50.72 126.71 52.08 127.79 53.74 128.27 C 53.98 128.40 54.46 128.67 54.69 128.80 C 56.18 130.63 58.01 132.14 60.11 133.22 C 60.26 133.37 60.57 133.67 60.72 133.82 C 62.21 135.63 64.06 137.10 66.13 138.19 C 66.36 138.41 66.80 138.84 67.02 139.05 C 67.61 140.75 69.02 141.86 70.75 142.25 C 71.01 142.42 71.53 142.76 71.79 142.93 C 73.15 144.35 74.52 145.76 75.94 147.13 C 75.95 147.93 75.96 149.52 75.97 150.32 C 59.23 137.02 42.97 123.12 26.30 109.73 C 26.69 109.23 27.46 108.23 27.84 107.73 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 160.33 144.11 L 160.97 143.83 C 161.22 145.75 163.08 146.56 164.71 147.07 C 165.30 147.49 165.88 147.93 166.46 148.39 C 168.13 149.94 170.05 151.21 172.13 152.15 C 172.49 152.37 173.22 152.81 173.59 153.02 C 175.54 154.52 177.74 155.65 180.11 156.33 C 190.54 160.80 201.93 162.35 213.20 161.74 C 220.31 162.20 227.33 160.32 234.11 158.39 L 235.41 158.00 C 240.77 156.24 246.03 154.18 251.11 151.75 L 251.98 151.32 C 254.61 150.12 257.13 148.67 259.42 146.90 C 259.82 146.66 260.62 146.18 261.02 145.94 C 261.76 145.94 263.24 145.94 263.98 145.94 C 264.41 146.20 265.29 146.74 265.72 147.01 C 272.38 151.67 280.03 154.72 287.70 157.29 C 288.77 157.60 289.85 157.89 290.94 158.16 C 291.75 158.36 292.55 158.59 293.36 158.83 C 296.68 160.01 300.12 160.86 303.63 161.20 C 316.86 163.02 331.11 162.82 343.35 156.90 C 343.72 156.74 344.46 156.44 344.83 156.28 C 347.20 155.57 349.42 154.46 351.41 152.99 C 351.76 152.78 352.47 152.37 352.83 152.16 C 355.20 151.13 357.40 149.71 359.21 147.84 C 359.45 147.63 359.94 147.22 360.18 147.01 C 361.88 146.65 363.86 145.82 364.02 143.81 L 364.71 144.14 C 365.90 145.36 366.99 146.68 368.04 148.02 C 383.84 168.01 400.13 187.62 415.81 207.71 C 402.81 219.83 394.98 236.68 391.35 253.89 C 389.42 262.11 389.57 270.60 389.84 278.97 C 389.86 288.01 391.08 297.01 392.62 305.90 C 396.06 325.17 403.46 343.37 409.51 361.89 C 414.86 378.77 418.64 396.28 419.34 414.01 C 419.71 425.00 417.47 436.02 413.24 446.15 C 405.99 463.22 392.75 477.25 377.36 487.33 C 362.88 497.12 345.35 501.31 328.07 502.05 C 314.35 503.33 300.50 502.69 286.86 504.81 C 277.42 506.36 269.61 512.76 263.92 520.15 C 263.67 520.42 263.18 520.97 262.94 521.24 C 258.35 517.07 254.44 512.08 249.03 508.90 C 243.97 505.62 237.93 504.40 232.01 504.01 C 212.45 502.14 192.47 503.47 173.27 498.59 C 153.58 493.61 136.34 481.15 123.59 465.55 C 122.74 464.54 121.73 463.68 120.67 462.91 C 118.52 458.83 115.70 455.13 113.74 450.95 C 106.29 436.46 103.95 419.66 106.19 403.59 C 108.22 384.11 113.65 365.17 120.41 346.85 C 128.30 325.03 134.77 302.31 134.94 278.94 C 136.40 261.32 132.41 243.42 124.13 227.86 C 123.47 226.84 122.74 225.88 122.06 224.89 C 121.71 224.33 121.03 223.20 120.69 222.64 C 119.82 220.52 118.60 218.55 116.90 217.01 C 114.89 213.41 111.83 210.59 108.89 207.77 C 113.94 200.61 120.16 194.33 124.95 186.99 C 129.75 182.20 133.54 176.50 137.99 171.38 C 145.90 162.69 152.73 153.07 160.33 144.11 M 160.55 148.08 C 154.87 156.00 147.92 163.00 142.68 171.20 L 142.35 171.48 L 142.14 172.35 C 140.42 171.80 138.68 174.29 139.29 175.83 L 138.34 176.20 L 138.06 177.36 C 136.41 176.92 134.50 179.44 134.99 180.94 C 134.74 181.19 134.22 181.67 133.97 181.92 C 131.49 184.83 129.08 187.80 126.81 190.89 C 126.61 191.27 126.19 192.03 125.98 192.41 C 124.35 191.88 122.36 194.44 122.98 195.93 C 122.77 196.28 122.33 196.97 122.12 197.32 C 120.43 196.88 118.40 199.35 118.97 200.93 C 118.72 201.16 118.23 201.64 117.98 201.87 C 116.37 203.53 114.98 205.39 113.75 207.33 L 114.42 207.65 C 113.60 209.01 115.50 211.43 116.98 210.62 C 117.20 210.99 117.64 211.73 117.86 212.10 C 128.88 225.86 135.41 242.76 138.05 260.09 L 138.14 260.71 C 138.45 267.14 138.39 273.57 138.30 280.00 C 137.86 296.65 134.57 313.09 130.02 329.06 L 129.77 329.79 C 129.50 330.06 128.96 330.61 128.69 330.88 C 172.79 331.16 216.90 330.92 261.00 331.00 C 261.00 270.60 261.00 210.20 261.00 149.79 C 248.63 156.88 235.12 162.26 220.94 164.22 C 203.66 166.88 185.32 163.95 170.33 154.71 C 166.86 152.80 164.00 150.01 160.55 148.08 M 314.04 165.52 C 296.54 164.81 279.32 159.25 264.38 150.18 C 264.41 210.34 264.50 270.50 264.34 330.66 C 308.10 330.46 351.87 330.64 395.63 330.57 C 388.49 309.21 385.62 286.50 386.57 264.03 C 388.56 243.19 396.79 222.49 411.51 207.37 C 395.67 187.73 379.94 168.01 364.11 148.37 C 350.31 160.08 332.09 166.16 314.04 165.52 M 128.19 334.31 C 122.00 352.58 115.08 370.72 111.66 389.78 C 109.53 402.09 107.83 414.72 109.65 427.18 C 112.10 443.68 120.53 459.01 132.40 470.62 C 144.56 483.21 160.19 492.86 177.46 496.39 C 192.41 499.54 207.76 499.45 222.94 500.25 C 232.13 501.08 241.99 500.87 250.10 505.94 C 254.93 508.64 258.68 512.73 262.53 516.62 C 268.73 509.65 276.45 503.28 285.98 501.86 C 306.88 498.68 328.36 500.87 349.06 496.03 C 360.28 493.55 370.80 488.42 380.01 481.60 C 393.76 471.49 405.48 458.03 411.49 441.89 C 416.72 428.61 416.98 413.96 414.89 399.99 C 412.28 377.29 404.15 355.81 396.81 334.33 C 386.55 333.99 376.28 334.29 366.02 334.19 C 286.74 334.28 207.46 334.01 128.19 334.31 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 234.67 345.46 C 239.60 343.98 244.87 342.57 250.00 343.90 C 261.82 346.29 269.56 359.26 267.66 370.86 C 265.58 383.62 260.78 395.69 256.78 407.92 C 256.36 409.29 255.93 410.69 255.99 412.16 C 257.30 410.87 257.61 408.93 258.25 407.27 C 262.17 394.62 267.42 382.23 268.99 368.98 C 269.80 361.30 265.85 354.37 261.66 348.29 C 267.71 347.70 274.40 347.72 279.56 351.40 C 283.46 354.27 284.61 359.40 284.54 364.00 C 284.31 371.79 281.30 379.12 278.15 386.14 C 274.43 393.93 270.41 401.58 266.10 409.07 C 265.07 410.98 263.83 412.82 263.29 414.95 C 264.89 414.43 265.38 412.59 266.23 411.32 C 273.27 397.97 281.58 384.91 284.98 370.03 C 286.51 364.28 285.28 358.39 283.95 352.75 C 289.54 353.82 294.35 357.93 295.58 363.59 C 297.64 374.88 294.00 386.23 289.45 396.46 C 284.29 407.59 277.88 418.39 269.04 427.00 C 265.37 430.28 260.60 434.12 255.37 432.14 C 257.48 426.60 261.14 421.73 262.86 416.06 C 258.89 420.10 257.69 426.11 254.20 430.59 C 251.24 424.84 255.93 418.78 255.89 412.87 C 252.93 416.96 253.17 422.64 251.56 427.40 C 250.66 426.10 249.71 424.70 250.00 423.03 C 250.41 416.53 251.16 410.05 251.57 403.55 C 252.74 392.39 254.72 381.19 253.87 369.93 C 252.89 364.30 249.89 359.16 246.26 354.82 C 243.08 350.91 238.46 348.68 234.67 345.46 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 213.17 350.42 C 217.75 347.96 222.72 345.45 228.09 346.04 C 235.29 346.80 241.73 351.07 246.23 356.61 C 250.11 361.53 253.28 367.56 253.03 374.00 C 253.24 383.46 251.34 392.79 250.80 402.21 C 249.79 409.62 249.12 417.08 248.87 424.56 C 247.38 423.44 245.00 422.91 244.36 421.01 C 241.74 405.38 241.66 389.29 237.28 373.97 C 234.36 362.71 224.59 354.09 213.55 351.05 C 213.46 350.89 213.27 350.58 213.17 350.42 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 200.01 353.01 C 204.53 351.11 209.54 351.60 214.26 352.26 C 220.48 354.70 226.45 358.16 230.65 363.47 C 235.65 369.38 237.09 377.22 238.51 384.60 C 240.47 396.72 241.41 408.97 243.09 421.13 C 239.52 419.65 235.82 418.42 231.93 418.29 C 230.64 415.09 229.43 411.85 228.34 408.58 C 224.08 396.25 220.72 383.09 212.25 372.83 C 206.77 366.03 198.62 361.67 189.93 360.83 C 192.81 357.68 195.94 354.55 200.01 353.01 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 296.27 361.93 C 302.47 363.06 306.59 369.05 307.34 375.02 C 308.85 380.70 306.36 386.41 306.17 392.00 C 306.40 391.82 306.87 391.46 307.11 391.27 C 308.37 386.19 309.08 380.97 309.13 375.73 C 312.53 378.56 314.90 382.53 315.76 386.88 C 316.82 396.43 315.33 406.32 310.87 414.89 C 306.73 423.29 299.69 430.70 290.56 433.48 C 284.98 434.90 279.01 434.40 273.63 432.43 L 274.17 432.16 C 285.90 427.40 294.56 417.41 300.63 406.60 C 302.69 402.31 305.72 398.02 305.83 393.15 C 303.74 395.53 303.36 398.98 301.80 401.73 C 295.78 413.78 287.00 425.55 274.10 430.69 C 271.60 431.27 269.02 431.31 266.47 431.25 C 268.87 428.33 271.92 426.04 274.30 423.11 C 282.15 413.80 288.15 403.02 292.65 391.73 C 296.21 382.33 298.94 371.92 296.27 361.93 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 362.30 362.25 C 364.45 361.77 366.68 362.08 368.87 362.08 C 365.68 365.23 364.27 369.62 364.68 374.06 C 361.82 374.42 358.78 372.94 358.21 369.94 C 358.09 366.91 359.66 363.80 362.30 362.25 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 179.93 366.13 C 184.43 362.61 190.61 361.67 196.06 363.23 C 204.00 365.48 210.43 371.39 214.76 378.26 C 220.71 387.65 223.76 398.46 227.27 408.91 C 228.39 412.33 229.65 415.70 230.96 419.05 C 226.97 418.77 223.02 418.25 219.06 417.75 C 216.64 412.48 214.99 406.87 212.19 401.77 C 208.13 394.49 202.98 387.49 195.72 383.14 C 188.64 378.58 180.23 376.43 171.84 376.77 C 174.34 373.10 176.24 368.82 179.93 366.13 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 368.22 364.13 C 371.29 362.98 374.74 363.89 376.86 366.39 C 371.93 367.89 368.88 372.14 366.21 376.23 C 365.35 372.06 365.84 367.72 368.22 364.13 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 348.99 369.74 C 349.93 367.61 351.48 365.87 353.56 364.80 C 353.72 367.68 354.01 370.72 356.54 372.55 C 356.35 372.94 355.95 373.72 355.76 374.11 C 353.04 373.49 350.74 371.87 348.99 369.74 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 370.81 371.74 C 372.77 369.90 375.08 367.29 378.09 368.11 C 379.95 369.12 381.17 370.91 382.30 372.65 C 377.19 373.28 371.59 374.93 368.47 379.33 C 367.57 378.72 366.69 378.10 365.83 377.47 C 368.80 377.05 368.79 373.42 370.81 371.74 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 347.12 370.67 C 349.77 372.48 352.84 373.89 355.19 376.01 C 355.74 379.65 351.73 379.30 349.32 378.81 C 346.63 376.93 346.87 373.55 347.12 370.67 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 378.63 374.43 C 381.35 373.16 382.61 376.64 383.74 378.42 C 380.26 378.22 375.68 377.38 373.13 380.26 C 377.04 379.46 381.04 379.04 384.93 380.22 C 384.95 381.00 384.99 382.55 385.00 383.33 C 380.86 381.67 376.35 381.17 371.96 381.99 L 372.35 380.58 C 372.39 380.49 372.48 380.31 372.52 380.23 L 372.42 380.27 C 371.51 380.67 370.61 381.07 369.72 381.49 L 368.72 381.95 C 369.55 377.34 374.77 375.74 378.63 374.43 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 162.71 382.81 C 166.67 378.84 172.64 377.58 178.07 378.11 C 189.46 379.53 200.39 385.77 206.75 395.42 C 211.53 401.94 214.87 409.42 217.18 417.14 C 208.15 414.73 199.32 409.74 194.25 401.67 C 187.05 391.35 175.56 383.36 162.71 382.81 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 355.59 378.97 C 358.41 378.74 358.85 382.54 356.72 383.76 C 355.00 385.19 352.15 386.92 350.27 384.79 C 348.82 383.98 348.94 382.24 348.61 380.85 C 350.98 380.49 353.70 380.75 355.59 378.97 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 314.81 379.82 C 321.70 381.38 324.87 388.57 325.75 394.94 C 326.42 402.31 326.75 410.01 324.14 417.08 C 321.26 425.66 315.13 434.13 305.94 436.45 C 301.16 437.94 296.24 436.26 291.75 434.61 C 296.94 432.11 302.08 429.20 305.76 424.66 C 315.97 412.55 320.21 394.90 314.81 379.82 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 153.00 387.94 C 159.32 383.99 167.54 383.49 174.27 386.70 C 183.70 390.52 190.86 398.20 196.27 406.61 C 203.44 414.14 213.64 418.43 223.86 419.74 C 228.18 420.39 232.59 419.61 236.90 420.28 C 243.84 422.30 250.43 426.29 254.56 432.33 C 256.59 436.02 257.93 440.17 257.82 444.42 C 256.76 447.03 255.14 449.36 253.11 451.32 C 252.85 447.21 254.21 441.53 249.54 439.38 C 239.69 434.68 228.45 435.41 217.96 433.29 C 215.56 432.87 213.21 431.94 210.75 432.06 C 211.02 432.30 211.57 432.79 211.85 433.04 C 223.78 437.12 237.11 435.10 248.74 440.37 C 253.32 442.38 251.79 448.01 251.89 451.96 C 247.36 450.48 242.53 450.04 238.00 451.80 C 236.78 447.08 233.81 442.66 229.15 440.82 C 225.76 439.08 222.00 440.36 218.46 440.65 C 216.17 438.28 214.51 434.70 210.93 434.16 C 213.48 437.56 218.19 440.04 218.07 444.92 C 218.79 448.77 216.61 452.62 213.04 454.13 C 205.12 457.38 194.78 453.26 191.87 445.04 C 189.48 439.98 193.68 433.83 198.93 433.01 C 202.63 432.11 206.31 433.32 209.95 433.92 C 209.85 433.64 209.66 433.08 209.56 432.80 C 209.68 432.40 209.94 431.60 210.06 431.19 C 200.60 427.68 192.07 422.06 184.34 415.65 C 178.70 410.63 172.19 406.43 164.92 404.26 C 159.37 402.39 152.58 402.09 147.90 406.15 C 144.41 408.79 144.63 413.56 143.73 417.42 C 141.08 414.71 141.26 410.44 140.54 406.94 C 139.70 398.50 146.14 391.73 153.00 387.94 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 324.49 385.82 C 331.43 388.60 336.84 394.73 338.79 401.94 C 340.39 412.35 338.03 423.86 330.65 431.68 C 325.80 436.76 317.97 438.44 311.45 435.88 C 321.02 429.54 326.54 418.35 327.28 407.06 C 327.90 399.86 326.84 392.63 324.49 385.82 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 361.41 391.59 C 367.29 388.27 375.19 390.44 379.30 395.56 C 382.44 399.66 380.84 405.30 378.32 409.28 C 377.90 406.67 377.65 403.97 376.39 401.60 C 373.63 395.88 367.36 392.82 361.41 391.59 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 335.74 392.61 C 340.29 392.72 343.98 395.73 346.85 399.01 C 355.52 408.60 353.22 426.35 341.54 432.50 C 338.19 434.52 334.13 434.21 330.39 433.98 C 337.93 426.08 341.34 414.89 340.18 404.09 C 340.04 399.85 337.55 396.28 335.74 392.61 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 354.94 393.25 C 361.78 391.70 369.04 394.33 373.72 399.41 C 375.99 402.69 377.89 407.03 376.30 411.00 C 375.21 414.81 372.19 417.74 368.74 419.52 C 369.25 414.28 369.86 408.64 367.23 403.82 C 364.90 398.70 360.20 395.04 354.94 393.25 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 343.59 393.97 C 350.10 393.51 355.28 398.79 358.25 404.02 C 361.92 411.51 361.59 422.18 354.71 427.76 C 352.60 429.70 349.69 430.19 346.98 430.72 C 348.93 427.21 351.43 423.93 352.33 419.94 C 353.78 413.90 353.40 407.18 350.19 401.74 C 348.57 398.70 345.91 396.45 343.59 393.97 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 352.27 395.02 C 358.37 394.03 363.38 399.00 366.03 403.95 C 368.35 407.88 368.34 412.60 367.84 416.99 C 366.64 422.05 362.46 426.27 357.40 427.52 C 360.87 422.08 362.81 415.40 361.13 409.01 C 360.30 403.26 356.21 398.93 352.27 395.02 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 148.44 407.28 C 152.91 403.48 159.23 403.64 164.50 405.50 C 171.62 407.51 177.92 411.67 183.45 416.50 C 190.74 422.77 199.01 427.76 207.65 431.91 C 204.41 431.55 201.06 430.95 197.90 432.09 C 195.95 432.90 193.93 432.53 192.02 431.80 C 191.39 426.87 188.86 422.11 184.39 419.68 C 180.74 416.92 175.96 417.85 171.90 418.98 C 169.67 418.25 168.41 415.63 166.00 415.04 C 162.35 413.56 158.47 414.94 155.05 416.38 C 152.02 415.10 148.75 414.79 145.51 415.36 C 145.67 412.48 145.88 409.14 148.44 407.28 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 138.56 422.45 C 141.52 417.90 147.73 415.10 152.98 417.10 C 151.27 419.41 149.40 421.95 149.87 425.02 C 149.59 429.12 152.82 432.11 155.30 434.93 C 154.10 435.62 152.92 436.31 151.73 437.01 C 149.14 436.95 146.29 437.42 143.99 435.95 C 142.04 434.81 140.49 433.13 138.96 431.51 C 137.87 428.65 136.93 425.31 138.56 422.45 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 151.05 423.92 C 152.66 415.77 165.54 412.43 170.09 419.86 C 168.15 421.98 165.65 423.66 164.33 426.29 C 163.18 428.31 163.60 430.70 163.66 432.92 C 161.72 433.61 159.78 434.28 157.83 434.92 C 156.69 437.29 155.14 439.74 155.48 442.48 C 155.93 446.19 158.45 449.21 159.35 452.80 C 157.51 452.92 155.67 453.07 153.84 453.28 C 155.51 453.87 157.28 454.07 159.04 454.23 C 158.98 457.59 157.17 462.82 160.67 464.83 C 160.48 463.11 160.08 461.42 159.73 459.73 C 163.94 463.87 169.74 467.12 175.83 465.62 C 177.20 466.89 178.56 468.17 179.93 469.46 C 176.76 471.15 173.29 472.53 169.63 471.84 C 166.45 470.58 163.95 468.25 161.30 466.19 C 161.52 467.25 161.84 468.30 162.25 469.32 C 156.99 468.36 152.05 464.50 151.04 459.07 C 150.51 456.44 152.41 454.37 153.83 452.43 C 148.13 450.14 143.71 444.43 144.51 438.07 C 147.00 438.06 149.48 438.09 151.97 438.00 C 154.04 437.13 155.92 435.86 157.76 434.59 C 154.36 432.07 150.46 428.61 151.05 423.92 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 175.19 419.30 C 182.31 417.41 190.08 423.83 190.46 430.96 C 190.87 439.96 179.04 446.41 171.71 441.21 C 167.20 438.28 163.28 432.69 165.21 427.12 C 167.22 423.27 171.05 420.49 175.19 419.30 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 191.58 433.50 C 192.23 433.35 193.52 433.04 194.16 432.88 C 192.38 435.72 189.95 438.49 189.96 442.04 C 190.29 445.73 192.22 449.15 194.98 451.60 C 191.98 454.26 184.88 454.70 183.66 449.98 C 182.82 447.69 181.08 445.95 179.26 444.41 C 184.93 443.26 190.20 439.33 191.58 433.50 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 157.13 438.19 C 158.96 436.26 161.17 434.79 163.76 434.12 C 166.92 439.13 171.50 444.68 178.09 444.16 C 178.04 446.39 178.01 448.96 175.88 450.31 C 168.08 456.46 153.79 448.36 157.13 438.19 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 219.05 442.13 C 226.49 438.34 236.08 444.41 236.67 452.53 C 235.34 454.25 234.28 456.18 232.87 457.83 C 227.69 458.56 221.48 457.16 218.15 452.99 C 218.77 449.39 219.61 445.80 219.05 442.13 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 319.72 449.57 C 324.13 442.80 335.89 443.45 339.00 451.08 C 342.30 457.81 334.77 464.98 328.04 464.07 C 329.21 457.79 325.13 452.23 319.72 449.57 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 179.42 445.87 C 181.14 447.94 183.40 450.11 183.06 453.08 C 183.77 458.69 179.18 463.76 173.80 464.65 C 166.81 465.40 158.38 459.61 159.99 451.86 C 160.36 451.71 161.10 451.40 161.47 451.24 C 167.24 455.70 178.39 454.21 179.42 445.87 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 256.10 458.03 C 256.98 452.46 262.39 448.34 267.96 448.55 C 271.34 448.70 275.95 449.57 276.44 453.67 C 278.98 451.69 281.43 448.94 284.94 449.01 C 289.35 448.48 294.18 450.94 295.92 455.08 C 294.87 458.29 294.36 461.59 294.19 464.95 C 291.39 468.13 286.97 467.91 283.14 468.40 L 283.17 468.61 C 284.79 468.88 286.43 469.06 288.07 469.20 C 288.58 473.30 288.47 478.85 283.89 480.60 C 280.25 480.66 276.22 480.42 273.44 477.77 C 271.40 476.17 270.66 473.63 269.80 471.31 C 272.60 470.37 275.36 469.22 277.62 467.25 C 278.97 467.42 280.31 467.59 281.68 467.70 C 280.05 466.14 278.12 464.87 276.79 463.03 C 275.29 460.71 275.89 457.82 275.67 455.24 C 275.49 455.25 275.13 455.28 274.95 455.29 C 273.09 459.06 275.39 462.91 277.17 466.18 C 275.01 467.78 272.69 469.34 269.98 469.78 C 266.08 470.65 262.61 468.19 259.05 467.07 C 261.35 470.45 265.66 470.83 269.35 471.41 C 266.27 473.44 263.13 475.63 261.48 479.05 C 257.18 478.69 253.04 476.82 250.70 473.06 C 251.84 471.91 253.16 470.90 254.00 469.50 C 249.25 471.43 243.31 472.06 238.97 468.79 C 235.12 466.24 232.22 460.54 235.32 456.35 C 238.87 450.69 247.14 450.79 252.29 454.06 C 253.12 454.77 253.95 455.50 254.77 456.24 C 254.93 459.48 255.64 462.65 256.76 465.69 C 256.09 466.73 255.45 467.78 254.90 468.90 C 256.29 468.07 257.71 467.28 259.18 466.62 C 257.60 464.02 255.56 461.24 256.10 458.03 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 312.14 452.39 C 318.37 447.63 327.88 454.66 327.03 461.99 C 327.38 464.93 324.98 467.27 322.68 468.68 C 320.01 470.37 316.77 469.95 313.79 470.00 C 315.74 467.20 318.01 464.09 317.44 460.47 C 317.14 457.05 314.78 454.35 312.14 452.39 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 303.19 452.28 C 309.24 450.59 316.85 455.30 316.42 461.99 C 316.14 468.74 307.93 472.96 302.00 470.26 C 297.92 468.82 294.79 464.53 295.53 460.13 C 296.13 456.21 299.48 453.25 303.19 452.28 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 194.06 454.03 C 195.13 452.00 197.29 453.61 198.71 454.28 C 204.21 457.34 212.12 457.60 216.78 452.85 C 216.40 457.88 210.47 460.30 206.04 460.77 C 201.42 460.83 195.47 458.92 194.06 454.03 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 183.82 457.82 C 184.05 456.46 184.29 455.12 184.55 453.78 C 187.17 454.74 189.96 455.17 192.68 454.36 C 193.82 456.76 195.70 458.61 197.60 460.42 C 196.99 467.36 188.26 472.17 182.09 468.92 C 180.20 468.11 178.67 466.73 177.20 465.34 C 179.89 463.30 182.37 460.93 183.82 457.82 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 215.01 458.35 C 216.10 457.21 217.18 456.07 218.30 454.96 C 222.26 458.62 227.77 459.52 232.97 459.01 C 232.94 460.87 233.23 462.79 232.82 464.64 C 229.55 468.86 224.48 472.19 218.97 472.00 C 217.01 472.06 215.23 471.02 213.95 469.61 C 216.64 466.44 216.33 462.03 215.01 458.35 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 199.03 460.91 C 204.06 462.68 209.43 462.12 214.26 459.99 C 216.26 464.45 213.80 470.44 209.06 471.89 C 204.27 472.88 197.97 471.43 195.94 466.55 C 197.49 464.99 198.22 462.90 199.03 460.91 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 225.63 472.13 C 228.72 470.30 231.65 468.15 233.92 465.34 C 236.11 468.14 238.86 470.41 241.98 472.10 C 238.36 474.27 233.90 475.67 229.71 474.50 C 228.16 474.07 226.24 473.88 225.63 472.13 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 294.60 465.86 C 296.46 467.11 297.65 469.15 299.65 470.23 C 301.00 471.22 303.42 471.78 303.00 473.95 C 302.65 481.52 292.77 485.45 287.01 480.80 C 288.58 477.15 290.14 473.27 289.11 469.20 C 291.06 468.31 293.04 467.39 294.60 465.86 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 194.54 468.09 C 196.49 469.79 198.52 471.45 200.94 472.45 C 200.94 473.06 200.93 474.28 200.93 474.90 C 196.04 477.33 190.40 475.33 186.78 471.61 C 189.45 470.63 192.35 470.01 194.54 468.09 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 317.10 471.00 C 320.44 471.49 323.29 469.50 326.02 467.90 C 325.96 469.47 325.93 471.04 325.91 472.61 L 325.27 472.24 C 325.20 472.56 325.07 473.21 325.00 473.54 C 319.98 480.07 308.75 479.75 304.70 472.36 C 308.81 471.65 312.89 470.51 317.10 471.00 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 183.93 470.70 C 186.60 471.63 187.67 474.66 190.28 475.72 C 193.64 477.62 197.71 477.32 201.24 476.10 C 200.83 479.93 196.27 480.66 193.15 480.22 C 188.46 479.81 183.49 475.75 183.93 470.70 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 212.60 471.02 C 216.14 473.24 220.27 473.32 224.29 472.85 C 222.63 479.44 215.09 484.54 208.37 482.56 C 204.28 481.32 201.97 477.14 201.85 473.05 C 205.50 473.76 209.82 473.96 212.60 471.02 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 225.40 474.29 C 231.41 477.52 238.51 475.87 244.10 472.57 C 243.01 475.20 242.66 478.47 240.10 480.18 C 236.30 483.08 230.93 484.55 226.39 482.56 C 224.81 481.56 223.60 479.93 223.29 478.08 C 223.83 476.73 224.66 475.53 225.40 474.29 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 245.33 473.25 C 246.39 471.91 248.22 473.03 249.62 472.99 C 251.50 477.65 256.26 479.63 260.92 480.33 C 260.96 481.84 260.99 483.37 261.09 484.90 C 258.69 485.48 256.36 486.35 253.91 486.66 C 251.17 486.85 248.59 485.68 246.05 484.81 C 243.38 481.59 242.63 476.70 245.33 473.25 Z" />
+                            <path fill="#e7ca00" opacity="1.00"
+                                d=" M 262.60 484.95 C 260.82 480.16 264.42 474.67 269.29 473.71 C 271.62 479.92 278.99 483.63 285.28 481.21 C 285.80 481.46 286.83 481.96 287.34 482.21 C 284.85 493.26 267.57 494.75 262.60 484.95 Z" />
+                        </g>
+                        <g id="#000f08a8">
+                            <path fill="#000f08" opacity="0.66"
+                                d=" M 362.35 81.09 C 361.59 79.89 361.73 78.85 362.77 77.97 C 363.59 79.19 363.45 80.23 362.35 81.09 Z" />
+                        </g>
+                        <g id="#006d36e7">
+                            <path fill="#006d36" opacity="0.91"
+                                d=" M 180.50 81.64 C 181.79 81.16 183.09 80.74 184.40 80.33 C 183.67 82.52 181.82 83.94 180.10 85.34 C 180.23 84.10 180.36 82.87 180.50 81.64 Z" />
+                        </g>
+                        <g id="#007d3ffd">
+                            <path fill="#007d3f" opacity="1.00"
+                                d=" M 341.27 80.92 C 341.64 80.91 342.39 80.88 342.76 80.87 C 343.20 82.08 344.05 82.83 345.31 83.10 L 345.44 83.68 C 343.70 85.56 341.48 82.65 341.27 80.92 Z" />
+                        </g>
+                        <g id="#001d0eb5">
+                            <path fill="#001d0e" opacity="0.71"
+                                d=" M 342.76 80.87 C 344.31 80.75 345.16 81.50 345.31 83.10 C 344.05 82.83 343.20 82.08 342.76 80.87 Z" />
+                        </g>
+                        <g id="#001f0fae">
+                            <path fill="#001f0f" opacity="0.68"
+                                d=" M 159.03 81.95 C 160.29 81.39 161.29 81.74 162.03 82.99 C 160.70 83.51 159.70 83.16 159.03 81.95 Z" />
+                        </g>
+                        <g id="#00381ccb">
+                            <path fill="#00381c" opacity="0.80"
+                                d=" M 361.13 83.47 C 362.32 82.24 364.08 81.80 365.75 82.13 C 364.77 83.67 362.94 84.61 361.14 83.99 L 361.13 83.47 Z" />
+                        </g>
+                        <g id="#00010131">
+                            <path fill="#000101" opacity="0.19"
+                                d=" M 188.20 84.34 C 189.48 83.05 192.25 84.91 190.55 86.34 C 189.35 87.72 186.79 85.70 188.20 84.34 Z" />
+                        </g>
+                        <g id="#002512b6">
+                            <path fill="#002512" opacity="0.71"
+                                d=" M 203.40 89.78 C 203.89 88.21 204.34 86.61 205.06 85.12 C 204.96 87.15 205.36 89.95 202.97 90.83 C 201.23 90.92 199.51 90.71 197.78 90.61 C 197.36 92.17 196.93 93.74 196.52 95.30 C 197.99 94.85 199.47 94.40 200.91 93.88 C 199.01 96.37 195.69 95.85 192.93 96.11 C 192.95 97.91 192.98 99.71 192.99 101.51 C 190.99 102.30 188.17 102.39 187.44 104.83 C 187.26 104.05 187.08 103.26 186.93 102.48 C 188.63 101.99 190.37 101.56 192.00 100.85 C 192.63 98.89 192.42 95.74 189.96 95.22 C 190.17 96.42 190.39 97.62 190.62 98.82 C 188.47 99.86 186.10 99.95 183.76 99.88 C 185.46 99.49 187.14 99.09 188.84 98.71 C 188.82 97.49 188.81 96.27 188.80 95.05 C 190.95 94.85 193.22 95.05 195.29 94.30 C 196.27 93.02 196.60 91.38 197.20 89.90 C 199.26 89.85 201.33 89.83 203.40 89.78 Z" />
+                        </g>
+                        <g id="#002814de">
+                            <path fill="#002814" opacity="0.87"
+                                d=" M 320.07 85.12 C 321.57 85.90 321.28 87.77 320.87 89.11 C 319.64 88.20 319.37 86.44 320.07 85.12 Z" />
+                        </g>
+                        <g id="#003319d6">
+                            <path fill="#003319" opacity="0.84"
+                                d=" M 163.01 88.95 C 163.15 87.76 163.36 86.58 163.65 85.42 C 163.68 86.08 163.76 87.38 163.80 88.04 C 165.12 88.79 166.51 89.43 167.78 90.29 C 168.07 91.85 168.03 93.44 168.10 95.02 C 168.77 95.07 170.10 95.16 170.77 95.21 L 171.20 95.78 C 169.74 95.95 168.29 96.12 166.83 96.30 C 166.94 94.36 167.01 92.43 167.02 90.50 C 165.67 90.00 164.31 89.57 163.01 88.95 Z" />
+                        </g>
+                        <g id="#00190cc9">
+                            <path fill="#00190c" opacity="0.79"
+                                d=" M 361.12 85.97 C 362.52 86.46 362.74 88.73 360.96 88.75 C 361.00 88.05 361.08 86.67 361.12 85.97 Z" />
+                        </g>
+                        <g id="#554b00dd">
+                            <path fill="#554b00" opacity="0.87"
+                                d=" M 0.00 87.13 C 5.69 88.60 11.59 89.16 17.23 90.77 C 20.07 94.07 21.15 98.55 23.32 102.30 C 24.22 102.74 25.11 103.21 25.98 103.70 C 24.69 103.76 23.39 103.84 22.10 103.95 C 22.02 105.31 21.96 106.67 21.92 108.04 C 21.54 107.61 20.79 106.77 20.41 106.34 C 16.14 105.40 11.80 104.77 7.57 103.64 C 7.42 103.26 7.13 102.49 6.98 102.10 C 11.49 104.30 16.57 104.79 21.48 105.35 C 15.56 99.75 8.91 94.93 2.27 90.21 C 3.63 93.49 5.22 96.69 6.26 100.09 C 3.87 96.33 2.17 92.20 0.00 88.31 L 0.00 87.13 M 2.82 89.08 C 8.20 93.37 13.72 97.48 19.09 101.78 C 20.08 102.59 21.19 103.19 22.42 103.58 C 20.88 99.43 19.26 94.98 16.51 91.55 C 11.96 90.67 7.46 89.40 2.82 89.08 Z" />
+                        </g>
+                        <g id="#008643fe">
+                            <path fill="#008643" opacity="1.00"
+                                d=" M 350.53 86.83 C 350.93 89.64 351.15 92.48 351.12 95.33 L 351.05 95.89 C 349.64 96.74 349.42 97.83 350.36 99.16 L 349.90 99.91 C 349.01 101.33 348.08 102.72 347.13 104.10 C 348.45 98.38 350.22 92.74 350.53 86.83 Z" />
+                            <path fill="#008643" opacity="1.00"
+                                d=" M 208.89 120.53 C 209.38 120.61 210.36 120.78 210.85 120.87 C 211.14 121.45 211.70 122.61 211.98 123.20 C 212.71 124.00 213.49 124.76 214.27 125.52 C 212.46 127.67 213.23 130.11 214.60 132.24 C 213.96 132.58 212.67 133.25 212.02 133.58 C 212.29 134.45 212.56 135.33 212.81 136.21 C 212.60 136.79 212.16 137.94 211.95 138.52 C 211.58 138.43 210.85 138.24 210.49 138.14 C 210.88 134.29 211.30 130.44 211.23 126.57 C 210.29 124.62 209.53 122.59 208.89 120.53 Z" />
+                        </g>
+                        <g id="#534800db">
+                            <path fill="#534800" opacity="0.86"
+                                d=" M 507.87 90.82 C 513.46 89.14 519.36 88.64 525.00 87.11 L 525.00 88.40 C 524.05 90.05 523.02 91.66 522.04 93.29 C 522.17 92.52 522.43 90.98 522.56 90.21 C 516.09 95.15 509.27 99.75 503.48 105.48 C 508.43 104.88 513.54 104.32 518.07 102.05 C 517.92 102.44 517.62 103.24 517.47 103.64 C 513.28 104.89 508.94 105.45 504.68 106.37 C 503.71 107.62 502.71 108.84 501.69 110.05 L 502.15 108.99 C 502.88 107.37 503.00 105.58 503.14 103.83 C 502.38 103.83 500.87 103.83 500.11 103.82 C 497.83 104.09 498.20 106.80 497.58 108.42 C 497.28 108.38 496.66 108.29 496.35 108.24 C 495.23 108.91 494.10 109.58 492.98 110.24 C 496.13 107.77 497.38 103.11 501.69 102.30 C 503.13 99.21 504.59 96.12 506.44 93.25 C 505.65 96.93 503.63 100.16 502.59 103.76 C 509.61 99.55 515.71 93.96 522.21 89.00 C 517.05 89.70 511.97 90.84 506.88 91.91 C 507.13 91.64 507.62 91.09 507.87 90.82 Z" />
+                        </g>
+                        <g id="#008c46fe">
+                            <path fill="#008c46" opacity="1.00"
+                                d=" M 173.78 87.82 L 174.86 87.90 C 174.71 93.51 176.79 98.76 177.83 104.19 C 176.89 102.87 175.95 101.54 175.07 100.17 C 174.66 96.05 174.09 91.95 173.78 87.82 Z" />
+                            <path fill="#008c46" opacity="1.00"
+                                d=" M 225.55 137.57 C 229.46 138.14 230.43 142.31 232.11 145.23 C 231.33 145.18 229.77 145.09 228.99 145.04 C 228.55 144.81 227.67 144.33 227.23 144.09 C 227.18 142.77 227.13 141.45 227.08 140.14 C 226.70 139.49 225.94 138.21 225.55 137.57 Z" />
+                        </g>
+                        <g id="#004623d2">
+                            <path fill="#004623" opacity="0.82"
+                                d=" M 322.04 90.30 C 323.34 89.39 325.65 88.13 326.87 89.82 C 325.50 90.67 323.38 91.72 322.04 90.30 Z" />
+                        </g>
+                        <g id="#009b4dff">
+                            <path fill="#009b4d" opacity="1.00"
+                                d=" M 202.10 92.95 C 202.69 92.96 203.87 92.99 204.46 93.01 C 202.32 95.08 200.22 97.25 197.68 98.84 C 196.78 98.43 195.93 97.91 195.07 97.42 C 195.33 98.59 195.58 99.76 195.83 100.94 C 194.00 102.92 192.09 104.83 190.14 106.70 C 190.03 106.62 189.82 106.48 189.71 106.41 C 189.14 106.01 188.01 105.23 187.44 104.83 C 188.17 102.39 190.99 102.30 192.99 101.51 C 192.98 99.71 192.95 97.91 192.93 96.11 C 195.69 95.85 199.01 96.37 200.91 93.88 C 201.21 93.64 201.80 93.18 202.10 92.95 Z" />
+                            <path fill="#009b4d" opacity="1.00"
+                                d=" M 322.93 106.73 C 325.32 109.61 326.93 113.23 330.79 114.47 C 330.89 114.85 331.08 115.62 331.18 116.01 C 330.86 116.27 330.24 116.80 329.93 117.07 C 328.55 117.52 328.33 119.49 329.87 119.90 C 330.20 120.11 330.87 120.54 331.20 120.75 C 332.44 122.27 331.87 124.29 329.76 124.44 C 329.77 123.94 329.79 122.94 329.80 122.43 C 326.62 124.08 327.10 120.05 327.03 118.02 C 327.49 116.97 328.16 116.04 328.78 115.08 C 327.94 115.35 327.11 115.59 326.26 115.82 C 325.10 112.81 323.95 109.79 322.93 106.73 Z" />
+                        </g>
+                        <g id="#3c3500b2">
+                            <path fill="#3c3500" opacity="0.70"
+                                d=" M 518.74 100.13 C 519.38 97.78 520.46 95.60 521.87 93.62 C 521.27 95.99 520.21 98.19 518.74 100.13 Z" />
+                        </g>
+                        <g id="#312b00b0">
+                            <path fill="#312b00" opacity="0.69"
+                                d=" M 428.11 96.27 C 428.62 95.92 429.64 95.24 430.15 94.89 C 429.64 95.24 428.62 95.92 428.11 96.27 Z" />
+                        </g>
+                        <g id="#622b26e7">
+                            <path fill="#622b26" opacity="0.91"
+                                d=" M 88.16 96.15 C 89.26 96.12 90.37 96.08 91.47 96.03 C 112.75 113.53 134.01 131.06 155.30 148.56 C 155.77 148.12 156.72 147.26 157.19 146.82 C 156.93 146.49 156.41 145.83 156.16 145.50 C 157.62 145.31 158.98 144.70 160.33 144.11 C 152.73 153.07 145.90 162.69 137.99 171.38 C 138.51 170.20 139.00 168.99 139.76 167.94 C 144.55 161.63 150.02 155.83 154.40 149.22 C 136.55 134.60 118.79 119.88 100.96 105.25 C 97.73 102.62 94.72 99.71 91.07 97.65 C 93.57 112.27 95.75 127.04 95.99 141.89 C 95.95 142.25 95.87 142.97 95.83 143.33 L 94.74 142.43 C 90.08 139.96 84.73 137.54 79.36 138.90 C 76.24 153.67 72.53 168.32 69.74 183.17 C 72.27 182.46 74.84 181.87 77.47 181.69 L 78.49 181.70 C 75.31 182.76 72.10 183.71 68.96 184.90 C 68.87 184.06 68.70 182.38 68.61 181.54 C 70.50 172.34 72.73 163.20 74.78 154.03 C 75.95 151.10 72.66 149.72 70.93 148.10 C 55.69 135.33 40.41 122.61 25.01 110.04 C 24.64 143.04 25.98 176.02 26.00 209.02 C 25.77 233.68 27.19 258.32 26.97 282.98 C 27.17 289.32 26.71 295.69 27.20 302.02 C 28.84 304.39 32.28 304.80 34.79 306.04 C 35.32 301.09 35.21 295.68 38.03 291.36 C 37.29 296.25 35.79 301.03 35.90 306.04 C 41.10 307.46 47.08 309.47 48.68 315.29 C 50.07 311.65 51.16 307.72 53.94 304.84 C 52.26 309.50 49.62 313.96 49.38 319.02 C 50.80 322.09 54.37 323.15 56.96 324.99 C 60.27 326.82 61.83 330.40 63.86 333.39 C 64.15 326.58 63.82 319.77 64.05 312.97 C 64.15 311.13 64.10 309.07 65.54 307.70 C 64.87 316.74 64.74 325.86 65.25 334.90 C 67.70 337.98 71.94 338.49 75.27 340.22 C 71.56 340.08 68.12 338.65 65.14 336.49 C 64.95 342.11 62.61 347.38 62.50 353.00 C 62.42 355.53 62.48 358.07 62.50 360.61 C 62.29 360.60 61.88 360.59 61.67 360.58 C 61.73 356.09 61.36 351.53 62.43 347.12 C 63.17 343.49 64.55 339.85 64.10 336.09 C 62.49 333.07 60.74 330.07 58.59 327.41 C 55.53 324.96 51.84 323.42 48.87 320.82 C 47.23 330.14 48.04 339.64 47.61 349.05 C 47.25 356.91 48.44 364.78 47.66 372.62 C 46.69 366.13 47.01 359.47 46.84 352.91 C 48.05 342.62 46.16 332.23 47.88 321.99 C 48.35 318.39 47.98 314.35 45.40 311.57 C 42.96 308.93 39.29 308.20 35.98 307.26 C 35.72 307.18 35.18 307.02 34.92 306.94 C 32.19 306.13 29.57 305.01 27.00 303.79 C 26.96 313.38 27.29 322.98 27.32 332.58 C 26.78 340.75 27.64 348.93 27.08 357.09 C 26.49 336.72 25.86 316.33 26.24 295.95 C 26.16 267.63 25.24 239.31 25.22 210.97 C 25.32 179.65 23.91 148.34 24.19 117.02 C 23.99 114.44 24.80 111.44 23.02 109.26 C 24.43 108.90 25.82 108.48 27.21 108.05 C 27.17 107.26 27.09 105.67 27.05 104.88 C 28.62 106.71 30.26 108.47 31.98 110.16 C 30.60 109.35 29.22 108.54 27.84 107.73 C 27.46 108.23 26.69 109.23 26.30 109.73 C 42.97 123.12 59.23 137.02 75.97 150.32 C 75.96 149.52 75.95 147.93 75.94 147.13 C 74.52 145.76 73.15 144.35 71.79 142.93 C 73.49 144.03 75.15 145.19 76.78 146.38 C 80.50 129.63 84.65 112.96 88.16 96.15 M 87.90 102.04 C 85.36 113.93 82.39 125.73 79.92 137.64 C 85.26 136.69 90.18 139.31 95.03 141.11 C 94.25 126.11 92.76 111.07 89.63 96.35 C 88.90 98.20 88.26 100.08 87.90 102.04 Z" />
+                        </g>
+                        <g id="#514600d5">
+                            <path fill="#514600" opacity="0.84"
+                                d=" M 96.09 95.71 C 96.57 96.09 97.53 96.84 98.00 97.22 C 97.53 96.84 96.57 96.09 96.09 95.71 Z" />
+                        </g>
+                        <g id="#00954bfe">
+                            <path fill="#00954b" opacity="1.00"
+                                d=" M 166.83 96.30 C 168.29 96.12 169.74 95.95 171.20 95.78 C 171.39 96.34 171.77 97.45 171.96 98.01 C 171.95 98.54 171.91 99.59 171.90 100.12 C 170.16 98.91 168.44 97.67 166.83 96.30 Z" />
+                        </g>
+                        <g id="#00170ac7">
+                            <path fill="#00170a" opacity="0.78"
+                                d=" M 350.36 99.16 C 349.42 97.83 349.64 96.74 351.05 95.89 C 351.37 97.10 351.14 98.19 350.36 99.16 Z" />
+                        </g>
+                        <g id="#4e1411dc">
+                            <path fill="#4e1411" opacity="0.86"
+                                d=" M 434.20 96.19 C 434.85 96.05 436.17 95.76 436.83 95.61 C 440.25 112.59 444.55 129.38 448.25 146.30 C 449.90 145.11 451.57 143.95 453.30 142.87 C 451.91 144.32 450.50 145.74 449.04 147.11 C 449.04 147.93 449.04 149.59 449.05 150.41 C 457.91 143.55 466.38 136.19 475.10 129.15 C 483.14 122.43 491.41 115.99 499.28 109.06 C 499.99 109.05 501.43 109.01 502.15 108.99 L 501.69 110.05 C 500.71 111.88 500.95 114.03 500.89 116.04 C 500.98 139.70 500.55 163.35 499.96 187.01 C 499.93 214.39 499.76 241.78 498.94 269.15 C 498.24 258.44 498.79 247.69 498.73 236.97 C 499.19 224.33 498.92 211.67 499.00 199.02 C 499.33 169.42 500.35 139.82 499.96 110.21 C 483.67 123.07 467.92 136.60 451.94 149.84 C 451.15 150.72 449.54 151.52 450.05 152.96 C 450.86 158.36 452.71 163.55 453.40 168.98 L 452.43 169.24 C 450.35 159.06 447.74 148.99 445.65 138.81 C 440.18 137.40 434.94 140.15 430.08 142.32 L 429.53 143.50 C 429.38 143.05 429.09 142.16 428.94 141.71 C 429.18 126.66 432.03 111.81 433.61 96.89 C 433.75 96.72 434.05 96.37 434.20 96.19 M 435.35 96.34 C 432.57 108.03 431.53 120.04 430.40 131.97 C 429.85 135.00 429.67 138.07 429.94 141.14 C 434.84 139.43 439.73 136.82 445.10 137.61 C 443.09 127.70 440.63 117.90 438.44 108.03 C 437.36 104.14 437.06 100.03 435.35 96.34 Z" />
+                        </g>
+                        <g id="#d91023ff">
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 87.90 102.04 C 88.26 100.08 88.90 98.20 89.63 96.35 C 92.76 111.07 94.25 126.11 95.03 141.11 C 90.18 139.31 85.26 136.69 79.92 137.64 C 82.39 125.73 85.36 113.93 87.90 102.04 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 435.35 96.34 C 437.06 100.03 437.36 104.14 438.44 108.03 C 440.63 117.90 443.09 127.70 445.10 137.61 C 439.73 136.82 434.84 139.43 429.94 141.14 C 429.67 138.07 429.85 135.00 430.40 131.97 C 431.53 120.04 432.57 108.03 435.35 96.34 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 91.07 97.65 C 94.72 99.71 97.73 102.62 100.96 105.25 C 118.79 119.88 136.55 134.60 154.40 149.22 C 150.02 155.83 144.55 161.63 139.76 167.94 C 139.00 168.99 138.51 170.20 137.99 171.38 C 135.97 173.43 134.13 175.65 132.23 177.81 C 124.84 172.08 117.15 166.76 109.64 161.19 C 105.29 158.13 101.25 154.59 96.49 152.15 C 96.31 148.73 96.16 145.31 95.99 141.89 C 95.75 127.04 93.57 112.27 91.07 97.65 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 369.94 149.13 C 391.37 131.98 412.39 114.30 433.61 96.89 C 432.03 111.81 429.18 126.66 428.94 141.71 C 428.68 145.11 428.40 148.51 428.19 151.91 C 418.47 158.20 409.48 165.53 399.97 172.12 C 398.12 173.35 396.49 174.88 395.04 176.55 C 393.39 177.07 391.55 176.97 390.65 175.28 C 383.83 166.50 376.50 158.10 369.94 149.13 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 25.01 110.04 C 40.41 122.61 55.69 135.33 70.93 148.10 C 72.66 149.72 75.95 151.10 74.78 154.03 C 72.73 163.20 70.50 172.34 68.61 181.54 C 64.99 196.39 61.81 211.34 58.28 226.21 C 57.71 228.58 57.20 230.98 57.02 233.42 C 57.02 239.14 55.97 245.50 59.54 250.47 C 65.29 259.16 75.22 263.16 84.04 267.89 C 100.68 276.22 116.90 285.40 133.71 293.35 C 131.66 315.45 123.73 336.34 116.54 357.16 C 115.68 356.91 113.98 356.42 113.12 356.17 C 110.32 354.66 107.15 354.34 104.10 355.23 C 102.43 347.59 101.15 339.84 100.95 332.01 L 99.93 331.92 C 99.35 339.91 101.71 347.64 102.35 355.54 C 98.65 354.94 95.29 353.21 91.72 352.16 C 89.28 342.16 89.98 331.68 87.49 321.68 C 87.21 322.75 87.05 323.84 87.02 324.95 C 87.60 332.69 89.30 340.37 88.95 348.16 L 87.33 348.22 C 85.06 345.20 82.76 341.76 79.09 340.37 C 78.76 330.74 77.62 321.13 75.41 311.75 C 75.09 310.47 74.57 309.28 73.85 308.18 C 73.91 312.87 75.30 317.37 76.06 321.97 C 77.12 328.01 77.48 334.17 77.19 340.29 C 76.71 340.27 75.75 340.24 75.27 340.22 C 71.94 338.49 67.70 337.98 65.25 334.90 C 64.74 325.86 64.87 316.74 65.54 307.70 C 64.10 309.07 64.15 311.13 64.05 312.97 C 63.82 319.77 64.15 326.58 63.86 333.39 C 61.83 330.40 60.27 326.82 56.96 324.99 C 54.37 323.15 50.80 322.09 49.38 319.02 C 49.62 313.96 52.26 309.50 53.94 304.84 C 51.16 307.72 50.07 311.65 48.68 315.29 C 47.08 309.47 41.10 307.46 35.90 306.04 C 35.79 301.03 37.29 296.25 38.03 291.36 C 35.21 295.68 35.32 301.09 34.79 306.04 C 32.28 304.80 28.84 304.39 27.20 302.02 C 26.71 295.69 27.17 289.32 26.97 282.98 C 27.19 258.32 25.77 233.68 26.00 209.02 C 25.98 176.02 24.64 143.04 25.01 110.04 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 451.94 149.84 C 467.92 136.60 483.67 123.07 499.96 110.21 C 500.35 139.82 499.33 169.42 499.00 199.02 C 498.92 211.67 499.19 224.33 498.73 236.97 C 498.31 257.31 497.96 277.66 498.03 298.00 C 497.96 299.54 498.08 301.14 497.61 302.63 C 495.42 304.32 492.70 305.07 490.15 306.03 C 489.74 301.09 489.54 295.92 487.11 291.47 C 487.81 296.32 489.16 301.07 489.19 306.01 C 485.15 307.58 479.40 308.21 478.01 313.09 C 477.64 313.84 476.90 315.35 476.53 316.10 C 474.76 312.39 473.65 308.36 471.26 304.97 C 473.34 309.59 475.30 314.27 476.34 319.26 C 474.10 321.86 471.12 323.59 468.18 325.30 C 464.73 327.17 463.40 331.09 461.04 334.00 C 460.02 325.31 461.79 316.41 459.76 307.84 C 460.60 316.94 460.00 326.09 460.46 335.21 C 456.73 338.35 452.01 339.65 447.28 340.31 C 446.35 329.66 449.48 319.32 450.67 308.86 C 448.27 319.05 446.44 329.46 446.59 339.97 C 441.78 341.91 439.79 347.20 435.27 349.54 C 435.44 340.29 437.38 331.18 437.61 321.95 C 435.99 331.58 435.53 341.35 434.36 351.04 C 430.62 352.93 426.83 354.97 422.62 355.51 C 423.34 347.66 425.55 339.94 425.06 332.00 L 424.03 331.97 C 423.80 339.80 422.60 347.57 420.90 355.21 C 416.68 353.90 412.49 355.58 408.57 357.05 C 401.35 336.24 393.39 315.33 391.41 293.21 C 402.24 288.41 412.54 282.49 423.10 277.13 C 433.35 271.69 443.78 266.56 453.96 260.98 C 459.29 257.53 464.53 253.24 467.12 247.28 C 468.38 242.67 468.01 237.85 467.99 233.14 C 467.39 227.53 465.63 222.14 464.51 216.64 C 462.01 206.40 460.14 195.98 457.19 185.86 C 455.68 180.29 454.44 174.65 453.40 168.98 C 452.71 163.55 450.86 158.36 450.05 152.96 C 449.54 151.52 451.15 150.72 451.94 149.84 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 68.96 184.90 C 72.10 183.71 75.31 182.76 78.49 181.70 C 85.82 181.15 93.27 183.48 98.44 188.83 C 98.70 195.09 99.61 201.32 99.56 207.59 C 99.35 217.29 101.53 226.80 102.38 236.42 C 95.45 230.20 87.50 224.38 77.98 223.20 C 71.02 221.97 64.48 225.46 59.02 229.39 C 62.10 214.51 65.94 199.78 68.96 184.90 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 426.56 189.77 C 430.02 185.33 435.28 182.32 440.98 182.21 C 446.09 182.13 451.99 181.64 456.23 185.05 C 458.93 199.94 462.92 214.58 466.01 229.40 C 461.25 226.10 456.01 222.87 450.01 222.94 C 439.36 223.19 430.16 229.50 422.59 236.46 C 423.69 226.48 425.63 216.55 425.60 206.48 C 425.44 200.88 426.62 195.36 426.56 189.77 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 100.84 210.73 C 101.43 210.77 102.61 210.85 103.20 210.89 C 109.76 217.05 117.76 221.49 124.13 227.86 C 129.59 239.58 133.90 252.03 134.73 265.02 C 135.00 270.40 134.87 275.79 134.56 281.16 C 114.61 272.03 94.73 262.58 75.82 251.41 C 70.69 248.56 66.19 244.78 61.81 240.92 C 66.69 237.22 72.97 235.00 79.10 236.45 C 89.04 238.13 97.02 244.77 104.07 251.54 C 104.30 247.75 104.43 243.95 104.22 240.16 C 103.15 230.35 101.05 220.63 100.84 210.73 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 417.69 214.11 C 419.97 213.30 422.04 212.04 424.07 210.74 C 424.06 220.66 421.73 230.37 420.77 240.20 C 420.56 243.98 420.68 247.78 420.93 251.57 C 428.26 244.49 436.69 237.56 447.17 236.25 C 452.82 235.19 458.28 237.59 462.98 240.50 L 463.54 240.86 C 459.68 243.58 456.30 246.93 452.28 249.42 C 444.22 254.57 435.75 259.05 427.23 263.38 C 415.05 269.41 402.98 275.68 390.50 281.04 C 390.36 277.03 390.25 273.01 390.29 268.99 C 390.17 259.12 392.60 249.40 395.85 240.13 C 398.09 234.30 400.25 228.11 404.99 223.78 L 405.45 223.46 C 409.74 220.65 413.92 217.60 417.69 214.11 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 128.76 334.58 C 201.52 334.28 274.29 334.55 347.05 334.45 C 363.46 334.59 379.88 334.20 396.28 334.64 C 396.48 334.96 396.88 335.60 397.07 335.92 C 404.34 357.22 412.31 378.56 414.75 401.10 C 417.11 416.64 415.93 433.07 408.87 447.31 C 400.91 464.22 386.90 477.74 370.95 487.18 C 356.50 495.69 339.50 498.33 322.98 498.94 C 314.32 499.82 305.58 499.38 296.92 500.39 C 288.55 500.84 279.68 501.86 272.73 506.99 C 268.68 509.38 265.86 513.22 262.23 516.11 C 256.06 508.73 247.72 502.59 237.95 501.38 C 217.07 498.50 195.68 500.48 175.06 495.56 C 156.20 491.07 139.75 479.26 127.27 464.69 C 116.14 451.45 109.11 434.49 109.17 417.07 C 109.27 392.63 116.35 368.92 124.46 346.08 C 126.00 342.30 126.64 338.08 128.76 334.58 M 232.58 345.60 C 228.40 344.86 223.99 344.47 219.94 346.01 C 216.74 346.95 214.07 349.03 211.04 350.36 C 207.29 350.55 203.39 350.24 199.87 351.81 C 195.59 353.39 192.11 356.45 189.30 359.97 C 188.36 361.47 186.59 361.81 185.03 362.31 C 178.48 364.15 172.91 370.02 171.84 376.77 L 171.45 376.77 C 167.39 378.24 163.48 380.06 160.55 383.35 C 152.60 386.23 144.36 390.77 140.80 398.86 C 138.16 404.86 140.03 411.39 141.74 417.34 C 139.88 419.34 137.35 421.04 136.77 423.89 C 135.91 426.66 137.14 429.43 138.00 432.03 L 138.96 431.51 C 138.75 434.43 141.75 435.64 143.61 437.27 C 142.03 443.74 146.30 449.52 151.46 452.88 C 150.58 455.19 149.44 457.64 150.10 460.18 C 150.98 463.88 153.77 466.90 157.00 468.79 C 159.37 470.43 162.48 469.62 165.01 470.83 C 166.50 471.34 167.95 472.55 169.63 471.84 L 169.15 472.86 C 173.76 473.69 177.84 471.57 181.96 469.95 C 183.47 471.83 182.93 474.76 184.66 476.62 C 188.44 482.17 196.67 482.73 201.93 479.04 C 204.15 481.23 206.45 483.96 209.89 483.90 C 214.53 484.63 218.75 482.26 222.17 479.39 C 223.60 481.46 225.08 483.90 227.83 484.28 C 233.16 485.76 238.28 482.95 242.55 480.03 C 243.26 481.93 243.38 484.78 246.05 484.81 C 246.20 486.68 248.46 486.85 249.83 487.40 C 253.89 488.68 257.97 486.93 261.84 485.79 C 267.03 496.03 285.38 494.57 288.19 483.06 C 292.51 484.61 297.43 483.96 300.99 480.99 C 302.79 479.02 303.47 476.37 304.27 473.91 C 307.06 477.91 312.09 479.91 316.89 479.23 C 320.22 479.03 324.62 477.35 325.00 473.54 C 325.07 473.21 325.20 472.56 325.27 472.24 L 325.91 472.61 C 327.69 470.66 326.84 467.68 327.25 465.28 C 330.08 464.98 333.17 465.13 335.62 463.43 C 340.03 460.81 342.33 454.75 339.78 450.08 C 336.10 441.85 322.49 441.56 318.54 449.69 C 314.59 449.64 310.91 451.69 306.95 451.03 C 303.32 450.39 300.06 452.30 297.05 454.03 C 294.47 450.54 290.67 447.40 286.03 447.90 C 282.77 447.54 279.95 449.22 277.32 450.88 C 270.91 445.01 259.55 446.77 255.76 454.77 C 254.60 454.53 253.45 454.29 252.29 454.06 C 254.47 451.09 258.52 448.67 257.82 444.42 L 258.75 444.75 C 258.92 441.10 257.93 437.57 256.97 434.09 C 260.44 433.97 263.56 431.85 267.08 432.34 C 272.33 432.11 276.85 435.52 282.10 435.36 C 285.40 435.71 288.89 434.39 292.04 435.80 C 296.50 437.66 301.52 438.87 306.29 437.45 C 310.51 435.74 314.66 438.69 318.98 438.08 C 322.65 438.45 325.62 436.11 328.97 435.19 C 333.95 435.78 339.16 435.48 343.53 432.75 C 349.52 431.25 355.62 429.77 361.29 427.19 C 363.85 425.96 365.41 423.50 367.49 421.68 C 369.89 420.03 372.74 418.91 374.52 416.49 C 377.44 412.71 379.73 408.48 382.95 404.93 C 384.79 401.92 387.03 398.64 386.67 394.94 C 386.34 390.61 385.80 386.29 385.90 381.94 C 386.21 379.27 384.51 377.08 383.33 374.86 C 383.85 370.17 379.23 367.45 376.48 364.39 C 370.76 360.64 363.60 360.27 357.00 361.30 C 353.23 362.72 350.17 365.55 347.76 368.71 C 345.06 371.54 345.56 376.19 347.73 379.20 C 347.87 381.19 347.38 383.56 348.93 385.15 C 352.18 389.36 360.40 384.98 358.85 379.95 C 357.46 378.15 355.95 376.37 356.45 373.92 C 359.06 374.15 361.83 374.39 364.13 375.78 C 366.38 378.61 367.30 382.06 367.08 385.64 C 366.77 385.95 366.14 386.59 365.83 386.91 C 364.40 389.96 360.79 390.50 357.96 391.60 C 354.82 392.30 351.88 394.81 348.55 393.52 C 343.64 393.17 338.82 392.34 334.11 390.88 C 332.05 389.33 330.35 387.26 327.94 386.23 C 325.93 385.21 323.47 384.88 322.02 382.99 C 320.44 381.21 318.59 379.56 316.15 379.22 C 313.42 379.01 311.79 376.73 309.94 375.04 C 307.48 373.02 307.35 369.56 305.65 367.03 C 303.83 364.38 301.18 362.28 298.16 361.18 C 294.34 360.47 293.97 355.70 290.55 354.27 C 287.55 351.55 283.06 352.82 279.97 350.38 C 274.26 346.39 266.85 346.53 260.26 347.61 C 252.62 341.20 241.09 340.61 232.58 345.60 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 120.26 469.76 L 120.47 469.71 C 122.81 469.98 125.73 469.42 127.36 471.55 C 138.79 483.84 153.13 493.82 169.35 498.56 C 189.31 504.69 210.44 502.95 230.98 505.00 C 237.55 505.54 245.47 506.16 249.84 511.77 C 249.08 512.00 247.56 512.46 246.79 512.69 C 245.11 512.62 243.40 513.39 243.02 515.18 C 242.46 515.32 241.33 515.60 240.76 515.74 C 239.22 515.73 237.11 516.19 237.13 518.14 C 236.64 518.31 235.65 518.65 235.16 518.82 C 231.77 519.72 228.56 521.19 225.72 523.27 C 225.23 523.41 224.26 523.69 223.77 523.83 C 221.97 523.85 219.65 524.15 219.21 526.28 C 218.65 526.38 217.52 526.59 216.95 526.69 C 215.49 526.45 214.54 527.01 214.10 528.38 C 213.49 528.47 212.29 528.66 211.68 528.75 C 209.66 528.81 207.03 528.91 206.27 531.21 C 204.31 531.76 202.38 532.45 200.46 533.13 C 195.15 533.88 190.16 535.92 184.97 537.19 C 157.62 544.40 127.78 546.31 100.85 536.37 C 99.20 535.83 97.51 535.42 95.83 535.00 C 95.44 534.82 94.67 534.48 94.29 534.30 C 92.26 532.86 90.05 531.71 87.68 530.96 C 87.22 530.79 86.32 530.47 85.86 530.30 C 86.03 528.23 83.75 527.59 82.10 527.82 C 81.83 527.65 81.29 527.33 81.02 527.17 C 80.52 526.84 79.50 526.16 79.00 525.82 C 78.76 525.67 78.29 525.35 78.06 525.20 C 77.92 523.57 76.46 522.72 74.94 522.93 C 74.74 522.76 74.35 522.43 74.16 522.26 C 72.69 520.45 70.90 518.95 68.81 517.91 C 68.62 517.75 68.23 517.41 68.04 517.24 C 65.93 514.49 63.56 511.94 60.76 509.88 C 60.61 509.68 60.30 509.26 60.14 509.05 C 60.11 507.57 59.36 506.83 57.89 506.82 C 57.68 506.60 57.28 506.16 57.07 505.94 C 57.30 503.92 56.14 502.07 54.00 502.01 C 53.79 501.74 53.38 501.22 53.18 500.96 C 52.82 500.47 52.10 499.48 51.74 498.99 C 51.61 498.72 51.36 498.19 51.24 497.93 C 50.85 497.46 50.06 496.52 49.67 496.06 C 49.56 495.77 49.34 495.21 49.24 494.92 C 48.85 494.45 48.07 493.52 47.68 493.05 C 47.57 492.74 47.35 492.12 47.24 491.81 C 47.37 490.19 46.76 487.95 44.73 488.16 C 44.41 487.55 43.79 486.32 43.47 485.70 C 44.97 482.60 48.92 482.87 51.78 482.03 C 56.11 480.83 60.50 479.79 65.00 479.49 C 67.26 483.26 69.60 487.05 72.76 490.16 C 70.47 486.40 67.53 483.07 65.51 479.14 C 68.69 478.57 71.87 477.85 75.11 477.70 C 77.40 477.19 78.23 479.72 79.45 481.10 C 79.08 479.91 78.71 478.74 78.35 477.56 C 84.66 476.71 91.07 476.24 97.14 474.16 C 104.62 471.53 112.92 472.93 120.26 469.76 M 109.81 473.32 C 112.62 480.56 114.49 488.18 117.77 495.23 C 118.08 490.83 115.45 486.95 114.40 482.80 C 112.99 479.62 112.89 475.42 109.81 473.32 M 93.56 476.24 C 94.57 479.83 96.27 483.21 96.91 486.91 C 97.70 490.99 98.67 495.19 101.27 498.55 C 102.86 500.52 103.72 503.31 106.23 504.33 C 105.19 500.91 102.42 498.48 100.68 495.46 C 98.53 491.01 98.28 485.96 96.63 481.35 C 95.91 479.50 95.46 477.27 93.56 476.24 M 79.45 481.44 C 80.58 484.70 83.08 487.16 85.23 489.76 C 86.54 491.37 88.24 492.65 90.24 493.27 C 88.59 490.48 85.79 488.70 83.84 486.17 C 82.49 484.50 81.36 482.56 79.45 481.44 M 52.51 483.21 C 53.89 487.85 55.28 492.68 58.23 496.60 C 59.66 498.39 63.09 499.97 64.36 497.18 C 62.64 496.87 60.28 497.65 59.24 495.80 C 55.73 492.29 56.22 486.49 52.51 483.21 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 394.36 474.40 C 396.14 472.66 397.64 470.59 399.74 469.20 C 405.03 470.11 410.27 471.27 415.58 472.08 C 425.31 471.84 434.15 477.13 443.92 476.80 C 444.69 477.45 445.47 478.12 446.25 478.79 C 443.35 484.37 438.60 488.51 434.70 493.32 C 441.30 490.30 444.89 483.36 448.33 477.34 C 452.12 477.77 455.90 478.32 459.69 478.87 C 457.62 482.94 454.63 486.41 452.15 490.21 C 455.35 487.01 457.82 483.19 460.04 479.27 C 463.71 479.71 467.36 480.35 471.04 480.87 C 471.56 481.44 472.09 482.01 472.63 482.59 C 473.18 482.25 474.29 481.58 474.84 481.24 L 475.46 481.59 C 477.62 482.80 479.79 484.01 481.71 485.58 C 481.36 486.11 480.64 487.17 480.28 487.70 C 478.20 489.76 476.64 492.27 475.87 495.10 C 475.71 495.32 475.39 495.77 475.23 495.99 C 474.88 496.49 474.18 497.48 473.83 497.98 C 473.67 498.24 473.35 498.75 473.19 499.00 C 472.84 499.51 472.15 500.51 471.81 501.02 C 471.60 501.26 471.17 501.74 470.96 501.98 C 468.87 502.16 467.65 503.92 467.91 505.95 C 467.70 506.18 467.28 506.63 467.07 506.86 C 465.71 506.87 464.94 507.56 464.77 508.91 C 464.64 509.14 464.37 509.60 464.23 509.83 C 462.18 511.33 460.47 513.20 458.96 515.22 C 458.71 515.37 458.21 515.66 457.96 515.81 C 456.61 515.93 455.91 516.67 455.86 518.04 C 455.64 518.31 455.20 518.85 454.97 519.12 C 453.07 518.97 450.86 520.01 451.28 522.27 C 450.94 522.39 450.26 522.64 449.92 522.77 C 448.41 522.77 447.04 523.72 447.04 525.34 C 446.69 525.43 445.98 525.62 445.63 525.71 C 443.68 525.99 441.25 526.71 441.20 529.10 C 440.71 529.30 439.73 529.70 439.24 529.89 C 436.81 530.49 434.65 531.74 432.77 533.36 C 432.38 533.54 431.60 533.90 431.21 534.09 C 426.28 535.26 421.69 537.46 416.80 538.77 C 393.82 545.34 369.26 544.03 346.17 538.72 C 337.54 536.98 329.35 533.63 320.76 531.79 C 320.27 531.62 319.28 531.30 318.79 531.14 C 317.74 529.03 315.40 528.53 313.25 528.90 C 312.67 528.74 311.53 528.42 310.95 528.26 C 310.41 526.93 309.43 526.44 308.01 526.81 C 307.57 526.67 306.68 526.38 306.24 526.23 C 304.03 524.58 301.49 523.47 298.76 523.00 C 298.39 522.83 297.66 522.48 297.29 522.30 C 295.09 520.67 292.60 519.51 289.93 518.92 C 289.45 518.69 288.51 518.24 288.03 518.01 C 287.48 516.36 285.86 515.64 284.22 515.72 C 283.67 515.59 282.57 515.34 282.02 515.21 C 281.74 513.27 279.83 512.51 278.08 512.94 C 277.37 512.56 275.93 511.79 275.21 511.41 C 275.28 509.28 277.62 508.74 279.15 507.86 C 287.19 503.93 296.31 504.71 304.95 503.66 C 318.70 503.39 332.52 502.90 346.09 500.53 C 364.45 497.23 381.26 487.53 394.36 474.40 M 410.60 482.80 C 409.41 486.92 407.23 490.81 407.01 495.16 C 408.97 492.71 409.46 489.52 410.55 486.65 C 411.94 482.15 413.74 477.79 415.19 473.32 C 412.09 475.40 412.00 479.63 410.60 482.80 M 430.26 477.14 C 427.19 482.21 426.97 488.36 425.00 493.86 C 423.65 497.78 419.85 500.30 418.78 504.36 C 421.24 503.27 422.14 500.54 423.72 498.56 C 426.55 494.94 427.37 490.34 428.30 485.97 C 429.00 482.62 430.54 479.53 431.42 476.23 L 430.26 477.14 M 469.27 489.03 C 467.99 492.99 465.73 498.26 460.63 497.26 C 461.93 499.93 465.42 498.38 466.79 496.59 C 469.75 492.70 471.10 487.89 472.49 483.28 C 470.38 484.42 470.11 487.01 469.27 489.03 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 253.44 513.62 C 255.72 515.66 257.90 517.81 259.98 520.06 C 256.59 527.90 252.55 535.55 250.57 543.91 C 246.91 544.90 243.31 546.16 240.00 548.04 C 240.41 546.32 240.81 544.61 241.22 542.91 C 241.36 542.39 241.62 541.35 241.75 540.83 C 243.96 540.45 244.16 537.96 244.08 536.16 C 244.28 535.58 244.68 534.43 244.87 533.86 C 246.77 533.03 247.36 531.02 247.14 529.11 C 247.29 528.58 247.57 527.53 247.72 527.00 C 249.05 526.44 249.54 525.46 249.18 524.04 C 249.36 523.59 249.74 522.67 249.93 522.22 C 251.61 519.58 252.66 516.63 253.44 513.62 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 263.92 520.15 C 266.62 517.80 269.11 515.23 271.82 512.89 C 272.58 516.02 273.58 519.11 275.00 522.01 C 275.20 522.52 275.60 523.53 275.81 524.04 C 275.43 525.50 275.95 526.47 277.36 526.94 C 277.46 527.53 277.65 528.69 277.75 529.28 C 277.75 531.11 278.30 533.06 280.14 533.85 C 280.33 534.43 280.70 535.59 280.89 536.17 C 280.79 537.96 281.04 540.41 283.23 540.79 C 283.36 541.33 283.63 542.39 283.76 542.92 C 284.18 544.63 284.60 546.35 285.04 548.08 C 281.01 545.82 276.61 544.03 271.93 543.92 C 265.21 543.66 258.31 543.51 251.84 545.62 C 252.46 537.18 257.29 529.90 260.26 522.16 C 260.84 522.02 262.00 521.75 262.58 521.61 L 262.94 521.24 C 263.18 520.97 263.67 520.42 263.92 520.15 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 260.85 545.07 C 268.66 544.85 277.29 544.16 284.00 548.97 C 286.66 551.11 288.96 555.01 287.22 558.39 C 285.95 561.79 284.68 566.46 287.87 569.20 L 288.87 570.25 C 285.28 571.24 281.60 570.20 277.97 570.38 C 271.70 570.53 265.24 571.98 259.15 569.86 C 258.12 567.25 258.25 563.71 260.93 562.15 C 268.78 557.74 278.22 561.25 286.51 559.03 C 277.48 558.56 268.02 557.67 259.41 561.07 C 261.16 557.18 265.86 553.68 264.35 549.03 C 264.00 548.57 263.29 547.64 262.94 547.18 C 262.25 546.46 261.55 545.76 260.85 545.07 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 240.98 548.96 C 244.19 546.84 248.39 544.62 252.14 546.80 C 255.36 546.26 259.47 544.81 261.81 548.00 L 260.47 548.99 C 259.77 552.35 263.15 556.68 258.94 558.83 C 251.56 558.30 244.15 558.77 236.78 558.06 C 237.16 554.71 238.05 551.02 240.98 548.96 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 238.73 559.76 C 245.17 559.72 251.62 559.61 258.05 560.11 C 257.13 563.68 256.56 567.43 257.76 571.03 C 250.80 570.53 243.81 569.96 236.88 571.03 C 236.92 570.55 237.00 569.58 237.05 569.10 C 237.38 568.60 238.05 567.61 238.38 567.11 C 239.39 564.78 238.88 562.20 238.73 559.76 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 231.75 574.09 C 239.56 570.70 248.21 571.59 256.45 572.18 C 257.18 573.55 257.97 574.92 258.99 576.12 C 259.17 576.35 259.54 576.82 259.72 577.06 C 259.73 578.52 260.63 579.79 262.13 580.09 C 262.28 580.30 262.58 580.74 262.73 580.95 L 262.84 580.08 C 264.33 579.81 265.20 578.52 265.25 577.07 C 265.45 576.82 265.84 576.32 266.03 576.07 C 267.02 574.89 267.78 573.55 268.52 572.22 C 276.79 571.58 285.54 570.65 293.34 574.18 C 293.49 574.33 293.79 574.62 293.94 574.77 C 294.47 576.72 295.09 578.71 294.93 580.77 C 294.19 582.31 292.37 581.90 290.99 581.90 C 283.69 581.35 276.32 579.81 269.02 580.88 C 265.86 581.17 263.52 583.43 262.22 586.19 C 262.17 584.69 262.10 583.18 262.05 581.70 C 261.64 581.93 260.84 582.40 260.43 582.64 C 253.30 578.81 244.98 581.06 237.37 581.61 C 234.89 581.92 232.40 581.94 229.91 581.89 C 229.74 579.45 230.14 577.03 231.02 574.77 C 231.20 574.60 231.57 574.26 231.75 574.09 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 240.39 582.42 C 244.22 581.79 248.13 581.83 252.00 581.77 C 254.93 581.84 258.41 581.96 260.43 584.43 C 260.97 586.48 260.99 588.62 261.19 590.73 C 253.08 596.83 242.60 597.63 232.91 599.13 C 233.67 597.01 234.37 594.87 235.07 592.74 C 235.25 592.39 235.61 591.70 235.79 591.36 C 236.95 589.40 237.82 587.29 238.30 585.06 C 238.65 583.93 238.91 582.47 240.39 582.42 Z" />
+                            <path fill="#d91023" opacity="1.00"
+                                d=" M 264.51 584.44 C 266.84 581.78 270.71 581.78 273.97 581.74 C 277.85 581.87 281.77 581.84 285.60 582.50 C 286.87 585.42 287.19 588.73 289.15 591.36 C 289.34 591.71 289.73 592.40 289.92 592.75 C 290.63 594.88 291.34 597.01 292.11 599.13 C 284.54 598.05 276.84 597.10 269.70 594.24 C 267.11 593.29 265.03 591.45 263.08 589.56 C 263.51 587.84 263.77 586.05 264.51 584.44 Z" />
+                        </g>
+                        <g id="#2b2600a2">
+                            <path fill="#2b2600" opacity="0.64"
+                                d=" M 420.94 102.15 C 422.71 99.97 424.87 98.16 427.35 96.84 C 425.58 99.02 423.44 100.86 420.94 102.15 Z" />
+                        </g>
+                        <g id="#373000b5">
+                            <path fill="#373000" opacity="0.71"
+                                d=" M 98.76 97.85 C 100.82 98.91 102.65 100.37 104.11 102.18 C 102.05 101.10 100.24 99.64 98.76 97.85 Z" />
+                            <path fill="#373000" opacity="0.71"
+                                d=" M 115.77 111.85 C 117.85 112.93 119.69 114.39 121.17 116.22 C 119.10 115.12 117.25 113.67 115.77 111.85 Z" />
+                            <path fill="#373000" opacity="0.71"
+                                d=" M 43.69 119.79 C 45.76 120.88 47.68 122.28 49.10 124.16 C 47.02 123.07 45.16 121.63 43.69 119.79 Z" />
+                        </g>
+                        <g id="#008e47fe">
+                            <path fill="#008e47" opacity="1.00"
+                                d=" M 158.10 100.75 C 159.81 102.86 161.46 105.02 163.12 107.18 C 162.87 107.86 162.63 108.55 162.39 109.23 C 164.40 109.81 166.50 110.40 167.98 111.99 C 170.79 114.80 174.34 116.63 177.62 118.81 C 176.89 118.91 175.44 119.11 174.71 119.21 L 173.86 119.09 C 172.43 117.72 171.11 116.23 169.79 114.75 C 168.54 115.19 167.30 115.63 166.06 116.06 C 165.59 114.49 165.13 112.92 164.67 111.35 C 162.83 110.97 160.98 110.61 159.17 110.11 L 158.82 108.98 C 160.59 108.49 160.51 106.14 159.24 105.15 C 158.89 104.65 158.20 103.64 157.86 103.14 C 157.92 102.54 158.04 101.35 158.10 100.75 Z" />
+                            <path fill="#008e47" opacity="1.00"
+                                d=" M 225.38 132.73 L 227.28 132.95 C 227.72 133.17 228.59 133.62 229.03 133.84 C 230.24 134.35 231.49 134.76 232.73 135.19 C 232.53 136.33 232.33 137.46 232.18 138.61 L 232.88 138.96 C 233.42 139.20 234.51 139.67 235.05 139.91 C 235.23 140.21 235.58 140.82 235.76 141.12 C 235.52 142.23 235.23 143.33 235.00 144.44 L 235.50 144.77 C 236.03 145.11 237.08 145.78 237.61 146.11 C 236.87 147.43 236.15 148.77 235.43 150.10 C 234.71 147.50 234.17 144.86 233.79 142.20 C 233.43 142.28 232.72 142.43 232.36 142.51 C 230.76 138.76 227.76 135.96 225.38 132.73 M 230.30 136.32 C 230.84 136.84 230.84 136.84 230.30 136.32 Z" />
+                        </g>
+                        <g id="#00994dfe">
+                            <path fill="#00994d" opacity="1.00"
+                                d=" M 160.38 101.34 C 161.91 101.40 163.41 101.80 164.95 101.89 C 166.07 102.25 167.18 102.63 168.29 103.04 C 166.90 105.19 167.44 108.51 170.59 107.93 C 171.21 108.13 172.45 108.53 173.07 108.73 C 173.02 110.63 172.96 112.52 172.85 114.42 C 172.08 113.09 171.38 111.73 170.70 110.36 C 167.12 111.98 165.58 107.24 165.66 104.48 C 164.88 104.81 164.13 105.21 163.35 105.52 C 162.37 104.12 161.12 102.87 160.38 101.34 Z" />
+                            <path fill="#00994d" opacity="1.00"
+                                d=" M 322.57 155.40 C 325.85 154.33 329.19 153.46 332.58 152.85 C 332.17 153.40 331.35 154.50 330.94 155.05 C 330.41 155.25 329.34 155.64 328.81 155.84 C 327.30 156.68 326.20 158.01 325.05 159.25 C 322.97 158.57 320.85 157.83 318.63 157.98 L 317.93 158.71 C 317.47 159.20 316.55 160.17 316.09 160.66 L 315.84 160.90 C 314.80 160.42 313.75 159.99 312.68 159.60 C 312.43 159.73 311.94 160.00 311.69 160.14 C 309.44 161.29 306.88 161.17 304.43 161.18 C 306.66 160.21 308.94 159.33 311.29 158.66 L 311.17 157.82 C 308.80 158.43 306.33 158.91 303.94 158.15 L 304.06 156.71 C 306.08 156.67 308.11 156.63 310.14 156.71 C 311.66 157.05 313.15 157.56 314.64 158.03 C 314.46 157.53 314.10 156.52 313.92 156.02 C 317.43 155.81 320.98 155.91 324.35 157.01 C 323.91 156.61 323.02 155.81 322.57 155.40 Z" />
+                        </g>
+                        <g id="#312c00b2">
+                            <path fill="#312c00" opacity="0.70"
+                                d=" M 104.98 103.00 C 106.85 103.03 109.08 104.03 108.75 106.27 C 107.02 105.83 105.57 104.73 104.98 103.00 Z" />
+                            <path fill="#312c00" opacity="0.70"
+                                d=" M 33.15 110.85 C 34.88 111.17 37.01 112.08 36.67 114.23 C 35.07 113.69 33.13 112.83 33.15 110.85 Z" />
+                        </g>
+                        <g id="#0011089e">
+                            <path fill="#001108" opacity="0.62"
+                                d=" M 168.29 103.04 L 168.66 103.16 C 168.98 104.32 169.29 105.48 169.60 106.65 C 169.84 106.97 170.34 107.61 170.59 107.93 C 167.44 108.51 166.90 105.19 168.29 103.04 Z" />
+                        </g>
+                        <g id="#00140aa6">
+                            <path fill="#00140a" opacity="0.65"
+                                d=" M 356.35 103.18 L 356.71 103.05 C 358.19 105.24 357.46 108.62 354.29 107.83 C 354.57 107.54 355.13 106.97 355.41 106.68 C 355.71 105.51 356.02 104.35 356.35 103.18 Z" />
+                        </g>
+                        <g id="#2d2800ac">
+                            <path fill="#2d2800" opacity="0.67"
+                                d=" M 416.25 106.29 C 415.92 104.05 418.13 103.03 420.02 103.02 C 419.39 104.72 417.99 105.86 416.25 106.29 Z" />
+                        </g>
+                        <g id="#001e0fd7">
+                            <path fill="#001e0f" opacity="0.84"
+                                d=" M 159.24 105.15 C 160.51 106.14 160.59 108.49 158.82 108.98 C 158.47 107.68 158.61 106.40 159.24 105.15 Z" />
+                        </g>
+                        <g id="#001f10d6">
+                            <path fill="#001f10" opacity="0.84"
+                                d=" M 366.25 108.93 C 364.55 108.24 364.18 106.07 365.71 104.98 C 366.22 106.24 366.40 107.56 366.25 108.93 Z" />
+                        </g>
+                        <g id="#302a00ad">
+                            <path fill="#302a00" opacity="0.68"
+                                d=" M 109.75 106.83 C 111.87 107.86 113.64 109.42 115.12 111.23 C 113.03 110.16 111.22 108.66 109.75 106.83 Z" />
+                        </g>
+                        <g id="#00a151ff">
+                            <path fill="#00a151" opacity="1.00"
+                                d=" M 318.42 115.13 C 319.70 112.44 320.72 109.62 321.65 106.78 C 322.45 109.15 323.27 111.51 324.08 113.88 C 323.01 113.65 321.95 113.42 320.90 113.19 C 323.96 115.17 325.58 118.36 326.16 121.89 C 325.10 121.63 324.04 121.38 322.99 121.12 C 323.96 122.18 324.94 123.23 325.93 124.28 C 326.01 127.01 326.00 129.75 325.89 132.48 C 324.97 131.23 324.08 129.96 323.20 128.69 C 323.94 127.90 324.64 127.07 325.30 126.22 C 324.15 124.63 322.78 123.23 321.44 121.81 C 322.04 120.05 322.55 118.25 323.00 116.45 C 322.21 116.35 320.63 116.15 319.84 116.05 C 319.48 115.82 318.77 115.36 318.42 115.13 Z" />
+                            <path fill="#00a151" opacity="1.00"
+                                d=" M 275.61 247.78 C 277.74 247.46 279.87 247.12 282.02 246.88 C 282.50 247.16 283.47 247.73 283.95 248.01 L 284.16 248.82 C 281.29 248.64 278.46 248.14 275.61 247.78 Z" />
+                        </g>
+                        <g id="#001c0db0">
+                            <path fill="#001c0d" opacity="0.69"
+                                d=" M 343.62 109.92 C 343.48 108.55 344.03 107.56 345.26 106.97 C 345.55 108.45 345.01 109.43 343.62 109.92 Z" />
+                        </g>
+                        <g id="#2b2600a7">
+                            <path fill="#2b2600" opacity="0.65"
+                                d=" M 409.94 111.20 C 411.42 109.41 413.17 107.83 415.29 106.83 C 413.81 108.64 412.02 110.14 409.94 111.20 Z" />
+                        </g>
+                        <g id="#008945ff">
+                            <path fill="#008945" opacity="1.00"
+                                d=" M 187.43 109.24 C 189.87 107.87 189.06 112.92 187.23 112.58 C 186.47 111.44 186.54 110.32 187.43 109.24 Z" />
+                        </g>
+                        <g id="#00000011">
+                            <path fill="#000000" opacity="0.07"
+                                d=" M 328.74 111.67 C 327.16 112.22 325.66 109.17 327.87 109.08 L 328.72 109.09 C 330.07 109.36 330.00 111.35 328.74 111.67 Z" />
+                        </g>
+                        <g id="#009c4fff">
+                            <path fill="#009c4f" opacity="1.00"
+                                d=" M 336.36 109.09 C 337.67 108.44 338.64 110.73 337.80 111.64 C 336.54 112.14 335.66 109.98 336.36 109.09 Z" />
+                        </g>
+                        <g id="#00140aa0">
+                            <path fill="#00140a" opacity="0.63"
+                                d=" M 180.93 110.07 C 182.77 110.30 183.20 112.31 183.32 113.85 C 181.39 113.72 181.02 111.61 180.93 110.07 Z" />
+                        </g>
+                        <g id="#2d2700ac">
+                            <path fill="#2d2700" opacity="0.67"
+                                d=" M 488.18 114.24 C 488.30 112.21 489.98 111.08 491.87 110.87 C 491.82 112.90 489.88 113.82 488.18 114.24 Z" />
+                        </g>
+                        <g id="#001a0daa">
+                            <path fill="#001a0d" opacity="0.67"
+                                d=" M 340.59 115.73 C 340.83 114.24 341.29 112.21 343.16 112.13 C 343.03 113.66 342.51 115.75 340.59 115.73 Z" />
+                        </g>
+                        <g id="#322c00af">
+                            <path fill="#322c00" opacity="0.69"
+                                d=" M 403.92 116.17 C 405.38 114.35 407.20 112.90 409.27 111.83 C 407.80 113.64 405.99 115.11 403.92 116.17 Z" />
+                            <path fill="#322c00" opacity="0.69"
+                                d=" M 475.87 124.21 C 477.37 122.38 479.20 120.84 481.34 119.78 C 479.84 121.63 477.98 123.13 475.87 124.21 Z" />
+                        </g>
+                        <g id="#00190cc0">
+                            <path fill="#00190c" opacity="0.75"
+                                d=" M 179.78 112.97 C 180.06 113.48 180.63 114.52 180.91 115.03 C 180.63 114.52 180.06 113.48 179.78 112.97 Z" />
+                        </g>
+                        <g id="#00160aba">
+                            <path fill="#00160a" opacity="0.73"
+                                d=" M 343.78 114.96 C 344.14 114.47 344.85 113.48 345.21 112.99 C 344.85 113.48 344.14 114.47 343.78 114.96 Z" />
+                        </g>
+                        <g id="#302900ad">
+                            <path fill="#302900" opacity="0.68"
+                                d=" M 37.69 114.75 C 39.87 115.73 41.59 117.41 43.10 119.22 C 41.01 118.11 39.07 116.70 37.69 114.75 Z" />
+                        </g>
+                        <g id="#00190cbe">
+                            <path fill="#00190c" opacity="0.75"
+                                d=" M 180.91 115.03 C 181.22 115.53 181.83 116.52 182.14 117.02 C 181.83 116.52 181.22 115.53 180.91 115.03 Z" />
+                        </g>
+                        <g id="#008b46fe">
+                            <path fill="#008b46" opacity="1.00"
+                                d=" M 347.02 118.78 C 349.34 117.29 351.70 115.82 354.29 114.81 C 353.65 116.53 352.66 118.22 350.93 119.02 L 350.21 119.13 C 349.41 119.04 347.81 118.87 347.02 118.78 Z" />
+                        </g>
+                        <g id="#1e1a009f">
+                            <path fill="#1e1a00" opacity="0.62"
+                                d=" M 484.64 116.88 C 484.91 115.59 485.71 114.91 487.06 114.82 C 486.88 116.35 486.07 117.03 484.64 116.88 Z" />
+                        </g>
+                        <g id="#002211ca">
+                            <path fill="#002211" opacity="0.79"
+                                d=" M 202.23 118.08 C 202.50 116.68 204.11 116.52 205.13 115.90 C 204.41 116.58 203.69 117.27 202.99 117.96 C 203.73 119.49 204.45 121.04 205.18 122.58 C 205.72 121.11 206.25 119.65 206.79 118.18 C 208.70 118.06 210.35 118.93 210.85 120.87 C 210.36 120.78 209.38 120.61 208.89 120.53 C 209.53 122.59 210.29 124.62 211.23 126.57 C 211.30 130.44 210.88 134.29 210.49 138.14 C 210.85 138.24 211.58 138.43 211.95 138.52 C 210.64 139.99 207.79 141.72 210.10 143.66 C 209.62 143.99 208.67 144.64 208.19 144.97 C 202.98 143.26 198.08 147.26 192.96 146.12 C 195.08 145.69 197.22 145.30 199.36 144.94 C 198.93 144.42 198.07 143.38 197.64 142.86 C 198.85 142.71 200.07 142.56 201.29 142.41 C 202.66 142.93 204.11 142.85 205.54 142.66 C 205.10 141.45 204.60 140.26 204.03 139.11 C 205.23 139.90 206.48 140.60 207.73 141.31 C 207.19 139.47 206.58 137.64 205.92 135.84 C 206.52 134.88 207.13 133.92 207.74 132.97 C 208.97 134.13 207.24 135.26 206.82 136.36 C 207.45 137.32 208.10 138.27 208.75 139.22 C 209.33 134.43 211.35 128.54 207.59 124.54 C 207.96 124.45 208.70 124.27 209.07 124.18 C 208.68 122.37 208.29 120.57 207.90 118.76 C 206.89 121.27 203.94 124.12 206.25 126.77 L 206.51 127.30 C 206.07 127.00 205.17 126.42 204.72 126.13 C 204.16 125.19 203.60 124.26 203.05 123.33 C 203.25 122.67 203.44 122.00 203.62 121.34 C 203.12 120.26 202.60 119.20 202.23 118.08 M 206.10 142.14 C 206.64 142.67 206.64 142.67 206.10 142.14 Z" />
+                        </g>
+                        <g id="#322c00b2">
+                            <path fill="#322c00" opacity="0.70"
+                                d=" M 122.00 117.04 C 123.86 117.02 126.12 118.03 125.73 120.26 C 124.01 119.84 122.61 118.73 122.00 117.04 Z" />
+                        </g>
+                        <g id="#002f18e4">
+                            <path fill="#002f18" opacity="0.89"
+                                d=" M 194.90 117.05 C 196.37 117.38 196.76 119.47 195.13 119.90 C 195.07 119.19 194.96 117.77 194.90 117.05 Z" />
+                        </g>
+                        <g id="#002e17e3">
+                            <path fill="#002e17" opacity="0.89"
+                                d=" M 329.87 119.90 C 328.33 119.49 328.55 117.52 329.93 117.07 C 329.91 117.77 329.89 119.19 329.87 119.90 Z" />
+                        </g>
+                        <g id="#2f2800ac">
+                            <path fill="#2f2800" opacity="0.67"
+                                d=" M 399.25 120.28 C 398.95 118.04 401.15 117.04 403.04 117.00 C 402.42 118.71 401.00 119.85 399.25 120.28 Z" />
+                            <path fill="#2f2800" opacity="0.67"
+                                d=" M 471.25 128.32 C 470.93 126.08 473.13 125.07 475.01 125.03 C 474.28 126.62 473.06 128.05 471.25 128.32 Z" />
+                        </g>
+                        <g id="#373100b5">
+                            <path fill="#373100" opacity="0.71"
+                                d=" M 482.21 119.23 C 481.81 117.97 483.38 116.18 484.39 117.66 C 483.84 118.05 482.75 118.83 482.21 119.23 Z" />
+                        </g>
+                        <g id="#008241fc">
+                            <path fill="#008241" opacity="1.00"
+                                d=" M 206.25 126.77 C 203.94 124.12 206.89 121.27 207.90 118.76 C 208.29 120.57 208.68 122.37 209.07 124.18 C 208.70 124.27 207.96 124.45 207.59 124.54 C 211.35 128.54 209.33 134.43 208.75 139.22 C 208.10 138.27 207.45 137.32 206.82 136.36 C 207.24 135.26 208.97 134.13 207.74 132.97 C 207.29 132.69 206.37 132.13 205.91 131.85 C 206.43 130.66 207.28 129.30 206.84 127.97 L 206.51 127.30 L 206.25 126.77 Z" />
+                        </g>
+                        <g id="#008442fc">
+                            <path fill="#008442" opacity="1.00"
+                                d=" M 313.88 121.34 C 314.44 120.96 315.55 120.21 316.10 119.83 C 315.53 122.17 314.70 124.45 313.61 126.60 C 313.91 128.57 313.94 130.57 313.41 132.51 C 313.92 134.84 314.41 137.20 314.47 139.60 C 313.67 138.74 312.87 137.89 312.06 137.05 C 312.19 135.90 312.29 134.75 312.37 133.59 L 310.96 132.67 C 310.86 132.47 310.66 132.06 310.55 131.86 C 311.10 130.59 311.78 129.36 312.01 127.98 L 311.14 127.03 C 310.84 126.55 310.24 125.59 309.94 125.11 C 310.45 124.84 311.48 124.30 311.99 124.03 C 312.63 123.14 313.27 122.25 313.88 121.34 Z" />
+                        </g>
+                        <g id="#008945fd">
+                            <path fill="#008945" opacity="1.00"
+                                d=" M 317.25 119.49 C 318.37 121.51 319.40 123.59 320.34 125.71 C 319.69 126.04 318.39 126.70 317.74 127.04 C 317.75 128.40 318.40 129.62 318.89 130.86 C 318.05 131.84 317.21 132.82 316.38 133.79 C 317.11 134.83 317.85 135.87 318.59 136.91 C 318.18 137.56 317.37 138.87 316.96 139.52 C 315.45 136.58 314.68 133.04 316.76 130.17 C 316.27 130.10 315.30 129.96 314.81 129.89 C 315.34 127.78 316.44 125.90 317.99 124.38 C 317.50 124.29 316.51 124.11 316.02 124.02 C 316.43 122.51 316.83 120.99 317.25 119.49 Z" />
+                        </g>
+                        <g id="#312b00ae">
+                            <path fill="#312b00" opacity="0.68"
+                                d=" M 126.68 120.79 C 128.80 121.80 130.56 123.37 132.05 125.17 C 129.96 124.10 128.15 122.61 126.68 120.79 Z" />
+                            <path fill="#312b00" opacity="0.68"
+                                d=" M 54.69 128.80 C 56.83 129.82 58.62 131.40 60.11 133.22 C 58.01 132.14 56.18 130.63 54.69 128.80 Z" />
+                            <path fill="#312b00" opacity="0.68"
+                                d=" M 143.68 134.78 C 145.81 135.82 147.61 137.38 149.11 139.21 C 147.00 138.12 145.16 136.62 143.68 134.78 Z" />
+                        </g>
+                        <g id="#00180ca1">
+                            <path fill="#00180c" opacity="0.63"
+                                d=" M 161.42 120.90 C 163.40 122.21 162.89 124.82 163.28 126.86 C 165.59 126.94 168.07 126.51 170.18 127.71 C 167.57 127.82 164.95 127.80 162.35 127.68 C 162.05 125.41 161.76 123.15 161.42 120.90 Z" />
+                        </g>
+                        <g id="#2c2700a8">
+                            <path fill="#2c2700" opacity="0.66"
+                                d=" M 392.92 125.23 C 394.40 123.42 396.17 121.84 398.30 120.82 C 396.81 122.63 395.00 124.15 392.92 125.23 Z" />
+                        </g>
+                        <g id="#009249fd">
+                            <path fill="#009249" opacity="1.00"
+                                d=" M 335.86 123.73 C 336.87 122.96 337.98 122.31 339.08 121.67 C 338.79 122.80 338.45 123.92 338.06 125.02 C 337.87 125.29 337.48 125.81 337.29 126.07 C 336.94 126.58 336.26 127.58 335.91 128.09 C 335.30 128.75 334.69 129.41 334.09 130.08 C 333.06 130.72 331.98 131.29 330.91 131.84 C 331.72 129.75 333.20 128.03 334.21 126.04 C 334.75 125.26 335.30 124.49 335.86 123.73 Z" />
+                        </g>
+                        <g id="#000d068e">
+                            <path fill="#000d06" opacity="0.56"
+                                d=" M 362.41 122.49 L 363.09 121.79 C 362.98 123.77 362.88 125.75 362.75 127.73 C 360.14 127.79 357.53 127.77 354.92 127.66 C 357.02 126.40 359.53 126.92 361.85 126.83 C 362.02 125.38 362.17 123.93 362.41 122.49 Z" />
+                        </g>
+                        <g id="#00944afd">
+                            <path fill="#00944a" opacity="1.00"
+                                d=" M 186.82 122.86 C 187.39 123.11 188.52 123.61 189.09 123.86 C 189.70 124.54 190.29 125.24 190.88 125.95 C 191.24 126.44 191.96 127.43 192.32 127.92 C 192.50 128.31 192.86 129.08 193.04 129.47 C 193.40 130.23 193.74 131.01 194.09 131.79 C 193.04 131.24 191.99 130.70 190.96 130.12 C 190.32 129.43 189.69 128.74 189.06 128.05 C 188.69 127.57 187.94 126.60 187.57 126.12 C 187.40 125.85 187.07 125.31 186.91 125.05 C 186.89 124.50 186.85 123.41 186.82 122.86 Z" />
+                        </g>
+                        <g id="#042c14e1">
+                            <path fill="#042c14" opacity="0.88"
+                                d=" M 211.98 123.20 C 213.20 123.75 214.44 124.29 215.67 124.83 C 214.89 126.58 213.30 128.29 214.04 130.33 C 214.56 129.80 215.60 128.74 216.11 128.21 C 218.40 127.73 219.51 130.49 221.01 131.74 C 223.30 129.99 225.62 130.89 227.28 132.95 L 225.38 132.73 C 227.76 135.96 230.76 138.76 232.36 142.51 C 232.72 142.43 233.43 142.28 233.79 142.20 C 234.17 144.86 234.71 147.50 235.43 150.10 C 236.15 148.77 236.87 147.43 237.61 146.11 C 237.49 148.58 236.58 150.90 235.82 153.22 C 239.62 154.28 243.64 154.45 247.37 152.99 C 247.05 152.45 246.42 151.38 246.10 150.84 C 247.13 151.27 248.17 151.68 249.22 152.08 C 248.44 149.08 247.57 145.78 244.38 144.53 C 244.66 144.12 245.21 143.30 245.49 142.89 C 244.28 141.74 243.08 140.59 241.88 139.44 C 240.96 137.36 239.69 135.46 238.23 133.72 C 238.06 135.98 237.96 138.25 237.65 140.50 C 236.97 141.95 236.23 143.36 235.50 144.77 L 235.00 144.44 C 235.23 143.33 235.52 142.23 235.76 141.12 C 235.58 140.82 235.23 140.21 235.05 139.91 C 235.56 140.06 236.59 140.35 237.11 140.50 C 237.10 137.67 237.09 134.83 237.20 132.00 C 238.64 132.38 240.04 132.93 241.25 133.82 L 239.56 133.76 C 241.07 135.71 242.72 137.54 244.46 139.29 C 244.77 138.95 245.39 138.28 245.70 137.95 C 245.69 140.55 246.04 143.28 248.59 144.61 C 249.12 147.09 249.92 149.50 251.11 151.75 C 246.03 154.18 240.77 156.24 235.41 158.00 C 235.32 157.60 235.14 156.79 235.05 156.39 C 234.83 155.29 234.56 154.21 234.25 153.14 C 233.86 152.23 233.44 151.36 232.98 150.50 C 234.21 149.15 233.41 147.26 232.25 146.19 C 231.61 147.07 231.17 148.05 230.95 149.12 L 230.18 148.42 C 230.35 147.59 230.54 146.77 230.74 145.95 C 230.30 145.72 229.43 145.27 228.99 145.04 C 229.77 145.09 231.33 145.18 232.11 145.23 C 230.43 142.31 229.46 138.14 225.55 137.57 C 225.94 138.21 226.70 139.49 227.08 140.14 C 227.13 141.45 227.18 142.77 227.23 144.09 C 226.35 143.14 225.48 142.17 224.62 141.20 C 224.77 142.00 225.08 143.60 225.23 144.41 C 223.97 142.87 223.47 140.92 225.88 140.28 C 224.96 139.35 224.04 138.41 223.12 137.48 C 223.42 136.27 223.72 135.06 224.03 133.85 C 222.23 133.13 220.43 132.43 218.60 131.79 C 219.39 133.13 220.32 134.37 221.40 135.49 C 222.22 139.60 223.00 143.72 223.79 147.84 C 223.45 148.47 223.13 149.11 222.82 149.76 C 222.62 150.21 222.20 151.10 221.99 151.54 C 223.48 152.17 224.97 152.81 226.48 153.41 C 225.50 153.78 224.51 154.10 223.52 154.38 C 222.01 153.78 220.54 153.12 219.06 152.48 C 219.56 152.24 220.55 151.76 221.05 151.53 L 220.82 150.80 C 220.56 149.47 219.62 148.40 218.45 147.78 L 219.99 148.03 C 219.75 147.01 219.52 145.98 219.28 144.96 C 220.10 145.99 221.00 146.97 221.90 147.93 C 221.90 145.00 221.20 142.16 219.81 139.57 C 220.18 137.76 219.80 135.98 218.04 135.04 C 217.71 136.46 217.41 137.89 217.13 139.33 C 217.10 138.81 217.04 137.76 217.00 137.24 C 215.65 136.08 214.27 134.95 212.95 133.76 C 212.91 134.37 212.85 135.60 212.81 136.21 C 212.56 135.33 212.29 134.45 212.02 133.58 C 212.67 133.25 213.96 132.58 214.60 132.24 C 213.23 130.11 212.46 127.67 214.27 125.52 C 213.49 124.76 212.71 124.00 211.98 123.20 M 216.49 129.56 C 215.87 131.47 215.32 133.40 214.80 135.34 C 215.94 134.84 217.07 134.34 218.21 133.83 C 217.78 132.35 217.21 130.92 216.49 129.56 M 225.10 135.18 C 223.42 135.45 224.42 137.82 225.84 137.25 C 227.48 136.97 226.41 134.73 225.10 135.18 M 236.30 154.50 C 235.25 155.98 237.96 157.02 238.83 155.84 C 239.73 154.42 237.15 153.49 236.30 154.50 Z" />
+                        </g>
+                        <g id="#002614c7">
+                            <path fill="#002614" opacity="0.78"
+                                d=" M 310.07 124.32 C 310.55 124.25 311.51 124.10 311.99 124.03 C 311.48 124.30 310.45 124.84 309.94 125.11 L 310.07 124.32 Z" />
+                        </g>
+                        <g id="#322c00b1">
+                            <path fill="#322c00" opacity="0.69"
+                                d=" M 49.94 125.16 C 51.89 124.70 54.04 126.13 53.74 128.27 C 52.08 127.79 50.72 126.71 49.94 125.16 Z" />
+                        </g>
+                        <g id="#002512be">
+                            <path fill="#002512" opacity="0.75"
+                                d=" M 199.91 125.83 L 200.65 125.23 C 201.39 126.29 202.21 127.30 202.92 128.39 C 202.48 129.36 201.88 130.24 201.30 131.14 C 201.45 130.28 201.59 129.42 201.72 128.56 C 200.99 127.74 200.18 126.93 199.91 125.83 Z" />
+                        </g>
+                        <g id="#373000b6">
+                            <path fill="#373000" opacity="0.71"
+                                d=" M 132.72 125.81 C 134.80 126.87 136.63 128.32 138.09 130.15 C 136.02 129.08 134.19 127.62 132.72 125.81 Z" />
+                            <path fill="#373000" opacity="0.71"
+                                d=" M 60.72 133.82 C 62.82 134.88 64.67 136.35 66.13 138.19 C 64.06 137.10 62.21 135.63 60.72 133.82 Z" />
+                            <path fill="#373000" opacity="0.71"
+                                d=" M 149.76 139.85 C 151.83 140.92 153.77 142.28 155.10 144.24 C 153.08 143.09 151.23 141.66 149.76 139.85 Z" />
+                        </g>
+                        <g id="#002a15c7">
+                            <path fill="#002a15" opacity="0.78"
+                                d=" M 187.57 126.12 C 187.94 126.60 188.69 127.57 189.06 128.05 C 188.69 127.57 187.94 126.60 187.57 126.12 Z" />
+                        </g>
+                        <g id="#001c0eaf">
+                            <path fill="#001c0e" opacity="0.69"
+                                d=" M 190.88 125.95 C 191.24 126.44 191.96 127.43 192.32 127.92 C 191.96 127.43 191.24 126.44 190.88 125.95 Z" />
+                        </g>
+                        <g id="#002512bf">
+                            <path fill="#002512" opacity="0.75"
+                                d=" M 335.91 128.09 C 336.26 127.58 336.94 126.58 337.29 126.07 C 336.94 126.58 336.26 127.58 335.91 128.09 Z" />
+                        </g>
+                        <g id="#322b00b0">
+                            <path fill="#322b00" opacity="0.69"
+                                d=" M 386.92 130.25 C 388.33 128.35 390.18 126.87 392.30 125.81 C 390.78 127.60 389.01 129.17 386.92 130.25 Z" />
+                            <path fill="#322b00" opacity="0.69"
+                                d=" M 458.90 138.17 C 460.40 136.37 462.21 134.85 464.32 133.79 C 462.83 135.61 461.01 137.12 458.90 138.17 Z" />
+                        </g>
+                        <g id="#002613df">
+                            <path fill="#002613" opacity="0.87"
+                                d=" M 311.14 127.03 L 312.01 127.98 C 311.78 129.36 311.10 130.59 310.55 131.86 C 310.66 132.06 310.86 132.47 310.96 132.67 C 310.83 133.26 310.58 134.44 310.45 135.03 C 309.75 133.15 309.07 131.26 308.37 129.38 C 307.49 131.01 306.91 132.77 307.40 134.62 C 305.62 135.72 304.56 137.45 305.28 139.56 C 304.85 140.45 304.40 141.34 303.98 142.24 C 302.77 144.28 303.21 146.53 304.02 148.62 L 304.13 149.22 C 304.18 149.50 304.28 150.07 304.33 150.35 C 305.81 149.97 307.24 149.40 308.63 148.75 L 308.85 148.64 L 308.91 148.76 C 308.41 149.35 307.42 150.53 306.92 151.11 C 307.92 152.34 309.03 153.75 310.83 153.35 C 309.30 154.77 307.79 153.41 306.49 152.46 L 305.92 152.42 C 305.28 152.35 303.98 152.22 303.33 152.16 C 303.04 151.50 302.44 150.20 302.15 149.55 C 301.86 148.95 301.56 148.37 301.25 147.79 C 302.09 143.72 302.66 139.59 303.66 135.55 C 304.63 134.32 305.56 133.05 306.45 131.76 L 304.38 131.67 C 305.31 130.52 306.05 129.17 307.25 128.25 C 308.97 127.20 310.00 129.35 310.97 130.33 C 311.04 129.23 311.10 128.13 311.14 127.03 Z" />
+                        </g>
+                        <g id="#002512ae">
+                            <path fill="#002512" opacity="0.68"
+                                d=" M 318.89 130.86 C 318.40 129.62 317.75 128.40 317.74 127.04 C 318.52 128.03 319.32 129.02 319.94 130.14 C 319.41 131.38 318.69 132.53 318.02 133.70 C 318.28 134.27 318.82 135.40 319.08 135.96 C 318.96 136.20 318.71 136.67 318.59 136.91 C 317.85 135.87 317.11 134.83 316.38 133.79 C 317.21 132.82 318.05 131.84 318.89 130.86 Z" />
+                        </g>
+                        <g id="#001a0d9e">
+                            <path fill="#001a0d" opacity="0.62"
+                                d=" M 205.91 131.85 C 203.91 130.95 205.11 128.35 206.84 127.97 C 207.28 129.30 206.43 130.66 205.91 131.85 Z" />
+                        </g>
+                        <g id="#1e1b00a1">
+                            <path fill="#1e1b00" opacity="0.63"
+                                d=" M 467.68 130.84 C 467.95 129.63 468.70 128.92 469.91 128.71 C 470.00 130.29 469.25 131.00 467.68 130.84 Z" />
+                        </g>
+                        <g id="#00361bd6">
+                            <path fill="#00361b" opacity="0.84"
+                                d=" M 170.72 130.42 C 173.07 130.91 175.42 130.31 177.77 130.15 C 178.65 131.00 179.42 131.95 180.22 132.88 C 179.13 132.64 178.05 132.41 176.97 132.18 C 176.72 131.84 176.21 131.14 175.95 130.79 L 175.26 131.06 C 175.47 131.38 175.89 132.02 176.11 132.34 C 174.18 132.49 172.25 132.33 170.33 132.22 C 170.23 132.92 170.03 134.32 169.93 135.02 C 167.83 133.66 169.63 131.73 170.72 130.42 Z" />
+                        </g>
+                        <g id="#004824ff">
+                            <path fill="#004824" opacity="1.00"
+                                d=" M 300.10 131.05 C 301.50 129.72 302.78 131.21 303.89 132.09 C 303.05 132.79 302.20 133.46 301.35 134.15 C 301.57 135.64 301.69 137.14 301.66 138.65 C 300.96 137.13 300.42 135.40 298.77 134.64 C 299.12 135.81 299.48 136.97 299.87 138.13 C 299.17 138.09 297.77 138.01 297.07 137.97 C 296.21 139.44 294.45 140.90 295.62 142.76 C 294.57 143.35 293.51 143.94 292.45 144.53 C 291.90 146.56 291.39 148.65 291.64 150.78 C 291.25 151.53 290.90 152.30 290.57 153.08 C 290.39 154.14 290.24 155.22 290.11 156.29 C 289.51 156.54 288.30 157.04 287.70 157.29 C 280.03 154.72 272.38 151.67 265.72 147.01 C 267.76 147.89 269.79 148.79 271.82 149.70 C 272.56 148.39 273.34 147.10 274.14 145.83 C 273.77 144.48 273.41 143.14 273.07 141.79 C 274.43 141.54 275.79 141.29 277.16 141.04 C 276.22 141.55 275.28 142.06 274.33 142.55 C 274.55 144.10 275.30 145.82 274.15 147.20 C 273.66 148.28 272.26 150.03 274.15 150.76 C 275.41 148.87 275.72 146.58 276.24 144.41 C 278.78 143.16 279.12 140.48 279.18 137.93 C 279.62 138.16 280.49 138.63 280.93 138.86 C 282.05 137.53 283.18 136.20 284.29 134.85 C 281.86 135.61 279.26 136.12 277.17 137.65 C 276.82 137.89 276.12 138.37 275.77 138.61 C 276.45 137.65 276.71 136.01 278.15 135.96 C 281.73 135.59 284.24 132.63 287.74 132.04 C 287.79 134.90 287.75 137.75 287.73 140.61 C 288.26 140.43 289.33 140.08 289.87 139.90 C 289.74 140.20 289.48 140.79 289.35 141.09 C 289.56 142.19 289.83 143.28 290.05 144.38 L 289.47 144.78 C 288.99 143.38 288.43 142.00 287.90 140.62 C 286.48 141.01 285.04 141.40 283.62 141.79 C 283.45 142.86 283.25 143.93 283.01 144.99 C 282.95 143.74 282.86 142.50 282.77 141.25 C 284.19 140.85 285.63 140.46 287.07 140.07 C 286.99 137.93 286.91 135.80 286.81 133.68 C 285.76 135.06 284.73 136.45 283.72 137.85 C 284.25 138.04 285.30 138.40 285.82 138.59 C 283.25 139.69 280.85 141.18 279.14 143.45 C 279.59 143.70 280.49 144.18 280.93 144.43 C 277.73 145.74 276.71 149.06 275.80 152.08 C 276.78 151.64 277.76 151.18 278.73 150.70 C 278.39 151.28 277.71 152.44 277.37 153.01 C 280.15 153.87 283.05 154.49 285.98 154.16 C 284.95 157.77 291.43 155.69 287.84 153.60 C 288.18 153.43 288.85 153.08 289.19 152.91 C 288.54 150.67 287.50 148.47 287.51 146.09 C 288.18 147.36 288.83 148.64 289.49 149.92 C 290.24 147.31 290.79 144.65 291.17 141.97 C 291.61 142.13 292.50 142.47 292.94 142.64 C 293.58 140.47 294.00 138.24 294.24 135.99 C 294.73 136.28 295.71 136.85 296.19 137.14 C 296.93 136.11 297.66 135.07 298.40 134.04 C 296.61 134.37 294.82 134.71 293.04 135.05 C 292.84 136.36 292.66 137.68 292.39 138.98 C 292.05 137.59 291.62 136.21 291.57 134.78 C 294.65 134.09 297.59 133.01 300.10 131.05 Z" />
+                        </g>
+                        <g id="#002e17c3">
+                            <path fill="#002e17" opacity="0.76"
+                                d=" M 344.04 132.75 C 346.08 130.96 348.55 128.79 351.17 131.14 C 350.56 131.44 349.33 132.05 348.72 132.35 C 347.16 132.49 345.59 132.62 344.04 132.75 Z" />
+                        </g>
+                        <g id="#00371be2">
+                            <path fill="#00371b" opacity="0.89"
+                                d=" M 351.17 131.14 C 352.13 130.78 353.11 130.45 354.10 130.12 C 355.14 131.61 356.93 133.17 355.40 134.97 C 354.91 134.03 354.42 133.10 353.94 132.16 C 352.19 132.23 350.46 132.28 348.72 132.35 C 349.33 132.05 350.56 131.44 351.17 131.14 Z" />
+                        </g>
+                        <g id="#332d00b2">
+                            <path fill="#332d00" opacity="0.70"
+                                d=" M 139.00 131.03 C 140.86 130.99 143.08 132.01 142.70 134.23 C 140.99 133.82 139.57 132.73 139.00 131.03 Z" />
+                            <path fill="#332d00" opacity="0.70"
+                                d=" M 67.02 139.05 C 68.88 139.03 71.10 140.03 70.75 142.25 C 69.02 141.86 67.61 140.75 67.02 139.05 Z" />
+                        </g>
+                        <g id="#00010040">
+                            <path fill="#000100" opacity="0.25"
+                                d=" M 175.26 131.06 L 175.95 130.79 C 176.21 131.14 176.72 131.84 176.97 132.18 L 176.11 132.34 C 175.89 132.02 175.47 131.38 175.26 131.06 Z" />
+                        </g>
+                        <g id="#2e2900ac">
+                            <path fill="#2e2900" opacity="0.67"
+                                d=" M 382.28 134.26 C 382.00 132.10 384.09 131.16 385.86 130.88 C 385.79 132.85 383.90 133.73 382.28 134.26 Z" />
+                            <path fill="#2e2900" opacity="0.67"
+                                d=" M 454.29 142.26 C 453.89 140.01 456.14 139.00 458.01 139.03 C 457.39 140.71 456.00 141.82 454.29 142.26 Z" />
+                        </g>
+                        <g id="#393200b6">
+                            <path fill="#393200" opacity="0.71"
+                                d=" M 465.16 133.25 C 464.78 131.99 466.33 130.19 467.34 131.69 C 466.80 132.08 465.71 132.86 465.16 133.25 Z" />
+                        </g>
+                        <g id="#008b45ff">
+                            <path fill="#008b45" opacity="1.00"
+                                d=" M 218.60 131.79 C 220.43 132.43 222.23 133.13 224.03 133.85 C 223.72 135.06 223.42 136.27 223.12 137.48 C 224.04 138.41 224.96 139.35 225.88 140.28 C 223.47 140.92 223.97 142.87 225.23 144.41 L 225.39 145.14 C 224.99 145.82 224.19 147.17 223.79 147.84 C 223.00 143.72 222.22 139.60 221.40 135.49 C 220.32 134.37 219.39 133.13 218.60 131.79 Z" />
+                        </g>
+                        <g id="#008844fd">
+                            <path fill="#008844" opacity="1.00"
+                                d=" M 303.89 132.09 L 304.38 131.67 L 306.45 131.76 C 305.56 133.05 304.63 134.32 303.66 135.55 C 302.66 139.59 302.09 143.72 301.25 147.79 C 300.93 147.27 300.28 146.22 299.95 145.70 C 300.23 144.48 300.58 143.27 300.93 142.07 C 300.06 141.10 299.20 140.14 298.35 139.17 C 298.04 141.23 298.27 143.88 295.96 144.83 L 294.44 145.00 C 294.09 145.05 293.41 145.15 293.07 145.20 C 292.43 146.57 293.33 147.97 294.20 148.98 C 293.56 149.43 292.28 150.33 291.64 150.78 C 291.39 148.65 291.90 146.56 292.45 144.53 C 293.51 143.94 294.57 143.35 295.62 142.76 C 294.45 140.90 296.21 139.44 297.07 137.97 C 297.77 138.01 299.17 138.09 299.87 138.13 C 299.48 136.97 299.12 135.81 298.77 134.64 C 300.42 135.40 300.96 137.13 301.66 138.65 C 301.69 137.14 301.57 135.64 301.35 134.15 C 302.20 133.46 303.05 132.79 303.89 132.09 Z" />
+                        </g>
+                        <g id="#00361bf4">
+                            <path fill="#00361b" opacity="0.96"
+                                d=" M 170.56 132.91 C 173.10 133.79 175.54 134.94 177.96 136.12 C 178.42 135.48 178.87 134.84 179.33 134.20 C 180.36 138.13 184.42 138.99 187.82 139.87 C 187.65 139.33 187.30 138.27 187.12 137.74 C 188.72 139.13 190.42 140.40 192.32 141.38 C 191.38 138.37 189.20 135.89 185.88 135.73 C 189.62 134.04 191.86 137.92 193.38 140.65 C 194.50 141.63 195.71 142.50 196.89 143.41 C 193.73 143.20 190.56 143.04 187.40 142.93 C 187.43 142.52 187.50 141.70 187.54 141.29 C 184.19 140.04 180.61 139.82 177.13 140.58 C 178.04 139.85 178.95 139.12 179.86 138.39 C 176.57 136.93 173.06 135.62 170.56 132.91 Z" />
+                        </g>
+                        <g id="#007339f6">
+                            <path fill="#007339" opacity="0.96"
+                                d=" M 194.61 133.97 C 196.49 132.48 199.34 135.47 198.06 137.35 C 197.62 137.01 196.74 136.33 196.30 135.99 C 195.88 135.48 195.03 134.48 194.61 133.97 Z" />
+                            <path fill="#007339" opacity="0.96"
+                                d=" M 199.76 138.80 C 200.01 138.29 200.52 137.27 200.78 136.75 C 201.84 137.57 202.94 138.34 204.03 139.11 C 204.60 140.26 205.10 141.45 205.54 142.66 C 203.52 141.51 201.53 140.30 199.76 138.80 Z" />
+                        </g>
+                        <g id="#00140a88">
+                            <path fill="#00140a" opacity="0.53"
+                                d=" M 310.96 132.67 L 312.37 133.59 C 312.29 134.75 312.19 135.90 312.06 137.05 C 310.88 136.02 309.45 136.18 308.11 136.76 C 308.04 137.40 307.91 138.68 307.84 139.32 C 307.63 138.34 307.41 137.36 307.18 136.39 C 308.27 135.93 309.36 135.48 310.45 135.03 C 310.58 134.44 310.83 133.26 310.96 132.67 Z" />
+                        </g>
+                        <g id="#006d37f5">
+                            <path fill="#006d37" opacity="0.96"
+                                d=" M 325.77 136.92 C 327.03 135.36 328.40 132.24 330.89 133.75 C 329.66 134.97 328.46 136.22 327.16 137.36 L 325.77 136.92 Z" />
+                        </g>
+                        <g id="#002311b2">
+                            <path fill="#002311" opacity="0.70"
+                                d=" M 229.03 133.84 C 230.60 134.08 232.19 134.23 233.77 134.41 C 233.48 135.92 233.18 137.44 232.88 138.96 L 232.18 138.61 C 232.33 137.46 232.53 136.33 232.73 135.19 C 231.49 134.76 230.24 134.35 229.03 133.84 Z" />
+                        </g>
+                        <g id="#009148fe">
+                            <path fill="#009148" opacity="1.00"
+                                d=" M 238.23 133.72 C 239.69 135.46 240.96 137.36 241.88 139.44 C 243.08 140.59 244.28 141.74 245.49 142.89 C 245.21 143.30 244.66 144.12 244.38 144.53 C 247.57 145.78 248.44 149.08 249.22 152.08 C 248.17 151.68 247.13 151.27 246.10 150.84 L 245.74 150.21 L 245.53 149.20 C 247.31 149.06 247.43 146.42 245.43 146.82 C 244.71 146.76 243.26 146.63 242.53 146.57 C 242.35 144.84 242.14 143.13 241.92 141.41 C 241.12 141.31 239.52 141.10 238.72 141.00 L 237.65 140.50 C 237.96 138.25 238.06 135.98 238.23 133.72 Z" />
+                        </g>
+                        <g id="#009048ff">
+                            <path fill="#009048" opacity="1.00"
+                                d=" M 239.56 133.76 L 241.25 133.82 C 243.41 135.48 246.06 136.12 248.69 136.63 C 248.26 137.91 247.83 139.18 247.40 140.46 C 248.87 141.02 250.35 141.57 251.83 142.11 C 251.42 143.45 250.96 144.78 250.47 146.09 C 250.91 146.59 251.79 147.60 252.23 148.10 C 252.16 148.90 252.04 150.51 251.98 151.32 L 251.11 151.75 C 249.92 149.50 249.12 147.09 248.59 144.61 C 246.04 143.28 245.69 140.55 245.70 137.95 C 245.39 138.28 244.77 138.95 244.46 139.29 C 242.72 137.54 241.07 135.71 239.56 133.76 Z" />
+                        </g>
+                        <g id="#009349fd">
+                            <path fill="#009349" opacity="1.00"
+                                d=" M 283.72 137.85 C 284.73 136.45 285.76 135.06 286.81 133.68 C 286.91 135.80 286.99 137.93 287.07 140.07 C 285.63 140.46 284.19 140.85 282.77 141.25 C 282.86 142.50 282.95 143.74 283.01 144.99 C 282.75 145.33 282.22 146.01 281.95 146.35 C 279.79 145.85 276.58 147.57 279.49 149.46 C 279.30 149.77 278.92 150.39 278.73 150.70 C 277.76 151.18 276.78 151.64 275.80 152.08 C 276.71 149.06 277.73 145.74 280.93 144.43 C 280.49 144.18 279.59 143.70 279.14 143.45 C 280.85 141.18 283.25 139.69 285.82 138.59 C 285.30 138.40 284.25 138.04 283.72 137.85 Z" />
+                        </g>
+                        <g id="#00371bf7">
+                            <path fill="#00371b" opacity="0.97"
+                                d=" M 345.61 134.13 C 346.06 134.76 346.51 135.39 346.96 136.01 C 349.07 135.12 351.21 134.30 353.41 133.64 C 351.02 135.81 348.05 137.13 345.11 138.35 C 345.80 138.87 346.49 139.39 347.18 139.91 C 343.87 139.93 340.56 140.26 337.37 141.17 C 337.46 141.61 337.65 142.50 337.74 142.94 C 334.47 143.07 331.20 143.19 327.93 143.26 C 328.69 142.79 330.22 141.85 330.98 141.39 C 330.70 140.95 330.16 140.09 329.88 139.65 C 328.49 139.95 327.11 140.26 325.74 140.62 C 326.77 139.84 327.81 139.06 328.87 138.30 C 329.85 138.91 330.83 139.52 331.82 140.13 C 332.61 139.07 333.41 138.01 334.25 136.98 C 333.79 138.44 333.40 139.92 333.04 141.41 C 334.64 140.29 336.17 139.07 337.62 137.77 C 337.60 138.25 337.57 139.23 337.55 139.71 C 340.86 139.03 344.70 137.86 345.61 134.13 Z" />
+                        </g>
+                        <g id="#00974bfe">
+                            <path fill="#00974b" opacity="1.00"
+                                d=" M 277.17 137.65 C 279.26 136.12 281.86 135.61 284.29 134.85 C 283.18 136.20 282.05 137.53 280.93 138.86 C 280.49 138.63 279.62 138.16 279.18 137.93 C 279.12 140.48 278.78 143.16 276.24 144.41 C 275.72 146.58 275.41 148.87 274.15 150.76 C 272.26 150.03 273.66 148.28 274.15 147.20 C 275.30 145.82 274.55 144.10 274.33 142.55 C 275.28 142.06 276.22 141.55 277.16 141.04 C 277.20 139.91 277.18 138.78 277.17 137.65 Z" />
+                        </g>
+                        <g id="#2d2700a8">
+                            <path fill="#2d2700" opacity="0.66"
+                                d=" M 375.88 139.26 C 377.38 137.42 379.17 135.83 381.32 134.80 C 379.83 136.65 377.99 138.17 375.88 139.26 Z" />
+                        </g>
+                        <g id="#001c0eac">
+                            <path fill="#001c0e" opacity="0.67"
+                                d=" M 170.84 136.09 L 171.70 135.73 C 172.04 136.05 172.72 136.68 173.06 136.99 C 172.50 136.77 171.40 136.31 170.84 136.09 Z" />
+                        </g>
+                        <g id="#0006034d">
+                            <path fill="#000603" opacity="0.30"
+                                d=" M 196.30 135.99 C 196.74 136.33 197.62 137.01 198.06 137.35 C 198.62 137.83 199.19 138.32 199.76 138.80 C 201.53 140.30 203.52 141.51 205.54 142.66 C 204.11 142.85 202.66 142.93 201.29 142.41 C 199.40 140.98 197.44 139.65 195.22 138.79 C 195.60 137.86 195.96 136.93 196.30 135.99 Z" />
+                        </g>
+                        <g id="#008442fd">
+                            <path fill="#008442" opacity="1.00"
+                                d=" M 218.04 135.04 C 219.80 135.98 220.18 137.76 219.81 139.57 C 221.20 142.16 221.90 145.00 221.90 147.93 C 221.00 146.97 220.10 145.99 219.28 144.96 L 218.93 144.20 C 221.88 143.13 218.84 140.72 217.16 140.30 L 217.13 139.33 C 217.41 137.89 217.71 136.46 218.04 135.04 Z" />
+                        </g>
+                        <g id="#002211ff">
+                            <path fill="#002211" opacity="1.00"
+                                d=" M 230.30 136.32 C 230.84 136.84 230.84 136.84 230.30 136.32 Z" />
+                        </g>
+                        <g id="#00170b9e">
+                            <path fill="#00170b" opacity="0.62"
+                                d=" M 351.90 137.02 C 352.21 136.68 352.84 136.01 353.15 135.68 L 354.00 135.95 C 353.48 136.22 352.42 136.75 351.90 137.02 Z" />
+                        </g>
+                        <g id="#007f3ff9">
+                            <path fill="#007f3f" opacity="0.98"
+                                d=" M 324.13 136.62 C 324.41 137.21 324.98 138.39 325.26 138.98 C 323.44 140.41 321.54 141.72 319.57 142.92 C 319.16 142.97 318.33 143.07 317.91 143.12 C 318.13 142.61 318.58 141.60 318.80 141.09 C 319.51 140.43 320.23 139.77 320.95 139.12 C 321.49 138.82 322.56 138.22 323.09 137.92 C 323.35 137.59 323.87 136.95 324.13 136.62 Z" />
+                        </g>
+                        <g id="#00150a96">
+                            <path fill="#00150a" opacity="0.59"
+                                d=" M 173.86 137.95 L 174.40 138.63 C 174.95 139.84 175.41 141.09 176.01 142.28 C 178.34 142.44 180.97 141.19 183.06 142.64 C 180.21 142.85 177.35 142.93 174.49 142.86 C 174.28 141.22 174.07 139.58 173.86 137.95 Z" />
+                        </g>
+                        <g id="#001d0ea4">
+                            <path fill="#001d0e" opacity="0.64"
+                                d=" M 320.95 139.12 C 321.49 138.82 322.56 138.22 323.09 137.92 C 322.56 138.22 321.49 138.82 320.95 139.12 Z" />
+                        </g>
+                        <g id="#001c0e99">
+                            <path fill="#001c0e" opacity="0.60"
+                                d=" M 350.36 138.71 L 351.16 137.84 C 350.87 139.50 350.65 141.17 350.43 142.84 C 347.55 142.91 344.68 142.78 341.82 142.52 C 344.08 140.88 346.91 142.16 349.44 142.17 C 349.71 141.01 350.02 139.86 350.36 138.71 Z" />
+                        </g>
+                        <g id="#ffffffff">
+                            <path fill="#ffffff" opacity="1.00"
+                                d=" M 79.36 138.90 C 84.73 137.54 90.08 139.96 94.74 142.43 L 95.83 143.33 C 96.17 158.29 97.58 173.25 98.10 188.22 C 92.85 182.69 84.87 180.68 77.47 181.69 C 74.84 181.87 72.27 182.46 69.74 183.17 C 72.53 168.32 76.24 153.67 79.36 138.90 Z" />
+                            <path fill="#ffffff" opacity="1.00"
+                                d=" M 430.08 142.32 C 434.94 140.15 440.18 137.40 445.65 138.81 C 447.74 148.99 450.35 159.06 452.43 169.24 C 453.37 173.90 454.42 178.54 455.31 183.21 C 445.89 180.17 434.00 180.27 426.92 188.16 C 427.92 173.28 428.66 158.39 429.53 143.50 L 430.08 142.32 Z" />
+                            <path fill="#ffffff" opacity="1.00"
+                                d=" M 324.09 165.54 C 338.70 164.23 352.76 158.27 364.06 148.94 C 379.73 168.38 395.32 187.88 410.98 207.33 C 396.60 222.28 388.45 242.50 386.28 262.97 C 385.07 285.65 388.08 308.53 395.00 330.17 C 351.60 330.29 308.19 330.17 264.78 330.23 C 264.81 270.52 264.77 210.80 264.80 151.09 C 282.70 161.17 303.39 167.54 324.09 165.54 M 316.51 172.69 C 316.22 175.62 316.39 178.56 316.95 181.45 C 317.17 182.20 317.48 182.91 317.85 183.60 C 319.60 186.92 323.02 188.63 326.14 190.42 C 326.52 192.18 327.35 194.28 325.37 195.42 C 323.67 193.37 321.90 191.30 319.62 189.88 C 315.63 187.32 310.75 188.62 306.63 190.11 C 309.92 195.24 316.15 199.17 322.30 196.52 C 323.41 196.28 324.52 196.06 325.65 195.86 C 325.95 196.92 326.07 198.01 326.02 199.14 C 324.40 205.59 324.85 212.42 324.04 219.00 C 323.79 220.34 323.22 221.91 321.84 222.46 C 322.00 218.26 324.12 213.94 322.17 209.84 C 320.75 206.97 318.71 204.43 316.12 202.54 C 314.07 208.05 313.36 215.53 318.70 219.43 C 319.35 220.34 319.99 221.26 320.62 222.19 C 317.74 220.87 315.16 219.01 312.56 217.22 C 312.36 214.37 313.35 211.67 313.87 208.92 C 314.26 203.74 310.70 199.57 307.28 196.17 C 306.36 197.75 305.91 199.52 305.96 201.36 C 305.30 200.51 304.64 199.68 303.97 198.85 L 303.61 196.97 C 302.86 195.51 301.95 194.13 300.68 193.08 C 300.20 191.68 298.72 190.96 297.77 189.93 C 296.59 193.63 295.59 197.63 296.58 201.50 C 297.46 205.05 300.87 207.00 302.50 210.14 C 300.76 208.94 299.04 207.72 297.31 206.52 C 293.38 204.34 293.73 199.79 293.18 195.96 C 292.42 190.69 287.41 187.81 283.01 185.82 C 283.00 190.05 283.10 194.69 285.92 198.13 C 288.16 201.24 293.01 201.32 294.44 205.16 C 293.20 204.95 291.97 204.70 290.75 204.41 C 285.00 200.53 277.78 203.76 273.88 208.69 C 277.07 210.12 280.48 211.47 284.05 211.06 C 287.42 210.87 290.03 208.42 292.13 206.01 C 294.72 204.92 296.36 206.78 297.67 208.74 C 298.73 210.19 300.11 211.38 301.41 212.63 C 297.86 215.16 292.45 212.30 289.43 216.04 L 289.02 216.48 C 288.25 216.70 287.60 217.19 287.07 217.95 C 286.69 218.56 285.91 219.78 285.52 220.39 C 284.93 221.59 284.34 222.79 283.77 224.00 C 286.94 223.90 290.26 224.28 293.24 222.93 L 293.94 222.96 C 295.33 221.52 297.49 220.45 297.96 218.37 C 299.32 216.73 299.91 213.65 302.48 213.66 C 304.67 215.95 307.09 218.02 309.65 219.89 C 306.92 220.02 304.11 219.76 301.42 220.38 C 297.12 222.04 294.75 226.32 292.84 230.25 C 296.48 230.66 300.41 230.50 303.66 228.63 C 306.78 226.69 308.07 223.07 310.01 220.14 C 312.90 222.08 315.85 223.92 318.66 225.99 C 315.52 226.15 312.07 225.53 309.28 227.33 C 306.06 229.03 304.18 232.32 302.56 235.44 C 302.45 235.76 302.24 236.41 302.14 236.74 C 304.52 236.80 306.93 236.82 309.27 236.26 C 314.58 235.59 316.84 230.42 319.21 226.34 C 321.38 227.37 322.91 229.51 322.97 231.95 C 323.19 238.94 322.93 245.94 322.56 252.93 C 322.34 257.31 323.32 262.08 320.94 266.05 C 317.08 265.95 313.95 263.62 310.68 261.88 C 310.48 261.46 310.07 260.62 309.87 260.21 C 310.57 256.28 312.02 252.34 310.87 248.33 C 310.13 247.17 309.42 245.98 308.70 244.82 C 307.43 243.26 306.06 241.77 304.38 240.66 C 302.99 245.70 301.65 252.12 305.75 256.28 C 306.79 257.72 308.82 258.70 308.77 260.71 C 306.49 259.20 304.05 257.95 301.61 256.73 C 299.21 253.82 301.98 250.28 301.91 247.05 C 302.11 242.13 298.61 238.29 295.48 234.95 C 295.13 235.48 294.79 236.01 294.46 236.55 C 292.55 242.03 292.89 249.19 298.31 252.56 L 298.32 252.65 C 298.67 253.37 299.36 254.82 299.70 255.54 C 297.45 254.18 295.17 252.85 292.80 251.71 C 292.33 251.53 291.38 251.17 290.91 250.99 C 290.71 250.25 290.32 248.76 290.12 248.02 C 290.95 244.68 292.58 241.16 291.15 237.75 L 291.24 237.02 C 290.13 235.02 289.06 232.96 287.31 231.45 C 286.74 230.56 285.96 229.14 284.71 229.35 C 284.38 230.39 284.09 231.45 283.83 232.52 C 282.71 236.68 282.77 242.31 286.60 245.01 C 287.88 246.56 289.09 248.15 290.12 249.89 C 287.77 249.47 286.27 247.76 284.90 246.00 C 282.32 240.30 274.89 239.58 269.48 241.16 C 270.97 243.51 272.37 246.28 274.87 247.69 C 279.40 252.61 287.19 246.89 291.42 252.41 C 289.20 253.88 286.56 253.99 284.01 254.28 C 278.77 255.67 276.02 261.04 274.80 265.92 C 276.54 265.70 278.28 265.46 280.02 265.22 C 281.33 264.80 282.67 264.40 283.87 263.71 C 288.42 261.74 288.36 256.06 291.46 252.83 C 293.85 254.97 296.24 257.13 298.89 258.96 C 296.29 261.58 292.15 261.07 289.42 263.46 C 285.96 266.21 285.02 270.81 284.09 274.88 C 287.95 274.00 292.16 272.85 294.75 269.61 C 297.40 266.70 296.47 262.03 299.49 259.37 C 302.21 261.18 305.00 262.91 307.89 264.44 C 305.17 267.93 299.12 266.80 296.91 271.28 L 296.60 271.38 C 295.29 274.25 294.15 277.22 293.78 280.38 C 296.68 279.72 299.77 279.08 302.14 277.16 C 303.45 276.34 304.38 275.05 305.50 273.99 L 305.17 272.90 L 305.54 273.54 C 306.34 270.86 306.75 268.04 308.08 265.55 C 308.52 265.57 309.40 265.60 309.85 265.61 C 312.25 267.22 314.68 268.81 317.06 270.48 C 316.77 270.81 316.20 271.48 315.92 271.82 C 312.91 272.47 309.66 273.20 307.49 275.57 C 304.77 278.40 303.96 282.37 303.07 286.05 C 306.77 285.38 310.66 284.22 313.29 281.37 C 315.81 278.79 316.00 275.00 317.15 271.76 C 319.82 272.45 320.68 275.83 321.95 278.02 C 321.73 289.74 322.66 301.51 321.22 313.17 C 320.32 316.39 318.90 319.44 317.96 322.66 C 324.18 322.60 330.42 322.96 336.63 322.45 C 335.09 318.07 332.88 313.76 332.91 309.01 C 332.69 299.33 332.83 289.64 332.80 279.96 C 332.52 276.42 334.84 273.50 337.33 271.31 C 339.49 268.75 342.39 266.98 345.37 265.52 C 345.74 265.59 346.50 265.72 346.88 265.79 C 347.58 268.48 348.12 271.26 349.34 273.79 C 351.59 277.97 356.50 279.76 360.97 280.26 C 359.98 276.54 359.18 272.47 356.28 269.69 C 353.79 267.03 349.88 267.03 346.81 265.39 L 347.12 264.42 C 349.96 262.63 352.63 260.23 356.00 259.56 C 357.47 263.19 357.63 267.52 360.52 270.43 C 363.07 273.06 366.75 273.93 370.15 274.93 C 369.83 271.04 368.64 267.02 365.88 264.15 C 363.55 261.65 360.00 261.24 356.90 260.30 C 357.35 258.78 357.54 257.09 358.85 256.01 C 360.45 255.13 361.85 253.91 363.16 252.63 C 364.85 255.12 365.83 257.99 367.26 260.62 C 370.06 264.72 375.34 265.65 379.95 265.83 C 378.36 261.89 376.81 257.29 372.79 255.19 C 369.91 253.32 365.99 254.76 363.38 252.28 L 364.23 250.88 C 368.43 248.62 373.35 251.25 377.50 249.08 L 378.07 249.15 C 379.97 247.69 381.77 246.07 383.27 244.19 C 383.92 243.18 384.56 242.17 385.20 241.16 C 382.39 240.71 379.45 239.85 376.65 240.85 C 375.45 240.93 373.82 241.02 373.52 242.49 C 371.91 242.09 371.19 242.71 371.36 244.32 C 370.00 244.36 369.66 245.98 368.91 246.85 C 367.90 248.21 366.55 249.24 364.83 249.47 C 365.07 248.93 365.55 247.83 365.79 247.29 C 367.89 245.67 369.86 243.68 370.66 241.09 C 371.99 237.05 370.84 232.80 369.75 228.86 C 367.49 230.94 365.22 233.14 363.93 235.98 C 360.95 240.79 365.43 246.23 363.36 251.14 C 360.93 251.69 358.89 253.16 356.74 254.33 C 356.50 254.16 356.01 253.82 355.77 253.65 C 357.67 251.33 360.13 249.18 360.78 246.11 C 361.38 242.31 360.68 238.47 359.56 234.83 C 357.59 236.56 355.92 238.57 354.24 240.57 C 354.06 241.03 353.70 241.95 353.52 242.41 C 353.38 243.14 353.11 244.60 352.98 245.33 C 352.51 245.31 351.57 245.28 351.10 245.26 C 350.92 243.68 350.52 242.16 350.09 240.64 C 346.22 243.56 342.91 248.00 343.13 253.07 C 343.50 255.76 344.55 258.35 344.48 261.11 C 342.32 262.66 340.05 264.05 337.75 265.37 L 337.46 264.80 L 337.32 264.03 C 338.68 262.77 339.90 261.36 341.07 259.93 L 341.05 259.24 C 342.80 255.05 341.95 250.24 340.40 246.12 C 338.50 247.96 336.75 249.94 335.19 252.06 C 333.37 255.22 333.49 259.01 334.41 262.43 C 334.69 263.58 334.85 264.74 335.22 265.89 C 332.67 266.17 332.06 262.89 331.97 261.00 C 332.01 251.66 331.66 242.32 331.65 232.99 C 331.45 230.34 332.57 227.71 334.89 226.33 C 336.91 228.41 337.98 231.16 339.68 233.48 C 343.15 236.46 347.84 236.96 352.23 236.74 C 351.01 232.64 348.32 228.72 344.39 226.86 C 341.75 225.68 338.77 226.37 336.05 225.55 C 338.88 223.85 341.76 222.18 344.30 220.03 C 346.63 222.82 347.62 226.69 350.90 228.64 L 351.07 229.38 L 351.87 229.18 C 354.99 230.30 358.32 230.70 361.62 230.30 C 360.23 227.20 358.50 224.14 355.91 221.88 C 353.44 219.88 350.20 219.78 347.21 220.20 C 347.07 219.73 346.79 218.78 346.65 218.31 C 348.26 217.29 349.71 216.05 350.99 214.63 C 351.48 214.28 352.47 213.59 352.96 213.24 C 355.55 215.78 356.36 219.67 359.36 221.84 C 362.58 224.50 367.04 224.03 370.94 224.00 C 369.33 220.79 367.56 217.50 364.62 215.33 C 361.84 213.43 358.30 213.78 355.12 213.82 C 354.97 213.17 354.67 211.85 354.52 211.19 C 356.68 209.23 358.25 206.51 361.08 205.40 C 363.30 207.05 365.28 209.07 367.73 210.38 C 371.96 212.09 376.64 210.60 380.56 208.71 C 377.92 205.53 374.23 202.87 369.99 202.61 C 366.81 202.65 364.03 204.43 361.02 205.20 C 360.93 204.77 360.75 203.90 360.65 203.47 L 360.50 202.66 C 358.34 205.93 354.93 207.97 352.05 210.52 L 352.63 209.50 C 352.68 209.19 352.78 208.57 352.83 208.25 C 355.04 206.66 357.01 204.58 357.78 201.90 C 359.16 197.92 357.86 193.75 356.81 189.87 C 354.39 192.03 352.08 194.42 350.78 197.44 C 348.17 202.07 352.36 207.12 350.55 211.80 C 347.94 213.49 345.38 215.26 342.55 216.56 C 344.45 213.51 347.81 211.42 348.73 207.80 C 349.59 203.94 348.70 199.98 347.75 196.23 C 344.96 198.26 342.63 200.99 341.34 204.22 C 339.97 208.37 341.73 212.60 342.34 216.72 C 339.93 218.97 337.03 220.58 334.03 221.88 L 334.22 220.98 C 336.60 219.18 338.80 216.89 339.58 213.92 C 340.42 210.16 339.58 206.30 338.55 202.66 C 333.00 206.01 329.70 213.31 332.55 219.49 C 333.30 220.76 332.93 222.36 331.21 221.56 C 328.98 214.30 330.50 206.52 328.64 199.16 C 328.67 198.33 328.72 196.68 328.74 195.86 C 332.97 196.50 337.36 198.40 341.52 196.29 C 343.97 194.54 346.16 192.47 348.07 190.14 C 344.53 189.06 340.68 187.60 337.02 188.97 C 334.58 189.56 332.86 191.47 331.28 193.28 L 331.14 193.23 C 330.37 194.00 329.63 194.79 328.92 195.61 C 327.00 193.71 328.22 191.07 329.84 189.50 C 332.48 188.25 335.01 186.54 336.48 183.93 L 337.09 183.77 C 337.07 183.41 337.02 182.68 337.00 182.32 C 338.45 179.33 337.92 175.89 337.99 172.68 C 335.68 173.83 333.51 175.25 331.52 176.90 C 330.38 178.40 329.24 179.93 328.57 181.72 C 327.49 184.76 328.15 188.06 328.00 191.21 C 327.54 190.79 326.61 189.95 326.15 189.53 C 326.30 185.85 326.69 181.65 324.18 178.60 L 323.79 178.07 L 323.37 178.16 L 323.18 177.06 L 322.33 176.60 L 321.99 175.94 L 321.46 175.87 C 319.96 174.59 318.28 173.54 316.51 172.69 M 361.92 193.82 C 360.53 196.84 361.16 200.26 360.65 203.47 C 362.50 202.31 364.40 201.25 366.27 200.12 C 371.15 197.28 371.63 190.93 371.72 185.86 C 367.79 187.45 363.70 189.75 361.92 193.82 M 316.61 263.36 C 317.11 264.37 317.88 264.90 318.92 264.95 C 321.02 261.76 321.53 257.45 320.07 253.89 C 318.90 250.83 316.53 248.51 314.36 246.15 C 311.46 251.56 311.43 259.30 316.61 263.36 M 337.33 271.31 C 338.40 274.59 338.65 278.33 340.97 281.07 C 343.50 284.15 347.55 285.21 351.26 286.14 C 350.73 282.24 349.64 278.11 346.75 275.26 C 344.24 272.76 340.51 272.44 337.33 271.31 Z" />
+                            <path fill="#ffffff" opacity="1.00"
+                                d=" M 96.80 152.45 C 108.80 160.63 120.35 169.45 132.08 178.02 C 129.71 181.02 127.28 183.97 124.95 186.99 C 119.35 193.85 113.80 200.74 108.34 207.70 C 111.43 210.58 114.23 213.74 116.90 217.01 C 118.16 218.89 119.42 220.76 120.69 222.64 C 121.03 223.20 121.71 224.33 122.06 224.89 C 115.38 220.79 109.57 215.43 103.20 210.89 C 102.09 209.95 100.99 208.99 99.94 207.99 C 98.82 189.49 97.78 170.97 96.80 152.45 Z" />
+                            <path fill="#ffffff" opacity="1.00"
+                                d=" M 395.04 176.55 C 406.13 168.69 416.89 160.37 428.07 152.65 C 428.09 158.11 426.98 163.49 427.04 168.95 C 427.06 172.63 426.89 176.31 426.44 179.96 C 425.77 185.56 426.26 191.22 425.57 196.82 C 425.11 200.36 424.96 203.93 425.03 207.50 C 423.24 210.31 420.05 211.82 417.69 214.11 C 413.57 217.17 409.52 220.33 405.45 223.46 L 404.99 223.78 L 403.52 224.44 C 407.01 218.16 411.63 212.58 416.88 207.69 C 409.03 197.78 401.08 187.94 393.14 178.10 C 393.62 177.71 394.56 176.93 395.04 176.55 Z" />
+                            <path fill="#ffffff" opacity="1.00"
+                                d=" M 234.08 189.12 C 235.20 189.38 236.32 189.66 237.44 189.96 C 238.70 190.46 239.98 190.95 241.23 191.49 C 243.52 192.50 245.63 193.83 247.74 195.16 C 248.83 195.61 249.93 196.02 251.05 196.39 C 251.07 196.82 251.09 197.69 251.11 198.12 C 250.44 197.95 249.12 197.60 248.45 197.42 C 248.46 197.80 248.47 198.57 248.48 198.95 C 245.58 199.03 242.51 198.59 239.81 199.91 C 237.88 200.36 235.42 200.84 233.99 199.06 C 231.01 196.40 232.99 192.22 234.08 189.12 Z" />
+                            <path fill="#ffffff" opacity="1.00"
+                                d=" M 304.34 203.48 C 304.74 204.82 305.19 206.14 305.67 207.46 C 306.25 209.56 307.59 211.30 309.04 212.87 C 310.19 214.19 311.22 215.60 312.27 217.01 C 309.33 215.25 306.37 213.47 303.78 211.22 C 303.58 210.71 303.17 209.70 302.97 209.20 C 303.50 207.31 303.94 205.39 304.34 203.48 Z" />
+                            <path fill="#ffffff" opacity="1.00"
+                                d=" M 227.13 238.06 C 229.58 236.22 231.69 233.95 233.30 231.35 C 230.50 241.17 222.52 249.49 223.49 260.29 C 221.05 256.00 222.26 251.22 223.74 246.87 C 222.99 248.19 222.29 249.53 221.61 250.89 C 221.17 250.83 220.28 250.72 219.83 250.67 C 218.27 254.62 219.63 259.15 217.30 262.89 C 216.74 259.64 217.53 256.41 217.94 253.20 C 217.57 254.17 216.83 256.12 216.45 257.09 C 216.12 256.68 215.46 255.84 215.13 255.42 C 214.68 256.74 214.43 258.17 213.66 259.36 C 210.21 261.24 206.48 262.49 202.93 264.17 C 201.94 268.47 201.36 272.86 200.65 277.21 C 200.93 277.34 201.48 277.61 201.76 277.74 C 201.71 279.11 201.68 280.48 201.67 281.87 C 201.60 281.30 201.46 280.16 201.39 279.59 C 201.02 279.39 200.30 278.98 199.94 278.78 C 199.76 284.01 199.03 289.31 197.07 294.19 C 195.53 298.34 195.14 302.78 194.33 307.09 C 193.86 310.60 193.06 314.78 195.87 317.56 C 194.81 317.41 192.69 317.11 191.63 316.96 C 191.35 314.64 191.09 312.31 190.87 309.99 C 195.41 303.23 193.67 294.62 194.18 286.95 C 195.44 279.97 195.92 272.87 196.82 265.84 C 197.05 264.46 196.18 263.23 195.83 261.95 C 196.32 260.83 196.80 259.69 197.27 258.56 C 196.86 259.06 196.03 260.05 195.62 260.54 L 195.18 260.70 C 194.92 259.36 194.63 258.02 194.32 256.70 C 194.15 258.76 194.06 260.83 193.94 262.91 C 186.42 263.50 178.26 261.76 172.79 256.28 C 168.79 252.75 166.17 248.08 163.01 243.87 C 162.49 248.35 164.51 252.71 163.66 257.18 C 162.35 267.37 157.55 276.61 154.36 286.27 C 153.61 289.13 151.40 291.85 152.19 294.92 C 154.27 302.98 155.48 311.80 161.38 318.16 C 158.30 317.49 156.78 314.34 154.47 312.48 C 152.74 305.18 150.18 298.10 148.06 290.91 C 148.66 285.33 150.98 280.20 152.75 274.94 C 153.32 265.86 154.20 256.00 149.15 247.90 C 147.50 245.82 148.01 243.11 148.30 240.69 C 148.70 245.83 152.65 249.73 153.15 254.83 C 153.78 258.85 154.45 262.88 154.70 266.95 C 155.00 274.16 151.17 280.68 150.70 287.80 C 155.06 282.39 157.10 275.55 159.35 269.08 C 160.61 264.49 163.09 259.99 162.41 255.09 C 161.94 249.98 160.99 244.82 162.21 239.74 C 166.53 246.56 172.00 253.78 180.39 255.51 C 187.48 257.12 194.43 253.30 198.97 248.07 C 198.36 252.36 197.75 256.67 197.83 261.01 C 198.14 269.74 196.76 278.42 195.59 287.04 C 195.18 288.86 195.72 290.64 196.62 292.22 C 198.66 283.27 199.32 274.05 201.38 265.12 C 207.00 259.33 205.64 250.79 206.78 243.49 C 209.40 235.39 220.72 232.79 227.13 238.06 Z" />
+                            <path fill="#ffffff" opacity="1.00"
+                                d=" M 351.16 252.13 C 351.76 250.55 352.33 248.97 352.93 247.39 C 353.14 250.17 353.80 252.88 354.46 255.58 C 351.49 257.32 348.54 259.10 345.39 260.47 C 346.21 259.37 347.04 258.29 347.86 257.19 C 349.10 256.88 349.82 256.09 350.04 254.82 C 350.43 253.92 350.80 253.03 351.16 252.13 Z" />
+                            <path fill="#ffffff" opacity="1.00"
+                                d=" M 215.63 264.59 C 215.01 262.37 214.01 259.19 215.98 257.43 C 216.57 259.28 216.17 261.24 216.04 263.13 C 215.93 263.50 215.73 264.23 215.63 264.59 Z" />
+                            <path fill="#ffffff" opacity="1.00"
+                                d=" M 27.00 303.79 C 29.57 305.01 32.19 306.13 34.92 306.94 C 35.03 327.58 35.22 348.23 34.31 368.85 C 34.65 368.87 35.33 368.89 35.67 368.90 C 36.22 348.36 35.95 327.81 35.98 307.26 C 39.29 308.20 42.96 308.93 45.40 311.57 C 47.98 314.35 48.35 318.39 47.88 321.99 C 46.16 332.23 48.05 342.62 46.84 352.91 C 47.01 359.47 46.69 366.13 47.66 372.62 C 48.44 364.78 47.25 356.91 47.61 349.05 C 48.04 339.64 47.23 330.14 48.87 320.82 C 51.84 323.42 55.53 324.96 58.59 327.41 C 60.74 330.07 62.49 333.07 64.10 336.09 C 64.55 339.85 63.17 343.49 62.43 347.12 C 61.36 351.53 61.73 356.09 61.67 360.58 C 61.88 360.59 62.29 360.60 62.50 360.61 C 62.48 358.07 62.42 355.53 62.50 353.00 C 62.61 347.38 64.95 342.11 65.14 336.49 C 68.12 338.65 71.56 340.08 75.27 340.22 C 75.74 340.43 76.69 340.86 77.16 341.08 C 77.05 345.51 74.96 349.54 74.44 353.91 C 73.63 359.61 74.11 365.38 74.00 371.12 L 75.00 371.15 C 75.09 365.81 74.74 360.44 75.41 355.13 C 75.95 350.18 77.89 345.55 78.72 340.65 C 82.19 343.18 84.63 346.80 88.03 349.41 C 88.41 349.74 89.18 350.39 89.57 350.72 C 88.72 358.79 90.32 366.81 89.95 374.88 C 88.93 375.64 87.91 376.40 86.90 377.19 C 88.43 376.94 90.36 376.84 90.77 375.00 C 91.75 367.18 89.59 359.33 90.65 351.49 L 91.72 352.16 C 94.97 354.30 98.72 355.50 102.53 356.20 C 103.24 362.15 102.25 368.07 102.65 374.02 C 102.80 375.97 101.86 377.74 101.34 379.57 C 102.43 378.28 103.67 376.86 103.43 375.04 C 102.97 368.65 103.96 362.29 103.34 355.90 C 106.59 355.15 109.91 355.39 113.12 356.17 C 113.96 356.98 116.49 357.19 115.83 358.71 C 110.12 376.26 105.97 394.45 105.08 412.93 C 104.32 430.73 109.99 448.67 120.67 462.91 C 121.98 464.85 123.40 466.73 124.87 468.57 C 123.40 468.93 121.94 469.32 120.47 469.71 L 120.26 469.76 C 116.57 470.13 112.91 470.73 109.23 471.08 C 107.42 468.25 105.81 465.28 104.67 462.12 C 102.59 456.25 98.03 451.58 96.53 445.47 C 95.04 441.20 94.71 436.41 92.03 432.64 C 92.91 437.55 94.53 442.28 95.91 447.06 C 97.53 452.56 101.64 456.87 103.57 462.24 C 104.64 465.24 106.11 468.07 107.82 470.75 C 103.03 472.10 98.07 472.71 93.29 474.11 C 91.76 469.46 90.65 464.68 88.89 460.11 C 85.23 451.09 83.80 441.41 81.90 431.92 C 81.65 430.44 80.99 429.09 80.29 427.79 C 81.43 436.72 83.35 445.58 85.69 454.27 C 88.07 461.01 90.50 467.73 92.22 474.67 C 87.52 475.68 82.74 476.29 77.94 476.38 C 77.17 475.06 76.98 473.51 76.64 472.06 C 74.81 462.47 73.04 452.86 70.52 443.43 C 70.16 441.97 69.53 440.61 68.45 439.56 C 71.83 451.86 73.91 464.46 76.74 476.89 C 72.83 476.87 69.01 477.72 65.14 478.12 C 63.10 473.89 61.19 469.51 60.57 464.81 C 58.47 451.17 56.74 437.45 53.81 423.95 C 53.60 422.59 52.81 421.45 52.04 420.36 C 55.14 435.09 57.35 449.99 59.50 464.90 C 60.11 469.75 62.15 474.23 64.11 478.66 C 60.07 479.14 56.05 479.86 52.08 480.78 C 44.21 470.11 43.10 456.59 40.67 443.99 C 40.17 441.76 40.16 439.27 38.56 437.48 C 39.59 445.35 41.25 453.12 42.74 460.92 C 43.99 468.09 46.90 474.80 50.75 480.94 C 48.21 481.78 45.66 482.61 43.12 483.46 C 34.70 466.58 28.93 448.01 28.98 429.01 C 28.31 410.68 27.91 392.33 28.00 373.99 C 28.03 360.18 28.08 346.37 27.32 332.58 C 27.29 322.98 26.96 313.38 27.00 303.79 Z" />
+                            <path fill="#ffffff" opacity="1.00"
+                                d=" M 490.07 306.94 C 492.80 306.13 495.43 305.00 498.00 303.77 C 498.04 313.07 497.72 322.37 497.70 331.68 C 496.61 358.14 497.31 384.62 496.66 411.09 C 496.31 426.15 496.50 441.42 492.49 456.08 C 490.03 465.62 486.21 474.75 481.90 483.59 C 479.77 482.88 477.61 482.22 475.46 481.59 L 474.84 481.24 L 474.10 480.75 C 478.96 473.67 481.48 465.41 482.89 457.01 C 483.97 450.52 485.48 444.10 486.32 437.58 C 484.60 440.94 484.47 444.82 483.67 448.46 C 481.71 459.71 479.94 471.49 473.02 480.95 C 468.95 479.92 464.82 479.20 460.66 478.68 C 462.73 474.25 464.71 469.71 465.35 464.83 C 467.50 450.00 469.66 435.15 472.77 420.49 C 471.60 422.42 471.12 424.65 470.69 426.85 C 468.18 439.44 466.49 452.18 464.56 464.87 C 463.94 469.60 462.00 474.00 459.97 478.28 C 456.03 477.81 452.13 477.04 448.16 476.87 C 450.88 464.43 453.00 451.86 456.40 439.58 C 455.78 440.62 455.16 441.68 454.82 442.86 C 451.61 453.99 450.05 465.50 447.38 476.76 C 442.42 476.12 437.40 475.90 432.52 474.74 C 434.34 468.36 436.25 462.01 438.65 455.82 C 441.38 446.68 443.19 437.26 444.62 427.84 C 441.42 437.16 441.03 447.26 437.58 456.55 C 435.27 462.30 433.64 468.28 431.84 474.20 C 426.93 473.01 422.01 471.91 417.01 471.21 C 418.71 468.08 420.28 464.88 421.55 461.55 C 423.53 456.45 427.41 452.29 428.95 446.99 C 430.32 442.24 431.91 437.54 432.84 432.68 C 430.42 437.15 429.80 442.28 428.12 447.04 C 426.52 452.27 422.63 456.38 420.73 461.48 C 419.51 464.87 417.86 468.07 415.96 471.12 C 410.62 470.97 405.45 469.56 400.20 468.71 C 401.67 466.70 403.17 464.71 404.66 462.73 C 415.42 448.26 420.96 430.02 420.01 412.01 C 418.92 393.56 414.90 375.34 408.95 357.87 C 412.81 355.73 417.28 354.71 421.63 355.89 C 421.54 359.94 421.15 364.00 421.70 368.05 C 422.10 371.92 420.18 376.64 423.67 379.56 C 423.12 377.73 422.17 375.94 422.35 373.98 C 422.77 368.04 421.75 362.13 422.47 356.20 C 426.70 355.47 430.76 353.92 434.36 351.58 C 435.32 359.37 433.32 367.16 434.19 374.93 C 434.58 376.76 436.38 376.90 437.93 377.02 C 436.70 375.90 434.60 375.16 435.01 373.12 C 434.85 365.67 436.19 358.26 435.43 350.80 C 439.57 347.88 441.97 343.07 446.46 340.61 C 446.96 343.02 447.43 345.46 448.18 347.82 C 450.62 355.28 450.04 363.23 450.11 370.95 L 450.88 370.99 C 450.77 363.29 451.41 355.36 449.01 347.92 C 448.24 345.63 447.79 343.26 447.42 340.89 C 451.80 340.15 456.31 339.27 459.88 336.43 C 460.08 339.84 460.77 343.18 461.60 346.48 C 462.68 351.03 462.01 355.72 462.55 360.32 C 462.84 356.93 462.84 353.52 462.80 350.12 C 462.78 345.37 460.31 340.91 460.86 336.12 C 463.21 332.22 465.04 327.44 469.39 325.32 C 471.73 323.99 473.99 322.50 476.12 320.83 C 476.96 325.62 477.27 330.48 477.25 335.34 C 477.32 347.60 476.86 359.84 476.99 372.10 L 478.00 372.16 C 477.65 360.14 479.20 348.11 478.15 336.10 C 478.48 328.41 475.60 320.63 478.01 313.09 C 480.80 309.77 484.86 308.12 489.01 307.26 C 489.06 327.82 488.75 348.37 489.34 368.92 C 489.67 368.91 490.34 368.90 490.67 368.89 C 489.78 348.25 489.98 327.59 490.07 306.94 Z" />
+                        </g>
+                        <g id="#00110990">
+                            <path fill="#001109" opacity="0.56"
+                                d=" M 298.35 139.17 C 299.20 140.14 300.06 141.10 300.93 142.07 C 300.58 143.27 300.23 144.48 299.95 145.70 C 298.80 144.80 297.36 144.70 295.96 144.83 C 298.27 143.88 298.04 141.23 298.35 139.17 Z" />
+                        </g>
+                        <g id="#00160b8f">
+                            <path fill="#00160b" opacity="0.56"
+                                d=" M 217.16 140.30 C 218.84 140.72 221.88 143.13 218.93 144.20 C 218.25 142.96 217.18 141.79 217.16 140.30 Z" />
+                        </g>
+                        <g id="#332c00b1">
+                            <path fill="#332c00" opacity="0.69"
+                                d=" M 369.88 144.19 C 371.34 142.35 373.19 140.89 375.28 139.82 C 373.81 141.64 371.98 143.14 369.88 144.19 Z" />
+                        </g>
+                        <g id="#0011098f">
+                            <path fill="#001109" opacity="0.56"
+                                d=" M 238.72 141.00 C 239.52 141.10 241.12 141.31 241.92 141.41 C 242.14 143.13 242.35 144.84 242.53 146.57 C 241.38 145.36 241.20 143.66 240.82 142.12 C 240.29 141.84 239.24 141.28 238.72 141.00 Z" />
+                        </g>
+                        <g id="#3d3500bd">
+                            <path fill="#3d3500" opacity="0.74"
+                                d=" M 160.97 143.83 C 162.82 143.26 164.50 145.37 164.71 147.07 C 163.08 146.56 161.22 145.75 160.97 143.83 Z" />
+                        </g>
+                        <g id="#00120970">
+                            <path fill="#001209" opacity="0.44"
+                                d=" M 183.81 144.24 C 184.91 144.83 186.07 145.38 186.97 146.28 C 185.58 148.47 183.35 146.14 183.81 144.24 Z" />
+                        </g>
+                        <g id="#001b0db0">
+                            <path fill="#001b0d" opacity="0.69"
+                                d=" M 188.09 144.90 C 188.80 143.37 191.08 143.16 191.86 144.76 C 190.62 145.30 189.36 145.35 188.09 144.90 Z" />
+                        </g>
+                        <g id="#00793dff">
+                            <path fill="#00793d" opacity="1.00"
+                                d=" M 208.19 144.97 C 208.67 144.64 209.62 143.99 210.10 143.66 C 212.02 144.52 213.90 145.46 215.77 146.44 C 215.41 146.90 214.69 147.83 214.33 148.30 C 214.37 146.59 212.60 145.85 211.17 145.77 C 210.42 145.57 208.93 145.17 208.19 144.97 Z" />
+                            <path fill="#00793d" opacity="1.00"
+                                d=" M 356.28 257.39 C 357.14 256.94 357.99 256.48 358.85 256.01 C 357.54 257.09 357.35 258.78 356.90 260.30 C 360.00 261.24 363.55 261.65 365.88 264.15 C 368.64 267.02 369.83 271.04 370.15 274.93 C 366.75 273.93 363.07 273.06 360.52 270.43 C 357.63 267.52 357.47 263.19 356.00 259.56 C 356.07 259.02 356.21 257.93 356.28 257.39 M 363.20 265.04 C 363.58 268.29 366.15 263.39 363.20 265.04 Z" />
+                        </g>
+                        <g id="#006d36ef">
+                            <path fill="#006d36" opacity="0.94"
+                                d=" M 314.06 143.74 L 314.61 143.62 C 315.13 143.87 316.17 144.37 316.69 144.62 C 316.08 145.03 314.86 145.85 314.25 146.26 C 312.83 146.36 310.93 146.85 310.79 148.57 C 310.37 148.01 309.54 146.91 309.12 146.36 C 309.85 146.04 311.30 145.40 312.03 145.08 C 312.54 144.75 313.55 144.07 314.06 143.74 Z" />
+                        </g>
+                        <g id="#00150aa2">
+                            <path fill="#00150a" opacity="0.64"
+                                d=" M 333.10 144.75 C 333.97 143.02 336.27 143.40 336.82 145.16 C 335.54 145.32 334.30 145.18 333.10 144.75 Z" />
+                        </g>
+                        <g id="#003118cf">
+                            <path fill="#003118" opacity="0.81"
+                                d=" M 339.11 146.02 C 339.18 144.62 339.90 144.02 341.29 144.21 C 341.10 145.70 340.37 146.30 339.11 146.02 Z" />
+                        </g>
+                        <g id="#3d3600bd">
+                            <path fill="#3d3600" opacity="0.74"
+                                d=" M 360.18 147.01 C 360.79 145.48 362.04 143.21 364.02 143.81 C 363.86 145.82 361.88 146.65 360.18 147.01 Z" />
+                        </g>
+                        <g id="#363000d9">
+                            <path fill="#363000" opacity="0.85"
+                                d=" M 261.02 145.94 C 261.43 144.35 263.57 144.32 263.98 145.94 C 263.24 145.94 261.76 145.94 261.02 145.94 Z" />
+                        </g>
+                        <g id="#00321ad7">
+                            <path fill="#00321a" opacity="0.84"
+                                d=" M 293.07 145.20 C 293.41 145.15 294.09 145.05 294.44 145.00 C 294.77 146.23 295.57 148.10 294.20 148.98 C 293.33 147.97 292.43 146.57 293.07 145.20 Z" />
+                        </g>
+                        <g id="#00140a85">
+                            <path fill="#00140a" opacity="0.52"
+                                d=" M 279.49 149.46 C 276.58 147.57 279.79 145.85 281.95 146.35 C 281.14 147.40 280.32 148.44 279.49 149.46 Z" />
+                        </g>
+                        <g id="#0010087f">
+                            <path fill="#001008" opacity="0.50"
+                                d=" M 310.79 148.57 C 310.93 146.85 312.83 146.36 314.25 146.26 C 313.58 147.53 312.38 148.88 310.79 148.57 Z" />
+                        </g>
+                        <g id="#00180cba">
+                            <path fill="#00180c" opacity="0.73"
+                                d=" M 245.43 146.82 C 247.43 146.42 247.31 149.06 245.53 149.20 C 245.51 148.60 245.46 147.41 245.43 146.82 Z" />
+                        </g>
+                        <g id="#312d01bb">
+                            <path fill="#312d01" opacity="0.73"
+                                d=" M 253.36 149.34 C 255.40 148.58 257.41 147.73 259.42 146.90 C 257.13 148.67 254.61 150.12 251.98 151.32 C 252.04 150.51 252.16 148.90 252.23 148.10 C 252.51 148.41 253.08 149.03 253.36 149.34 Z" />
+                        </g>
+                        <g id="#29452dff">
+                            <path fill="#29452d" opacity="1.00"
+                                d=" M 160.55 148.08 C 164.00 150.01 166.86 152.80 170.33 154.71 C 185.32 163.95 203.66 166.88 220.94 164.22 C 235.12 162.26 248.63 156.88 261.00 149.79 C 261.00 210.20 261.00 270.60 261.00 331.00 C 216.90 330.92 172.79 331.16 128.69 330.88 C 128.96 330.61 129.50 330.06 129.77 329.79 C 173.16 330.25 216.57 329.84 259.97 330.00 C 260.00 270.59 260.01 211.18 259.95 151.77 C 243.70 160.38 225.63 166.60 207.03 166.06 C 190.33 166.13 174.00 159.84 161.02 149.45 C 156.05 155.34 151.30 161.40 146.53 167.45 C 145.41 168.86 144.09 170.09 142.68 171.20 C 147.92 163.00 154.87 156.00 160.55 148.08 Z" />
+                        </g>
+                        <g id="#2e2900a4">
+                            <path fill="#2e2900" opacity="0.64"
+                                d=" M 166.46 148.39 C 168.78 148.87 170.54 150.49 172.13 152.15 C 170.05 151.21 168.13 149.94 166.46 148.39 Z" />
+                        </g>
+                        <g id="#001d0ea7">
+                            <path fill="#001d0e" opacity="0.65"
+                                d=" M 198.23 148.97 C 199.54 147.29 202.72 147.07 203.19 149.57 C 201.51 149.57 199.86 149.26 198.23 148.97 Z" />
+                        </g>
+                        <g id="#008843fc">
+                            <path fill="#008843" opacity="1.00"
+                                d=" M 216.15 148.69 C 216.47 148.42 217.10 147.89 217.42 147.63 L 218.45 147.78 C 219.62 148.40 220.56 149.47 220.82 150.80 C 219.30 150.23 217.73 149.73 216.36 148.82 L 216.15 148.69 Z" />
+                        </g>
+                        <g id="#008844fc">
+                            <path fill="#008844" opacity="1.00"
+                                d=" M 304.13 149.22 C 305.16 148.31 306.35 147.73 307.71 147.48 C 308.00 147.77 308.57 148.35 308.85 148.64 L 308.63 148.75 C 307.24 149.40 305.81 149.97 304.33 150.35 C 304.28 150.07 304.18 149.50 304.13 149.22 Z" />
+                        </g>
+                        <g id="#002110af">
+                            <path fill="#002110" opacity="0.69"
+                                d=" M 319.89 151.03 C 321.74 149.00 324.16 146.79 326.93 148.83 C 324.30 148.25 322.37 149.74 320.82 151.64 C 318.27 152.22 315.63 150.93 313.10 150.56 C 315.34 149.63 317.63 150.84 319.89 151.03 Z" />
+                        </g>
+                        <g id="#322b00ac">
+                            <path fill="#322b00" opacity="0.67"
+                                d=" M 352.83 152.16 C 354.60 150.24 356.81 148.84 359.21 147.84 C 357.40 149.71 355.20 151.13 352.83 152.16 Z" />
+                        </g>
+                        <g id="#001b0d92">
+                            <path fill="#001b0d" opacity="0.57"
+                                d=" M 216.15 148.69 L 216.36 148.82 C 217.73 149.73 219.30 150.23 220.82 150.80 L 221.05 151.53 C 220.55 151.76 219.56 152.24 219.06 152.48 C 217.44 152.91 215.44 155.03 214.07 153.17 C 216.97 153.87 218.48 150.60 216.15 148.69 Z" />
+                        </g>
+                        <g id="#007ea8ff">
+                            <path fill="#007ea8" opacity="1.00"
+                                d=" M 146.53 167.45 C 151.30 161.40 156.05 155.34 161.02 149.45 C 174.00 159.84 190.33 166.13 207.03 166.06 C 225.63 166.60 243.70 160.38 259.95 151.77 C 260.01 211.18 260.00 270.59 259.97 330.00 C 216.57 329.84 173.16 330.25 129.77 329.79 L 130.02 329.06 C 137.05 307.09 139.88 283.71 138.14 260.71 L 138.05 260.09 C 135.81 242.72 129.24 225.55 117.86 212.10 C 117.64 211.73 117.20 210.99 116.98 210.62 C 116.80 210.13 116.44 209.16 116.26 208.67 C 115.80 208.41 114.88 207.90 114.42 207.65 L 113.75 207.33 C 115.25 205.59 116.60 203.72 117.98 201.87 C 118.23 201.64 118.72 201.16 118.97 200.93 C 120.56 200.28 121.83 199.07 122.12 197.32 C 122.33 196.97 122.77 196.28 122.98 195.93 C 124.68 195.49 125.69 194.08 125.98 192.41 C 126.19 192.03 126.61 191.27 126.81 190.89 C 129.39 188.05 131.78 185.06 133.97 181.92 C 134.22 181.67 134.74 181.19 134.99 180.94 C 136.60 180.37 137.93 179.15 138.06 177.36 L 138.34 176.20 L 139.29 175.83 C 140.95 175.46 141.94 173.94 142.14 172.35 L 142.35 171.48 L 142.68 171.20 C 144.09 170.09 145.41 168.86 146.53 167.45 M 221.91 178.15 C 222.75 181.85 225.38 184.48 227.97 187.02 C 228.21 190.79 226.34 194.26 226.24 198.00 C 225.96 205.45 226.19 213.41 222.21 220.03 C 220.88 222.03 219.94 225.45 216.98 225.24 C 208.69 225.69 200.94 222.14 192.88 220.84 C 187.99 219.87 182.98 220.22 178.03 220.09 C 173.59 220.04 169.43 218.02 164.97 218.24 C 159.66 218.57 154.44 220.90 150.91 224.94 C 148.19 228.07 145.87 231.56 143.54 234.99 C 142.31 238.44 143.22 243.13 146.39 245.34 L 146.26 245.82 C 152.53 253.94 152.80 264.84 151.50 274.57 C 149.50 279.76 147.90 285.11 146.48 290.45 C 148.99 298.09 151.46 305.76 153.53 313.54 C 155.33 315.15 157.27 316.69 158.16 319.03 C 159.80 318.98 161.43 318.91 163.07 318.82 C 162.58 315.81 159.45 314.41 158.54 311.61 C 155.61 305.79 154.82 299.25 153.07 293.04 C 155.69 286.71 157.96 280.23 160.29 273.79 L 161.05 273.83 C 161.50 279.94 158.40 286.46 161.63 292.14 C 163.62 298.61 164.77 305.34 166.44 311.91 C 167.59 313.27 168.81 314.56 170.06 315.83 C 171.78 316.18 173.55 315.99 175.29 315.98 C 174.96 315.49 174.31 314.52 173.98 314.03 C 168.95 309.93 168.79 302.85 167.58 296.97 C 166.42 291.72 167.03 286.32 168.44 281.19 C 169.77 273.42 171.14 265.65 172.17 257.83 C 175.26 259.90 178.35 262.13 182.02 263.04 C 186.20 264.43 190.66 263.98 195.00 264.08 C 195.44 270.12 194.28 276.07 193.72 282.05 C 192.14 290.13 193.92 298.58 191.37 306.51 C 190.56 308.01 189.02 309.35 189.59 311.22 C 190.14 313.59 189.12 317.06 191.84 318.30 C 193.82 319.15 196.88 319.67 198.12 317.44 C 197.12 316.49 196.12 315.55 195.12 314.62 C 195.07 311.98 195.14 309.34 195.26 306.71 L 195.63 306.56 C 195.42 299.04 199.99 292.54 200.07 285.10 C 202.13 286.76 202.31 289.67 203.28 292.00 C 204.99 298.18 206.45 304.50 206.56 310.94 C 207.44 312.81 208.64 314.50 209.65 316.31 C 211.75 316.41 213.85 316.50 215.95 316.57 C 215.89 314.32 213.89 313.49 212.03 312.98 C 210.51 310.90 209.29 308.55 209.40 305.90 C 207.65 294.00 208.86 281.98 208.60 270.01 C 208.84 267.54 208.07 264.70 209.58 262.54 C 210.97 261.50 212.68 261.04 214.28 260.41 C 214.33 263.20 214.02 266.63 216.97 268.14 C 216.53 266.95 216.08 265.77 215.63 264.59 C 215.73 264.23 215.93 263.50 216.04 263.13 C 217.28 264.02 218.50 264.95 219.71 265.91 C 218.93 264.07 218.41 262.14 218.70 260.12 C 220.19 261.22 221.54 262.51 222.82 263.86 C 222.37 262.64 221.94 261.43 221.52 260.21 C 223.06 260.23 224.45 260.95 225.84 261.54 C 222.21 256.32 225.71 250.14 228.05 245.18 C 233.02 236.89 236.53 227.58 237.36 217.90 C 238.03 212.67 237.65 207.07 240.11 202.25 C 241.62 199.02 246.03 199.44 248.84 200.52 C 250.21 199.24 253.27 198.28 252.32 195.92 C 252.40 192.20 248.67 190.66 247.11 187.77 C 244.17 181.90 235.93 178.17 229.92 181.59 C 227.55 179.83 225.10 177.68 221.91 178.15 Z" />
+                        </g>
+                        <g id="#002914c9">
+                            <path fill="#002914" opacity="0.79"
+                                d=" M 190.03 150.26 C 192.04 150.16 194.05 150.09 196.06 149.91 C 194.51 150.51 192.89 150.92 191.29 151.35 C 191.29 152.00 191.28 153.31 191.27 153.96 L 190.10 153.50 C 190.06 152.42 190.03 151.34 190.03 150.26 Z" />
+                        </g>
+                        <g id="#002713b5">
+                            <path fill="#002713" opacity="0.71"
+                                d=" M 203.89 151.62 C 206.48 151.05 209.25 149.52 211.90 150.68 C 209.27 151.20 206.58 152.30 203.89 151.62 Z" />
+                        </g>
+                        <g id="#008944fb">
+                            <path fill="#008944" opacity="1.00"
+                                d=" M 221.99 151.54 C 222.20 151.10 222.62 150.21 222.82 149.76 L 223.60 150.08 C 225.72 151.12 227.85 152.21 229.56 153.88 C 228.53 153.75 227.50 153.59 226.48 153.41 C 224.97 152.81 223.48 152.17 221.99 151.54 Z" />
+                        </g>
+                        <g id="#00391cf8">
+                            <path fill="#00391c" opacity="0.97"
+                                d=" M 223.60 150.08 C 226.54 150.94 229.51 151.74 232.45 152.60 C 231.99 153.19 231.08 154.38 230.62 154.98 C 229.09 154.91 227.57 154.92 226.04 154.93 C 226.37 155.23 227.04 155.81 227.37 156.11 C 225.51 156.85 223.56 158.08 221.52 157.16 C 218.13 155.97 214.61 157.03 211.26 157.80 C 209.04 154.24 203.93 156.51 200.67 157.20 C 201.02 156.69 201.74 155.67 202.09 155.16 C 198.48 154.35 194.73 153.83 191.45 152.00 C 194.28 152.21 197.08 152.69 199.87 153.24 C 199.87 152.64 199.88 151.46 199.88 150.86 C 202.15 154.16 206.18 154.65 209.84 155.05 C 209.69 154.52 209.39 153.46 209.24 152.93 C 213.48 155.65 218.78 155.26 223.52 154.38 C 224.51 154.10 225.50 153.78 226.48 153.41 C 227.50 153.59 228.53 153.75 229.56 153.88 C 227.85 152.21 225.72 151.12 223.60 150.08 Z" />
+                        </g>
+                        <g id="#00361bec">
+                            <path fill="#00361b" opacity="0.93"
+                                d=" M 293.56 152.24 C 296.45 151.43 299.30 150.50 302.15 149.55 C 302.44 150.20 303.04 151.50 303.33 152.16 C 303.98 152.22 305.28 152.35 305.92 152.42 C 304.24 153.09 302.62 153.90 301.01 154.72 C 305.95 154.80 311.84 156.36 315.72 152.35 C 315.55 153.20 315.37 154.06 315.21 154.92 C 318.85 154.45 322.88 154.17 325.10 150.80 C 325.10 151.41 325.10 152.63 325.10 153.23 C 327.87 152.78 330.63 152.28 333.40 151.77 C 331.94 151.12 330.49 150.45 329.05 149.77 C 330.88 150.00 332.74 150.08 334.55 150.43 C 336.74 153.06 333.02 154.56 330.94 155.05 C 331.35 154.50 332.17 153.40 332.58 152.85 C 329.19 153.46 325.85 154.33 322.57 155.40 C 323.02 155.81 323.91 156.61 324.35 157.01 C 320.98 155.91 317.43 155.81 313.92 156.02 C 314.10 156.52 314.46 157.53 314.64 158.03 C 313.15 157.56 311.66 157.05 310.14 156.71 C 306.95 155.99 303.61 155.94 300.46 156.87 C 300.03 156.68 299.18 156.30 298.76 156.11 C 297.19 155.69 295.57 155.55 293.96 155.53 C 293.81 154.43 293.69 153.34 293.56 152.24 M 297.23 152.86 C 298.62 153.42 301.40 152.76 301.64 151.15 C 300.23 150.62 297.55 151.30 297.23 152.86 Z" />
+                        </g>
+                        <g id="#006d37eb">
+                            <path fill="#006d37" opacity="0.92"
+                                d=" M 290.57 153.08 C 291.57 152.80 292.56 152.52 293.56 152.24 C 293.69 153.34 293.81 154.43 293.96 155.53 C 293.45 155.62 292.42 155.81 291.91 155.91 C 291.46 156.00 290.56 156.20 290.11 156.29 C 290.24 155.22 290.39 154.14 290.57 153.08 Z" />
+                        </g>
+                        <g id="#3d3500bf">
+                            <path fill="#3d3500" opacity="0.75"
+                                d=" M 173.59 153.02 C 175.96 153.69 178.28 154.63 180.11 156.33 C 177.74 155.65 175.54 154.52 173.59 153.02 Z" />
+                        </g>
+                        <g id="#00793dfa">
+                            <path fill="#00793d" opacity="0.98"
+                                d=" M 232.45 152.60 C 232.90 152.73 233.80 153.00 234.25 153.14 C 234.56 154.21 234.83 155.29 235.05 156.39 C 233.59 155.87 232.12 155.39 230.62 154.98 C 231.08 154.38 231.99 153.19 232.45 152.60 Z" />
+                        </g>
+                        <g id="#292400a0">
+                            <path fill="#292400" opacity="0.63"
+                                d=" M 344.83 156.28 C 346.76 154.70 348.93 153.47 351.41 152.99 C 349.42 154.46 347.20 155.57 344.83 156.28 Z" />
+                        </g>
+                        <g id="#00924afe">
+                            <path fill="#00924a" opacity="1.00"
+                                d=" M 285.98 154.16 C 286.44 154.02 287.37 153.74 287.84 153.60 C 291.43 155.69 284.95 157.77 285.98 154.16 Z" />
+                        </g>
+                        <g id="#010f078f">
+                            <path fill="#010f07" opacity="0.56"
+                                d=" M 226.04 154.93 C 227.57 154.92 229.09 154.91 230.62 154.98 C 232.12 155.39 233.59 155.87 235.05 156.39 C 235.14 156.79 235.32 157.60 235.41 158.00 L 234.11 158.39 C 233.27 158.11 232.45 157.81 231.64 157.48 C 230.28 156.83 228.88 156.26 227.37 156.11 C 227.04 155.81 226.37 155.23 226.04 154.93 Z" />
+                        </g>
+                        <g id="#10140381">
+                            <path fill="#101403" opacity="0.51"
+                                d=" M 290.11 156.29 C 290.56 156.20 291.46 156.00 291.91 155.91 C 292.35 156.11 293.24 156.51 293.68 156.72 C 292.77 157.21 291.86 157.69 290.94 158.16 C 289.85 157.89 288.77 157.60 287.70 157.29 C 288.30 157.04 289.51 156.54 290.11 156.29 Z" />
+                        </g>
+                        <g id="#006b36fe">
+                            <path fill="#006b36" opacity="1.00"
+                                d=" M 300.46 156.87 C 303.61 155.94 306.95 155.99 310.14 156.71 C 308.11 156.63 306.08 156.67 304.06 156.71 L 303.94 158.15 C 303.77 158.33 303.44 158.69 303.27 158.87 C 302.34 158.19 301.40 157.52 300.46 156.87 Z" />
+                        </g>
+                        <g id="#00371bc6">
+                            <path fill="#00371b" opacity="0.78"
+                                d=" M 325.05 159.25 C 326.20 158.01 327.30 156.68 328.81 155.84 C 327.87 157.23 327.38 159.11 325.92 160.03 C 323.19 160.13 320.71 158.35 317.93 158.71 L 318.63 157.98 C 320.85 157.83 322.97 158.57 325.05 159.25 Z" />
+                        </g>
+                        <g id="#274713fd">
+                            <path fill="#274713" opacity="1.00"
+                                d=" M 231.64 157.48 C 232.45 157.81 233.27 158.11 234.11 158.39 C 227.33 160.32 220.31 162.20 213.20 161.74 L 214.81 161.06 C 216.64 160.91 218.47 160.79 220.31 160.66 C 217.59 159.99 214.90 159.20 212.32 158.11 C 218.78 157.90 225.55 160.74 231.64 157.48 Z" />
+                        </g>
+                        <g id="#2d2a01b8">
+                            <path fill="#2d2a01" opacity="0.72"
+                                d=" M 316.09 160.66 C 325.39 162.50 334.42 158.89 343.35 156.90 C 331.11 162.82 316.86 163.02 303.63 161.20 L 304.43 161.18 C 306.88 161.17 309.44 161.29 311.69 160.14 C 312.36 161.73 314.70 162.36 315.84 160.90 L 316.09 160.66 Z" />
+                        </g>
+                        <g id="#184016ff">
+                            <path fill="#184016" opacity="1.00"
+                                d=" M 293.36 158.83 C 296.72 157.72 300.00 160.49 303.27 158.87 C 303.44 158.69 303.77 158.33 303.94 158.15 C 306.33 158.91 308.80 158.43 311.17 157.82 L 311.29 158.66 C 308.94 159.33 306.66 160.21 304.43 161.18 L 303.63 161.20 C 300.12 160.86 296.68 160.01 293.36 158.83 Z" />
+                        </g>
+                        <g id="#006431ff">
+                            <path fill="#006431" opacity="1.00"
+                                d=" M 316.51 172.69 C 318.28 173.54 319.96 174.59 321.46 175.87 C 320.16 176.95 319.98 179.06 321.75 179.77 C 321.90 178.98 322.19 177.39 322.33 176.60 L 323.18 177.06 L 323.37 178.16 C 323.32 179.88 322.02 182.63 323.77 183.75 C 324.58 182.18 324.18 180.30 324.18 178.60 C 326.69 181.65 326.30 185.85 326.15 189.53 L 326.14 190.42 C 323.02 188.63 319.60 186.92 317.85 183.60 C 319.26 184.17 320.69 184.70 322.13 185.23 C 321.23 183.24 320.59 181.01 318.89 179.52 C 318.40 180.01 317.43 180.97 316.95 181.45 C 316.39 178.56 316.22 175.62 316.51 172.69 Z" />
+                        </g>
+                        <g id="#05954dff">
+                            <path fill="#05954d" opacity="1.00"
+                                d=" M 321.46 175.87 L 321.99 175.94 L 322.33 176.60 C 322.19 177.39 321.90 178.98 321.75 179.77 C 319.98 179.06 320.16 176.95 321.46 175.87 Z" />
+                        </g>
+                        <g id="#06904bff">
+                            <path fill="#06904b" opacity="1.00"
+                                d=" M 336.66 177.28 C 336.76 178.96 336.87 180.64 337.00 182.32 C 337.02 182.68 337.07 183.41 337.09 183.77 L 336.48 183.93 C 334.87 184.35 333.26 184.76 331.65 185.16 C 332.64 184.27 333.65 183.38 334.65 182.50 C 334.61 182.21 334.52 181.64 334.47 181.36 C 335.21 180.00 335.93 178.64 336.66 177.28 Z" />
+                        </g>
+                        <g id="#5f3c0bff">
+                            <path fill="#5f3c0b" opacity="1.00"
+                                d=" M 221.91 178.15 C 225.10 177.68 227.55 179.83 229.92 181.59 C 235.93 178.17 244.17 181.90 247.11 187.77 C 248.67 190.66 252.40 192.20 252.32 195.92 C 253.27 198.28 250.21 199.24 248.84 200.52 C 246.03 199.44 241.62 199.02 240.11 202.25 C 237.65 207.07 238.03 212.67 237.36 217.90 C 236.53 227.58 233.02 236.89 228.05 245.18 C 225.71 250.14 222.21 256.32 225.84 261.54 C 224.45 260.95 223.06 260.23 221.52 260.21 C 221.94 261.43 222.37 262.64 222.82 263.86 C 221.54 262.51 220.19 261.22 218.70 260.12 C 218.41 262.14 218.93 264.07 219.71 265.91 C 218.50 264.95 217.28 264.02 216.04 263.13 C 216.17 261.24 216.57 259.28 215.98 257.43 C 214.01 259.19 215.01 262.37 215.63 264.59 C 216.08 265.77 216.53 266.95 216.97 268.14 C 214.02 266.63 214.33 263.20 214.28 260.41 C 212.68 261.04 210.97 261.50 209.58 262.54 C 208.07 264.70 208.84 267.54 208.60 270.01 C 208.86 281.98 207.65 294.00 209.40 305.90 C 209.29 308.55 210.51 310.90 212.03 312.98 C 213.89 313.49 215.89 314.32 215.95 316.57 C 213.85 316.50 211.75 316.41 209.65 316.31 C 208.64 314.50 207.44 312.81 206.56 310.94 C 206.45 304.50 204.99 298.18 203.28 292.00 C 202.31 289.67 202.13 286.76 200.07 285.10 C 199.99 292.54 195.42 299.04 195.63 306.56 L 195.26 306.71 L 194.33 307.09 C 195.14 302.78 195.53 298.34 197.07 294.19 C 199.03 289.31 199.76 284.01 199.94 278.78 C 200.30 278.98 201.02 279.39 201.39 279.59 C 201.46 280.16 201.60 281.30 201.67 281.87 C 201.78 285.65 203.01 289.21 204.23 292.75 C 205.61 298.09 206.81 303.52 207.10 309.05 C 207.18 311.52 208.78 313.66 210.33 315.47 C 211.98 315.82 213.68 315.83 215.36 315.95 C 212.83 314.15 209.69 312.39 209.13 309.02 C 207.92 301.40 207.54 293.66 207.87 285.95 C 208.13 278.27 207.71 270.57 208.39 262.90 C 206.59 263.93 203.76 264.37 203.51 266.90 C 202.74 270.47 202.37 274.13 201.76 277.74 C 201.48 277.61 200.93 277.34 200.65 277.21 C 201.36 272.86 201.94 268.47 202.93 264.17 C 206.48 262.49 210.21 261.24 213.66 259.36 C 214.43 258.17 214.68 256.74 215.13 255.42 C 215.46 255.84 216.12 256.68 216.45 257.09 C 216.83 256.12 217.57 254.17 217.94 253.20 C 217.53 256.41 216.74 259.64 217.30 262.89 C 219.63 259.15 218.27 254.62 219.83 250.67 C 220.28 250.72 221.17 250.83 221.61 250.89 C 222.29 249.53 222.99 248.19 223.74 246.87 C 222.26 251.22 221.05 256.00 223.49 260.29 C 222.52 249.49 230.50 241.17 233.30 231.35 C 237.73 221.34 235.14 209.81 239.81 199.91 C 242.51 198.59 245.58 199.03 248.48 198.95 C 248.47 198.57 248.46 197.80 248.45 197.42 C 249.12 197.60 250.44 197.95 251.11 198.12 C 251.09 197.69 251.07 196.82 251.05 196.39 C 249.93 196.02 248.83 195.61 247.74 195.16 C 248.82 194.67 249.90 194.19 250.99 193.71 C 248.14 191.29 246.02 188.21 243.89 185.18 C 240.48 182.16 235.39 180.09 230.95 182.03 C 231.63 183.62 232.33 185.21 233.04 186.80 L 231.88 187.00 C 231.60 186.66 231.03 185.98 230.75 185.65 L 230.01 186.00 C 229.23 188.34 228.72 190.74 228.16 193.14 C 226.00 200.91 228.18 209.34 224.87 216.88 C 223.29 220.06 222.12 223.96 218.98 225.93 C 209.67 227.48 200.91 222.99 191.84 221.77 C 184.95 220.34 177.80 221.86 170.96 220.08 C 164.85 218.37 157.81 219.77 153.19 224.24 C 149.77 227.54 147.07 231.53 144.54 235.54 C 142.90 238.84 145.34 242.25 146.39 245.34 C 143.22 243.13 142.31 238.44 143.54 234.99 C 145.87 231.56 148.19 228.07 150.91 224.94 C 154.44 220.90 159.66 218.57 164.97 218.24 C 169.43 218.02 173.59 220.04 178.03 220.09 C 182.98 220.22 187.99 219.87 192.88 220.84 C 200.94 222.14 208.69 225.69 216.98 225.24 C 219.94 225.45 220.88 222.03 222.21 220.03 C 226.19 213.41 225.96 205.45 226.24 198.00 C 226.34 194.26 228.21 190.79 227.97 187.02 C 225.38 184.48 222.75 181.85 221.91 178.15 M 220.05 251.67 C 219.44 254.69 219.58 257.80 220.23 260.79 C 221.82 257.86 220.85 254.22 221.44 251.02 L 220.05 251.67 Z" />
+                        </g>
+                        <g id="#04a354ff">
+                            <path fill="#04a354" opacity="1.00"
+                                d=" M 323.37 178.16 L 323.79 178.07 L 324.18 178.60 C 324.18 180.30 324.58 182.18 323.77 183.75 C 322.02 182.63 323.32 179.88 323.37 178.16 Z" />
+                        </g>
+                        <g id="#0d914fff">
+                            <path fill="#0d914f" opacity="1.00"
+                                d=" M 316.95 181.45 C 317.43 180.97 318.40 180.01 318.89 179.52 C 320.59 181.01 321.23 183.24 322.13 185.23 C 320.69 184.70 319.26 184.17 317.85 183.60 C 317.48 182.91 317.17 182.20 316.95 181.45 Z" />
+                        </g>
+                        <g id="#d18219ff">
+                            <path fill="#d18219" opacity="1.00"
+                                d=" M 230.95 182.03 C 235.39 180.09 240.48 182.16 243.89 185.18 C 246.02 188.21 248.14 191.29 250.99 193.71 C 249.90 194.19 248.82 194.67 247.74 195.16 C 245.63 193.83 243.52 192.50 241.23 191.49 C 241.79 190.32 242.35 189.15 242.91 187.98 C 241.00 187.16 238.99 187.10 237.12 188.05 C 237.20 188.53 237.36 189.48 237.44 189.96 C 236.32 189.66 235.20 189.38 234.08 189.12 C 232.99 192.22 231.01 196.40 233.99 199.06 C 235.42 200.84 237.88 200.36 239.81 199.91 C 235.14 209.81 237.73 221.34 233.30 231.35 C 231.69 233.95 229.58 236.22 227.13 238.06 C 220.72 232.79 209.40 235.39 206.78 243.49 C 205.64 250.79 207.00 259.33 201.38 265.12 C 199.32 274.05 198.66 283.27 196.62 292.22 C 195.72 290.64 195.18 288.86 195.59 287.04 C 196.76 278.42 198.14 269.74 197.83 261.01 C 197.75 256.67 198.36 252.36 198.97 248.07 C 194.43 253.30 187.48 257.12 180.39 255.51 C 172.00 253.78 166.53 246.56 162.21 239.74 C 160.99 244.82 161.94 249.98 162.41 255.09 C 163.09 259.99 160.61 264.49 159.35 269.08 C 157.10 275.55 155.06 282.39 150.70 287.80 C 151.17 280.68 155.00 274.16 154.70 266.95 C 154.45 262.88 153.78 258.85 153.15 254.83 C 152.65 249.73 148.70 245.83 148.30 240.69 C 148.41 239.62 148.52 238.56 148.63 237.51 C 147.61 240.03 147.06 242.71 146.39 245.34 C 145.34 242.25 142.90 238.84 144.54 235.54 C 147.07 231.53 149.77 227.54 153.19 224.24 C 157.81 219.77 164.85 218.37 170.96 220.08 C 177.80 221.86 184.95 220.34 191.84 221.77 C 200.91 222.99 209.67 227.48 218.98 225.93 C 222.12 223.96 223.29 220.06 224.87 216.88 C 228.18 209.34 226.00 200.91 228.16 193.14 C 228.72 190.74 229.23 188.34 230.01 186.00 C 230.48 186.25 231.41 186.75 231.88 187.00 L 233.04 186.80 C 232.33 185.21 231.63 183.62 230.95 182.03 Z" />
+                        </g>
+                        <g id="#671110ff">
+                            <path fill="#671110" opacity="1.00"
+                                d=" M 58.28 226.21 C 61.81 211.34 64.99 196.39 68.61 181.54 C 68.70 182.38 68.87 184.06 68.96 184.90 C 65.94 199.78 62.10 214.51 59.02 229.39 C 64.48 225.46 71.02 221.97 77.98 223.20 C 87.50 224.38 95.45 230.20 102.38 236.42 C 101.53 226.80 99.35 217.29 99.56 207.59 L 99.94 207.99 C 100.99 208.99 102.09 209.95 103.20 210.89 C 102.61 210.85 101.43 210.77 100.84 210.73 C 101.05 220.63 103.15 230.35 104.22 240.16 C 96.50 231.99 86.67 224.53 74.99 224.07 C 67.81 224.07 61.77 228.45 57.02 233.42 C 57.20 230.98 57.71 228.58 58.28 226.21 Z" />
+                        </g>
+                        <g id="#637161ff">
+                            <path fill="#637161" opacity="1.00"
+                                d=" M 328.00 191.21 C 328.15 188.06 327.49 184.76 328.57 181.72 C 328.58 183.66 328.64 185.60 328.73 187.54 C 328.76 187.91 328.81 188.65 328.84 189.02 L 329.84 189.50 C 328.22 191.07 327.00 193.71 328.92 195.61 L 328.74 195.86 C 328.72 196.68 328.67 198.33 328.64 199.16 C 328.23 198.03 327.77 196.93 327.31 195.83 C 326.86 196.93 326.43 198.03 326.02 199.14 C 326.07 198.01 325.95 196.92 325.65 195.86 L 325.37 195.42 C 327.35 194.28 326.52 192.18 326.14 190.42 L 326.15 189.53 C 326.61 189.95 327.54 190.79 328.00 191.21 Z" />
+                        </g>
+                        <g id="#947245ff">
+                            <path fill="#947245" opacity="1.00"
+                                d=" M 230.01 186.00 L 230.75 185.65 C 231.03 185.98 231.60 186.66 231.88 187.00 C 231.41 186.75 230.48 186.25 230.01 186.00 Z" />
+                            <path fill="#947245" opacity="1.00"
+                                d=" M 327.31 195.83 C 327.77 196.93 328.23 198.03 328.64 199.16 C 330.50 206.52 328.98 214.30 331.21 221.56 C 331.33 221.99 331.58 222.85 331.71 223.28 C 332.29 222.93 333.45 222.23 334.03 221.88 C 337.03 220.58 339.93 218.97 342.34 216.72 L 342.55 216.56 C 345.38 215.26 347.94 213.49 350.55 211.80 C 351.06 211.39 351.56 210.96 352.05 210.52 C 354.93 207.97 358.34 205.93 360.50 202.66 L 360.65 203.47 C 360.75 203.90 360.93 204.77 361.02 205.20 L 361.08 205.40 C 358.25 206.51 356.68 209.23 354.52 211.19 C 353.28 212.27 352.12 213.44 350.99 214.63 C 349.71 216.05 348.26 217.29 346.65 218.31 C 345.84 218.85 345.06 219.43 344.30 220.03 C 341.76 222.18 338.88 223.85 336.05 225.55 C 335.65 225.79 335.26 226.05 334.89 226.33 C 332.57 227.71 331.45 230.34 331.65 232.99 C 331.66 242.32 332.01 251.66 331.97 261.00 C 332.06 262.89 332.67 266.17 335.22 265.89 C 336.12 265.96 336.97 265.79 337.75 265.37 C 340.05 264.05 342.32 262.66 344.48 261.11 C 344.71 260.95 345.16 260.63 345.39 260.47 C 348.54 259.10 351.49 257.32 354.46 255.58 C 355.22 255.17 355.98 254.75 356.74 254.33 C 358.89 253.16 360.93 251.69 363.36 251.14 L 364.23 250.88 L 363.38 252.28 C 363.32 252.36 363.21 252.54 363.16 252.63 C 361.85 253.91 360.45 255.13 358.85 256.01 C 357.99 256.48 357.14 256.94 356.28 257.39 C 356.21 257.93 356.07 259.02 356.00 259.56 C 352.63 260.23 349.96 262.63 347.12 264.42 L 346.81 265.39 L 346.88 265.79 C 346.50 265.72 345.74 265.59 345.37 265.52 C 342.39 266.98 339.49 268.75 337.33 271.31 C 334.84 273.50 332.52 276.42 332.80 279.96 C 332.83 289.64 332.69 299.33 332.91 309.01 C 332.88 313.76 335.09 318.07 336.63 322.45 C 330.42 322.96 324.18 322.60 317.96 322.66 C 318.90 319.44 320.32 316.39 321.22 313.17 C 322.98 306.92 322.19 300.37 322.34 293.97 C 322.14 288.66 322.79 283.29 321.95 278.02 C 320.68 275.83 319.82 272.45 317.15 271.76 L 315.92 271.82 C 316.20 271.48 316.77 270.81 317.06 270.48 C 314.68 268.81 312.25 267.22 309.85 265.61 C 309.20 265.20 308.55 264.81 307.89 264.44 C 305.00 262.91 302.21 261.18 299.49 259.37 C 299.34 259.27 299.04 259.06 298.89 258.96 C 296.24 257.13 293.85 254.97 291.46 252.83 C 291.79 252.55 292.47 251.99 292.80 251.71 C 295.17 252.85 297.45 254.18 299.70 255.54 C 300.33 255.95 300.96 256.34 301.61 256.73 C 304.05 257.95 306.49 259.20 308.77 260.71 C 309.40 261.11 310.03 261.50 310.68 261.88 C 313.95 263.62 317.08 265.95 320.94 266.05 C 323.32 262.08 322.34 257.31 322.56 252.93 C 322.93 245.94 323.19 238.94 322.97 231.95 C 322.91 229.51 321.38 227.37 319.21 226.34 C 319.07 226.26 318.80 226.08 318.66 225.99 C 315.85 223.92 312.90 222.08 310.01 220.14 L 309.65 219.89 C 307.09 218.02 304.67 215.95 302.48 213.66 C 302.12 213.31 301.76 212.96 301.41 212.63 C 300.11 211.38 298.73 210.19 297.67 208.74 C 297.53 208.00 297.41 207.26 297.31 206.52 C 299.04 207.72 300.76 208.94 302.50 210.14 C 302.82 210.41 303.46 210.95 303.78 211.22 C 306.37 213.47 309.33 215.25 312.27 217.01 L 312.56 217.22 C 315.16 219.01 317.74 220.87 320.62 222.19 C 320.87 222.29 321.37 222.48 321.62 222.58 L 321.84 222.46 C 323.22 221.91 323.79 220.34 324.04 219.00 C 324.85 212.42 324.40 205.59 326.02 199.14 C 326.43 198.03 326.86 196.93 327.31 195.83 Z" />
+                            <path fill="#947245" opacity="1.00"
+                                d=" M 89.57 350.72 C 89.84 350.91 90.38 351.29 90.65 351.49 C 89.59 359.33 91.75 367.18 90.77 375.00 C 90.36 376.84 88.43 376.94 86.90 377.19 C 87.91 376.40 88.93 375.64 89.95 374.88 C 90.32 366.81 88.72 358.79 89.57 350.72 Z" />
+                            <path fill="#947245" opacity="1.00"
+                                d=" M 434.36 351.58 C 434.63 351.38 435.17 351.00 435.43 350.80 C 436.19 358.26 434.85 365.67 435.01 373.12 C 434.60 375.16 436.70 375.90 437.93 377.02 C 436.38 376.90 434.58 376.76 434.19 374.93 C 433.32 367.16 435.32 359.37 434.36 351.58 Z" />
+                        </g>
+                        <g id="#00763bff">
+                            <path fill="#00763b" opacity="1.00"
+                                d=" M 283.01 185.82 C 287.41 187.81 292.42 190.69 293.18 195.96 C 293.73 199.79 293.38 204.34 297.31 206.52 C 297.41 207.26 297.53 208.00 297.67 208.74 C 296.36 206.78 294.72 204.92 292.13 206.01 C 291.59 206.05 290.50 206.13 289.95 206.17 C 290.15 205.73 290.55 204.85 290.75 204.41 C 291.97 204.70 293.20 204.95 294.44 205.16 C 293.01 201.32 288.16 201.24 285.92 198.13 C 283.10 194.69 283.00 190.05 283.01 185.82 M 288.19 190.41 C 287.34 191.66 287.56 192.43 288.85 192.71 C 289.69 191.45 289.47 190.68 288.19 190.41 Z" />
+                            <path fill="#00763b" opacity="1.00"
+                                d=" M 350.78 197.44 C 352.08 194.42 354.39 192.03 356.81 189.87 C 357.86 193.75 359.16 197.92 357.78 201.90 C 357.01 204.58 355.04 206.66 352.83 208.25 C 353.32 204.28 354.66 200.49 355.45 196.58 C 353.40 199.38 353.81 203.39 351.09 205.75 C 350.82 202.99 350.71 200.21 350.78 197.44 Z" />
+                            <path fill="#00763b" opacity="1.00"
+                                d=" M 343.13 253.07 C 342.91 248.00 346.22 243.56 350.09 240.64 C 350.52 242.16 350.92 243.68 351.10 245.26 C 351.33 247.54 351.36 249.84 351.16 252.13 C 350.80 253.03 350.43 253.92 350.04 254.82 C 348.48 254.86 347.75 255.65 347.86 257.19 C 347.04 258.29 346.21 259.37 345.39 260.47 C 345.16 260.63 344.71 260.95 344.48 261.11 C 344.55 258.35 343.50 255.76 343.13 253.07 Z" />
+                        </g>
+                        <g id="#007d3fff">
+                            <path fill="#007d3f" opacity="1.00"
+                                d=" M 361.92 193.82 C 363.70 189.75 367.79 187.45 371.72 185.86 C 371.63 190.93 371.15 197.28 366.27 200.12 C 365.63 200.18 364.36 200.29 363.73 200.34 C 363.69 199.75 363.61 198.58 363.57 197.99 C 363.34 198.63 362.87 199.89 362.64 200.53 C 361.77 198.39 361.72 196.08 361.92 193.82 Z" />
+                        </g>
+                        <g id="#6b1414ff">
+                            <path fill="#6b1414" opacity="1.00"
+                                d=" M 456.23 185.05 L 457.19 185.86 C 460.14 195.98 462.01 206.40 464.51 216.64 C 465.63 222.14 467.39 227.53 467.99 233.14 L 467.25 232.96 C 462.23 226.98 454.33 222.90 446.40 224.42 C 436.16 226.13 427.74 232.89 420.77 240.20 C 421.73 230.37 424.06 220.66 424.07 210.74 C 422.04 212.04 419.97 213.30 417.69 214.11 C 420.05 211.82 423.24 210.31 425.03 207.50 L 425.60 206.48 C 425.63 216.55 423.69 226.48 422.59 236.46 C 430.16 229.50 439.36 223.19 450.01 222.94 C 456.01 222.87 461.25 226.10 466.01 229.40 C 462.92 214.58 458.93 199.94 456.23 185.05 Z" />
+                        </g>
+                        <g id="#000000ff">
+                            <path fill="#000000" opacity="1.00"
+                                d=" M 237.12 188.05 C 238.99 187.10 241.00 187.16 242.91 187.98 C 242.35 189.15 241.79 190.32 241.23 191.49 C 239.98 190.95 238.70 190.46 237.44 189.96 C 237.36 189.48 237.20 188.53 237.12 188.05 Z" />
+                        </g>
+                        <g id="#009148ff">
+                            <path fill="#009148" opacity="1.00"
+                                d=" M 306.63 190.11 C 310.75 188.62 315.63 187.32 319.62 189.88 C 320.47 191.20 321.29 192.55 322.12 193.89 C 321.65 193.97 320.72 194.13 320.25 194.21 C 320.93 194.98 321.61 195.75 322.30 196.52 C 316.15 199.17 309.92 195.24 306.63 190.11 M 310.43 191.18 C 311.14 192.60 314.08 193.25 315.65 192.69 C 315.21 191.00 311.96 190.43 310.43 191.18 M 317.25 193.02 C 317.53 196.28 320.25 191.47 317.25 193.02 Z" />
+                        </g>
+                        <g id="#008241ff">
+                            <path fill="#008241" opacity="1.00"
+                                d=" M 331.28 193.28 C 332.86 191.47 334.58 189.56 337.02 188.97 C 340.68 187.60 344.53 189.06 348.07 190.14 C 346.16 192.47 343.97 194.54 341.52 196.29 C 339.04 194.34 336.19 192.91 332.98 193.76 C 332.55 193.64 331.71 193.40 331.28 193.28 M 339.27 192.02 C 339.40 195.29 342.32 190.52 339.27 192.02 Z" />
+                        </g>
+                        <g id="#356e52ff">
+                            <path fill="#356e52" opacity="1.00"
+                                d=" M 319.62 189.88 C 321.90 191.30 323.67 193.37 325.37 195.42 L 325.65 195.86 C 324.52 196.06 323.41 196.28 322.30 196.52 C 321.61 195.75 320.93 194.98 320.25 194.21 C 320.72 194.13 321.65 193.97 322.12 193.89 C 321.29 192.55 320.47 191.20 319.62 189.88 Z" />
+                        </g>
+                        <g id="#006a35ff">
+                            <path fill="#006a35" opacity="1.00"
+                                d=" M 297.77 189.93 C 298.72 190.96 300.20 191.68 300.68 193.08 C 300.42 196.39 301.32 199.60 302.72 202.58 C 302.96 200.69 303.23 198.82 303.61 196.97 L 303.97 198.85 C 304.13 200.38 304.24 201.93 304.34 203.48 C 303.94 205.39 303.50 207.31 302.97 209.20 C 303.17 209.70 303.58 210.71 303.78 211.22 C 303.46 210.95 302.82 210.41 302.50 210.14 C 300.87 207.00 297.46 205.05 296.58 201.50 C 295.59 197.63 296.59 193.63 297.77 189.93 M 297.32 195.24 C 297.27 197.09 297.20 198.94 297.11 200.80 C 298.10 201.78 299.10 202.74 300.11 203.71 C 299.87 202.25 299.67 200.81 299.53 199.36 C 298.44 198.22 298.43 196.66 298.48 195.20 C 298.19 195.21 297.61 195.23 297.32 195.24 Z" />
+                        </g>
+                        <g id="#00562bff">
+                            <path fill="#00562b" opacity="1.00"
+                                d=" M 310.43 191.18 C 311.96 190.43 315.21 191.00 315.65 192.69 C 314.08 193.25 311.14 192.60 310.43 191.18 Z" />
+                        </g>
+                        <g id="#003f20ff">
+                            <path fill="#003f20" opacity="1.00"
+                                d=" M 339.27 192.02 C 342.32 190.52 339.40 195.29 339.27 192.02 Z" />
+                        </g>
+                        <g id="#003d1eff">
+                            <path fill="#003d1e" opacity="1.00"
+                                d=" M 317.25 193.02 C 320.25 191.47 317.53 196.28 317.25 193.02 Z" />
+                        </g>
+                        <g id="#189356ff">
+                            <path fill="#189356" opacity="1.00"
+                                d=" M 302.72 202.58 C 301.32 199.60 300.42 196.39 300.68 193.08 C 301.95 194.13 302.86 195.51 303.61 196.97 C 303.23 198.82 302.96 200.69 302.72 202.58 Z" />
+                        </g>
+                        <g id="#286346ff">
+                            <path fill="#286346" opacity="1.00"
+                                d=" M 360.65 203.47 C 361.16 200.26 360.53 196.84 361.92 193.82 C 361.72 196.08 361.77 198.39 362.64 200.53 C 362.87 199.89 363.34 198.63 363.57 197.99 C 363.61 198.58 363.69 199.75 363.73 200.34 C 364.36 200.29 365.63 200.18 366.27 200.12 C 364.40 201.25 362.50 202.31 360.65 203.47 Z" />
+                        </g>
+                        <g id="#00753bff">
+                            <path fill="#00753b" opacity="1.00"
+                                d=" M 341.34 204.22 C 342.63 200.99 344.96 198.26 347.75 196.23 C 348.70 199.98 349.59 203.94 348.73 207.80 C 347.81 211.42 344.45 213.51 342.55 216.56 L 342.34 216.72 C 341.73 212.60 339.97 208.37 341.34 204.22 M 342.23 205.27 C 340.84 208.36 345.50 205.35 342.23 205.27 M 344.10 207.24 C 342.59 210.28 347.37 207.37 344.10 207.24 Z" />
+                            <path fill="#00753b" opacity="1.00"
+                                d=" M 354.24 240.57 C 355.92 238.57 357.59 236.56 359.56 234.83 C 360.68 238.47 361.38 242.31 360.78 246.11 C 360.13 249.18 357.67 251.33 355.77 253.65 C 356.01 253.82 356.50 254.16 356.74 254.33 C 355.98 254.75 355.22 255.17 354.46 255.58 C 353.80 252.88 353.14 250.17 352.93 247.39 C 352.94 246.88 352.97 245.84 352.98 245.33 C 353.11 244.60 353.38 243.14 353.52 242.41 C 353.77 244.61 354.44 246.74 355.60 248.64 C 355.75 247.50 356.04 245.21 356.19 244.07 C 356.71 245.51 357.24 246.97 357.76 248.42 C 360.40 246.01 359.71 242.29 359.74 239.09 C 359.36 239.75 358.98 240.41 358.61 241.08 C 358.51 242.23 358.36 243.37 358.22 244.52 C 356.99 243.10 355.70 241.74 354.24 240.57 Z" />
+                            <path fill="#00753b" opacity="1.00"
+                                d=" M 298.89 258.96 C 299.04 259.06 299.34 259.27 299.49 259.37 C 296.47 262.03 297.40 266.70 294.75 269.61 C 292.16 272.85 287.95 274.00 284.09 274.88 C 285.02 270.81 285.96 266.21 289.42 263.46 C 292.15 261.07 296.29 261.58 298.89 258.96 Z" />
+                            <path fill="#00753b" opacity="1.00"
+                                d=" M 346.81 265.39 C 349.88 267.03 353.79 267.03 356.28 269.69 C 359.18 272.47 359.98 276.54 360.97 280.26 C 356.50 279.76 351.59 277.97 349.34 273.79 C 348.12 271.26 347.58 268.48 346.88 265.79 L 346.81 265.39 Z" />
+                        </g>
+                        <g id="#216241ff">
+                            <path fill="#216241" opacity="1.00"
+                                d=" M 351.09 205.75 C 353.81 203.39 353.40 199.38 355.45 196.58 C 354.66 200.49 353.32 204.28 352.83 208.25 C 352.78 208.57 352.68 209.19 352.63 209.50 L 352.05 210.52 C 351.56 210.96 351.06 211.39 350.55 211.80 C 352.36 207.12 348.17 202.07 350.78 197.44 C 350.71 200.21 350.82 202.99 351.09 205.75 Z" />
+                        </g>
+                        <g id="#789687ff">
+                            <path fill="#789687" opacity="1.00"
+                                d=" M 303.97 198.85 C 304.64 199.68 305.30 200.51 305.96 201.36 L 305.92 202.11 C 305.82 203.89 305.72 205.67 305.67 207.46 C 305.19 206.14 304.74 204.82 304.34 203.48 C 304.24 201.93 304.13 200.38 303.97 198.85 Z" />
+                        </g>
+                        <g id="#008040ff">
+                            <path fill="#008040" opacity="1.00"
+                                d=" M 273.88 208.69 C 277.78 203.76 285.00 200.53 290.75 204.41 C 290.55 204.85 290.15 205.73 289.95 206.17 C 290.50 206.13 291.59 206.05 292.13 206.01 C 290.03 208.42 287.42 210.87 284.05 211.06 C 280.48 211.47 277.07 210.12 273.88 208.69 M 284.35 206.35 C 284.74 207.66 288.37 207.66 288.72 206.22 C 287.44 205.42 285.62 205.65 284.35 206.35 Z" />
+                            <path fill="#008040" opacity="1.00"
+                                d=" M 269.48 241.16 C 274.89 239.58 282.32 240.30 284.90 246.00 C 284.83 246.64 284.70 247.93 284.63 248.57 L 284.16 248.82 L 283.95 248.01 L 283.74 247.23 C 283.31 247.14 282.45 246.97 282.02 246.88 C 279.87 247.12 277.74 247.46 275.61 247.78 L 274.87 247.69 C 272.37 246.28 270.97 243.51 269.48 241.16 Z" />
+                        </g>
+                        <g id="#007e3eff">
+                            <path fill="#007e3e" opacity="1.00"
+                                d=" M 316.12 202.54 C 318.71 204.43 320.75 206.97 322.17 209.84 C 322.16 212.47 322.01 215.10 321.76 217.73 C 319.23 215.52 319.08 211.96 318.22 208.95 C 318.42 211.41 318.60 213.88 318.78 216.35 C 319.20 217.26 319.60 218.17 320.01 219.10 L 318.70 219.43 C 313.36 215.53 314.07 208.05 316.12 202.54 Z" />
+                        </g>
+                        <g id="#007c3dff">
+                            <path fill="#007c3d" opacity="1.00"
+                                d=" M 332.55 219.49 C 329.70 213.31 333.00 206.01 338.55 202.66 C 339.58 206.30 340.42 210.16 339.58 213.92 C 338.80 216.89 336.60 219.18 334.22 220.98 C 334.35 219.42 334.61 217.88 334.89 216.34 C 334.14 217.41 333.34 218.45 332.55 219.49 M 338.39 208.90 C 337.65 210.10 336.92 211.31 336.19 212.51 C 336.38 212.61 336.77 212.81 336.96 212.90 C 336.57 213.99 336.23 215.08 335.92 216.19 C 338.74 214.74 339.16 211.72 338.39 208.90 Z" />
+                        </g>
+                        <g id="#009d4eff">
+                            <path fill="#009d4e" opacity="1.00"
+                                d=" M 365.95 204.41 C 368.13 204.69 370.35 204.22 372.51 204.71 C 370.35 205.70 367.80 206.29 365.95 204.41 Z" />
+                        </g>
+                        <g id="#004924ff">
+                            <path fill="#004924" opacity="1.00"
+                                d=" M 284.35 206.35 C 285.62 205.65 287.44 205.42 288.72 206.22 C 288.37 207.66 284.74 207.66 284.35 206.35 Z" />
+                        </g>
+                        <g id="#1d6340ff">
+                            <path fill="#1d6340" opacity="1.00"
+                                d=" M 318.78 216.35 C 318.60 213.88 318.42 211.41 318.22 208.95 C 319.08 211.96 319.23 215.52 321.76 217.73 C 322.01 215.10 322.16 212.47 322.17 209.84 C 324.12 213.94 322.00 218.26 321.84 222.46 L 321.62 222.58 C 321.37 222.48 320.87 222.29 320.62 222.19 C 319.99 221.26 319.35 220.34 318.70 219.43 L 320.01 219.10 C 319.60 218.17 319.20 217.26 318.78 216.35 Z" />
+                        </g>
+                        <g id="#009349ff">
+                            <path fill="#009349" opacity="1.00"
+                                d=" M 338.39 208.90 C 339.16 211.72 338.74 214.74 335.92 216.19 C 336.23 215.08 336.57 213.99 336.96 212.90 C 336.77 212.81 336.38 212.61 336.19 212.51 C 336.92 211.31 337.65 210.10 338.39 208.90 Z" />
+                        </g>
+                        <g id="#006532ff">
+                            <path fill="#006532" opacity="1.00"
+                                d=" M 301.41 212.63 C 301.76 212.96 302.12 213.31 302.48 213.66 C 299.91 213.65 299.32 216.73 297.96 218.37 C 298.00 217.79 298.09 216.62 298.14 216.04 C 294.86 218.64 291.01 220.34 287.56 222.69 C 289.45 222.78 291.34 222.86 293.24 222.93 C 290.26 224.28 286.94 223.90 283.77 224.00 C 284.34 222.79 284.93 221.59 285.52 220.39 C 288.17 221.34 290.45 219.05 292.53 217.79 C 290.71 217.80 288.89 217.82 287.07 217.95 C 287.60 217.19 288.25 216.70 289.02 216.48 C 290.71 216.69 293.77 218.14 294.67 216.18 C 293.11 215.17 291.11 215.83 289.43 216.04 C 292.45 212.30 297.86 215.16 301.41 212.63 Z" />
+                        </g>
+                        <g id="#04a353ff">
+                            <path fill="#04a353" opacity="1.00"
+                                d=" M 289.02 216.48 L 289.43 216.04 C 291.11 215.83 293.11 215.17 294.67 216.18 C 293.77 218.14 290.71 216.69 289.02 216.48 Z" />
+                        </g>
+                        <g id="#008844ff">
+                            <path fill="#008844" opacity="1.00"
+                                d=" M 287.56 222.69 C 291.01 220.34 294.86 218.64 298.14 216.04 C 298.09 216.62 298.00 217.79 297.96 218.37 C 297.49 220.45 295.33 221.52 293.94 222.96 L 293.24 222.93 C 291.34 222.86 289.45 222.78 287.56 222.69 Z" />
+                            <path fill="#008844" opacity="1.00"
+                                d=" M 294.46 236.55 C 294.79 236.01 295.13 235.48 295.48 234.95 C 298.61 238.29 302.11 242.13 301.91 247.05 C 301.98 250.28 299.21 253.82 301.61 256.73 C 300.96 256.34 300.33 255.95 299.70 255.54 C 299.36 254.82 298.67 253.37 298.32 252.65 L 298.31 252.56 C 297.50 247.14 296.14 241.76 294.46 236.55 Z" />
+                        </g>
+                        <g id="#068c49ff">
+                            <path fill="#068c49" opacity="1.00"
+                                d=" M 287.07 217.95 C 288.89 217.82 290.71 217.80 292.53 217.79 C 290.45 219.05 288.17 221.34 285.52 220.39 C 285.91 219.78 286.69 218.56 287.07 217.95 Z" />
+                        </g>
+                        <g id="#007039ff">
+                            <path fill="#007039" opacity="1.00"
+                                d=" M 344.30 220.03 C 345.06 219.43 345.84 218.85 346.65 218.31 C 346.79 218.78 347.07 219.73 347.21 220.20 C 350.20 219.78 353.44 219.88 355.91 221.88 C 358.50 224.14 360.23 227.20 361.62 230.30 C 358.32 230.70 354.99 230.30 351.87 229.18 C 353.43 228.80 354.95 228.24 356.41 227.55 C 355.13 227.14 353.86 226.77 352.58 226.41 C 351.63 225.50 350.69 224.59 349.75 223.68 C 350.13 225.33 350.51 226.98 350.90 228.64 C 347.62 226.69 346.63 222.82 344.30 220.03 M 348.02 221.35 C 349.97 222.28 352.04 223.14 353.50 224.81 C 354.77 224.95 356.05 225.08 357.33 225.19 C 355.89 221.29 351.48 221.43 348.02 221.35 Z" />
+                            <path fill="#007039" opacity="1.00"
+                                d=" M 335.19 252.06 C 336.75 249.94 338.50 247.96 340.40 246.12 C 341.95 250.24 342.80 255.05 341.05 259.24 C 340.96 256.97 340.86 254.71 340.69 252.46 C 339.54 253.59 339.08 255.02 339.40 256.61 C 338.63 257.56 337.85 258.49 337.06 259.42 C 336.55 257.02 336.62 254.56 336.91 252.13 C 336.48 252.12 335.62 252.08 335.19 252.06 Z" />
+                        </g>
+                        <g id="#007c3fff">
+                            <path fill="#007c3f" opacity="1.00"
+                                d=" M 301.42 220.38 C 304.11 219.76 306.92 220.02 309.65 219.89 L 310.01 220.14 C 308.07 223.07 306.78 226.69 303.66 228.63 C 300.41 230.50 296.48 230.66 292.84 230.25 C 294.75 226.32 297.12 222.04 301.42 220.38 Z" />
+                        </g>
+                        <g id="#019249ff">
+                            <path fill="#019249" opacity="1.00"
+                                d=" M 348.02 221.35 C 351.48 221.43 355.89 221.29 357.33 225.19 C 356.05 225.08 354.77 224.95 353.50 224.81 C 352.04 223.14 349.97 222.28 348.02 221.35 Z" />
+                        </g>
+                        <g id="#be7908ff">
+                            <path fill="#be7908" opacity="1.00"
+                                d=" M 57.02 233.42 C 61.77 228.45 67.81 224.07 74.99 224.07 C 86.67 224.53 96.50 231.99 104.22 240.16 C 104.43 243.95 104.30 247.75 104.07 251.54 C 97.02 244.77 89.04 238.13 79.10 236.45 C 72.97 235.00 66.69 237.22 61.81 240.92 C 66.23 245.65 71.62 249.33 77.22 252.53 C 95.70 263.47 115.30 272.32 134.59 281.70 C 134.54 285.60 134.24 289.49 133.71 293.35 C 116.90 285.40 100.68 276.22 84.04 267.89 C 75.22 263.16 65.29 259.16 59.54 250.47 C 55.97 245.50 57.02 239.14 57.02 233.42 Z" />
+                            <path fill="#be7908" opacity="1.00"
+                                d=" M 463.54 240.86 C 465.22 242.69 466.16 245.02 467.12 247.28 C 464.53 253.24 459.29 257.53 453.96 260.98 C 443.78 266.56 433.35 271.69 423.10 277.13 C 412.54 282.49 402.24 288.41 391.41 293.21 C 391.07 289.49 390.07 285.75 390.75 282.02 C 410.23 272.06 430.41 263.32 449.20 252.02 C 454.36 248.84 459.50 245.44 463.54 240.86 Z" />
+                        </g>
+                        <g id="#02924aff">
+                            <path fill="#02924a" opacity="1.00"
+                                d=" M 349.75 223.68 C 350.69 224.59 351.63 225.50 352.58 226.41 C 353.86 226.77 355.13 227.14 356.41 227.55 C 354.95 228.24 353.43 228.80 351.87 229.18 L 351.07 229.38 L 350.90 228.64 C 350.51 226.98 350.13 225.33 349.75 223.68 Z" />
+                        </g>
+                        <g id="#bf7908ff">
+                            <path fill="#bf7908" opacity="1.00"
+                                d=" M 446.40 224.42 C 454.33 222.90 462.23 226.98 467.25 232.96 C 466.03 235.58 464.75 238.19 462.98 240.50 C 458.28 237.59 452.82 235.19 447.17 236.25 C 436.69 237.56 428.26 244.49 420.93 251.57 C 420.68 247.78 420.56 243.98 420.77 240.20 C 427.74 232.89 436.16 226.13 446.40 224.42 Z" />
+                        </g>
+                        <g id="#1c6942ff">
+                            <path fill="#1c6942" opacity="1.00"
+                                d=" M 334.89 226.33 C 335.26 226.05 335.65 225.79 336.05 225.55 C 338.77 226.37 341.75 225.68 344.39 226.86 C 342.19 226.94 340.00 227.09 337.81 227.20 C 340.52 228.27 342.95 229.89 345.08 231.88 C 343.65 231.55 342.23 231.22 340.81 230.88 C 340.53 231.53 339.97 232.83 339.68 233.48 C 337.98 231.16 336.91 228.41 334.89 226.33 Z" />
+                        </g>
+                        <g id="#008d46ff">
+                            <path fill="#008d46" opacity="1.00"
+                                d=" M 309.28 227.33 C 312.07 225.53 315.52 226.15 318.66 225.99 C 318.80 226.08 319.07 226.26 319.21 226.34 C 316.84 230.42 314.58 235.59 309.27 236.26 C 308.35 236.07 306.50 235.68 305.58 235.49 C 308.95 232.60 313.16 230.89 316.44 227.90 C 312.25 229.01 308.91 231.86 305.55 234.45 C 304.73 235.23 303.66 235.49 302.56 235.44 C 304.18 232.32 306.06 229.03 309.28 227.33 Z" />
+                        </g>
+                        <g id="#007f40ff">
+                            <path fill="#007f40" opacity="1.00"
+                                d=" M 337.81 227.20 C 340.00 227.09 342.19 226.94 344.39 226.86 C 348.32 228.72 351.01 232.64 352.23 236.74 C 347.84 236.96 343.15 236.46 339.68 233.48 C 339.97 232.83 340.53 231.53 340.81 230.88 C 342.23 231.22 343.65 231.55 345.08 231.88 C 342.95 229.89 340.52 228.27 337.81 227.20 Z" />
+                        </g>
+                        <g id="#256d49ff">
+                            <path fill="#256d49" opacity="1.00"
+                                d=" M 305.55 234.45 C 308.91 231.86 312.25 229.01 316.44 227.90 C 313.16 230.89 308.95 232.60 305.58 235.49 C 306.50 235.68 308.35 236.07 309.27 236.26 C 306.93 236.82 304.52 236.80 302.14 236.74 C 302.24 236.41 302.45 235.76 302.56 235.44 C 303.66 235.49 304.73 235.23 305.55 234.45 Z" />
+                        </g>
+                        <g id="#006e37ff">
+                            <path fill="#006e37" opacity="1.00"
+                                d=" M 284.71 229.35 C 285.96 229.14 286.74 230.56 287.31 231.45 C 287.42 235.61 288.19 239.81 290.41 243.40 C 290.67 241.51 290.92 239.63 291.15 237.75 C 292.58 241.16 290.95 244.68 290.12 248.02 C 290.32 248.76 290.71 250.25 290.91 250.99 C 291.38 251.17 292.33 251.53 292.80 251.71 C 292.47 251.99 291.79 252.55 291.46 252.83 C 288.36 256.06 288.42 261.74 283.87 263.71 C 285.24 261.81 287.94 259.47 285.33 257.32 C 284.73 258.75 284.16 260.19 283.59 261.63 C 283.18 261.46 282.34 261.12 281.92 260.95 C 281.28 262.37 280.65 263.79 280.02 265.22 C 278.28 265.46 276.54 265.70 274.80 265.92 C 276.02 261.04 278.77 255.67 284.01 254.28 C 286.56 253.99 289.20 253.88 291.42 252.41 C 287.19 246.89 279.40 252.61 274.87 247.69 L 275.61 247.78 C 278.46 248.14 281.29 248.64 284.16 248.82 L 284.63 248.57 C 284.70 247.93 284.83 246.64 284.90 246.00 C 286.27 247.76 287.77 249.47 290.12 249.89 C 289.09 248.15 287.88 246.56 286.60 245.01 L 287.81 245.43 C 287.72 244.94 287.55 243.98 287.46 243.49 C 287.62 241.89 286.86 240.46 286.22 239.06 L 286.80 238.86 C 286.08 236.63 285.24 234.41 283.83 232.52 C 284.09 231.45 284.38 230.39 284.71 229.35 M 284.23 255.30 C 284.57 256.55 285.36 256.72 286.61 255.81 C 286.25 254.56 285.46 254.39 284.23 255.30 M 281.24 257.16 C 281.54 258.41 282.33 258.62 283.61 257.78 C 283.30 256.52 282.51 256.31 281.24 257.16 M 279.35 259.19 C 279.59 260.47 280.35 260.69 281.63 259.85 C 281.38 258.56 280.62 258.34 279.35 259.19 Z" />
+                        </g>
+                        <g id="#00773cff">
+                            <path fill="#00773c" opacity="1.00"
+                                d=" M 363.93 235.98 C 365.22 233.14 367.49 230.94 369.75 228.86 C 370.84 232.80 371.99 237.05 370.66 241.09 C 369.86 243.68 367.89 245.67 365.79 247.29 C 366.35 243.51 367.19 239.78 367.77 236.00 C 366.93 239.00 366.08 242.00 364.93 244.91 C 363.13 242.25 363.71 238.97 363.93 235.98 Z" />
+                            <path fill="#00773c" opacity="1.00"
+                                d=" M 363.16 252.63 C 363.21 252.54 363.32 252.36 363.38 252.28 C 365.99 254.76 369.91 253.32 372.79 255.19 C 376.81 257.29 378.36 261.89 379.95 265.83 C 375.34 265.65 370.06 264.72 367.26 260.62 C 365.83 257.99 364.85 255.12 363.16 252.63 Z" />
+                            <path fill="#00773c" opacity="1.00"
+                                d=" M 307.49 275.57 C 309.66 273.20 312.91 272.47 315.92 271.82 L 317.15 271.76 C 316.00 275.00 315.81 278.79 313.29 281.37 C 310.66 284.22 306.77 285.38 303.07 286.05 C 303.96 282.37 304.77 278.40 307.49 275.57 M 312.20 277.40 C 311.29 278.65 311.47 279.42 312.74 279.70 C 313.64 278.45 313.47 277.68 312.20 277.40 Z" />
+                        </g>
+                        <g id="#088949ff">
+                            <path fill="#088949" opacity="1.00"
+                                d=" M 287.31 231.45 C 289.06 232.96 290.13 235.02 291.24 237.02 L 291.15 237.75 C 290.92 239.63 290.67 241.51 290.41 243.40 C 288.19 239.81 287.42 235.61 287.31 231.45 Z" />
+                        </g>
+                        <g id="#b29003ff">
+                            <path fill="#b29003" opacity="1.00"
+                                d=" M 467.25 232.96 L 467.99 233.14 C 468.01 237.85 468.38 242.67 467.12 247.28 C 466.16 245.02 465.22 242.69 463.54 240.86 L 462.98 240.50 C 464.75 238.19 466.03 235.58 467.25 232.96 Z" />
+                        </g>
+                        <g id="#2a6a49ff">
+                            <path fill="#2a6a49" opacity="1.00"
+                                d=" M 363.36 251.14 C 365.43 246.23 360.95 240.79 363.93 235.98 C 363.71 238.97 363.13 242.25 364.93 244.91 C 366.08 242.00 366.93 239.00 367.77 236.00 C 367.19 239.78 366.35 243.51 365.79 247.29 C 365.55 247.83 365.07 248.93 364.83 249.47 C 366.55 249.24 367.90 248.21 368.91 246.85 C 373.27 245.79 377.41 244.02 381.15 241.56 C 379.65 241.31 378.15 241.07 376.65 240.85 C 379.45 239.85 382.39 240.71 385.20 241.16 C 384.56 242.17 383.92 243.18 383.27 244.19 C 378.34 243.87 374.50 247.50 369.93 248.71 C 372.45 248.64 374.99 248.71 377.50 249.08 C 373.35 251.25 368.43 248.62 364.23 250.88 L 363.36 251.14 Z" />
+                        </g>
+                        <g id="#59282cda">
+                            <path fill="#59282c" opacity="0.85"
+                                d=" M 498.03 298.00 C 497.96 277.66 498.31 257.31 498.73 236.97 C 498.79 247.69 498.24 258.44 498.94 269.15 C 498.56 288.78 499.26 308.42 498.68 328.05 C 498.37 337.07 498.40 346.10 498.04 355.12 C 497.22 347.32 498.15 339.49 497.70 331.68 C 497.72 322.37 498.04 313.07 498.00 303.77 C 495.43 305.00 492.80 306.13 490.07 306.94 C 489.80 307.02 489.28 307.18 489.01 307.26 C 484.86 308.12 480.80 309.77 478.01 313.09 C 479.40 308.21 485.15 307.58 489.19 306.01 C 489.16 301.07 487.81 296.32 487.11 291.47 C 489.54 295.92 489.74 301.09 490.15 306.03 C 492.70 305.07 495.42 304.32 497.61 302.63 C 498.08 301.14 497.96 299.54 498.03 298.00 Z" />
+                        </g>
+                        <g id="#32474eff">
+                            <path fill="#32474e" opacity="1.00"
+                                d=" M 146.39 245.34 C 147.06 242.71 147.61 240.03 148.63 237.51 C 148.52 238.56 148.41 239.62 148.30 240.69 C 148.01 243.11 147.50 245.82 149.15 247.90 C 154.20 256.00 153.32 265.86 152.75 274.94 C 150.98 280.20 148.66 285.33 148.06 290.91 C 150.18 298.10 152.74 305.18 154.47 312.48 C 156.78 314.34 158.30 317.49 161.38 318.16 C 155.48 311.80 154.27 302.98 152.19 294.92 C 151.40 291.85 153.61 289.13 154.36 286.27 C 157.55 276.61 162.35 267.37 163.66 257.18 C 164.51 252.71 162.49 248.35 163.01 243.87 C 166.17 248.08 168.79 252.75 172.79 256.28 C 178.26 261.76 186.42 263.50 193.94 262.91 C 194.06 260.83 194.15 258.76 194.32 256.70 C 194.63 258.02 194.92 259.36 195.18 260.70 L 195.62 260.54 C 196.03 260.05 196.86 259.06 197.27 258.56 C 196.80 259.69 196.32 260.83 195.83 261.95 C 196.18 263.23 197.05 264.46 196.82 265.84 C 195.92 272.87 195.44 279.97 194.18 286.95 C 193.67 294.62 195.41 303.23 190.87 309.99 C 191.09 312.31 191.35 314.64 191.63 316.96 C 192.69 317.11 194.81 317.41 195.87 317.56 C 193.06 314.78 193.86 310.60 194.33 307.09 L 195.26 306.71 C 195.14 309.34 195.07 311.98 195.12 314.62 C 196.12 315.55 197.12 316.49 198.12 317.44 C 196.88 319.67 193.82 319.15 191.84 318.30 C 189.12 317.06 190.14 313.59 189.59 311.22 C 189.02 309.35 190.56 308.01 191.37 306.51 C 193.92 298.58 192.14 290.13 193.72 282.05 C 194.28 276.07 195.44 270.12 195.00 264.08 C 190.66 263.98 186.20 264.43 182.02 263.04 C 178.35 262.13 175.26 259.90 172.17 257.83 C 171.14 265.65 169.77 273.42 168.44 281.19 C 167.03 286.32 166.42 291.72 167.58 296.97 C 168.79 302.85 168.95 309.93 173.98 314.03 C 174.31 314.52 174.96 315.49 175.29 315.98 C 173.55 315.99 171.78 316.18 170.06 315.83 C 168.81 314.56 167.59 313.27 166.44 311.91 C 164.77 305.34 163.62 298.61 161.63 292.14 C 158.40 286.46 161.50 279.94 161.05 273.83 L 160.29 273.79 C 157.96 280.23 155.69 286.71 153.07 293.04 C 154.82 299.25 155.61 305.79 158.54 311.61 C 159.45 314.41 162.58 315.81 163.07 318.82 C 161.43 318.91 159.80 318.98 158.16 319.03 C 157.27 316.69 155.33 315.15 153.53 313.54 C 151.46 305.76 148.99 298.09 146.48 290.45 C 147.90 285.11 149.50 279.76 151.50 274.57 C 152.80 264.84 152.53 253.94 146.26 245.82 L 146.39 245.34 M 164.16 247.85 C 166.36 254.92 164.24 262.22 162.12 269.02 C 162.19 275.34 161.55 281.63 161.10 287.93 C 162.27 290.87 163.55 293.81 164.01 296.98 C 164.85 301.89 166.64 306.59 167.29 311.54 C 169.61 312.67 170.52 316.01 173.66 315.08 C 172.69 314.42 171.75 313.73 170.84 313.00 C 167.93 307.08 167.21 300.50 166.09 294.08 C 165.11 287.39 167.93 281.05 168.61 274.49 C 169.27 268.66 170.94 262.91 170.95 257.03 C 169.09 253.73 166.33 250.98 164.16 247.85 Z" />
+                        </g>
+                        <g id="#019048ff">
+                            <path fill="#019048" opacity="1.00"
+                                d=" M 358.61 241.08 C 358.98 240.41 359.36 239.75 359.74 239.09 C 359.71 242.29 360.40 246.01 357.76 248.42 C 357.24 246.97 356.71 245.51 356.19 244.07 C 356.04 245.21 355.75 247.50 355.60 248.64 C 354.44 246.74 353.77 244.61 353.52 242.41 C 353.70 241.95 354.06 241.03 354.24 240.57 C 355.70 241.74 356.99 243.10 358.22 244.52 C 358.36 243.37 358.51 242.23 358.61 241.08 Z" />
+                        </g>
+                        <g id="#006d36ff">
+                            <path fill="#006d36" opacity="1.00"
+                                d=" M 304.38 240.66 C 306.06 241.77 307.43 243.26 308.70 244.82 C 308.05 246.44 307.41 248.05 306.77 249.68 C 306.01 248.02 305.25 246.37 304.48 244.74 C 304.07 248.24 303.34 252.63 307.14 254.57 C 306.80 253.28 306.45 252.00 306.11 250.72 C 306.96 250.16 307.83 249.60 308.69 249.05 C 308.52 250.84 308.37 252.63 308.27 254.43 C 309.45 252.54 310.24 250.45 310.87 248.33 C 312.02 252.34 310.57 256.28 309.87 260.21 C 310.07 260.62 310.48 261.46 310.68 261.88 C 310.03 261.50 309.40 261.11 308.77 260.71 C 308.82 258.70 306.79 257.72 305.75 256.28 C 301.65 252.12 302.99 245.70 304.38 240.66 Z" />
+                        </g>
+                        <g id="#0b914eff">
+                            <path fill="#0b914e" opacity="1.00"
+                                d=" M 307.14 254.57 C 303.34 252.63 304.07 248.24 304.48 244.74 C 305.25 246.37 306.01 248.02 306.77 249.68 C 307.41 248.05 308.05 246.44 308.70 244.82 C 309.42 245.98 310.13 247.17 310.87 248.33 C 310.24 250.45 309.45 252.54 308.27 254.43 C 308.37 252.63 308.52 250.84 308.69 249.05 C 307.83 249.60 306.96 250.16 306.11 250.72 C 306.45 252.00 306.80 253.28 307.14 254.57 Z" />
+                        </g>
+                        <g id="#9cafa5ff">
+                            <path fill="#9cafa5" opacity="1.00"
+                                d=" M 351.10 245.26 C 351.57 245.28 352.51 245.31 352.98 245.33 C 352.97 245.84 352.94 246.88 352.93 247.39 C 352.33 248.97 351.76 250.55 351.16 252.13 C 351.36 249.84 351.33 247.54 351.10 245.26 Z" />
+                        </g>
+                        <g id="#00753aff">
+                            <path fill="#00753a" opacity="1.00"
+                                d=" M 316.61 263.36 C 311.43 259.30 311.46 251.56 314.36 246.15 C 316.53 248.51 318.90 250.83 320.07 253.89 C 319.62 256.32 320.97 259.97 318.82 261.55 C 316.75 257.83 317.00 253.25 314.59 249.66 C 315.45 253.31 316.95 256.86 316.86 260.67 C 317.34 261.51 317.84 262.35 318.34 263.19 L 316.61 263.36 Z" />
+                        </g>
+                        <g id="#e3e4e5ff">
+                            <path fill="#e3e4e5" opacity="1.00"
+                                d=" M 164.16 247.85 C 166.33 250.98 169.09 253.73 170.95 257.03 C 170.94 262.91 169.27 268.66 168.61 274.49 C 167.93 281.05 165.11 287.39 166.09 294.08 C 167.21 300.50 167.93 307.08 170.84 313.00 C 171.75 313.73 172.69 314.42 173.66 315.08 C 170.52 316.01 169.61 312.67 167.29 311.54 C 166.64 306.59 164.85 301.89 164.01 296.98 C 163.55 293.81 162.27 290.87 161.10 287.93 C 161.55 281.63 162.19 275.34 162.12 269.02 C 164.24 262.22 166.36 254.92 164.16 247.85 Z" />
+                            <path fill="#e3e4e5" opacity="1.00"
+                                d=" M 203.51 266.90 C 203.76 264.37 206.59 263.93 208.39 262.90 C 207.71 270.57 208.13 278.27 207.87 285.95 C 207.54 293.66 207.92 301.40 209.13 309.02 C 209.69 312.39 212.83 314.15 215.36 315.95 C 213.68 315.83 211.98 315.82 210.33 315.47 C 208.78 313.66 207.18 311.52 207.10 309.05 C 206.81 303.52 205.61 298.09 204.23 292.75 C 203.01 289.21 201.78 285.65 201.67 281.87 C 201.68 280.48 201.71 279.11 201.76 277.74 C 202.37 274.13 202.74 270.47 203.51 266.90 Z" />
+                        </g>
+                        <g id="#1c6440ff">
+                            <path fill="#1c6440" opacity="1.00"
+                                d=" M 314.59 249.66 C 317.00 253.25 316.75 257.83 318.82 261.55 C 320.97 259.97 319.62 256.32 320.07 253.89 C 321.53 257.45 321.02 261.76 318.92 264.95 C 317.88 264.90 317.11 264.37 316.61 263.36 L 318.34 263.19 C 317.84 262.35 317.34 261.51 316.86 260.67 C 316.95 256.86 315.45 253.31 314.59 249.66 Z" />
+                        </g>
+                        <g id="#fbfbfbff">
+                            <path fill="#fbfbfb" opacity="1.00"
+                                d=" M 220.05 251.67 L 221.44 251.02 C 220.85 254.22 221.82 257.86 220.23 260.79 C 219.58 257.80 219.44 254.69 220.05 251.67 Z" />
+                        </g>
+                        <g id="#0a8447ff">
+                            <path fill="#0a8447" opacity="1.00"
+                                d=" M 335.19 252.06 C 335.62 252.08 336.48 252.12 336.91 252.13 C 336.62 254.56 336.55 257.02 337.06 259.42 C 337.85 258.49 338.63 257.56 339.40 256.61 C 339.08 255.02 339.54 253.59 340.69 252.46 C 340.86 254.71 340.96 256.97 341.05 259.24 L 341.07 259.93 C 339.90 261.36 338.68 262.77 337.32 264.03 C 337.10 262.54 336.95 261.05 336.78 259.56 C 335.99 260.52 335.20 261.47 334.41 262.43 C 333.49 259.01 333.37 255.22 335.19 252.06 Z" />
+                        </g>
+                        <g id="#4c8469ff">
+                            <path fill="#4c8469" opacity="1.00"
+                                d=" M 347.86 257.19 C 347.75 255.65 348.48 254.86 350.04 254.82 C 349.82 256.09 349.10 256.88 347.86 257.19 Z" />
+                        </g>
+                        <g id="#0b8a4aff">
+                            <path fill="#0b8a4a" opacity="1.00"
+                                d=" M 285.33 257.32 C 287.94 259.47 285.24 261.81 283.87 263.71 C 282.67 264.40 281.33 264.80 280.02 265.22 C 280.65 263.79 281.28 262.37 281.92 260.95 C 282.34 261.12 283.18 261.46 283.59 261.63 C 284.16 260.19 284.73 258.75 285.33 257.32 Z" />
+                        </g>
+                        <g id="#006834ff">
+                            <path fill="#006834" opacity="1.00"
+                                d=" M 307.89 264.44 C 308.55 264.81 309.20 265.20 309.85 265.61 C 309.40 265.60 308.52 265.57 308.08 265.55 C 306.75 268.04 306.34 270.86 305.54 273.54 L 305.17 272.90 C 304.80 271.92 304.15 271.22 303.24 270.79 C 302.07 272.26 301.94 274.15 301.65 275.93 C 301.16 275.17 300.67 274.42 300.18 273.67 C 300.10 274.47 299.95 276.07 299.88 276.86 C 299.37 276.59 298.35 276.05 297.85 275.78 C 297.89 276.36 297.96 277.52 298.00 278.10 C 299.38 277.79 300.76 277.50 302.14 277.16 C 299.77 279.08 296.68 279.72 293.78 280.38 C 294.15 277.22 295.29 274.25 296.60 271.38 C 297.92 271.82 299.27 272.27 300.60 272.71 C 301.15 271.64 301.71 270.58 302.26 269.52 C 300.47 270.09 298.68 270.67 296.91 271.28 C 299.12 266.80 305.17 267.93 307.89 264.44 M 297.25 273.13 C 297.39 276.42 300.27 271.59 297.25 273.13 Z" />
+                        </g>
+                        <g id="#03974dff">
+                            <path fill="#03974d" opacity="1.00"
+                                d=" M 296.91 271.28 C 298.68 270.67 300.47 270.09 302.26 269.52 C 301.71 270.58 301.15 271.64 300.60 272.71 C 299.27 272.27 297.92 271.82 296.60 271.38 L 296.91 271.28 Z" />
+                        </g>
+                        <g id="#098a4aff">
+                            <path fill="#098a4a" opacity="1.00"
+                                d=" M 303.24 270.79 C 304.15 271.22 304.80 271.92 305.17 272.90 L 305.50 273.99 C 304.38 275.05 303.45 276.34 302.14 277.16 C 300.76 277.50 299.38 277.79 298.00 278.10 C 297.96 277.52 297.89 276.36 297.85 275.78 C 298.35 276.05 299.37 276.59 299.88 276.86 C 299.95 276.07 300.10 274.47 300.18 273.67 C 300.67 274.42 301.16 275.17 301.65 275.93 C 301.94 274.15 302.07 272.26 303.24 270.79 Z" />
+                        </g>
+                        <g id="#007b3dff">
+                            <path fill="#007b3d" opacity="1.00"
+                                d=" M 337.33 271.31 C 340.51 272.44 344.24 272.76 346.75 275.26 C 349.64 278.11 350.73 282.24 351.26 286.14 C 347.55 285.21 343.50 284.15 340.97 281.07 C 338.65 278.33 338.40 274.59 337.33 271.31 M 340.35 274.30 C 340.84 274.84 340.84 274.84 340.35 274.30 Z" />
+                        </g>
+                        <g id="#003118ff">
+                            <path fill="#003118" opacity="1.00"
+                                d=" M 340.35 274.30 C 340.84 274.84 340.84 274.84 340.35 274.30 Z" />
+                        </g>
+                        <g id="#828282ff">
+                            <path fill="#828282" opacity="1.00"
+                                d=" M 34.92 306.94 C 35.18 307.02 35.72 307.18 35.98 307.26 C 35.95 327.81 36.22 348.36 35.67 368.90 C 35.33 368.89 34.65 368.87 34.31 368.85 C 35.22 348.23 35.03 327.58 34.92 306.94 Z" />
+                            <path fill="#828282" opacity="1.00"
+                                d=" M 489.01 307.26 C 489.28 307.18 489.80 307.02 490.07 306.94 C 489.98 327.59 489.78 348.25 490.67 368.89 C 490.34 368.90 489.67 368.91 489.34 368.92 C 488.75 348.37 489.06 327.82 489.01 307.26 Z" />
+                        </g>
+                        <g id="#7f0915ff">
+                            <path fill="#7f0915" opacity="1.00"
+                                d=" M 73.85 308.18 C 74.57 309.28 75.09 310.47 75.41 311.75 C 77.62 321.13 78.76 330.74 79.09 340.37 C 78.61 340.35 77.66 340.31 77.19 340.29 C 77.48 334.17 77.12 328.01 76.06 321.97 C 75.30 317.37 73.91 312.87 73.85 308.18 Z" />
+                        </g>
+                        <g id="#7a0e18ff">
+                            <path fill="#7a0e18" opacity="1.00"
+                                d=" M 87.02 324.95 C 87.05 323.84 87.21 322.75 87.49 321.68 C 89.98 331.68 89.28 342.16 91.72 352.16 L 90.65 351.49 C 90.38 351.29 89.84 350.91 89.57 350.72 C 89.18 350.39 88.41 349.74 88.03 349.41 L 87.33 348.22 L 88.95 348.16 C 89.30 340.37 87.60 332.69 87.02 324.95 Z" />
+                        </g>
+                        <g id="#790914ff">
+                            <path fill="#790914" opacity="1.00"
+                                d=" M 99.93 331.92 L 100.95 332.01 C 101.15 339.84 102.43 347.59 104.10 355.23 C 103.66 355.31 102.78 355.46 102.35 355.54 C 101.71 347.64 99.35 339.91 99.93 331.92 Z" />
+                            <path fill="#790914" opacity="1.00"
+                                d=" M 79.45 481.44 C 81.36 482.56 82.49 484.50 83.84 486.17 C 85.79 488.70 88.59 490.48 90.24 493.27 C 88.24 492.65 86.54 491.37 85.23 489.76 C 83.08 487.16 80.58 484.70 79.45 481.44 Z" />
+                        </g>
+                        <g id="#7a0914ff">
+                            <path fill="#7a0914" opacity="1.00"
+                                d=" M 424.03 331.97 L 425.06 332.00 C 425.55 339.94 423.34 347.66 422.62 355.51 C 422.19 355.44 421.33 355.29 420.90 355.21 C 422.60 347.57 423.80 339.80 424.03 331.97 Z" />
+                        </g>
+                        <g id="#4b4545dd">
+                            <path fill="#4b4545" opacity="0.87"
+                                d=" M 497.70 331.68 C 498.15 339.49 497.22 347.32 498.04 355.12 C 497.99 381.74 498.02 408.37 496.90 434.97 C 495.44 452.63 490.36 470.10 481.71 485.58 C 479.79 484.01 477.62 482.80 475.46 481.59 C 477.61 482.22 479.77 482.88 481.90 483.59 C 486.21 474.75 490.03 465.62 492.49 456.08 C 496.50 441.42 496.31 426.15 496.66 411.09 C 497.31 384.62 496.61 358.14 497.70 331.68 Z" />
+                        </g>
+                        <g id="#766869f5">
+                            <path fill="#766869" opacity="0.96"
+                                d=" M 27.08 357.09 C 27.64 348.93 26.78 340.75 27.32 332.58 C 28.08 346.37 28.03 360.18 28.00 373.99 C 27.91 392.33 28.31 410.68 28.98 429.01 C 28.93 448.01 34.70 466.58 43.12 483.46 C 45.66 482.61 48.21 481.78 50.75 480.94 C 46.90 474.80 43.99 468.09 42.74 460.92 C 41.25 453.12 39.59 445.35 38.56 437.48 C 40.16 439.27 40.17 441.76 40.67 443.99 C 43.10 456.59 44.21 470.11 52.08 480.78 C 56.05 479.86 60.07 479.14 64.11 478.66 C 62.15 474.23 60.11 469.75 59.50 464.90 C 57.35 449.99 55.14 435.09 52.04 420.36 C 52.81 421.45 53.60 422.59 53.81 423.95 C 56.74 437.45 58.47 451.17 60.57 464.81 C 61.19 469.51 63.10 473.89 65.14 478.12 C 69.01 477.72 72.83 476.87 76.74 476.89 C 73.91 464.46 71.83 451.86 68.45 439.56 C 69.53 440.61 70.16 441.97 70.52 443.43 C 73.04 452.86 74.81 462.47 76.64 472.06 C 76.98 473.51 77.17 475.06 77.94 476.38 C 82.74 476.29 87.52 475.68 92.22 474.67 C 90.50 467.73 88.07 461.01 85.69 454.27 C 83.35 445.58 81.43 436.72 80.29 427.79 C 80.99 429.09 81.65 430.44 81.90 431.92 C 83.80 441.41 85.23 451.09 88.89 460.11 C 90.65 464.68 91.76 469.46 93.29 474.11 C 98.07 472.71 103.03 472.10 107.82 470.75 C 106.11 468.07 104.64 465.24 103.57 462.24 C 101.64 456.87 97.53 452.56 95.91 447.06 C 94.53 442.28 92.91 437.55 92.03 432.64 C 94.71 436.41 95.04 441.20 96.53 445.47 C 98.03 451.58 102.59 456.25 104.67 462.12 C 105.81 465.28 107.42 468.25 109.23 471.08 C 112.91 470.73 116.57 470.13 120.26 469.76 C 112.92 472.93 104.62 471.53 97.14 474.16 C 91.07 476.24 84.66 476.71 78.35 477.56 C 78.71 478.74 79.08 479.91 79.45 481.10 C 78.23 479.72 77.40 477.19 75.11 477.70 C 71.87 477.85 68.69 478.57 65.51 479.14 C 67.53 483.07 70.47 486.40 72.76 490.16 C 69.60 487.05 67.26 483.26 65.00 479.49 C 60.50 479.79 56.11 480.83 51.78 482.03 C 48.92 482.87 44.97 482.60 43.47 485.70 C 38.07 476.14 34.22 465.74 31.48 455.12 C 28.27 442.69 27.72 429.79 27.65 417.01 C 27.15 397.04 27.29 377.06 27.08 357.09 Z" />
+                        </g>
+                        <g id="#818181ff">
+                            <path fill="#818181" opacity="1.00"
+                                d=" M 477.25 335.34 L 478.15 336.10 C 479.20 348.11 477.65 360.14 478.00 372.16 L 476.99 372.10 C 476.86 359.84 477.32 347.60 477.25 335.34 Z" />
+                        </g>
+                        <g id="#816b6dff">
+                            <path fill="#816b6d" opacity="1.00"
+                                d=" M 75.27 340.22 C 75.75 340.24 76.71 340.27 77.19 340.29 C 77.66 340.31 78.61 340.35 79.09 340.37 C 82.76 341.76 85.06 345.20 87.33 348.22 L 88.03 349.41 C 84.63 346.80 82.19 343.18 78.72 340.65 C 77.89 345.55 75.95 350.18 75.41 355.13 C 74.74 360.44 75.09 365.81 75.00 371.15 L 74.00 371.12 C 74.11 365.38 73.63 359.61 74.44 353.91 C 74.96 349.54 77.05 345.51 77.16 341.08 C 76.69 340.86 75.74 340.43 75.27 340.22 Z" />
+                        </g>
+                        <g id="#7a5604ff">
+                            <path fill="#7a5604" opacity="1.00"
+                                d=" M 232.58 345.60 C 241.09 340.61 252.62 341.20 260.26 347.61 C 266.85 346.53 274.26 346.39 279.97 350.38 C 283.06 352.82 287.55 351.55 290.55 354.27 C 293.97 355.70 294.34 360.47 298.16 361.18 C 301.18 362.28 303.83 364.38 305.65 367.03 C 307.35 369.56 307.48 373.02 309.94 375.04 C 311.79 376.73 313.42 379.01 316.15 379.22 C 318.59 379.56 320.44 381.21 322.02 382.99 C 323.47 384.88 325.93 385.21 327.94 386.23 C 330.35 387.26 332.05 389.33 334.11 390.88 C 338.82 392.34 343.64 393.17 348.55 393.52 C 351.88 394.81 354.82 392.30 357.96 391.60 C 360.79 390.50 364.40 389.96 365.83 386.91 C 366.49 389.15 368.87 386.76 367.08 385.64 C 367.30 382.06 366.38 378.61 364.13 375.78 C 361.83 374.39 359.06 374.15 356.45 373.92 C 355.95 376.37 357.46 378.15 358.85 379.95 C 360.40 384.98 352.18 389.36 348.93 385.15 C 347.38 383.56 347.87 381.19 347.73 379.20 C 345.56 376.19 345.06 371.54 347.76 368.71 C 350.17 365.55 353.23 362.72 357.00 361.30 C 363.60 360.27 370.76 360.64 376.48 364.39 C 379.23 367.45 383.85 370.17 383.33 374.86 C 384.51 377.08 386.21 379.27 385.90 381.94 C 385.80 386.29 386.34 390.61 386.67 394.94 C 387.03 398.64 384.79 401.92 382.95 404.93 C 379.73 408.48 377.44 412.71 374.52 416.49 C 372.74 418.91 369.89 420.03 367.49 421.68 C 365.41 423.50 363.85 425.96 361.29 427.19 C 355.62 429.77 349.52 431.25 343.53 432.75 C 339.16 435.48 333.95 435.78 328.97 435.19 C 325.62 436.11 322.65 438.45 318.98 438.08 C 314.66 438.69 310.51 435.74 306.29 437.45 C 301.52 438.87 296.50 437.66 292.04 435.80 C 288.89 434.39 285.40 435.71 282.10 435.36 C 276.85 435.52 272.33 432.11 267.08 432.34 C 263.56 431.85 260.44 433.97 256.97 434.09 C 257.93 437.57 258.92 441.10 258.75 444.75 L 257.82 444.42 C 257.93 440.17 256.59 436.02 254.56 432.33 L 255.37 432.14 C 260.60 434.12 265.37 430.28 269.04 427.00 C 277.88 418.39 284.29 407.59 289.45 396.46 C 294.00 386.23 297.64 374.88 295.58 363.59 C 294.35 357.93 289.54 353.82 283.95 352.75 C 285.28 358.39 286.51 364.28 284.98 370.03 C 281.58 384.91 273.27 397.97 266.23 411.32 C 265.38 412.59 264.89 414.43 263.29 414.95 C 263.83 412.82 265.07 410.98 266.10 409.07 C 270.41 401.58 274.43 393.93 278.15 386.14 C 281.30 379.12 284.31 371.79 284.54 364.00 C 284.61 359.40 283.46 354.27 279.56 351.40 C 274.40 347.72 267.71 347.70 261.66 348.29 C 265.85 354.37 269.80 361.30 268.99 368.98 C 267.42 382.23 262.17 394.62 258.25 407.27 C 257.61 408.93 257.30 410.87 255.99 412.16 C 255.93 410.69 256.36 409.29 256.78 407.92 C 260.78 395.69 265.58 383.62 267.66 370.86 C 269.56 359.26 261.82 346.29 250.00 343.90 C 244.87 342.57 239.60 343.98 234.67 345.46 C 238.46 348.68 243.08 350.91 246.26 354.82 C 249.89 359.16 252.89 364.30 253.87 369.93 C 254.72 381.19 252.74 392.39 251.57 403.55 L 250.80 402.21 C 251.34 392.79 253.24 383.46 253.03 374.00 C 253.28 367.56 250.11 361.53 246.23 356.61 C 241.73 351.07 235.29 346.80 228.09 346.04 C 222.72 345.45 217.75 347.96 213.17 350.42 C 213.27 350.58 213.46 350.89 213.55 351.05 L 214.26 352.26 C 209.54 351.60 204.53 351.11 200.01 353.01 C 195.94 354.55 192.81 357.68 189.93 360.83 C 198.62 361.67 206.77 366.03 212.25 372.83 C 220.72 383.09 224.08 396.25 228.34 408.58 L 227.27 408.91 C 223.76 398.46 220.71 387.65 214.76 378.26 C 210.43 371.39 204.00 365.48 196.06 363.23 C 190.61 361.67 184.43 362.61 179.93 366.13 C 176.24 368.82 174.34 373.10 171.84 376.77 C 172.91 370.02 178.48 364.15 185.03 362.31 C 186.59 361.81 188.36 361.47 189.30 359.97 C 192.11 356.45 195.59 353.39 199.87 351.81 C 203.39 350.24 207.29 350.55 211.04 350.36 C 214.07 349.03 216.74 346.95 219.94 346.01 C 223.99 344.47 228.40 344.86 232.58 345.60 M 296.27 361.93 C 298.94 371.92 296.21 382.33 292.65 391.73 C 288.15 403.02 282.15 413.80 274.30 423.11 C 271.92 426.04 268.87 428.33 266.47 431.25 C 269.02 431.31 271.60 431.27 274.10 430.69 L 274.17 432.16 L 273.63 432.43 C 279.01 434.40 284.98 434.90 290.56 433.48 C 299.69 430.70 306.73 423.29 310.87 414.89 C 315.33 406.32 316.82 396.43 315.76 386.88 C 314.90 382.53 312.53 378.56 309.13 375.73 C 309.08 380.97 308.37 386.19 307.11 391.27 C 306.87 391.46 306.40 391.82 306.17 392.00 C 306.36 386.41 308.85 380.70 307.34 375.02 C 306.59 369.05 302.47 363.06 296.27 361.93 M 355.06 363.22 C 354.95 366.08 354.42 369.40 356.89 371.49 C 356.85 367.97 358.12 364.69 360.08 361.82 C 358.36 362.13 356.69 362.61 355.06 363.22 M 362.30 362.25 C 359.66 363.80 358.09 366.91 358.21 369.94 C 358.78 372.94 361.82 374.42 364.68 374.06 C 364.27 369.62 365.68 365.23 368.87 362.08 C 366.68 362.08 364.45 361.77 362.30 362.25 M 368.22 364.13 C 365.84 367.72 365.35 372.06 366.21 376.23 C 368.88 372.14 371.93 367.89 376.86 366.39 C 374.74 363.89 371.29 362.98 368.22 364.13 M 348.99 369.74 C 350.74 371.87 353.04 373.49 355.76 374.11 C 355.95 373.72 356.35 372.94 356.54 372.55 C 354.01 370.72 353.72 367.68 353.56 364.80 C 351.48 365.87 349.93 367.61 348.99 369.74 M 370.81 371.74 C 368.79 373.42 368.80 377.05 365.83 377.47 C 366.69 378.10 367.57 378.72 368.47 379.33 C 371.59 374.93 377.19 373.28 382.30 372.65 C 381.17 370.91 379.95 369.12 378.09 368.11 C 375.08 367.29 372.77 369.90 370.81 371.74 M 347.12 370.67 C 346.87 373.55 346.63 376.93 349.32 378.81 C 351.73 379.30 355.74 379.65 355.19 376.01 C 352.84 373.89 349.77 372.48 347.12 370.67 M 378.63 374.43 C 374.77 375.74 369.55 377.34 368.72 381.95 L 369.72 381.49 C 370.06 381.99 370.74 382.99 371.09 383.48 C 370.11 384.79 370.62 386.64 369.00 387.78 C 368.58 388.01 367.74 388.45 367.32 388.67 C 372.31 389.14 377.76 390.97 380.56 395.41 C 382.41 398.02 381.80 401.33 382.41 404.30 C 384.02 401.24 384.77 397.37 382.64 394.36 C 380.33 391.20 376.77 388.87 373.00 387.91 L 372.75 386.51 C 378.54 388.19 383.74 392.02 385.64 397.94 C 387.41 391.14 380.68 386.09 374.58 385.63 L 375.63 384.70 C 379.24 385.33 382.43 387.14 385.31 389.33 C 384.93 387.64 385.21 385.54 383.69 384.35 C 380.08 382.18 375.63 382.83 371.64 383.22 L 371.96 381.99 C 376.35 381.17 380.86 381.67 385.00 383.33 C 384.99 382.55 384.95 381.00 384.93 380.22 C 381.04 379.04 377.04 379.46 373.13 380.26 C 375.68 377.38 380.26 378.22 383.74 378.42 C 382.61 376.64 381.35 373.16 378.63 374.43 M 355.59 378.97 C 353.70 380.75 350.98 380.49 348.61 380.85 C 348.94 382.24 348.82 383.98 350.27 384.79 C 352.15 386.92 355.00 385.19 356.72 383.76 C 358.85 382.54 358.41 378.74 355.59 378.97 M 314.81 379.82 C 320.21 394.90 315.97 412.55 305.76 424.66 C 302.08 429.20 296.94 432.11 291.75 434.61 C 296.24 436.26 301.16 437.94 305.94 436.45 C 315.13 434.13 321.26 425.66 324.14 417.08 C 326.75 410.01 326.42 402.31 325.75 394.94 C 324.87 388.57 321.70 381.38 314.81 379.82 M 368.26 383.34 C 368.79 383.87 368.79 383.87 368.26 383.34 M 324.49 385.82 C 326.84 392.63 327.90 399.86 327.28 407.06 C 326.54 418.35 321.02 429.54 311.45 435.88 C 317.97 438.44 325.80 436.76 330.65 431.68 C 338.03 423.86 340.39 412.35 338.79 401.94 C 336.84 394.73 331.43 388.60 324.49 385.82 M 361.41 391.59 C 367.36 392.82 373.63 395.88 376.39 401.60 C 377.65 403.97 377.90 406.67 378.32 409.28 C 380.84 405.30 382.44 399.66 379.30 395.56 C 375.19 390.44 367.29 388.27 361.41 391.59 M 335.74 392.61 C 337.55 396.28 340.04 399.85 340.18 404.09 C 341.34 414.89 337.93 426.08 330.39 433.98 C 334.13 434.21 338.19 434.52 341.54 432.50 C 353.22 426.35 355.52 408.60 346.85 399.01 C 343.98 395.73 340.29 392.72 335.74 392.61 M 354.94 393.25 C 360.20 395.04 364.90 398.70 367.23 403.82 C 369.86 408.64 369.25 414.28 368.74 419.52 C 372.19 417.74 375.21 414.81 376.30 411.00 C 377.89 407.03 375.99 402.69 373.72 399.41 C 369.04 394.33 361.78 391.70 354.94 393.25 M 343.59 393.97 C 345.91 396.45 348.57 398.70 350.19 401.74 C 353.40 407.18 353.78 413.90 352.33 419.94 C 351.43 423.93 348.93 427.21 346.98 430.72 C 349.69 430.19 352.60 429.70 354.71 427.76 C 361.59 422.18 361.92 411.51 358.25 404.02 C 355.28 398.79 350.10 393.51 343.59 393.97 M 352.27 395.02 C 356.21 398.93 360.30 403.26 361.13 409.01 C 362.81 415.40 360.87 422.08 357.40 427.52 C 362.46 426.27 366.64 422.05 367.84 416.99 C 368.34 412.60 368.35 407.88 366.03 403.95 C 363.38 399.00 358.37 394.03 352.27 395.02 Z" />
+                        </g>
+                        <g id="#7a6402ff">
+                            <path fill="#7a6402" opacity="1.00"
+                                d=" M 213.55 351.05 C 224.59 354.09 234.36 362.71 237.28 373.97 C 241.66 389.29 241.74 405.38 244.36 421.01 C 245.00 422.91 247.38 423.44 248.87 424.56 C 249.12 417.08 249.79 409.62 250.80 402.21 L 251.57 403.55 C 251.16 410.05 250.41 416.53 250.00 423.03 C 249.71 424.70 250.66 426.10 251.56 427.40 C 253.17 422.64 252.93 416.96 255.89 412.87 C 255.93 418.78 251.24 424.84 254.20 430.59 C 257.69 426.11 258.89 420.10 262.86 416.06 C 261.14 421.73 257.48 426.60 255.37 432.14 L 254.56 432.33 C 250.43 426.29 243.84 422.30 236.90 420.28 C 232.59 419.61 228.18 420.39 223.86 419.74 C 213.64 418.43 203.44 414.14 196.27 406.61 C 190.86 398.20 183.70 390.52 174.27 386.70 C 167.54 383.49 159.32 383.99 153.00 387.94 C 146.14 391.73 139.70 398.50 140.54 406.94 C 141.26 410.44 141.08 414.71 143.73 417.42 C 144.63 413.56 144.41 408.79 147.90 406.15 C 152.58 402.09 159.37 402.39 164.92 404.26 C 172.19 406.43 178.70 410.63 184.34 415.65 C 192.07 422.06 200.60 427.68 210.06 431.19 C 209.94 431.60 209.68 432.40 209.56 432.80 C 209.66 433.08 209.85 433.64 209.95 433.92 C 206.31 433.32 202.63 432.11 198.93 433.01 C 193.68 433.83 189.48 439.98 191.87 445.04 C 194.78 453.26 205.12 457.38 213.04 454.13 C 216.61 452.62 218.79 448.77 218.07 444.92 C 218.19 440.04 213.48 437.56 210.93 434.16 C 214.51 434.70 216.17 438.28 218.46 440.65 C 222.00 440.36 225.76 439.08 229.15 440.82 C 233.81 442.66 236.78 447.08 238.00 451.80 C 242.53 450.04 247.36 450.48 251.89 451.96 C 251.79 448.01 253.32 442.38 248.74 440.37 C 237.11 435.10 223.78 437.12 211.85 433.04 C 211.57 432.79 211.02 432.30 210.75 432.06 C 213.21 431.94 215.56 432.87 217.96 433.29 C 228.45 435.41 239.69 434.68 249.54 439.38 C 254.21 441.53 252.85 447.21 253.11 451.32 C 255.14 449.36 256.76 447.03 257.82 444.42 C 258.52 448.67 254.47 451.09 252.29 454.06 C 247.14 450.79 238.87 450.69 235.32 456.35 C 232.22 460.54 235.12 466.24 238.97 468.79 C 243.31 472.06 249.25 471.43 254.00 469.50 C 253.16 470.90 251.84 471.91 250.70 473.06 C 253.04 476.82 257.18 478.69 261.48 479.05 C 263.13 475.63 266.27 473.44 269.35 471.41 C 265.66 470.83 261.35 470.45 259.05 467.07 C 262.61 468.19 266.08 470.65 269.98 469.78 C 272.69 469.34 275.01 467.78 277.17 466.18 C 275.39 462.91 273.09 459.06 274.95 455.29 C 275.13 455.28 275.49 455.25 275.67 455.24 C 275.89 457.82 275.29 460.71 276.79 463.03 C 278.12 464.87 280.05 466.14 281.68 467.70 C 280.31 467.59 278.97 467.42 277.62 467.25 C 275.36 469.22 272.60 470.37 269.80 471.31 C 270.66 473.63 271.40 476.17 273.44 477.77 C 276.22 480.42 280.25 480.66 283.89 480.60 C 284.24 480.75 284.93 481.06 285.28 481.21 C 278.99 483.63 271.62 479.92 269.29 473.71 C 264.42 474.67 260.82 480.16 262.60 484.95 C 262.22 484.94 261.46 484.91 261.09 484.90 C 260.99 483.37 260.96 481.84 260.92 480.33 C 256.26 479.63 251.50 477.65 249.62 472.99 C 248.22 473.03 246.39 471.91 245.33 473.25 C 242.63 476.70 243.38 481.59 246.05 484.81 C 243.38 484.78 243.26 481.93 242.55 480.03 C 238.28 482.95 233.16 485.76 227.83 484.28 C 225.08 483.90 223.60 481.46 222.17 479.39 C 218.75 482.26 214.53 484.63 209.89 483.90 C 206.45 483.96 204.15 481.23 201.93 479.04 C 196.67 482.73 188.44 482.17 184.66 476.62 C 182.93 474.76 183.47 471.83 181.96 469.95 C 177.84 471.57 173.76 473.69 169.15 472.86 L 169.63 471.84 C 173.29 472.53 176.76 471.15 179.93 469.46 C 178.56 468.17 177.20 466.89 175.83 465.62 C 169.74 467.12 163.94 463.87 159.73 459.73 C 160.08 461.42 160.48 463.11 160.67 464.83 C 157.17 462.82 158.98 457.59 159.04 454.23 C 157.28 454.07 155.51 453.87 153.84 453.28 C 155.67 453.07 157.51 452.92 159.35 452.80 C 158.45 449.21 155.93 446.19 155.48 442.48 C 155.14 439.74 156.69 437.29 157.83 434.92 C 159.78 434.28 161.72 433.61 163.66 432.92 C 163.60 430.70 163.18 428.31 164.33 426.29 C 165.65 423.66 168.15 421.98 170.09 419.86 C 165.54 412.43 152.66 415.77 151.05 423.92 C 150.46 428.61 154.36 432.07 157.76 434.59 C 155.92 435.86 154.04 437.13 151.97 438.00 L 151.73 437.01 C 152.92 436.31 154.10 435.62 155.30 434.93 C 152.82 432.11 149.59 429.12 149.87 425.02 C 149.40 421.95 151.27 419.41 152.98 417.10 C 147.73 415.10 141.52 417.90 138.56 422.45 C 136.93 425.31 137.87 428.65 138.96 431.51 L 138.00 432.03 C 137.14 429.43 135.91 426.66 136.77 423.89 C 137.35 421.04 139.88 419.34 141.74 417.34 C 140.03 411.39 138.16 404.86 140.80 398.86 C 144.36 390.77 152.60 386.23 160.55 383.35 C 163.48 380.06 167.39 378.24 171.45 376.77 L 171.84 376.77 C 180.23 376.43 188.64 378.58 195.72 383.14 C 202.98 387.49 208.13 394.49 212.19 401.77 C 214.99 406.87 216.64 412.48 219.06 417.75 C 223.02 418.25 226.97 418.77 230.96 419.05 C 229.65 415.70 228.39 412.33 227.27 408.91 L 228.34 408.58 C 229.43 411.85 230.64 415.09 231.93 418.29 C 235.82 418.42 239.52 419.65 243.09 421.13 C 241.41 408.97 240.47 396.72 238.51 384.60 C 237.09 377.22 235.65 369.38 230.65 363.47 C 226.45 358.16 220.48 354.70 214.26 352.26 L 213.55 351.05 M 162.71 382.81 C 175.56 383.36 187.05 391.35 194.25 401.67 C 199.32 409.74 208.15 414.73 217.18 417.14 C 214.87 409.42 211.53 401.94 206.75 395.42 C 200.39 385.77 189.46 379.53 178.07 378.11 C 172.64 377.58 166.67 378.84 162.71 382.81 M 148.44 407.28 C 145.88 409.14 145.67 412.48 145.51 415.36 C 148.75 414.79 152.02 415.10 155.05 416.38 C 158.47 414.94 162.35 413.56 166.00 415.04 C 168.41 415.63 169.67 418.25 171.90 418.98 C 175.96 417.85 180.74 416.92 184.39 419.68 C 188.86 422.11 191.39 426.87 192.02 431.80 C 193.93 432.53 195.95 432.90 197.90 432.09 C 201.06 430.95 204.41 431.55 207.65 431.91 C 199.01 427.76 190.74 422.77 183.45 416.50 C 177.92 411.67 171.62 407.51 164.50 405.50 C 159.23 403.64 152.91 403.48 148.44 407.28 M 175.19 419.30 C 171.05 420.49 167.22 423.27 165.21 427.12 C 163.28 432.69 167.20 438.28 171.71 441.21 C 179.04 446.41 190.87 439.96 190.46 430.96 C 190.08 423.83 182.31 417.41 175.19 419.30 M 191.58 433.50 C 190.20 439.33 184.93 443.26 179.26 444.41 C 181.08 445.95 182.82 447.69 183.66 449.98 C 184.88 454.70 191.98 454.26 194.98 451.60 C 192.22 449.15 190.29 445.73 189.96 442.04 C 189.95 438.49 192.38 435.72 194.16 432.88 C 193.52 433.04 192.23 433.35 191.58 433.50 M 157.13 438.19 C 153.79 448.36 168.08 456.46 175.88 450.31 C 178.01 448.96 178.04 446.39 178.09 444.16 C 171.50 444.68 166.92 439.13 163.76 434.12 C 161.17 434.79 158.96 436.26 157.13 438.19 M 219.05 442.13 C 219.61 445.80 218.77 449.39 218.15 452.99 C 221.48 457.16 227.69 458.56 232.87 457.83 C 234.28 456.18 235.34 454.25 236.67 452.53 C 236.08 444.41 226.49 438.34 219.05 442.13 M 179.42 445.87 C 178.39 454.21 167.24 455.70 161.47 451.24 C 161.10 451.40 160.36 451.71 159.99 451.86 C 158.38 459.61 166.81 465.40 173.80 464.65 C 179.18 463.76 183.77 458.69 183.06 453.08 C 183.40 450.11 181.14 447.94 179.42 445.87 M 194.06 454.03 C 195.47 458.92 201.42 460.83 206.04 460.77 C 210.47 460.30 216.40 457.88 216.78 452.85 C 212.12 457.60 204.21 457.34 198.71 454.28 C 197.29 453.61 195.13 452.00 194.06 454.03 M 183.82 457.82 C 182.37 460.93 179.89 463.30 177.20 465.34 C 178.67 466.73 180.20 468.11 182.09 468.92 C 188.26 472.17 196.99 467.36 197.60 460.42 C 195.70 458.61 193.82 456.76 192.68 454.36 C 189.96 455.17 187.17 454.74 184.55 453.78 C 184.29 455.12 184.05 456.46 183.82 457.82 M 215.01 458.35 C 216.33 462.03 216.64 466.44 213.95 469.61 C 215.23 471.02 217.01 472.06 218.97 472.00 C 224.48 472.19 229.55 468.86 232.82 464.64 C 233.23 462.79 232.94 460.87 232.97 459.01 C 227.77 459.52 222.26 458.62 218.30 454.96 C 217.18 456.07 216.10 457.21 215.01 458.35 M 199.03 460.91 C 198.22 462.90 197.49 464.99 195.94 466.55 C 197.97 471.43 204.27 472.88 209.06 471.89 C 213.80 470.44 216.26 464.45 214.26 459.99 C 209.43 462.12 204.06 462.68 199.03 460.91 M 225.63 472.13 C 226.24 473.88 228.16 474.07 229.71 474.50 C 233.90 475.67 238.36 474.27 241.98 472.10 C 238.86 470.41 236.11 468.14 233.92 465.34 C 231.65 468.15 228.72 470.30 225.63 472.13 M 194.54 468.09 C 192.35 470.01 189.45 470.63 186.78 471.61 C 190.40 475.33 196.04 477.33 200.93 474.90 C 200.93 474.28 200.94 473.06 200.94 472.45 C 198.52 471.45 196.49 469.79 194.54 468.09 M 183.93 470.70 C 183.49 475.75 188.46 479.81 193.15 480.22 C 196.27 480.66 200.83 479.93 201.24 476.10 C 197.71 477.32 193.64 477.62 190.28 475.72 C 187.67 474.66 186.60 471.63 183.93 470.70 M 212.60 471.02 C 209.82 473.96 205.50 473.76 201.85 473.05 C 201.97 477.14 204.28 481.32 208.37 482.56 C 215.09 484.54 222.63 479.44 224.29 472.85 C 220.27 473.32 216.14 473.24 212.60 471.02 M 225.40 474.29 C 224.66 475.53 223.83 476.73 223.29 478.08 C 223.60 479.93 224.81 481.56 226.39 482.56 C 230.93 484.55 236.30 483.08 240.10 480.18 C 242.66 478.47 243.01 475.20 244.10 472.57 C 238.51 475.87 231.41 477.52 225.40 474.29 Z" />
+                        </g>
+                        <g id="#e4c700ff">
+                            <path fill="#e4c700" opacity="1.00"
+                                d=" M 355.06 363.22 C 356.69 362.61 358.36 362.13 360.08 361.82 C 358.12 364.69 356.85 367.97 356.89 371.49 C 354.42 369.40 354.95 366.08 355.06 363.22 Z" />
+                        </g>
+                        <g id="#978400ff">
+                            <path fill="#978400" opacity="1.00"
+                                d=" M 369.72 381.49 C 370.61 381.07 371.51 380.67 372.42 380.27 L 372.35 380.58 L 371.96 381.99 L 371.64 383.22 C 372.94 383.77 374.27 384.26 375.63 384.70 L 374.58 385.63 C 374.08 385.65 373.09 385.69 372.59 385.71 L 372.75 386.51 L 373.00 387.91 C 371.66 387.80 370.33 387.76 369.00 387.78 C 370.62 386.64 370.11 384.79 371.09 383.48 C 370.74 382.99 370.06 381.99 369.72 381.49 Z" />
+                        </g>
+                        <g id="#473e00ff">
+                            <path fill="#473e00" opacity="1.00"
+                                d=" M 372.42 380.27 L 372.52 380.23 C 372.48 380.31 372.39 380.49 372.35 380.58 L 372.42 380.27 Z" />
+                        </g>
+                        <g id="#d1b700ff">
+                            <path fill="#d1b700" opacity="1.00"
+                                d=" M 368.26 383.34 C 368.79 383.87 368.79 383.87 368.26 383.34 Z" />
+                        </g>
+                        <g id="#e2c600ff">
+                            <path fill="#e2c600" opacity="1.00"
+                                d=" M 371.64 383.22 C 375.63 382.83 380.08 382.18 383.69 384.35 C 385.21 385.54 384.93 387.64 385.31 389.33 C 382.43 387.14 379.24 385.33 375.63 384.70 C 374.27 384.26 372.94 383.77 371.64 383.22 Z" />
+                        </g>
+                        <g id="#997e02ff">
+                            <path fill="#997e02" opacity="1.00"
+                                d=" M 365.83 386.91 C 366.14 386.59 366.77 385.95 367.08 385.64 C 368.87 386.76 366.49 389.15 365.83 386.91 Z" />
+                        </g>
+                        <g id="#dfc200ff">
+                            <path fill="#dfc200" opacity="1.00"
+                                d=" M 372.59 385.71 C 373.09 385.69 374.08 385.65 374.58 385.63 C 380.68 386.09 387.41 391.14 385.64 397.94 C 383.74 392.02 378.54 388.19 372.75 386.51 L 372.59 385.71 Z" />
+                        </g>
+                        <g id="#e3c700ff">
+                            <path fill="#e3c700" opacity="1.00"
+                                d=" M 367.32 388.67 C 367.74 388.45 368.58 388.01 369.00 387.78 C 370.33 387.76 371.66 387.80 373.00 387.91 C 376.77 388.87 380.33 391.20 382.64 394.36 C 384.77 397.37 384.02 401.24 382.41 404.30 C 381.80 401.33 382.41 398.02 380.56 395.41 C 377.76 390.97 372.31 389.14 367.32 388.67 Z" />
+                        </g>
+                        <g id="#827100ff">
+                            <path fill="#827100" opacity="1.00"
+                                d=" M 301.80 401.73 C 303.36 398.98 303.74 395.53 305.83 393.15 C 305.72 398.02 302.69 402.31 300.63 406.60 C 294.56 417.41 285.90 427.40 274.17 432.16 L 274.10 430.69 C 287.00 425.55 295.78 413.78 301.80 401.73 Z" />
+                        </g>
+                        <g id="#78330bff">
+                            <path fill="#78330b" opacity="1.00"
+                                d=" M 138.96 431.51 C 140.49 433.13 142.04 434.81 143.99 435.95 C 146.29 437.42 149.14 436.95 151.73 437.01 L 151.97 438.00 C 149.48 438.09 147.00 438.06 144.51 438.07 C 143.71 444.43 148.13 450.14 153.83 452.43 C 152.41 454.37 150.51 456.44 151.04 459.07 C 152.05 464.50 156.99 468.36 162.25 469.32 C 161.84 468.30 161.52 467.25 161.30 466.19 C 163.95 468.25 166.45 470.58 169.63 471.84 C 167.95 472.55 166.50 471.34 165.01 470.83 C 162.48 469.62 159.37 470.43 157.00 468.79 C 153.77 466.90 150.98 463.88 150.10 460.18 C 149.44 457.64 150.58 455.19 151.46 452.88 C 146.30 449.52 142.03 443.74 143.61 437.27 C 141.75 435.64 138.75 434.43 138.96 431.51 Z" />
+                        </g>
+                        <g id="#774507ff">
+                            <path fill="#774507" opacity="1.00"
+                                d=" M 318.54 449.69 C 322.49 441.56 336.10 441.85 339.78 450.08 C 342.33 454.75 340.03 460.81 335.62 463.43 C 333.17 465.13 330.08 464.98 327.25 465.28 C 326.84 467.68 327.69 470.66 325.91 472.61 C 325.93 471.04 325.96 469.47 326.02 467.90 C 323.29 469.50 320.44 471.49 317.10 471.00 C 312.89 470.51 308.81 471.65 304.70 472.36 C 308.75 479.75 319.98 480.07 325.00 473.54 C 324.62 477.35 320.22 479.03 316.89 479.23 C 312.09 479.91 307.06 477.91 304.27 473.91 C 303.47 476.37 302.79 479.02 300.99 480.99 C 297.43 483.96 292.51 484.61 288.19 483.06 C 285.38 494.57 267.03 496.03 261.84 485.79 C 257.97 486.93 253.89 488.68 249.83 487.40 C 248.46 486.85 246.20 486.68 246.05 484.81 C 248.59 485.68 251.17 486.85 253.91 486.66 C 256.36 486.35 258.69 485.48 261.09 484.90 C 261.46 484.91 262.22 484.94 262.60 484.95 C 267.57 494.75 284.85 493.26 287.34 482.21 C 286.83 481.96 285.80 481.46 285.28 481.21 C 284.93 481.06 284.24 480.75 283.89 480.60 C 288.47 478.85 288.58 473.30 288.07 469.20 C 286.43 469.06 284.79 468.88 283.17 468.61 L 283.14 468.40 C 286.97 467.91 291.39 468.13 294.19 464.95 C 294.36 461.59 294.87 458.29 295.92 455.08 C 294.18 450.94 289.35 448.48 284.94 449.01 C 281.43 448.94 278.98 451.69 276.44 453.67 C 275.95 449.57 271.34 448.70 267.96 448.55 C 262.39 448.34 256.98 452.46 256.10 458.03 C 255.56 461.24 257.60 464.02 259.18 466.62 C 257.71 467.28 256.29 468.07 254.90 468.90 C 255.45 467.78 256.09 466.73 256.76 465.69 C 255.64 462.65 254.93 459.48 254.77 456.24 C 253.95 455.50 253.12 454.77 252.29 454.06 C 253.45 454.29 254.60 454.53 255.76 454.77 C 259.55 446.77 270.91 445.01 277.32 450.88 C 279.95 449.22 282.77 447.54 286.03 447.90 C 290.67 447.40 294.47 450.54 297.05 454.03 C 300.06 452.30 303.32 450.39 306.95 451.03 C 310.91 451.69 314.59 449.64 318.54 449.69 M 319.72 449.57 C 325.13 452.23 329.21 457.79 328.04 464.07 C 334.77 464.98 342.30 457.81 339.00 451.08 C 335.89 443.45 324.13 442.80 319.72 449.57 M 312.14 452.39 C 314.78 454.35 317.14 457.05 317.44 460.47 C 318.01 464.09 315.74 467.20 313.79 470.00 C 316.77 469.95 320.01 470.37 322.68 468.68 C 324.98 467.27 327.38 464.93 327.03 461.99 C 327.88 454.66 318.37 447.63 312.14 452.39 M 303.19 452.28 C 299.48 453.25 296.13 456.21 295.53 460.13 C 294.79 464.53 297.92 468.82 302.00 470.26 C 307.93 472.96 316.14 468.74 316.42 461.99 C 316.85 455.30 309.24 450.59 303.19 452.28 M 294.60 465.86 C 293.04 467.39 291.06 468.31 289.11 469.20 C 290.14 473.27 288.58 477.15 287.01 480.80 C 292.77 485.45 302.65 481.52 303.00 473.95 C 303.42 471.78 301.00 471.22 299.65 470.23 C 297.65 469.15 296.46 467.11 294.60 465.86 Z" />
+                        </g>
+                        <g id="#6a180ff5">
+                            <path fill="#6a180f" opacity="0.96"
+                                d=" M 120.67 462.91 C 121.73 463.68 122.74 464.54 123.59 465.55 C 136.34 481.15 153.58 493.61 173.27 498.59 C 192.47 503.47 212.45 502.14 232.01 504.01 C 237.93 504.40 243.97 505.62 249.03 508.90 C 254.44 512.08 258.35 517.07 262.94 521.24 L 262.58 521.61 C 262.00 521.75 260.84 522.02 260.26 522.16 C 257.29 529.90 252.46 537.18 251.84 545.62 C 258.31 543.51 265.21 543.66 271.93 543.92 C 276.61 544.03 281.01 545.82 285.04 548.08 C 284.60 546.35 284.18 544.63 283.76 542.92 C 285.70 546.80 287.62 550.76 288.79 554.95 C 289.60 558.19 286.86 560.82 286.71 563.95 C 286.75 565.75 287.32 567.49 287.87 569.20 C 284.68 566.46 285.95 561.79 287.22 558.39 C 288.96 555.01 286.66 551.11 284.00 548.97 C 277.29 544.16 268.66 544.85 260.85 545.07 C 261.55 545.76 262.25 546.46 262.94 547.18 C 262.66 547.38 262.09 547.79 261.81 548.00 C 259.47 544.81 255.36 546.26 252.14 546.80 C 248.39 544.62 244.19 546.84 240.98 548.96 C 238.05 551.02 237.16 554.71 236.78 558.06 C 244.15 558.77 251.56 558.30 258.94 558.83 C 263.15 556.68 259.77 552.35 260.47 548.99 C 261.04 550.90 261.71 552.80 262.75 554.53 C 263.36 552.71 263.91 550.89 264.35 549.03 C 265.86 553.68 261.16 557.18 259.41 561.07 C 268.02 557.67 277.48 558.56 286.51 559.03 C 278.22 561.25 268.78 557.74 260.93 562.15 C 258.25 563.71 258.12 567.25 259.15 569.86 C 265.24 571.98 271.70 570.53 277.97 570.38 C 281.60 570.20 285.28 571.24 288.87 570.25 C 290.35 571.56 291.88 572.83 293.34 574.18 C 285.54 570.65 276.79 571.58 268.52 572.22 C 267.78 573.55 267.02 574.89 266.03 576.07 C 266.53 574.65 266.97 573.22 267.42 571.80 C 264.13 571.85 260.84 571.85 257.56 571.80 C 258.02 573.24 258.47 574.69 258.99 576.12 C 257.97 574.92 257.18 573.55 256.45 572.18 C 248.21 571.59 239.56 570.70 231.75 574.09 C 233.57 572.49 235.38 570.86 237.05 569.10 C 237.00 569.58 236.92 570.55 236.88 571.03 C 243.81 569.96 250.80 570.53 257.76 571.03 C 256.56 567.43 257.13 563.68 258.05 560.11 C 251.62 559.61 245.17 559.72 238.73 559.76 C 238.88 562.20 239.39 564.78 238.38 567.11 C 238.70 563.54 237.15 560.35 236.11 557.06 C 236.27 551.97 239.20 547.46 241.22 542.91 C 240.81 544.61 240.41 546.32 240.00 548.04 C 243.31 546.16 246.91 544.90 250.57 543.91 C 252.55 535.55 256.59 527.90 259.98 520.06 C 257.90 517.81 255.72 515.66 253.44 513.62 C 252.66 516.63 251.61 519.58 249.93 522.22 C 250.99 518.68 252.08 515.13 252.58 511.46 C 251.90 511.54 250.53 511.69 249.84 511.77 C 245.47 506.16 237.55 505.54 230.98 505.00 C 210.44 502.95 189.31 504.69 169.35 498.56 C 153.13 493.82 138.79 483.84 127.36 471.55 C 125.73 469.42 122.81 469.98 120.47 469.71 C 121.94 469.32 123.40 468.93 124.87 468.57 C 123.40 466.73 121.98 464.85 120.67 462.91 Z" />
+                        </g>
+                        <g id="#740913ff">
+                            <path fill="#740913" opacity="1.00"
+                                d=" M 109.81 473.32 C 112.89 475.42 112.99 479.62 114.40 482.80 C 115.45 486.95 118.08 490.83 117.77 495.23 C 114.49 488.18 112.62 480.56 109.81 473.32 Z" />
+                            <path fill="#740913" opacity="1.00"
+                                d=" M 410.60 482.80 C 412.00 479.63 412.09 475.40 415.19 473.32 C 413.74 477.79 411.94 482.15 410.55 486.65 C 409.46 489.52 408.97 492.71 407.01 495.16 C 407.23 490.81 409.41 486.92 410.60 482.80 Z" />
+                        </g>
+                        <g id="#730813ff">
+                            <path fill="#730813" opacity="1.00"
+                                d=" M 93.56 476.24 C 95.46 477.27 95.91 479.50 96.63 481.35 C 98.28 485.96 98.53 491.01 100.68 495.46 C 102.42 498.48 105.19 500.91 106.23 504.33 C 103.72 503.31 102.86 500.52 101.27 498.55 C 98.67 495.19 97.70 490.99 96.91 486.91 C 96.27 483.21 94.57 479.83 93.56 476.24 Z" />
+                            <path fill="#730813" opacity="1.00"
+                                d=" M 430.26 477.14 L 431.42 476.23 C 430.54 479.53 429.00 482.62 428.30 485.97 C 427.37 490.34 426.55 494.94 423.72 498.56 C 422.14 500.54 421.24 503.27 418.78 504.36 C 419.85 500.30 423.65 497.78 425.00 493.86 C 426.97 488.36 427.19 482.21 430.26 477.14 Z" />
+                        </g>
+                        <g id="#7d0a15ff">
+                            <path fill="#7d0a15" opacity="1.00"
+                                d=" M 443.92 476.80 C 445.38 476.94 446.85 477.14 448.33 477.34 C 444.89 483.36 441.30 490.30 434.70 493.32 C 438.60 488.51 443.35 484.37 446.25 478.79 C 445.47 478.12 444.69 477.45 443.92 476.80 Z" />
+                        </g>
+                        <g id="#780913ff">
+                            <path fill="#780913" opacity="1.00"
+                                d=" M 52.51 483.21 C 56.22 486.49 55.73 492.29 59.24 495.80 C 60.28 497.65 62.64 496.87 64.36 497.18 C 63.09 499.97 59.66 498.39 58.23 496.60 C 55.28 492.68 53.89 487.85 52.51 483.21 Z" />
+                            <path fill="#780913" opacity="1.00"
+                                d=" M 469.27 489.03 C 470.11 487.01 470.38 484.42 472.49 483.28 C 471.10 487.89 469.75 492.70 466.79 496.59 C 465.42 498.38 461.93 499.93 460.63 497.26 C 465.73 498.26 467.99 492.99 469.27 489.03 Z" />
+                        </g>
+                        <g id="#45040ac7">
+                            <path fill="#45040a" opacity="0.78"
+                                d=" M 44.73 488.16 C 46.76 487.95 47.37 490.19 47.24 491.81 C 45.69 491.21 44.90 489.73 44.73 488.16 Z" />
+                        </g>
+                        <g id="#50050cd0">
+                            <path fill="#50050c" opacity="0.82"
+                                d=" M 475.87 495.10 C 476.64 492.27 478.20 489.76 480.28 487.70 C 479.19 490.38 477.76 492.91 475.87 495.10 Z" />
+                        </g>
+                        <g id="#360408ca">
+                            <path fill="#360408" opacity="0.79"
+                                d=" M 47.68 493.05 C 48.07 493.52 48.85 494.45 49.24 494.92 C 48.85 494.45 48.07 493.52 47.68 493.05 Z" />
+                        </g>
+                        <g id="#350408c4">
+                            <path fill="#350408" opacity="0.77"
+                                d=" M 49.67 496.06 C 50.06 496.52 50.85 497.46 51.24 497.93 C 50.85 497.46 50.06 496.52 49.67 496.06 Z" />
+                        </g>
+                        <g id="#320408c1">
+                            <path fill="#320408" opacity="0.76"
+                                d=" M 473.83 497.98 C 474.18 497.48 474.88 496.49 475.23 495.99 C 474.88 496.49 474.18 497.48 473.83 497.98 Z" />
+                        </g>
+                        <g id="#2c0307b8">
+                            <path fill="#2c0307" opacity="0.72"
+                                d=" M 51.74 498.99 C 52.10 499.48 52.82 500.47 53.18 500.96 C 52.82 500.47 52.10 499.48 51.74 498.99 Z" />
+                        </g>
+                        <g id="#2a0307b6">
+                            <path fill="#2a0307" opacity="0.71"
+                                d=" M 471.81 501.02 C 472.15 500.51 472.84 499.51 473.19 499.00 C 472.84 499.51 472.15 500.51 471.81 501.02 Z" />
+                        </g>
+                        <g id="#4a050cc9">
+                            <path fill="#4a050c" opacity="0.79"
+                                d=" M 54.00 502.01 C 56.14 502.07 57.30 503.92 57.07 505.94 C 55.35 505.28 54.32 503.77 54.00 502.01 Z" />
+                        </g>
+                        <g id="#49050bc7">
+                            <path fill="#49050b" opacity="0.78"
+                                d=" M 467.91 505.95 C 467.65 503.92 468.87 502.16 470.96 501.98 C 470.69 503.78 469.65 505.31 467.91 505.95 Z" />
+                        </g>
+                        <g id="#5b060ee7">
+                            <path fill="#5b060e" opacity="0.91"
+                                d=" M 57.89 506.82 C 59.36 506.83 60.11 507.57 60.14 509.05 C 58.80 508.90 58.05 508.15 57.89 506.82 Z" />
+                        </g>
+                        <g id="#5a060ee6">
+                            <path fill="#5a060e" opacity="0.90"
+                                d=" M 464.77 508.91 C 464.94 507.56 465.71 506.87 467.07 506.86 C 466.92 508.35 466.15 509.03 464.77 508.91 Z" />
+                        </g>
+                        <g id="#3d0409b7">
+                            <path fill="#3d0409" opacity="0.72"
+                                d=" M 60.76 509.88 C 63.56 511.94 65.93 514.49 68.04 517.24 C 65.06 515.40 62.54 512.91 60.76 509.88 Z" />
+                        </g>
+                        <g id="#43050abe">
+                            <path fill="#43050a" opacity="0.75"
+                                d=" M 458.96 515.22 C 460.47 513.20 462.18 511.33 464.23 509.83 C 463.04 512.11 461.26 514.05 458.96 515.22 Z" />
+                        </g>
+                        <g id="#43040acd">
+                            <path fill="#43040a" opacity="0.80"
+                                d=" M 243.02 515.18 C 243.40 513.39 245.11 512.62 246.79 512.69 C 246.68 514.60 244.53 514.96 243.02 515.18 Z" />
+                        </g>
+                        <g id="#3f0409c7">
+                            <path fill="#3f0409" opacity="0.78"
+                                d=" M 278.08 512.94 C 279.83 512.51 281.74 513.27 282.02 515.21 C 280.40 515.12 278.85 514.42 278.08 512.94 Z" />
+                        </g>
+                        <g id="#45050bd0">
+                            <path fill="#45050b" opacity="0.82"
+                                d=" M 237.13 518.14 C 237.11 516.19 239.22 515.73 240.76 515.74 C 240.67 517.60 238.56 517.88 237.13 518.14 Z" />
+                        </g>
+                        <g id="#44050bcf">
+                            <path fill="#44050b" opacity="0.81"
+                                d=" M 284.22 515.72 C 285.86 515.64 287.48 516.36 288.03 518.01 C 286.50 518.00 284.24 517.69 284.22 515.72 Z" />
+                        </g>
+                        <g id="#650710eb">
+                            <path fill="#650710" opacity="0.92"
+                                d=" M 455.86 518.04 C 455.91 516.67 456.61 515.93 457.96 515.81 C 458.05 517.19 457.35 517.94 455.86 518.04 Z" />
+                        </g>
+                        <g id="#4f060cd1">
+                            <path fill="#4f060c" opacity="0.82"
+                                d=" M 68.81 517.91 C 70.90 518.95 72.69 520.45 74.16 522.26 C 72.09 521.20 70.30 519.69 68.81 517.91 Z" />
+                        </g>
+                        <g id="#3c0409c1">
+                            <path fill="#3c0409" opacity="0.76"
+                                d=" M 225.72 523.27 C 228.56 521.19 231.77 519.72 235.16 518.82 C 232.31 520.86 229.12 522.40 225.72 523.27 Z" />
+                        </g>
+                        <g id="#3e040ac1">
+                            <path fill="#3e040a" opacity="0.76"
+                                d=" M 289.93 518.92 C 292.60 519.51 295.09 520.67 297.29 522.30 C 294.65 521.61 292.17 520.47 289.93 518.92 Z" />
+                        </g>
+                        <g id="#43050acb">
+                            <path fill="#43050a" opacity="0.80"
+                                d=" M 451.28 522.27 C 450.86 520.01 453.07 518.97 454.97 519.12 C 454.29 520.70 453.00 521.91 451.28 522.27 Z" />
+                        </g>
+                        <g id="#390409c2">
+                            <path fill="#390409" opacity="0.76"
+                                d=" M 74.94 522.93 C 76.46 522.72 77.92 523.57 78.06 525.20 C 76.58 525.25 75.29 524.38 74.94 522.93 Z" />
+                            <path fill="#390409" opacity="0.76"
+                                d=" M 219.21 526.28 C 219.65 524.15 221.97 523.85 223.77 523.83 C 223.27 525.86 220.92 526.02 219.21 526.28 Z" />
+                        </g>
+                        <g id="#43050aca">
+                            <path fill="#43050a" opacity="0.79"
+                                d=" M 298.76 523.00 C 301.49 523.47 304.03 524.58 306.24 526.23 C 303.58 525.57 301.08 524.45 298.76 523.00 Z" />
+                        </g>
+                        <g id="#390408c5">
+                            <path fill="#390408" opacity="0.77"
+                                d=" M 447.04 525.34 C 447.04 523.72 448.41 522.77 449.92 522.77 C 449.77 524.28 448.52 525.27 447.04 525.34 Z" />
+                        </g>
+                        <g id="#320407bc">
+                            <path fill="#320407" opacity="0.74"
+                                d=" M 247.72 527.00 C 247.45 525.62 247.94 524.64 249.18 524.04 C 249.54 525.46 249.05 526.44 247.72 527.00 Z" />
+                        </g>
+                        <g id="#310307ba">
+                            <path fill="#310307" opacity="0.73"
+                                d=" M 275.81 524.04 C 277.00 524.62 277.52 525.59 277.36 526.94 C 275.95 526.47 275.43 525.50 275.81 524.04 Z" />
+                        </g>
+                        <g id="#2a0306bb">
+                            <path fill="#2a0306" opacity="0.73"
+                                d=" M 79.00 525.82 C 79.50 526.16 80.52 526.84 81.02 527.17 C 80.52 526.84 79.50 526.16 79.00 525.82 Z" />
+                        </g>
+                        <g id="#4a050bcb">
+                            <path fill="#4a050b" opacity="0.80"
+                                d=" M 441.20 529.10 C 441.25 526.71 443.68 525.99 445.63 525.71 C 445.35 527.92 442.97 528.51 441.20 529.10 Z" />
+                        </g>
+                        <g id="#340408c1">
+                            <path fill="#340408" opacity="0.76"
+                                d=" M 214.10 528.38 C 214.54 527.01 215.49 526.45 216.95 526.69 C 216.44 527.96 215.49 528.53 214.10 528.38 Z" />
+                        </g>
+                        <g id="#340408c2">
+                            <path fill="#340408" opacity="0.76"
+                                d=" M 308.01 526.81 C 309.43 526.44 310.41 526.93 310.95 528.26 C 309.58 528.53 308.60 528.05 308.01 526.81 Z" />
+                        </g>
+                        <g id="#45050ac8">
+                            <path fill="#45050a" opacity="0.78"
+                                d=" M 82.10 527.82 C 83.75 527.59 86.03 528.23 85.86 530.30 C 84.27 530.10 82.85 529.25 82.10 527.82 Z" />
+                        </g>
+                        <g id="#4a050bd0">
+                            <path fill="#4a050b" opacity="0.82"
+                                d=" M 206.27 531.21 C 207.03 528.91 209.66 528.81 211.68 528.75 C 210.86 530.94 208.20 530.87 206.27 531.21 Z" />
+                        </g>
+                        <g id="#360408bf">
+                            <path fill="#360408" opacity="0.75"
+                                d=" M 244.87 533.86 C 244.73 531.96 245.29 529.96 247.14 529.11 C 247.36 531.02 246.77 533.03 244.87 533.86 Z" />
+                        </g>
+                        <g id="#350408be">
+                            <path fill="#350408" opacity="0.75"
+                                d=" M 277.75 529.28 C 279.93 529.61 280.09 532.09 280.14 533.85 C 278.30 533.06 277.75 531.11 277.75 529.28 Z" />
+                        </g>
+                        <g id="#49050bce">
+                            <path fill="#49050b" opacity="0.81"
+                                d=" M 313.25 528.90 C 315.40 528.53 317.74 529.03 318.79 531.14 C 316.71 531.15 314.49 530.75 313.25 528.90 Z" />
+                        </g>
+                        <g id="#53060dd4">
+                            <path fill="#53060d" opacity="0.83"
+                                d=" M 432.77 533.36 C 434.65 531.74 436.81 530.49 439.24 529.89 C 437.31 531.44 435.13 532.63 432.77 533.36 Z" />
+                        </g>
+                        <g id="#390409bf">
+                            <path fill="#390409" opacity="0.75"
+                                d=" M 87.68 530.96 C 90.05 531.71 92.26 532.86 94.29 534.30 C 91.86 533.68 89.60 532.57 87.68 530.96 Z" />
+                        </g>
+                        <g id="#3c0409c2">
+                            <path fill="#3c0409" opacity="0.76"
+                                d=" M 320.76 531.79 C 329.35 533.63 337.54 536.98 346.17 538.72 C 369.26 544.03 393.82 545.34 416.80 538.77 C 421.69 537.46 426.28 535.26 431.21 534.09 C 428.11 535.94 424.76 537.30 421.31 538.35 C 393.94 547.42 364.11 544.88 336.72 537.25 C 331.34 535.61 325.77 534.39 320.76 531.79 Z" />
+                        </g>
+                        <g id="#3b0409c2">
+                            <path fill="#3b0409" opacity="0.76"
+                                d=" M 184.97 537.19 C 190.16 535.92 195.15 533.88 200.46 533.13 C 195.29 535.54 189.72 536.82 184.25 538.33 C 165.96 543.11 146.89 545.25 128.03 543.51 C 117.02 542.15 105.77 540.14 95.83 535.00 C 97.51 535.42 99.20 535.83 100.85 536.37 C 127.78 546.31 157.62 544.40 184.97 537.19 Z" />
+                        </g>
+                        <g id="#320408ba">
+                            <path fill="#320408" opacity="0.73"
+                                d=" M 241.75 540.83 C 241.78 538.98 242.35 537.09 244.08 536.16 C 244.16 537.96 243.96 540.45 241.75 540.83 Z" />
+                        </g>
+                        <g id="#310307b9">
+                            <path fill="#310307" opacity="0.73"
+                                d=" M 280.89 536.17 C 282.63 537.06 283.21 538.94 283.23 540.79 C 281.04 540.41 280.79 537.96 280.89 536.17 Z" />
+                        </g>
+                        <g id="#240205cb">
+                            <path fill="#240205" opacity="0.80"
+                                d=" M 228.13 581.78 C 228.58 579.27 228.73 576.38 231.02 574.77 C 230.14 577.03 229.74 579.45 229.91 581.89 C 232.40 581.94 234.89 581.92 237.37 581.61 C 237.69 582.75 238.00 583.90 238.30 585.06 C 237.82 587.29 236.95 589.40 235.79 591.36 C 236.52 588.61 237.10 585.83 237.63 583.05 C 234.42 583.11 231.10 583.21 228.13 581.78 Z" />
+                        </g>
+                        <g id="#670710f2">
+                            <path fill="#670710" opacity="0.95"
+                                d=" M 293.94 574.77 C 296.05 576.45 296.29 579.23 296.74 581.70 C 293.73 583.07 290.38 582.91 287.15 582.86 C 287.68 585.71 288.32 588.56 289.15 591.36 C 287.19 588.73 286.87 585.42 285.60 582.50 C 281.77 581.84 277.85 581.87 273.97 581.74 C 270.71 581.78 266.84 581.78 264.51 584.44 C 263.77 586.05 263.51 587.84 263.08 589.56 C 262.44 589.94 261.81 590.33 261.19 590.73 C 260.99 588.62 260.97 586.48 260.43 584.43 C 258.41 581.96 254.93 581.84 252.00 581.77 C 248.13 581.83 244.22 581.79 240.39 582.42 C 238.91 582.47 238.65 583.93 238.30 585.06 C 238.00 583.90 237.69 582.75 237.37 581.61 C 244.98 581.06 253.30 578.81 260.43 582.64 C 260.84 582.40 261.64 581.93 262.05 581.70 C 262.10 583.18 262.17 584.69 262.22 586.19 C 263.52 583.43 265.86 581.17 269.02 580.88 C 276.32 579.81 283.69 581.35 290.99 581.90 C 292.37 581.90 294.19 582.31 294.93 580.77 C 295.09 578.71 294.47 576.72 293.94 574.77 Z" />
+                        </g>
+                        <g id="#2d0307b2">
+                            <path fill="#2d0307" opacity="0.70"
+                                d=" M 259.72 577.06 C 261.33 577.14 262.26 578.55 262.13 580.09 C 260.63 579.79 259.73 578.52 259.72 577.06 Z" />
+                        </g>
+                        <g id="#2d0407b3">
+                            <path fill="#2d0407" opacity="0.70"
+                                d=" M 262.84 580.08 C 262.63 578.52 263.68 577.17 265.25 577.07 C 265.20 578.52 264.33 579.81 262.84 580.08 Z" />
+                        </g>
+                        <g id="#2c0307d4">
+                            <path fill="#2c0307" opacity="0.83"
+                                d=" M 261.19 590.73 C 261.81 590.33 262.44 589.94 263.08 589.56 C 265.03 591.45 267.11 593.29 269.70 594.24 C 276.84 597.10 284.54 598.05 292.11 599.13 C 291.34 597.01 290.63 594.88 289.92 592.75 C 291.39 595.11 292.67 597.58 294.06 600.00 L 286.71 600.00 C 278.43 597.96 269.17 597.23 262.71 590.99 C 255.64 596.99 246.30 598.31 237.53 600.00 L 230.92 600.00 C 232.32 597.58 233.61 595.11 235.07 592.74 C 234.37 594.87 233.67 597.01 232.91 599.13 C 242.60 597.63 253.08 596.83 261.19 590.73 Z" />
+                        </g>
+                    </svg>
+                </def>
             </g>
         </g>
-        <!-- ESCUDO DEL PERU -->
-        <g>
-            <def>
-                <svg id="escudo" width="40pt" height="40pt" viewBox="0 0 525 600" version="1.1"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <g id="#002815ff">
-                        <path fill="#002815" opacity="1.00"
-                            d=" M 243.82 0.00 L 245.89 0.00 C 245.76 1.36 245.77 2.78 245.23 4.06 C 245.17 3.45 245.07 2.22 245.01 1.60 C 243.23 2.67 241.18 3.52 239.90 5.23 C 238.43 6.71 241.24 7.74 242.07 8.61 C 241.77 8.80 241.17 9.17 240.87 9.36 C 240.33 11.95 238.64 13.80 236.24 14.86 C 236.93 15.34 238.31 16.29 239.01 16.77 C 239.42 16.29 240.25 15.34 240.66 14.86 C 240.50 16.26 240.36 17.65 240.23 19.05 C 241.65 17.29 243.04 15.50 244.37 13.65 L 242.89 13.79 C 243.47 13.00 244.02 12.20 244.59 11.39 C 247.31 12.67 251.10 10.16 249.41 7.10 C 249.38 6.68 249.31 5.83 249.28 5.41 C 252.65 5.14 255.99 4.59 259.32 4.00 C 259.02 4.93 258.68 5.85 258.33 6.76 C 257.91 6.35 257.06 5.53 256.64 5.12 C 255.59 6.57 254.53 8.01 253.47 9.46 C 251.71 10.28 249.96 11.15 248.23 12.05 C 248.33 12.42 248.51 13.17 248.60 13.54 C 245.21 14.57 242.62 17.20 241.46 20.53 C 240.57 21.14 239.70 21.76 238.84 22.41 C 239.57 22.62 241.04 23.04 241.77 23.25 C 242.56 23.31 244.15 23.42 244.94 23.48 L 244.07 24.29 C 243.44 24.71 242.79 25.11 242.15 25.51 C 239.59 24.72 236.87 25.24 234.30 24.77 C 233.42 21.84 232.40 18.95 230.63 16.43 C 229.64 14.53 227.48 11.87 229.71 10.02 C 229.54 13.08 230.81 15.86 232.94 18.01 C 233.19 15.46 233.52 12.63 231.16 10.96 C 231.89 11.11 233.35 11.41 234.09 11.56 C 235.64 8.87 236.91 6.01 237.47 2.93 C 237.72 3.45 238.22 4.49 238.48 5.01 C 239.56 4.15 240.57 3.20 241.60 2.28 C 239.79 2.09 237.99 1.90 236.18 1.70 C 238.74 1.12 241.58 1.65 243.82 0.00 M 250.24 6.76 C 250.60 8.54 254.30 8.04 253.65 6.20 C 252.75 5.42 250.43 5.22 250.24 6.76 M 235.45 12.05 C 236.33 12.09 238.10 12.15 238.98 12.18 C 239.37 10.64 239.76 9.11 240.15 7.58 C 237.24 7.00 236.31 9.96 235.45 12.05 M 234.06 20.08 L 234.78 19.84 C 234.82 21.38 234.89 22.92 234.98 24.46 C 237.67 23.80 239.54 21.18 239.09 18.39 C 237.72 17.05 236.43 15.65 234.98 14.40 C 233.52 15.96 234.18 18.17 234.06 20.08 Z" />
-                    </g>
-                    <g id="#001c0eff">
-                        <path fill="#001c0e" opacity="1.00"
-                            d=" M 278.88 0.00 L 281.13 0.00 C 283.52 1.43 286.34 1.15 288.97 1.67 C 287.11 1.83 285.25 1.96 283.40 2.09 C 284.35 3.13 285.30 4.16 286.26 5.19 C 286.72 4.46 287.18 3.74 287.65 3.02 C 288.09 6.07 289.32 8.91 290.90 11.54 C 291.65 11.41 293.15 11.15 293.90 11.02 C 291.29 12.53 291.68 15.44 292.04 18.04 C 293.87 16.12 295.00 13.71 295.68 11.17 C 294.77 10.46 293.86 9.74 292.96 9.02 C 292.39 6.83 291.40 4.78 290.12 2.91 C 293.73 4.24 292.87 8.68 295.96 10.40 C 296.31 15.58 291.83 19.18 290.77 24.03 C 293.98 24.93 297.21 25.80 300.41 26.76 C 300.99 25.86 301.54 24.93 302.06 23.99 C 301.46 22.53 300.61 21.19 299.77 19.86 C 300.83 20.77 301.93 21.65 303.04 22.52 C 304.11 19.65 305.83 16.32 303.54 13.56 C 307.17 13.02 305.20 8.86 303.34 7.32 C 306.81 7.61 304.97 3.68 305.27 1.61 C 304.49 2.36 303.70 3.10 302.92 3.84 C 303.05 3.15 303.32 1.77 303.45 1.08 C 306.70 -0.33 307.87 3.25 309.40 5.32 C 310.58 6.61 311.98 7.68 313.35 8.78 C 312.90 6.41 312.38 4.06 311.81 1.71 C 311.05 2.53 310.32 3.35 309.60 4.19 C 309.90 2.62 309.89 0.59 311.86 0.21 C 314.26 0.76 315.07 3.27 316.23 5.13 C 315.62 4.78 314.42 4.08 313.82 3.73 C 313.39 3.38 313.39 3.38 313.82 3.73 C 314.20 5.83 314.64 7.91 315.13 9.99 C 316.04 9.65 316.95 9.30 317.86 8.95 C 316.19 11.32 315.90 14.13 316.65 16.89 C 317.09 16.83 317.96 16.72 318.40 16.67 C 318.83 17.07 319.69 17.87 320.12 18.28 C 319.89 18.51 319.45 18.97 319.22 19.20 C 319.42 20.76 319.99 22.30 319.80 23.89 C 317.94 26.57 315.51 28.89 314.40 32.05 C 317.04 33.53 319.67 35.04 322.28 36.59 C 322.86 35.33 323.44 34.08 323.99 32.81 C 325.69 29.66 326.26 26.10 325.56 22.59 C 327.59 19.46 325.81 16.12 323.17 14.12 C 324.07 14.42 324.99 14.72 325.90 15.02 C 325.92 13.72 325.98 12.41 326.06 11.11 L 326.87 10.51 C 326.98 12.58 327.18 14.65 327.38 16.72 C 328.22 16.50 329.06 16.28 329.91 16.06 C 328.25 18.12 327.74 20.67 327.79 23.27 C 328.30 23.26 329.31 23.24 329.81 23.22 C 327.66 25.96 326.29 29.37 326.79 32.90 C 325.57 34.23 324.52 35.69 323.45 37.13 C 326.75 39.65 329.92 42.33 333.15 44.95 C 333.37 43.50 333.64 42.04 333.32 40.59 C 335.60 37.68 335.76 33.20 333.30 30.34 C 333.65 30.01 334.35 29.35 334.70 29.03 C 334.23 27.41 333.74 25.81 333.22 24.22 C 332.99 23.93 332.76 23.64 332.53 23.36 C 331.63 22.08 329.77 20.98 330.29 19.15 C 330.93 18.01 331.74 16.98 332.51 15.92 C 331.19 14.82 329.71 13.81 328.96 12.20 C 333.05 13.92 335.15 17.78 337.86 21.00 C 335.70 20.07 334.31 18.10 332.75 16.44 C 333.34 19.03 334.09 21.58 334.94 24.11 C 335.84 23.76 336.74 23.41 337.65 23.05 C 336.80 24.56 335.41 26.06 335.97 27.94 C 337.06 32.41 336.32 36.96 336.33 41.49 C 335.51 42.91 334.64 44.36 334.36 46.00 C 335.90 48.16 337.86 49.98 339.67 51.92 C 340.06 50.93 340.45 49.95 340.84 48.96 C 339.90 46.48 337.35 42.31 341.63 41.46 C 340.44 40.57 339.21 39.74 337.93 38.99 C 338.31 38.37 338.68 37.74 339.06 37.11 C 338.71 35.57 338.37 34.02 338.04 32.48 C 338.67 32.24 339.94 31.78 340.57 31.55 C 340.76 31.01 341.13 29.92 341.32 29.38 C 341.79 29.64 342.73 30.18 343.20 30.45 C 343.03 28.11 342.72 25.75 341.72 23.61 C 341.32 24.73 340.92 25.85 340.53 26.97 C 340.14 26.39 339.37 25.23 338.98 24.65 C 339.43 23.78 339.87 22.91 340.30 22.03 C 341.67 22.59 343.09 23.04 344.42 23.73 C 345.84 25.97 346.81 28.56 348.92 30.30 C 346.32 29.60 345.17 27.11 343.78 25.07 C 344.05 27.45 344.37 29.81 344.76 32.17 C 345.75 31.81 346.74 31.44 347.74 31.08 C 345.37 33.14 344.65 36.07 344.86 39.12 C 345.33 38.93 346.28 38.56 346.75 38.37 C 346.75 38.91 346.75 40.00 346.75 40.54 C 348.58 40.26 349.30 38.88 349.58 37.21 C 349.90 37.18 350.56 37.12 350.88 37.09 C 350.28 38.45 349.75 39.86 349.26 41.27 C 348.59 41.11 347.24 40.81 346.57 40.66 C 347.02 42.45 347.68 44.19 348.68 45.76 C 348.43 46.43 348.19 47.11 347.97 47.80 C 347.57 47.35 346.78 46.45 346.39 46.01 C 346.69 44.01 346.19 42.02 345.76 40.09 C 344.38 42.34 343.84 44.93 343.47 47.51 L 345.28 47.00 C 343.31 48.75 341.68 50.86 340.55 53.24 C 340.32 53.72 339.88 54.68 339.65 55.16 C 337.61 51.82 333.79 50.75 330.11 50.60 C 328.17 47.60 324.94 49.74 322.54 50.87 C 322.17 50.57 321.43 49.96 321.06 49.66 C 322.51 49.24 323.95 48.80 325.41 48.36 C 322.60 47.76 319.74 47.94 317.02 48.83 C 317.29 48.38 317.83 47.48 318.10 47.03 C 314.30 46.83 310.25 46.55 307.08 49.05 C 307.34 48.49 307.85 47.36 308.10 46.79 C 305.28 46.82 302.46 46.87 299.64 46.94 L 299.68 47.64 C 300.77 48.11 301.84 48.62 302.90 49.17 C 300.92 48.80 298.99 48.23 297.31 47.09 C 297.49 46.58 297.84 45.55 298.01 45.04 C 297.02 44.69 296.04 44.35 295.05 44.01 C 296.24 44.01 297.44 43.98 298.64 43.93 C 299.78 42.54 300.97 40.57 302.99 41.84 C 302.54 41.86 301.66 41.89 301.21 41.91 C 300.81 42.52 300.00 43.75 299.60 44.36 C 301.51 44.13 303.44 43.94 305.34 43.56 C 303.03 44.37 300.71 45.15 298.40 45.95 C 302.75 46.37 307.12 46.18 311.43 45.56 C 312.23 45.64 313.04 45.72 313.84 45.79 C 316.43 46.12 319.03 45.88 321.56 45.27 C 321.34 44.44 320.89 42.79 320.67 41.96 C 319.46 42.25 318.24 42.54 317.05 42.87 C 318.05 41.74 319.50 41.46 320.94 41.31 C 321.46 42.41 322.02 43.49 322.62 44.56 C 324.03 44.80 325.46 44.49 326.89 44.47 C 327.12 44.51 327.59 44.60 327.83 44.64 C 326.15 45.08 324.52 45.70 323.02 46.57 C 325.87 47.46 328.84 47.87 331.84 47.76 C 332.95 48.57 334.12 49.31 335.30 50.03 C 332.54 46.71 329.44 43.64 325.98 41.04 C 323.77 39.28 320.77 39.37 318.13 39.76 C 318.24 38.66 318.39 37.54 318.29 36.42 L 317.84 35.51 C 314.32 33.70 310.82 31.68 306.96 30.70 C 303.96 31.46 301.00 33.08 299.67 36.02 C 301.07 35.76 302.49 35.48 303.90 35.20 C 302.78 36.27 301.22 36.53 299.79 36.92 L 299.53 38.08 L 299.45 38.09 C 297.18 37.72 294.82 37.61 292.75 38.78 C 292.74 38.38 292.73 37.60 292.73 37.20 C 295.51 37.61 298.04 36.51 299.58 34.18 C 297.79 34.44 296.00 34.94 294.19 34.73 C 295.66 33.62 297.52 33.25 299.20 32.60 C 299.18 32.26 299.13 31.59 299.10 31.26 C 301.22 31.59 303.24 30.93 305.12 29.99 C 302.53 28.73 299.78 27.60 296.84 27.86 C 294.39 28.77 292.18 30.20 290.32 32.02 C 287.70 31.27 285.24 32.51 282.92 33.57 C 278.98 33.01 274.86 32.98 271.15 34.60 C 272.15 34.78 274.15 35.15 275.15 35.33 C 273.80 35.73 272.45 36.15 271.11 36.58 C 273.46 37.18 275.90 37.18 278.31 37.09 C 278.25 36.61 278.14 35.64 278.09 35.16 C 280.89 37.02 284.22 36.44 287.34 35.96 C 287.07 35.53 286.54 34.67 286.27 34.25 C 288.48 34.66 290.69 34.97 292.92 35.28 C 292.23 35.85 291.54 36.40 290.84 36.95 C 289.52 37.89 289.55 38.77 290.93 39.60 C 289.90 40.12 288.91 40.70 287.94 41.30 C 287.86 40.94 287.71 40.24 287.63 39.88 C 287.62 38.85 287.63 37.82 287.67 36.79 C 284.36 37.20 281.23 38.37 278.28 39.86 C 278.57 39.40 279.15 38.48 279.44 38.01 C 276.49 37.85 273.54 37.70 270.59 37.58 L 270.54 38.68 C 273.50 39.15 276.14 40.56 278.53 42.31 C 277.73 42.37 276.92 42.29 276.27 41.78 C 273.44 39.76 269.70 39.63 267.08 37.26 C 267.72 37.16 269.00 36.95 269.64 36.84 C 269.71 35.78 269.78 34.72 269.87 33.66 C 267.93 33.70 265.95 33.73 264.16 34.56 C 262.47 35.02 260.77 35.42 259.11 35.94 C 259.48 35.43 260.23 34.42 260.61 33.91 C 258.85 33.87 257.10 33.84 255.34 33.82 C 255.33 34.93 255.31 36.04 255.24 37.15 C 255.13 37.29 254.91 37.57 254.80 37.72 C 250.13 37.16 245.45 39.16 240.86 37.72 C 239.59 37.46 238.33 37.20 237.07 36.95 C 237.30 37.87 237.54 38.80 237.77 39.73 C 236.94 39.21 236.15 38.64 235.39 38.03 C 235.06 37.74 234.38 37.17 234.04 36.88 C 231.58 35.37 228.69 34.89 225.89 34.43 C 227.08 36.94 229.67 37.54 232.20 37.23 C 232.20 37.65 232.18 38.48 232.17 38.90 C 230.10 37.72 227.71 37.68 225.40 37.95 C 227.62 39.14 230.00 39.99 232.45 40.59 C 230.77 40.75 229.01 40.73 227.52 41.63 C 225.13 39.51 221.99 39.00 218.90 38.85 C 219.07 39.36 219.41 40.37 219.58 40.88 C 218.11 40.19 216.62 39.52 215.15 38.84 C 214.83 38.59 214.18 38.08 213.86 37.82 C 215.23 37.66 216.61 37.53 217.99 37.65 C 220.72 37.80 223.90 38.95 226.24 36.91 C 224.77 36.74 223.31 36.55 221.85 36.34 C 221.62 36.03 221.16 35.40 220.93 35.08 C 222.29 35.54 223.68 35.91 225.08 36.28 C 224.86 35.80 224.41 34.85 224.19 34.37 C 225.19 34.18 227.18 33.80 228.18 33.61 C 231.62 34.72 235.27 35.46 238.81 34.31 C 238.54 34.72 237.99 35.54 237.71 35.95 C 240.80 36.52 244.19 37.30 246.87 35.14 C 246.85 35.64 246.81 36.65 246.78 37.16 C 249.02 37.13 251.26 37.05 253.49 36.85 C 249.92 35.06 246.30 32.07 242.07 33.59 C 239.15 31.79 235.84 31.56 232.63 32.66 L 232.00 32.19 C 232.65 32.15 233.93 32.06 234.58 32.02 C 232.98 30.32 231.03 29.02 228.87 28.16 C 225.81 27.38 222.88 28.72 220.09 29.78 C 220.72 30.25 221.96 31.20 222.59 31.67 C 222.79 32.00 223.19 32.65 223.39 32.98 C 221.62 32.16 219.86 31.30 217.99 30.77 C 214.02 32.00 210.00 33.65 206.82 36.38 C 206.66 36.53 206.34 36.83 206.17 36.97 C 206.77 37.72 207.37 38.47 207.97 39.22 C 208.26 39.67 208.85 40.56 209.14 41.00 C 208.69 40.83 207.78 40.48 207.33 40.31 C 204.23 38.93 200.49 39.54 198.02 41.87 C 195.01 44.33 192.10 46.97 189.88 50.18 C 191.29 49.20 192.64 48.15 194.01 47.11 C 197.84 49.00 202.25 46.55 205.52 44.44 C 205.60 44.85 205.74 45.68 205.82 46.10 C 207.67 46.02 209.53 45.96 211.39 45.82 C 212.08 45.72 212.77 45.59 213.46 45.44 C 217.72 46.29 222.09 46.24 226.41 45.89 C 224.52 45.25 222.61 44.64 220.70 44.09 C 222.36 44.20 224.02 44.27 225.69 44.28 C 224.67 43.11 223.66 41.78 221.97 41.67 C 224.01 40.67 225.25 42.47 226.33 43.92 C 227.04 44.00 228.45 44.16 229.16 44.23 C 228.67 44.45 227.68 44.87 227.19 45.08 C 227.13 45.82 227.02 47.31 226.96 48.06 C 225.34 48.45 223.71 48.84 222.10 49.25 C 223.34 48.45 224.63 47.73 225.92 46.99 C 222.90 46.91 219.87 46.87 216.85 46.88 C 217.13 47.43 217.68 48.52 217.95 49.06 C 214.82 46.72 210.92 46.80 207.20 47.04 C 207.34 47.46 207.62 48.31 207.76 48.73 C 205.10 48.08 202.35 47.95 199.62 48.15 C 201.91 48.91 204.19 49.73 206.37 50.77 C 205.01 50.53 203.69 49.79 202.30 49.91 C 202.47 50.37 202.82 51.30 202.99 51.77 C 200.42 49.95 196.82 47.45 194.32 50.81 C 190.73 50.60 187.30 52.27 185.26 55.22 C 185.05 54.74 184.65 53.80 184.45 53.32 C 183.34 50.91 181.68 48.81 179.72 47.04 L 181.54 47.48 C 181.13 44.94 180.57 42.39 179.26 40.14 C 178.81 42.07 178.29 44.06 178.65 46.06 C 178.26 46.49 177.49 47.36 177.11 47.79 C 176.86 47.12 176.61 46.46 176.35 45.79 C 177.22 44.25 177.89 42.62 178.47 40.95 C 177.76 40.93 176.35 40.89 175.64 40.87 C 175.20 39.73 174.73 38.61 174.18 37.52 C 176.05 37.38 176.87 35.74 177.53 34.23 L 178.02 34.65 C 177.23 36.58 176.32 38.46 175.54 40.39 C 176.79 40.03 177.95 39.43 178.86 38.48 C 179.18 38.63 179.83 38.94 180.15 39.09 C 180.16 36.61 179.77 34.14 178.30 32.08 C 178.83 31.96 179.89 31.71 180.42 31.58 C 180.75 29.53 181.10 27.48 181.49 25.44 C 181.78 27.19 182.02 28.95 182.26 30.71 C 182.61 30.54 183.30 30.21 183.65 30.04 C 183.77 30.29 184.02 30.80 184.15 31.05 C 181.37 31.68 179.87 37.51 183.53 37.46 C 180.65 40.62 182.42 45.02 183.85 48.43 C 184.34 49.61 184.84 50.77 185.35 51.94 C 187.21 49.99 189.05 48.00 190.90 46.04 C 190.16 44.50 189.41 42.97 188.55 41.50 C 188.83 38.08 188.56 34.63 187.31 31.41 C 190.57 29.79 188.90 25.36 187.33 23.00 C 188.21 23.38 189.09 23.76 189.97 24.13 C 190.76 21.69 191.53 19.24 192.26 16.77 C 191.66 17.09 190.47 17.72 189.87 18.04 C 190.71 15.07 193.63 13.82 195.99 12.28 C 195.27 13.88 193.77 14.87 192.48 15.96 C 193.65 17.54 194.85 19.23 194.70 21.31 C 194.39 20.52 193.79 18.95 193.49 18.17 C 192.50 19.57 192.19 21.22 192.22 22.90 C 191.99 23.43 191.77 23.96 191.54 24.48 C 190.53 26.40 190.85 28.50 191.20 30.52 C 189.90 33.72 188.98 37.98 191.72 40.70 C 191.37 42.11 191.57 43.56 191.72 44.99 C 194.99 42.55 198.02 39.79 201.42 37.53 C 200.57 36.12 199.72 34.70 198.71 33.40 C 198.34 29.74 197.55 26.06 195.21 23.12 C 195.70 23.16 196.70 23.24 197.20 23.28 C 197.20 20.74 196.75 18.23 195.24 16.14 C 196.04 16.30 196.84 16.47 197.65 16.64 C 197.88 14.22 198.13 11.80 198.35 9.38 L 196.78 9.83 C 197.12 8.01 198.70 6.81 200.53 7.48 C 201.67 9.19 202.24 11.19 203.06 13.06 C 202.00 11.83 201.09 10.48 200.17 9.16 C 199.16 11.00 198.95 13.09 198.80 15.15 C 199.76 14.81 200.72 14.47 201.68 14.12 C 199.16 16.13 198.11 19.09 198.45 22.27 C 199.06 22.06 200.29 21.64 200.90 21.44 C 197.90 24.74 198.89 29.47 201.17 32.89 C 201.59 34.19 202.10 35.46 202.61 36.74 C 205.27 35.20 207.93 33.65 210.60 32.11 C 209.69 30.15 208.75 28.16 207.27 26.55 C 209.25 24.25 207.76 20.89 207.72 18.20 C 206.42 20.18 205.87 22.49 205.71 24.83 C 204.54 22.89 205.64 20.79 205.99 18.78 C 206.09 18.26 206.29 17.20 206.39 16.67 C 208.75 17.62 208.85 14.72 208.99 13.10 C 208.51 11.67 207.71 10.39 206.99 9.08 C 207.95 9.53 208.91 9.97 209.88 10.42 C 210.44 8.04 210.93 5.64 211.35 3.24 C 211.45 3.16 211.66 3.00 211.76 2.92 L 211.35 3.24 C 210.72 3.72 209.46 4.70 208.83 5.18 C 209.91 3.31 210.70 0.83 213.10 0.31 C 215.40 0.95 215.24 3.65 216.01 5.47 C 216.69 3.99 217.37 2.51 218.06 1.03 C 219.22 1.10 220.37 1.18 221.53 1.26 C 221.66 1.91 221.93 3.21 222.06 3.86 C 221.29 3.14 220.53 2.40 219.78 1.66 C 219.66 3.53 219.54 5.39 219.42 7.26 C 220.02 7.22 221.22 7.14 221.82 7.09 C 219.99 8.70 217.59 13.07 221.43 13.59 C 220.43 15.30 220.63 20.42 217.59 18.39 C 217.26 19.62 216.93 20.85 216.58 22.08 C 216.02 20.44 216.54 18.73 216.80 17.09 C 216.42 16.82 215.67 16.28 215.30 16.01 C 215.03 16.52 214.48 17.56 214.21 18.08 C 213.65 15.16 213.36 12.21 213.19 9.24 C 210.70 10.27 208.48 14.93 211.44 16.45 C 209.09 19.28 209.86 23.09 209.97 26.46 C 210.51 26.13 211.59 25.47 212.13 25.14 C 210.91 27.14 211.02 29.40 211.71 31.56 C 215.54 30.00 219.41 28.52 223.28 27.05 C 222.05 25.73 220.80 24.40 219.22 23.49 C 219.40 22.51 219.75 20.53 219.93 19.55 C 220.86 20.40 221.61 21.41 222.37 22.42 C 223.37 21.55 224.37 20.68 225.36 19.79 C 224.48 21.16 223.63 22.55 222.77 23.94 C 223.31 24.87 223.86 25.81 224.41 26.74 C 227.24 26.16 230.01 24.75 232.95 25.12 C 231.81 26.24 230.36 26.98 229.10 27.95 C 231.98 28.59 234.61 27.43 237.20 26.37 C 238.80 25.58 239.97 27.46 241.23 28.10 C 241.74 28.12 242.76 28.15 243.27 28.16 C 242.33 28.41 241.40 28.66 240.47 28.91 C 239.62 28.17 238.76 27.46 237.87 26.79 C 236.43 27.30 235.15 28.14 233.84 28.91 C 237.83 30.44 242.17 31.85 246.46 30.69 C 248.85 33.57 253.45 32.46 256.01 30.30 C 255.75 31.11 255.49 31.93 255.23 32.75 C 258.23 33.08 261.22 33.45 264.23 33.60 C 263.25 32.55 262.19 31.59 260.94 30.88 C 262.71 30.81 264.46 30.57 266.18 30.15 C 265.67 30.67 264.66 31.70 264.16 32.22 C 265.98 32.50 267.82 32.73 269.66 32.94 C 269.44 32.04 269.22 31.14 269.01 30.23 C 271.60 32.37 276.11 33.40 278.61 30.65 C 283.06 31.65 287.63 30.46 291.56 28.32 C 292.84 27.80 295.17 28.61 295.62 26.88 C 291.06 25.01 285.05 23.31 280.86 26.89 C 283.22 30.79 286.19 24.13 289.10 26.82 C 288.36 26.87 286.87 26.98 286.13 27.03 C 285.83 27.51 285.22 28.48 284.92 28.96 C 282.68 28.65 280.43 27.95 278.15 28.22 C 276.19 28.76 274.22 29.78 272.18 28.85 C 272.59 28.75 273.42 28.55 273.83 28.45 C 276.13 27.90 278.37 27.17 280.56 26.28 C 279.53 26.16 277.47 25.91 276.44 25.78 L 277.62 25.34 C 278.22 25.18 279.41 24.87 280.00 24.72 C 278.87 23.63 277.74 22.54 276.54 21.55 C 276.16 21.41 275.41 21.14 275.03 21.00 C 273.54 20.84 272.06 20.74 270.58 20.56 C 272.48 20.30 274.38 20.03 276.30 19.81 C 277.23 20.12 278.16 20.43 279.09 20.76 C 280.31 21.27 281.54 21.77 282.77 22.28 C 281.98 22.67 280.39 23.47 279.60 23.87 C 281.83 23.89 284.03 23.42 286.14 22.70 C 285.33 21.95 284.51 21.21 283.67 20.50 C 285.30 18.21 285.01 15.81 282.97 13.94 C 284.17 14.77 285.29 15.70 286.39 16.67 C 287.64 17.82 289.02 18.80 290.47 19.67 C 290.50 18.08 290.52 16.49 290.53 14.90 L 289.20 14.67 C 286.59 13.95 284.55 12.23 284.17 9.45 C 282.58 8.73 281.33 7.56 280.65 5.93 C 281.70 6.75 282.77 7.54 283.84 8.33 C 284.38 7.70 285.45 6.44 285.99 5.80 C 284.16 4.15 282.15 2.69 279.97 1.53 C 279.92 2.18 279.82 3.46 279.76 4.10 C 279.35 2.76 279.13 1.38 278.88 0.00 M 213.53 1.54 C 212.68 3.88 212.04 6.29 211.65 8.75 C 214.91 7.66 215.55 4.13 213.53 1.54 M 213.75 8.69 C 217.77 9.88 213.40 16.12 218.23 15.35 C 218.14 13.33 217.90 11.32 217.16 9.43 C 217.98 8.15 218.34 6.72 218.22 5.13 C 216.45 5.94 214.76 6.97 213.75 8.69 M 306.80 5.04 C 306.45 6.90 306.89 8.27 308.12 9.17 C 306.81 11.22 306.04 14.23 308.22 16.02 C 310.21 13.77 307.86 10.02 311.31 8.68 C 310.30 6.93 308.57 5.89 306.80 5.04 M 284.95 7.48 C 285.28 9.06 285.63 10.64 285.98 12.22 C 286.87 12.20 288.66 12.15 289.56 12.13 C 288.79 9.99 287.88 6.92 284.95 7.48 M 311.50 9.32 C 312.14 12.26 310.88 15.07 310.97 17.99 C 310.65 17.50 309.99 16.53 309.67 16.04 C 309.27 16.31 308.49 16.84 308.09 17.11 C 308.42 18.61 308.72 20.12 308.99 21.63 L 308.19 22.05 C 308.05 20.27 307.96 18.29 306.27 17.25 C 305.66 19.28 305.11 21.32 304.62 23.38 L 306.10 23.13 C 304.79 24.17 301.64 25.30 302.54 27.32 C 306.09 28.69 309.67 29.97 313.18 31.43 C 314.14 29.34 314.17 27.00 312.83 25.07 C 313.34 25.39 314.37 26.03 314.88 26.35 C 315.33 22.42 316.02 17.71 312.25 15.17 C 313.21 15.51 314.17 15.84 315.14 16.17 C 314.54 13.67 314.91 9.70 311.50 9.32 M 214.30 11.40 C 213.35 12.61 213.54 13.34 214.85 13.58 C 215.80 12.36 215.62 11.63 214.30 11.40 M 310.05 11.51 C 308.53 14.56 313.31 11.79 310.05 11.51 M 285.49 18.22 C 285.81 20.89 286.98 23.60 289.88 24.13 C 290.01 23.32 290.26 21.72 290.38 20.92 C 289.40 19.19 287.14 18.97 285.49 18.22 M 316.82 25.87 C 317.87 25.08 318.78 24.14 319.54 23.06 C 318.90 21.51 318.27 19.96 317.66 18.41 C 316.46 20.70 316.88 23.38 316.82 25.87 M 331.13 19.31 C 330.81 20.77 331.31 21.32 332.64 20.96 C 332.95 19.50 332.45 18.95 331.13 19.31 M 340.80 31.81 L 340.68 32.99 C 338.79 31.33 337.76 35.52 340.10 35.39 C 338.82 38.29 342.01 40.07 342.22 42.79 C 341.61 42.90 340.39 43.12 339.78 43.24 C 339.70 44.93 340.91 46.21 341.76 47.54 C 342.49 44.16 344.33 39.92 341.22 37.18 C 341.82 37.23 343.00 37.34 343.59 37.39 C 343.19 35.37 344.33 30.82 340.80 31.81 M 251.15 34.07 C 251.51 37.28 254.19 32.50 251.15 34.07 M 204.36 37.22 C 204.92 37.78 204.92 37.78 204.36 37.22 M 320.16 37.17 C 320.71 37.75 320.71 37.75 320.16 37.17 Z" />
-                    </g>
-                    <g id="#009f4fff">
-                        <path fill="#009f4f" opacity="1.00"
-                            d=" M 213.53 1.54 C 215.55 4.13 214.91 7.66 211.65 8.75 C 212.04 6.29 212.68 3.88 213.53 1.54 Z" />
-                        <path fill="#009f4f" opacity="1.00"
-                            d=" M 166.39 78.07 C 167.27 78.05 169.04 78.00 169.93 77.97 C 169.95 79.41 169.96 80.85 169.96 82.29 C 168.57 81.06 167.36 79.65 166.39 78.07 Z" />
-                        <path fill="#009f4f" opacity="1.00"
-                            d=" M 355.16 117.13 C 358.30 117.01 361.47 116.94 364.54 116.13 C 362.83 117.95 360.85 119.54 358.60 120.66 C 357.64 120.73 357.17 119.54 356.44 119.06 C 356.70 123.00 353.05 124.32 350.15 125.75 C 350.03 125.26 349.78 124.28 349.66 123.80 C 348.24 125.54 346.94 127.55 344.65 128.22 L 344.88 126.72 L 345.00 126.24 C 346.29 122.46 350.12 121.68 353.66 121.67 C 354.05 120.15 353.71 118.17 355.16 117.13 Z" />
-                    </g>
-                    <g id="#00a854ff">
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 219.78 1.66 C 220.53 2.40 221.29 3.14 222.06 3.86 C 222.39 4.18 223.07 4.80 223.40 5.11 C 223.68 6.87 223.48 8.62 222.88 10.29 C 223.34 11.25 223.81 12.21 224.29 13.16 C 223.77 14.70 223.25 16.24 222.74 17.78 C 223.36 17.91 224.59 18.17 225.21 18.30 L 226.02 18.91 L 225.36 19.79 C 224.37 20.68 223.37 21.55 222.37 22.42 C 221.61 21.41 220.86 20.40 219.93 19.55 C 219.75 20.53 219.40 22.51 219.22 23.49 C 218.56 23.14 217.24 22.43 216.58 22.08 C 216.93 20.85 217.26 19.62 217.59 18.39 C 220.63 20.42 220.43 15.30 221.43 13.59 C 217.59 13.07 219.99 8.70 221.82 7.09 C 221.22 7.14 220.02 7.22 219.42 7.26 C 219.54 5.39 219.66 3.53 219.78 1.66 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 302.92 3.84 C 303.70 3.10 304.49 2.36 305.27 1.61 C 304.97 3.68 306.81 7.61 303.34 7.32 C 305.20 8.86 307.17 13.02 303.54 13.56 C 305.83 16.32 304.11 19.65 303.04 22.52 C 301.93 21.65 300.83 20.77 299.77 19.86 L 298.98 18.91 L 299.78 18.27 C 300.41 18.15 301.66 17.92 302.29 17.80 C 301.84 16.29 301.41 14.79 301.01 13.27 C 302.24 10.67 301.49 7.83 301.57 5.08 C 301.91 4.77 302.58 4.15 302.92 3.84 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 313.82 3.73 C 314.42 4.08 315.62 4.78 316.23 5.13 C 316.50 5.42 317.05 6.00 317.32 6.29 L 317.54 6.52 L 317.87 6.65 C 318.66 6.94 320.24 7.53 321.03 7.82 C 320.43 10.01 318.23 12.11 319.16 14.45 C 319.77 15.60 320.45 16.71 321.12 17.83 L 320.12 18.28 C 319.69 17.87 318.83 17.07 318.40 16.67 C 317.96 16.72 317.09 16.83 316.65 16.89 C 315.90 14.13 316.19 11.32 317.86 8.95 C 316.95 9.30 316.04 9.65 315.13 9.99 C 314.64 7.91 314.20 5.83 313.82 3.73 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 189.87 18.04 C 190.47 17.72 191.66 17.09 192.26 16.77 C 191.53 19.24 190.76 21.69 189.97 24.13 C 189.09 23.76 188.21 23.38 187.33 23.00 C 188.90 25.36 190.57 29.79 187.31 31.41 C 188.56 34.63 188.83 38.08 188.55 41.50 C 188.18 40.90 187.44 39.70 187.08 39.10 C 186.56 37.93 186.12 36.73 185.67 35.53 C 187.07 34.53 187.16 33.53 185.93 32.51 C 185.48 32.15 184.59 31.42 184.15 31.05 C 184.02 30.80 183.77 30.29 183.65 30.04 C 183.30 30.21 182.61 30.54 182.26 30.71 C 182.02 28.95 181.78 27.19 181.49 25.44 C 181.10 27.48 180.75 29.53 180.42 31.58 C 179.89 31.71 178.83 31.96 178.30 32.08 C 179.77 34.14 180.16 36.61 180.15 39.09 C 179.83 38.94 179.18 38.63 178.86 38.48 C 177.95 39.43 176.79 40.03 175.54 40.39 C 176.32 38.46 177.23 36.58 178.02 34.65 L 177.53 34.23 C 177.11 33.88 176.27 33.19 175.85 32.84 C 175.77 32.30 175.63 31.22 175.56 30.68 L 175.90 30.04 C 176.45 29.79 177.53 29.28 178.08 29.02 C 178.27 28.77 178.67 28.27 178.86 28.02 C 180.19 27.31 180.53 26.25 179.90 24.86 C 180.13 24.63 180.59 24.15 180.81 23.91 C 181.77 24.13 182.74 24.35 183.71 24.57 C 183.95 25.41 184.19 26.25 184.43 27.09 C 184.58 27.52 184.88 28.38 185.02 28.80 C 187.29 28.74 187.39 25.97 186.06 24.66 C 185.67 23.95 185.28 23.23 184.90 22.51 C 186.35 21.78 187.95 21.18 189.02 19.88 C 189.23 19.42 189.66 18.50 189.87 18.04 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 286.13 27.03 C 286.87 26.98 288.36 26.87 289.10 26.82 C 289.72 27.19 290.95 27.94 291.56 28.32 C 287.63 30.46 283.06 31.65 278.61 30.65 C 276.11 33.40 271.60 32.37 269.01 30.23 C 269.22 31.14 269.44 32.04 269.66 32.94 C 267.82 32.73 265.98 32.50 264.16 32.22 C 264.66 31.70 265.67 30.67 266.18 30.15 L 267.41 29.62 C 268.99 29.33 270.58 29.07 272.18 28.85 C 274.22 29.78 276.19 28.76 278.15 28.22 C 280.43 27.95 282.68 28.65 284.92 28.96 C 285.22 28.48 285.83 27.51 286.13 27.03 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 352.95 33.89 C 353.49 33.67 354.56 33.23 355.09 33.01 C 356.00 35.11 356.97 37.19 358.11 39.18 C 358.26 39.46 358.56 40.03 358.72 40.31 C 359.05 41.35 359.56 42.28 360.27 43.11 C 359.89 43.27 359.13 43.60 358.76 43.76 C 358.34 43.94 357.50 44.30 357.09 44.48 C 356.87 46.19 356.78 47.92 356.55 49.63 C 355.58 49.45 354.63 49.24 353.68 49.00 C 353.93 46.13 355.30 43.67 357.90 42.30 C 357.00 42.18 356.12 42.05 355.24 41.93 C 355.20 40.00 355.15 38.08 355.08 36.16 C 354.56 37.42 354.05 38.67 353.55 39.94 C 352.72 39.60 351.89 39.27 351.07 38.94 C 353.01 41.28 354.41 45.53 351.16 47.43 C 351.11 50.65 350.33 53.80 348.04 56.19 C 347.69 54.93 347.36 53.67 347.03 52.41 C 347.92 52.26 349.69 51.97 350.58 51.83 C 350.06 50.90 349.52 49.99 348.95 49.10 C 348.70 48.77 348.21 48.12 347.97 47.80 C 348.19 47.11 348.43 46.43 348.68 45.76 C 349.04 45.29 349.75 44.35 350.10 43.87 C 351.55 43.21 351.53 42.58 350.04 41.98 L 349.26 41.27 C 349.75 39.86 350.28 38.45 350.88 37.09 C 351.18 36.82 351.78 36.29 352.07 36.03 C 352.29 35.50 352.73 34.43 352.95 33.89 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 168.84 35.56 C 169.35 37.74 169.77 39.94 170.10 42.15 C 169.35 42.15 167.84 42.15 167.09 42.15 C 169.12 43.60 170.95 45.40 170.97 48.09 C 171.05 51.57 174.80 54.13 174.25 57.55 L 173.23 57.03 C 173.17 55.60 172.44 54.84 171.01 54.75 L 170.96 54.44 C 170.24 54.93 169.52 55.41 168.80 55.90 C 167.04 56.50 168.28 58.37 169.68 58.27 C 170.09 58.44 170.91 58.78 171.32 58.96 C 171.25 59.72 171.11 61.24 171.04 62.00 C 170.62 62.99 170.23 63.99 169.85 65.00 C 170.43 65.36 171.60 66.07 172.18 66.43 C 172.07 67.73 171.94 69.02 171.82 70.32 C 169.75 67.31 167.42 63.88 168.93 60.09 C 168.48 60.29 167.57 60.70 167.12 60.91 C 166.81 59.30 166.50 57.70 166.19 56.10 C 166.91 55.03 167.63 53.97 168.35 52.90 C 167.80 53.18 166.69 53.73 166.13 54.01 C 165.60 51.82 165.22 49.60 164.94 47.37 C 166.91 49.52 168.96 51.62 171.35 53.32 C 171.45 51.21 169.65 50.36 168.10 49.46 C 168.11 48.00 168.18 46.54 168.08 45.08 C 167.16 44.10 166.05 43.32 165.01 42.48 C 165.40 41.70 165.80 40.92 166.21 40.15 C 166.42 39.94 166.83 39.52 167.03 39.31 L 167.69 38.61 C 167.98 37.85 168.55 36.32 168.84 35.56 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 205.06 64.22 C 206.82 62.32 210.10 63.35 212.46 62.92 C 212.07 63.48 211.30 64.60 210.91 65.17 C 210.71 65.40 210.31 65.86 210.11 66.09 C 208.81 66.79 207.50 67.52 206.05 67.86 C 204.11 67.56 202.24 66.11 200.23 66.73 C 199.22 67.71 198.28 68.75 197.16 69.60 C 194.24 70.03 191.38 69.04 188.57 68.42 C 188.57 69.17 188.56 70.68 188.56 71.43 C 186.16 71.16 183.76 70.96 181.36 70.79 C 184.06 69.27 186.75 67.41 189.91 67.05 C 191.93 67.01 193.91 67.48 195.89 67.85 C 195.50 67.30 194.72 66.18 194.33 65.63 C 198.15 64.43 202.20 64.44 205.90 66.07 C 205.69 65.60 205.27 64.68 205.06 64.22 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 312.39 62.87 C 315.12 62.97 317.85 63.18 320.56 63.49 C 320.14 64.13 319.29 65.41 318.87 66.04 C 322.65 64.27 326.88 63.99 330.75 65.70 C 330.37 66.20 329.62 67.20 329.25 67.70 C 334.32 66.06 339.53 67.70 343.67 70.79 C 341.51 70.90 339.36 70.97 337.21 71.03 C 337.13 70.23 336.98 68.63 336.90 67.83 C 333.35 68.39 329.56 69.72 326.08 68.13 C 325.74 67.76 325.06 67.02 324.72 66.65 C 322.29 66.13 320.09 67.74 317.81 68.28 L 317.09 68.17 C 317.30 66.77 316.66 65.95 315.17 65.69 C 314.91 65.54 314.40 65.25 314.14 65.11 C 313.70 64.55 312.83 63.43 312.39 62.87 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 190.22 75.43 C 190.75 73.69 191.26 71.95 191.78 70.21 C 194.62 70.91 197.57 71.94 200.49 70.97 C 201.47 70.99 203.42 71.02 204.40 71.03 C 201.45 72.59 198.35 73.84 195.23 74.99 C 194.89 74.45 194.23 73.37 193.90 72.83 C 193.43 74.09 192.96 75.35 192.50 76.61 C 190.09 77.72 187.65 78.76 185.21 79.78 C 184.89 79.29 184.25 78.30 183.93 77.81 C 183.85 77.32 183.68 76.35 183.59 75.86 C 185.76 75.35 188.01 75.48 190.22 75.43 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 319.01 71.75 C 321.71 72.91 324.40 74.10 327.07 75.34 C 326.21 75.91 325.35 76.47 324.50 77.04 C 328.10 76.69 331.63 77.43 334.73 79.29 C 334.50 79.84 334.05 80.94 333.82 81.49 C 332.47 81.46 331.12 81.44 329.78 81.42 C 329.45 80.91 328.80 79.88 328.47 79.37 C 326.91 79.57 325.35 79.78 323.80 80.01 C 321.97 77.40 320.67 74.46 319.01 71.75 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 199.09 82.09 C 200.72 81.78 202.33 81.36 203.99 81.18 C 205.24 81.46 205.76 82.85 206.66 83.65 C 206.26 84.02 205.46 84.75 205.06 85.12 C 204.34 86.61 203.89 88.21 203.40 89.78 C 201.33 89.83 199.26 89.85 197.20 89.90 C 196.60 91.38 196.27 93.02 195.29 94.30 C 193.22 95.05 190.95 94.85 188.80 95.05 C 188.81 96.27 188.82 97.49 188.84 98.71 C 187.14 99.09 185.46 99.49 183.76 99.88 C 183.25 99.98 182.23 100.19 181.72 100.29 C 183.63 97.76 185.42 94.88 188.34 93.40 C 190.31 92.89 192.36 92.80 194.37 92.54 C 192.93 92.21 191.48 91.88 190.04 91.55 C 193.44 88.59 197.71 87.10 202.23 87.75 C 201.04 87.27 199.85 86.78 198.66 86.30 C 200.74 84.92 202.82 83.53 204.77 81.97 C 201.48 82.86 198.44 84.42 195.46 86.04 C 195.16 85.41 194.54 84.16 194.23 83.53 C 194.14 84.40 193.94 86.13 193.85 87.00 C 191.21 88.80 188.40 90.35 185.51 91.71 C 185.46 91.22 185.37 90.24 185.32 89.75 C 185.29 89.31 185.22 88.42 185.19 87.98 C 187.13 87.67 189.11 87.56 191.02 87.08 C 192.19 85.67 191.90 83.68 192.27 82.00 C 193.36 82.09 194.46 82.18 195.56 82.25 C 196.73 82.28 197.92 82.32 199.09 82.09 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 318.32 83.75 C 319.21 82.90 319.77 81.46 321.08 81.17 C 322.74 81.33 324.35 81.79 325.99 82.12 C 328.37 82.04 330.73 81.69 333.11 81.53 C 333.25 83.26 333.39 84.99 333.72 86.70 C 335.71 87.38 337.78 87.69 339.86 87.96 C 339.45 89.31 339.05 90.65 338.66 92.00 C 338.45 91.52 338.03 90.57 337.82 90.10 C 337.43 90.19 336.65 90.36 336.26 90.45 C 334.62 89.26 332.98 88.06 331.38 86.82 C 331.05 85.68 330.73 84.54 330.40 83.41 C 330.21 84.06 329.83 85.38 329.64 86.04 C 326.65 84.38 323.60 82.75 320.29 81.81 C 322.03 83.35 324.00 84.58 325.94 85.86 C 324.92 86.61 323.84 87.26 322.80 87.94 C 327.28 87.02 331.58 88.46 334.85 91.58 C 333.43 91.82 332.02 92.06 330.60 92.31 C 332.83 92.77 335.17 92.92 337.30 93.78 C 339.55 95.02 340.97 97.27 342.50 99.26 C 340.42 99.10 338.35 98.94 336.28 98.77 C 336.25 97.47 336.22 96.18 336.20 94.89 C 334.21 94.76 332.23 94.62 330.25 94.49 C 329.41 93.34 328.57 92.18 327.74 91.03 C 327.52 90.73 327.09 90.12 326.87 89.82 C 325.65 88.13 323.34 89.39 322.04 90.30 C 321.74 90.00 321.16 89.41 320.87 89.11 C 321.28 87.77 321.57 85.90 320.07 85.12 C 319.63 84.78 318.76 84.09 318.32 83.75 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 155.23 82.37 C 156.48 84.50 157.75 86.63 158.99 88.76 C 157.97 88.99 156.96 89.22 155.94 89.45 C 159.23 89.55 164.97 93.41 161.10 96.64 C 160.64 96.73 159.72 96.91 159.27 97.00 C 159.01 95.24 159.34 93.27 158.56 91.65 C 157.13 91.01 155.62 90.58 154.14 90.09 C 155.10 87.63 155.37 85.00 155.23 82.37 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 200.13 98.58 C 202.10 96.89 204.08 95.23 206.08 93.58 C 205.95 96.27 205.84 98.97 205.75 101.66 C 203.91 101.87 202.07 102.08 200.24 102.30 C 200.05 104.05 199.86 105.79 199.68 107.53 C 197.36 108.15 194.93 108.73 193.16 110.46 L 194.12 110.32 L 195.81 111.72 C 195.27 114.88 191.08 114.87 188.64 115.78 C 189.63 113.20 190.38 110.37 192.35 108.32 C 194.17 107.07 196.52 106.84 198.34 105.55 C 196.87 105.59 195.40 105.68 193.93 105.79 C 196.27 102.16 199.99 100.04 204.23 99.44 C 202.86 99.15 201.49 98.87 200.13 98.58 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 318.87 93.56 C 320.97 95.13 322.95 96.86 324.84 98.68 C 323.45 98.91 322.07 99.15 320.69 99.40 C 322.72 100.06 324.86 100.42 326.84 101.23 C 328.53 102.49 329.71 104.28 331.04 105.89 C 329.65 105.67 328.26 105.46 326.87 105.29 C 328.48 106.90 330.95 106.94 332.70 108.28 C 334.47 110.41 335.94 113.00 335.83 115.86 C 335.40 115.64 334.54 115.19 334.11 114.96 C 332.78 114.25 331.48 113.51 330.17 112.78 C 330.56 111.55 330.95 110.31 331.33 109.07 C 330.68 109.08 329.38 109.09 328.72 109.09 L 327.87 109.08 C 326.96 108.34 326.04 107.61 325.13 106.88 C 325.02 105.33 324.92 103.77 324.80 102.22 C 322.94 102.05 321.09 101.90 319.24 101.76 C 319.21 99.02 319.10 96.29 318.87 93.56 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 159.48 116.23 C 163.07 116.85 166.77 116.72 170.32 117.57 C 170.80 118.93 171.12 120.34 171.49 121.74 C 173.57 122.18 175.92 122.03 177.76 123.24 C 178.90 124.76 179.38 126.64 180.00 128.40 C 178.14 127.20 176.67 125.54 175.31 123.82 C 175.19 124.32 174.95 125.34 174.83 125.84 C 173.01 124.83 171.19 123.81 169.39 122.78 C 169.06 121.43 168.74 120.09 168.42 118.74 C 167.84 119.48 167.26 120.22 166.69 120.96 C 164.42 119.30 162.08 117.72 159.50 116.57 C 161.77 119.49 164.97 121.42 167.97 123.50 C 167.33 123.83 166.07 124.48 165.44 124.81 C 169.15 124.73 172.90 125.64 175.32 128.63 C 178.45 129.56 181.68 130.20 184.64 131.60 C 185.00 133.27 181.98 132.62 181.03 133.34 C 181.81 134.40 182.49 135.61 183.71 136.23 C 184.25 136.11 185.34 135.85 185.88 135.73 C 189.20 135.89 191.38 138.37 192.32 141.38 C 190.42 140.40 188.72 139.13 187.12 137.74 C 187.30 138.27 187.65 139.33 187.82 139.87 C 184.42 138.99 180.36 138.13 179.33 134.20 C 178.87 134.84 178.42 135.48 177.96 136.12 C 175.54 134.94 173.10 133.79 170.56 132.91 C 173.06 135.62 176.57 136.93 179.86 138.39 C 178.95 139.12 178.04 139.85 177.13 140.58 C 180.61 139.82 184.19 140.04 187.54 141.29 C 187.50 141.70 187.43 142.52 187.40 142.93 C 190.56 143.04 193.73 143.20 196.89 143.41 C 195.71 142.50 194.50 141.63 193.38 140.65 C 193.84 140.18 194.76 139.25 195.22 138.79 C 197.44 139.65 199.40 140.98 201.29 142.41 C 200.07 142.56 198.85 142.71 197.64 142.86 C 198.07 143.38 198.93 144.42 199.36 144.94 C 197.22 145.30 195.08 145.69 192.96 146.12 C 192.68 145.78 192.13 145.10 191.86 144.76 C 191.08 143.16 188.80 143.37 188.09 144.90 C 187.81 145.25 187.25 145.94 186.97 146.28 C 186.07 145.38 184.91 144.83 183.81 144.24 C 183.62 143.84 183.25 143.04 183.06 142.64 C 180.97 141.19 178.34 142.44 176.01 142.28 C 175.41 141.09 174.95 139.84 174.40 138.63 L 173.86 137.95 C 173.66 137.71 173.26 137.23 173.06 136.99 C 172.72 136.68 172.04 136.05 171.70 135.73 L 170.84 136.09 C 170.62 135.82 170.16 135.29 169.93 135.02 C 170.03 134.32 170.23 132.92 170.33 132.22 C 172.25 132.33 174.18 132.49 176.11 132.34 L 176.97 132.18 C 178.05 132.41 179.13 132.64 180.22 132.88 C 179.42 131.95 178.65 131.00 177.77 130.15 C 175.42 130.31 173.07 130.91 170.72 130.42 C 170.58 129.74 170.31 128.39 170.18 127.71 C 168.07 126.51 165.59 126.94 163.28 126.86 C 162.89 124.82 163.40 122.21 161.42 120.90 C 160.52 120.25 159.64 119.60 158.75 118.95 C 158.94 118.27 159.30 116.91 159.48 116.23 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 356.88 123.67 C 359.30 121.84 361.77 120.09 364.36 118.49 L 364.50 120.38 C 364.15 120.74 363.44 121.44 363.09 121.79 L 362.41 122.49 C 362.17 123.93 362.02 125.38 361.85 126.83 C 359.53 126.92 357.02 126.40 354.92 127.66 C 354.72 128.28 354.30 129.51 354.10 130.12 C 353.11 130.45 352.13 130.78 351.17 131.14 C 348.55 128.79 346.08 130.96 344.04 132.75 C 345.59 132.62 347.16 132.49 348.72 132.35 C 350.46 132.28 352.19 132.23 353.94 132.16 C 354.42 133.10 354.91 134.03 355.40 134.97 C 355.05 135.22 354.35 135.71 354.00 135.95 L 353.15 135.68 C 352.84 136.01 352.21 136.68 351.90 137.02 C 351.71 137.22 351.34 137.63 351.16 137.84 L 350.36 138.71 C 350.02 139.86 349.71 141.01 349.44 142.17 C 346.91 142.16 344.08 140.88 341.82 142.52 C 341.69 142.94 341.42 143.79 341.29 144.21 C 339.90 144.02 339.18 144.62 339.11 146.02 C 338.54 145.80 337.40 145.37 336.82 145.16 C 336.27 143.40 333.97 143.02 333.10 144.75 C 332.82 145.06 332.26 145.68 331.98 146.00 C 329.96 145.55 327.92 145.17 325.89 144.81 C 326.34 144.28 327.22 143.23 327.66 142.70 C 326.31 142.53 324.96 142.37 323.61 142.21 C 324.14 141.81 325.21 141.02 325.74 140.62 C 327.11 140.26 328.49 139.95 329.88 139.65 C 330.16 140.09 330.70 140.95 330.98 141.39 C 330.22 141.85 328.69 142.79 327.93 143.26 C 331.20 143.19 334.47 143.07 337.74 142.94 C 337.65 142.50 337.46 141.61 337.37 141.17 C 340.56 140.26 343.87 139.93 347.18 139.91 C 346.49 139.39 345.80 138.87 345.11 138.35 C 348.05 137.13 351.02 135.81 353.41 133.64 C 351.21 134.30 349.07 135.12 346.96 136.01 C 346.51 135.39 346.06 134.76 345.61 134.13 C 344.70 137.86 340.86 139.03 337.55 139.71 C 337.57 139.23 337.60 138.25 337.62 137.77 C 336.17 139.07 334.64 140.29 333.04 141.41 C 333.40 139.92 333.79 138.44 334.25 136.98 C 334.55 136.64 335.15 135.96 335.45 135.62 C 337.85 136.13 340.30 136.31 342.75 136.11 C 342.86 135.37 343.07 133.88 343.17 133.14 C 342.07 132.62 340.98 132.12 339.89 131.60 C 343.37 130.27 346.95 129.18 350.67 128.78 C 350.58 128.40 350.40 127.64 350.31 127.27 C 353.32 125.49 356.75 124.88 360.17 124.51 C 359.35 124.30 357.70 123.88 356.88 123.67 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 198.23 148.97 C 199.86 149.26 201.51 149.57 203.19 149.57 C 203.36 150.08 203.71 151.11 203.89 151.62 C 206.58 152.30 209.27 151.20 211.90 150.68 C 212.61 151.52 213.33 152.35 214.07 153.17 C 215.44 155.03 217.44 152.91 219.06 152.48 C 220.54 153.12 222.01 153.78 223.52 154.38 C 218.78 155.26 213.48 155.65 209.24 152.93 C 209.39 153.46 209.69 154.52 209.84 155.05 C 206.18 154.65 202.15 154.16 199.88 150.86 C 199.88 151.46 199.87 152.64 199.87 153.24 C 197.08 152.69 194.28 152.21 191.45 152.00 C 194.73 153.83 198.48 154.35 202.09 155.16 C 201.74 155.67 201.02 156.69 200.67 157.20 C 203.93 156.51 209.04 154.24 211.26 157.80 C 214.61 157.03 218.13 155.97 221.52 157.16 C 223.56 158.08 225.51 156.85 227.37 156.11 C 228.88 156.26 230.28 156.83 231.64 157.48 C 225.55 160.74 218.78 157.90 212.32 158.11 C 214.90 159.20 217.59 159.99 220.31 160.66 C 218.47 160.79 216.64 160.91 214.81 161.06 C 214.15 160.85 212.82 160.44 212.16 160.24 C 211.61 160.62 210.51 161.39 209.96 161.77 C 208.42 160.56 207.24 158.17 204.97 158.41 C 202.89 158.93 200.85 159.66 198.70 159.86 C 197.93 156.19 194.40 154.97 191.27 153.96 C 191.28 153.31 191.29 152.00 191.29 151.35 C 192.89 150.92 194.51 150.51 196.06 149.91 C 196.60 149.67 197.69 149.20 198.23 148.97 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 369.93 248.71 C 374.50 247.50 378.34 243.87 383.27 244.19 C 381.77 246.07 379.97 247.69 378.07 249.15 L 377.50 249.08 C 374.99 248.71 372.45 248.64 369.93 248.71 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 281.24 257.16 C 282.51 256.31 283.30 256.52 283.61 257.78 C 282.33 258.62 281.54 258.41 281.24 257.16 Z" />
-                        <path fill="#00a854" opacity="1.00"
-                            d=" M 363.20 265.04 C 366.15 263.39 363.58 268.29 363.20 265.04 Z" />
-                    </g>
-                    <g id="#00a251ff">
-                        <path fill="#00a251" opacity="1.00"
-                            d=" M 236.18 1.70 C 237.99 1.90 239.79 2.09 241.60 2.28 C 240.57 3.20 239.56 4.15 238.48 5.01 C 238.22 4.49 237.72 3.45 237.47 2.93 C 236.91 6.01 235.64 8.87 234.09 11.56 C 233.35 11.41 231.89 11.11 231.16 10.96 C 233.52 12.63 233.19 15.46 232.94 18.01 C 230.81 15.86 229.54 13.08 229.71 10.02 C 230.67 9.75 231.63 9.46 232.59 9.15 C 232.69 7.85 232.80 6.55 232.92 5.26 C 233.57 4.53 234.22 3.81 234.88 3.09 C 235.21 2.74 235.86 2.05 236.18 1.70 Z" />
-                        <path fill="#00a251" opacity="1.00"
-                            d=" M 239.90 5.23 C 241.18 3.52 243.23 2.67 245.01 1.60 C 245.07 2.22 245.17 3.45 245.23 4.06 C 244.97 4.57 244.45 5.58 244.19 6.09 C 243.85 6.39 243.16 7.01 242.82 7.32 L 243.04 8.14 L 242.07 8.61 C 241.24 7.74 238.43 6.71 239.90 5.23 Z" />
-                        <path fill="#00a251" opacity="1.00"
-                            d=" M 283.40 2.09 C 285.25 1.96 287.11 1.83 288.97 1.67 C 289.26 1.98 289.83 2.60 290.12 2.91 C 291.40 4.78 292.39 6.83 292.96 9.02 C 293.86 9.74 294.77 10.46 295.68 11.17 C 295.00 13.71 293.87 16.12 292.04 18.04 C 291.68 15.44 291.29 12.53 293.90 11.02 C 293.15 11.15 291.65 11.41 290.90 11.54 C 289.32 8.91 288.09 6.07 287.65 3.02 C 287.18 3.74 286.72 4.46 286.26 5.19 C 285.30 4.16 284.35 3.13 283.40 2.09 Z" />
-                        <path fill="#00a251" opacity="1.00"
-                            d=" M 180.69 128.58 C 182.05 127.88 183.43 127.20 184.82 126.55 C 185.15 126.88 185.79 127.54 186.11 127.87 C 186.21 128.45 186.41 129.62 186.51 130.21 C 184.56 129.69 182.62 129.15 180.69 128.58 Z" />
-                    </g>
-                    <g id="#00a452ff">
-                        <path fill="#00a452" opacity="1.00"
-                            d=" M 279.97 1.53 C 282.15 2.69 284.16 4.15 285.99 5.80 C 285.45 6.44 284.38 7.70 283.84 8.33 C 282.77 7.54 281.70 6.75 280.65 5.93 C 280.43 5.47 279.99 4.56 279.76 4.10 C 279.82 3.46 279.92 2.18 279.97 1.53 Z" />
-                        <path fill="#00a452" opacity="1.00"
-                            d=" M 297.23 152.86 C 297.55 151.30 300.23 150.62 301.64 151.15 C 301.40 152.76 298.62 153.42 297.23 152.86 Z" />
-                    </g>
-                    <g id="#009c4eff">
-                        <path fill="#009c4e" opacity="1.00"
-                            d=" M 309.60 4.19 C 310.32 3.35 311.05 2.53 311.81 1.71 C 312.38 4.06 312.90 6.41 313.35 8.78 C 311.98 7.68 310.58 6.61 309.40 5.32 L 309.60 4.19 Z" />
-                        <path fill="#009c4e" opacity="1.00"
-                            d=" M 313.82 3.73 C 313.39 3.38 313.39 3.38 313.82 3.73 Z" />
-                        <path fill="#009c4e" opacity="1.00"
-                            d=" M 275.11 17.27 C 275.55 17.59 275.55 17.59 275.11 17.27 Z" />
-                        <path fill="#009c4e" opacity="1.00"
-                            d=" M 233.84 28.91 C 235.15 28.14 236.43 27.30 237.87 26.79 C 238.76 27.46 239.62 28.17 240.47 28.91 C 241.40 28.66 242.33 28.41 243.27 28.16 L 244.79 27.82 C 246.71 28.09 248.51 28.85 250.38 29.32 C 252.75 29.36 255.19 28.78 257.48 29.70 C 258.64 30.09 259.79 30.48 260.94 30.88 C 262.19 31.59 263.25 32.55 264.23 33.60 C 261.22 33.45 258.23 33.08 255.23 32.75 C 255.49 31.93 255.75 31.11 256.01 30.30 C 253.45 32.46 248.85 33.57 246.46 30.69 C 242.17 31.85 237.83 30.44 233.84 28.91 Z" />
-                        <path fill="#009c4e" opacity="1.00"
-                            d=" M 201.80 55.00 C 205.01 54.98 208.36 54.65 211.39 55.96 C 211.75 56.32 212.48 57.04 212.85 57.39 C 212.62 56.77 212.16 55.52 211.93 54.90 C 214.47 54.96 217.02 55.07 219.55 55.28 C 218.86 55.70 217.46 56.55 216.77 56.98 C 216.34 57.24 215.48 57.77 215.05 58.04 C 213.63 58.55 212.21 59.03 210.76 59.41 C 210.35 59.01 209.54 58.21 209.13 57.81 L 208.27 56.96 C 205.93 57.45 201.87 57.38 201.30 60.35 C 205.36 60.80 209.48 60.69 213.49 61.55 C 209.03 62.19 204.51 62.21 200.07 63.07 C 200.25 62.54 200.59 61.50 200.76 60.97 C 197.97 63.18 194.58 64.31 191.13 65.02 C 191.05 64.53 190.88 63.56 190.80 63.07 C 187.96 66.32 183.71 67.54 179.86 69.15 L 180.05 67.94 C 181.51 65.05 185.06 65.17 187.82 64.83 C 187.94 63.63 188.07 62.42 188.20 61.22 C 190.79 61.62 193.39 61.93 196.01 62.15 C 196.28 61.65 196.81 60.67 197.07 60.17 C 197.35 59.92 197.91 59.42 198.19 59.17 C 201.22 59.22 199.00 55.99 197.13 57.11 L 196.64 57.35 L 195.69 57.81 C 193.76 59.11 191.14 59.59 189.55 57.52 C 193.84 56.30 198.47 55.30 202.80 56.93 C 202.55 56.45 202.05 55.48 201.80 55.00 Z" />
-                        <path fill="#009c4e" opacity="1.00"
-                            d=" M 206.10 142.14 C 206.64 142.67 206.64 142.67 206.10 142.14 Z" />
-                    </g>
-                    <g id="#009e4fff">
-                        <path fill="#009e4f" opacity="1.00"
-                            d=" M 211.76 2.92 C 211.66 3.00 211.45 3.16 211.35 3.24 L 211.76 2.92 Z" />
-                        <path fill="#009e4f" opacity="1.00"
-                            d=" M 264.30 18.35 C 265.65 17.57 266.99 15.96 268.74 16.37 C 271.44 17.07 273.79 18.64 276.30 19.81 C 274.38 20.03 272.48 20.30 270.58 20.56 C 270.49 20.09 270.32 19.15 270.23 18.68 C 268.25 18.67 266.26 18.67 264.30 18.35 Z" />
-                        <path fill="#009e4f" opacity="1.00"
-                            d=" M 244.07 24.29 C 245.37 23.64 246.67 22.98 247.97 22.33 C 249.15 22.80 250.29 23.90 251.65 23.45 C 252.39 23.02 253.87 22.15 254.61 21.72 C 258.15 22.92 261.76 22.23 265.24 21.24 C 265.54 21.29 266.14 21.38 266.44 21.43 C 268.14 22.26 269.84 23.10 271.54 23.94 C 268.90 24.00 266.04 25.02 263.55 23.73 C 260.65 25.73 257.14 24.41 253.91 24.94 C 250.61 25.43 247.25 25.30 244.07 24.29 Z" />
-                        <path fill="#009e4f" opacity="1.00"
-                            d=" M 264.16 34.56 C 265.95 33.73 267.93 33.70 269.87 33.66 C 269.78 34.72 269.71 35.78 269.64 36.84 C 269.00 36.95 267.72 37.16 267.08 37.26 C 266.09 36.37 265.12 35.47 264.16 34.56 Z" />
-                        <path fill="#009e4f" opacity="1.00"
-                            d=" M 157.32 62.27 C 158.14 64.59 158.89 66.93 159.55 69.30 C 158.89 69.29 157.58 69.27 156.92 69.25 C 159.48 70.86 161.61 73.02 162.91 75.77 C 161.52 76.36 160.14 76.95 158.76 77.55 C 158.56 75.58 159.96 72.65 157.43 71.81 C 156.65 71.65 155.10 71.34 154.33 71.18 C 156.21 68.56 157.06 65.45 157.32 62.27 Z" />
-                        <path fill="#009e4f" opacity="1.00"
-                            d=" M 355.03 77.98 C 355.91 78.01 357.69 78.08 358.57 78.11 C 357.54 79.57 356.37 80.94 355.09 82.19 C 355.05 80.79 355.03 79.39 355.03 77.98 Z" />
-                        <path fill="#009e4f" opacity="1.00"
-                            d=" M 179.72 87.98 C 182.69 84.58 186.37 80.72 191.36 81.87 C 191.24 84.11 188.84 83.18 187.47 83.58 C 187.55 87.80 182.84 87.95 179.72 87.98 Z" />
-                        <path fill="#009e4f" opacity="1.00"
-                            d=" M 333.62 82.45 C 338.47 80.07 342.40 84.86 345.29 88.06 C 342.06 87.83 338.15 87.23 337.30 83.47 C 336.16 83.33 335.04 83.20 333.92 83.07 L 333.62 82.45 Z" />
-                        <path fill="#009e4f" opacity="1.00"
-                            d=" M 320.82 151.64 C 322.37 149.74 324.30 148.25 326.93 148.83 C 327.46 149.06 328.52 149.54 329.05 149.77 C 330.49 150.45 331.94 151.12 333.40 151.77 C 330.63 152.28 327.87 152.78 325.10 153.23 C 325.10 152.63 325.10 151.41 325.10 150.80 C 322.88 154.17 318.85 154.45 315.21 154.92 C 315.37 154.06 315.55 153.20 315.72 152.35 C 311.84 156.36 305.95 154.80 301.01 154.72 C 302.62 153.90 304.24 153.09 305.92 152.42 L 306.49 152.46 C 307.79 153.41 309.30 154.77 310.83 153.35 C 311.59 152.43 312.34 151.50 313.10 150.56 C 315.63 150.93 318.27 152.22 320.82 151.64 Z" />
-                    </g>
-                    <g id="#00120977">
-                        <path fill="#001209" opacity="0.47"
-                            d=" M 231.35 4.66 C 232.53 4.15 233.72 3.66 234.88 3.09 C 234.22 3.81 233.57 4.53 232.92 5.26 L 232.81 5.47 C 232.32 6.53 231.88 7.61 231.39 8.66 C 231.34 7.33 231.35 5.99 231.35 4.66 Z" />
-                    </g>
-                    <g id="#00994dfd">
-                        <path fill="#00994d" opacity="1.00"
-                            d=" M 208.83 5.18 C 209.46 4.70 210.72 3.72 211.35 3.24 C 210.93 5.64 210.44 8.04 209.88 10.42 C 208.91 9.97 207.95 9.53 206.99 9.08 C 207.71 10.39 208.51 11.67 208.99 13.10 C 208.85 14.72 208.75 17.62 206.39 16.67 C 206.29 17.20 206.09 18.26 205.99 18.78 C 205.48 18.59 204.44 18.21 203.92 18.01 C 204.57 16.83 205.23 15.65 205.84 14.44 C 205.85 13.92 205.88 12.88 205.90 12.37 C 205.60 10.99 205.25 9.63 204.89 8.26 C 205.50 8.02 206.71 7.53 207.32 7.28 C 207.53 7.01 207.93 6.46 208.13 6.19 C 208.31 5.94 208.65 5.44 208.83 5.18 Z" />
-                    </g>
-                    <g id="#00351bff">
-                        <path fill="#00351b" opacity="1.00"
-                            d=" M 265.53 4.02 C 268.94 4.51 272.33 5.09 275.77 5.41 C 275.74 6.05 275.68 7.33 275.65 7.96 C 275.22 9.26 275.58 10.72 277.03 11.16 C 277.58 11.62 279.78 11.99 278.80 10.65 C 278.36 10.14 277.50 9.12 277.06 8.61 C 279.43 9.19 280.62 11.23 281.84 13.12 C 280.26 15.04 283.45 16.66 284.07 18.41 C 281.94 17.50 280.26 15.92 278.71 14.25 C 278.08 14.16 276.82 13.98 276.19 13.90 C 276.35 13.42 276.66 12.47 276.81 12.00 C 275.24 11.20 273.65 10.41 272.07 9.63 C 272.45 10.67 272.85 11.70 273.22 12.75 C 272.83 12.80 272.06 12.90 271.67 12.96 C 269.28 10.93 266.14 10.32 263.12 9.96 C 264.27 11.93 266.62 12.01 268.60 12.48 C 267.45 12.74 266.30 13.01 265.16 13.29 C 265.39 13.68 265.85 14.47 266.08 14.86 C 263.36 13.88 260.44 14.09 258.35 16.27 C 256.51 16.57 254.67 16.85 252.85 17.19 C 253.71 16.35 254.55 15.50 255.38 14.62 C 254.71 13.22 253.20 12.79 251.90 12.20 C 252.76 12.03 253.61 11.85 254.47 11.66 C 255.30 10.51 256.16 9.38 257.08 8.29 C 256.95 8.74 256.68 9.63 256.55 10.08 C 259.35 9.40 262.23 9.35 265.09 9.27 C 266.23 9.66 267.36 10.05 268.50 10.43 C 268.28 9.85 267.82 8.70 267.59 8.12 C 268.42 8.70 269.27 9.25 270.15 9.76 C 271.82 7.93 268.66 5.38 266.97 6.90 C 266.48 5.94 266.00 4.98 265.53 4.02 M 271.36 6.19 C 270.69 7.99 274.39 8.49 274.73 6.73 C 274.63 5.13 272.22 5.37 271.36 6.19 M 255.97 11.34 C 257.04 12.04 258.05 12.82 258.19 14.22 C 259.76 13.79 261.28 13.19 262.52 12.11 C 261.93 12.05 260.76 11.94 260.17 11.88 C 260.51 11.34 261.18 10.27 261.52 9.73 C 259.63 10.13 257.79 10.72 255.97 11.34 Z" />
-                    </g>
-                    <g id="#002613bf">
-                        <path fill="#002613" opacity="0.75"
-                            d=" M 223.40 5.11 C 225.34 6.39 224.90 8.32 224.05 10.16 C 225.31 12.31 224.92 14.63 224.22 16.89 C 224.46 17.24 224.96 17.94 225.21 18.30 C 224.59 18.17 223.36 17.91 222.74 17.78 C 223.25 16.24 223.77 14.70 224.29 13.16 C 223.81 12.21 223.34 11.25 222.88 10.29 C 223.48 8.62 223.68 6.87 223.40 5.11 Z" />
-                    </g>
-                    <g id="#00944afe">
-                        <path fill="#00944a" opacity="1.00"
-                            d=" M 253.47 9.46 C 254.53 8.01 255.59 6.57 256.64 5.12 C 257.06 5.53 257.91 6.35 258.33 6.76 C 258.02 7.14 257.39 7.91 257.08 8.29 C 256.16 9.38 255.30 10.51 254.47 11.66 C 253.61 11.85 252.76 12.03 251.90 12.20 C 251.32 13.40 250.75 14.59 250.18 15.79 C 251.91 15.40 253.64 15.02 255.38 14.62 C 254.55 15.50 253.71 16.35 252.85 17.19 C 252.30 17.34 251.19 17.65 250.63 17.80 C 250.04 17.85 248.86 17.93 248.26 17.97 L 248.54 16.38 C 248.02 16.42 246.98 16.51 246.47 16.55 C 246.46 17.28 246.45 18.72 246.45 19.44 C 244.78 19.79 243.11 20.14 241.46 20.53 C 242.62 17.20 245.21 14.57 248.60 13.54 C 248.51 13.17 248.33 12.42 248.23 12.05 C 249.96 11.15 251.71 10.28 253.47 9.46 Z" />
-                        <path fill="#00944a" opacity="1.00"
-                            d=" M 332.75 16.44 C 334.31 18.10 335.70 20.07 337.86 21.00 C 338.47 21.26 339.69 21.77 340.30 22.03 C 339.87 22.91 339.43 23.78 338.98 24.65 C 337.67 25.87 337.73 27.88 339.20 28.94 C 339.54 28.45 340.20 27.47 340.53 26.97 C 340.92 25.85 341.32 24.73 341.72 23.61 C 342.72 25.75 343.03 28.11 343.20 30.45 C 342.73 30.18 341.79 29.64 341.32 29.38 C 341.13 29.92 340.76 31.01 340.57 31.55 C 339.94 31.78 338.67 32.24 338.04 32.48 C 338.37 34.02 338.71 35.57 339.06 37.11 C 338.68 37.74 338.31 38.37 337.93 38.99 C 337.53 39.62 336.73 40.86 336.33 41.49 C 336.32 36.96 337.06 32.41 335.97 27.94 C 335.41 26.06 336.80 24.56 337.65 23.05 C 336.74 23.41 335.84 23.76 334.94 24.11 C 334.09 21.58 333.34 19.03 332.75 16.44 Z" />
-                        <path fill="#00944a" opacity="1.00"
-                            d=" M 354.14 53.13 C 356.13 51.20 358.08 49.24 360.06 47.30 C 359.42 49.36 360.57 53.65 357.18 53.28 C 359.04 55.52 358.56 58.35 357.99 60.97 C 357.46 60.72 356.40 60.22 355.87 59.97 C 356.24 61.49 356.60 63.02 356.93 64.55 C 354.31 63.30 353.66 60.30 354.86 57.80 C 355.05 57.27 355.42 56.22 355.61 55.69 L 355.64 55.60 L 355.52 55.49 C 355.28 55.26 354.80 54.80 354.55 54.56 C 354.08 54.99 353.14 55.85 352.67 56.28 C 352.55 56.36 352.32 56.54 352.20 56.62 L 351.70 56.94 L 349.83 57.22 C 350.95 54.88 352.27 52.65 353.74 50.52 C 353.84 51.17 354.04 52.48 354.14 53.13 Z" />
-                    </g>
-                    <g id="#003018cc">
-                        <path fill="#003018" opacity="0.80"
-                            d=" M 300.97 10.12 C 300.17 8.34 299.65 6.35 301.57 5.08 C 301.49 7.83 302.24 10.67 301.01 13.27 C 301.41 14.79 301.84 16.29 302.29 17.80 C 301.66 17.92 300.41 18.15 299.78 18.27 C 300.05 17.90 300.57 17.15 300.83 16.78 C 300.05 14.55 299.65 12.24 300.97 10.12 Z" />
-                    </g>
-                    <g id="#003319c6">
-                        <path fill="#003319" opacity="0.78"
-                            d=" M 203.79 7.46 C 205.24 7.04 206.69 6.62 208.13 6.19 C 207.93 6.46 207.53 7.01 207.32 7.28 C 206.71 7.53 205.50 8.02 204.89 8.26 C 205.25 9.63 205.60 10.99 205.90 12.37 C 204.84 10.89 203.94 9.31 203.79 7.46 Z" />
-                    </g>
-                    <g id="#00984cff">
-                        <path fill="#00984c" opacity="1.00"
-                            d=" M 213.75 8.69 C 214.76 6.97 216.45 5.94 218.22 5.13 C 218.34 6.72 217.98 8.15 217.16 9.43 C 217.90 11.32 218.14 13.33 218.23 15.35 C 213.40 16.12 217.77 9.88 213.75 8.69 Z" />
-                        <path fill="#00984c" opacity="1.00"
-                            d=" M 263.12 9.96 C 266.14 10.32 269.28 10.93 271.67 12.96 L 270.25 13.29 C 267.88 14.83 265.42 16.26 262.58 16.68 L 262.26 16.94 C 261.92 17.27 261.24 17.92 260.90 18.25 C 258.80 18.28 256.70 18.31 254.61 18.36 C 254.23 18.95 253.46 20.12 253.08 20.71 C 251.66 20.26 250.24 19.81 248.83 19.35 C 250.19 18.66 251.52 17.94 252.85 17.19 C 254.67 16.85 256.51 16.57 258.35 16.27 C 260.44 14.09 263.36 13.88 266.08 14.86 C 265.85 14.47 265.39 13.68 265.16 13.29 C 266.30 13.01 267.45 12.74 268.60 12.48 C 266.62 12.01 264.27 11.93 263.12 9.96 Z" />
-                        <path fill="#00984c" opacity="1.00"
-                            d=" M 332.05 32.80 C 328.18 30.90 330.74 26.19 333.22 24.22 C 333.74 25.81 334.23 27.41 334.70 29.03 C 334.35 29.35 333.65 30.01 333.30 30.34 C 335.76 33.20 335.60 37.68 333.32 40.59 C 332.85 39.92 331.89 38.58 331.41 37.91 C 332.62 36.31 335.39 33.83 332.05 32.80 Z" />
-                        <path fill="#00984c" opacity="1.00"
-                            d=" M 321.44 60.22 C 323.61 59.55 325.96 58.25 328.07 59.82 C 328.31 60.18 328.80 60.90 329.05 61.26 C 330.14 63.14 332.60 62.32 333.93 61.18 L 335.12 60.85 C 335.63 60.82 336.64 60.74 337.14 60.71 C 337.19 62.11 337.23 63.51 337.28 64.91 C 339.18 64.91 341.08 64.89 342.98 64.87 C 343.27 65.17 343.86 65.76 344.15 66.06 C 344.41 66.45 344.93 67.24 345.19 67.64 L 345.16 69.09 C 341.32 67.58 337.20 66.31 334.28 63.23 C 334.16 63.67 333.92 64.56 333.80 65.00 C 330.99 64.32 328.25 63.43 325.59 62.32 C 320.89 63.00 316.18 61.72 311.46 61.79 C 314.57 60.26 318.20 61.28 321.44 60.22 Z" />
-                        <path fill="#00984c" opacity="1.00"
-                            d=" M 225.10 135.18 C 226.41 134.73 227.48 136.97 225.84 137.25 C 224.42 137.82 223.42 135.45 225.10 135.18 Z" />
-                        <path fill="#00984c" opacity="1.00"
-                            d=" M 331.14 193.23 L 331.28 193.28 C 331.71 193.40 332.55 193.64 332.98 193.76 C 336.19 192.91 339.04 194.34 341.52 196.29 C 337.36 198.40 332.97 196.50 328.74 195.86 L 328.92 195.61 C 329.63 194.79 330.37 194.00 331.14 193.23 Z" />
-                    </g>
-                    <g id="#001e0fc5">
-                        <path fill="#001e0f" opacity="0.77"
-                            d=" M 242.82 7.32 C 243.16 7.01 243.85 6.39 244.19 6.09 C 243.90 6.60 243.33 7.62 243.04 8.14 L 242.82 7.32 Z" />
-                    </g>
-                    <g id="#00994cff">
-                        <path fill="#00994c" opacity="1.00"
-                            d=" M 250.24 6.76 C 250.43 5.22 252.75 5.42 253.65 6.20 C 254.30 8.04 250.60 8.54 250.24 6.76 Z" />
-                        <path fill="#00994c" opacity="1.00"
-                            d=" M 266.97 6.90 C 268.66 5.38 271.82 7.93 270.15 9.76 C 269.27 9.25 268.42 8.70 267.59 8.12 C 267.44 7.81 267.13 7.20 266.97 6.90 Z" />
-                        <path fill="#00994c" opacity="1.00"
-                            d=" M 163.19 77.40 C 164.93 79.18 166.59 81.02 168.17 82.95 C 167.62 82.98 166.52 83.03 165.98 83.06 C 164.85 82.59 163.81 81.95 162.80 81.28 C 162.90 80.31 163.10 78.37 163.19 77.40 Z" />
-                        <path fill="#00994c" opacity="1.00"
-                            d=" M 173.51 114.19 C 175.00 114.06 176.49 113.93 177.99 113.82 C 178.38 114.51 179.15 115.91 179.54 116.61 C 177.14 117.28 175.31 115.43 173.51 114.19 Z" />
-                    </g>
-                    <g id="#00964bff">
-                        <path fill="#00964b" opacity="1.00"
-                            d=" M 271.36 6.19 C 272.22 5.37 274.63 5.13 274.73 6.73 C 274.39 8.49 270.69 7.99 271.36 6.19 Z" />
-                        <path fill="#00964b" opacity="1.00"
-                            d=" M 225.40 37.95 C 227.71 37.68 230.10 37.72 232.17 38.90 L 233.00 39.31 C 234.09 39.84 235.18 40.38 236.27 40.93 C 235.46 41.03 233.86 41.24 233.06 41.35 C 234.14 41.71 235.22 42.07 236.31 42.43 C 234.09 42.81 231.87 43.26 229.76 44.05 L 229.16 44.23 C 228.45 44.16 227.04 44.00 226.33 43.92 C 225.25 42.47 224.01 40.67 221.97 41.67 L 221.10 41.83 C 218.37 42.69 216.27 41.29 215.15 38.84 C 216.62 39.52 218.11 40.19 219.58 40.88 C 219.41 40.37 219.07 39.36 218.90 38.85 C 221.99 39.00 225.13 39.51 227.52 41.63 C 229.01 40.73 230.77 40.75 232.45 40.59 C 230.00 39.99 227.62 39.14 225.40 37.95 Z" />
-                        <path fill="#00964b" opacity="1.00"
-                            d=" M 183.13 92.89 C 183.46 92.99 184.12 93.19 184.45 93.29 C 184.80 94.27 183.19 95.98 182.21 95.46 C 182.12 95.11 181.94 94.40 181.85 94.05 C 182.17 93.76 182.81 93.18 183.13 92.89 Z" />
-                        <path fill="#00964b" opacity="1.00"
-                            d=" M 283.83 232.52 C 285.24 234.41 286.08 236.63 286.80 238.86 L 286.22 239.06 C 286.86 240.46 287.62 241.89 287.46 243.49 C 287.55 243.98 287.72 244.94 287.81 245.43 L 286.60 245.01 C 282.77 242.31 282.71 236.68 283.83 232.52 Z" />
-                    </g>
-                    <g id="#00974cff">
-                        <path fill="#00974c" opacity="1.00"
-                            d=" M 306.80 5.04 C 308.57 5.89 310.30 6.93 311.31 8.68 C 307.86 10.02 310.21 13.77 308.22 16.02 C 306.04 14.23 306.81 11.22 308.12 9.17 C 306.89 8.27 306.45 6.90 306.80 5.04 Z" />
-                        <path fill="#00974c" opacity="1.00"
-                            d=" M 236.30 154.50 C 237.15 153.49 239.73 154.42 238.83 155.84 C 237.96 157.02 235.25 155.98 236.30 154.50 Z" />
-                    </g>
-                    <g id="#00150ac5">
-                        <path fill="#00150a" opacity="0.77"
-                            d=" M 317.32 6.29 C 317.46 6.38 317.73 6.56 317.87 6.65 L 317.54 6.52 L 317.32 6.29 Z" />
-                    </g>
-                    <g id="#00190c99">
-                        <path fill="#00190c" opacity="0.60"
-                            d=" M 323.69 7.17 C 324.88 7.27 326.08 7.37 327.26 7.61 C 326.60 7.86 325.27 8.35 324.61 8.60 C 323.85 10.19 323.14 11.84 321.94 13.16 C 322.58 11.18 323.13 9.17 323.69 7.17 Z" />
-                    </g>
-                    <g id="#00a753ff">
-                        <path fill="#00a753" opacity="1.00"
-                            d=" M 235.45 12.05 C 236.31 9.96 237.24 7.00 240.15 7.58 C 239.76 9.11 239.37 10.64 238.98 12.18 C 238.10 12.15 236.33 12.09 235.45 12.05 Z" />
-                        <path fill="#00a753" opacity="1.00"
-                            d=" M 288.19 190.41 C 289.47 190.68 289.69 191.45 288.85 192.71 C 287.56 192.43 287.34 191.66 288.19 190.41 Z" />
-                    </g>
-                    <g id="#008141fd">
-                        <path fill="#008141" opacity="1.00"
-                            d=" M 249.41 7.10 C 251.10 10.16 247.31 12.67 244.59 11.39 C 244.87 10.99 245.44 10.18 245.73 9.78 C 246.30 9.60 247.44 9.24 248.01 9.06 C 248.36 8.57 249.06 7.59 249.41 7.10 Z" />
-                    </g>
-                    <g id="#008e47ff">
-                        <path fill="#008e47" opacity="1.00"
-                            d=" M 277.03 11.16 C 275.58 10.72 275.22 9.26 275.65 7.96 C 276.00 8.13 276.71 8.45 277.06 8.61 C 277.50 9.12 278.36 10.14 278.80 10.65 C 279.78 11.99 277.58 11.62 277.03 11.16 Z" />
-                        <path fill="#008e47" opacity="1.00"
-                            d=" M 328.57 181.72 C 329.24 179.93 330.38 178.40 331.52 176.90 C 332.05 177.42 333.09 178.45 333.61 178.97 C 332.03 181.86 330.50 184.77 328.73 187.54 C 328.64 185.60 328.58 183.66 328.57 181.72 Z" />
-                        <path fill="#008e47" opacity="1.00"
-                            d=" M 305.92 202.11 C 306.27 201.93 306.97 201.58 307.33 201.41 C 307.92 205.25 310.38 208.90 309.04 212.87 C 307.59 211.30 306.25 209.56 305.67 207.46 C 305.72 205.67 305.82 203.89 305.92 202.11 Z" />
-                    </g>
-                    <g id="#00a653ff">
-                        <path fill="#00a653" opacity="1.00"
-                            d=" M 284.95 7.48 C 287.88 6.92 288.79 9.99 289.56 12.13 C 288.66 12.15 286.87 12.20 285.98 12.22 C 285.63 10.64 285.28 9.06 284.95 7.48 Z" />
-                        <path fill="#00a653" opacity="1.00"
-                            d=" M 178.24 106.27 C 178.75 106.82 178.75 106.82 178.24 106.27 Z" />
-                        <path fill="#00a653" opacity="1.00"
-                            d=" M 196.51 124.60 C 197.24 127.12 197.00 129.76 196.91 132.34 C 193.78 130.57 195.34 127.10 196.51 124.60 Z" />
-                        <path fill="#00a653" opacity="1.00"
-                            d=" M 328.03 124.89 L 328.85 124.84 C 329.69 127.36 331.04 130.62 328.08 132.30 C 327.99 129.83 328.00 127.36 328.03 124.89 Z" />
-                        <path fill="#00a653" opacity="1.00"
-                            d=" M 334.05 176.24 C 337.32 176.37 332.55 179.27 334.05 176.24 Z" />
-                        <path fill="#00a653" opacity="1.00"
-                            d=" M 279.35 259.19 C 280.62 258.34 281.38 258.56 281.63 259.85 C 280.35 260.69 279.59 260.47 279.35 259.19 Z" />
-                    </g>
-                    <g id="#00a553ff">
-                        <path fill="#00a553" opacity="1.00"
-                            d=" M 324.61 8.60 C 325.27 8.35 326.60 7.86 327.26 7.61 C 327.46 8.12 327.85 9.15 328.04 9.66 C 327.75 9.87 327.16 10.30 326.87 10.51 L 326.06 11.11 C 325.98 12.41 325.92 13.72 325.90 15.02 C 324.99 14.72 324.07 14.42 323.17 14.12 C 325.81 16.12 327.59 19.46 325.56 22.59 C 326.26 26.10 325.69 29.66 323.99 32.81 C 323.73 32.34 323.19 31.41 322.93 30.94 C 322.98 30.28 323.09 28.98 323.15 28.32 C 323.79 27.48 325.36 26.83 324.88 25.51 C 324.40 25.10 323.44 24.28 322.96 23.87 C 322.69 23.65 322.16 23.20 321.89 22.98 C 321.95 22.52 322.07 21.59 322.13 21.13 C 322.77 19.88 324.10 18.50 323.18 17.03 C 322.66 17.23 321.63 17.63 321.12 17.83 C 320.45 16.71 319.77 15.60 319.16 14.45 C 320.24 14.35 321.16 13.92 321.94 13.16 C 323.14 11.84 323.85 10.19 324.61 8.60 Z" />
-                        <path fill="#00a553" opacity="1.00"
-                            d=" M 209.04 35.79 C 210.61 35.14 212.37 35.13 213.93 35.87 C 212.50 37.23 210.41 37.21 209.04 35.79 Z" />
-                    </g>
-                    <g id="#002312ca">
-                        <path fill="#002312" opacity="0.79"
-                            d=" M 245.73 9.78 C 246.30 9.60 247.44 9.24 248.01 9.06 C 247.44 9.24 246.30 9.60 245.73 9.78 Z" />
-                    </g>
-                    <g id="#008f48fc">
-                        <path fill="#008f48" opacity="1.00"
-                            d=" M 196.78 9.83 L 198.35 9.38 C 198.13 11.80 197.88 14.22 197.65 16.64 C 196.84 16.47 196.04 16.30 195.24 16.14 C 196.75 18.23 197.20 20.74 197.20 23.28 C 196.70 23.24 195.70 23.16 195.21 23.12 C 197.55 26.06 198.34 29.74 198.71 33.40 C 197.77 32.54 196.79 31.71 195.87 30.84 C 195.83 29.24 195.89 27.63 195.94 26.03 C 194.70 24.99 193.44 23.96 192.22 22.90 C 192.19 21.22 192.50 19.57 193.49 18.17 C 193.79 18.95 194.39 20.52 194.70 21.31 C 194.85 19.23 193.65 17.54 192.48 15.96 C 193.77 14.87 195.27 13.88 195.99 12.28 C 196.19 11.67 196.59 10.44 196.78 9.83 Z" />
-                    </g>
-                    <g id="#009148fc">
-                        <path fill="#009148" opacity="1.00"
-                            d=" M 198.80 15.15 C 198.95 13.09 199.16 11.00 200.17 9.16 C 201.09 10.48 202.00 11.83 203.06 13.06 C 203.81 13.86 204.73 14.32 205.84 14.44 C 205.23 15.65 204.57 16.83 203.92 18.01 C 203.10 17.71 202.28 17.41 201.46 17.11 C 201.49 17.68 201.54 18.83 201.57 19.40 C 201.94 19.80 202.68 20.61 203.05 21.01 C 203.07 21.49 203.11 22.45 203.13 22.94 C 202.82 23.20 202.20 23.73 201.88 24.00 C 199.69 25.06 199.63 27.43 201.95 28.38 C 201.99 29.01 202.07 30.29 202.11 30.92 C 201.87 31.42 201.40 32.40 201.17 32.89 C 198.89 29.47 197.90 24.74 200.90 21.44 C 200.29 21.64 199.06 22.06 198.45 22.27 C 198.11 19.09 199.16 16.13 201.68 14.12 C 200.72 14.47 199.76 14.81 198.80 15.15 Z" />
-                    </g>
-                    <g id="#009a4dff">
-                        <path fill="#009a4d" opacity="1.00"
-                            d=" M 211.44 16.45 C 208.48 14.93 210.70 10.27 213.19 9.24 C 213.36 12.21 213.65 15.16 214.21 18.08 C 213.57 18.38 212.29 18.97 211.65 19.27 C 209.49 20.49 212.41 22.58 213.28 23.73 C 212.99 24.09 212.42 24.79 212.13 25.14 C 211.59 25.47 210.51 26.13 209.97 26.46 C 209.86 23.09 209.09 19.28 211.44 16.45 Z" />
-                        <path fill="#009a4d" opacity="1.00"
-                            d=" M 290.32 32.02 C 292.78 33.03 294.60 30.79 296.43 29.56 C 297.10 29.99 298.44 30.83 299.10 31.26 C 299.13 31.59 299.18 32.26 299.20 32.60 C 297.52 33.25 295.66 33.62 294.19 34.73 C 296.00 34.94 297.79 34.44 299.58 34.18 C 298.04 36.51 295.51 37.61 292.73 37.20 C 292.26 37.14 291.32 37.01 290.84 36.95 C 291.54 36.40 292.23 35.85 292.92 35.28 C 290.69 34.97 288.48 34.66 286.27 34.25 C 286.54 34.67 287.07 35.53 287.34 35.96 C 284.22 36.44 280.89 37.02 278.09 35.16 C 278.14 35.64 278.25 36.61 278.31 37.09 C 275.90 37.18 273.46 37.18 271.11 36.58 C 272.45 36.15 273.80 35.73 275.15 35.33 C 274.15 35.15 272.15 34.78 271.15 34.60 C 274.86 32.98 278.98 33.01 282.92 33.57 C 285.24 32.51 287.70 31.27 290.32 32.02 Z" />
-                        <path fill="#009a4d" opacity="1.00"
-                            d=" M 225.89 34.43 C 228.69 34.89 231.58 35.37 234.04 36.88 C 233.58 36.97 232.66 37.14 232.20 37.23 C 229.67 37.54 227.08 36.94 225.89 34.43 Z" />
-                        <path fill="#009a4d" opacity="1.00"
-                            d=" M 365.94 88.85 C 367.25 86.43 368.55 84.00 370.02 81.67 C 369.65 84.49 369.55 87.38 370.88 89.97 C 369.32 90.48 367.74 90.97 366.18 91.45 C 366.04 93.09 365.93 94.73 365.84 96.38 C 365.22 96.29 363.98 96.12 363.36 96.03 C 363.32 94.84 362.76 93.55 363.32 92.41 C 364.32 90.45 366.68 90.11 368.51 89.30 C 367.86 89.19 366.58 88.96 365.94 88.85 Z" />
-                        <path fill="#009a4d" opacity="1.00"
-                            d=" M 353.27 98.36 C 353.89 96.44 356.00 95.66 357.82 96.33 C 356.74 97.69 355.24 98.94 353.42 98.96 L 353.27 98.36 Z" />
-                        <path fill="#009a4d" opacity="1.00"
-                            d=" M 359.78 101.85 C 361.41 101.74 363.06 101.59 364.70 101.45 C 363.60 102.86 362.47 104.24 361.30 105.59 C 360.80 105.18 359.82 104.36 359.32 103.95 C 359.81 106.96 358.00 111.49 354.28 110.37 C 353.64 111.56 353.01 112.74 352.35 113.91 C 352.14 112.22 351.95 110.52 351.78 108.82 C 352.40 108.57 353.66 108.08 354.29 107.83 C 357.46 108.62 358.19 105.24 356.71 103.05 C 357.52 102.76 359.13 102.17 359.93 101.87 L 359.78 101.85 Z" />
-                    </g>
-                    <g id="#008a45ff">
-                        <path fill="#008a45" opacity="1.00"
-                            d=" M 255.97 11.34 C 257.79 10.72 259.63 10.13 261.52 9.73 C 261.18 10.27 260.51 11.34 260.17 11.88 C 260.76 11.94 261.93 12.05 262.52 12.11 C 261.28 13.19 259.76 13.79 258.19 14.22 C 258.05 12.82 257.04 12.04 255.97 11.34 Z" />
-                        <path fill="#008a45" opacity="1.00"
-                            d=" M 305.96 201.36 C 305.91 199.52 306.36 197.75 307.28 196.17 C 310.70 199.57 314.26 203.74 313.87 208.92 C 313.35 211.67 312.36 214.37 312.56 217.22 L 312.27 217.01 C 311.22 215.60 310.19 214.19 309.04 212.87 C 310.38 208.90 307.92 205.25 307.33 201.41 C 306.97 201.58 306.27 201.93 305.92 202.11 L 305.96 201.36 Z" />
-                        <path fill="#008a45" opacity="1.00"
-                            d=" M 294.46 236.55 C 296.14 241.76 297.50 247.14 298.31 252.56 C 292.89 249.19 292.55 242.03 294.46 236.55 Z" />
-                    </g>
-                    <g id="#00954aff">
-                        <path fill="#00954a" opacity="1.00"
-                            d=" M 272.07 9.63 C 273.65 10.41 275.24 11.20 276.81 12.00 C 276.66 12.47 276.35 13.42 276.19 13.90 C 276.82 13.98 278.08 14.16 278.71 14.25 C 280.26 15.92 281.94 17.50 284.07 18.41 C 283.45 16.66 280.26 15.04 281.84 13.12 L 282.97 13.94 C 285.01 15.81 285.30 18.21 283.67 20.50 C 282.06 20.07 280.43 19.74 278.82 19.34 C 278.74 18.70 278.59 17.42 278.51 16.79 L 278.44 16.36 C 277.33 15.96 276.21 15.60 275.09 15.23 C 275.10 15.74 275.11 16.76 275.11 17.27 C 273.75 16.90 272.42 16.40 271.19 15.71 L 270.74 14.59 C 271.51 14.56 273.04 14.49 273.81 14.46 C 273.66 14.03 273.37 13.18 273.22 12.75 C 272.85 11.70 272.45 10.67 272.07 9.63 Z" />
-                    </g>
-                    <g id="#009e4ffe">
-                        <path fill="#009e4f" opacity="1.00"
-                            d=" M 311.50 9.32 C 314.91 9.70 314.54 13.67 315.14 16.17 C 314.17 15.84 313.21 15.51 312.25 15.17 C 316.02 17.71 315.33 22.42 314.88 26.35 C 314.37 26.03 313.34 25.39 312.83 25.07 C 312.54 24.72 311.95 24.02 311.66 23.67 C 312.68 22.64 315.46 20.51 313.31 19.27 C 312.73 18.95 311.56 18.31 310.97 17.99 C 310.88 15.07 312.14 12.26 311.50 9.32 Z" />
-                    </g>
-                    <g id="#00954afe">
-                        <path fill="#00954a" opacity="1.00"
-                            d=" M 326.87 10.51 C 327.16 10.30 327.75 9.87 328.04 9.66 C 328.27 10.30 328.73 11.57 328.96 12.20 C 329.71 13.81 331.19 14.82 332.51 15.92 C 331.74 16.98 330.93 18.01 330.29 19.15 C 329.77 20.98 331.63 22.08 332.53 23.36 C 331.55 24.33 330.61 25.32 329.68 26.32 C 330.36 29.11 329.37 31.53 326.79 32.90 C 326.29 29.37 327.66 25.96 329.81 23.22 C 329.31 23.24 328.30 23.26 327.79 23.27 C 327.74 20.67 328.25 18.12 329.91 16.06 C 329.06 16.28 328.22 16.50 327.38 16.72 C 327.18 14.65 326.98 12.58 326.87 10.51 Z" />
-                        <path fill="#00954a" opacity="1.00"
-                            d=" M 317.05 42.87 C 318.24 42.54 319.46 42.25 320.67 41.96 C 320.89 42.79 321.34 44.44 321.56 45.27 C 319.03 45.88 316.43 46.12 313.84 45.79 C 314.39 45.27 314.95 44.75 315.51 44.23 C 315.90 43.89 316.66 43.21 317.05 42.87 Z" />
-                    </g>
-                    <g id="#00040144">
-                        <path fill="#000401" opacity="0.27"
-                            d=" M 214.30 11.40 C 215.62 11.63 215.80 12.36 214.85 13.58 C 213.54 13.34 213.35 12.61 214.30 11.40 Z" />
-                    </g>
-                    <g id="#0002022c">
-                        <path fill="#000202" opacity="0.17"
-                            d=" M 310.05 11.51 C 313.31 11.79 308.53 14.56 310.05 11.51 Z" />
-                    </g>
-                    <g id="#001b0ea3">
-                        <path fill="#001b0e" opacity="0.64"
-                            d=" M 250.18 15.79 C 250.75 14.59 251.32 13.40 251.90 12.20 C 253.20 12.79 254.71 13.22 255.38 14.62 C 253.64 15.02 251.91 15.40 250.18 15.79 Z" />
-                    </g>
-                    <g id="#00331af2">
-                        <path fill="#00331a" opacity="0.95"
-                            d=" M 262.58 16.68 C 265.42 16.26 267.88 14.83 270.25 13.29 C 270.37 13.62 270.61 14.27 270.74 14.59 L 271.19 15.71 C 272.42 16.40 273.75 16.90 275.11 17.27 C 275.55 17.59 275.55 17.59 275.11 17.27 C 275.11 16.76 275.10 15.74 275.09 15.23 C 276.21 15.60 277.33 15.96 278.44 16.36 L 278.51 16.79 C 277.98 16.79 276.92 16.80 276.38 16.81 C 277.26 18.14 278.14 19.48 279.09 20.76 C 278.16 20.43 277.23 20.12 276.30 19.81 C 273.79 18.64 271.44 17.07 268.74 16.37 C 266.99 15.96 265.65 17.57 264.30 18.35 C 263.61 17.89 262.93 17.42 262.26 16.94 L 262.58 16.68 Z" />
-                    </g>
-                    <g id="#009048fe">
-                        <path fill="#009048" opacity="1.00"
-                            d=" M 240.66 14.86 C 241.22 14.59 242.33 14.06 242.89 13.79 L 244.37 13.65 C 243.04 15.50 241.65 17.29 240.23 19.05 C 240.36 17.65 240.50 16.26 240.66 14.86 Z" />
-                        <path fill="#009048" opacity="1.00"
-                            d=" M 162.62 96.24 C 165.62 95.87 167.57 99.05 169.53 100.81 C 167.64 101.13 165.99 99.92 164.28 99.36 C 163.86 98.58 163.03 97.02 162.62 96.24 Z" />
-                        <path fill="#009048" opacity="1.00"
-                            d=" M 354.82 101.59 C 356.59 99.17 358.91 97.22 361.55 95.80 C 360.70 98.18 359.09 100.14 356.81 101.27 C 356.31 101.35 355.32 101.51 354.82 101.59 Z" />
-                        <path fill="#009048" opacity="1.00"
-                            d=" M 366.40 100.88 C 366.64 101.38 367.13 102.38 367.38 102.87 C 366.96 103.40 366.13 104.45 365.71 104.98 C 364.18 106.07 364.55 108.24 366.25 108.93 L 366.29 110.34 C 365.95 110.44 365.29 110.64 364.96 110.73 C 363.41 110.92 361.86 111.05 360.32 111.19 C 359.83 112.91 359.33 114.63 358.83 116.35 C 357.98 115.51 356.01 115.22 356.28 113.70 C 356.44 110.53 360.38 110.05 362.67 108.90 C 362.33 108.61 361.65 108.02 361.31 107.73 C 363.15 105.56 364.85 103.27 366.40 100.88 Z" />
-                        <path fill="#009048" opacity="1.00"
-                            d=" M 232.25 146.19 C 233.41 147.26 234.21 149.15 232.98 150.50 C 232.47 150.16 231.46 149.46 230.95 149.12 C 231.17 148.05 231.61 147.07 232.25 146.19 Z" />
-                    </g>
-                    <g id="#00803fff">
-                        <path fill="#00803f" opacity="1.00"
-                            d=" M 234.06 20.08 C 234.18 18.17 233.52 15.96 234.98 14.40 C 236.43 15.65 237.72 17.05 239.09 18.39 C 237.65 18.86 236.22 19.36 234.78 19.84 L 234.06 20.08 Z" />
-                        <path fill="#00803f" opacity="1.00"
-                            d=" M 175.55 69.88 C 176.04 68.61 176.52 67.34 177.02 66.09 C 178.42 67.96 176.98 70.13 176.67 72.09 C 176.29 71.35 175.92 70.61 175.55 69.88 Z" />
-                        <path fill="#00803f" opacity="1.00"
-                            d=" M 346.82 67.08 L 348.21 66.71 C 348.42 67.27 348.83 68.40 349.04 68.96 C 349.22 69.55 349.59 70.71 349.77 71.30 L 349.79 72.89 C 350.32 77.34 352.31 81.96 350.39 86.35 C 350.10 83.06 350.07 79.72 349.26 76.50 C 349.22 76.24 349.13 75.71 349.09 75.44 C 348.92 72.52 347.97 69.75 346.82 67.08 Z" />
-                        <path fill="#00803f" opacity="1.00"
-                            d=" M 178.78 110.86 C 178.71 109.45 179.13 108.21 180.02 107.14 C 180.25 107.87 180.70 109.34 180.93 110.07 C 181.02 111.61 181.39 113.72 183.32 113.85 C 183.51 114.41 183.89 115.53 184.08 116.09 C 184.96 118.45 185.54 121.17 187.88 122.55 C 188.18 122.88 188.79 123.53 189.09 123.86 C 188.52 123.61 187.39 123.11 186.82 122.86 C 186.85 123.41 186.89 124.50 186.91 125.05 C 186.33 124.14 185.78 123.24 185.25 122.31 C 185.13 121.78 184.87 120.71 184.75 120.17 C 184.27 119.91 183.32 119.40 182.84 119.14 C 182.67 118.61 182.31 117.55 182.14 117.02 C 181.83 116.52 181.22 115.53 180.91 115.03 C 180.63 114.52 180.06 113.48 179.78 112.97 C 179.53 112.44 179.03 111.39 178.78 110.86 Z" />
-                        <path fill="#00803f" opacity="1.00"
-                            d=" M 361.02 205.20 C 364.03 204.43 366.81 202.65 369.99 202.61 C 374.23 202.87 377.92 205.53 380.56 208.71 C 376.64 210.60 371.96 212.09 367.73 210.38 C 365.28 209.07 363.30 207.05 361.08 205.40 L 361.02 205.20 M 365.95 204.41 C 367.80 206.29 370.35 205.70 372.51 204.71 C 370.35 204.22 368.13 204.69 365.95 204.41 Z" />
-                    </g>
-                    <g id="#009349fb">
-                        <path fill="#009349" opacity="1.00"
-                            d=" M 286.39 16.67 C 287.09 16.17 288.50 15.17 289.20 14.67 L 290.53 14.90 C 290.52 16.49 290.50 18.08 290.47 19.67 C 289.02 18.80 287.64 17.82 286.39 16.67 Z" />
-                    </g>
-                    <g id="#002c16c6">
-                        <path fill="#002c16" opacity="0.78"
-                            d=" M 254.61 18.36 C 256.70 18.31 258.80 18.28 260.90 18.25 C 258.73 19.65 255.02 17.98 254.23 21.17 C 257.90 21.23 261.61 20.37 265.24 21.24 C 261.76 22.23 258.15 22.92 254.61 21.72 C 252.74 21.34 250.84 21.06 248.94 20.82 C 249.84 21.70 250.74 22.58 251.65 23.45 C 250.29 23.90 249.15 22.80 247.97 22.33 C 246.67 22.98 245.37 23.64 244.07 24.29 L 244.94 23.48 C 244.15 23.42 242.56 23.31 241.77 23.25 C 243.90 21.59 246.17 20.02 248.83 19.35 C 250.24 19.81 251.66 20.26 253.08 20.71 C 253.46 20.12 254.23 18.95 254.61 18.36 Z" />
-                    </g>
-                    <g id="#009c4efe">
-                        <path fill="#009c4e" opacity="1.00"
-                            d=" M 306.27 17.25 C 307.96 18.29 308.05 20.27 308.19 22.05 C 307.67 22.32 306.62 22.86 306.10 23.13 L 304.62 23.38 C 305.11 21.32 305.66 19.28 306.27 17.25 Z" />
-                    </g>
-                    <g id="#009f4ffe">
-                        <path fill="#009f4f" opacity="1.00"
-                            d=" M 205.71 24.83 C 205.87 22.49 206.42 20.18 207.72 18.20 C 207.76 20.89 209.25 24.25 207.27 26.55 C 206.88 26.12 206.10 25.26 205.71 24.83 Z" />
-                        <path fill="#009f4f" opacity="1.00"
-                            d=" M 343.78 25.07 C 345.17 27.11 346.32 29.60 348.92 30.30 L 349.50 30.61 C 349.40 31.13 349.20 32.16 349.10 32.68 C 348.82 33.05 348.28 33.80 348.01 34.17 C 346.52 34.63 346.43 35.28 347.74 36.14 C 348.20 36.41 349.12 36.94 349.58 37.21 C 349.30 38.88 348.58 40.26 346.75 40.54 C 346.75 40.00 346.75 38.91 346.75 38.37 C 346.28 38.56 345.33 38.93 344.86 39.12 C 344.65 36.07 345.37 33.14 347.74 31.08 C 346.74 31.44 345.75 31.81 344.76 32.17 C 344.37 29.81 344.05 27.45 343.78 25.07 Z" />
-                        <path fill="#009f4f" opacity="1.00"
-                            d=" M 320.50 92.86 C 321.11 92.89 322.32 92.94 322.93 92.96 C 323.22 93.20 323.80 93.67 324.08 93.90 C 325.91 96.39 329.15 95.90 331.86 96.15 C 331.87 97.82 331.84 99.52 332.26 101.15 C 332.96 101.33 334.36 101.67 335.05 101.84 C 335.95 102.63 337.30 103.37 336.64 104.78 C 333.54 105.83 331.06 102.91 329.17 100.88 C 329.45 99.70 329.72 98.52 330.01 97.35 C 329.12 97.83 328.29 98.44 327.33 98.75 C 324.75 97.16 322.63 94.97 320.50 92.86 Z" />
-                    </g>
-                    <g id="#00170ba2">
-                        <path fill="#00170b" opacity="0.64"
-                            d=" M 213.28 23.73 C 212.41 22.58 209.49 20.49 211.65 19.27 C 212.77 20.35 214.96 22.19 213.28 23.73 Z" />
-                    </g>
-                    <g id="#0000000b">
-                        <path fill="#000000" opacity="0.04"
-                            d=" M 234.78 19.84 C 236.22 19.36 237.65 18.86 239.09 18.39 C 239.54 21.18 237.67 23.80 234.98 24.46 C 234.89 22.92 234.82 21.38 234.78 19.84 Z" />
-                    </g>
-                    <g id="#0000000f">
-                        <path fill="#000000" opacity="0.06"
-                            d=" M 285.49 18.22 C 287.14 18.97 289.40 19.19 290.38 20.92 C 290.26 21.72 290.01 23.32 289.88 24.13 C 286.98 23.60 285.81 20.89 285.49 18.22 Z" />
-                    </g>
-                    <g id="#00180da4">
-                        <path fill="#00180d" opacity="0.64"
-                            d=" M 313.31 19.27 C 315.46 20.51 312.68 22.64 311.66 23.67 C 310.07 22.12 312.22 20.34 313.31 19.27 Z" />
-                    </g>
-                    <g id="#00a754ff">
-                        <path fill="#00a754" opacity="1.00"
-                            d=" M 316.82 25.87 C 316.88 23.38 316.46 20.70 317.66 18.41 C 318.27 19.96 318.90 21.51 319.54 23.06 C 318.78 24.14 317.87 25.08 316.82 25.87 Z" />
-                        <path fill="#00a754" opacity="1.00"
-                            d=" M 342.23 205.27 C 345.50 205.35 340.84 208.36 342.23 205.27 Z" />
-                        <path fill="#00a754" opacity="1.00"
-                            d=" M 373.52 242.49 C 373.82 241.02 375.45 240.93 376.65 240.85 C 378.15 241.07 379.65 241.31 381.15 241.56 C 377.41 244.02 373.27 245.79 368.91 246.85 C 369.66 245.98 370.00 244.36 371.36 244.32 C 372.47 244.18 373.19 243.57 373.52 242.49 Z" />
-                        <path fill="#00a754" opacity="1.00"
-                            d=" M 297.25 273.13 C 300.27 271.59 297.39 276.42 297.25 273.13 Z" />
-                        <path fill="#00a754" opacity="1.00"
-                            d=" M 312.20 277.40 C 313.47 277.68 313.64 278.45 312.74 279.70 C 311.47 279.42 311.29 278.65 312.20 277.40 Z" />
-                    </g>
-                    <g id="#009249ff">
-                        <path fill="#009249" opacity="1.00"
-                            d=" M 331.13 19.31 C 332.45 18.95 332.95 19.50 332.64 20.96 C 331.31 21.32 330.81 20.77 331.13 19.31 Z" />
-                        <path fill="#009249" opacity="1.00"
-                            d=" M 297.32 195.24 C 297.61 195.23 298.19 195.21 298.48 195.20 C 298.43 196.66 298.44 198.22 299.53 199.36 C 299.67 200.81 299.87 202.25 300.11 203.71 C 299.10 202.74 298.10 201.78 297.11 200.80 C 297.20 198.94 297.27 197.09 297.32 195.24 Z" />
-                    </g>
-                    <g id="#002613cb">
-                        <path fill="#002613" opacity="0.80"
-                            d=" M 183.50 22.50 C 185.22 21.39 187.08 20.53 189.02 19.88 C 187.95 21.18 186.35 21.78 184.90 22.51 C 185.28 23.23 185.67 23.95 186.06 24.66 C 185.66 25.27 184.84 26.48 184.43 27.09 C 184.19 26.25 183.95 25.41 183.71 24.57 C 182.74 24.35 181.77 24.13 180.81 23.91 L 181.42 23.32 C 181.94 23.11 182.98 22.71 183.50 22.50 Z" />
-                    </g>
-                    <g id="#00070476">
-                        <path fill="#000704" opacity="0.46"
-                            d=" M 203.05 21.01 C 204.52 21.61 204.55 22.25 203.13 22.94 C 203.11 22.45 203.07 21.49 203.05 21.01 Z" />
-                    </g>
-                    <g id="#00080379">
-                        <path fill="#000803" opacity="0.47"
-                            d=" M 321.89 22.98 C 320.48 22.18 320.56 21.56 322.13 21.13 C 322.07 21.59 321.95 22.52 321.89 22.98 Z" />
-                    </g>
-                    <g id="#002412ff">
-                        <path fill="#002412" opacity="1.00"
-                            d=" M 266.44 21.43 C 269.33 20.99 272.03 22.01 274.67 23.05 C 273.95 23.68 273.24 24.33 272.54 24.99 C 274.23 25.11 275.93 25.23 277.62 25.34 L 276.44 25.78 C 275.38 25.95 274.31 26.12 273.25 26.28 C 273.40 26.82 273.69 27.91 273.83 28.45 C 273.42 28.55 272.59 28.75 272.18 28.85 C 270.58 29.07 268.99 29.33 267.41 29.62 C 267.01 29.52 266.20 29.33 265.80 29.24 C 267.05 27.77 268.29 26.28 269.49 24.76 C 267.22 24.89 265.05 25.56 263.02 26.56 C 259.95 25.74 256.76 25.66 254.02 27.47 C 256.47 27.91 258.92 28.29 261.40 28.54 C 260.08 28.90 258.78 29.30 257.48 29.70 C 255.19 28.78 252.75 29.36 250.38 29.32 C 248.51 28.85 246.71 28.09 244.79 27.82 C 243.93 27.03 243.05 26.26 242.15 25.51 C 242.79 25.11 243.44 24.71 244.07 24.29 C 247.25 25.30 250.61 25.43 253.91 24.94 C 257.14 24.41 260.65 25.73 263.55 23.73 C 266.04 25.02 268.90 24.00 271.54 23.94 C 269.84 23.10 268.14 22.26 266.44 21.43 M 244.59 26.10 C 246.46 27.25 251.29 29.69 251.98 26.30 C 249.52 26.11 247.05 25.99 244.59 26.10 Z" />
-                    </g>
-                    <g id="#00994cfd">
-                        <path fill="#00994c" opacity="1.00"
-                            d=" M 274.67 23.05 C 275.14 22.67 276.07 21.92 276.54 21.55 C 277.74 22.54 278.87 23.63 280.00 24.72 C 279.41 24.87 278.22 25.18 277.62 25.34 C 275.93 25.23 274.23 25.11 272.54 24.99 C 273.24 24.33 273.95 23.68 274.67 23.05 Z" />
-                    </g>
-                    <g id="#003d1ee0">
-                        <path fill="#003d1e" opacity="0.88"
-                            d=" M 191.54 24.48 C 191.77 23.96 191.99 23.43 192.22 22.90 C 193.44 23.96 194.70 24.99 195.94 26.03 C 195.89 27.63 195.83 29.24 195.87 30.84 C 195.52 31.08 194.81 31.57 194.46 31.81 C 193.99 29.22 193.94 26.13 191.54 24.48 Z" />
-                    </g>
-                    <g id="#002311bc">
-                        <path fill="#002311" opacity="0.74"
-                            d=" M 201.95 28.38 C 199.63 27.43 199.69 25.06 201.88 24.00 C 201.78 24.97 200.69 26.26 202.02 26.98 C 203.57 28.01 202.80 29.66 202.11 30.92 C 202.07 30.29 201.99 29.01 201.95 28.38 Z" />
-                    </g>
-                    <g id="#002512bd">
-                        <path fill="#002512" opacity="0.74"
-                            d=" M 322.96 23.87 C 323.44 24.28 324.40 25.10 324.88 25.51 C 325.36 26.83 323.79 27.48 323.15 28.32 C 323.09 28.98 322.98 30.28 322.93 30.94 C 321.29 29.12 322.07 27.11 324.00 25.94 C 323.74 25.42 323.22 24.39 322.96 23.87 Z" />
-                    </g>
-                    <g id="#002412ca">
-                        <path fill="#002412" opacity="0.79"
-                            d=" M 178.86 28.02 C 178.49 26.74 178.84 25.68 179.90 24.86 C 180.53 26.25 180.19 27.31 178.86 28.02 Z" />
-                    </g>
-                    <g id="#00180ca8">
-                        <path fill="#00180c" opacity="0.66"
-                            d=" M 184.43 27.09 C 184.84 26.48 185.66 25.27 186.06 24.66 C 187.39 25.97 187.29 28.74 185.02 28.80 C 184.88 28.38 184.58 27.52 184.43 27.09 Z" />
-                    </g>
-                    <g id="#00994dff">
-                        <path fill="#00994d" opacity="1.00"
-                            d=" M 191.54 24.48 C 193.94 26.13 193.99 29.22 194.46 31.81 C 194.10 32.06 193.38 32.54 193.01 32.79 C 192.52 33.02 191.52 33.50 191.03 33.74 C 191.70 35.24 192.62 36.60 193.49 37.99 C 193.04 38.67 192.16 40.02 191.72 40.70 C 188.98 37.98 189.90 33.72 191.20 30.52 C 190.85 28.50 190.53 26.40 191.54 24.48 Z" />
-                        <path fill="#00994d" opacity="1.00"
-                            d=" M 347.00 113.80 C 348.46 113.92 349.92 114.05 351.38 114.20 C 349.63 115.53 347.74 117.07 345.38 116.60 C 345.78 115.90 346.59 114.50 347.00 113.80 Z" />
-                    </g>
-                    <g id="#007d3ffe">
-                        <path fill="#007d3f" opacity="1.00"
-                            d=" M 263.02 26.56 C 265.05 25.56 267.22 24.89 269.49 24.76 C 268.29 26.28 267.05 27.77 265.80 29.24 C 264.35 28.89 262.88 28.64 261.40 28.54 C 258.92 28.29 256.47 27.91 254.02 27.47 C 256.76 25.66 259.95 25.74 263.02 26.56 Z" />
-                    </g>
-                    <g id="#00180ca9">
-                        <path fill="#00180c" opacity="0.66"
-                            d=" M 339.20 28.94 C 337.73 27.88 337.67 25.87 338.98 24.65 C 339.37 25.23 340.14 26.39 340.53 26.97 C 340.20 27.47 339.54 28.45 339.20 28.94 Z" />
-                    </g>
-                    <g id="#007c3efe">
-                        <path fill="#007c3e" opacity="1.00"
-                            d=" M 244.59 26.10 C 247.05 25.99 249.52 26.11 251.98 26.30 C 251.29 29.69 246.46 27.25 244.59 26.10 Z" />
-                    </g>
-                    <g id="#008542ff">
-                        <path fill="#008542" opacity="1.00"
-                            d=" M 273.25 26.28 C 274.31 26.12 275.38 25.95 276.44 25.78 C 277.47 25.91 279.53 26.16 280.56 26.28 C 278.37 27.17 276.13 27.90 273.83 28.45 C 273.69 27.91 273.40 26.82 273.25 26.28 Z" />
-                    </g>
-                    <g id="#001d0eab">
-                        <path fill="#001d0e" opacity="0.67"
-                            d=" M 228.87 28.16 C 231.03 29.02 232.98 30.32 234.58 32.02 C 233.93 32.06 232.65 32.15 232.00 32.19 C 231.20 31.56 230.38 30.95 229.55 30.35 C 227.74 30.10 226.46 31.75 225.09 32.64 C 225.86 32.88 227.41 33.37 228.18 33.61 C 227.18 33.80 225.19 34.18 224.19 34.37 C 223.99 34.02 223.59 33.33 223.39 32.98 C 223.19 32.65 222.79 32.00 222.59 31.67 C 224.90 31.06 227.85 30.71 228.87 28.16 Z" />
-                    </g>
-                    <g id="#00160b81">
-                        <path fill="#00160b" opacity="0.51"
-                            d=" M 290.32 32.02 C 292.18 30.20 294.39 28.77 296.84 27.86 C 296.73 28.28 296.53 29.14 296.43 29.56 C 294.60 30.79 292.78 33.03 290.32 32.02 Z" />
-                    </g>
-                    <g id="#00170bac">
-                        <path fill="#00170b" opacity="0.67"
-                            d=" M 175.90 30.04 C 176.45 29.79 177.53 29.28 178.08 29.02 C 177.53 29.28 176.45 29.79 175.90 30.04 Z" />
-                    </g>
-                    <g id="#00a050ff">
-                        <path fill="#00a050" opacity="1.00"
-                            d=" M 225.09 32.64 C 226.46 31.75 227.74 30.10 229.55 30.35 C 230.38 30.95 231.20 31.56 232.00 32.19 L 232.63 32.66 C 235.84 31.56 239.15 31.79 242.07 33.59 C 246.30 32.07 249.92 35.06 253.49 36.85 C 251.26 37.05 249.02 37.13 246.78 37.16 C 246.81 36.65 246.85 35.64 246.87 35.14 C 244.19 37.30 240.80 36.52 237.71 35.95 C 237.99 35.54 238.54 34.72 238.81 34.31 C 235.27 35.46 231.62 34.72 228.18 33.61 C 227.41 33.37 225.86 32.88 225.09 32.64 Z" />
-                        <path fill="#00a050" opacity="1.00"
-                            d=" M 197.88 75.49 C 200.54 74.02 203.34 72.81 206.24 71.87 C 204.44 74.27 203.00 76.90 201.97 79.72 C 199.79 79.63 197.08 78.12 195.34 79.99 C 193.84 82.11 191.13 80.68 189.03 80.65 C 192.20 77.47 196.67 76.17 201.00 77.59 C 199.96 76.89 198.92 76.19 197.88 75.49 Z" />
-                        <path fill="#00a050" opacity="1.00"
-                            d=" M 200.88 114.00 C 201.69 111.57 202.57 109.17 203.50 106.79 C 204.21 109.69 205.17 112.54 206.67 115.13 C 206.28 115.33 205.51 115.71 205.13 115.90 C 204.11 116.52 202.50 116.68 202.23 118.08 C 202.60 119.20 203.12 120.26 203.62 121.34 C 203.44 122.00 203.25 122.67 203.05 123.33 C 202.45 123.81 201.25 124.76 200.65 125.23 L 199.91 125.83 C 200.18 126.93 200.99 127.74 201.72 128.56 C 201.59 129.42 201.45 130.28 201.30 131.14 C 200.91 131.74 200.12 132.94 199.72 133.55 C 198.54 129.31 198.06 124.17 201.88 121.11 C 200.86 121.38 199.85 121.64 198.84 121.89 C 199.33 118.33 201.09 115.24 204.30 113.47 C 203.16 113.65 202.02 113.83 200.88 114.00 Z" />
-                        <path fill="#00a050" opacity="1.00"
-                            d=" M 284.23 255.30 C 285.46 254.39 286.25 254.56 286.61 255.81 C 285.36 256.72 284.57 256.55 284.23 255.30 Z" />
-                    </g>
-                    <g id="#003c1ecf">
-                        <path fill="#003c1e" opacity="0.81"
-                            d=" M 175.85 32.84 C 173.94 33.25 173.33 30.25 175.56 30.68 C 175.63 31.22 175.77 32.30 175.85 32.84 Z" />
-                    </g>
-                    <g id="#00391ccd">
-                        <path fill="#00391c" opacity="0.80"
-                            d=" M 349.50 30.61 C 351.72 30.29 350.99 33.42 349.10 32.68 C 349.20 32.16 349.40 31.13 349.50 30.61 Z" />
-                    </g>
-                    <g id="#009d4fff">
-                        <path fill="#009d4f" opacity="1.00"
-                            d=" M 183.53 37.46 C 179.87 37.51 181.37 31.68 184.15 31.05 C 184.07 33.41 184.49 35.74 185.17 38.00 C 184.42 39.23 183.58 40.42 183.05 41.77 C 183.99 43.08 184.96 44.38 185.59 45.88 C 185.15 46.52 184.28 47.80 183.85 48.43 C 182.42 45.02 180.65 40.62 183.53 37.46 Z" />
-                        <path fill="#009d4f" opacity="1.00"
-                            d=" M 321.32 71.11 C 322.03 71.06 323.43 70.96 324.14 70.91 L 324.90 71.15 C 327.41 72.41 330.17 71.53 332.75 71.01 C 333.46 72.58 333.51 74.72 334.94 75.84 C 337.03 76.11 339.14 76.03 341.25 76.05 C 341.13 76.47 340.89 77.30 340.77 77.72 C 340.55 78.24 340.10 79.29 339.87 79.82 C 337.42 78.78 334.98 77.70 332.60 76.51 C 332.18 75.43 331.74 74.36 331.28 73.30 C 330.63 73.78 330.00 74.27 329.40 74.78 C 326.59 73.83 323.87 72.62 321.32 71.11 Z" />
-                    </g>
-                    <g id="#002412cb">
-                        <path fill="#002412" opacity="0.80"
-                            d=" M 184.15 31.05 C 184.59 31.42 185.48 32.15 185.93 32.51 C 184.61 33.35 184.52 34.35 185.67 35.53 C 186.12 36.73 186.56 37.93 187.08 39.10 C 185.96 39.84 184.84 40.59 183.73 41.33 C 185.73 42.26 186.44 43.88 185.59 45.88 C 184.96 44.38 183.99 43.08 183.05 41.77 C 183.58 40.42 184.42 39.23 185.17 38.00 C 184.49 35.74 184.07 33.41 184.15 31.05 Z" />
-                    </g>
-                    <g id="#00a150ff">
-                        <path fill="#00a150" opacity="1.00"
-                            d=" M 340.80 31.81 C 344.33 30.82 343.19 35.37 343.59 37.39 C 343.00 37.34 341.82 37.23 341.22 37.18 C 344.33 39.92 342.49 44.16 341.76 47.54 C 340.91 46.21 339.70 44.93 339.78 43.24 C 340.39 43.12 341.61 42.90 342.22 42.79 C 342.01 40.07 338.82 38.29 340.10 35.39 C 340.24 34.79 340.53 33.59 340.68 32.99 L 340.80 31.81 Z" />
-                        <path fill="#00a150" opacity="1.00"
-                            d=" M 218.13 33.89 C 218.61 33.89 219.58 33.88 220.06 33.88 C 220.28 34.18 220.71 34.78 220.93 35.08 C 221.16 35.40 221.62 36.03 221.85 36.34 C 223.31 36.55 224.77 36.74 226.24 36.91 C 223.90 38.95 220.72 37.80 217.99 37.65 C 218.26 37.33 218.81 36.70 219.09 36.38 C 218.44 36.11 217.13 35.56 216.47 35.29 C 216.89 34.94 217.72 34.24 218.13 33.89 Z" />
-                        <path fill="#00a150" opacity="1.00"
-                            d=" M 255.34 33.82 C 257.10 33.84 258.85 33.87 260.61 33.91 C 260.23 34.42 259.48 35.43 259.11 35.94 C 258.82 36.28 258.25 36.96 257.97 37.30 C 257.29 37.26 255.93 37.18 255.24 37.15 C 255.31 36.04 255.33 34.93 255.34 33.82 Z" />
-                        <path fill="#00a150" opacity="1.00"
-                            d=" M 339.91 126.77 C 341.56 126.64 342.90 127.65 344.19 128.53 C 342.29 129.12 340.39 129.67 338.47 130.16 C 338.54 129.58 338.70 128.42 338.78 127.84 C 339.06 127.57 339.63 127.04 339.91 126.77 Z" />
-                        <path fill="#00a150" opacity="1.00"
-                            d=" M 216.49 129.56 C 217.21 130.92 217.78 132.35 218.21 133.83 C 217.07 134.34 215.94 134.84 214.80 135.34 C 215.32 133.40 215.87 131.47 216.49 129.56 Z" />
-                    </g>
-                    <g id="#002e17ff">
-                        <path fill="#002e17" opacity="1.00"
-                            d=" M 168.12 33.14 C 169.25 33.15 170.38 33.19 171.51 33.24 C 171.64 33.42 171.88 33.78 172.00 33.97 C 169.83 35.41 171.13 38.24 170.94 40.34 C 171.89 39.88 172.84 39.42 173.79 38.95 C 171.77 41.35 170.62 45.50 173.64 47.61 C 173.74 50.91 174.77 54.06 177.01 56.53 C 177.36 55.15 177.69 53.77 178.02 52.38 C 177.15 52.22 175.40 51.90 174.52 51.74 C 175.02 50.86 175.55 50.00 176.10 49.15 C 175.95 49.67 175.64 50.71 175.49 51.23 C 176.27 51.35 177.83 51.60 178.61 51.72 C 178.43 54.65 177.26 57.97 179.57 60.37 C 179.96 59.79 180.72 58.64 181.11 58.06 C 181.50 58.21 182.30 58.51 182.69 58.66 C 183.07 58.29 183.81 57.55 184.19 57.18 L 183.79 58.47 C 187.65 56.63 190.34 51.38 195.21 52.69 C 192.81 52.94 190.65 54.04 188.75 55.47 C 192.33 56.00 195.73 54.54 199.05 53.42 C 201.13 53.88 203.26 53.94 205.37 53.61 C 207.10 53.37 208.88 53.42 210.49 54.21 C 210.71 54.65 211.16 55.52 211.39 55.96 C 208.36 54.65 205.01 54.98 201.80 55.00 C 202.05 55.48 202.55 56.45 202.80 56.93 C 198.47 55.30 193.84 56.30 189.55 57.52 C 191.14 59.59 193.76 59.11 195.69 57.81 L 196.64 57.35 C 195.20 59.71 192.37 59.75 190.16 60.94 C 192.48 61.33 195.12 61.87 197.07 60.17 C 196.81 60.67 196.28 61.65 196.01 62.15 C 193.39 61.93 190.79 61.62 188.20 61.22 C 188.07 62.42 187.94 63.63 187.82 64.83 C 185.06 65.17 181.51 65.05 180.05 67.94 C 179.65 68.83 179.27 69.73 178.92 70.63 C 179.53 70.67 180.75 70.75 181.36 70.79 C 183.76 70.96 186.16 71.16 188.56 71.43 C 184.09 72.15 177.27 70.12 175.87 76.08 C 175.86 75.44 175.85 74.14 175.84 73.50 C 173.68 77.40 172.98 82.23 174.51 86.48 C 174.86 83.17 174.97 79.82 175.79 76.57 C 175.67 81.03 175.31 85.51 175.80 89.96 C 178.07 87.62 179.04 84.47 180.50 81.64 C 180.36 82.87 180.23 84.10 180.10 85.34 C 181.82 83.94 183.67 82.52 184.40 80.33 C 184.28 79.70 184.05 78.44 183.93 77.81 C 184.25 78.30 184.89 79.29 185.21 79.78 C 187.65 78.76 190.09 77.72 192.50 76.61 C 192.96 75.35 193.43 74.09 193.90 72.83 C 194.23 73.37 194.89 74.45 195.23 74.99 C 198.35 73.84 201.45 72.59 204.40 71.03 C 203.42 71.02 201.47 70.99 200.49 70.97 C 202.52 70.41 205.46 69.08 206.93 71.32 C 206.42 74.41 203.79 76.76 203.02 79.85 C 205.17 79.95 208.08 80.96 206.66 83.65 C 205.76 82.85 205.24 81.46 203.99 81.18 C 202.33 81.36 200.72 81.78 199.09 82.09 C 199.52 81.59 200.39 80.61 200.83 80.12 C 199.83 79.97 197.83 79.67 196.83 79.52 C 196.51 80.21 195.88 81.57 195.56 82.25 C 194.46 82.18 193.36 82.09 192.27 82.00 C 191.90 83.68 192.19 85.67 191.02 87.08 C 189.11 87.56 187.13 87.67 185.19 87.98 C 185.22 88.42 185.29 89.31 185.32 89.75 C 184.79 89.42 183.72 88.76 183.19 88.43 C 181.76 88.57 180.33 88.70 178.90 88.84 C 177.85 90.75 175.79 92.60 176.50 94.99 C 176.80 97.45 177.68 99.78 178.62 102.06 C 179.74 99.41 180.64 96.67 181.85 94.05 C 181.94 94.40 182.12 95.11 182.21 95.46 C 183.19 95.98 184.80 94.27 184.45 93.29 C 184.12 93.19 183.46 92.99 183.13 92.89 C 183.92 92.49 184.71 92.10 185.51 91.71 C 188.40 90.35 191.21 88.80 193.85 87.00 C 193.94 86.13 194.14 84.40 194.23 83.53 C 194.54 84.16 195.16 85.41 195.46 86.04 C 198.44 84.42 201.48 82.86 204.77 81.97 C 202.82 83.53 200.74 84.92 198.66 86.30 C 199.85 86.78 201.04 87.27 202.23 87.75 C 197.71 87.10 193.44 88.59 190.04 91.55 C 191.48 91.88 192.93 92.21 194.37 92.54 C 192.36 92.80 190.31 92.89 188.34 93.40 C 185.42 94.88 183.63 97.76 181.72 100.29 C 180.02 102.23 178.65 104.60 180.02 107.14 C 179.13 108.21 178.71 109.45 178.78 110.86 C 177.74 108.63 176.79 106.36 175.90 104.07 C 172.58 102.18 168.78 100.96 164.95 101.89 C 163.41 101.80 161.91 101.40 160.38 101.34 C 161.12 102.87 162.37 104.12 163.35 105.52 C 164.13 105.21 164.88 104.81 165.66 104.48 C 165.58 107.24 167.12 111.98 170.70 110.36 C 171.38 111.73 172.08 113.09 172.85 114.42 C 172.96 112.52 173.02 110.63 173.07 108.73 L 173.70 109.27 C 173.82 110.58 173.92 111.90 174.01 113.22 C 175.21 113.19 176.41 113.19 177.62 113.21 L 177.99 113.82 C 176.49 113.93 175.00 114.06 173.51 114.19 C 175.31 115.43 177.14 117.28 179.54 116.61 C 180.41 117.73 181.57 118.54 182.84 119.14 C 183.32 119.40 184.27 119.91 184.75 120.17 C 184.87 120.71 185.13 121.78 185.25 122.31 C 182.41 119.59 178.33 119.79 174.71 119.21 C 175.44 119.11 176.89 118.91 177.62 118.81 C 174.34 116.63 170.79 114.80 167.98 111.99 C 166.50 110.40 164.40 109.81 162.39 109.23 C 162.63 108.55 162.87 107.86 163.12 107.18 C 161.46 105.02 159.81 102.86 158.10 100.75 C 158.04 101.35 157.92 102.54 157.86 103.14 C 157.54 102.17 157.25 101.19 156.99 100.20 C 159.16 99.73 161.27 100.14 163.07 101.49 C 163.48 100.78 163.88 100.07 164.28 99.36 C 165.99 99.92 167.64 101.13 169.53 100.81 C 167.57 99.05 165.62 95.87 162.62 96.24 C 162.24 96.34 161.48 96.54 161.10 96.64 C 164.97 93.41 159.23 89.55 155.94 89.45 C 156.96 89.22 157.97 88.99 158.99 88.76 C 157.75 86.63 156.48 84.50 155.23 82.37 C 155.37 85.00 155.10 87.63 154.14 90.09 C 155.62 90.58 157.13 91.01 158.56 91.65 C 159.34 93.27 159.01 95.24 159.27 97.00 L 158.23 97.16 C 158.22 95.50 158.21 93.84 158.20 92.18 C 156.59 91.72 154.95 91.36 153.42 90.67 C 153.03 88.76 154.81 87.02 154.29 85.10 C 154.23 83.42 152.65 80.71 154.99 79.86 C 156.12 79.10 157.12 80.29 158.02 80.84 C 157.47 80.81 156.35 80.77 155.80 80.74 C 156.97 82.85 158.21 84.92 159.51 86.95 C 159.82 86.47 160.43 85.49 160.74 85.01 C 160.59 87.78 161.46 90.36 163.16 92.54 C 163.52 92.45 164.24 92.27 164.60 92.18 C 165.26 93.59 165.93 95.02 166.83 96.30 C 168.44 97.67 170.16 98.91 171.90 100.12 C 171.91 99.59 171.95 98.54 171.96 98.01 C 172.61 99.75 173.69 101.28 175.10 102.50 C 175.09 101.92 175.08 100.76 175.07 100.17 C 175.95 101.54 176.89 102.87 177.83 104.19 C 176.79 98.76 174.71 93.51 174.86 87.90 L 173.78 87.82 C 174.09 91.95 174.66 96.05 175.07 100.17 C 173.37 96.03 173.34 91.54 172.78 87.17 C 171.41 84.74 168.30 84.23 165.98 83.06 C 166.52 83.03 167.62 82.98 168.17 82.95 C 166.59 81.02 164.93 79.18 163.19 77.40 C 163.10 78.37 162.90 80.31 162.80 81.28 C 162.61 80.58 162.23 79.19 162.04 78.49 C 160.45 78.20 158.86 77.92 157.27 77.62 C 157.59 76.38 157.92 75.15 158.26 73.92 C 158.05 73.39 157.63 72.34 157.43 71.81 C 159.96 72.65 158.56 75.58 158.76 77.55 C 160.14 76.95 161.52 76.36 162.91 75.77 C 161.61 73.02 159.48 70.86 156.92 69.25 C 157.58 69.27 158.89 69.29 159.55 69.30 C 158.89 66.93 158.14 64.59 157.32 62.27 C 157.06 65.45 156.21 68.56 154.33 71.18 C 153.83 68.91 155.96 67.22 156.06 65.04 C 156.22 63.39 156.24 61.72 156.32 60.07 C 158.14 60.24 159.89 60.77 161.52 61.62 C 161.80 60.46 162.09 59.30 162.38 58.13 L 163.06 58.41 C 162.76 60.29 162.35 62.16 161.94 64.03 C 162.73 64.02 164.30 64.00 165.09 63.99 C 164.87 63.56 164.42 62.70 164.20 62.26 C 164.68 62.20 165.65 62.08 166.13 62.02 C 165.37 59.46 163.98 57.18 162.13 55.27 C 162.73 55.32 163.91 55.43 164.50 55.49 C 164.30 53.01 164.01 50.54 163.65 48.09 C 163.13 51.46 161.35 54.36 159.28 56.99 C 158.40 54.76 160.87 53.62 161.66 51.84 C 162.08 50.43 162.32 48.97 162.78 47.57 C 163.51 45.29 166.39 47.06 168.02 46.85 C 166.56 45.10 165.00 43.43 163.72 41.54 C 164.34 41.19 165.59 40.50 166.21 40.15 C 165.80 40.92 165.40 41.70 165.01 42.48 C 166.05 43.32 167.16 44.10 168.08 45.08 C 168.18 46.54 168.11 48.00 168.10 49.46 C 169.65 50.36 171.45 51.21 171.35 53.32 C 168.96 51.62 166.91 49.52 164.94 47.37 C 165.22 49.60 165.60 51.82 166.13 54.01 C 166.69 53.73 167.80 53.18 168.35 52.90 C 167.63 53.97 166.91 55.03 166.19 56.10 C 166.50 57.70 166.81 59.30 167.12 60.91 C 167.57 60.70 168.48 60.29 168.93 60.09 C 167.42 63.88 169.75 67.31 171.82 70.32 C 171.94 69.02 172.07 67.73 172.18 66.43 C 171.60 66.07 170.43 65.36 169.85 65.00 C 170.62 65.05 172.17 65.15 172.94 65.21 C 172.82 68.12 172.49 71.16 173.99 73.82 C 174.52 72.51 175.04 71.20 175.55 69.88 C 175.92 70.61 176.29 71.35 176.67 72.09 C 176.98 70.13 178.42 67.96 177.02 66.09 C 177.13 65.82 177.35 65.28 177.46 65.01 C 177.95 65.39 178.91 66.13 179.40 66.50 C 181.60 64.89 184.24 64.38 186.92 64.34 C 187.20 62.38 187.01 59.78 189.98 60.37 C 189.96 59.90 189.93 58.97 189.91 58.51 C 185.95 58.58 181.44 59.71 180.31 64.08 C 180.01 63.43 179.41 62.13 179.11 61.48 C 177.64 60.00 176.01 58.67 174.25 57.55 C 174.80 54.13 171.05 51.57 170.97 48.09 C 170.95 45.40 169.12 43.60 167.09 42.15 C 167.84 42.15 169.35 42.15 170.10 42.15 C 169.77 39.94 169.35 37.74 168.84 35.56 C 168.55 36.32 167.98 37.85 167.69 38.61 L 167.03 39.31 C 167.36 37.25 167.71 35.19 168.12 33.14 M 158.75 61.25 C 159.05 63.43 159.58 65.58 160.27 67.67 C 161.14 67.02 162.01 66.37 162.88 65.71 C 160.90 68.37 161.64 71.31 163.21 73.94 C 163.65 73.74 164.52 73.33 164.96 73.13 C 165.01 74.57 165.09 76.00 165.18 77.44 C 166.83 76.06 167.16 73.95 167.47 71.95 C 168.74 73.28 167.33 75.53 167.14 77.16 C 168.28 77.26 169.41 77.37 170.55 77.49 C 170.88 80.13 170.30 83.37 172.86 85.07 C 173.31 81.75 173.45 78.39 173.81 75.05 C 172.01 73.23 170.00 71.61 167.79 70.32 L 169.53 70.46 C 168.68 68.32 167.60 66.27 166.20 64.44 C 166.01 66.04 165.84 67.64 165.69 69.24 L 164.23 68.53 C 164.70 69.16 165.63 70.43 166.10 71.07 C 162.52 70.85 164.40 67.28 165.09 65.29 C 163.94 65.02 162.79 64.74 161.64 64.46 C 160.70 63.37 159.74 62.30 158.75 61.25 M 197.88 75.49 C 198.92 76.19 199.96 76.89 201.00 77.59 C 196.67 76.17 192.20 77.47 189.03 80.65 C 191.13 80.68 193.84 82.11 195.34 79.99 C 197.08 78.12 199.79 79.63 201.97 79.72 C 203.00 76.90 204.44 74.27 206.24 71.87 C 203.34 72.81 200.54 74.02 197.88 75.49 M 166.39 78.07 C 167.36 79.65 168.57 81.06 169.96 82.29 C 169.96 80.85 169.95 79.41 169.93 77.97 C 169.04 78.00 167.27 78.05 166.39 78.07 M 179.72 87.98 C 182.84 87.95 187.55 87.80 187.47 83.58 C 188.84 83.18 191.24 84.11 191.36 81.87 C 186.37 80.72 182.69 84.58 179.72 87.98 M 188.20 84.34 C 186.79 85.70 189.35 87.72 190.55 86.34 C 192.25 84.91 189.48 83.05 188.20 84.34 M 178.24 106.27 C 178.75 106.82 178.75 106.82 178.24 106.27 Z" />
-                        <path fill="#002e17" opacity="1.00"
-                            d=" M 306.19 36.07 C 307.79 36.45 309.38 36.84 311.00 37.16 C 310.86 37.52 310.57 38.23 310.43 38.58 C 308.71 39.26 307.02 40.00 305.38 40.84 C 305.54 40.34 305.85 39.34 306.01 38.84 C 302.73 38.87 299.50 39.64 297.10 41.98 C 297.03 41.58 296.89 40.77 296.82 40.36 C 295.06 40.57 293.31 40.76 291.56 40.93 C 294.17 39.95 296.81 39.01 299.45 38.09 L 299.53 38.08 C 301.97 37.99 304.42 37.96 306.86 37.91 C 306.69 37.45 306.36 36.53 306.19 36.07 Z" />
-                    </g>
-                    <g id="#000b056e">
-                        <path fill="#000b05" opacity="0.43"
-                            d=" M 185.67 35.53 C 184.52 34.35 184.61 33.35 185.93 32.51 C 187.16 33.53 187.07 34.53 185.67 35.53 Z" />
-                    </g>
-                    <g id="#002914cc">
-                        <path fill="#002914" opacity="0.80"
-                            d=" M 191.03 33.74 C 191.52 33.50 192.52 33.02 193.01 32.79 C 192.74 33.20 192.20 34.01 191.93 34.42 C 193.66 34.97 194.37 36.38 193.49 37.99 C 192.62 36.60 191.70 35.24 191.03 33.74 Z" />
-                    </g>
-                    <g id="#001409a6">
-                        <path fill="#001409" opacity="0.65"
-                            d=" M 218.13 33.89 C 218.76 32.44 219.41 32.44 220.06 33.88 C 219.58 33.88 218.61 33.89 218.13 33.89 Z" />
-                    </g>
-                    <g id="#00170bb3">
-                        <path fill="#00170b" opacity="0.70"
-                            d=" M 304.96 33.80 C 305.77 32.42 306.40 32.49 306.86 34.02 C 306.39 33.97 305.44 33.86 304.96 33.80 Z" />
-                    </g>
-                    <g id="#002915cd">
-                        <path fill="#002915" opacity="0.80"
-                            d=" M 332.05 32.80 C 335.39 33.83 332.62 36.31 331.41 37.91 C 330.53 36.31 331.50 35.03 333.02 34.35 C 332.78 33.96 332.29 33.19 332.05 32.80 Z" />
-                    </g>
-                    <g id="#002914c3">
-                        <path fill="#002914" opacity="0.76"
-                            d=" M 355.09 33.01 C 355.54 33.05 356.45 33.13 356.90 33.17 C 357.41 35.15 357.71 37.17 358.11 39.18 C 356.97 37.19 356.00 35.11 355.09 33.01 Z" />
-                    </g>
-                    <g id="#00a352ff">
-                        <path fill="#00a352" opacity="1.00"
-                            d=" M 251.15 34.07 C 254.19 32.50 251.51 37.28 251.15 34.07 Z" />
-                        <path fill="#00a352" opacity="1.00"
-                            d=" M 163.65 48.09 C 164.01 50.54 164.30 53.01 164.50 55.49 C 163.91 55.43 162.73 55.32 162.13 55.27 C 163.98 57.18 165.37 59.46 166.13 62.02 C 165.65 62.08 164.68 62.20 164.20 62.26 C 164.42 62.70 164.87 63.56 165.09 63.99 C 164.30 64.00 162.73 64.02 161.94 64.03 C 162.35 62.16 162.76 60.29 163.06 58.41 L 162.38 58.13 C 161.60 57.85 160.05 57.28 159.28 56.99 C 161.35 54.36 163.13 51.46 163.65 48.09 Z" />
-                        <path fill="#00a352" opacity="1.00"
-                            d=" M 353.65 69.56 C 351.84 69.15 352.72 65.06 354.70 66.11 C 355.46 67.23 354.60 68.84 353.65 69.56 Z" />
-                    </g>
-                    <g id="#00944afc">
-                        <path fill="#00944a" opacity="1.00"
-                            d=" M 303.90 35.20 C 304.16 34.85 304.70 34.15 304.96 33.80 C 305.44 33.86 306.39 33.97 306.86 34.02 C 309.52 37.13 313.64 34.15 316.89 35.93 C 315.24 37.38 313.03 37.26 311.00 37.16 C 309.38 36.84 307.79 36.45 306.19 36.07 C 306.36 36.53 306.69 37.45 306.86 37.91 C 304.42 37.96 301.97 37.99 299.53 38.08 L 299.79 36.92 C 301.22 36.53 302.78 36.27 303.90 35.20 Z" />
-                    </g>
-                    <g id="#002211e1">
-                        <path fill="#002211" opacity="0.88"
-                            d=" M 347.74 36.14 C 346.43 35.28 346.52 34.63 348.01 34.17 C 347.94 34.66 347.81 35.65 347.74 36.14 Z" />
-                    </g>
-                    <g id="#001209b4">
-                        <path fill="#001209" opacity="0.71"
-                            d=" M 352.07 36.03 C 352.29 35.50 352.73 34.43 352.95 33.89 C 352.73 34.43 352.29 35.50 352.07 36.03 Z" />
-                    </g>
-                    <g id="#00964bfe">
-                        <path fill="#00964b" opacity="1.00"
-                            d=" M 170.94 40.34 C 171.13 38.24 169.83 35.41 172.00 33.97 C 172.74 35.14 173.47 36.33 174.18 37.52 C 174.73 38.61 175.20 39.73 175.64 40.87 L 175.22 42.14 C 173.58 42.51 173.47 43.10 174.91 43.93 C 175.27 44.39 175.99 45.33 176.35 45.79 C 176.61 46.46 176.86 47.12 177.11 47.79 C 176.86 48.13 176.35 48.81 176.10 49.15 C 175.55 50.00 175.02 50.86 174.52 51.74 C 175.40 51.90 177.15 52.22 178.02 52.38 C 177.69 53.77 177.36 55.15 177.01 56.53 C 174.77 54.06 173.74 50.91 173.64 47.61 C 170.62 45.50 171.77 41.35 173.79 38.95 C 172.84 39.42 171.89 39.88 170.94 40.34 Z" />
-                        <path fill="#00964b" opacity="1.00"
-                            d=" M 295.13 155.99 C 296.34 156.00 297.55 156.04 298.76 156.11 C 299.18 156.30 300.03 156.68 300.46 156.87 C 301.40 157.52 302.34 158.19 303.27 158.87 C 300.00 160.49 296.72 157.72 293.36 158.83 C 293.99 157.91 294.58 156.96 295.13 155.99 Z" />
-                    </g>
-                    <g id="#004523e8">
-                        <path fill="#004523" opacity="0.91"
-                            d=" M 213.93 35.87 C 214.78 35.69 215.63 35.50 216.47 35.29 C 217.13 35.56 218.44 36.11 219.09 36.38 C 218.81 36.70 218.26 37.33 217.99 37.65 C 216.61 37.53 215.23 37.66 213.86 37.82 C 214.18 38.08 214.83 38.59 215.15 38.84 C 216.27 41.29 218.37 42.69 221.10 41.83 C 220.71 42.32 219.93 43.30 219.55 43.80 C 217.18 42.63 215.11 43.58 213.46 45.44 C 212.77 45.59 212.08 45.72 211.39 45.82 C 210.11 45.01 208.84 44.20 207.59 43.36 C 210.78 44.91 213.80 43.06 216.27 41.08 C 214.05 38.95 212.31 42.10 210.01 41.34 C 211.30 41.45 213.38 39.34 211.10 38.97 C 210.32 39.03 208.76 39.16 207.97 39.22 C 207.37 38.47 206.77 37.72 206.17 36.97 C 206.34 36.83 206.66 36.53 206.82 36.38 C 207.38 36.23 208.48 35.94 209.04 35.79 C 210.41 37.21 212.50 37.23 213.93 35.87 Z" />
-                    </g>
-                    <g id="#004724f8">
-                        <path fill="#004724" opacity="0.97"
-                            d=" M 316.89 35.93 C 317.24 36.05 317.94 36.30 318.29 36.42 C 318.39 37.54 318.24 38.66 318.13 39.76 L 317.02 40.24 C 315.80 38.48 313.58 39.12 311.92 39.70 C 311.39 39.80 310.35 39.99 309.83 40.09 L 310.43 38.58 C 310.57 38.23 310.86 37.52 311.00 37.16 C 313.03 37.26 315.24 37.38 316.89 35.93 Z" />
-                    </g>
-                    <g id="#00010136">
-                        <path fill="#000101" opacity="0.21"
-                            d=" M 204.36 37.22 C 204.92 37.78 204.92 37.78 204.36 37.22 Z" />
-                    </g>
-                    <g id="#00190d8f">
-                        <path fill="#00190d" opacity="0.56"
-                            d=" M 232.20 37.23 C 232.66 37.14 233.58 36.97 234.04 36.88 C 234.38 37.17 235.06 37.74 235.39 38.03 C 234.80 38.35 233.60 38.99 233.00 39.31 L 232.17 38.90 C 232.18 38.48 232.20 37.65 232.20 37.23 Z" />
-                    </g>
-                    <g id="#008a45fe">
-                        <path fill="#008a45" opacity="1.00"
-                            d=" M 237.07 36.95 C 238.33 37.20 239.59 37.46 240.86 37.72 C 245.45 39.16 250.13 37.16 254.80 37.72 L 253.96 38.48 C 251.57 39.36 249.29 40.49 247.25 42.01 C 244.56 39.71 241.20 39.04 237.77 39.73 C 237.54 38.80 237.30 37.87 237.07 36.95 Z" />
-                    </g>
-                    <g id="#002512a9">
-                        <path fill="#002512" opacity="0.66"
-                            d=" M 255.24 37.15 C 255.93 37.18 257.29 37.26 257.97 37.30 C 255.48 39.85 251.65 39.90 248.94 42.10 C 246.98 43.72 244.96 41.31 243.15 40.64 C 241.62 39.57 239.78 40.57 238.14 40.76 C 236.90 44.46 232.81 43.62 229.76 44.05 C 231.87 43.26 234.09 42.81 236.31 42.43 C 235.22 42.07 234.14 41.71 233.06 41.35 C 233.86 41.24 235.46 41.03 236.27 40.93 C 235.18 40.38 234.09 39.84 233.00 39.31 C 233.60 38.99 234.80 38.35 235.39 38.03 C 236.15 38.64 236.94 39.21 237.77 39.73 C 241.20 39.04 244.56 39.71 247.25 42.01 C 249.29 40.49 251.57 39.36 253.96 38.48 L 254.80 37.72 C 254.91 37.57 255.13 37.29 255.24 37.15 Z" />
-                    </g>
-                    <g id="#008743fa">
-                        <path fill="#008743" opacity="0.98"
-                            d=" M 278.28 39.86 C 281.23 38.37 284.36 37.20 287.67 36.79 C 287.63 37.82 287.62 38.85 287.63 39.88 C 284.30 39.47 280.99 39.82 278.53 42.31 C 276.14 40.56 273.50 39.15 270.54 38.68 L 270.59 37.58 C 273.54 37.70 276.49 37.85 279.44 38.01 C 279.15 38.48 278.57 39.40 278.28 39.86 Z" />
-                    </g>
-                    <g id="#00170b90">
-                        <path fill="#00170b" opacity="0.56"
-                            d=" M 290.93 39.60 C 289.55 38.77 289.52 37.89 290.84 36.95 C 291.32 37.01 292.26 37.14 292.73 37.20 C 292.73 37.60 292.74 38.38 292.75 38.78 C 292.29 38.98 291.38 39.39 290.93 39.60 Z" />
-                    </g>
-                    <g id="#00000039">
-                        <path fill="#000000" opacity="0.22"
-                            d=" M 320.16 37.17 C 320.71 37.75 320.71 37.75 320.16 37.17 Z" />
-                    </g>
-                    <g id="#003d1fff">
-                        <path fill="#003d1f" opacity="1.00"
-                            d=" M 353.55 39.94 C 354.05 38.67 354.56 37.42 355.08 36.16 C 355.15 38.08 355.20 40.00 355.24 41.93 C 356.12 42.05 357.00 42.18 357.90 42.30 C 355.30 43.67 353.93 46.13 353.68 49.00 C 354.63 49.24 355.58 49.45 356.55 49.63 C 356.78 47.92 356.87 46.19 357.09 44.48 C 357.50 44.30 358.34 43.94 358.76 43.76 C 358.19 44.82 357.65 45.88 357.12 46.95 C 358.38 46.67 359.66 46.47 360.95 46.34 C 362.66 46.67 362.39 48.66 362.86 49.92 C 363.06 52.55 365.54 54.08 366.23 56.52 L 365.48 56.87 C 363.44 54.06 361.79 50.99 361.28 47.50 C 360.99 50.22 360.69 52.94 360.37 55.66 C 360.85 55.68 361.82 55.71 362.30 55.72 C 360.69 57.56 359.40 59.64 358.70 61.99 C 359.29 62.02 360.49 62.10 361.08 62.13 C 360.75 62.60 360.09 63.52 359.76 63.99 C 360.58 64.00 362.22 64.03 363.04 64.04 C 362.63 62.18 362.21 60.32 361.92 58.45 L 362.59 58.13 C 362.88 59.28 363.17 60.43 363.47 61.58 C 365.11 60.74 366.88 60.20 368.72 60.01 C 368.82 62.38 368.86 64.76 368.89 67.13 L 368.28 66.61 C 368.05 65.18 367.84 63.74 367.67 62.31 C 366.85 64.56 366.13 66.85 365.54 69.17 C 366.19 69.18 367.49 69.21 368.13 69.22 C 365.00 71.07 361.81 73.93 362.77 77.97 C 361.73 78.85 361.59 79.89 362.35 81.09 C 359.37 83.81 354.52 83.66 352.15 87.08 C 351.76 89.82 351.64 92.60 351.12 95.33 C 351.15 92.48 350.93 89.64 350.53 86.83 C 350.22 92.74 348.45 98.38 347.13 104.10 C 348.08 102.72 349.01 101.33 349.90 99.91 C 349.89 100.56 349.88 101.86 349.87 102.50 C 350.83 101.44 351.77 100.36 352.69 99.26 C 352.90 99.30 353.32 99.37 353.53 99.41 L 353.42 98.96 C 355.24 98.94 356.74 97.69 357.82 96.33 C 358.99 95.09 359.71 93.55 360.40 92.01 C 360.75 92.16 361.44 92.45 361.78 92.60 C 363.48 90.31 364.32 87.63 364.13 84.78 C 364.50 85.29 365.22 86.30 365.58 86.81 C 366.62 84.75 368.91 82.60 367.50 80.16 C 369.18 78.87 372.07 80.17 371.16 82.42 C 370.16 85.19 370.82 87.95 371.94 90.56 C 370.26 91.06 368.57 91.56 366.89 92.05 C 366.80 93.61 366.79 95.18 366.56 96.73 C 365.36 97.69 363.54 96.96 362.12 97.13 C 361.34 98.11 360.55 99.09 359.76 100.05 C 360.21 100.54 360.67 101.02 361.13 101.50 C 363.25 100.39 365.52 99.46 367.94 100.14 C 367.77 101.05 367.58 101.96 367.38 102.87 C 367.13 102.38 366.64 101.38 366.40 100.88 C 364.85 103.27 363.15 105.56 361.31 107.73 C 361.65 108.02 362.33 108.61 362.67 108.90 C 360.38 110.05 356.44 110.53 356.28 113.70 C 356.01 115.22 357.98 115.51 358.83 116.35 C 359.33 114.63 359.83 112.91 360.32 111.19 C 361.86 111.05 363.41 110.92 364.96 110.73 C 363.54 111.14 362.11 111.51 360.69 111.88 C 360.52 112.89 360.18 114.92 360.01 115.93 C 362.15 116.04 365.18 114.12 366.74 116.31 C 367.31 118.15 365.56 119.22 364.50 120.38 L 364.36 118.49 C 361.77 120.09 359.30 121.84 356.88 123.67 C 357.70 123.88 359.35 124.30 360.17 124.51 C 356.75 124.88 353.32 125.49 350.31 127.27 C 350.40 127.64 350.58 128.40 350.67 128.78 C 346.95 129.18 343.37 130.27 339.89 131.60 C 340.98 132.12 342.07 132.62 343.17 133.14 C 343.07 133.88 342.86 135.37 342.75 136.11 C 340.30 136.31 337.85 136.13 335.45 135.62 C 338.02 135.20 341.25 136.50 342.85 133.72 C 338.98 132.86 334.57 131.66 330.89 133.75 C 328.40 132.24 327.03 135.36 325.77 136.92 L 327.16 137.36 C 326.53 137.91 325.90 138.45 325.26 138.98 C 324.98 138.39 324.41 137.21 324.13 136.62 C 326.58 133.56 322.63 130.78 322.13 127.71 C 322.78 127.39 324.07 126.73 324.72 126.40 C 323.58 125.36 322.44 124.31 321.31 123.26 C 321.07 123.87 320.59 125.09 320.34 125.71 C 319.40 123.59 318.37 121.51 317.25 119.49 C 316.83 120.99 316.43 122.51 316.02 124.02 C 316.51 124.11 317.50 124.29 317.99 124.38 C 316.44 125.90 315.34 127.78 314.81 129.89 C 315.30 129.96 316.27 130.10 316.76 130.17 C 314.68 133.04 315.45 136.58 316.96 139.52 C 317.18 139.97 317.61 140.86 317.83 141.31 L 318.80 141.09 C 318.58 141.60 318.13 142.61 317.91 143.12 C 318.33 143.07 319.16 142.97 319.57 142.92 C 320.92 142.75 322.29 142.58 323.61 142.21 C 324.96 142.37 326.31 142.53 327.66 142.70 C 327.22 143.23 326.34 144.28 325.89 144.81 C 327.92 145.17 329.96 145.55 331.98 146.00 C 326.80 146.93 321.95 143.11 316.69 144.62 C 316.17 144.37 315.13 143.87 314.61 143.62 C 315.12 143.25 316.14 142.49 316.64 142.11 C 315.91 141.27 315.21 140.42 314.47 139.60 C 314.41 137.20 313.92 134.84 313.41 132.51 C 313.94 130.57 313.91 128.57 313.61 126.60 C 314.70 124.45 315.53 122.17 316.10 119.83 C 315.55 120.21 314.44 120.96 313.88 121.34 C 314.60 119.84 315.52 117.62 317.64 118.30 C 318.65 119.76 319.31 121.42 320.11 123.00 C 320.71 121.20 321.40 119.42 322.15 117.67 C 321.38 117.12 320.61 116.58 319.84 116.05 C 320.63 116.15 322.21 116.35 323.00 116.45 C 322.55 118.25 322.04 120.05 321.44 121.81 C 322.78 123.23 324.15 124.63 325.30 126.22 C 324.64 127.07 323.94 127.90 323.20 128.69 C 324.08 129.96 324.97 131.23 325.89 132.48 C 326.00 129.75 326.01 127.01 325.93 124.28 C 324.94 123.23 323.96 122.18 322.99 121.12 C 324.04 121.38 325.10 121.63 326.16 121.89 C 325.58 118.36 323.96 115.17 320.90 113.19 C 321.95 113.42 323.01 113.65 324.08 113.88 C 323.27 111.51 322.45 109.15 321.65 106.78 C 320.72 109.62 319.70 112.44 318.42 115.13 C 318.02 112.03 320.38 109.31 320.55 106.21 C 321.75 106.17 322.96 106.13 324.17 106.10 C 324.17 105.30 324.19 103.70 324.19 102.90 C 322.28 102.75 320.37 102.59 318.47 102.42 C 318.47 99.21 317.83 96.06 317.72 92.87 C 319.08 91.17 321.49 91.66 322.93 92.96 C 322.32 92.94 321.11 92.89 320.50 92.86 C 322.63 94.97 324.75 97.16 327.33 98.75 C 328.29 98.44 329.12 97.83 330.01 97.35 C 329.72 98.52 329.45 99.70 329.17 100.88 C 331.06 102.91 333.54 105.83 336.64 104.78 C 337.30 103.37 335.95 102.63 335.05 101.84 C 335.84 102.03 337.42 102.40 338.20 102.58 C 337.50 104.22 336.60 105.76 335.60 107.24 C 336.58 107.78 337.56 108.31 338.55 108.85 C 338.61 112.19 338.47 115.62 339.74 118.78 C 339.84 119.13 340.04 119.81 340.14 120.15 C 341.41 118.46 342.66 116.75 343.78 114.96 C 343.63 115.96 343.33 117.98 343.18 118.98 C 343.93 118.20 344.66 117.41 345.38 116.60 C 347.74 117.07 349.63 115.53 351.38 114.20 C 349.92 114.05 348.46 113.92 347.00 113.80 L 347.39 113.18 C 348.59 113.16 349.79 113.17 351.00 113.19 C 351.07 111.93 351.16 110.66 351.28 109.41 L 351.78 108.82 C 351.95 110.52 352.14 112.22 352.35 113.91 C 353.01 112.74 353.64 111.56 354.28 110.37 C 358.00 111.49 359.81 106.96 359.32 103.95 C 359.82 104.36 360.80 105.18 361.30 105.59 C 362.47 104.24 363.60 102.86 364.70 101.45 C 363.06 101.59 361.41 101.74 359.78 101.85 C 358.78 101.65 357.79 101.46 356.81 101.27 C 359.09 100.14 360.70 98.18 361.55 95.80 C 358.91 97.22 356.59 99.17 354.82 101.59 C 352.84 102.22 350.95 103.10 349.08 104.00 C 348.15 106.37 347.12 108.70 346.07 111.02 C 346.44 108.99 346.80 106.86 345.97 104.88 C 345.43 103.32 344.81 101.57 343.35 100.64 C 340.40 99.81 337.30 99.68 334.38 98.71 C 334.78 97.60 335.18 96.49 335.59 95.38 C 334.92 95.38 333.58 95.39 332.91 95.39 C 332.73 97.31 332.52 99.24 332.26 101.15 C 331.84 99.52 331.87 97.82 331.86 96.15 C 329.15 95.90 325.91 96.39 324.08 93.90 C 325.65 94.51 327.25 95.00 328.86 95.51 C 328.50 94.01 328.14 92.51 327.74 91.03 C 328.57 92.18 329.41 93.34 330.25 94.49 C 332.23 94.62 334.21 94.76 336.20 94.89 C 336.22 96.18 336.25 97.47 336.28 98.77 C 338.35 98.94 340.42 99.10 342.50 99.26 C 340.97 97.27 339.55 95.02 337.30 93.78 C 335.17 92.92 332.83 92.77 330.60 92.31 C 332.02 92.06 333.43 91.82 334.85 91.58 C 331.58 88.46 327.28 87.02 322.80 87.94 C 323.84 87.26 324.92 86.61 325.94 85.86 C 324.00 84.58 322.03 83.35 320.29 81.81 C 323.60 82.75 326.65 84.38 329.64 86.04 C 329.83 85.38 330.21 84.06 330.40 83.41 C 330.73 84.54 331.05 85.68 331.38 86.82 C 332.98 88.06 334.62 89.26 336.26 90.45 C 336.65 90.36 337.43 90.19 337.82 90.10 C 338.03 90.57 338.45 91.52 338.66 92.00 C 339.05 90.65 339.45 89.31 339.86 87.96 C 337.78 87.69 335.71 87.38 333.72 86.70 C 335.30 86.64 336.64 86.06 337.75 84.97 C 336.56 84.52 335.38 84.06 334.22 83.58 L 333.92 83.07 C 335.04 83.20 336.16 83.33 337.30 83.47 C 338.15 87.23 342.06 87.83 345.29 88.06 C 342.40 84.86 338.47 80.07 333.62 82.45 L 333.82 81.49 C 334.05 80.94 334.50 79.84 334.73 79.29 C 331.63 77.43 328.10 76.69 324.50 77.04 C 325.35 76.47 326.21 75.91 327.07 75.34 C 324.40 74.10 321.71 72.91 319.01 71.75 C 320.67 74.46 321.97 77.40 323.80 80.01 C 324.35 80.53 325.45 81.59 325.99 82.12 C 324.35 81.79 322.74 81.33 321.08 81.17 C 319.77 81.46 319.21 82.90 318.32 83.75 C 318.22 82.65 318.17 81.55 318.12 80.45 C 319.43 80.31 320.75 80.18 322.07 80.05 C 321.46 76.41 317.38 73.72 318.60 69.86 C 320.46 70.06 322.37 70.23 324.14 70.91 C 323.43 70.96 322.03 71.06 321.32 71.11 C 323.87 72.62 326.59 73.83 329.40 74.78 C 330.00 74.27 330.63 73.78 331.28 73.30 C 331.74 74.36 332.18 75.43 332.60 76.51 C 334.98 77.70 337.42 78.78 339.87 79.82 C 340.10 79.29 340.55 78.24 340.77 77.72 C 340.89 78.52 341.14 80.12 341.27 80.92 C 341.48 82.65 343.70 85.56 345.44 83.68 C 346.27 86.01 347.61 88.10 349.21 89.97 C 349.69 85.49 349.29 80.99 349.26 76.50 C 350.07 79.72 350.10 83.06 350.39 86.35 C 352.31 81.96 350.32 77.34 349.79 72.89 C 353.79 72.84 351.64 68.00 352.09 65.42 C 352.70 65.26 353.94 64.95 354.56 64.80 C 353.78 62.42 351.98 59.49 354.86 57.80 C 353.66 60.30 354.31 63.30 356.93 64.55 C 356.60 63.02 356.24 61.49 355.87 59.97 C 356.40 60.22 357.46 60.72 357.99 60.97 C 358.56 58.35 359.04 55.52 357.18 53.28 C 360.57 53.65 359.42 49.36 360.06 47.30 C 358.08 49.24 356.13 51.20 354.14 53.13 C 354.04 52.48 353.84 51.17 353.74 50.52 C 352.27 52.65 350.95 54.88 349.83 57.22 L 351.70 56.94 C 349.64 58.15 347.76 59.62 345.94 61.17 C 346.71 63.01 347.50 64.84 348.21 66.71 L 346.82 67.08 C 347.97 69.75 348.92 72.52 349.09 75.44 C 348.20 73.84 347.13 72.27 345.26 71.76 C 345.59 70.92 345.91 70.09 346.23 69.24 C 345.97 68.84 345.45 68.04 345.19 67.64 C 344.93 67.24 344.41 66.45 344.15 66.06 L 345.85 66.75 C 344.86 64.58 344.08 62.24 342.53 60.39 C 340.70 58.84 338.17 58.92 335.93 58.69 C 332.06 55.62 326.59 55.55 322.05 56.96 C 322.31 56.47 322.85 55.49 323.12 55.00 C 319.36 54.78 315.43 54.75 312.24 57.02 C 312.46 56.44 312.89 55.27 313.11 54.69 C 310.54 54.74 307.98 54.84 305.42 55.00 C 306.36 55.66 307.31 56.31 308.27 56.96 C 306.45 56.61 304.68 56.10 303.00 55.32 L 303.10 53.88 C 307.29 53.90 311.47 53.56 315.63 53.08 C 315.35 51.96 315.09 50.83 314.83 49.71 C 316.10 50.26 317.37 50.81 318.61 51.45 L 319.08 52.06 C 318.48 52.12 317.28 52.24 316.68 52.30 C 319.30 53.58 322.19 53.99 325.08 54.14 C 324.91 53.64 324.59 52.63 324.43 52.13 C 328.02 54.38 332.15 55.43 336.29 56.09 L 336.03 54.77 C 337.65 56.06 339.29 57.50 341.43 57.81 C 342.32 58.07 343.22 58.31 344.11 58.59 C 344.75 59.15 345.39 59.72 346.05 60.28 C 347.29 57.53 346.68 54.53 346.42 51.65 C 347.19 51.53 348.74 51.28 349.51 51.15 C 349.37 50.64 349.09 49.61 348.95 49.10 C 349.52 49.99 350.06 50.90 350.58 51.83 C 349.69 51.97 347.92 52.26 347.03 52.41 C 347.36 53.67 347.69 54.93 348.04 56.19 C 350.33 53.80 351.11 50.65 351.16 47.43 C 354.41 45.53 353.01 41.28 351.07 38.94 C 351.89 39.27 352.72 39.60 353.55 39.94 M 359.90 65.34 C 360.86 67.36 362.40 70.90 358.78 71.06 C 359.28 70.40 360.28 69.09 360.78 68.43 L 359.23 69.20 C 359.09 67.61 358.95 66.01 358.80 64.42 C 357.39 66.20 356.39 68.25 355.63 70.37 L 357.25 70.22 C 355.00 71.52 352.96 73.14 351.17 75.02 C 351.88 78.33 350.94 82.03 352.75 85.04 C 354.40 82.85 354.19 80.06 354.44 77.47 C 355.57 77.36 356.71 77.24 357.86 77.14 C 357.66 75.48 356.25 73.17 357.56 71.84 C 357.88 73.86 358.11 76.06 359.89 77.38 C 359.92 75.89 359.93 74.40 359.93 72.91 C 360.39 73.13 361.30 73.58 361.76 73.81 C 363.27 71.18 364.05 68.30 362.15 65.61 C 362.96 66.27 363.77 66.94 364.58 67.60 C 365.31 65.59 365.87 63.53 366.22 61.42 C 364.54 63.38 362.67 65.27 359.90 65.34 M 353.65 69.56 C 354.60 68.84 355.46 67.23 354.70 66.11 C 352.72 65.06 351.84 69.15 353.65 69.56 M 355.03 77.98 C 355.03 79.39 355.05 80.79 355.09 82.19 C 356.37 80.94 357.54 79.57 358.57 78.11 C 357.69 78.08 355.91 78.01 355.03 77.98 M 365.94 88.85 C 366.58 88.96 367.86 89.19 368.51 89.30 C 366.68 90.11 364.32 90.45 363.32 92.41 C 362.76 93.55 363.32 94.84 363.36 96.03 C 363.98 96.12 365.22 96.29 365.84 96.38 C 365.93 94.73 366.04 93.09 366.18 91.45 C 367.74 90.97 369.32 90.48 370.88 89.97 C 369.55 87.38 369.65 84.49 370.02 81.67 C 368.55 84.00 367.25 86.43 365.94 88.85 M 340.76 88.35 C 340.36 89.49 339.97 90.64 339.59 91.79 C 340.16 92.07 341.30 92.64 341.87 92.93 C 341.54 92.99 340.89 93.10 340.56 93.16 C 340.18 94.23 341.80 95.92 342.88 95.45 C 342.93 95.10 343.03 94.39 343.09 94.03 C 344.74 96.44 344.59 99.82 346.90 101.84 C 347.56 98.96 348.38 96.11 348.70 93.18 C 348.08 91.53 346.98 90.14 345.99 88.72 C 344.24 88.60 342.50 88.47 340.76 88.35 M 318.87 93.56 C 319.10 96.29 319.21 99.02 319.24 101.76 C 321.09 101.90 322.94 102.05 324.80 102.22 C 324.92 103.77 325.02 105.33 325.13 106.88 C 326.04 107.61 326.96 108.34 327.87 109.08 C 325.66 109.17 327.16 112.22 328.74 111.67 C 330.00 111.35 330.07 109.36 328.72 109.09 C 329.38 109.09 330.68 109.08 331.33 109.07 C 330.95 110.31 330.56 111.55 330.17 112.78 C 331.48 113.51 332.78 114.25 334.11 114.96 L 332.98 114.39 C 332.53 114.80 331.63 115.60 331.18 116.01 C 331.08 115.62 330.89 114.85 330.79 114.47 C 326.93 113.23 325.32 109.61 322.93 106.73 C 323.95 109.79 325.10 112.81 326.26 115.82 C 327.11 115.59 327.94 115.35 328.78 115.08 C 328.16 116.04 327.49 116.97 327.03 118.02 C 327.10 120.05 326.62 124.08 329.80 122.43 C 329.79 122.94 329.77 123.94 329.76 124.44 C 331.87 124.29 332.44 122.27 331.20 120.75 C 332.55 121.22 332.87 122.52 333.18 123.76 C 332.00 124.41 330.81 125.07 329.64 125.74 C 330.07 126.51 330.93 128.05 331.35 128.81 C 332.31 127.90 333.29 127.00 334.21 126.04 C 333.20 128.03 331.72 129.75 330.91 131.84 C 331.98 131.29 333.06 130.72 334.09 130.08 L 333.44 130.99 C 335.86 131.36 337.23 129.28 338.78 127.84 C 338.70 128.42 338.54 129.58 338.47 130.16 C 340.39 129.67 342.29 129.12 344.19 128.53 C 342.90 127.65 341.56 126.64 339.91 126.77 C 341.27 124.99 343.21 127.45 344.88 126.72 L 344.65 128.22 C 346.94 127.55 348.24 125.54 349.66 123.80 C 349.78 124.28 350.03 125.26 350.15 125.75 C 353.05 124.32 356.70 123.00 356.44 119.06 C 357.17 119.54 357.64 120.73 358.60 120.66 C 360.85 119.54 362.83 117.95 364.54 116.13 C 361.47 116.94 358.30 117.01 355.16 117.13 C 353.71 118.17 354.05 120.15 353.66 121.67 C 350.12 121.68 346.29 122.46 345.00 126.24 C 345.47 124.83 345.31 122.82 346.91 122.08 C 349.16 120.50 354.01 122.87 353.41 118.63 C 352.79 118.73 351.55 118.92 350.93 119.02 C 352.66 118.22 353.65 116.53 354.29 114.81 C 351.70 115.82 349.34 117.29 347.02 118.78 C 347.81 118.87 349.41 119.04 350.21 119.13 C 347.22 119.74 343.86 119.35 341.21 121.09 C 340.08 122.34 339.10 123.70 338.06 125.02 C 338.45 123.92 338.79 122.80 339.08 121.67 C 337.98 122.31 336.87 122.96 335.86 123.73 C 337.59 121.55 338.39 117.71 335.83 115.86 C 335.94 113.00 334.47 110.41 332.70 108.28 C 330.95 106.94 328.48 106.90 326.87 105.29 C 328.26 105.46 329.65 105.67 331.04 105.89 C 329.71 104.28 328.53 102.49 326.84 101.23 C 324.86 100.42 322.72 100.06 320.69 99.40 C 322.07 99.15 323.45 98.91 324.84 98.68 C 322.95 96.86 320.97 95.13 318.87 93.56 M 336.36 109.09 C 335.66 109.98 336.54 112.14 337.80 111.64 C 338.64 110.73 337.67 108.44 336.36 109.09 M 328.03 124.89 C 328.00 127.36 327.99 129.83 328.08 132.30 C 331.04 130.62 329.69 127.36 328.85 124.84 L 328.03 124.89 Z" />
-                        <path fill="#003d1f" opacity="1.00"
-                            d=" M 202.10 92.95 C 203.48 91.88 206.78 91.22 207.27 93.39 C 207.03 96.17 206.76 98.95 206.56 101.74 C 205.12 103.28 202.70 102.57 200.84 102.96 C 200.83 103.75 200.81 105.33 200.80 106.12 C 202.01 106.16 203.22 106.21 204.43 106.26 C 204.68 109.35 206.82 112.02 206.67 115.13 C 205.17 112.54 204.21 109.69 203.50 106.79 C 202.57 109.17 201.69 111.57 200.88 114.00 C 202.02 113.83 203.16 113.65 204.30 113.47 C 201.09 115.24 199.33 118.33 198.84 121.89 C 199.85 121.64 200.86 121.38 201.88 121.11 C 198.06 124.17 198.54 129.31 199.72 133.55 C 199.99 134.64 200.35 135.71 200.78 136.75 C 200.52 137.27 200.01 138.29 199.76 138.80 C 199.19 138.32 198.62 137.83 198.06 137.35 C 199.34 135.47 196.49 132.48 194.61 133.97 C 190.94 131.79 186.57 132.94 182.63 133.55 C 182.90 134.22 183.44 135.56 183.71 136.23 C 182.49 135.61 181.81 134.40 181.03 133.34 C 181.98 132.62 185.00 133.27 184.64 131.60 C 181.68 130.20 178.45 129.56 175.32 128.63 C 172.90 125.64 169.15 124.73 165.44 124.81 C 166.07 124.48 167.33 123.83 167.97 123.50 C 164.97 121.42 161.77 119.49 159.50 116.57 C 162.08 117.72 164.42 119.30 166.69 120.96 C 167.26 120.22 167.84 119.48 168.42 118.74 C 168.74 120.09 169.06 121.43 169.39 122.78 C 171.19 123.81 173.01 124.83 174.83 125.84 C 174.95 125.34 175.19 124.32 175.31 123.82 C 176.67 125.54 178.14 127.20 180.00 128.40 C 179.38 126.64 178.90 124.76 177.76 123.24 C 175.92 122.03 173.57 122.18 171.49 121.74 C 171.12 120.34 170.80 118.93 170.32 117.57 C 166.77 116.72 163.07 116.85 159.48 116.23 C 159.30 116.91 158.94 118.27 158.75 118.95 C 158.52 117.75 158.39 116.54 158.26 115.34 C 160.50 115.45 162.74 115.66 164.97 115.90 C 164.80 114.87 164.44 112.80 164.26 111.77 C 162.67 111.56 161.08 111.36 159.50 111.10 C 159.42 110.85 159.25 110.36 159.17 110.11 C 160.98 110.61 162.83 110.97 164.67 111.35 C 165.13 112.92 165.59 114.49 166.06 116.06 C 167.30 115.63 168.54 115.19 169.79 114.75 C 171.11 116.23 172.43 117.72 173.86 119.09 C 173.26 119.00 172.06 118.83 171.46 118.75 C 171.45 122.81 176.28 120.64 178.55 122.45 C 179.51 123.88 180.10 125.51 180.81 127.07 C 181.85 126.67 182.91 126.28 183.98 125.92 C 184.19 126.07 184.61 126.39 184.82 126.55 C 183.43 127.20 182.05 127.88 180.69 128.58 C 182.62 129.15 184.56 129.69 186.51 130.21 C 186.41 129.62 186.21 128.45 186.11 127.87 C 187.59 129.42 189.33 130.69 191.24 131.68 L 190.96 130.12 C 191.99 130.70 193.04 131.24 194.09 131.79 C 193.74 131.01 193.40 130.23 193.04 129.47 C 193.83 128.22 194.63 126.98 195.42 125.75 C 194.29 125.22 193.15 124.70 192.02 124.19 C 192.13 122.86 192.41 121.50 193.72 120.83 C 193.34 121.99 193.00 123.15 192.68 124.33 C 193.93 124.07 195.07 123.52 195.94 122.57 C 196.36 122.60 197.21 122.64 197.64 122.66 C 198.06 119.96 198.02 117.21 196.25 114.97 C 197.10 115.25 197.95 115.54 198.81 115.82 C 199.89 112.81 200.99 109.81 202.03 106.79 C 201.04 107.92 200.05 109.05 199.05 110.16 L 199.38 108.51 C 197.62 109.10 195.88 109.73 194.12 110.32 L 193.16 110.46 C 194.93 108.73 197.36 108.15 199.68 107.53 C 199.86 105.79 200.05 104.05 200.24 102.30 C 202.07 102.08 203.91 101.87 205.75 101.66 C 205.84 98.97 205.95 96.27 206.08 93.58 C 204.08 95.23 202.10 96.89 200.13 98.58 C 201.49 98.87 202.86 99.15 204.23 99.44 C 199.99 100.04 196.27 102.16 193.93 105.79 C 195.40 105.68 196.87 105.59 198.34 105.55 C 196.52 106.84 194.17 107.07 192.35 108.32 C 190.38 110.37 189.63 113.20 188.64 115.78 C 187.74 117.93 187.24 120.25 187.88 122.55 C 185.54 121.17 184.96 118.45 184.08 116.09 C 184.57 116.60 185.54 117.63 186.03 118.15 C 186.25 115.12 186.34 112.09 186.51 109.07 C 187.59 108.19 188.65 107.31 189.71 106.41 C 189.82 106.48 190.03 106.62 190.14 106.70 C 192.09 104.83 194.00 102.92 195.83 100.94 C 195.58 99.76 195.33 98.59 195.07 97.42 C 195.93 97.91 196.78 98.43 197.68 98.84 C 200.22 97.25 202.32 95.08 204.46 93.01 C 203.87 92.99 202.69 92.96 202.10 92.95 M 187.43 109.24 C 186.54 110.32 186.47 111.44 187.23 112.58 C 189.06 112.92 189.87 107.87 187.43 109.24 M 196.51 124.60 C 195.34 127.10 193.78 130.57 196.91 132.34 C 197.00 129.76 197.24 127.12 196.51 124.60 Z" />
-                        <path fill="#003d1f" opacity="1.00"
-                            d=" M 344.10 207.24 C 347.37 207.37 342.59 210.28 344.10 207.24 Z" />
-                        <path fill="#003d1f" opacity="1.00"
-                            d=" M 282.02 246.88 C 282.45 246.97 283.31 247.14 283.74 247.23 L 283.95 248.01 C 283.47 247.73 282.50 247.16 282.02 246.88 Z" />
-                    </g>
-                    <g id="#008f47fe">
-                        <path fill="#008f47" opacity="1.00"
-                            d=" M 292.75 38.78 C 294.82 37.61 297.18 37.72 299.45 38.09 C 296.81 39.01 294.17 39.95 291.56 40.93 C 293.31 40.76 295.06 40.57 296.82 40.36 C 296.89 40.77 297.03 41.58 297.10 41.98 C 299.50 39.64 302.73 38.87 306.01 38.84 C 305.85 39.34 305.54 40.34 305.38 40.84 C 307.02 40.00 308.71 39.26 310.43 38.58 L 309.83 40.09 C 309.63 40.56 309.22 41.48 309.01 41.95 C 307.01 42.44 304.94 42.58 302.99 41.84 C 300.97 40.57 299.78 42.54 298.64 43.93 C 297.44 43.98 296.24 44.01 295.05 44.01 C 292.83 43.54 290.58 43.23 288.36 42.81 C 288.26 42.44 288.05 41.68 287.94 41.30 C 288.91 40.70 289.90 40.12 290.93 39.60 C 291.38 39.39 292.29 38.98 292.75 38.78 Z" />
-                    </g>
-                    <g id="#009d4efe">
-                        <path fill="#009d4e" opacity="1.00"
-                            d=" M 207.97 39.22 C 208.76 39.16 210.32 39.03 211.10 38.97 C 213.38 39.34 211.30 41.45 210.01 41.34 L 209.14 41.00 C 208.85 40.56 208.26 39.67 207.97 39.22 Z" />
-                        <path fill="#009d4e" opacity="1.00"
-                            d=" M 305.42 55.00 C 307.98 54.84 310.54 54.74 313.11 54.69 C 312.89 55.27 312.46 56.44 312.24 57.02 C 315.43 54.75 319.36 54.78 323.12 55.00 C 322.85 55.49 322.31 56.47 322.05 56.96 C 326.59 55.55 332.06 55.62 335.93 58.69 L 334.38 59.15 C 333.12 59.09 331.88 59.02 330.64 58.92 C 329.54 55.50 326.26 57.74 324.03 58.36 C 321.28 59.48 318.55 55.35 315.97 57.65 C 315.52 58.08 314.61 58.94 314.16 59.37 C 312.77 58.96 311.39 58.53 310.02 58.07 C 309.58 57.79 308.70 57.24 308.27 56.96 C 307.31 56.31 306.36 55.66 305.42 55.00 Z" />
-                    </g>
-                    <g id="#00a050fe">
-                        <path fill="#00a050" opacity="1.00"
-                            d=" M 311.92 39.70 C 313.58 39.12 315.80 38.48 317.02 40.24 C 316.47 40.47 315.36 40.94 314.81 41.18 C 314.33 41.12 313.37 41.00 312.89 40.94 C 312.65 40.63 312.16 40.01 311.92 39.70 Z" />
-                    </g>
-                    <g id="#00010118">
-                        <path fill="#000101" opacity="0.09"
-                            d=" M 210.01 41.34 C 212.31 42.10 214.05 38.95 216.27 41.08 C 213.80 43.06 210.78 44.91 207.59 43.36 C 207.53 42.60 207.40 41.07 207.33 40.31 C 207.78 40.48 208.69 40.83 209.14 41.00 L 210.01 41.34 Z" />
-                    </g>
-                    <g id="#003419d7">
-                        <path fill="#003419" opacity="0.84"
-                            d=" M 358.72 40.31 C 360.36 39.92 362.51 42.34 360.27 43.11 C 359.56 42.28 359.05 41.35 358.72 40.31 Z" />
-                    </g>
-                    <g id="#008341fb">
-                        <path fill="#008341" opacity="1.00"
-                            d=" M 179.26 40.14 C 180.57 42.39 181.13 44.94 181.54 47.48 L 179.72 47.04 L 178.65 46.06 C 178.29 44.06 178.81 42.07 179.26 40.14 Z" />
-                    </g>
-                    <g id="#00140987">
-                        <path fill="#001409" opacity="0.53"
-                            d=" M 203.54 41.64 C 204.80 41.20 206.07 40.75 207.33 40.31 C 207.40 41.07 207.53 42.60 207.59 43.36 C 206.76 42.79 205.93 42.22 205.11 41.65 C 204.35 42.49 203.60 43.32 202.85 44.16 C 203.02 43.53 203.37 42.27 203.54 41.64 Z" />
-                    </g>
-                    <g id="#00150aa1">
-                        <path fill="#00150a" opacity="0.63"
-                            d=" M 312.89 40.94 C 313.37 41.00 314.33 41.12 314.81 41.18 C 314.07 42.55 313.43 42.47 312.89 40.94 Z" />
-                        <path fill="#00150a" opacity="0.63"
-                            d=" M 312.03 145.08 C 312.54 144.75 313.55 144.07 314.06 143.74 C 313.55 144.07 312.54 144.75 312.03 145.08 Z" />
-                    </g>
-                    <g id="#008241fa">
-                        <path fill="#008241" opacity="0.98"
-                            d=" M 343.47 47.51 C 343.84 44.93 344.38 42.34 345.76 40.09 C 346.19 42.02 346.69 44.01 346.39 46.01 L 345.28 47.00 L 343.47 47.51 Z" />
-                    </g>
-                    <g id="#001208c5">
-                        <path fill="#001208" opacity="0.77"
-                            d=" M 174.91 43.93 C 173.47 43.10 173.58 42.51 175.22 42.14 C 175.14 42.59 174.99 43.48 174.91 43.93 Z" />
-                    </g>
-                    <g id="#009249fc">
-                        <path fill="#009249" opacity="1.00"
-                            d=" M 202.85 44.16 C 203.60 43.32 204.35 42.49 205.11 41.65 C 205.93 42.22 206.76 42.79 207.59 43.36 C 208.84 44.20 210.11 45.01 211.39 45.82 C 209.53 45.96 207.67 46.02 205.82 46.10 C 205.74 45.68 205.60 44.85 205.52 44.44 C 202.25 46.55 197.84 49.00 194.01 47.11 C 195.02 46.34 196.02 45.55 197.01 44.74 C 197.76 44.84 199.28 45.04 200.03 45.13 C 200.51 45.13 201.48 45.12 201.97 45.12 C 202.19 44.88 202.63 44.40 202.85 44.16 Z" />
-                    </g>
-                    <g id="#00020120">
-                        <path fill="#000201" opacity="0.13"
-                            d=" M 221.10 41.83 L 221.97 41.67 C 223.66 41.78 224.67 43.11 225.69 44.28 C 224.02 44.27 222.36 44.20 220.70 44.09 L 219.55 43.80 C 219.93 43.30 220.71 42.32 221.10 41.83 Z" />
-                    </g>
-                    <g id="#004c26ec">
-                        <path fill="#004c26" opacity="0.93"
-                            d=" M 308.51 42.68 C 308.88 42.59 309.61 42.41 309.97 42.33 C 311.83 42.92 313.65 43.62 315.51 44.23 C 314.95 44.75 314.39 45.27 313.84 45.79 C 313.04 45.72 312.23 45.64 311.43 45.56 C 310.45 44.60 309.48 43.64 308.51 42.68 Z" />
-                    </g>
-                    <g id="#001109c6">
-                        <path fill="#001109" opacity="0.78"
-                            d=" M 350.04 41.98 C 351.53 42.58 351.55 43.21 350.10 43.87 C 350.08 43.40 350.06 42.46 350.04 41.98 Z" />
-                    </g>
-                    <g id="#00974bff">
-                        <path fill="#00974b" opacity="1.00"
-                            d=" M 213.46 45.44 C 215.11 43.58 217.18 42.63 219.55 43.80 L 220.70 44.09 C 222.61 44.64 224.52 45.25 226.41 45.89 C 222.09 46.24 217.72 46.29 213.46 45.44 Z" />
-                        <path fill="#00974b" opacity="1.00"
-                            d=" M 155.80 80.74 C 156.35 80.77 157.47 80.81 158.02 80.84 C 158.27 81.12 158.78 81.67 159.03 81.95 C 159.70 83.16 160.70 83.51 162.03 82.99 C 162.47 83.22 163.36 83.67 163.81 83.90 C 163.77 84.28 163.69 85.04 163.65 85.42 C 163.36 86.58 163.15 87.76 163.01 88.95 C 164.31 89.57 165.67 90.00 167.02 90.50 C 167.01 92.43 166.94 94.36 166.83 96.30 C 165.93 95.02 165.26 93.59 164.60 92.18 C 164.24 92.27 163.52 92.45 163.16 92.54 C 161.46 90.36 160.59 87.78 160.74 85.01 C 160.43 85.49 159.82 86.47 159.51 86.95 C 158.21 84.92 156.97 82.85 155.80 80.74 Z" />
-                        <path fill="#00974b" opacity="1.00"
-                            d=" M 367.50 80.16 C 368.91 82.60 366.62 84.75 365.58 86.81 C 365.22 86.30 364.50 85.29 364.13 84.78 C 364.32 87.63 363.48 90.31 361.78 92.60 C 361.44 92.45 360.75 92.16 360.40 92.01 C 359.71 93.55 358.99 95.09 357.82 96.33 C 357.90 93.74 357.67 90.79 359.98 89.05 L 360.96 88.75 C 362.74 88.73 362.52 86.46 361.12 85.97 C 361.13 85.48 361.13 84.49 361.14 83.99 C 362.94 84.61 364.77 83.67 365.75 82.13 C 366.18 81.64 367.06 80.65 367.50 80.16 Z" />
-                        <path fill="#00974b" opacity="1.00"
-                            d=" M 340.56 93.16 C 340.89 93.10 341.54 92.99 341.87 92.93 C 342.17 93.20 342.78 93.76 343.09 94.03 C 343.03 94.39 342.93 95.10 342.88 95.45 C 341.80 95.92 340.18 94.23 340.56 93.16 Z" />
-                        <path fill="#00974b" opacity="1.00"
-                            d=" M 307.40 134.62 C 306.91 132.77 307.49 131.01 308.37 129.38 C 309.07 131.26 309.75 133.15 310.45 135.03 C 309.36 135.48 308.27 135.93 307.18 136.39 C 307.41 137.36 307.63 138.34 307.84 139.32 L 307.78 140.01 C 306.51 140.76 305.25 141.50 303.98 142.24 C 304.40 141.34 304.85 140.45 305.28 139.56 C 304.56 137.45 305.62 135.72 307.40 134.62 Z" />
-                    </g>
-                    <g id="#009249fe">
-                        <path fill="#009249" opacity="1.00"
-                            d=" M 305.34 43.56 C 306.38 43.24 307.44 42.93 308.51 42.68 C 309.48 43.64 310.45 44.60 311.43 45.56 C 307.12 46.18 302.75 46.37 298.40 45.95 C 300.71 45.15 303.03 44.37 305.34 43.56 Z" />
-                    </g>
-                    <g id="#000c067b">
-                        <path fill="#000c06" opacity="0.48"
-                            d=" M 197.01 44.74 C 197.76 43.47 199.75 43.50 200.03 45.13 C 199.28 45.04 197.76 44.84 197.01 44.74 Z" />
-                    </g>
-                    <g id="#00954bfc">
-                        <path fill="#00954b" opacity="1.00"
-                            d=" M 323.02 46.57 C 324.52 45.70 326.15 45.08 327.83 44.64 C 329.18 45.65 330.50 46.72 331.84 47.76 C 328.84 47.87 325.87 47.46 323.02 46.57 Z" />
-                    </g>
-                    <g id="#009b4dfe">
-                        <path fill="#009b4d" opacity="1.00"
-                            d=" M 207.20 47.04 C 210.92 46.80 214.82 46.72 217.95 49.06 C 217.68 48.52 217.13 47.43 216.85 46.88 C 219.87 46.87 222.90 46.91 225.92 46.99 C 224.63 47.73 223.34 48.45 222.10 49.25 C 221.79 49.45 221.18 49.87 220.88 50.08 C 218.78 50.97 216.48 51.09 214.40 50.12 C 213.86 48.64 210.09 48.30 211.50 50.43 C 211.89 50.64 212.66 51.06 213.04 51.27 C 215.51 52.20 218.07 52.82 220.60 53.54 C 217.06 54.13 213.50 53.46 209.97 53.12 C 210.02 52.27 210.13 50.58 210.19 49.74 C 209.51 50.09 208.16 50.81 207.48 51.16 C 207.20 51.06 206.65 50.87 206.37 50.77 C 204.19 49.73 201.91 48.91 199.62 48.15 C 202.35 47.95 205.10 48.08 207.76 48.73 C 207.62 48.31 207.34 47.46 207.20 47.04 Z" />
-                    </g>
-                    <g id="#009a4dfe">
-                        <path fill="#009a4d" opacity="1.00"
-                            d=" M 299.64 46.94 C 302.46 46.87 305.28 46.82 308.10 46.79 C 307.85 47.36 307.34 48.49 307.08 49.05 C 310.25 46.55 314.30 46.83 318.10 47.03 C 317.83 47.48 317.29 48.38 317.02 48.83 C 319.74 47.94 322.60 47.76 325.41 48.36 C 323.95 48.80 322.51 49.24 321.06 49.66 C 320.45 50.11 319.22 51.00 318.61 51.45 C 317.37 50.81 316.10 50.26 314.83 49.71 C 315.09 50.83 315.35 51.96 315.63 53.08 C 311.47 53.56 307.29 53.90 303.10 53.88 L 303.87 53.26 C 306.58 52.80 309.31 52.36 311.91 51.45 C 313.11 51.08 313.75 50.27 313.86 49.00 C 312.33 48.46 310.77 49.18 309.74 50.31 C 307.95 51.25 305.97 50.63 304.19 50.02 C 303.87 49.81 303.22 49.39 302.90 49.17 C 301.84 48.62 300.77 48.11 299.68 47.64 L 299.64 46.94 Z" />
-                    </g>
-                    <g id="#009b4eff">
-                        <path fill="#009b4e" opacity="1.00"
-                            d=" M 361.28 47.50 C 361.79 50.99 363.44 54.06 365.48 56.87 C 364.76 57.19 363.31 57.82 362.59 58.13 L 361.92 58.45 C 362.21 60.32 362.63 62.18 363.04 64.04 C 362.22 64.03 360.58 64.00 359.76 63.99 C 360.09 63.52 360.75 62.60 361.08 62.13 C 360.49 62.10 359.29 62.02 358.70 61.99 C 359.40 59.64 360.69 57.56 362.30 55.72 C 361.82 55.71 360.85 55.68 360.37 55.66 C 360.69 52.94 360.99 50.22 361.28 47.50 Z" />
-                        <path fill="#009b4e" opacity="1.00"
-                            d=" M 158.75 61.25 C 159.74 62.30 160.70 63.37 161.64 64.46 C 162.79 64.74 163.94 65.02 165.09 65.29 C 164.40 67.28 162.52 70.85 166.10 71.07 C 166.44 71.29 167.13 71.73 167.47 71.95 C 167.16 73.95 166.83 76.06 165.18 77.44 C 165.09 76.00 165.01 74.57 164.96 73.13 C 164.52 73.33 163.65 73.74 163.21 73.94 C 161.64 71.31 160.90 68.37 162.88 65.71 C 162.01 66.37 161.14 67.02 160.27 67.67 C 159.58 65.58 159.05 63.43 158.75 61.25 Z" />
-                        <path fill="#009b4e" opacity="1.00"
-                            d=" M 199.05 110.16 C 200.05 109.05 201.04 107.92 202.03 106.79 C 200.99 109.81 199.89 112.81 198.81 115.82 C 197.95 115.54 197.10 115.25 196.25 114.97 C 198.02 117.21 198.06 119.96 197.64 122.66 C 197.21 122.64 196.36 122.60 195.94 122.57 C 195.07 123.52 193.93 124.07 192.68 124.33 C 193.00 123.15 193.34 121.99 193.72 120.83 C 194.07 120.60 194.78 120.13 195.13 119.90 C 196.76 119.47 196.37 117.38 194.90 117.05 C 194.44 116.69 193.52 115.97 193.07 115.61 C 194.89 113.61 197.27 112.21 199.05 110.16 Z" />
-                    </g>
-                    <g id="#008f48fe">
-                        <path fill="#008f48" opacity="1.00"
-                            d=" M 194.32 50.81 C 196.82 47.45 200.42 49.95 202.99 51.77 L 203.75 52.27 C 204.15 52.60 204.96 53.28 205.37 53.61 C 203.26 53.94 201.13 53.88 199.05 53.42 C 195.73 54.54 192.33 56.00 188.75 55.47 C 190.65 54.04 192.81 52.94 195.21 52.69 C 195.71 52.73 196.70 52.82 197.19 52.86 C 199.29 52.89 197.59 50.13 196.19 50.83 L 194.32 50.81 Z" />
-                    </g>
-                    <g id="#00140aad">
-                        <path fill="#00140a" opacity="0.68"
-                            d=" M 211.50 50.43 C 210.09 48.30 213.86 48.64 214.40 50.12 C 214.06 50.41 213.38 50.98 213.04 51.27 C 212.66 51.06 211.89 50.64 211.50 50.43 Z" />
-                    </g>
-                    <g id="#001c0daf">
-                        <path fill="#001c0d" opacity="0.69"
-                            d=" M 309.74 50.31 C 310.77 49.18 312.33 48.46 313.86 49.00 C 313.75 50.27 313.11 51.08 311.91 51.45 C 311.37 51.16 310.28 50.59 309.74 50.31 Z" />
-                    </g>
-                    <g id="#008944fc">
-                        <path fill="#008944" opacity="1.00"
-                            d=" M 322.54 50.87 C 324.94 49.74 328.17 47.60 330.11 50.60 C 329.23 50.83 327.47 51.30 326.59 51.53 C 328.04 53.85 330.95 52.70 333.19 52.84 C 334.18 53.42 335.15 54.03 336.03 54.77 L 336.29 56.09 C 332.15 55.43 328.02 54.38 324.43 52.13 C 324.59 52.63 324.91 53.64 325.08 54.14 C 322.19 53.99 319.30 53.58 316.68 52.30 C 317.28 52.24 318.48 52.12 319.08 52.06 C 320.41 52.17 321.56 51.78 322.54 50.87 Z" />
-                        <path fill="#008944" opacity="1.00"
-                            d=" M 345.26 106.97 C 345.44 106.45 345.79 105.40 345.97 104.88 C 346.80 106.86 346.44 108.99 346.07 111.02 C 345.86 111.52 345.43 112.50 345.21 112.99 C 344.85 113.48 344.14 114.47 343.78 114.96 C 342.66 116.75 341.41 118.46 340.14 120.15 C 340.04 119.81 339.84 119.13 339.74 118.78 C 339.95 118.02 340.38 116.49 340.59 115.73 C 342.51 115.75 343.03 113.66 343.16 112.13 C 343.28 111.57 343.51 110.47 343.62 109.92 C 345.01 109.43 345.55 108.45 345.26 106.97 Z" />
-                    </g>
-                    <g id="#005329f7">
-                        <path fill="#005329" opacity="0.97"
-                            d=" M 207.48 51.16 C 208.16 50.81 209.51 50.09 210.19 49.74 C 210.13 50.58 210.02 52.27 209.97 53.12 C 213.50 53.46 217.06 54.13 220.60 53.54 C 220.82 54.33 221.03 55.13 221.23 55.93 C 219.76 56.35 218.26 56.67 216.77 56.98 C 217.46 56.55 218.86 55.70 219.55 55.28 C 217.02 55.07 214.47 54.96 211.93 54.90 C 212.16 55.52 212.62 56.77 212.85 57.39 C 212.48 57.04 211.75 56.32 211.39 55.96 C 211.16 55.52 210.71 54.65 210.49 54.21 C 208.88 53.42 207.10 53.37 205.37 53.61 C 204.96 53.28 204.15 52.60 203.75 52.27 C 205.04 52.12 206.29 51.70 207.48 51.16 Z" />
-                    </g>
-                    <g id="#002412b3">
-                        <path fill="#002412" opacity="0.70"
-                            d=" M 214.40 50.12 C 216.48 51.09 218.78 50.97 220.88 50.08 C 220.26 50.57 219.64 51.07 219.03 51.58 C 220.90 52.30 222.40 53.45 222.08 55.66 L 221.23 55.93 C 221.03 55.13 220.82 54.33 220.60 53.54 C 218.07 52.82 215.51 52.20 213.04 51.27 C 213.38 50.98 214.06 50.41 214.40 50.12 Z" />
-                    </g>
-                    <g id="#002d16c4">
-                        <path fill="#002d16" opacity="0.77"
-                            d=" M 304.19 50.02 C 305.97 50.63 307.95 51.25 309.74 50.31 C 310.28 50.59 311.37 51.16 311.91 51.45 C 309.31 52.36 306.58 52.80 303.87 53.26 C 304.41 52.83 305.48 51.97 306.02 51.53 C 305.41 51.02 304.80 50.52 304.19 50.02 Z" />
-                    </g>
-                    <g id="#0011097d">
-                        <path fill="#001109" opacity="0.49"
-                            d=" M 318.61 51.45 C 319.22 51.00 320.45 50.11 321.06 49.66 C 321.43 49.96 322.17 50.57 322.54 50.87 C 321.56 51.78 320.41 52.17 319.08 52.06 L 318.61 51.45 Z" />
-                    </g>
-                    <g id="#0003012c">
-                        <path fill="#000301" opacity="0.17"
-                            d=" M 185.26 55.22 C 187.30 52.27 190.73 50.60 194.32 50.81 L 196.19 50.83 C 196.44 51.34 196.94 52.35 197.19 52.86 C 196.70 52.82 195.71 52.73 195.21 52.69 C 190.34 51.38 187.65 56.63 183.79 58.47 L 184.19 57.18 C 184.45 56.69 184.99 55.71 185.26 55.22 Z" />
-                    </g>
-                    <g id="#001b0dcf">
-                        <path fill="#001b0d" opacity="0.81"
-                            d=" M 196.19 50.83 C 197.59 50.13 199.29 52.89 197.19 52.86 C 196.94 52.35 196.44 51.34 196.19 50.83 Z" />
-                    </g>
-                    <g id="#0013099c">
-                        <path fill="#001309" opacity="0.61"
-                            d=" M 326.59 51.53 C 327.47 51.30 329.23 50.83 330.11 50.60 C 330.97 51.55 332.09 52.20 333.19 52.84 C 330.95 52.70 328.04 53.85 326.59 51.53 Z" />
-                    </g>
-                    <g id="#00020127">
-                        <path fill="#000201" opacity="0.15"
-                            d=" M 330.11 50.60 C 333.79 50.75 337.61 51.82 339.65 55.16 C 340.10 55.82 340.98 57.15 341.43 57.81 C 339.29 57.50 337.65 56.06 336.03 54.77 C 335.15 54.03 334.18 53.42 333.19 52.84 C 332.09 52.20 330.97 51.55 330.11 50.60 Z" />
-                    </g>
-                    <g id="#00371bd0">
-                        <path fill="#00371b" opacity="0.82"
-                            d=" M 181.11 58.06 C 182.17 56.45 183.30 54.88 184.45 53.32 C 184.65 53.80 185.05 54.74 185.26 55.22 C 184.99 55.71 184.45 56.69 184.19 57.18 C 183.81 57.55 183.07 58.29 182.69 58.66 C 182.30 58.51 181.50 58.21 181.11 58.06 Z" />
-                    </g>
-                    <g id="#003c1dd7">
-                        <path fill="#003c1d" opacity="0.84"
-                            d=" M 339.65 55.16 C 339.88 54.68 340.32 53.72 340.55 53.24 C 341.78 54.99 342.94 56.79 344.11 58.59 C 343.22 58.31 342.32 58.07 341.43 57.81 C 340.98 57.15 340.10 55.82 339.65 55.16 Z" />
-                    </g>
-                    <g id="#004823e4">
-                        <path fill="#004823" opacity="0.89"
-                            d=" M 171.01 54.75 C 172.44 54.84 173.17 55.60 173.23 57.03 C 171.83 56.89 171.10 56.13 171.01 54.75 Z" />
-                    </g>
-                    <g id="#00130ac5">
-                        <path fill="#00130a" opacity="0.77"
-                            d=" M 355.52 55.49 L 355.64 55.60 L 355.61 55.69 C 355.59 55.64 355.54 55.54 355.52 55.49 Z" />
-                    </g>
-                    <g id="#004e27e5">
-                        <path fill="#004e27" opacity="0.90"
-                            d=" M 169.68 58.27 C 168.28 58.37 167.04 56.50 168.80 55.90 C 169.02 56.49 169.46 57.68 169.68 58.27 Z" />
-                    </g>
-                    <g id="#001409be">
-                        <path fill="#001409" opacity="0.75"
-                            d=" M 352.20 56.62 C 352.32 56.54 352.55 56.36 352.67 56.28 C 352.55 56.36 352.32 56.54 352.20 56.62 Z" />
-                    </g>
-                    <g id="#002512da">
-                        <path fill="#002512" opacity="0.85"
-                            d=" M 197.13 57.11 C 199.00 55.99 201.22 59.22 198.19 59.17 C 197.92 58.66 197.40 57.63 197.13 57.11 Z" />
-                    </g>
-                    <g id="#002412b2">
-                        <path fill="#002412" opacity="0.70"
-                            d=" M 201.30 60.35 C 201.87 57.38 205.93 57.45 208.27 56.96 L 209.13 57.81 C 206.83 57.30 204.89 58.34 203.31 59.92 C 205.80 60.15 208.35 60.19 210.76 59.41 C 212.21 59.03 213.63 58.55 215.05 58.04 C 214.61 58.47 213.74 59.34 213.30 59.77 C 213.77 60.31 214.71 61.39 215.18 61.93 C 214.76 61.83 213.92 61.64 213.49 61.55 C 209.48 60.69 205.36 60.80 201.30 60.35 Z" />
-                    </g>
-                    <g id="#002412b5">
-                        <path fill="#002412" opacity="0.71"
-                            d=" M 315.97 57.65 C 318.55 55.35 321.28 59.48 324.03 58.36 C 326.26 57.74 329.54 55.50 330.64 58.92 C 331.88 59.02 333.12 59.09 334.38 59.15 C 331.73 60.64 329.20 59.51 327.39 57.30 C 327.56 57.93 327.90 59.19 328.07 59.82 C 325.96 58.25 323.61 59.55 321.44 60.22 C 318.20 61.28 314.57 60.26 311.46 61.79 C 311.22 62.30 310.74 63.30 310.50 63.80 C 309.49 62.20 310.80 60.88 311.69 59.58 C 311.27 59.21 310.43 58.45 310.02 58.07 C 311.39 58.53 312.77 58.96 314.16 59.37 C 316.59 60.24 319.19 60.14 321.72 59.91 C 320.15 58.36 318.27 57.18 315.97 57.65 Z" />
-                    </g>
-                    <g id="#00020118">
-                        <path fill="#000201" opacity="0.09"
-                            d=" M 203.31 59.92 C 204.89 58.34 206.83 57.30 209.13 57.81 C 209.54 58.21 210.35 59.01 210.76 59.41 C 208.35 60.19 205.80 60.15 203.31 59.92 Z" />
-                    </g>
-                    <g id="#00020116">
-                        <path fill="#000201" opacity="0.09"
-                            d=" M 314.16 59.37 C 314.61 58.94 315.52 58.08 315.97 57.65 C 318.27 57.18 320.15 58.36 321.72 59.91 C 319.19 60.14 316.59 60.24 314.16 59.37 Z" />
-                    </g>
-                    <g id="#002211e0">
-                        <path fill="#002211" opacity="0.88"
-                            d=" M 171.32 58.96 C 172.99 59.32 172.32 61.58 171.04 62.00 C 171.11 61.24 171.25 59.72 171.32 58.96 Z" />
-                    </g>
-                    <g id="#0010088f">
-                        <path fill="#001008" opacity="0.56"
-                            d=" M 335.12 60.85 C 335.77 59.44 336.45 59.39 337.14 60.71 C 336.64 60.74 335.63 60.82 335.12 60.85 Z" />
-                    </g>
-                    <g id="#003b1efa">
-                        <path fill="#003b1e" opacity="0.98"
-                            d=" M 191.13 65.02 C 194.58 64.31 197.97 63.18 200.76 60.97 C 200.59 61.50 200.25 62.54 200.07 63.07 C 204.51 62.21 209.03 62.19 213.49 61.55 C 213.92 61.64 214.76 61.83 215.18 61.93 C 214.77 64.02 212.48 64.28 210.91 65.17 C 211.30 64.60 212.07 63.48 212.46 62.92 C 210.10 63.35 206.82 62.32 205.06 64.22 C 205.27 64.68 205.69 65.60 205.90 66.07 C 202.20 64.44 198.15 64.43 194.33 65.63 C 194.72 66.18 195.50 67.30 195.89 67.85 C 193.91 67.48 191.93 67.01 189.91 67.05 C 186.75 67.41 184.06 69.27 181.36 70.79 C 180.75 70.75 179.53 70.67 178.92 70.63 C 179.27 69.73 179.65 68.83 180.05 67.94 L 179.86 69.15 C 183.71 67.54 187.96 66.32 190.80 63.07 C 190.88 63.56 191.05 64.53 191.13 65.02 Z" />
-                    </g>
-                    <g id="#001f10c0">
-                        <path fill="#001f10" opacity="0.75"
-                            d=" M 329.05 61.26 C 330.60 60.56 332.32 60.84 333.93 61.18 C 332.60 62.32 330.14 63.14 329.05 61.26 Z" />
-                    </g>
-                    <g id="#00150ba8">
-                        <path fill="#00150b" opacity="0.66"
-                            d=" M 337.14 60.71 C 337.53 61.77 337.92 62.84 338.32 63.91 C 339.87 64.20 341.45 64.45 342.98 64.87 C 341.08 64.89 339.18 64.91 337.28 64.91 C 337.23 63.51 337.19 62.11 337.14 60.71 Z" />
-                    </g>
-                    <g id="#004623da">
-                        <path fill="#004623" opacity="0.85"
-                            d=" M 177.46 65.01 C 177.99 63.83 178.54 62.65 179.11 61.48 C 179.41 62.13 180.01 63.43 180.31 64.08 C 180.08 64.68 179.62 65.89 179.40 66.50 C 178.91 66.13 177.95 65.39 177.46 65.01 Z" />
-                    </g>
-                    <g id="#00341ae4">
-                        <path fill="#00341a" opacity="0.89"
-                            d=" M 310.50 63.80 C 310.74 63.30 311.22 62.30 311.46 61.79 C 316.18 61.72 320.89 63.00 325.59 62.32 C 328.25 63.43 330.99 64.32 333.80 65.00 C 333.92 64.56 334.16 63.67 334.28 63.23 C 337.20 66.31 341.32 67.58 345.16 69.09 L 345.19 67.64 C 345.45 68.04 345.97 68.84 346.23 69.24 C 345.91 70.09 345.59 70.92 345.26 71.76 C 342.33 71.73 339.40 71.76 336.47 71.65 C 336.33 70.94 336.06 69.52 335.92 68.81 C 335.21 68.87 333.79 68.99 333.08 69.05 C 333.72 71.05 334.33 73.06 334.95 75.07 C 336.87 75.13 338.81 75.17 340.74 75.31 L 341.25 76.05 C 339.14 76.03 337.03 76.11 334.94 75.84 C 333.51 74.72 333.46 72.58 332.75 71.01 C 330.17 71.53 327.41 72.41 324.90 71.15 C 326.71 71.20 328.52 71.00 330.32 70.77 C 328.84 70.00 327.19 69.43 326.08 68.13 C 329.56 69.72 333.35 68.39 336.90 67.83 C 336.98 68.63 337.13 70.23 337.21 71.03 C 339.36 70.97 341.51 70.90 343.67 70.79 C 339.53 67.70 334.32 66.06 329.25 67.70 C 329.62 67.20 330.37 66.20 330.75 65.70 C 326.88 63.99 322.65 64.27 318.87 66.04 C 319.29 65.41 320.14 64.13 320.56 63.49 C 317.85 63.18 315.12 62.97 312.39 62.87 C 312.83 63.43 313.70 64.55 314.14 65.11 C 312.93 64.66 311.72 64.23 310.50 63.80 Z" />
-                    </g>
-                    <g id="#00994cfe">
-                        <path fill="#00994c" opacity="1.00"
-                            d=" M 359.90 65.34 C 362.67 65.27 364.54 63.38 366.22 61.42 C 365.87 63.53 365.31 65.59 364.58 67.60 C 363.77 66.94 362.96 66.27 362.15 65.61 C 364.05 68.30 363.27 71.18 361.76 73.81 C 361.30 73.58 360.39 73.13 359.93 72.91 C 359.93 74.40 359.92 75.89 359.89 77.38 C 358.11 76.06 357.88 73.86 357.56 71.84 C 357.87 71.64 358.48 71.25 358.78 71.06 C 362.40 70.90 360.86 67.36 359.90 65.34 Z" />
-                        <path fill="#00994c" opacity="1.00"
-                            d=" M 166.20 64.44 C 167.60 66.27 168.68 68.32 169.53 70.46 L 167.79 70.32 C 167.26 70.05 166.21 69.51 165.69 69.24 C 165.84 67.64 166.01 66.04 166.20 64.44 Z" />
-                    </g>
-                    <g id="#00944aff">
-                        <path fill="#00944a" opacity="1.00"
-                            d=" M 365.54 69.17 C 366.13 66.85 366.85 64.56 367.67 62.31 C 367.84 63.74 368.05 65.18 368.28 66.61 L 368.89 67.13 C 369.23 67.41 369.92 67.95 370.26 68.23 C 369.40 69.37 368.78 70.67 368.16 71.95 L 367.02 72.26 C 364.95 72.58 365.79 75.24 367.10 76.01 C 367.05 76.42 366.94 77.26 366.88 77.68 C 365.51 77.79 364.14 77.89 362.77 77.97 C 361.81 73.93 365.00 71.07 368.13 69.22 C 367.49 69.21 366.19 69.18 365.54 69.17 Z" />
-                        <path fill="#00944a" opacity="1.00"
-                            d=" M 293.04 135.05 C 294.82 134.71 296.61 134.37 298.40 134.04 C 297.66 135.07 296.93 136.11 296.19 137.14 C 295.71 136.85 294.73 136.28 294.24 135.99 C 294.00 138.24 293.58 140.47 292.94 142.64 C 292.50 142.47 291.61 142.13 291.17 141.97 C 290.79 144.65 290.24 147.31 289.49 149.92 C 288.83 148.64 288.18 147.36 287.51 146.09 C 288.00 145.77 288.98 145.11 289.47 144.78 L 290.05 144.38 C 289.83 143.28 289.56 142.19 289.35 141.09 C 289.48 140.79 289.74 140.20 289.87 139.90 C 290.50 139.67 291.76 139.21 292.39 138.98 C 292.66 137.68 292.84 136.36 293.04 135.05 Z" />
-                    </g>
-                    <g id="#00984cfe">
-                        <path fill="#00984c" opacity="1.00"
-                            d=" M 355.63 70.37 C 356.39 68.25 357.39 66.20 358.80 64.42 C 358.95 66.01 359.09 67.61 359.23 69.20 C 358.74 69.46 357.74 69.97 357.25 70.22 L 355.63 70.37 Z" />
-                    </g>
-                    <g id="#002e17af">
-                        <path fill="#002e17" opacity="0.69"
-                            d=" M 200.23 66.73 C 202.24 66.11 204.11 67.56 206.05 67.86 C 207.50 67.52 208.81 66.79 210.11 66.09 C 209.01 67.32 207.97 69.06 206.05 68.89 C 204.01 68.44 202.12 67.55 200.23 66.73 Z" />
-                    </g>
-                    <g id="#003319ca">
-                        <path fill="#003319" opacity="0.79"
-                            d=" M 315.17 65.69 C 316.66 65.95 317.30 66.77 317.09 68.17 C 315.81 67.93 315.17 67.10 315.17 65.69 Z" />
-                    </g>
-                    <g id="#002b16b5">
-                        <path fill="#002b16" opacity="0.71"
-                            d=" M 317.81 68.28 C 320.09 67.74 322.29 66.13 324.72 66.65 C 322.53 67.53 320.26 69.07 317.81 68.28 Z" />
-                    </g>
-                    <g id="#003018c9">
-                        <path fill="#003018" opacity="0.79"
-                            d=" M 370.26 68.23 C 372.70 69.70 370.28 72.23 368.16 71.95 C 368.78 70.67 369.40 69.37 370.26 68.23 Z" />
-                    </g>
-                    <g id="#000e07a0">
-                        <path fill="#000e07" opacity="0.63"
-                            d=" M 349.04 68.96 C 349.22 69.55 349.59 70.71 349.77 71.30 C 349.59 70.71 349.22 69.55 349.04 68.96 Z" />
-                    </g>
-                    <g id="#002b15de">
-                        <path fill="#002b15" opacity="0.87"
-                            d=" M 367.10 76.01 C 365.79 75.24 364.95 72.58 367.02 72.26 C 367.37 73.49 367.40 74.74 367.10 76.01 Z" />
-                    </g>
-                    <g id="#584d00e3">
-                        <path fill="#584d00" opacity="0.89"
-                            d=" M 64.90 73.69 C 70.93 74.55 76.90 75.78 82.84 77.13 C 84.73 80.92 86.52 84.75 88.32 88.59 C 89.21 88.97 90.10 89.36 90.98 89.77 C 89.09 89.78 86.23 90.36 86.98 92.93 C 86.67 95.46 90.05 95.61 91.59 94.55 C 91.89 93.38 92.06 92.20 92.10 90.99 C 93.33 92.50 94.50 94.05 95.79 95.52 C 94.86 95.00 93.93 94.50 93.00 94.00 C 92.62 94.51 91.85 95.52 91.47 96.03 C 90.37 96.08 89.26 96.12 88.16 96.15 C 86.91 95.27 86.27 93.91 85.96 92.45 C 85.68 89.63 82.93 88.36 80.99 86.75 C 76.51 83.57 72.54 79.68 67.73 76.96 C 68.60 79.35 69.46 81.74 70.28 84.15 C 68.19 80.82 66.52 77.26 64.90 73.69 M 67.65 75.38 C 74.35 79.98 80.37 85.57 87.13 90.04 C 86.96 85.84 83.76 82.32 82.50 78.34 C 77.65 76.98 72.68 75.66 67.65 75.38 Z" />
-                    </g>
-                    <g id="#008341fe">
-                        <path fill="#008341" opacity="1.00"
-                            d=" M 174.51 86.48 C 172.98 82.23 173.68 77.40 175.84 73.50 C 175.85 74.14 175.86 75.44 175.87 76.08 L 175.79 76.57 C 174.97 79.82 174.86 83.17 174.51 86.48 Z" />
-                    </g>
-                    <g id="#00743aff">
-                        <path fill="#00743a" opacity="1.00"
-                            d=" M 442.17 77.23 C 448.09 76.01 453.97 74.54 459.99 73.91 C 458.36 77.29 456.70 80.66 454.84 83.93 C 455.76 81.54 456.71 79.16 457.61 76.77 C 452.68 79.13 448.88 83.16 444.44 86.27 C 442.37 88.11 439.15 89.36 438.87 92.49 C 438.49 93.73 438.41 95.35 436.83 95.61 C 436.17 95.76 434.85 96.05 434.20 96.19 C 434.05 96.37 433.75 96.72 433.61 96.89 C 412.39 114.30 391.37 131.98 369.94 149.13 C 376.50 158.10 383.83 166.50 390.65 175.28 C 391.55 176.97 393.39 177.07 395.04 176.55 C 394.56 176.93 393.62 177.71 393.14 178.10 C 401.08 187.94 409.03 197.78 416.88 207.69 C 411.63 212.58 407.01 218.16 403.52 224.44 L 404.99 223.78 C 400.25 228.11 398.09 234.30 395.85 240.13 C 392.60 249.40 390.17 259.12 390.29 268.99 C 390.25 273.01 390.36 277.03 390.50 281.04 C 402.98 275.68 415.05 269.41 427.23 263.38 C 435.75 259.05 444.22 254.57 452.28 249.42 C 456.30 246.93 459.68 243.58 463.54 240.86 C 459.50 245.44 454.36 248.84 449.20 252.02 C 430.41 263.32 410.23 272.06 390.75 282.02 C 390.07 285.75 391.07 289.49 391.41 293.21 C 393.39 315.33 401.35 336.24 408.57 357.05 C 412.49 355.58 416.68 353.90 420.90 355.21 C 421.33 355.29 422.19 355.44 422.62 355.51 C 426.83 354.97 430.62 352.93 434.36 351.04 C 435.53 341.35 435.99 331.58 437.61 321.95 C 437.38 331.18 435.44 340.29 435.27 349.54 C 439.79 347.20 441.78 341.91 446.59 339.97 C 446.44 329.46 448.27 319.05 450.67 308.86 C 449.48 319.32 446.35 329.66 447.28 340.31 C 452.01 339.65 456.73 338.35 460.46 335.21 C 460.00 326.09 460.60 316.94 459.76 307.84 C 461.79 316.41 460.02 325.31 461.04 334.00 C 463.40 331.09 464.73 327.17 468.18 325.30 C 471.12 323.59 474.10 321.86 476.34 319.26 C 475.30 314.27 473.34 309.59 471.26 304.97 C 473.65 308.36 474.76 312.39 476.53 316.10 C 476.90 315.35 477.64 313.84 478.01 313.09 C 475.60 320.63 478.48 328.41 478.15 336.10 L 477.25 335.34 C 477.27 330.48 476.96 325.62 476.12 320.83 C 473.99 322.50 471.73 323.99 469.39 325.32 C 465.04 327.44 463.21 332.22 460.86 336.12 C 460.31 340.91 462.78 345.37 462.80 350.12 C 462.84 353.52 462.84 356.93 462.55 360.32 C 462.01 355.72 462.68 351.03 461.60 346.48 C 460.77 343.18 460.08 339.84 459.88 336.43 C 456.31 339.27 451.80 340.15 447.42 340.89 C 447.79 343.26 448.24 345.63 449.01 347.92 C 451.41 355.36 450.77 363.29 450.88 370.99 L 450.11 370.95 C 450.04 363.23 450.62 355.28 448.18 347.82 C 447.43 345.46 446.96 343.02 446.46 340.61 C 441.97 343.07 439.57 347.88 435.43 350.80 C 435.17 351.00 434.63 351.38 434.36 351.58 C 430.76 353.92 426.70 355.47 422.47 356.20 C 421.75 362.13 422.77 368.04 422.35 373.98 C 422.17 375.94 423.12 377.73 423.67 379.56 C 420.18 376.64 422.10 371.92 421.70 368.05 C 421.15 364.00 421.54 359.94 421.63 355.89 C 417.28 354.71 412.81 355.73 408.95 357.87 C 414.90 375.34 418.92 393.56 420.01 412.01 C 420.96 430.02 415.42 448.26 404.66 462.73 C 403.17 464.71 401.67 466.70 400.20 468.71 C 405.45 469.56 410.62 470.97 415.96 471.12 C 417.86 468.07 419.51 464.87 420.73 461.48 C 422.63 456.38 426.52 452.27 428.12 447.04 C 429.80 442.28 430.42 437.15 432.84 432.68 C 431.91 437.54 430.32 442.24 428.95 446.99 C 427.41 452.29 423.53 456.45 421.55 461.55 C 420.28 464.88 418.71 468.08 417.01 471.21 C 422.01 471.91 426.93 473.01 431.84 474.20 C 433.64 468.28 435.27 462.30 437.58 456.55 C 441.03 447.26 441.42 437.16 444.62 427.84 C 443.19 437.26 441.38 446.68 438.65 455.82 C 436.25 462.01 434.34 468.36 432.52 474.74 C 437.40 475.90 442.42 476.12 447.38 476.76 C 450.05 465.50 451.61 453.99 454.82 442.86 C 455.16 441.68 455.78 440.62 456.40 439.58 C 453.00 451.86 450.88 464.43 448.16 476.87 C 452.13 477.04 456.03 477.81 459.97 478.28 C 462.00 474.00 463.94 469.60 464.56 464.87 C 466.49 452.18 468.18 439.44 470.69 426.85 C 471.12 424.65 471.60 422.42 472.77 420.49 C 469.66 435.15 467.50 450.00 465.35 464.83 C 464.71 469.71 462.73 474.25 460.66 478.68 C 464.82 479.20 468.95 479.92 473.02 480.95 C 479.94 471.49 481.71 459.71 483.67 448.46 C 484.47 444.82 484.60 440.94 486.32 437.58 C 485.48 444.10 483.97 450.52 482.89 457.01 C 481.48 465.41 478.96 473.67 474.10 480.75 L 474.84 481.24 C 474.29 481.58 473.18 482.25 472.63 482.59 C 472.09 482.01 471.56 481.44 471.04 480.87 C 467.36 480.35 463.71 479.71 460.04 479.27 C 457.82 483.19 455.35 487.01 452.15 490.21 C 454.63 486.41 457.62 482.94 459.69 478.87 C 455.90 478.32 452.12 477.77 448.33 477.34 C 446.85 477.14 445.38 476.94 443.92 476.80 C 434.15 477.13 425.31 471.84 415.58 472.08 C 410.27 471.27 405.03 470.11 399.74 469.20 C 397.64 470.59 396.14 472.66 394.36 474.40 C 381.26 487.53 364.45 497.23 346.09 500.53 C 332.52 502.90 318.70 503.39 304.95 503.66 C 296.31 504.71 287.19 503.93 279.15 507.86 C 277.62 508.74 275.28 509.28 275.21 511.41 C 274.69 511.59 273.65 511.94 273.13 512.12 C 271.98 515.41 274.38 518.76 275.00 522.01 C 273.58 519.11 272.58 516.02 271.82 512.89 C 269.11 515.23 266.62 517.80 263.92 520.15 C 269.61 512.76 277.42 506.36 286.86 504.81 C 300.50 502.69 314.35 503.33 328.07 502.05 C 345.35 501.31 362.88 497.12 377.36 487.33 C 392.75 477.25 405.99 463.22 413.24 446.15 C 417.47 436.02 419.71 425.00 419.34 414.01 C 418.64 396.28 414.86 378.77 409.51 361.89 C 403.46 343.37 396.06 325.17 392.62 305.90 C 391.08 297.01 389.86 288.01 389.84 278.97 C 389.57 270.60 389.42 262.11 391.35 253.89 C 394.98 236.68 402.81 219.83 415.81 207.71 C 400.13 187.62 383.84 168.01 368.04 148.02 C 366.99 146.68 365.90 145.36 364.71 144.14 C 365.97 144.71 367.21 145.52 368.66 145.46 C 367.73 146.71 368.77 147.84 369.42 148.93 C 390.43 131.73 411.33 114.40 432.34 97.20 C 432.53 96.90 432.90 96.29 433.08 95.99 C 432.76 94.95 432.18 94.06 431.34 93.33 C 431.89 92.57 432.44 91.81 433.00 91.04 C 432.88 91.87 432.65 93.53 432.53 94.36 C 434.40 95.34 438.08 96.20 438.23 93.06 C 439.12 90.35 435.94 89.74 434.03 89.62 C 434.91 89.32 435.81 89.02 436.71 88.75 C 438.50 84.89 440.32 81.05 442.17 77.23 M 446.00 77.17 C 444.62 77.59 442.66 77.58 442.07 79.17 C 440.44 82.84 438.13 86.30 437.48 90.32 C 441.82 87.86 445.46 84.37 449.48 81.43 C 452.22 79.48 454.58 76.62 458.09 76.12 L 456.93 75.22 C 453.24 75.54 449.66 76.63 446.00 77.17 Z" />
-                        <path fill="#00743a" opacity="1.00"
-                            d=" M 357.20 95.13 C 357.18 92.72 356.51 89.12 359.98 89.05 C 357.67 90.79 357.90 93.74 357.82 96.33 C 356.00 95.66 353.89 96.44 353.27 98.36 C 353.25 97.44 353.35 96.54 353.60 95.65 C 354.78 95.38 355.98 95.21 357.20 95.13 Z" />
-                        <path fill="#00743a" opacity="1.00"
-                            d=" M 303.98 142.24 C 305.25 141.50 306.51 140.76 307.78 140.01 L 307.65 140.80 C 306.98 141.43 306.30 142.05 305.62 142.67 C 306.43 144.89 305.01 146.77 304.02 148.62 C 303.21 146.53 302.77 144.28 303.98 142.24 Z" />
-                        <path fill="#00743a" opacity="1.00"
-                            d=" M 428.19 151.91 C 428.40 148.51 428.68 145.11 428.94 141.71 C 429.09 142.16 429.38 143.05 429.53 143.50 C 428.66 158.39 427.92 173.28 426.92 188.16 C 434.00 180.27 445.89 180.17 455.31 183.21 C 454.42 178.54 453.37 173.90 452.43 169.24 L 453.40 168.98 C 454.44 174.65 455.68 180.29 457.19 185.86 L 456.23 185.05 C 451.99 181.64 446.09 182.13 440.98 182.21 C 435.28 182.32 430.02 185.33 426.56 189.77 C 426.62 195.36 425.44 200.88 425.60 206.48 L 425.03 207.50 C 424.96 203.93 425.11 200.36 425.57 196.82 C 426.26 191.22 425.77 185.56 426.44 179.96 C 426.89 176.31 427.06 172.63 427.04 168.95 C 426.98 163.49 428.09 158.11 428.07 152.65 C 416.89 160.37 406.13 168.69 395.04 176.55 C 396.49 174.88 398.12 173.35 399.97 172.12 C 409.48 165.53 418.47 158.20 428.19 151.91 Z" />
-                        <path fill="#00743a" opacity="1.00"
-                            d=" M 211.17 145.77 C 212.60 145.85 214.37 146.59 214.33 148.30 C 212.90 148.20 211.45 147.23 211.17 145.77 Z" />
-                        <path fill="#00743a" opacity="1.00"
-                            d=" M 331.52 176.90 C 333.51 175.25 335.68 173.83 337.99 172.68 C 337.92 175.89 338.45 179.33 337.00 182.32 C 336.87 180.64 336.76 178.96 336.66 177.28 C 335.93 178.64 335.21 180.00 334.47 181.36 C 334.52 181.64 334.61 182.21 334.65 182.50 C 333.65 183.38 332.64 184.27 331.65 185.16 C 333.26 184.76 334.87 184.35 336.48 183.93 C 335.01 186.54 332.48 188.25 329.84 189.50 L 328.84 189.02 C 328.81 188.65 328.76 187.91 328.73 187.54 C 330.50 184.77 332.03 181.86 333.61 178.97 C 333.09 178.45 332.05 177.42 331.52 176.90 M 334.05 176.24 C 332.55 179.27 337.32 176.37 334.05 176.24 Z" />
-                        <path fill="#00743a" opacity="1.00"
-                            d=" M 350.99 214.63 C 352.12 213.44 353.28 212.27 354.52 211.19 C 354.67 211.85 354.97 213.17 355.12 213.82 C 358.30 213.78 361.84 213.43 364.62 215.33 C 367.56 217.50 369.33 220.79 370.94 224.00 C 367.04 224.03 362.58 224.50 359.36 221.84 C 356.36 219.67 355.55 215.78 352.96 213.24 C 352.47 213.59 351.48 214.28 350.99 214.63 Z" />
-                        <path fill="#00743a" opacity="1.00"
-                            d=" M 336.78 259.56 C 336.95 261.05 337.10 262.54 337.32 264.03 L 337.46 264.80 L 337.75 265.37 C 336.97 265.79 336.12 265.96 335.22 265.89 C 334.85 264.74 334.69 263.58 334.41 262.43 C 335.20 261.47 335.99 260.52 336.78 259.56 Z" />
-                        <path fill="#00743a" opacity="1.00"
-                            d=" M 321.95 278.02 C 322.79 283.29 322.14 288.66 322.34 293.97 C 322.19 300.37 322.98 306.92 321.22 313.17 C 322.66 301.51 321.73 289.74 321.95 278.02 Z" />
-                        <path fill="#00743a" opacity="1.00"
-                            d=" M 91.72 352.16 C 95.29 353.21 98.65 354.94 102.35 355.54 C 102.78 355.46 103.66 355.31 104.10 355.23 C 107.15 354.34 110.32 354.66 113.12 356.17 C 109.91 355.39 106.59 355.15 103.34 355.90 C 103.96 362.29 102.97 368.65 103.43 375.04 C 103.67 376.86 102.43 378.28 101.34 379.57 C 101.86 377.74 102.80 375.97 102.65 374.02 C 102.25 368.07 103.24 362.15 102.53 356.20 C 98.72 355.50 94.97 354.30 91.72 352.16 Z" />
-                    </g>
-                    <g id="#e7ca00ff">
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 67.65 75.38 C 72.68 75.66 77.65 76.98 82.50 78.34 C 83.76 82.32 86.96 85.84 87.13 90.04 C 80.37 85.57 74.35 79.98 67.65 75.38 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 446.00 77.17 C 449.66 76.63 453.24 75.54 456.93 75.22 L 458.09 76.12 C 454.58 76.62 452.22 79.48 449.48 81.43 C 445.46 84.37 441.82 87.86 437.48 90.32 C 438.13 86.30 440.44 82.84 442.07 79.17 C 442.66 77.58 444.62 77.59 446.00 77.17 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 67.73 76.96 C 72.54 79.68 76.51 83.57 80.99 86.75 C 82.93 88.36 85.68 89.63 85.96 92.45 C 81.75 91.25 77.33 90.93 73.16 89.64 C 71.91 87.98 71.16 86.01 70.28 84.15 C 69.46 81.74 68.60 79.35 67.73 76.96 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 444.44 86.27 C 448.88 83.16 452.68 79.13 457.61 76.77 C 456.71 79.16 455.76 81.54 454.84 83.93 C 453.90 85.86 453.13 87.91 451.83 89.64 C 447.63 91.02 443.15 91.34 438.87 92.49 C 439.15 89.36 442.37 88.11 444.44 86.27 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 2.82 89.08 C 7.46 89.40 11.96 90.67 16.51 91.55 C 19.26 94.98 20.88 99.43 22.42 103.58 C 21.19 103.19 20.08 102.59 19.09 101.78 C 13.72 97.48 8.20 93.37 2.82 89.08 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 506.88 91.91 C 511.97 90.84 517.05 89.70 522.21 89.00 C 515.71 93.96 509.61 99.55 502.59 103.76 C 503.63 100.16 505.65 96.93 506.44 93.25 C 506.55 92.92 506.77 92.25 506.88 91.91 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 86.98 92.93 C 86.23 90.36 89.09 89.78 90.98 89.77 C 91.26 90.07 91.82 90.68 92.10 90.99 C 92.06 92.20 91.89 93.38 91.59 94.55 C 90.05 95.61 86.67 95.46 86.98 92.93 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 434.03 89.62 C 435.94 89.74 439.12 90.35 438.23 93.06 C 438.08 96.20 434.40 95.34 432.53 94.36 C 432.65 93.53 432.88 91.87 433.00 91.04 C 433.25 90.69 433.77 89.98 434.03 89.62 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 2.27 90.21 C 8.91 94.93 15.56 99.75 21.48 105.35 C 16.57 104.79 11.49 104.30 6.98 102.10 C 6.80 101.60 6.44 100.60 6.26 100.09 C 5.22 96.69 3.63 93.49 2.27 90.21 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 503.48 105.48 C 509.27 99.75 516.09 95.15 522.56 90.21 C 522.43 90.98 522.17 92.52 522.04 93.29 L 521.87 93.62 C 520.46 95.60 519.38 97.78 518.74 100.13 C 518.58 100.61 518.24 101.57 518.07 102.05 C 513.54 104.32 508.43 104.88 503.48 105.48 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 93.00 94.00 C 93.93 94.50 94.86 95.00 95.79 95.52 L 96.09 95.71 C 96.57 96.09 97.53 96.84 98.00 97.22 C 98.19 97.38 98.57 97.70 98.76 97.85 C 100.24 99.64 102.05 101.10 104.11 102.18 C 104.33 102.39 104.76 102.80 104.98 103.00 C 105.57 104.73 107.02 105.83 108.75 106.27 C 109.00 106.41 109.50 106.69 109.75 106.83 C 111.22 108.66 113.03 110.16 115.12 111.23 C 115.28 111.38 115.61 111.70 115.77 111.85 C 117.25 113.67 119.10 115.12 121.17 116.22 C 121.37 116.42 121.79 116.84 122.00 117.04 C 122.61 118.73 124.01 119.84 125.73 120.26 C 125.97 120.40 126.44 120.66 126.68 120.79 C 128.15 122.61 129.96 124.10 132.05 125.17 C 132.22 125.33 132.56 125.65 132.72 125.81 C 134.19 127.62 136.02 129.08 138.09 130.15 C 138.32 130.37 138.77 130.81 139.00 131.03 C 139.57 132.73 140.99 133.82 142.70 134.23 C 142.95 134.37 143.43 134.65 143.68 134.78 C 145.16 136.62 147.00 138.12 149.11 139.21 C 149.27 139.37 149.59 139.69 149.76 139.85 C 151.23 141.66 153.08 143.09 155.10 144.24 C 155.36 144.55 155.89 145.19 156.16 145.50 C 156.41 145.83 156.93 146.49 157.19 146.82 C 156.72 147.26 155.77 148.12 155.30 148.56 C 134.01 131.06 112.75 113.53 91.47 96.03 C 91.85 95.52 92.62 94.51 93.00 94.00 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 431.34 93.33 C 432.18 94.06 432.76 94.95 433.08 95.99 C 432.90 96.29 432.53 96.90 432.34 97.20 C 411.33 114.40 390.43 131.73 369.42 148.93 C 368.77 147.84 367.73 146.71 368.66 145.46 C 368.97 145.14 369.58 144.51 369.88 144.19 C 371.98 143.14 373.81 141.64 375.28 139.82 C 375.43 139.68 375.73 139.40 375.88 139.26 C 377.99 138.17 379.83 136.65 381.32 134.80 C 381.56 134.66 382.04 134.39 382.28 134.26 C 383.90 133.73 385.79 132.85 385.86 130.88 C 386.12 130.72 386.65 130.41 386.92 130.25 C 389.01 129.17 390.78 127.60 392.30 125.81 C 392.45 125.67 392.76 125.38 392.92 125.23 C 395.00 124.15 396.81 122.63 398.30 120.82 C 398.54 120.68 399.02 120.41 399.25 120.28 C 401.00 119.85 402.42 118.71 403.04 117.00 C 403.26 116.79 403.70 116.38 403.92 116.17 C 405.99 115.11 407.80 113.64 409.27 111.83 C 409.44 111.67 409.77 111.36 409.94 111.20 C 412.02 110.14 413.81 108.64 415.29 106.83 C 415.53 106.69 416.01 106.42 416.25 106.29 C 417.99 105.86 419.39 104.72 420.02 103.02 C 420.25 102.80 420.71 102.37 420.94 102.15 C 423.44 100.86 425.58 99.02 427.35 96.84 C 427.54 96.69 427.92 96.41 428.11 96.27 C 428.62 95.92 429.64 95.24 430.15 94.89 C 430.45 94.50 431.04 93.72 431.34 93.33 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 22.10 103.95 C 23.39 103.84 24.69 103.76 25.98 103.70 C 26.25 104.00 26.79 104.59 27.05 104.88 C 27.09 105.67 27.17 107.26 27.21 108.05 C 25.82 108.48 24.43 108.90 23.02 109.26 C 22.75 108.96 22.20 108.34 21.92 108.04 C 21.96 106.67 22.02 105.31 22.10 103.95 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 497.58 108.42 C 498.20 106.80 497.83 104.09 500.11 103.82 C 500.87 103.83 502.38 103.83 503.14 103.83 C 503.00 105.58 502.88 107.37 502.15 108.99 C 501.43 109.01 499.99 109.05 499.28 109.06 C 491.41 115.99 483.14 122.43 475.10 129.15 C 466.38 136.19 457.91 143.55 449.05 150.41 C 449.04 149.59 449.04 147.93 449.04 147.11 C 450.50 145.74 451.91 144.32 453.30 142.87 C 453.55 142.72 454.04 142.41 454.29 142.26 C 456.00 141.82 457.39 140.71 458.01 139.03 C 458.24 138.82 458.68 138.39 458.90 138.17 C 461.01 137.12 462.83 135.61 464.32 133.79 C 464.53 133.65 464.95 133.38 465.16 133.25 C 465.71 132.86 466.80 132.08 467.34 131.69 C 467.42 131.47 467.60 131.05 467.68 130.84 C 469.25 131.00 470.00 130.29 469.91 128.71 C 470.25 128.61 470.91 128.42 471.25 128.32 C 473.06 128.05 474.28 126.62 475.01 125.03 C 475.22 124.83 475.65 124.42 475.87 124.21 C 477.98 123.13 479.84 121.63 481.34 119.78 C 481.55 119.64 481.99 119.36 482.21 119.23 C 482.75 118.83 483.84 118.05 484.39 117.66 C 484.45 117.46 484.58 117.07 484.64 116.88 C 486.07 117.03 486.88 116.35 487.06 114.82 C 487.34 114.68 487.90 114.39 488.18 114.24 C 489.88 113.82 491.82 112.90 491.87 110.87 C 492.15 110.71 492.70 110.40 492.98 110.24 C 494.10 109.58 495.23 108.91 496.35 108.24 C 496.66 108.29 497.28 108.38 497.58 108.42 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 27.84 107.73 C 29.22 108.54 30.60 109.35 31.98 110.16 C 32.27 110.33 32.86 110.68 33.15 110.85 C 33.13 112.83 35.07 113.69 36.67 114.23 C 36.92 114.36 37.43 114.62 37.69 114.75 C 39.07 116.70 41.01 118.11 43.10 119.22 C 43.25 119.37 43.55 119.65 43.69 119.79 C 45.16 121.63 47.02 123.07 49.10 124.16 C 49.31 124.41 49.73 124.91 49.94 125.16 C 50.72 126.71 52.08 127.79 53.74 128.27 C 53.98 128.40 54.46 128.67 54.69 128.80 C 56.18 130.63 58.01 132.14 60.11 133.22 C 60.26 133.37 60.57 133.67 60.72 133.82 C 62.21 135.63 64.06 137.10 66.13 138.19 C 66.36 138.41 66.80 138.84 67.02 139.05 C 67.61 140.75 69.02 141.86 70.75 142.25 C 71.01 142.42 71.53 142.76 71.79 142.93 C 73.15 144.35 74.52 145.76 75.94 147.13 C 75.95 147.93 75.96 149.52 75.97 150.32 C 59.23 137.02 42.97 123.12 26.30 109.73 C 26.69 109.23 27.46 108.23 27.84 107.73 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 160.33 144.11 L 160.97 143.83 C 161.22 145.75 163.08 146.56 164.71 147.07 C 165.30 147.49 165.88 147.93 166.46 148.39 C 168.13 149.94 170.05 151.21 172.13 152.15 C 172.49 152.37 173.22 152.81 173.59 153.02 C 175.54 154.52 177.74 155.65 180.11 156.33 C 190.54 160.80 201.93 162.35 213.20 161.74 C 220.31 162.20 227.33 160.32 234.11 158.39 L 235.41 158.00 C 240.77 156.24 246.03 154.18 251.11 151.75 L 251.98 151.32 C 254.61 150.12 257.13 148.67 259.42 146.90 C 259.82 146.66 260.62 146.18 261.02 145.94 C 261.76 145.94 263.24 145.94 263.98 145.94 C 264.41 146.20 265.29 146.74 265.72 147.01 C 272.38 151.67 280.03 154.72 287.70 157.29 C 288.77 157.60 289.85 157.89 290.94 158.16 C 291.75 158.36 292.55 158.59 293.36 158.83 C 296.68 160.01 300.12 160.86 303.63 161.20 C 316.86 163.02 331.11 162.82 343.35 156.90 C 343.72 156.74 344.46 156.44 344.83 156.28 C 347.20 155.57 349.42 154.46 351.41 152.99 C 351.76 152.78 352.47 152.37 352.83 152.16 C 355.20 151.13 357.40 149.71 359.21 147.84 C 359.45 147.63 359.94 147.22 360.18 147.01 C 361.88 146.65 363.86 145.82 364.02 143.81 L 364.71 144.14 C 365.90 145.36 366.99 146.68 368.04 148.02 C 383.84 168.01 400.13 187.62 415.81 207.71 C 402.81 219.83 394.98 236.68 391.35 253.89 C 389.42 262.11 389.57 270.60 389.84 278.97 C 389.86 288.01 391.08 297.01 392.62 305.90 C 396.06 325.17 403.46 343.37 409.51 361.89 C 414.86 378.77 418.64 396.28 419.34 414.01 C 419.71 425.00 417.47 436.02 413.24 446.15 C 405.99 463.22 392.75 477.25 377.36 487.33 C 362.88 497.12 345.35 501.31 328.07 502.05 C 314.35 503.33 300.50 502.69 286.86 504.81 C 277.42 506.36 269.61 512.76 263.92 520.15 C 263.67 520.42 263.18 520.97 262.94 521.24 C 258.35 517.07 254.44 512.08 249.03 508.90 C 243.97 505.62 237.93 504.40 232.01 504.01 C 212.45 502.14 192.47 503.47 173.27 498.59 C 153.58 493.61 136.34 481.15 123.59 465.55 C 122.74 464.54 121.73 463.68 120.67 462.91 C 118.52 458.83 115.70 455.13 113.74 450.95 C 106.29 436.46 103.95 419.66 106.19 403.59 C 108.22 384.11 113.65 365.17 120.41 346.85 C 128.30 325.03 134.77 302.31 134.94 278.94 C 136.40 261.32 132.41 243.42 124.13 227.86 C 123.47 226.84 122.74 225.88 122.06 224.89 C 121.71 224.33 121.03 223.20 120.69 222.64 C 119.82 220.52 118.60 218.55 116.90 217.01 C 114.89 213.41 111.83 210.59 108.89 207.77 C 113.94 200.61 120.16 194.33 124.95 186.99 C 129.75 182.20 133.54 176.50 137.99 171.38 C 145.90 162.69 152.73 153.07 160.33 144.11 M 160.55 148.08 C 154.87 156.00 147.92 163.00 142.68 171.20 L 142.35 171.48 L 142.14 172.35 C 140.42 171.80 138.68 174.29 139.29 175.83 L 138.34 176.20 L 138.06 177.36 C 136.41 176.92 134.50 179.44 134.99 180.94 C 134.74 181.19 134.22 181.67 133.97 181.92 C 131.49 184.83 129.08 187.80 126.81 190.89 C 126.61 191.27 126.19 192.03 125.98 192.41 C 124.35 191.88 122.36 194.44 122.98 195.93 C 122.77 196.28 122.33 196.97 122.12 197.32 C 120.43 196.88 118.40 199.35 118.97 200.93 C 118.72 201.16 118.23 201.64 117.98 201.87 C 116.37 203.53 114.98 205.39 113.75 207.33 L 114.42 207.65 C 113.60 209.01 115.50 211.43 116.98 210.62 C 117.20 210.99 117.64 211.73 117.86 212.10 C 128.88 225.86 135.41 242.76 138.05 260.09 L 138.14 260.71 C 138.45 267.14 138.39 273.57 138.30 280.00 C 137.86 296.65 134.57 313.09 130.02 329.06 L 129.77 329.79 C 129.50 330.06 128.96 330.61 128.69 330.88 C 172.79 331.16 216.90 330.92 261.00 331.00 C 261.00 270.60 261.00 210.20 261.00 149.79 C 248.63 156.88 235.12 162.26 220.94 164.22 C 203.66 166.88 185.32 163.95 170.33 154.71 C 166.86 152.80 164.00 150.01 160.55 148.08 M 314.04 165.52 C 296.54 164.81 279.32 159.25 264.38 150.18 C 264.41 210.34 264.50 270.50 264.34 330.66 C 308.10 330.46 351.87 330.64 395.63 330.57 C 388.49 309.21 385.62 286.50 386.57 264.03 C 388.56 243.19 396.79 222.49 411.51 207.37 C 395.67 187.73 379.94 168.01 364.11 148.37 C 350.31 160.08 332.09 166.16 314.04 165.52 M 128.19 334.31 C 122.00 352.58 115.08 370.72 111.66 389.78 C 109.53 402.09 107.83 414.72 109.65 427.18 C 112.10 443.68 120.53 459.01 132.40 470.62 C 144.56 483.21 160.19 492.86 177.46 496.39 C 192.41 499.54 207.76 499.45 222.94 500.25 C 232.13 501.08 241.99 500.87 250.10 505.94 C 254.93 508.64 258.68 512.73 262.53 516.62 C 268.73 509.65 276.45 503.28 285.98 501.86 C 306.88 498.68 328.36 500.87 349.06 496.03 C 360.28 493.55 370.80 488.42 380.01 481.60 C 393.76 471.49 405.48 458.03 411.49 441.89 C 416.72 428.61 416.98 413.96 414.89 399.99 C 412.28 377.29 404.15 355.81 396.81 334.33 C 386.55 333.99 376.28 334.29 366.02 334.19 C 286.74 334.28 207.46 334.01 128.19 334.31 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 234.67 345.46 C 239.60 343.98 244.87 342.57 250.00 343.90 C 261.82 346.29 269.56 359.26 267.66 370.86 C 265.58 383.62 260.78 395.69 256.78 407.92 C 256.36 409.29 255.93 410.69 255.99 412.16 C 257.30 410.87 257.61 408.93 258.25 407.27 C 262.17 394.62 267.42 382.23 268.99 368.98 C 269.80 361.30 265.85 354.37 261.66 348.29 C 267.71 347.70 274.40 347.72 279.56 351.40 C 283.46 354.27 284.61 359.40 284.54 364.00 C 284.31 371.79 281.30 379.12 278.15 386.14 C 274.43 393.93 270.41 401.58 266.10 409.07 C 265.07 410.98 263.83 412.82 263.29 414.95 C 264.89 414.43 265.38 412.59 266.23 411.32 C 273.27 397.97 281.58 384.91 284.98 370.03 C 286.51 364.28 285.28 358.39 283.95 352.75 C 289.54 353.82 294.35 357.93 295.58 363.59 C 297.64 374.88 294.00 386.23 289.45 396.46 C 284.29 407.59 277.88 418.39 269.04 427.00 C 265.37 430.28 260.60 434.12 255.37 432.14 C 257.48 426.60 261.14 421.73 262.86 416.06 C 258.89 420.10 257.69 426.11 254.20 430.59 C 251.24 424.84 255.93 418.78 255.89 412.87 C 252.93 416.96 253.17 422.64 251.56 427.40 C 250.66 426.10 249.71 424.70 250.00 423.03 C 250.41 416.53 251.16 410.05 251.57 403.55 C 252.74 392.39 254.72 381.19 253.87 369.93 C 252.89 364.30 249.89 359.16 246.26 354.82 C 243.08 350.91 238.46 348.68 234.67 345.46 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 213.17 350.42 C 217.75 347.96 222.72 345.45 228.09 346.04 C 235.29 346.80 241.73 351.07 246.23 356.61 C 250.11 361.53 253.28 367.56 253.03 374.00 C 253.24 383.46 251.34 392.79 250.80 402.21 C 249.79 409.62 249.12 417.08 248.87 424.56 C 247.38 423.44 245.00 422.91 244.36 421.01 C 241.74 405.38 241.66 389.29 237.28 373.97 C 234.36 362.71 224.59 354.09 213.55 351.05 C 213.46 350.89 213.27 350.58 213.17 350.42 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 200.01 353.01 C 204.53 351.11 209.54 351.60 214.26 352.26 C 220.48 354.70 226.45 358.16 230.65 363.47 C 235.65 369.38 237.09 377.22 238.51 384.60 C 240.47 396.72 241.41 408.97 243.09 421.13 C 239.52 419.65 235.82 418.42 231.93 418.29 C 230.64 415.09 229.43 411.85 228.34 408.58 C 224.08 396.25 220.72 383.09 212.25 372.83 C 206.77 366.03 198.62 361.67 189.93 360.83 C 192.81 357.68 195.94 354.55 200.01 353.01 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 296.27 361.93 C 302.47 363.06 306.59 369.05 307.34 375.02 C 308.85 380.70 306.36 386.41 306.17 392.00 C 306.40 391.82 306.87 391.46 307.11 391.27 C 308.37 386.19 309.08 380.97 309.13 375.73 C 312.53 378.56 314.90 382.53 315.76 386.88 C 316.82 396.43 315.33 406.32 310.87 414.89 C 306.73 423.29 299.69 430.70 290.56 433.48 C 284.98 434.90 279.01 434.40 273.63 432.43 L 274.17 432.16 C 285.90 427.40 294.56 417.41 300.63 406.60 C 302.69 402.31 305.72 398.02 305.83 393.15 C 303.74 395.53 303.36 398.98 301.80 401.73 C 295.78 413.78 287.00 425.55 274.10 430.69 C 271.60 431.27 269.02 431.31 266.47 431.25 C 268.87 428.33 271.92 426.04 274.30 423.11 C 282.15 413.80 288.15 403.02 292.65 391.73 C 296.21 382.33 298.94 371.92 296.27 361.93 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 362.30 362.25 C 364.45 361.77 366.68 362.08 368.87 362.08 C 365.68 365.23 364.27 369.62 364.68 374.06 C 361.82 374.42 358.78 372.94 358.21 369.94 C 358.09 366.91 359.66 363.80 362.30 362.25 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 179.93 366.13 C 184.43 362.61 190.61 361.67 196.06 363.23 C 204.00 365.48 210.43 371.39 214.76 378.26 C 220.71 387.65 223.76 398.46 227.27 408.91 C 228.39 412.33 229.65 415.70 230.96 419.05 C 226.97 418.77 223.02 418.25 219.06 417.75 C 216.64 412.48 214.99 406.87 212.19 401.77 C 208.13 394.49 202.98 387.49 195.72 383.14 C 188.64 378.58 180.23 376.43 171.84 376.77 C 174.34 373.10 176.24 368.82 179.93 366.13 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 368.22 364.13 C 371.29 362.98 374.74 363.89 376.86 366.39 C 371.93 367.89 368.88 372.14 366.21 376.23 C 365.35 372.06 365.84 367.72 368.22 364.13 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 348.99 369.74 C 349.93 367.61 351.48 365.87 353.56 364.80 C 353.72 367.68 354.01 370.72 356.54 372.55 C 356.35 372.94 355.95 373.72 355.76 374.11 C 353.04 373.49 350.74 371.87 348.99 369.74 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 370.81 371.74 C 372.77 369.90 375.08 367.29 378.09 368.11 C 379.95 369.12 381.17 370.91 382.30 372.65 C 377.19 373.28 371.59 374.93 368.47 379.33 C 367.57 378.72 366.69 378.10 365.83 377.47 C 368.80 377.05 368.79 373.42 370.81 371.74 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 347.12 370.67 C 349.77 372.48 352.84 373.89 355.19 376.01 C 355.74 379.65 351.73 379.30 349.32 378.81 C 346.63 376.93 346.87 373.55 347.12 370.67 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 378.63 374.43 C 381.35 373.16 382.61 376.64 383.74 378.42 C 380.26 378.22 375.68 377.38 373.13 380.26 C 377.04 379.46 381.04 379.04 384.93 380.22 C 384.95 381.00 384.99 382.55 385.00 383.33 C 380.86 381.67 376.35 381.17 371.96 381.99 L 372.35 380.58 C 372.39 380.49 372.48 380.31 372.52 380.23 L 372.42 380.27 C 371.51 380.67 370.61 381.07 369.72 381.49 L 368.72 381.95 C 369.55 377.34 374.77 375.74 378.63 374.43 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 162.71 382.81 C 166.67 378.84 172.64 377.58 178.07 378.11 C 189.46 379.53 200.39 385.77 206.75 395.42 C 211.53 401.94 214.87 409.42 217.18 417.14 C 208.15 414.73 199.32 409.74 194.25 401.67 C 187.05 391.35 175.56 383.36 162.71 382.81 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 355.59 378.97 C 358.41 378.74 358.85 382.54 356.72 383.76 C 355.00 385.19 352.15 386.92 350.27 384.79 C 348.82 383.98 348.94 382.24 348.61 380.85 C 350.98 380.49 353.70 380.75 355.59 378.97 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 314.81 379.82 C 321.70 381.38 324.87 388.57 325.75 394.94 C 326.42 402.31 326.75 410.01 324.14 417.08 C 321.26 425.66 315.13 434.13 305.94 436.45 C 301.16 437.94 296.24 436.26 291.75 434.61 C 296.94 432.11 302.08 429.20 305.76 424.66 C 315.97 412.55 320.21 394.90 314.81 379.82 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 153.00 387.94 C 159.32 383.99 167.54 383.49 174.27 386.70 C 183.70 390.52 190.86 398.20 196.27 406.61 C 203.44 414.14 213.64 418.43 223.86 419.74 C 228.18 420.39 232.59 419.61 236.90 420.28 C 243.84 422.30 250.43 426.29 254.56 432.33 C 256.59 436.02 257.93 440.17 257.82 444.42 C 256.76 447.03 255.14 449.36 253.11 451.32 C 252.85 447.21 254.21 441.53 249.54 439.38 C 239.69 434.68 228.45 435.41 217.96 433.29 C 215.56 432.87 213.21 431.94 210.75 432.06 C 211.02 432.30 211.57 432.79 211.85 433.04 C 223.78 437.12 237.11 435.10 248.74 440.37 C 253.32 442.38 251.79 448.01 251.89 451.96 C 247.36 450.48 242.53 450.04 238.00 451.80 C 236.78 447.08 233.81 442.66 229.15 440.82 C 225.76 439.08 222.00 440.36 218.46 440.65 C 216.17 438.28 214.51 434.70 210.93 434.16 C 213.48 437.56 218.19 440.04 218.07 444.92 C 218.79 448.77 216.61 452.62 213.04 454.13 C 205.12 457.38 194.78 453.26 191.87 445.04 C 189.48 439.98 193.68 433.83 198.93 433.01 C 202.63 432.11 206.31 433.32 209.95 433.92 C 209.85 433.64 209.66 433.08 209.56 432.80 C 209.68 432.40 209.94 431.60 210.06 431.19 C 200.60 427.68 192.07 422.06 184.34 415.65 C 178.70 410.63 172.19 406.43 164.92 404.26 C 159.37 402.39 152.58 402.09 147.90 406.15 C 144.41 408.79 144.63 413.56 143.73 417.42 C 141.08 414.71 141.26 410.44 140.54 406.94 C 139.70 398.50 146.14 391.73 153.00 387.94 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 324.49 385.82 C 331.43 388.60 336.84 394.73 338.79 401.94 C 340.39 412.35 338.03 423.86 330.65 431.68 C 325.80 436.76 317.97 438.44 311.45 435.88 C 321.02 429.54 326.54 418.35 327.28 407.06 C 327.90 399.86 326.84 392.63 324.49 385.82 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 361.41 391.59 C 367.29 388.27 375.19 390.44 379.30 395.56 C 382.44 399.66 380.84 405.30 378.32 409.28 C 377.90 406.67 377.65 403.97 376.39 401.60 C 373.63 395.88 367.36 392.82 361.41 391.59 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 335.74 392.61 C 340.29 392.72 343.98 395.73 346.85 399.01 C 355.52 408.60 353.22 426.35 341.54 432.50 C 338.19 434.52 334.13 434.21 330.39 433.98 C 337.93 426.08 341.34 414.89 340.18 404.09 C 340.04 399.85 337.55 396.28 335.74 392.61 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 354.94 393.25 C 361.78 391.70 369.04 394.33 373.72 399.41 C 375.99 402.69 377.89 407.03 376.30 411.00 C 375.21 414.81 372.19 417.74 368.74 419.52 C 369.25 414.28 369.86 408.64 367.23 403.82 C 364.90 398.70 360.20 395.04 354.94 393.25 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 343.59 393.97 C 350.10 393.51 355.28 398.79 358.25 404.02 C 361.92 411.51 361.59 422.18 354.71 427.76 C 352.60 429.70 349.69 430.19 346.98 430.72 C 348.93 427.21 351.43 423.93 352.33 419.94 C 353.78 413.90 353.40 407.18 350.19 401.74 C 348.57 398.70 345.91 396.45 343.59 393.97 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 352.27 395.02 C 358.37 394.03 363.38 399.00 366.03 403.95 C 368.35 407.88 368.34 412.60 367.84 416.99 C 366.64 422.05 362.46 426.27 357.40 427.52 C 360.87 422.08 362.81 415.40 361.13 409.01 C 360.30 403.26 356.21 398.93 352.27 395.02 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 148.44 407.28 C 152.91 403.48 159.23 403.64 164.50 405.50 C 171.62 407.51 177.92 411.67 183.45 416.50 C 190.74 422.77 199.01 427.76 207.65 431.91 C 204.41 431.55 201.06 430.95 197.90 432.09 C 195.95 432.90 193.93 432.53 192.02 431.80 C 191.39 426.87 188.86 422.11 184.39 419.68 C 180.74 416.92 175.96 417.85 171.90 418.98 C 169.67 418.25 168.41 415.63 166.00 415.04 C 162.35 413.56 158.47 414.94 155.05 416.38 C 152.02 415.10 148.75 414.79 145.51 415.36 C 145.67 412.48 145.88 409.14 148.44 407.28 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 138.56 422.45 C 141.52 417.90 147.73 415.10 152.98 417.10 C 151.27 419.41 149.40 421.95 149.87 425.02 C 149.59 429.12 152.82 432.11 155.30 434.93 C 154.10 435.62 152.92 436.31 151.73 437.01 C 149.14 436.95 146.29 437.42 143.99 435.95 C 142.04 434.81 140.49 433.13 138.96 431.51 C 137.87 428.65 136.93 425.31 138.56 422.45 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 151.05 423.92 C 152.66 415.77 165.54 412.43 170.09 419.86 C 168.15 421.98 165.65 423.66 164.33 426.29 C 163.18 428.31 163.60 430.70 163.66 432.92 C 161.72 433.61 159.78 434.28 157.83 434.92 C 156.69 437.29 155.14 439.74 155.48 442.48 C 155.93 446.19 158.45 449.21 159.35 452.80 C 157.51 452.92 155.67 453.07 153.84 453.28 C 155.51 453.87 157.28 454.07 159.04 454.23 C 158.98 457.59 157.17 462.82 160.67 464.83 C 160.48 463.11 160.08 461.42 159.73 459.73 C 163.94 463.87 169.74 467.12 175.83 465.62 C 177.20 466.89 178.56 468.17 179.93 469.46 C 176.76 471.15 173.29 472.53 169.63 471.84 C 166.45 470.58 163.95 468.25 161.30 466.19 C 161.52 467.25 161.84 468.30 162.25 469.32 C 156.99 468.36 152.05 464.50 151.04 459.07 C 150.51 456.44 152.41 454.37 153.83 452.43 C 148.13 450.14 143.71 444.43 144.51 438.07 C 147.00 438.06 149.48 438.09 151.97 438.00 C 154.04 437.13 155.92 435.86 157.76 434.59 C 154.36 432.07 150.46 428.61 151.05 423.92 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 175.19 419.30 C 182.31 417.41 190.08 423.83 190.46 430.96 C 190.87 439.96 179.04 446.41 171.71 441.21 C 167.20 438.28 163.28 432.69 165.21 427.12 C 167.22 423.27 171.05 420.49 175.19 419.30 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 191.58 433.50 C 192.23 433.35 193.52 433.04 194.16 432.88 C 192.38 435.72 189.95 438.49 189.96 442.04 C 190.29 445.73 192.22 449.15 194.98 451.60 C 191.98 454.26 184.88 454.70 183.66 449.98 C 182.82 447.69 181.08 445.95 179.26 444.41 C 184.93 443.26 190.20 439.33 191.58 433.50 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 157.13 438.19 C 158.96 436.26 161.17 434.79 163.76 434.12 C 166.92 439.13 171.50 444.68 178.09 444.16 C 178.04 446.39 178.01 448.96 175.88 450.31 C 168.08 456.46 153.79 448.36 157.13 438.19 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 219.05 442.13 C 226.49 438.34 236.08 444.41 236.67 452.53 C 235.34 454.25 234.28 456.18 232.87 457.83 C 227.69 458.56 221.48 457.16 218.15 452.99 C 218.77 449.39 219.61 445.80 219.05 442.13 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 319.72 449.57 C 324.13 442.80 335.89 443.45 339.00 451.08 C 342.30 457.81 334.77 464.98 328.04 464.07 C 329.21 457.79 325.13 452.23 319.72 449.57 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 179.42 445.87 C 181.14 447.94 183.40 450.11 183.06 453.08 C 183.77 458.69 179.18 463.76 173.80 464.65 C 166.81 465.40 158.38 459.61 159.99 451.86 C 160.36 451.71 161.10 451.40 161.47 451.24 C 167.24 455.70 178.39 454.21 179.42 445.87 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 256.10 458.03 C 256.98 452.46 262.39 448.34 267.96 448.55 C 271.34 448.70 275.95 449.57 276.44 453.67 C 278.98 451.69 281.43 448.94 284.94 449.01 C 289.35 448.48 294.18 450.94 295.92 455.08 C 294.87 458.29 294.36 461.59 294.19 464.95 C 291.39 468.13 286.97 467.91 283.14 468.40 L 283.17 468.61 C 284.79 468.88 286.43 469.06 288.07 469.20 C 288.58 473.30 288.47 478.85 283.89 480.60 C 280.25 480.66 276.22 480.42 273.44 477.77 C 271.40 476.17 270.66 473.63 269.80 471.31 C 272.60 470.37 275.36 469.22 277.62 467.25 C 278.97 467.42 280.31 467.59 281.68 467.70 C 280.05 466.14 278.12 464.87 276.79 463.03 C 275.29 460.71 275.89 457.82 275.67 455.24 C 275.49 455.25 275.13 455.28 274.95 455.29 C 273.09 459.06 275.39 462.91 277.17 466.18 C 275.01 467.78 272.69 469.34 269.98 469.78 C 266.08 470.65 262.61 468.19 259.05 467.07 C 261.35 470.45 265.66 470.83 269.35 471.41 C 266.27 473.44 263.13 475.63 261.48 479.05 C 257.18 478.69 253.04 476.82 250.70 473.06 C 251.84 471.91 253.16 470.90 254.00 469.50 C 249.25 471.43 243.31 472.06 238.97 468.79 C 235.12 466.24 232.22 460.54 235.32 456.35 C 238.87 450.69 247.14 450.79 252.29 454.06 C 253.12 454.77 253.95 455.50 254.77 456.24 C 254.93 459.48 255.64 462.65 256.76 465.69 C 256.09 466.73 255.45 467.78 254.90 468.90 C 256.29 468.07 257.71 467.28 259.18 466.62 C 257.60 464.02 255.56 461.24 256.10 458.03 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 312.14 452.39 C 318.37 447.63 327.88 454.66 327.03 461.99 C 327.38 464.93 324.98 467.27 322.68 468.68 C 320.01 470.37 316.77 469.95 313.79 470.00 C 315.74 467.20 318.01 464.09 317.44 460.47 C 317.14 457.05 314.78 454.35 312.14 452.39 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 303.19 452.28 C 309.24 450.59 316.85 455.30 316.42 461.99 C 316.14 468.74 307.93 472.96 302.00 470.26 C 297.92 468.82 294.79 464.53 295.53 460.13 C 296.13 456.21 299.48 453.25 303.19 452.28 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 194.06 454.03 C 195.13 452.00 197.29 453.61 198.71 454.28 C 204.21 457.34 212.12 457.60 216.78 452.85 C 216.40 457.88 210.47 460.30 206.04 460.77 C 201.42 460.83 195.47 458.92 194.06 454.03 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 183.82 457.82 C 184.05 456.46 184.29 455.12 184.55 453.78 C 187.17 454.74 189.96 455.17 192.68 454.36 C 193.82 456.76 195.70 458.61 197.60 460.42 C 196.99 467.36 188.26 472.17 182.09 468.92 C 180.20 468.11 178.67 466.73 177.20 465.34 C 179.89 463.30 182.37 460.93 183.82 457.82 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 215.01 458.35 C 216.10 457.21 217.18 456.07 218.30 454.96 C 222.26 458.62 227.77 459.52 232.97 459.01 C 232.94 460.87 233.23 462.79 232.82 464.64 C 229.55 468.86 224.48 472.19 218.97 472.00 C 217.01 472.06 215.23 471.02 213.95 469.61 C 216.64 466.44 216.33 462.03 215.01 458.35 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 199.03 460.91 C 204.06 462.68 209.43 462.12 214.26 459.99 C 216.26 464.45 213.80 470.44 209.06 471.89 C 204.27 472.88 197.97 471.43 195.94 466.55 C 197.49 464.99 198.22 462.90 199.03 460.91 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 225.63 472.13 C 228.72 470.30 231.65 468.15 233.92 465.34 C 236.11 468.14 238.86 470.41 241.98 472.10 C 238.36 474.27 233.90 475.67 229.71 474.50 C 228.16 474.07 226.24 473.88 225.63 472.13 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 294.60 465.86 C 296.46 467.11 297.65 469.15 299.65 470.23 C 301.00 471.22 303.42 471.78 303.00 473.95 C 302.65 481.52 292.77 485.45 287.01 480.80 C 288.58 477.15 290.14 473.27 289.11 469.20 C 291.06 468.31 293.04 467.39 294.60 465.86 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 194.54 468.09 C 196.49 469.79 198.52 471.45 200.94 472.45 C 200.94 473.06 200.93 474.28 200.93 474.90 C 196.04 477.33 190.40 475.33 186.78 471.61 C 189.45 470.63 192.35 470.01 194.54 468.09 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 317.10 471.00 C 320.44 471.49 323.29 469.50 326.02 467.90 C 325.96 469.47 325.93 471.04 325.91 472.61 L 325.27 472.24 C 325.20 472.56 325.07 473.21 325.00 473.54 C 319.98 480.07 308.75 479.75 304.70 472.36 C 308.81 471.65 312.89 470.51 317.10 471.00 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 183.93 470.70 C 186.60 471.63 187.67 474.66 190.28 475.72 C 193.64 477.62 197.71 477.32 201.24 476.10 C 200.83 479.93 196.27 480.66 193.15 480.22 C 188.46 479.81 183.49 475.75 183.93 470.70 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 212.60 471.02 C 216.14 473.24 220.27 473.32 224.29 472.85 C 222.63 479.44 215.09 484.54 208.37 482.56 C 204.28 481.32 201.97 477.14 201.85 473.05 C 205.50 473.76 209.82 473.96 212.60 471.02 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 225.40 474.29 C 231.41 477.52 238.51 475.87 244.10 472.57 C 243.01 475.20 242.66 478.47 240.10 480.18 C 236.30 483.08 230.93 484.55 226.39 482.56 C 224.81 481.56 223.60 479.93 223.29 478.08 C 223.83 476.73 224.66 475.53 225.40 474.29 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 245.33 473.25 C 246.39 471.91 248.22 473.03 249.62 472.99 C 251.50 477.65 256.26 479.63 260.92 480.33 C 260.96 481.84 260.99 483.37 261.09 484.90 C 258.69 485.48 256.36 486.35 253.91 486.66 C 251.17 486.85 248.59 485.68 246.05 484.81 C 243.38 481.59 242.63 476.70 245.33 473.25 Z" />
-                        <path fill="#e7ca00" opacity="1.00"
-                            d=" M 262.60 484.95 C 260.82 480.16 264.42 474.67 269.29 473.71 C 271.62 479.92 278.99 483.63 285.28 481.21 C 285.80 481.46 286.83 481.96 287.34 482.21 C 284.85 493.26 267.57 494.75 262.60 484.95 Z" />
-                    </g>
-                    <g id="#000f08a8">
-                        <path fill="#000f08" opacity="0.66"
-                            d=" M 362.35 81.09 C 361.59 79.89 361.73 78.85 362.77 77.97 C 363.59 79.19 363.45 80.23 362.35 81.09 Z" />
-                    </g>
-                    <g id="#006d36e7">
-                        <path fill="#006d36" opacity="0.91"
-                            d=" M 180.50 81.64 C 181.79 81.16 183.09 80.74 184.40 80.33 C 183.67 82.52 181.82 83.94 180.10 85.34 C 180.23 84.10 180.36 82.87 180.50 81.64 Z" />
-                    </g>
-                    <g id="#007d3ffd">
-                        <path fill="#007d3f" opacity="1.00"
-                            d=" M 341.27 80.92 C 341.64 80.91 342.39 80.88 342.76 80.87 C 343.20 82.08 344.05 82.83 345.31 83.10 L 345.44 83.68 C 343.70 85.56 341.48 82.65 341.27 80.92 Z" />
-                    </g>
-                    <g id="#001d0eb5">
-                        <path fill="#001d0e" opacity="0.71"
-                            d=" M 342.76 80.87 C 344.31 80.75 345.16 81.50 345.31 83.10 C 344.05 82.83 343.20 82.08 342.76 80.87 Z" />
-                    </g>
-                    <g id="#001f0fae">
-                        <path fill="#001f0f" opacity="0.68"
-                            d=" M 159.03 81.95 C 160.29 81.39 161.29 81.74 162.03 82.99 C 160.70 83.51 159.70 83.16 159.03 81.95 Z" />
-                    </g>
-                    <g id="#00381ccb">
-                        <path fill="#00381c" opacity="0.80"
-                            d=" M 361.13 83.47 C 362.32 82.24 364.08 81.80 365.75 82.13 C 364.77 83.67 362.94 84.61 361.14 83.99 L 361.13 83.47 Z" />
-                    </g>
-                    <g id="#00010131">
-                        <path fill="#000101" opacity="0.19"
-                            d=" M 188.20 84.34 C 189.48 83.05 192.25 84.91 190.55 86.34 C 189.35 87.72 186.79 85.70 188.20 84.34 Z" />
-                    </g>
-                    <g id="#002512b6">
-                        <path fill="#002512" opacity="0.71"
-                            d=" M 203.40 89.78 C 203.89 88.21 204.34 86.61 205.06 85.12 C 204.96 87.15 205.36 89.95 202.97 90.83 C 201.23 90.92 199.51 90.71 197.78 90.61 C 197.36 92.17 196.93 93.74 196.52 95.30 C 197.99 94.85 199.47 94.40 200.91 93.88 C 199.01 96.37 195.69 95.85 192.93 96.11 C 192.95 97.91 192.98 99.71 192.99 101.51 C 190.99 102.30 188.17 102.39 187.44 104.83 C 187.26 104.05 187.08 103.26 186.93 102.48 C 188.63 101.99 190.37 101.56 192.00 100.85 C 192.63 98.89 192.42 95.74 189.96 95.22 C 190.17 96.42 190.39 97.62 190.62 98.82 C 188.47 99.86 186.10 99.95 183.76 99.88 C 185.46 99.49 187.14 99.09 188.84 98.71 C 188.82 97.49 188.81 96.27 188.80 95.05 C 190.95 94.85 193.22 95.05 195.29 94.30 C 196.27 93.02 196.60 91.38 197.20 89.90 C 199.26 89.85 201.33 89.83 203.40 89.78 Z" />
-                    </g>
-                    <g id="#002814de">
-                        <path fill="#002814" opacity="0.87"
-                            d=" M 320.07 85.12 C 321.57 85.90 321.28 87.77 320.87 89.11 C 319.64 88.20 319.37 86.44 320.07 85.12 Z" />
-                    </g>
-                    <g id="#003319d6">
-                        <path fill="#003319" opacity="0.84"
-                            d=" M 163.01 88.95 C 163.15 87.76 163.36 86.58 163.65 85.42 C 163.68 86.08 163.76 87.38 163.80 88.04 C 165.12 88.79 166.51 89.43 167.78 90.29 C 168.07 91.85 168.03 93.44 168.10 95.02 C 168.77 95.07 170.10 95.16 170.77 95.21 L 171.20 95.78 C 169.74 95.95 168.29 96.12 166.83 96.30 C 166.94 94.36 167.01 92.43 167.02 90.50 C 165.67 90.00 164.31 89.57 163.01 88.95 Z" />
-                    </g>
-                    <g id="#00190cc9">
-                        <path fill="#00190c" opacity="0.79"
-                            d=" M 361.12 85.97 C 362.52 86.46 362.74 88.73 360.96 88.75 C 361.00 88.05 361.08 86.67 361.12 85.97 Z" />
-                    </g>
-                    <g id="#554b00dd">
-                        <path fill="#554b00" opacity="0.87"
-                            d=" M 0.00 87.13 C 5.69 88.60 11.59 89.16 17.23 90.77 C 20.07 94.07 21.15 98.55 23.32 102.30 C 24.22 102.74 25.11 103.21 25.98 103.70 C 24.69 103.76 23.39 103.84 22.10 103.95 C 22.02 105.31 21.96 106.67 21.92 108.04 C 21.54 107.61 20.79 106.77 20.41 106.34 C 16.14 105.40 11.80 104.77 7.57 103.64 C 7.42 103.26 7.13 102.49 6.98 102.10 C 11.49 104.30 16.57 104.79 21.48 105.35 C 15.56 99.75 8.91 94.93 2.27 90.21 C 3.63 93.49 5.22 96.69 6.26 100.09 C 3.87 96.33 2.17 92.20 0.00 88.31 L 0.00 87.13 M 2.82 89.08 C 8.20 93.37 13.72 97.48 19.09 101.78 C 20.08 102.59 21.19 103.19 22.42 103.58 C 20.88 99.43 19.26 94.98 16.51 91.55 C 11.96 90.67 7.46 89.40 2.82 89.08 Z" />
-                    </g>
-                    <g id="#008643fe">
-                        <path fill="#008643" opacity="1.00"
-                            d=" M 350.53 86.83 C 350.93 89.64 351.15 92.48 351.12 95.33 L 351.05 95.89 C 349.64 96.74 349.42 97.83 350.36 99.16 L 349.90 99.91 C 349.01 101.33 348.08 102.72 347.13 104.10 C 348.45 98.38 350.22 92.74 350.53 86.83 Z" />
-                        <path fill="#008643" opacity="1.00"
-                            d=" M 208.89 120.53 C 209.38 120.61 210.36 120.78 210.85 120.87 C 211.14 121.45 211.70 122.61 211.98 123.20 C 212.71 124.00 213.49 124.76 214.27 125.52 C 212.46 127.67 213.23 130.11 214.60 132.24 C 213.96 132.58 212.67 133.25 212.02 133.58 C 212.29 134.45 212.56 135.33 212.81 136.21 C 212.60 136.79 212.16 137.94 211.95 138.52 C 211.58 138.43 210.85 138.24 210.49 138.14 C 210.88 134.29 211.30 130.44 211.23 126.57 C 210.29 124.62 209.53 122.59 208.89 120.53 Z" />
-                    </g>
-                    <g id="#534800db">
-                        <path fill="#534800" opacity="0.86"
-                            d=" M 507.87 90.82 C 513.46 89.14 519.36 88.64 525.00 87.11 L 525.00 88.40 C 524.05 90.05 523.02 91.66 522.04 93.29 C 522.17 92.52 522.43 90.98 522.56 90.21 C 516.09 95.15 509.27 99.75 503.48 105.48 C 508.43 104.88 513.54 104.32 518.07 102.05 C 517.92 102.44 517.62 103.24 517.47 103.64 C 513.28 104.89 508.94 105.45 504.68 106.37 C 503.71 107.62 502.71 108.84 501.69 110.05 L 502.15 108.99 C 502.88 107.37 503.00 105.58 503.14 103.83 C 502.38 103.83 500.87 103.83 500.11 103.82 C 497.83 104.09 498.20 106.80 497.58 108.42 C 497.28 108.38 496.66 108.29 496.35 108.24 C 495.23 108.91 494.10 109.58 492.98 110.24 C 496.13 107.77 497.38 103.11 501.69 102.30 C 503.13 99.21 504.59 96.12 506.44 93.25 C 505.65 96.93 503.63 100.16 502.59 103.76 C 509.61 99.55 515.71 93.96 522.21 89.00 C 517.05 89.70 511.97 90.84 506.88 91.91 C 507.13 91.64 507.62 91.09 507.87 90.82 Z" />
-                    </g>
-                    <g id="#008c46fe">
-                        <path fill="#008c46" opacity="1.00"
-                            d=" M 173.78 87.82 L 174.86 87.90 C 174.71 93.51 176.79 98.76 177.83 104.19 C 176.89 102.87 175.95 101.54 175.07 100.17 C 174.66 96.05 174.09 91.95 173.78 87.82 Z" />
-                        <path fill="#008c46" opacity="1.00"
-                            d=" M 225.55 137.57 C 229.46 138.14 230.43 142.31 232.11 145.23 C 231.33 145.18 229.77 145.09 228.99 145.04 C 228.55 144.81 227.67 144.33 227.23 144.09 C 227.18 142.77 227.13 141.45 227.08 140.14 C 226.70 139.49 225.94 138.21 225.55 137.57 Z" />
-                    </g>
-                    <g id="#004623d2">
-                        <path fill="#004623" opacity="0.82"
-                            d=" M 322.04 90.30 C 323.34 89.39 325.65 88.13 326.87 89.82 C 325.50 90.67 323.38 91.72 322.04 90.30 Z" />
-                    </g>
-                    <g id="#009b4dff">
-                        <path fill="#009b4d" opacity="1.00"
-                            d=" M 202.10 92.95 C 202.69 92.96 203.87 92.99 204.46 93.01 C 202.32 95.08 200.22 97.25 197.68 98.84 C 196.78 98.43 195.93 97.91 195.07 97.42 C 195.33 98.59 195.58 99.76 195.83 100.94 C 194.00 102.92 192.09 104.83 190.14 106.70 C 190.03 106.62 189.82 106.48 189.71 106.41 C 189.14 106.01 188.01 105.23 187.44 104.83 C 188.17 102.39 190.99 102.30 192.99 101.51 C 192.98 99.71 192.95 97.91 192.93 96.11 C 195.69 95.85 199.01 96.37 200.91 93.88 C 201.21 93.64 201.80 93.18 202.10 92.95 Z" />
-                        <path fill="#009b4d" opacity="1.00"
-                            d=" M 322.93 106.73 C 325.32 109.61 326.93 113.23 330.79 114.47 C 330.89 114.85 331.08 115.62 331.18 116.01 C 330.86 116.27 330.24 116.80 329.93 117.07 C 328.55 117.52 328.33 119.49 329.87 119.90 C 330.20 120.11 330.87 120.54 331.20 120.75 C 332.44 122.27 331.87 124.29 329.76 124.44 C 329.77 123.94 329.79 122.94 329.80 122.43 C 326.62 124.08 327.10 120.05 327.03 118.02 C 327.49 116.97 328.16 116.04 328.78 115.08 C 327.94 115.35 327.11 115.59 326.26 115.82 C 325.10 112.81 323.95 109.79 322.93 106.73 Z" />
-                    </g>
-                    <g id="#3c3500b2">
-                        <path fill="#3c3500" opacity="0.70"
-                            d=" M 518.74 100.13 C 519.38 97.78 520.46 95.60 521.87 93.62 C 521.27 95.99 520.21 98.19 518.74 100.13 Z" />
-                    </g>
-                    <g id="#312b00b0">
-                        <path fill="#312b00" opacity="0.69"
-                            d=" M 428.11 96.27 C 428.62 95.92 429.64 95.24 430.15 94.89 C 429.64 95.24 428.62 95.92 428.11 96.27 Z" />
-                    </g>
-                    <g id="#622b26e7">
-                        <path fill="#622b26" opacity="0.91"
-                            d=" M 88.16 96.15 C 89.26 96.12 90.37 96.08 91.47 96.03 C 112.75 113.53 134.01 131.06 155.30 148.56 C 155.77 148.12 156.72 147.26 157.19 146.82 C 156.93 146.49 156.41 145.83 156.16 145.50 C 157.62 145.31 158.98 144.70 160.33 144.11 C 152.73 153.07 145.90 162.69 137.99 171.38 C 138.51 170.20 139.00 168.99 139.76 167.94 C 144.55 161.63 150.02 155.83 154.40 149.22 C 136.55 134.60 118.79 119.88 100.96 105.25 C 97.73 102.62 94.72 99.71 91.07 97.65 C 93.57 112.27 95.75 127.04 95.99 141.89 C 95.95 142.25 95.87 142.97 95.83 143.33 L 94.74 142.43 C 90.08 139.96 84.73 137.54 79.36 138.90 C 76.24 153.67 72.53 168.32 69.74 183.17 C 72.27 182.46 74.84 181.87 77.47 181.69 L 78.49 181.70 C 75.31 182.76 72.10 183.71 68.96 184.90 C 68.87 184.06 68.70 182.38 68.61 181.54 C 70.50 172.34 72.73 163.20 74.78 154.03 C 75.95 151.10 72.66 149.72 70.93 148.10 C 55.69 135.33 40.41 122.61 25.01 110.04 C 24.64 143.04 25.98 176.02 26.00 209.02 C 25.77 233.68 27.19 258.32 26.97 282.98 C 27.17 289.32 26.71 295.69 27.20 302.02 C 28.84 304.39 32.28 304.80 34.79 306.04 C 35.32 301.09 35.21 295.68 38.03 291.36 C 37.29 296.25 35.79 301.03 35.90 306.04 C 41.10 307.46 47.08 309.47 48.68 315.29 C 50.07 311.65 51.16 307.72 53.94 304.84 C 52.26 309.50 49.62 313.96 49.38 319.02 C 50.80 322.09 54.37 323.15 56.96 324.99 C 60.27 326.82 61.83 330.40 63.86 333.39 C 64.15 326.58 63.82 319.77 64.05 312.97 C 64.15 311.13 64.10 309.07 65.54 307.70 C 64.87 316.74 64.74 325.86 65.25 334.90 C 67.70 337.98 71.94 338.49 75.27 340.22 C 71.56 340.08 68.12 338.65 65.14 336.49 C 64.95 342.11 62.61 347.38 62.50 353.00 C 62.42 355.53 62.48 358.07 62.50 360.61 C 62.29 360.60 61.88 360.59 61.67 360.58 C 61.73 356.09 61.36 351.53 62.43 347.12 C 63.17 343.49 64.55 339.85 64.10 336.09 C 62.49 333.07 60.74 330.07 58.59 327.41 C 55.53 324.96 51.84 323.42 48.87 320.82 C 47.23 330.14 48.04 339.64 47.61 349.05 C 47.25 356.91 48.44 364.78 47.66 372.62 C 46.69 366.13 47.01 359.47 46.84 352.91 C 48.05 342.62 46.16 332.23 47.88 321.99 C 48.35 318.39 47.98 314.35 45.40 311.57 C 42.96 308.93 39.29 308.20 35.98 307.26 C 35.72 307.18 35.18 307.02 34.92 306.94 C 32.19 306.13 29.57 305.01 27.00 303.79 C 26.96 313.38 27.29 322.98 27.32 332.58 C 26.78 340.75 27.64 348.93 27.08 357.09 C 26.49 336.72 25.86 316.33 26.24 295.95 C 26.16 267.63 25.24 239.31 25.22 210.97 C 25.32 179.65 23.91 148.34 24.19 117.02 C 23.99 114.44 24.80 111.44 23.02 109.26 C 24.43 108.90 25.82 108.48 27.21 108.05 C 27.17 107.26 27.09 105.67 27.05 104.88 C 28.62 106.71 30.26 108.47 31.98 110.16 C 30.60 109.35 29.22 108.54 27.84 107.73 C 27.46 108.23 26.69 109.23 26.30 109.73 C 42.97 123.12 59.23 137.02 75.97 150.32 C 75.96 149.52 75.95 147.93 75.94 147.13 C 74.52 145.76 73.15 144.35 71.79 142.93 C 73.49 144.03 75.15 145.19 76.78 146.38 C 80.50 129.63 84.65 112.96 88.16 96.15 M 87.90 102.04 C 85.36 113.93 82.39 125.73 79.92 137.64 C 85.26 136.69 90.18 139.31 95.03 141.11 C 94.25 126.11 92.76 111.07 89.63 96.35 C 88.90 98.20 88.26 100.08 87.90 102.04 Z" />
-                    </g>
-                    <g id="#514600d5">
-                        <path fill="#514600" opacity="0.84"
-                            d=" M 96.09 95.71 C 96.57 96.09 97.53 96.84 98.00 97.22 C 97.53 96.84 96.57 96.09 96.09 95.71 Z" />
-                    </g>
-                    <g id="#00954bfe">
-                        <path fill="#00954b" opacity="1.00"
-                            d=" M 166.83 96.30 C 168.29 96.12 169.74 95.95 171.20 95.78 C 171.39 96.34 171.77 97.45 171.96 98.01 C 171.95 98.54 171.91 99.59 171.90 100.12 C 170.16 98.91 168.44 97.67 166.83 96.30 Z" />
-                    </g>
-                    <g id="#00170ac7">
-                        <path fill="#00170a" opacity="0.78"
-                            d=" M 350.36 99.16 C 349.42 97.83 349.64 96.74 351.05 95.89 C 351.37 97.10 351.14 98.19 350.36 99.16 Z" />
-                    </g>
-                    <g id="#4e1411dc">
-                        <path fill="#4e1411" opacity="0.86"
-                            d=" M 434.20 96.19 C 434.85 96.05 436.17 95.76 436.83 95.61 C 440.25 112.59 444.55 129.38 448.25 146.30 C 449.90 145.11 451.57 143.95 453.30 142.87 C 451.91 144.32 450.50 145.74 449.04 147.11 C 449.04 147.93 449.04 149.59 449.05 150.41 C 457.91 143.55 466.38 136.19 475.10 129.15 C 483.14 122.43 491.41 115.99 499.28 109.06 C 499.99 109.05 501.43 109.01 502.15 108.99 L 501.69 110.05 C 500.71 111.88 500.95 114.03 500.89 116.04 C 500.98 139.70 500.55 163.35 499.96 187.01 C 499.93 214.39 499.76 241.78 498.94 269.15 C 498.24 258.44 498.79 247.69 498.73 236.97 C 499.19 224.33 498.92 211.67 499.00 199.02 C 499.33 169.42 500.35 139.82 499.96 110.21 C 483.67 123.07 467.92 136.60 451.94 149.84 C 451.15 150.72 449.54 151.52 450.05 152.96 C 450.86 158.36 452.71 163.55 453.40 168.98 L 452.43 169.24 C 450.35 159.06 447.74 148.99 445.65 138.81 C 440.18 137.40 434.94 140.15 430.08 142.32 L 429.53 143.50 C 429.38 143.05 429.09 142.16 428.94 141.71 C 429.18 126.66 432.03 111.81 433.61 96.89 C 433.75 96.72 434.05 96.37 434.20 96.19 M 435.35 96.34 C 432.57 108.03 431.53 120.04 430.40 131.97 C 429.85 135.00 429.67 138.07 429.94 141.14 C 434.84 139.43 439.73 136.82 445.10 137.61 C 443.09 127.70 440.63 117.90 438.44 108.03 C 437.36 104.14 437.06 100.03 435.35 96.34 Z" />
-                    </g>
-                    <g id="#d91023ff">
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 87.90 102.04 C 88.26 100.08 88.90 98.20 89.63 96.35 C 92.76 111.07 94.25 126.11 95.03 141.11 C 90.18 139.31 85.26 136.69 79.92 137.64 C 82.39 125.73 85.36 113.93 87.90 102.04 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 435.35 96.34 C 437.06 100.03 437.36 104.14 438.44 108.03 C 440.63 117.90 443.09 127.70 445.10 137.61 C 439.73 136.82 434.84 139.43 429.94 141.14 C 429.67 138.07 429.85 135.00 430.40 131.97 C 431.53 120.04 432.57 108.03 435.35 96.34 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 91.07 97.65 C 94.72 99.71 97.73 102.62 100.96 105.25 C 118.79 119.88 136.55 134.60 154.40 149.22 C 150.02 155.83 144.55 161.63 139.76 167.94 C 139.00 168.99 138.51 170.20 137.99 171.38 C 135.97 173.43 134.13 175.65 132.23 177.81 C 124.84 172.08 117.15 166.76 109.64 161.19 C 105.29 158.13 101.25 154.59 96.49 152.15 C 96.31 148.73 96.16 145.31 95.99 141.89 C 95.75 127.04 93.57 112.27 91.07 97.65 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 369.94 149.13 C 391.37 131.98 412.39 114.30 433.61 96.89 C 432.03 111.81 429.18 126.66 428.94 141.71 C 428.68 145.11 428.40 148.51 428.19 151.91 C 418.47 158.20 409.48 165.53 399.97 172.12 C 398.12 173.35 396.49 174.88 395.04 176.55 C 393.39 177.07 391.55 176.97 390.65 175.28 C 383.83 166.50 376.50 158.10 369.94 149.13 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 25.01 110.04 C 40.41 122.61 55.69 135.33 70.93 148.10 C 72.66 149.72 75.95 151.10 74.78 154.03 C 72.73 163.20 70.50 172.34 68.61 181.54 C 64.99 196.39 61.81 211.34 58.28 226.21 C 57.71 228.58 57.20 230.98 57.02 233.42 C 57.02 239.14 55.97 245.50 59.54 250.47 C 65.29 259.16 75.22 263.16 84.04 267.89 C 100.68 276.22 116.90 285.40 133.71 293.35 C 131.66 315.45 123.73 336.34 116.54 357.16 C 115.68 356.91 113.98 356.42 113.12 356.17 C 110.32 354.66 107.15 354.34 104.10 355.23 C 102.43 347.59 101.15 339.84 100.95 332.01 L 99.93 331.92 C 99.35 339.91 101.71 347.64 102.35 355.54 C 98.65 354.94 95.29 353.21 91.72 352.16 C 89.28 342.16 89.98 331.68 87.49 321.68 C 87.21 322.75 87.05 323.84 87.02 324.95 C 87.60 332.69 89.30 340.37 88.95 348.16 L 87.33 348.22 C 85.06 345.20 82.76 341.76 79.09 340.37 C 78.76 330.74 77.62 321.13 75.41 311.75 C 75.09 310.47 74.57 309.28 73.85 308.18 C 73.91 312.87 75.30 317.37 76.06 321.97 C 77.12 328.01 77.48 334.17 77.19 340.29 C 76.71 340.27 75.75 340.24 75.27 340.22 C 71.94 338.49 67.70 337.98 65.25 334.90 C 64.74 325.86 64.87 316.74 65.54 307.70 C 64.10 309.07 64.15 311.13 64.05 312.97 C 63.82 319.77 64.15 326.58 63.86 333.39 C 61.83 330.40 60.27 326.82 56.96 324.99 C 54.37 323.15 50.80 322.09 49.38 319.02 C 49.62 313.96 52.26 309.50 53.94 304.84 C 51.16 307.72 50.07 311.65 48.68 315.29 C 47.08 309.47 41.10 307.46 35.90 306.04 C 35.79 301.03 37.29 296.25 38.03 291.36 C 35.21 295.68 35.32 301.09 34.79 306.04 C 32.28 304.80 28.84 304.39 27.20 302.02 C 26.71 295.69 27.17 289.32 26.97 282.98 C 27.19 258.32 25.77 233.68 26.00 209.02 C 25.98 176.02 24.64 143.04 25.01 110.04 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 451.94 149.84 C 467.92 136.60 483.67 123.07 499.96 110.21 C 500.35 139.82 499.33 169.42 499.00 199.02 C 498.92 211.67 499.19 224.33 498.73 236.97 C 498.31 257.31 497.96 277.66 498.03 298.00 C 497.96 299.54 498.08 301.14 497.61 302.63 C 495.42 304.32 492.70 305.07 490.15 306.03 C 489.74 301.09 489.54 295.92 487.11 291.47 C 487.81 296.32 489.16 301.07 489.19 306.01 C 485.15 307.58 479.40 308.21 478.01 313.09 C 477.64 313.84 476.90 315.35 476.53 316.10 C 474.76 312.39 473.65 308.36 471.26 304.97 C 473.34 309.59 475.30 314.27 476.34 319.26 C 474.10 321.86 471.12 323.59 468.18 325.30 C 464.73 327.17 463.40 331.09 461.04 334.00 C 460.02 325.31 461.79 316.41 459.76 307.84 C 460.60 316.94 460.00 326.09 460.46 335.21 C 456.73 338.35 452.01 339.65 447.28 340.31 C 446.35 329.66 449.48 319.32 450.67 308.86 C 448.27 319.05 446.44 329.46 446.59 339.97 C 441.78 341.91 439.79 347.20 435.27 349.54 C 435.44 340.29 437.38 331.18 437.61 321.95 C 435.99 331.58 435.53 341.35 434.36 351.04 C 430.62 352.93 426.83 354.97 422.62 355.51 C 423.34 347.66 425.55 339.94 425.06 332.00 L 424.03 331.97 C 423.80 339.80 422.60 347.57 420.90 355.21 C 416.68 353.90 412.49 355.58 408.57 357.05 C 401.35 336.24 393.39 315.33 391.41 293.21 C 402.24 288.41 412.54 282.49 423.10 277.13 C 433.35 271.69 443.78 266.56 453.96 260.98 C 459.29 257.53 464.53 253.24 467.12 247.28 C 468.38 242.67 468.01 237.85 467.99 233.14 C 467.39 227.53 465.63 222.14 464.51 216.64 C 462.01 206.40 460.14 195.98 457.19 185.86 C 455.68 180.29 454.44 174.65 453.40 168.98 C 452.71 163.55 450.86 158.36 450.05 152.96 C 449.54 151.52 451.15 150.72 451.94 149.84 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 68.96 184.90 C 72.10 183.71 75.31 182.76 78.49 181.70 C 85.82 181.15 93.27 183.48 98.44 188.83 C 98.70 195.09 99.61 201.32 99.56 207.59 C 99.35 217.29 101.53 226.80 102.38 236.42 C 95.45 230.20 87.50 224.38 77.98 223.20 C 71.02 221.97 64.48 225.46 59.02 229.39 C 62.10 214.51 65.94 199.78 68.96 184.90 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 426.56 189.77 C 430.02 185.33 435.28 182.32 440.98 182.21 C 446.09 182.13 451.99 181.64 456.23 185.05 C 458.93 199.94 462.92 214.58 466.01 229.40 C 461.25 226.10 456.01 222.87 450.01 222.94 C 439.36 223.19 430.16 229.50 422.59 236.46 C 423.69 226.48 425.63 216.55 425.60 206.48 C 425.44 200.88 426.62 195.36 426.56 189.77 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 100.84 210.73 C 101.43 210.77 102.61 210.85 103.20 210.89 C 109.76 217.05 117.76 221.49 124.13 227.86 C 129.59 239.58 133.90 252.03 134.73 265.02 C 135.00 270.40 134.87 275.79 134.56 281.16 C 114.61 272.03 94.73 262.58 75.82 251.41 C 70.69 248.56 66.19 244.78 61.81 240.92 C 66.69 237.22 72.97 235.00 79.10 236.45 C 89.04 238.13 97.02 244.77 104.07 251.54 C 104.30 247.75 104.43 243.95 104.22 240.16 C 103.15 230.35 101.05 220.63 100.84 210.73 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 417.69 214.11 C 419.97 213.30 422.04 212.04 424.07 210.74 C 424.06 220.66 421.73 230.37 420.77 240.20 C 420.56 243.98 420.68 247.78 420.93 251.57 C 428.26 244.49 436.69 237.56 447.17 236.25 C 452.82 235.19 458.28 237.59 462.98 240.50 L 463.54 240.86 C 459.68 243.58 456.30 246.93 452.28 249.42 C 444.22 254.57 435.75 259.05 427.23 263.38 C 415.05 269.41 402.98 275.68 390.50 281.04 C 390.36 277.03 390.25 273.01 390.29 268.99 C 390.17 259.12 392.60 249.40 395.85 240.13 C 398.09 234.30 400.25 228.11 404.99 223.78 L 405.45 223.46 C 409.74 220.65 413.92 217.60 417.69 214.11 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 128.76 334.58 C 201.52 334.28 274.29 334.55 347.05 334.45 C 363.46 334.59 379.88 334.20 396.28 334.64 C 396.48 334.96 396.88 335.60 397.07 335.92 C 404.34 357.22 412.31 378.56 414.75 401.10 C 417.11 416.64 415.93 433.07 408.87 447.31 C 400.91 464.22 386.90 477.74 370.95 487.18 C 356.50 495.69 339.50 498.33 322.98 498.94 C 314.32 499.82 305.58 499.38 296.92 500.39 C 288.55 500.84 279.68 501.86 272.73 506.99 C 268.68 509.38 265.86 513.22 262.23 516.11 C 256.06 508.73 247.72 502.59 237.95 501.38 C 217.07 498.50 195.68 500.48 175.06 495.56 C 156.20 491.07 139.75 479.26 127.27 464.69 C 116.14 451.45 109.11 434.49 109.17 417.07 C 109.27 392.63 116.35 368.92 124.46 346.08 C 126.00 342.30 126.64 338.08 128.76 334.58 M 232.58 345.60 C 228.40 344.86 223.99 344.47 219.94 346.01 C 216.74 346.95 214.07 349.03 211.04 350.36 C 207.29 350.55 203.39 350.24 199.87 351.81 C 195.59 353.39 192.11 356.45 189.30 359.97 C 188.36 361.47 186.59 361.81 185.03 362.31 C 178.48 364.15 172.91 370.02 171.84 376.77 L 171.45 376.77 C 167.39 378.24 163.48 380.06 160.55 383.35 C 152.60 386.23 144.36 390.77 140.80 398.86 C 138.16 404.86 140.03 411.39 141.74 417.34 C 139.88 419.34 137.35 421.04 136.77 423.89 C 135.91 426.66 137.14 429.43 138.00 432.03 L 138.96 431.51 C 138.75 434.43 141.75 435.64 143.61 437.27 C 142.03 443.74 146.30 449.52 151.46 452.88 C 150.58 455.19 149.44 457.64 150.10 460.18 C 150.98 463.88 153.77 466.90 157.00 468.79 C 159.37 470.43 162.48 469.62 165.01 470.83 C 166.50 471.34 167.95 472.55 169.63 471.84 L 169.15 472.86 C 173.76 473.69 177.84 471.57 181.96 469.95 C 183.47 471.83 182.93 474.76 184.66 476.62 C 188.44 482.17 196.67 482.73 201.93 479.04 C 204.15 481.23 206.45 483.96 209.89 483.90 C 214.53 484.63 218.75 482.26 222.17 479.39 C 223.60 481.46 225.08 483.90 227.83 484.28 C 233.16 485.76 238.28 482.95 242.55 480.03 C 243.26 481.93 243.38 484.78 246.05 484.81 C 246.20 486.68 248.46 486.85 249.83 487.40 C 253.89 488.68 257.97 486.93 261.84 485.79 C 267.03 496.03 285.38 494.57 288.19 483.06 C 292.51 484.61 297.43 483.96 300.99 480.99 C 302.79 479.02 303.47 476.37 304.27 473.91 C 307.06 477.91 312.09 479.91 316.89 479.23 C 320.22 479.03 324.62 477.35 325.00 473.54 C 325.07 473.21 325.20 472.56 325.27 472.24 L 325.91 472.61 C 327.69 470.66 326.84 467.68 327.25 465.28 C 330.08 464.98 333.17 465.13 335.62 463.43 C 340.03 460.81 342.33 454.75 339.78 450.08 C 336.10 441.85 322.49 441.56 318.54 449.69 C 314.59 449.64 310.91 451.69 306.95 451.03 C 303.32 450.39 300.06 452.30 297.05 454.03 C 294.47 450.54 290.67 447.40 286.03 447.90 C 282.77 447.54 279.95 449.22 277.32 450.88 C 270.91 445.01 259.55 446.77 255.76 454.77 C 254.60 454.53 253.45 454.29 252.29 454.06 C 254.47 451.09 258.52 448.67 257.82 444.42 L 258.75 444.75 C 258.92 441.10 257.93 437.57 256.97 434.09 C 260.44 433.97 263.56 431.85 267.08 432.34 C 272.33 432.11 276.85 435.52 282.10 435.36 C 285.40 435.71 288.89 434.39 292.04 435.80 C 296.50 437.66 301.52 438.87 306.29 437.45 C 310.51 435.74 314.66 438.69 318.98 438.08 C 322.65 438.45 325.62 436.11 328.97 435.19 C 333.95 435.78 339.16 435.48 343.53 432.75 C 349.52 431.25 355.62 429.77 361.29 427.19 C 363.85 425.96 365.41 423.50 367.49 421.68 C 369.89 420.03 372.74 418.91 374.52 416.49 C 377.44 412.71 379.73 408.48 382.95 404.93 C 384.79 401.92 387.03 398.64 386.67 394.94 C 386.34 390.61 385.80 386.29 385.90 381.94 C 386.21 379.27 384.51 377.08 383.33 374.86 C 383.85 370.17 379.23 367.45 376.48 364.39 C 370.76 360.64 363.60 360.27 357.00 361.30 C 353.23 362.72 350.17 365.55 347.76 368.71 C 345.06 371.54 345.56 376.19 347.73 379.20 C 347.87 381.19 347.38 383.56 348.93 385.15 C 352.18 389.36 360.40 384.98 358.85 379.95 C 357.46 378.15 355.95 376.37 356.45 373.92 C 359.06 374.15 361.83 374.39 364.13 375.78 C 366.38 378.61 367.30 382.06 367.08 385.64 C 366.77 385.95 366.14 386.59 365.83 386.91 C 364.40 389.96 360.79 390.50 357.96 391.60 C 354.82 392.30 351.88 394.81 348.55 393.52 C 343.64 393.17 338.82 392.34 334.11 390.88 C 332.05 389.33 330.35 387.26 327.94 386.23 C 325.93 385.21 323.47 384.88 322.02 382.99 C 320.44 381.21 318.59 379.56 316.15 379.22 C 313.42 379.01 311.79 376.73 309.94 375.04 C 307.48 373.02 307.35 369.56 305.65 367.03 C 303.83 364.38 301.18 362.28 298.16 361.18 C 294.34 360.47 293.97 355.70 290.55 354.27 C 287.55 351.55 283.06 352.82 279.97 350.38 C 274.26 346.39 266.85 346.53 260.26 347.61 C 252.62 341.20 241.09 340.61 232.58 345.60 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 120.26 469.76 L 120.47 469.71 C 122.81 469.98 125.73 469.42 127.36 471.55 C 138.79 483.84 153.13 493.82 169.35 498.56 C 189.31 504.69 210.44 502.95 230.98 505.00 C 237.55 505.54 245.47 506.16 249.84 511.77 C 249.08 512.00 247.56 512.46 246.79 512.69 C 245.11 512.62 243.40 513.39 243.02 515.18 C 242.46 515.32 241.33 515.60 240.76 515.74 C 239.22 515.73 237.11 516.19 237.13 518.14 C 236.64 518.31 235.65 518.65 235.16 518.82 C 231.77 519.72 228.56 521.19 225.72 523.27 C 225.23 523.41 224.26 523.69 223.77 523.83 C 221.97 523.85 219.65 524.15 219.21 526.28 C 218.65 526.38 217.52 526.59 216.95 526.69 C 215.49 526.45 214.54 527.01 214.10 528.38 C 213.49 528.47 212.29 528.66 211.68 528.75 C 209.66 528.81 207.03 528.91 206.27 531.21 C 204.31 531.76 202.38 532.45 200.46 533.13 C 195.15 533.88 190.16 535.92 184.97 537.19 C 157.62 544.40 127.78 546.31 100.85 536.37 C 99.20 535.83 97.51 535.42 95.83 535.00 C 95.44 534.82 94.67 534.48 94.29 534.30 C 92.26 532.86 90.05 531.71 87.68 530.96 C 87.22 530.79 86.32 530.47 85.86 530.30 C 86.03 528.23 83.75 527.59 82.10 527.82 C 81.83 527.65 81.29 527.33 81.02 527.17 C 80.52 526.84 79.50 526.16 79.00 525.82 C 78.76 525.67 78.29 525.35 78.06 525.20 C 77.92 523.57 76.46 522.72 74.94 522.93 C 74.74 522.76 74.35 522.43 74.16 522.26 C 72.69 520.45 70.90 518.95 68.81 517.91 C 68.62 517.75 68.23 517.41 68.04 517.24 C 65.93 514.49 63.56 511.94 60.76 509.88 C 60.61 509.68 60.30 509.26 60.14 509.05 C 60.11 507.57 59.36 506.83 57.89 506.82 C 57.68 506.60 57.28 506.16 57.07 505.94 C 57.30 503.92 56.14 502.07 54.00 502.01 C 53.79 501.74 53.38 501.22 53.18 500.96 C 52.82 500.47 52.10 499.48 51.74 498.99 C 51.61 498.72 51.36 498.19 51.24 497.93 C 50.85 497.46 50.06 496.52 49.67 496.06 C 49.56 495.77 49.34 495.21 49.24 494.92 C 48.85 494.45 48.07 493.52 47.68 493.05 C 47.57 492.74 47.35 492.12 47.24 491.81 C 47.37 490.19 46.76 487.95 44.73 488.16 C 44.41 487.55 43.79 486.32 43.47 485.70 C 44.97 482.60 48.92 482.87 51.78 482.03 C 56.11 480.83 60.50 479.79 65.00 479.49 C 67.26 483.26 69.60 487.05 72.76 490.16 C 70.47 486.40 67.53 483.07 65.51 479.14 C 68.69 478.57 71.87 477.85 75.11 477.70 C 77.40 477.19 78.23 479.72 79.45 481.10 C 79.08 479.91 78.71 478.74 78.35 477.56 C 84.66 476.71 91.07 476.24 97.14 474.16 C 104.62 471.53 112.92 472.93 120.26 469.76 M 109.81 473.32 C 112.62 480.56 114.49 488.18 117.77 495.23 C 118.08 490.83 115.45 486.95 114.40 482.80 C 112.99 479.62 112.89 475.42 109.81 473.32 M 93.56 476.24 C 94.57 479.83 96.27 483.21 96.91 486.91 C 97.70 490.99 98.67 495.19 101.27 498.55 C 102.86 500.52 103.72 503.31 106.23 504.33 C 105.19 500.91 102.42 498.48 100.68 495.46 C 98.53 491.01 98.28 485.96 96.63 481.35 C 95.91 479.50 95.46 477.27 93.56 476.24 M 79.45 481.44 C 80.58 484.70 83.08 487.16 85.23 489.76 C 86.54 491.37 88.24 492.65 90.24 493.27 C 88.59 490.48 85.79 488.70 83.84 486.17 C 82.49 484.50 81.36 482.56 79.45 481.44 M 52.51 483.21 C 53.89 487.85 55.28 492.68 58.23 496.60 C 59.66 498.39 63.09 499.97 64.36 497.18 C 62.64 496.87 60.28 497.65 59.24 495.80 C 55.73 492.29 56.22 486.49 52.51 483.21 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 394.36 474.40 C 396.14 472.66 397.64 470.59 399.74 469.20 C 405.03 470.11 410.27 471.27 415.58 472.08 C 425.31 471.84 434.15 477.13 443.92 476.80 C 444.69 477.45 445.47 478.12 446.25 478.79 C 443.35 484.37 438.60 488.51 434.70 493.32 C 441.30 490.30 444.89 483.36 448.33 477.34 C 452.12 477.77 455.90 478.32 459.69 478.87 C 457.62 482.94 454.63 486.41 452.15 490.21 C 455.35 487.01 457.82 483.19 460.04 479.27 C 463.71 479.71 467.36 480.35 471.04 480.87 C 471.56 481.44 472.09 482.01 472.63 482.59 C 473.18 482.25 474.29 481.58 474.84 481.24 L 475.46 481.59 C 477.62 482.80 479.79 484.01 481.71 485.58 C 481.36 486.11 480.64 487.17 480.28 487.70 C 478.20 489.76 476.64 492.27 475.87 495.10 C 475.71 495.32 475.39 495.77 475.23 495.99 C 474.88 496.49 474.18 497.48 473.83 497.98 C 473.67 498.24 473.35 498.75 473.19 499.00 C 472.84 499.51 472.15 500.51 471.81 501.02 C 471.60 501.26 471.17 501.74 470.96 501.98 C 468.87 502.16 467.65 503.92 467.91 505.95 C 467.70 506.18 467.28 506.63 467.07 506.86 C 465.71 506.87 464.94 507.56 464.77 508.91 C 464.64 509.14 464.37 509.60 464.23 509.83 C 462.18 511.33 460.47 513.20 458.96 515.22 C 458.71 515.37 458.21 515.66 457.96 515.81 C 456.61 515.93 455.91 516.67 455.86 518.04 C 455.64 518.31 455.20 518.85 454.97 519.12 C 453.07 518.97 450.86 520.01 451.28 522.27 C 450.94 522.39 450.26 522.64 449.92 522.77 C 448.41 522.77 447.04 523.72 447.04 525.34 C 446.69 525.43 445.98 525.62 445.63 525.71 C 443.68 525.99 441.25 526.71 441.20 529.10 C 440.71 529.30 439.73 529.70 439.24 529.89 C 436.81 530.49 434.65 531.74 432.77 533.36 C 432.38 533.54 431.60 533.90 431.21 534.09 C 426.28 535.26 421.69 537.46 416.80 538.77 C 393.82 545.34 369.26 544.03 346.17 538.72 C 337.54 536.98 329.35 533.63 320.76 531.79 C 320.27 531.62 319.28 531.30 318.79 531.14 C 317.74 529.03 315.40 528.53 313.25 528.90 C 312.67 528.74 311.53 528.42 310.95 528.26 C 310.41 526.93 309.43 526.44 308.01 526.81 C 307.57 526.67 306.68 526.38 306.24 526.23 C 304.03 524.58 301.49 523.47 298.76 523.00 C 298.39 522.83 297.66 522.48 297.29 522.30 C 295.09 520.67 292.60 519.51 289.93 518.92 C 289.45 518.69 288.51 518.24 288.03 518.01 C 287.48 516.36 285.86 515.64 284.22 515.72 C 283.67 515.59 282.57 515.34 282.02 515.21 C 281.74 513.27 279.83 512.51 278.08 512.94 C 277.37 512.56 275.93 511.79 275.21 511.41 C 275.28 509.28 277.62 508.74 279.15 507.86 C 287.19 503.93 296.31 504.71 304.95 503.66 C 318.70 503.39 332.52 502.90 346.09 500.53 C 364.45 497.23 381.26 487.53 394.36 474.40 M 410.60 482.80 C 409.41 486.92 407.23 490.81 407.01 495.16 C 408.97 492.71 409.46 489.52 410.55 486.65 C 411.94 482.15 413.74 477.79 415.19 473.32 C 412.09 475.40 412.00 479.63 410.60 482.80 M 430.26 477.14 C 427.19 482.21 426.97 488.36 425.00 493.86 C 423.65 497.78 419.85 500.30 418.78 504.36 C 421.24 503.27 422.14 500.54 423.72 498.56 C 426.55 494.94 427.37 490.34 428.30 485.97 C 429.00 482.62 430.54 479.53 431.42 476.23 L 430.26 477.14 M 469.27 489.03 C 467.99 492.99 465.73 498.26 460.63 497.26 C 461.93 499.93 465.42 498.38 466.79 496.59 C 469.75 492.70 471.10 487.89 472.49 483.28 C 470.38 484.42 470.11 487.01 469.27 489.03 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 253.44 513.62 C 255.72 515.66 257.90 517.81 259.98 520.06 C 256.59 527.90 252.55 535.55 250.57 543.91 C 246.91 544.90 243.31 546.16 240.00 548.04 C 240.41 546.32 240.81 544.61 241.22 542.91 C 241.36 542.39 241.62 541.35 241.75 540.83 C 243.96 540.45 244.16 537.96 244.08 536.16 C 244.28 535.58 244.68 534.43 244.87 533.86 C 246.77 533.03 247.36 531.02 247.14 529.11 C 247.29 528.58 247.57 527.53 247.72 527.00 C 249.05 526.44 249.54 525.46 249.18 524.04 C 249.36 523.59 249.74 522.67 249.93 522.22 C 251.61 519.58 252.66 516.63 253.44 513.62 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 263.92 520.15 C 266.62 517.80 269.11 515.23 271.82 512.89 C 272.58 516.02 273.58 519.11 275.00 522.01 C 275.20 522.52 275.60 523.53 275.81 524.04 C 275.43 525.50 275.95 526.47 277.36 526.94 C 277.46 527.53 277.65 528.69 277.75 529.28 C 277.75 531.11 278.30 533.06 280.14 533.85 C 280.33 534.43 280.70 535.59 280.89 536.17 C 280.79 537.96 281.04 540.41 283.23 540.79 C 283.36 541.33 283.63 542.39 283.76 542.92 C 284.18 544.63 284.60 546.35 285.04 548.08 C 281.01 545.82 276.61 544.03 271.93 543.92 C 265.21 543.66 258.31 543.51 251.84 545.62 C 252.46 537.18 257.29 529.90 260.26 522.16 C 260.84 522.02 262.00 521.75 262.58 521.61 L 262.94 521.24 C 263.18 520.97 263.67 520.42 263.92 520.15 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 260.85 545.07 C 268.66 544.85 277.29 544.16 284.00 548.97 C 286.66 551.11 288.96 555.01 287.22 558.39 C 285.95 561.79 284.68 566.46 287.87 569.20 L 288.87 570.25 C 285.28 571.24 281.60 570.20 277.97 570.38 C 271.70 570.53 265.24 571.98 259.15 569.86 C 258.12 567.25 258.25 563.71 260.93 562.15 C 268.78 557.74 278.22 561.25 286.51 559.03 C 277.48 558.56 268.02 557.67 259.41 561.07 C 261.16 557.18 265.86 553.68 264.35 549.03 C 264.00 548.57 263.29 547.64 262.94 547.18 C 262.25 546.46 261.55 545.76 260.85 545.07 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 240.98 548.96 C 244.19 546.84 248.39 544.62 252.14 546.80 C 255.36 546.26 259.47 544.81 261.81 548.00 L 260.47 548.99 C 259.77 552.35 263.15 556.68 258.94 558.83 C 251.56 558.30 244.15 558.77 236.78 558.06 C 237.16 554.71 238.05 551.02 240.98 548.96 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 238.73 559.76 C 245.17 559.72 251.62 559.61 258.05 560.11 C 257.13 563.68 256.56 567.43 257.76 571.03 C 250.80 570.53 243.81 569.96 236.88 571.03 C 236.92 570.55 237.00 569.58 237.05 569.10 C 237.38 568.60 238.05 567.61 238.38 567.11 C 239.39 564.78 238.88 562.20 238.73 559.76 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 231.75 574.09 C 239.56 570.70 248.21 571.59 256.45 572.18 C 257.18 573.55 257.97 574.92 258.99 576.12 C 259.17 576.35 259.54 576.82 259.72 577.06 C 259.73 578.52 260.63 579.79 262.13 580.09 C 262.28 580.30 262.58 580.74 262.73 580.95 L 262.84 580.08 C 264.33 579.81 265.20 578.52 265.25 577.07 C 265.45 576.82 265.84 576.32 266.03 576.07 C 267.02 574.89 267.78 573.55 268.52 572.22 C 276.79 571.58 285.54 570.65 293.34 574.18 C 293.49 574.33 293.79 574.62 293.94 574.77 C 294.47 576.72 295.09 578.71 294.93 580.77 C 294.19 582.31 292.37 581.90 290.99 581.90 C 283.69 581.35 276.32 579.81 269.02 580.88 C 265.86 581.17 263.52 583.43 262.22 586.19 C 262.17 584.69 262.10 583.18 262.05 581.70 C 261.64 581.93 260.84 582.40 260.43 582.64 C 253.30 578.81 244.98 581.06 237.37 581.61 C 234.89 581.92 232.40 581.94 229.91 581.89 C 229.74 579.45 230.14 577.03 231.02 574.77 C 231.20 574.60 231.57 574.26 231.75 574.09 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 240.39 582.42 C 244.22 581.79 248.13 581.83 252.00 581.77 C 254.93 581.84 258.41 581.96 260.43 584.43 C 260.97 586.48 260.99 588.62 261.19 590.73 C 253.08 596.83 242.60 597.63 232.91 599.13 C 233.67 597.01 234.37 594.87 235.07 592.74 C 235.25 592.39 235.61 591.70 235.79 591.36 C 236.95 589.40 237.82 587.29 238.30 585.06 C 238.65 583.93 238.91 582.47 240.39 582.42 Z" />
-                        <path fill="#d91023" opacity="1.00"
-                            d=" M 264.51 584.44 C 266.84 581.78 270.71 581.78 273.97 581.74 C 277.85 581.87 281.77 581.84 285.60 582.50 C 286.87 585.42 287.19 588.73 289.15 591.36 C 289.34 591.71 289.73 592.40 289.92 592.75 C 290.63 594.88 291.34 597.01 292.11 599.13 C 284.54 598.05 276.84 597.10 269.70 594.24 C 267.11 593.29 265.03 591.45 263.08 589.56 C 263.51 587.84 263.77 586.05 264.51 584.44 Z" />
-                    </g>
-                    <g id="#2b2600a2">
-                        <path fill="#2b2600" opacity="0.64"
-                            d=" M 420.94 102.15 C 422.71 99.97 424.87 98.16 427.35 96.84 C 425.58 99.02 423.44 100.86 420.94 102.15 Z" />
-                    </g>
-                    <g id="#373000b5">
-                        <path fill="#373000" opacity="0.71"
-                            d=" M 98.76 97.85 C 100.82 98.91 102.65 100.37 104.11 102.18 C 102.05 101.10 100.24 99.64 98.76 97.85 Z" />
-                        <path fill="#373000" opacity="0.71"
-                            d=" M 115.77 111.85 C 117.85 112.93 119.69 114.39 121.17 116.22 C 119.10 115.12 117.25 113.67 115.77 111.85 Z" />
-                        <path fill="#373000" opacity="0.71"
-                            d=" M 43.69 119.79 C 45.76 120.88 47.68 122.28 49.10 124.16 C 47.02 123.07 45.16 121.63 43.69 119.79 Z" />
-                    </g>
-                    <g id="#008e47fe">
-                        <path fill="#008e47" opacity="1.00"
-                            d=" M 158.10 100.75 C 159.81 102.86 161.46 105.02 163.12 107.18 C 162.87 107.86 162.63 108.55 162.39 109.23 C 164.40 109.81 166.50 110.40 167.98 111.99 C 170.79 114.80 174.34 116.63 177.62 118.81 C 176.89 118.91 175.44 119.11 174.71 119.21 L 173.86 119.09 C 172.43 117.72 171.11 116.23 169.79 114.75 C 168.54 115.19 167.30 115.63 166.06 116.06 C 165.59 114.49 165.13 112.92 164.67 111.35 C 162.83 110.97 160.98 110.61 159.17 110.11 L 158.82 108.98 C 160.59 108.49 160.51 106.14 159.24 105.15 C 158.89 104.65 158.20 103.64 157.86 103.14 C 157.92 102.54 158.04 101.35 158.10 100.75 Z" />
-                        <path fill="#008e47" opacity="1.00"
-                            d=" M 225.38 132.73 L 227.28 132.95 C 227.72 133.17 228.59 133.62 229.03 133.84 C 230.24 134.35 231.49 134.76 232.73 135.19 C 232.53 136.33 232.33 137.46 232.18 138.61 L 232.88 138.96 C 233.42 139.20 234.51 139.67 235.05 139.91 C 235.23 140.21 235.58 140.82 235.76 141.12 C 235.52 142.23 235.23 143.33 235.00 144.44 L 235.50 144.77 C 236.03 145.11 237.08 145.78 237.61 146.11 C 236.87 147.43 236.15 148.77 235.43 150.10 C 234.71 147.50 234.17 144.86 233.79 142.20 C 233.43 142.28 232.72 142.43 232.36 142.51 C 230.76 138.76 227.76 135.96 225.38 132.73 M 230.30 136.32 C 230.84 136.84 230.84 136.84 230.30 136.32 Z" />
-                    </g>
-                    <g id="#00994dfe">
-                        <path fill="#00994d" opacity="1.00"
-                            d=" M 160.38 101.34 C 161.91 101.40 163.41 101.80 164.95 101.89 C 166.07 102.25 167.18 102.63 168.29 103.04 C 166.90 105.19 167.44 108.51 170.59 107.93 C 171.21 108.13 172.45 108.53 173.07 108.73 C 173.02 110.63 172.96 112.52 172.85 114.42 C 172.08 113.09 171.38 111.73 170.70 110.36 C 167.12 111.98 165.58 107.24 165.66 104.48 C 164.88 104.81 164.13 105.21 163.35 105.52 C 162.37 104.12 161.12 102.87 160.38 101.34 Z" />
-                        <path fill="#00994d" opacity="1.00"
-                            d=" M 322.57 155.40 C 325.85 154.33 329.19 153.46 332.58 152.85 C 332.17 153.40 331.35 154.50 330.94 155.05 C 330.41 155.25 329.34 155.64 328.81 155.84 C 327.30 156.68 326.20 158.01 325.05 159.25 C 322.97 158.57 320.85 157.83 318.63 157.98 L 317.93 158.71 C 317.47 159.20 316.55 160.17 316.09 160.66 L 315.84 160.90 C 314.80 160.42 313.75 159.99 312.68 159.60 C 312.43 159.73 311.94 160.00 311.69 160.14 C 309.44 161.29 306.88 161.17 304.43 161.18 C 306.66 160.21 308.94 159.33 311.29 158.66 L 311.17 157.82 C 308.80 158.43 306.33 158.91 303.94 158.15 L 304.06 156.71 C 306.08 156.67 308.11 156.63 310.14 156.71 C 311.66 157.05 313.15 157.56 314.64 158.03 C 314.46 157.53 314.10 156.52 313.92 156.02 C 317.43 155.81 320.98 155.91 324.35 157.01 C 323.91 156.61 323.02 155.81 322.57 155.40 Z" />
-                    </g>
-                    <g id="#312c00b2">
-                        <path fill="#312c00" opacity="0.70"
-                            d=" M 104.98 103.00 C 106.85 103.03 109.08 104.03 108.75 106.27 C 107.02 105.83 105.57 104.73 104.98 103.00 Z" />
-                        <path fill="#312c00" opacity="0.70"
-                            d=" M 33.15 110.85 C 34.88 111.17 37.01 112.08 36.67 114.23 C 35.07 113.69 33.13 112.83 33.15 110.85 Z" />
-                    </g>
-                    <g id="#0011089e">
-                        <path fill="#001108" opacity="0.62"
-                            d=" M 168.29 103.04 L 168.66 103.16 C 168.98 104.32 169.29 105.48 169.60 106.65 C 169.84 106.97 170.34 107.61 170.59 107.93 C 167.44 108.51 166.90 105.19 168.29 103.04 Z" />
-                    </g>
-                    <g id="#00140aa6">
-                        <path fill="#00140a" opacity="0.65"
-                            d=" M 356.35 103.18 L 356.71 103.05 C 358.19 105.24 357.46 108.62 354.29 107.83 C 354.57 107.54 355.13 106.97 355.41 106.68 C 355.71 105.51 356.02 104.35 356.35 103.18 Z" />
-                    </g>
-                    <g id="#2d2800ac">
-                        <path fill="#2d2800" opacity="0.67"
-                            d=" M 416.25 106.29 C 415.92 104.05 418.13 103.03 420.02 103.02 C 419.39 104.72 417.99 105.86 416.25 106.29 Z" />
-                    </g>
-                    <g id="#001e0fd7">
-                        <path fill="#001e0f" opacity="0.84"
-                            d=" M 159.24 105.15 C 160.51 106.14 160.59 108.49 158.82 108.98 C 158.47 107.68 158.61 106.40 159.24 105.15 Z" />
-                    </g>
-                    <g id="#001f10d6">
-                        <path fill="#001f10" opacity="0.84"
-                            d=" M 366.25 108.93 C 364.55 108.24 364.18 106.07 365.71 104.98 C 366.22 106.24 366.40 107.56 366.25 108.93 Z" />
-                    </g>
-                    <g id="#302a00ad">
-                        <path fill="#302a00" opacity="0.68"
-                            d=" M 109.75 106.83 C 111.87 107.86 113.64 109.42 115.12 111.23 C 113.03 110.16 111.22 108.66 109.75 106.83 Z" />
-                    </g>
-                    <g id="#00a151ff">
-                        <path fill="#00a151" opacity="1.00"
-                            d=" M 318.42 115.13 C 319.70 112.44 320.72 109.62 321.65 106.78 C 322.45 109.15 323.27 111.51 324.08 113.88 C 323.01 113.65 321.95 113.42 320.90 113.19 C 323.96 115.17 325.58 118.36 326.16 121.89 C 325.10 121.63 324.04 121.38 322.99 121.12 C 323.96 122.18 324.94 123.23 325.93 124.28 C 326.01 127.01 326.00 129.75 325.89 132.48 C 324.97 131.23 324.08 129.96 323.20 128.69 C 323.94 127.90 324.64 127.07 325.30 126.22 C 324.15 124.63 322.78 123.23 321.44 121.81 C 322.04 120.05 322.55 118.25 323.00 116.45 C 322.21 116.35 320.63 116.15 319.84 116.05 C 319.48 115.82 318.77 115.36 318.42 115.13 Z" />
-                        <path fill="#00a151" opacity="1.00"
-                            d=" M 275.61 247.78 C 277.74 247.46 279.87 247.12 282.02 246.88 C 282.50 247.16 283.47 247.73 283.95 248.01 L 284.16 248.82 C 281.29 248.64 278.46 248.14 275.61 247.78 Z" />
-                    </g>
-                    <g id="#001c0db0">
-                        <path fill="#001c0d" opacity="0.69"
-                            d=" M 343.62 109.92 C 343.48 108.55 344.03 107.56 345.26 106.97 C 345.55 108.45 345.01 109.43 343.62 109.92 Z" />
-                    </g>
-                    <g id="#2b2600a7">
-                        <path fill="#2b2600" opacity="0.65"
-                            d=" M 409.94 111.20 C 411.42 109.41 413.17 107.83 415.29 106.83 C 413.81 108.64 412.02 110.14 409.94 111.20 Z" />
-                    </g>
-                    <g id="#008945ff">
-                        <path fill="#008945" opacity="1.00"
-                            d=" M 187.43 109.24 C 189.87 107.87 189.06 112.92 187.23 112.58 C 186.47 111.44 186.54 110.32 187.43 109.24 Z" />
-                    </g>
-                    <g id="#00000011">
-                        <path fill="#000000" opacity="0.07"
-                            d=" M 328.74 111.67 C 327.16 112.22 325.66 109.17 327.87 109.08 L 328.72 109.09 C 330.07 109.36 330.00 111.35 328.74 111.67 Z" />
-                    </g>
-                    <g id="#009c4fff">
-                        <path fill="#009c4f" opacity="1.00"
-                            d=" M 336.36 109.09 C 337.67 108.44 338.64 110.73 337.80 111.64 C 336.54 112.14 335.66 109.98 336.36 109.09 Z" />
-                    </g>
-                    <g id="#00140aa0">
-                        <path fill="#00140a" opacity="0.63"
-                            d=" M 180.93 110.07 C 182.77 110.30 183.20 112.31 183.32 113.85 C 181.39 113.72 181.02 111.61 180.93 110.07 Z" />
-                    </g>
-                    <g id="#2d2700ac">
-                        <path fill="#2d2700" opacity="0.67"
-                            d=" M 488.18 114.24 C 488.30 112.21 489.98 111.08 491.87 110.87 C 491.82 112.90 489.88 113.82 488.18 114.24 Z" />
-                    </g>
-                    <g id="#001a0daa">
-                        <path fill="#001a0d" opacity="0.67"
-                            d=" M 340.59 115.73 C 340.83 114.24 341.29 112.21 343.16 112.13 C 343.03 113.66 342.51 115.75 340.59 115.73 Z" />
-                    </g>
-                    <g id="#322c00af">
-                        <path fill="#322c00" opacity="0.69"
-                            d=" M 403.92 116.17 C 405.38 114.35 407.20 112.90 409.27 111.83 C 407.80 113.64 405.99 115.11 403.92 116.17 Z" />
-                        <path fill="#322c00" opacity="0.69"
-                            d=" M 475.87 124.21 C 477.37 122.38 479.20 120.84 481.34 119.78 C 479.84 121.63 477.98 123.13 475.87 124.21 Z" />
-                    </g>
-                    <g id="#00190cc0">
-                        <path fill="#00190c" opacity="0.75"
-                            d=" M 179.78 112.97 C 180.06 113.48 180.63 114.52 180.91 115.03 C 180.63 114.52 180.06 113.48 179.78 112.97 Z" />
-                    </g>
-                    <g id="#00160aba">
-                        <path fill="#00160a" opacity="0.73"
-                            d=" M 343.78 114.96 C 344.14 114.47 344.85 113.48 345.21 112.99 C 344.85 113.48 344.14 114.47 343.78 114.96 Z" />
-                    </g>
-                    <g id="#302900ad">
-                        <path fill="#302900" opacity="0.68"
-                            d=" M 37.69 114.75 C 39.87 115.73 41.59 117.41 43.10 119.22 C 41.01 118.11 39.07 116.70 37.69 114.75 Z" />
-                    </g>
-                    <g id="#00190cbe">
-                        <path fill="#00190c" opacity="0.75"
-                            d=" M 180.91 115.03 C 181.22 115.53 181.83 116.52 182.14 117.02 C 181.83 116.52 181.22 115.53 180.91 115.03 Z" />
-                    </g>
-                    <g id="#008b46fe">
-                        <path fill="#008b46" opacity="1.00"
-                            d=" M 347.02 118.78 C 349.34 117.29 351.70 115.82 354.29 114.81 C 353.65 116.53 352.66 118.22 350.93 119.02 L 350.21 119.13 C 349.41 119.04 347.81 118.87 347.02 118.78 Z" />
-                    </g>
-                    <g id="#1e1a009f">
-                        <path fill="#1e1a00" opacity="0.62"
-                            d=" M 484.64 116.88 C 484.91 115.59 485.71 114.91 487.06 114.82 C 486.88 116.35 486.07 117.03 484.64 116.88 Z" />
-                    </g>
-                    <g id="#002211ca">
-                        <path fill="#002211" opacity="0.79"
-                            d=" M 202.23 118.08 C 202.50 116.68 204.11 116.52 205.13 115.90 C 204.41 116.58 203.69 117.27 202.99 117.96 C 203.73 119.49 204.45 121.04 205.18 122.58 C 205.72 121.11 206.25 119.65 206.79 118.18 C 208.70 118.06 210.35 118.93 210.85 120.87 C 210.36 120.78 209.38 120.61 208.89 120.53 C 209.53 122.59 210.29 124.62 211.23 126.57 C 211.30 130.44 210.88 134.29 210.49 138.14 C 210.85 138.24 211.58 138.43 211.95 138.52 C 210.64 139.99 207.79 141.72 210.10 143.66 C 209.62 143.99 208.67 144.64 208.19 144.97 C 202.98 143.26 198.08 147.26 192.96 146.12 C 195.08 145.69 197.22 145.30 199.36 144.94 C 198.93 144.42 198.07 143.38 197.64 142.86 C 198.85 142.71 200.07 142.56 201.29 142.41 C 202.66 142.93 204.11 142.85 205.54 142.66 C 205.10 141.45 204.60 140.26 204.03 139.11 C 205.23 139.90 206.48 140.60 207.73 141.31 C 207.19 139.47 206.58 137.64 205.92 135.84 C 206.52 134.88 207.13 133.92 207.74 132.97 C 208.97 134.13 207.24 135.26 206.82 136.36 C 207.45 137.32 208.10 138.27 208.75 139.22 C 209.33 134.43 211.35 128.54 207.59 124.54 C 207.96 124.45 208.70 124.27 209.07 124.18 C 208.68 122.37 208.29 120.57 207.90 118.76 C 206.89 121.27 203.94 124.12 206.25 126.77 L 206.51 127.30 C 206.07 127.00 205.17 126.42 204.72 126.13 C 204.16 125.19 203.60 124.26 203.05 123.33 C 203.25 122.67 203.44 122.00 203.62 121.34 C 203.12 120.26 202.60 119.20 202.23 118.08 M 206.10 142.14 C 206.64 142.67 206.64 142.67 206.10 142.14 Z" />
-                    </g>
-                    <g id="#322c00b2">
-                        <path fill="#322c00" opacity="0.70"
-                            d=" M 122.00 117.04 C 123.86 117.02 126.12 118.03 125.73 120.26 C 124.01 119.84 122.61 118.73 122.00 117.04 Z" />
-                    </g>
-                    <g id="#002f18e4">
-                        <path fill="#002f18" opacity="0.89"
-                            d=" M 194.90 117.05 C 196.37 117.38 196.76 119.47 195.13 119.90 C 195.07 119.19 194.96 117.77 194.90 117.05 Z" />
-                    </g>
-                    <g id="#002e17e3">
-                        <path fill="#002e17" opacity="0.89"
-                            d=" M 329.87 119.90 C 328.33 119.49 328.55 117.52 329.93 117.07 C 329.91 117.77 329.89 119.19 329.87 119.90 Z" />
-                    </g>
-                    <g id="#2f2800ac">
-                        <path fill="#2f2800" opacity="0.67"
-                            d=" M 399.25 120.28 C 398.95 118.04 401.15 117.04 403.04 117.00 C 402.42 118.71 401.00 119.85 399.25 120.28 Z" />
-                        <path fill="#2f2800" opacity="0.67"
-                            d=" M 471.25 128.32 C 470.93 126.08 473.13 125.07 475.01 125.03 C 474.28 126.62 473.06 128.05 471.25 128.32 Z" />
-                    </g>
-                    <g id="#373100b5">
-                        <path fill="#373100" opacity="0.71"
-                            d=" M 482.21 119.23 C 481.81 117.97 483.38 116.18 484.39 117.66 C 483.84 118.05 482.75 118.83 482.21 119.23 Z" />
-                    </g>
-                    <g id="#008241fc">
-                        <path fill="#008241" opacity="1.00"
-                            d=" M 206.25 126.77 C 203.94 124.12 206.89 121.27 207.90 118.76 C 208.29 120.57 208.68 122.37 209.07 124.18 C 208.70 124.27 207.96 124.45 207.59 124.54 C 211.35 128.54 209.33 134.43 208.75 139.22 C 208.10 138.27 207.45 137.32 206.82 136.36 C 207.24 135.26 208.97 134.13 207.74 132.97 C 207.29 132.69 206.37 132.13 205.91 131.85 C 206.43 130.66 207.28 129.30 206.84 127.97 L 206.51 127.30 L 206.25 126.77 Z" />
-                    </g>
-                    <g id="#008442fc">
-                        <path fill="#008442" opacity="1.00"
-                            d=" M 313.88 121.34 C 314.44 120.96 315.55 120.21 316.10 119.83 C 315.53 122.17 314.70 124.45 313.61 126.60 C 313.91 128.57 313.94 130.57 313.41 132.51 C 313.92 134.84 314.41 137.20 314.47 139.60 C 313.67 138.74 312.87 137.89 312.06 137.05 C 312.19 135.90 312.29 134.75 312.37 133.59 L 310.96 132.67 C 310.86 132.47 310.66 132.06 310.55 131.86 C 311.10 130.59 311.78 129.36 312.01 127.98 L 311.14 127.03 C 310.84 126.55 310.24 125.59 309.94 125.11 C 310.45 124.84 311.48 124.30 311.99 124.03 C 312.63 123.14 313.27 122.25 313.88 121.34 Z" />
-                    </g>
-                    <g id="#008945fd">
-                        <path fill="#008945" opacity="1.00"
-                            d=" M 317.25 119.49 C 318.37 121.51 319.40 123.59 320.34 125.71 C 319.69 126.04 318.39 126.70 317.74 127.04 C 317.75 128.40 318.40 129.62 318.89 130.86 C 318.05 131.84 317.21 132.82 316.38 133.79 C 317.11 134.83 317.85 135.87 318.59 136.91 C 318.18 137.56 317.37 138.87 316.96 139.52 C 315.45 136.58 314.68 133.04 316.76 130.17 C 316.27 130.10 315.30 129.96 314.81 129.89 C 315.34 127.78 316.44 125.90 317.99 124.38 C 317.50 124.29 316.51 124.11 316.02 124.02 C 316.43 122.51 316.83 120.99 317.25 119.49 Z" />
-                    </g>
-                    <g id="#312b00ae">
-                        <path fill="#312b00" opacity="0.68"
-                            d=" M 126.68 120.79 C 128.80 121.80 130.56 123.37 132.05 125.17 C 129.96 124.10 128.15 122.61 126.68 120.79 Z" />
-                        <path fill="#312b00" opacity="0.68"
-                            d=" M 54.69 128.80 C 56.83 129.82 58.62 131.40 60.11 133.22 C 58.01 132.14 56.18 130.63 54.69 128.80 Z" />
-                        <path fill="#312b00" opacity="0.68"
-                            d=" M 143.68 134.78 C 145.81 135.82 147.61 137.38 149.11 139.21 C 147.00 138.12 145.16 136.62 143.68 134.78 Z" />
-                    </g>
-                    <g id="#00180ca1">
-                        <path fill="#00180c" opacity="0.63"
-                            d=" M 161.42 120.90 C 163.40 122.21 162.89 124.82 163.28 126.86 C 165.59 126.94 168.07 126.51 170.18 127.71 C 167.57 127.82 164.95 127.80 162.35 127.68 C 162.05 125.41 161.76 123.15 161.42 120.90 Z" />
-                    </g>
-                    <g id="#2c2700a8">
-                        <path fill="#2c2700" opacity="0.66"
-                            d=" M 392.92 125.23 C 394.40 123.42 396.17 121.84 398.30 120.82 C 396.81 122.63 395.00 124.15 392.92 125.23 Z" />
-                    </g>
-                    <g id="#009249fd">
-                        <path fill="#009249" opacity="1.00"
-                            d=" M 335.86 123.73 C 336.87 122.96 337.98 122.31 339.08 121.67 C 338.79 122.80 338.45 123.92 338.06 125.02 C 337.87 125.29 337.48 125.81 337.29 126.07 C 336.94 126.58 336.26 127.58 335.91 128.09 C 335.30 128.75 334.69 129.41 334.09 130.08 C 333.06 130.72 331.98 131.29 330.91 131.84 C 331.72 129.75 333.20 128.03 334.21 126.04 C 334.75 125.26 335.30 124.49 335.86 123.73 Z" />
-                    </g>
-                    <g id="#000d068e">
-                        <path fill="#000d06" opacity="0.56"
-                            d=" M 362.41 122.49 L 363.09 121.79 C 362.98 123.77 362.88 125.75 362.75 127.73 C 360.14 127.79 357.53 127.77 354.92 127.66 C 357.02 126.40 359.53 126.92 361.85 126.83 C 362.02 125.38 362.17 123.93 362.41 122.49 Z" />
-                    </g>
-                    <g id="#00944afd">
-                        <path fill="#00944a" opacity="1.00"
-                            d=" M 186.82 122.86 C 187.39 123.11 188.52 123.61 189.09 123.86 C 189.70 124.54 190.29 125.24 190.88 125.95 C 191.24 126.44 191.96 127.43 192.32 127.92 C 192.50 128.31 192.86 129.08 193.04 129.47 C 193.40 130.23 193.74 131.01 194.09 131.79 C 193.04 131.24 191.99 130.70 190.96 130.12 C 190.32 129.43 189.69 128.74 189.06 128.05 C 188.69 127.57 187.94 126.60 187.57 126.12 C 187.40 125.85 187.07 125.31 186.91 125.05 C 186.89 124.50 186.85 123.41 186.82 122.86 Z" />
-                    </g>
-                    <g id="#042c14e1">
-                        <path fill="#042c14" opacity="0.88"
-                            d=" M 211.98 123.20 C 213.20 123.75 214.44 124.29 215.67 124.83 C 214.89 126.58 213.30 128.29 214.04 130.33 C 214.56 129.80 215.60 128.74 216.11 128.21 C 218.40 127.73 219.51 130.49 221.01 131.74 C 223.30 129.99 225.62 130.89 227.28 132.95 L 225.38 132.73 C 227.76 135.96 230.76 138.76 232.36 142.51 C 232.72 142.43 233.43 142.28 233.79 142.20 C 234.17 144.86 234.71 147.50 235.43 150.10 C 236.15 148.77 236.87 147.43 237.61 146.11 C 237.49 148.58 236.58 150.90 235.82 153.22 C 239.62 154.28 243.64 154.45 247.37 152.99 C 247.05 152.45 246.42 151.38 246.10 150.84 C 247.13 151.27 248.17 151.68 249.22 152.08 C 248.44 149.08 247.57 145.78 244.38 144.53 C 244.66 144.12 245.21 143.30 245.49 142.89 C 244.28 141.74 243.08 140.59 241.88 139.44 C 240.96 137.36 239.69 135.46 238.23 133.72 C 238.06 135.98 237.96 138.25 237.65 140.50 C 236.97 141.95 236.23 143.36 235.50 144.77 L 235.00 144.44 C 235.23 143.33 235.52 142.23 235.76 141.12 C 235.58 140.82 235.23 140.21 235.05 139.91 C 235.56 140.06 236.59 140.35 237.11 140.50 C 237.10 137.67 237.09 134.83 237.20 132.00 C 238.64 132.38 240.04 132.93 241.25 133.82 L 239.56 133.76 C 241.07 135.71 242.72 137.54 244.46 139.29 C 244.77 138.95 245.39 138.28 245.70 137.95 C 245.69 140.55 246.04 143.28 248.59 144.61 C 249.12 147.09 249.92 149.50 251.11 151.75 C 246.03 154.18 240.77 156.24 235.41 158.00 C 235.32 157.60 235.14 156.79 235.05 156.39 C 234.83 155.29 234.56 154.21 234.25 153.14 C 233.86 152.23 233.44 151.36 232.98 150.50 C 234.21 149.15 233.41 147.26 232.25 146.19 C 231.61 147.07 231.17 148.05 230.95 149.12 L 230.18 148.42 C 230.35 147.59 230.54 146.77 230.74 145.95 C 230.30 145.72 229.43 145.27 228.99 145.04 C 229.77 145.09 231.33 145.18 232.11 145.23 C 230.43 142.31 229.46 138.14 225.55 137.57 C 225.94 138.21 226.70 139.49 227.08 140.14 C 227.13 141.45 227.18 142.77 227.23 144.09 C 226.35 143.14 225.48 142.17 224.62 141.20 C 224.77 142.00 225.08 143.60 225.23 144.41 C 223.97 142.87 223.47 140.92 225.88 140.28 C 224.96 139.35 224.04 138.41 223.12 137.48 C 223.42 136.27 223.72 135.06 224.03 133.85 C 222.23 133.13 220.43 132.43 218.60 131.79 C 219.39 133.13 220.32 134.37 221.40 135.49 C 222.22 139.60 223.00 143.72 223.79 147.84 C 223.45 148.47 223.13 149.11 222.82 149.76 C 222.62 150.21 222.20 151.10 221.99 151.54 C 223.48 152.17 224.97 152.81 226.48 153.41 C 225.50 153.78 224.51 154.10 223.52 154.38 C 222.01 153.78 220.54 153.12 219.06 152.48 C 219.56 152.24 220.55 151.76 221.05 151.53 L 220.82 150.80 C 220.56 149.47 219.62 148.40 218.45 147.78 L 219.99 148.03 C 219.75 147.01 219.52 145.98 219.28 144.96 C 220.10 145.99 221.00 146.97 221.90 147.93 C 221.90 145.00 221.20 142.16 219.81 139.57 C 220.18 137.76 219.80 135.98 218.04 135.04 C 217.71 136.46 217.41 137.89 217.13 139.33 C 217.10 138.81 217.04 137.76 217.00 137.24 C 215.65 136.08 214.27 134.95 212.95 133.76 C 212.91 134.37 212.85 135.60 212.81 136.21 C 212.56 135.33 212.29 134.45 212.02 133.58 C 212.67 133.25 213.96 132.58 214.60 132.24 C 213.23 130.11 212.46 127.67 214.27 125.52 C 213.49 124.76 212.71 124.00 211.98 123.20 M 216.49 129.56 C 215.87 131.47 215.32 133.40 214.80 135.34 C 215.94 134.84 217.07 134.34 218.21 133.83 C 217.78 132.35 217.21 130.92 216.49 129.56 M 225.10 135.18 C 223.42 135.45 224.42 137.82 225.84 137.25 C 227.48 136.97 226.41 134.73 225.10 135.18 M 236.30 154.50 C 235.25 155.98 237.96 157.02 238.83 155.84 C 239.73 154.42 237.15 153.49 236.30 154.50 Z" />
-                    </g>
-                    <g id="#002614c7">
-                        <path fill="#002614" opacity="0.78"
-                            d=" M 310.07 124.32 C 310.55 124.25 311.51 124.10 311.99 124.03 C 311.48 124.30 310.45 124.84 309.94 125.11 L 310.07 124.32 Z" />
-                    </g>
-                    <g id="#322c00b1">
-                        <path fill="#322c00" opacity="0.69"
-                            d=" M 49.94 125.16 C 51.89 124.70 54.04 126.13 53.74 128.27 C 52.08 127.79 50.72 126.71 49.94 125.16 Z" />
-                    </g>
-                    <g id="#002512be">
-                        <path fill="#002512" opacity="0.75"
-                            d=" M 199.91 125.83 L 200.65 125.23 C 201.39 126.29 202.21 127.30 202.92 128.39 C 202.48 129.36 201.88 130.24 201.30 131.14 C 201.45 130.28 201.59 129.42 201.72 128.56 C 200.99 127.74 200.18 126.93 199.91 125.83 Z" />
-                    </g>
-                    <g id="#373000b6">
-                        <path fill="#373000" opacity="0.71"
-                            d=" M 132.72 125.81 C 134.80 126.87 136.63 128.32 138.09 130.15 C 136.02 129.08 134.19 127.62 132.72 125.81 Z" />
-                        <path fill="#373000" opacity="0.71"
-                            d=" M 60.72 133.82 C 62.82 134.88 64.67 136.35 66.13 138.19 C 64.06 137.10 62.21 135.63 60.72 133.82 Z" />
-                        <path fill="#373000" opacity="0.71"
-                            d=" M 149.76 139.85 C 151.83 140.92 153.77 142.28 155.10 144.24 C 153.08 143.09 151.23 141.66 149.76 139.85 Z" />
-                    </g>
-                    <g id="#002a15c7">
-                        <path fill="#002a15" opacity="0.78"
-                            d=" M 187.57 126.12 C 187.94 126.60 188.69 127.57 189.06 128.05 C 188.69 127.57 187.94 126.60 187.57 126.12 Z" />
-                    </g>
-                    <g id="#001c0eaf">
-                        <path fill="#001c0e" opacity="0.69"
-                            d=" M 190.88 125.95 C 191.24 126.44 191.96 127.43 192.32 127.92 C 191.96 127.43 191.24 126.44 190.88 125.95 Z" />
-                    </g>
-                    <g id="#002512bf">
-                        <path fill="#002512" opacity="0.75"
-                            d=" M 335.91 128.09 C 336.26 127.58 336.94 126.58 337.29 126.07 C 336.94 126.58 336.26 127.58 335.91 128.09 Z" />
-                    </g>
-                    <g id="#322b00b0">
-                        <path fill="#322b00" opacity="0.69"
-                            d=" M 386.92 130.25 C 388.33 128.35 390.18 126.87 392.30 125.81 C 390.78 127.60 389.01 129.17 386.92 130.25 Z" />
-                        <path fill="#322b00" opacity="0.69"
-                            d=" M 458.90 138.17 C 460.40 136.37 462.21 134.85 464.32 133.79 C 462.83 135.61 461.01 137.12 458.90 138.17 Z" />
-                    </g>
-                    <g id="#002613df">
-                        <path fill="#002613" opacity="0.87"
-                            d=" M 311.14 127.03 L 312.01 127.98 C 311.78 129.36 311.10 130.59 310.55 131.86 C 310.66 132.06 310.86 132.47 310.96 132.67 C 310.83 133.26 310.58 134.44 310.45 135.03 C 309.75 133.15 309.07 131.26 308.37 129.38 C 307.49 131.01 306.91 132.77 307.40 134.62 C 305.62 135.72 304.56 137.45 305.28 139.56 C 304.85 140.45 304.40 141.34 303.98 142.24 C 302.77 144.28 303.21 146.53 304.02 148.62 L 304.13 149.22 C 304.18 149.50 304.28 150.07 304.33 150.35 C 305.81 149.97 307.24 149.40 308.63 148.75 L 308.85 148.64 L 308.91 148.76 C 308.41 149.35 307.42 150.53 306.92 151.11 C 307.92 152.34 309.03 153.75 310.83 153.35 C 309.30 154.77 307.79 153.41 306.49 152.46 L 305.92 152.42 C 305.28 152.35 303.98 152.22 303.33 152.16 C 303.04 151.50 302.44 150.20 302.15 149.55 C 301.86 148.95 301.56 148.37 301.25 147.79 C 302.09 143.72 302.66 139.59 303.66 135.55 C 304.63 134.32 305.56 133.05 306.45 131.76 L 304.38 131.67 C 305.31 130.52 306.05 129.17 307.25 128.25 C 308.97 127.20 310.00 129.35 310.97 130.33 C 311.04 129.23 311.10 128.13 311.14 127.03 Z" />
-                    </g>
-                    <g id="#002512ae">
-                        <path fill="#002512" opacity="0.68"
-                            d=" M 318.89 130.86 C 318.40 129.62 317.75 128.40 317.74 127.04 C 318.52 128.03 319.32 129.02 319.94 130.14 C 319.41 131.38 318.69 132.53 318.02 133.70 C 318.28 134.27 318.82 135.40 319.08 135.96 C 318.96 136.20 318.71 136.67 318.59 136.91 C 317.85 135.87 317.11 134.83 316.38 133.79 C 317.21 132.82 318.05 131.84 318.89 130.86 Z" />
-                    </g>
-                    <g id="#001a0d9e">
-                        <path fill="#001a0d" opacity="0.62"
-                            d=" M 205.91 131.85 C 203.91 130.95 205.11 128.35 206.84 127.97 C 207.28 129.30 206.43 130.66 205.91 131.85 Z" />
-                    </g>
-                    <g id="#1e1b00a1">
-                        <path fill="#1e1b00" opacity="0.63"
-                            d=" M 467.68 130.84 C 467.95 129.63 468.70 128.92 469.91 128.71 C 470.00 130.29 469.25 131.00 467.68 130.84 Z" />
-                    </g>
-                    <g id="#00361bd6">
-                        <path fill="#00361b" opacity="0.84"
-                            d=" M 170.72 130.42 C 173.07 130.91 175.42 130.31 177.77 130.15 C 178.65 131.00 179.42 131.95 180.22 132.88 C 179.13 132.64 178.05 132.41 176.97 132.18 C 176.72 131.84 176.21 131.14 175.95 130.79 L 175.26 131.06 C 175.47 131.38 175.89 132.02 176.11 132.34 C 174.18 132.49 172.25 132.33 170.33 132.22 C 170.23 132.92 170.03 134.32 169.93 135.02 C 167.83 133.66 169.63 131.73 170.72 130.42 Z" />
-                    </g>
-                    <g id="#004824ff">
-                        <path fill="#004824" opacity="1.00"
-                            d=" M 300.10 131.05 C 301.50 129.72 302.78 131.21 303.89 132.09 C 303.05 132.79 302.20 133.46 301.35 134.15 C 301.57 135.64 301.69 137.14 301.66 138.65 C 300.96 137.13 300.42 135.40 298.77 134.64 C 299.12 135.81 299.48 136.97 299.87 138.13 C 299.17 138.09 297.77 138.01 297.07 137.97 C 296.21 139.44 294.45 140.90 295.62 142.76 C 294.57 143.35 293.51 143.94 292.45 144.53 C 291.90 146.56 291.39 148.65 291.64 150.78 C 291.25 151.53 290.90 152.30 290.57 153.08 C 290.39 154.14 290.24 155.22 290.11 156.29 C 289.51 156.54 288.30 157.04 287.70 157.29 C 280.03 154.72 272.38 151.67 265.72 147.01 C 267.76 147.89 269.79 148.79 271.82 149.70 C 272.56 148.39 273.34 147.10 274.14 145.83 C 273.77 144.48 273.41 143.14 273.07 141.79 C 274.43 141.54 275.79 141.29 277.16 141.04 C 276.22 141.55 275.28 142.06 274.33 142.55 C 274.55 144.10 275.30 145.82 274.15 147.20 C 273.66 148.28 272.26 150.03 274.15 150.76 C 275.41 148.87 275.72 146.58 276.24 144.41 C 278.78 143.16 279.12 140.48 279.18 137.93 C 279.62 138.16 280.49 138.63 280.93 138.86 C 282.05 137.53 283.18 136.20 284.29 134.85 C 281.86 135.61 279.26 136.12 277.17 137.65 C 276.82 137.89 276.12 138.37 275.77 138.61 C 276.45 137.65 276.71 136.01 278.15 135.96 C 281.73 135.59 284.24 132.63 287.74 132.04 C 287.79 134.90 287.75 137.75 287.73 140.61 C 288.26 140.43 289.33 140.08 289.87 139.90 C 289.74 140.20 289.48 140.79 289.35 141.09 C 289.56 142.19 289.83 143.28 290.05 144.38 L 289.47 144.78 C 288.99 143.38 288.43 142.00 287.90 140.62 C 286.48 141.01 285.04 141.40 283.62 141.79 C 283.45 142.86 283.25 143.93 283.01 144.99 C 282.95 143.74 282.86 142.50 282.77 141.25 C 284.19 140.85 285.63 140.46 287.07 140.07 C 286.99 137.93 286.91 135.80 286.81 133.68 C 285.76 135.06 284.73 136.45 283.72 137.85 C 284.25 138.04 285.30 138.40 285.82 138.59 C 283.25 139.69 280.85 141.18 279.14 143.45 C 279.59 143.70 280.49 144.18 280.93 144.43 C 277.73 145.74 276.71 149.06 275.80 152.08 C 276.78 151.64 277.76 151.18 278.73 150.70 C 278.39 151.28 277.71 152.44 277.37 153.01 C 280.15 153.87 283.05 154.49 285.98 154.16 C 284.95 157.77 291.43 155.69 287.84 153.60 C 288.18 153.43 288.85 153.08 289.19 152.91 C 288.54 150.67 287.50 148.47 287.51 146.09 C 288.18 147.36 288.83 148.64 289.49 149.92 C 290.24 147.31 290.79 144.65 291.17 141.97 C 291.61 142.13 292.50 142.47 292.94 142.64 C 293.58 140.47 294.00 138.24 294.24 135.99 C 294.73 136.28 295.71 136.85 296.19 137.14 C 296.93 136.11 297.66 135.07 298.40 134.04 C 296.61 134.37 294.82 134.71 293.04 135.05 C 292.84 136.36 292.66 137.68 292.39 138.98 C 292.05 137.59 291.62 136.21 291.57 134.78 C 294.65 134.09 297.59 133.01 300.10 131.05 Z" />
-                    </g>
-                    <g id="#002e17c3">
-                        <path fill="#002e17" opacity="0.76"
-                            d=" M 344.04 132.75 C 346.08 130.96 348.55 128.79 351.17 131.14 C 350.56 131.44 349.33 132.05 348.72 132.35 C 347.16 132.49 345.59 132.62 344.04 132.75 Z" />
-                    </g>
-                    <g id="#00371be2">
-                        <path fill="#00371b" opacity="0.89"
-                            d=" M 351.17 131.14 C 352.13 130.78 353.11 130.45 354.10 130.12 C 355.14 131.61 356.93 133.17 355.40 134.97 C 354.91 134.03 354.42 133.10 353.94 132.16 C 352.19 132.23 350.46 132.28 348.72 132.35 C 349.33 132.05 350.56 131.44 351.17 131.14 Z" />
-                    </g>
-                    <g id="#332d00b2">
-                        <path fill="#332d00" opacity="0.70"
-                            d=" M 139.00 131.03 C 140.86 130.99 143.08 132.01 142.70 134.23 C 140.99 133.82 139.57 132.73 139.00 131.03 Z" />
-                        <path fill="#332d00" opacity="0.70"
-                            d=" M 67.02 139.05 C 68.88 139.03 71.10 140.03 70.75 142.25 C 69.02 141.86 67.61 140.75 67.02 139.05 Z" />
-                    </g>
-                    <g id="#00010040">
-                        <path fill="#000100" opacity="0.25"
-                            d=" M 175.26 131.06 L 175.95 130.79 C 176.21 131.14 176.72 131.84 176.97 132.18 L 176.11 132.34 C 175.89 132.02 175.47 131.38 175.26 131.06 Z" />
-                    </g>
-                    <g id="#2e2900ac">
-                        <path fill="#2e2900" opacity="0.67"
-                            d=" M 382.28 134.26 C 382.00 132.10 384.09 131.16 385.86 130.88 C 385.79 132.85 383.90 133.73 382.28 134.26 Z" />
-                        <path fill="#2e2900" opacity="0.67"
-                            d=" M 454.29 142.26 C 453.89 140.01 456.14 139.00 458.01 139.03 C 457.39 140.71 456.00 141.82 454.29 142.26 Z" />
-                    </g>
-                    <g id="#393200b6">
-                        <path fill="#393200" opacity="0.71"
-                            d=" M 465.16 133.25 C 464.78 131.99 466.33 130.19 467.34 131.69 C 466.80 132.08 465.71 132.86 465.16 133.25 Z" />
-                    </g>
-                    <g id="#008b45ff">
-                        <path fill="#008b45" opacity="1.00"
-                            d=" M 218.60 131.79 C 220.43 132.43 222.23 133.13 224.03 133.85 C 223.72 135.06 223.42 136.27 223.12 137.48 C 224.04 138.41 224.96 139.35 225.88 140.28 C 223.47 140.92 223.97 142.87 225.23 144.41 L 225.39 145.14 C 224.99 145.82 224.19 147.17 223.79 147.84 C 223.00 143.72 222.22 139.60 221.40 135.49 C 220.32 134.37 219.39 133.13 218.60 131.79 Z" />
-                    </g>
-                    <g id="#008844fd">
-                        <path fill="#008844" opacity="1.00"
-                            d=" M 303.89 132.09 L 304.38 131.67 L 306.45 131.76 C 305.56 133.05 304.63 134.32 303.66 135.55 C 302.66 139.59 302.09 143.72 301.25 147.79 C 300.93 147.27 300.28 146.22 299.95 145.70 C 300.23 144.48 300.58 143.27 300.93 142.07 C 300.06 141.10 299.20 140.14 298.35 139.17 C 298.04 141.23 298.27 143.88 295.96 144.83 L 294.44 145.00 C 294.09 145.05 293.41 145.15 293.07 145.20 C 292.43 146.57 293.33 147.97 294.20 148.98 C 293.56 149.43 292.28 150.33 291.64 150.78 C 291.39 148.65 291.90 146.56 292.45 144.53 C 293.51 143.94 294.57 143.35 295.62 142.76 C 294.45 140.90 296.21 139.44 297.07 137.97 C 297.77 138.01 299.17 138.09 299.87 138.13 C 299.48 136.97 299.12 135.81 298.77 134.64 C 300.42 135.40 300.96 137.13 301.66 138.65 C 301.69 137.14 301.57 135.64 301.35 134.15 C 302.20 133.46 303.05 132.79 303.89 132.09 Z" />
-                    </g>
-                    <g id="#00361bf4">
-                        <path fill="#00361b" opacity="0.96"
-                            d=" M 170.56 132.91 C 173.10 133.79 175.54 134.94 177.96 136.12 C 178.42 135.48 178.87 134.84 179.33 134.20 C 180.36 138.13 184.42 138.99 187.82 139.87 C 187.65 139.33 187.30 138.27 187.12 137.74 C 188.72 139.13 190.42 140.40 192.32 141.38 C 191.38 138.37 189.20 135.89 185.88 135.73 C 189.62 134.04 191.86 137.92 193.38 140.65 C 194.50 141.63 195.71 142.50 196.89 143.41 C 193.73 143.20 190.56 143.04 187.40 142.93 C 187.43 142.52 187.50 141.70 187.54 141.29 C 184.19 140.04 180.61 139.82 177.13 140.58 C 178.04 139.85 178.95 139.12 179.86 138.39 C 176.57 136.93 173.06 135.62 170.56 132.91 Z" />
-                    </g>
-                    <g id="#007339f6">
-                        <path fill="#007339" opacity="0.96"
-                            d=" M 194.61 133.97 C 196.49 132.48 199.34 135.47 198.06 137.35 C 197.62 137.01 196.74 136.33 196.30 135.99 C 195.88 135.48 195.03 134.48 194.61 133.97 Z" />
-                        <path fill="#007339" opacity="0.96"
-                            d=" M 199.76 138.80 C 200.01 138.29 200.52 137.27 200.78 136.75 C 201.84 137.57 202.94 138.34 204.03 139.11 C 204.60 140.26 205.10 141.45 205.54 142.66 C 203.52 141.51 201.53 140.30 199.76 138.80 Z" />
-                    </g>
-                    <g id="#00140a88">
-                        <path fill="#00140a" opacity="0.53"
-                            d=" M 310.96 132.67 L 312.37 133.59 C 312.29 134.75 312.19 135.90 312.06 137.05 C 310.88 136.02 309.45 136.18 308.11 136.76 C 308.04 137.40 307.91 138.68 307.84 139.32 C 307.63 138.34 307.41 137.36 307.18 136.39 C 308.27 135.93 309.36 135.48 310.45 135.03 C 310.58 134.44 310.83 133.26 310.96 132.67 Z" />
-                    </g>
-                    <g id="#006d37f5">
-                        <path fill="#006d37" opacity="0.96"
-                            d=" M 325.77 136.92 C 327.03 135.36 328.40 132.24 330.89 133.75 C 329.66 134.97 328.46 136.22 327.16 137.36 L 325.77 136.92 Z" />
-                    </g>
-                    <g id="#002311b2">
-                        <path fill="#002311" opacity="0.70"
-                            d=" M 229.03 133.84 C 230.60 134.08 232.19 134.23 233.77 134.41 C 233.48 135.92 233.18 137.44 232.88 138.96 L 232.18 138.61 C 232.33 137.46 232.53 136.33 232.73 135.19 C 231.49 134.76 230.24 134.35 229.03 133.84 Z" />
-                    </g>
-                    <g id="#009148fe">
-                        <path fill="#009148" opacity="1.00"
-                            d=" M 238.23 133.72 C 239.69 135.46 240.96 137.36 241.88 139.44 C 243.08 140.59 244.28 141.74 245.49 142.89 C 245.21 143.30 244.66 144.12 244.38 144.53 C 247.57 145.78 248.44 149.08 249.22 152.08 C 248.17 151.68 247.13 151.27 246.10 150.84 L 245.74 150.21 L 245.53 149.20 C 247.31 149.06 247.43 146.42 245.43 146.82 C 244.71 146.76 243.26 146.63 242.53 146.57 C 242.35 144.84 242.14 143.13 241.92 141.41 C 241.12 141.31 239.52 141.10 238.72 141.00 L 237.65 140.50 C 237.96 138.25 238.06 135.98 238.23 133.72 Z" />
-                    </g>
-                    <g id="#009048ff">
-                        <path fill="#009048" opacity="1.00"
-                            d=" M 239.56 133.76 L 241.25 133.82 C 243.41 135.48 246.06 136.12 248.69 136.63 C 248.26 137.91 247.83 139.18 247.40 140.46 C 248.87 141.02 250.35 141.57 251.83 142.11 C 251.42 143.45 250.96 144.78 250.47 146.09 C 250.91 146.59 251.79 147.60 252.23 148.10 C 252.16 148.90 252.04 150.51 251.98 151.32 L 251.11 151.75 C 249.92 149.50 249.12 147.09 248.59 144.61 C 246.04 143.28 245.69 140.55 245.70 137.95 C 245.39 138.28 244.77 138.95 244.46 139.29 C 242.72 137.54 241.07 135.71 239.56 133.76 Z" />
-                    </g>
-                    <g id="#009349fd">
-                        <path fill="#009349" opacity="1.00"
-                            d=" M 283.72 137.85 C 284.73 136.45 285.76 135.06 286.81 133.68 C 286.91 135.80 286.99 137.93 287.07 140.07 C 285.63 140.46 284.19 140.85 282.77 141.25 C 282.86 142.50 282.95 143.74 283.01 144.99 C 282.75 145.33 282.22 146.01 281.95 146.35 C 279.79 145.85 276.58 147.57 279.49 149.46 C 279.30 149.77 278.92 150.39 278.73 150.70 C 277.76 151.18 276.78 151.64 275.80 152.08 C 276.71 149.06 277.73 145.74 280.93 144.43 C 280.49 144.18 279.59 143.70 279.14 143.45 C 280.85 141.18 283.25 139.69 285.82 138.59 C 285.30 138.40 284.25 138.04 283.72 137.85 Z" />
-                    </g>
-                    <g id="#00371bf7">
-                        <path fill="#00371b" opacity="0.97"
-                            d=" M 345.61 134.13 C 346.06 134.76 346.51 135.39 346.96 136.01 C 349.07 135.12 351.21 134.30 353.41 133.64 C 351.02 135.81 348.05 137.13 345.11 138.35 C 345.80 138.87 346.49 139.39 347.18 139.91 C 343.87 139.93 340.56 140.26 337.37 141.17 C 337.46 141.61 337.65 142.50 337.74 142.94 C 334.47 143.07 331.20 143.19 327.93 143.26 C 328.69 142.79 330.22 141.85 330.98 141.39 C 330.70 140.95 330.16 140.09 329.88 139.65 C 328.49 139.95 327.11 140.26 325.74 140.62 C 326.77 139.84 327.81 139.06 328.87 138.30 C 329.85 138.91 330.83 139.52 331.82 140.13 C 332.61 139.07 333.41 138.01 334.25 136.98 C 333.79 138.44 333.40 139.92 333.04 141.41 C 334.64 140.29 336.17 139.07 337.62 137.77 C 337.60 138.25 337.57 139.23 337.55 139.71 C 340.86 139.03 344.70 137.86 345.61 134.13 Z" />
-                    </g>
-                    <g id="#00974bfe">
-                        <path fill="#00974b" opacity="1.00"
-                            d=" M 277.17 137.65 C 279.26 136.12 281.86 135.61 284.29 134.85 C 283.18 136.20 282.05 137.53 280.93 138.86 C 280.49 138.63 279.62 138.16 279.18 137.93 C 279.12 140.48 278.78 143.16 276.24 144.41 C 275.72 146.58 275.41 148.87 274.15 150.76 C 272.26 150.03 273.66 148.28 274.15 147.20 C 275.30 145.82 274.55 144.10 274.33 142.55 C 275.28 142.06 276.22 141.55 277.16 141.04 C 277.20 139.91 277.18 138.78 277.17 137.65 Z" />
-                    </g>
-                    <g id="#2d2700a8">
-                        <path fill="#2d2700" opacity="0.66"
-                            d=" M 375.88 139.26 C 377.38 137.42 379.17 135.83 381.32 134.80 C 379.83 136.65 377.99 138.17 375.88 139.26 Z" />
-                    </g>
-                    <g id="#001c0eac">
-                        <path fill="#001c0e" opacity="0.67"
-                            d=" M 170.84 136.09 L 171.70 135.73 C 172.04 136.05 172.72 136.68 173.06 136.99 C 172.50 136.77 171.40 136.31 170.84 136.09 Z" />
-                    </g>
-                    <g id="#0006034d">
-                        <path fill="#000603" opacity="0.30"
-                            d=" M 196.30 135.99 C 196.74 136.33 197.62 137.01 198.06 137.35 C 198.62 137.83 199.19 138.32 199.76 138.80 C 201.53 140.30 203.52 141.51 205.54 142.66 C 204.11 142.85 202.66 142.93 201.29 142.41 C 199.40 140.98 197.44 139.65 195.22 138.79 C 195.60 137.86 195.96 136.93 196.30 135.99 Z" />
-                    </g>
-                    <g id="#008442fd">
-                        <path fill="#008442" opacity="1.00"
-                            d=" M 218.04 135.04 C 219.80 135.98 220.18 137.76 219.81 139.57 C 221.20 142.16 221.90 145.00 221.90 147.93 C 221.00 146.97 220.10 145.99 219.28 144.96 L 218.93 144.20 C 221.88 143.13 218.84 140.72 217.16 140.30 L 217.13 139.33 C 217.41 137.89 217.71 136.46 218.04 135.04 Z" />
-                    </g>
-                    <g id="#002211ff">
-                        <path fill="#002211" opacity="1.00"
-                            d=" M 230.30 136.32 C 230.84 136.84 230.84 136.84 230.30 136.32 Z" />
-                    </g>
-                    <g id="#00170b9e">
-                        <path fill="#00170b" opacity="0.62"
-                            d=" M 351.90 137.02 C 352.21 136.68 352.84 136.01 353.15 135.68 L 354.00 135.95 C 353.48 136.22 352.42 136.75 351.90 137.02 Z" />
-                    </g>
-                    <g id="#007f3ff9">
-                        <path fill="#007f3f" opacity="0.98"
-                            d=" M 324.13 136.62 C 324.41 137.21 324.98 138.39 325.26 138.98 C 323.44 140.41 321.54 141.72 319.57 142.92 C 319.16 142.97 318.33 143.07 317.91 143.12 C 318.13 142.61 318.58 141.60 318.80 141.09 C 319.51 140.43 320.23 139.77 320.95 139.12 C 321.49 138.82 322.56 138.22 323.09 137.92 C 323.35 137.59 323.87 136.95 324.13 136.62 Z" />
-                    </g>
-                    <g id="#00150a96">
-                        <path fill="#00150a" opacity="0.59"
-                            d=" M 173.86 137.95 L 174.40 138.63 C 174.95 139.84 175.41 141.09 176.01 142.28 C 178.34 142.44 180.97 141.19 183.06 142.64 C 180.21 142.85 177.35 142.93 174.49 142.86 C 174.28 141.22 174.07 139.58 173.86 137.95 Z" />
-                    </g>
-                    <g id="#001d0ea4">
-                        <path fill="#001d0e" opacity="0.64"
-                            d=" M 320.95 139.12 C 321.49 138.82 322.56 138.22 323.09 137.92 C 322.56 138.22 321.49 138.82 320.95 139.12 Z" />
-                    </g>
-                    <g id="#001c0e99">
-                        <path fill="#001c0e" opacity="0.60"
-                            d=" M 350.36 138.71 L 351.16 137.84 C 350.87 139.50 350.65 141.17 350.43 142.84 C 347.55 142.91 344.68 142.78 341.82 142.52 C 344.08 140.88 346.91 142.16 349.44 142.17 C 349.71 141.01 350.02 139.86 350.36 138.71 Z" />
-                    </g>
-                    <g id="#ffffffff">
-                        <path fill="#ffffff" opacity="1.00"
-                            d=" M 79.36 138.90 C 84.73 137.54 90.08 139.96 94.74 142.43 L 95.83 143.33 C 96.17 158.29 97.58 173.25 98.10 188.22 C 92.85 182.69 84.87 180.68 77.47 181.69 C 74.84 181.87 72.27 182.46 69.74 183.17 C 72.53 168.32 76.24 153.67 79.36 138.90 Z" />
-                        <path fill="#ffffff" opacity="1.00"
-                            d=" M 430.08 142.32 C 434.94 140.15 440.18 137.40 445.65 138.81 C 447.74 148.99 450.35 159.06 452.43 169.24 C 453.37 173.90 454.42 178.54 455.31 183.21 C 445.89 180.17 434.00 180.27 426.92 188.16 C 427.92 173.28 428.66 158.39 429.53 143.50 L 430.08 142.32 Z" />
-                        <path fill="#ffffff" opacity="1.00"
-                            d=" M 324.09 165.54 C 338.70 164.23 352.76 158.27 364.06 148.94 C 379.73 168.38 395.32 187.88 410.98 207.33 C 396.60 222.28 388.45 242.50 386.28 262.97 C 385.07 285.65 388.08 308.53 395.00 330.17 C 351.60 330.29 308.19 330.17 264.78 330.23 C 264.81 270.52 264.77 210.80 264.80 151.09 C 282.70 161.17 303.39 167.54 324.09 165.54 M 316.51 172.69 C 316.22 175.62 316.39 178.56 316.95 181.45 C 317.17 182.20 317.48 182.91 317.85 183.60 C 319.60 186.92 323.02 188.63 326.14 190.42 C 326.52 192.18 327.35 194.28 325.37 195.42 C 323.67 193.37 321.90 191.30 319.62 189.88 C 315.63 187.32 310.75 188.62 306.63 190.11 C 309.92 195.24 316.15 199.17 322.30 196.52 C 323.41 196.28 324.52 196.06 325.65 195.86 C 325.95 196.92 326.07 198.01 326.02 199.14 C 324.40 205.59 324.85 212.42 324.04 219.00 C 323.79 220.34 323.22 221.91 321.84 222.46 C 322.00 218.26 324.12 213.94 322.17 209.84 C 320.75 206.97 318.71 204.43 316.12 202.54 C 314.07 208.05 313.36 215.53 318.70 219.43 C 319.35 220.34 319.99 221.26 320.62 222.19 C 317.74 220.87 315.16 219.01 312.56 217.22 C 312.36 214.37 313.35 211.67 313.87 208.92 C 314.26 203.74 310.70 199.57 307.28 196.17 C 306.36 197.75 305.91 199.52 305.96 201.36 C 305.30 200.51 304.64 199.68 303.97 198.85 L 303.61 196.97 C 302.86 195.51 301.95 194.13 300.68 193.08 C 300.20 191.68 298.72 190.96 297.77 189.93 C 296.59 193.63 295.59 197.63 296.58 201.50 C 297.46 205.05 300.87 207.00 302.50 210.14 C 300.76 208.94 299.04 207.72 297.31 206.52 C 293.38 204.34 293.73 199.79 293.18 195.96 C 292.42 190.69 287.41 187.81 283.01 185.82 C 283.00 190.05 283.10 194.69 285.92 198.13 C 288.16 201.24 293.01 201.32 294.44 205.16 C 293.20 204.95 291.97 204.70 290.75 204.41 C 285.00 200.53 277.78 203.76 273.88 208.69 C 277.07 210.12 280.48 211.47 284.05 211.06 C 287.42 210.87 290.03 208.42 292.13 206.01 C 294.72 204.92 296.36 206.78 297.67 208.74 C 298.73 210.19 300.11 211.38 301.41 212.63 C 297.86 215.16 292.45 212.30 289.43 216.04 L 289.02 216.48 C 288.25 216.70 287.60 217.19 287.07 217.95 C 286.69 218.56 285.91 219.78 285.52 220.39 C 284.93 221.59 284.34 222.79 283.77 224.00 C 286.94 223.90 290.26 224.28 293.24 222.93 L 293.94 222.96 C 295.33 221.52 297.49 220.45 297.96 218.37 C 299.32 216.73 299.91 213.65 302.48 213.66 C 304.67 215.95 307.09 218.02 309.65 219.89 C 306.92 220.02 304.11 219.76 301.42 220.38 C 297.12 222.04 294.75 226.32 292.84 230.25 C 296.48 230.66 300.41 230.50 303.66 228.63 C 306.78 226.69 308.07 223.07 310.01 220.14 C 312.90 222.08 315.85 223.92 318.66 225.99 C 315.52 226.15 312.07 225.53 309.28 227.33 C 306.06 229.03 304.18 232.32 302.56 235.44 C 302.45 235.76 302.24 236.41 302.14 236.74 C 304.52 236.80 306.93 236.82 309.27 236.26 C 314.58 235.59 316.84 230.42 319.21 226.34 C 321.38 227.37 322.91 229.51 322.97 231.95 C 323.19 238.94 322.93 245.94 322.56 252.93 C 322.34 257.31 323.32 262.08 320.94 266.05 C 317.08 265.95 313.95 263.62 310.68 261.88 C 310.48 261.46 310.07 260.62 309.87 260.21 C 310.57 256.28 312.02 252.34 310.87 248.33 C 310.13 247.17 309.42 245.98 308.70 244.82 C 307.43 243.26 306.06 241.77 304.38 240.66 C 302.99 245.70 301.65 252.12 305.75 256.28 C 306.79 257.72 308.82 258.70 308.77 260.71 C 306.49 259.20 304.05 257.95 301.61 256.73 C 299.21 253.82 301.98 250.28 301.91 247.05 C 302.11 242.13 298.61 238.29 295.48 234.95 C 295.13 235.48 294.79 236.01 294.46 236.55 C 292.55 242.03 292.89 249.19 298.31 252.56 L 298.32 252.65 C 298.67 253.37 299.36 254.82 299.70 255.54 C 297.45 254.18 295.17 252.85 292.80 251.71 C 292.33 251.53 291.38 251.17 290.91 250.99 C 290.71 250.25 290.32 248.76 290.12 248.02 C 290.95 244.68 292.58 241.16 291.15 237.75 L 291.24 237.02 C 290.13 235.02 289.06 232.96 287.31 231.45 C 286.74 230.56 285.96 229.14 284.71 229.35 C 284.38 230.39 284.09 231.45 283.83 232.52 C 282.71 236.68 282.77 242.31 286.60 245.01 C 287.88 246.56 289.09 248.15 290.12 249.89 C 287.77 249.47 286.27 247.76 284.90 246.00 C 282.32 240.30 274.89 239.58 269.48 241.16 C 270.97 243.51 272.37 246.28 274.87 247.69 C 279.40 252.61 287.19 246.89 291.42 252.41 C 289.20 253.88 286.56 253.99 284.01 254.28 C 278.77 255.67 276.02 261.04 274.80 265.92 C 276.54 265.70 278.28 265.46 280.02 265.22 C 281.33 264.80 282.67 264.40 283.87 263.71 C 288.42 261.74 288.36 256.06 291.46 252.83 C 293.85 254.97 296.24 257.13 298.89 258.96 C 296.29 261.58 292.15 261.07 289.42 263.46 C 285.96 266.21 285.02 270.81 284.09 274.88 C 287.95 274.00 292.16 272.85 294.75 269.61 C 297.40 266.70 296.47 262.03 299.49 259.37 C 302.21 261.18 305.00 262.91 307.89 264.44 C 305.17 267.93 299.12 266.80 296.91 271.28 L 296.60 271.38 C 295.29 274.25 294.15 277.22 293.78 280.38 C 296.68 279.72 299.77 279.08 302.14 277.16 C 303.45 276.34 304.38 275.05 305.50 273.99 L 305.17 272.90 L 305.54 273.54 C 306.34 270.86 306.75 268.04 308.08 265.55 C 308.52 265.57 309.40 265.60 309.85 265.61 C 312.25 267.22 314.68 268.81 317.06 270.48 C 316.77 270.81 316.20 271.48 315.92 271.82 C 312.91 272.47 309.66 273.20 307.49 275.57 C 304.77 278.40 303.96 282.37 303.07 286.05 C 306.77 285.38 310.66 284.22 313.29 281.37 C 315.81 278.79 316.00 275.00 317.15 271.76 C 319.82 272.45 320.68 275.83 321.95 278.02 C 321.73 289.74 322.66 301.51 321.22 313.17 C 320.32 316.39 318.90 319.44 317.96 322.66 C 324.18 322.60 330.42 322.96 336.63 322.45 C 335.09 318.07 332.88 313.76 332.91 309.01 C 332.69 299.33 332.83 289.64 332.80 279.96 C 332.52 276.42 334.84 273.50 337.33 271.31 C 339.49 268.75 342.39 266.98 345.37 265.52 C 345.74 265.59 346.50 265.72 346.88 265.79 C 347.58 268.48 348.12 271.26 349.34 273.79 C 351.59 277.97 356.50 279.76 360.97 280.26 C 359.98 276.54 359.18 272.47 356.28 269.69 C 353.79 267.03 349.88 267.03 346.81 265.39 L 347.12 264.42 C 349.96 262.63 352.63 260.23 356.00 259.56 C 357.47 263.19 357.63 267.52 360.52 270.43 C 363.07 273.06 366.75 273.93 370.15 274.93 C 369.83 271.04 368.64 267.02 365.88 264.15 C 363.55 261.65 360.00 261.24 356.90 260.30 C 357.35 258.78 357.54 257.09 358.85 256.01 C 360.45 255.13 361.85 253.91 363.16 252.63 C 364.85 255.12 365.83 257.99 367.26 260.62 C 370.06 264.72 375.34 265.65 379.95 265.83 C 378.36 261.89 376.81 257.29 372.79 255.19 C 369.91 253.32 365.99 254.76 363.38 252.28 L 364.23 250.88 C 368.43 248.62 373.35 251.25 377.50 249.08 L 378.07 249.15 C 379.97 247.69 381.77 246.07 383.27 244.19 C 383.92 243.18 384.56 242.17 385.20 241.16 C 382.39 240.71 379.45 239.85 376.65 240.85 C 375.45 240.93 373.82 241.02 373.52 242.49 C 371.91 242.09 371.19 242.71 371.36 244.32 C 370.00 244.36 369.66 245.98 368.91 246.85 C 367.90 248.21 366.55 249.24 364.83 249.47 C 365.07 248.93 365.55 247.83 365.79 247.29 C 367.89 245.67 369.86 243.68 370.66 241.09 C 371.99 237.05 370.84 232.80 369.75 228.86 C 367.49 230.94 365.22 233.14 363.93 235.98 C 360.95 240.79 365.43 246.23 363.36 251.14 C 360.93 251.69 358.89 253.16 356.74 254.33 C 356.50 254.16 356.01 253.82 355.77 253.65 C 357.67 251.33 360.13 249.18 360.78 246.11 C 361.38 242.31 360.68 238.47 359.56 234.83 C 357.59 236.56 355.92 238.57 354.24 240.57 C 354.06 241.03 353.70 241.95 353.52 242.41 C 353.38 243.14 353.11 244.60 352.98 245.33 C 352.51 245.31 351.57 245.28 351.10 245.26 C 350.92 243.68 350.52 242.16 350.09 240.64 C 346.22 243.56 342.91 248.00 343.13 253.07 C 343.50 255.76 344.55 258.35 344.48 261.11 C 342.32 262.66 340.05 264.05 337.75 265.37 L 337.46 264.80 L 337.32 264.03 C 338.68 262.77 339.90 261.36 341.07 259.93 L 341.05 259.24 C 342.80 255.05 341.95 250.24 340.40 246.12 C 338.50 247.96 336.75 249.94 335.19 252.06 C 333.37 255.22 333.49 259.01 334.41 262.43 C 334.69 263.58 334.85 264.74 335.22 265.89 C 332.67 266.17 332.06 262.89 331.97 261.00 C 332.01 251.66 331.66 242.32 331.65 232.99 C 331.45 230.34 332.57 227.71 334.89 226.33 C 336.91 228.41 337.98 231.16 339.68 233.48 C 343.15 236.46 347.84 236.96 352.23 236.74 C 351.01 232.64 348.32 228.72 344.39 226.86 C 341.75 225.68 338.77 226.37 336.05 225.55 C 338.88 223.85 341.76 222.18 344.30 220.03 C 346.63 222.82 347.62 226.69 350.90 228.64 L 351.07 229.38 L 351.87 229.18 C 354.99 230.30 358.32 230.70 361.62 230.30 C 360.23 227.20 358.50 224.14 355.91 221.88 C 353.44 219.88 350.20 219.78 347.21 220.20 C 347.07 219.73 346.79 218.78 346.65 218.31 C 348.26 217.29 349.71 216.05 350.99 214.63 C 351.48 214.28 352.47 213.59 352.96 213.24 C 355.55 215.78 356.36 219.67 359.36 221.84 C 362.58 224.50 367.04 224.03 370.94 224.00 C 369.33 220.79 367.56 217.50 364.62 215.33 C 361.84 213.43 358.30 213.78 355.12 213.82 C 354.97 213.17 354.67 211.85 354.52 211.19 C 356.68 209.23 358.25 206.51 361.08 205.40 C 363.30 207.05 365.28 209.07 367.73 210.38 C 371.96 212.09 376.64 210.60 380.56 208.71 C 377.92 205.53 374.23 202.87 369.99 202.61 C 366.81 202.65 364.03 204.43 361.02 205.20 C 360.93 204.77 360.75 203.90 360.65 203.47 L 360.50 202.66 C 358.34 205.93 354.93 207.97 352.05 210.52 L 352.63 209.50 C 352.68 209.19 352.78 208.57 352.83 208.25 C 355.04 206.66 357.01 204.58 357.78 201.90 C 359.16 197.92 357.86 193.75 356.81 189.87 C 354.39 192.03 352.08 194.42 350.78 197.44 C 348.17 202.07 352.36 207.12 350.55 211.80 C 347.94 213.49 345.38 215.26 342.55 216.56 C 344.45 213.51 347.81 211.42 348.73 207.80 C 349.59 203.94 348.70 199.98 347.75 196.23 C 344.96 198.26 342.63 200.99 341.34 204.22 C 339.97 208.37 341.73 212.60 342.34 216.72 C 339.93 218.97 337.03 220.58 334.03 221.88 L 334.22 220.98 C 336.60 219.18 338.80 216.89 339.58 213.92 C 340.42 210.16 339.58 206.30 338.55 202.66 C 333.00 206.01 329.70 213.31 332.55 219.49 C 333.30 220.76 332.93 222.36 331.21 221.56 C 328.98 214.30 330.50 206.52 328.64 199.16 C 328.67 198.33 328.72 196.68 328.74 195.86 C 332.97 196.50 337.36 198.40 341.52 196.29 C 343.97 194.54 346.16 192.47 348.07 190.14 C 344.53 189.06 340.68 187.60 337.02 188.97 C 334.58 189.56 332.86 191.47 331.28 193.28 L 331.14 193.23 C 330.37 194.00 329.63 194.79 328.92 195.61 C 327.00 193.71 328.22 191.07 329.84 189.50 C 332.48 188.25 335.01 186.54 336.48 183.93 L 337.09 183.77 C 337.07 183.41 337.02 182.68 337.00 182.32 C 338.45 179.33 337.92 175.89 337.99 172.68 C 335.68 173.83 333.51 175.25 331.52 176.90 C 330.38 178.40 329.24 179.93 328.57 181.72 C 327.49 184.76 328.15 188.06 328.00 191.21 C 327.54 190.79 326.61 189.95 326.15 189.53 C 326.30 185.85 326.69 181.65 324.18 178.60 L 323.79 178.07 L 323.37 178.16 L 323.18 177.06 L 322.33 176.60 L 321.99 175.94 L 321.46 175.87 C 319.96 174.59 318.28 173.54 316.51 172.69 M 361.92 193.82 C 360.53 196.84 361.16 200.26 360.65 203.47 C 362.50 202.31 364.40 201.25 366.27 200.12 C 371.15 197.28 371.63 190.93 371.72 185.86 C 367.79 187.45 363.70 189.75 361.92 193.82 M 316.61 263.36 C 317.11 264.37 317.88 264.90 318.92 264.95 C 321.02 261.76 321.53 257.45 320.07 253.89 C 318.90 250.83 316.53 248.51 314.36 246.15 C 311.46 251.56 311.43 259.30 316.61 263.36 M 337.33 271.31 C 338.40 274.59 338.65 278.33 340.97 281.07 C 343.50 284.15 347.55 285.21 351.26 286.14 C 350.73 282.24 349.64 278.11 346.75 275.26 C 344.24 272.76 340.51 272.44 337.33 271.31 Z" />
-                        <path fill="#ffffff" opacity="1.00"
-                            d=" M 96.80 152.45 C 108.80 160.63 120.35 169.45 132.08 178.02 C 129.71 181.02 127.28 183.97 124.95 186.99 C 119.35 193.85 113.80 200.74 108.34 207.70 C 111.43 210.58 114.23 213.74 116.90 217.01 C 118.16 218.89 119.42 220.76 120.69 222.64 C 121.03 223.20 121.71 224.33 122.06 224.89 C 115.38 220.79 109.57 215.43 103.20 210.89 C 102.09 209.95 100.99 208.99 99.94 207.99 C 98.82 189.49 97.78 170.97 96.80 152.45 Z" />
-                        <path fill="#ffffff" opacity="1.00"
-                            d=" M 395.04 176.55 C 406.13 168.69 416.89 160.37 428.07 152.65 C 428.09 158.11 426.98 163.49 427.04 168.95 C 427.06 172.63 426.89 176.31 426.44 179.96 C 425.77 185.56 426.26 191.22 425.57 196.82 C 425.11 200.36 424.96 203.93 425.03 207.50 C 423.24 210.31 420.05 211.82 417.69 214.11 C 413.57 217.17 409.52 220.33 405.45 223.46 L 404.99 223.78 L 403.52 224.44 C 407.01 218.16 411.63 212.58 416.88 207.69 C 409.03 197.78 401.08 187.94 393.14 178.10 C 393.62 177.71 394.56 176.93 395.04 176.55 Z" />
-                        <path fill="#ffffff" opacity="1.00"
-                            d=" M 234.08 189.12 C 235.20 189.38 236.32 189.66 237.44 189.96 C 238.70 190.46 239.98 190.95 241.23 191.49 C 243.52 192.50 245.63 193.83 247.74 195.16 C 248.83 195.61 249.93 196.02 251.05 196.39 C 251.07 196.82 251.09 197.69 251.11 198.12 C 250.44 197.95 249.12 197.60 248.45 197.42 C 248.46 197.80 248.47 198.57 248.48 198.95 C 245.58 199.03 242.51 198.59 239.81 199.91 C 237.88 200.36 235.42 200.84 233.99 199.06 C 231.01 196.40 232.99 192.22 234.08 189.12 Z" />
-                        <path fill="#ffffff" opacity="1.00"
-                            d=" M 304.34 203.48 C 304.74 204.82 305.19 206.14 305.67 207.46 C 306.25 209.56 307.59 211.30 309.04 212.87 C 310.19 214.19 311.22 215.60 312.27 217.01 C 309.33 215.25 306.37 213.47 303.78 211.22 C 303.58 210.71 303.17 209.70 302.97 209.20 C 303.50 207.31 303.94 205.39 304.34 203.48 Z" />
-                        <path fill="#ffffff" opacity="1.00"
-                            d=" M 227.13 238.06 C 229.58 236.22 231.69 233.95 233.30 231.35 C 230.50 241.17 222.52 249.49 223.49 260.29 C 221.05 256.00 222.26 251.22 223.74 246.87 C 222.99 248.19 222.29 249.53 221.61 250.89 C 221.17 250.83 220.28 250.72 219.83 250.67 C 218.27 254.62 219.63 259.15 217.30 262.89 C 216.74 259.64 217.53 256.41 217.94 253.20 C 217.57 254.17 216.83 256.12 216.45 257.09 C 216.12 256.68 215.46 255.84 215.13 255.42 C 214.68 256.74 214.43 258.17 213.66 259.36 C 210.21 261.24 206.48 262.49 202.93 264.17 C 201.94 268.47 201.36 272.86 200.65 277.21 C 200.93 277.34 201.48 277.61 201.76 277.74 C 201.71 279.11 201.68 280.48 201.67 281.87 C 201.60 281.30 201.46 280.16 201.39 279.59 C 201.02 279.39 200.30 278.98 199.94 278.78 C 199.76 284.01 199.03 289.31 197.07 294.19 C 195.53 298.34 195.14 302.78 194.33 307.09 C 193.86 310.60 193.06 314.78 195.87 317.56 C 194.81 317.41 192.69 317.11 191.63 316.96 C 191.35 314.64 191.09 312.31 190.87 309.99 C 195.41 303.23 193.67 294.62 194.18 286.95 C 195.44 279.97 195.92 272.87 196.82 265.84 C 197.05 264.46 196.18 263.23 195.83 261.95 C 196.32 260.83 196.80 259.69 197.27 258.56 C 196.86 259.06 196.03 260.05 195.62 260.54 L 195.18 260.70 C 194.92 259.36 194.63 258.02 194.32 256.70 C 194.15 258.76 194.06 260.83 193.94 262.91 C 186.42 263.50 178.26 261.76 172.79 256.28 C 168.79 252.75 166.17 248.08 163.01 243.87 C 162.49 248.35 164.51 252.71 163.66 257.18 C 162.35 267.37 157.55 276.61 154.36 286.27 C 153.61 289.13 151.40 291.85 152.19 294.92 C 154.27 302.98 155.48 311.80 161.38 318.16 C 158.30 317.49 156.78 314.34 154.47 312.48 C 152.74 305.18 150.18 298.10 148.06 290.91 C 148.66 285.33 150.98 280.20 152.75 274.94 C 153.32 265.86 154.20 256.00 149.15 247.90 C 147.50 245.82 148.01 243.11 148.30 240.69 C 148.70 245.83 152.65 249.73 153.15 254.83 C 153.78 258.85 154.45 262.88 154.70 266.95 C 155.00 274.16 151.17 280.68 150.70 287.80 C 155.06 282.39 157.10 275.55 159.35 269.08 C 160.61 264.49 163.09 259.99 162.41 255.09 C 161.94 249.98 160.99 244.82 162.21 239.74 C 166.53 246.56 172.00 253.78 180.39 255.51 C 187.48 257.12 194.43 253.30 198.97 248.07 C 198.36 252.36 197.75 256.67 197.83 261.01 C 198.14 269.74 196.76 278.42 195.59 287.04 C 195.18 288.86 195.72 290.64 196.62 292.22 C 198.66 283.27 199.32 274.05 201.38 265.12 C 207.00 259.33 205.64 250.79 206.78 243.49 C 209.40 235.39 220.72 232.79 227.13 238.06 Z" />
-                        <path fill="#ffffff" opacity="1.00"
-                            d=" M 351.16 252.13 C 351.76 250.55 352.33 248.97 352.93 247.39 C 353.14 250.17 353.80 252.88 354.46 255.58 C 351.49 257.32 348.54 259.10 345.39 260.47 C 346.21 259.37 347.04 258.29 347.86 257.19 C 349.10 256.88 349.82 256.09 350.04 254.82 C 350.43 253.92 350.80 253.03 351.16 252.13 Z" />
-                        <path fill="#ffffff" opacity="1.00"
-                            d=" M 215.63 264.59 C 215.01 262.37 214.01 259.19 215.98 257.43 C 216.57 259.28 216.17 261.24 216.04 263.13 C 215.93 263.50 215.73 264.23 215.63 264.59 Z" />
-                        <path fill="#ffffff" opacity="1.00"
-                            d=" M 27.00 303.79 C 29.57 305.01 32.19 306.13 34.92 306.94 C 35.03 327.58 35.22 348.23 34.31 368.85 C 34.65 368.87 35.33 368.89 35.67 368.90 C 36.22 348.36 35.95 327.81 35.98 307.26 C 39.29 308.20 42.96 308.93 45.40 311.57 C 47.98 314.35 48.35 318.39 47.88 321.99 C 46.16 332.23 48.05 342.62 46.84 352.91 C 47.01 359.47 46.69 366.13 47.66 372.62 C 48.44 364.78 47.25 356.91 47.61 349.05 C 48.04 339.64 47.23 330.14 48.87 320.82 C 51.84 323.42 55.53 324.96 58.59 327.41 C 60.74 330.07 62.49 333.07 64.10 336.09 C 64.55 339.85 63.17 343.49 62.43 347.12 C 61.36 351.53 61.73 356.09 61.67 360.58 C 61.88 360.59 62.29 360.60 62.50 360.61 C 62.48 358.07 62.42 355.53 62.50 353.00 C 62.61 347.38 64.95 342.11 65.14 336.49 C 68.12 338.65 71.56 340.08 75.27 340.22 C 75.74 340.43 76.69 340.86 77.16 341.08 C 77.05 345.51 74.96 349.54 74.44 353.91 C 73.63 359.61 74.11 365.38 74.00 371.12 L 75.00 371.15 C 75.09 365.81 74.74 360.44 75.41 355.13 C 75.95 350.18 77.89 345.55 78.72 340.65 C 82.19 343.18 84.63 346.80 88.03 349.41 C 88.41 349.74 89.18 350.39 89.57 350.72 C 88.72 358.79 90.32 366.81 89.95 374.88 C 88.93 375.64 87.91 376.40 86.90 377.19 C 88.43 376.94 90.36 376.84 90.77 375.00 C 91.75 367.18 89.59 359.33 90.65 351.49 L 91.72 352.16 C 94.97 354.30 98.72 355.50 102.53 356.20 C 103.24 362.15 102.25 368.07 102.65 374.02 C 102.80 375.97 101.86 377.74 101.34 379.57 C 102.43 378.28 103.67 376.86 103.43 375.04 C 102.97 368.65 103.96 362.29 103.34 355.90 C 106.59 355.15 109.91 355.39 113.12 356.17 C 113.96 356.98 116.49 357.19 115.83 358.71 C 110.12 376.26 105.97 394.45 105.08 412.93 C 104.32 430.73 109.99 448.67 120.67 462.91 C 121.98 464.85 123.40 466.73 124.87 468.57 C 123.40 468.93 121.94 469.32 120.47 469.71 L 120.26 469.76 C 116.57 470.13 112.91 470.73 109.23 471.08 C 107.42 468.25 105.81 465.28 104.67 462.12 C 102.59 456.25 98.03 451.58 96.53 445.47 C 95.04 441.20 94.71 436.41 92.03 432.64 C 92.91 437.55 94.53 442.28 95.91 447.06 C 97.53 452.56 101.64 456.87 103.57 462.24 C 104.64 465.24 106.11 468.07 107.82 470.75 C 103.03 472.10 98.07 472.71 93.29 474.11 C 91.76 469.46 90.65 464.68 88.89 460.11 C 85.23 451.09 83.80 441.41 81.90 431.92 C 81.65 430.44 80.99 429.09 80.29 427.79 C 81.43 436.72 83.35 445.58 85.69 454.27 C 88.07 461.01 90.50 467.73 92.22 474.67 C 87.52 475.68 82.74 476.29 77.94 476.38 C 77.17 475.06 76.98 473.51 76.64 472.06 C 74.81 462.47 73.04 452.86 70.52 443.43 C 70.16 441.97 69.53 440.61 68.45 439.56 C 71.83 451.86 73.91 464.46 76.74 476.89 C 72.83 476.87 69.01 477.72 65.14 478.12 C 63.10 473.89 61.19 469.51 60.57 464.81 C 58.47 451.17 56.74 437.45 53.81 423.95 C 53.60 422.59 52.81 421.45 52.04 420.36 C 55.14 435.09 57.35 449.99 59.50 464.90 C 60.11 469.75 62.15 474.23 64.11 478.66 C 60.07 479.14 56.05 479.86 52.08 480.78 C 44.21 470.11 43.10 456.59 40.67 443.99 C 40.17 441.76 40.16 439.27 38.56 437.48 C 39.59 445.35 41.25 453.12 42.74 460.92 C 43.99 468.09 46.90 474.80 50.75 480.94 C 48.21 481.78 45.66 482.61 43.12 483.46 C 34.70 466.58 28.93 448.01 28.98 429.01 C 28.31 410.68 27.91 392.33 28.00 373.99 C 28.03 360.18 28.08 346.37 27.32 332.58 C 27.29 322.98 26.96 313.38 27.00 303.79 Z" />
-                        <path fill="#ffffff" opacity="1.00"
-                            d=" M 490.07 306.94 C 492.80 306.13 495.43 305.00 498.00 303.77 C 498.04 313.07 497.72 322.37 497.70 331.68 C 496.61 358.14 497.31 384.62 496.66 411.09 C 496.31 426.15 496.50 441.42 492.49 456.08 C 490.03 465.62 486.21 474.75 481.90 483.59 C 479.77 482.88 477.61 482.22 475.46 481.59 L 474.84 481.24 L 474.10 480.75 C 478.96 473.67 481.48 465.41 482.89 457.01 C 483.97 450.52 485.48 444.10 486.32 437.58 C 484.60 440.94 484.47 444.82 483.67 448.46 C 481.71 459.71 479.94 471.49 473.02 480.95 C 468.95 479.92 464.82 479.20 460.66 478.68 C 462.73 474.25 464.71 469.71 465.35 464.83 C 467.50 450.00 469.66 435.15 472.77 420.49 C 471.60 422.42 471.12 424.65 470.69 426.85 C 468.18 439.44 466.49 452.18 464.56 464.87 C 463.94 469.60 462.00 474.00 459.97 478.28 C 456.03 477.81 452.13 477.04 448.16 476.87 C 450.88 464.43 453.00 451.86 456.40 439.58 C 455.78 440.62 455.16 441.68 454.82 442.86 C 451.61 453.99 450.05 465.50 447.38 476.76 C 442.42 476.12 437.40 475.90 432.52 474.74 C 434.34 468.36 436.25 462.01 438.65 455.82 C 441.38 446.68 443.19 437.26 444.62 427.84 C 441.42 437.16 441.03 447.26 437.58 456.55 C 435.27 462.30 433.64 468.28 431.84 474.20 C 426.93 473.01 422.01 471.91 417.01 471.21 C 418.71 468.08 420.28 464.88 421.55 461.55 C 423.53 456.45 427.41 452.29 428.95 446.99 C 430.32 442.24 431.91 437.54 432.84 432.68 C 430.42 437.15 429.80 442.28 428.12 447.04 C 426.52 452.27 422.63 456.38 420.73 461.48 C 419.51 464.87 417.86 468.07 415.96 471.12 C 410.62 470.97 405.45 469.56 400.20 468.71 C 401.67 466.70 403.17 464.71 404.66 462.73 C 415.42 448.26 420.96 430.02 420.01 412.01 C 418.92 393.56 414.90 375.34 408.95 357.87 C 412.81 355.73 417.28 354.71 421.63 355.89 C 421.54 359.94 421.15 364.00 421.70 368.05 C 422.10 371.92 420.18 376.64 423.67 379.56 C 423.12 377.73 422.17 375.94 422.35 373.98 C 422.77 368.04 421.75 362.13 422.47 356.20 C 426.70 355.47 430.76 353.92 434.36 351.58 C 435.32 359.37 433.32 367.16 434.19 374.93 C 434.58 376.76 436.38 376.90 437.93 377.02 C 436.70 375.90 434.60 375.16 435.01 373.12 C 434.85 365.67 436.19 358.26 435.43 350.80 C 439.57 347.88 441.97 343.07 446.46 340.61 C 446.96 343.02 447.43 345.46 448.18 347.82 C 450.62 355.28 450.04 363.23 450.11 370.95 L 450.88 370.99 C 450.77 363.29 451.41 355.36 449.01 347.92 C 448.24 345.63 447.79 343.26 447.42 340.89 C 451.80 340.15 456.31 339.27 459.88 336.43 C 460.08 339.84 460.77 343.18 461.60 346.48 C 462.68 351.03 462.01 355.72 462.55 360.32 C 462.84 356.93 462.84 353.52 462.80 350.12 C 462.78 345.37 460.31 340.91 460.86 336.12 C 463.21 332.22 465.04 327.44 469.39 325.32 C 471.73 323.99 473.99 322.50 476.12 320.83 C 476.96 325.62 477.27 330.48 477.25 335.34 C 477.32 347.60 476.86 359.84 476.99 372.10 L 478.00 372.16 C 477.65 360.14 479.20 348.11 478.15 336.10 C 478.48 328.41 475.60 320.63 478.01 313.09 C 480.80 309.77 484.86 308.12 489.01 307.26 C 489.06 327.82 488.75 348.37 489.34 368.92 C 489.67 368.91 490.34 368.90 490.67 368.89 C 489.78 348.25 489.98 327.59 490.07 306.94 Z" />
-                    </g>
-                    <g id="#00110990">
-                        <path fill="#001109" opacity="0.56"
-                            d=" M 298.35 139.17 C 299.20 140.14 300.06 141.10 300.93 142.07 C 300.58 143.27 300.23 144.48 299.95 145.70 C 298.80 144.80 297.36 144.70 295.96 144.83 C 298.27 143.88 298.04 141.23 298.35 139.17 Z" />
-                    </g>
-                    <g id="#00160b8f">
-                        <path fill="#00160b" opacity="0.56"
-                            d=" M 217.16 140.30 C 218.84 140.72 221.88 143.13 218.93 144.20 C 218.25 142.96 217.18 141.79 217.16 140.30 Z" />
-                    </g>
-                    <g id="#332c00b1">
-                        <path fill="#332c00" opacity="0.69"
-                            d=" M 369.88 144.19 C 371.34 142.35 373.19 140.89 375.28 139.82 C 373.81 141.64 371.98 143.14 369.88 144.19 Z" />
-                    </g>
-                    <g id="#0011098f">
-                        <path fill="#001109" opacity="0.56"
-                            d=" M 238.72 141.00 C 239.52 141.10 241.12 141.31 241.92 141.41 C 242.14 143.13 242.35 144.84 242.53 146.57 C 241.38 145.36 241.20 143.66 240.82 142.12 C 240.29 141.84 239.24 141.28 238.72 141.00 Z" />
-                    </g>
-                    <g id="#3d3500bd">
-                        <path fill="#3d3500" opacity="0.74"
-                            d=" M 160.97 143.83 C 162.82 143.26 164.50 145.37 164.71 147.07 C 163.08 146.56 161.22 145.75 160.97 143.83 Z" />
-                    </g>
-                    <g id="#00120970">
-                        <path fill="#001209" opacity="0.44"
-                            d=" M 183.81 144.24 C 184.91 144.83 186.07 145.38 186.97 146.28 C 185.58 148.47 183.35 146.14 183.81 144.24 Z" />
-                    </g>
-                    <g id="#001b0db0">
-                        <path fill="#001b0d" opacity="0.69"
-                            d=" M 188.09 144.90 C 188.80 143.37 191.08 143.16 191.86 144.76 C 190.62 145.30 189.36 145.35 188.09 144.90 Z" />
-                    </g>
-                    <g id="#00793dff">
-                        <path fill="#00793d" opacity="1.00"
-                            d=" M 208.19 144.97 C 208.67 144.64 209.62 143.99 210.10 143.66 C 212.02 144.52 213.90 145.46 215.77 146.44 C 215.41 146.90 214.69 147.83 214.33 148.30 C 214.37 146.59 212.60 145.85 211.17 145.77 C 210.42 145.57 208.93 145.17 208.19 144.97 Z" />
-                        <path fill="#00793d" opacity="1.00"
-                            d=" M 356.28 257.39 C 357.14 256.94 357.99 256.48 358.85 256.01 C 357.54 257.09 357.35 258.78 356.90 260.30 C 360.00 261.24 363.55 261.65 365.88 264.15 C 368.64 267.02 369.83 271.04 370.15 274.93 C 366.75 273.93 363.07 273.06 360.52 270.43 C 357.63 267.52 357.47 263.19 356.00 259.56 C 356.07 259.02 356.21 257.93 356.28 257.39 M 363.20 265.04 C 363.58 268.29 366.15 263.39 363.20 265.04 Z" />
-                    </g>
-                    <g id="#006d36ef">
-                        <path fill="#006d36" opacity="0.94"
-                            d=" M 314.06 143.74 L 314.61 143.62 C 315.13 143.87 316.17 144.37 316.69 144.62 C 316.08 145.03 314.86 145.85 314.25 146.26 C 312.83 146.36 310.93 146.85 310.79 148.57 C 310.37 148.01 309.54 146.91 309.12 146.36 C 309.85 146.04 311.30 145.40 312.03 145.08 C 312.54 144.75 313.55 144.07 314.06 143.74 Z" />
-                    </g>
-                    <g id="#00150aa2">
-                        <path fill="#00150a" opacity="0.64"
-                            d=" M 333.10 144.75 C 333.97 143.02 336.27 143.40 336.82 145.16 C 335.54 145.32 334.30 145.18 333.10 144.75 Z" />
-                    </g>
-                    <g id="#003118cf">
-                        <path fill="#003118" opacity="0.81"
-                            d=" M 339.11 146.02 C 339.18 144.62 339.90 144.02 341.29 144.21 C 341.10 145.70 340.37 146.30 339.11 146.02 Z" />
-                    </g>
-                    <g id="#3d3600bd">
-                        <path fill="#3d3600" opacity="0.74"
-                            d=" M 360.18 147.01 C 360.79 145.48 362.04 143.21 364.02 143.81 C 363.86 145.82 361.88 146.65 360.18 147.01 Z" />
-                    </g>
-                    <g id="#363000d9">
-                        <path fill="#363000" opacity="0.85"
-                            d=" M 261.02 145.94 C 261.43 144.35 263.57 144.32 263.98 145.94 C 263.24 145.94 261.76 145.94 261.02 145.94 Z" />
-                    </g>
-                    <g id="#00321ad7">
-                        <path fill="#00321a" opacity="0.84"
-                            d=" M 293.07 145.20 C 293.41 145.15 294.09 145.05 294.44 145.00 C 294.77 146.23 295.57 148.10 294.20 148.98 C 293.33 147.97 292.43 146.57 293.07 145.20 Z" />
-                    </g>
-                    <g id="#00140a85">
-                        <path fill="#00140a" opacity="0.52"
-                            d=" M 279.49 149.46 C 276.58 147.57 279.79 145.85 281.95 146.35 C 281.14 147.40 280.32 148.44 279.49 149.46 Z" />
-                    </g>
-                    <g id="#0010087f">
-                        <path fill="#001008" opacity="0.50"
-                            d=" M 310.79 148.57 C 310.93 146.85 312.83 146.36 314.25 146.26 C 313.58 147.53 312.38 148.88 310.79 148.57 Z" />
-                    </g>
-                    <g id="#00180cba">
-                        <path fill="#00180c" opacity="0.73"
-                            d=" M 245.43 146.82 C 247.43 146.42 247.31 149.06 245.53 149.20 C 245.51 148.60 245.46 147.41 245.43 146.82 Z" />
-                    </g>
-                    <g id="#312d01bb">
-                        <path fill="#312d01" opacity="0.73"
-                            d=" M 253.36 149.34 C 255.40 148.58 257.41 147.73 259.42 146.90 C 257.13 148.67 254.61 150.12 251.98 151.32 C 252.04 150.51 252.16 148.90 252.23 148.10 C 252.51 148.41 253.08 149.03 253.36 149.34 Z" />
-                    </g>
-                    <g id="#29452dff">
-                        <path fill="#29452d" opacity="1.00"
-                            d=" M 160.55 148.08 C 164.00 150.01 166.86 152.80 170.33 154.71 C 185.32 163.95 203.66 166.88 220.94 164.22 C 235.12 162.26 248.63 156.88 261.00 149.79 C 261.00 210.20 261.00 270.60 261.00 331.00 C 216.90 330.92 172.79 331.16 128.69 330.88 C 128.96 330.61 129.50 330.06 129.77 329.79 C 173.16 330.25 216.57 329.84 259.97 330.00 C 260.00 270.59 260.01 211.18 259.95 151.77 C 243.70 160.38 225.63 166.60 207.03 166.06 C 190.33 166.13 174.00 159.84 161.02 149.45 C 156.05 155.34 151.30 161.40 146.53 167.45 C 145.41 168.86 144.09 170.09 142.68 171.20 C 147.92 163.00 154.87 156.00 160.55 148.08 Z" />
-                    </g>
-                    <g id="#2e2900a4">
-                        <path fill="#2e2900" opacity="0.64"
-                            d=" M 166.46 148.39 C 168.78 148.87 170.54 150.49 172.13 152.15 C 170.05 151.21 168.13 149.94 166.46 148.39 Z" />
-                    </g>
-                    <g id="#001d0ea7">
-                        <path fill="#001d0e" opacity="0.65"
-                            d=" M 198.23 148.97 C 199.54 147.29 202.72 147.07 203.19 149.57 C 201.51 149.57 199.86 149.26 198.23 148.97 Z" />
-                    </g>
-                    <g id="#008843fc">
-                        <path fill="#008843" opacity="1.00"
-                            d=" M 216.15 148.69 C 216.47 148.42 217.10 147.89 217.42 147.63 L 218.45 147.78 C 219.62 148.40 220.56 149.47 220.82 150.80 C 219.30 150.23 217.73 149.73 216.36 148.82 L 216.15 148.69 Z" />
-                    </g>
-                    <g id="#008844fc">
-                        <path fill="#008844" opacity="1.00"
-                            d=" M 304.13 149.22 C 305.16 148.31 306.35 147.73 307.71 147.48 C 308.00 147.77 308.57 148.35 308.85 148.64 L 308.63 148.75 C 307.24 149.40 305.81 149.97 304.33 150.35 C 304.28 150.07 304.18 149.50 304.13 149.22 Z" />
-                    </g>
-                    <g id="#002110af">
-                        <path fill="#002110" opacity="0.69"
-                            d=" M 319.89 151.03 C 321.74 149.00 324.16 146.79 326.93 148.83 C 324.30 148.25 322.37 149.74 320.82 151.64 C 318.27 152.22 315.63 150.93 313.10 150.56 C 315.34 149.63 317.63 150.84 319.89 151.03 Z" />
-                    </g>
-                    <g id="#322b00ac">
-                        <path fill="#322b00" opacity="0.67"
-                            d=" M 352.83 152.16 C 354.60 150.24 356.81 148.84 359.21 147.84 C 357.40 149.71 355.20 151.13 352.83 152.16 Z" />
-                    </g>
-                    <g id="#001b0d92">
-                        <path fill="#001b0d" opacity="0.57"
-                            d=" M 216.15 148.69 L 216.36 148.82 C 217.73 149.73 219.30 150.23 220.82 150.80 L 221.05 151.53 C 220.55 151.76 219.56 152.24 219.06 152.48 C 217.44 152.91 215.44 155.03 214.07 153.17 C 216.97 153.87 218.48 150.60 216.15 148.69 Z" />
-                    </g>
-                    <g id="#007ea8ff">
-                        <path fill="#007ea8" opacity="1.00"
-                            d=" M 146.53 167.45 C 151.30 161.40 156.05 155.34 161.02 149.45 C 174.00 159.84 190.33 166.13 207.03 166.06 C 225.63 166.60 243.70 160.38 259.95 151.77 C 260.01 211.18 260.00 270.59 259.97 330.00 C 216.57 329.84 173.16 330.25 129.77 329.79 L 130.02 329.06 C 137.05 307.09 139.88 283.71 138.14 260.71 L 138.05 260.09 C 135.81 242.72 129.24 225.55 117.86 212.10 C 117.64 211.73 117.20 210.99 116.98 210.62 C 116.80 210.13 116.44 209.16 116.26 208.67 C 115.80 208.41 114.88 207.90 114.42 207.65 L 113.75 207.33 C 115.25 205.59 116.60 203.72 117.98 201.87 C 118.23 201.64 118.72 201.16 118.97 200.93 C 120.56 200.28 121.83 199.07 122.12 197.32 C 122.33 196.97 122.77 196.28 122.98 195.93 C 124.68 195.49 125.69 194.08 125.98 192.41 C 126.19 192.03 126.61 191.27 126.81 190.89 C 129.39 188.05 131.78 185.06 133.97 181.92 C 134.22 181.67 134.74 181.19 134.99 180.94 C 136.60 180.37 137.93 179.15 138.06 177.36 L 138.34 176.20 L 139.29 175.83 C 140.95 175.46 141.94 173.94 142.14 172.35 L 142.35 171.48 L 142.68 171.20 C 144.09 170.09 145.41 168.86 146.53 167.45 M 221.91 178.15 C 222.75 181.85 225.38 184.48 227.97 187.02 C 228.21 190.79 226.34 194.26 226.24 198.00 C 225.96 205.45 226.19 213.41 222.21 220.03 C 220.88 222.03 219.94 225.45 216.98 225.24 C 208.69 225.69 200.94 222.14 192.88 220.84 C 187.99 219.87 182.98 220.22 178.03 220.09 C 173.59 220.04 169.43 218.02 164.97 218.24 C 159.66 218.57 154.44 220.90 150.91 224.94 C 148.19 228.07 145.87 231.56 143.54 234.99 C 142.31 238.44 143.22 243.13 146.39 245.34 L 146.26 245.82 C 152.53 253.94 152.80 264.84 151.50 274.57 C 149.50 279.76 147.90 285.11 146.48 290.45 C 148.99 298.09 151.46 305.76 153.53 313.54 C 155.33 315.15 157.27 316.69 158.16 319.03 C 159.80 318.98 161.43 318.91 163.07 318.82 C 162.58 315.81 159.45 314.41 158.54 311.61 C 155.61 305.79 154.82 299.25 153.07 293.04 C 155.69 286.71 157.96 280.23 160.29 273.79 L 161.05 273.83 C 161.50 279.94 158.40 286.46 161.63 292.14 C 163.62 298.61 164.77 305.34 166.44 311.91 C 167.59 313.27 168.81 314.56 170.06 315.83 C 171.78 316.18 173.55 315.99 175.29 315.98 C 174.96 315.49 174.31 314.52 173.98 314.03 C 168.95 309.93 168.79 302.85 167.58 296.97 C 166.42 291.72 167.03 286.32 168.44 281.19 C 169.77 273.42 171.14 265.65 172.17 257.83 C 175.26 259.90 178.35 262.13 182.02 263.04 C 186.20 264.43 190.66 263.98 195.00 264.08 C 195.44 270.12 194.28 276.07 193.72 282.05 C 192.14 290.13 193.92 298.58 191.37 306.51 C 190.56 308.01 189.02 309.35 189.59 311.22 C 190.14 313.59 189.12 317.06 191.84 318.30 C 193.82 319.15 196.88 319.67 198.12 317.44 C 197.12 316.49 196.12 315.55 195.12 314.62 C 195.07 311.98 195.14 309.34 195.26 306.71 L 195.63 306.56 C 195.42 299.04 199.99 292.54 200.07 285.10 C 202.13 286.76 202.31 289.67 203.28 292.00 C 204.99 298.18 206.45 304.50 206.56 310.94 C 207.44 312.81 208.64 314.50 209.65 316.31 C 211.75 316.41 213.85 316.50 215.95 316.57 C 215.89 314.32 213.89 313.49 212.03 312.98 C 210.51 310.90 209.29 308.55 209.40 305.90 C 207.65 294.00 208.86 281.98 208.60 270.01 C 208.84 267.54 208.07 264.70 209.58 262.54 C 210.97 261.50 212.68 261.04 214.28 260.41 C 214.33 263.20 214.02 266.63 216.97 268.14 C 216.53 266.95 216.08 265.77 215.63 264.59 C 215.73 264.23 215.93 263.50 216.04 263.13 C 217.28 264.02 218.50 264.95 219.71 265.91 C 218.93 264.07 218.41 262.14 218.70 260.12 C 220.19 261.22 221.54 262.51 222.82 263.86 C 222.37 262.64 221.94 261.43 221.52 260.21 C 223.06 260.23 224.45 260.95 225.84 261.54 C 222.21 256.32 225.71 250.14 228.05 245.18 C 233.02 236.89 236.53 227.58 237.36 217.90 C 238.03 212.67 237.65 207.07 240.11 202.25 C 241.62 199.02 246.03 199.44 248.84 200.52 C 250.21 199.24 253.27 198.28 252.32 195.92 C 252.40 192.20 248.67 190.66 247.11 187.77 C 244.17 181.90 235.93 178.17 229.92 181.59 C 227.55 179.83 225.10 177.68 221.91 178.15 Z" />
-                    </g>
-                    <g id="#002914c9">
-                        <path fill="#002914" opacity="0.79"
-                            d=" M 190.03 150.26 C 192.04 150.16 194.05 150.09 196.06 149.91 C 194.51 150.51 192.89 150.92 191.29 151.35 C 191.29 152.00 191.28 153.31 191.27 153.96 L 190.10 153.50 C 190.06 152.42 190.03 151.34 190.03 150.26 Z" />
-                    </g>
-                    <g id="#002713b5">
-                        <path fill="#002713" opacity="0.71"
-                            d=" M 203.89 151.62 C 206.48 151.05 209.25 149.52 211.90 150.68 C 209.27 151.20 206.58 152.30 203.89 151.62 Z" />
-                    </g>
-                    <g id="#008944fb">
-                        <path fill="#008944" opacity="1.00"
-                            d=" M 221.99 151.54 C 222.20 151.10 222.62 150.21 222.82 149.76 L 223.60 150.08 C 225.72 151.12 227.85 152.21 229.56 153.88 C 228.53 153.75 227.50 153.59 226.48 153.41 C 224.97 152.81 223.48 152.17 221.99 151.54 Z" />
-                    </g>
-                    <g id="#00391cf8">
-                        <path fill="#00391c" opacity="0.97"
-                            d=" M 223.60 150.08 C 226.54 150.94 229.51 151.74 232.45 152.60 C 231.99 153.19 231.08 154.38 230.62 154.98 C 229.09 154.91 227.57 154.92 226.04 154.93 C 226.37 155.23 227.04 155.81 227.37 156.11 C 225.51 156.85 223.56 158.08 221.52 157.16 C 218.13 155.97 214.61 157.03 211.26 157.80 C 209.04 154.24 203.93 156.51 200.67 157.20 C 201.02 156.69 201.74 155.67 202.09 155.16 C 198.48 154.35 194.73 153.83 191.45 152.00 C 194.28 152.21 197.08 152.69 199.87 153.24 C 199.87 152.64 199.88 151.46 199.88 150.86 C 202.15 154.16 206.18 154.65 209.84 155.05 C 209.69 154.52 209.39 153.46 209.24 152.93 C 213.48 155.65 218.78 155.26 223.52 154.38 C 224.51 154.10 225.50 153.78 226.48 153.41 C 227.50 153.59 228.53 153.75 229.56 153.88 C 227.85 152.21 225.72 151.12 223.60 150.08 Z" />
-                    </g>
-                    <g id="#00361bec">
-                        <path fill="#00361b" opacity="0.93"
-                            d=" M 293.56 152.24 C 296.45 151.43 299.30 150.50 302.15 149.55 C 302.44 150.20 303.04 151.50 303.33 152.16 C 303.98 152.22 305.28 152.35 305.92 152.42 C 304.24 153.09 302.62 153.90 301.01 154.72 C 305.95 154.80 311.84 156.36 315.72 152.35 C 315.55 153.20 315.37 154.06 315.21 154.92 C 318.85 154.45 322.88 154.17 325.10 150.80 C 325.10 151.41 325.10 152.63 325.10 153.23 C 327.87 152.78 330.63 152.28 333.40 151.77 C 331.94 151.12 330.49 150.45 329.05 149.77 C 330.88 150.00 332.74 150.08 334.55 150.43 C 336.74 153.06 333.02 154.56 330.94 155.05 C 331.35 154.50 332.17 153.40 332.58 152.85 C 329.19 153.46 325.85 154.33 322.57 155.40 C 323.02 155.81 323.91 156.61 324.35 157.01 C 320.98 155.91 317.43 155.81 313.92 156.02 C 314.10 156.52 314.46 157.53 314.64 158.03 C 313.15 157.56 311.66 157.05 310.14 156.71 C 306.95 155.99 303.61 155.94 300.46 156.87 C 300.03 156.68 299.18 156.30 298.76 156.11 C 297.19 155.69 295.57 155.55 293.96 155.53 C 293.81 154.43 293.69 153.34 293.56 152.24 M 297.23 152.86 C 298.62 153.42 301.40 152.76 301.64 151.15 C 300.23 150.62 297.55 151.30 297.23 152.86 Z" />
-                    </g>
-                    <g id="#006d37eb">
-                        <path fill="#006d37" opacity="0.92"
-                            d=" M 290.57 153.08 C 291.57 152.80 292.56 152.52 293.56 152.24 C 293.69 153.34 293.81 154.43 293.96 155.53 C 293.45 155.62 292.42 155.81 291.91 155.91 C 291.46 156.00 290.56 156.20 290.11 156.29 C 290.24 155.22 290.39 154.14 290.57 153.08 Z" />
-                    </g>
-                    <g id="#3d3500bf">
-                        <path fill="#3d3500" opacity="0.75"
-                            d=" M 173.59 153.02 C 175.96 153.69 178.28 154.63 180.11 156.33 C 177.74 155.65 175.54 154.52 173.59 153.02 Z" />
-                    </g>
-                    <g id="#00793dfa">
-                        <path fill="#00793d" opacity="0.98"
-                            d=" M 232.45 152.60 C 232.90 152.73 233.80 153.00 234.25 153.14 C 234.56 154.21 234.83 155.29 235.05 156.39 C 233.59 155.87 232.12 155.39 230.62 154.98 C 231.08 154.38 231.99 153.19 232.45 152.60 Z" />
-                    </g>
-                    <g id="#292400a0">
-                        <path fill="#292400" opacity="0.63"
-                            d=" M 344.83 156.28 C 346.76 154.70 348.93 153.47 351.41 152.99 C 349.42 154.46 347.20 155.57 344.83 156.28 Z" />
-                    </g>
-                    <g id="#00924afe">
-                        <path fill="#00924a" opacity="1.00"
-                            d=" M 285.98 154.16 C 286.44 154.02 287.37 153.74 287.84 153.60 C 291.43 155.69 284.95 157.77 285.98 154.16 Z" />
-                    </g>
-                    <g id="#010f078f">
-                        <path fill="#010f07" opacity="0.56"
-                            d=" M 226.04 154.93 C 227.57 154.92 229.09 154.91 230.62 154.98 C 232.12 155.39 233.59 155.87 235.05 156.39 C 235.14 156.79 235.32 157.60 235.41 158.00 L 234.11 158.39 C 233.27 158.11 232.45 157.81 231.64 157.48 C 230.28 156.83 228.88 156.26 227.37 156.11 C 227.04 155.81 226.37 155.23 226.04 154.93 Z" />
-                    </g>
-                    <g id="#10140381">
-                        <path fill="#101403" opacity="0.51"
-                            d=" M 290.11 156.29 C 290.56 156.20 291.46 156.00 291.91 155.91 C 292.35 156.11 293.24 156.51 293.68 156.72 C 292.77 157.21 291.86 157.69 290.94 158.16 C 289.85 157.89 288.77 157.60 287.70 157.29 C 288.30 157.04 289.51 156.54 290.11 156.29 Z" />
-                    </g>
-                    <g id="#006b36fe">
-                        <path fill="#006b36" opacity="1.00"
-                            d=" M 300.46 156.87 C 303.61 155.94 306.95 155.99 310.14 156.71 C 308.11 156.63 306.08 156.67 304.06 156.71 L 303.94 158.15 C 303.77 158.33 303.44 158.69 303.27 158.87 C 302.34 158.19 301.40 157.52 300.46 156.87 Z" />
-                    </g>
-                    <g id="#00371bc6">
-                        <path fill="#00371b" opacity="0.78"
-                            d=" M 325.05 159.25 C 326.20 158.01 327.30 156.68 328.81 155.84 C 327.87 157.23 327.38 159.11 325.92 160.03 C 323.19 160.13 320.71 158.35 317.93 158.71 L 318.63 157.98 C 320.85 157.83 322.97 158.57 325.05 159.25 Z" />
-                    </g>
-                    <g id="#274713fd">
-                        <path fill="#274713" opacity="1.00"
-                            d=" M 231.64 157.48 C 232.45 157.81 233.27 158.11 234.11 158.39 C 227.33 160.32 220.31 162.20 213.20 161.74 L 214.81 161.06 C 216.64 160.91 218.47 160.79 220.31 160.66 C 217.59 159.99 214.90 159.20 212.32 158.11 C 218.78 157.90 225.55 160.74 231.64 157.48 Z" />
-                    </g>
-                    <g id="#2d2a01b8">
-                        <path fill="#2d2a01" opacity="0.72"
-                            d=" M 316.09 160.66 C 325.39 162.50 334.42 158.89 343.35 156.90 C 331.11 162.82 316.86 163.02 303.63 161.20 L 304.43 161.18 C 306.88 161.17 309.44 161.29 311.69 160.14 C 312.36 161.73 314.70 162.36 315.84 160.90 L 316.09 160.66 Z" />
-                    </g>
-                    <g id="#184016ff">
-                        <path fill="#184016" opacity="1.00"
-                            d=" M 293.36 158.83 C 296.72 157.72 300.00 160.49 303.27 158.87 C 303.44 158.69 303.77 158.33 303.94 158.15 C 306.33 158.91 308.80 158.43 311.17 157.82 L 311.29 158.66 C 308.94 159.33 306.66 160.21 304.43 161.18 L 303.63 161.20 C 300.12 160.86 296.68 160.01 293.36 158.83 Z" />
-                    </g>
-                    <g id="#006431ff">
-                        <path fill="#006431" opacity="1.00"
-                            d=" M 316.51 172.69 C 318.28 173.54 319.96 174.59 321.46 175.87 C 320.16 176.95 319.98 179.06 321.75 179.77 C 321.90 178.98 322.19 177.39 322.33 176.60 L 323.18 177.06 L 323.37 178.16 C 323.32 179.88 322.02 182.63 323.77 183.75 C 324.58 182.18 324.18 180.30 324.18 178.60 C 326.69 181.65 326.30 185.85 326.15 189.53 L 326.14 190.42 C 323.02 188.63 319.60 186.92 317.85 183.60 C 319.26 184.17 320.69 184.70 322.13 185.23 C 321.23 183.24 320.59 181.01 318.89 179.52 C 318.40 180.01 317.43 180.97 316.95 181.45 C 316.39 178.56 316.22 175.62 316.51 172.69 Z" />
-                    </g>
-                    <g id="#05954dff">
-                        <path fill="#05954d" opacity="1.00"
-                            d=" M 321.46 175.87 L 321.99 175.94 L 322.33 176.60 C 322.19 177.39 321.90 178.98 321.75 179.77 C 319.98 179.06 320.16 176.95 321.46 175.87 Z" />
-                    </g>
-                    <g id="#06904bff">
-                        <path fill="#06904b" opacity="1.00"
-                            d=" M 336.66 177.28 C 336.76 178.96 336.87 180.64 337.00 182.32 C 337.02 182.68 337.07 183.41 337.09 183.77 L 336.48 183.93 C 334.87 184.35 333.26 184.76 331.65 185.16 C 332.64 184.27 333.65 183.38 334.65 182.50 C 334.61 182.21 334.52 181.64 334.47 181.36 C 335.21 180.00 335.93 178.64 336.66 177.28 Z" />
-                    </g>
-                    <g id="#5f3c0bff">
-                        <path fill="#5f3c0b" opacity="1.00"
-                            d=" M 221.91 178.15 C 225.10 177.68 227.55 179.83 229.92 181.59 C 235.93 178.17 244.17 181.90 247.11 187.77 C 248.67 190.66 252.40 192.20 252.32 195.92 C 253.27 198.28 250.21 199.24 248.84 200.52 C 246.03 199.44 241.62 199.02 240.11 202.25 C 237.65 207.07 238.03 212.67 237.36 217.90 C 236.53 227.58 233.02 236.89 228.05 245.18 C 225.71 250.14 222.21 256.32 225.84 261.54 C 224.45 260.95 223.06 260.23 221.52 260.21 C 221.94 261.43 222.37 262.64 222.82 263.86 C 221.54 262.51 220.19 261.22 218.70 260.12 C 218.41 262.14 218.93 264.07 219.71 265.91 C 218.50 264.95 217.28 264.02 216.04 263.13 C 216.17 261.24 216.57 259.28 215.98 257.43 C 214.01 259.19 215.01 262.37 215.63 264.59 C 216.08 265.77 216.53 266.95 216.97 268.14 C 214.02 266.63 214.33 263.20 214.28 260.41 C 212.68 261.04 210.97 261.50 209.58 262.54 C 208.07 264.70 208.84 267.54 208.60 270.01 C 208.86 281.98 207.65 294.00 209.40 305.90 C 209.29 308.55 210.51 310.90 212.03 312.98 C 213.89 313.49 215.89 314.32 215.95 316.57 C 213.85 316.50 211.75 316.41 209.65 316.31 C 208.64 314.50 207.44 312.81 206.56 310.94 C 206.45 304.50 204.99 298.18 203.28 292.00 C 202.31 289.67 202.13 286.76 200.07 285.10 C 199.99 292.54 195.42 299.04 195.63 306.56 L 195.26 306.71 L 194.33 307.09 C 195.14 302.78 195.53 298.34 197.07 294.19 C 199.03 289.31 199.76 284.01 199.94 278.78 C 200.30 278.98 201.02 279.39 201.39 279.59 C 201.46 280.16 201.60 281.30 201.67 281.87 C 201.78 285.65 203.01 289.21 204.23 292.75 C 205.61 298.09 206.81 303.52 207.10 309.05 C 207.18 311.52 208.78 313.66 210.33 315.47 C 211.98 315.82 213.68 315.83 215.36 315.95 C 212.83 314.15 209.69 312.39 209.13 309.02 C 207.92 301.40 207.54 293.66 207.87 285.95 C 208.13 278.27 207.71 270.57 208.39 262.90 C 206.59 263.93 203.76 264.37 203.51 266.90 C 202.74 270.47 202.37 274.13 201.76 277.74 C 201.48 277.61 200.93 277.34 200.65 277.21 C 201.36 272.86 201.94 268.47 202.93 264.17 C 206.48 262.49 210.21 261.24 213.66 259.36 C 214.43 258.17 214.68 256.74 215.13 255.42 C 215.46 255.84 216.12 256.68 216.45 257.09 C 216.83 256.12 217.57 254.17 217.94 253.20 C 217.53 256.41 216.74 259.64 217.30 262.89 C 219.63 259.15 218.27 254.62 219.83 250.67 C 220.28 250.72 221.17 250.83 221.61 250.89 C 222.29 249.53 222.99 248.19 223.74 246.87 C 222.26 251.22 221.05 256.00 223.49 260.29 C 222.52 249.49 230.50 241.17 233.30 231.35 C 237.73 221.34 235.14 209.81 239.81 199.91 C 242.51 198.59 245.58 199.03 248.48 198.95 C 248.47 198.57 248.46 197.80 248.45 197.42 C 249.12 197.60 250.44 197.95 251.11 198.12 C 251.09 197.69 251.07 196.82 251.05 196.39 C 249.93 196.02 248.83 195.61 247.74 195.16 C 248.82 194.67 249.90 194.19 250.99 193.71 C 248.14 191.29 246.02 188.21 243.89 185.18 C 240.48 182.16 235.39 180.09 230.95 182.03 C 231.63 183.62 232.33 185.21 233.04 186.80 L 231.88 187.00 C 231.60 186.66 231.03 185.98 230.75 185.65 L 230.01 186.00 C 229.23 188.34 228.72 190.74 228.16 193.14 C 226.00 200.91 228.18 209.34 224.87 216.88 C 223.29 220.06 222.12 223.96 218.98 225.93 C 209.67 227.48 200.91 222.99 191.84 221.77 C 184.95 220.34 177.80 221.86 170.96 220.08 C 164.85 218.37 157.81 219.77 153.19 224.24 C 149.77 227.54 147.07 231.53 144.54 235.54 C 142.90 238.84 145.34 242.25 146.39 245.34 C 143.22 243.13 142.31 238.44 143.54 234.99 C 145.87 231.56 148.19 228.07 150.91 224.94 C 154.44 220.90 159.66 218.57 164.97 218.24 C 169.43 218.02 173.59 220.04 178.03 220.09 C 182.98 220.22 187.99 219.87 192.88 220.84 C 200.94 222.14 208.69 225.69 216.98 225.24 C 219.94 225.45 220.88 222.03 222.21 220.03 C 226.19 213.41 225.96 205.45 226.24 198.00 C 226.34 194.26 228.21 190.79 227.97 187.02 C 225.38 184.48 222.75 181.85 221.91 178.15 M 220.05 251.67 C 219.44 254.69 219.58 257.80 220.23 260.79 C 221.82 257.86 220.85 254.22 221.44 251.02 L 220.05 251.67 Z" />
-                    </g>
-                    <g id="#04a354ff">
-                        <path fill="#04a354" opacity="1.00"
-                            d=" M 323.37 178.16 L 323.79 178.07 L 324.18 178.60 C 324.18 180.30 324.58 182.18 323.77 183.75 C 322.02 182.63 323.32 179.88 323.37 178.16 Z" />
-                    </g>
-                    <g id="#0d914fff">
-                        <path fill="#0d914f" opacity="1.00"
-                            d=" M 316.95 181.45 C 317.43 180.97 318.40 180.01 318.89 179.52 C 320.59 181.01 321.23 183.24 322.13 185.23 C 320.69 184.70 319.26 184.17 317.85 183.60 C 317.48 182.91 317.17 182.20 316.95 181.45 Z" />
-                    </g>
-                    <g id="#d18219ff">
-                        <path fill="#d18219" opacity="1.00"
-                            d=" M 230.95 182.03 C 235.39 180.09 240.48 182.16 243.89 185.18 C 246.02 188.21 248.14 191.29 250.99 193.71 C 249.90 194.19 248.82 194.67 247.74 195.16 C 245.63 193.83 243.52 192.50 241.23 191.49 C 241.79 190.32 242.35 189.15 242.91 187.98 C 241.00 187.16 238.99 187.10 237.12 188.05 C 237.20 188.53 237.36 189.48 237.44 189.96 C 236.32 189.66 235.20 189.38 234.08 189.12 C 232.99 192.22 231.01 196.40 233.99 199.06 C 235.42 200.84 237.88 200.36 239.81 199.91 C 235.14 209.81 237.73 221.34 233.30 231.35 C 231.69 233.95 229.58 236.22 227.13 238.06 C 220.72 232.79 209.40 235.39 206.78 243.49 C 205.64 250.79 207.00 259.33 201.38 265.12 C 199.32 274.05 198.66 283.27 196.62 292.22 C 195.72 290.64 195.18 288.86 195.59 287.04 C 196.76 278.42 198.14 269.74 197.83 261.01 C 197.75 256.67 198.36 252.36 198.97 248.07 C 194.43 253.30 187.48 257.12 180.39 255.51 C 172.00 253.78 166.53 246.56 162.21 239.74 C 160.99 244.82 161.94 249.98 162.41 255.09 C 163.09 259.99 160.61 264.49 159.35 269.08 C 157.10 275.55 155.06 282.39 150.70 287.80 C 151.17 280.68 155.00 274.16 154.70 266.95 C 154.45 262.88 153.78 258.85 153.15 254.83 C 152.65 249.73 148.70 245.83 148.30 240.69 C 148.41 239.62 148.52 238.56 148.63 237.51 C 147.61 240.03 147.06 242.71 146.39 245.34 C 145.34 242.25 142.90 238.84 144.54 235.54 C 147.07 231.53 149.77 227.54 153.19 224.24 C 157.81 219.77 164.85 218.37 170.96 220.08 C 177.80 221.86 184.95 220.34 191.84 221.77 C 200.91 222.99 209.67 227.48 218.98 225.93 C 222.12 223.96 223.29 220.06 224.87 216.88 C 228.18 209.34 226.00 200.91 228.16 193.14 C 228.72 190.74 229.23 188.34 230.01 186.00 C 230.48 186.25 231.41 186.75 231.88 187.00 L 233.04 186.80 C 232.33 185.21 231.63 183.62 230.95 182.03 Z" />
-                    </g>
-                    <g id="#671110ff">
-                        <path fill="#671110" opacity="1.00"
-                            d=" M 58.28 226.21 C 61.81 211.34 64.99 196.39 68.61 181.54 C 68.70 182.38 68.87 184.06 68.96 184.90 C 65.94 199.78 62.10 214.51 59.02 229.39 C 64.48 225.46 71.02 221.97 77.98 223.20 C 87.50 224.38 95.45 230.20 102.38 236.42 C 101.53 226.80 99.35 217.29 99.56 207.59 L 99.94 207.99 C 100.99 208.99 102.09 209.95 103.20 210.89 C 102.61 210.85 101.43 210.77 100.84 210.73 C 101.05 220.63 103.15 230.35 104.22 240.16 C 96.50 231.99 86.67 224.53 74.99 224.07 C 67.81 224.07 61.77 228.45 57.02 233.42 C 57.20 230.98 57.71 228.58 58.28 226.21 Z" />
-                    </g>
-                    <g id="#637161ff">
-                        <path fill="#637161" opacity="1.00"
-                            d=" M 328.00 191.21 C 328.15 188.06 327.49 184.76 328.57 181.72 C 328.58 183.66 328.64 185.60 328.73 187.54 C 328.76 187.91 328.81 188.65 328.84 189.02 L 329.84 189.50 C 328.22 191.07 327.00 193.71 328.92 195.61 L 328.74 195.86 C 328.72 196.68 328.67 198.33 328.64 199.16 C 328.23 198.03 327.77 196.93 327.31 195.83 C 326.86 196.93 326.43 198.03 326.02 199.14 C 326.07 198.01 325.95 196.92 325.65 195.86 L 325.37 195.42 C 327.35 194.28 326.52 192.18 326.14 190.42 L 326.15 189.53 C 326.61 189.95 327.54 190.79 328.00 191.21 Z" />
-                    </g>
-                    <g id="#947245ff">
-                        <path fill="#947245" opacity="1.00"
-                            d=" M 230.01 186.00 L 230.75 185.65 C 231.03 185.98 231.60 186.66 231.88 187.00 C 231.41 186.75 230.48 186.25 230.01 186.00 Z" />
-                        <path fill="#947245" opacity="1.00"
-                            d=" M 327.31 195.83 C 327.77 196.93 328.23 198.03 328.64 199.16 C 330.50 206.52 328.98 214.30 331.21 221.56 C 331.33 221.99 331.58 222.85 331.71 223.28 C 332.29 222.93 333.45 222.23 334.03 221.88 C 337.03 220.58 339.93 218.97 342.34 216.72 L 342.55 216.56 C 345.38 215.26 347.94 213.49 350.55 211.80 C 351.06 211.39 351.56 210.96 352.05 210.52 C 354.93 207.97 358.34 205.93 360.50 202.66 L 360.65 203.47 C 360.75 203.90 360.93 204.77 361.02 205.20 L 361.08 205.40 C 358.25 206.51 356.68 209.23 354.52 211.19 C 353.28 212.27 352.12 213.44 350.99 214.63 C 349.71 216.05 348.26 217.29 346.65 218.31 C 345.84 218.85 345.06 219.43 344.30 220.03 C 341.76 222.18 338.88 223.85 336.05 225.55 C 335.65 225.79 335.26 226.05 334.89 226.33 C 332.57 227.71 331.45 230.34 331.65 232.99 C 331.66 242.32 332.01 251.66 331.97 261.00 C 332.06 262.89 332.67 266.17 335.22 265.89 C 336.12 265.96 336.97 265.79 337.75 265.37 C 340.05 264.05 342.32 262.66 344.48 261.11 C 344.71 260.95 345.16 260.63 345.39 260.47 C 348.54 259.10 351.49 257.32 354.46 255.58 C 355.22 255.17 355.98 254.75 356.74 254.33 C 358.89 253.16 360.93 251.69 363.36 251.14 L 364.23 250.88 L 363.38 252.28 C 363.32 252.36 363.21 252.54 363.16 252.63 C 361.85 253.91 360.45 255.13 358.85 256.01 C 357.99 256.48 357.14 256.94 356.28 257.39 C 356.21 257.93 356.07 259.02 356.00 259.56 C 352.63 260.23 349.96 262.63 347.12 264.42 L 346.81 265.39 L 346.88 265.79 C 346.50 265.72 345.74 265.59 345.37 265.52 C 342.39 266.98 339.49 268.75 337.33 271.31 C 334.84 273.50 332.52 276.42 332.80 279.96 C 332.83 289.64 332.69 299.33 332.91 309.01 C 332.88 313.76 335.09 318.07 336.63 322.45 C 330.42 322.96 324.18 322.60 317.96 322.66 C 318.90 319.44 320.32 316.39 321.22 313.17 C 322.98 306.92 322.19 300.37 322.34 293.97 C 322.14 288.66 322.79 283.29 321.95 278.02 C 320.68 275.83 319.82 272.45 317.15 271.76 L 315.92 271.82 C 316.20 271.48 316.77 270.81 317.06 270.48 C 314.68 268.81 312.25 267.22 309.85 265.61 C 309.20 265.20 308.55 264.81 307.89 264.44 C 305.00 262.91 302.21 261.18 299.49 259.37 C 299.34 259.27 299.04 259.06 298.89 258.96 C 296.24 257.13 293.85 254.97 291.46 252.83 C 291.79 252.55 292.47 251.99 292.80 251.71 C 295.17 252.85 297.45 254.18 299.70 255.54 C 300.33 255.95 300.96 256.34 301.61 256.73 C 304.05 257.95 306.49 259.20 308.77 260.71 C 309.40 261.11 310.03 261.50 310.68 261.88 C 313.95 263.62 317.08 265.95 320.94 266.05 C 323.32 262.08 322.34 257.31 322.56 252.93 C 322.93 245.94 323.19 238.94 322.97 231.95 C 322.91 229.51 321.38 227.37 319.21 226.34 C 319.07 226.26 318.80 226.08 318.66 225.99 C 315.85 223.92 312.90 222.08 310.01 220.14 L 309.65 219.89 C 307.09 218.02 304.67 215.95 302.48 213.66 C 302.12 213.31 301.76 212.96 301.41 212.63 C 300.11 211.38 298.73 210.19 297.67 208.74 C 297.53 208.00 297.41 207.26 297.31 206.52 C 299.04 207.72 300.76 208.94 302.50 210.14 C 302.82 210.41 303.46 210.95 303.78 211.22 C 306.37 213.47 309.33 215.25 312.27 217.01 L 312.56 217.22 C 315.16 219.01 317.74 220.87 320.62 222.19 C 320.87 222.29 321.37 222.48 321.62 222.58 L 321.84 222.46 C 323.22 221.91 323.79 220.34 324.04 219.00 C 324.85 212.42 324.40 205.59 326.02 199.14 C 326.43 198.03 326.86 196.93 327.31 195.83 Z" />
-                        <path fill="#947245" opacity="1.00"
-                            d=" M 89.57 350.72 C 89.84 350.91 90.38 351.29 90.65 351.49 C 89.59 359.33 91.75 367.18 90.77 375.00 C 90.36 376.84 88.43 376.94 86.90 377.19 C 87.91 376.40 88.93 375.64 89.95 374.88 C 90.32 366.81 88.72 358.79 89.57 350.72 Z" />
-                        <path fill="#947245" opacity="1.00"
-                            d=" M 434.36 351.58 C 434.63 351.38 435.17 351.00 435.43 350.80 C 436.19 358.26 434.85 365.67 435.01 373.12 C 434.60 375.16 436.70 375.90 437.93 377.02 C 436.38 376.90 434.58 376.76 434.19 374.93 C 433.32 367.16 435.32 359.37 434.36 351.58 Z" />
-                    </g>
-                    <g id="#00763bff">
-                        <path fill="#00763b" opacity="1.00"
-                            d=" M 283.01 185.82 C 287.41 187.81 292.42 190.69 293.18 195.96 C 293.73 199.79 293.38 204.34 297.31 206.52 C 297.41 207.26 297.53 208.00 297.67 208.74 C 296.36 206.78 294.72 204.92 292.13 206.01 C 291.59 206.05 290.50 206.13 289.95 206.17 C 290.15 205.73 290.55 204.85 290.75 204.41 C 291.97 204.70 293.20 204.95 294.44 205.16 C 293.01 201.32 288.16 201.24 285.92 198.13 C 283.10 194.69 283.00 190.05 283.01 185.82 M 288.19 190.41 C 287.34 191.66 287.56 192.43 288.85 192.71 C 289.69 191.45 289.47 190.68 288.19 190.41 Z" />
-                        <path fill="#00763b" opacity="1.00"
-                            d=" M 350.78 197.44 C 352.08 194.42 354.39 192.03 356.81 189.87 C 357.86 193.75 359.16 197.92 357.78 201.90 C 357.01 204.58 355.04 206.66 352.83 208.25 C 353.32 204.28 354.66 200.49 355.45 196.58 C 353.40 199.38 353.81 203.39 351.09 205.75 C 350.82 202.99 350.71 200.21 350.78 197.44 Z" />
-                        <path fill="#00763b" opacity="1.00"
-                            d=" M 343.13 253.07 C 342.91 248.00 346.22 243.56 350.09 240.64 C 350.52 242.16 350.92 243.68 351.10 245.26 C 351.33 247.54 351.36 249.84 351.16 252.13 C 350.80 253.03 350.43 253.92 350.04 254.82 C 348.48 254.86 347.75 255.65 347.86 257.19 C 347.04 258.29 346.21 259.37 345.39 260.47 C 345.16 260.63 344.71 260.95 344.48 261.11 C 344.55 258.35 343.50 255.76 343.13 253.07 Z" />
-                    </g>
-                    <g id="#007d3fff">
-                        <path fill="#007d3f" opacity="1.00"
-                            d=" M 361.92 193.82 C 363.70 189.75 367.79 187.45 371.72 185.86 C 371.63 190.93 371.15 197.28 366.27 200.12 C 365.63 200.18 364.36 200.29 363.73 200.34 C 363.69 199.75 363.61 198.58 363.57 197.99 C 363.34 198.63 362.87 199.89 362.64 200.53 C 361.77 198.39 361.72 196.08 361.92 193.82 Z" />
-                    </g>
-                    <g id="#6b1414ff">
-                        <path fill="#6b1414" opacity="1.00"
-                            d=" M 456.23 185.05 L 457.19 185.86 C 460.14 195.98 462.01 206.40 464.51 216.64 C 465.63 222.14 467.39 227.53 467.99 233.14 L 467.25 232.96 C 462.23 226.98 454.33 222.90 446.40 224.42 C 436.16 226.13 427.74 232.89 420.77 240.20 C 421.73 230.37 424.06 220.66 424.07 210.74 C 422.04 212.04 419.97 213.30 417.69 214.11 C 420.05 211.82 423.24 210.31 425.03 207.50 L 425.60 206.48 C 425.63 216.55 423.69 226.48 422.59 236.46 C 430.16 229.50 439.36 223.19 450.01 222.94 C 456.01 222.87 461.25 226.10 466.01 229.40 C 462.92 214.58 458.93 199.94 456.23 185.05 Z" />
-                    </g>
-                    <g id="#000000ff">
-                        <path fill="#000000" opacity="1.00"
-                            d=" M 237.12 188.05 C 238.99 187.10 241.00 187.16 242.91 187.98 C 242.35 189.15 241.79 190.32 241.23 191.49 C 239.98 190.95 238.70 190.46 237.44 189.96 C 237.36 189.48 237.20 188.53 237.12 188.05 Z" />
-                    </g>
-                    <g id="#009148ff">
-                        <path fill="#009148" opacity="1.00"
-                            d=" M 306.63 190.11 C 310.75 188.62 315.63 187.32 319.62 189.88 C 320.47 191.20 321.29 192.55 322.12 193.89 C 321.65 193.97 320.72 194.13 320.25 194.21 C 320.93 194.98 321.61 195.75 322.30 196.52 C 316.15 199.17 309.92 195.24 306.63 190.11 M 310.43 191.18 C 311.14 192.60 314.08 193.25 315.65 192.69 C 315.21 191.00 311.96 190.43 310.43 191.18 M 317.25 193.02 C 317.53 196.28 320.25 191.47 317.25 193.02 Z" />
-                    </g>
-                    <g id="#008241ff">
-                        <path fill="#008241" opacity="1.00"
-                            d=" M 331.28 193.28 C 332.86 191.47 334.58 189.56 337.02 188.97 C 340.68 187.60 344.53 189.06 348.07 190.14 C 346.16 192.47 343.97 194.54 341.52 196.29 C 339.04 194.34 336.19 192.91 332.98 193.76 C 332.55 193.64 331.71 193.40 331.28 193.28 M 339.27 192.02 C 339.40 195.29 342.32 190.52 339.27 192.02 Z" />
-                    </g>
-                    <g id="#356e52ff">
-                        <path fill="#356e52" opacity="1.00"
-                            d=" M 319.62 189.88 C 321.90 191.30 323.67 193.37 325.37 195.42 L 325.65 195.86 C 324.52 196.06 323.41 196.28 322.30 196.52 C 321.61 195.75 320.93 194.98 320.25 194.21 C 320.72 194.13 321.65 193.97 322.12 193.89 C 321.29 192.55 320.47 191.20 319.62 189.88 Z" />
-                    </g>
-                    <g id="#006a35ff">
-                        <path fill="#006a35" opacity="1.00"
-                            d=" M 297.77 189.93 C 298.72 190.96 300.20 191.68 300.68 193.08 C 300.42 196.39 301.32 199.60 302.72 202.58 C 302.96 200.69 303.23 198.82 303.61 196.97 L 303.97 198.85 C 304.13 200.38 304.24 201.93 304.34 203.48 C 303.94 205.39 303.50 207.31 302.97 209.20 C 303.17 209.70 303.58 210.71 303.78 211.22 C 303.46 210.95 302.82 210.41 302.50 210.14 C 300.87 207.00 297.46 205.05 296.58 201.50 C 295.59 197.63 296.59 193.63 297.77 189.93 M 297.32 195.24 C 297.27 197.09 297.20 198.94 297.11 200.80 C 298.10 201.78 299.10 202.74 300.11 203.71 C 299.87 202.25 299.67 200.81 299.53 199.36 C 298.44 198.22 298.43 196.66 298.48 195.20 C 298.19 195.21 297.61 195.23 297.32 195.24 Z" />
-                    </g>
-                    <g id="#00562bff">
-                        <path fill="#00562b" opacity="1.00"
-                            d=" M 310.43 191.18 C 311.96 190.43 315.21 191.00 315.65 192.69 C 314.08 193.25 311.14 192.60 310.43 191.18 Z" />
-                    </g>
-                    <g id="#003f20ff">
-                        <path fill="#003f20" opacity="1.00"
-                            d=" M 339.27 192.02 C 342.32 190.52 339.40 195.29 339.27 192.02 Z" />
-                    </g>
-                    <g id="#003d1eff">
-                        <path fill="#003d1e" opacity="1.00"
-                            d=" M 317.25 193.02 C 320.25 191.47 317.53 196.28 317.25 193.02 Z" />
-                    </g>
-                    <g id="#189356ff">
-                        <path fill="#189356" opacity="1.00"
-                            d=" M 302.72 202.58 C 301.32 199.60 300.42 196.39 300.68 193.08 C 301.95 194.13 302.86 195.51 303.61 196.97 C 303.23 198.82 302.96 200.69 302.72 202.58 Z" />
-                    </g>
-                    <g id="#286346ff">
-                        <path fill="#286346" opacity="1.00"
-                            d=" M 360.65 203.47 C 361.16 200.26 360.53 196.84 361.92 193.82 C 361.72 196.08 361.77 198.39 362.64 200.53 C 362.87 199.89 363.34 198.63 363.57 197.99 C 363.61 198.58 363.69 199.75 363.73 200.34 C 364.36 200.29 365.63 200.18 366.27 200.12 C 364.40 201.25 362.50 202.31 360.65 203.47 Z" />
-                    </g>
-                    <g id="#00753bff">
-                        <path fill="#00753b" opacity="1.00"
-                            d=" M 341.34 204.22 C 342.63 200.99 344.96 198.26 347.75 196.23 C 348.70 199.98 349.59 203.94 348.73 207.80 C 347.81 211.42 344.45 213.51 342.55 216.56 L 342.34 216.72 C 341.73 212.60 339.97 208.37 341.34 204.22 M 342.23 205.27 C 340.84 208.36 345.50 205.35 342.23 205.27 M 344.10 207.24 C 342.59 210.28 347.37 207.37 344.10 207.24 Z" />
-                        <path fill="#00753b" opacity="1.00"
-                            d=" M 354.24 240.57 C 355.92 238.57 357.59 236.56 359.56 234.83 C 360.68 238.47 361.38 242.31 360.78 246.11 C 360.13 249.18 357.67 251.33 355.77 253.65 C 356.01 253.82 356.50 254.16 356.74 254.33 C 355.98 254.75 355.22 255.17 354.46 255.58 C 353.80 252.88 353.14 250.17 352.93 247.39 C 352.94 246.88 352.97 245.84 352.98 245.33 C 353.11 244.60 353.38 243.14 353.52 242.41 C 353.77 244.61 354.44 246.74 355.60 248.64 C 355.75 247.50 356.04 245.21 356.19 244.07 C 356.71 245.51 357.24 246.97 357.76 248.42 C 360.40 246.01 359.71 242.29 359.74 239.09 C 359.36 239.75 358.98 240.41 358.61 241.08 C 358.51 242.23 358.36 243.37 358.22 244.52 C 356.99 243.10 355.70 241.74 354.24 240.57 Z" />
-                        <path fill="#00753b" opacity="1.00"
-                            d=" M 298.89 258.96 C 299.04 259.06 299.34 259.27 299.49 259.37 C 296.47 262.03 297.40 266.70 294.75 269.61 C 292.16 272.85 287.95 274.00 284.09 274.88 C 285.02 270.81 285.96 266.21 289.42 263.46 C 292.15 261.07 296.29 261.58 298.89 258.96 Z" />
-                        <path fill="#00753b" opacity="1.00"
-                            d=" M 346.81 265.39 C 349.88 267.03 353.79 267.03 356.28 269.69 C 359.18 272.47 359.98 276.54 360.97 280.26 C 356.50 279.76 351.59 277.97 349.34 273.79 C 348.12 271.26 347.58 268.48 346.88 265.79 L 346.81 265.39 Z" />
-                    </g>
-                    <g id="#216241ff">
-                        <path fill="#216241" opacity="1.00"
-                            d=" M 351.09 205.75 C 353.81 203.39 353.40 199.38 355.45 196.58 C 354.66 200.49 353.32 204.28 352.83 208.25 C 352.78 208.57 352.68 209.19 352.63 209.50 L 352.05 210.52 C 351.56 210.96 351.06 211.39 350.55 211.80 C 352.36 207.12 348.17 202.07 350.78 197.44 C 350.71 200.21 350.82 202.99 351.09 205.75 Z" />
-                    </g>
-                    <g id="#789687ff">
-                        <path fill="#789687" opacity="1.00"
-                            d=" M 303.97 198.85 C 304.64 199.68 305.30 200.51 305.96 201.36 L 305.92 202.11 C 305.82 203.89 305.72 205.67 305.67 207.46 C 305.19 206.14 304.74 204.82 304.34 203.48 C 304.24 201.93 304.13 200.38 303.97 198.85 Z" />
-                    </g>
-                    <g id="#008040ff">
-                        <path fill="#008040" opacity="1.00"
-                            d=" M 273.88 208.69 C 277.78 203.76 285.00 200.53 290.75 204.41 C 290.55 204.85 290.15 205.73 289.95 206.17 C 290.50 206.13 291.59 206.05 292.13 206.01 C 290.03 208.42 287.42 210.87 284.05 211.06 C 280.48 211.47 277.07 210.12 273.88 208.69 M 284.35 206.35 C 284.74 207.66 288.37 207.66 288.72 206.22 C 287.44 205.42 285.62 205.65 284.35 206.35 Z" />
-                        <path fill="#008040" opacity="1.00"
-                            d=" M 269.48 241.16 C 274.89 239.58 282.32 240.30 284.90 246.00 C 284.83 246.64 284.70 247.93 284.63 248.57 L 284.16 248.82 L 283.95 248.01 L 283.74 247.23 C 283.31 247.14 282.45 246.97 282.02 246.88 C 279.87 247.12 277.74 247.46 275.61 247.78 L 274.87 247.69 C 272.37 246.28 270.97 243.51 269.48 241.16 Z" />
-                    </g>
-                    <g id="#007e3eff">
-                        <path fill="#007e3e" opacity="1.00"
-                            d=" M 316.12 202.54 C 318.71 204.43 320.75 206.97 322.17 209.84 C 322.16 212.47 322.01 215.10 321.76 217.73 C 319.23 215.52 319.08 211.96 318.22 208.95 C 318.42 211.41 318.60 213.88 318.78 216.35 C 319.20 217.26 319.60 218.17 320.01 219.10 L 318.70 219.43 C 313.36 215.53 314.07 208.05 316.12 202.54 Z" />
-                    </g>
-                    <g id="#007c3dff">
-                        <path fill="#007c3d" opacity="1.00"
-                            d=" M 332.55 219.49 C 329.70 213.31 333.00 206.01 338.55 202.66 C 339.58 206.30 340.42 210.16 339.58 213.92 C 338.80 216.89 336.60 219.18 334.22 220.98 C 334.35 219.42 334.61 217.88 334.89 216.34 C 334.14 217.41 333.34 218.45 332.55 219.49 M 338.39 208.90 C 337.65 210.10 336.92 211.31 336.19 212.51 C 336.38 212.61 336.77 212.81 336.96 212.90 C 336.57 213.99 336.23 215.08 335.92 216.19 C 338.74 214.74 339.16 211.72 338.39 208.90 Z" />
-                    </g>
-                    <g id="#009d4eff">
-                        <path fill="#009d4e" opacity="1.00"
-                            d=" M 365.95 204.41 C 368.13 204.69 370.35 204.22 372.51 204.71 C 370.35 205.70 367.80 206.29 365.95 204.41 Z" />
-                    </g>
-                    <g id="#004924ff">
-                        <path fill="#004924" opacity="1.00"
-                            d=" M 284.35 206.35 C 285.62 205.65 287.44 205.42 288.72 206.22 C 288.37 207.66 284.74 207.66 284.35 206.35 Z" />
-                    </g>
-                    <g id="#1d6340ff">
-                        <path fill="#1d6340" opacity="1.00"
-                            d=" M 318.78 216.35 C 318.60 213.88 318.42 211.41 318.22 208.95 C 319.08 211.96 319.23 215.52 321.76 217.73 C 322.01 215.10 322.16 212.47 322.17 209.84 C 324.12 213.94 322.00 218.26 321.84 222.46 L 321.62 222.58 C 321.37 222.48 320.87 222.29 320.62 222.19 C 319.99 221.26 319.35 220.34 318.70 219.43 L 320.01 219.10 C 319.60 218.17 319.20 217.26 318.78 216.35 Z" />
-                    </g>
-                    <g id="#009349ff">
-                        <path fill="#009349" opacity="1.00"
-                            d=" M 338.39 208.90 C 339.16 211.72 338.74 214.74 335.92 216.19 C 336.23 215.08 336.57 213.99 336.96 212.90 C 336.77 212.81 336.38 212.61 336.19 212.51 C 336.92 211.31 337.65 210.10 338.39 208.90 Z" />
-                    </g>
-                    <g id="#006532ff">
-                        <path fill="#006532" opacity="1.00"
-                            d=" M 301.41 212.63 C 301.76 212.96 302.12 213.31 302.48 213.66 C 299.91 213.65 299.32 216.73 297.96 218.37 C 298.00 217.79 298.09 216.62 298.14 216.04 C 294.86 218.64 291.01 220.34 287.56 222.69 C 289.45 222.78 291.34 222.86 293.24 222.93 C 290.26 224.28 286.94 223.90 283.77 224.00 C 284.34 222.79 284.93 221.59 285.52 220.39 C 288.17 221.34 290.45 219.05 292.53 217.79 C 290.71 217.80 288.89 217.82 287.07 217.95 C 287.60 217.19 288.25 216.70 289.02 216.48 C 290.71 216.69 293.77 218.14 294.67 216.18 C 293.11 215.17 291.11 215.83 289.43 216.04 C 292.45 212.30 297.86 215.16 301.41 212.63 Z" />
-                    </g>
-                    <g id="#04a353ff">
-                        <path fill="#04a353" opacity="1.00"
-                            d=" M 289.02 216.48 L 289.43 216.04 C 291.11 215.83 293.11 215.17 294.67 216.18 C 293.77 218.14 290.71 216.69 289.02 216.48 Z" />
-                    </g>
-                    <g id="#008844ff">
-                        <path fill="#008844" opacity="1.00"
-                            d=" M 287.56 222.69 C 291.01 220.34 294.86 218.64 298.14 216.04 C 298.09 216.62 298.00 217.79 297.96 218.37 C 297.49 220.45 295.33 221.52 293.94 222.96 L 293.24 222.93 C 291.34 222.86 289.45 222.78 287.56 222.69 Z" />
-                        <path fill="#008844" opacity="1.00"
-                            d=" M 294.46 236.55 C 294.79 236.01 295.13 235.48 295.48 234.95 C 298.61 238.29 302.11 242.13 301.91 247.05 C 301.98 250.28 299.21 253.82 301.61 256.73 C 300.96 256.34 300.33 255.95 299.70 255.54 C 299.36 254.82 298.67 253.37 298.32 252.65 L 298.31 252.56 C 297.50 247.14 296.14 241.76 294.46 236.55 Z" />
-                    </g>
-                    <g id="#068c49ff">
-                        <path fill="#068c49" opacity="1.00"
-                            d=" M 287.07 217.95 C 288.89 217.82 290.71 217.80 292.53 217.79 C 290.45 219.05 288.17 221.34 285.52 220.39 C 285.91 219.78 286.69 218.56 287.07 217.95 Z" />
-                    </g>
-                    <g id="#007039ff">
-                        <path fill="#007039" opacity="1.00"
-                            d=" M 344.30 220.03 C 345.06 219.43 345.84 218.85 346.65 218.31 C 346.79 218.78 347.07 219.73 347.21 220.20 C 350.20 219.78 353.44 219.88 355.91 221.88 C 358.50 224.14 360.23 227.20 361.62 230.30 C 358.32 230.70 354.99 230.30 351.87 229.18 C 353.43 228.80 354.95 228.24 356.41 227.55 C 355.13 227.14 353.86 226.77 352.58 226.41 C 351.63 225.50 350.69 224.59 349.75 223.68 C 350.13 225.33 350.51 226.98 350.90 228.64 C 347.62 226.69 346.63 222.82 344.30 220.03 M 348.02 221.35 C 349.97 222.28 352.04 223.14 353.50 224.81 C 354.77 224.95 356.05 225.08 357.33 225.19 C 355.89 221.29 351.48 221.43 348.02 221.35 Z" />
-                        <path fill="#007039" opacity="1.00"
-                            d=" M 335.19 252.06 C 336.75 249.94 338.50 247.96 340.40 246.12 C 341.95 250.24 342.80 255.05 341.05 259.24 C 340.96 256.97 340.86 254.71 340.69 252.46 C 339.54 253.59 339.08 255.02 339.40 256.61 C 338.63 257.56 337.85 258.49 337.06 259.42 C 336.55 257.02 336.62 254.56 336.91 252.13 C 336.48 252.12 335.62 252.08 335.19 252.06 Z" />
-                    </g>
-                    <g id="#007c3fff">
-                        <path fill="#007c3f" opacity="1.00"
-                            d=" M 301.42 220.38 C 304.11 219.76 306.92 220.02 309.65 219.89 L 310.01 220.14 C 308.07 223.07 306.78 226.69 303.66 228.63 C 300.41 230.50 296.48 230.66 292.84 230.25 C 294.75 226.32 297.12 222.04 301.42 220.38 Z" />
-                    </g>
-                    <g id="#019249ff">
-                        <path fill="#019249" opacity="1.00"
-                            d=" M 348.02 221.35 C 351.48 221.43 355.89 221.29 357.33 225.19 C 356.05 225.08 354.77 224.95 353.50 224.81 C 352.04 223.14 349.97 222.28 348.02 221.35 Z" />
-                    </g>
-                    <g id="#be7908ff">
-                        <path fill="#be7908" opacity="1.00"
-                            d=" M 57.02 233.42 C 61.77 228.45 67.81 224.07 74.99 224.07 C 86.67 224.53 96.50 231.99 104.22 240.16 C 104.43 243.95 104.30 247.75 104.07 251.54 C 97.02 244.77 89.04 238.13 79.10 236.45 C 72.97 235.00 66.69 237.22 61.81 240.92 C 66.23 245.65 71.62 249.33 77.22 252.53 C 95.70 263.47 115.30 272.32 134.59 281.70 C 134.54 285.60 134.24 289.49 133.71 293.35 C 116.90 285.40 100.68 276.22 84.04 267.89 C 75.22 263.16 65.29 259.16 59.54 250.47 C 55.97 245.50 57.02 239.14 57.02 233.42 Z" />
-                        <path fill="#be7908" opacity="1.00"
-                            d=" M 463.54 240.86 C 465.22 242.69 466.16 245.02 467.12 247.28 C 464.53 253.24 459.29 257.53 453.96 260.98 C 443.78 266.56 433.35 271.69 423.10 277.13 C 412.54 282.49 402.24 288.41 391.41 293.21 C 391.07 289.49 390.07 285.75 390.75 282.02 C 410.23 272.06 430.41 263.32 449.20 252.02 C 454.36 248.84 459.50 245.44 463.54 240.86 Z" />
-                    </g>
-                    <g id="#02924aff">
-                        <path fill="#02924a" opacity="1.00"
-                            d=" M 349.75 223.68 C 350.69 224.59 351.63 225.50 352.58 226.41 C 353.86 226.77 355.13 227.14 356.41 227.55 C 354.95 228.24 353.43 228.80 351.87 229.18 L 351.07 229.38 L 350.90 228.64 C 350.51 226.98 350.13 225.33 349.75 223.68 Z" />
-                    </g>
-                    <g id="#bf7908ff">
-                        <path fill="#bf7908" opacity="1.00"
-                            d=" M 446.40 224.42 C 454.33 222.90 462.23 226.98 467.25 232.96 C 466.03 235.58 464.75 238.19 462.98 240.50 C 458.28 237.59 452.82 235.19 447.17 236.25 C 436.69 237.56 428.26 244.49 420.93 251.57 C 420.68 247.78 420.56 243.98 420.77 240.20 C 427.74 232.89 436.16 226.13 446.40 224.42 Z" />
-                    </g>
-                    <g id="#1c6942ff">
-                        <path fill="#1c6942" opacity="1.00"
-                            d=" M 334.89 226.33 C 335.26 226.05 335.65 225.79 336.05 225.55 C 338.77 226.37 341.75 225.68 344.39 226.86 C 342.19 226.94 340.00 227.09 337.81 227.20 C 340.52 228.27 342.95 229.89 345.08 231.88 C 343.65 231.55 342.23 231.22 340.81 230.88 C 340.53 231.53 339.97 232.83 339.68 233.48 C 337.98 231.16 336.91 228.41 334.89 226.33 Z" />
-                    </g>
-                    <g id="#008d46ff">
-                        <path fill="#008d46" opacity="1.00"
-                            d=" M 309.28 227.33 C 312.07 225.53 315.52 226.15 318.66 225.99 C 318.80 226.08 319.07 226.26 319.21 226.34 C 316.84 230.42 314.58 235.59 309.27 236.26 C 308.35 236.07 306.50 235.68 305.58 235.49 C 308.95 232.60 313.16 230.89 316.44 227.90 C 312.25 229.01 308.91 231.86 305.55 234.45 C 304.73 235.23 303.66 235.49 302.56 235.44 C 304.18 232.32 306.06 229.03 309.28 227.33 Z" />
-                    </g>
-                    <g id="#007f40ff">
-                        <path fill="#007f40" opacity="1.00"
-                            d=" M 337.81 227.20 C 340.00 227.09 342.19 226.94 344.39 226.86 C 348.32 228.72 351.01 232.64 352.23 236.74 C 347.84 236.96 343.15 236.46 339.68 233.48 C 339.97 232.83 340.53 231.53 340.81 230.88 C 342.23 231.22 343.65 231.55 345.08 231.88 C 342.95 229.89 340.52 228.27 337.81 227.20 Z" />
-                    </g>
-                    <g id="#256d49ff">
-                        <path fill="#256d49" opacity="1.00"
-                            d=" M 305.55 234.45 C 308.91 231.86 312.25 229.01 316.44 227.90 C 313.16 230.89 308.95 232.60 305.58 235.49 C 306.50 235.68 308.35 236.07 309.27 236.26 C 306.93 236.82 304.52 236.80 302.14 236.74 C 302.24 236.41 302.45 235.76 302.56 235.44 C 303.66 235.49 304.73 235.23 305.55 234.45 Z" />
-                    </g>
-                    <g id="#006e37ff">
-                        <path fill="#006e37" opacity="1.00"
-                            d=" M 284.71 229.35 C 285.96 229.14 286.74 230.56 287.31 231.45 C 287.42 235.61 288.19 239.81 290.41 243.40 C 290.67 241.51 290.92 239.63 291.15 237.75 C 292.58 241.16 290.95 244.68 290.12 248.02 C 290.32 248.76 290.71 250.25 290.91 250.99 C 291.38 251.17 292.33 251.53 292.80 251.71 C 292.47 251.99 291.79 252.55 291.46 252.83 C 288.36 256.06 288.42 261.74 283.87 263.71 C 285.24 261.81 287.94 259.47 285.33 257.32 C 284.73 258.75 284.16 260.19 283.59 261.63 C 283.18 261.46 282.34 261.12 281.92 260.95 C 281.28 262.37 280.65 263.79 280.02 265.22 C 278.28 265.46 276.54 265.70 274.80 265.92 C 276.02 261.04 278.77 255.67 284.01 254.28 C 286.56 253.99 289.20 253.88 291.42 252.41 C 287.19 246.89 279.40 252.61 274.87 247.69 L 275.61 247.78 C 278.46 248.14 281.29 248.64 284.16 248.82 L 284.63 248.57 C 284.70 247.93 284.83 246.64 284.90 246.00 C 286.27 247.76 287.77 249.47 290.12 249.89 C 289.09 248.15 287.88 246.56 286.60 245.01 L 287.81 245.43 C 287.72 244.94 287.55 243.98 287.46 243.49 C 287.62 241.89 286.86 240.46 286.22 239.06 L 286.80 238.86 C 286.08 236.63 285.24 234.41 283.83 232.52 C 284.09 231.45 284.38 230.39 284.71 229.35 M 284.23 255.30 C 284.57 256.55 285.36 256.72 286.61 255.81 C 286.25 254.56 285.46 254.39 284.23 255.30 M 281.24 257.16 C 281.54 258.41 282.33 258.62 283.61 257.78 C 283.30 256.52 282.51 256.31 281.24 257.16 M 279.35 259.19 C 279.59 260.47 280.35 260.69 281.63 259.85 C 281.38 258.56 280.62 258.34 279.35 259.19 Z" />
-                    </g>
-                    <g id="#00773cff">
-                        <path fill="#00773c" opacity="1.00"
-                            d=" M 363.93 235.98 C 365.22 233.14 367.49 230.94 369.75 228.86 C 370.84 232.80 371.99 237.05 370.66 241.09 C 369.86 243.68 367.89 245.67 365.79 247.29 C 366.35 243.51 367.19 239.78 367.77 236.00 C 366.93 239.00 366.08 242.00 364.93 244.91 C 363.13 242.25 363.71 238.97 363.93 235.98 Z" />
-                        <path fill="#00773c" opacity="1.00"
-                            d=" M 363.16 252.63 C 363.21 252.54 363.32 252.36 363.38 252.28 C 365.99 254.76 369.91 253.32 372.79 255.19 C 376.81 257.29 378.36 261.89 379.95 265.83 C 375.34 265.65 370.06 264.72 367.26 260.62 C 365.83 257.99 364.85 255.12 363.16 252.63 Z" />
-                        <path fill="#00773c" opacity="1.00"
-                            d=" M 307.49 275.57 C 309.66 273.20 312.91 272.47 315.92 271.82 L 317.15 271.76 C 316.00 275.00 315.81 278.79 313.29 281.37 C 310.66 284.22 306.77 285.38 303.07 286.05 C 303.96 282.37 304.77 278.40 307.49 275.57 M 312.20 277.40 C 311.29 278.65 311.47 279.42 312.74 279.70 C 313.64 278.45 313.47 277.68 312.20 277.40 Z" />
-                    </g>
-                    <g id="#088949ff">
-                        <path fill="#088949" opacity="1.00"
-                            d=" M 287.31 231.45 C 289.06 232.96 290.13 235.02 291.24 237.02 L 291.15 237.75 C 290.92 239.63 290.67 241.51 290.41 243.40 C 288.19 239.81 287.42 235.61 287.31 231.45 Z" />
-                    </g>
-                    <g id="#b29003ff">
-                        <path fill="#b29003" opacity="1.00"
-                            d=" M 467.25 232.96 L 467.99 233.14 C 468.01 237.85 468.38 242.67 467.12 247.28 C 466.16 245.02 465.22 242.69 463.54 240.86 L 462.98 240.50 C 464.75 238.19 466.03 235.58 467.25 232.96 Z" />
-                    </g>
-                    <g id="#2a6a49ff">
-                        <path fill="#2a6a49" opacity="1.00"
-                            d=" M 363.36 251.14 C 365.43 246.23 360.95 240.79 363.93 235.98 C 363.71 238.97 363.13 242.25 364.93 244.91 C 366.08 242.00 366.93 239.00 367.77 236.00 C 367.19 239.78 366.35 243.51 365.79 247.29 C 365.55 247.83 365.07 248.93 364.83 249.47 C 366.55 249.24 367.90 248.21 368.91 246.85 C 373.27 245.79 377.41 244.02 381.15 241.56 C 379.65 241.31 378.15 241.07 376.65 240.85 C 379.45 239.85 382.39 240.71 385.20 241.16 C 384.56 242.17 383.92 243.18 383.27 244.19 C 378.34 243.87 374.50 247.50 369.93 248.71 C 372.45 248.64 374.99 248.71 377.50 249.08 C 373.35 251.25 368.43 248.62 364.23 250.88 L 363.36 251.14 Z" />
-                    </g>
-                    <g id="#59282cda">
-                        <path fill="#59282c" opacity="0.85"
-                            d=" M 498.03 298.00 C 497.96 277.66 498.31 257.31 498.73 236.97 C 498.79 247.69 498.24 258.44 498.94 269.15 C 498.56 288.78 499.26 308.42 498.68 328.05 C 498.37 337.07 498.40 346.10 498.04 355.12 C 497.22 347.32 498.15 339.49 497.70 331.68 C 497.72 322.37 498.04 313.07 498.00 303.77 C 495.43 305.00 492.80 306.13 490.07 306.94 C 489.80 307.02 489.28 307.18 489.01 307.26 C 484.86 308.12 480.80 309.77 478.01 313.09 C 479.40 308.21 485.15 307.58 489.19 306.01 C 489.16 301.07 487.81 296.32 487.11 291.47 C 489.54 295.92 489.74 301.09 490.15 306.03 C 492.70 305.07 495.42 304.32 497.61 302.63 C 498.08 301.14 497.96 299.54 498.03 298.00 Z" />
-                    </g>
-                    <g id="#32474eff">
-                        <path fill="#32474e" opacity="1.00"
-                            d=" M 146.39 245.34 C 147.06 242.71 147.61 240.03 148.63 237.51 C 148.52 238.56 148.41 239.62 148.30 240.69 C 148.01 243.11 147.50 245.82 149.15 247.90 C 154.20 256.00 153.32 265.86 152.75 274.94 C 150.98 280.20 148.66 285.33 148.06 290.91 C 150.18 298.10 152.74 305.18 154.47 312.48 C 156.78 314.34 158.30 317.49 161.38 318.16 C 155.48 311.80 154.27 302.98 152.19 294.92 C 151.40 291.85 153.61 289.13 154.36 286.27 C 157.55 276.61 162.35 267.37 163.66 257.18 C 164.51 252.71 162.49 248.35 163.01 243.87 C 166.17 248.08 168.79 252.75 172.79 256.28 C 178.26 261.76 186.42 263.50 193.94 262.91 C 194.06 260.83 194.15 258.76 194.32 256.70 C 194.63 258.02 194.92 259.36 195.18 260.70 L 195.62 260.54 C 196.03 260.05 196.86 259.06 197.27 258.56 C 196.80 259.69 196.32 260.83 195.83 261.95 C 196.18 263.23 197.05 264.46 196.82 265.84 C 195.92 272.87 195.44 279.97 194.18 286.95 C 193.67 294.62 195.41 303.23 190.87 309.99 C 191.09 312.31 191.35 314.64 191.63 316.96 C 192.69 317.11 194.81 317.41 195.87 317.56 C 193.06 314.78 193.86 310.60 194.33 307.09 L 195.26 306.71 C 195.14 309.34 195.07 311.98 195.12 314.62 C 196.12 315.55 197.12 316.49 198.12 317.44 C 196.88 319.67 193.82 319.15 191.84 318.30 C 189.12 317.06 190.14 313.59 189.59 311.22 C 189.02 309.35 190.56 308.01 191.37 306.51 C 193.92 298.58 192.14 290.13 193.72 282.05 C 194.28 276.07 195.44 270.12 195.00 264.08 C 190.66 263.98 186.20 264.43 182.02 263.04 C 178.35 262.13 175.26 259.90 172.17 257.83 C 171.14 265.65 169.77 273.42 168.44 281.19 C 167.03 286.32 166.42 291.72 167.58 296.97 C 168.79 302.85 168.95 309.93 173.98 314.03 C 174.31 314.52 174.96 315.49 175.29 315.98 C 173.55 315.99 171.78 316.18 170.06 315.83 C 168.81 314.56 167.59 313.27 166.44 311.91 C 164.77 305.34 163.62 298.61 161.63 292.14 C 158.40 286.46 161.50 279.94 161.05 273.83 L 160.29 273.79 C 157.96 280.23 155.69 286.71 153.07 293.04 C 154.82 299.25 155.61 305.79 158.54 311.61 C 159.45 314.41 162.58 315.81 163.07 318.82 C 161.43 318.91 159.80 318.98 158.16 319.03 C 157.27 316.69 155.33 315.15 153.53 313.54 C 151.46 305.76 148.99 298.09 146.48 290.45 C 147.90 285.11 149.50 279.76 151.50 274.57 C 152.80 264.84 152.53 253.94 146.26 245.82 L 146.39 245.34 M 164.16 247.85 C 166.36 254.92 164.24 262.22 162.12 269.02 C 162.19 275.34 161.55 281.63 161.10 287.93 C 162.27 290.87 163.55 293.81 164.01 296.98 C 164.85 301.89 166.64 306.59 167.29 311.54 C 169.61 312.67 170.52 316.01 173.66 315.08 C 172.69 314.42 171.75 313.73 170.84 313.00 C 167.93 307.08 167.21 300.50 166.09 294.08 C 165.11 287.39 167.93 281.05 168.61 274.49 C 169.27 268.66 170.94 262.91 170.95 257.03 C 169.09 253.73 166.33 250.98 164.16 247.85 Z" />
-                    </g>
-                    <g id="#019048ff">
-                        <path fill="#019048" opacity="1.00"
-                            d=" M 358.61 241.08 C 358.98 240.41 359.36 239.75 359.74 239.09 C 359.71 242.29 360.40 246.01 357.76 248.42 C 357.24 246.97 356.71 245.51 356.19 244.07 C 356.04 245.21 355.75 247.50 355.60 248.64 C 354.44 246.74 353.77 244.61 353.52 242.41 C 353.70 241.95 354.06 241.03 354.24 240.57 C 355.70 241.74 356.99 243.10 358.22 244.52 C 358.36 243.37 358.51 242.23 358.61 241.08 Z" />
-                    </g>
-                    <g id="#006d36ff">
-                        <path fill="#006d36" opacity="1.00"
-                            d=" M 304.38 240.66 C 306.06 241.77 307.43 243.26 308.70 244.82 C 308.05 246.44 307.41 248.05 306.77 249.68 C 306.01 248.02 305.25 246.37 304.48 244.74 C 304.07 248.24 303.34 252.63 307.14 254.57 C 306.80 253.28 306.45 252.00 306.11 250.72 C 306.96 250.16 307.83 249.60 308.69 249.05 C 308.52 250.84 308.37 252.63 308.27 254.43 C 309.45 252.54 310.24 250.45 310.87 248.33 C 312.02 252.34 310.57 256.28 309.87 260.21 C 310.07 260.62 310.48 261.46 310.68 261.88 C 310.03 261.50 309.40 261.11 308.77 260.71 C 308.82 258.70 306.79 257.72 305.75 256.28 C 301.65 252.12 302.99 245.70 304.38 240.66 Z" />
-                    </g>
-                    <g id="#0b914eff">
-                        <path fill="#0b914e" opacity="1.00"
-                            d=" M 307.14 254.57 C 303.34 252.63 304.07 248.24 304.48 244.74 C 305.25 246.37 306.01 248.02 306.77 249.68 C 307.41 248.05 308.05 246.44 308.70 244.82 C 309.42 245.98 310.13 247.17 310.87 248.33 C 310.24 250.45 309.45 252.54 308.27 254.43 C 308.37 252.63 308.52 250.84 308.69 249.05 C 307.83 249.60 306.96 250.16 306.11 250.72 C 306.45 252.00 306.80 253.28 307.14 254.57 Z" />
-                    </g>
-                    <g id="#9cafa5ff">
-                        <path fill="#9cafa5" opacity="1.00"
-                            d=" M 351.10 245.26 C 351.57 245.28 352.51 245.31 352.98 245.33 C 352.97 245.84 352.94 246.88 352.93 247.39 C 352.33 248.97 351.76 250.55 351.16 252.13 C 351.36 249.84 351.33 247.54 351.10 245.26 Z" />
-                    </g>
-                    <g id="#00753aff">
-                        <path fill="#00753a" opacity="1.00"
-                            d=" M 316.61 263.36 C 311.43 259.30 311.46 251.56 314.36 246.15 C 316.53 248.51 318.90 250.83 320.07 253.89 C 319.62 256.32 320.97 259.97 318.82 261.55 C 316.75 257.83 317.00 253.25 314.59 249.66 C 315.45 253.31 316.95 256.86 316.86 260.67 C 317.34 261.51 317.84 262.35 318.34 263.19 L 316.61 263.36 Z" />
-                    </g>
-                    <g id="#e3e4e5ff">
-                        <path fill="#e3e4e5" opacity="1.00"
-                            d=" M 164.16 247.85 C 166.33 250.98 169.09 253.73 170.95 257.03 C 170.94 262.91 169.27 268.66 168.61 274.49 C 167.93 281.05 165.11 287.39 166.09 294.08 C 167.21 300.50 167.93 307.08 170.84 313.00 C 171.75 313.73 172.69 314.42 173.66 315.08 C 170.52 316.01 169.61 312.67 167.29 311.54 C 166.64 306.59 164.85 301.89 164.01 296.98 C 163.55 293.81 162.27 290.87 161.10 287.93 C 161.55 281.63 162.19 275.34 162.12 269.02 C 164.24 262.22 166.36 254.92 164.16 247.85 Z" />
-                        <path fill="#e3e4e5" opacity="1.00"
-                            d=" M 203.51 266.90 C 203.76 264.37 206.59 263.93 208.39 262.90 C 207.71 270.57 208.13 278.27 207.87 285.95 C 207.54 293.66 207.92 301.40 209.13 309.02 C 209.69 312.39 212.83 314.15 215.36 315.95 C 213.68 315.83 211.98 315.82 210.33 315.47 C 208.78 313.66 207.18 311.52 207.10 309.05 C 206.81 303.52 205.61 298.09 204.23 292.75 C 203.01 289.21 201.78 285.65 201.67 281.87 C 201.68 280.48 201.71 279.11 201.76 277.74 C 202.37 274.13 202.74 270.47 203.51 266.90 Z" />
-                    </g>
-                    <g id="#1c6440ff">
-                        <path fill="#1c6440" opacity="1.00"
-                            d=" M 314.59 249.66 C 317.00 253.25 316.75 257.83 318.82 261.55 C 320.97 259.97 319.62 256.32 320.07 253.89 C 321.53 257.45 321.02 261.76 318.92 264.95 C 317.88 264.90 317.11 264.37 316.61 263.36 L 318.34 263.19 C 317.84 262.35 317.34 261.51 316.86 260.67 C 316.95 256.86 315.45 253.31 314.59 249.66 Z" />
-                    </g>
-                    <g id="#fbfbfbff">
-                        <path fill="#fbfbfb" opacity="1.00"
-                            d=" M 220.05 251.67 L 221.44 251.02 C 220.85 254.22 221.82 257.86 220.23 260.79 C 219.58 257.80 219.44 254.69 220.05 251.67 Z" />
-                    </g>
-                    <g id="#0a8447ff">
-                        <path fill="#0a8447" opacity="1.00"
-                            d=" M 335.19 252.06 C 335.62 252.08 336.48 252.12 336.91 252.13 C 336.62 254.56 336.55 257.02 337.06 259.42 C 337.85 258.49 338.63 257.56 339.40 256.61 C 339.08 255.02 339.54 253.59 340.69 252.46 C 340.86 254.71 340.96 256.97 341.05 259.24 L 341.07 259.93 C 339.90 261.36 338.68 262.77 337.32 264.03 C 337.10 262.54 336.95 261.05 336.78 259.56 C 335.99 260.52 335.20 261.47 334.41 262.43 C 333.49 259.01 333.37 255.22 335.19 252.06 Z" />
-                    </g>
-                    <g id="#4c8469ff">
-                        <path fill="#4c8469" opacity="1.00"
-                            d=" M 347.86 257.19 C 347.75 255.65 348.48 254.86 350.04 254.82 C 349.82 256.09 349.10 256.88 347.86 257.19 Z" />
-                    </g>
-                    <g id="#0b8a4aff">
-                        <path fill="#0b8a4a" opacity="1.00"
-                            d=" M 285.33 257.32 C 287.94 259.47 285.24 261.81 283.87 263.71 C 282.67 264.40 281.33 264.80 280.02 265.22 C 280.65 263.79 281.28 262.37 281.92 260.95 C 282.34 261.12 283.18 261.46 283.59 261.63 C 284.16 260.19 284.73 258.75 285.33 257.32 Z" />
-                    </g>
-                    <g id="#006834ff">
-                        <path fill="#006834" opacity="1.00"
-                            d=" M 307.89 264.44 C 308.55 264.81 309.20 265.20 309.85 265.61 C 309.40 265.60 308.52 265.57 308.08 265.55 C 306.75 268.04 306.34 270.86 305.54 273.54 L 305.17 272.90 C 304.80 271.92 304.15 271.22 303.24 270.79 C 302.07 272.26 301.94 274.15 301.65 275.93 C 301.16 275.17 300.67 274.42 300.18 273.67 C 300.10 274.47 299.95 276.07 299.88 276.86 C 299.37 276.59 298.35 276.05 297.85 275.78 C 297.89 276.36 297.96 277.52 298.00 278.10 C 299.38 277.79 300.76 277.50 302.14 277.16 C 299.77 279.08 296.68 279.72 293.78 280.38 C 294.15 277.22 295.29 274.25 296.60 271.38 C 297.92 271.82 299.27 272.27 300.60 272.71 C 301.15 271.64 301.71 270.58 302.26 269.52 C 300.47 270.09 298.68 270.67 296.91 271.28 C 299.12 266.80 305.17 267.93 307.89 264.44 M 297.25 273.13 C 297.39 276.42 300.27 271.59 297.25 273.13 Z" />
-                    </g>
-                    <g id="#03974dff">
-                        <path fill="#03974d" opacity="1.00"
-                            d=" M 296.91 271.28 C 298.68 270.67 300.47 270.09 302.26 269.52 C 301.71 270.58 301.15 271.64 300.60 272.71 C 299.27 272.27 297.92 271.82 296.60 271.38 L 296.91 271.28 Z" />
-                    </g>
-                    <g id="#098a4aff">
-                        <path fill="#098a4a" opacity="1.00"
-                            d=" M 303.24 270.79 C 304.15 271.22 304.80 271.92 305.17 272.90 L 305.50 273.99 C 304.38 275.05 303.45 276.34 302.14 277.16 C 300.76 277.50 299.38 277.79 298.00 278.10 C 297.96 277.52 297.89 276.36 297.85 275.78 C 298.35 276.05 299.37 276.59 299.88 276.86 C 299.95 276.07 300.10 274.47 300.18 273.67 C 300.67 274.42 301.16 275.17 301.65 275.93 C 301.94 274.15 302.07 272.26 303.24 270.79 Z" />
-                    </g>
-                    <g id="#007b3dff">
-                        <path fill="#007b3d" opacity="1.00"
-                            d=" M 337.33 271.31 C 340.51 272.44 344.24 272.76 346.75 275.26 C 349.64 278.11 350.73 282.24 351.26 286.14 C 347.55 285.21 343.50 284.15 340.97 281.07 C 338.65 278.33 338.40 274.59 337.33 271.31 M 340.35 274.30 C 340.84 274.84 340.84 274.84 340.35 274.30 Z" />
-                    </g>
-                    <g id="#003118ff">
-                        <path fill="#003118" opacity="1.00"
-                            d=" M 340.35 274.30 C 340.84 274.84 340.84 274.84 340.35 274.30 Z" />
-                    </g>
-                    <g id="#828282ff">
-                        <path fill="#828282" opacity="1.00"
-                            d=" M 34.92 306.94 C 35.18 307.02 35.72 307.18 35.98 307.26 C 35.95 327.81 36.22 348.36 35.67 368.90 C 35.33 368.89 34.65 368.87 34.31 368.85 C 35.22 348.23 35.03 327.58 34.92 306.94 Z" />
-                        <path fill="#828282" opacity="1.00"
-                            d=" M 489.01 307.26 C 489.28 307.18 489.80 307.02 490.07 306.94 C 489.98 327.59 489.78 348.25 490.67 368.89 C 490.34 368.90 489.67 368.91 489.34 368.92 C 488.75 348.37 489.06 327.82 489.01 307.26 Z" />
-                    </g>
-                    <g id="#7f0915ff">
-                        <path fill="#7f0915" opacity="1.00"
-                            d=" M 73.85 308.18 C 74.57 309.28 75.09 310.47 75.41 311.75 C 77.62 321.13 78.76 330.74 79.09 340.37 C 78.61 340.35 77.66 340.31 77.19 340.29 C 77.48 334.17 77.12 328.01 76.06 321.97 C 75.30 317.37 73.91 312.87 73.85 308.18 Z" />
-                    </g>
-                    <g id="#7a0e18ff">
-                        <path fill="#7a0e18" opacity="1.00"
-                            d=" M 87.02 324.95 C 87.05 323.84 87.21 322.75 87.49 321.68 C 89.98 331.68 89.28 342.16 91.72 352.16 L 90.65 351.49 C 90.38 351.29 89.84 350.91 89.57 350.72 C 89.18 350.39 88.41 349.74 88.03 349.41 L 87.33 348.22 L 88.95 348.16 C 89.30 340.37 87.60 332.69 87.02 324.95 Z" />
-                    </g>
-                    <g id="#790914ff">
-                        <path fill="#790914" opacity="1.00"
-                            d=" M 99.93 331.92 L 100.95 332.01 C 101.15 339.84 102.43 347.59 104.10 355.23 C 103.66 355.31 102.78 355.46 102.35 355.54 C 101.71 347.64 99.35 339.91 99.93 331.92 Z" />
-                        <path fill="#790914" opacity="1.00"
-                            d=" M 79.45 481.44 C 81.36 482.56 82.49 484.50 83.84 486.17 C 85.79 488.70 88.59 490.48 90.24 493.27 C 88.24 492.65 86.54 491.37 85.23 489.76 C 83.08 487.16 80.58 484.70 79.45 481.44 Z" />
-                    </g>
-                    <g id="#7a0914ff">
-                        <path fill="#7a0914" opacity="1.00"
-                            d=" M 424.03 331.97 L 425.06 332.00 C 425.55 339.94 423.34 347.66 422.62 355.51 C 422.19 355.44 421.33 355.29 420.90 355.21 C 422.60 347.57 423.80 339.80 424.03 331.97 Z" />
-                    </g>
-                    <g id="#4b4545dd">
-                        <path fill="#4b4545" opacity="0.87"
-                            d=" M 497.70 331.68 C 498.15 339.49 497.22 347.32 498.04 355.12 C 497.99 381.74 498.02 408.37 496.90 434.97 C 495.44 452.63 490.36 470.10 481.71 485.58 C 479.79 484.01 477.62 482.80 475.46 481.59 C 477.61 482.22 479.77 482.88 481.90 483.59 C 486.21 474.75 490.03 465.62 492.49 456.08 C 496.50 441.42 496.31 426.15 496.66 411.09 C 497.31 384.62 496.61 358.14 497.70 331.68 Z" />
-                    </g>
-                    <g id="#766869f5">
-                        <path fill="#766869" opacity="0.96"
-                            d=" M 27.08 357.09 C 27.64 348.93 26.78 340.75 27.32 332.58 C 28.08 346.37 28.03 360.18 28.00 373.99 C 27.91 392.33 28.31 410.68 28.98 429.01 C 28.93 448.01 34.70 466.58 43.12 483.46 C 45.66 482.61 48.21 481.78 50.75 480.94 C 46.90 474.80 43.99 468.09 42.74 460.92 C 41.25 453.12 39.59 445.35 38.56 437.48 C 40.16 439.27 40.17 441.76 40.67 443.99 C 43.10 456.59 44.21 470.11 52.08 480.78 C 56.05 479.86 60.07 479.14 64.11 478.66 C 62.15 474.23 60.11 469.75 59.50 464.90 C 57.35 449.99 55.14 435.09 52.04 420.36 C 52.81 421.45 53.60 422.59 53.81 423.95 C 56.74 437.45 58.47 451.17 60.57 464.81 C 61.19 469.51 63.10 473.89 65.14 478.12 C 69.01 477.72 72.83 476.87 76.74 476.89 C 73.91 464.46 71.83 451.86 68.45 439.56 C 69.53 440.61 70.16 441.97 70.52 443.43 C 73.04 452.86 74.81 462.47 76.64 472.06 C 76.98 473.51 77.17 475.06 77.94 476.38 C 82.74 476.29 87.52 475.68 92.22 474.67 C 90.50 467.73 88.07 461.01 85.69 454.27 C 83.35 445.58 81.43 436.72 80.29 427.79 C 80.99 429.09 81.65 430.44 81.90 431.92 C 83.80 441.41 85.23 451.09 88.89 460.11 C 90.65 464.68 91.76 469.46 93.29 474.11 C 98.07 472.71 103.03 472.10 107.82 470.75 C 106.11 468.07 104.64 465.24 103.57 462.24 C 101.64 456.87 97.53 452.56 95.91 447.06 C 94.53 442.28 92.91 437.55 92.03 432.64 C 94.71 436.41 95.04 441.20 96.53 445.47 C 98.03 451.58 102.59 456.25 104.67 462.12 C 105.81 465.28 107.42 468.25 109.23 471.08 C 112.91 470.73 116.57 470.13 120.26 469.76 C 112.92 472.93 104.62 471.53 97.14 474.16 C 91.07 476.24 84.66 476.71 78.35 477.56 C 78.71 478.74 79.08 479.91 79.45 481.10 C 78.23 479.72 77.40 477.19 75.11 477.70 C 71.87 477.85 68.69 478.57 65.51 479.14 C 67.53 483.07 70.47 486.40 72.76 490.16 C 69.60 487.05 67.26 483.26 65.00 479.49 C 60.50 479.79 56.11 480.83 51.78 482.03 C 48.92 482.87 44.97 482.60 43.47 485.70 C 38.07 476.14 34.22 465.74 31.48 455.12 C 28.27 442.69 27.72 429.79 27.65 417.01 C 27.15 397.04 27.29 377.06 27.08 357.09 Z" />
-                    </g>
-                    <g id="#818181ff">
-                        <path fill="#818181" opacity="1.00"
-                            d=" M 477.25 335.34 L 478.15 336.10 C 479.20 348.11 477.65 360.14 478.00 372.16 L 476.99 372.10 C 476.86 359.84 477.32 347.60 477.25 335.34 Z" />
-                    </g>
-                    <g id="#816b6dff">
-                        <path fill="#816b6d" opacity="1.00"
-                            d=" M 75.27 340.22 C 75.75 340.24 76.71 340.27 77.19 340.29 C 77.66 340.31 78.61 340.35 79.09 340.37 C 82.76 341.76 85.06 345.20 87.33 348.22 L 88.03 349.41 C 84.63 346.80 82.19 343.18 78.72 340.65 C 77.89 345.55 75.95 350.18 75.41 355.13 C 74.74 360.44 75.09 365.81 75.00 371.15 L 74.00 371.12 C 74.11 365.38 73.63 359.61 74.44 353.91 C 74.96 349.54 77.05 345.51 77.16 341.08 C 76.69 340.86 75.74 340.43 75.27 340.22 Z" />
-                    </g>
-                    <g id="#7a5604ff">
-                        <path fill="#7a5604" opacity="1.00"
-                            d=" M 232.58 345.60 C 241.09 340.61 252.62 341.20 260.26 347.61 C 266.85 346.53 274.26 346.39 279.97 350.38 C 283.06 352.82 287.55 351.55 290.55 354.27 C 293.97 355.70 294.34 360.47 298.16 361.18 C 301.18 362.28 303.83 364.38 305.65 367.03 C 307.35 369.56 307.48 373.02 309.94 375.04 C 311.79 376.73 313.42 379.01 316.15 379.22 C 318.59 379.56 320.44 381.21 322.02 382.99 C 323.47 384.88 325.93 385.21 327.94 386.23 C 330.35 387.26 332.05 389.33 334.11 390.88 C 338.82 392.34 343.64 393.17 348.55 393.52 C 351.88 394.81 354.82 392.30 357.96 391.60 C 360.79 390.50 364.40 389.96 365.83 386.91 C 366.49 389.15 368.87 386.76 367.08 385.64 C 367.30 382.06 366.38 378.61 364.13 375.78 C 361.83 374.39 359.06 374.15 356.45 373.92 C 355.95 376.37 357.46 378.15 358.85 379.95 C 360.40 384.98 352.18 389.36 348.93 385.15 C 347.38 383.56 347.87 381.19 347.73 379.20 C 345.56 376.19 345.06 371.54 347.76 368.71 C 350.17 365.55 353.23 362.72 357.00 361.30 C 363.60 360.27 370.76 360.64 376.48 364.39 C 379.23 367.45 383.85 370.17 383.33 374.86 C 384.51 377.08 386.21 379.27 385.90 381.94 C 385.80 386.29 386.34 390.61 386.67 394.94 C 387.03 398.64 384.79 401.92 382.95 404.93 C 379.73 408.48 377.44 412.71 374.52 416.49 C 372.74 418.91 369.89 420.03 367.49 421.68 C 365.41 423.50 363.85 425.96 361.29 427.19 C 355.62 429.77 349.52 431.25 343.53 432.75 C 339.16 435.48 333.95 435.78 328.97 435.19 C 325.62 436.11 322.65 438.45 318.98 438.08 C 314.66 438.69 310.51 435.74 306.29 437.45 C 301.52 438.87 296.50 437.66 292.04 435.80 C 288.89 434.39 285.40 435.71 282.10 435.36 C 276.85 435.52 272.33 432.11 267.08 432.34 C 263.56 431.85 260.44 433.97 256.97 434.09 C 257.93 437.57 258.92 441.10 258.75 444.75 L 257.82 444.42 C 257.93 440.17 256.59 436.02 254.56 432.33 L 255.37 432.14 C 260.60 434.12 265.37 430.28 269.04 427.00 C 277.88 418.39 284.29 407.59 289.45 396.46 C 294.00 386.23 297.64 374.88 295.58 363.59 C 294.35 357.93 289.54 353.82 283.95 352.75 C 285.28 358.39 286.51 364.28 284.98 370.03 C 281.58 384.91 273.27 397.97 266.23 411.32 C 265.38 412.59 264.89 414.43 263.29 414.95 C 263.83 412.82 265.07 410.98 266.10 409.07 C 270.41 401.58 274.43 393.93 278.15 386.14 C 281.30 379.12 284.31 371.79 284.54 364.00 C 284.61 359.40 283.46 354.27 279.56 351.40 C 274.40 347.72 267.71 347.70 261.66 348.29 C 265.85 354.37 269.80 361.30 268.99 368.98 C 267.42 382.23 262.17 394.62 258.25 407.27 C 257.61 408.93 257.30 410.87 255.99 412.16 C 255.93 410.69 256.36 409.29 256.78 407.92 C 260.78 395.69 265.58 383.62 267.66 370.86 C 269.56 359.26 261.82 346.29 250.00 343.90 C 244.87 342.57 239.60 343.98 234.67 345.46 C 238.46 348.68 243.08 350.91 246.26 354.82 C 249.89 359.16 252.89 364.30 253.87 369.93 C 254.72 381.19 252.74 392.39 251.57 403.55 L 250.80 402.21 C 251.34 392.79 253.24 383.46 253.03 374.00 C 253.28 367.56 250.11 361.53 246.23 356.61 C 241.73 351.07 235.29 346.80 228.09 346.04 C 222.72 345.45 217.75 347.96 213.17 350.42 C 213.27 350.58 213.46 350.89 213.55 351.05 L 214.26 352.26 C 209.54 351.60 204.53 351.11 200.01 353.01 C 195.94 354.55 192.81 357.68 189.93 360.83 C 198.62 361.67 206.77 366.03 212.25 372.83 C 220.72 383.09 224.08 396.25 228.34 408.58 L 227.27 408.91 C 223.76 398.46 220.71 387.65 214.76 378.26 C 210.43 371.39 204.00 365.48 196.06 363.23 C 190.61 361.67 184.43 362.61 179.93 366.13 C 176.24 368.82 174.34 373.10 171.84 376.77 C 172.91 370.02 178.48 364.15 185.03 362.31 C 186.59 361.81 188.36 361.47 189.30 359.97 C 192.11 356.45 195.59 353.39 199.87 351.81 C 203.39 350.24 207.29 350.55 211.04 350.36 C 214.07 349.03 216.74 346.95 219.94 346.01 C 223.99 344.47 228.40 344.86 232.58 345.60 M 296.27 361.93 C 298.94 371.92 296.21 382.33 292.65 391.73 C 288.15 403.02 282.15 413.80 274.30 423.11 C 271.92 426.04 268.87 428.33 266.47 431.25 C 269.02 431.31 271.60 431.27 274.10 430.69 L 274.17 432.16 L 273.63 432.43 C 279.01 434.40 284.98 434.90 290.56 433.48 C 299.69 430.70 306.73 423.29 310.87 414.89 C 315.33 406.32 316.82 396.43 315.76 386.88 C 314.90 382.53 312.53 378.56 309.13 375.73 C 309.08 380.97 308.37 386.19 307.11 391.27 C 306.87 391.46 306.40 391.82 306.17 392.00 C 306.36 386.41 308.85 380.70 307.34 375.02 C 306.59 369.05 302.47 363.06 296.27 361.93 M 355.06 363.22 C 354.95 366.08 354.42 369.40 356.89 371.49 C 356.85 367.97 358.12 364.69 360.08 361.82 C 358.36 362.13 356.69 362.61 355.06 363.22 M 362.30 362.25 C 359.66 363.80 358.09 366.91 358.21 369.94 C 358.78 372.94 361.82 374.42 364.68 374.06 C 364.27 369.62 365.68 365.23 368.87 362.08 C 366.68 362.08 364.45 361.77 362.30 362.25 M 368.22 364.13 C 365.84 367.72 365.35 372.06 366.21 376.23 C 368.88 372.14 371.93 367.89 376.86 366.39 C 374.74 363.89 371.29 362.98 368.22 364.13 M 348.99 369.74 C 350.74 371.87 353.04 373.49 355.76 374.11 C 355.95 373.72 356.35 372.94 356.54 372.55 C 354.01 370.72 353.72 367.68 353.56 364.80 C 351.48 365.87 349.93 367.61 348.99 369.74 M 370.81 371.74 C 368.79 373.42 368.80 377.05 365.83 377.47 C 366.69 378.10 367.57 378.72 368.47 379.33 C 371.59 374.93 377.19 373.28 382.30 372.65 C 381.17 370.91 379.95 369.12 378.09 368.11 C 375.08 367.29 372.77 369.90 370.81 371.74 M 347.12 370.67 C 346.87 373.55 346.63 376.93 349.32 378.81 C 351.73 379.30 355.74 379.65 355.19 376.01 C 352.84 373.89 349.77 372.48 347.12 370.67 M 378.63 374.43 C 374.77 375.74 369.55 377.34 368.72 381.95 L 369.72 381.49 C 370.06 381.99 370.74 382.99 371.09 383.48 C 370.11 384.79 370.62 386.64 369.00 387.78 C 368.58 388.01 367.74 388.45 367.32 388.67 C 372.31 389.14 377.76 390.97 380.56 395.41 C 382.41 398.02 381.80 401.33 382.41 404.30 C 384.02 401.24 384.77 397.37 382.64 394.36 C 380.33 391.20 376.77 388.87 373.00 387.91 L 372.75 386.51 C 378.54 388.19 383.74 392.02 385.64 397.94 C 387.41 391.14 380.68 386.09 374.58 385.63 L 375.63 384.70 C 379.24 385.33 382.43 387.14 385.31 389.33 C 384.93 387.64 385.21 385.54 383.69 384.35 C 380.08 382.18 375.63 382.83 371.64 383.22 L 371.96 381.99 C 376.35 381.17 380.86 381.67 385.00 383.33 C 384.99 382.55 384.95 381.00 384.93 380.22 C 381.04 379.04 377.04 379.46 373.13 380.26 C 375.68 377.38 380.26 378.22 383.74 378.42 C 382.61 376.64 381.35 373.16 378.63 374.43 M 355.59 378.97 C 353.70 380.75 350.98 380.49 348.61 380.85 C 348.94 382.24 348.82 383.98 350.27 384.79 C 352.15 386.92 355.00 385.19 356.72 383.76 C 358.85 382.54 358.41 378.74 355.59 378.97 M 314.81 379.82 C 320.21 394.90 315.97 412.55 305.76 424.66 C 302.08 429.20 296.94 432.11 291.75 434.61 C 296.24 436.26 301.16 437.94 305.94 436.45 C 315.13 434.13 321.26 425.66 324.14 417.08 C 326.75 410.01 326.42 402.31 325.75 394.94 C 324.87 388.57 321.70 381.38 314.81 379.82 M 368.26 383.34 C 368.79 383.87 368.79 383.87 368.26 383.34 M 324.49 385.82 C 326.84 392.63 327.90 399.86 327.28 407.06 C 326.54 418.35 321.02 429.54 311.45 435.88 C 317.97 438.44 325.80 436.76 330.65 431.68 C 338.03 423.86 340.39 412.35 338.79 401.94 C 336.84 394.73 331.43 388.60 324.49 385.82 M 361.41 391.59 C 367.36 392.82 373.63 395.88 376.39 401.60 C 377.65 403.97 377.90 406.67 378.32 409.28 C 380.84 405.30 382.44 399.66 379.30 395.56 C 375.19 390.44 367.29 388.27 361.41 391.59 M 335.74 392.61 C 337.55 396.28 340.04 399.85 340.18 404.09 C 341.34 414.89 337.93 426.08 330.39 433.98 C 334.13 434.21 338.19 434.52 341.54 432.50 C 353.22 426.35 355.52 408.60 346.85 399.01 C 343.98 395.73 340.29 392.72 335.74 392.61 M 354.94 393.25 C 360.20 395.04 364.90 398.70 367.23 403.82 C 369.86 408.64 369.25 414.28 368.74 419.52 C 372.19 417.74 375.21 414.81 376.30 411.00 C 377.89 407.03 375.99 402.69 373.72 399.41 C 369.04 394.33 361.78 391.70 354.94 393.25 M 343.59 393.97 C 345.91 396.45 348.57 398.70 350.19 401.74 C 353.40 407.18 353.78 413.90 352.33 419.94 C 351.43 423.93 348.93 427.21 346.98 430.72 C 349.69 430.19 352.60 429.70 354.71 427.76 C 361.59 422.18 361.92 411.51 358.25 404.02 C 355.28 398.79 350.10 393.51 343.59 393.97 M 352.27 395.02 C 356.21 398.93 360.30 403.26 361.13 409.01 C 362.81 415.40 360.87 422.08 357.40 427.52 C 362.46 426.27 366.64 422.05 367.84 416.99 C 368.34 412.60 368.35 407.88 366.03 403.95 C 363.38 399.00 358.37 394.03 352.27 395.02 Z" />
-                    </g>
-                    <g id="#7a6402ff">
-                        <path fill="#7a6402" opacity="1.00"
-                            d=" M 213.55 351.05 C 224.59 354.09 234.36 362.71 237.28 373.97 C 241.66 389.29 241.74 405.38 244.36 421.01 C 245.00 422.91 247.38 423.44 248.87 424.56 C 249.12 417.08 249.79 409.62 250.80 402.21 L 251.57 403.55 C 251.16 410.05 250.41 416.53 250.00 423.03 C 249.71 424.70 250.66 426.10 251.56 427.40 C 253.17 422.64 252.93 416.96 255.89 412.87 C 255.93 418.78 251.24 424.84 254.20 430.59 C 257.69 426.11 258.89 420.10 262.86 416.06 C 261.14 421.73 257.48 426.60 255.37 432.14 L 254.56 432.33 C 250.43 426.29 243.84 422.30 236.90 420.28 C 232.59 419.61 228.18 420.39 223.86 419.74 C 213.64 418.43 203.44 414.14 196.27 406.61 C 190.86 398.20 183.70 390.52 174.27 386.70 C 167.54 383.49 159.32 383.99 153.00 387.94 C 146.14 391.73 139.70 398.50 140.54 406.94 C 141.26 410.44 141.08 414.71 143.73 417.42 C 144.63 413.56 144.41 408.79 147.90 406.15 C 152.58 402.09 159.37 402.39 164.92 404.26 C 172.19 406.43 178.70 410.63 184.34 415.65 C 192.07 422.06 200.60 427.68 210.06 431.19 C 209.94 431.60 209.68 432.40 209.56 432.80 C 209.66 433.08 209.85 433.64 209.95 433.92 C 206.31 433.32 202.63 432.11 198.93 433.01 C 193.68 433.83 189.48 439.98 191.87 445.04 C 194.78 453.26 205.12 457.38 213.04 454.13 C 216.61 452.62 218.79 448.77 218.07 444.92 C 218.19 440.04 213.48 437.56 210.93 434.16 C 214.51 434.70 216.17 438.28 218.46 440.65 C 222.00 440.36 225.76 439.08 229.15 440.82 C 233.81 442.66 236.78 447.08 238.00 451.80 C 242.53 450.04 247.36 450.48 251.89 451.96 C 251.79 448.01 253.32 442.38 248.74 440.37 C 237.11 435.10 223.78 437.12 211.85 433.04 C 211.57 432.79 211.02 432.30 210.75 432.06 C 213.21 431.94 215.56 432.87 217.96 433.29 C 228.45 435.41 239.69 434.68 249.54 439.38 C 254.21 441.53 252.85 447.21 253.11 451.32 C 255.14 449.36 256.76 447.03 257.82 444.42 C 258.52 448.67 254.47 451.09 252.29 454.06 C 247.14 450.79 238.87 450.69 235.32 456.35 C 232.22 460.54 235.12 466.24 238.97 468.79 C 243.31 472.06 249.25 471.43 254.00 469.50 C 253.16 470.90 251.84 471.91 250.70 473.06 C 253.04 476.82 257.18 478.69 261.48 479.05 C 263.13 475.63 266.27 473.44 269.35 471.41 C 265.66 470.83 261.35 470.45 259.05 467.07 C 262.61 468.19 266.08 470.65 269.98 469.78 C 272.69 469.34 275.01 467.78 277.17 466.18 C 275.39 462.91 273.09 459.06 274.95 455.29 C 275.13 455.28 275.49 455.25 275.67 455.24 C 275.89 457.82 275.29 460.71 276.79 463.03 C 278.12 464.87 280.05 466.14 281.68 467.70 C 280.31 467.59 278.97 467.42 277.62 467.25 C 275.36 469.22 272.60 470.37 269.80 471.31 C 270.66 473.63 271.40 476.17 273.44 477.77 C 276.22 480.42 280.25 480.66 283.89 480.60 C 284.24 480.75 284.93 481.06 285.28 481.21 C 278.99 483.63 271.62 479.92 269.29 473.71 C 264.42 474.67 260.82 480.16 262.60 484.95 C 262.22 484.94 261.46 484.91 261.09 484.90 C 260.99 483.37 260.96 481.84 260.92 480.33 C 256.26 479.63 251.50 477.65 249.62 472.99 C 248.22 473.03 246.39 471.91 245.33 473.25 C 242.63 476.70 243.38 481.59 246.05 484.81 C 243.38 484.78 243.26 481.93 242.55 480.03 C 238.28 482.95 233.16 485.76 227.83 484.28 C 225.08 483.90 223.60 481.46 222.17 479.39 C 218.75 482.26 214.53 484.63 209.89 483.90 C 206.45 483.96 204.15 481.23 201.93 479.04 C 196.67 482.73 188.44 482.17 184.66 476.62 C 182.93 474.76 183.47 471.83 181.96 469.95 C 177.84 471.57 173.76 473.69 169.15 472.86 L 169.63 471.84 C 173.29 472.53 176.76 471.15 179.93 469.46 C 178.56 468.17 177.20 466.89 175.83 465.62 C 169.74 467.12 163.94 463.87 159.73 459.73 C 160.08 461.42 160.48 463.11 160.67 464.83 C 157.17 462.82 158.98 457.59 159.04 454.23 C 157.28 454.07 155.51 453.87 153.84 453.28 C 155.67 453.07 157.51 452.92 159.35 452.80 C 158.45 449.21 155.93 446.19 155.48 442.48 C 155.14 439.74 156.69 437.29 157.83 434.92 C 159.78 434.28 161.72 433.61 163.66 432.92 C 163.60 430.70 163.18 428.31 164.33 426.29 C 165.65 423.66 168.15 421.98 170.09 419.86 C 165.54 412.43 152.66 415.77 151.05 423.92 C 150.46 428.61 154.36 432.07 157.76 434.59 C 155.92 435.86 154.04 437.13 151.97 438.00 L 151.73 437.01 C 152.92 436.31 154.10 435.62 155.30 434.93 C 152.82 432.11 149.59 429.12 149.87 425.02 C 149.40 421.95 151.27 419.41 152.98 417.10 C 147.73 415.10 141.52 417.90 138.56 422.45 C 136.93 425.31 137.87 428.65 138.96 431.51 L 138.00 432.03 C 137.14 429.43 135.91 426.66 136.77 423.89 C 137.35 421.04 139.88 419.34 141.74 417.34 C 140.03 411.39 138.16 404.86 140.80 398.86 C 144.36 390.77 152.60 386.23 160.55 383.35 C 163.48 380.06 167.39 378.24 171.45 376.77 L 171.84 376.77 C 180.23 376.43 188.64 378.58 195.72 383.14 C 202.98 387.49 208.13 394.49 212.19 401.77 C 214.99 406.87 216.64 412.48 219.06 417.75 C 223.02 418.25 226.97 418.77 230.96 419.05 C 229.65 415.70 228.39 412.33 227.27 408.91 L 228.34 408.58 C 229.43 411.85 230.64 415.09 231.93 418.29 C 235.82 418.42 239.52 419.65 243.09 421.13 C 241.41 408.97 240.47 396.72 238.51 384.60 C 237.09 377.22 235.65 369.38 230.65 363.47 C 226.45 358.16 220.48 354.70 214.26 352.26 L 213.55 351.05 M 162.71 382.81 C 175.56 383.36 187.05 391.35 194.25 401.67 C 199.32 409.74 208.15 414.73 217.18 417.14 C 214.87 409.42 211.53 401.94 206.75 395.42 C 200.39 385.77 189.46 379.53 178.07 378.11 C 172.64 377.58 166.67 378.84 162.71 382.81 M 148.44 407.28 C 145.88 409.14 145.67 412.48 145.51 415.36 C 148.75 414.79 152.02 415.10 155.05 416.38 C 158.47 414.94 162.35 413.56 166.00 415.04 C 168.41 415.63 169.67 418.25 171.90 418.98 C 175.96 417.85 180.74 416.92 184.39 419.68 C 188.86 422.11 191.39 426.87 192.02 431.80 C 193.93 432.53 195.95 432.90 197.90 432.09 C 201.06 430.95 204.41 431.55 207.65 431.91 C 199.01 427.76 190.74 422.77 183.45 416.50 C 177.92 411.67 171.62 407.51 164.50 405.50 C 159.23 403.64 152.91 403.48 148.44 407.28 M 175.19 419.30 C 171.05 420.49 167.22 423.27 165.21 427.12 C 163.28 432.69 167.20 438.28 171.71 441.21 C 179.04 446.41 190.87 439.96 190.46 430.96 C 190.08 423.83 182.31 417.41 175.19 419.30 M 191.58 433.50 C 190.20 439.33 184.93 443.26 179.26 444.41 C 181.08 445.95 182.82 447.69 183.66 449.98 C 184.88 454.70 191.98 454.26 194.98 451.60 C 192.22 449.15 190.29 445.73 189.96 442.04 C 189.95 438.49 192.38 435.72 194.16 432.88 C 193.52 433.04 192.23 433.35 191.58 433.50 M 157.13 438.19 C 153.79 448.36 168.08 456.46 175.88 450.31 C 178.01 448.96 178.04 446.39 178.09 444.16 C 171.50 444.68 166.92 439.13 163.76 434.12 C 161.17 434.79 158.96 436.26 157.13 438.19 M 219.05 442.13 C 219.61 445.80 218.77 449.39 218.15 452.99 C 221.48 457.16 227.69 458.56 232.87 457.83 C 234.28 456.18 235.34 454.25 236.67 452.53 C 236.08 444.41 226.49 438.34 219.05 442.13 M 179.42 445.87 C 178.39 454.21 167.24 455.70 161.47 451.24 C 161.10 451.40 160.36 451.71 159.99 451.86 C 158.38 459.61 166.81 465.40 173.80 464.65 C 179.18 463.76 183.77 458.69 183.06 453.08 C 183.40 450.11 181.14 447.94 179.42 445.87 M 194.06 454.03 C 195.47 458.92 201.42 460.83 206.04 460.77 C 210.47 460.30 216.40 457.88 216.78 452.85 C 212.12 457.60 204.21 457.34 198.71 454.28 C 197.29 453.61 195.13 452.00 194.06 454.03 M 183.82 457.82 C 182.37 460.93 179.89 463.30 177.20 465.34 C 178.67 466.73 180.20 468.11 182.09 468.92 C 188.26 472.17 196.99 467.36 197.60 460.42 C 195.70 458.61 193.82 456.76 192.68 454.36 C 189.96 455.17 187.17 454.74 184.55 453.78 C 184.29 455.12 184.05 456.46 183.82 457.82 M 215.01 458.35 C 216.33 462.03 216.64 466.44 213.95 469.61 C 215.23 471.02 217.01 472.06 218.97 472.00 C 224.48 472.19 229.55 468.86 232.82 464.64 C 233.23 462.79 232.94 460.87 232.97 459.01 C 227.77 459.52 222.26 458.62 218.30 454.96 C 217.18 456.07 216.10 457.21 215.01 458.35 M 199.03 460.91 C 198.22 462.90 197.49 464.99 195.94 466.55 C 197.97 471.43 204.27 472.88 209.06 471.89 C 213.80 470.44 216.26 464.45 214.26 459.99 C 209.43 462.12 204.06 462.68 199.03 460.91 M 225.63 472.13 C 226.24 473.88 228.16 474.07 229.71 474.50 C 233.90 475.67 238.36 474.27 241.98 472.10 C 238.86 470.41 236.11 468.14 233.92 465.34 C 231.65 468.15 228.72 470.30 225.63 472.13 M 194.54 468.09 C 192.35 470.01 189.45 470.63 186.78 471.61 C 190.40 475.33 196.04 477.33 200.93 474.90 C 200.93 474.28 200.94 473.06 200.94 472.45 C 198.52 471.45 196.49 469.79 194.54 468.09 M 183.93 470.70 C 183.49 475.75 188.46 479.81 193.15 480.22 C 196.27 480.66 200.83 479.93 201.24 476.10 C 197.71 477.32 193.64 477.62 190.28 475.72 C 187.67 474.66 186.60 471.63 183.93 470.70 M 212.60 471.02 C 209.82 473.96 205.50 473.76 201.85 473.05 C 201.97 477.14 204.28 481.32 208.37 482.56 C 215.09 484.54 222.63 479.44 224.29 472.85 C 220.27 473.32 216.14 473.24 212.60 471.02 M 225.40 474.29 C 224.66 475.53 223.83 476.73 223.29 478.08 C 223.60 479.93 224.81 481.56 226.39 482.56 C 230.93 484.55 236.30 483.08 240.10 480.18 C 242.66 478.47 243.01 475.20 244.10 472.57 C 238.51 475.87 231.41 477.52 225.40 474.29 Z" />
-                    </g>
-                    <g id="#e4c700ff">
-                        <path fill="#e4c700" opacity="1.00"
-                            d=" M 355.06 363.22 C 356.69 362.61 358.36 362.13 360.08 361.82 C 358.12 364.69 356.85 367.97 356.89 371.49 C 354.42 369.40 354.95 366.08 355.06 363.22 Z" />
-                    </g>
-                    <g id="#978400ff">
-                        <path fill="#978400" opacity="1.00"
-                            d=" M 369.72 381.49 C 370.61 381.07 371.51 380.67 372.42 380.27 L 372.35 380.58 L 371.96 381.99 L 371.64 383.22 C 372.94 383.77 374.27 384.26 375.63 384.70 L 374.58 385.63 C 374.08 385.65 373.09 385.69 372.59 385.71 L 372.75 386.51 L 373.00 387.91 C 371.66 387.80 370.33 387.76 369.00 387.78 C 370.62 386.64 370.11 384.79 371.09 383.48 C 370.74 382.99 370.06 381.99 369.72 381.49 Z" />
-                    </g>
-                    <g id="#473e00ff">
-                        <path fill="#473e00" opacity="1.00"
-                            d=" M 372.42 380.27 L 372.52 380.23 C 372.48 380.31 372.39 380.49 372.35 380.58 L 372.42 380.27 Z" />
-                    </g>
-                    <g id="#d1b700ff">
-                        <path fill="#d1b700" opacity="1.00"
-                            d=" M 368.26 383.34 C 368.79 383.87 368.79 383.87 368.26 383.34 Z" />
-                    </g>
-                    <g id="#e2c600ff">
-                        <path fill="#e2c600" opacity="1.00"
-                            d=" M 371.64 383.22 C 375.63 382.83 380.08 382.18 383.69 384.35 C 385.21 385.54 384.93 387.64 385.31 389.33 C 382.43 387.14 379.24 385.33 375.63 384.70 C 374.27 384.26 372.94 383.77 371.64 383.22 Z" />
-                    </g>
-                    <g id="#997e02ff">
-                        <path fill="#997e02" opacity="1.00"
-                            d=" M 365.83 386.91 C 366.14 386.59 366.77 385.95 367.08 385.64 C 368.87 386.76 366.49 389.15 365.83 386.91 Z" />
-                    </g>
-                    <g id="#dfc200ff">
-                        <path fill="#dfc200" opacity="1.00"
-                            d=" M 372.59 385.71 C 373.09 385.69 374.08 385.65 374.58 385.63 C 380.68 386.09 387.41 391.14 385.64 397.94 C 383.74 392.02 378.54 388.19 372.75 386.51 L 372.59 385.71 Z" />
-                    </g>
-                    <g id="#e3c700ff">
-                        <path fill="#e3c700" opacity="1.00"
-                            d=" M 367.32 388.67 C 367.74 388.45 368.58 388.01 369.00 387.78 C 370.33 387.76 371.66 387.80 373.00 387.91 C 376.77 388.87 380.33 391.20 382.64 394.36 C 384.77 397.37 384.02 401.24 382.41 404.30 C 381.80 401.33 382.41 398.02 380.56 395.41 C 377.76 390.97 372.31 389.14 367.32 388.67 Z" />
-                    </g>
-                    <g id="#827100ff">
-                        <path fill="#827100" opacity="1.00"
-                            d=" M 301.80 401.73 C 303.36 398.98 303.74 395.53 305.83 393.15 C 305.72 398.02 302.69 402.31 300.63 406.60 C 294.56 417.41 285.90 427.40 274.17 432.16 L 274.10 430.69 C 287.00 425.55 295.78 413.78 301.80 401.73 Z" />
-                    </g>
-                    <g id="#78330bff">
-                        <path fill="#78330b" opacity="1.00"
-                            d=" M 138.96 431.51 C 140.49 433.13 142.04 434.81 143.99 435.95 C 146.29 437.42 149.14 436.95 151.73 437.01 L 151.97 438.00 C 149.48 438.09 147.00 438.06 144.51 438.07 C 143.71 444.43 148.13 450.14 153.83 452.43 C 152.41 454.37 150.51 456.44 151.04 459.07 C 152.05 464.50 156.99 468.36 162.25 469.32 C 161.84 468.30 161.52 467.25 161.30 466.19 C 163.95 468.25 166.45 470.58 169.63 471.84 C 167.95 472.55 166.50 471.34 165.01 470.83 C 162.48 469.62 159.37 470.43 157.00 468.79 C 153.77 466.90 150.98 463.88 150.10 460.18 C 149.44 457.64 150.58 455.19 151.46 452.88 C 146.30 449.52 142.03 443.74 143.61 437.27 C 141.75 435.64 138.75 434.43 138.96 431.51 Z" />
-                    </g>
-                    <g id="#774507ff">
-                        <path fill="#774507" opacity="1.00"
-                            d=" M 318.54 449.69 C 322.49 441.56 336.10 441.85 339.78 450.08 C 342.33 454.75 340.03 460.81 335.62 463.43 C 333.17 465.13 330.08 464.98 327.25 465.28 C 326.84 467.68 327.69 470.66 325.91 472.61 C 325.93 471.04 325.96 469.47 326.02 467.90 C 323.29 469.50 320.44 471.49 317.10 471.00 C 312.89 470.51 308.81 471.65 304.70 472.36 C 308.75 479.75 319.98 480.07 325.00 473.54 C 324.62 477.35 320.22 479.03 316.89 479.23 C 312.09 479.91 307.06 477.91 304.27 473.91 C 303.47 476.37 302.79 479.02 300.99 480.99 C 297.43 483.96 292.51 484.61 288.19 483.06 C 285.38 494.57 267.03 496.03 261.84 485.79 C 257.97 486.93 253.89 488.68 249.83 487.40 C 248.46 486.85 246.20 486.68 246.05 484.81 C 248.59 485.68 251.17 486.85 253.91 486.66 C 256.36 486.35 258.69 485.48 261.09 484.90 C 261.46 484.91 262.22 484.94 262.60 484.95 C 267.57 494.75 284.85 493.26 287.34 482.21 C 286.83 481.96 285.80 481.46 285.28 481.21 C 284.93 481.06 284.24 480.75 283.89 480.60 C 288.47 478.85 288.58 473.30 288.07 469.20 C 286.43 469.06 284.79 468.88 283.17 468.61 L 283.14 468.40 C 286.97 467.91 291.39 468.13 294.19 464.95 C 294.36 461.59 294.87 458.29 295.92 455.08 C 294.18 450.94 289.35 448.48 284.94 449.01 C 281.43 448.94 278.98 451.69 276.44 453.67 C 275.95 449.57 271.34 448.70 267.96 448.55 C 262.39 448.34 256.98 452.46 256.10 458.03 C 255.56 461.24 257.60 464.02 259.18 466.62 C 257.71 467.28 256.29 468.07 254.90 468.90 C 255.45 467.78 256.09 466.73 256.76 465.69 C 255.64 462.65 254.93 459.48 254.77 456.24 C 253.95 455.50 253.12 454.77 252.29 454.06 C 253.45 454.29 254.60 454.53 255.76 454.77 C 259.55 446.77 270.91 445.01 277.32 450.88 C 279.95 449.22 282.77 447.54 286.03 447.90 C 290.67 447.40 294.47 450.54 297.05 454.03 C 300.06 452.30 303.32 450.39 306.95 451.03 C 310.91 451.69 314.59 449.64 318.54 449.69 M 319.72 449.57 C 325.13 452.23 329.21 457.79 328.04 464.07 C 334.77 464.98 342.30 457.81 339.00 451.08 C 335.89 443.45 324.13 442.80 319.72 449.57 M 312.14 452.39 C 314.78 454.35 317.14 457.05 317.44 460.47 C 318.01 464.09 315.74 467.20 313.79 470.00 C 316.77 469.95 320.01 470.37 322.68 468.68 C 324.98 467.27 327.38 464.93 327.03 461.99 C 327.88 454.66 318.37 447.63 312.14 452.39 M 303.19 452.28 C 299.48 453.25 296.13 456.21 295.53 460.13 C 294.79 464.53 297.92 468.82 302.00 470.26 C 307.93 472.96 316.14 468.74 316.42 461.99 C 316.85 455.30 309.24 450.59 303.19 452.28 M 294.60 465.86 C 293.04 467.39 291.06 468.31 289.11 469.20 C 290.14 473.27 288.58 477.15 287.01 480.80 C 292.77 485.45 302.65 481.52 303.00 473.95 C 303.42 471.78 301.00 471.22 299.65 470.23 C 297.65 469.15 296.46 467.11 294.60 465.86 Z" />
-                    </g>
-                    <g id="#6a180ff5">
-                        <path fill="#6a180f" opacity="0.96"
-                            d=" M 120.67 462.91 C 121.73 463.68 122.74 464.54 123.59 465.55 C 136.34 481.15 153.58 493.61 173.27 498.59 C 192.47 503.47 212.45 502.14 232.01 504.01 C 237.93 504.40 243.97 505.62 249.03 508.90 C 254.44 512.08 258.35 517.07 262.94 521.24 L 262.58 521.61 C 262.00 521.75 260.84 522.02 260.26 522.16 C 257.29 529.90 252.46 537.18 251.84 545.62 C 258.31 543.51 265.21 543.66 271.93 543.92 C 276.61 544.03 281.01 545.82 285.04 548.08 C 284.60 546.35 284.18 544.63 283.76 542.92 C 285.70 546.80 287.62 550.76 288.79 554.95 C 289.60 558.19 286.86 560.82 286.71 563.95 C 286.75 565.75 287.32 567.49 287.87 569.20 C 284.68 566.46 285.95 561.79 287.22 558.39 C 288.96 555.01 286.66 551.11 284.00 548.97 C 277.29 544.16 268.66 544.85 260.85 545.07 C 261.55 545.76 262.25 546.46 262.94 547.18 C 262.66 547.38 262.09 547.79 261.81 548.00 C 259.47 544.81 255.36 546.26 252.14 546.80 C 248.39 544.62 244.19 546.84 240.98 548.96 C 238.05 551.02 237.16 554.71 236.78 558.06 C 244.15 558.77 251.56 558.30 258.94 558.83 C 263.15 556.68 259.77 552.35 260.47 548.99 C 261.04 550.90 261.71 552.80 262.75 554.53 C 263.36 552.71 263.91 550.89 264.35 549.03 C 265.86 553.68 261.16 557.18 259.41 561.07 C 268.02 557.67 277.48 558.56 286.51 559.03 C 278.22 561.25 268.78 557.74 260.93 562.15 C 258.25 563.71 258.12 567.25 259.15 569.86 C 265.24 571.98 271.70 570.53 277.97 570.38 C 281.60 570.20 285.28 571.24 288.87 570.25 C 290.35 571.56 291.88 572.83 293.34 574.18 C 285.54 570.65 276.79 571.58 268.52 572.22 C 267.78 573.55 267.02 574.89 266.03 576.07 C 266.53 574.65 266.97 573.22 267.42 571.80 C 264.13 571.85 260.84 571.85 257.56 571.80 C 258.02 573.24 258.47 574.69 258.99 576.12 C 257.97 574.92 257.18 573.55 256.45 572.18 C 248.21 571.59 239.56 570.70 231.75 574.09 C 233.57 572.49 235.38 570.86 237.05 569.10 C 237.00 569.58 236.92 570.55 236.88 571.03 C 243.81 569.96 250.80 570.53 257.76 571.03 C 256.56 567.43 257.13 563.68 258.05 560.11 C 251.62 559.61 245.17 559.72 238.73 559.76 C 238.88 562.20 239.39 564.78 238.38 567.11 C 238.70 563.54 237.15 560.35 236.11 557.06 C 236.27 551.97 239.20 547.46 241.22 542.91 C 240.81 544.61 240.41 546.32 240.00 548.04 C 243.31 546.16 246.91 544.90 250.57 543.91 C 252.55 535.55 256.59 527.90 259.98 520.06 C 257.90 517.81 255.72 515.66 253.44 513.62 C 252.66 516.63 251.61 519.58 249.93 522.22 C 250.99 518.68 252.08 515.13 252.58 511.46 C 251.90 511.54 250.53 511.69 249.84 511.77 C 245.47 506.16 237.55 505.54 230.98 505.00 C 210.44 502.95 189.31 504.69 169.35 498.56 C 153.13 493.82 138.79 483.84 127.36 471.55 C 125.73 469.42 122.81 469.98 120.47 469.71 C 121.94 469.32 123.40 468.93 124.87 468.57 C 123.40 466.73 121.98 464.85 120.67 462.91 Z" />
-                    </g>
-                    <g id="#740913ff">
-                        <path fill="#740913" opacity="1.00"
-                            d=" M 109.81 473.32 C 112.89 475.42 112.99 479.62 114.40 482.80 C 115.45 486.95 118.08 490.83 117.77 495.23 C 114.49 488.18 112.62 480.56 109.81 473.32 Z" />
-                        <path fill="#740913" opacity="1.00"
-                            d=" M 410.60 482.80 C 412.00 479.63 412.09 475.40 415.19 473.32 C 413.74 477.79 411.94 482.15 410.55 486.65 C 409.46 489.52 408.97 492.71 407.01 495.16 C 407.23 490.81 409.41 486.92 410.60 482.80 Z" />
-                    </g>
-                    <g id="#730813ff">
-                        <path fill="#730813" opacity="1.00"
-                            d=" M 93.56 476.24 C 95.46 477.27 95.91 479.50 96.63 481.35 C 98.28 485.96 98.53 491.01 100.68 495.46 C 102.42 498.48 105.19 500.91 106.23 504.33 C 103.72 503.31 102.86 500.52 101.27 498.55 C 98.67 495.19 97.70 490.99 96.91 486.91 C 96.27 483.21 94.57 479.83 93.56 476.24 Z" />
-                        <path fill="#730813" opacity="1.00"
-                            d=" M 430.26 477.14 L 431.42 476.23 C 430.54 479.53 429.00 482.62 428.30 485.97 C 427.37 490.34 426.55 494.94 423.72 498.56 C 422.14 500.54 421.24 503.27 418.78 504.36 C 419.85 500.30 423.65 497.78 425.00 493.86 C 426.97 488.36 427.19 482.21 430.26 477.14 Z" />
-                    </g>
-                    <g id="#7d0a15ff">
-                        <path fill="#7d0a15" opacity="1.00"
-                            d=" M 443.92 476.80 C 445.38 476.94 446.85 477.14 448.33 477.34 C 444.89 483.36 441.30 490.30 434.70 493.32 C 438.60 488.51 443.35 484.37 446.25 478.79 C 445.47 478.12 444.69 477.45 443.92 476.80 Z" />
-                    </g>
-                    <g id="#780913ff">
-                        <path fill="#780913" opacity="1.00"
-                            d=" M 52.51 483.21 C 56.22 486.49 55.73 492.29 59.24 495.80 C 60.28 497.65 62.64 496.87 64.36 497.18 C 63.09 499.97 59.66 498.39 58.23 496.60 C 55.28 492.68 53.89 487.85 52.51 483.21 Z" />
-                        <path fill="#780913" opacity="1.00"
-                            d=" M 469.27 489.03 C 470.11 487.01 470.38 484.42 472.49 483.28 C 471.10 487.89 469.75 492.70 466.79 496.59 C 465.42 498.38 461.93 499.93 460.63 497.26 C 465.73 498.26 467.99 492.99 469.27 489.03 Z" />
-                    </g>
-                    <g id="#45040ac7">
-                        <path fill="#45040a" opacity="0.78"
-                            d=" M 44.73 488.16 C 46.76 487.95 47.37 490.19 47.24 491.81 C 45.69 491.21 44.90 489.73 44.73 488.16 Z" />
-                    </g>
-                    <g id="#50050cd0">
-                        <path fill="#50050c" opacity="0.82"
-                            d=" M 475.87 495.10 C 476.64 492.27 478.20 489.76 480.28 487.70 C 479.19 490.38 477.76 492.91 475.87 495.10 Z" />
-                    </g>
-                    <g id="#360408ca">
-                        <path fill="#360408" opacity="0.79"
-                            d=" M 47.68 493.05 C 48.07 493.52 48.85 494.45 49.24 494.92 C 48.85 494.45 48.07 493.52 47.68 493.05 Z" />
-                    </g>
-                    <g id="#350408c4">
-                        <path fill="#350408" opacity="0.77"
-                            d=" M 49.67 496.06 C 50.06 496.52 50.85 497.46 51.24 497.93 C 50.85 497.46 50.06 496.52 49.67 496.06 Z" />
-                    </g>
-                    <g id="#320408c1">
-                        <path fill="#320408" opacity="0.76"
-                            d=" M 473.83 497.98 C 474.18 497.48 474.88 496.49 475.23 495.99 C 474.88 496.49 474.18 497.48 473.83 497.98 Z" />
-                    </g>
-                    <g id="#2c0307b8">
-                        <path fill="#2c0307" opacity="0.72"
-                            d=" M 51.74 498.99 C 52.10 499.48 52.82 500.47 53.18 500.96 C 52.82 500.47 52.10 499.48 51.74 498.99 Z" />
-                    </g>
-                    <g id="#2a0307b6">
-                        <path fill="#2a0307" opacity="0.71"
-                            d=" M 471.81 501.02 C 472.15 500.51 472.84 499.51 473.19 499.00 C 472.84 499.51 472.15 500.51 471.81 501.02 Z" />
-                    </g>
-                    <g id="#4a050cc9">
-                        <path fill="#4a050c" opacity="0.79"
-                            d=" M 54.00 502.01 C 56.14 502.07 57.30 503.92 57.07 505.94 C 55.35 505.28 54.32 503.77 54.00 502.01 Z" />
-                    </g>
-                    <g id="#49050bc7">
-                        <path fill="#49050b" opacity="0.78"
-                            d=" M 467.91 505.95 C 467.65 503.92 468.87 502.16 470.96 501.98 C 470.69 503.78 469.65 505.31 467.91 505.95 Z" />
-                    </g>
-                    <g id="#5b060ee7">
-                        <path fill="#5b060e" opacity="0.91"
-                            d=" M 57.89 506.82 C 59.36 506.83 60.11 507.57 60.14 509.05 C 58.80 508.90 58.05 508.15 57.89 506.82 Z" />
-                    </g>
-                    <g id="#5a060ee6">
-                        <path fill="#5a060e" opacity="0.90"
-                            d=" M 464.77 508.91 C 464.94 507.56 465.71 506.87 467.07 506.86 C 466.92 508.35 466.15 509.03 464.77 508.91 Z" />
-                    </g>
-                    <g id="#3d0409b7">
-                        <path fill="#3d0409" opacity="0.72"
-                            d=" M 60.76 509.88 C 63.56 511.94 65.93 514.49 68.04 517.24 C 65.06 515.40 62.54 512.91 60.76 509.88 Z" />
-                    </g>
-                    <g id="#43050abe">
-                        <path fill="#43050a" opacity="0.75"
-                            d=" M 458.96 515.22 C 460.47 513.20 462.18 511.33 464.23 509.83 C 463.04 512.11 461.26 514.05 458.96 515.22 Z" />
-                    </g>
-                    <g id="#43040acd">
-                        <path fill="#43040a" opacity="0.80"
-                            d=" M 243.02 515.18 C 243.40 513.39 245.11 512.62 246.79 512.69 C 246.68 514.60 244.53 514.96 243.02 515.18 Z" />
-                    </g>
-                    <g id="#3f0409c7">
-                        <path fill="#3f0409" opacity="0.78"
-                            d=" M 278.08 512.94 C 279.83 512.51 281.74 513.27 282.02 515.21 C 280.40 515.12 278.85 514.42 278.08 512.94 Z" />
-                    </g>
-                    <g id="#45050bd0">
-                        <path fill="#45050b" opacity="0.82"
-                            d=" M 237.13 518.14 C 237.11 516.19 239.22 515.73 240.76 515.74 C 240.67 517.60 238.56 517.88 237.13 518.14 Z" />
-                    </g>
-                    <g id="#44050bcf">
-                        <path fill="#44050b" opacity="0.81"
-                            d=" M 284.22 515.72 C 285.86 515.64 287.48 516.36 288.03 518.01 C 286.50 518.00 284.24 517.69 284.22 515.72 Z" />
-                    </g>
-                    <g id="#650710eb">
-                        <path fill="#650710" opacity="0.92"
-                            d=" M 455.86 518.04 C 455.91 516.67 456.61 515.93 457.96 515.81 C 458.05 517.19 457.35 517.94 455.86 518.04 Z" />
-                    </g>
-                    <g id="#4f060cd1">
-                        <path fill="#4f060c" opacity="0.82"
-                            d=" M 68.81 517.91 C 70.90 518.95 72.69 520.45 74.16 522.26 C 72.09 521.20 70.30 519.69 68.81 517.91 Z" />
-                    </g>
-                    <g id="#3c0409c1">
-                        <path fill="#3c0409" opacity="0.76"
-                            d=" M 225.72 523.27 C 228.56 521.19 231.77 519.72 235.16 518.82 C 232.31 520.86 229.12 522.40 225.72 523.27 Z" />
-                    </g>
-                    <g id="#3e040ac1">
-                        <path fill="#3e040a" opacity="0.76"
-                            d=" M 289.93 518.92 C 292.60 519.51 295.09 520.67 297.29 522.30 C 294.65 521.61 292.17 520.47 289.93 518.92 Z" />
-                    </g>
-                    <g id="#43050acb">
-                        <path fill="#43050a" opacity="0.80"
-                            d=" M 451.28 522.27 C 450.86 520.01 453.07 518.97 454.97 519.12 C 454.29 520.70 453.00 521.91 451.28 522.27 Z" />
-                    </g>
-                    <g id="#390409c2">
-                        <path fill="#390409" opacity="0.76"
-                            d=" M 74.94 522.93 C 76.46 522.72 77.92 523.57 78.06 525.20 C 76.58 525.25 75.29 524.38 74.94 522.93 Z" />
-                        <path fill="#390409" opacity="0.76"
-                            d=" M 219.21 526.28 C 219.65 524.15 221.97 523.85 223.77 523.83 C 223.27 525.86 220.92 526.02 219.21 526.28 Z" />
-                    </g>
-                    <g id="#43050aca">
-                        <path fill="#43050a" opacity="0.79"
-                            d=" M 298.76 523.00 C 301.49 523.47 304.03 524.58 306.24 526.23 C 303.58 525.57 301.08 524.45 298.76 523.00 Z" />
-                    </g>
-                    <g id="#390408c5">
-                        <path fill="#390408" opacity="0.77"
-                            d=" M 447.04 525.34 C 447.04 523.72 448.41 522.77 449.92 522.77 C 449.77 524.28 448.52 525.27 447.04 525.34 Z" />
-                    </g>
-                    <g id="#320407bc">
-                        <path fill="#320407" opacity="0.74"
-                            d=" M 247.72 527.00 C 247.45 525.62 247.94 524.64 249.18 524.04 C 249.54 525.46 249.05 526.44 247.72 527.00 Z" />
-                    </g>
-                    <g id="#310307ba">
-                        <path fill="#310307" opacity="0.73"
-                            d=" M 275.81 524.04 C 277.00 524.62 277.52 525.59 277.36 526.94 C 275.95 526.47 275.43 525.50 275.81 524.04 Z" />
-                    </g>
-                    <g id="#2a0306bb">
-                        <path fill="#2a0306" opacity="0.73"
-                            d=" M 79.00 525.82 C 79.50 526.16 80.52 526.84 81.02 527.17 C 80.52 526.84 79.50 526.16 79.00 525.82 Z" />
-                    </g>
-                    <g id="#4a050bcb">
-                        <path fill="#4a050b" opacity="0.80"
-                            d=" M 441.20 529.10 C 441.25 526.71 443.68 525.99 445.63 525.71 C 445.35 527.92 442.97 528.51 441.20 529.10 Z" />
-                    </g>
-                    <g id="#340408c1">
-                        <path fill="#340408" opacity="0.76"
-                            d=" M 214.10 528.38 C 214.54 527.01 215.49 526.45 216.95 526.69 C 216.44 527.96 215.49 528.53 214.10 528.38 Z" />
-                    </g>
-                    <g id="#340408c2">
-                        <path fill="#340408" opacity="0.76"
-                            d=" M 308.01 526.81 C 309.43 526.44 310.41 526.93 310.95 528.26 C 309.58 528.53 308.60 528.05 308.01 526.81 Z" />
-                    </g>
-                    <g id="#45050ac8">
-                        <path fill="#45050a" opacity="0.78"
-                            d=" M 82.10 527.82 C 83.75 527.59 86.03 528.23 85.86 530.30 C 84.27 530.10 82.85 529.25 82.10 527.82 Z" />
-                    </g>
-                    <g id="#4a050bd0">
-                        <path fill="#4a050b" opacity="0.82"
-                            d=" M 206.27 531.21 C 207.03 528.91 209.66 528.81 211.68 528.75 C 210.86 530.94 208.20 530.87 206.27 531.21 Z" />
-                    </g>
-                    <g id="#360408bf">
-                        <path fill="#360408" opacity="0.75"
-                            d=" M 244.87 533.86 C 244.73 531.96 245.29 529.96 247.14 529.11 C 247.36 531.02 246.77 533.03 244.87 533.86 Z" />
-                    </g>
-                    <g id="#350408be">
-                        <path fill="#350408" opacity="0.75"
-                            d=" M 277.75 529.28 C 279.93 529.61 280.09 532.09 280.14 533.85 C 278.30 533.06 277.75 531.11 277.75 529.28 Z" />
-                    </g>
-                    <g id="#49050bce">
-                        <path fill="#49050b" opacity="0.81"
-                            d=" M 313.25 528.90 C 315.40 528.53 317.74 529.03 318.79 531.14 C 316.71 531.15 314.49 530.75 313.25 528.90 Z" />
-                    </g>
-                    <g id="#53060dd4">
-                        <path fill="#53060d" opacity="0.83"
-                            d=" M 432.77 533.36 C 434.65 531.74 436.81 530.49 439.24 529.89 C 437.31 531.44 435.13 532.63 432.77 533.36 Z" />
-                    </g>
-                    <g id="#390409bf">
-                        <path fill="#390409" opacity="0.75"
-                            d=" M 87.68 530.96 C 90.05 531.71 92.26 532.86 94.29 534.30 C 91.86 533.68 89.60 532.57 87.68 530.96 Z" />
-                    </g>
-                    <g id="#3c0409c2">
-                        <path fill="#3c0409" opacity="0.76"
-                            d=" M 320.76 531.79 C 329.35 533.63 337.54 536.98 346.17 538.72 C 369.26 544.03 393.82 545.34 416.80 538.77 C 421.69 537.46 426.28 535.26 431.21 534.09 C 428.11 535.94 424.76 537.30 421.31 538.35 C 393.94 547.42 364.11 544.88 336.72 537.25 C 331.34 535.61 325.77 534.39 320.76 531.79 Z" />
-                    </g>
-                    <g id="#3b0409c2">
-                        <path fill="#3b0409" opacity="0.76"
-                            d=" M 184.97 537.19 C 190.16 535.92 195.15 533.88 200.46 533.13 C 195.29 535.54 189.72 536.82 184.25 538.33 C 165.96 543.11 146.89 545.25 128.03 543.51 C 117.02 542.15 105.77 540.14 95.83 535.00 C 97.51 535.42 99.20 535.83 100.85 536.37 C 127.78 546.31 157.62 544.40 184.97 537.19 Z" />
-                    </g>
-                    <g id="#320408ba">
-                        <path fill="#320408" opacity="0.73"
-                            d=" M 241.75 540.83 C 241.78 538.98 242.35 537.09 244.08 536.16 C 244.16 537.96 243.96 540.45 241.75 540.83 Z" />
-                    </g>
-                    <g id="#310307b9">
-                        <path fill="#310307" opacity="0.73"
-                            d=" M 280.89 536.17 C 282.63 537.06 283.21 538.94 283.23 540.79 C 281.04 540.41 280.79 537.96 280.89 536.17 Z" />
-                    </g>
-                    <g id="#240205cb">
-                        <path fill="#240205" opacity="0.80"
-                            d=" M 228.13 581.78 C 228.58 579.27 228.73 576.38 231.02 574.77 C 230.14 577.03 229.74 579.45 229.91 581.89 C 232.40 581.94 234.89 581.92 237.37 581.61 C 237.69 582.75 238.00 583.90 238.30 585.06 C 237.82 587.29 236.95 589.40 235.79 591.36 C 236.52 588.61 237.10 585.83 237.63 583.05 C 234.42 583.11 231.10 583.21 228.13 581.78 Z" />
-                    </g>
-                    <g id="#670710f2">
-                        <path fill="#670710" opacity="0.95"
-                            d=" M 293.94 574.77 C 296.05 576.45 296.29 579.23 296.74 581.70 C 293.73 583.07 290.38 582.91 287.15 582.86 C 287.68 585.71 288.32 588.56 289.15 591.36 C 287.19 588.73 286.87 585.42 285.60 582.50 C 281.77 581.84 277.85 581.87 273.97 581.74 C 270.71 581.78 266.84 581.78 264.51 584.44 C 263.77 586.05 263.51 587.84 263.08 589.56 C 262.44 589.94 261.81 590.33 261.19 590.73 C 260.99 588.62 260.97 586.48 260.43 584.43 C 258.41 581.96 254.93 581.84 252.00 581.77 C 248.13 581.83 244.22 581.79 240.39 582.42 C 238.91 582.47 238.65 583.93 238.30 585.06 C 238.00 583.90 237.69 582.75 237.37 581.61 C 244.98 581.06 253.30 578.81 260.43 582.64 C 260.84 582.40 261.64 581.93 262.05 581.70 C 262.10 583.18 262.17 584.69 262.22 586.19 C 263.52 583.43 265.86 581.17 269.02 580.88 C 276.32 579.81 283.69 581.35 290.99 581.90 C 292.37 581.90 294.19 582.31 294.93 580.77 C 295.09 578.71 294.47 576.72 293.94 574.77 Z" />
-                    </g>
-                    <g id="#2d0307b2">
-                        <path fill="#2d0307" opacity="0.70"
-                            d=" M 259.72 577.06 C 261.33 577.14 262.26 578.55 262.13 580.09 C 260.63 579.79 259.73 578.52 259.72 577.06 Z" />
-                    </g>
-                    <g id="#2d0407b3">
-                        <path fill="#2d0407" opacity="0.70"
-                            d=" M 262.84 580.08 C 262.63 578.52 263.68 577.17 265.25 577.07 C 265.20 578.52 264.33 579.81 262.84 580.08 Z" />
-                    </g>
-                    <g id="#2c0307d4">
-                        <path fill="#2c0307" opacity="0.83"
-                            d=" M 261.19 590.73 C 261.81 590.33 262.44 589.94 263.08 589.56 C 265.03 591.45 267.11 593.29 269.70 594.24 C 276.84 597.10 284.54 598.05 292.11 599.13 C 291.34 597.01 290.63 594.88 289.92 592.75 C 291.39 595.11 292.67 597.58 294.06 600.00 L 286.71 600.00 C 278.43 597.96 269.17 597.23 262.71 590.99 C 255.64 596.99 246.30 598.31 237.53 600.00 L 230.92 600.00 C 232.32 597.58 233.61 595.11 235.07 592.74 C 234.37 594.87 233.67 597.01 232.91 599.13 C 242.60 597.63 253.08 596.83 261.19 590.73 Z" />
-                    </g>
-                </svg>
-            </def>
-        </g>
-    </g>
-</svg>
+    </svg>
+
 
 
 

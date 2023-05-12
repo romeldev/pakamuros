@@ -54,6 +54,8 @@ class GestionController extends Controller
             'paciente', 'estadoComprobante', 'tipoOrden', 'farmacia'
         ])
             ->whereRaw("FechaCobranza BETWEEN {ts'$date_ini'} AND {ts'$date_end'}")
+            // ->whereDate('FechaCobranza', '>=', $date_ini)
+            // ->whereDate('FechaCobranza', '<=', $date_end)
             ->orderBy('IdComprobantePago', 'desc');
 
 
