@@ -22,4 +22,9 @@ class SeguroSis extends Model
     {
         return implode('-', [$this->disa, $this->tipoFormato, $this->nroContrato]);
     }
+
+    public function getFecCaducidadAttribute($value)
+    {
+        return str_replace('/', '-', $value);
+    }
 }
