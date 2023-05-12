@@ -7,6 +7,7 @@ use App\Models\Atencion;
 use App\Models\AtencionDatosAdicionales;
 use App\Models\SisFiliacion;
 use App\SIGH\Models\Maestra\Establecimiento;
+use App\SIGH\Models\SIS\SISFuaAtencion;
 use Illuminate\Http\Request;
 use phpDocumentor\Reflection\Types\Null_;
 
@@ -57,6 +58,12 @@ class CommonController extends Controller
                 'IdEstablecimientoOrigen'   => $idEstablecimiento,
                 'SisCodigo'                 => $sisFiliacion->Codigo,
             ]);
+
+        SISFuaAtencion::where('idCuentaAtencion', $nro_cuenta)
+        ->update([
+            'FuaReferidoOrigenCodigoRenaes' => isset($idEstablecimiento) ? $sisFiliacion->CodigoEstablAdscripcion : null
+        ]);
+
         return response()->json("OK");
     }
 }
