@@ -17,7 +17,8 @@ class CBasicSeguroSisResource extends JsonResource
         return [
             'id'             => $this->id,
             'descTipoSeguro' => $this->descTipoSeguro,
-            'fecCaducidad'   => dateFormat($this->fecCaducidad, 'd-m-Y'),
+            // 'fecCaducidad'   => dateFormat($this->fecCaducidad, 'd-m-Y'),
+            'fecCaducidad'   => $this->fecCaducidad,
             'estado'         => $this->estado,
             'idNumReg'       => $this->idNumReg,
             'disa'           => $this->disa,
