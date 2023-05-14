@@ -140,9 +140,9 @@
                                           form.errors.get('atencion_id')
                                         "
                                         ref="nroCuentaRef"
-                                        @selected="cargaSearchNroCuenta($event)"
+                                        @selected="handlerAtencion($event)"
                                         @onlyPaciente="
-                                          cargaOnlyPaciente($event)
+                                          handlerPaciente($event)
                                         "
                                         @cleared="cleanForm"
                                       ></SearchPacienteAndCuenta>
@@ -825,13 +825,13 @@ export default {
         if (data) {
           this.form.TipoReferencia = "N° Orden";
           this.form.CodigoReferencia = ordenId;
-          this.cargaSearchNroCuenta(data);
+          this.handlerAtencion(data);
         }
       } catch (error) {
         this.$store.dispatch("SHOW_ERROR", error);
       }
     },
-    cargaSearchNroCuenta(data) {
+    handlerAtencion(data) {
       let paciente = data.paciente;
       let atencion = data.atencion;
       if (atencion.IdTipoFinanciamiento == 1 && !this.form.EsPrograma ) {
@@ -852,7 +852,7 @@ export default {
       this.form.Edad = atencion.EdadText;
       this.buscarOrdenesPrevias(this.automaticSearchOrdenPrevias);
     },
-    cargaOnlyPaciente(data) {
+    handlerPaciente(data) {
       let paciente = data.paciente;
       this.form.innerAssignForm(paciente);
       this.paciente.innerAssignForm(data.paciente);

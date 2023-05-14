@@ -20,7 +20,7 @@ class ConsumoCuenta  extends Controller
         $id_atencion       = $request->cuentas ?? '0';
         $date = (new Carbon($request->mes . "-01"))->format('d-m-Y');
         $paciente = Paciente::whereHas('atenciones', function ($query) use ($id_atencion) {
-            $query->whereIn('IdAtencion',  explode(',', $id_atencion));
+            $query->whereIn('IdCuentaAtencion',  explode(',', $id_atencion));
         })->first();
         $apellidos_nombres = needle($paciente)->fullName ?? $request->paciente;
         /**procesamiento de datos */
