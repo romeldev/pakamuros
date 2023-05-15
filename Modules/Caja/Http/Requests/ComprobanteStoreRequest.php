@@ -44,6 +44,10 @@ class  ComprobanteStoreRequest extends FormRequest
             "Adelantos"             => "required",
             "idTipoFinanciamiento"  => "required",
             "detalles"              => "array",
+            //DATOS ADICIONALES
+            "fact_doc_id_receptor"  => "required",
+            "nro_doc_receptor"      => "required",
+            "razon_social_receptor" => "required",
         ];
     }
 

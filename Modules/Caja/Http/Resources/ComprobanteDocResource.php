@@ -16,6 +16,8 @@ class ComprobanteDocResource extends JsonResource
     {
         $paciente = needle($this->paciente);
         $farmacia = needle($this->farmacia);
+        $haveDataAdic = isset($this->datoAdicional);
+        $datoAdicional = needle($this->datoAdicional);
        // dd($this->turno);
         return [
             'IdComprobantePago'     => $this->IdComprobantePago,
@@ -54,6 +56,11 @@ class ComprobanteDocResource extends JsonResource
             'NotaCreditoFilename'   => $this->FileNameNotaCredito,
             'IdPreventa'            => $this->IdPreventa,
             'IdOrdenPago'           => $this->IdOrdenPago,
+            //DATOS ADICIONALES
+            'fact_doc_id_receptor'  => $haveDataAdic ? $datoAdicional->fact_doc_id_receptor : $this->fact_doc_id,
+            'tipo_doc_receptor'     => $haveDataAdic ? $datoAdicional->factIdenDoc->name : $this->TipDoc,
+            'nro_doc_receptor'      => $haveDataAdic ? $datoAdicional->nro_doc_receptor : $this->NumDocRaw,
+            'razon_social_receptor' => $haveDataAdic ? $datoAdicional->razon_social_receptor : $this->RazonSocial,
             //'Total' => sunatMoney($this->Total),
         ];
         return parent::toArray($request);

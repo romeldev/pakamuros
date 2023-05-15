@@ -269,6 +269,11 @@ class CajaComprobantePago extends ModelSIGH
         return $this->belongsTo(FactIdenDoc::class, 'fact_doc_id');
     }
 
+    public function datoAdicional()
+    {
+        return $this->hasOne(ComprobanteDatoAdicional::class, 'IdComprobantePago', 'IdComprobantePago');
+    }
+
     public function getTicket($format = 80, $height = null)
     {
         // boost the memory limit if it's low ;)
@@ -341,5 +346,4 @@ class CajaComprobantePago extends ModelSIGH
     {
         return (new ComprobanteDocResource($this))->toArray(null);
     }
-
 }

@@ -26,12 +26,17 @@
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-9">{{ $document->TipDoc . ': ' . $document->NumDocRaw }}</span>
+                <span class="font-size-9">{{ $resource->tipo_doc_receptor . ': ' . $resource->nro_doc_receptor }}</span>
             </td>
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-9">CLIENTE: {{ $resource->paciente_text ?? $resource->RazonSocial }}</span>
+                <span class="font-size-9">CLIENTE: {{ $resource->razon_social_receptor }}</span>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <span class="font-size-9">PACIENTE: {{ $resource->paciente_text ?? $resource->RazonSocial }}</span>
             </td>
         </tr>
         @if ($resource->paciente_text)

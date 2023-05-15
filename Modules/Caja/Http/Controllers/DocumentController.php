@@ -23,6 +23,7 @@ use Modules\Caja\Http\Requests\ComprobanteStoreRequest;
 use Modules\Caja\Http\Resources\ComprobanteDocResource;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaDevoluciones;
+use Modules\Caja\Models\ComprobanteDatoAdicional;
 use Modules\Caja\Models\Documento;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Caja\Models\FactOrdenServicio;
@@ -125,6 +126,11 @@ class DocumentController extends Controller
             //CajaComprobantesPagoAgregar
             $comprobante = new CajaComprobantePago($request->all());
             $comprobante->save();
+            //DATOS ADICIONALES
+            $datoAdicional = new ComprobanteDatoAdicional($request->all());
+            $datoAdicional->IdComprobantePago = $comprobante->IdComprobantePago;
+            $datoAdicional->save();
+            // END DATOS ADICIONALES
             $factControl = new HGJFacturacionElectronicaControl();
             $factControl->id_tipo_comprobante = $request->IdTipoComprobante;
             $factControl->idComprobantePago = $comprobante->IdComprobantePago;
@@ -244,6 +250,8 @@ class DocumentController extends Controller
                 //(SGH)UPDATE CAJACOMPROBANTEPAGO
                 $comprobante->IdOrdenPago = $ordenSrvPago->idOrdenPago;
                 $comprobante->save();
+                $datoAdicional->IdOrdenPago = $comprobante->idOrdenPago;
+                $datoAdicional->save();
                 //DETALLES
                 foreach ($detalles as $detalle) {
                     //FacturacionServicioDespachoAgregar
