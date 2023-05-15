@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="480" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -11,28 +11,45 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <!-- Fecha -->
-                    <v-col cols="12">
-                        <v-text-field dense outlined
-                            type="datetime-local"
-                            label="Fecha"
-                            v-model="form.Fecha"
-                            hide-details="auto"
-                            :error="form.errors.has('Fecha')"
-                            :error-messages="form.errors.get('Fecha')"
-                            readonly
-                        ></v-text-field>
-                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <InfoSignosVitales
+                            :Temp="form.SignosVitales.Temp"
+                            :Peso="form.SignosVitales.Peso"
+                            :Talla="form.SignosVitales.Talla"
+                            :Pulso="form.SignosVitales.Pulso"
+                            :Presion="form.SignosVitales.Presion"
+                            :Sato2="form.SignosVitales.Sato2"
+                            :Fc="form.SignosVitales.Fc"
+                            :Fr="form.SignosVitales.Fr"
+                        />
 
-                    <!-- Comentario -->
-                    <v-col cols="12">
-                        <v-textarea dense outlined rows="3"
-                            label="Comentario"
-                            v-model="form.Comentario"
-                            hide-details="auto"
-                            :error="form.errors.has('Comentario')"
-                            :error-messages="form.errors.get('Comentario')"
-                        ></v-textarea>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-row>
+                            <!-- Fecha -->
+                            <v-col cols="12">
+                                <v-text-field dense outlined
+                                    type="datetime-local"
+                                    label="Fecha"
+                                    v-model="form.Fecha"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Fecha')"
+                                    :error-messages="form.errors.get('Fecha')"
+                                    disabled
+                                ></v-text-field>
+                            </v-col>
+
+                            <!-- Comentario -->
+                            <v-col cols="12">
+                                <v-textarea dense outlined rows="3"
+                                    label="Comentario"
+                                    v-model="form.Comentario"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Comentario')"
+                                    :error-messages="form.errors.get('Comentario')"
+                                ></v-textarea>
+                            </v-col>
+                        </v-row>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -82,6 +99,7 @@ export default {
                 IdOrden: null,
                 Fecha: null,
                 Comentario: null,
+                SignosVitales: {},
             }),
 
             index: null,
@@ -102,6 +120,8 @@ export default {
                 const itemTmp = JSON.parse(JSON.stringify(item))
                 itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
                 this.form.fill(itemTmp)
+
+                console.log('form', this.form.data())
             }
         },
 

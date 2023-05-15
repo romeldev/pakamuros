@@ -173,6 +173,9 @@ class Evolucion extends ModelBase {
         $this->SecuenciaEstancia = $request->SecuenciaEstancia;
         $this->IdServicio = $request->IdServicio;
         $this->IdMedico = $request->IdMedico;
+
+        $this->Motivo = $this->Atencion->triajeIngreso->MotivoConsulta;
+
         $this->save();
 
         $this->copiarDiagnosticosPrevios();

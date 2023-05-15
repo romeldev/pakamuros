@@ -22,13 +22,13 @@ class TerapiaOrdenResource extends JsonResource
             'IdMedico' => $this->IdMedico,
             'Fecha' => $this->Fecha,
             'Indicaciones' => $this->Indicaciones,
-            'IdTipoTerapia' => $this->Terapia->IdTipoTerapia,
+            'IdTipoTerapia' => $this->IdTipoTerapia,
             'IdTerapia' => $this->IdTerapia,
             'Cantidad' => $this->Cantidad,
             'Frecuencia' => $this->Frecuencia,
 
             'Terapia' => $this->Terapia->Descripcion,
-            'TipoTerapia' => $this->Terapia->TipoTerapia->Descripcion,
+            'TipoTerapia' => $this->TipoTerapia->Descripcion,
             'EstadoText' => $this->EstadoText,
         ];
     }

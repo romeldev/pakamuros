@@ -22,6 +22,9 @@ use Carbon\Carbon;
 use Modules\Emergencia\Models\Interconsulta;
 use Modules\Emergencia\Models\Triaje;
 use Modules\SIS\Models\FuaAtencion;
+use Modules\SIS\Models\FuaAtencionIns;
+use Modules\SIS\Models\FuaAtencionPro;
+use Modules\SIS\Models\FuaAtencionDia;
 
 class Atencion extends ModelSIGH {
 
@@ -220,7 +223,7 @@ class Atencion extends ModelSIGH {
         return $this->hasMany(FuaAtencionMed::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
-    // medicamentos
+    // Procedimientos
     public function FuaAtencionPros()
     {
         return $this->hasMany(FuaAtencionPro::class, 'idCuentaAtencion', 'IdCuentaAtencion');

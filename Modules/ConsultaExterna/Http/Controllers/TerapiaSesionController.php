@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Modules\ConsultaExterna\Http\Resources\TerapiaSesionResource;
 use Modules\ConsultaExterna\Http\Requests\TerapiaSesionRequest;
+use Modules\ConsultaExterna\Http\Requests\TerapiaSesionSVRequest;
 use Modules\ConsultaExterna\Http\Resources\TerapiaOrdenResource;
 use Modules\ConsultaExterna\Http\Resources\TerapiaDetalleResource;
 use Modules\ConsultaExterna\Models\TerapiaDetalle;
@@ -133,5 +134,33 @@ class TerapiaSesionController extends Controller
         $pdf->setOption('header-html', $viewHeader);
         $pdf->loadHTML($view);
         return $pdf->inline();
+    }
+
+    public function storeSV(TerapiaSesionSVRequest $request)
+    {
+        DB::connection()->beginTransaction();
+        try {
+            $terapiaSesion = (new TerapiaSesion())->saveSV($request);
+            // return new TerapiaSesionResource($terapiaSesion);
+            DB::connection()->commit();
+            return new TerapiaSesionResource($terapiaSesion);
+        } catch (\Exception $e) {
+            DB::connection()->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function updateSV(TerapiaSesionSVRequest $request, TerapiaSesion $terapiaSesion)
+    {
+        DB::connection()->beginTransaction();
+        try {
+            $terapiaSesion->saveSV($request);
+            // return new TerapiaSesionResource($terapiaSesion);
+            DB::connection()->commit();
+            return new TerapiaSesionResource($terapiaSesion);
+        } catch (\Exception $e) {
+            DB::connection()->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 }

@@ -45,11 +45,14 @@ class FuaAtencion extends ModelEXT {
         'FuaAtencion',
         'FuaCondicionMaterna',
         'FuaNrohistoria',
-        'FuaConceptoPr',
-        'FuaConceptoPrAutoriz',
-        'FuaConceptoPrMonto',
-        'FuaAtencionFecha',
-        'FuaAtencionHora',
+
+        'FuaConceptoPr', //OK
+        'FuaConceptoPrAutoriz', //OK
+        'FuaConceptoPrMonto', //OK
+
+        'FuaAtencionFecha', //OK
+        'FuaAtencionHora', //OK
+
         'FuaReferidoOrigenCodigoRenaes',
         'FuaReferidoOrigenNreferencia',
         'FuaCodigoPrestacion',
@@ -107,8 +110,8 @@ class FuaAtencion extends ModelEXT {
         'Fuaetnia',
         'FuafechaFallecimiento',
         'FuaUPS',
-        'FuaCodAutorizacion',
-        'FuaFechaCorteAdm',
+        'FuaCodAutorizacion', //OK
+        'FuaFechaCorteAdm', //OK
         'FuaVersionFormato',
         'FuaTipoAnexo2015',
         'FuaCodOferFlexible',
@@ -161,5 +164,8 @@ class FuaAtencion extends ModelEXT {
         return null;
     }
 
+    function generar($request){
+        dd('generar', $request->toArray());
+    }
 
 }

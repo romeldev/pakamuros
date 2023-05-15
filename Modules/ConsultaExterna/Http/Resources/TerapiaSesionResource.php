@@ -22,6 +22,10 @@ class TerapiaSesionResource extends JsonResource
             'Estado' => $this->Estado,
             'Comentario' => $this->Comentario,
             'Empleado' => $this->Empleado->ApellidosNombres,
+
+            'IdEmpleadoSV' => $this->IdEmpleadoSV,
+            'EmpleadoSV' => $this->EmpleadoSV->ApellidosNombres,
+            'SignosVitales' => $this->SignosVitalesFormat,
         ];
     }
 }

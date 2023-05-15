@@ -16,31 +16,36 @@
 @endphp
     <div class="row">
 
-        <div class="col-xs-12 text-center">
-            <h3 style="margin-top: 10px">HOJA DE TERAPIA - TECNOLOGO</h3>
+        <div class="col-xs-12">
+            <table class="table">
+                <tr>
+                    <th colspan="2" class="text-center">
+                        <h3 style="margin-top: 10px">HOJA DE TERAPIA - TECNÓLOGO</h3>
+                    </th>
+                </tr>
+                <tr>
+                    <th width="100px">ORDEN:</th>
+                    <td>{{ $terapiaOrden->IdOrden }}</td>
+                </tr>
+                <tr>
+                    <th width="100px">ESTADO:</th>
+                    <td>{{ $terapiaOrden->EstadoText }}</td>
+                </tr>
+                <tr>
+                    <th width="100px">EVOLUCIÓN:</th>
+                    <td>{{ $terapiaOrden->EvolucionText }}</td>
+                </tr>
+            </table>
         </div>
 
-        <div class="col-xs-12">
-            <br>
-            <b>ESTADO:</b> {{ $terapiaOrden->EstadoText }}
-        </div>
-        <div class="col-xs-12">
-            <b>EVOLUCIÓN:</b> {{ $terapiaOrden->EvolucionText }}
-        </div>
-        
         <div class="col-xs-12">
             <div class="row">
                 @foreach ($terapiaOrden->Sesiones as $sesion)
                     <div class="col-xs-6">
                         <div class="panel-custom">
-                                <b>
-                                    FECHA: {{ $sesion->Fecha->format('d/m/Y') }}
-                                </b>
-                                <br><br><br>
-
-                                <i>
-                                    Comentario: {{ $sesion->Comentario }}
-                                </i>
+                            <b>Fecha: </b> {{ $sesion->Fecha->format('d/m/Y') }} <br>
+                            <b>Responsable: </b> {{ $sesion->Empleado->ApellidosNombres }} <br>
+                            <b>Comentario: </b>{{ $sesion->Comentario }}
                         </div>
                     </div>
                 @endforeach
@@ -52,7 +57,7 @@
             <b>OBSERVACIÓN:</b> <br>
             {{ $terapiaOrden->Observacion }}
         </div>
-        
+
     </div>
 
     <style>

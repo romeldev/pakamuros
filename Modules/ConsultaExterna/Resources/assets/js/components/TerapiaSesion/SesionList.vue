@@ -6,10 +6,10 @@
 
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3" x-small color="primary"
-                @click="clickCrud('create')"
-                v-if="!readMode"
+                @click="clickTriajeCrud('create')"
+                v-if="!readMode && loadedOrder"
             >
-                <v-icon small left>mdi-plus</v-icon> Nuevo
+                <v-icon small left>mdi-plus</v-icon> Triaje
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -36,7 +36,7 @@
                                 v-bind="attrs"
                                 v-on="on"
                             >
-                                 <v-icon small>mdi-cog</v-icon>
+                                <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
                         <v-list dense>
@@ -48,6 +48,9 @@
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
                                 <v-list-item-title>Eliminar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickTriajeCrud('edit', item, index )" v-if="!readMode">
+                                <v-list-item-title>Editar Triaje</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -64,6 +67,7 @@ export default {
         IdOrden: { type: Number },
         items: { type: Array, default: () => [] },
         loading: { type: Boolean },
+        loadedOrder: { type: Boolean, default: false },
     },
 
     data() {
@@ -73,8 +77,8 @@ export default {
             apiResource: `/externa/atenciones-terapias`,
 
             headers: [
-                { text: 'N°', value: 'index' },
-                // { text: 'ID', value: 'IdSesion' },
+                // { text: 'N°', value: 'index' },
+                { text: 'ID', value: 'IdSesion' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Responable', value: 'Empleado' },
                 { text: '', value: 'actions', align: 'center', width: 80 },
@@ -87,12 +91,22 @@ export default {
 
 
     methods: {
-        clickCrud(action='create', item=null, index=null){
+        clickTriajeCrud(action='create', item=null, index=null){
             if(action=='create') {
                 item = {
                     IdOrden: this.IdOrden,
                 }
+            }else {
+                item = {
+                    IdOrden: item.IdOrden,
+                    IdSesion: item.IdSesion,
+                    ...item.SignosVitales,
+                }
             }
+            this.$emit('click:triaje-crud', {action, item, index})
+        },
+
+        clickCrud(action='create', item=null, index=null){
             this.$emit('click:crud', {action, item, index})
         },
 
@@ -106,6 +120,7 @@ export default {
         },
 
         updateItem({action, item, index}){
+            // console.log('updateItem', {action, item, index})
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
@@ -117,10 +132,6 @@ export default {
             }
             this.$emit('update:items', this.items)
         },
-
-        onPrint(item){
-            window.open(`/externa/atenciones-terapias/${item.IdSesion}/report`,'_blank');
-        }
     }
 }
 </script>

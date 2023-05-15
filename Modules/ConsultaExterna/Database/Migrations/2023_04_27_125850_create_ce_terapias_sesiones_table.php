@@ -16,10 +16,13 @@ class CreateCeTerapiasSesionesTable extends Migration
         Schema::create('ce_terapias_sesiones', function (Blueprint $table) {
             $table->id('IdSesion');
             $table->foreignId('IdOrden')->constrained('ce_terapias_ordenes', 'IdOrden');
-            $table->foreignId('IdEmpleado');
-            $table->datetime('Fecha');
-            $table->integer('Estado');
+            $table->foreignId('IdEmpleado')->nullable();
+            $table->datetime('Fecha')->nullable();
+            $table->integer('Estado')->nullable();
             $table->text('Comentario')->nullable();
+
+            $table->json('SignosVitales')->nullable();
+            $table->foreignId('IdEmpleadoSV')->nullable();
         });
     }
 

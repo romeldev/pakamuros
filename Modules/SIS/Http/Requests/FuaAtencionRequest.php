@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\ConsultaExterna\Http\Requests;
+namespace Modules\SIS\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class TerapiaPlanRequest extends FormRequest
+class FuaAtencionRequest extends FormRequest
 {
     /**
      * Determina si el usuario tiene autorización
@@ -23,11 +23,7 @@ class TerapiaPlanRequest extends FormRequest
     {
         $rules = [
             'IdAtencion' => 'required',
-            'IdServicio' => 'required',
-            'IdMedico' => 'required',
-            'Fecha' => 'required|date',
-            // 'Estado' => 'required',
-            'Indicaciones' => 'required',
+            'Diagnosticos' => 'required|array|min:1',
         ];
 
         return $rules;

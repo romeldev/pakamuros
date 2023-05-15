@@ -228,6 +228,9 @@ export default {
                 this.saving = true
                 const {data} = await this.form.put(`/emergencia/atenciones/${this.atencion.IdAtencion}/prealta`)
                 this.$toast('success', 'Datos guardados!')
+                let res = data.data
+                res.Fecha = res.Fecha? this.$moment(res.Fecha).format('YYYY-MM-DD HH:mm'): this.$moment().format('YYYY-MM-DD HH:mm')
+                this.form.fill(res)
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al guardar los datos')

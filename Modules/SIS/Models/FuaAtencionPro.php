@@ -3,6 +3,8 @@
 namespace Modules\SIS\Models;
 
 use App\SIGH\Models\Common\ModelEXT;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
+use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 
 class FuaAtencionPro extends ModelEXT {
 
@@ -42,4 +44,9 @@ class FuaAtencionPro extends ModelEXT {
         'CabCodigoPuntoDigitacion' => 'integer',
         'CabIdentificacionPaquete' => 'integer',
     ];
+
+    public function producto()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'Codigo', 'Codigo')->withDefault();
+    }
 }

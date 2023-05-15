@@ -44,6 +44,7 @@ class EvolucionResource extends JsonResource
             'Servicio' => $this->servicio->Nombre,
             'Medico' => $this->medico->empleado->ApellidosNombres,
 
+            'IdSignoVital' => $this->IdSignoVital,
             'SignoVital' => $this->SignoVital->only([
                 'Presion',
                 'Temp',

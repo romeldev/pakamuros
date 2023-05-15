@@ -3,6 +3,7 @@
 namespace Modules\SIS\Models;
 
 use App\SIGH\Models\Common\ModelEXT;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 
 class FuaAtencionIns extends ModelEXT {
 
@@ -41,4 +42,9 @@ class FuaAtencionIns extends ModelEXT {
         'CabCodigoPuntoDigitacion' => 'integer',
         'CabIdentificacionPaquete' => 'integer',
     ];
+
+    public function producto()
+    {
+        return $this->belongsTo(CatalogoBienInsumo::class, 'Codigo', 'Codigo')->withDefault();
+    }
 }

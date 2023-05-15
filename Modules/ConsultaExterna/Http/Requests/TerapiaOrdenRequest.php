@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\ConsultaExterna\Models\TerapiaOrden;
 
 class TerapiaOrdenRequest extends FormRequest
 {
@@ -21,6 +22,9 @@ class TerapiaOrdenRequest extends FormRequest
      */
     public function rules()
     {
+        $id = ($model = $this->route('terapiaOrden'))? $model->IdOrden:'NULL';
+        $table = TerapiaOrden::tableName();
+
         $rules = [
             'IdAtencion' => 'required|integer',
             'IdServicio' => 'required|integer',
@@ -28,10 +32,11 @@ class TerapiaOrdenRequest extends FormRequest
             'Fecha' => 'required|date',
             'Estado' => 'required|integer',
 
-            'IdTerapia' => 'required|integer',
             'Cantidad' => 'required|integer',
             'Frecuencia' => 'required',
             'Indicaciones' => 'required',
+            'IdTipoTerapia' => "required|integer|unique:$table,IdTipoTerapia,$id,IdOrden,IdAtencion,$this->IdAtencion",
+            'IdTerapia' => "required|integer",
         ];
 
         return $rules;

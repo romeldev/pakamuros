@@ -233,6 +233,8 @@ export default {
                 // return;
                 this.$toast('success', 'Datos guardados!')
 
+                this.$store.commit('emergencia/evo/SET_EVOLUCION', data.data)
+
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

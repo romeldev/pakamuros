@@ -26,7 +26,7 @@
                 GOBIRNO REGIONAL DE CAJAMARCA<br/>
                 DIRECCIÓN REGIONAL DE SALUD<br/>
                 HOSPITAL GENERAL DE JAÉN<br/>
-                DEPARTANMENTO DE ENFERMERIA<br/>
+                {{-- DEPARTANMENTO DE ENFERMERIA<br/> --}}
                 <span class="nombre-anio">
                     {{$nombreAnio}}
                 </span>

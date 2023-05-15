@@ -1,6 +1,6 @@
 export default {
     icon: "mdi-handshake",
-    clave: "SG",
+    clave: "IN",
     title: "Interconsulta",
     items: [
         {

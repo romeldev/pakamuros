@@ -18,18 +18,22 @@
     <table class="table">
         <tr>
             <th colspan="2" class="text-center">
-                <h3 style="margin-top: 10px">HOJA DE TERAPIA - MEDICO</h3>
+                <h3 style="margin-top: 10px">HOJA DE TERAPIA - MÉDICO</h3>
             </th>
         </tr>
         <tr>
             <th width="100px">FECHA:</th>
-            <td>{{ $terapiaOrden->Fecha->format('d/m/Y H:i A') }}</td>
+            <td>
+                {{ $terapiaOrden->Fecha->format('d/m/Y H:i A') }}
+                <b style="margin-left: 20px;">CUENTA: </b> {{ $terapiaOrden->Atencion->IdCuenta }}
+                <b style="margin-left: 20px;">ORDEN: </b> {{ $terapiaOrden->IdOrden }}
+            </td>
         </tr>
         <tr>
             <th>PACIENTE:</th>
             <td>
-                {{ $terapiaOrden->Atencion->Paciente->ApellidosNombres }} - 
-                ({{ $terapiaOrden->Atencion->EdadText }}) - 
+                {{ $terapiaOrden->Atencion->Paciente->ApellidosNombres }} -
+                ({{ $terapiaOrden->Atencion->EdadText }}) -
                 HC:{{ $terapiaOrden->Atencion->Paciente->NroHistoria }}
             </td>
         </tr>

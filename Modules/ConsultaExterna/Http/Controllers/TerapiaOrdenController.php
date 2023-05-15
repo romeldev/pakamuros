@@ -2,12 +2,14 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
+use App\Services\Ticket;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Modules\ConsultaExterna\Http\Requests\TerapiaOrdenRequest;
 use Modules\ConsultaExterna\Http\Resources\TerapiaOrdenInfoResource;
+use Modules\ConsultaExterna\Http\Resources\TerapiaOrdenListResource;
 use Modules\ConsultaExterna\Http\Resources\TerapiaOrdenResource;
 use Modules\ConsultaExterna\Models\TerapiaOrden;
 
@@ -23,7 +25,12 @@ class TerapiaOrdenController extends Controller
         $data = TerapiaOrden::query()
         ->where('IdAtencion', $request->IdAtencion)
         ->orderBy('IdOrden', 'desc')
+        ->with([
+            'Terapia',
+            'TipoTerapia',
+        ])
         ->get();
+
         return TerapiaOrdenResource::collection($data);
     }
 
@@ -74,12 +81,52 @@ class TerapiaOrdenController extends Controller
         }
     }
 
-    public function report(TerapiaOrden $terapiaOrden)
+    public function updateEstado(TerapiaOrdenRequest $request, TerapiaOrden $terapiaOrden)
+    {
+        DB::connection()->beginTransaction();
+        try {
+            $terapiaOrden->update([
+                'Estado' => $request->Estado,
+                'Evolucion' => $request->Evolucion,
+                'Observacion' => $request->Observacion,
+            ]);
+            // return new TerapiaOrdenListResource($terapiaOrden);
+            DB::connection()->commit();
+            return new TerapiaOrdenListResource($terapiaOrden);
+        } catch (\Exception $e) {
+            DB::connection()->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function hojaMedico(TerapiaOrden $terapiaOrden)
     {
         $viewHeader = view('reports.common.header')->render();
         // return $viewHeader;
 
         $view = view('consultaexterna::reports.terapiaOrden.hoja_medico', compact('terapiaOrden'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function ticketMedico(TerapiaOrden $terapiaOrden)
+    {
+        $view = view('consultaexterna::reports.terapiaOrden.ticket_medico', compact('terapiaOrden'))->render();
+        // return $view;
+        return Ticket::generate($view, 76, null, 'Triaje.pdf');
+    }
+
+    public function hojaTecnologo(TerapiaOrden $terapiaOrden)
+    {
+        $viewHeader = view('reports.common.header')->render();
+        // return $viewHeader;
+
+        $view = view('consultaexterna::reports.terapiaOrden.hoja_tecnologo', compact('terapiaOrden'))->render();
         // return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
@@ -112,10 +159,13 @@ class TerapiaOrdenController extends Controller
             'Terapia.TipoTerapia',
             'Sesiones',
             'Atencion.Paciente',
+            'Medico',
+            'Servicio',
+            'Sesiones',
         ])
         ->paginate($request->itemsPerPage?? 10);
 
-        return TerapiaOrdenResource::collection($data);
+        return TerapiaOrdenListResource::collection($data);
     }
 
     public function updateEnSession(TerapiaOrdenRequest $request, TerapiaOrden $terapiaOrden)

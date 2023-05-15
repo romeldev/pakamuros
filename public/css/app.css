@@ -47174,6 +47174,8 @@ var map = {
 	"./inventario.js": "./resources/js/config/groups/modules/inventario.js",
 	"./mantenimiento.js": "./resources/js/config/groups/modules/mantenimiento.js",
 	"./oxigeno.js": "./resources/js/config/groups/modules/oxigeno.js",
+	"./rehabilitacion.js": "./resources/js/config/groups/modules/rehabilitacion.js",
+	"./sis.js": "./resources/js/config/groups/modules/sis.js",
 	"./soporte.js": "./resources/js/config/groups/modules/soporte.js",
 	"./supervisor.js": "./resources/js/config/groups/modules/supervisor.js"
 };

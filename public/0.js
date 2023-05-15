@@ -1079,6 +1079,8 @@ var map = {
 	"./inventario.js": "./resources/js/config/groups/modules/inventario.js",
 	"./mantenimiento.js": "./resources/js/config/groups/modules/mantenimiento.js",
 	"./oxigeno.js": "./resources/js/config/groups/modules/oxigeno.js",
+	"./rehabilitacion.js": "./resources/js/config/groups/modules/rehabilitacion.js",
+	"./sis.js": "./resources/js/config/groups/modules/sis.js",
 	"./soporte.js": "./resources/js/config/groups/modules/soporte.js",
 	"./supervisor.js": "./resources/js/config/groups/modules/supervisor.js"
 };
@@ -1563,7 +1565,7 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
   icon: "mdi-handshake",
-  clave: "SG",
+  clave: "IN",
   title: "Interconsulta",
   items: [{
     icon: "mdi-folder-arrow-left-outline",
@@ -1710,6 +1712,56 @@ __webpack_require__.r(__webpack_exports__);
       name: "reportes"
     },
     clave: "OXRE"
+  }]
+});
+
+/***/ }),
+
+/***/ "./resources/js/config/groups/modules/rehabilitacion.js":
+/*!**************************************************************!*\
+  !*** ./resources/js/config/groups/modules/rehabilitacion.js ***!
+  \**************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  icon: "mdi-cube",
+  clave: "SI",
+  title: "Rehabilitación",
+  items: [{
+    icon: "mdi-file",
+    title: "Terapias",
+    to: {
+      name: "externa.terapias"
+    },
+    clave: "Fua"
+  }]
+});
+
+/***/ }),
+
+/***/ "./resources/js/config/groups/modules/sis.js":
+/*!***************************************************!*\
+  !*** ./resources/js/config/groups/modules/sis.js ***!
+  \***************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  icon: "mdi-alpha-s-circle",
+  clave: "SI",
+  title: "SIS",
+  items: [{
+    icon: "mdi-table",
+    title: "FORMATO FUA",
+    to: {
+      name: "sis.fua"
+    },
+    clave: "Fua"
   }]
 });
 

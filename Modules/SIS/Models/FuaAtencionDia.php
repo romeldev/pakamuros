@@ -2,11 +2,14 @@
 
 namespace Modules\SIS\Models;
 
+use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Common\DiagnosticoV;
 use App\SIGH\Models\Common\ModelEXT;
+use Illuminate\Support\Facades\DB;
 
 class FuaAtencionDia extends ModelEXT {
 
-    protected $table = 'SisFuaAtencionDIA';
+    protected $table = 'SIGH_EXTERNA.dbo.SisFuaAtencionDIA';
 
     protected $primaryKey =  'id';
 
@@ -36,4 +39,9 @@ class FuaAtencionDia extends ModelEXT {
         'CabCodigoPuntoDigitacion' => 'integer',
         'CabIdentificacionPaquete' => 'integer',
     ];
+
+    public function diagnostico()
+    {
+        return $this->belongsTo(DiagnosticoV::class, 'DxCodigo', 'codigoCIEsinPto')->withDefault();
+    }
 }

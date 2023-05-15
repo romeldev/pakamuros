@@ -25,6 +25,10 @@ class TerapiaSesion extends ModelBase {
         'Fecha',
         'Estado',
         'Comentario',
+
+
+        'SignosVitales',
+        'IdEmpleadoSV',
     ];
 
     protected $casts = [
@@ -33,6 +37,9 @@ class TerapiaSesion extends ModelBase {
         'IdEmpleado' => 'integer',
         'Estado' => 'integer',
         'Fecha' => 'datetime',
+
+        'IdEmpleadoSV' => 'integer',
+        'SignosVitales' => 'array',
     ];
 
     public function terapiaOrden()
@@ -42,7 +49,11 @@ class TerapiaSesion extends ModelBase {
 
     public function empleado()
     {
-        return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado');
+        return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
+    }
+    public function empleadoSV()
+    {
+        return $this->belongsTo(Empleado::class, 'IdEmpleadoSV', 'IdEmpleado')->withDefault();
     }
 
     public function terapia()
@@ -50,15 +61,55 @@ class TerapiaSesion extends ModelBase {
         return $this->belongsTo(Terapia::class, 'IdTerapia', 'IdTerapia');
     }
 
+    public function getSignosVitalesFormatAttribute()
+    {
+        $presionArray = explode('/', $this->SignosVitales['Presion']);
+        return [
+            'PresionSistolica' => $presionArray[0]?? null,
+            'PresionDiastolica' => $presionArray[1]?? null,
+            'Presion' => $this->SignosVitales['Presion'],
+            'Temp' => $this->SignosVitales['Temp'],
+            'Peso' => $this->SignosVitales['Peso'],
+            'Talla' => $this->SignosVitales['Talla'],
+            'Pulso' => $this->SignosVitales['Pulso'],
+            'Sato2' => $this->SignosVitales['Sato2'],
+            'Fc' => $this->SignosVitales['Fc'],
+            'Fr' => $this->SignosVitales['Fr'],
+        ];
+    }
+
     public function saveData($request) {
 
-        if(!$this->IdSesion) {
+        if(!$this->IdEmpleado) {
             $this->IdEmpleado = auth()->id();
-            $this->IdOrden = $request->IdOrden;
-            $this->Estado = self::ESTADO_EJECUTADO;
         }
-        $this->Fecha = $request->Fecha;
+        $this->Estado = self::ESTADO_EJECUTADO;
+        // $this->Fecha = $request->Fecha;
         $this->Comentario = $request->Comentario;
+        $this->save();
+        // dd('session', $this->toArray());
+        return $this;
+    }
+
+
+    public function saveSV($request) {
+        if(!$this->IdSesion) {
+            $this->Fecha = now();
+        }
+        $sv = [
+            'Presion' => $request->PresionSistolica.'/'.$request->PresionDiastolica,
+            'Temp' => $request->Temp,
+            'Peso' => $request->Peso,
+            'Talla' => $request->Talla,
+            'Pulso' => $request->Pulso,
+            'Sato2' => $request->Sato2,
+            'Fc' => $request->Fc,
+            'Fr' => $request->Fr,
+        ];
+
+        $this->IdOrden = $request->IdOrden;
+        $this->IdEmpleadoSV = auth()->id();
+        $this->SignosVitales = $sv;
         $this->save();
         // dd('session', $this->toArray());
         return $this;

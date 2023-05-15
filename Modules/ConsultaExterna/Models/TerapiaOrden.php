@@ -33,6 +33,7 @@ class TerapiaOrden extends ModelBase {
         'Fecha',
         'Estado',
 
+        'IdTipoTerapia',
         'IdTerapia',
         'Cantidad',
         'Frecuencia',
@@ -102,6 +103,10 @@ class TerapiaOrden extends ModelBase {
         return $item? $item->text: '';
     }
 
+    public function tipoTerapia()
+    {
+        return $this->belongsTo(TipoTerapia::class, 'IdTipoTerapia', 'IdTipoTerapia');
+    }
 
     public function terapia()
     {
@@ -120,6 +125,7 @@ class TerapiaOrden extends ModelBase {
         $this->IdMedico = $request->IdMedico;
         $this->Fecha = $request->Fecha;
         $this->Estado = $request->Estado;
+        $this->IdTipoTerapia = $request->IdTipoTerapia;
         $this->IdTerapia = $request->IdTerapia;
         $this->Cantidad = $request->Cantidad;
         $this->Frecuencia = $request->Frecuencia;

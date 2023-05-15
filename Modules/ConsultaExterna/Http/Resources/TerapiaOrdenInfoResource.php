@@ -16,14 +16,23 @@ class TerapiaOrdenInfoResource extends JsonResource
     {
         return [
             'IdOrden' => $this->IdOrden,
-            'IdPlan' => $this->IdPlan,
+            'Estado' => $this->Estado,
+            'IdAtencion' => $this->IdAtencion,
+            'IdServicio' => $this->IdServicio,
+            'IdMedico' => $this->IdMedico,
+            'Fecha' => $this->Fecha,
+            'Indicaciones' => $this->Indicaciones,
+            'IdTipoTerapia' => $this->Terapia->IdTipoTerapia,
             'IdTerapia' => $this->IdTerapia,
             'Cantidad' => $this->Cantidad,
+            'Frecuencia' => $this->Frecuencia,
             'Terapia' => $this->Terapia->Descripcion,
             'CodigoTerapia' => $this->Terapia->Codigo,
             'TipoTerapia' => $this->Terapia->TipoTerapia->Descripcion,
+            'EstadoText' => $this->EstadoText,
+            'Medico' => $this->Medico->Empleado->ApellidosNombres,
+            'Servicio' => $this->Servicio->Nombre,
 
-            'Estado' => $this->Estado,
             'Evolucion' => $this->Evolucion,
             'Observacion' => $this->Observacion,
 
@@ -35,22 +44,20 @@ class TerapiaOrdenInfoResource extends JsonResource
                     'Fecha' => $session->Fecha,
                     'Empleado' => $session->Empleado->ApellidosNombres,
                     'Comentario' => $session->Comentario,
+
+                    'SignosVitales' => $session->SignosVitalesFormat,
                 ];
             })->sortByDesc('IdSesion')->toArray(),
 
             'Info' => [
-                'Indicaciones' => $this->TerapiaPlan->Indicaciones,
-                'FechaRegistro' => $this->TerapiaPlan->Fecha,
-
-                'Medico' => [
-                    'ApellidosNombres' => $this->TerapiaPlan->Medico->Empleado->ApellidosNombres,
-                    'Colegiatura' => $this->TerapiaPlan->Medico->Colegiatura,
-                ],
-
                 'Paciente' => [
+                    'IdPaciente' => $this->Atencion->Paciente->IdPaciente,
+                    'IdTipoSexo' => $this->Atencion->Paciente->IdTipoSexo,
+                    'IdTipoEdad' => $this->Atencion->Paciente->IdTipoEdad,
+                    'Edad' => $this->Atencion->Paciente->Edad,
                     'ApellidosNombres' => $this->Atencion->Paciente->ApellidosNombres,
                     'Sexo' => $this->Atencion->Paciente->Sexo->Descripcion,
-                    'Edad' => $this->Atencion->EdadText,
+                    'EdadText' => $this->Atencion->EdadText,
                     'NroHistoria' => $this->Atencion->Paciente->NroHistoria,
                     'NroDocumento' => $this->Atencion->Paciente->NroDocumento,
                     'DocIdentidad' => $this->Atencion->Paciente->DocIdentidad->Descripcion,

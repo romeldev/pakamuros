@@ -18,7 +18,7 @@
                     </v-col>
 
                     <v-col cols="12" sm="6">
-                        <b>F.Registro:</b> {{ form.Info.FechaRegistro? $moment(form.Info.FechaRegistro).format('DD/MM/YYYY HH:mm A'): '' }} <br>
+                        <b>F.Registro:</b> {{ form.Fecha? $moment(form.Fecha).format('DD/MM/YYYY HH:mm A'): '' }} <br>
                         <b>Paciente:</b> {{ form.Info.Paciente?.ApellidosNombres }} <br>
                         <b>Diagnósticos:</b> <br>
                         <ul>
@@ -29,11 +29,11 @@
                     </v-col>
 
                     <v-col cols="12" sm="6">
-                        <b>Medico:</b> {{ form.Info.Medico?.ApellidosNombres }} <br>
+                        <b>Medico:</b> {{ form.Medico }} <br>
+                        <b>Frecuencia:</b> {{ form.Frecuencia }} <br>
+                        <b>Progreso:</b> {{ form.Sesiones.length }}/{{ form.Cantidad}} <br>
                         <b>Indicaciones:</b> <br>
-                        {{ form.Info.Indicaciones }}
-                        <br>
-                        <b>Progreso:</b> {{ form.Sesiones.length }}/{{ form.Cantidad}}
+                        {{ form.Indicaciones }}
                     </v-col>
                 </v-row>
 
@@ -65,7 +65,7 @@
                     <!-- Observacion -->
                     <v-col cols="12">
                         <v-textarea dense outlined rows="2"
-                            label="Observacion"
+                            label="Comentario Final"
                             v-model="form.Observacion"
                             hide-details="auto"
                             :error="form.errors.has('Observacion')"
@@ -78,12 +78,16 @@
                         <v-btn small text color="success" @click="onSubmit()" :loading="saving">Actualizar datos</v-btn>
                     </v-col>
 
+                    <v-col cols="12">
+                        <Sesiones
+                            ref="Sesiones"
+                            :IdOrden="form.IdOrden"
+                            :items="form.Sesiones"
+                            :Paciente="form.Info?.Paciente || {}"
+                            :loadedOrder="loadedOrder"
+                        />
+                    </v-col>
                 </v-row>
-                    <Sesiones
-                        :IdOrden="form.IdOrden"
-                        :items="form.Sesiones"
-                        @update:items="handleUpdateSesiones"
-                    />
             </v-card-text>
             <v-card-actions>
                 <v-btn color="info"
@@ -95,29 +99,19 @@
                 </v-btn>
 
                 <v-spacer></v-spacer>
-                <v-btn color="primary"
-                    @click="onSubmit()"
-                    v-if="action=='create'"
-                    :loading="saving"
-                >Registrar</v-btn>
-                <v-btn color="success"
-                    @click="onSubmit()"
-                    v-if="action=='edit'"
-                    :loading="saving"
-                >Actualizar</v-btn>
-                <v-btn color="error"
-                    @click="onSubmit()"
-                    v-if="action=='delete'"
-                    :loading="saving"
-                >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
 
 <script>
-import Sesiones from './../TerapiaSesion/Index.vue'
+// import Triajes from '../SesionTriaje/Index.vue'
+import Sesiones from '../TerapiaSesion/Index.vue'
+
 export default {
+    components: {
+        Sesiones,
+    },
     props: {
         readMode: { type: Boolean, default: false },
     },
@@ -140,22 +134,27 @@ export default {
 
             form: new Form({
                 IdOrden: null,
-                IdPlan: null,
+                IdAtencion: null,
+                IdMedico: null,
+                IdTipoTerapia: null,
                 IdTerapia: null,
+                IdServicio: null,
+                Fecha: null,
                 Cantidad: null,
                 CodigoTerapia: null,
                 Terapia: null,
                 TipoTerapia: null,
-                Info: {},
-                Sesiones: [],
-
                 Estado: null,
+                Medico: null,
+                Indicaciones: null,
+                Frecuencia: null,
+
                 Evolucion: null,
                 Observacion: null,
-            }),
 
-            index: null,
-            action: null,
+                Sesiones: [],
+                Info: {},
+            }),
 
             tiposEstados: [
                 { value: 1, text: 'REGISTRADO' },
@@ -169,47 +168,46 @@ export default {
                 { value: 2, text: 'ESTACIONARIO' },
                 { value: 3, text: 'DESFAVORABLE' },
             ],
-        }
-    },
 
-    mounted() {
-        // this.open({
-        //     action: 'create',
-        //     item: {
-        //         IdAtencion: 460407,
-        //         IdEmpleado: 4792,
-        //         SecuenciaEstancia: 2,
-        //     },
-        //     index: 0,
-        // })
+            loadedOrder: false,
+        }
     },
 
     methods: {
         handleUpdateSesiones(data) {
             // console.log('handleUpdateSesiones', data)
-            this.$emit('submited', { action: 'edit', item: this.form.data(), index: this.index })
+            this.$emit('submited', { action: 'edit', item: this.form.data()})
         },
 
-        async open({action='create', item=null, index=null}){
+        async open(item){
             this.form.clear()
             this.form.reset()
             this.dialog = true
-            this.action = action
 
-
-            this.loading = true
-            const { data } = await axios.get(`${this.apiResource}/${item.IdOrden}`)
-            this.loading = false
-            this.form.fill(data.data)
+            await this.getOrden(item.IdOrden)
         },
 
         close(){
             this.form.clear()
             this.form.reset()
-            this.action = null
             this.item = null
-            this.index = null
             this.dialog = false
+            this.loadedOrder = false
+        },
+
+        async getOrden(IdOrden) {
+            try {
+                this.loading = true
+                const { data } = await axios.get(`${this.apiResource}/${IdOrden}`)
+                this.loading = false
+                this.form.fill(data.data)
+                this.loadedOrder = true
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
         },
 
         async onSubmit() {
@@ -217,10 +215,10 @@ export default {
                 this.saving = true
                 this.form.clear()
                 const method = 'PUT'
-                const url = `${this.apiResource}/${this.form.IdOrden}`
+                const url = `${this.apiResource}/${this.form.IdOrden}/estado`
                 const { data } = await this.form.submit(method, url)
                 this.$toast('success', 'Informacion actualizada!')
-                this.$emit('submited', { action: 'edit', item: data.data, index: this.index })
+                this.$emit('submited', { action: 'edit', item: data.data })
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -229,7 +227,7 @@ export default {
         },
 
         onPrint(){
-            window.open(`/externa/terapias-ordenes/${this.form.IdOrden}/report`,'_blank');
+            window.open(`/externa/terapias-ordenes/${this.form.IdOrden}/hoja-tecnologo`,'_blank');
         }
     }
 }

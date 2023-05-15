@@ -32,7 +32,6 @@ class Diagnostico extends ModelSIGH {
         'codigoCIEsinPto',
         'FechaInicioVigencia',
         'EsActivo',
-
         'CorreccionHis',
     ];
 

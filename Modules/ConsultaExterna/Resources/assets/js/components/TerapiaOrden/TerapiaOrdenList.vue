@@ -55,11 +55,17 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="onPrint(item)">
+                            <v-list-item @click="printHojaMedico(item)">
                                 <v-list-item-icon>
                                     <v-icon>mdi-printer</v-icon>
                                 </v-list-item-icon>
-                                <v-list-item-title>Imprimir</v-list-item-title>
+                                <v-list-item-title>Hoja Médico</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="printTicketMedico(item)">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-printer</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Ticket</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -160,8 +166,12 @@ export default {
             }
         },
 
-        onPrint(item){
-            window.open(`/externa/terapias-ordenes/${item.IdOrden}/report`,'_blank');
+        printHojaMedico(item){
+            window.open(`/externa/terapias-ordenes/${item.IdOrden}/hoja-medico`,'_blank');
+        },
+
+        printTicketMedico(item){
+            window.open(`/externa/terapias-ordenes/${item.IdOrden}/ticket-medico`,'_blank');
         }
     }
 }
