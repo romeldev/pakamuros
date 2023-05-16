@@ -549,17 +549,19 @@ export default {
         },
         async searchPerson(event, paciente = true) {
             this.loadingPerson = true;
+            let type = this.form.fact_doc_id;
             if (paciente) {
                 this.clearPerson();
                 this.consultaFiliacionSis();
             } else {
                 this.form.razon_social_receptor = null;
+                type = this.form.fact_doc_id_receptor;
             }
             this.fetchCajaCommon({
                 service: "getPerson",
                 params: {
                     number: event.target.value,
-                    type: this.form.fact_doc_id
+                    type: type
                 },
             }).then(({ data }) => {
                 if (paciente) {
