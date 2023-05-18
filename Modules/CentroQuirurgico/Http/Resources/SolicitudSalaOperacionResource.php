@@ -71,14 +71,9 @@ class SolicitudSalaOperacionResource extends JsonResource
                     'Descripcion'   => $item->Nombre,
                 ];
             }),
-            'complicaciones'        => $this->complicaciones->map(function ($item) {
-                return (object)[
-                    'complicacion_id'   => $item->id,
-                    'Descripcion'       => strtoupper($item->descripcion),
-                ];
-            }),
             'usuario_id'            => $this->usuario_id,
             'consecuencias_no_trat' => $this->consecuencias_no_trat,
+            'complicaciones'        => $this->complicaciones,
             'observacion'           => $this->observacion,
             'created_at'            => dateFormat($this->created_at, 'Y-m-d H:i:s'),
             'updated_at'            => $this->updated_at,

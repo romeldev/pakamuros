@@ -3608,7 +3608,7 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("c-resource-form", {
+  return _c("CResourceFormV2", {
     attrs: {
       icon: _vm.icon,
       title: _vm.title,

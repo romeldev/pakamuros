@@ -31,7 +31,7 @@ class SolicitudSalaOperacionController extends Controller
     {
         $solic = SolicitudSalaOperacion::with([
             'paciente.TipoDocIdentidad', 'servicio', 'especialista', 'diagnosticos',
-            'comorbilidades', 'intervencionesPivot.producto', 'complicaciones'
+            'comorbilidades', 'intervencionesPivot.producto'
         ])->findOrFail($id);
         return response()->json(new SolicitudSalaOperacionResource($solic));
     }
@@ -64,11 +64,6 @@ class SolicitudSalaOperacionController extends Controller
 
         $comorbilidades = collect($request->comorbilidades)->map($callDiag);
         $solic->comorbilidades()->sync($comorbilidades->toArray());
-
-        $complicaciones = collect($request->complicaciones)->map(function ($item) {
-            return $item['complicacion_id'];
-        });
-        $solic->complicaciones()->sync($complicaciones->toArray());
 
         $tratamientos_alt = collect($request->tratamientos_alt)->mapWithKeys(function ($item) {
             return [
@@ -107,11 +102,6 @@ class SolicitudSalaOperacionController extends Controller
 
         $comorbilidades = collect($request->comorbilidades)->map($callDiag);
         $solicitud->comorbilidades()->sync($comorbilidades->toArray());
-
-        $complicaciones = collect($request->complicaciones)->map(function ($item) {
-            return $item['complicacion_id'];
-        });
-        $solicitud->complicaciones()->sync($complicaciones->toArray());
 
         $tratamientos_alt = collect($request->tratamientos_alt)->mapWithKeys(function ($item) {
             return [

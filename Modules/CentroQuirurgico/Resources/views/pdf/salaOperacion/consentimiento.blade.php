@@ -33,9 +33,13 @@
             </span>.
         </p>
         <p>Me ha informado de los riesgos, ventajas y beneficios del procedimiento;
-            <span
-                class="cqx_csnmt_dotted">{{ $solicitud->complicaciones->map(function ($item) {return $item->Descripcion;})->implode(', ') }}
-            </span>
+            @if (strlen($solicitud->complicaciones) > 0)
+                <span class="cqx_csnmt_dotted">{{ $solicitud->complicaciones }}
+                </span>
+            @else
+                <span>{{ str_repeat('.',418) }}
+                </span>
+            @endif
             , así como sobre la posibilidad de
             tratamientos alternativos
             <span class="cqx_csnmt_dotted">

@@ -148,18 +148,10 @@
                                     {{ form.errors.get('comorbilidades') }}
                                 </v-alert>
                             </v-col>
-                            <v-col cols="6">
-                                <v-autocomplete :items="complicaciones" dense hide-details="auto" v-model="complic_selected"
-                                    append-outer-icon="mdi-plus-circle-outline" @click:append-outer="addComplicacion"
-                                    label="Buscar complicacion" outlined></v-autocomplete>
-                            </v-col>
                             <v-col cols="12">
-                                <CSlimDataTable :respHeaders.sync="headerComplicaciones" :items="form.complicaciones"
-                                    @removed="rmComplicacion">
-                                </CSlimDataTable>
-                                <v-alert v-if="form.errors.has('complicaciones')" dense type="error" outlined>
-                                    {{ form.errors.get('complicaciones') }}
-                                </v-alert>
+                                <v-textarea dense outlined hide-details="auto" label="COMPLICACIONES"
+                                    rows="4" v-model="form.complicaciones"
+                                    :error-messages="form.errors.get('complicaciones')"></v-textarea>
                             </v-col>
                             <v-col cols="12">
                                 <v-textarea dense outlined hide-details="auto" label="CONSECUENCIAS DE NO TRATAMIENTO"
@@ -250,7 +242,7 @@ export default {
             diagnosticos: [],
             comorbilidades: [],
             intervenciones: [],
-            complicaciones: [],
+            complicaciones: null,
             tratamientos_alt: [],
             observacion: null,
             consecuencias_no_trat: "Progresión de la enfermedad",
@@ -268,10 +260,6 @@ export default {
         }),
         headerDiagnosticos: [
             { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
-            { text: "Nombre", value: "Descripcion", sortable: false },
-            { text: "", value: "actions", sortable: false, width: "5rem" },
-        ],
-        headerComplicaciones: [
             { text: "Nombre", value: "Descripcion", sortable: false },
             { text: "", value: "actions", sortable: false, width: "5rem" },
         ],
@@ -296,10 +284,6 @@ export default {
             }
             return [];
         },
-        complicaciones() {
-            if (!this.meta.complicaciones) return [];
-            return this.meta.complicaciones.filter(x => !this.form.complicaciones.find(y => y.complicacion_id === x.value));
-        }
     },
     watch: {
         "form.es_emergencia": {
@@ -328,6 +312,7 @@ export default {
             this.cleared();
             this.$refs.nroCuentaRef.limpiarInput();
             this.selectedDiag = [];
+            this.tab = "tab-1";
         },
         print(type) {
             window.open(`/${this.apiResource}/print/${this.form.id}?tipo=${type}`, "_blank");
@@ -355,7 +340,6 @@ export default {
             if (!this.metaService) return;
             if (this.meta.length != 0) return;
             const { data } = await this.fetchCQXCommon(this.metaService);
-            // this.addComplicaciones(data.complicaciones);
             this.meta = data;
         },
         async fetchPacienteDatosAdicionales(paciente_id) {
@@ -490,33 +474,6 @@ export default {
             this.form.intervenciones = this.form.intervenciones.filter(
                 (x) => x.CodigoCIE10 != item.CodigoCIE10
             );
-        },
-        addComplicacion() {
-            let item = this.meta.complicaciones.find(x => x.value === this.complic_selected);
-            //remove intervenciones with CodigoCIE10
-            this.form.complicaciones.push(
-                {
-                    complicacion_id: item.value,
-                    Descripcion: item.text,
-                }
-            );
-        },
-        rmComplicacion(item) {
-            //remove intervenciones with CodigoCIE10
-            this.form.complicaciones = this.form.complicaciones.filter(
-                (x) => x.complicacion_id != item.value
-            );
-        },
-        addComplicaciones(items) {
-            if (!items) return;
-            let temps = items.map((x) => {
-                return {
-                    complicacion_id: x.value,
-                    Descripcion: x.text,
-                };
-            });
-            // console.log(this.form)
-            this.form.originalData.complicaciones = temps;
         },
         cleared() {
             this.form.clear();

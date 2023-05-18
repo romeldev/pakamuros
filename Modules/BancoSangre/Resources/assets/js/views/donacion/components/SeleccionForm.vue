@@ -1,5 +1,5 @@
 <template>
-  <c-resource-form
+  <CResourceFormV2
     :icon="icon"
     :title="title"
     :dialogWidth="dialogWidth"
@@ -61,7 +61,7 @@
         v-show="tab == 4"
       ></form-item-precalificacion>
     </template>
-  </c-resource-form>
+  </CResourceFormV2>
 </template>
 <script>
 import FormItemExamenFisico from "./FormItemExamenFisico.vue";
