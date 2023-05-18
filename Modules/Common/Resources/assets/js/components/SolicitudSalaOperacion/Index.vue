@@ -38,6 +38,12 @@
                                     GENERAR SOLICITUD
                                 </v-list-item-title>
                             </v-list-item>
+                            <v-list-item @click="print(item, 'consentimiento')">
+                                <v-list-item-title class="success--text">
+                                    <v-icon left x-small color="primary"> mdi-printer </v-icon>
+                                    GENERAR CONSENTIMIENTO
+                                </v-list-item-title>
+                            </v-list-item>
                         </v-list>
                     </v-menu>
                 </template>
@@ -115,8 +121,8 @@ export default {
         ];
     },
     methods: {
-        print(item) {
-            window.open(`/${this.apiResource}/print/${item.id}`, "_blank");
+        print(item, type) {
+            window.open(`/${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
         },
         handlePaciente(paciente) {
 
