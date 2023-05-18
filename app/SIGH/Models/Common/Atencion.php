@@ -664,4 +664,21 @@ class Atencion extends ModelSIGH {
         return $this;
     }
 
+    public function calCodigoPrestacional()
+    {
+        if($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
+            // dd($this->ServicioIngreso->CodigoPrestacional->toArray());
+            return $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion;
+        }
+
+        if($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
+            // calcular el servicio de mayor costo
+            return null;
+        }
+
+        if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION) {
+            return null;
+        }
+    }
+
 }

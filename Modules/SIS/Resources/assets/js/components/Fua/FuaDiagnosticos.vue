@@ -37,11 +37,11 @@ export default {
             title: 'DIAGNÓSTICOS',
 
             headers: [
-                { text: 'NxNro', value: 'DxNumero' },
+                { text: 'Numero', value: 'NumeroDx' },
                 { text: 'Descripcion', value: 'Descripcion' },
-                { text: 'Tipo', value: 'DxTipoDPR' },
-                { text: 'Codigo', value: 'DxCodigo' },
-                { text: 'I/E', value: 'DxTipoIE' },
+                { text: 'Tipo', value: 'TipoDPR' },
+                { text: 'Codigo', value: 'CodigoDx' },
+                { text: 'I/E', value: 'TipoIE' },
             ],
         }
     },

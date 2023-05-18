@@ -25,7 +25,7 @@ class UpsRenaes extends ModelSIGH {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->UPS,
-                'text'  => $item->Descripcion
+                'text'  => $item->UPS.' - '.$item->Descripcion
             ];
         });
     }

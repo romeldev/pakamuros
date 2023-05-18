@@ -3,14 +3,21 @@
 namespace Modules\SIS\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\SIGH\Models\Common\Servicio;
-use App\SIGH\Models\Common\ServicioCodPrestacional;
-use App\SIGH\Models\Maestra\CondicionOcupacion;
-use App\SIGH\Models\Maestra\EstadoCama;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Etnia;
-use App\SIGH\Models\Maestra\TipoCama;
+use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\UpsRenaes;
 use Illuminate\Http\Request;
+use Modules\SIS\Models\CondicionMaterna;
+use Modules\SIS\Models\DestinoAsegurado;
+use Modules\SIS\Models\DestinoAtencion;
+use Modules\SIS\Models\FuaAtencion;
+use Modules\SIS\Models\IEGrado;
+use Modules\SIS\Models\IENivel;
+use Modules\SIS\Models\IETurno;
+use Modules\SIS\Models\LugarAtencion;
+use Modules\SIS\Models\ModalidadAtencion;
+use Modules\SIS\Models\TipoAtencion;
 
 class CommonController extends Controller
 {
@@ -26,32 +33,28 @@ class CommonController extends Controller
 
     public function getMetaFuaAtencionForm($request)
     {
-        $data['personalAtencionOptions'] = [
-            [ "value" => 1, "text" => "De la IPRESS" ],
-            [ "value" => 2, "text" => "Itinerante" ],
-            [ "value" => 3, "text" => "Oferta Flex." ],
-        ];
+        $data['personalAtencionOptions'] = FuaAtencion::personalAtiendeOptions();
 
-        $data['lugarAtencionOptions'] = [
-            [ "value" => 1, "text" => "Intramural" ],
-            [ "value" => 2, "text" => "Extramural" ],
-        ];
+        $data['lugaresAtencion'] = LugarAtencion::displaySelect();
+        $data['tiposAtencion'] = TipoAtencion::displaySelect();
+        $data['tiposDocumentos'] = DocIdentidad::whereIn('IdDocIdentidad', [0, 1, 2, 7])->displaySelect();
+        $data['sexos'] = Sexo::displaySelect();
+        $data['etnias'] = Etnia::displaySelect();
 
-        $data['atencionOptions'] = [
-            [ "value" => 1, "text" => "Ambulatoria" ],
-            [ "value" => 2, "text" => "Referencia" ],
-            [ "value" => 3, "text" => "Emergencia" ],
-        ];
 
-        $data['saludMaternaOptions'] = [
-            [ "value" => 0, "text" => "NINGUNO" ],
-            [ "value" => 1, "text" => "Gestante" ],
-            [ "value" => 2, "text" => "Puerpera" ],
-        ];
+        $data['condicionesMaterna'] = CondicionMaterna::where('cdm_IdEstado', 0)->displaySelect();
 
         $data['etnias'] = Etnia::displaySelect();
-        $data['ups'] = UpsRenaes::all();
-        $data['conceptosPrestacionales'] = ServicioCodPrestacional::all();
+        $data['ups'] = UpsRenaes::displaySelect();
+        // $data['conceptosPrestacionales'] = ServicioCodPrestacional::all();
+        $data['modalidadesAtencion'] = ModalidadAtencion::where('mod_IdEstado', 0)->whereIn('mod_IdModalidad', [1, 3])->displaySelect();
+
+        $data['destinosAsegurado'] = DestinoAsegurado::displaySelect();
+
+        $data['IENiveles'] = IENivel::displaySelect();
+        $data['IEGrados'] = IEGrado::displaySelect();
+        $data['IETurnos'] = IETurno::displaySelect();
+
 
 
         return response()->json($data);

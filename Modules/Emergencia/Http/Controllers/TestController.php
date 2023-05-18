@@ -46,16 +46,36 @@ use Modules\ConsultaExterna\Models\TerapiaSesion;
 use Modules\Enfermeria\Models\NandaClase;
 use Modules\Enfermeria\Models\NicCampo;
 use Modules\Enfermeria\Models\NocClase;
+use Modules\SIS\Models\FuaExcel;
+use Modules\SIS\Models\InstitucionEducativa;
 use PHPExcel_IOFactory;
 use Symfony\Component\HttpClient\HttpClient;
 
 use phpseclib\Net\SSH2;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use App\SIGH\Models\Maestra\Etnia;
 
 class TestController extends Controller
 {
+
+
     public function index(Request $request)
+    {
+        $fuaExcel = FuaExcel::with([
+            'FuaAtencionDiagnosticos',
+            'FuaAtencionMedicamentos',
+            'FuaAtencionProcedimientos',
+        ])->where('IdAtencion', 449294)
+        ->first();
+
+
+        $fuaExcel->generate();
+
+        dd($fuaExcel->toArray());
+    }
+
+    public function indexFuaExcel(Request $request)
     {
 
         $atencion = Atencion::where('IdAtencion', 449294)
@@ -190,7 +210,7 @@ class TestController extends Controller
                 $hoja->setCellValue('AS'.$fila, $dx->DxCodigo);
 
             }
-            
+
             if($dx->DxTipoIE=='E') {
                 $hoja->setCellValue('AV'.$fila, $dx->DxTipoDPR=='D'? 'X': null);
                 $hoja->setCellValue('AX'.$fila, $dx->DxTipoDPR=='R'? 'X': null);

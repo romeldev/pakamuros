@@ -23,4 +23,17 @@ class Fua extends ModelEXT {
     protected $casts = [
 
     ];
+
+    public function getNextNumberAttribute()
+    {
+        return str_pad($this->FuaUltimoGenerado+1, 8, '0', STR_PAD_LEFT);
+    }
+
+    public function updateNextNumber()
+    {
+        $this->FuaUltimoGenerado = str_pad($this->FuaUltimoGenerado+1, 8, '0', STR_PAD_LEFT);
+        // $this->save();
+
+        dd('update number', $this->FuaUltimoGenerado);
+    }
 }

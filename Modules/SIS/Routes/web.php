@@ -18,6 +18,7 @@ Route::prefix('sis')->group(function() {
 
     Route::get('fua-atencion/{IdCuenta}', 'FuaAtencionController@atencion');
 
-    Route::put('fua-atencion', 'FuaAtencionController@generate');
+    // Route::put('fua-atencion', 'FuaAtencionController@generate');
+    Route::post('fua-atenciones', 'FuaAtencionController@store');
 
 });

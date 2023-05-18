@@ -7,6 +7,7 @@ use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Models\Maestra\UpsRenaes;
 
 class Servicio extends ModelSIGH {
 
@@ -78,6 +79,11 @@ class Servicio extends ModelSIGH {
     {
         return $this->hasOne(ServicioCodPrestacional::class, 'idservicio', 'IdServicio')->withDefault();
         // return $this->hasOne(ServicioCodPrestacional::class, 'idservicio', 'IdServicio')->withDefault();
+    }
+
+    public function upsRenaes()
+    {
+        return $this->belongsTo(UpsRenaes::class, 'codigoServicioRenaes', 'UPS')->withDefault();
     }
 
     public function tipoServicio()

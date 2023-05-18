@@ -20,6 +20,15 @@ class Etnia extends ModelSIGH {
         'codetni' => 'integer'
     ];
 
+    public $appends = [
+        'nombre'
+    ];
+
+    public function getNombreAttribute()
+    {
+        return trim($this->attributes['etnias']);
+    }
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

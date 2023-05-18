@@ -1,80 +1,104 @@
 <template>
     <v-row class="ma-1">
 
-
+        <!-- De la Institución Prestadora de Servicios de Salud (IPRESS) -->
         <v-col cols="12">
-            De la Institución Prestadora de Servicios de Salud (IPRESS)
-        </v-col>
-        <v-col cols="12" md="9" sm="8">
-            <v-row>
-                <v-col cols="12" md="9" sm="8">
-                    <v-select dense outlined
-                        :items="meta.personalAtencionOptions"
-                        label="Personal que atiende"
-                        v-model="form.FuaPersonalQatiende"
-                        hide-details="auto"
-                        :error="form.errors.has('FuaPersonalQatiende')"
-                        :error-messages="form.errors.get('FuaPersonalQatiende')"
-                    ></v-select>
-                </v-col>
-                <v-col cols="12" md="3" sm="4">
-                    <v-text-field dense outlined
-                        label="Codigo"
-                        v-model="form.todo"
-                        hide-details="auto"
-                        :error="form.errors.has('todo')"
-                        :error-messages="form.errors.get('todo')"
-                        :disabled="form.FuaPersonalQatiende!=3"
-                    ></v-text-field>
-                </v-col>
-            </v-row>
-        </v-col>
-        <v-col cols="12" md="3" sm="4">
-            <v-select dense outlined
-                :items="meta.lugarAtencionOptions"
-                label="Lugar de atencion"
-                v-model="form.FuaAtencionLugar"
-                hide-details="auto"
-                :error="form.errors.has('FuaAtencionLugar')"
-                :error-messages="form.errors.get('FuaAtencionLugar')"
-            ></v-select>
-        </v-col>
-        <v-col cols="12" sm="9">
-            <v-subheader><b></b></v-subheader>
-            <v-row>
-                <v-col cols="12" sm="6">
-                    <v-text-field dense outlined
-                        label="Referencia Realizada Por"
-                        v-model="form.todo"
-                        hide-details="auto"
-                        :error="form.errors.has('todo')"
-                        :error-messages="form.errors.get('todo')"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="3">
-                    <v-text-field dense outlined
-                        label="N° Referencia"
-                        v-model="form.todo"
-                        hide-details="auto"
-                        :error="form.errors.has('todo')"
-                        :error-messages="form.errors.get('todo')"
-                    ></v-text-field>
-                </v-col>
-            </v-row>
-        </v-col>
-        <v-col cols="12" sm="3">
-            <v-subheader><b>Atencion</b></v-subheader>
-            <v-row>
-                <v-col cols="12">
-                    <v-select dense outlined
-                        label="Cod. ES/EQ"
-                        v-model="form.todo"
-                        hide-details="auto"
-                        :error="form.errors.has('todo')"
-                        :error-messages="form.errors.get('todo')"
-                    ></v-select>
-                </v-col>
-            </v-row>
+            <v-card outlined>
+                <v-card-subtitle>
+                    <b>De la Institución Prestadora de Servicios de Salud (IPRESS)</b>
+                </v-card-subtitle>
+                <v-card-text>
+                    <v-row>
+                        <v-col cols="12">
+                            <v-text-field dense outlined
+                                label="IPRESS/Equipo AISPED"
+                                v-model="_Ipress"
+                                hide-details="auto"
+                                :error="form.errors.has('IpressRenaes')"
+                                :error-messages="form.errors.get('IpressRenaes')"
+                            ></v-text-field>
+                        </v-col>
+
+                        <v-col cols="12" md="9" sm="8">
+                            <v-row>
+                                <v-col cols="12" md="9" sm="8">
+                                    <v-select dense outlined
+                                        :items="meta.personalAtencionOptions"
+                                        label="Personal que atiende"
+                                        v-model="form.PersonalAtiende"
+                                        hide-details="auto"
+                                        :error="form.errors.has('PersonalAtiende')"
+                                        :error-messages="form.errors.get('PersonalAtiende')"
+                                    ></v-select>
+                                </v-col>
+                                <v-col cols="12" md="3" sm="4">
+                                    <v-text-field dense outlined
+                                        label="Cod.Oferta"
+                                        v-model="form.CodigoOfertaFlexible"
+                                        hide-details="auto"
+                                        :error="form.errors.has('CodigoOfertaFlexible')"
+                                        :error-messages="form.errors.get('CodigoOfertaFlexible')"
+                                        :disabled="form.PersonalAtiende!=3"
+                                    ></v-text-field>
+                                </v-col>
+
+                                <v-col cols="12" md="9" sm="8">
+                                    <v-text-field dense outlined
+                                        label="Referencia Realizada Por"
+                                        v-model="form.OrigenRef"
+                                        hide-details="auto"
+                                        :error="form.errors.has('OrigenRefRenaes')"
+                                        :error-messages="form.errors.get('OrigenRefRenaes')"
+                                        readonly
+                                        clearable
+                                        @click:clear="() => {
+                                            form.OrigenRef = null;
+                                            form.OrigenRefRenaes = null;
+                                        }"
+                                    >
+                                        <template #append>
+                                            <BuscadorIPRESS @click:row="handleBuscadorIPRESS"/>
+                                        </template>
+                                    </v-text-field>
+                                </v-col>
+                                <v-col cols="12" md="3" sm="4">
+                                    <v-text-field dense outlined
+                                        label="N° Referencia"
+                                        v-model="form.OrigenRefNumero"
+                                        hide-details="auto"
+                                        :error="form.errors.has('OrigenRefNumero')"
+                                        :error-messages="form.errors.get('OrigenRefNumero')"
+                                    ></v-text-field>
+                                </v-col>
+                            </v-row>
+                        </v-col>
+                        <v-col cols="12" md="3" sm="4">
+                            <v-row>
+                                <v-col cols="12">
+                                    <v-select dense outlined
+                                        :items="meta.lugaresAtencion"
+                                        label="Lugar de atencion"
+                                        v-model="form.IdLugarAtencion"
+                                        hide-details="auto"
+                                        :error="form.errors.has('IdLugarAtencion')"
+                                        :error-messages="form.errors.get('IdLugarAtencion')"
+                                    ></v-select>
+                                </v-col>
+                                <v-col cols="12">
+                                    <v-select dense outlined
+                                        :items="meta.tiposAtencion"
+                                        label="Atencion"
+                                        v-model="form.IdTipoAtencion"
+                                        hide-details="auto"
+                                        :error="form.errors.has('IdTipoAtencion')"
+                                        :error-messages="form.errors.get('IdTipoAtencion')"
+                                    ></v-select>
+                                </v-col>
+                            </v-row>
+                        </v-col>
+                    </v-row>
+                </v-card-text>
+            </v-card>
         </v-col>
 
         <!-- Datos del asegurado -->
@@ -87,11 +111,12 @@
                     <v-row>
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
+                                :items="meta.tiposDocumentos"
                                 label="Tipo Doc."
-                                v-model="form.IdDocIdentidad"
+                                v-model="form.IdTipoDocumento"
                                 hide-details="auto"
-                                :error="form.errors.has('IdDocIdentidad')"
-                                :error-messages="form.errors.get('IdDocIdentidad')"
+                                :error="form.errors.has('IdTipoDocumento')"
+                                :error-messages="form.errors.get('IdTipoDocumento')"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="4">
@@ -106,57 +131,61 @@
                         <v-col cols="12" sm="4">
                             <v-text-field dense outlined
                                 label="N° Historia"
-                                v-model="form.NroHistoria"
+                                v-model="form.NumeroHistoria"
                                 hide-details="auto"
-                                :error="form.errors.has('NroHistoria')"
-                                :error-messages="form.errors.get('NroHistoria')"
+                                :error="form.errors.has('NumeroHistoria')"
+                                :error-messages="form.errors.get('NumeroHistoria')"
                             ></v-text-field>
                         </v-col>
 
                         <v-col cols="12" sm="4">
                             <v-text-field dense outlined
                                 label="Cod.Afiliación"
-                                v-model="form.CodigoAfiliacion"
+                                :value="_Afiliacion"
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoAfiliacion')"
                                 :error-messages="form.errors.get('CodigoAfiliacion')"
+                                readonly
                             ></v-text-field>
                         </v-col>
                          <v-col cols="12" sm="8">
                             <v-text-field dense outlined
                                 label="Apellidos y Nombres"
-                                v-model="form.ApellidosNombre"
+                                v-model="_ApellidosNombres"
                                 hide-details="auto"
-                                :error="form.errors.has('ApellidosNombre')"
-                                :error-messages="form.errors.get('ApellidosNombre')"
+                                :error="form.errors.has('PrimerNombre')"
+                                :error-messages="form.errors.get('PrimerNombre')"
                             ></v-text-field>
                         </v-col>
 
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
+                                :items="meta.sexos"
                                 label="Sexo"
-                                v-model="form.Genero"
+                                v-model="form.IdSexo"
                                 hide-details="auto"
-                                :error="form.errors.has('Genero')"
-                                :error-messages="form.errors.get('Genero')"
+                                :error="form.errors.has('IdSexo')"
+                                :error-messages="form.errors.get('IdSexo')"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
+                                :items="meta.etnias"
                                 label="Etnia"
-                                v-model="form.Etnia"
+                                v-model="form.IdEtnia"
                                 hide-details="auto"
-                                :error="form.errors.has('Etnia')"
-                                :error-messages="form.errors.get('Etnia')"
+                                :error="form.errors.has('IdEtnia')"
+                                :error-messages="form.errors.get('IdEtnia')"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
+                                :items="meta.condicionesMaterna"
                                 label="Salud Materna"
-                                v-model="form.CondicionMaterna"
+                                v-model="form.IdCondicionMaterna"
                                 hide-details="auto"
-                                :error="form.errors.has('CondicionMaterna')"
-                                :error-messages="form.errors.get('CondicionMaterna')"
+                                :error="form.errors.has('IdCondicionMaterna')"
+                                :error-messages="form.errors.get('IdCondicionMaterna')"
                             ></v-select>
                         </v-col>
 
@@ -195,6 +224,20 @@
             </v-card>
         </v-col>
 
+        <!-- Afiliación del seguro -->
+        <v-col cols="12" sm="4">
+            <v-card outlined>
+                <v-card-subtitle>
+                    <b>Afiliación del seguro</b>
+                </v-card-subtitle>
+                <v-card-text>
+                    <v-row>
+                        asdf
+                    </v-row>
+                </v-card-text>
+            </v-card>
+        </v-col>
+
         <!-- Datos de la atencion -->
         <v-col cols="12" sm="4">
             <v-card outlined>
@@ -207,38 +250,39 @@
                             <v-text-field dense outlined
                                 type="datetime-local"
                                 label="Fecha Atencion"
-                                v-model="form.FuaAtencionFecha"
+                                v-model="form.FechaAtencion"
                                 hide-details="auto"
-                                :error="form.errors.has('FuaAtencionFecha')"
-                                :error-messages="form.errors.get('FuaAtencionFecha')"
+                                :error="form.errors.has('FechaAtencion')"
+                                :error-messages="form.errors.get('FechaAtencion')"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
                             <v-select dense outlined
-                                label="UPS"
-                                v-model="form.FuaUPS"
+                                :items="meta.ups"
+                                :label="`UPS ${form.CodigoUps}`"
+                                v-model="form.CodigoUps"
                                 hide-details="auto"
-                                :error="form.errors.has('FuaUPS')"
-                                :error-messages="form.errors.get('FuaUPS')"
+                                :error="form.errors.has('CodigoUps')"
+                                :error-messages="form.errors.get('CodigoUps')"
                             ></v-select>
                         </v-col>
                         <!-- Reporte Vinculado -->
-                        <v-col cols="12">
+                        <v-col cols="6">
                             <v-text-field dense outlined
-                                label="Cod Autorizacion"
-                                v-model="form.FuaCodAutorizacion"
+                                label="Cod.Autorización"
+                                v-model="form.CodigoAutorizacion"
                                 hide-details="auto"
-                                :error="form.errors.has('FuaCodAutorizacion')"
-                                :error-messages="form.errors.get('FuaCodAutorizacion')"
+                                :error="form.errors.has('CodigoAutorizacion')"
+                                :error-messages="form.errors.get('CodigoAutorizacion')"
                             ></v-text-field>
                         </v-col>
-                        <v-col cols="12">
+                        <v-col cols="6">
                             <v-text-field dense outlined
-                                label="N° Fuan Vincular"
-                                v-model="form.FuaCodAutorizacion"
+                                label="N° Fua Vincular"
+                                v-model="form.NroFuaVincular"
                                 hide-details="auto"
-                                :error="form.errors.has('FuaCodAutorizacion')"
-                                :error-messages="form.errors.get('FuaCodAutorizacion')"
+                                :error="form.errors.has('NroFuaVincular')"
+                                :error-messages="form.errors.get('NroFuaVincular')"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -250,35 +294,36 @@
         <v-col cols="12" sm="4">
             <v-card outlined>
                 <v-card-subtitle>
-                    <b>Concepto Prestacional</b>
+                    <b>Concepto Prestacional ({{ form.CodigoPrestacion }})</b>
                 </v-card-subtitle>
                 <v-card-text>
                     <v-row>
                         <v-col cols="12">
                             <v-select dense outlined
+                                :items="meta.modalidadesAtencion"
                                 label="Prestacion"
-                                v-model="form.FuaConceptoPr"
+                                v-model="form.IdModalidadAtencion"
                                 hide-details="auto"
-                                :error="form.errors.has('FuaConceptoPr')"
-                                :error-messages="form.errors.get('FuaConceptoPr')"
+                                :error="form.errors.has('IdModalidadAtencion')"
+                                :error-messages="form.errors.get('IdModalidadAtencion')"
                             ></v-select>
                         </v-col>
                         <v-col cols="12">
                             <v-text-field dense outlined
                                 label="N° Autorizacion"
-                                v-model="form.FuaConceptoPrAutoriz"
+                                v-model="form.CpAutorizacion"
                                 hide-details="auto"
-                                :error="form.errors.has('FuaConceptoPrAutoriz')"
-                                :error-messages="form.errors.get('FuaConceptoPrAutoriz')"
+                                :error="form.errors.has('CpAutorizacion')"
+                                :error-messages="form.errors.get('CpAutorizacion')"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
                             <v-text-field dense outlined
                                 label="Monto"
-                                v-model="form.FuaConceptoPrMonto"
+                                v-model="form.CpMonto"
                                 hide-details="auto"
-                                :error="form.errors.has('FuaConceptoPrMonto')"
-                                :error-messages="form.errors.get('FuaConceptoPrMonto')"
+                                :error="form.errors.has('CpMonto')"
+                                :error-messages="form.errors.get('CpMonto')"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -297,31 +342,83 @@
                             <v-text-field dense outlined
                                 type="date"
                                 label="F.Ingreso"
-                                v-model="form.FuaHospitalizadoFingreso"
+                                v-model="form.FechaIngresoHos"
                                 hide-details="auto"
-                                :error="form.errors.has('FuaHospitalizadoFingreso')"
-                                :error-messages="form.errors.get('FuaHospitalizadoFingreso')"
+                                :error="form.errors.has('FechaIngresoHos')"
+                                :error-messages="form.errors.get('FechaIngresoHos')"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
                             <v-text-field dense outlined
                                 type="date"
                                 label="F.Alta"
-                                v-model="form.FuaHospitalizadoFalta"
+                                v-model="form.FechaAltaHos"
                                 hide-details="auto"
-                                :error="form.errors.has('FuaHospitalizadoFalta')"
-                                :error-messages="form.errors.get('FuaHospitalizadoFalta')"
+                                :error="form.errors.has('FechaAltaHos')"
+                                :error-messages="form.errors.get('FechaAltaHos')"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
                             <v-text-field dense outlined
                                 type="date"
                                 label="F.Alta Admin."
-                                v-model="form.FuaFechaCorteAdm"
+                                v-model="form.FechaCorteAdmin"
                                 hide-details="auto"
-                                :error="form.errors.has('FuaFechaCorteAdm')"
-                                :error-messages="form.errors.get('FuaFechaCorteAdm')"
+                                :error="form.errors.has('FechaCorteAdmin')"
+                                :error-messages="form.errors.get('FechaCorteAdmin')"
                             ></v-text-field>
+                        </v-col>
+                    </v-row>
+                </v-card-text>
+            </v-card>
+        </v-col>
+
+        <!-- Datos de salida -->
+        <v-col cols="12">
+            <v-card outlined>
+                <v-card-subtitle>
+                    <b>Datos de salida</b>
+                </v-card-subtitle>
+                <v-card-text>
+                    <v-row>
+                        <v-col cols="12" md="7" sm="6">
+                            <v-text-field dense outlined
+                                label="Se Refiere/Contrarefiere A"
+                                v-model="form.DestinoRef"
+                                hide-details="auto"
+                                :error="form.errors.has('DestinoRefRenaes')"
+                                :error-messages="form.errors.get('DestinoRefRenaes')"
+                                readonly
+                                clearable
+                                @click:clear="() => {
+                                    form.DestinoRef = null;
+                                    form.DestinoRefRenaes = null;
+                                }"
+                            >
+                                <template #append>
+                                    <BuscadorIPRESS @click:row="handleBuscadorIPRESSDestino"/>
+                                </template>
+                            </v-text-field>
+                        </v-col>
+                        <v-col cols="12" md="2" sm="3">
+                            <v-text-field dense outlined
+                                label="N° Ref/Contraref"
+                                v-model="form.DestinoRefNumero"
+                                hide-details="auto"
+                                :error="form.errors.has('DestinoRefNumero')"
+                                :error-messages="form.errors.get('DestinoRefNumero')"
+                            ></v-text-field>
+                        </v-col>
+
+                        <v-col cols="12" md="3" sm="3">
+                            <v-select dense outlined
+                                :items="meta.destinosAsegurado"
+                                label="Destino del asegurado"
+                                v-model="form.IdDestinoAsegurado"
+                                hide-details="auto"
+                                :error="form.errors.has('IdDestinoAsegurado')"
+                                :error-messages="form.errors.get('IdDestinoAsegurado')"
+                            ></v-select>
                         </v-col>
                     </v-row>
                 </v-card-text>
@@ -341,6 +438,43 @@ export default {
     data() {
         return {
 
+        }
+    },
+
+    computed: {
+        _ApellidosNombres() {
+            if(this.form.PrimerNombre){
+                return `${this.form.ApellidoPaterno} ${this.form.ApellidoMaterno} ${this.form.PrimerNombre} ${this.form.OtrosNombres}`
+            }
+            return null
+        },
+
+        _Ipress() {
+            if(this.form.IpressRenaes){
+                return `${this.form.IpressRenaes} - ${this.form.IpressNombre}`
+            }
+            return null
+        },
+
+        _Afiliacion() {
+            if(this.form.AfiliacionDisa){
+                return `${this.form.AfiliacionDisa} - ${this.form.AfiliacionTipoFormato} - ${this.form.AfiliacionNroFormato}`
+            }
+            return null
+        }
+    },
+
+    methods: {
+        handleBuscadorIPRESS(data){
+            // console.log('handleBuscadorIPRESS', data)
+            this.form.OrigenRefRenaes = data.Codigo
+            this.form.OrigenRef = `${data.Codigo} - ${data.Nombre}`
+        },
+
+        handleBuscadorIPRESSDestino(data){
+            console.log('handleBuscadorIPRESSDestino', data)
+            this.form.DestinoRefRenaes = data.Codigo
+            this.form.DestinoRef = `${data.Codigo} - ${data.Nombre}`
         }
     }
 }

@@ -19,6 +19,16 @@
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
+                <template v-slot:[`item.NumeroDx`]="{ item }" >
+                    <select v-model="item.CodigoDx" style="width: 25px;">
+                        <option v-for="(item, key) in diagnosticos"
+                            :key="key"
+                            :value="item.CodigoDx"
+                        >
+                            {{ item.NumeroDx }}
+                        </option>
+                    </select>
+                </template>
             </v-data-table>
         </v-card-text>
     </v-card>
@@ -30,6 +40,7 @@ export default {
     props: {
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
+        diagnosticos: { type: Array, default: () => [] },
     },
 
     data() {
@@ -43,8 +54,8 @@ export default {
                 { text: 'DESCRIPCION', value: 'Descripcion' },
                 { text: 'IND', value: 'CantidadPrescrita' },
                 { text: 'EJE', value: 'CantidadEjecutada' },
-                { text: 'Dx', value: 'DxCodigo' },
-                { text: 'DxNro', value: 'DxNumero' },
+                { text: 'CodigoDx', value: 'CodigoDx', align: 'center' },
+                { text: 'NumeroDx', value: 'NumeroDx', align: 'center' },
             ],
         }
     },

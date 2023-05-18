@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="1200" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -35,59 +35,61 @@
                     </v-col>
                     <v-col cols="12" md="8">
                         <v-row>
-                            <v-col cols="12" sm="3">
-                                <v-text-field dense outlined
-                                    label="Codigo"
-                                    v-model="form.ColegioCodigo"
-                                    hide-details="auto"
-                                    :error="form.errors.has('ColegioCodigo')"
-                                    :error-messages="form.errors.get('ColegioCodigo')"
-                                ></v-text-field>
-                            </v-col>
-                            <v-col cols="12" sm="9">
+                            <v-col cols="12">
                                 <v-text-field dense outlined
                                     label="Colegio"
-                                    v-model="form.Colegio"
+                                    v-model="form.IE"
                                     hide-details="auto"
-                                    :error="form.errors.has('Colegio')"
-                                    :error-messages="form.errors.get('Colegio')"
-                                ></v-text-field>
+                                    :error="form.errors.has('CodigoIE')"
+                                    :error-messages="form.errors.get('CodigoIE')"
+                                    readonly
+                                >
+                                    <template #append>
+                                        <BuscadorIE @click:row="handleBuscadorIE"/>
+                                    </template>
+                                </v-text-field>
                             </v-col>
 
                             <v-col cols="12" sm="3">
-                                <v-select dense outlined
+                                <v-select dense outlined clearable
+                                    :items="meta.IENiveles"
                                     label="Nivel"
-                                    v-model="form.ColegioNivel"
+                                    v-model="form.IdNivelIE"
                                     hide-details="auto"
-                                    :error="form.errors.has('ColegioNivel')"
-                                    :error-messages="form.errors.get('ColegioNivel')"
+                                    :error="form.errors.has('IdNivelIE')"
+                                    :error-messages="form.errors.get('IdNivelIE')"
+                                    @change="(e) => {
+                                        form.IdGradoIE = null
+                                    }"
                                 ></v-select>
                             </v-col>
                             <v-col cols="12" sm="3">
-                                <v-select dense outlined
+                                <v-select dense outlined clearable
+                                    :items="meta.IEGrados"
                                     label="Grado"
-                                    v-model="form.ColegioGrado"
+                                    v-model="form.IdGradoIE"
                                     hide-details="auto"
-                                    :error="form.errors.has('ColegioGrado')"
-                                    :error-messages="form.errors.get('ColegioGrado')"
+                                    :error="form.errors.has('IdGradoIE')"
+                                    :error-messages="form.errors.get('IdGradoIE')"
                                 ></v-select>
                             </v-col>
                             <v-col cols="12" sm="3">
                                 <v-text-field dense outlined
                                     label="Seccion"
-                                    v-model="form.ColegioSeccion"
+                                    v-model="form.SeccionIE"
                                     hide-details="auto"
-                                    :error="form.errors.has('ColegioSeccion')"
-                                    :error-messages="form.errors.get('ColegioSeccion')"
+                                    :error="form.errors.has('SeccionIE')"
+                                    :error-messages="form.errors.get('SeccionIE')"
                                 ></v-text-field>
                             </v-col>
                             <v-col cols="12" sm="3">
-                                <v-select dense outlined
+                                <v-select dense outlined clearable
+                                    :items="meta.IETurnos"
                                     label="Turno"
-                                    v-model="form.ColegioTurno"
+                                    v-model="form.IdTurnoIE"
                                     hide-details="auto"
-                                    :error="form.errors.has('ColegioTurno')"
-                                    :error-messages="form.errors.get('ColegioTurno')"
+                                    :error="form.errors.has('IdTurnoIE')"
+                                    :error-messages="form.errors.get('IdTurnoIE')"
                                 ></v-select>
                             </v-col>
                         </v-row>
@@ -125,11 +127,13 @@
                             <v-tab-item>
                                 <FuaMedicamentos
                                     :items="form.Medicamentos"
+                                    :diagnosticos="form.Diagnosticos"
                                 />
                             </v-tab-item>
                             <v-tab-item>
                                 <FuaProcedimientos
                                     :items="form.Procedimientos"
+                                    :diagnosticos="form.Diagnosticos"
                                 />
                             </v-tab-item>
                         </v-tabs-items>
@@ -174,7 +178,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            apiResource: '/sis/fua',
+            apiResource: '/sis/fua-atenciones',
 
             filtro: new Form({
                 TipoTerapia: null,
@@ -182,21 +186,89 @@ export default {
             }),
 
             form: new Form({
-                IdCuenta: null,
+                IpressRenaes: null,
+                IpressNombre: null,
+
                 Diagnosticos: [],
                 Medicamentos: [],
                 Procedimientos: [],
+
+                // Colegio
+                IE: null,
+                CodigoIE: null,
+                IdNivelIE: null,
+                IdGradoIE: null,
+                SeccionIE: null,
+
+                // Personal que atiende
+                PersonalAtiende: null,
+                CodigoOfertaFlexible: null,
+                IdLugarAtencion: null,
+                IdTipoAtencion: null,
+                OrigenRefRenaes: null,
+                OrigenRefNumero: null,
+                OrigenRef: null,
+
+                // Datos del asegurado/Usuario
+                IdTipoDocumento: null,
+                NumeroDocumento: null,
+                NumeroHistoria: null,
+                ApellidoPaterno: null,
+                ApellidoMaterno: null,
+                PrimerNombre: null,
+                OtrosNombres: null,
+                IdSexo: null,
+                IdEtnia: null,
+                IdEdad: null,
+                Edad: null,
+                IdCondicionMaterna: null,
+                FechaParto: null,
+                FechaNacimiento: null,
+                FechaFallecimiento: null,
+
+                AfiliacionDisa: null,
+                AfiliacionTipoFormato: null,
+                AfiliacionNroFormato: null,
+
+                // Datos de la atencion
+                IdAtencion: null,
+                FechaAtencion: null,
+                CodigoUps: null,
+                CodigoAutorizacion: null,
+                NroFuaVincular: null,
+
+                // Concepto Prestacional
+                IdModalidadAtencion: null,
+                CpAutorizacion: null,
+                CpMonto: null,
+                CodigoPrestacion: null,
+
+                // Hospitalizacion
+                FechaIngresoHos: null,
+                FechaAltaHos: null,
+                FechaCorteAdmin: null,
+
+                // Salida
+                IdDestinoAsegurado: null,
+                DestinoRefRenaes: null,
+                DestinoRefNumero: null,
+                DestinoRef: null,
             }),
 
-
             meta: {
+                IENiveles: [],
+                IEGrados: [],
+                IETurnos: [],
                 personalAtencionOptions: [],
-                lugarAtencionOptions: [],
-                atencionOptions: [],
-                saludMentalOptions: [],
-                ups: [],
-                conceptosPrestacionales: [],
+                lugaresAtencion: [],
+                tiposAtencion: [],
+                sexos: [],
                 etnias: [],
+                tiposDocumentos: [],
+                condicionesMaterna: [],
+                ups: [],
+                modalidadesAtencion: [],
+                destinosAsegurado: [],
             },
             loadingMeta: false,
             loadedMeda: false,
@@ -206,6 +278,12 @@ export default {
     },
 
     methods: {
+        handleBuscadorIE(data) {
+            // console.log('handleBuscadorIE', data)
+            this.form.CodigoIE = data.Codigo
+            this.form.IE = `${data.Codigo} - ${data.Nombre}`
+        },
+
         async open(IdCuenta){
             this.form.clear()
             this.form.reset()
@@ -253,8 +331,8 @@ export default {
             try {
                 this.saving = true
                 this.form.clear()
-                const method = 'PUT'
-                const url = `${this.apiResource}/${this.form.IdAtencion}`
+                const method = 'POST'
+                const url = `${this.apiResource}`
                 const { data } = await this.form.submit(method, url)
                 // return
                 this.$toast('success', 'Datos guardados!')

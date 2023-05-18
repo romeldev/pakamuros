@@ -29,8 +29,8 @@ class FuaAtencionController extends Controller
     {
         DB::beginTransaction();
         try {
-            $fuaAtencion = (new FuaAtencion())->generar($request);
-            // return new FuaAtencionResource($fuaAtencion);
+            $fuaAtencion = (new FuaAtencion())->saveData($request);
+            return new FuaAtencionResource($fuaAtencion);
             DB::commit();
             return new FuaAtencionResource($fuaAtencion);
         } catch (\Exception $e) {
@@ -79,7 +79,9 @@ class FuaAtencionController extends Controller
             'AtencionDiagnosticos.Diagnostico',
             'AtencionDiagnosticos.SubClasificacionDx',
             'RecetasDetallesFarm.Item',
+            'RecetasDetallesFarm.Diagnostico',
             'RecetasDetallesServ.Item',
+            'RecetasDetallesServ.Diagnostico',
             'RecetasDetallesServ.Receta.PuntoCarga',
         ])
         ->first();

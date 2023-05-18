@@ -153,6 +153,19 @@ class Paciente extends ModelSIGH {
     }
 
 
+    public function getOtrosNombresAttribute()
+    {
+        $value = "";
+        if($segundoNombre = trim($this->SegundoNombre)){
+            $value .= "$segundoNombre";
+        }
+        if($tercerNombre = trim($this->TercerNombre)){
+            $value .= " $tercerNombre";
+        }
+        return $value;
+    }
+
+
     public function getSelectDescripcionAttribute()
     {
         return trim(implode(" - ", [
