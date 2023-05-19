@@ -12,9 +12,9 @@ export default [
         props: { clave: "BS" },
     },
     {
-        path: "/spa/bancosangre/donacion",
-        name: "bs.donacion",
-        component: require('./views/donacion/Index.vue').default,
+        path: "/spa/bancosangre/seleccion",
+        name: "bs.seleccion",
+        component: require('./views/seleccion/SeleccionView.vue').default,
         props: { clave: "BS" },
     },
 ];

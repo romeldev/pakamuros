@@ -28,38 +28,38 @@
       </v-card>
     </template>
     <template v-slot:body>
-      <form-item-postulante
+      <FormItemPostulante
         :apiResource="`${apiResource}/seleccion`"
         @submited="preSubmit"
         ref="frmItemPost"
         :item="item"
         :action="action"
         v-show="tab == 0"
-      ></form-item-postulante>
-      <form-item-examenes-pre-donacion
+      ></FormItemPostulante>
+      <FormItemExamenLab
         :apiResource="`${apiResource}/examen-pre-donacion`"
         @submited="preSubmit"
         ref="frmItemExamPreDon"
         v-show="tab == 1"
-      ></form-item-examenes-pre-donacion>
-      <form-item-examen-fisico
+      ></FormItemExamenLab>
+      <FormItemExamenFisico
         :apiResource="`${apiResource}/examenfisico`"
         @submited="preSubmit"
         ref="frmItemExamFis"
         v-show="tab == 2"
-      ></form-item-examen-fisico>
-      <form-item-cuest-exam
+      ></FormItemExamenFisico>
+      <FormItemCuestExam
         :apiResource="`${apiResource}/cuestionario`"
         @submited="preSubmit"
         ref="frmItemCuestionario"
         v-show="tab == 3"
-      ></form-item-cuest-exam>
-      <form-item-precalificacion
+      ></FormItemCuestExam>
+      <FormItemPrecalificacion
         :apiResource="`${apiResource}/precalificacion`"
         @submited="preSubmit"
         ref="frmItemPrecal"
         v-show="tab == 4"
-      ></form-item-precalificacion>
+      ></FormItemPrecalificacion>
     </template>
   </CResourceFormV2>
 </template>
@@ -68,7 +68,7 @@ import FormItemExamenFisico from "./FormItemExamenFisico.vue";
 import FormItemPostulante from "./FormItemPostulante.vue";
 import FormItemCuestExam from "./FormItemCuestExam.vue";
 import FormItemPrecalificacion from "./FormItemPrecalificacion.vue";
-import FormItemExamenesPreDonacion from './FormItemExamenLab.vue';
+import FormItemExamenLab from './FormItemExamenLab.vue';
 export default {
   props: { apiResource: { type: String } },
   components: {
@@ -76,7 +76,7 @@ export default {
     FormItemExamenFisico,
     FormItemCuestExam,
     FormItemPrecalificacion,
-    FormItemExamenesPreDonacion,
+    FormItemExamenLab,
   },
   data: () => ({
     icon: "mdi-clipboard-list",

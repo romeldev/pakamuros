@@ -26,13 +26,13 @@
           <div>{{ item.postulante.postulanteText }}</div>
         </template>
         <template slot="estadoexamenfisico" slot-scope="{ item }">
-          <c-state :values="item.estadoexamenfisico" small></c-state>
+          <CState :values="item.estadoexamenfisico" xsmall></CState>
         </template>
         <template slot="precalificacion" slot-scope="{ item }">
-          <c-state :values="item.precalificacion" small></c-state>
+          <CState :values="item.precalificacion" xsmall></CState>
         </template>
         <template slot="actions" slot-scope="{ item }">
-          <c-empty-actions-btn>
+          <CEmptyActionsBtn>
             <template slot="appends">
               <v-list-item
                 :disabled="!item.show_btns.edit"
@@ -58,7 +58,7 @@
                 >
               </v-list-item>
             </template>
-          </c-empty-actions-btn>
+          </CEmptyActionsBtn>
         </template>
       </c-simple-data-table>
     </v-card-text>

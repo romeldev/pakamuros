@@ -14,14 +14,25 @@ class ExamPreDonReq extends FormRequest
     public function rules()
     {
         return [
-            "solicitud_id" => "required|numeric",
-            "tomo_prueba_id" => "required|numeric",
-            "valido_prueba_id" => "required|numeric",
-            "gruposanguineo_id" => "required|numeric",
-            "titulacion" => "required|numeric",
-            "score" => "required|numeric",
-            "hemoglobina" => "required|numeric",
-            "hematocrito" => "required|numeric",
+            "solicitud_id"       => "required|numeric",
+            "tomo_prueba_id"     => "nullable|numeric",
+            "valido_prueba_id"   => "nullable|numeric",
+            // "gruposanguineo_id"  => "required|numeric",
+            "grupo_sanguineo"    => "nullable|string|max:3",
+            "factor_rh"          => "nullable|string",
+            "titulacion"         => "nullable|numeric",
+            "score"              => "nullable|numeric",
+            "hemoglobina"        => "nullable|numeric",
+            "hematocrito"        => "nullable|numeric",
+            "fenotipo_id"        => "nullable|numeric",
+        ];
+    }
+
+    public function attributes()
+    {
+        return [
+            'grupo_sanguineo' => 'Grupo Sanguineo',
+            'factor_rh' => 'Factor RH',
         ];
     }
 
