@@ -23,6 +23,8 @@ class SolicitudSalaOperacionListResource extends JsonResource
             'paciente_id'           => $this->paciente_id,
             'paciente_text'         => $paciente->FullName,
             'NroHistoriaClinica'    => $paciente->NroHistoriaClinica,
+            'es_emergencia'         => $this->es_emergencia,
+            'tipoSolicitud'         => $this->es_emergencia ? 'EMERGENCIA' : 'ELECTIVA',
             'tipoDocIdentidad'      => needle($paciente->TipoDocIdentidad)->Descripcion,
             'NroDocumento'          => needle($paciente)->NroDocumento ?? 'S/N',
             /** END PACIENTE**/

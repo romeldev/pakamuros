@@ -16,6 +16,11 @@
         </v-card-title>
         <v-card-text>
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" ref="seleccionfiltersref">
+                <template slot="tipoSolicitud" slot-scope="{ item }">
+                    <v-chip :color="item.es_emergencia ? 'error' : 'success'" text x-small>
+                        {{ item.tipoSolicitud }}
+                    </v-chip>
+                </template>
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -92,6 +97,12 @@ export default {
                 align: "start",
                 sortable: false,
                 value: "servicio_text",
+            },
+            {
+                text: "Tipo",
+                align: "start",
+                sortable: false,
+                value: "tipoSolicitud",
             },
             {
                 text: "Cirujano",

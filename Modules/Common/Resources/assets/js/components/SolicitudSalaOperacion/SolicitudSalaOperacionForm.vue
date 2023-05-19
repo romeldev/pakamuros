@@ -118,19 +118,19 @@
                                         <template slot="CodigoCIE10" slot-scope="{ item, index }">
                                             <v-select :items="form.diagnosticos" item-text="CodigoCIE10"
                                                 item-value="CodigoCIE10"
-                                                :error-messages="form.errors.get(`intervenciones.${index}.CodigoCIE10`)"
+                                                :error-messages="form.errors.get(`tratamientos_alt.${index}.CodigoCIE10`)"
                                                 v-model="item.CodigoCIE10" hide-details="auto" dense>
                                             </v-select>
                                         </template>
                                         <template slot="tipo" slot-scope="{ item, index }">
                                             <v-select :items="meta.tipos_interv"
-                                                :error-messages="form.errors.get(`intervenciones.${index}.tipo`)"
+                                                :error-messages="form.errors.get(`tratamientos_alt.${index}.tipo`)"
                                                 v-model="item.tipo" hide-details="auto" dense>
                                             </v-select>
                                         </template>
                                     </CSlimDataTable>
-                                    <v-alert v-if="form.errors.has('intervenciones')" dense type="error" outlined>
-                                        {{ form.errors.get('intervenciones') }}
+                                    <v-alert v-if="form.errors.has('tratamientos_alt')" dense type="error" outlined>
+                                        {{ form.errors.get('tratamientos_alt') }}
                                     </v-alert>
                                 </v-col>
                             </v-row>
