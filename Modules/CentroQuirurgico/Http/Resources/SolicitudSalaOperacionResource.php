@@ -2,7 +2,7 @@
 
 namespace Modules\CentroQuirurgico\Http\Resources;
 
-use App\Http\Resources\CBasicSeguroSisResource;
+use App\Http\Resources\CBasicSisFiliacionAltResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class SolicitudSalaOperacionResource extends JsonResource
@@ -32,7 +32,7 @@ class SolicitudSalaOperacionResource extends JsonResource
             'NroHistoriaClinica'    => $paciente->NroHistoriaClinica,
             'tipoDocIdentidad'      => needle($paciente->TipoDocIdentidad)->Descripcion,
             'NroDocumento'          => needle($paciente)->NroDocumento ?? 'S/N',
-            'seguroSis'             => new CBasicSeguroSisResource($this->SeguroSis),
+            'seguroSis'             => new CBasicSisFiliacionAltResource($this->sisFiliacion),
             /** END PACIENTE**/
             'especialista_id'       => $this->especialista_id,
             'especialista_text'     => $this->especialista->FullName,

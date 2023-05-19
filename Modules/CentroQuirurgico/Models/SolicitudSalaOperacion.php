@@ -9,6 +9,7 @@ use App\Models\Paciente;
 use App\Models\Servicio;
 use App\Models\Sis\SeguroSis;
 use App\Models\Diagnostico;
+use App\Models\SisFiliacion;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 
@@ -141,6 +142,11 @@ class SolicitudSalaOperacion extends Model
     public function seguroSis()
     {
         return $this->belongsTo(SeguroSis::class, 'IdSiaSis', 'idNumReg');
+    }
+
+    public function sisFiliacion()
+    {
+        return $this->belongsTo(SisFiliacion::class, 'IdSiaSis', 'idSiaSis');
     }
 
     public function getEdadTextAttribute()
