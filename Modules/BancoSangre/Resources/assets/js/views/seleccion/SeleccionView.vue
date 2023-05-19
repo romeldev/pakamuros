@@ -1,15 +1,16 @@
 <template>
   <v-card elevation="0">
     <v-card-title>
-      <c-basic-filters
+      <CBasicFilters
         :form.sync="filters"
         :resource="apiResource"
         create
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.seleccionformref.openForm($event)"
+        icon="img-mosquito"
       >
-        <template v-slot:title> DONACIONES </template>
-      </c-basic-filters>
+        <template v-slot:title> SELECCIÓN DONANTE </template>
+      </CBasicFilters>
     </v-card-title>
     <v-card-text class="py-1">
       <c-simple-data-table
@@ -23,7 +24,7 @@
           <div>{{ item.fechaSolicitud }} {{ item.horaSolicitud }}</div>
         </template>
         <template slot="postulante" slot-scope="{ item }">
-          <div>{{ item.postulante.postulanteText }}</div>
+          <div>{{ item.postulante }}</div>
         </template>
         <template slot="estadoexamenfisico" slot-scope="{ item }">
           <CState :values="item.estadoexamenfisico" xsmall></CState>
@@ -62,11 +63,11 @@
         </template>
       </c-simple-data-table>
     </v-card-text>
-    <seleccionform
+    <SeleccionForm
       ref="seleccionformref"
       :apiResource="apiResourceForm"
       @submited="$refs.seleccionfiltersref.getRecordsByFilter()"
-    ></seleccionform>
+    ></SeleccionForm>
   </v-card>
 </template>
 
@@ -74,7 +75,7 @@
 export default {
   name: "bancosangre",
   components: {
-    seleccionform: () => import("./components/SeleccionForm.vue"),
+    SeleccionForm: () => import("./components/SeleccionForm.vue"),
     seleccionfilters: () => import("./components/SeleccionFilters.vue"),
   },
   data: () => ({
@@ -110,6 +111,12 @@ export default {
         align: "start",
         sortable: false,
         value: "postulante",
+      },
+      {
+        text: "E.Años",
+        align: "start",
+        sortable: false,
+        value: "edad_postulante_anos",
       },
       {
         text: "Tip. Don.",

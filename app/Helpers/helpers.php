@@ -136,6 +136,9 @@ if (!function_exists('perdiodohelper')) {
 if (!function_exists('auditStore')) {
     function auditStore($tabla, $accion = 'Registrar', $id, $detalle, bool $showDetails = true, $userId = null)
     {
+        if ($tabla instanceof Illuminate\Database\Eloquent\Model){
+            $tabla = $tabla->getTable();
+        }
         return Auditoria::Registrar($userId ?? auth()->user()->IdEmpleado, $tabla, $accion, $id, $detalle, $showDetails);
     }
 }

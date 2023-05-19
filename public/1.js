@@ -1966,22 +1966,24 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     openForm: function openForm(data) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var _data$item;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              /*this.form.clear();
-              this.form.reset();*/
               _this2.dialog = true;
               _this2.action = data.action;
-              _this2.item = data.item;
+              _context.next = 4;
+              return _this2.find((_data$item = data.item) === null || _data$item === void 0 ? void 0 : _data$item.id);
+            case 4:
+              _this2.item = _context.sent;
               if (data.tab) {
                 _this2.tab = data.tab;
               }
-              _context.next = 6;
+              _context.next = 8;
               return _this2.$nextTick();
-            case 6:
+            case 8:
               _this2.$refs[_this2.references[_this2.tab]].openForm(data);
-            case 7:
+            case 9:
             case "end":
               return _context.stop();
           }
@@ -2012,6 +2014,38 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.item = data;
       this.action = 'edit';
       this.$emit("submited");
+    },
+    find: function find(id) {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        var _yield$axios$get, data;
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
+            case 0:
+              if (id) {
+                _context3.next = 2;
+                break;
+              }
+              return _context3.abrupt("return");
+            case 2:
+              _context3.prev = 2;
+              _context3.next = 5;
+              return axios.get("/".concat(_this4.apiResource, "/seleccion/").concat(id));
+            case 5:
+              _yield$axios$get = _context3.sent;
+              data = _yield$axios$get.data;
+              _this4.item = data;
+              return _context3.abrupt("return", data);
+            case 11:
+              _context3.prev = 11;
+              _context3.t0 = _context3["catch"](2);
+              _this4.$store.dispatch("SHOW_ERROR", _context3.t0);
+            case 14:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3, null, [[2, 11]]);
+      }))();
     }
   }
 });

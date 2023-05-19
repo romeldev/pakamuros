@@ -14,13 +14,14 @@ class ExamenPreDonacionController extends Controller
     {
         $examenPreDon = new ExamenPreDonacion($request->all());
         $examenPreDon->save();
+        auditStore($examenPreDon, 'Registrar', $examenPreDon->id, null, false);
         $solicitud = Solicitud::findOrFail($request->solicitud_id);
         return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(ExamPreDonReq $request, ExamenPreDonacion $examen)
     {
         $callback = function ($field) use ($examen, $request) {
-            return isset($examen->$field) && isset($request->$field);
+            return !isset($examen->$field) && isset($request->$field);
         };
 
         if ($callback('tomo_prueba_id')) {
@@ -39,6 +40,7 @@ class ExamenPreDonacionController extends Controller
         $examen->fenotipo_id = $request->fenotipo_id;
         $examen->solicitud->save();
         $examen->save();
+        auditStore($examen, 'Editar', $examen->id, null, false);
 
         return response()->json(new BSSolicitudResource($examen->solicitud));
     }

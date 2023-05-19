@@ -5,7 +5,8 @@
                 <div class="col-md-8 py-1">
                     <div class="form-group my-0">
                         <v-chip label outlined>
-                            <v-icon left> mdi-label </v-icon>
+                            <v-icon v-if="$isIcon(icon)">{{ icon }}</v-icon>
+                            <img v-else :src="$imgIcon(icon)" width="24" height="24" />
                             <slot name="title"></slot>
                         </v-chip>
                         <label class="control-label font-custom">
@@ -100,6 +101,7 @@ export default {
         pdf: { type: Boolean, default: true },
         create: { type: Boolean, default: false },
         resource: { type: String, required: true },
+        icon: { type: String, default: "mdi-label" },
     },
     data: () => ({
         see_more: false,
