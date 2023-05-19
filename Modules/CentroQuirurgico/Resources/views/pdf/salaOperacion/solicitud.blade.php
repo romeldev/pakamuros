@@ -4,50 +4,42 @@
     @php
         $solicitud = needle($solicitud);
     @endphp
-    <table width="100%">
-        <tr>
-            <td colspan="12" class="title text-center"> <strong> SOLICITUD SALA DE OPERACIONES </strong></td>
-        </tr>
-        <tr>
-            <td colspan="2" width="20%"><strong>FECHA CQX:</strong></td>
-            <td colspan="2" width="20%">{{ $solicitud->fecha_estimada_qx }}</td>
-            <td width="10%"></td>
-            <td width="10%"></td>
-            <td width="10%"><strong>H.C:</strong></td>
-            <td width="10%">{{ $solicitud->NroHistoriaClinica }}</td>
-            <td width="10%"></td>
-            <td width="10%"><strong>SIS:</strong></td>
-            <td colspan="2" width="20%">{{ optional($solicitud->seguroSis)->SisText }}</td>
-        </tr>
-        <tr>
-            <td colspan="2"><strong>SERV.PROCED:</strong></td>
-            <td colspan="7">{{ $solicitud->servicio_text }}</td>
-            <td colspan="3">
-                <div>
-                    <svg viewBox="0 0 200 20" style="width: 100px; height: 100px;">
-                        <rect x="82" y="2" width="16" height="16" stroke="black" fill="white">
-                        </rect>
-                        <text x="0" y="15" font-weight="bold">EMERGENCIA</text>
-                        @if ($solicitud->es_emergencia)
-                            <text x="86" y="15" font-weight="bold">X</text>
-                        @endif
-                        <rect x="172" y="2" width="16" height="16" stroke="black" fill="white">
-                        </rect>
-                        <text x="110" y="15" font-weight="bold">ELECTIVA</text>
-                        @if (!$solicitud->es_emergencia)
-                            <text x="176" y="15" font-weight="bold">X</text>
-                        @endif
-                    </svg>
-                </div>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2"><strong>PACIENTE:</strong></td>
-            <td colspan="7">{{ $solicitud->paciente_text }}</td>
-            <td><strong>Edad</strong></td>
-            <td colspan="2">{{ $solicitud->edad_text }}</td>
-        </tr>
-    </table>
+    <h3 class="text-center"><strong>SOLICITUD SALA DE OPERACIONES</strong></h3>
+    <div style="width: 100%">
+        <svg viewBox="0 0 1900 150" preserveAspectRatio="none">
+            <style>
+                .font-bold {
+                    font-weight: bold;
+                }
+            </style>
+            <rect id="check" x="1530" y="45" width="50" height="50" stroke="black" fill="white" />
+            <use xlink:href="#check" transform="translate(300 0)" />
+            <text>
+                <tspan y="30" font-size="30" font-weight="bold">FECHA CQX:</tspan>
+                <tspan x="700" y="30" font-size="30" font-weight="bold">HC:</tspan>
+                <tspan x="1300" y="30" font-size="30" font-weight="bold">SIS:</tspan>
+                <tspan x="0" y="80" font-size="30" font-weight="bold">SERV.PROCEDE:</tspan>
+                <tspan x="1300" y="80" font-size="30" font-weight="bold">EMERGENCIA:</tspan>
+                <tspan x="1650" y="80" font-size="30" font-weight="bold">ELECTIVA:</tspan>
+                <tspan x="0" y="130" font-size="30" font-weight="bold">PACIENTE:</tspan>
+                <tspan x="1300" y="130" font-size="30" font-weight="bold">EDAD:</tspan>
+            </text>
+            <text>
+                <tspan x="250" y="30" font-size="30">{{ $solicitud->fecha_estimada_qx }}</tspan>
+                <tspan x="800" y="30" font-size="30">{{ $solicitud->NroHistoriaClinica }}</tspan>
+                <tspan x="1400" y="30" font-size="30">{{ optional($solicitud->seguroSis)->SisText }}
+                </tspan>
+                <tspan x="250" y="80" font-size="30">{{ $solicitud->servicio_text }}</tspan>
+                @if ($solicitud->es_emergencia)
+                    <tspan x="1540" y="80" font-size="30" font-weight="bold">X</tspan>
+                @else
+                    <tspan x="1840" y="80" font-size="30" font-weight="bold">X</tspan>
+                @endif
+                <tspan x="250" y="130" font-size="30">{{ $solicitud->paciente_text }}</tspan>
+                <tspan x="1400" y="130" font-size="30">{{ $solicitud->edad_text }}</tspan>
+            </text>
+        </svg>
+    </div>
     <table width="100%" class="mt-2">
         <thead>
             <tr>
@@ -108,7 +100,7 @@
             <td width="20%">
                 <strong>ASISTENTE:</strong>
             </td>
-            <td  width="30%">
+            <td width="30%">
                 {{ $solicitud->asistente_text }}
             </td>
         </tr>
@@ -140,10 +132,10 @@
             </td>
         </tr>
         <tr>
-            <td  colspan="2">
+            <td colspan="2">
                 <svg viewBox="0 0 240 80">
-                    <line x1="0" y1="47" x2="230" y2="47" stroke="black" stroke-width="1px"
-                        stroke-dasharray="5,5" />
+                    <line x1="0" y1="47" x2="230" y2="47" stroke="black"
+                        stroke-width="1px" stroke-dasharray="5,5" />
                     <text x="10" y="60">{{ $solicitud->especialista_text }}</text>
                     <text x="10" y="75">FIRMA Y SELLO</text>
                 </svg>
@@ -153,3 +145,12 @@
 </body>
 
 </html>
+<style>
+    svg {
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 62rem;
+        height: 87rem;
+    }
+</style>

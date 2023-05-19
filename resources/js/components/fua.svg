@@ -270,19 +270,34 @@
                 <line x1="250" x2="970" y1="855" y2="855" class="line-black-2" />
             </g>
             <g>
-                <rect x="970" y="750" width="485" height="150" class="box-gris" />
+                <rect x="970" y="810" width="485" height="90" class="box-gris" />
                 <line x1="970" x2="1940" y1="810" y2="810" class="line-black-2" />
                 <line x1="970" x2="1940" y1="840" y2="840" class="line-black-2" />
                 <line x1="970" x2="1940" y1="870" y2="870" class="line-black-2" />
             </g>
             <text>
+                <!-- FIRST BLOCK -->
                 <tspan x="100" y="740" class="text-bold-15">SEXO</tspan>
                 <tspan x="50" y="770" font-size="15">MASCULINO</tspan>
                 <tspan x="50" y="800" font-size="15">FEMENINO</tspan>
+                <tspan x="50" y="830" font-size="15">SALUD MATERNA</tspan>
+                <tspan x="50" y="860" font-size="15">GESTANTE</tspan>
+                <tspan x="50" y="890" font-size="15">PUERPERA</tspan>
+                <!-- SECOND BLOCK -->
                 <tspan x="370" y="740" class="text-bold-15">FECHA</tspan>
+                <tspan x="260" y="780" font-size="15">FECHA PROBABLE DE PARTO/</tspan>
+                <tspan x="260" y="795" font-size="15">FECHA DE PARTO</tspan>
+                <tspan x="300" y="840" font-size="15">FECHA DE NACIMIENTO</tspan>
+                <tspan x="290" y="880" font-size="15">FECHA DE FALLECIMIENTO</tspan>
                 <tspan x="600" y="740" class="text-bold-15">DIA</tspan>
                 <tspan x="750" y="740" class="text-bold-15">MES</tspan>
                 <tspan x="880" y="740" class="text-bold-15">AÑO</tspan>
+                <!-- THIRD BLOCK -->
+                <tspan x="1100" y="740" class="text-bold-15">N° DE HISTORIA CLINICA</tspan>
+                <tspan x="1100" y="830" font-size="15">DNI / CNV / AFILIACIÓN DEL RN 1</tspan>
+                <tspan x="1100" y="860" font-size="15">DNI / CNV / AFILIACIÓN DEL RN 2</tspan>
+                <tspan x="1100" y="890" font-size="15">DNI / CNV / AFILIACIÓN DEL RN 3</tspan>
+                <tspan x="1650" y="740" class="text-bold-15">ETNIA</tspan>
             </text>
         </g>
         <!-- ACTIVIDADES PREVENTIVAS Y OTROS -->
