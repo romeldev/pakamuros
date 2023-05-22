@@ -37,7 +37,7 @@ class Procedure
     {
         $query = "SET NOCOUNT ON;
         DECLARE @currentValue INT;
-        SELECT @currentValue = IDENT_CURRENT('FacturacionCuentasAtencion');
+        SELECT @currentValue = (IDENT_CURRENT('FacturacionCuentasAtencion') + 1);
         DBCC CHECKIDENT('Atenciones', RESEED, @currentValue);
         SET NOCOUNT OFF;";
 

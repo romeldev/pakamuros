@@ -3,6 +3,7 @@
 namespace Modules\BancoSangre\Models;
 
 use App\Models\ModelBase;
+use App\User;
 
 class ExamenPreDonacion extends ModelBase
 {
@@ -42,5 +43,13 @@ class ExamenPreDonacion extends ModelBase
     public function fenotipo()
     {
         return $this->belongsTo(Fenotipo::class);
+    }
+
+    public function tomoPrueba(){
+        return $this->belongsTo(User::class, 'tomo_prueba_id','IdEmpleado');
+    }
+
+    public function validoPrueba(){
+        return $this->belongsTo(User::class, 'valido_prueba_id');
     }
 }

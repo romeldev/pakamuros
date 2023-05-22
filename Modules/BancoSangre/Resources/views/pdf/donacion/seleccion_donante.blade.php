@@ -48,7 +48,7 @@
             <td>
                 {{ $post_paciente->NroDocumento }}
             </td>
-            <td rowspan="2">
+            <td>
                 G.S Y R.H FENOTIPO:
                 {{ implode(' ', [$examPreDon->grupo_sanguineo, $examPreDon->factor_rh, optional(optional($examPreDon)->fenotipo)->nombre]) }}
             </td>
@@ -57,8 +57,14 @@
             <td class="pt-2" width="10%">
                 TIPO DONANTE:
             </td>
-            <td class="pt-2">
+            <td class="pt-2" colspan="2">
                 <strong>{{ strtoupper($solicitud->tipoDonante->nombre) }}</strong>
+            </td>
+            <td class="pt-2">
+                TOMO PRUEBA:
+            </td>
+            <td class="pt-2">
+                {{ optional(optional($examPreDon)->tomoPrueba)->FullName }}
             </td>
         </tr>
     </table>
