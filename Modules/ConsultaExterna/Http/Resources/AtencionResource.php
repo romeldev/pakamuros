@@ -29,6 +29,10 @@ class AtencionResource extends JsonResource
             'TipoNumeracion' => $this->Paciente->TipoNumeracion->Descripcion,
             'Plan' => $this->FuenteFinanciamiento->Descripcion,
 
+            'IdEstadoAtencion' => $this->IdEstadoAtencion,
+            'EstadoAtencion' => $this->Estado->Descripcion,
+
+
             // CALCULADOS
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
 

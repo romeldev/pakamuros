@@ -156,6 +156,7 @@ export default {
                 { text: 'Historia', value: 'NroHistoriaClinica' },
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
+                { text: 'A.Estado', value: 'EstadoAtencion', align: 'center' },
                 { text: 'Plan', value: 'Plan' },
                 { text: 'Servicio', value: 'ServicioIngreso' },
                 { text: '', value: 'actions', align: 'center' },
