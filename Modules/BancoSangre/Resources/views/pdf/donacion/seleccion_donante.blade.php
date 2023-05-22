@@ -43,7 +43,7 @@
         </tr>
         <tr>
             <td width="30%" class="pl-2">
-                D.N.I/PASAPORTE/CARNET DE EXTRANJERIA:
+                {{ optional($post_paciente->TipoDocIdentidad)->Descripcion}}:
             </td>
             <td>
                 {{ $post_paciente->NroDocumento }}
