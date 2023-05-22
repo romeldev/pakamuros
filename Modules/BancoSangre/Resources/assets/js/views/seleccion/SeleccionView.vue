@@ -37,6 +37,7 @@
             <template slot="appends">
               <v-list-item
                 :disabled="!item.show_btns.edit"
+                v-if="barItem('bs.seleccion','Modificar')"
                 @click="
                   $refs.seleccionformref.openForm({
                     action: 'edit',
