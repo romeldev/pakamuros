@@ -33,6 +33,19 @@ class Procedure
 		return $data[0];
     }
 
+    public static function HomologarIdCuentaAtencion()
+    {
+        $query = "SET NOCOUNT ON;
+        DECLARE @currentValue INT;
+        SELECT @currentValue = IDENT_CURRENT('FacturacionCuentasAtencion');
+        DBCC CHECKIDENT('Atenciones', RESEED, @currentValue);
+        SET NOCOUNT OFF;";
+
+		$data = self::DB()->statement($query);
+
+		return $data;
+    }
+
     public static function ValidarCodigoPrestacionHosp($FechaCreacion, $IdPaciente, $IdCuentaAtencion, $IdServicioPaciente, $idFuenteFinanciamiento, $IdUsuario, $IdUsuarioDespacho, $IdUsuarioAutoriza)
     {
         $query = "SET NOCOUNT ON;
