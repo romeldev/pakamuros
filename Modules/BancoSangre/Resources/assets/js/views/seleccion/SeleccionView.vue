@@ -7,7 +7,7 @@
         create
         @clicked="$refs.seleccionfiltersref.getRecordsByFilter()"
         @crudClicked="$refs.seleccionformref.openForm($event)"
-        icon="img-mosquito"
+        icon="img-prueba-de-sangre"
       >
         <template v-slot:title> SELECCIÓN DONANTE </template>
       </CBasicFilters>
