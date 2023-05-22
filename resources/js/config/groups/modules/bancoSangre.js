@@ -7,7 +7,7 @@ export default {
             icon: "img-consentimiento",
             title: "Selección de Donante",
             to: { name: "bs.seleccion" },
-            clave: "BS",
+            clave: "bs.seleccion",
         },
         {
             icon: "img-gota-de-sangre",
