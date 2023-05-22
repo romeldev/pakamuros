@@ -59,6 +59,7 @@
                                     append-outer-icon='mdi-magnify' @click:append-outer="openMdlRecetasPend"></v-text-field>
                             </v-col>
                         </v-row>
+                        <!-- PACIENTE-RECEPTOR -->
                         <v-row>
                             <v-col cols="2" md="3">
                                 <v-select v-model="form.fact_doc_id" :items="meta['tipos_documento']" label="Documento"
@@ -88,21 +89,65 @@
                                     </v-chip>
                                 </v-col>
                             </template>
+                        </v-row>
+                        <v-row>
+                            <v-col cols="12">
+                                <fieldset>
+                                    <legend>
+                                        <v-btn class="font-weight-bold font-custom control-label" small text
+                                            @click="receptorEsPaciente = !receptorEsPaciente">
+                                            <v-icon>
+                                                {{ receptorEsPaciente ? 'mdi-checkbox-marked-outline' :
+                                                    'mdi-checkbox-blank-outline' }}
+                                            </v-icon>
+                                            <strong> PACIENTE REALIZA PAGO
+                                            </strong>
+                                        </v-btn>
+                                    </legend><v-row>
+
+                                        <v-col cols="2" md="3">
+                                            <v-select v-model="form.fact_doc_id_receptor" :items="meta['tipos_documento']"
+                                                label="Documento" dense hide-details="auto"
+                                                :error-messages="form.errors.get('fact_doc_id_receptor')"></v-select>
+                                        </v-col>
+                                        <v-col cols="4" md="3">
+                                            <v-text-field v-model="form.nro_doc_receptor" label="N°Documento"
+                                                :error-messages="form.errors.get('nro_doc_receptor')" dense
+                                                hide-details="auto" :loading="loadingPerson" :type="docReglas.type"
+                                                :rules="docReglas.rules" clearable
+                                                @keydown.enter="searchPerson($event, false)"
+                                                background-color="blue lighten-5" @click:clear="clearEmisor"></v-text-field>
+                                        </v-col>
+                                        <v-col cols="6">
+                                            <v-text-field v-model="form.razon_social_receptor"
+                                                label="Razón Social ó Apellidos y Nombres" dense
+                                                :error-messages="form.errors.get('razon_social_receptor')"
+                                                hide-details="auto" clearable background-color="blue lighten-5"
+                                                :loading="loadingPerson"></v-text-field>
+                                        </v-col>
+                                    </v-row>
+                                </fieldset>
+                            </v-col>
+                        </v-row>
+                        <!-- END PACIENTE-RECEPTOR -->
+                        <v-row>
                             <v-col cols="4" md="4">
                                 <v-select v-model="form.IdTipoComprobante" :items="rawDocuments" label="Tipo Documento"
-                                    dense hide-details></v-select>
+                                    dense hide-details="auto"></v-select>
                             </v-col>
                             <v-col cols="4" md="4">
-                                <v-text-field v-model="comprobante.NroSerie" label="N°Serie" dense hide-details
-                                    readonly></v-text-field>
+                                <v-text-field v-model="comprobante.NroSerie" label="N°Serie" dense hide-details="auto"
+                                    readonly :error-messages="form.errors.get('NroSerie')"></v-text-field>
                             </v-col>
                             <v-col cols="4" md="4">
-                                <v-text-field v-model="comprobante.NroDocumento" label="N°Comprobante" dense hide-details
-                                    readonly></v-text-field>
+                                <v-text-field v-model="comprobante.NroDocumento" label="N°Comprobante" dense
+                                    hide-details="auto" readonly
+                                    :error-messages="form.errors.get('NroComprobante')"></v-text-field>
                             </v-col>
                             <v-col cols="12">
-                                <v-textarea v-model="form.Observaciones" label="Observación" rows="1" dense hide-details
-                                    clearable background-color="blue lighten-5"></v-textarea>
+                                <v-textarea v-model="form.Observaciones" label="Observación" rows="3" dense
+                                    hide-details="auto" :error-messages="form.errors.get('Observaciones')" clearable
+                                    background-color="blue lighten-5"></v-textarea>
                             </v-col>
                         </v-row>
 
@@ -202,6 +247,7 @@ export default {
         cantidadDefault: 1,
         servicioSelected: null,
         loadingPerson: false,
+        receptorEsPaciente: false,
         form: new Form({
             id: "",
             NroSerie: null,
@@ -238,7 +284,11 @@ export default {
             IdPreventa: null,
             IdOrdenPago: null,
             IdReceta: null,
-            idsis: null
+            idsis: null,
+            //DATOS ADICIONALES
+            fact_doc_id_receptor: '1',
+            nro_doc_receptor: null,
+            razon_social_receptor: null
         }),
         params: new Form({
             IdTipoNumeracion: 1,
@@ -422,6 +472,15 @@ export default {
                 }
             },
         },
+        receptorEsPaciente(val) {
+            if (val) {
+                this.form.fact_doc_id_receptor = this.form.fact_doc_id;
+                this.form.nro_doc_receptor = this.form.RUC;
+                this.form.razon_social_receptor = this.form.RazonSocial;
+            } else {
+                this.clearEmisor();
+            }
+        }
     },
     methods: {
         ...mapActions({
@@ -449,10 +508,16 @@ export default {
             this.clearPerson();
             this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
             this.$refs.nroCuentaRef.limpiarInput();
+            this.receptorEsPaciente = false;
         },
         close() {
             this.clearAll();
             this.showModal = false;
+        },
+        clearEmisor() {
+            this.form.fact_doc_id_receptor = '1';
+            this.form.nro_doc_receptor = null;
+            this.form.razon_social_receptor = null;
         },
         clearPerson() {
             this.$refs.nroCuentaRef.limpiarInput();
@@ -482,19 +547,30 @@ export default {
                 });
             }
         },
-        async searchPerson(event) {
+        async searchPerson(event, paciente = true) {
             this.loadingPerson = true;
-            this.clearPerson();
-            this.consultaFiliacionSis();
+            let type = this.form.fact_doc_id;
+            if (paciente) {
+                this.clearPerson();
+                this.consultaFiliacionSis();
+            } else {
+                this.form.razon_social_receptor = null;
+                type = this.form.fact_doc_id_receptor;
+            }
             this.fetchCajaCommon({
                 service: "getPerson",
                 params: {
                     number: event.target.value,
-                    type: this.form.fact_doc_id
+                    type: type
                 },
             }).then(({ data }) => {
-                this.form.RazonSocial = data.name;
-                this.form.Direccion = data.address;
+                if (paciente) {
+                    this.form.RazonSocial = data.name;
+                    this.form.Direccion = data.address;
+                }else{
+                    this.form.razon_social_receptor = data.name;
+                    this.form.Direccion = data.address;
+                }
             }).finally(() => {
                 this.loadingPerson = false;
             })
@@ -514,7 +590,7 @@ export default {
         },
         searchNroCuenta(event) {
             this.fetchRootCommon({
-                service: "getAtencionesByNroCuenta",
+                service: "getAtencionesFullData",
                 params: { nroCuenta: event.target.value },
             }).then(({ data }) => {
                 let paciente = data.paciente;

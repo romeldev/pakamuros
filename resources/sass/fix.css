@@ -35,3 +35,8 @@ fieldset {
 .info-text-lg{
     font-size: 1.5rem;
 }
+
+
+.v-radio >>> label {
+    margin-bottom: 0 !important;
+}

@@ -17,13 +17,10 @@ class ExamenFisicoController extends Controller
         $solicitud = Solicitud::findOrFail($request->solicitud_id);
         $examenFisico = new ExamenFisico($request->all());
         $examenFisico->save();
-        //$solicitud->examenFisico()->hasOne($examenFisico);
         $solicitud->estadoexamenfisico_id = $request->estadoexamenfisico_id;
         $solicitud->save();
         $examenFisico->append('estadoexamenfisico_id');
-        //$examenFisico->solicitud_id = $request->solicitud_id;
-        //$examenFisico->especialista_id = $request->especialista_id;
-        //$examenFisico->save();
+        auditStore($examenFisico, 'Registrar', $examenFisico->id, null, false);
         return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(ExamFisReq $request,ExamenFisico $examen)
@@ -39,6 +36,7 @@ class ExamenFisicoController extends Controller
         $examen->solicitud->estadoexamenfisico_id = $request->estadoexamenfisico_id;
         $examen->solicitud->save();
         $examen->save();
+        auditStore($examen, 'Editar', $examen->id, null, false);
 
         $examen->append('estadoexamenfisico_id');
 

@@ -15,15 +15,16 @@ class CreateExamenesPreDonacionTable extends Migration
     {
         Schema::create('bs_examenes_pre_donacion', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('solicitud_id')->constrained('bs_solicitudes');
+            $table->foreignId('solicitud_id')->unique()->constrained('bs_solicitudes');
             $table->unsignedInteger('tomo_prueba_id')->nullable();
             $table->unsignedInteger('valido_prueba_id')->nullable();
-            $table->foreignId('gruposanguineo_id')->constrained('bs_grupos_sanguineos');
-            $table->float('titulacion');
-            $table->float('score');
-            $table->float('hemoglobina');
-            $table->float('hematocrito');
-            $table->foreignId('fenotipo_id')->constrained('bs_fenotipos_rh');
+            $table->string('grupo_sanguineo',3)->nullable();
+            $table->string('factor_rh')->nullable();
+            $table->float('titulacion')->nullable();
+            $table->float('score')->nullable();
+            $table->float('hemoglobina')->nullable();
+            $table->float('hematocrito')->nullable();
+            $table->foreignId('fenotipo_id')->nullable()->constrained('bs_fenotipos_rh');
             $table->timestamps();
         });
     }

@@ -7,9 +7,6 @@ export default {
     components:{
         SolicitudHosp
     },
-    data: () => ({
-
-    })
 }
 </script>
 

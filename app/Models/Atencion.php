@@ -24,6 +24,7 @@ class Atencion extends Model
         'IdMedicoIngreso' => 'integer',
         'idFuenteFinanciamiento' => 'integer',
         'IdPaciente' => 'integer',
+        'IdCuentaAtencion' => 'integer',
     ];
 
     /**
@@ -117,6 +118,11 @@ class Atencion extends Model
     public function recetasServ()
     {
         return $this->hasMany(RecetaServ::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function ordenesLaboratorio()
+    {
+        return $this->hasMany(OrdenLaboratorio::class, 'id_atencion');
     }
 
     public function getFechaHoraIngresoAttribute()

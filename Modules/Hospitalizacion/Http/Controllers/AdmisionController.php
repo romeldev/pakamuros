@@ -20,8 +20,7 @@ class AdmisionController extends Controller
     {
         $data['tipos_servicio'] = TipoServicio::DisplaySelect();
         $data['tipos_alta'] = TipoAlta::DisplaySelect();
-        $data['admisionistas'] = User::Orderby('ApellidoPaterno')->Orderby('ApellidoMaterno')
-            ->CanBarItem(['AdmisionConsultorioEmerg', 'AdmisionHospitalizacion', 'AdmisionCE'])->DisplaySelect();
+        $data['admisionistas'] = User::CanBarItem(['AdmisionConsultorioEmerg', 'AdmisionHospitalizacion', 'AdmisionCE'])->DisplaySelect();
         return  $data;
     }
     public function records(Request $request)
@@ -48,12 +47,12 @@ class AdmisionController extends Controller
 
         $data = Atencion::selectRaw("Atenciones.*,AUD.FechaHora as fecha_reg, EMP.ApellidoPaterno + ' ' + EMP.ApellidoMaterno + ' '+ EMP.Nombres AS empleado_text")
             ->with(['fuenteFinanciamiento_sgh', 'paciente', 'estancias'])
-            ->LeftJoin('FacturacionCuentasAtencion as FCA', 'Atenciones.IdAtencion', '=', 'FCA.IdCuentaAtencion')
+            ->LeftJoin('FacturacionCuentasAtencion as FCA', 'Atenciones.IdCuentaAtencion', '=', 'FCA.IdCuentaAtencion')
             ->LeftJoin('Empleados as EMP',  'FCA.IdUsuarioCrea', '=', 'EMP.IDEmpleado')
             ->join('Auditoria as AUD', function ($join) use ($request) {
-                $join->on('AUD.Tabla', DB::raw("'Atenciones'") )
+                $join->on('AUD.Tabla', DB::raw("'FacturacionCuentasAtencion'") )
                     ->on('AUD.Accion', DB::raw("'A'"))
-                    ->on('AUD.IdRegistro', 'Atenciones.IdAtencion');
+                    ->on('AUD.IdRegistro', 'Atenciones.IdCuentaAtencion');
             })
             ->OrderBy('IdAtencion', 'desc');
         if ($request->tipo_periodo == 'fecha_admision') {
@@ -85,7 +84,7 @@ class AdmisionController extends Controller
     private  function headersExcel(): array
     {
         return [
-            ['text' => "N° Cuenta", 'value' => "IdAtencion"],
+            ['text' => "N° Cuenta", 'value' => "IdCuentaAtencion"],
             ['text' => "Paciente", 'value' => "PacienteFullName"],
             ['text' => "H.C.", 'value' => "hc"],
             ['text' => "F. Ingreso", 'value' => "FechaIngreso"],

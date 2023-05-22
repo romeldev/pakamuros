@@ -49,6 +49,8 @@
                 <template v-slot:downloads>
                     <v-btn color="error" @click.prevent="clickDownload('pdf')" :loading="loading_submit"><v-icon left>
                             mdi-file-document </v-icon>Exportar PDF</v-btn>
+                    <v-btn color="info" @click.prevent="clickDownload('pdf-admision')" :loading="loading_submit"><v-icon left>
+                            mdi-file-document </v-icon>Exportar PDF(ADMISIÓN)</v-btn>
                     <v-btn color="success" @click.prevent="clickDownload('excel')" :loading="loading_submit"><v-icon left>
                             mdi-microsoft-excel </v-icon>Exportar Excel</v-btn>
                     <v-btn color="warning" @click.prevent="clickDownload('excel-tec-enfermeria')"

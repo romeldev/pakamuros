@@ -91,6 +91,18 @@ if (!function_exists('getDatosEncabezadoPdf')) {
     }
 }
 
+if (!function_exists('establecimiento')){
+    function establecimiento(){
+        $parametros = Parametro::whereIn('IdParametro', [205, 206, 207,208, 339])->get();
+        $data['nombre'] = $parametros->where('IdParametro', 205)->first()->ValorTexto;
+        $data['direccion'] = $parametros->where('IdParametro', 206)->first()->ValorTexto;
+        $data['telefono'] = $parametros->where('IdParametro', 207)->first()->ValorTexto;
+        $data['ruc'] = $parametros->where('IdParametro', 339)->first()->ValorTexto;
+        $data['codigo'] = $parametros->where('IdParametro', 208)->first()->ValorTexto;
+        return (object) $data;
+    }
+}
+
 if (!function_exists('dateFormat')) {
     function dateFormat($date, $format = 'd-m-Y')
     {
@@ -124,6 +136,9 @@ if (!function_exists('perdiodohelper')) {
 if (!function_exists('auditStore')) {
     function auditStore($tabla, $accion = 'Registrar', $id, $detalle, bool $showDetails = true, $userId = null)
     {
+        if ($tabla instanceof Illuminate\Database\Eloquent\Model){
+            $tabla = $tabla->getTable();
+        }
         return Auditoria::Registrar($userId ?? auth()->user()->IdEmpleado, $tabla, $accion, $id, $detalle, $showDetails);
     }
 }

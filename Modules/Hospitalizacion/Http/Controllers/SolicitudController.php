@@ -3,13 +3,12 @@
 namespace Modules\Hospitalizacion\Http\Controllers;
 
 use App\Models\Auditoria;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Hospitalizacion\Entities\HospDiagnosticoSolicitud;
 use Modules\Hospitalizacion\Entities\HospSolicitud;
 use Modules\Hospitalizacion\Http\Requests\HospSolicRequest;
-use Modules\Hospitalizacion\Transformers\HospSolicResource;
+use Modules\Hospitalizacion\Http\Resources\HospSolicResource;
 
 class SolicitudController extends Controller
 {
@@ -35,8 +34,9 @@ class SolicitudController extends Controller
         $d_end       = $periodo->end;
         $query = HospSolicitud::with([
             'paciente.TipoDocIdentidad', 'servicio', 'especialista',
-            'cama_sgh.servicioUbicacionActual', 'diagnosticos.diagnostico'
+            'diagnosticosPivot.diagnostico',
         ])
+            ->withCount('solicitudesSalaOperacion')
             ->orderBy("fecha_hospitalizacion", "ASC");
         $query = $query->whereBetween('fecha_hospitalizacion', [$d_start, $d_end]);
         return $query;
@@ -54,14 +54,15 @@ class SolicitudController extends Controller
                 'diagnostico_id' => $item['IdDiagnostico']
             ]);
         });
-        $orden->diagnosticos()->saveMany($diagnosticos);
+        $orden->diagnosticosPivot()->saveMany($diagnosticos);
         Auditoria::Registrar($user_id, 'hosp_solicitudes', 'Registrar', $orden->id, $request->ip());
         return response()->json(new HospSolicResource($orden));
     }
     //update
-    public function update(HospSolicRequest $request,HospSolicitud $solicitud)
+    public function update(HospSolicRequest $request, HospSolicitud $solicitud)
     {
         $user_id = auth()->user()->IdEmpleado;
+        $solicitud->especialista_id = $user_id;
         $solicitud->servicio_id = $request->servicio_id;
         $solicitud->serv_dest_id = $request->serv_dest_id;
         $solicitud->fecha_hospitalizacion = $request->fecha_hospitalizacion;

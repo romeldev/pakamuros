@@ -6,6 +6,8 @@ use App\Classes\RENIEC;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\CAtencionResource;
 use App\Http\Resources\CDiagnosticoResource;
+use App\Http\Resources\CFullAtencionResource;
+use App\Http\Resources\CFullPacienteResource;
 use App\Http\Resources\CTratamientoResource;
 use App\Http\Resources\Farm\InsumosResource;
 use App\Http\Resources\PacienteResource;
@@ -137,18 +139,40 @@ class CommonController extends Controller
     {
         $hideFutures = $request->hideFutures;
         $atenciones = Atencion::where('IdPaciente', $request->IdPaciente)
-            ->with(['medico','tipoServicio','servicio','datosAdicionales'])
+            ->with(['medico', 'tipoServicio', 'servicio', 'datosAdicionales'])
             ->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc');
         isset($hideFutures) && $hideFutures && $atenciones->whereDate('FechaIngreso', '<=', date('Y-m-d'));
         return response()->json(CAtencionResource::collection($atenciones->get()));
     }
+
     private function getAtencionesByNroCuenta(Request $request)
     {
         $atencion = Atencion::where('IdCuentaAtencion', $request->nroCuenta)->first();
         if ($atencion) {
             $paciente = $atencion->paciente;
             $meta['atencion'] = new CAtencionResource($atencion);
+            $meta['paciente'] = new PacienteResource($paciente);
+            return response()->json($meta);
+        }
+        return response()->json("No se encontró la atención", 422);
+    }
+
+    private function getAtencionesFullData(Request $request)
+    {
+        if (!(isset($request->nroCuenta) || isset($request->atencion_id))) {
+            throw new \Exception("nroCuenta or atencion_id param not found", 1);
+        }
+        $query = Atencion::with([
+            'paciente', 'medico.empleado', 'fuenteFinanciamiento_sgh',
+            'datosAdicionales.SeguroSis', 'tipoServicio', 'facturacionCuentasAtencion'
+        ]);
+        isset($request->nroCuenta) && $query->where('IdCuentaAtencion', $request->nroCuenta);
+        isset($request->atencion_id) && $query->where('IdAtencion', $request->atencion_id);
+        $atencion = $query->first();
+        if ($atencion) {
+            $paciente = $atencion->paciente;
+            $meta['atencion'] = new CFullAtencionResource($atencion);
             $meta['paciente'] = new PacienteResource($paciente);
             return response()->json($meta);
         }
@@ -183,72 +207,82 @@ class CommonController extends Controller
         return  CTratamientoResource::collection($diagnosticos->paginate($request->per_page));
     }
 
-    private function getServicioTipos() {
+    private function getServicioTipos()
+    {
         $data['servicio_tipos'] = Procedure::TiposServicioSeleccionarTodos();
         return response()->json($data);
     }
 
-    private function getDepartamentos() {
+    private function getDepartamentos()
+    {
         $data['departamentos'] = Procedure::DepartamentosSeleccionarTodos();
         return response()->json($data);
     }
 
-    private function getProvinciasPorDepartamento($request) {
+    private function getProvinciasPorDepartamento($request)
+    {
         $data['provincias'] = Procedure::ProvinciasSeleccionarPorDepartamento($request->departamento_id);
         return response()->json($data);
     }
 
-    private function getDistritosPorProvincia($request) {
+    private function getDistritosPorProvincia($request)
+    {
         $data['distritos'] = Procedure::DistritosSeleccionarPorProvincia($request->provincia_id);
         return response()->json($data);
     }
-    private function getCentrosPobladosPorDistrito($request) {
+    private function getCentrosPobladosPorDistrito($request)
+    {
         // Procedure::CentrosPobladosSeleccionarPorDistrito($request->IdDistrito);
         $data['centros_poblados'] = SIGHMasterCentroPoblado::where('IdDistrito', $request->IdDistrito)
             ->get(['IdCentroPoblado', 'Nombre']);
         return response()->json($data);
     }
-    private function getServiciosPorTipoServicio($request) {
+    private function getServiciosPorTipoServicio($request)
+    {
         $conditions = [];
-        if( $request->tipo_estado == sghTipoEstados_sghFiltraAnuladosYactivos) $conditions[] = " idEstado=$request->tipo_estado";
-        if( $request->servicio_tipo_id == sghTipoServicio_sghEmergenciaConsultorios) $conditions[] = " EsObservacionEmergencia=1";
+        if ($request->tipo_estado == sghTipoEstados_sghFiltraAnuladosYactivos) $conditions[] = " idEstado=$request->tipo_estado";
+        if ($request->servicio_tipo_id == sghTipoServicio_sghEmergenciaConsultorios) $conditions[] = " EsObservacionEmergencia=1";
         $filter = "";
-        if(count($conditions)) $filter .= implode(" and ", $conditions);
+        if (count($conditions)) $filter .= implode(" and ", $conditions);
         $data['servicios'] = Procedure::ServiciosSeleccionarPorTipoV2debb(2, $filter);
         return response()->json($data);
     }
-    private function getTiposFormatoSIS($request) {
+    private function getTiposFormatoSIS($request)
+    {
         $data['tipo_formatos'] = ProcedureSIS::TipoFormatoSIS();
         return response()->json($data);
     }
 
-    private function getServicioPorId($request) {
+    private function getServicioPorId($request)
+    {
         $data['servicio'] = Procedure::ServiciosSeleccionarPorId($request->IdServicio);
         return response()->json($data);
     }
 
-    public function consultaReniecApiExt(Request $request) {
+    public function consultaReniecApiExt(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'dni' => 'required|digits:8',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $persona = (array) RENIEC::searchDNI(request()->dni);
-        if(count($persona)) {
-            $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona ];
-        }else {
-            $data = [ 'status' => false, 'source' => 'RENIEC', 'data' => null ];
+        if (count($persona)) {
+            $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona];
+        } else {
+            $data = ['status' => false, 'source' => 'RENIEC', 'data' => null];
         }
         return response()->json($data);
     }
 
 
-    public function getMetaConsultaFiliacionSis(Request $request) {
-        $data['documentos'] = TipoDocumento::whereIn('ide_IdTipoDocumento', [1,3])->orderBy('ide_IdTipoDocumento')->displaySelect();
-        $data['formatos'] = ProcedureSIS::TipoFormatoSIS()->map(function($item, $index) {
+    public function getMetaConsultaFiliacionSis(Request $request)
+    {
+        $data['documentos'] = TipoDocumento::whereIn('ide_IdTipoDocumento', [1, 3])->orderBy('ide_IdTipoDocumento')->displaySelect();
+        $data['formatos'] = ProcedureSIS::TipoFormatoSIS()->map(function ($item, $index) {
             return [
-                'value' => $index.'-'.$item->lot_IdTablaSiasis,
-                'text' => $item->lot_IdTablaSiasis.' = '.$item->tfrm_Descripcion.' ('.$item->tfrm_Descripcion.')'
+                'value' => $index . '-' . $item->lot_IdTablaSiasis,
+                'text' => $item->lot_IdTablaSiasis . ' = ' . $item->tfrm_Descripcion . ' (' . $item->tfrm_Descripcion . ')'
             ];
         });
         // $data['formatos'] = TipoFormato::where([
@@ -258,7 +292,8 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function getMetaSignosVitalesForm($request) {
+    public function getMetaSignosVitalesForm($request)
+    {
         $data['valoresNormales'] = TriajeValorNormal::all();
         return response()->json($data);
     }
@@ -287,5 +322,19 @@ class CommonController extends Controller
     {
         $data['tiposInterconsulta'] = TipoInterconsulta::displaySelect();
         return response()->json($data);
+    }
+
+    public function getFua(){
+        $pdf = snappy([
+            "title" => "FICHA EVALUCIÓN ODONTOLÓGICA",
+            "page-size" => "A4",
+            "margin-top" => "0mm",
+            "margin-bottom" => "0mm",
+            "margin-right" => "0mm",
+            "margin-left" => "0mm",
+        ]);
+        $pdf->loadView('common::fua');
+        // return view('common::fua');
+        return $pdf->stream();
     }
 }

@@ -25,6 +25,7 @@ Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
             Route::get('print/{solicitud}', 'SolicitudDonacionController@print');
             Route::get('filter', 'SolicitudDonacionController@filter');
             Route::get('records', 'SolicitudDonacionController@records');
+            Route::get('{solicitud}', 'SolicitudDonacionController@show');
             Route::post('/', 'SolicitudDonacionController@store');
             Route::put('/{solicitud}', 'SolicitudDonacionController@edit');
         });

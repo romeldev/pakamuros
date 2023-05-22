@@ -25,7 +25,7 @@ class RecetaDiariaController extends Controller
     {
         $meta['farmacias'] = FarmAlmacen::DisplaySelect();
         $meta['estados'] = RecetaEstado::DisplaySelect();
-        $meta['medicos'] = User::Orderby('ApellidoPaterno')->Orderby('ApellidoMaterno')->whereHas('medico')
+        $meta['medicos'] = User::whereHas('medico')
             ->DisplaySelect();
         $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
         return response()->json($meta);

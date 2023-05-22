@@ -27,24 +27,29 @@ class CuestEntrevController extends Controller
                     'respuestavf_id' => null,
                     'respuesta' => $item->respuesta,
                 ]);
+
+                auditStore($respuestaEnc, 'Registrar', $respuestaEnc->id, $item->respuesta, false);
                 if ($item->tiene_repregunta && $item->respuesta) {
                     collect($item->respuestasRePregunta)->each(function ($reRespuesta) use ($respuestaEnc) {
                         $reRespuesta = needle($reRespuesta);
-                        RespuestaRePregunta::create([
+                        $res = RespuestaRePregunta::create([
                             'respuesta' => $reRespuesta->respuesta,
                             'codigo' => $reRespuesta->codigo,
                             'pregunta_vf_id' => $respuestaEnc->preguntavf_id,
                             'respuesta_enc_vf_id' => $respuestaEnc->id,
                         ]);
+                        auditStore($res, 'Registrar', $res->id, $reRespuesta->respuesta, false);
                     });
                 }
             });
-            $solicitud->especialista_validador_id= auth()->user()->IdEmpleado;
+            $solicitud->especialista_validador_id = auth()->user()->IdEmpleado;
             $solicitud->save();
+
+            DB::commit();
         } catch (\Exception $th) {
+            DB::rollBack();
             return response()->json($th, 500);
         }
-        DB::commit();
         return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(Request $request, Solicitud $solicitud)

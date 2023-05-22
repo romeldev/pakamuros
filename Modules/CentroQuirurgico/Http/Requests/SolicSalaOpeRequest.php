@@ -1,0 +1,63 @@
+<?php
+
+namespace Modules\CentroQuirurgico\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class SolicSalaOpeRequest extends FormRequest
+{
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules()
+    {
+        return [
+            "usuario_id"        => "nullable",
+            "atencion_id"       => "required",
+            "paciente_id"       => "required",
+            "especialista_id"   => "required",
+            "asistente_id"      => "required",
+            "servicio_id"       => "required",
+            "tipo_edad_id"      => "required",
+            "edad"              => "required",
+            "solicitud_hosp_id" => "nullable",
+            "IdSiaSis"          => "nullable",
+            "es_emergencia"     => "required",
+            "tiempo_operatorio" => "required",
+            "fecha_estimada_qx" => "required",
+            "hemoglobina"       => "nullable",
+            "grupo_sanguineo"   => "nullable",
+            "observacion"       => "nullable",
+            "diagnosticos"      => "required|array|min:1",
+            "intervenciones"    => "required|array|min:1",
+            "intervenciones.*.CodigoCIE10" => "required",
+            "intervenciones.*.tipo"        => "required",
+        ];
+    }
+
+    public function attributes()
+    {
+        $attr = [
+            "asistente_id" => "asistente"
+        ];
+        $intervenciones = (array)$this->request->get('intervenciones');
+        foreach ($intervenciones as $key => $value) {
+            $attr["intervenciones.$key.CodigoCIE10"] = "CIE10";
+            $attr["intervenciones.$key.tipo"] = "tipo";
+        }
+
+        return $attr;
+    }
+
+    /**
+     * Determine if the user is authorized to make this request.
+     *
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+}

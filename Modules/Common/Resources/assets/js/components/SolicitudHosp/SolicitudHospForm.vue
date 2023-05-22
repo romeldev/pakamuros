@@ -28,8 +28,9 @@
                         :error="form.errors.has('edad')" :error-messages="form.errors.get('edad')"></v-text-field>
                 </div>
                 <div class="col-4">
-                    <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen" :readonly="readonly || readonly_edit"
-                        v-model="form.servicio_id" :items="meta.servicios" :error="form.errors.has('servicio_id')"
+                    <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen"
+                        :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="meta.servicios"
+                        :error="form.errors.has('servicio_id')"
                         :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
                 </div>
 
@@ -75,6 +76,12 @@
                     <span class="red--text">*{{ form.errors.get("diagnosticos") }}</span>
                 </div>
             </div>
+        </template>
+        <template #actionsprependspacer>
+            <v-btn color="primary" @click="print" :disabled="!form.id">
+                <v-icon>mdi-printer</v-icon>
+                <span>IMPRIMIR</span>
+            </v-btn>
         </template>
     </c-resource-form>
 </template>
@@ -122,7 +129,7 @@ export default {
             TipoEdad: null,
         }),
         RespHeaders: [
-            { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem"  },
+            { text: "CIE10", value: "CodigoCIE10", sortable: false, width: "8rem" },
             { text: "Nombre", value: "Descripcion", sortable: false },
             { text: "", value: "actions", sortable: false, width: "5rem" },
         ],
@@ -158,6 +165,9 @@ export default {
             this.form.reset();
             this.paciente.reset();
             this.$refs.nroCuentaRef.limpiarInput();
+        },
+        print() {
+            window.open(`/${this.apiResource}/print/${this.form.id}`, "_blank");
         },
         async openForm(data) {
             this.form.clear();
@@ -200,16 +210,17 @@ export default {
 
                 if (this.action === "create") {
                     Toastr.success("registro creado!");
+                    this.form.id = data.id;
                 }
                 if (this.action === "edit") {
                     Toastr.success("registro actualizado!");
                 }
                 if (this.action === "delete") {
                     Toastr.success("registro eliminado!");
+                    this.closeForm();
                 }
 
                 this.$emit("submited", data);
-                this.closeForm();
             } catch (error) {
                 this.$store.dispatch("SHOW_ERROR", error);
             }
@@ -227,7 +238,9 @@ export default {
             this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
             this.form.paciente_id = data.paciente.IdPaciente;
         },
-        handleDiagnostico({item}) {
+        handleDiagnostico({ item }) {
+            if (this.form.diagnosticos.find((x) => x.CodigoCIE10 == item.Codigo))
+                return;
             let temp = {
                 IdDiagnostico: item.IdDiagnostico,
                 CodigoCIE10: item.Codigo,

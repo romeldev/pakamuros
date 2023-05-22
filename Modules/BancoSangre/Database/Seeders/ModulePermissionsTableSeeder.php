@@ -53,8 +53,8 @@ class ModulePermissionsTableSeeder extends Seeder
             [
                 [
                     'IdListItem' => null,
-                    'Texto' => 'Donación',
-                    'Clave' => 'donacion',
+                    'Texto' => 'Selección',
+                    'Clave' => 'seleccion',
                     'Indice' => null,
                     'KeyIcon' => 'HistoriaClinica',
                 ]

@@ -11,6 +11,17 @@
 |
 */
 
-Route::prefix('centroquirurgico')->group(function() {
-    Route::get('/', 'CentroQuirurgicoController@index');
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('cq')->group(function() {
+    Route::get('common', 'CommonController@index');
+
+    Route::prefix('salaoperacion/solicitud')->group(function() {
+        Route::get('records', 'SolicitudSalaOperacionController@records');
+        Route::get('filter', 'SolicitudSalaOperacionController@filter');
+        Route::get('print/{solicitud}', 'SolicitudSalaOperacionController@print');
+        Route::get('/{solicitud}', 'SolicitudSalaOperacionController@show');
+        Route::put('/{solicitud}', 'SolicitudSalaOperacionController@update');
+        Route::post('/', 'SolicitudSalaOperacionController@store');
+    });
 });

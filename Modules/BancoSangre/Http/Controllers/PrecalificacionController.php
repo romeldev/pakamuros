@@ -18,6 +18,7 @@ class PrecalificacionController extends Controller
         $solicitud->precalificacion_id = $precalificacion->id;
         $solicitud->especialista_validador_id = auth()->user()->IdEmpleado;
         $solicitud->save();
+        auditStore($precalificacion, 'Registrar', $precalificacion->id, $request->precalificacion_id, false);
         return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(Request $request,PrecalificacionDetalle $precalificacion)
@@ -31,6 +32,7 @@ class PrecalificacionController extends Controller
         $solicitud = Solicitud::findOrFail($request->solicitud_id);
         $solicitud->precalificacion_id = $request->precalificacion_id;
         $solicitud->save();
+        auditStore($precalificacion, 'Editar', $precalificacion->id, $request->precalificacion_id, false);
 
         return response()->json(new BSSolicitudResource($solicitud));
     }
