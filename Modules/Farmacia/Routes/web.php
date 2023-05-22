@@ -1,0 +1,54 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::group(['prefix' => 'farmacia'], function () {
+
+    Route::get('reporte/ici_diario', 'FarmaciaReporteController@reporte_ici_diario');
+    Route::get('reporte/ici_mensual', 'FarmaciaReporteController@reporte_ici_mensual');
+    Route::get('reporte/saldo_almacen', 'FarmaciaReporteController@reporte_saldo_almacen');
+    Route::get('reporte/consumo_paciente', 'FarmaciaReporteController@reporte_consumo_paciente_pdf');
+
+    // Peticiones asociadas a reportes
+    Route::group(['prefix' => 'reportes', 'namespace' => 'Reportes'], function () {
+
+        Route::get('consumo_cuenta', 'ConsumoCuentaController@pdf');
+        // Peticiones asociadas a reporte notas salida por
+        // Peticiones asociadas a reportes
+        Route::group(['prefix' => 'nota_salida'], function () {
+            Route::get('filter', 'NotaSalidaController@filter');
+            Route::get('records', 'NotaSalidaController@records');
+            Route::get('{type}', 'NotaSalidaController@download');
+            // Peticiones asociadas a reporte notas salida por
+        });
+
+        // Peticiones asociadas a reporte IXI Mensual (Requiere usuario logueado)
+        Route::group(['prefix' => 'ixi_mensual'], function () {
+            Route::get('excel_all/{periodo}', 'IxiMensualController@excel_all');
+            Route::get('excel/{periodo}/{codigo}/{tipsum}', 'IxiMensualController@excel');
+            Route::get('pdf/{periodo}/{codigo}/{tipsum}', 'IxiMensualController@pdf');
+            Route::post('autorizar/{periodo}/{codigo}/{tipsum}', 'IxiMensualController@autorizar');
+        });
+
+        // Request associated to 'Reporte consumo total por mes farmacia'
+        Route::group(['prefix' => 'consumo_total_mes_farmacia'], function () {
+            Route::get('download/{mes}/{anio}', 'ReporteConsumoMensualizadoFarmaciaController@download');
+        });
+
+        //RECETAS DIARIAS EMITIDAS
+        Route::group(['prefix' => 'recetas'], function () {
+            Route::get('records', 'RecetaDiariaController@records');
+            Route::get('filter', 'RecetaDiariaController@filters');
+            Route::get('{type}', 'RecetaDiariaController@donwload');
+            Route::post('notificacionVencidos', 'RecetaDiariaController@movimientosVencidos');
+        });
+    });
+
+    //MOVIMIENTOS DETALLADOS DE LOS PRODUCTOS DE FARMACIA
+    Route::group(['prefix' => 'movimientos', 'namespace' => 'Reportes'], function () {
+        Route::get('records', 'MovimientoController@records');
+        Route::get('filter', 'MovimientoController@filters');
+        Route::get('{type}', 'MovimientoController@donwload');
+        Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
+    });
+});

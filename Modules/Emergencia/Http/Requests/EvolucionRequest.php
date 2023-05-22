@@ -1,0 +1,83 @@
+<?php
+
+namespace Modules\Emergencia\Http\Requests;
+
+use App\Rules\MedicoPerteneceAlServicio;
+use App\SIGH\Models\Common\Atencion;
+use Illuminate\Foundation\Http\FormRequest;
+
+class EvolucionRequest extends FormRequest
+{
+    /**
+     * Determina si el usuario tiene autorización
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+
+    /**
+     *  Reglas de validación que se aplicaran al request
+     * @return array
+     */
+    public function rules()
+    {
+        $rules = [
+            'IdAtencion' => 'required|integer',
+            'IdServicio' => 'required|integer',
+            'SecuenciaEstancia' => 'required|integer',
+            'IdMedico' => ['required', 'integer', new MedicoPerteneceAlServicio($this->IdServicio) ],
+            'Fecha' => 'required|date',
+            'EFGeneral' => 'required',
+
+            'IdSignoVital' => 'required|integer',
+            // 'SignosVitales.Temp' => 'required|numeric|gte:0',
+            // 'SignosVitales.Presion' => 'required|regex:/^\d{3}\/\d{2,3}$/',
+            // 'SignosVitales.Fc' => 'required|numeric|gte:0',
+            // 'SignosVitales.Fr' => 'required|numeric|gte:0',
+            // 'SignosVitales.Sato2' => 'required|numeric|gte:0',
+            // 'SignosVitales.Peso' => 'required|numeric|gte:0',
+            // 'SignosVitales.Talla' => 'required|numeric|gte:0',
+        ];
+
+        $atencion = Atencion::with(['evoluciones'])->find($this->IdAtencion);
+
+        if($atencion->evoluciones->count()==0 || $atencion->evoluciones->first()->IdEvolucion==$this->IdEvolucion){
+            $rules['Motivo'] = 'required';
+            $rules['TiempoEnfermedad'] = 'required';
+            $rules['Relato'] = 'required';
+            $rules['Antecedentes'] = 'required';
+        }else {
+            $rules['Subjetivo'] = 'required';
+            $rules['Apreciacion'] = 'required';
+        }
+
+        //validar que almenos dos items del examen fisico esten llenos
+        if($this->someOneEF()==0) {
+            $rules['ExamenFisico'] = 'required';
+        }
+
+        return $rules;
+    }
+
+    public function someOneEF() {
+        $items = collect([
+            ['value' => trim($this['EFRespiratorio'])],
+            ['value' => trim($this['EFCardiovascular'])],
+            ['value' => trim($this['EFAbdomen'])],
+            ['value' => trim($this['EFNeurologico'])],
+            ['value' => trim($this['EFGenitourinario'])],
+            ['value' => trim($this['EFLocomotor'])],
+        ]);
+
+        return $items->where('value', '!=', '')->count();
+    }
+
+    public function messages()
+    {
+        return [
+            'ExamenFisico.required' => 'Debe ingresar al menos dos items del examen fisico.',
+        ];
+    }
+}

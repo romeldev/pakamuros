@@ -1,0 +1,79 @@
+<?php
+
+namespace App\SIGH\Models\ConsultaExterna;
+
+use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\DepartamentoHospital;
+use App\SIGH\Models\Maestra\Especialidad;
+use App\SIGH\Models\Maestra\TipoProgramacion;
+
+class ProgramacionMedica extends ModelSIGH {
+
+    protected $table = 'ProgramacionMedica';
+
+    protected $primaryKey = 'IdProgramacion';
+
+    protected $fillable = [
+        'IdProgramacion',
+        'IdMedico',
+        'IdDepartamento',
+        'Fecha',
+        'HoraInicio',
+        'HoraFin',
+        'IdTipoProgramacion',
+        'Descripcion',
+        'IdTurno',
+        'IdEspecialidad',
+        'Color',
+        'IdServicio',
+        'IdTipoServicio',
+        'FechaReg',
+        'TiempoPromedioAtencion',
+        'HoraFinProgramacion',
+    ];
+
+    protected $casts = [
+        'IdProgramacion' => 'integer',
+        'IdMedico' => 'integer',
+        'IdDepartamento' => 'integer',
+        'IdTipoProgramacion' => 'integer',
+        'IdTurno' => 'integer',
+        'IdEspecialidad' => 'integer',
+        'IdServicio' => 'integer',
+        'IdTipoServicio' => 'integer',
+        'Fecha' => 'datetime',
+        'FechaReg' => 'datetime',
+    ];
+
+    public function medico()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico')->withDefault();
+    }
+
+    public function depatamento()
+    {
+        return $this->belongsTo(DepartamentoHospital::class, 'IdDepartamento', 'IdDepartamento')->withDefault();
+    }
+
+    public function tipoProgramacion()
+    {
+        return $this->belongsTo(TipoProgramacion::class, 'IdTipoProgramacion', 'IdTipoProgramacion')->withDefault();
+    }
+
+    public function turno()
+    {
+        return $this->belongsTo(Turno::class, 'IdTurno', 'IdTurno')->withDefault();
+    }
+
+    public function especialidad()
+    {
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
+    }
+
+    public function servicio()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
+    }
+}

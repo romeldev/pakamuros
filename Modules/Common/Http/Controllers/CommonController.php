@@ -1,0 +1,340 @@
+<?php
+
+namespace Modules\Common\Http\Controllers;
+
+use App\Classes\RENIEC;
+use App\Http\Controllers\Controller;
+use App\Http\Resources\CAtencionResource;
+use App\Http\Resources\CDiagnosticoResource;
+use App\Http\Resources\CFullAtencionResource;
+use App\Http\Resources\CFullPacienteResource;
+use App\Http\Resources\CTratamientoResource;
+use App\Http\Resources\Farm\InsumosResource;
+use App\Http\Resources\PacienteResource;
+use App\Models\Admision\CentroPoblado;
+use App\Models\Admision\Distrito;
+use App\Models\Admision\Provincia;
+use App\Models\Admision\TipoEstadoCivil;
+use App\Models\Admision\TipoOcupacion;
+use App\Models\Atencion;
+use App\Models\Auditoria;
+use App\Models\Configuracion\FactCatalogoServicios;
+use App\Models\Diagnostico;
+use App\Models\Farmacia\FactCatalogoBienesInsumos;
+use App\Models\Paciente;
+use App\Models\TipoSexo;
+use App\Services\Procedure;
+use App\Services\ProcedureSIS;
+use App\SIGH\Models\Common\FarmAlmacen;
+use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
+use App\SIGH\Models\Maestra\RecetaDosis;
+use App\SIGH\Models\Maestra\RecetaVia;
+use App\SIGH\Models\SIS\TipoDocumento;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Modules\BancoSangre\Models\TiposDonante;
+
+use App\SIGH\Models\Maestra\MotivoInterconsulta;
+use App\SIGH\Models\Maestra\RecetaFrecuencia;
+use App\SIGH\Models\Maestra\TipoInterconsulta;
+
+class CommonController extends Controller
+{
+    public function index(Request $request)
+    {
+        $func = $request->service;
+        try {
+            return $this->$func($request);
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    private function getMetaCRUDDonacion(Request $request)
+    {
+        $meta['estados_civil'] = TipoEstadoCivil::DisplaySelect();
+        $meta['sexos'] = TipoSexo::DisplaySelect();
+        $meta['ocupaciones'] = TipoOcupacion::DisplaySelect();
+        $meta['tipos_donante'] = TiposDonante::DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function getFarmInsumos(Request $request)
+    {
+        $insumos = FactCatalogoBienesInsumos::query();
+        if ($request->nombre) {
+            $insumos->where('Nombre', 'like', $request->nombre);
+        }
+        if ($request->codigo) {
+            $insumos->where('Codigo', '=', "$request->codigo");
+        }
+        return InsumosResource::collection($insumos->paginate($request->per_page));
+    }
+
+    private function getPacientes(Request $request)
+    {
+        $paramBusqueda = $request->parametro;
+
+        $pacienteQuery = Paciente::query();
+        switch ($request->tipo) {
+            case 'ApeNom':
+                $pacienteQuery->LikeFullName($paramBusqueda);
+                break;
+            case 'NroHistoriaClinica':
+                $pacienteQuery->where('NroHistoriaClinica', $paramBusqueda);
+                break;
+            case 'IdPaciente':
+                $pacienteQuery->where('IdPaciente', $paramBusqueda);
+                break;
+            default:
+                $pacienteQuery->whereRaw("upper(" . $request->tipo . ") like upper('%'+'" . $paramBusqueda . "' + '%')");
+                break;
+        }
+
+        $meta = isset($request->per_page) ? $pacienteQuery->paginate($request->per_page) : $pacienteQuery->get();
+        return PacienteResource::collection($meta);
+    }
+    private function getMetaSeries()
+    {
+        $meta['series'] = TipoEstadoCivil::DisplaySelect();
+        return response()->json($meta);
+    }
+    private function printLog(Request $request)
+    {
+        $table = $request->table;
+        $action = $request->action;
+        $idref = $request->idref;
+        $detail = $request->detail;
+        Auditoria::Registrar(auth()->user()->IdEmpleado, $table, $action, $idref,  $detail);
+        return response()->json("Registrado exitosamente");
+    }
+
+    private function searchDNI(Request $request)
+    {
+        $dni = $request->dni;
+        $persona = RENIEC::searchDNI($dni);
+        return response()->json($persona);
+    }
+
+    private function getProvincias($request)
+    {
+        $meta = Provincia::where('IdDepartamento', $request->IdDepartamento)->DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function getDistritos($request)
+    {
+        $meta = Distrito::where('IdProvincia', $request->IdProvincia)->DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function getCentrosPoblados($request)
+    {
+        $meta = CentroPoblado::where('IdDistrito', $request->IdDistrito)->DisplaySelect();
+        return response()->json($meta);
+    }
+
+    private function getAtencionesByPacienteId(Request $request)
+    {
+        $hideFutures = $request->hideFutures;
+        $atenciones = Atencion::where('IdPaciente', $request->IdPaciente)
+            ->with(['medico', 'tipoServicio', 'servicio', 'datosAdicionales'])
+            ->orderBy('FechaIngreso', 'desc')
+            ->orderBy('HoraIngreso', 'desc');
+        isset($hideFutures) && $hideFutures && $atenciones->whereDate('FechaIngreso', '<=', date('Y-m-d'));
+        return response()->json(CAtencionResource::collection($atenciones->get()));
+    }
+
+    private function getAtencionesByNroCuenta(Request $request)
+    {
+        $atencion = Atencion::where('IdCuentaAtencion', $request->nroCuenta)->first();
+        if ($atencion) {
+            $paciente = $atencion->paciente;
+            $meta['atencion'] = new CAtencionResource($atencion);
+            $meta['paciente'] = new PacienteResource($paciente);
+            return response()->json($meta);
+        }
+        return response()->json("No se encontró la atención", 422);
+    }
+
+    private function getAtencionesFullData(Request $request)
+    {
+        if (!(isset($request->nroCuenta) || isset($request->atencion_id))) {
+            throw new \Exception("nroCuenta or atencion_id param not found", 1);
+        }
+        $query = Atencion::with([
+            'paciente', 'medico.empleado', 'fuenteFinanciamiento_sgh',
+            'datosAdicionales.SeguroSis', 'tipoServicio', 'facturacionCuentasAtencion'
+        ]);
+        isset($request->nroCuenta) && $query->where('IdCuentaAtencion', $request->nroCuenta);
+        isset($request->atencion_id) && $query->where('IdAtencion', $request->atencion_id);
+        $atencion = $query->first();
+        if ($atencion) {
+            $paciente = $atencion->paciente;
+            $meta['atencion'] = new CFullAtencionResource($atencion);
+            $meta['paciente'] = new PacienteResource($paciente);
+            return response()->json($meta);
+        }
+        return response()->json("No se encontró la atención", 422);
+    }
+
+    private function getDiagnosticos($request)
+    {
+        $tipoBusqueda = isset($request->tipBusqueda) ? $request->tipBusqueda : 'CodigoCIE10';
+        $valorBusqueda = $request->valorBusqueda ?? "%%";
+        $diagnosticos = Diagnostico::OrderBy('Descripcion');
+        if ($tipoBusqueda == 'CodigoCIE10') {
+            if (!isset($request->valorBusqueda)) throw new \Exception("INGRESE CODIGO CIE", 422);
+            $diagnosticos = $diagnosticos->where(DB::raw("LTRIM(RTRIM(CodigoCIE10))"), 'like', $valorBusqueda);
+        } else {
+            $diagnosticos = $diagnosticos->where($tipoBusqueda, 'like', $valorBusqueda);
+        }
+        return  CDiagnosticoResource::collection($diagnosticos->paginate($request->per_page));
+    }
+
+    private function getTratamientos($request)
+    {
+        $tipoBusqueda = isset($request->tipBusqueda) ? $request->tipBusqueda : 'Codigo';
+        $valorBusqueda = $request->valorBusqueda ?? "%%";
+        $diagnosticos = FactCatalogoServicios::OrderBy('Nombre');
+        if ($tipoBusqueda == 'Codigo') {
+            if (!isset($request->valorBusqueda)) throw new \Exception("INGRESE CODIGO", 422);
+            $diagnosticos = $diagnosticos->where(DB::raw("LTRIM(RTRIM(Codigo))"), 'like', $valorBusqueda);
+        } else {
+            $diagnosticos = $diagnosticos->where($tipoBusqueda, 'like', $valorBusqueda);
+        }
+        return  CTratamientoResource::collection($diagnosticos->paginate($request->per_page));
+    }
+
+    private function getServicioTipos()
+    {
+        $data['servicio_tipos'] = Procedure::TiposServicioSeleccionarTodos();
+        return response()->json($data);
+    }
+
+    private function getDepartamentos()
+    {
+        $data['departamentos'] = Procedure::DepartamentosSeleccionarTodos();
+        return response()->json($data);
+    }
+
+    private function getProvinciasPorDepartamento($request)
+    {
+        $data['provincias'] = Procedure::ProvinciasSeleccionarPorDepartamento($request->departamento_id);
+        return response()->json($data);
+    }
+
+    private function getDistritosPorProvincia($request)
+    {
+        $data['distritos'] = Procedure::DistritosSeleccionarPorProvincia($request->provincia_id);
+        return response()->json($data);
+    }
+    private function getCentrosPobladosPorDistrito($request)
+    {
+        // Procedure::CentrosPobladosSeleccionarPorDistrito($request->IdDistrito);
+        $data['centros_poblados'] = SIGHMasterCentroPoblado::where('IdDistrito', $request->IdDistrito)
+            ->get(['IdCentroPoblado', 'Nombre']);
+        return response()->json($data);
+    }
+    private function getServiciosPorTipoServicio($request)
+    {
+        $conditions = [];
+        if ($request->tipo_estado == sghTipoEstados_sghFiltraAnuladosYactivos) $conditions[] = " idEstado=$request->tipo_estado";
+        if ($request->servicio_tipo_id == sghTipoServicio_sghEmergenciaConsultorios) $conditions[] = " EsObservacionEmergencia=1";
+        $filter = "";
+        if (count($conditions)) $filter .= implode(" and ", $conditions);
+        $data['servicios'] = Procedure::ServiciosSeleccionarPorTipoV2debb(2, $filter);
+        return response()->json($data);
+    }
+    private function getTiposFormatoSIS($request)
+    {
+        $data['tipo_formatos'] = ProcedureSIS::TipoFormatoSIS();
+        return response()->json($data);
+    }
+
+    private function getServicioPorId($request)
+    {
+        $data['servicio'] = Procedure::ServiciosSeleccionarPorId($request->IdServicio);
+        return response()->json($data);
+    }
+
+    public function consultaReniecApiExt(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'dni' => 'required|digits:8',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $persona = (array) RENIEC::searchDNI(request()->dni);
+        if (count($persona)) {
+            $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona];
+        } else {
+            $data = ['status' => false, 'source' => 'RENIEC', 'data' => null];
+        }
+        return response()->json($data);
+    }
+
+
+    public function getMetaConsultaFiliacionSis(Request $request)
+    {
+        $data['documentos'] = TipoDocumento::whereIn('ide_IdTipoDocumento', [1, 3])->orderBy('ide_IdTipoDocumento')->displaySelect();
+        $data['formatos'] = ProcedureSIS::TipoFormatoSIS()->map(function ($item, $index) {
+            return [
+                'value' => $index . '-' . $item->lot_IdTablaSiasis,
+                'text' => $item->lot_IdTablaSiasis . ' = ' . $item->tfrm_Descripcion . ' (' . $item->tfrm_Descripcion . ')'
+            ];
+        });
+        // $data['formatos'] = TipoFormato::where([
+        //     'tfrm_Atencion' => 'S',
+        //     'tfrm_IdEstado' => 0
+        // ])->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    public function getMetaSignosVitalesForm($request)
+    {
+        $data['valoresNormales'] = TriajeValorNormal::all();
+        return response()->json($data);
+    }
+
+    public function getMetaFormRecetas($request)
+    {
+        $data['vias'] = RecetaVia::displaySelect();
+        $data['dosis'] = RecetaDosis::displaySelect();
+        $data['frecuencias'] = RecetaFrecuencia::all();
+        $data['farmacias'] = FarmAlmacen::where('idTipoLocales', 'F')
+            ->where('idEstado', 1)
+            ->where('descripcion', 'like', 'FARMACIA%')
+            ->displaySelect();
+
+        return response()->json($data);
+    }
+
+    public function getMetaInterconsultaSolicitudForm($request)
+    {
+        $data['motivosInterconsulta'] = MotivoInterconsulta::displaySelect();
+        $data['tiposInterconsulta'] = TipoInterconsulta::displaySelect();
+        return response()->json($data);
+    }
+
+    public function getMetaInterconsultaRespuestaForm($request)
+    {
+        $data['tiposInterconsulta'] = TipoInterconsulta::displaySelect();
+        return response()->json($data);
+    }
+
+    public function getFua(){
+        $pdf = snappy([
+            "title" => "FICHA EVALUCIÓN ODONTOLÓGICA",
+            "page-size" => "A4",
+            "margin-top" => "0mm",
+            "margin-bottom" => "0mm",
+            "margin-right" => "0mm",
+            "margin-left" => "0mm",
+        ]);
+        $pdf->loadView('common::fua');
+        // return view('common::fua');
+        return $pdf->stream();
+    }
+}

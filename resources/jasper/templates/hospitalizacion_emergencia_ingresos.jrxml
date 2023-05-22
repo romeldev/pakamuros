@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="hospitalizacion_emergencia_ingresos" language="groovy" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="0500c317-ff72-48c2-90d7-394046fdf675">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="cabecera_nombre" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="cabecera_ruc" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="cabecera_direccion" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="cabecera_generado_por" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="cabecera_path_imagen" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fecha_ini" class="java.util.Date">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="fecha_end" class="java.util.Date"/>
+	<queryString>
+		<![CDATA[select * from SIGH.dbo.HGJ_V_REPORTE_HOSPITALIZACION_EMERGENCIA_INGRESOS
+where CAST(FechaIngreso as DATE) BETWEEN $P{fecha_ini} AND $P{fecha_end}
+order by TipoServicio, NombreEspecialidad asc, NombreServicio asc;]]>
+	</queryString>
+	<field name="CuentaAtencion" class="java.lang.Integer"/>
+	<field name="NroHistoriaClinica" class="java.lang.Integer"/>
+	<field name="Paciente" class="java.lang.String"/>
+	<field name="NombreServicio" class="java.lang.String"/>
+	<field name="NombreEspecialidad" class="java.lang.String"/>
+	<field name="FechaIngreso" class="java.sql.Timestamp"/>
+	<field name="FechaEgreso" class="java.sql.Timestamp"/>
+	<field name="TipoServicio" class="java.lang.String"/>
+	<field name="FuenteFinanciamiento" class="java.lang.String"/>
+	<group name="TipoServicio">
+		<groupExpression><![CDATA[$F{TipoServicio}]]></groupExpression>
+		<groupHeader>
+			<band height="25">
+				<staticText>
+					<reportElement x="0" y="8" width="76" height="15" uuid="11cd3e08-7f88-4ca8-9ba9-48674fb7ea57"/>
+					<textElement verticalAlignment="Middle">
+						<font size="9" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Tipo de servicio:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="76" y="8" width="479" height="15" forecolor="#CC0033" uuid="c8bbd929-d3bf-44b7-b2d2-b9c8096e04e3"/>
+					<box leftPadding="0"/>
+					<textElement verticalAlignment="Middle">
+						<font size="9" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{TipoServicio}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="Especialidad">
+		<groupExpression><![CDATA[$F{NombreEspecialidad}]]></groupExpression>
+		<groupHeader>
+			<band height="12">
+				<textField>
+					<reportElement x="76" y="0" width="479" height="11" uuid="514020c1-aed7-482a-864b-4951c0a97961"/>
+					<textElement>
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{NombreEspecialidad}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="0" y="0" width="76" height="11" uuid="871253e4-93af-4ad6-a5f7-5655ae3a8ad5"/>
+					<textElement>
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Especialidad:]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="Servicio">
+		<groupExpression><![CDATA[$F{NombreServicio}]]></groupExpression>
+		<groupHeader>
+			<band height="24">
+				<staticText>
+					<reportElement x="0" y="1" width="76" height="11" uuid="8e4b5df3-deed-4ac5-ac12-4c7cab1c4106"/>
+					<textElement>
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Servicio:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="76" y="1" width="479" height="11" uuid="eb0a4c51-a87d-4d2a-9056-ea42022e77be"/>
+					<textElement>
+						<font size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{NombreServicio}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="0" y="12" width="38" height="11" uuid="cc889631-0b39-45ea-b420-038c1e2f702e"/>
+					<textElement>
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[CUENTA]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="76" y="12" width="226" height="11" uuid="7ea85a20-a42f-49e4-8574-f50098c8dd66"/>
+					<textElement>
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[PACIENTE]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="38" y="12" width="38" height="11" uuid="5a9ff98f-d92f-4c30-93db-0818a4c81c10"/>
+					<textElement>
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[N° HC]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="434" y="12" width="60" height="11" uuid="bbc0347c-1521-43f4-bf35-247d5bd59a20"/>
+					<textElement>
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[F. INGRESO]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="494" y="12" width="60" height="11" uuid="664cb7a4-77b9-491e-9190-a80e9ce7828e"/>
+					<textElement>
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[F. EGRESO]]></text>
+				</staticText>
+				<line>
+					<reportElement x="0" y="23" width="555" height="1" uuid="bc5ea2e1-5271-42ea-8b7d-1f5d97391a6a"/>
+				</line>
+				<staticText>
+					<reportElement x="302" y="12" width="132" height="11" uuid="7e27243d-ef8a-4ee2-b9d8-534b86dd581c"/>
+					<textElement textAlignment="Center">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[FUENTE FINANCIAMIENTO]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="82" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="51" width="555" height="14" uuid="f6717006-1d9a-4127-9632-4f439a1e4896"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[INGRESOS A EMERGENCIA / HOSPITALIZACIÓN SIN ALTA MÉDICA POR DÍA]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="87" y="0" width="380" height="13" uuid="5c4b0d26-eb1b-4d85-a694-56043a2784c0"/>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cabecera_nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="87" y="13" width="380" height="11" uuid="03cc7488-a39b-4fee-bbbf-be18fd8864c1"/>
+				<textElement textAlignment="Center">
+					<font size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RUC: "+$P{cabecera_ruc}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="87" y="24" width="380" height="11" uuid="ffcdcb7d-496b-43da-84a2-8a346c8b64a9"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cabecera_direccion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="87" y="35" width="380" height="11" uuid="2f31e0ea-93fc-448a-8c3c-8523e2d6c06a"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Reporte generado por: "+$P{cabecera_generado_por}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="46" width="555" height="1" uuid="b4c58221-6d41-4477-aedb-fb4451de109b"/>
+			</line>
+			<image hAlign="Center" vAlign="Middle">
+				<reportElement x="0" y="0" width="87" height="46" uuid="cb05c43c-08af-4cef-acaf-2abcd6d9f019"/>
+				<imageExpression><![CDATA[$P{cabecera_path_imagen}]]></imageExpression>
+			</image>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="293" y="65" width="50" height="11" uuid="684710ea-f80a-48b0-9485-d890d084c891"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{fecha_ini}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="233" y="65" width="60" height="11" uuid="ed5e13c5-f84c-4a94-938b-044d81aca4cf"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[(Filtros) Fecha:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="353" y="65" width="50" height="11" uuid="8b495066-7fad-4983-8e59-b3633e4a8bc8"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{fecha_end}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="343" y="65" width="10" height="11" uuid="a5ef5cff-d412-4e92-90e3-30c8f9db78d1"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[-]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="11" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="38" height="11" forecolor="#0033FF" uuid="7865a0ea-5658-461c-b756-06633eccb4af"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{CuentaAtencion}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="76" y="0" width="226" height="11" uuid="d5ec9693-8b8d-403c-a133-1d6982209167"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Paciente}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="38" y="0" width="38" height="11" uuid="bb26fb9e-556b-48d0-b88b-10fe7d7db910"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{NroHistoriaClinica}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="494" y="0" width="60" height="11" uuid="1f89c348-7dc4-4674-892b-b416dfa96fdf"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{FechaEgreso}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="434" y="0" width="60" height="11" uuid="09c2b1f3-0ba7-4422-9df8-2b04d855b7f2"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{FechaIngreso}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="302" y="0" width="132" height="11" uuid="87dee3eb-3ad0-4957-87bc-2e9500454366"/>
+				<textElement textAlignment="Center">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{FuenteFinanciamiento}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

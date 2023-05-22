@@ -1,0 +1,13 @@
+{
+    "name": "Hospitalizacion",
+    "alias": "hospitalizacion",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Hospitalizacion\\Providers\\HospitalizacionServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

@@ -1,0 +1,275 @@
+<?php
+
+use App\Classes\MPDFClass;
+use App\Classes\WKHtmlToPDF;
+use App\Exports\CommonExport;
+use App\Helpers\Needle;
+use App\Helpers\PeriodoHelper;
+use App\Models\Auditoria;
+use App\SIGH\Models\Common\Auditoria as CommonAuditoria;
+use App\SIGH\Models\Common\Parametro;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Jenssegers\Agent\Agent;
+
+
+function imgB64($path)
+{
+
+    $contents = file_get_contents($path);
+
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mimetype = finfo_buffer($finfo, $contents);
+    finfo_close($finfo);
+
+    $contentsB64 = base64_encode($contents);
+
+    return "data:$mimetype;base64,$contentsB64";
+}
+
+if (!function_exists('needle')) {
+    function needle($resource)
+    {
+        return new Needle($resource);
+    }
+}
+
+if (!function_exists('removeNullFromArray')) {
+    function removeNullFromArray(array $array): array
+    {
+        return array_filter($array, function ($value) {
+            return !is_null($value);
+        });
+    }
+}
+
+if (!function_exists('leftJoinKeysInArray')) {
+    function leftJoinKeysInArray(array $needle, array $haystack): array
+    {
+        return array_filter($needle, function ($key) use ($haystack) {
+            return !in_array($key, $haystack);
+        }, ARRAY_FILTER_USE_KEY);
+    }
+}
+
+if (!function_exists('paginate')) {
+    function paginate($items, $perPage = 15, $page = null, $options = [])
+    {
+        $page = $page ?: (Paginator::resolveCurrentPage() ?: 1);
+        $items = $items instanceof Collection ? $items : Collection::make($items);
+        return new LengthAwarePaginator(array_values($items->forPage($page, $perPage)->toArray()), $items->count(), $perPage, $page, $options);
+    }
+}
+
+if (!function_exists('mpdfclass')) {
+    function mpdfclass($config = [], $style = true)
+    {
+        return new MPDFClass($config, $style);
+    }
+}
+
+if (!function_exists('snappy')) {
+    function snappy($config = [], $type = "pdf")
+    {
+        return new WKHtmlToPDF($config, $type);
+    }
+}
+
+if (!function_exists('getDatosEncabezadoPdf')) {
+    function getDatosEncabezadoPdf()
+    {
+        $cabecera = array();
+        $cabecera["nombre_establecimiento"] = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 205")[0]->ValorTexto;
+        $cabecera["direccion"]              = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 206")[0]->ValorTexto;
+        $cabecera["telefono"]              = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 207")[0]->ValorTexto;
+        $cabecera["ruc"]                    = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 339")[0]->ValorTexto;
+        $cabecera["usuario"]                = optional(auth()->user())->FullName;
+        return (object) $cabecera;
+    }
+}
+
+if (!function_exists('establecimiento')){
+    function establecimiento(){
+        $parametros = Parametro::whereIn('IdParametro', [205, 206, 207,208, 339])->get();
+        $data['nombre'] = $parametros->where('IdParametro', 205)->first()->ValorTexto;
+        $data['direccion'] = $parametros->where('IdParametro', 206)->first()->ValorTexto;
+        $data['telefono'] = $parametros->where('IdParametro', 207)->first()->ValorTexto;
+        $data['ruc'] = $parametros->where('IdParametro', 339)->first()->ValorTexto;
+        $data['codigo'] = $parametros->where('IdParametro', 208)->first()->ValorTexto;
+        return (object) $data;
+    }
+}
+
+if (!function_exists('dateFormat')) {
+    function dateFormat($date, $format = 'd-m-Y')
+    {
+        return  $date ? Carbon::parse($date)->format($format) : $date;
+    }
+}
+
+if (!function_exists('moneyFormat')) {
+    function moneyFormat($precio)
+    {
+        $precio = (float) $precio;
+        return  $precio ? number_format($precio, 2) : $precio;
+    }
+}
+
+if (!function_exists('cajaDocNumeroFormat')) {
+    function cajaDocNumeroFormat($numero)
+    {
+        $numero = (int) $numero;
+        return  $numero ? str_pad($numero, 6, "0", STR_PAD_LEFT) : $numero;
+    }
+}
+
+if (!function_exists('perdiodohelper')) {
+    function perdiodohelper(array $resources)
+    {
+        return new PeriodoHelper($resources);;
+    }
+}
+
+if (!function_exists('auditStore')) {
+    function auditStore($tabla, $accion = 'Registrar', $id, $detalle, bool $showDetails = true, $userId = null)
+    {
+        if ($tabla instanceof Illuminate\Database\Eloquent\Model){
+            $tabla = $tabla->getTable();
+        }
+        return Auditoria::Registrar($userId ?? auth()->user()->IdEmpleado, $tabla, $accion, $id, $detalle, $showDetails);
+    }
+}
+
+if (!function_exists('dbNow')) {
+    function nowDB($format = null, $conn = null)
+    {
+        $conn = $conn ?? 'sqlsrv_sigh';
+        $datetime = \DB::connection($conn)->select('select CURRENT_TIMESTAMP as datetime')[0]->datetime;
+        $now =  \Carbon\Carbon::parse($datetime);
+
+        if ($format) {
+            return $now->format($format);
+        } else {
+            return $now;
+        }
+    }
+}
+
+function deviceName()
+{
+    // return 'browser';
+    // return request()->header('User-Agent');
+    $agent = new Agent();
+    // dd($agent->device(), $agent->platform(), $agent->browser());
+    return $agent->platform() . ' - ' . request()->ip();
+}
+
+if (!function_exists('auditoria')) {
+    function auditoria($Tabla, $IdRegistro, $Accion, $Observaciones = null, $IdListItem = null, $IdEmpleado = null, $NombrePc = null)
+    {
+        return CommonAuditoria::registrar($Tabla, $IdRegistro, $Accion, $Observaciones, $IdListItem, $IdEmpleado, $NombrePc);
+    }
+}
+
+function userId()
+{
+    return auth()->id();
+}
+
+function parametroClass()
+{
+    return Parametro::class;
+}
+
+function parametro($IdParametro, $attribute = 'ValorTexto')
+{
+    $parametro = Parametro::find($IdParametro);
+
+    if ($attribute) {
+        return $parametro ? $parametro->$attribute : null;
+    }
+    return $parametro;
+}
+
+if (!function_exists('commonExport')) {
+    function commonExport()
+    {
+        return new CommonExport();
+    }
+}
+
+if (!function_exists('formatMoney')) {
+    function formatMoney($value)
+    {
+        $value = $value ? number_format($value, 2, '.', '') : $value;
+        return (float)$value;
+    }
+}
+
+if (!function_exists('formatMoneyToLetter')) {
+    function formatMoneyToLetter($value)
+    {
+        //$value = formatMoney($value);
+        //remove decimal
+        $value = explode('.', $value);
+        $decimal = $value[1] ?? 0;
+        $value = $value[0];
+        $decimal = $decimal;
+        $f = new NumberFormatter("es", NumberFormatter::SPELLOUT);
+        //completed with 2 digits
+        $decimal = str_pad($decimal, 2, '0', STR_PAD_LEFT);
+        //upper case all letters
+        return strtoupper($f->format($value)) . " CON $decimal/100";
+    }
+}
+
+if (!function_exists('sunatMoney')) {
+    function sunatMoney($value)
+    {
+        /*$value = explode('.', $value);
+        $decimal = $value[1] ?? 0;
+        $value = $value[0];*/
+        //dd($value);
+        return number_format(round($value, 1, PHP_ROUND_HALF_UP), 2);
+    }
+}
+
+if (!function_exists('decimalToFractions')) {
+    function decimalToFractions($n, $tolerance = 1.e-6)
+    {
+        $h1 = 1;
+        $h2 = 0;
+        $k1 = 0;
+        $k2 = 1;
+        $b = 1 / $n;
+        do {
+            $b = 1 / $b;
+            $a = floor($b);
+            $aux = $h1;
+            $h1 = $a * $h1 + $h2;
+            $h2 = $aux;
+            $aux = $k1;
+            $k1 = $a * $k1 + $k2;
+            $k2 = $aux;
+            $b = $b - $a;
+        } while (abs($n - $h1 / $k1) > $n * $tolerance);
+
+        return "$h1/$k1";
+    }
+}
+
+
+if (!function_exists('htmlStyle')) {
+    function htmlStyle($array = [])
+    {
+        $styles = "";
+        foreach ($array as $key => $value) {
+            $styles .= "$key: $value; ";
+        }
+
+        return trim($styles);
+    }
+}

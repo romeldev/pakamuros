@@ -1,0 +1,129 @@
+export default {
+    namespaced: true,
+
+    state: {
+        medicos: [],
+        servicios: [],
+        especialidades: [],
+        diagnosticos: [],
+        ordenesDx: [],
+        subclasificacionesDx: [],
+        puntosOrdenesMedicas: [],
+        triajeValoresNormales: [],
+        tiposTerapias: [],
+        loadedData: false
+    },
+
+    getters: {
+
+    },
+
+    mutations: {
+        SET_DATA: (state, data) => {
+            state.medicos = data.medicos.map(medico => {
+                return {
+                    ...medico,
+                    value: medico.IdMedico,
+                    text: `${medico.ApellidoPaterno} ${medico.ApellidoMaterno} ${medico.Nombres}`
+                    // text: `${medico.ApellidoPaterno} ${medico.ApellidoMaterno} ${medico.Nombres} ${medico.Colegiatura? '('+medico.Colegiatura+')': ''}`
+                }
+            })
+
+            state.servicios = data.servicios.map(servicio => {
+                return {
+                    ...servicio,
+                    value: servicio.IdServicio,
+                    text: servicio.Nombre
+                }
+            })
+
+            // state.diagnosticos = data.diagnosticos.map(diagnostico => {
+            //     return {
+            //         ...diagnostico,
+            //         value: diagnostico.IdDiagnostico,
+            //         text: `${diagnostico.Codigo} - ${diagnostico.Descripcion}`
+            //     }
+            // })
+
+            state.ordenesDx = data.ordenesDx.map(ordenDx => {
+                return {
+                    ...ordenDx,
+                    value: ordenDx.IdOrdenDx,
+                    text: ordenDx.Descripcion,
+                }
+            })
+
+            state.subclasificacionesDx = data.subclasificacionesDx.map(subclasificacionDx => {
+                return {
+                    ...subclasificacionDx,
+                    value: subclasificacionDx.IdSubclasificacionDx,
+                    text: subclasificacionDx.Descripcion,
+                }
+            })
+
+            state.especialidades = data.especialidades.map(especialidad => {
+                return {
+                    ...especialidad,
+                    value: especialidad.IdEspecialidad,
+                    text: especialidad.Nombre,
+                }
+            })
+
+            state.puntosOrdenesMedicas = data.puntosOrdenesMedicas.map(punto => {
+                return {
+                    ...punto,
+                    value: punto.IdPuntoCarga,
+                    text: punto.Descripcion,
+                }
+            })
+
+
+            state.triajeValoresNormales = data.triajeValoresNormales
+
+            state.loadedData = true
+        },
+    },
+
+    actions: {
+        getData({commit, state}) {
+            if(state.loadedData) return false
+            return new Promise((resolve, reject) => {
+                axios.get('/repo/main/maestras')
+                .then( ({data}) => {
+                    commit('SET_DATA', data)
+                    resolve(data.data)
+                }, error => {
+                    console.error('getData', error.message)
+                    reject([])
+                })
+            })
+        },
+
+        medicosPorTipoServicio({commit, state}, IdTipoServicio) {
+            const IdServiciosPorTipo = state.servicios.filter(servicio => servicio.IdTipoServicio==2).map(servicio => servicio.IdServicio)
+
+            return state.medicos.filter(medico => {
+                return medico.Servicios.some( IdServicio => IdServiciosPorTipo.includes(IdServicio))
+            })
+        },
+
+        serviciosPorTipo({commit, state}, IdTipoServicio){
+            return state.servicios.filter(servicio => servicio.IdTipoServicio==IdTipoServicio)
+        },
+
+
+        medicosPorServicio({commit, state}, IdServicio) {
+            return state.medicos.filter(medico => {
+                return medico.Servicios.includes(IdServicio)
+            })
+        },
+
+        medicosPorEspecialidad({commit, state}, IdEspecialidad) {
+            return state.medicos
+            return state.medicos.filter(medico => {
+                return medico.Especialidades.includes(IdEspecialidad)
+            })
+        },
+
+    },
+}

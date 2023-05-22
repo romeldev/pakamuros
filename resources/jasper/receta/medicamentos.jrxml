@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="medicamentos" language="groovy" pageWidth="270" pageHeight="842" columnWidth="270" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="29b482ad-5197-47df-80f6-f3acc1c75516">
+	<property name="ireport.zoom" value="1.210000000000003"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<subDataset name="Indicaciones" uuid="d29aab6b-28fc-4564-8555-4eeb070cd6a3">
+		<queryString language="SQL">
+			<![CDATA[select
+Medicamentos.Nombre as Medicamento,
+Detalles.CantidadPedida as Cantidad,
+Detalles.Observaciones as Frecuencia,
+Dosis.NumeroDosis as Dosis,
+Vias.Descripcion as Via,
+Diagnosticos.CodigoCIE10 as DiagnosticoCodigo
+from SIGH..RecetaDetalle as Detalles
+left join SIGH..FactCatalogoBienesInsumos as Medicamentos on Medicamentos.IdProducto = Detalles.IdItem
+left join SIGH..RecetaViaAdministracion as Vias on Vias.IdViaAdministracion = Detalles.IdViaAdministracion
+left join SIGH..RecetaDosis as Dosis on Dosis.IdDosis = Detalles.IdDosisRecetada
+left join SIGH..Diagnosticos as Diagnosticos on Diagnosticos.IdDiagnostico = Detalles.IdDiagnostico
+where Detalles.IdReceta = 2846]]>
+		</queryString>
+		<field name="Medicamento" class="java.lang.String"/>
+		<field name="Cantidad" class="java.lang.Integer"/>
+		<field name="Frecuencia" class="java.lang.String"/>
+		<field name="Dosis" class="java.lang.String"/>
+		<field name="Via" class="java.lang.String"/>
+		<field name="DiagnosticoCodigo" class="java.lang.String"/>
+	</subDataset>
+	<parameter name="ID_RECETA" class="java.lang.String"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["C:\\laragon\\www\\sgh\\resources\\jasper\\receta\\"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select
+Receta.IdReceta,
+FORMAT(Receta.FechaVigencia, 'dd/MM/yyyy') as FechaVigencia,
+Atencion.IdCuentaAtencion as IdCuenta,
+
+rtrim(concat(
+MedicoEmpleado.ApellidoPaterno, ' ',
+MedicoEmpleado.ApellidoMaterno, ' ',
+MedicoEmpleado.Nombres)) as Medico,
+
+Paciente.NroHistoriaClinica as Historia,
+rtrim(concat(
+Paciente.ApellidoPaterno, ' ',
+Paciente.ApellidoMaterno, ' ',
+Paciente.PrimerNombre, ' ',
+Paciente.SegundoNombre, ' ',
+Paciente.TercerNombre)) as Paciente,
+Atencion.Edad,
+TipoEdad.Descripcion as EdadTipo,
+
+Servicio.Nombre as Servicio,
+Especialidad.Nombre as Especialidad,
+TipoServicio.Descripcion as TipoServicio,
+TipoFinanciamiento.Descripcion as TipoFinanciamiento,
+FORMAT(Cuenta.FechaApertura, 'dd/MM/yyyy') as FechaApertura,
+Cuenta.HoraApertura,
+Filiacion.AfiliacionDisa,
+Filiacion.AfiliacionTipoFormato,
+Filiacion.AfiliacionNroFormato
+from SIGH..RecetaCabecera as Receta
+left join SIGH..Atenciones as Atencion on Atencion.IdCuentaAtencion = Receta.IdCuentaAtencion
+left join SIGH..Pacientes as Paciente on Paciente.IdPaciente = Atencion.IdPaciente
+left join SIGH..TiposEdad as TipoEdad on TipoEdad.IdTipoEdad = Atencion.IdTipoEdad
+left join SIGH..Servicios as Servicio on Servicio.IdServicio = Receta.IdServicioReceta
+
+left join SIGH..Especialidades as Especialidad on Especialidad.IdEspecialidad = Servicio.IdEspecialidad
+left join SIGH..TiposServicio AS TipoServicio on TipoServicio.IdTipoServicio = Servicio.IdTipoServicio
+left join SIGH..TiposFinanciamiento AS TipoFinanciamiento on TipoFinanciamiento.IdTipoFinanciamiento = Atencion.IdFormaPago
+left join SIGH..FacturacionCuentasAtencion AS Cuenta on Cuenta.IdCuentaAtencion= Atencion.IdCuentaAtencion
+left join SIGH..AtencionesDatosAdicionales AS DatosAdicionales on DatosAdicionales.IdAtencion = Atencion.IdAtencion
+
+left join SIGH..Medicos as Medico on Medico.IdMedico = Receta.IdMedicoReceta
+left join SIGH..Empleados as MedicoEmpleado on MedicoEmpleado.IdEmpleado = Medico.IdEmpleado
+
+left join SIGH_EXTERNA..SisFiliaciones as Filiacion on Filiacion.IdSiaSis = DatosAdicionales.IdSiaSis
+where Receta.IdReceta = $P{ID_RECETA}]]>
+	</queryString>
+	<field name="IdReceta" class="java.lang.Integer"/>
+	<field name="FechaVigencia" class="java.lang.String"/>
+	<field name="IdCuenta" class="java.lang.Integer"/>
+	<field name="Medico" class="java.lang.String"/>
+	<field name="Historia" class="java.lang.Integer"/>
+	<field name="Paciente" class="java.lang.String"/>
+	<field name="Edad" class="java.lang.Integer"/>
+	<field name="EdadTipo" class="java.lang.String"/>
+	<field name="Servicio" class="java.lang.String"/>
+	<field name="Especialidad" class="java.lang.String"/>
+	<field name="TipoServicio" class="java.lang.String"/>
+	<field name="TipoFinanciamiento" class="java.lang.String"/>
+	<field name="FechaApertura" class="java.lang.String"/>
+	<field name="HoraApertura" class="java.lang.String"/>
+	<field name="AfiliacionDisa" class="java.lang.String"/>
+	<field name="AfiliacionTipoFormato" class="java.lang.String"/>
+	<field name="AfiliacionNroFormato" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="49" splitType="Stretch">
+			<subreport>
+				<reportElement x="2" y="0" width="203" height="41" uuid="d52f7a54-494c-40c3-b01a-40d1065df358"/>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "header.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement x="205" y="3" width="65" height="28" uuid="594d6aec-ec65-4287-ad74-d7d8031d2ef2"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[N° de Receta Médica]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="205" y="31" width="65" height="10" uuid="c8fc4bfc-acaf-4a7d-9203-6bc6e4886057"/>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{ID_RECETA}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="124" splitType="Stretch">
+			<staticText>
+				<reportElement x="205" y="27" width="30" height="10" uuid="474ac483-2eb5-4a55-8e7b-945c8b72ed0c"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Nº.H.C]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="205" y="39" width="30" height="10" uuid="7da179c2-a0bd-4c8f-8a72-52118ac0d9f2"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[CUENTA:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="167" y="39" width="35" height="10" uuid="ac54023a-4d94-4077-a713-cddc680532a1"/>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Edad}+" "+$F{EdadTipo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="27" width="43" height="10" uuid="4817d9ab-c8cd-4b81-887f-660aa594d8aa"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[PACIENTE:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="177" y="51" width="93" height="10" uuid="36112741-b833-4eb8-a86e-c9aba76ad84d"/>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Especialidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="235" y="39" width="35" height="10" uuid="1bc875e6-99db-4bac-bf09-ccecf81a2c8c"/>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{IdCuenta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="230" y="10" width="40" height="10" uuid="b9a3276a-5ffb-414f-8bb4-ddd3b3e97935"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{HoraApertura}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="51" y="15" width="70" height="10" uuid="85e10720-2d5d-4870-8799-9f18d5adec3a"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{FechaVigencia}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="51" y="0" width="138" height="13" uuid="e0960e4b-9b7a-4709-ac8c-6f82bccddc27"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RECETA MÉDICA]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="177" y="63" width="93" height="10" uuid="232b6f01-918b-4379-9281-f6b28aee3c5b"/>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Servicio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="51" y="27" width="151" height="10" uuid="8bd05bdf-97bc-406f-8b84-08799084e659"/>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Paciente}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="230" y="0" width="40" height="10" uuid="7a2f783a-0059-4b9d-8527-808949c99cae"/>
+				<box leftPadding="5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{FechaApertura}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="63" width="43" height="10" uuid="27688649-d89d-4af6-9fac-7e77963be09f"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[SERVICIO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="123" y="63" width="54" height="10" uuid="43f042fa-c1b4-45ee-b46a-5017d84c8c7c"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[CONSULTORIO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="137" y="39" width="30" height="10" uuid="bff6b5cc-4043-48f3-be5c-ffd36635d7cc"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[EDAD:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="51" y="39" width="70" height="10" uuid="7f6fe215-f976-4c62-9dc7-21646183d8c7"/>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TipoFinanciamiento}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="43" y="63" width="78" height="10" uuid="b4f34409-bb73-4afa-9340-ed98e8a008ec"/>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TipoServicio}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="39" width="51" height="10" uuid="25f2a70d-d643-40df-8298-d566219a1960"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[TIPO.FINANC:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="189" y="0" width="41" height="20" uuid="1d66cefd-b20c-4ac8-9fec-d67b8aed26e4"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Fecha/Hora de Atención:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="51" width="121" height="10" uuid="df3d17ba-c938-4955-8010-7d6a20489503"/>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{AfiliacionDisa}+" "+$F{AfiliacionTipoFormato}+" "+$F{AfiliacionNroFormato}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="15" width="43" height="10" uuid="e58993b4-0161-4d88-b98e-d9ee10dad719"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[F.Vigencia:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="123" y="51" width="54" height="10" uuid="b5f547ed-addd-49b3-b90e-04ab99abc3cf"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[ESPECIALIDAD:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="235" y="27" width="35" height="10" uuid="546461c4-2756-4519-9ffb-424fc9fb4fa4"/>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Historia}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="0" y="85" width="270" height="39" uuid="cfcacc0c-943e-4881-acd2-ff6c4fd446aa"/>
+				<subreportParameter name="ID_RECETA">
+					<subreportParameterExpression><![CDATA[$P{ID_RECETA}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "receta_diagnosticos.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="130">
+			<subreport>
+				<reportElement x="0" y="0" width="270" height="130" uuid="09197ce3-a27f-4913-8038-3f83847de663"/>
+				<subreportParameter name="ID_RECETA">
+					<subreportParameterExpression><![CDATA[$P{ID_RECETA}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "receta_medicamentos.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="80">
+			<textField isStretchWithOverflow="true">
+				<reportElement x="78" y="68" width="111" height="12" uuid="1b694d0c-2b3f-48f0-8538-7fcde52121c8"/>
+				<box leftPadding="0">
+					<topPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Medico}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

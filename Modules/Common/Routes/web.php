@@ -1,0 +1,37 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::prefix('common')->group(function() {
+    Route::get('/', 'CommonController@index');
+
+    Route::post('/terminal', 'TerminalController@index');
+
+    // RECETAS FARMACIA
+    Route::apiResource('/receta-servs', 'RecetaServController');
+    Route::get('/receta-servs/{recetaServ}/ticket', 'RecetaServController@ticket');
+
+    // RECETAS EXAMENES
+    Route::apiResource('/receta-farms', 'RecetaFarmController');
+    Route::get('/receta-farms/{recetaFarm}/ticket', 'RecetaFarmController@ticket');
+    Route::get('/receta-farms/{recetaFarm}/prescripcion', 'RecetaFarmController@prescripcion');
+
+
+    // INTERCONSULTAS
+    Route::get('/interconsultas/solicitudes', 'InterconsultaController@solicitudes');
+    Route::apiResource('/interconsultas', 'InterconsultaController');
+
+    Route::get('/interconsultas/{interconsulta}/print', 'InterconsultaController@print');
+    Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
+    Route::get('/interconsultas/especialidades/programadas', 'InterconsultaController@especialidadesProgramadas');
+    Route::get('/interconsultas/{interconsulta}/info', 'InterconsultaController@info');
+});

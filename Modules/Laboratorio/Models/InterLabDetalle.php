@@ -1,0 +1,30 @@
+<?php
+
+namespace Modules\Laboratorio\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class InterLabDetalle extends Model
+{
+    public $table = 'InterLabDetalle';
+    protected $dateFormat = 'd-m-Y H:i';
+
+    protected $fillable = [
+        'identificador',
+        'cptCodigo',
+        'cpt',
+        'DNI',
+        'FechaHoraResultado',
+        'Grupo',
+        'item',
+        'itemResultado',
+        'itemReferencia',
+        'itemMetodo',
+        'idEstado',
+        'und',
+    ];
+
+    protected $casts = [
+        'identificador' => 'integer',
+    ];
+}

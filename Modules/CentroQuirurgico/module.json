@@ -1,0 +1,13 @@
+{
+    "name": "CentroQuirurgico",
+    "alias": "centroquirurgico",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\CentroQuirurgico\\Providers\\CentroQuirurgicoServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
