@@ -1,0 +1,342 @@
+<?php
+
+namespace Modules\Caja\Models;
+
+use App\Models\Facturacion\HGJFacturacionElectronicaControl;
+use App\Models\Farmacia\FarmAlmacen;
+use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\OrdenServicioPago;
+use App\Models\Paciente;
+use App\User;
+use Illuminate\Support\Facades\DB;
+use Modules\Caja\Http\Resources\ComprobanteDocResource;
+
+class CajaComprobantePago extends ModelSIGH
+{
+    protected $table        = "CajaComprobantesPago";
+    protected $primaryKey   = "IdComprobantePago";
+    protected $dates        = ["FechaCobranza", "fechaEmision"];
+
+    protected $fillable     = [
+        "IdComprobantePago",
+        "NroSerie",
+        "NroDocumento",
+        "RazonSocial",
+        "RUC",
+        "SubTotal",
+        "IGV",
+        "Total",
+        "FechaCobranza",
+        "TipoCambio",
+        "Observaciones",
+        "IdTipoComprobante",
+        "IdCuentaAtencion",
+        "IdEstadoComprobante",
+        "IdGestionCaja",
+        "IdTipoPago",
+        "IdTipoOrden",
+        "Dctos",
+        "IdPaciente",
+        "IdCajero",
+        "idTurno",
+        "idCaja",
+        "idFormaPago",
+        "idFarmacia",
+        "Exoneraciones",
+        "Adelantos",
+        "idTipoFinanciamiento",
+        'fact_doc_id',
+        'idsis',
+        /*"fechaEmision",
+        "DNI",
+        "TieneCredito"*/
+    ];
+
+    protected $casts = [
+        'IdComprobantePago' => 'integer',
+        'SubTotal' => 'float',
+        'IGV' => 'float',
+        'Total' => 'float',
+        'TipoCambio' => 'float',
+        'IdTipoComprobante' => 'integer',
+        'IdCuentaAtencion' => 'integer',
+        'IdEstadoComprobante' => 'integer',
+        'IdGestionCaja' => 'integer',
+        'IdTipoPago' => 'integer',
+        'IdTipoOrden' => 'integer',
+        'Dctos' => 'float',
+        'IdPaciente' => 'integer',
+        'IdCajero' => 'integer',
+        'idTurno' => 'integer',
+        'idCaja' => 'integer',
+        'idFormaPago' => 'integer',
+        'idFarmacia' => 'integer',
+        'Exoneraciones' => 'float',
+        'Adelantos' => 'float',
+        'idTipoFinanciamiento' => 'integer',
+        'fechaEmision' => 'date',
+        'TieneCredito' => 'boolean',
+    ];
+
+    public function scopeWhereSerie($query, $serie)
+    {
+        return $query->where('NroSerie', $serie);
+    }
+
+    public function scopeWhereSeries($query, array $series)
+    {
+        return $query->whereIn('NroSerie', $series);
+    }
+
+    public function scopeWhereNroDocumento($query, int $numero)
+    {
+        $numero = str_pad($numero, 6, '0', STR_PAD_LEFT);
+        return $query->where('NroDocumento', $numero);
+    }
+
+    public static function detalleComprobante($serie, $correlativo)
+    {
+        return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion @NroSerie = '$serie', @NroDocumento='$correlativo';");
+    }
+    public static function detalleComprobanteFarmacia($serie, $correlativo)
+    {
+        return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$serie', @NroDocumento='$correlativo';");
+    }
+
+    public function setNroDocumentoAttribute($value)
+    {
+        $this->attributes['NroDocumento'] = str_pad($value, 6, '0', STR_PAD_LEFT);
+    }
+
+    public function getTipDocAttribute($value)
+    {
+        return optional($this->factIdenDoc)->name ?? (strlen(trim($value)) == 11 ? 'RUC' : 'DNI');
+    }
+
+    public function getNumDocRawAttribute($value)
+    {
+        return $this->attributes["RUC"];
+    }
+
+    public function getRUCAttribute($value)
+    {
+        return strlen(trim($value)) == 11 ? trim($value) : null;
+    }
+
+    public function getDNIAttribute()
+    {
+        $value = $this->attributes["RUC"];
+        return strlen(trim($value)) == 8 ? trim($value) : null;
+    }
+
+    public function getfechaEmisionAttribute($value)
+    {
+        return $this->FechaCobranza;
+    }
+
+    public function getNotaCreditoResponseAttribute()
+    {
+
+        $factControl = $this->facturacionElectronicaAnulada;
+        if ($factControl && $factControl->respuesta && $factControl->respuesta->success) {
+            return $factControl->respuesta;
+        }
+        return null;
+    }
+
+    public function getUrlEmisionFactControlAttribute()
+    {
+        $configuracion      = app('config')->get('facturacion');
+        $url = $configuracion['url'];
+        //dd($this);
+        $factControl = $this->facturacionElectronicaEmitida;
+        if ($factControl && $factControl->respuesta) {
+            $respuesta = $factControl->respuesta;
+            if ($respuesta->success) {
+                return $url . "print/document/{$respuesta->data->external_id}";
+            }
+        }
+
+        return null;
+    }
+
+    public function getUrlAnulacionFactControlAttribute()
+    {
+        $resp = $this->notaCreditoResponse;
+        if ($resp) {
+            $url = $resp->url;
+            return $url . "print/document/{$resp->data->external_id}";
+        }
+
+        return null;
+    }
+
+    public function getNumeroNotaCreditoAttribute()
+    {
+        $resp = $this->notaCreditoResponse;
+        if ($resp) {
+            return $resp->data->number;
+        }
+
+        return null;
+    }
+
+    public function getFileNameNotaCreditoAttribute()
+    {
+        $resp = $this->notaCreditoResponse;
+        if ($resp) {
+            return $resp->data->filename;
+        }
+
+        return null;
+    }
+
+    public function getTipoComprobanteTextAttribute()
+    {
+        //uppercase
+        $tipo = trim(strtoupper($this->tipoComprobante->Descripcion));
+        if (str_contains($tipo, "TICKET")) {
+            $tipo = "BOLETA ELECTRONICA";
+        } else {
+            $tipo .= " ELECTRONICA";
+        }
+        return $tipo;
+    }
+
+    public function facturacionElectronicaEmitida()
+    {
+        return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago')->where('tipo_operacion', 1);
+    }
+    public function facturacionElectronicaAnulada()
+    {
+        return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago')->where('tipo_operacion', 2);
+    }
+
+    public function paciente()
+    {
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
+    }
+
+    public function farmacia()
+    {
+        return $this->belongsTo(FarmAlmacen::class, 'idFarmacia', 'idAlmacen');
+    }
+
+    public function tipoOrden()
+    {
+        return $this->belongsTo(CajaTipoOrden::class, 'IdTipoOrden', 'IdTipoOrden');
+    }
+
+    public function turno()
+    {
+        return $this->belongsTo(CajaTurno::class, 'idTurno', 'IdTurno');
+    }
+
+    public function caja()
+    {
+        return $this->belongsTo(Caja::class, 'idCaja', 'IdCaja');
+    }
+
+    public function cajero()
+    {
+        return $this->belongsTo(User::class, 'IdCajero', 'IdEmpleado');
+    }
+
+    public function formaPago()
+    {
+        return $this->belongsTo(TipoFinanciamiento::class, 'idFormaPago', 'IdTipoFinanciamiento');
+    }
+
+    public function estadoComprobante()
+    {
+        return $this->belongsTo(CajaEstadoComprobante::class, 'IdEstadoComprobante', 'IdEstadoComprobante');
+    }
+
+    public function tipoComprobante()
+    {
+        return $this->belongsTo(TipoComprobante::class, 'IdTipoComprobante', 'IdTipoComprobante');
+    }
+
+    public function ordenServicioPago()
+    {
+        return $this->hasOne(OrdenServicioPago::class, 'idComprobantePago', 'IdComprobantePago');
+    }
+
+    public function factIdenDoc()
+    {
+        return $this->belongsTo(FactIdenDoc::class, 'fact_doc_id');
+    }
+
+    public function getTicket($format = 80, $height = null)
+    {
+        // boost the memory limit if it's low ;)
+        ini_set('memory_limit', '256M');
+        $init_height = 200;
+        $config = [
+            'format' => [$format, $init_height],
+            'margin_left' => 3,
+            'margin_right' => 4,
+            'margin_top' => 0,
+            'margin_bottom' => 0,
+        ];
+        if ($height) {
+            $config['format'] = [$format, $height];
+            $pdf = mpdfclass($config);
+        } else {
+            $pdf = mpdfclass($config);
+        }
+        // retrieve data from model or just static date
+        $data['document'] = $this;
+        //dd($this->Total);
+        //return view("caja::pdf.ticket", $data);
+        $pdf->loadView("caja::pdf.ticket", $data);
+        $pageTotal = optional($pdf->getMpdf())->page;
+        //change height of page
+        if ($pageTotal > 1) {
+            if ($height) {
+                $init_height = $height;
+            }
+            $new_height = ($init_height * ($pageTotal - 1))  + optional($pdf->getMpdf())->y;
+            $this->getTicket($format, $new_height);
+        }
+        return $pdf->stream('COMPROBANTE DE PAGO.pdf');
+    }
+
+    public function detallesPorServicios()
+    {
+        return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion @NroSerie = '$this->NroSerie', @NroDocumento='$this->NroDocumento';");
+    }
+    public function detallesPorProductos()
+    {
+        return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$this->NroSerie', @NroDocumento='$this->NroDocumento';");
+    }
+
+    public function getDetalles()
+    {
+        $detalles = [];
+        $detalles = array_merge($detalles, $this->detallesPorServicios());
+        $detalles = array_merge($detalles, $this->detallesPorProductos());
+        return $detalles;
+    }
+
+    public function getQRInformation()
+    {
+        $paciente = needle($this->paciente);
+        $qr = [
+            'serie' => $this->NroSerie,
+            'numero' =>  trim($this->NroDocumento),
+            'fecha' => $this->FechaEmision->format('d-m-Y'),
+            'hora' => $this->FechaEmision->format('H:i'),
+            'monto' => sunatMoney($this->Total),
+            'tipo' => trim($this->tipoComprobante->Descripcion),
+            'razonSocial' => isset($this->paciente) ? $paciente->FullName : $this->RazonSocial,
+            'dni' => isset($this->paciente) ? $paciente->NroDocumento : $this->attributes["RUC"],
+        ];
+        return implode('|', $qr);
+    }
+
+    public function toResource()
+    {
+        return (new ComprobanteDocResource($this))->toArray(null);
+    }
+}

@@ -1,0 +1,25 @@
+<template>
+    <div>
+        <ResourceList ref="resourceList" @click:crud="$refs.resourceForm.openForm($event)"/>
+        <ResourceForm ref="resourceForm" @submited="$refs.resourceList.updateItem($event)"/>
+    </div>
+</template>
+
+<script>
+import ResourceForm from './EstanciaForm.vue'
+import ResourceList from './EstanciaList.vue'
+
+export default {
+
+    components: {
+        ResourceForm,
+        ResourceList,
+    },
+
+    methods: {
+        // getData() {
+        //     this.$refs.resourceList.getData()
+        // }
+    }
+}
+</script>

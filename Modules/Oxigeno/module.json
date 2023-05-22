@@ -1,0 +1,13 @@
+{
+    "name": "Oxigeno",
+    "alias": "oxigeno",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Oxigeno\\Providers\\OxigenoServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

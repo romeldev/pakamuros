@@ -1,0 +1,58 @@
+<?php
+
+namespace Modules\Caja\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class ComprobanteDocResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        $paciente = needle($this->paciente);
+        $farmacia = needle($this->farmacia);
+       // dd($this->turno);
+        return [
+            'IdComprobantePago' => $this->IdComprobantePago,
+            'NroSerie' => $this->NroSerie,
+            'NroDocumento' => $this->NroDocumento,
+            'RazonSocial' => $this->RazonSocial,
+            'idTurno' => $this->idTurno,
+            'cajaTurno_text' => $this->turno->Descripcion,
+            'idCaja' => $this->idCaja,
+            'caja_text' => $this->caja->Descripcion,
+            'IdCajero' => $this->IdCajero,
+            'cajero_text' => $this->cajero->FullName,
+            'idFormaPago' => $this->idFormaPago,
+            'formaPago_text' => $this->formaPago->Descripcion,
+            'paciente_text' => $paciente->FullName,
+            'NroHistoriaClinica' => $paciente->NroHistoriaClinica,
+            'FechaCobranza' => $this->FechaCobranza->format('d-m-Y H:i'),
+            'IdCuentaAtencion' => $this->IdCuentaAtencion,
+            'IdEstadoComprobante' => $this->IdEstadoComprobante,
+            'estadoComprobante_text' => $this->estadoComprobante->Descripcion,
+            'IdTipoOrden' => $this->IdTipoOrden,
+            'tipoOrden_text' => $this->tipoOrden->Descripcion,
+            'IdTipoComprobante' => $this->IdTipoComprobante,
+            'tipoComprobante_text' => $this->tipoComprobante->Descripcion,
+            'idFarmacia' => $this->idFarmacia,
+            'farmacia_text' => $farmacia->descripcion,
+            'SubTotal' => formatMoney($this->SubTotal),
+            'IGV' => formatMoney($this->IGV),
+            'Adelantos' => formatMoney($this->Adelantos),
+            'Exoneraciones' => formatMoney($this->Exoneraciones),
+            'Total' => formatMoney($this->Total),
+            'UrlEmisionFactControl' => $this->UrlEmisionFactControl,
+            'NotaCreditoUrl' => $this->UrlAnulacionFactControl,
+            'NotaCreditoNumero' => $this->NumeroNotaCredito,
+            'NotaCreditoFilename' => $this->FileNameNotaCredito,
+            //'Total' => sunatMoney($this->Total),
+        ];
+        return parent::toArray($request);
+    }
+}

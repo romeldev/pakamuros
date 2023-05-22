@@ -1,0 +1,98 @@
+<?php
+
+namespace Modules\ConsultaExterna\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
+use Modules\Emergencia\Http\Resources\PacienteShowResource;
+
+use Modules\Common\Http\Resources\RecetaFarmResource;
+use Modules\Common\Http\Resources\RecetaServResource;
+
+class AtencionShowResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'IdAtencion' => $this->IdAtencion,
+            'IdPaciente' => $this->IdPaciente,
+            'IdCuenta' => $this->IdCuenta,
+            'IdTipoServicio' => $this->IdTipoServicio,
+            'IdOrigenAtencion' => $this->IdOrigenAtencion,
+            'IdServicioIngreso' => $this->IdServicioIngreso,
+            'FechaHoraIngreso' => $this->FechaHoraIngreso,
+            'IdMedicoIngreso' => $this->IdMedicoIngreso,
+            'Edad' => $this->Edad,
+            'IdTipoEdad' => $this->IdTipoEdad,
+            'IdCamaIngreso' => $this->IdCamaIngreso,
+            'IdTipoGravedad' => $this->IdTipoGravedad,
+            'RecienNacido' => $this->DatosAdicionales->RecienNacido,
+            'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
+            'EdadText' => $this->EdadText,
+
+            // FINANCIAMIENTO
+            'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+            'IdTipoFinanciamiento' => $this->idTipoFinanciamiento,
+            'IdFormaPago' => $this->IdFormaPago,
+            'CodigoPrestacion' => $this->DatosAdicionales->FuaCodigoPrestacion,
+            'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
+            'CodigoEstablAdscripcion' => null,
+
+            // REFERENCIA
+            'IdTipoReferenciaOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen,
+            'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
+            'IdEstablecimientoOrigen' => $this->DatosAdicionales->IdEstablecimientoOrigen,
+
+            // Control
+            'IdEspecialidad' => $this->IdEspecialidadMedico,
+            'EsObservacionEmergencia' => $this->ServicioIngreso->EsObservacionEmergencia,
+
+            // Causas externas de morvilidad
+            'IdCausaExternaMorbilidad' => $this->AtencionEmergencia->IdCausaExternaMorbilidad,
+            'IdLugarEvento' => $this->AtencionEmergencia->IdLugarEvento,
+            'IdTipoEvento' => $this->AtencionEmergencia->IdTipoEvento,
+            'IdSeguridad' => $this->AtencionEmergencia->IdSeguridad,
+            'IdRelacionAgresorVictima' => $this->AtencionEmergencia->IdRelacionAgresorVictima,
+            'IdClaseAccidente' => $this->AtencionEmergencia->IdClaseAccidente,
+            'IdTipoVehiculo' => $this->AtencionEmergencia->IdTipoVehiculo,
+            'IdTipoTransporte' => $this->AtencionEmergencia->IdTipoTransporte,
+            'IdUbicacionLesionado' => $this->AtencionEmergencia->IdUbicacionLesionado,
+            'IdPosicionLesionadoALAB' => $this->AtencionEmergencia->IdPosicionLesionadoALAB,
+            'IdGrupoOcupacionalALAB' => $this->AtencionEmergencia->IdGrupoOcupacionalALAB,
+            'IdTipoAgenteAGAN' => $this->AtencionEmergencia->IdTipoAgenteAGAN,
+
+            'CausaExternaMorbilidad' => $this->AtencionEmergencia->CausaExternaMorbilidad->Descripcion,
+
+            // RELACIONES
+            'TipoServicio' => $this->TipoServicio->Descripcion,
+            'Origen' => $this->origen->Descripcion,
+            'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+            'MedicoIngreso' => needle($this->medicoIngreso->empleado)->ApellidosNombres,
+            'Gravedad' => $this->gravedad->Descripcion,
+            'EstablecimientoOrigen' => $this->DatosAdicionales->EstablecimientoOrigen->Nombre,
+            'FuenteFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,
+            'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
+            'TipoReferenciaOrigen' => $this->DatosAdicionales->TipoReferenciaOrigen->Descripcion,
+            'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+
+            'IdEspecialidadIngreso' => $this->ServicioIngreso->IdEspecialidad,
+
+            'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
+            'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
+
+            'Paciente' => new PacienteShowResource($this->Paciente),
+
+            'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
+
+            'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),
+
+            'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
+        ];
+    }
+}

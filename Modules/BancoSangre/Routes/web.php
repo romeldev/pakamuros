@@ -1,0 +1,62 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
+    Route::get('common', 'CommonController@index');
+
+
+    Route::get('records', 'BancoSangreController@index');
+    Route::get('resources', 'BancoSangreController@resources');
+
+    Route::prefix('donacion')->group(function () {
+
+        Route::prefix('seleccion')->group(function () {
+
+            Route::get('print/{solicitud}', 'SolicitudDonacionController@print');
+            Route::get('filter', 'SolicitudDonacionController@filter');
+            Route::get('records', 'SolicitudDonacionController@records');
+            Route::post('/', 'SolicitudDonacionController@store');
+            Route::put('/{solicitud}', 'SolicitudDonacionController@edit');
+        });
+        Route::prefix('examenfisico')->group(function () {
+
+            Route::post('/', 'ExamenFisicoController@store');
+            Route::put('/{examen}', 'ExamenFisicoController@edit');
+        });
+        Route::prefix('examen-pre-donacion')->group(function () {
+
+            Route::post('/', 'ExamenPreDonacionController@store');
+            Route::put('/{examen}', 'ExamenPreDonacionController@edit');
+        });
+        Route::prefix('cuestionario')->group(function () {
+
+            Route::post('/', 'ProtocoloSeleccionController@store');
+            Route::put('/{solicitud}', 'ProtocoloSeleccionController@edit');
+        });
+        Route::prefix('protocolo/part-4')->group(function () {
+
+            Route::post('/', 'CuestEntrevController@store');
+            Route::put('/{solicitud}', 'CuestEntrevController@edit');
+        });
+        //Postulante Resources
+        Route::prefix('postulante')->group(function () {
+
+            Route::get('by_postulante_id/{postulanteId}', 'PostulanteController@showByPacienteId');
+        });
+
+        Route::prefix('precalificacion')->group(function () {
+            Route::post('/', 'PrecalificacionController@store');
+            Route::put('/{precalificacion}', 'PrecalificacionController@edit');
+        });
+    });
+});

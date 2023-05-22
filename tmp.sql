@@ -1,0 +1,1 @@
+[  {    "medicamento": "paracetamol",    "cantidad": "500ml",    "frecuencia": "1tab cada 8 horas",    "duracion": "3 dias"  },  {    "medicamento": "amoxicilina",    "cantidad": "800ml",    "frecuencia": "1tab cada 12 horas",    "duracion": "5 dias"  },  {    "medicamento": "omeprazol",    "cantidad": "20mg",    "frecuencia": "1tab en ayunas",    "duracion": "5 dias"  }]

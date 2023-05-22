@@ -1,0 +1,40 @@
+<?php
+
+namespace Modules\Hospitalizacion\Entities;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
+
+class CamaMovimiento extends Model
+{
+    protected $connection = 'sqlsrv_sigh';
+    protected $table = "camasMovimientos";
+    protected $primaryKey = "idMovimiento";
+    public $timestamps = false;
+    public $incrementing = true;
+    protected $fillable = [
+        "idCama",
+        "idServicio",
+        "FechaIngreso",
+        "FechaSalida"
+    ];
+
+    protected $casts = [
+        'idMovimiento'              => 'integer',
+        'idCama'                    => 'integer',
+        'idServicio'                => 'boolean',
+        'FechaIngreso'              => 'date',
+        'FechaSalida'               => 'date',
+    ];
+
+    public function cama()
+    {
+        return $this->belongsTo(Cama::class, 'IdCama', 'idCama');
+    }
+
+    public static function registrar($data)
+    {
+         $camaMovimiento = CamaMovimiento::create($data);
+         return $camaMovimiento;
+    }
+}

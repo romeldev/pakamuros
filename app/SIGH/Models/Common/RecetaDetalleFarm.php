@@ -1,0 +1,56 @@
+<?php
+
+namespace App\SIGH\Models\Common;
+
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Maestra\RecetaDosis;
+use App\SIGH\Models\Maestra\RecetaFrecuencia;
+use App\SIGH\Models\Maestra\RecetaVia;
+use Modules\Enfermeria\Models\KardexDetalle;
+use Modules\Enfermeria\Models\KardexRegistro;
+
+class RecetaDetalleFarm extends RecetaDetalle {
+
+    public function getFrecuenciaAttribute()
+    {
+        return $this->observaciones;
+    }
+
+    public function setFrecuenciaAttribute($value)
+    {
+        return $this->attributes['observaciones'] = $value;
+    }
+
+    public function receta()
+    {
+        return $this->belongsTo(RecetaFarm::class, 'idReceta', 'idReceta');
+    }
+
+    public function item()
+    {
+        return $this->belongsTo(CatalogoBienInsumo::class, 'idItem', 'IdProducto');
+    }
+
+    public function via()
+    {
+        return $this->belongsTo(RecetaVia::class, 'IdViaAdministracion', 'IdViaAdministracion')->withDefault();
+    }
+
+    public function dosis()
+    {
+        return $this->belongsTo(RecetaDosis::class, 'idDosisRecetada', 'idDosis')->withDefault();
+    }
+
+    public function frecuencia()
+    {
+        return $this->belongsTo(RecetaFrecuencia::class, 'IdFrecuencia', 'IdFrecuencia')->withDefault();
+    }
+
+    public function kardexRegistros()
+    {
+        return $this->hasMany(KardexRegistro::class,
+            ['IdRecurso', 'IdItem'],
+            ['idReceta', 'idItem'],
+        )->where('TipoRecurso', 'RecetaDetalleFarm');
+    }
+}

@@ -1,0 +1,114 @@
+<?php
+
+namespace Modules\Enfermeria\Http\Controllers;
+
+use App\SIGH\Models\Common\RecetaFarm;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Modules\Enfermeria\Http\Resources\KardexResource;
+use Modules\Enfermeria\Http\Requests\KardexRequest;
+use Modules\Enfermeria\Http\Resources\KardexShowResource;
+use Modules\Enfermeria\Http\Resources\RecetaKardexResource;
+use Modules\Enfermeria\Models\Kardex;
+
+class KardexController extends Controller
+{
+    public function index(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdAtencion' => 'required|integer',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = Kardex::where('IdAtencion', $request->IdAtencion)
+            ->with(['Empleado', 'Estancia.Servicio'])
+            ->orderBy('FechaApertura', 'desc')
+            ->get();
+
+        return KardexResource::collection($data);
+    }
+
+    public function store(KardexRequest $request)
+    {
+        DB::connection()->beginTransaction();
+        try {
+            $kardex = (new Kardex())->saveData($request);
+            $kardex->load('Estancia');
+            // return new KardexResource($kardex);
+            DB::connection()->commit();
+            return new KardexResource($kardex);
+        } catch (\Exception $e) {
+            DB::connection()->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function show(Kardex $kardex)
+    {
+        return new KardexShowResource($kardex);
+    }
+
+    public function update(KardexRequest $request, Kardex $kardex)
+    {
+        DB::connection()->beginTransaction();
+        try {
+            $kardex->saveData($request);
+            $kardex->load('Estancia');
+            // return new KardexResource($kardex);
+            DB::connection()->commit();
+            return new KardexResource($kardex);
+        } catch (\Exception $e) {
+            DB::connection()->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function destroy(Kardex $kardex)
+    {
+        DB::connection()->beginTransaction();
+        try {
+            $deleted = $kardex->deleteData();
+            // return response()->json([ 'deleted' => $deleted ]);
+            DB::connection()->commit();
+            return response()->json([ 'deleted' => $deleted ]);
+        } catch (\Exception $e) {
+            DB::connection()->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function recetas(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdAtencion' => 'required|integer',
+            'FechaInicio' => 'required|date',
+            'FechaFin' => 'required|date',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $FechaInicio = Carbon::parse($request->FechaInicio);
+        $FechaFin = Carbon::parse($request->FechaFin);
+
+
+        $data = RecetaFarm::whereHas('Atencion', function($q) use($request) {
+            return $q->where('IdAtencion', $request->IdAtencion);
+        })
+        ->with([
+            'Detalles.Item',
+            'Detalles.Via',
+            'Detalles.Dosis',
+            'Detalles.KardexRegistros',
+            'Medico.Empleado',
+        ])
+        ->where('FechaReceta', '>=', $FechaInicio->format('d-m-Y H:i'))
+        ->where('FechaReceta', '<=', $FechaFin->format('d-m-Y H:i'))
+        ->orderBy('FechaReceta')
+        ->get()
+        ;
+
+        return RecetaKardexResource::collection($data);
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Laboratorio",
+    "alias": "laboratorio",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Laboratorio\\Providers\\LaboratorioServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

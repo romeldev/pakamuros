@@ -1,0 +1,13 @@
+{
+    "name": "Enfermeria",
+    "alias": "enfermeria",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Enfermeria\\Providers\\EnfermeriaServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

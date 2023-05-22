@@ -1,0 +1,30 @@
+export default {
+    icon: "mdi-shield-account-outline",
+    clave: "SOP",
+    title: "Soporte",
+    items: [
+        {
+            icon: "mdi-calendar",
+            title: "Reprog. citas",
+            to: { name: "soporte.reprogramacion" },
+            clave: "SORC",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "Corregir SIS",
+            to: { name: "mantenimiento-asegurado" },
+            clave: "SOSIS",
+        },
+        {
+            icon: "mdi-account-voice",
+            title: "Solicitudes",
+            to: { name: "soporte.solicitud" },
+            clave: "SOSOL",
+        },
+        {
+            icon: "mdi-printer-wireless",
+            title: "Printers",
+            to: { name: "soporte.impresoras" }
+        },
+    ],
+};

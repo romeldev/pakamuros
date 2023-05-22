@@ -1,0 +1,28 @@
+// Fonts
+@import '../fonts/nunito.css';
+//@import url('https://fonts.googleapis.com/css?family=Nunito');
+
+//Vuetify
+@import '../fonts/roboto.css';
+//@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+
+// Variables
+@import 'variables';
+@import 'fix';
+@import 'svg_styles.css';
+
+// Bootstrap
+@import '~bootstrap/scss/bootstrap';
+//@import '~vuetify/dist/vuetify.css';
+//materialDesing
+@import '~@mdi/font/scss/materialdesignicons.scss';
+//fontawesome
+@import '~@fortawesome/fontawesome-free/scss/fontawesome.scss';
+@import '~@fortawesome/fontawesome-free/scss/solid.scss';
+@import '~@fortawesome/fontawesome-free/scss/brands.scss';
+@import '~@fortawesome/fontawesome-free/scss/regular.scss';
+//Toastr
+@import "~toastr";
+//Toastify
+@import "~toastify-js/src/toastify.css";
+@import "~chart.js/dist/Chart.css";
