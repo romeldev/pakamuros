@@ -23,15 +23,24 @@ class ExamenPreDonacion extends ModelBase
     ];
 
     protected $casts = [
-        'tomo_prueba_id' => 'integer',
-        'valido_prueba_id' => 'integer',
-        'gruposanguineo_id' => 'integer',
-        'fenotipo_id' => 'integer',
-        'solicitud_id' => 'integer',
+        'tomo_prueba_id'     => 'integer',
+        'valido_prueba_id'   => 'integer',
+        'gruposanguineo_id'  => 'integer',
+        'fenotipo_id'        => 'integer',
+        'solicitud_id'       => 'integer',
+        'hematocrito'        => 'float',
+        'hemoglobina'        => 'float',
+        'titulacion'         => 'float',
+        'score'              => 'float',
     ];
 
     public function solicitud()
     {
         return $this->belongsTo(Solicitud::class);
+    }
+
+    public function fenotipo()
+    {
+        return $this->belongsTo(Fenotipo::class);
     }
 }

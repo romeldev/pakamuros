@@ -4,6 +4,7 @@
     {{-- DATOS GENERALES --}}
     @php
         $post_paciente = $solicitud->postulante;
+        $examPreDon = optional($solicitud->examenPreDonacion);
     @endphp
 
     {{-- Cabecera del reporte --}}
@@ -26,10 +27,10 @@
                 N° POSTULANTE:
             </td>
             <td>
-                {{str_pad($solicitud->codigoPostulante, 7, '0', STR_PAD_LEFT)  }}
+                {{ str_pad($solicitud->codigoPostulante, 7, '0', STR_PAD_LEFT) }}
             </td>
             <td rowspan="2">
-                HEMATOCRITO:
+                HEMATOCRITO: {{ $examPreDon->hematocrito }}
             </td>
         </tr>
         <tr>
@@ -37,7 +38,7 @@
                 CÓDIGO DONANTE:
             </td>
             <td>
-                {{str_pad($solicitud->codigoDonante, 7, '0', STR_PAD_LEFT)  }}
+                {{ str_pad($solicitud->codigoDonante, 7, '0', STR_PAD_LEFT) }}
             </td>
         </tr>
         <tr>
@@ -48,7 +49,8 @@
                 {{ $post_paciente->NroDocumento }}
             </td>
             <td rowspan="2">
-                G.S Y R.H FENOTIPO
+                G.S Y R.H FENOTIPO:
+                {{ implode(' ', [$examPreDon->grupo_sanguineo, $examPreDon->factor_rh, optional(optional($examPreDon)->fenotipo)->nombre]) }}
             </td>
         </tr>
         <tr>
