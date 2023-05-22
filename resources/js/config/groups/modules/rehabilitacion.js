@@ -1,13 +1,13 @@
 export default {
-    icon: "mdi-cube",
-    clave: "SI",
+    icon: "img-rehabilitacion",
+    clave: "RE",
     title: "Rehabilitación",
     items: [
         {
             icon: "mdi-file",
-            title: "Terapias",
-            to: { name: "externa.terapias" },
-            clave: "Fua",
+            title: "Ordenes Terapia",
+            to: { name: "rehabilitacion.ordenes-terapias" },
+            clave: "OrdenTerapia",
         },
     ],
 };

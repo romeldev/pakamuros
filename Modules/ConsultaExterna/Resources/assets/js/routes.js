@@ -73,9 +73,4 @@ export default [
             },
         ],
     },
-    {
-        path: "/spa/externa/terapias-ordenes",
-        name: "externa.terapias",
-        component: require('@moduleCE/views/terapias-ordenes').default,
-    },
 ];

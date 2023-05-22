@@ -167,7 +167,7 @@ export default {
 
         fetchTerapias({ state, dispatch, commit }) {
             return new Promise((resolve, reject) => {
-                axios.get(`/externa/terapias-ordenes?IdAtencion=${state.IdAtencion}`)
+                axios.get(`/rehabilitacion/ordenes-terapias?IdAtencion=${state.IdAtencion}`)
                 .then( ({data}) => {
                     commit('SET_TERAPIAS', data.data)
                     resolve(data.data)

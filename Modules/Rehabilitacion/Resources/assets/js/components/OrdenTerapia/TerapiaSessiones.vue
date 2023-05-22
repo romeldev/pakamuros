@@ -1,0 +1,274 @@
+<template>
+    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+        <v-card :loading="loading">
+            <v-card-title>
+                <v-icon left v-if="icon">{{icon}}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <v-col cols="12" md="6">
+                        <v-row no-gutters>
+                            <v-col cols="12">
+                                <v-alert text color="info" style="margin-bottom: 0px;">
+                                    <b>{{ form.Terapia }}</b> ({{ form.IdOrdenTerapia }})
+                                </v-alert>
+                            </v-col>
+
+                            <v-col cols="12">
+                                <b>F.Registro:</b> {{ form.Fecha? $moment(form.Fecha).format('DD/MM/YYYY HH:mm A'): '' }} <br>
+                            </v-col>
+                            <v-col cols="12">
+                                <b>Paciente:</b> {{ form.Info.Paciente?.ApellidosNombres }} <br>
+                            </v-col>
+                            <v-col cols="12">
+                                <b>Medico:</b> {{ form.Medico }} <br>
+                            </v-col>
+                            <v-col cols="12" sm="6">
+                                <b>Frecuencia:</b> {{ form.Frecuencia }} <br>
+                            </v-col>
+                            <v-col cols="12" sm="6">
+                                <b>Progreso:</b> {{ form.Sesiones.length }}/{{ form.Cantidad}} <br>
+                            </v-col>
+
+                            <v-col cols="12">
+                                <b>Diagnósticos:</b> <br>
+                                <ul style="list-style:none; padding-left: 0;">
+                                    <li v-for="(item, key) in form.Info.Diagnosticos" :key="key">
+                                        <b>{{ item.CodigoDiagnostico }}:</b> {{ item.Descripcion }}
+                                    </li>
+                                </ul>
+                            </v-col>
+
+                            <v-col cols="12">
+                                <b>Procedimientos:</b> <br>
+                                <ul style="list-style:none; padding-left: 0;">
+                                    <li v-for="(item, key) in form.Procedimientos" :key="key">
+                                        <b>{{ item.Codigo }}:</b> {{ item.Descripcion }}
+                                        <span v-if="item.Indicaciones">
+                                            <br>
+                                            <i v-html="formatIndicaciones(item.Indicaciones)"></i>
+                                        </span>
+                                    </li>
+                                </ul>
+                            </v-col>
+
+                            <v-col cols="12">
+                                <b>Indicaciones:</b> <br>
+                                {{ form.Indicaciones }}
+                            </v-col>
+                        </v-row>
+                    </v-col>
+                    <v-col cols="12" md="6">
+                        <v-row>
+                            <!-- Estado -->
+                            <v-col cols="6">
+                                <v-select dense outlined
+                                    :items="tiposEstados"
+                                    label="Estado"
+                                    v-model="form.Estado"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Estado')"
+                                    :error-messages="form.errors.get('Estado')"
+                                ></v-select>
+                            </v-col>
+
+                            <!-- Evolucion -->
+                            <v-col cols="6">
+                                <v-select dense outlined
+                                    :items="tiposEvoluciones"
+                                    label="Evolucion"
+                                    v-model="form.Evolucion"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Evolucion')"
+                                    :error-messages="form.errors.get('Evolucion')"
+                                ></v-select>
+                            </v-col>
+
+                            <!-- Observacion -->
+                            <v-col cols="12">
+                                <v-textarea dense outlined rows="2"
+                                    label="Comentario Final"
+                                    v-model="form.Observacion"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Observacion')"
+                                    :error-messages="form.errors.get('Observacion')"
+                                ></v-textarea>
+                            </v-col>
+
+                            <v-col cols="12" class="d-flex pt-0 mb-3">
+                                <v-spacer></v-spacer>
+                                <v-btn small text color="success" @click="onSubmit()" :loading="saving">Actualizar datos</v-btn>
+                            </v-col>
+
+                            <v-col cols="12">
+                                <Sesiones
+                                    ref="Sesiones"
+                                    :IdOrdenTerapia="form.IdOrdenTerapia"
+                                    :items="form.Sesiones"
+                                    :Paciente="form.Info?.Paciente || {}"
+                                    :loadedOrder="loadedOrder"
+                                />
+                            </v-col>
+                        </v-row>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+            <v-card-actions>
+                <v-btn color="info"
+                    @click="onPrint()" icon
+                    title="Imprimir hora de terapia"
+                    v-if="form.IdOrdenTerapia"
+                >
+                    <v-icon>mdi-printer</v-icon>
+                </v-btn>
+
+                <v-spacer></v-spacer>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
+</template>
+
+<script>
+import Sesiones from './../SesionTerapia/Index.vue'
+
+export default {
+    components: {
+        Sesiones,
+    },
+    props: {
+        readMode: { type: Boolean, default: false },
+    },
+    components: {
+        Sesiones,
+    },
+    data() {
+        return {
+            icon: 'mdi-file-document-outline',
+            title: 'ORDEN DE TERAPIA',
+            dialog: false,
+            saving: false,
+            loading: false,
+            apiResource: '/rehabilitacion/ordenes-terapias',
+
+            filtro: new Form({
+                TipoTerapia: null,
+                Terapia: null,
+            }),
+
+            form: new Form({
+                IdOrdenTerapia: null,
+                IdAtencion: null,
+                IdMedico: null,
+                IdTipoTerapia: null,
+                IdTerapia: null,
+                IdServicio: null,
+                Fecha: null,
+                Cantidad: null,
+                Terapia: null,
+                TipoTerapia: null,
+                Estado: null,
+                Medico: null,
+                Indicaciones: null,
+                Frecuencia: null,
+
+                Evolucion: null,
+                Observacion: null,
+
+                Sesiones: [],
+                Info: {},
+
+                Procedimientos: [],
+            }),
+
+            tiposEstados: [
+                { value: 1, text: 'REGISTRADO' },
+                // { value: 2, text: 'INICIADO' },
+                { value: 3, text: 'FINALIZADO' },
+                // { value: 4, text: 'CANCELADO' },
+            ],
+
+            tiposEvoluciones: [
+                { value: 1, text: 'FAVORABLE' },
+                { value: 2, text: 'ESTACIONARIO' },
+                { value: 3, text: 'DESFAVORABLE' },
+            ],
+
+            loadedOrder: false,
+        }
+    },
+
+    methods: {
+
+        formatIndicaciones(indicaciones) {
+            return indicaciones.replace(/\n/g, '<br>');
+        },
+
+        handleUpdateSesiones(data) {
+            // console.log('handleUpdateSesiones', data)
+            this.$emit('submited', { action: 'edit', item: this.form.data()})
+        },
+
+        async open(item){
+            this.form.clear()
+            this.form.reset()
+            this.dialog = true
+
+            await this.getOrden(item.IdOrdenTerapia)
+        },
+
+        close(){
+            this.form.clear()
+            this.form.reset()
+            this.item = null
+            this.dialog = false
+            this.loadedOrder = false
+        },
+
+        async getOrden(IdOrdenTerapia) {
+            try {
+                this.loading = true
+                const { data } = await axios.get(`${this.apiResource}/${IdOrdenTerapia}`)
+                this.loading = false
+                this.form.fill(data.data)
+                this.loadedOrder = true
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        },
+
+        async onSubmit() {
+            try {
+                this.saving = true
+                this.form.clear()
+                const method = 'PUT'
+                const url = `${this.apiResource}/${this.form.IdOrdenTerapia}/estado`
+                const { data } = await this.form.submit(method, url)
+                this.$toast('success', 'Informacion actualizada!')
+                this.$emit('submited', { action: 'edit', item: data.data })
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
+
+        onPrint(){
+            window.open(`/rehabilitacion/ordenes-terapias/${this.form.IdOrdenTerapia}/hoja-tecnologo`,'_blank');
+        }
+    }
+}
+</script>
+
+<style scoped>
+    .text-center >>> input {
+        text-align: center
+    }
+</style>

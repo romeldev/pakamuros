@@ -21,3 +21,8 @@ Vue.filter('decimal', function(value, size=2) {
 Vue.filter('calEdadYYYYMMDD', function(date) {
     return date
 })
+
+
+Vue.filter('breakline', function(value) {
+    return value!==null? value.replace(/\n/g, '<br>'): ''
+})

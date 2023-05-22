@@ -1727,16 +1727,16 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
-  icon: "mdi-cube",
-  clave: "SI",
+  icon: "img-rehabilitacion",
+  clave: "RE",
   title: "Rehabilitación",
   items: [{
     icon: "mdi-file",
-    title: "Terapias",
+    title: "Ordenes Terapia",
     to: {
-      name: "externa.terapias"
+      name: "rehabilitacion.ordenes-terapias"
     },
-    clave: "Fua"
+    clave: "OrdenTerapia"
   }]
 });
 

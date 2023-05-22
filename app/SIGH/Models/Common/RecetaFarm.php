@@ -20,28 +20,6 @@ class RecetaFarm extends Receta {
 
     public function items()
     {
-        // return $this->hasManyThrough(
-        //     CatalogoBienInsumo::class,
-        //     RecetaDetalleFarm::class,
-        //     'idReceta', // Foreign key on RecetaDetalleFarm table...
-        //     'IdProducto', // Foreign key on CatalogoBienInsumo table...
-        //     'idReceta', // Local key on RecetaFarm table...
-        //     'idItem' // Local key on RecetaDetalleFarm table...
-        // )
-        // ->withPivot([
-        //     'CantidadPedida',
-        //     'Precio',
-        //     'Total',
-        //     'SaldoEnRegistroReceta',
-        //     'idDosisRecetada',
-        //     'idEstadoDetalle',
-        //     'IdViaAdministracion',
-        //     'idDiagnostico',
-        //     'IdFrecuencia',
-        //     'observaciones',
-        // ])
-        // ;
-
         return $this->belongsToMany(CatalogoBienInsumo::class, 'RecetaDetalle', 'idReceta', 'idItem', 'idReceta', 'IdProducto')
         // ->withPivot([
         //     'CantidadPedida',

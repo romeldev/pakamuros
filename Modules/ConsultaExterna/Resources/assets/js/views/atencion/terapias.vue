@@ -12,7 +12,7 @@
 
 <script>
 import {mapState} from 'vuex'
-import Terapias from './../../components/TerapiaOrden/Index.vue'
+import Terapias from '@moduleReh/components/OrdenTerapia/Index.vue'
 
 export default {
     components: {

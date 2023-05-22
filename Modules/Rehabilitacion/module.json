@@ -1,0 +1,13 @@
+{
+    "name": "Rehabilitacion",
+    "alias": "rehabilitacion",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Rehabilitacion\\Providers\\RehabilitacionServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
