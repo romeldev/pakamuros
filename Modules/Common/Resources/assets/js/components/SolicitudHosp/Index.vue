@@ -28,13 +28,14 @@
                                 </v-icon></v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="$refs.frmRef.openForm({ action: 'edit', item: item })">
+                            <v-list-item v-if="barItem('KH.OH', 'Modificar')"
+                                @click="$refs.frmRef.openForm({ action: 'edit', item: item })">
                                 <v-list-item-title class="primary--text">
                                     <v-icon left x-small color="primary"> mdi-pencil </v-icon>
                                     EDITAR
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="openSalaOpeForm(item)">
+                            <v-list-item v-if="barItem('SalaOp', 'Agregar')" @click="openSalaOpeForm(item)">
                                 <v-list-item-action style="margin-right:1px!important;">
                                     <img :src="$imgIcon('img-sala-de-operaciones')" width="16" height="16" />
                                 </v-list-item-action>

@@ -31,7 +31,8 @@
                                 </v-icon></v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="$refs.frmRef.openForm({ action: 'edit', item: item })">
+                            <v-list-item v-if="barItem('SalaOp', 'Modificar')"
+                                @click="$refs.frmRef.openForm({ action: 'edit', item: item })">
                                 <v-list-item-title class="primary--text">
                                     <v-icon left x-small color="primary"> mdi-pencil </v-icon>
                                     EDITAR
