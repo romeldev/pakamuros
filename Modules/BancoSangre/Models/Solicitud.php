@@ -38,6 +38,7 @@ class Solicitud extends ModelBase
     public function getShowBtnsAttribute()
     {
         $btns = (object)['edit' => true, 'delete' => true];
+        return $btns;
         if ($this->id == 1) return $btns;
         if (auth()->check()) {
             $usr = auth()->user();
