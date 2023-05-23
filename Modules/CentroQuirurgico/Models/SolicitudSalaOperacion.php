@@ -116,7 +116,7 @@ class SolicitudSalaOperacion extends Model
     {
         $database = $this->getConnection()->getDatabaseName();
         return $this->belongsToMany(FactCatalogoServicios::class, $database . '.dbo.cqx_tratamientos_alt_solicitud_sala_operacion', 'solicitud_id', 'producto_id')
-            ->withPivot('tipo','CodigoCIE10');
+            ->withPivot('tipo', 'CodigoCIE10');
     }
 
     public function intervencionesPivot()
@@ -129,9 +129,15 @@ class SolicitudSalaOperacion extends Model
         return $this->belongsTo(User::class, 'especialista_id');
     }
 
-    public function asistente()
+    // public function asistente()
+    // {
+    //     return $this->belongsTo(User::class, 'asistente_id');
+    // }
+
+    public function asistentes()
     {
-        return $this->belongsTo(User::class, 'asistente_id');
+        $database = $this->getConnection()->getDatabaseName();
+        return $this->belongsToMany(User::class, $database . '.dbo.cqx_asistente_solicitud_sala_operacion', 'solicitud_id', 'asistente_id');
     }
 
     public function tipo_edad()

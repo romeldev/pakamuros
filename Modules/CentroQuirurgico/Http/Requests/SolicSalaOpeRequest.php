@@ -18,7 +18,7 @@ class SolicSalaOpeRequest extends FormRequest
             "atencion_id"       => "required",
             "paciente_id"       => "required",
             "especialista_id"   => "required",
-            "asistente_id"      => "required",
+            "asistentes_ids"    => "required|array|min:1",
             "servicio_id"       => "required",
             "tipo_edad_id"      => "required",
             "edad"              => "required",

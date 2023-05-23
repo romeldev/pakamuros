@@ -65,6 +65,9 @@ class SolicitudSalaOperacionController extends Controller
         $comorbilidades = collect($request->comorbilidades)->map($callDiag);
         $solic->comorbilidades()->sync($comorbilidades->toArray());
 
+        $asistentes_ids = $request->asistentes_ids;
+        $solic->asistentes()->sync($asistentes_ids);
+
         $tratamientos_alt = collect($request->tratamientos_alt)->mapWithKeys(function ($item) {
             return [
                 $item['IdProducto'] => [
@@ -102,6 +105,9 @@ class SolicitudSalaOperacionController extends Controller
 
         $comorbilidades = collect($request->comorbilidades)->map($callDiag);
         $solicitud->comorbilidades()->sync($comorbilidades->toArray());
+
+        $asistentes_ids = $request->asistentes_ids;
+        $solicitud->asistentes()->sync($asistentes_ids);
 
         $tratamientos_alt = collect($request->tratamientos_alt)->mapWithKeys(function ($item) {
             return [

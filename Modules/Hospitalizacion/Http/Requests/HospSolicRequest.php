@@ -22,7 +22,7 @@ class HospSolicRequest extends FormRequest
             "edad" => "required",
             "fecha_hospitalizacion" => "required",
             "hora_hospitalizacion" => "required",
-            "fecha_estimada_qx" => "required",
+            "fecha_estimada_qx" => "nullable",
             "apoderado" => "required",
             "telefono_apoderado" => "required",
             "diagnosticos" => "required",

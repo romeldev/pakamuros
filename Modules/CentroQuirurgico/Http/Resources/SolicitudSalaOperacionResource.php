@@ -36,8 +36,8 @@ class SolicitudSalaOperacionResource extends JsonResource
             /** END PACIENTE**/
             'especialista_id'       => $this->especialista_id,
             'especialista_text'     => $this->especialista->FullName,
-            'asistente_id'          => $this->asistente_id,
-            'asistente_text'        => $this->asistente->FullName,
+            'asistentes_ids'        => $this->asistentes->pluck('IdEmpleado'),
+            // 'asistente_text'        => $this->asistente->FullName,
             'servicio_id'           => $this->servicio_id,
             'servicio_text'         => $this->servicio->Nombre,
             'tipo_edad_id'          => $this->tipo_edad_id,
