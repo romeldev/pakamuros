@@ -26,7 +26,7 @@ class EvolucionDiagnosticoRequest extends FormRequest
     public function rules()
     {
         $id = ($model = $this->route('evolucionDiagnostico'))? $model->IdEvolucionDiagnostico: 'NULL';
-
+        
         $rules = [
             'IdEvolucion' => 'required|exists:evoluciones,IdEvolucion',
             'IdDiagnostico' => "required|unique:evolucion_diagnosticos,IdDiagnostico,$id,IdEvolucionDiagnostico,IdEvolucion,$this->IdEvolucion",
@@ -50,11 +50,39 @@ class EvolucionDiagnosticoRequest extends FormRequest
                     foreach($errors as $key => $message) $validator->errors()->add('IdDiagnostico', $message);
                 }
 
+                if($errors = $this->diagnosticoUsado()){
+                    foreach($errors as $key => $message) $validator->errors()->add('IdDiagnostico', $message);
+                }
+
+
                 // if( $errors = $this->validaDiagnosticoUnico($atencion, $this->IdVisitaMedica) ){
                 //     foreach($errors as $key => $message) $validator->errors()->add($key, $message);
                 // }
+
             });
         }
+    }
+
+    public function diagnosticoUsado()
+    {
+        $errors = null;
+        $evolucionDiagnostico = $this->route('evolucionDiagnostico');
+
+        if($evolucionDiagnostico) {
+            $evolucion = Evolucion::find($this->IdEvolucion);
+
+            if($this->IdDiagnostico != $evolucionDiagnostico->IdDiagnostico){
+                $recetas = $evolucion->recetasDetallesFarm()->where('idDiagnostico', $evolucionDiagnostico->IdDiagnostico)->count();
+                $ordenes = $evolucion->recetasDetallesServ()->where('idDiagnostico', $evolucionDiagnostico->IdDiagnostico)->count();
+
+                if($recetas) $errors['IdDiagnostico'][] = "El diagnóstico esta asociado a una receta(F)";
+                if($ordenes) $errors['IdDiagnostico'][] = "El diagnóstico esta asociado a una receta(S)";
+            }else{
+                // dd('no se ha cambiado el diagnostico');
+            }
+        }
+
+        return $errors;
     }
 
     public function validaDiagnosticoUnico(Atencion $atencion, $IdVisitaMedica=null)

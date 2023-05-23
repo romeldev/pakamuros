@@ -87,6 +87,12 @@
                     >{{item.EstadoCuenta}}</v-chip>
                 </template>
 
+                <template v-slot:[`item.Estado`]="{ item }" >
+                    <v-chip x-small dark
+                        :color="item.EstadoColor"
+                    >{{item.Estado}}</v-chip>
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn x-small rounded outlined
                         color="info"
@@ -156,7 +162,7 @@ export default {
                 { text: 'Historia', value: 'NroHistoriaClinica' },
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
-                { text: 'A.Estado', value: 'EstadoAtencion', align: 'center' },
+                { text: 'A.Estado', value: 'Estado', align: 'center' },
                 { text: 'Plan', value: 'Plan' },
                 { text: 'Servicio', value: 'ServicioIngreso' },
                 { text: '', value: 'actions', align: 'center' },

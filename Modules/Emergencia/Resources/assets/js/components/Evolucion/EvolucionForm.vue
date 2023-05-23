@@ -1,6 +1,6 @@
 <template>
     <v-card outlined>
-        <EvolucionSV :form="form" v-if="!readMode" />
+        <EvolucionSV :form="form" :readMode="readMode" />
 
         <v-card-subtitle class="py-2">
             <v-icon left>mdi-information</v-icon>

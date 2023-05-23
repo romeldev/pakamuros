@@ -118,6 +118,9 @@ class AtencionInfoResource extends JsonResource
                     'Prescripcion' => $evolucion->Prescripcion,
                 ];
             })->sortByDesc('IdEvolucion')->values()->all(),
+
+
+            // 'Evoluciones' => EvolucionInfoResource::collection($this->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
         ];
     }
 }

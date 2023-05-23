@@ -16,6 +16,7 @@ class EstadoAtencion extends ModelSIGH {
     const AUSENTE = 3;
 
     protected $fillable = [
-        'Descripcion'
+        'Descripcion',
+        'Color',
     ];
 }

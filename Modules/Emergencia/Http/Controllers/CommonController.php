@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Dieta;
 use App\SIGH\Models\Common\MedicoEspecialidad;
@@ -75,6 +76,21 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function getMetaDerivacionForm($request)
+    {
+
+        $atencion = Atencion::find($request->IdAtencion);
+        $atencion->load('EvolucionActual.EvolucionDiagnosticos.Diagnostico');
+        $data['evolucionDiagnosticos'] = $atencion->EvolucionActual->EvolucionDiagnosticos->map(function($dx){
+            return [
+                'value' => $dx->Diagnostico->IdDiagnostico,
+                'text' => $dx->Diagnostico->CodigoNombre,
+            ];
+        });
+
+        return response()->json($data);
     }
 
     public function getMetaAdmisionRegistro($request)

@@ -28,6 +28,7 @@ class AdmisionController extends Controller
             'FuenteFinanciamiento',
             'Cuenta.Estado',
             'Cuenta.UsuarioCrea',
+            'Estado',
         ])
         ->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);
