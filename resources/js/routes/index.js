@@ -7,18 +7,6 @@ import { noFound } from './noFound';
 Vue.use(VueRouter);
 
 
-function middleware1(to, from, next) {
-    // Lógica del middleware 1
-    console.log('Middleware 1 ejecutado');
-    next();
-  }
-  
-  function middleware2(to, from, next) {
-    // Lógica del middleware 2
-    console.log('Middleware 2 ejecutado');
-    next();
-  }
-
 const files = require.context('./modules/', true, /\.js$/i)
 
 let homeChildrens = new Array();

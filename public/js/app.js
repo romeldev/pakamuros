@@ -382547,16 +382547,6 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
 
 
 vue__WEBPACK_IMPORTED_MODULE_0___default.a.use(vue_router__WEBPACK_IMPORTED_MODULE_1__["default"]);
-function middleware1(to, from, next) {
-  // Lógica del middleware 1
-  console.log('Middleware 1 ejecutado');
-  next();
-}
-function middleware2(to, from, next) {
-  // Lógica del middleware 2
-  console.log('Middleware 2 ejecutado');
-  next();
-}
 var files = __webpack_require__("./resources/js/routes/modules sync recursive \\.js$/");
 var homeChildrens = new Array();
 files.keys().forEach(function (e) {
