@@ -62,7 +62,7 @@ class SolicitudController extends Controller
     public function update(HospSolicRequest $request, HospSolicitud $solicitud)
     {
         $user_id = auth()->user()->IdEmpleado;
-        $solicitud->especialista_id = $user_id;
+        // $solicitud->especialista_id = $user_id;
         $solicitud->servicio_id = $request->servicio_id;
         $solicitud->serv_dest_id = $request->serv_dest_id;
         $solicitud->fecha_hospitalizacion = $request->fecha_hospitalizacion;
