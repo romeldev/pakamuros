@@ -17,6 +17,9 @@ class PrecalificacionController extends Controller
         $precalificacion = PrecalificacionDetalle::create($request->all());
         $solicitud->precalificacion_id = $precalificacion->id;
         $solicitud->especialista_validador_id = auth()->user()->IdEmpleado;
+        if ($precalificacion->id == 2) {
+            $solicitud->codigoDonante = Solicitud::generateCodigoDon();
+        }
         $solicitud->save();
         auditStore($precalificacion, 'Registrar', $precalificacion->id, $request->precalificacion_id, false);
         return response()->json(new BSSolicitudResource($solicitud));
@@ -30,6 +33,9 @@ class PrecalificacionController extends Controller
         $precalificacion->motivo = $request->motivo;
         $precalificacion->save();
         $solicitud = Solicitud::findOrFail($request->solicitud_id);
+        if ($request->precalificacion_id == 2 && $solicitud->codigoDonante == null) {
+            $solicitud->codigoDonante = Solicitud::generateCodigoDon();
+        }
         $solicitud->precalificacion_id = $request->precalificacion_id;
         $solicitud->save();
         auditStore($precalificacion, 'Editar', $precalificacion->id, $request->precalificacion_id, false);

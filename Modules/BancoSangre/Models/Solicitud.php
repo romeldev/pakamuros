@@ -54,19 +54,23 @@ class Solicitud extends ModelBase
 
     public function setCodigoPostulanteAttribute($value)
     {
-        $value = str_pad($value, 7, '0', STR_PAD_LEFT);
-        $this->attributes['codigoPostulante'] = $value;
+        if ($value !== null) {
+            $value = str_pad($value, 7, '0', STR_PAD_LEFT);
+            $this->attributes['codigoPostulante'] = $value;
+        }
     }
 
     public function setCodigoDonanteAttribute($value)
     {
-        $value = str_pad($value, 7, '0', STR_PAD_LEFT);
-        $this->attributes['codigoDonante'] = $value;
+        if ($value !== null) {
+            $value = str_pad($value, 7, '0', STR_PAD_LEFT);
+            $this->attributes['codigoDonante'] = $value;
+        }
     }
 
     public function paciente()
     {
-        return $this->belongsTo(Paciente::class, 'id_pacienteGalenhos','IdPaciente');
+        return $this->belongsTo(Paciente::class, 'id_pacienteGalenhos', 'IdPaciente');
     }
 
     public function postulante()
