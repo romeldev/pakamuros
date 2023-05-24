@@ -98,7 +98,8 @@ export default {
     },
 
     mutations: {
-        setSeleccion(state, value) {
+        setSeleccion(state, { postulante }) {
+            state.postulante.fillForce(data);
         }
     },
     actions: {
