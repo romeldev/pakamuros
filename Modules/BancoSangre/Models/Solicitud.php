@@ -54,13 +54,13 @@ class Solicitud extends ModelBase
 
     public function setCodigoPostulanteAttribute($value)
     {
-        $value = str_pad($value, 8, '0', STR_PAD_LEFT);
+        $value = str_pad($value, 7, '0', STR_PAD_LEFT);
         $this->attributes['codigoPostulante'] = $value;
     }
 
     public function setCodigoDonanteAttribute($value)
     {
-        $value = str_pad($value, 8, '0', STR_PAD_LEFT);
+        $value = str_pad($value, 7, '0', STR_PAD_LEFT);
         $this->attributes['codigoDonante'] = $value;
     }
 
