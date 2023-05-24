@@ -23,7 +23,9 @@ class Solicitud extends ModelBase
         "precalificacion_id",
         "tipodonante_id",
         "calificadonante_id",
-        "id_pacienteGalenhos"
+        "id_pacienteGalenhos",
+        "diferido",
+        "motivo_diferido",
     ];
 
     protected $casts = [
@@ -33,6 +35,7 @@ class Solicitud extends ModelBase
         'precalificacion_id' => 'integer',
         'estadoexamenfisico_id' => 'integer',
         'postulante_id' => 'integer',
+        'diferido' => 'boolean',
     ];
 
     public function getShowBtnsAttribute()

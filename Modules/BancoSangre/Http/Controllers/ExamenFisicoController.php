@@ -2,8 +2,6 @@
 
 namespace Modules\BancoSangre\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BancoSangre\Http\Requests\ExamFisReq;
 use Modules\BancoSangre\Http\Resources\BSSolicitudResource;
@@ -23,8 +21,11 @@ class ExamenFisicoController extends Controller
         auditStore($examenFisico, 'Registrar', $examenFisico->id, null, false);
         return response()->json(new BSSolicitudResource($solicitud));
     }
-    public function edit(ExamFisReq $request,ExamenFisico $examen)
+    public function edit(ExamFisReq $request, ExamenFisico $examen)
     {
+        if (!$examen->especialista_id) {
+            $examen->especialista_id = $request->especialista_id;
+        }
         $examen->peso = $request->peso;
         $examen->talla = $request->talla;
         $examen->presion_diastolica = $request->presion_diastolica;

@@ -35,6 +35,21 @@ class ExamenPreDonacion extends ModelBase
         'score'              => 'float',
     ];
 
+    public function getDiferidoAttribute()
+    {
+        return $this->solicitud->diferido;
+    }
+
+    public function getMotivoDiferidoAttribute()
+    {
+        return $this->solicitud->motivo_diferido;
+    }
+
+    public function getAccesVenosoIdAttribute()
+    {
+        return optional($this->solicitud->examenFisico)->acces_venoso_id;
+    }
+
     public function solicitud()
     {
         return $this->belongsTo(Solicitud::class);

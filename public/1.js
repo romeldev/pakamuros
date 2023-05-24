@@ -1015,7 +1015,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         score: null,
         hemoglobina: null,
         hematocrito: null,
-        fenotipo_id: null
+        fenotipo_id: null,
+        diferido: false,
+        motivo_diferido: null,
+        acces_venoso_id: null
       })
     };
   },
@@ -2757,6 +2760,27 @@ var render = function render() {
       expression: "form.hematocrito"
     }
   })], 1), _vm._v(" "), _c("div", {
+    staticClass: "col-lg-3 col-md-3"
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      "hide-details": "auto",
+      label: "Acceso Venoso",
+      readonly: _vm.readonly,
+      items: _vm.meta.accesos_venosos,
+      error: _vm.form.errors.has("acces_venoso_id"),
+      "error-messages": _vm.form.errors.get("acces_venoso_id"),
+      loading: _vm.form.busy
+    },
+    model: {
+      value: _vm.form.acces_venoso_id,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "acces_venoso_id", $$v);
+      },
+      expression: "form.acces_venoso_id"
+    }
+  })], 1), _vm._v(" "), _c("div", {
     staticClass: "col-12"
   }, [_c("v-autocomplete", {
     attrs: {
@@ -2777,7 +2801,42 @@ var render = function render() {
       },
       expression: "form.valido_prueba_id"
     }
-  })], 1)])]);
+  })], 1), _vm._v(" "), _c("div", {
+    staticClass: "col-2"
+  }, [_c("v-switch", {
+    attrs: {
+      "hide-details": "auto",
+      inset: "",
+      label: "DIFERIDO",
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.diferido,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "diferido", $$v);
+      },
+      expression: "form.diferido"
+    }
+  })], 1), _vm._v(" "), _vm.form.diferido ? _c("div", {
+    staticClass: "col-10"
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      "hide-details": "auto",
+      rows: "3",
+      label: "MOTIVOS DIFERIDO",
+      error: _vm.form.errors.has("motivo_diferido"),
+      "error-messages": _vm.form.errors.get("motivo_diferido")
+    },
+    model: {
+      value: _vm.form.motivo_diferido,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "motivo_diferido", $$v);
+      },
+      expression: "form.motivo_diferido"
+    }
+  })], 1) : _vm._e()])]);
 };
 var staticRenderFns = [];
 render._withStripped = true;

@@ -27,7 +27,8 @@ class Preguntavf extends ModelBase
     protected $casts = [
         'tiene_repregunta' => 'boolean',
         'tipo_sexo_id' => 'integer',
-        'catalogo_id' => 'integer'
+        'catalogo_id' => 'integer',
+        'orden_pregunta' => 'float',
     ];
 
     public function getUpdatedAttribute()

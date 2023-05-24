@@ -26,6 +26,8 @@ class BSSolicitudListResource extends JsonResource
             "estadoexamenfisico"      => $this->estadoExamenFisico,
             "precalificacion"         => $this->precalificacion,
             "tipodonante_text"        => $this->tipodonante->nombre,
+            "diferido"                => $this->diferido,
+            "motivo_diferido"         => $this->motivo_diferido,
             "paciente"                => optional($this->paciente)->FullName,
             'show_btns'               => $this->show_btns
         ];

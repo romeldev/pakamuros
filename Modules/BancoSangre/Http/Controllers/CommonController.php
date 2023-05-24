@@ -73,6 +73,7 @@ class CommonController extends Controller
 
     private function getMetaCRUDExamenPreDon()
     {
+        $meta['accesos_venosos'] = AccesoVenoso::DisplaySelect();
         $meta['especialistas'] = Especialista::DisplaySelect();
         $meta['fenotipos'] = Fenotipo::DisplaySelect();
         $meta['grupos_saguineos'] = GrupoSanguineo::DisplaySelect();
@@ -82,7 +83,7 @@ class CommonController extends Controller
 
     private function getMetaCRUDProtocoloSeleccion()
     {
-        $meta['preguntas'] = Preguntavf::where('catalogo_id', 1)->get();
+        $meta['preguntas'] = Preguntavf::where('catalogo_id', 1)->orderby('orden_pregunta')->get();
         $meta['preguntas']->append('respuesta');
         $meta['preguntas']->append('respuestasRePregunta');
         $meta['vacunas'] = FactCatalogoBienesInsumos::select('Denominacion')
