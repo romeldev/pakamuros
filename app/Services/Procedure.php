@@ -35,12 +35,7 @@ class Procedure
 
     public static function HomologarIdCuentaAtencion()
     {
-        $query = "SET NOCOUNT ON;
-        DECLARE @currentValue INT;
-        SELECT @currentValue = (IDENT_CURRENT('FacturacionCuentasAtencion') + 1);
-        DBCC CHECKIDENT('Atenciones', RESEED, @currentValue);
-        SET NOCOUNT OFF;";
-
+        $query = "EXEC HGJ_HOMOLOGAR_ID_CUENTA_ATENCION;";
 		$data = self::DB()->statement($query);
 
 		return $data;
