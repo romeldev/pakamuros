@@ -368,7 +368,7 @@
                 <td class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
             </tr>
             <tr>
-                <td class="text-center" colspan="2">{{ optional($solicitud->especialistaValida)->FullName }}</td>
+                <td class="text-center" colspan="2">{{ optional($solicitud->especialistaEntrevista)->FullName }}</td>
                 <td></td>
                 <td class="text-center">{{ $post_paciente->FullName }}</td>
                 <td width="10%" class="text-center">HUELLA</td>
