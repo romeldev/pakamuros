@@ -13,7 +13,12 @@ class ExamenFisicoController extends Controller
     public function store(ExamFisReq $request)
     {
         $solicitud = Solicitud::findOrFail($request->solicitud_id);
-        $examenFisico = new ExamenFisico($request->all());
+        $examenFisico = $solicitud->examenFisico;
+        if ($examenFisico) {
+            $examenFisico->fill($request->all());
+        } else {
+            $examenFisico = new ExamenFisico($request->all());
+        }
         $examenFisico->save();
         $solicitud->estadoexamenfisico_id = $request->estadoexamenfisico_id;
         $solicitud->save();

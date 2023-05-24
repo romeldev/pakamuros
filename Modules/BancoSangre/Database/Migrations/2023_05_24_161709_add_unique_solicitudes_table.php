@@ -14,8 +14,8 @@ class AddUniqueSolicitudesTable extends Migration
     public function up()
     {
         Schema::table('bs_solicitudes', function (Blueprint $table) {
-            $table->string('codigoPostulante', 10)->unique()->change();
-            $table->string('codigoDonante', 10)->unique()->change();
+            $table->integer('codigoPostulante')->unique()->change();
+            // $table->integer('codigoDonante')->unique()->nullable()->change();
         });
     }
 
@@ -27,8 +27,9 @@ class AddUniqueSolicitudesTable extends Migration
     public function down()
     {
         Schema::table('bs_solicitudes', function (Blueprint $table) {
-            // $table->string('codigoPostulante', 10)->change();
-            // $table->string('codigoDonante', 10)->change();
+            //remove unique
+            $table->dropUnique('bs_solicitudes_codigopostulante_unique');
+            // $table->dropUnique('bs_solicitudes_codigodonante_unique');
         });
     }
 }

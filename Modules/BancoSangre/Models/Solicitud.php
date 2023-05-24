@@ -52,20 +52,14 @@ class Solicitud extends ModelBase
         return $btns;
     }
 
-    public function setCodigoPostulanteAttribute($value)
+    public function getCodigoPostulanteAttribute($value)
     {
-        if ($value !== null) {
-            $value = str_pad($value, 7, '0', STR_PAD_LEFT);
-            $this->attributes['codigoPostulante'] = $value;
-        }
+        return str_pad($value, 7, '0', STR_PAD_LEFT);
     }
 
-    public function setCodigoDonanteAttribute($value)
+    public function getCodigoDonanteAttribute($value)
     {
-        if ($value !== null) {
-            $value = str_pad($value, 7, '0', STR_PAD_LEFT);
-            $this->attributes['codigoDonante'] = $value;
-        }
+        return str_pad($value, 7, '0', STR_PAD_LEFT);
     }
 
     public function paciente()
