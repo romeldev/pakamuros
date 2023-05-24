@@ -40,6 +40,8 @@ class BSSolicitudResource extends JsonResource
             "calificadonante_id"      => $this->calificadonante_id,
             "id_pacienteGalenhos"     => $this->id_pacienteGalenhos,
             "paciente"                => new PacienteResource($this->paciente),
+            "diferido"                => $this->diferido,
+            "motivo_diferido"         => $this->motivo_diferido,
             'show_btns'               => $this->show_btns
         ];
         return parent::toArray($request);

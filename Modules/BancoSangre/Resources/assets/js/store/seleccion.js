@@ -5,11 +5,10 @@ export default {
     namespaced: true,
 
     state: {
-        postulanteForm: new Form({
+        form: new Form({
             id: null,
             postulante_id: null,
             edad_postulante_anos: null,
-            postulante: {},
             fechaSolicitud: Moment().format("YYYY-MM-DD"),
             horaSolicitud: Moment().format("HH:mm"),
             codigoPostulante: null,
@@ -18,9 +17,12 @@ export default {
             precalificacion_id: null,
             tipodonante_id: null,
             calificadonante_id: null,
+            especialista_entrev_id: null,
+            especialista_validador_id: null,
             id_pacienteGalenhos: null,
+            diferido: false,
+            motivo_diferido: null,
             pacienteGalenhos: null,
-            viajes: [],
             otros: null,
         }),
         examLabForm: new Form({
@@ -68,7 +70,7 @@ export default {
             motivo: null,
             precalificacion_id: 1,
         }),
-        postulante: new Form({
+        postulanteForm: new Form({
             id: null,
             Email: null,
             ApellidoPaterno: null,
@@ -91,6 +93,9 @@ export default {
             DireccionDomicilio: null,
             IdEtnia: null,
             isUpdated: false,
+            //ADD
+            viajes: [],
+            solicitudes: [],
         }),
     },
 
@@ -98,10 +103,54 @@ export default {
     },
 
     mutations: {
-        setSeleccion(state, { postulante }) {
-            state.postulante.fillForce(data);
-        }
+        SET_POSTULANTE(state, value) {
+            state.postulanteForm.fillForce(value);
+            state.postulanteForm.isUpdated = false;
+            state.postulanteForm.edad_postulante_anos = value.Edad;
+        },
+        SET_EXAMEN_LAB(state, value) {
+            state.examLabForm.innerAssignForm(value);
+        },
+        SET_EXAMEN_FISICO(state, value) {
+            state.examFisicoForm.innerAssignForm(value);
+        },
+        SET_CUEST_EXAM(state, value) {
+            state.cuestExamForm.innerAssignForm(value);
+        },
+        SET_PRECALIFICACION(state, value) {
+            state.precalificionForm.fill(value);
+        },
     },
     actions: {
+        FILL_DATA({ commit, state }, value) {
+            let { postulante, paciente, examenPreDonacion, examenFisico, respuestasExaminador, precalificacionDetalle } = value;
+            state.form.innerAssignForm(value);
+            let solicitud_id = state.form.id;
+            if (postulante) {
+                if (paciente) {
+                    postulante.id_pacienteGalenhos = paciente.IdPaciente;
+                    postulante.pacienteGalenhos = paciente.ApellidosNombres;
+                    postulante.solicitud_id = solicitud_id;
+                }
+                commit('SET_POSTULANTE', postulante);
+            }
+            if (examenPreDonacion) {
+                examenPreDonacion.solicitud_id = solicitud_id;
+                commit('SET_EXAMEN_LAB', examenPreDonacion);
+            }
+            if (examenFisico) {
+                examenFisico.solicitud_id = solicitud_id;
+                commit('SET_EXAMEN_FISICO', examenFisico);
+            }
+            if (respuestasExaminador) {
+                respuestasExaminador.respuestasExaminador = respuestasExaminador;
+                respuestasExaminador.solicitud_id = solicitud_id;
+                commit('SET_CUEST_EXAM', respuestasExaminador);
+            }
+            if (precalificacionDetalle) {
+                precalificacionDetalle.solicitud_id = solicitud_id;
+                commit('SET_PRECALIFICACION', precalificacionDetalle);
+            }
+        }
     },
 }

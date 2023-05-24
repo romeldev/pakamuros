@@ -72,6 +72,7 @@ class SolicitudDonacionController extends Controller
     }
     public function edit(SolicitudReq $request, Solicitud $solicitud)
     {
+        // dd($request->all());
         throw new \Exception("No se puede editar los datos de una solicitud registrada");
         DB::beginTransaction();
         try {
@@ -79,13 +80,14 @@ class SolicitudDonacionController extends Controller
             if (needle($request->postulante)->isUpdated) {
                 $postulante->updatePaciente($request->postulante);
             }
-            $solicitud->edad_postulante_anos = $postulante->paciente->edad->Edad;
+            // $solicitud->edad_postulante_anos = $postulante->paciente->edad->Edad;
             $viajes = collect($request->viajes);
             $viajes = $viajes->where('id', '=', null);
             $viajes = $viajes->map(function ($viaje) {
                 return new Viaje($viaje);
             });
-            //$solicitud->
+            $solicitud->id_pacienteGalenhos = $request->id_pacienteGalenhos;
+            $solicitud->save();
             //$postulante->solicitudes()->save($solicitud);
             //$postulante->viajes()->saveMany($viajes);
             auditStore($solicitud, 'Editar', $solicitud->id, null, false);
