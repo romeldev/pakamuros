@@ -51,8 +51,7 @@ class SolicitudDonacionController extends Controller
             if (needle($request->postulante)->isUpdated) {
                 $postulante->updatePaciente($request->postulante);
             }
-            $filtered['codigoPostulante'] = Solicitud::generateCodigoPost();
-            $filtered['codigoDonante'] = Solicitud::generateCodigoDon();
+            $filtered['codigoPostulante'] = $postulante->id;
             $solicitud = new Solicitud((array)$filtered);
             $viajes = collect($request->viajes);
             $viajes = $viajes->where('id', '=', null);
