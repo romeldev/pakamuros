@@ -125,6 +125,11 @@ class Solicitud extends ModelBase
         return $this->belongsTo(User::class,  'especialista_validador_id');
     }
 
+    public static function generateCodigoPost(): int
+    {
+        return ((int) parent::max('codigoPostulante')) + 1;
+    }
+
     public static function generateCodigoDon(): int
     {
         return ((int) parent::max('codigoDonante')) + 1;
