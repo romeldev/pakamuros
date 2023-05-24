@@ -28,11 +28,12 @@
     </CResourceFormV2>
 </template>
 <script>
-import FormItemExamenFisico from "./FormItemExamenFisico.vue";
 import FormItemPostulante from "./FormItemPostulante.vue";
+import FormItemExamenLab from './FormItemExamenLab.vue';
+import FormItemExamenFisico from "./FormItemExamenFisico.vue";
 import FormItemCuestExam from "./FormItemCuestExam.vue";
 import FormItemPrecalificacion from "./FormItemPrecalificacion.vue";
-import FormItemExamenLab from './FormItemExamenLab.vue';
+import { mapState } from "vuex";
 export default {
     props: { apiResource: { type: String } },
     components: {
@@ -63,6 +64,9 @@ export default {
         ],
     }),
     computed: {
+        ...mapState({
+            form: (state) => state.bs.seleccion.postulanteForm,
+        }),
         disableExamenTab() {
             return !this.item;
         },
