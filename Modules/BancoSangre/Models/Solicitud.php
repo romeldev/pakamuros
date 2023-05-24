@@ -52,6 +52,18 @@ class Solicitud extends ModelBase
         return $btns;
     }
 
+    public function setCodigoPostulanteAttribute($value)
+    {
+        $value = str_pad($value, 8, '0', STR_PAD_LEFT);
+        $this->attributes['codigoPostulante'] = $value;
+    }
+
+    public function setCodigoDonanteAttribute($value)
+    {
+        $value = str_pad($value, 8, '0', STR_PAD_LEFT);
+        $this->attributes['codigoDonante'] = $value;
+    }
+
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'id_pacienteGalenhos','IdPaciente');
