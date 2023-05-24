@@ -126,6 +126,12 @@ export default {
         value: "tipodonante_text",
       },
       {
+        text: "Diferido",
+        align: "start",
+        sortable: false,
+        value: "motivo_diferido",
+      },
+      {
         text: "Exam. Fisico",
         align: "start",
         sortable: false,

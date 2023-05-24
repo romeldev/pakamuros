@@ -14,7 +14,7 @@ class ChangeOrdenPreguntaToBsPreguntaVfTable extends Migration
     public function up()
     {
         Schema::table('bs_preguntas_vf', function (Blueprint $table) {
-            $table->float('orden_pregunta', 3, 2)->change();
+            $table->float('orden_pregunta', 3, 2)->default(0)->change();
         });
     }
 
