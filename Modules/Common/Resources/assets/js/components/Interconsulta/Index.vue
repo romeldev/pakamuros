@@ -1,6 +1,5 @@
 <template>
     <div>
-        <!-- <pre>{{ _props }}</pre> -->
         <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
             :Diagnosticos="Diagnosticos"
@@ -17,7 +16,7 @@
             :IdEspecialidadSolicitante="IdEspecialidadSolicitante"
 
             @click:crud="$refs.ResourceForm.openForm($event)"
-            @click:open-respuesta="$refs.InterconsultaRespuestaForm.openForm($event)"
+            @click:responder="$refs.InterconsultaRespuestaForm.openForm({action: 'edit', item: $event})"
 
             :items="items"
             :loading="loading"

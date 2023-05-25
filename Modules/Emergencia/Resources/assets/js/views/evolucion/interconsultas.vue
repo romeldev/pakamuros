@@ -1,20 +1,22 @@
 <template>
-    <Interconsultas ref="Interconsultas"
-        :IdAtencion="atencion.IdAtencion"
-        :IdPaciente="atencion.IdPaciente"
-        :IdServicio="evolucion.IdServicio"
-        :IdMedicoSolicitante="evolucion.IdMedico"
-        :IdEspecialidadSolicitante="evolucion.IdEspecialidad"
-        :Diagnosticos="diagnosticos"
+    <div>
+        <Interconsultas ref="Interconsultas"
+            :IdAtencion="atencion.IdAtencion"
+            :IdPaciente="atencion.IdPaciente"
+            :IdServicio="evolucion.IdServicio"
+            :IdMedicoSolicitante="evolucion.IdMedico"
+            :IdEspecialidadSolicitante="evolucion.IdEspecialidad"
+            :Diagnosticos="diagnosticos"
 
-        :items="interconsultas"
-        :loading="loading"
+            :items="interconsultas"
+            :loading="loading"
 
-        :IdTipoServicio="4"
-        :IdEvolucion="evolucion.IdEvolucion"
+            :IdTipoServicio="4"
+            :IdEvolucion="evolucion.IdEvolucion"
 
-        :readMode="!esEvolucionActual"
-    />
+            :readMode="!esEvolucionActual"
+        />
+    </div>
 </template>
 
 <script>
@@ -25,14 +27,30 @@ export default {
     components: {
         Interconsultas,
     },
+    data() {
+        return {
+            loading: false,
+            IdEvolucion: null,
+        }
+    },
 
     computed: {
         ...mapState({
             atencion: (state) => state.emergencia.atencion.atencion,
-            diagnosticos: (state) => state.emergencia.evo.diagnosticos,
-            interconsultas: (state) => state.emergencia.evo.interconsultas,
-            evolucion: (state) => state.emergencia.evo.evolucion,
+            evoluciones: (state) => state.emergencia.atencion.evoluciones,
         }),
+
+        evolucion() {
+            return this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {}
+        },
+
+        diagnosticos() {
+            return this.evolucion.Diagnosticos || []
+        },
+
+        interconsultas() {
+            return this.evolucion.Interconsultas || []
+        },
 
         ...mapGetters({
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
@@ -43,22 +61,12 @@ export default {
         },
     },
 
-    data() {
-        return {
-            loading: false,
-        }
-    },
-
-
-    mounted() {
-        this.getData()
-    },
-
-    methods: {
-        async getData() {
-            this.loading = true
-            await this.$store.dispatch('emergencia/evo/getInterconsultas')
-            this.loading = false
+    watch: {
+        '$route.params.IdEvolucion': {
+            immediate: true,
+            handler: function (val, oldVal) {
+                this.IdEvolucion = val
+            },
         }
     },
 }

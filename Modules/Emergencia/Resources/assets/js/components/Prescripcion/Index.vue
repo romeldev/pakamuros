@@ -38,8 +38,8 @@ export default {
     },
 
     methods: {
-        setData(data) {
-            this.$refs.ResourceForm.setData(data)
+        setData(IdEvolucion, Prescripcion) {
+            this.$refs.ResourceForm.setData(IdEvolucion, Prescripcion)
         },
     },
 }

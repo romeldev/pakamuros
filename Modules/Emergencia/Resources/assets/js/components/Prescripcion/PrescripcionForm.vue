@@ -78,9 +78,9 @@ export default {
 
     methods: {
 
-        setData(data) {
-            this.form.IdEvolucion = data.IdEvolucion
-            this.form.Prescripcion = data.Prescripcion || []
+        setData(IdEvolucion, Prescripcion=[]) {
+            this.form.IdEvolucion = IdEvolucion
+            this.form.Prescripcion = Prescripcion || []
         },
 
         handelKeyPress(e, item, index) {

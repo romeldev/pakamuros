@@ -23,13 +23,30 @@ export default {
         Recetas,
     },
 
+    data() {
+        return {
+            loading: false,
+            IdEvolucion: null,
+        }
+    },
+
     computed: {
         ...mapState({
             atencion: (state) => state.emergencia.atencion.atencion,
-            diagnosticos: (state) => state.emergencia.evo.diagnosticos,
-            recetasFarm: (state) => state.emergencia.evo.recetasFarm,
-            evolucion: (state) => state.emergencia.evo.evolucion,
+            evoluciones: (state) => state.emergencia.atencion.evoluciones,
         }),
+
+        evolucion() {
+            return this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {}
+        },
+
+        diagnosticos() {
+            return this.evolucion.Diagnosticos || []
+        },
+
+        recetasFarm() {
+            return this.evolucion.RecetasFarm || []
+        },
 
         ...mapGetters({
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
@@ -40,32 +57,12 @@ export default {
         },
     },
 
-    data() {
-        return {
-            loading: false,
-        }
-    },
-
-    mounted() {
-        // this.getData()
-    },
-
     watch: {
-        '$route': {
+        '$route.params.IdEvolucion': {
             immediate: true,
-            handler() {
-                this.$nextTick(() => {
-                    this.getData()
-                })
+            handler: function (val, oldVal) {
+                this.IdEvolucion = val
             },
-        }
-    },
-
-    methods: {
-        async getData() {
-            this.loading = true
-            await this.$store.dispatch('emergencia/evo/getRecetasFarm')
-            this.loading = false
         }
     },
 }

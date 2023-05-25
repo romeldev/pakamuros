@@ -1,14 +1,14 @@
 <template>
-    <Diagnosticos ref="Diagnosticos"
-        :IdEvolucion="evolucion.IdEvolucion"
+    <div>
+        <Diagnosticos ref="Diagnosticos"
+            :IdEvolucion="evolucion.IdEvolucion"
 
-        :items="diagnosticos"
-        :loading="loading"
-
-        :IdClasificacion="7"
-
-        :readMode="!esEvolucionActual"
-    />
+            :items="diagnosticos"
+            :loading="loading"
+            :IdClasificacion="7"
+            :readMode="!esEvolucionActual"
+        />
+    </div>
 </template>
 
 <script>
@@ -20,12 +20,25 @@ export default {
         Diagnosticos,
     },
 
+    data() {
+        return {
+            loading: false,
+            IdEvolucion: null,
+        }
+    },
+
     computed: {
         ...mapState({
-            evolucion: (state) => state.emergencia.evo.evolucion,
-            diagnosticos: (state) => state.emergencia.evo.diagnosticos,
-            dietas: (state) => state.emergencia.evo.dietas,
+            evoluciones: (state) => state.emergencia.atencion.evoluciones,
         }),
+
+        evolucion() {
+            return this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {}
+        },
+
+        diagnosticos() {
+            return this.evolucion.Diagnosticos || []
+        },
 
         ...mapGetters({
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
@@ -36,21 +49,12 @@ export default {
         },
     },
 
-    data() {
-        return {
-            loading: false,
-        }
-    },
-
-    mounted() {
-        this.getData()
-    },
-
-    methods: {
-        async getData() {
-            this.loading = true
-            await this.$store.dispatch('emergencia/evo/getDiagnosticos')
-            this.loading = false
+    watch: {
+        '$route.params.IdEvolucion': {
+            immediate: true,
+            handler: function (val) {
+                this.IdEvolucion = val
+            },
         }
     },
 }

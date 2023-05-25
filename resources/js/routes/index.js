@@ -61,7 +61,7 @@ router.beforeEach(async (to, from, next) => {
             next();
         }else {
             store.dispatch('emergencia/atencion/resetState')
-            store.dispatch('emergencia/evolucion/resetState')
+            // store.dispatch('emergencia/evolucion/resetState')
             next();
         }
     }
@@ -95,14 +95,6 @@ router.beforeEach(async (to, from, next) => {
             next();
         }
     }
-});
-
-
-
-import MiddlewareEmergencia from '@moduleEmer/middleware';
-
-MiddlewareEmergencia.forEach(middleware => {
-    router.beforeEach(middleware);
 });
 
 export default router;

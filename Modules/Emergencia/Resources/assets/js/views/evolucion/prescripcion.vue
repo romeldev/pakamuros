@@ -15,11 +15,21 @@ export default {
         Prescripcion,
     },
 
+    data() {
+        return {
+            loading: false,
+            IdEvolucion: null,
+        }
+    },
+
     computed: {
         ...mapState({
             evoluciones: (state) => state.emergencia.atencion.evoluciones,
-            evolucion: (state) => state.emergencia.evo.evolucion,
         }),
+
+        evolucion() {
+            return this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {}
+        },
 
         ...mapGetters({
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
@@ -29,35 +39,27 @@ export default {
             return this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion
         },
     },
-
-    data() {
-        return {
-            loading: false,
-        }
-    },
-
+    
     watch: {
-        '$route': {
+        '$route.params.IdEvolucion': {
             immediate: true,
-            handler() {
-                this.$nextTick(() => {
-                    this.$refs.Prescripcion.setData(this.evolucion)
-                })
+            handler: function (val) {
+                this.IdEvolucion = val
+                this.setDataForm()
             },
         }
     },
 
-    mounted() {
-        // this.getData()
-    },
-
     methods: {
-        async getData() {
-            this.loading = true
-            await this.$store.dispatch('emergencia/evo/getPrescripcion')
-            this.loading = false
+        setDataForm() {
+            this.$nextTick(() => {
+                this.$refs.Prescripcion.setData(
+                    this.evolucion.IdEvolucion,
+                    JSON.parse(JSON.stringify(this.evolucion.Prescripcion))
+                )
+            })
         }
-    },
+    }
 }
 </script>
 

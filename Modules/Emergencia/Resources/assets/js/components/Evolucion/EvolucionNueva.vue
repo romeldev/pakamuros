@@ -38,7 +38,10 @@
                             readonly
                         >
                             <template slot="append">
-                                <BuscadorMedico btnText="" btnIcon @click:row="handleBuscadorMedico"/>
+                                <BuscadorMedico btnText=""
+                                    btnIcon @click:row="handleBuscadorMedico"
+                                    :IdServicio="form.IdServicio"
+                                />
                             </template>
                         </v-text-field>
                     </v-col>
@@ -102,21 +105,9 @@ export default {
             try {
                 this.saving = true
                 const {data} = await this.form.post(`/emergencia/evoluciones`)
-                // console.log(data.data)
 
                 // agregar evolucion al listado de evoluciones en la atencion
                 this.$store.commit('emergencia/atencion/ADD_EVOLUCION', data.data)
-
-                // cargar evolucion a la store evolucion
-                this.$store.commit('emergencia/evo/SET_ID_ATENCION', data.data.IdAtencion)
-                this.$store.commit('emergencia/evo/SET_ID_EVOLUCION', data.data.IdEvolucion)
-                this.$store.commit('emergencia/evo/SET_EVOLUCION', data.data)
-                this.$store.commit('emergencia/evo/SET_DIAGNOSTICOS', data.data.Diagnosticos)
-
-                this.$store.commit('emergencia/evo/SET_DIETAS', [])
-                this.$store.commit('emergencia/evo/SET_RECETAS_FARM', [])
-                this.$store.commit('emergencia/evo/SET_RECETAS_SERV', [])
-                this.$store.commit('emergencia/evo/SET_INTERCONSULTAS', [])
 
                 // navegar a la evolucion creada con la accion "consulta"
                 this.$router.push({

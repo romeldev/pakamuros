@@ -232,9 +232,7 @@ export default {
                 const { data } = await this.form.submit(method, url)
                 // return;
                 this.$toast('success', 'Datos guardados!')
-
-                this.$store.commit('emergencia/evo/SET_EVOLUCION', data.data)
-
+                this.$store.commit('emergencia/atencion/UPDATE_EVOLUCION', data.data)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

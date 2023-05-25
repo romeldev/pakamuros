@@ -37,46 +37,6 @@ class EvolucionController extends Controller
         ->orderBy('Fecha', 'desc')
         ->get();
         return EvolucionResource::collection($data);
-
-        // $evolucion = Evolucion::where([
-        //     'IdAtencion' => $request->IdAtencion,
-        //     'SecuenciaEstancia' => $request->SecuenciaEstancia,
-        // ])
-        // ->with([
-        //     'Servicio',
-        //     'Medico.Empleado',
-
-        //     'EvolucionDiagnosticos.Diagnostico',
-        //     'EvolucionDiagnosticos.OrdenDx',
-        //     'EvolucionDiagnosticos.SubClasificacionDx',
-
-        //     'EvolucionDietas.TipoRacion',
-        //     'EvolucionDietas.Consistencia',
-        //     'EvolucionDietas.DietaTipo1',
-        //     'EvolucionDietas.DietaTipo2',
-
-        //     'RecetasFarm',
-        //     'RecetasFarm.Estado',
-        //     'RecetasFarm.PuntoCarga',
-        //     'RecetasFarm.Detalles.Item',
-
-        //     'RecetasServ',
-        //     'RecetasServ.Estado',
-        //     'RecetasServ.PuntoCarga',
-        //     'RecetasServ.Detalles.Item',
-
-        //     'Interconsultas.EspecialidadSolicitante',
-        //     'Interconsultas.EspecialidadSolicitada',
-        //     'Interconsultas.MedicoSolicitante.Empleado',
-        //     'Interconsultas.InterconsultaDiagnosticos.Diagnostico',
-
-        //     'SignoVital',
-        // ])
-        // ->orderBy('Fecha', 'desc')
-        // ->get()
-        // ;
-        // return new EvolucionInfoResource($evolucion);
-
     }
 
     public function indexOld(Request $request)
@@ -101,16 +61,17 @@ class EvolucionController extends Controller
 
     public function store(EvolucionStoreRequest $request)
     {
-
         DB::beginTransaction();
         try {
             $evolucion = (new Evolucion())->saveData($request);
 
             $evolucion->load([
+                'Servicio',
+                'Medico.Empleado',
+
                 'EvolucionDiagnosticos.Diagnostico',
                 'EvolucionDiagnosticos.OrdenDx',
                 'EvolucionDiagnosticos.SubClasificacionDx',
-
 
                 'EvolucionDietas.TipoRacion',
                 'EvolucionDietas.Consistencia',
@@ -127,12 +88,12 @@ class EvolucionController extends Controller
                 'RecetasServ.PuntoCarga',
                 'RecetasServ.Detalles.Item',
 
-                'EvolucionPrescripciones',
-
                 'EvolucionInterconsultas.EspecialidadSolicitante',
                 'EvolucionInterconsultas.EspecialidadSolicitada',
                 'EvolucionInterconsultas.MedicoSolicitante.Empleado',
                 'EvolucionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+                'SignoVital',
             ]);
             // return new EvolucionInfoResource($evolucion);
             DB::commit();

@@ -38,6 +38,7 @@ use Modules\BancoSangre\Models\TiposDonante;
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use Modules\Common\Models\Interconsulta;
 
 class CommonController extends Controller
 {
@@ -49,6 +50,13 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    private function getMetaInterconsultaForm(Request $request)
+    {
+        $meta['estadosInterconsulta'] = Interconsulta::estados();
+        $meta['tiposInterconsulta'] = TipoInterconsulta::DisplaySelect();
+        return response()->json($meta);
     }
 
     private function getMetaCRUDDonacion(Request $request)

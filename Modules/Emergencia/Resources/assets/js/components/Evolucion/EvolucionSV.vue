@@ -7,7 +7,6 @@
             <v-btn icon small @click="$refs.BuscarSV.open(form.IdAtencion)"  v-if="!readMode">
                 <v-icon small>mdi-magnify</v-icon>
             </v-btn>
-
             <BuscarSV ref="BuscarSV" @select="handleSelectSV"/>
         </v-card-subtitle>
         <v-row class="m-2">

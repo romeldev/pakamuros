@@ -19,29 +19,31 @@ export default {
     data() {
         return {
             loading: false,
+            IdEvolucion: null,
         }
     },
 
-    mounted() {
-        // this.getData()
-    },
-
     watch: {
-        '$route': {
+        '$route.params.IdEvolucion': {
             immediate: true,
-            handler() {
-                this.$nextTick(() => {
-                    this.getData()
-                })
+            handler: function (val, oldVal) {
+                this.IdEvolucion = val
             },
         }
     },
 
     computed: {
         ...mapState({
-            evolucion: (state) => state.emergencia.evo.evolucion,
-            dietas: (state) => state.emergencia.evo.dietas,
+            evoluciones: (state) => state.emergencia.atencion.evoluciones,
         }),
+
+        evolucion() {
+            return this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {}
+        },
+
+        dietas() {
+            return this.evolucion.Dietas || []
+        },
 
         ...mapGetters({
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
@@ -50,14 +52,6 @@ export default {
         esEvolucionActual(){
             return this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion
         },
-    },
-
-    methods: {
-        async getData() {
-            this.loading = true
-            const dietas = await this.$store.dispatch('emergencia/evo/getDietas')
-            this.loading = false
-        }
     },
 }
 </script>

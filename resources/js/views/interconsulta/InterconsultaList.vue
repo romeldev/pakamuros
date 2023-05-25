@@ -1,6 +1,6 @@
 <template>
     <v-card outlined>
-        <v-card-subtitle class="d-flex py-2">
+        <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
@@ -11,10 +11,10 @@
                 <v-icon>mdi-account-voice</v-icon>
             </v-btn> -->
 
-        </v-card-subtitle>
+        </v-card-title>
         <v-card-text class="pa-0">
 
-            <v-row class="mx-2">
+            <v-row class="ma-1">
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined clearable
                         type="date"
@@ -53,14 +53,10 @@
                     >{{item.EstadoItem.text}}</v-chip>
                 </template>
 
-                <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn @click="$emit('click:open-respuesta', {action: 'edit', item, index})" x-small rounded class="info">
+                <template v-slot:[`item.actions`]="{ item }" >
+                    <v-btn @click="goRespuesta(item)" x-small rounded class="info">
                         Responder
                     </v-btn>
-                    <!-- <v-btn @click="goAtencion(item)" x-small rounded class="info">
-                        Atencion
-                        <v-icon right small>mdi-chevron-right</v-icon>
-                    </v-btn> -->
                 </template>
             </v-data-table>
         </v-card-text>
@@ -110,8 +106,8 @@ export default {
 
 
             form: new Form({
-                // Fecha: this.$moment().format('YYYY-MM-DD'),
-                Fecha: this.$moment('2023-02-02').format('YYYY-MM-DD'),
+                Fecha: this.$moment().format('YYYY-MM-DD'),
+                // Fecha: this.$moment('2023-02-02').format('YYYY-MM-DD'),
                 IdEspecialidad: null,
             }),
 
@@ -215,6 +211,21 @@ export default {
                 this.items.splice(index, 1, item)
             }
         },
+
+        goRespuesta(item) {
+            localStorage.setItem('IdIterconsultaResponder', item.IdInterconsulta)
+            if(item.IdTipoServicio==2) {
+                this.$router.push({
+                    name: 'emer.atencion.evolucion.interconsultas',
+                    params: {
+                        id: item.IdAtencion,
+                        IdEvolucion: item.IdEvolucion
+                    },
+                })
+            }else {
+                this.$toast('warning', 'Tipo de servicio no soportado')
+            }
+        }
     }
 }
 </script>

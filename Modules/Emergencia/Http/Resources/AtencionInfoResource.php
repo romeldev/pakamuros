@@ -107,20 +107,20 @@ class AtencionInfoResource extends JsonResource
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
 
             'IdEvolucionActual' => $this->EvolucionActual? $this->EvolucionActual->IdEvolucion : null,
-            'Evoluciones' => $this->Evoluciones->map(function ($evolucion) {
-                return [
-                    'IdEvolucion' => $evolucion->IdEvolucion,
-                    'IdServicio' => $evolucion->IdServicio,
-                    'IdMedico' => $evolucion->IdMedico,
-                    'Fecha' => $evolucion->Fecha,
-                    'SecuenciaEstancia' => $evolucion->SecuenciaEstancia,
-                    'Medico' => $evolucion->Medico->Empleado->ApellidosNombres,
-                    'Prescripcion' => $evolucion->Prescripcion,
-                ];
-            })->sortByDesc('IdEvolucion')->values()->all(),
+            // 'Evoluciones' => $this->Evoluciones->map(function ($evolucion) {
+            //     return [
+            //         'IdEvolucion' => $evolucion->IdEvolucion,
+            //         'IdServicio' => $evolucion->IdServicio,
+            //         'IdMedico' => $evolucion->IdMedico,
+            //         'Fecha' => $evolucion->Fecha,
+            //         'SecuenciaEstancia' => $evolucion->SecuenciaEstancia,
+            //         'Medico' => $evolucion->Medico->Empleado->ApellidosNombres,
+            //         'Prescripcion' => $evolucion->Prescripcion,
+            //     ];
+            // })->sortByDesc('IdEvolucion')->values()->all(),
 
 
-            // 'Evoluciones' => EvolucionInfoResource::collection($this->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
+            'Evoluciones' => EvolucionInfoResource::collection($this->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
         ];
     }
 }
