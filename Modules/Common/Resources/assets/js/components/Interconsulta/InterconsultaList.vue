@@ -54,10 +54,10 @@
                             <v-list-item @click="clickCrud('show', item, index )">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="item.Estado==1">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="item.Estado==1 && !readMode">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="item.Estado==1">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="item.Estado==1 && !readMode">
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generateTickent(item)">

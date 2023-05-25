@@ -39,26 +39,6 @@ class EvolucionController extends Controller
         return EvolucionResource::collection($data);
     }
 
-    public function indexOld(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'IdAtencion' => 'required',
-            'SecuenciaEstancia' => 'required',
-        ]);
-        if ($validator->fails()) return response()->json($validator->errors(), 422);
-
-        $data = Evolucion::where([
-            'IdAtencion' => $request->IdAtencion,
-            'SecuenciaEstancia' => $request->SecuenciaEstancia,
-        ])->with([
-            'medico',
-            'servicio',
-        ])
-        ->orderBy('Fecha', 'desc')
-        ->get();
-        return EvolucionResource::collection($data);
-    }
-
     public function store(EvolucionStoreRequest $request)
     {
         DB::beginTransaction();

@@ -20,7 +20,7 @@
                     <th width="80px">Peso</th>
                     <th width="80px">Talla</th>
                 </tr>
-                <tr class="text-center" v-if="Object.keys(form.SignoVital).length > 0">
+                <tr class="text-center" v-if="Object.keys(form.SignoVital).length > 0" style="height: 30px;">
                     <td>
                         {{form.SignoVital.Temp}}
                     </td>

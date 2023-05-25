@@ -40,7 +40,10 @@
         <!-- Subjetivo -->
         <v-row class="m-2" v-if="esEvolucionCero==false">
             <v-col cols="12">
-                <v-textarea dense rows="2" label="Subjetivo" v-model="form.Subjetivo" hide-details="auto"
+                <v-textarea dense rows="2" outlined
+                    v-model="form.Subjetivo"
+                    label="Subjetivo*"
+                    hide-details="auto"
                     :error="form.errors.has('Subjetivo')"
                     :error-messages="form.errors.get('Subjetivo')"></v-textarea>
             </v-col>

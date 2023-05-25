@@ -50,7 +50,9 @@ export default {
         }),
 
         esEvolucionActual(){
-            return this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion
+            const esMedicoDeEvolucion = this.evolucion.IdMedico == this.$user().IdMedico
+            const esEvolucionActual = this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion
+            return esEvolucionActual && esMedicoDeEvolucion
         },
     },
 }

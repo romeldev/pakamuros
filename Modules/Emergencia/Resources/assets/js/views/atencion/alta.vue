@@ -110,6 +110,7 @@
                 <v-spacer></v-spacer>
                 <v-btn color="success" @click="onSave()"
                     :loading="saving"
+                    v-if="form.IdMedico==$user().IdMedico"
                 >
                     Guardar
                 </v-btn>
@@ -140,6 +141,8 @@ export default {
                 Pronostico: null,
                 OpQuirurgicas: null,
                 Fecha: null,
+
+                Meta: null,
             }),
 
             meta: {
@@ -215,6 +218,18 @@ export default {
                 let res = data.data
                 res.Fecha = res.Fecha? this.$moment(res.Fecha).format('YYYY-MM-DD HH:mm'): this.$moment().format('YYYY-MM-DD HH:mm')
                 this.form.fill(res)
+
+
+                if(this.form.IdAlta){
+                    console.log('modo edicion')
+                }else {
+                    console.log('modo creacion')
+                    if(this.$user().IdMedico){
+                        this.form.IdMedico = this.$user().IdMedico
+                        this.form.Medico = this.$user().ApellidosNombres
+                    }
+                }
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'No se pudo obtener los datos de la alta')

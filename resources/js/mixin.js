@@ -2,6 +2,11 @@ import Vue from "vue"
 
 const mixin = {
     methods: {
+
+        $user() {
+            return this.$store.getters['GET_USER']
+        },
+
         $saludar(value) {
             console.log('hola ' + value)
         },

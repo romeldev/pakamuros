@@ -93,6 +93,12 @@ export default {
             this.form.IdServicio = data.IdServicio
             this.form.SecuenciaEstancia = data.SecuenciaEstancia
             this.form.Fecha = data.Fecha
+
+            //asignar medico automatico
+            if(this.$user().IdMedico){
+                this.form.IdMedico = this.$user().IdMedico
+                this.form.Medico = this.$user().ApellidosNombres
+            }
         },
 
         close(){

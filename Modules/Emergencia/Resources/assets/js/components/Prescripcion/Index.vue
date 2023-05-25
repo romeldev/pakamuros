@@ -4,6 +4,7 @@
             <ResourceForm ref="ResourceForm"
                 @submited="$refs.PrescripcionHistory.updateItem($event)"
                 :IdEvolucion="IdEvolucion"
+                :readMode="readMode"
             />
         </v-col>
         <v-col cols="12" md="6">
