@@ -4,7 +4,6 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\Evolucion;
-use App\SIGH\Models\Common\EvolucionPrescripcion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -12,7 +11,6 @@ use Modules\Emergencia\Http\Requests\EvolucionRequest;
 use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Requests\EvolucionStoreRequest;
 use Modules\Emergencia\Http\Resources\EvolucionInfoResource;
-use Modules\Emergencia\Http\Resources\EvolucionPrescripcionResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaDetalleResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaResource;
 use Modules\Emergencia\Http\Resources\EvolucionResource;
@@ -146,36 +144,6 @@ class EvolucionController extends Controller
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
-    }
-
-
-    public function historialPrescripciones(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'IdAtencion' => 'required',
-        ]);
-        if ($validator->fails()) return response()->json($validator->errors(), 422);
-
-        $data = EvolucionPrescripcion::whereHas('evolucion', function ($query) use ($request) {
-            $query->where('IdAtencion', $request->IdAtencion);
-        })
-        ->with(['evolucion' => function($query){
-            return $query->with(['medico.empleado']);
-        }])
-        ->get()
-        ->sortByDesc('evolucion.Fecha');
-
-        return EvolucionPrescripcionResource::collection($data);
-
-
-        // $data = Evolucion::whereHas('prescripcion')
-        // ->with([
-        //     'prescripcion',
-        //     'medico.empleado',
-        // ])->where('IdAtencion', $request->IdAtencion)
-        // ->orderBy('Fecha', 'desc')
-        // ->get();
-        // return EvolucionPrescripcionHistorialResource::collection($data);
     }
 
     public function recetasPrevias(Request $request, Evolucion $evolucion)

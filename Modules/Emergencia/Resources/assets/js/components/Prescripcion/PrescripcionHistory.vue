@@ -26,8 +26,8 @@
                             >actual</v-chip>
                             <ol>
                                 <li
-                                    v-for="(item, key) in evolucion.Prescripcion" :key="key"
-                                    v-html="item.text"
+                                    v-for="(text, key) in getItems(evolucion.Prescripcion)" :key="key"
+                                    v-html="text"
                                 ></li>
                             </ol>
                         </v-col>
@@ -44,6 +44,14 @@ export default {
         evoluciones: { type: Array, default: () => [] },
         IdEvolucion: { type: Number },
     },
+
+    methods: {
+        getItems(text) {
+            if( text == null ) return [];
+
+            return text.split("\n")
+        }
+    }
 }
 </script>
 

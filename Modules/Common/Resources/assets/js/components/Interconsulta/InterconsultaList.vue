@@ -117,8 +117,6 @@ export default {
 
     mounted() {
         this.IdIterconsultaResponder = localStorage.getItem('IdIterconsultaResponder')
-
-        console.log('IdIterconsultaResponder', this.IdIterconsultaResponder)
     },
 
     methods: {

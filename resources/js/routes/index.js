@@ -61,7 +61,6 @@ router.beforeEach(async (to, from, next) => {
             next();
         }else {
             store.dispatch('emergencia/atencion/resetState')
-            // store.dispatch('emergencia/evolucion/resetState')
             next();
         }
     }
@@ -77,6 +76,7 @@ router.beforeEach(async (to, from, next) => {
             next();
         }else {
             store.dispatch('enfermeria/atencion/resetState')
+            localStorage.removeItem('IdIterconsultaResponder')
             next();
         }
     }

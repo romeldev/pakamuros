@@ -4,16 +4,7 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }} {{ this.form.IdPrescripcion?? ''}}
 
-            <v-btn icon class="ml-2" small
-                color="primary"
-                @click="addLineaPrescripcion()"
-                v-if="readMode==false"
-            >
-                <v-icon>mdi-plus</v-icon>
-            </v-btn>
-
             <v-spacer></v-spacer>
-            <!-- E: {{ form.IdEvolucion }} -->
             <v-btn color="primary" dark x-small
                 rounded
                 @click="onSubmit()"
@@ -24,25 +15,13 @@
         <v-card-text>
             <v-row>
                 <v-col cols="12">
-                    <table width="100%" border="0">
-                        <tr v-for="(item, key) in form.Prescripcion" :key="key">
-                            <td width="30px" align="center">{{key+1}}</td>
-                            <td>
-                                <input
-                                    v-model="item.text"
-                                    :class="{
-                                        'input-cell': true,
-                                        'input-invalid': form.errors.has(`Prescripcion.${key}`)
-                                    }"
-                                    :title="form.errors.get(`Prescripcion.${key}`) || '' "
-                                    :readonly="readMode"
-
-                                    @keyup="handelKeyPress($event, item, key)"
-                                    :ref="'input-'+key"
-                                >
-                            </td>
-                        </tr>
-                    </table>
+                    <v-textarea-list
+                        v-model="form.Prescripcion"
+                        :readonly="false"
+                        firstword="Dieta: "
+                        :error="form.errors.has('Prescripcion')"
+                        :error-messages="form.errors.get('Prescripcion')"
+                    ></v-textarea-list>
                 </v-col>
             </v-row>
         </v-card-text>
@@ -65,7 +44,7 @@ export default {
             saving: false,
             form: new Form({
                 IdEvolucion: null,
-                Prescripcion: [],
+                Prescripcion: null,
             }),
         }
     },
@@ -78,52 +57,9 @@ export default {
 
     methods: {
 
-        setData(IdEvolucion, Prescripcion=[]) {
+        setData(IdEvolucion, Prescripcion) {
             this.form.IdEvolucion = IdEvolucion
-            this.form.Prescripcion = Prescripcion || []
-        },
-
-        handelKeyPress(e, item, index) {
-            if(e.key=='Enter') {
-                if(index+1==this.form.Prescripcion.length){
-                    this.addLineaPrescripcion()
-                }
-            }
-
-            if(e.key=='Delete') {
-                this.form.Prescripcion.splice(index, 1)
-
-                if(index>0){
-                    this.$nextTick(() => {
-                        this.$refs[`input-${index-1}`][0].focus()
-                    })
-                }
-            }
-        },
-
-        addLineaPrescripcion(text=null) {
-            if( this.readMode) return
-
-            if(!Array.isArray(this.form.Prescripcion)){
-                this.form.Prescripcion = []
-            }
-
-            const index = this.form.Prescripcion.length
-
-            if(index==0) text = 'Dieta: '
-
-            this.form.Prescripcion.push({
-                index: index,
-                text: text,
-            })
-
-            this.$nextTick(() => {
-                this.$refs[`input-${index}`][0].focus()
-            })
-        },
-
-        removeLineaPrescripcion(index) {
-            this.form.Prescripcion.splice(index, 1)
+            this.form.Prescripcion = Prescripcion
         },
 
         clearForm() {
