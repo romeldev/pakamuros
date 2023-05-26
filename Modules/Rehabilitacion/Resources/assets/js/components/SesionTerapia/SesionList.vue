@@ -30,10 +30,10 @@
                 </template>
 
                 <template v-slot:[`item.EstadoItem`]="{ item }" >
-                    {{ item.EstadoItem }}
+                    <v-chip x-small :color="item.EstadoItem.color" outlined>{{item.EstadoItem.text}}</v-chip>
                 </template>
 
-                <template v-slot:[`item.actions`]="{ item, index }" >
+                <template v-slot:[`item.actions`]="{ item }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
@@ -44,17 +44,14 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="clickCrud('show', item, index )">
-                                <v-list-item-title>Ver</v-list-item-title>
+                            <v-list-item @click="clickCrud('edit', item)" v-if="item.Estado!=0">
+                                <v-list-item-title>Atencion</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode">
-                                <v-list-item-title>Editar</v-list-item-title>
+                            <v-list-item @click="clickTriajeCrud('edit', item)">
+                                <v-list-item-title>Triaje</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
+                            <v-list-item @click="onDelete(item)">
                                 <v-list-item-title>Eliminar</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickTriajeCrud('edit', item, index )" v-if="!readMode">
-                                <v-list-item-title>Editar Triaje</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -101,12 +98,6 @@ export default {
                 item = {
                     IdOrdenTerapia: this.IdOrdenTerapia,
                 }
-            }else {
-                item = {
-                    IdOrdenTerapia: item.IdOrdenTerapia,
-                    IdSesion: item.IdSesion,
-                    ...item.SignosVitales,
-                }
             }
             this.$emit('click:triaje-crud', {action, item, index})
         },
@@ -135,7 +126,17 @@ export default {
                 const foundIndex = this.items.findIndex(x => x.IdSesion == item.IdSesion)
                 this.items.splice(foundIndex, 1, item)
             }
-            this.$emit('update:items', this.items)
+        },
+
+        async onDelete(item) {
+            if( !confirm(`Desea eliminar la sesion N° ${item.IdSesion}?`)) return
+            try {
+                const { data } = await axios.delete(`/rehabilitacion/sesiones-terapias/${item.IdSesion}`)
+                this.$toast('success', 'Sesion eliminada!')
+                this.updateItem({action: 'delete', item})
+            } catch (error) {
+                this.$toast('error', error.message)
+            }
         },
     }
 }

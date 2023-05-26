@@ -68,7 +68,7 @@
                             <!-- Estado -->
                             <v-col cols="6">
                                 <v-select dense outlined
-                                    :items="tiposEstados"
+                                    :items="meta.ordenEstados"
                                     label="Estado"
                                     v-model="form.Estado"
                                     hide-details="auto"
@@ -80,7 +80,7 @@
                             <!-- Evolucion -->
                             <v-col cols="6">
                                 <v-select dense outlined
-                                    :items="tiposEvoluciones"
+                                    :items="meta.tiposEvoluciones"
                                     label="Evolucion"
                                     v-model="form.Evolucion"
                                     hide-details="auto"
@@ -112,6 +112,7 @@
                                     :items="form.Sesiones"
                                     :Paciente="form.Info?.Paciente || {}"
                                     :loadedOrder="loadedOrder"
+                                    :estados="meta.sesionEstados"
                                 />
                             </v-col>
                         </v-row>
@@ -185,18 +186,13 @@ export default {
                 Procedimientos: [],
             }),
 
-            tiposEstados: [
-                { value: 1, text: 'REGISTRADO' },
-                // { value: 2, text: 'INICIADO' },
-                { value: 3, text: 'FINALIZADO' },
-                // { value: 4, text: 'CANCELADO' },
-            ],
-
-            tiposEvoluciones: [
-                { value: 1, text: 'FAVORABLE' },
-                { value: 2, text: 'ESTACIONARIO' },
-                { value: 3, text: 'DESFAVORABLE' },
-            ],
+            meta: {
+                sesionEstados: [],
+                ordenEstados: [],
+                tiposEvoluciones: [],
+            },
+            loadedMeta: false,
+            loadingMeta: false,
 
             loadedOrder: false,
         }
@@ -218,7 +214,10 @@ export default {
             this.form.reset()
             this.dialog = true
 
+            if(!this.loadedMeta) this.getMeta()
+
             await this.getOrden(item.IdOrdenTerapia)
+
         },
 
         close(){
@@ -227,6 +226,22 @@ export default {
             this.item = null
             this.dialog = false
             this.loadedOrder = false
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaTerapiSesionForm',
+                }
+                const {data} = await this.form.get('/rehabilitacion/common', {params})
+                this.meta = data
+                this.loadedMeta = true
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
+            }
         },
 
         async getOrden(IdOrdenTerapia) {

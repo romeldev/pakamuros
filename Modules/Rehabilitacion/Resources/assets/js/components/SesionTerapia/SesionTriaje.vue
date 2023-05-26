@@ -124,24 +124,25 @@
                     hide-details="auto"
                     :error="form.errors.has('Cancelado')"
                     :error-messages="form.errors.get('Cancelado')"
+                    v-if="item?.Estado!=2"
                 ></v-checkbox>
 
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
-                    v-if="action=='create'"
+                    v-if="action=='create' && item?.Estado!=2"
                     :loading="saving"
                     :disabled="loadingForm"
                 >Guardar</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
-                    v-if="action=='edit'"
+                    v-if="action=='edit' && item?.Estado!=2"
                     :loading="saving"
                     :disabled="loadingForm"
                 >Guardar</v-btn>
                 <v-btn color="error"
                     @click="onSubmit()"
-                    v-if="action=='delete'"
+                    v-if="action=='delete' && item?.Estado!=2"
                     :loading="saving"
                     :disabled="loadingForm"
                 >Eliminar</v-btn>
@@ -166,7 +167,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            apiResource: '/rehabilitacion/sesion-terapia-sv',
+            apiResource: '/rehabilitacion/sesion-terapia-triaje',
 
             form: new Form({
                 IdSesion: null,
@@ -180,11 +181,10 @@ export default {
                 Fr: null,
                 PresionSistolica: null,
                 PresionDiastolica: null,
-
                 Cancelado: false,
             }),
 
-            index: null,
+            item: null,
             action: null,
 
             PESO: 1,    //no
@@ -279,7 +279,7 @@ export default {
             return item
         },
 
-        async open({action='create', item=null, index=null}){
+        async open({action, item}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -287,7 +287,21 @@ export default {
             if(action==='create'){
                 this.form.IdOrdenTerapia = item.IdOrdenTerapia
             }else{
-                this.form.fill(JSON.parse(JSON.stringify(item)))
+                this.item = JSON.parse(JSON.stringify(item))
+
+                this.form.IdSesion = this.item.IdSesion,
+                this.form.IdOrdenTerapia = this.item.IdOrdenTerapia,
+                this.form.Cancelado = this.item.Estado==0
+
+                this.form.Temp = this.item.SignosVitales?.Temp
+                this.form.Peso = this.item.SignosVitales?.Peso
+                this.form.Talla = this.item.SignosVitales?.Talla
+                this.form.Pulso = this.item.SignosVitales?.Pulso
+                this.form.Sato2 = this.item.SignosVitales?.Sato2
+                this.form.Fc = this.item.SignosVitales?.Fc
+                this.form.Fr = this.item.SignosVitales?.Fr
+                this.form.PresionSistolica = this.item.SignosVitales?.PresionSistolica
+                this.form.PresionDiastolica = this.item.SignosVitales?.PresionDiastolica
             }
         },
 
@@ -296,7 +310,6 @@ export default {
             this.form.reset()
             this.action = null
             this.item = null
-            this.index = null
             this.dialog = false
         },
 
@@ -310,15 +323,13 @@ export default {
                 const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Signos Vitales Registrados!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$toast('success', 'Triaje registrado!')
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Signos Vitales Actualizados!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                }else if( this.action== 'delete'){
-                    this.$toast('info', 'Signos Vitales Eliminados!')
-                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                    this.$toast('success', 'Triaje actualizado!')
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }
+
                 this.close()
             } catch (error) {
                 this.$toast('error', error.message)

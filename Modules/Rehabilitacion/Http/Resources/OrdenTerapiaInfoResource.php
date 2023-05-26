@@ -43,18 +43,7 @@ class OrdenTerapiaInfoResource extends JsonResource
                 ];
             }),
 
-            'Sesiones' => $this->Sesiones->map(function($session) {
-                return [
-                    'IdSesion' => $session->IdSesion,
-                    'IdOrdenTerapia' => $session->IdOrdenTerapia,
-                    'IdEmpleado' => $session->IdEmpleado,
-                    'Fecha' => $session->Fecha,
-                    'Empleado' => $session->Empleado->ApellidosNombres,
-                    'Comentario' => $session->Comentario,
-
-                    'SignosVitales' => $session->SignosVitalesFormat,
-                ];
-            })->sortByDesc('IdSesion')->toArray(),
+            'Sesiones' => SesionTerapiaResource::collection($this->Sesiones->sortByDesc('IdSesion')),
 
             'Info' => [
                 'Paciente' => [

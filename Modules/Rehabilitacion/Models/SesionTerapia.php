@@ -41,7 +41,7 @@ class SesionTerapia extends ModelBase {
         'SignosVitales' => 'array',
     ];
 
-    public function estados()
+    public static function estados()
     {
         return collect([
             (object) ['value' => self::ESTADO_CANCELADO, 'text' => 'Cancelado', 'color' => 'red' ],
@@ -52,7 +52,7 @@ class SesionTerapia extends ModelBase {
 
     public function getEstadoItemAttribute()
     {
-        return $this->estados()->firstWhere('value', $this->Estado);
+        return self::estados()->firstWhere('value', $this->Estado);
     }
 
     public function ordenTerapia()
@@ -99,9 +99,9 @@ class SesionTerapia extends ModelBase {
         if(!$this->IdEmpleado) {
             $this->IdEmpleado = auth()->id();
         }
-        $this->Estado = self::ESTADO_EJECUTADO;
-        // $this->Fecha = $request->Fecha;
         $this->Comentario = $request->Comentario;
+        $this->Estado = $request->Ejecutado? self::ESTADO_EJECUTADO: ($this->SignosVitales? self::ESTADO_REGISTRADO: self::ESTADO_CANCELADO);
+
         $this->save();
         // dd('session', $this->toArray());
         return $this;
@@ -109,28 +109,25 @@ class SesionTerapia extends ModelBase {
 
 
     public function saveSV($request) {
+
         if(!$this->IdSesion) {
             $this->Fecha = now();
+            $this->IdOrdenTerapia = $request->IdOrdenTerapia;
+            $this->IdEmpleadoSV = auth()->id();
         }
 
-        $this->IdOrdenTerapia = $request->IdOrdenTerapia;
-        $this->IdEmpleadoSV = auth()->id();
-        $this->Estado = $request->Cancelado? self::ESTADO_CANCELADO : self::ESTADO_EJECUTADO;
+        $this->Estado = $request->Cancelado? self::ESTADO_CANCELADO : self::ESTADO_REGISTRADO;
 
-        if($request->Cancelado){
-            $this->SignosVitales = null;
-        }else {
-            $this->SignosVitales = [
-                'Presion' => $request->PresionSistolica.'/'.$request->PresionDiastolica,
-                'Temp' => $request->Temp,
-                'Peso' => $request->Peso,
-                'Talla' => $request->Talla,
-                'Pulso' => $request->Pulso,
-                'Sato2' => $request->Sato2,
-                'Fc' => $request->Fc,
-                'Fr' => $request->Fr,
-            ];
-        }
+        $this->SignosVitales = $request->Cancelado? null: [
+            'Presion' => $request->PresionSistolica.'/'.$request->PresionDiastolica,
+            'Temp' => $request->Temp,
+            'Peso' => $request->Peso,
+            'Talla' => $request->Talla,
+            'Pulso' => $request->Pulso,
+            'Sato2' => $request->Sato2,
+            'Fc' => $request->Fc,
+            'Fr' => $request->Fr,
+        ];
 
         $this->save();
         // dd('session', $this->toArray());
