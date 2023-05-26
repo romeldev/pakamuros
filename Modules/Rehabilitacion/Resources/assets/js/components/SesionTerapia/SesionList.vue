@@ -29,6 +29,10 @@
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
                 </template>
 
+                <template v-slot:[`item.EstadoItem`]="{ item }" >
+                    {{ item.EstadoItem }}
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -81,6 +85,7 @@ export default {
                 { text: 'ID', value: 'IdSesion' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Responable', value: 'Empleado' },
+                { text: 'Estado', value: 'EstadoItem' },
                 { text: '', value: 'actions', align: 'center', width: 80 },
             ],
 

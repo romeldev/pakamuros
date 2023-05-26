@@ -59647,6 +59647,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: 'Responable',
         value: 'Empleado'
       }, {
+        text: 'Estado',
+        value: 'EstadoItem'
+      }, {
         text: '',
         value: 'actions',
         align: 'center',
@@ -59775,7 +59778,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         Fc: null,
         Fr: null,
         PresionSistolica: null,
-        PresionDiastolica: null
+        PresionDiastolica: null,
+        Cancelado: false
       }),
       index: null,
       action: null,
@@ -122902,19 +122906,25 @@ var render = function render() {
         return [_vm._v("\n                " + _vm._s(_vm._f("moment")(item.Fecha, "DD/MM/YYYY HH:mm A")) + "\n            ")];
       }
     }, {
-      key: "item.actions",
+      key: "item.EstadoItem",
       fn: function fn(_ref3) {
-        var item = _ref3.item,
-          index = _ref3.index;
+        var item = _ref3.item;
+        return [_vm._v("\n                " + _vm._s(item.EstadoItem) + "\n            ")];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref4) {
+        var item = _ref4.item,
+          index = _ref4.index;
         return [_c("v-menu", {
           attrs: {
             "offset-y": ""
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref4) {
-              var on = _ref4.on,
-                attrs = _ref4.attrs;
+            fn: function fn(_ref5) {
+              var on = _ref5.on,
+                attrs = _ref5.attrs;
               return [_c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",
@@ -123206,7 +123216,23 @@ var render = function render() {
       },
       expression: "form.Talla"
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-checkbox", {
+    attrs: {
+      dense: "",
+      color: "red",
+      label: "Cancelado",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Cancelado"),
+      "error-messages": _vm.form.errors.get("Cancelado")
+    },
+    model: {
+      value: _vm.form.Cancelado,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Cancelado", $$v);
+      },
+      expression: "form.Cancelado"
+    }
+  }), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
     attrs: {
       color: "primary",
       loading: _vm.saving,

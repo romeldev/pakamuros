@@ -117,6 +117,15 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
+                <v-checkbox dense
+                    color="red"
+                    label="Cancelado"
+                    v-model="form.Cancelado"
+                    hide-details="auto"
+                    :error="form.errors.has('Cancelado')"
+                    :error-messages="form.errors.get('Cancelado')"
+                ></v-checkbox>
+
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
@@ -171,6 +180,8 @@ export default {
                 Fr: null,
                 PresionSistolica: null,
                 PresionDiastolica: null,
+
+                Cancelado: false,
             }),
 
             index: null,

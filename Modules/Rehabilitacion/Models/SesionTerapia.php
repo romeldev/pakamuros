@@ -14,7 +14,8 @@ class SesionTerapia extends ModelBase {
     public $timestamps = false;
 
     const ESTADO_CANCELADO = 0;
-    const ESTADO_EJECUTADO = 1;
+    const ESTADO_REGISTRADO = 1;
+    const ESTADO_EJECUTADO = 2;
 
     protected $fillable = [
         'IdOrdenTerapia',
@@ -40,6 +41,20 @@ class SesionTerapia extends ModelBase {
         'SignosVitales' => 'array',
     ];
 
+    public function estados()
+    {
+        return collect([
+            (object) ['value' => self::ESTADO_CANCELADO, 'text' => 'Cancelado', 'color' => 'red' ],
+            (object) ['value' => self::ESTADO_REGISTRADO, 'text' => 'Registrado', 'color' => 'info' ],
+            (object) ['value' => self::ESTADO_EJECUTADO, 'text' => 'Ejecutado', 'color' => 'success' ],
+        ]);
+    }
+
+    public function getEstadoItemAttribute()
+    {
+        return $this->estados()->firstWhere('value', $this->Estado);
+    }
+
     public function ordenTerapia()
     {
         return $this->belongsTo(OrdenTerapia::class, 'IdOrdenTerapia', 'IdOrdenTerapia');
@@ -59,8 +74,11 @@ class SesionTerapia extends ModelBase {
         return $this->belongsTo(Terapia::class, 'IdTerapia', 'IdTerapia');
     }
 
+
     public function getSignosVitalesFormatAttribute()
     {
+        if(!$this->SignosVitales) return null;
+
         $presionArray = explode('/', $this->SignosVitales['Presion']);
         return [
             'PresionSistolica' => $presionArray[0]?? null,
@@ -94,20 +112,26 @@ class SesionTerapia extends ModelBase {
         if(!$this->IdSesion) {
             $this->Fecha = now();
         }
-        $sv = [
-            'Presion' => $request->PresionSistolica.'/'.$request->PresionDiastolica,
-            'Temp' => $request->Temp,
-            'Peso' => $request->Peso,
-            'Talla' => $request->Talla,
-            'Pulso' => $request->Pulso,
-            'Sato2' => $request->Sato2,
-            'Fc' => $request->Fc,
-            'Fr' => $request->Fr,
-        ];
 
         $this->IdOrdenTerapia = $request->IdOrdenTerapia;
         $this->IdEmpleadoSV = auth()->id();
-        $this->SignosVitales = $sv;
+        $this->Estado = $request->Cancelado? self::ESTADO_CANCELADO : self::ESTADO_EJECUTADO;
+
+        if($request->Cancelado){
+            $this->SignosVitales = null;
+        }else {
+            $this->SignosVitales = [
+                'Presion' => $request->PresionSistolica.'/'.$request->PresionDiastolica,
+                'Temp' => $request->Temp,
+                'Peso' => $request->Peso,
+                'Talla' => $request->Talla,
+                'Pulso' => $request->Pulso,
+                'Sato2' => $request->Sato2,
+                'Fc' => $request->Fc,
+                'Fr' => $request->Fr,
+            ];
+        }
+
         $this->save();
         // dd('session', $this->toArray());
         return $this;
