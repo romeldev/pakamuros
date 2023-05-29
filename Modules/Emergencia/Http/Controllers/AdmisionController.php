@@ -73,6 +73,8 @@ class AdmisionController extends Controller
 
     public function store(AdmisionRequest $request)
     {
+
+        Procedure::HomologarIdCuentaAtencion();
         DB::connection('sigh')->beginTransaction();
         try {
             $atencion = new AtencionAdmin();
@@ -82,7 +84,6 @@ class AdmisionController extends Controller
             return new AtencionResource($atencion);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
-            Procedure::HomologarIdCuentaAtencion();
             return response()->json($e->getMessage(), 500);
         }
     }
