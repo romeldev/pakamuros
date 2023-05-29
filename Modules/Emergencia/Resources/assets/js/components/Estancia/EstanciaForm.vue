@@ -189,6 +189,12 @@ export default {
             }else{
                 this.form.IdAtencion = config.IdAtencion
                 this.form.FechaHoraRecepcion = this.$moment().format('YYYY-MM-DDTHH:mm')
+
+                //asignar medico automatico
+                if(this.$user().IdMedico){
+                    this.form.IdMedicoEnvia = this.$user().IdMedico
+                    this.form.MedicoEnvia = this.$user().ApellidosNombres
+                }
             }
         },
 

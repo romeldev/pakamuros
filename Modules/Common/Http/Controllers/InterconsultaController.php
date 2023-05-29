@@ -14,7 +14,7 @@ use Modules\Common\Models\Interconsulta;
 use Modules\Common\Http\Requests\InterconsultaRespuestaRequest;
 use Modules\Common\Http\Resources\InterconsultaInfoResource;
 use Modules\Common\Http\Resources\InterEspecialidadProgramadResource;
-use Barryvdh\DomPDF\Facade\Pdf;
+use Modules\Common\Http\Resources\InterconsultaShowResource;
 
 class InterconsultaController extends Controller
 {
@@ -73,9 +73,9 @@ class InterconsultaController extends Controller
         DB::connection()->beginTransaction();
         try {
             $interconsulta = (new Interconsulta())->saveData($request);
-            // return new InterconsultaResource($interconsulta);
+            // return new InterconsultaShowResource($interconsulta);
             DB::connection()->commit();
-            return new InterconsultaResource($interconsulta);
+            return new InterconsultaShowResource($interconsulta);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -114,25 +114,9 @@ class InterconsultaController extends Controller
         DB::connection()->beginTransaction();
         try {
             $interconsulta->saveData($request);
-            // return new InterconsultaResource($interconsulta);
+            // return new InterconsultaShowResource($interconsulta);
             DB::connection()->commit();
-            return new InterconsultaResource($interconsulta);
-        } catch (\Exception $e) {
-            DB::connection()->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
-    }
-
-    public function updateRespuesta(InterconsultaRespuestaRequest $request, Interconsulta $interconsulta)
-    {
-        DB::connection()->beginTransaction();
-        try {
-
-            dd($request->all());
-            $interconsulta->saveData($request);
-            // return new InterconsultaResource($interconsulta);
-            DB::connection()->commit();
-            return new InterconsultaResource($interconsulta);
+            return new InterconsultaShowResource($interconsulta);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -165,6 +149,7 @@ class InterconsultaController extends Controller
             'TipoInterconsulta',
             'InterconsultaDiagnosticos.Diagnostico',
             'InterconsultaDiagnosticos.SubclasificacionDx',
+            'Atencion',
         ])
         ->when($request->IdEspecialidad, function ($query) use ($request) {
             return $query->where('IdEspecialidadSolicitada', $request->IdEspecialidad);
@@ -182,9 +167,9 @@ class InterconsultaController extends Controller
         DB::connection()->beginTransaction();
         try {
             $interconsulta->saveRespuesta($request);
-            // return new InterconsultaResource($interconsulta);
+            // return new InterconsultaShowResource($interconsulta);
             DB::connection()->commit();
-            return new InterconsultaResource($interconsulta);
+            return new InterconsultaShowResource($interconsulta);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -215,11 +200,25 @@ class InterconsultaController extends Controller
         return InterEspecialidadProgramadResource::collection($especialidades);
     }
 
-    public function print(Interconsulta $interconsulta)
+    public function ticket(Interconsulta $interconsulta)
     {
         $view = view('common::reports.interconsulta.ticket', compact('interconsulta'))->render();
         // return $view;
-
         return TicketGenerator::make($view, 80, 100);
+    }
+
+    public function report(Interconsulta $interconsulta)
+    {
+        $viewHeader = view('reports.common.header')->render();
+        // return $viewHeader;
+
+        $view = view('common::reports.interconsulta.report', compact('interconsulta'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
     }
 }

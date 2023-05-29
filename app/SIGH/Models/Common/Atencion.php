@@ -492,18 +492,6 @@ class Atencion extends ModelSIGH {
         );
     }
 
-    public function evolucionPrescripciones()
-    {
-        return $this->hasManyThrough(
-            EvolucionPrescripcion::class,
-            Evolucion::class,
-            'IdAtencion',
-            'IdEvolucion',
-            'IdAtencion',
-            'IdEvolucion'
-        );
-    }
-
     public function evolucionDietas()
     {
         return $this->hasManyThrough(

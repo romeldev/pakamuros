@@ -37,6 +37,15 @@ class User extends Authenticatable
         'Consultar' => 'boolean',
     ];
 
+    // public $appends = [
+    //     'ApellidosNombres'
+    // ];
+
+    public function getApellidosNombresAttribute()
+    {
+        return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->Nombres]));
+    }
+
     public function getIdAttribute()
     {
         return $this->IdEmpleado;

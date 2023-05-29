@@ -4,7 +4,6 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\Evolucion;
-use App\SIGH\Models\Common\EvolucionPrescripcion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -12,7 +11,6 @@ use Modules\Emergencia\Http\Requests\EvolucionRequest;
 use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Requests\EvolucionStoreRequest;
 use Modules\Emergencia\Http\Resources\EvolucionInfoResource;
-use Modules\Emergencia\Http\Resources\EvolucionPrescripcionResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaDetalleResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaResource;
 use Modules\Emergencia\Http\Resources\EvolucionResource;
@@ -37,80 +35,21 @@ class EvolucionController extends Controller
         ->orderBy('Fecha', 'desc')
         ->get();
         return EvolucionResource::collection($data);
-
-        // $evolucion = Evolucion::where([
-        //     'IdAtencion' => $request->IdAtencion,
-        //     'SecuenciaEstancia' => $request->SecuenciaEstancia,
-        // ])
-        // ->with([
-        //     'Servicio',
-        //     'Medico.Empleado',
-
-        //     'EvolucionDiagnosticos.Diagnostico',
-        //     'EvolucionDiagnosticos.OrdenDx',
-        //     'EvolucionDiagnosticos.SubClasificacionDx',
-
-        //     'EvolucionDietas.TipoRacion',
-        //     'EvolucionDietas.Consistencia',
-        //     'EvolucionDietas.DietaTipo1',
-        //     'EvolucionDietas.DietaTipo2',
-
-        //     'RecetasFarm',
-        //     'RecetasFarm.Estado',
-        //     'RecetasFarm.PuntoCarga',
-        //     'RecetasFarm.Detalles.Item',
-
-        //     'RecetasServ',
-        //     'RecetasServ.Estado',
-        //     'RecetasServ.PuntoCarga',
-        //     'RecetasServ.Detalles.Item',
-
-        //     'Interconsultas.EspecialidadSolicitante',
-        //     'Interconsultas.EspecialidadSolicitada',
-        //     'Interconsultas.MedicoSolicitante.Empleado',
-        //     'Interconsultas.InterconsultaDiagnosticos.Diagnostico',
-
-        //     'SignoVital',
-        // ])
-        // ->orderBy('Fecha', 'desc')
-        // ->get()
-        // ;
-        // return new EvolucionInfoResource($evolucion);
-
-    }
-
-    public function indexOld(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'IdAtencion' => 'required',
-            'SecuenciaEstancia' => 'required',
-        ]);
-        if ($validator->fails()) return response()->json($validator->errors(), 422);
-
-        $data = Evolucion::where([
-            'IdAtencion' => $request->IdAtencion,
-            'SecuenciaEstancia' => $request->SecuenciaEstancia,
-        ])->with([
-            'medico',
-            'servicio',
-        ])
-        ->orderBy('Fecha', 'desc')
-        ->get();
-        return EvolucionResource::collection($data);
     }
 
     public function store(EvolucionStoreRequest $request)
     {
-
         DB::beginTransaction();
         try {
             $evolucion = (new Evolucion())->saveData($request);
 
             $evolucion->load([
+                'Servicio',
+                'Medico.Empleado',
+
                 'EvolucionDiagnosticos.Diagnostico',
                 'EvolucionDiagnosticos.OrdenDx',
                 'EvolucionDiagnosticos.SubClasificacionDx',
-
 
                 'EvolucionDietas.TipoRacion',
                 'EvolucionDietas.Consistencia',
@@ -127,12 +66,12 @@ class EvolucionController extends Controller
                 'RecetasServ.PuntoCarga',
                 'RecetasServ.Detalles.Item',
 
-                'EvolucionPrescripciones',
-
                 'EvolucionInterconsultas.EspecialidadSolicitante',
                 'EvolucionInterconsultas.EspecialidadSolicitada',
                 'EvolucionInterconsultas.MedicoSolicitante.Empleado',
                 'EvolucionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+                'SignoVital',
             ]);
             // return new EvolucionInfoResource($evolucion);
             DB::commit();
@@ -205,36 +144,6 @@ class EvolucionController extends Controller
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
-    }
-
-
-    public function historialPrescripciones(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'IdAtencion' => 'required',
-        ]);
-        if ($validator->fails()) return response()->json($validator->errors(), 422);
-
-        $data = EvolucionPrescripcion::whereHas('evolucion', function ($query) use ($request) {
-            $query->where('IdAtencion', $request->IdAtencion);
-        })
-        ->with(['evolucion' => function($query){
-            return $query->with(['medico.empleado']);
-        }])
-        ->get()
-        ->sortByDesc('evolucion.Fecha');
-
-        return EvolucionPrescripcionResource::collection($data);
-
-
-        // $data = Evolucion::whereHas('prescripcion')
-        // ->with([
-        //     'prescripcion',
-        //     'medico.empleado',
-        // ])->where('IdAtencion', $request->IdAtencion)
-        // ->orderBy('Fecha', 'desc')
-        // ->get();
-        // return EvolucionPrescripcionHistorialResource::collection($data);
     }
 
     public function recetasPrevias(Request $request, Evolucion $evolucion)

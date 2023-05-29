@@ -7,7 +7,6 @@
             <v-btn icon small @click="$refs.BuscarSV.open(form.IdAtencion)"  v-if="!readMode">
                 <v-icon small>mdi-magnify</v-icon>
             </v-btn>
-
             <BuscarSV ref="BuscarSV" @select="handleSelectSV"/>
         </v-card-subtitle>
         <v-row class="m-2">
@@ -21,7 +20,7 @@
                     <th width="80px">Peso</th>
                     <th width="80px">Talla</th>
                 </tr>
-                <tr class="text-center" v-if="Object.keys(form.SignoVital).length > 0">
+                <tr class="text-center" v-if="Object.keys(form.SignoVital).length > 0" style="height: 30px;">
                     <td>
                         {{form.SignoVital.Temp}}
                     </td>

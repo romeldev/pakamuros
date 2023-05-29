@@ -31,7 +31,7 @@
 <body>
     <div id="app">
         @php
-            $user = Auth::user();
+            $user = Auth::user()->append(['ApellidosNombres']);
             $user->IdMedico = $user->medico? $user->medico->IdMedico: null;
 
             $maestras = Modules\Repo\Models\Repo::maestras();

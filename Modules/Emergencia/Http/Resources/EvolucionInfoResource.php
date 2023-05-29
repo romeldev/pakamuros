@@ -3,7 +3,7 @@
 namespace Modules\Emergencia\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Common\Http\Resources\InterconsultaSolicitudResource;
+use Modules\Common\Http\Resources\InterconsultaShowResource;
 use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Common\Http\Resources\RecetaServResource;
 
@@ -54,7 +54,7 @@ class EvolucionInfoResource extends JsonResource
             'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),
             'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
             'Prescripcion' => $this->Prescripcion,
-            'Interconsultas' => InterconsultaSolicitudResource::collection($this->EvolucionInterconsultas),
+            'Interconsultas' => InterconsultaShowResource::collection($this->EvolucionInterconsultas),
 
             'IdSignoVital' => $this->IdSignoVital,
             'SignoVital' => $this->SignoVital->only([

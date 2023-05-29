@@ -6,7 +6,6 @@ use App\SIGH\Models\Common\Alta;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\AtencionEmergencia;
-use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Negocios\AltaAdmin;
 use Carbon\Carbon;
@@ -25,7 +24,6 @@ use Modules\Emergencia\Http\Resources\AtencionInfoEvoResource;
 use Modules\Emergencia\Http\Resources\AtencionInfoResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
 use Modules\Emergencia\Http\Resources\AtencionShowInConsultaResource;
-use Modules\Emergencia\Http\Resources\EstanciaEvolucionResource;
 use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
 use Modules\Emergencia\Http\Resources\IngresoFullResource;
 use Modules\Emergencia\Http\Resources\PreAltaResource;
@@ -114,26 +112,26 @@ class AtencionController extends Controller
 
     public function info(Atencion $atencion)
     {
-        $atencion->load([
-            'Estancias',
-            'Estancias.Servicio',
-            'Estancias.Diagnostico',
-            'Estancias.MedicoRecibe.Empleado',
-            'Estancias.MedicoEnvia.Empleado',
-            'Estancias.Cama',
-            'Estancias.Cama.ServicioPropietario',
-            'Estancias.Cama.ServicioUbicacionActual',
-            'Estancias.Cama.TipoCama',
-            'Estancias.Cama.EstadoCama',
+        // $atencion->load([
+        //     'Estancias',
+        //     'Estancias.Servicio',
+        //     'Estancias.Diagnostico',
+        //     'Estancias.MedicoRecibe.Empleado',
+        //     'Estancias.MedicoEnvia.Empleado',
+        //     'Estancias.Cama',
+        //     'Estancias.Cama.ServicioPropietario',
+        //     'Estancias.Cama.ServicioUbicacionActual',
+        //     'Estancias.Cama.TipoCama',
+        //     'Estancias.Cama.EstadoCama',
 
-            'AtencionDiagnosticos',
-            'AtencionDiagnosticos.Diagnostico',
-            'AtencionDiagnosticos.SubClasificacionDx',
-            'AtencionDiagnosticos.OrdenDx',
+        //     'AtencionDiagnosticos',
+        //     'AtencionDiagnosticos.Diagnostico',
+        //     'AtencionDiagnosticos.SubClasificacionDx',
+        //     'AtencionDiagnosticos.OrdenDx',
 
-            'Evoluciones.Medico.Empleado',
-        ]);
-        return new AtencionInfoResource($atencion);
+        //     'Evoluciones.Medico.Empleado',
+        // ]);
+        // return new AtencionInfoResource($atencion);
 
         $atencion->load([
             'Estancias',
@@ -176,55 +174,16 @@ class AtencionController extends Controller
                     'RecetasServ.PuntoCarga',
                     'RecetasServ.Detalles.Item',
 
-                    'Interconsultas.EspecialidadSolicitante',
-                    'Interconsultas.EspecialidadSolicitada',
-                    'Interconsultas.MedicoSolicitante.Empleado',
-                    'Interconsultas.InterconsultaDiagnosticos.Diagnostico',
+                    'EvolucionInterconsultas.EspecialidadSolicitante',
+                    'EvolucionInterconsultas.EspecialidadSolicitada',
+                    'EvolucionInterconsultas.MedicoSolicitante.Empleado',
+                    'EvolucionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
 
                     'SignoVital',
                 ]);
             },
         ]);
         return new AtencionInfoResource($atencion);
-
-        // $evolucion = Evolucion::where([
-        //     'IdAtencion' => $request->IdAtencion,
-        //     'SecuenciaEstancia' => $request->SecuenciaEstancia,
-        // ])
-        // ->with([
-        //     'Servicio',
-        //     'Medico.Empleado',
-
-        //     'EvolucionDiagnosticos.Diagnostico',
-        //     'EvolucionDiagnosticos.OrdenDx',
-        //     'EvolucionDiagnosticos.SubClasificacionDx',
-
-        //     'EvolucionDietas.TipoRacion',
-        //     'EvolucionDietas.Consistencia',
-        //     'EvolucionDietas.DietaTipo1',
-        //     'EvolucionDietas.DietaTipo2',
-
-        //     'RecetasFarm',
-        //     'RecetasFarm.Estado',
-        //     'RecetasFarm.PuntoCarga',
-        //     'RecetasFarm.Detalles.Item',
-
-        //     'RecetasServ',
-        //     'RecetasServ.Estado',
-        //     'RecetasServ.PuntoCarga',
-        //     'RecetasServ.Detalles.Item',
-
-        //     'Interconsultas.EspecialidadSolicitante',
-        //     'Interconsultas.EspecialidadSolicitada',
-        //     'Interconsultas.MedicoSolicitante.Empleado',
-        //     'Interconsultas.InterconsultaDiagnosticos.Diagnostico',
-
-        //     'SignoVital',
-        // ])
-        // ->orderBy('Fecha', 'desc')
-        // ->get()
-        // ;
-        // return new EvolucionInfoResource($evolucion);
     }
 
     public function infoEstancias(Atencion $atencion)
@@ -343,6 +302,8 @@ class AtencionController extends Controller
             'Interconsultas.EspecialidadSolicitante',
             'Interconsultas.EspecialidadSolicitada',
             'Interconsultas.MedicoSolicitante.Empleado',
+            'Interconsultas.MedicoSolicitado.Empleado',
+            'Interconsultas.TipoInterconsulta',
             'Interconsultas.InterconsultaDiagnosticos.Diagnostico',
         ]);
 
