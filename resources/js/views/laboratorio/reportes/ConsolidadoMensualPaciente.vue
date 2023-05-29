@@ -81,7 +81,7 @@
                         text-color="black"
                         color="grey lighten-3"
                         small
-                        >N°C: {{ item.IdAtencion }}</v-chip
+                        >N°C: {{ item.IdCuentaAtencion }}</v-chip
                       >
                       <v-chip
                         class="mr-1"
