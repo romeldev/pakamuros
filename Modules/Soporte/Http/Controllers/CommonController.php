@@ -38,9 +38,20 @@ class CommonController extends Controller
             ->with('paciente', 'tipoServicio')->first();
         $callValidate($atencion, "N° Cuenta no existe");
         $paciente = $atencion->paciente;
-        $sisFiliacion = SisFiliacion::where('DocumentoNumero', $paciente->NroDocumento)
-            ->whereDate('Fnacimiento', $paciente->FechaNacimiento)
-            ->whereEstado(true)->first();
+
+        $special = in_array($paciente->IdDocIdentidad, [8, 9]);
+        $query = SisFiliacion::whereDate('Fnacimiento', $paciente->FechaNacimiento)
+            ->whereEstado(true);
+
+        if ($special) {
+            $query = $query->where('Paterno', $paciente->ApellidoPaterno)
+                ->where('Materno', $paciente->ApellidoMaterno)
+                ->where('Pnombre', $paciente->PrimerNombre);
+        } else {
+            $query = $query->where('DocumentoNumero', $paciente->NroDocumento);
+        }
+
+        $sisFiliacion = $query->first();
         $callValidate($sisFiliacion, "Paciente no cuenta con sis vigente");
         $codigo = substr($sisFiliacion->CodigoEstablAdscripcion, -5);
         $establecimientoTarget = Establecimiento::whereCodigo($codigo)->first();
@@ -60,9 +71,9 @@ class CommonController extends Controller
             ]);
 
         SISFuaAtencion::where('idCuentaAtencion', $nro_cuenta)
-        ->update([
-            'FuaReferidoOrigenCodigoRenaes' => isset($idEstablecimiento) ? $sisFiliacion->CodigoEstablAdscripcion : null
-        ]);
+            ->update([
+                'FuaReferidoOrigenCodigoRenaes' => isset($idEstablecimiento) ? $sisFiliacion->CodigoEstablAdscripcion : null
+            ]);
 
         return response()->json("OK");
     }
