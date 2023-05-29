@@ -4,7 +4,9 @@ namespace Modules\Rehabilitacion\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\Rehabilitacion\Models\Procedimiento;
+use Modules\Rehabilitacion\Models\SesionTerapia;
 use Modules\Rehabilitacion\Models\Terapia;
 
 class CommonController extends Controller
@@ -24,6 +26,14 @@ class CommonController extends Controller
     {
         $data['procedimientos'] = Procedimiento::get();
         $data['terapias'] = Terapia::get();
+        return $data;
+    }
+
+    private function getMetaTerapiSesionForm($request)
+    {
+        $data['sesionEstados'] = SesionTerapia::estados();
+        $data['ordenEstados'] = OrdenTerapia::estados();
+        $data['tiposEvoluciones'] = OrdenTerapia::tiposEvoluciones();
         return $data;
     }
 }

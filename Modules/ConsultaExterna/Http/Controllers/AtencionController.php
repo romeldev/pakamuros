@@ -22,6 +22,7 @@ class AtencionController extends Controller
             'Estancias.Servicio',
             'Cuenta.Estado',
             'Cuenta.UsuarioCrea',
+            'Estado',
         ])
         ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
         ->where('EsPacienteExterno', '<>', 1);

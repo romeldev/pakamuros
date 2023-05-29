@@ -31,6 +31,9 @@ Route::prefix('rehabilitacion')->group(function() {
         'sesiones-terapias' => 'sesionTerapia'
     ]);
 
-    Route::post('sesion-terapia-sv', 'SesionTerapiaController@storeSV');
-    Route::put('sesion-terapia-sv/{sesionTerapia}', 'SesionTerapiaController@updateSV');
+    Route::put('sesiones-terapias/{sesionTerapia}/ejecucion', 'SesionTerapiaController@storeEjecucion');
+    Route::delete('sesiones-terapias/{sesionTerapia}/ejecucion', 'SesionTerapiaController@destroyEjecucion');
+
+    Route::post('sesion-terapia-triaje', 'SesionTerapiaController@storeTriaje');
+    Route::put('sesion-terapia-triaje/{sesionTerapia}', 'SesionTerapiaController@updateTriaje');
 });

@@ -42,6 +42,10 @@ class AtencionResource extends JsonResource
             'LlegoAlServicio' => $ultimaEstancia->LlegoAlServicio,
             'IdUltimaEstancia' => $ultimaEstancia->IdEstanciaHospitalaria,
 
+            'IdEstado' => $this->IdEstadoAtencion,
+            'Estado' => $this->Estado->Descripcion,
+            'EstadoColor' => $this->Estado->Color,
+
             // CALCULADOS
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
 

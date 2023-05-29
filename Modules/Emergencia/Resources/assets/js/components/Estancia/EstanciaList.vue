@@ -78,6 +78,7 @@ export default {
                 { text: 'Medico Envia', value: 'MedicoEnvia' },
                 { text: 'Medico Recibe', value: 'MedicoRecibe' },
                 { text: 'Llego', value: 'LlegoAlServicio', align: 'center' },
+                { text: 'DX', value: 'CodigoDiagnostico', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'right' },
             ],
 

@@ -16,9 +16,8 @@ class OrdenTerapia extends ModelBase {
     public $timestamps = false;
 
     const ESTADO_REGISTRADO = 1;
-    const ESTADO_INICIADO = 2;
-    const ESTADO_FINALIZADO = 3;
-    const ESTADO_CANCELADO = 3;
+    const ESTADO_FINALIZADO = 2;
+    const ESTADO_CANCELADO = 0;
 
     const EVOLUCION_FAVORABLE = 1;
     const EVOLUCION_ESTACIONARIO = 2;
@@ -69,11 +68,10 @@ class OrdenTerapia extends ModelBase {
         return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico')->withDefault();
     }
 
-    public static function tiposEstados()
+    public static function estados()
     {
         return collect([
             (object) [ 'value' => self::ESTADO_REGISTRADO, 'text' => 'REGISTRADO' ],
-            (object) [ 'value' => self::ESTADO_INICIADO, 'text' => 'INICIADO' ],
             (object) [ 'value' => self::ESTADO_FINALIZADO, 'text' => 'FINALIZADO' ],
             (object) [ 'value' => self::ESTADO_CANCELADO, 'text' => 'CANCELADO' ],
         ]);
@@ -90,7 +88,7 @@ class OrdenTerapia extends ModelBase {
 
     public function getEstadoTextAttribute()
     {
-        $item = self::tiposEstados()->firstWhere('value', $this->Estado);
+        $item = self::estados()->firstWhere('value', $this->Estado);
         return $item? $item->text: '';
     }
 

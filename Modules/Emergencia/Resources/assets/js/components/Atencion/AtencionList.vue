@@ -84,8 +84,13 @@
                 <template v-slot:[`item.EstadoCuenta`]="{ item }" >
                     <v-chip x-small dark
                         :color="item.EstadoCuentaColor"
-                        v-html="item.EstadoCuenta"
-                    ></v-chip>
+                    >{{item.EstadoCuenta}}</v-chip>
+                </template>
+
+                <template v-slot:[`item.Estado`]="{ item }" >
+                    <v-chip x-small dark
+                        :color="item.EstadoColor"
+                    >{{item.Estado}}</v-chip>
                 </template>
 
                 <template v-slot:[`item.LlegoAlServicio`]="{ item }" >

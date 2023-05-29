@@ -14,7 +14,8 @@ class SesionTerapia extends ModelBase {
     public $timestamps = false;
 
     const ESTADO_CANCELADO = 0;
-    const ESTADO_EJECUTADO = 1;
+    const ESTADO_REGISTRADO = 1;
+    const ESTADO_EJECUTADO = 2;
 
     protected $fillable = [
         'IdOrdenTerapia',
@@ -40,6 +41,20 @@ class SesionTerapia extends ModelBase {
         'SignosVitales' => 'array',
     ];
 
+    public static function estados()
+    {
+        return collect([
+            (object) ['value' => self::ESTADO_CANCELADO, 'text' => 'Cancelado', 'color' => 'red' ],
+            (object) ['value' => self::ESTADO_REGISTRADO, 'text' => 'Registrado', 'color' => 'info' ],
+            (object) ['value' => self::ESTADO_EJECUTADO, 'text' => 'Ejecutado', 'color' => 'success' ],
+        ]);
+    }
+
+    public function getEstadoItemAttribute()
+    {
+        return self::estados()->firstWhere('value', $this->Estado);
+    }
+
     public function ordenTerapia()
     {
         return $this->belongsTo(OrdenTerapia::class, 'IdOrdenTerapia', 'IdOrdenTerapia');
@@ -59,8 +74,11 @@ class SesionTerapia extends ModelBase {
         return $this->belongsTo(Terapia::class, 'IdTerapia', 'IdTerapia');
     }
 
+
     public function getSignosVitalesFormatAttribute()
     {
+        if(!$this->SignosVitales) return null;
+
         $presionArray = explode('/', $this->SignosVitales['Presion']);
         return [
             'PresionSistolica' => $presionArray[0]?? null,
@@ -81,9 +99,9 @@ class SesionTerapia extends ModelBase {
         if(!$this->IdEmpleado) {
             $this->IdEmpleado = auth()->id();
         }
-        $this->Estado = self::ESTADO_EJECUTADO;
-        // $this->Fecha = $request->Fecha;
         $this->Comentario = $request->Comentario;
+        $this->Estado = $request->Ejecutado? self::ESTADO_EJECUTADO: ($this->SignosVitales? self::ESTADO_REGISTRADO: self::ESTADO_CANCELADO);
+
         $this->save();
         // dd('session', $this->toArray());
         return $this;
@@ -91,10 +109,16 @@ class SesionTerapia extends ModelBase {
 
 
     public function saveSV($request) {
+
         if(!$this->IdSesion) {
             $this->Fecha = now();
+            $this->IdOrdenTerapia = $request->IdOrdenTerapia;
+            $this->IdEmpleadoSV = auth()->id();
         }
-        $sv = [
+
+        $this->Estado = $request->Cancelado? self::ESTADO_CANCELADO : self::ESTADO_REGISTRADO;
+
+        $this->SignosVitales = $request->Cancelado? null: [
             'Presion' => $request->PresionSistolica.'/'.$request->PresionDiastolica,
             'Temp' => $request->Temp,
             'Peso' => $request->Peso,
@@ -105,9 +129,6 @@ class SesionTerapia extends ModelBase {
             'Fr' => $request->Fr,
         ];
 
-        $this->IdOrdenTerapia = $request->IdOrdenTerapia;
-        $this->IdEmpleadoSV = auth()->id();
-        $this->SignosVitales = $sv;
         $this->save();
         // dd('session', $this->toArray());
         return $this;

@@ -31,6 +31,66 @@ class EvolucionController extends Controller
             'IdAtencion' => $request->IdAtencion,
             'SecuenciaEstancia' => $request->SecuenciaEstancia,
         ])->with([
+            'Medico',
+            'Servicio',
+        ])
+        ->orderBy('Fecha', 'desc')
+        ->get();
+        return EvolucionResource::collection($data);
+
+        // $evolucion = Evolucion::where([
+        //     'IdAtencion' => $request->IdAtencion,
+        //     'SecuenciaEstancia' => $request->SecuenciaEstancia,
+        // ])
+        // ->with([
+        //     'Servicio',
+        //     'Medico.Empleado',
+
+        //     'EvolucionDiagnosticos.Diagnostico',
+        //     'EvolucionDiagnosticos.OrdenDx',
+        //     'EvolucionDiagnosticos.SubClasificacionDx',
+
+        //     'EvolucionDietas.TipoRacion',
+        //     'EvolucionDietas.Consistencia',
+        //     'EvolucionDietas.DietaTipo1',
+        //     'EvolucionDietas.DietaTipo2',
+
+        //     'RecetasFarm',
+        //     'RecetasFarm.Estado',
+        //     'RecetasFarm.PuntoCarga',
+        //     'RecetasFarm.Detalles.Item',
+
+        //     'RecetasServ',
+        //     'RecetasServ.Estado',
+        //     'RecetasServ.PuntoCarga',
+        //     'RecetasServ.Detalles.Item',
+
+        //     'Interconsultas.EspecialidadSolicitante',
+        //     'Interconsultas.EspecialidadSolicitada',
+        //     'Interconsultas.MedicoSolicitante.Empleado',
+        //     'Interconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+        //     'SignoVital',
+        // ])
+        // ->orderBy('Fecha', 'desc')
+        // ->get()
+        // ;
+        // return new EvolucionInfoResource($evolucion);
+
+    }
+
+    public function indexOld(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdAtencion' => 'required',
+            'SecuenciaEstancia' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = Evolucion::where([
+            'IdAtencion' => $request->IdAtencion,
+            'SecuenciaEstancia' => $request->SecuenciaEstancia,
+        ])->with([
             'medico',
             'servicio',
         ])

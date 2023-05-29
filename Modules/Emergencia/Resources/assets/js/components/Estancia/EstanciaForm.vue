@@ -56,22 +56,16 @@
 
                     <!-- IdDiagnostico -->
                     <v-col cols="12">
-                        <v-textarea dense rows="1" outlined
+                        <v-select dense outlined
+                            :items="meta.evolucionDiagnosticos"
                             label="Diagnostico"
-                            :value="form.IdDiagnostico? `${form.CodigoDiagnostico} - ${form.Diagnostico}`: ''"
+                            v-model="form.IdDiagnostico"
                             hide-details="auto"
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
-                            :append-icon="readonly?'':'mdi-magnify'"
-                            @click:append="showBuscardorDiagnostico=true"
-                            readonly
-                            v-if="showBuscardorDiagnostico==false"
-                        ></v-textarea>
-                        <BuscadorDiagnostico v-else showBtnClose
-                            ref="BuscadorDiagnostico"
-                            @selected="handleBuscarDiagnostico"
-                            @onClose="showBuscardorDiagnostico=false"
-                        />
+                            :readonly="readonly"
+                            :loading="loadingMeta"
+                        ></v-select>
                     </v-col>
 
                     <v-col class="12 pb-0" v-if="form.errors.has('evoluciones')">
@@ -114,7 +108,6 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            loadingMeta: false,
 
             form: new Form({
                 IdEstanciaHospitalaria: null,
@@ -126,19 +119,16 @@ export default {
                 IdDiagnostico: null,
 
                 Diagnostico: null,
-                CodigoDiagnostico: null,
-                IdCama: null, //solo para opcion recibir
                 EsObservacionEmergencia: false,
-
             }),
 
+            meta: { evolucionDiagnosticos: [] },
+            loadingMeta: false,
             metaLoaded: false,
             index: null,
             action: null,
 
             IdServicioEnvio: null,
-
-            showBuscardorDiagnostico: false
         }
     },
 
@@ -176,18 +166,9 @@ export default {
     },
 
     methods: {
-
         handleBuscadorMedico(medico){
             this.form.IdMedicoEnvia = medico.IdMedico
             this.form.MedicoEnvia = medico.ApellidosNombres
-        },
-
-        handleBuscarDiagnostico({item}) {
-            // console.log('handleBuscarDiagnostico', data)
-            this.form.IdDiagnostico = item.IdDiagnostico
-            this.form.Diagnostico = item.Descripcion
-            this.form.CodigoDiagnostico = item.Codigo
-            this.showBuscardorDiagnostico = false
         },
 
         changeServicio() {
@@ -199,6 +180,8 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
+
+            if(!this.metaLoaded) this.getMeta(config.IdAtencion)
 
             if(action!='create'){
                 this.form.fill(item)
@@ -216,6 +199,20 @@ export default {
             this.item = null,
             this.index = null,
             this.dialog = false
+        },
+
+        async getMeta(IdAtencion) {
+            try {
+                this.loadingMeta = true
+                const params = { service: 'getMetaDerivacionForm', IdAtencion }
+                const {data} = await this.form.get('/emergencia/common', {params})
+                this.meta = data
+                this.metaLoaded = true
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
+            }
         },
 
         async onSubmit() {
