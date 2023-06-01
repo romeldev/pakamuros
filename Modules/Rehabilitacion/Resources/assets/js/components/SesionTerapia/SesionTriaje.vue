@@ -1,6 +1,6 @@
 <template>
     <v-dialog v-model="dialog" width="480" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
-        <v-card :loading="loading">
+        <v-card :loading="loading || loadingTriajeCE">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
@@ -208,6 +208,8 @@ export default {
             FR: 8,
             PULSO: 9,
             SAT: 10,
+
+            loadingTriajeCE: false,
         }
     },
 
@@ -295,13 +297,42 @@ export default {
             return item
         },
 
+        async getTriajeCE(IdOrdenTerapia){
+            try {
+                this.loadingTriajeCE = true
+                const {data} = await axios.get(`/rehabilitacion/ordenes-terapias/${IdOrdenTerapia}/triaje-ce`)
+                return data.data
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al consultar el triaje CE')
+                return null
+            } finally {
+                this.loadingTriajeCE = false
+            }
+        },
+
         async open({action, item}){
+
+
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
             if(action==='create'){
                 this.form.IdOrdenTerapia = item.IdOrdenTerapia
+                const data = await this.getTriajeCE(item.IdOrdenTerapia);
+                if(data){
+                    this.form.Temp = data.Temp
+                    this.form.Peso = data.Peso
+                    this.form.Talla = data.Talla
+                    this.form.Pulso = data.Pulso
+                    this.form.Sato2 = data.Sato2
+                    this.form.Fc = data.Fc
+                    this.form.Fr = data.Fr
+                    this.form.Presion = data.Presion
+                }else {
+                    this.$toast('warning', 'El paciente no tiene triaje en el dia');
+                }
             }else{
                 this.item = JSON.parse(JSON.stringify(item))
 

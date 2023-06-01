@@ -59714,9 +59714,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
   methods: {
     esHoy: function esHoy(fecha) {
-      var diff = this.$moment().diff(this.$moment(fecha), 'hours');
-      console.log('dias', diff);
-      //cacular diferencia en dias
+      var diff = this.$moment().diff(this.$moment(fecha), 'days');
       return diff == 0;
     },
     clickTriajeCrud: function clickTriajeCrud() {
@@ -59883,7 +59881,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       FC: 7,
       FR: 8,
       PULSO: 9,
-      SAT: 10
+      SAT: 10,
+      loadingTriajeCE: false
     };
   },
   computed: _objectSpread(_objectSpread({
@@ -59973,38 +59972,90 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }) || null;
       return item;
     },
-    open: function open(_ref) {
+    getTriajeCE: function getTriajeCE(IdOrdenTerapia) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var action, item, _this2$item$SignosVit, _this2$item$SignosVit2, _this2$item$SignosVit3, _this2$item$SignosVit4, _this2$item$SignosVit5, _this2$item$SignosVit6, _this2$item$SignosVit7, _this2$item$SignosVit8;
+        var _yield$axios$get, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              action = _ref.action, item = _ref.item;
-              _this2.form.clear();
-              _this2.form.reset();
-              _this2.dialog = true;
-              _this2.action = action;
-              if (action === 'create') {
-                _this2.form.IdOrdenTerapia = item.IdOrdenTerapia;
-              } else {
-                _this2.item = JSON.parse(JSON.stringify(item));
-                _this2.form.IdSesion = _this2.item.IdSesion, _this2.form.IdOrdenTerapia = _this2.item.IdOrdenTerapia, _this2.form.Cancelado = _this2.item.Estado == 0;
-                _this2.form.MotivoAusencia = _this2.item.MotivoAusencia;
-                _this2.form.Temp = (_this2$item$SignosVit = _this2.item.SignosVitales) === null || _this2$item$SignosVit === void 0 ? void 0 : _this2$item$SignosVit.Temp;
-                _this2.form.Peso = (_this2$item$SignosVit2 = _this2.item.SignosVitales) === null || _this2$item$SignosVit2 === void 0 ? void 0 : _this2$item$SignosVit2.Peso;
-                _this2.form.Talla = (_this2$item$SignosVit3 = _this2.item.SignosVitales) === null || _this2$item$SignosVit3 === void 0 ? void 0 : _this2$item$SignosVit3.Talla;
-                _this2.form.Pulso = (_this2$item$SignosVit4 = _this2.item.SignosVitales) === null || _this2$item$SignosVit4 === void 0 ? void 0 : _this2$item$SignosVit4.Pulso;
-                _this2.form.Sato2 = (_this2$item$SignosVit5 = _this2.item.SignosVitales) === null || _this2$item$SignosVit5 === void 0 ? void 0 : _this2$item$SignosVit5.Sato2;
-                _this2.form.Fc = (_this2$item$SignosVit6 = _this2.item.SignosVitales) === null || _this2$item$SignosVit6 === void 0 ? void 0 : _this2$item$SignosVit6.Fc;
-                _this2.form.Fr = (_this2$item$SignosVit7 = _this2.item.SignosVitales) === null || _this2$item$SignosVit7 === void 0 ? void 0 : _this2$item$SignosVit7.Fr;
-                _this2.form.Presion = (_this2$item$SignosVit8 = _this2.item.SignosVitales) === null || _this2$item$SignosVit8 === void 0 ? void 0 : _this2$item$SignosVit8.Presion;
-              }
-            case 6:
+              _context.prev = 0;
+              _this2.loadingTriajeCE = true;
+              _context.next = 4;
+              return axios.get("/rehabilitacion/ordenes-terapias/".concat(IdOrdenTerapia, "/triaje-ce"));
+            case 4:
+              _yield$axios$get = _context.sent;
+              data = _yield$axios$get.data;
+              return _context.abrupt("return", data.data);
+            case 9:
+              _context.prev = 9;
+              _context.t0 = _context["catch"](0);
+              console.error(_context.t0.message);
+              _this2.$toast('error', 'Error al consultar el triaje CE');
+              return _context.abrupt("return", null);
+            case 14:
+              _context.prev = 14;
+              _this2.loadingTriajeCE = false;
+              return _context.finish(14);
+            case 17:
             case "end":
               return _context.stop();
           }
-        }, _callee);
+        }, _callee, null, [[0, 9, 14, 17]]);
+      }))();
+    },
+    open: function open(_ref) {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var action, item, data, _this3$item$SignosVit, _this3$item$SignosVit2, _this3$item$SignosVit3, _this3$item$SignosVit4, _this3$item$SignosVit5, _this3$item$SignosVit6, _this3$item$SignosVit7, _this3$item$SignosVit8;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              action = _ref.action, item = _ref.item;
+              _this3.form.clear();
+              _this3.form.reset();
+              _this3.dialog = true;
+              _this3.action = action;
+              if (!(action === 'create')) {
+                _context2.next = 13;
+                break;
+              }
+              _this3.form.IdOrdenTerapia = item.IdOrdenTerapia;
+              _context2.next = 9;
+              return _this3.getTriajeCE(item.IdOrdenTerapia);
+            case 9:
+              data = _context2.sent;
+              if (data) {
+                _this3.form.Temp = data.Temp;
+                _this3.form.Peso = data.Peso;
+                _this3.form.Talla = data.Talla;
+                _this3.form.Pulso = data.Pulso;
+                _this3.form.Sato2 = data.Sato2;
+                _this3.form.Fc = data.Fc;
+                _this3.form.Fr = data.Fr;
+                _this3.form.Presion = data.Presion;
+              } else {
+                _this3.$toast('warning', 'El paciente no tiene triaje en el dia');
+              }
+              _context2.next = 24;
+              break;
+            case 13:
+              _this3.item = JSON.parse(JSON.stringify(item));
+              _this3.form.IdSesion = _this3.item.IdSesion, _this3.form.IdOrdenTerapia = _this3.item.IdOrdenTerapia, _this3.form.Cancelado = _this3.item.Estado == 0;
+              _this3.form.MotivoAusencia = _this3.item.MotivoAusencia;
+              _this3.form.Temp = (_this3$item$SignosVit = _this3.item.SignosVitales) === null || _this3$item$SignosVit === void 0 ? void 0 : _this3$item$SignosVit.Temp;
+              _this3.form.Peso = (_this3$item$SignosVit2 = _this3.item.SignosVitales) === null || _this3$item$SignosVit2 === void 0 ? void 0 : _this3$item$SignosVit2.Peso;
+              _this3.form.Talla = (_this3$item$SignosVit3 = _this3.item.SignosVitales) === null || _this3$item$SignosVit3 === void 0 ? void 0 : _this3$item$SignosVit3.Talla;
+              _this3.form.Pulso = (_this3$item$SignosVit4 = _this3.item.SignosVitales) === null || _this3$item$SignosVit4 === void 0 ? void 0 : _this3$item$SignosVit4.Pulso;
+              _this3.form.Sato2 = (_this3$item$SignosVit5 = _this3.item.SignosVitales) === null || _this3$item$SignosVit5 === void 0 ? void 0 : _this3$item$SignosVit5.Sato2;
+              _this3.form.Fc = (_this3$item$SignosVit6 = _this3.item.SignosVitales) === null || _this3$item$SignosVit6 === void 0 ? void 0 : _this3$item$SignosVit6.Fc;
+              _this3.form.Fr = (_this3$item$SignosVit7 = _this3.item.SignosVitales) === null || _this3$item$SignosVit7 === void 0 ? void 0 : _this3$item$SignosVit7.Fr;
+              _this3.form.Presion = (_this3$item$SignosVit8 = _this3.item.SignosVitales) === null || _this3$item$SignosVit8 === void 0 ? void 0 : _this3$item$SignosVit8.Presion;
+            case 24:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2);
       }))();
     },
     close: function close() {
@@ -60015,52 +60066,52 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.dialog = false;
     },
     onSubmit: function onSubmit() {
-      var _this3 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var method, url, _yield$_this3$form$su, data;
-        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
-          while (1) switch (_context2.prev = _context2.next) {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        var method, url, _yield$_this4$form$su, data;
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              _context2.prev = 0;
-              _this3.saving = true;
-              _this3.form.clear();
-              method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this3.apiResource) : "".concat(_this3.apiResource, "/").concat(_this3.form.IdSesion);
-              _context2.next = 7;
-              return _this3.form.submit(method, url);
+              _context3.prev = 0;
+              _this4.saving = true;
+              _this4.form.clear();
+              method = _this4.action == 'edit' ? 'PUT' : _this4.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this4.apiResource) : "".concat(_this4.apiResource, "/").concat(_this4.form.IdSesion);
+              _context3.next = 7;
+              return _this4.form.submit(method, url);
             case 7:
-              _yield$_this3$form$su = _context2.sent;
-              data = _yield$_this3$form$su.data;
+              _yield$_this4$form$su = _context3.sent;
+              data = _yield$_this4$form$su.data;
               // return
-              if (_this3.action == 'create') {
-                _this3.$toast('success', 'Triaje registrado!');
-                _this3.$emit('submited', {
-                  action: _this3.action,
+              if (_this4.action == 'create') {
+                _this4.$toast('success', 'Triaje registrado!');
+                _this4.$emit('submited', {
+                  action: _this4.action,
                   item: data.data
                 });
-              } else if (_this3.action == 'edit') {
-                _this3.$toast('success', 'Triaje actualizado!');
-                _this3.$emit('submited', {
-                  action: _this3.action,
+              } else if (_this4.action == 'edit') {
+                _this4.$toast('success', 'Triaje actualizado!');
+                _this4.$emit('submited', {
+                  action: _this4.action,
                   item: data.data
                 });
               }
-              _this3.close();
-              _context2.next = 16;
+              _this4.close();
+              _context3.next = 16;
               break;
             case 13:
-              _context2.prev = 13;
-              _context2.t0 = _context2["catch"](0);
-              _this3.$toast('error', _context2.t0.message);
+              _context3.prev = 13;
+              _context3.t0 = _context3["catch"](0);
+              _this4.$toast('error', _context3.t0.message);
             case 16:
-              _context2.prev = 16;
-              _this3.saving = false;
-              return _context2.finish(16);
+              _context3.prev = 16;
+              _this4.saving = false;
+              return _context3.finish(16);
             case 19:
             case "end":
-              return _context2.stop();
+              return _context3.stop();
           }
-        }, _callee2, null, [[0, 13, 16, 19]]);
+        }, _callee3, null, [[0, 13, 16, 19]]);
       }))();
     }
   }
@@ -123100,7 +123151,7 @@ var render = function render() {
     }
   }, [_c("v-card", {
     attrs: {
-      loading: _vm.loading
+      loading: _vm.loading || _vm.loadingTriajeCE
     }
   }, [_c("v-card-title", [_vm.icon ? _c("v-icon", {
     attrs: {
