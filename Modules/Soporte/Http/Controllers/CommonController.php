@@ -55,7 +55,7 @@ class CommonController extends Controller
         $callValidate($sisFiliacion, "Paciente no cuenta con sis vigente");
         $codigo = substr($sisFiliacion->CodigoEstablAdscripcion, -5);
         $establecimientoTarget = Establecimiento::whereCodigo($codigo)->first();
-        $callValidate($establecimientoTarget, "Establecimiento no existe en BD");
+        $callValidate($establecimientoTarget, "Establecimiento no existe en BD, CODIGO: $codigo");
         $idEstablecimiento = $establecimientoTarget->IdEstablecimiento;
         //reviso si es el mismo establecimiento
         $establecimiento = establecimiento();
