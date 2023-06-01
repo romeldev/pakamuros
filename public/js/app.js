@@ -49220,7 +49220,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      vacunado: 'SadsfI'
+      fecha1: this.$moment().subtract(3, 'days'),
+      fecha2: this.$moment()
     };
   }
 });
@@ -109605,15 +109606,7 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", [_vm._v("\n    vacunado: " + _vm._s(_vm.vacunado) + "\n    "), _c("v-checkbox3", {
-    model: {
-      value: _vm.vacunado,
-      callback: function callback($$v) {
-        _vm.vacunado = $$v;
-      },
-      expression: "vacunado"
-    }
-  })], 1);
+  return _c("div", [_vm._v("\n    Tiempo transcurrido  " + _vm._s(_vm.$datediff(_vm.fecha1, _vm.fecha2)) + "\n    Tiempo transcurrido  " + _vm._s(_vm.$datediff(_vm.fecha1, null, "hours")) + "\n")]);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -378737,6 +378730,14 @@ var mixin = {
     },
     $saludar: function $saludar(value) {
       console.log('hola ' + value);
+    },
+    $datediff: function $datediff(fecha1) {
+      var fecha2 = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+      var format = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'days';
+      if (fecha2 == null) {
+        fecha2 = this.$moment();
+      }
+      return this.$moment(fecha2).diff(fecha1, format);
     },
     $isIcon: function $isIcon(value) {
       var parts = value.split('-');

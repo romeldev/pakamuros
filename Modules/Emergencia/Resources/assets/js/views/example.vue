@@ -1,7 +1,7 @@
 <template>
     <div>
-        vacunado: {{ vacunado }}
-        <v-checkbox3 v-model="vacunado"></v-checkbox3>
+        Tiempo transcurrido  {{ $datediff(fecha1, fecha2)}}
+        Tiempo transcurrido  {{ $datediff(fecha1, null, 'hours')}}
     </div>
 </template>
 
@@ -9,9 +9,10 @@
 export default {
     data() {
         return {
-            vacunado: 'SadsfI'
+            fecha1: this.$moment().subtract(3, 'days'),
+            fecha2: this.$moment(),
         }
-    }
+    },
 }
 </script>
 
