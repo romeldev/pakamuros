@@ -189,4 +189,7 @@ class SesionTerapiaController extends Controller
         }
     }
 
+
+
+
 }

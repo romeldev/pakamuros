@@ -18,6 +18,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
+use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Facturacion\OrdenServicio;
@@ -62,6 +63,20 @@ class TestController extends Controller
 
     public function index(Request $request)
     {
+
+
+
+        $data = TriajeCe::whereRaw("CONVERT(varchar(10), TriajeFecha, 120) = '2023-05-31'")
+        ->whereHas('Atencion', function($q){
+            $q->where('IdPaciente', 5224);
+        })
+        ->with('Atencion')
+        ->first()
+        ;
+
+        dd($data->toArray());
+
+
         $fuaExcel = FuaExcel::with([
             'FuaAtencionDiagnosticos',
             'FuaAtencionMedicamentos',

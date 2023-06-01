@@ -5,6 +5,7 @@
             {{ title }}
 
             <v-spacer></v-spacer>
+
             <v-btn rounded class="ml-3" x-small color="primary"
                 @click="clickTriajeCrud('create')"
                 v-if="!readMode && loadedOrder"
@@ -94,9 +95,7 @@ export default {
 
     methods: {
         esHoy(fecha) {
-            const diff = this.$moment().diff(this.$moment(fecha), 'hours')
-            console.log('dias', diff)
-            //cacular diferencia en dias
+            const diff = this.$moment().diff(this.$moment(fecha), 'days')
             return diff==0
         },
 
