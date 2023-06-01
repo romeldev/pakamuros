@@ -26,8 +26,8 @@ class SesionTerapiaSVRequest extends FormRequest
         ];
 
         if(!$this->Cancelado){
-            $rules['PresionSistolica'] = 'required|numeric|gt:0';
-            $rules['PresionDiastolica'] = 'required|numeric|gt:0';
+            // $rules['PresionSistolica'] = 'required|numeric|gt:0';
+            // $rules['PresionDiastolica'] = 'required|numeric|gt:0';
             $rules['Temp'] = 'required|numeric|gt:0';
             $rules['Peso'] = 'required|numeric|gt:0';
             $rules['Talla'] = 'required|numeric|gt:0';
@@ -35,6 +35,12 @@ class SesionTerapiaSVRequest extends FormRequest
             $rules['Sato2'] = 'required|numeric|gt:0';
             $rules['Fc'] = 'required|numeric|gt:0';
             $rules['Fr'] = 'required|numeric|gt:0';
+
+            $rules['Presion'] = 'nullable|regex:/^\d{1,3}\/\d{1,3}$/';
+        }
+
+        if($this->Cancelado) {
+            $rules['MotivoAusencia'] = 'required';
         }
 
         return $rules;

@@ -59524,26 +59524,33 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         Fecha: null,
         Comentario: null
       }),
-      item: null
+      item: null,
+      action: null
     };
+  },
+  computed: {
+    readonly: function readonly() {
+      return this.action === 'show';
+    }
   },
   methods: {
     open: function open(_ref) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var item;
+        var item, action;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              item = _ref.item;
+              item = _ref.item, action = _ref.action;
               _this.form.clear();
               _this.form.reset();
               _this.dialog = true;
+              _this.action = action;
               _this.item = JSON.parse(JSON.stringify(item));
               _this.form.IdSesion = _this.item.IdSesion;
               _this.form.Fecha = _this.$moment(_this.item.Fecha).format('YYYY-MM-DDTHH:mm:ss');
               _this.form.Comentario = _this.item.Comentario;
-            case 8:
+            case 9:
             case "end":
               return _context.stop();
           }
@@ -59555,6 +59562,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.form.reset();
       this.item = null;
       this.dialog = false;
+      this.action = null;
     },
     onSubmit: function onSubmit() {
       var _this2 = this;
@@ -59705,6 +59713,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
 
   methods: {
+    esHoy: function esHoy(fecha) {
+      var diff = this.$moment().diff(this.$moment(fecha), 'hours');
+      console.log('dias', diff);
+      //cacular diferencia en dias
+      return diff == 0;
+    },
     clickTriajeCrud: function clickTriajeCrud() {
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
       var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
@@ -59771,7 +59785,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              if (confirm("Desea eliminar la sesion N\xB0 ".concat(item.IdSesion, "?"))) {
+              if (confirm("Desea eliminar la sesion con codigo: ".concat(item.IdSesion, "?"))) {
                 _context.next = 2;
                 break;
               }
@@ -59853,7 +59867,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         Fr: null,
         PresionSistolica: null,
         PresionDiastolica: null,
-        Cancelado: false
+        Presion: null,
+        Cancelado: false,
+        MotivoAusencia: null
       }),
       item: null,
       action: null,
@@ -59870,7 +59886,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       SAT: 10
     };
   },
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+  computed: _objectSpread(_objectSpread({
+    readonly: function readonly() {
+      return this.action === 'show';
+    }
+  }, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     triajeValoresNormales: function triajeValoresNormales(state) {
       return state.repo.maestras.triajeValoresNormales;
     }
@@ -59956,7 +59976,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     open: function open(_ref) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var action, item, _this2$item$SignosVit, _this2$item$SignosVit2, _this2$item$SignosVit3, _this2$item$SignosVit4, _this2$item$SignosVit5, _this2$item$SignosVit6, _this2$item$SignosVit7, _this2$item$SignosVit8, _this2$item$SignosVit9;
+        var action, item, _this2$item$SignosVit, _this2$item$SignosVit2, _this2$item$SignosVit3, _this2$item$SignosVit4, _this2$item$SignosVit5, _this2$item$SignosVit6, _this2$item$SignosVit7, _this2$item$SignosVit8;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -59970,6 +59990,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               } else {
                 _this2.item = JSON.parse(JSON.stringify(item));
                 _this2.form.IdSesion = _this2.item.IdSesion, _this2.form.IdOrdenTerapia = _this2.item.IdOrdenTerapia, _this2.form.Cancelado = _this2.item.Estado == 0;
+                _this2.form.MotivoAusencia = _this2.item.MotivoAusencia;
                 _this2.form.Temp = (_this2$item$SignosVit = _this2.item.SignosVitales) === null || _this2$item$SignosVit === void 0 ? void 0 : _this2$item$SignosVit.Temp;
                 _this2.form.Peso = (_this2$item$SignosVit2 = _this2.item.SignosVitales) === null || _this2$item$SignosVit2 === void 0 ? void 0 : _this2$item$SignosVit2.Peso;
                 _this2.form.Talla = (_this2$item$SignosVit3 = _this2.item.SignosVitales) === null || _this2$item$SignosVit3 === void 0 ? void 0 : _this2$item$SignosVit3.Talla;
@@ -59977,8 +59998,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _this2.form.Sato2 = (_this2$item$SignosVit5 = _this2.item.SignosVitales) === null || _this2$item$SignosVit5 === void 0 ? void 0 : _this2$item$SignosVit5.Sato2;
                 _this2.form.Fc = (_this2$item$SignosVit6 = _this2.item.SignosVitales) === null || _this2$item$SignosVit6 === void 0 ? void 0 : _this2$item$SignosVit6.Fc;
                 _this2.form.Fr = (_this2$item$SignosVit7 = _this2.item.SignosVitales) === null || _this2$item$SignosVit7 === void 0 ? void 0 : _this2$item$SignosVit7.Fr;
-                _this2.form.PresionSistolica = (_this2$item$SignosVit8 = _this2.item.SignosVitales) === null || _this2$item$SignosVit8 === void 0 ? void 0 : _this2$item$SignosVit8.PresionSistolica;
-                _this2.form.PresionDiastolica = (_this2$item$SignosVit9 = _this2.item.SignosVitales) === null || _this2$item$SignosVit9 === void 0 ? void 0 : _this2$item$SignosVit9.PresionDiastolica;
+                _this2.form.Presion = (_this2$item$SignosVit8 = _this2.item.SignosVitales) === null || _this2$item$SignosVit8 === void 0 ? void 0 : _this2$item$SignosVit8.Presion;
               }
             case 6:
             case "end":
@@ -122871,7 +122891,8 @@ var render = function render() {
       label: "Comentario",
       "hide-details": "auto",
       error: _vm.form.errors.has("Comentario"),
-      "error-messages": _vm.form.errors.get("Comentario")
+      "error-messages": _vm.form.errors.get("Comentario"),
+      readonly: _vm.readonly
     },
     model: {
       value: _vm.form.Comentario,
@@ -122880,7 +122901,7 @@ var render = function render() {
       },
       expression: "form.Comentario"
     }
-  })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), !_vm.readonly ? _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       color: "error",
       text: "",
@@ -122892,7 +122913,7 @@ var render = function render() {
         return _vm.onDelete();
       }
     }
-  }, [_vm._v("Eliminar")]), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v("Descartar")]), _vm._v(" "), _c("v-btn", {
     attrs: {
       color: "success",
       text: "",
@@ -122904,7 +122925,7 @@ var render = function render() {
         return _vm.onSubmit();
       }
     }
-  }, [_vm._v("Guardar")])], 1)], 1)], 1);
+  }, [_vm._v("Guardar")])], 1) : _vm._e()], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -123022,22 +123043,22 @@ var render = function render() {
         }, [item.Estado != 0 ? _c("v-list-item", {
           on: {
             click: function click($event) {
-              return _vm.clickCrud("edit", item);
+              _vm.clickCrud(_vm.esHoy(item.Fecha) ? "edit" : "show", item);
             }
           }
         }, [_c("v-list-item-title", [_vm._v("Atencion")])], 1) : _vm._e(), _vm._v(" "), _c("v-list-item", {
           on: {
             click: function click($event) {
-              return _vm.clickTriajeCrud("edit", item);
+              _vm.clickTriajeCrud(_vm.esHoy(item.Fecha) ? "edit" : "show", item);
             }
           }
-        }, [_c("v-list-item-title", [_vm._v("Triaje")])], 1), _vm._v(" "), _c("v-list-item", {
+        }, [_c("v-list-item-title", [_vm._v("Triaje")])], 1), _vm._v(" "), _vm.esHoy(item.Fecha) ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.onDelete(item);
             }
           }
-        }, [_c("v-list-item-title", [_vm._v("Eliminar")])], 1)], 1)], 1)];
+        }, [_c("v-list-item-title", [_vm._v("Eliminar")])], 1) : _vm._e()], 1)], 1)];
       }
     }], null, true)
   })], 1)], 1);
@@ -123104,18 +123125,20 @@ var render = function render() {
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       type: "tel",
-      label: "P.Sist ".concat(_vm.rangeStr(_vm.vnPS)),
+      label: "PA ".concat(_vm.rangeStr(_vm.vnPS), "/").concat(_vm.rangeStr(_vm.vnPS)),
       "hide-details": "auto",
-      error: _vm.form.errors.has("PresionSistolica"),
-      "error-messages": _vm.form.errors.get("PresionSistolica")
+      error: _vm.form.errors.has("Presion"),
+      "error-messages": _vm.form.errors.get("Presion"),
+      readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.PresionSistolica,
+      value: _vm.form.Presion,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "PresionSistolica", $$v);
+        _vm.$set(_vm.form, "Presion", $$v);
       },
-      expression: "form.PresionSistolica"
+      expression: "form.Presion"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -123125,33 +123148,14 @@ var render = function render() {
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
-      type: "tel",
-      label: "P.Diast ".concat(_vm.rangeStr(_vm.vnPD)),
-      "hide-details": "auto",
-      error: _vm.form.errors.has("PresionDiastolica"),
-      "error-messages": _vm.form.errors.get("PresionDiastolica")
-    },
-    model: {
-      value: _vm.form.PresionDiastolica,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "PresionDiastolica", $$v);
-      },
-      expression: "form.PresionDiastolica"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
+      outlined: "",
       type: "tel",
       label: "Temp ".concat(_vm.rangeStr(_vm.vnTemp)),
       "hide-details": "auto",
       error: _vm.form.errors.has("Temp"),
       "error-messages": _vm.form.errors.get("Temp"),
-      suffix: "°C"
+      suffix: "°C",
+      readonly: _vm.readonly
     },
     model: {
       value: _vm.form.Temp,
@@ -123162,17 +123166,19 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
+      cols: "6",
       sm: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       type: "tel",
       label: "Pulso ".concat(_vm.rangeStr(_vm.vnPulso)),
       "hide-details": "auto",
       error: _vm.form.errors.has("Pulso"),
-      "error-messages": _vm.form.errors.get("Pulso")
+      "error-messages": _vm.form.errors.get("Pulso"),
+      readonly: _vm.readonly
     },
     model: {
       value: _vm.form.Pulso,
@@ -123183,17 +123189,19 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
+      cols: "6",
       sm: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       type: "tel",
       label: "F.Respiratoria ".concat(_vm.rangeStr(_vm.vnFR)),
       "hide-details": "auto",
       error: _vm.form.errors.has("Fr"),
-      "error-messages": _vm.form.errors.get("Fr")
+      "error-messages": _vm.form.errors.get("Fr"),
+      readonly: _vm.readonly
     },
     model: {
       value: _vm.form.Fr,
@@ -123204,17 +123212,19 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
+      cols: "6",
       sm: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       type: "tel",
       label: "F.Cardiaca ".concat(_vm.rangeStr(_vm.vnFC)),
       "hide-details": "auto",
       error: _vm.form.errors.has("Fc"),
-      "error-messages": _vm.form.errors.get("Fc")
+      "error-messages": _vm.form.errors.get("Fc"),
+      readonly: _vm.readonly
     },
     model: {
       value: _vm.form.Fc,
@@ -123225,18 +123235,20 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
+      cols: "6",
       sm: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       type: "tel",
       label: "SATO2 ".concat(_vm.rangeStr(_vm.vnSAT)),
       "hide-details": "auto",
       error: _vm.form.errors.has("Sato2"),
       "error-messages": _vm.form.errors.get("Sato2"),
-      suffix: "%"
+      suffix: "%",
+      readonly: _vm.readonly
     },
     model: {
       value: _vm.form.Sato2,
@@ -123247,18 +123259,20 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
+      cols: "6",
       sm: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       type: "tel",
       label: "Peso",
       "hide-details": "auto",
       error: _vm.form.errors.has("Peso"),
       "error-messages": _vm.form.errors.get("Peso"),
-      suffix: "Kg"
+      suffix: "Kg",
+      readonly: _vm.readonly
     },
     model: {
       value: _vm.form.Peso,
@@ -123269,18 +123283,20 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
+      cols: "6",
       sm: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       type: "tel",
       label: "Talla",
       "hide-details": "auto",
       error: _vm.form.errors.has("Talla"),
       "error-messages": _vm.form.errors.get("Talla"),
-      suffix: "cm"
+      suffix: "cm",
+      readonly: _vm.readonly
     },
     model: {
       value: _vm.form.Talla,
@@ -123289,14 +123305,37 @@ var render = function render() {
       },
       expression: "form.Talla"
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [((_vm$item = _vm.item) === null || _vm$item === void 0 ? void 0 : _vm$item.Estado) != 2 ? _c("v-checkbox", {
+  })], 1), _vm._v(" "), _vm.form.Cancelado ? _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "2",
+      label: "MotivoAusencia",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("MotivoAusencia"),
+      "error-messages": _vm.form.errors.get("MotivoAusencia"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.MotivoAusencia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "MotivoAusencia", $$v);
+      },
+      expression: "form.MotivoAusencia"
+    }
+  })], 1) : _vm._e()], 1)], 1), _vm._v(" "), _c("v-card-actions", [((_vm$item = _vm.item) === null || _vm$item === void 0 ? void 0 : _vm$item.Estado) != 2 ? _c("v-checkbox", {
     attrs: {
       dense: "",
       color: "red",
       label: "Cancelado",
       "hide-details": "auto",
       error: _vm.form.errors.has("Cancelado"),
-      "error-messages": _vm.form.errors.get("Cancelado")
+      "error-messages": _vm.form.errors.get("Cancelado"),
+      readonly: _vm.readonly
     },
     model: {
       value: _vm.form.Cancelado,
@@ -123305,7 +123344,7 @@ var render = function render() {
       },
       expression: "form.Cancelado"
     }
-  }) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.action == "create" && ((_vm$item2 = _vm.item) === null || _vm$item2 === void 0 ? void 0 : _vm$item2.Estado) != 2 ? _c("v-btn", {
+  }) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.action == "create" && ((_vm$item2 = _vm.item) === null || _vm$item2 === void 0 ? void 0 : _vm$item2.Estado) != 2 && _vm.readonly == false ? _c("v-btn", {
     attrs: {
       color: "primary",
       loading: _vm.saving,
@@ -123316,7 +123355,7 @@ var render = function render() {
         return _vm.onSubmit();
       }
     }
-  }, [_vm._v("Guardar")]) : _vm._e(), _vm._v(" "), _vm.action == "edit" && ((_vm$item3 = _vm.item) === null || _vm$item3 === void 0 ? void 0 : _vm$item3.Estado) != 2 ? _c("v-btn", {
+  }, [_vm._v("Guardar")]) : _vm._e(), _vm._v(" "), _vm.action == "edit" && ((_vm$item3 = _vm.item) === null || _vm$item3 === void 0 ? void 0 : _vm$item3.Estado) != 2 && _vm.readonly == false ? _c("v-btn", {
     attrs: {
       color: "success",
       loading: _vm.saving,
@@ -123327,7 +123366,7 @@ var render = function render() {
         return _vm.onSubmit();
       }
     }
-  }, [_vm._v("Guardar")]) : _vm._e(), _vm._v(" "), _vm.action == "delete" && ((_vm$item4 = _vm.item) === null || _vm$item4 === void 0 ? void 0 : _vm$item4.Estado) != 2 ? _c("v-btn", {
+  }, [_vm._v("Guardar")]) : _vm._e(), _vm._v(" "), _vm.action == "delete" && ((_vm$item4 = _vm.item) === null || _vm$item4 === void 0 ? void 0 : _vm$item4.Estado) != 2 && _vm.readonly == false ? _c("v-btn", {
     attrs: {
       color: "error",
       loading: _vm.saving,

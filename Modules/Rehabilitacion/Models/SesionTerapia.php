@@ -7,7 +7,7 @@ use App\SIGH\Models\Common\Empleado;
 
 class SesionTerapia extends ModelBase {
 
-    protected $table = 'reh_sessiones_terapias';
+    protected $table = 'reh_sesiones_terapias';
 
     protected $primaryKey = 'IdSesion';
 
@@ -24,10 +24,9 @@ class SesionTerapia extends ModelBase {
         'Fecha',
         'Estado',
         'Comentario',
-
-
         'SignosVitales',
         'IdEmpleadoSV',
+        'MotivoAusencia',
     ];
 
     protected $casts = [
@@ -78,11 +77,7 @@ class SesionTerapia extends ModelBase {
     public function getSignosVitalesFormatAttribute()
     {
         if(!$this->SignosVitales) return null;
-
-        $presionArray = explode('/', $this->SignosVitales['Presion']);
         return [
-            'PresionSistolica' => $presionArray[0]?? null,
-            'PresionDiastolica' => $presionArray[1]?? null,
             'Presion' => $this->SignosVitales['Presion'],
             'Temp' => $this->SignosVitales['Temp'],
             'Peso' => $this->SignosVitales['Peso'],
@@ -116,18 +111,25 @@ class SesionTerapia extends ModelBase {
             $this->IdEmpleadoSV = auth()->id();
         }
 
-        $this->Estado = $request->Cancelado? self::ESTADO_CANCELADO : self::ESTADO_REGISTRADO;
-
-        $this->SignosVitales = $request->Cancelado? null: [
-            'Presion' => $request->PresionSistolica.'/'.$request->PresionDiastolica,
-            'Temp' => $request->Temp,
-            'Peso' => $request->Peso,
-            'Talla' => $request->Talla,
-            'Pulso' => $request->Pulso,
-            'Sato2' => $request->Sato2,
-            'Fc' => $request->Fc,
-            'Fr' => $request->Fr,
-        ];
+        if($request->Cancelado) {
+            $this->Estado = self::ESTADO_CANCELADO;
+            $this->MotivoAusencia = $request->MotivoAusencia;
+            $this->SignosVitales = null;
+        }else {
+            $this->Estado = self::ESTADO_REGISTRADO;
+            $this->MotivoAusencia = null;
+            $this->SignosVitales = [
+                // 'Presion' => $request->PresionSistolica.'/'.$request->PresionDiastolica,
+                'Presion' => $request->Presion,
+                'Temp' => $request->Temp,
+                'Peso' => $request->Peso,
+                'Talla' => $request->Talla,
+                'Pulso' => $request->Pulso,
+                'Sato2' => $request->Sato2,
+                'Fc' => $request->Fc,
+                'Fr' => $request->Fr,
+            ];
+        }
 
         $this->save();
         // dd('session', $this->toArray());

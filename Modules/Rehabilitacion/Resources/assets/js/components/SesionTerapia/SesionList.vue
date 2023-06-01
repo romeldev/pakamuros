@@ -44,13 +44,13 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="clickCrud('edit', item)" v-if="item.Estado!=0">
+                            <v-list-item @click="clickCrud( esHoy(item.Fecha)?'edit':'show', item)" v-if="item.Estado!=0">
                                 <v-list-item-title>Atencion</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickTriajeCrud('edit', item)">
+                            <v-list-item @click="clickTriajeCrud(esHoy(item.Fecha)?'edit':'show', item)">
                                 <v-list-item-title>Triaje</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="onDelete(item)">
+                            <v-list-item @click="onDelete(item)" v-if="esHoy(item.Fecha)">
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -93,6 +93,13 @@ export default {
 
 
     methods: {
+        esHoy(fecha) {
+            const diff = this.$moment().diff(this.$moment(fecha), 'hours')
+            console.log('dias', diff)
+            //cacular diferencia en dias
+            return diff==0
+        },
+
         clickTriajeCrud(action='create', item=null, index=null){
             if(action=='create') {
                 item = {
@@ -129,7 +136,7 @@ export default {
         },
 
         async onDelete(item) {
-            if( !confirm(`Desea eliminar la sesion N° ${item.IdSesion}?`)) return
+            if( !confirm(`Desea eliminar la sesion con codigo: ${item.IdSesion}?`)) return
             try {
                 const { data } = await axios.delete(`/rehabilitacion/sesiones-terapias/${item.IdSesion}`)
                 this.$toast('success', 'Sesion eliminada!')
