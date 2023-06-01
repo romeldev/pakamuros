@@ -516,33 +516,36 @@ class Atencion extends ModelSIGH {
         );
     }
 
-    // public function recetasFarm()
-    // {
-    //     return $this->hasManyThrough(
-    //         RecetaFarm::class,
-    //         Evolucion::class,
-    //         'IdAtencion',
-    //         'IdEvolucion',
-    //         'IdAtencion',
-    //         'IdEvolucion'
-    //     );
-    // }
+    public function EvolucionRecetasFarm()
+    {
+        return $this->hasManyThrough(
+            RecetaFarm::class,
+            Evolucion::class,
+            'IdAtencion',
+            'IdEvolucion',
+            'IdAtencion',
+            'IdEvolucion'
+        );
+    }
+
+    public function EvolucionRecetasServ()
+    {
+        return $this->hasManyThrough(
+            RecetaServ::class,
+            Evolucion::class,
+            'IdAtencion',
+            'IdEvolucion',
+            'IdAtencion',
+            'IdEvolucion'
+        );
+    }
+
     public function recetasFarm()
     {
         return $this->hasMany(RecetaFarm::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
-    // public function recetasServ()
-    // {
-    //     return $this->hasManyThrough(
-    //         RecetaServ::class,
-    //         Evolucion::class,
-    //         'IdAtencion',
-    //         'IdEvolucion',
-    //         'IdAtencion',
-    //         'IdEvolucion'
-    //     );
-    // }
+
     public function recetasServ()
     {
         return $this->hasMany(RecetaServ::class, 'idCuentaAtencion', 'IdCuentaAtencion');
@@ -661,6 +664,7 @@ class Atencion extends ModelSIGH {
 
         if($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
             // calcular el servicio de mayor costo
+            return '062';
             return null;
         }
 

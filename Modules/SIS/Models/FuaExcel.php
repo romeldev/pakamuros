@@ -10,7 +10,6 @@ class FuaExcel extends FuaAtencion {
 
     public function generate()
     {
-
         $spreadsheet = IOFactory::load('C:/laragon/www/FormatoPrueba.xlsx');
 
         $hoja1 = $spreadsheet->getSheet(0);
@@ -95,8 +94,12 @@ class FuaExcel extends FuaAtencion {
 
         // Guardar cambios en el archivo
         $writer = new Xlsx($spreadsheet);
-        $writer->save( __DIR__. '\\MiFua.xlsx');
-        dd('Generado!');
+        // $writer->save( __DIR__. '\\MiFua.xlsx');
+
+        $path = storage_path("app/public/FUA-$this->IdAtencion.xlsx");
+
+        $writer->save($path);
+        return $path;
     }
 
     public function agregarDiagnosticos($items, $hoja)
@@ -228,9 +231,11 @@ class FuaExcel extends FuaAtencion {
     public function demo() {
         $spreadsheet = IOFactory::load('C:/laragon/www/FormatoPrueba.xlsx');
         $hoja1 = $spreadsheet->getSheet(0);
-        $hoja1->setCellValue('NroCuenta', $this->Atencion->IdCuenta);
+        // $hoja1->setCellValue('NroCuenta', $this->Atencion->IdCuenta);
         // Guardar cambios en el archivo
         $writer = new Xlsx($spreadsheet);
-        $writer->save( __DIR__. '\\MiFua.xlsx');
+        // $writer->save( __DIR__. '\\MiFua.xlsx');
+
+        return $writer->save(storage_path('app/public/FUA.xlsx'));
     }
 }

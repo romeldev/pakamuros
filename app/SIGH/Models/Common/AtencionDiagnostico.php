@@ -64,7 +64,6 @@ class AtencionDiagnostico extends ModelSIGH {
         }else if(in_array($this->IdClasificacionDx, [ClasificacionDx::EGRESO_HOSPITALIZACION_EMERGENCIA])) {
             return 'E';
         }
-
         return null;
     }
 }

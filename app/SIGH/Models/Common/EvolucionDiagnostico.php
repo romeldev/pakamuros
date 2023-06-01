@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\OrdenDx;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 
@@ -50,5 +51,15 @@ class EvolucionDiagnostico extends ModelBase {
     public function ordenDx()
     {
         return $this->belongsTo(OrdenDx::class, 'IdOrdenDx', 'IdOrdenDx')->withDefault();
+    }
+
+    public function getTipoIEAttribute()
+    {
+        if( in_array($this->IdClasificacionDx, [ClasificacionDx::ATENCION_CONSULTA_EXTERNA, ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA])){
+            return 'I';
+        }else if(in_array($this->IdClasificacionDx, [ClasificacionDx::EGRESO_HOSPITALIZACION_EMERGENCIA, ClasificacionDx::EVOLUCION_MEDICA])) {
+            return 'E';
+        }
+        return null;
     }
 }

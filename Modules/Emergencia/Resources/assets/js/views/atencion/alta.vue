@@ -13,7 +13,7 @@
                 <v-row>
                     <!-- Fecha -->
                     <v-col cols="12">
-                        <v-text-field dense
+                        <v-text-field dense outlined
                             type="datetime-local"
                             label="Fecha Alta"
                             v-model="form.Fecha"
@@ -26,20 +26,20 @@
 
                     <!-- IdMedico -->
                     <v-col cols="12">
-                        <v-autocomplete dense
-                            :items="medicosEmergencia"
+                        <v-text-field dense outlined
+                            readonly
                             :label="`Medico ${form.IdMedico?? ''}`"
-                            v-model="form.IdMedico"
+                            :value="form.Medico"
                             hide-details="auto"
                             :error="form.errors.has('IdMedico')"
                             :error-messages="form.errors.get('IdMedico')"
                             :disabled="isUpdate"
-                        ></v-autocomplete>
+                        ></v-text-field>
                     </v-col>
 
                     <!-- IdTipo -->
                     <v-col cols="12">
-                        <v-select dense
+                        <v-select dense outlined
                             :items="meta.tiposAlta"
                             item-text="text2"
                             label="Tipo Alta"
@@ -52,7 +52,7 @@
 
                     <!-- IdDestino -->
                     <v-col cols="12">
-                        <v-select dense
+                        <v-select dense outlined
                             :items="meta.destinosAtencion"
                             item-text="text2"
                             :label="`Destino ${this.form.IdDestino || ''}`"
@@ -65,7 +65,7 @@
 
                     <!-- IdCondicion -->
                     <v-col cols="12">
-                        <v-select dense
+                        <v-select dense outlined
                             :items="meta.condicionesAlta"
                             item-text="text2"
                             label="Condicion Alta"
@@ -161,7 +161,6 @@ export default {
             paciente: (state) => state.emergencia.atencion.atencion.paciente,
             estancias: (state) => state.emergencia.atencion.estancias,
             diagnosticos: (state) => state.emergencia.atencion.diagnosticos,
-            medicos: (state) => state.repo.maestras.medicos,
             servicios: (state) => state.repo.maestras.servicios,
         }),
 
@@ -171,12 +170,6 @@ export default {
 
         serviciosEmergenciaValues() {
             return this.serviciosEmergencia.map(x => x.value)
-        },
-
-        medicosEmergencia() {
-            return this.medicos.filter(medico => {
-                return medico.Servicios.some(IdServicioMedico => this.serviciosEmergenciaValues.includes(IdServicioMedico))
-            })
         },
 
         isUpdate() {
