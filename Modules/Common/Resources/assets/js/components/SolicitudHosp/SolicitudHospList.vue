@@ -14,7 +14,8 @@
                         </v-text-field>
                     </div>
                     <div class="col-md-4 col-lg-2">
-                        <v-autocomplete hide-details dense outlined clearable :items="meta.medicos" v-model="filters.user_id"></v-autocomplete>
+                        <v-autocomplete hide-details dense outlined clearable :items="meta.medicos"
+                            v-model="filters.user_id" label="Especialista"></v-autocomplete>
                     </div>
                 </template>
             </c-basic-filters>
@@ -104,7 +105,7 @@ export default {
             },
         ],
     }),
-    computed:{
+    computed: {
         ...mapGetters({
             meta: "hosp/config/GET_META_ORDEN",
             userId: "GET_USER_ID"
@@ -112,6 +113,9 @@ export default {
     },
     async mounted() {
         await this.getMeta();
+        if (this.inArray(this.meta.medicos, this.userId)) {
+            this.filters.user_id = this.userId;
+        }
         this.headers = [
             {
                 text: "N° Cuenta",

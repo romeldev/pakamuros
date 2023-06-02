@@ -3,7 +3,7 @@ export default {
     namespaced: true,
     state: () => ({
         servicios: [],
-        metaOrden: [],
+        metaOrden: {},
     }),
     mutations: {
     },
@@ -14,7 +14,7 @@ export default {
             return FETCH['COMMON_V2']('/hospitalizacion/common', values, fallback);
         },
         FETCH_META_ORDEN: async ({ dispatch, state }) => {
-            if (state.metaOrden.length > 0) return;
+            if (state.metaOrden.hasOwnProperty('medicos')) return;
             let {data} = await dispatch('FETCH_TO_COMMON', "getMetaCRUDOrdenHosp");
             state.metaOrden = data;
         },

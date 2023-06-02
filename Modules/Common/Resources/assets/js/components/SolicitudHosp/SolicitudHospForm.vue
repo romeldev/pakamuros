@@ -150,9 +150,6 @@ export default {
             return [];
         }
     },
-    created() {
-        this.getMeta();
-    },
     methods: {
         ...mapActions({
             fetchHospCommon: "hosp/config/FETCH_TO_COMMON",
