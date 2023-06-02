@@ -36,7 +36,7 @@ export default {
             interconsultas: (state) => state.externa.atencion.interconsultas,
         }),
         canEdit(){
-            const esMedicoIngreso = this.atencion.IdMedicoIngreso == this.$user().IdMedico
+            const esMedicoIngreso = this.$user().IdMedico && this.$user().IdMedico==this.atencion.IdMedicoIngreso
             return esMedicoIngreso
         },
     },

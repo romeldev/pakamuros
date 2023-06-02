@@ -35,7 +35,7 @@ export default {
         }),
 
         canEdit(){
-            const esMedicoIngreso = this.atencion.IdMedicoIngreso == this.$user().IdMedico
+            const esMedicoIngreso = this.$user().IdMedico && this.$user().IdMedico==this.atencion.IdMedicoIngreso
             return esMedicoIngreso
         },
     },
