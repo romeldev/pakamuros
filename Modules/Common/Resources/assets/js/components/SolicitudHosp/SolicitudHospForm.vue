@@ -96,7 +96,6 @@ export default {
         dialog: false,
         dialogWidth: "60rem",
         metaService: "getMetaCRUDOrdenHosp", //si es null no hace request
-        meta: [],
         camas: [],
         loading: false,
         action: "create",
@@ -135,6 +134,9 @@ export default {
         ],
     }),
     computed: {
+        ...mapGetters({
+            meta: "hosp/config/GET_META_ORDEN",
+        }),
         readonly() {
             return this.action === "delete" || this.action === "show";
         },
@@ -154,6 +156,7 @@ export default {
     methods: {
         ...mapActions({
             fetchHospCommon: "hosp/config/FETCH_TO_COMMON",
+            getMeta: "hosp/config/FETCH_META_ORDEN"
         }),
         closeForm() {
             this.dialog = false;
@@ -184,12 +187,6 @@ export default {
                     this.paciente.ApellidosNombres = data.item.paciente_text;
                 });
             }
-        },
-        async getMeta() {
-            if (!this.metaService) return;
-            if (this.meta.length != 0) return;
-            const { data } = await this.fetchHospCommon(this.metaService);
-            this.meta = data;
         },
         async getCamasDisponibles() {
             const { data } = await this.fetchHospCommon("getCamasDisponibles");

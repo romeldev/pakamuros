@@ -38,7 +38,9 @@ class SolicitudController extends Controller
         ])
             ->withCount('solicitudesSalaOperacion')
             ->orderBy("fecha_hospitalizacion", "ASC");
-        $query = $query->whereBetween('fecha_hospitalizacion', [$d_start, $d_end]);
+        $query->whereBetween('fecha_hospitalizacion', [$d_start, $d_end]);
+        isset($request->paciente_id) && $query->where('paciente_id', $request->paciente_id);
+        isset($request->user_id) && $query->where('especialista_id', $request->user_id);
         return $query;
     }
     //store

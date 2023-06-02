@@ -3,7 +3,7 @@ export default {
     namespaced: true,
     state: () => ({
         servicios: [],
-        diagnosticos: [],
+        metaOrden: [],
     }),
     mutations: {
     },
@@ -13,10 +13,18 @@ export default {
             let fallback = (error) => { store.dispatch("SHOW_ERROR", error) }
             return FETCH['COMMON_V2']('/hospitalizacion/common', values, fallback);
         },
+        FETCH_META_ORDEN: async ({ dispatch, state }) => {
+            if (state.metaOrden.length > 0) return;
+            let {data} = await dispatch('FETCH_TO_COMMON', "getMetaCRUDOrdenHosp");
+            state.metaOrden = data;
+        },
     },
     getters: {
         GET_SERVICIOS(state) {
             return state.servicios;
         },
+        GET_META_ORDEN(state) {
+            return state.metaOrden;
+        }
     }
 }

@@ -6,11 +6,15 @@
                 @crudClicked="$refs.frmRef.openForm($event)">
                 <template v-slot:title> SOLICITUD DE HOSPITALIZACIÓN </template>
                 <template slot="filters">
-                    <div class="col-md-4 col-lg-4">
+                    <div class="col-md-4 col-lg-2">
                         <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
                             clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
                             @click:append="$refs.don_mdl_don.openModal()" @click:clear="clearPaciente"
-                            v-on:keyup.enter="$refs.don_mdl_don.openModal()"></v-text-field>
+                            v-on:keyup.enter="$refs.don_mdl_don.openModal()">
+                        </v-text-field>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <v-autocomplete hide-details dense outlined clearable :items="meta.medicos" v-model="filters.user_id"></v-autocomplete>
                     </div>
                 </template>
             </c-basic-filters>
@@ -64,6 +68,7 @@
 <script>
 import SolicitudHospForm from "./SolicitudHospForm.vue";
 import SolicitudSalaOperacionForm from "@moduleCommon/components/SolicitudSalaOperacion/SolicitudSalaOperacionForm.vue"
+import { mapActions, mapGetters } from "vuex";
 export default {
     components: { SolicitudHospForm, SolicitudSalaOperacionForm },
     data: () => ({
@@ -82,6 +87,7 @@ export default {
             paciente_id: null,
             tipo_servicio_id: null,
             tipo_alta_id: null,
+            user_id: null,
         },
         paciente: new Form({
             IdPaciente: null,
@@ -98,7 +104,14 @@ export default {
             },
         ],
     }),
-    mounted() {
+    computed:{
+        ...mapGetters({
+            meta: "hosp/config/GET_META_ORDEN",
+            userId: "GET_USER_ID"
+        }),
+    },
+    async mounted() {
+        await this.getMeta();
         this.headers = [
             {
                 text: "N° Cuenta",
@@ -176,6 +189,9 @@ export default {
         ];
     },
     methods: {
+        ...mapActions({
+            getMeta: "hosp/config/FETCH_META_ORDEN"
+        }),
         print(solicitud) {
             window.open(`/${this.apiResource}/print/${solicitud.id}`, "_blank");
         },
