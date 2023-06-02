@@ -14,7 +14,7 @@
                         </v-text-field>
                     </div>
                     <div class="col-md-4 col-lg-2">
-                        <v-autocomplete hide-details dense outlined clearable :items="meta.medicos"
+                        <v-autocomplete hide-details dense outlined clearable :items="medicos" item-value="IdEmpleado"
                             v-model="filters.user_id" label="Especialista"></v-autocomplete>
                     </div>
                 </template>
@@ -69,7 +69,7 @@
 <script>
 import SolicitudHospForm from "./SolicitudHospForm.vue";
 import SolicitudSalaOperacionForm from "@moduleCommon/components/SolicitudSalaOperacion/SolicitudSalaOperacionForm.vue"
-import { mapActions, mapGetters } from "vuex";
+import { mapState, mapGetters } from "vuex";
 export default {
     components: { SolicitudHospForm, SolicitudSalaOperacionForm },
     data: () => ({
@@ -106,14 +106,16 @@ export default {
         ],
     }),
     computed: {
+        ...mapState({
+            medicos: (state) => state.repo.maestras.medicos,
+        }),
         ...mapGetters({
             meta: "hosp/config/GET_META_ORDEN",
             userId: "GET_USER_ID"
         }),
     },
     async mounted() {
-        await this.getMeta();
-        if (this.inArray(this.meta.medicos, this.userId)) {
+        if (this.inArray(this.medicos, this.userId, 'IdEmpleado')) {
             this.filters.user_id = this.userId;
         }
         this.headers = [
@@ -193,9 +195,6 @@ export default {
         ];
     },
     methods: {
-        ...mapActions({
-            getMeta: "hosp/config/FETCH_META_ORDEN"
-        }),
         print(solicitud) {
             window.open(`/${this.apiResource}/print/${solicitud.id}`, "_blank");
         },

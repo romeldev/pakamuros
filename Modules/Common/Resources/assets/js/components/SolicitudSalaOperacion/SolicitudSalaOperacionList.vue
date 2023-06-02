@@ -5,11 +5,15 @@
                 @clicked="$refs.seleccionfiltersref.getRecordsByFilter()" @crudClicked="$refs.frmRef.openForm($event)">
                 <template v-slot:title> SOLICITUD SALA DE OPERACION </template>
                 <template slot="filters">
-                    <div class="col-md-4 col-lg-4">
+                    <div class="col-md-4 col-lg-2">
                         <v-text-field label="Paciente" v-model="paciente.ApellidosNombres" hide-details dense outlined
                             clearable readonly append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
                             @click:append="$refs.mdlPacienteRef.openModal()" @click:clear="clearPaciente"
                             v-on:keyup.enter="$refs.mdlPacienteRef.openModal()"></v-text-field>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <v-autocomplete hide-details dense outlined clearable :items="medicos" item-value="IdEmpleado"
+                            v-model="filters.user_id" label="Especialista"></v-autocomplete>
                     </div>
                 </template>
             </c-basic-filters>
@@ -63,6 +67,7 @@
 
 <script>
 import SolicitudSalaOperacionForm from "./SolicitudSalaOperacionForm.vue";
+import { mapState, mapGetters } from "vuex";
 export default {
     components: {
         SolicitudSalaOperacionForm,
@@ -76,10 +81,22 @@ export default {
             date_end: Moment().endOf("month").format("YYYY-MM-DD"),
             month_start: Moment().format("YYYY-MM"),
             month_end: Moment().format("YYYY-MM"),
+            user_id: null,
         },
         paciente: {},
     }),
+    computed:{
+        ...mapState({
+            medicos: (state) => state.repo.maestras.medicos,
+        }),
+        ...mapGetters({
+            userId: "GET_USER_ID"
+        }),
+    },
     created() {
+        if (this.inArray(this.medicos, this.userId, 'IdEmpleado')) {
+            this.filters.user_id = this.userId;
+        }
         this.headers = [
             {
                 text: "N° Cuenta",
