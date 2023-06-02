@@ -166,7 +166,7 @@ class OrdenTerapiaController extends Controller
             'Atencion.Paciente',
             'Medico',
         ])
-        // ->orderBy('IdOrdenTerapia', 'desc')
+        ->orderBy('IdOrdenTerapia', 'desc')
         ->paginate($request->itemsPerPage?? 10);
 
         return OrdenTerapiaListResource::collection($data);
