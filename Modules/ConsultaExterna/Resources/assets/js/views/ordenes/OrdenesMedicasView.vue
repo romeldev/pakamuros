@@ -2,15 +2,16 @@
     <v-card elevation="0">
         <v-card-title>
             <c-basic-filters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
-                :excel="false" @clicked="$refs.dataRef.getRecordsByFilter()">
-                <template v-slot:title> ATENCIONES CE </template>
+                @clicked="$refs.dataRef.getRecordsByFilter()">
+                <template v-slot:title> CE: ORDENES MEDICAS </template>
                 <template slot="filters" slot-scope="{ meta }">
                     <div class="col-md-2 col-lg-2">
                         <v-autocomplete v-model="filters.user_medico_id" :items="meta['especialistas']" label="Medico"
                             outlined clearable dense hide-details="auto"></v-autocomplete>
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <SearchNroCuenta @selected="handlerNroCuenta($event)" @cleared="clearCuenta" @input:changed="handlerChangeCuenta"></SearchNroCuenta>
+                        <SearchNroCuenta @selected="handlerNroCuenta($event)" @cleared="clearCuenta"
+                            @input:changed="handlerChangeCuenta"></SearchNroCuenta>
                     </div>
                 </template>
             </c-basic-filters>
