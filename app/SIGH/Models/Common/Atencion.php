@@ -19,7 +19,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
-use Modules\Emergencia\Models\Interconsulta;
+use Modules\Common\Models\Interconsulta;
 use Modules\Emergencia\Models\Triaje;
 use Modules\SIS\Models\FuaAtencion;
 use Modules\SIS\Models\FuaAtencionIns;
@@ -514,6 +514,11 @@ class Atencion extends ModelSIGH {
             'IdAtencion',
             'IdEvolucion'
         );
+    }
+
+    public function atencionInterconsultas()
+    {
+        return $this->hasMany(Interconsulta::class, 'IdAtencion', 'IdAtencion');
     }
 
     // public function recetasFarm()

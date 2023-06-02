@@ -7,6 +7,8 @@
         :items="terapias"
         :loading="loading"
         :Diagnosticos="diagnosticos"
+
+        :readMode="!canEdit"
     />
 </template>
 
@@ -19,21 +21,24 @@ export default {
         Terapias,
     },
 
+    data() {
+        return {
+            loading: false,
+        }
+    },
+
     computed: {
         ...mapState({
             atencion: (state) => state.externa.atencion.atencion,
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
             terapias: (state) => state.externa.atencion.terapias,
         }),
-    },
 
-    data() {
-        return {
-            items: [],
-            loading: false,
-        }
+        canEdit(){
+            const esMedicoIngreso = this.atencion.IdMedicoIngreso == this.$user().IdMedico
+            return esMedicoIngreso
+        },
     },
-
 
     mounted() {
         this.getData()

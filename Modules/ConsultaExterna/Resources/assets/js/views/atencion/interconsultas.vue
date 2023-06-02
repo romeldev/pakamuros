@@ -9,6 +9,8 @@
 
         :items="interconsultas"
         :loading="loading"
+
+        :readMode="!canEdit"
     />
 </template>
 
@@ -21,32 +23,22 @@ export default {
         Interconsultas,
     },
 
+    data() {
+        return {
+            loading: false,
+        }
+    },
+
     computed: {
         ...mapState({
             atencion: (state) => state.externa.atencion.atencion,
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
             interconsultas: (state) => state.externa.atencion.interconsultas,
         }),
-    },
-
-    data() {
-        return {
-            items: [],
-            loading: false,
-        }
-    },
-
-
-    mounted() {
-        this.getData()
-    },
-
-    methods: {
-        async getData() {
-            this.loading = true
-            await this.$store.dispatch('externa/atencion/getInterconsultas')
-            this.loading = false
-        }
+        canEdit(){
+            const esMedicoIngreso = this.atencion.IdMedicoIngreso == this.$user().IdMedico
+            return esMedicoIngreso
+        },
     },
 }
 </script>
