@@ -86,7 +86,7 @@ export default {
                 { text: 'ID', value: 'IdSesion' },
                 // { text: 'F.Registro', value: 'Fecha' },
                 { text: 'Fecha', value: 'FechaEjecucion' },
-                // { text: 'Responable', value: 'Empleado' },
+                { text: 'Responable', value: 'Empleado' },
                 { text: 'Estado', value: 'EstadoItem' },
                 { text: '', value: 'actions', align: 'center', width: 80 },
             ],

@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="1200" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -11,7 +11,7 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" md="6">
+                    <v-col cols="12" sm="6" md="5">
                         <v-row no-gutters>
                             <v-col cols="12">
                                 <v-alert text color="info" style="margin-bottom: 0px;">
@@ -63,7 +63,7 @@
                             </v-col>
                         </v-row>
                     </v-col>
-                    <v-col cols="12" md="6">
+                    <v-col cols="12" sm="6" md="7">
                         <v-row>
                             <!-- Estado -->
                             <v-col cols="6">
@@ -127,7 +127,6 @@
                 >
                     <v-icon>mdi-printer</v-icon>
                 </v-btn>
-
                 <v-spacer></v-spacer>
             </v-card-actions>
         </v-card>

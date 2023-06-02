@@ -3,6 +3,8 @@
 namespace Modules\Rehabilitacion\Http\Controllers;
 
 use App\Services\Ticket;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -164,6 +166,7 @@ class OrdenTerapiaController extends Controller
             'Atencion.Paciente',
             'Medico',
         ])
+        // ->orderBy('IdOrdenTerapia', 'desc')
         ->paginate($request->itemsPerPage?? 10);
 
         return OrdenTerapiaListResource::collection($data);
@@ -196,17 +199,15 @@ class OrdenTerapiaController extends Controller
         // $hoy = '2023-05-31';
         // $IdPaciente = 5224;
 
-
         $triajeCe = TriajeCe::whereRaw("CONVERT(varchar(10), TriajeFecha, 120) = '$hoy'")
         ->whereHas('Atencion', function($q) use ($IdPaciente){
-            $q->where('IdPaciente', 5224);
+            $q->where('IdPaciente', $IdPaciente);
         })
         ->with('Atencion')
         ->first()
         ;
 
         $data = null;
-
         if($triajeCe){
             $data = [
                 'Temp' => $triajeCe->TriajeTemperatura,
