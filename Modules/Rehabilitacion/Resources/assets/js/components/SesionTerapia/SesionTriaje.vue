@@ -11,6 +11,19 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
+                    <!-- FechaEjecucion -->
+                    <v-col cols="12">
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            label="Fecha Ejecucion"
+                            v-model="form.FechaEjecucion"
+                            hide-details="auto"
+                            :error="form.errors.has('FechaEjecucion')"
+                            :error-messages="form.errors.get('FechaEjecucion')"
+                            :readonly="readonly"
+                        ></v-text-field>
+                    </v-col>
+
                     <!-- Presion -->
                     <v-col cols="6" sm="6">
                         <v-text-field dense outlined
@@ -182,6 +195,7 @@ export default {
             form: new Form({
                 IdSesion: null,
                 IdOrdenTerapia: null,
+                FechaEjecucion: this.$moment().format('YYYY-MM-DDTHH:mm'),
                 Temp: null,
                 Peso: null,
                 Talla: null,
@@ -312,14 +326,13 @@ export default {
         },
 
         async open({action, item}){
-
-
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
             if(action==='create'){
                 this.form.IdOrdenTerapia = item.IdOrdenTerapia
+                this.form.FechaEjecucion = this.$moment().format('YYYY-MM-DDTHH:mm')
                 const data = await this.getTriajeCE(item.IdOrdenTerapia);
                 if(data){
                     this.form.Temp = data.Temp
@@ -338,6 +351,7 @@ export default {
 
                 this.form.IdSesion = this.item.IdSesion,
                 this.form.IdOrdenTerapia = this.item.IdOrdenTerapia,
+                this.form.FechaEjecucion = this.$moment(this.item.FechaEjecucion).format('YYYY-MM-DDTHH:mm')
                 this.form.Cancelado = this.item.Estado==0
                 this.form.MotivoAusencia = this.item.MotivoAusencia
 

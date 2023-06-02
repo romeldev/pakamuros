@@ -28,6 +28,7 @@ class SesionTerapiaResource extends JsonResource
             'SignosVitales' => $this->SignosVitales,
             'EstadoItem' => $this->EstadoItem,
             'MotivoAusencia' => $this->MotivoAusencia,
+            'FechaEjecucion' => $this->FechaEjecucion,
         ];
     }
 }

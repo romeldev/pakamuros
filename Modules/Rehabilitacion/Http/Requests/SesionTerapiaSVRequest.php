@@ -23,6 +23,7 @@ class SesionTerapiaSVRequest extends FormRequest
     {
         $rules = [
             'IdOrdenTerapia' => 'required|integer',
+            'FechaEjecucion' => 'required|date',
         ];
 
         if(!$this->Cancelado){

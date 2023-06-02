@@ -22,7 +22,7 @@ class SesionTerapiaEjecucionRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'Fecha' => 'required|date',
+            'FechaEjecucion' => 'required|date',
             'Comentario' => 'required',
         ];
 

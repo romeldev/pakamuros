@@ -26,8 +26,11 @@
                 <template v-slot:[`item.index`]="{ index }" >
                     {{ items.length - index }}
                 </template>
-                <template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
+                <!-- <template v-slot:[`item.Fecha`]="{ item }" >
+                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
+                </template> -->
+                <template v-slot:[`item.FechaEjecucion`]="{ item }" >
+                    {{ item.FechaEjecucion | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
                 <template v-slot:[`item.EstadoItem`]="{ item }" >
@@ -81,8 +84,9 @@ export default {
             headers: [
                 // { text: 'N°', value: 'index' },
                 { text: 'ID', value: 'IdSesion' },
-                { text: 'Fecha', value: 'Fecha' },
-                { text: 'Responable', value: 'Empleado' },
+                // { text: 'F.Registro', value: 'Fecha' },
+                { text: 'Fecha', value: 'FechaEjecucion' },
+                // { text: 'Responable', value: 'Empleado' },
                 { text: 'Estado', value: 'EstadoItem' },
                 { text: '', value: 'actions', align: 'center', width: 80 },
             ],
