@@ -26,14 +26,26 @@
                     <v-col cols="12" sm="6">
                         <v-row>
                             <!-- Fecha -->
-                            <v-col cols="12">
+                            <!-- <v-col cols="12">
                                 <v-text-field dense outlined
                                     type="datetime-local"
-                                    label="Fecha"
+                                    label="Fecha Registro"
                                     v-model="form.Fecha"
                                     hide-details="auto"
                                     :error="form.errors.has('Fecha')"
                                     :error-messages="form.errors.get('Fecha')"
+                                    disabled
+                                ></v-text-field>
+                            </v-col> -->
+                            <!-- FechaEjecucion -->
+                            <v-col cols="12">
+                                <v-text-field dense outlined
+                                    type="datetime-local"
+                                    label="Fecha Ejecucion"
+                                    v-model="form.FechaEjecucion"
+                                    hide-details="auto"
+                                    :error="form.errors.has('FechaEjecucion')"
+                                    :error-messages="form.errors.get('FechaEjecucion')"
                                     disabled
                                 ></v-text-field>
                             </v-col>
@@ -95,6 +107,7 @@ export default {
             form: new Form({
                 IdSesion: null,
                 Fecha: null,
+                FechaEjecucion: null,
                 Comentario: null,
             }),
 
@@ -117,8 +130,17 @@ export default {
             this.action = action
             this.item = JSON.parse(JSON.stringify(item))
             this.form.IdSesion = this.item.IdSesion
-            this.form.Fecha = this.$moment(this.item.Fecha).format('YYYY-MM-DDTHH:mm:ss')
+            this.form.Fecha = this.$moment(this.item.Fecha).format('YYYY-MM-DDTHH:mm')
             this.form.Comentario = this.item.Comentario
+
+            if(action=='edit'){
+
+                this.form.FechaEjecucion = this.item.FechaEjecucion
+                    ? this.$moment(this.item.FechaEjecucion).format('YYYY-MM-DDTHH:mm')
+                    : this.$moment().format('YYYY-MM-DDTHH:mm')
+            }
+
+            console.log(item, action, this.form.data())
         },
 
         close(){

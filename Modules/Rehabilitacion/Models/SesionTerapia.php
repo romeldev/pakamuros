@@ -27,6 +27,7 @@ class SesionTerapia extends ModelBase {
         'SignosVitales',
         'IdEmpleadoSV',
         'MotivoAusencia',
+        'FechaEjecucion',
     ];
 
     protected $casts = [
@@ -35,6 +36,7 @@ class SesionTerapia extends ModelBase {
         'IdEmpleado' => 'integer',
         'Estado' => 'integer',
         'Fecha' => 'datetime',
+        'FechaEjecucion' => 'datetime',
 
         'IdEmpleadoSV' => 'integer',
         'SignosVitales' => 'array',
@@ -110,6 +112,9 @@ class SesionTerapia extends ModelBase {
             $this->IdOrdenTerapia = $request->IdOrdenTerapia;
             $this->IdEmpleadoSV = auth()->id();
         }
+
+        $this->FechaEjecucion = $request->FechaEjecucion;
+
 
         if($request->Cancelado) {
             $this->Estado = self::ESTADO_CANCELADO;
