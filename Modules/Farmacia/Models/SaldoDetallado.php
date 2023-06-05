@@ -35,6 +35,11 @@ class SaldoDetallado extends ModelSIGH
         return $query->where("Lote", $lote);
     }
 
+    public function scopeWhereProductoIn($query,array $idsProducto)
+    {
+        return $query->whereIn("idProducto", $idsProducto);
+    }
+
     public function scopeWhereProducto($query, $idProducto)
     {
         return $query->where("idProducto", $idProducto);

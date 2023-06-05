@@ -74,6 +74,9 @@ class FarmaciaReporteController extends Controller
 
         $detalles = DB::select("exec HGJ_FARM_DEVUELVE_SALDOS_CON_SIN_LOTES_POR_ALMACEN ?, ?, ?, '0'", [$almacen, $orden, $detalle]);
         $detalles = collect($detalles);
+        // $detalles = $detalles->sortBy('CantidadLote');
+        // dd($detalles->where('CantidadLote','<',0));
+        //Sort by CantidadLote
         $fecha = date("dmY");
 
 
