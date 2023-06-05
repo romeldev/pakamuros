@@ -26,9 +26,29 @@ class HospSolicRequest extends FormRequest
             "apoderado" => "required",
             "telefono_apoderado" => "required",
             "diagnosticos" => "required",
-            "serv_dest_id" => "nullable",
+            "serv_dest_id" => "required",
             "observacion" => "nullable",
 
+        ];
+    }
+
+    public function attributes()
+    {
+        return [
+            "atencion_id" => "Atención",
+            "paciente_id" => "Paciente",
+            "especialista_id" => "Especialista",
+            "servicio_id" => "Servicio Origen",
+            "tipo_edad_id" => "Tipo de edad",
+            "edad" => "Edad",
+            "fecha_hospitalizacion" => "Fecha de hospitalización",
+            "hora_hospitalizacion" => "Hora de hospitalización",
+            "fecha_estimada_qx" => "Fecha estimada de cirugía",
+            "apoderado" => "Apoderado",
+            "telefono_apoderado" => "Teléfono del apoderado",
+            "diagnosticos" => "Diagnósticos",
+            "serv_dest_id" => "Servicio Destino",
+            "observacion" => "Observación",
         ];
     }
 

@@ -15,6 +15,10 @@
                         <v-autocomplete hide-details dense outlined clearable :items="medicos" item-value="IdEmpleado"
                             v-model="filters.user_id" label="Especialista"></v-autocomplete>
                     </div>
+                    <div class="col-md-4 col-lg-2">
+                        <v-autocomplete hide-details dense outlined clearable :items="servicios"
+                            v-model="filters.srv_origen_id" label="Serv.Origen"></v-autocomplete>
+                    </div>
                 </template>
             </c-basic-filters>
         </v-card-title>
@@ -82,12 +86,14 @@ export default {
             month_start: Moment().format("YYYY-MM"),
             month_end: Moment().format("YYYY-MM"),
             user_id: null,
+            srv_origen_id: null,
         },
         paciente: {},
     }),
     computed:{
         ...mapState({
             medicos: (state) => state.repo.maestras.medicos,
+            servicios: (state) => state.repo.maestras.servicios,
         }),
         ...mapGetters({
             userId: "GET_USER_ID"
