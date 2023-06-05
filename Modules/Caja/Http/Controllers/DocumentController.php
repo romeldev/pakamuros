@@ -171,7 +171,7 @@ class DocumentController extends Controller
                     $detalle['saldos'] = $saldos;
                 }
                 //farmPreVentaModificar
-                $farmPreventa = FarmPreVenta::find($idPreventa);
+                $farmPreventa = FarmPreVenta::lockForUpdate()->find($idPreventa);
                 $farmPreventa->idEstadoPreVenta = 2;
                 $farmPreventa->save();
                 //farmMovimientoVentasAgregar
