@@ -44,7 +44,9 @@ class SolicitudSalaOperacionController extends Controller
         $query = SolicitudSalaOperacion::with([
             'paciente.TipoDocIdentidad', 'servicio', 'especialista'
         ])->orderBy("fecha_estimada_qx", "ASC");
-        $query = $query->whereBetween('fecha_estimada_qx', [$d_start, $d_end]);
+        $query->whereBetween('fecha_estimada_qx', [$d_start, $d_end]);
+        isset($request->user_id) && $query->where('especialista_id', $request->user_id);
+        isset($request->srv_origen_id) && $query->where('servicio_id', $request->srv_origen_id);
         return $query;
     }
 

@@ -13,7 +13,7 @@ export default [
     {
         path: "/spa/ce/ordenes",
         name: "ce.ordenes",
-        component: require('./views/ordenes/Index').default,
+        component: require('./views/ordenes/OrdenesMedicasView').default,
     },
     {
         path: "/spa/ce/triajes",

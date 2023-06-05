@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateRehSessionesTerapiasTable extends Migration
+class CreateRehSesionesTerapiasTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateRehSessionesTerapiasTable extends Migration
      */
     public function up()
     {
-        Schema::create('reh_sessiones_terapias', function (Blueprint $table) {
+        Schema::create('reh_sesiones_terapias', function (Blueprint $table) {
             $table->id('IdSesion');
             $table->foreignId('IdOrdenTerapia')->constrained('reh_ordenes_terapias', 'IdOrdenTerapia');
             $table->foreignId('IdEmpleado')->nullable();
@@ -22,6 +22,7 @@ class CreateRehSessionesTerapiasTable extends Migration
             $table->text('Comentario')->nullable();
             $table->json('SignosVitales')->nullable();
             $table->foreignId('IdEmpleadoSV')->nullable();
+            $table->text('MotivoAusencia')->nullable();
         });
     }
 
@@ -32,6 +33,6 @@ class CreateRehSessionesTerapiasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('reh_sessiones_terapias');
+        Schema::dropIfExists('reh_sesiones_terapias');
     }
 }

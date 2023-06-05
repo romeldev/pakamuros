@@ -158,6 +158,7 @@ class SesionTerapiaController extends Controller
         DB::connection()->beginTransaction();
         try {
             $sesionTerapia->update([
+                'FechaEjecucion' => $request->FechaEjecucion,
                 'Comentario' => $request->Comentario,
                 'Estado' => SesionTerapia::ESTADO_EJECUTADO,
                 'IdEmpleado' => auth()->id(),
@@ -188,5 +189,4 @@ class SesionTerapiaController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
-
 }

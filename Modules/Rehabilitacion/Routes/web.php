@@ -23,9 +23,10 @@ Route::prefix('rehabilitacion')->group(function() {
     Route::get('ordenes-terapias/{ordenTerapia}/hoja-medico', 'OrdenTerapiaController@hojaMedico');
     Route::get('ordenes-terapias/{ordenTerapia}/ticket-medico', 'OrdenTerapiaController@ticketMedico');
     Route::get('ordenes-terapias/{ordenTerapia}/hoja-tecnologo', 'OrdenTerapiaController@hojaTecnologo');
-    
+
     Route::put('ordenes-terapias/{ordenTerapia}/estado', 'OrdenTerapiaController@updateEstado');
     Route::get('ordenes/terapias', 'OrdenTerapiaController@ordenes');
+    Route::get('ordenes-terapias/{ordenTerapia}/triaje-ce', 'OrdenTerapiaController@triajeCE');
 
     Route::apiResource('sesiones-terapias', 'SesionTerapiaController')->parameters([
         'sesiones-terapias' => 'sesionTerapia'

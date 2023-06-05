@@ -94,6 +94,7 @@ class AtencionController extends Controller
             'RecetasServ.PuntoCarga',
             'RecetasServ.Detalles.Item',
 
+            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico'
         ]);
         return new AtencionShowResource($atencion);
     }

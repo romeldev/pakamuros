@@ -26,14 +26,26 @@
                     <v-col cols="12" sm="6">
                         <v-row>
                             <!-- Fecha -->
-                            <v-col cols="12">
+                            <!-- <v-col cols="12">
                                 <v-text-field dense outlined
                                     type="datetime-local"
-                                    label="Fecha"
+                                    label="Fecha Registro"
                                     v-model="form.Fecha"
                                     hide-details="auto"
                                     :error="form.errors.has('Fecha')"
                                     :error-messages="form.errors.get('Fecha')"
+                                    disabled
+                                ></v-text-field>
+                            </v-col> -->
+                            <!-- FechaEjecucion -->
+                            <v-col cols="12">
+                                <v-text-field dense outlined
+                                    type="datetime-local"
+                                    label="Fecha Ejecucion"
+                                    v-model="form.FechaEjecucion"
+                                    hide-details="auto"
+                                    :error="form.errors.has('FechaEjecucion')"
+                                    :error-messages="form.errors.get('FechaEjecucion')"
                                     disabled
                                 ></v-text-field>
                             </v-col>
@@ -46,19 +58,20 @@
                                     hide-details="auto"
                                     :error="form.errors.has('Comentario')"
                                     :error-messages="form.errors.get('Comentario')"
+                                    :readonly="readonly"
                                 ></v-textarea>
                             </v-col>
                         </v-row>
                     </v-col>
                 </v-row>
             </v-card-text>
-            <v-card-actions>
+            <v-card-actions v-if="!readonly">
                 <v-spacer></v-spacer>
                 <v-btn color="error" text
                     @click="onDelete()"
                     :loading="deleting"
                     :disabled="saving"
-                >Eliminar</v-btn>
+                >Descartar</v-btn>
                 <v-btn color="success" text
                     @click="onSubmit()"
                     :loading="saving"
@@ -94,22 +107,40 @@ export default {
             form: new Form({
                 IdSesion: null,
                 Fecha: null,
+                FechaEjecucion: null,
                 Comentario: null,
-            }), 
+            }),
 
             item: null,
+            action: null,
+        }
+    },
+
+    computed: {
+        readonly() {
+            return this.action==='show'
         }
     },
 
     methods: {
-        async open({item}){
+        async open({item, action}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
+            this.action = action
             this.item = JSON.parse(JSON.stringify(item))
             this.form.IdSesion = this.item.IdSesion
-            this.form.Fecha = this.$moment(this.item.Fecha).format('YYYY-MM-DDTHH:mm:ss')
+            this.form.Fecha = this.$moment(this.item.Fecha).format('YYYY-MM-DDTHH:mm')
             this.form.Comentario = this.item.Comentario
+
+            if(action=='edit'){
+
+                this.form.FechaEjecucion = this.item.FechaEjecucion
+                    ? this.$moment(this.item.FechaEjecucion).format('YYYY-MM-DDTHH:mm')
+                    : this.$moment().format('YYYY-MM-DDTHH:mm')
+            }
+
+            console.log(item, action, this.form.data())
         },
 
         close(){
@@ -117,6 +148,7 @@ export default {
             this.form.reset()
             this.item = null
             this.dialog = false
+            this.action = null
         },
 
         async onSubmit() {

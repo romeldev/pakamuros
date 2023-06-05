@@ -29,6 +29,7 @@ Route::group(['prefix' => 'ce'], function () {
         Route::group(['prefix' => 'ordenes-medicas'], function () {
             Route::get('filter', 'OrdenesMedicasController@filter');
             Route::get('records', 'OrdenesMedicasController@records');
+            Route::get('{type}', 'OrdenesMedicasController@download');
         });
     });
 

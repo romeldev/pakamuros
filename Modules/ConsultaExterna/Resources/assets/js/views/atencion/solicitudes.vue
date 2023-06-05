@@ -7,6 +7,8 @@
 
         :items="recetasServ"
         :loading="loading"
+
+        :readMode="!canEdit"
     />
 </template>
 
@@ -19,32 +21,25 @@ export default {
         Recetas,
     },
 
+    data() {
+        return {
+            loading: false,
+        }
+    },
+
     computed: {
         ...mapState({
             atencion: (state) => state.externa.atencion.atencion,
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
             recetasServ: (state) => state.externa.atencion.recetasServ,
         }),
+
+        canEdit(){
+            const esMedicoIngreso = this.$user().IdMedico && this.$user().IdMedico==this.atencion.IdMedicoIngreso
+            return esMedicoIngreso
+        },
     },
 
-    data() {
-        return {
-            items: [],
-            loading: false,
-        }
-    },
-
-    mounted() {
-        this.getData()
-    },
-
-    methods: {
-        async getData() {
-            this.loading = true
-            await this.$store.dispatch('externa/atencion/getRecetasServ')
-            this.loading = false
-        }
-    },
 }
 </script>
 

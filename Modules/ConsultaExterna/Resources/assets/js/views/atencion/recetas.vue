@@ -7,6 +7,8 @@
 
         :items="recetasFarm"
         :loading="loading"
+
+        :readMode="!canEdit"
     />
 </template>
 
@@ -19,34 +21,23 @@ export default {
         Recetas,
     },
 
+    data() {
+        return {
+            loading: false,
+        }
+    },
+
     computed: {
         ...mapState({
             atencion: (state) => state.externa.atencion.atencion,
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
             recetasFarm: (state) => state.externa.atencion.recetasFarm,
         }),
-    },
 
-    data() {
-        return {
-            items: [],
-            loading: false,
-        }
-    },
-
-    mounted() {
-        this.getData()
-        // this.$nextTick(() => {
-        //     this.$refs.Recetas.getData()
-        // })
-    },
-
-    methods: {
-        async getData() {
-            this.loading = true
-            await this.$store.dispatch('externa/atencion/getRecetasFarm')
-            this.loading = false
-        }
+        canEdit(){
+            const esMedicoIngreso = this.$user().IdMedico && this.$user().IdMedico==this.atencion.IdMedicoIngreso
+            return esMedicoIngreso
+        },
     },
 }
 </script>

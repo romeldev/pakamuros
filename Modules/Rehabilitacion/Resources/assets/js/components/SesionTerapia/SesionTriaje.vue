@@ -1,6 +1,6 @@
 <template>
     <v-dialog v-model="dialog" width="480" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
-        <v-card :loading="loading">
+        <v-card :loading="loading || loadingTriajeCE">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
@@ -11,31 +11,34 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <!-- PresionSistolica -->
-                    <v-col cols="6" sm="6">
-                        <v-text-field dense
-                            type="tel"
-                            :label="`P.Sist ${rangeStr(vnPS)}`"
-                            v-model="form.PresionSistolica"
+                    <!-- FechaEjecucion -->
+                    <v-col cols="12">
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            label="Fecha Ejecucion"
+                            v-model="form.FechaEjecucion"
                             hide-details="auto"
-                            :error="form.errors.has('PresionSistolica')"
-                            :error-messages="form.errors.get('PresionSistolica')"
+                            :error="form.errors.has('FechaEjecucion')"
+                            :error-messages="form.errors.get('FechaEjecucion')"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
-                    <!-- PresionDiastolica-->
+
+                    <!-- Presion -->
                     <v-col cols="6" sm="6">
-                        <v-text-field dense
+                        <v-text-field dense outlined
                             type="tel"
-                            :label="`P.Diast ${rangeStr(vnPD)}`"
-                            v-model="form.PresionDiastolica"
+                            :label="`PA ${rangeStr(vnPS)}/${rangeStr(vnPS)}`"
+                            v-model="form.Presion"
                             hide-details="auto"
-                            :error="form.errors.has('PresionDiastolica')"
-                            :error-messages="form.errors.get('PresionDiastolica')"
+                            :error="form.errors.has('Presion')"
+                            :error-messages="form.errors.get('Presion')"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- Temp -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
+                    <v-col cols="6" sm="6">
+                        <v-text-field dense outlined
                             type="tel"
                             :label="`Temp ${rangeStr(vnTemp)}`"
                             v-model="form.Temp"
@@ -43,44 +46,48 @@
                             :error="form.errors.has('Temp')"
                             :error-messages="form.errors.get('Temp')"
                             suffix="°C"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- Pulso -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
+                    <v-col cols="6" sm="6">
+                        <v-text-field dense outlined
                             type="tel"
                             :label="`Pulso ${rangeStr(vnPulso)}`"
                             v-model="form.Pulso"
                             hide-details="auto"
                             :error="form.errors.has('Pulso')"
                             :error-messages="form.errors.get('Pulso')"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- Fr -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
+                    <v-col cols="6" sm="6">
+                        <v-text-field dense outlined
                             type="tel"
                             :label="`F.Respiratoria ${rangeStr(vnFR)}`"
                             v-model="form.Fr"
                             hide-details="auto"
                             :error="form.errors.has('Fr')"
                             :error-messages="form.errors.get('Fr')"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- Fc -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
+                    <v-col cols="6" sm="6">
+                        <v-text-field dense outlined
                             type="tel"
                             :label="`F.Cardiaca ${rangeStr(vnFC)}`"
                             v-model="form.Fc"
                             hide-details="auto"
                             :error="form.errors.has('Fc')"
                             :error-messages="form.errors.get('Fc')"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- Sato2 -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
+                    <v-col cols="6" sm="6">
+                        <v-text-field dense outlined
                             type="tel"
                             :label="`SATO2 ${rangeStr(vnSAT)}`"
                             v-model="form.Sato2"
@@ -88,11 +95,12 @@
                             :error="form.errors.has('Sato2')"
                             :error-messages="form.errors.get('Sato2')"
                             suffix="%"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                      <!-- Peso -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
+                    <v-col cols="6" sm="6">
+                        <v-text-field dense outlined
                             type="tel"
                             label="Peso"
                             v-model="form.Peso"
@@ -100,11 +108,12 @@
                             :error="form.errors.has('Peso')"
                             :error-messages="form.errors.get('Peso')"
                             suffix="Kg"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- Talla -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense
+                    <v-col cols="6" sm="6">
+                        <v-text-field dense outlined
                             type="tel"
                             label="Talla"
                             v-model="form.Talla"
@@ -112,7 +121,20 @@
                             :error="form.errors.has('Talla')"
                             :error-messages="form.errors.get('Talla')"
                             suffix="cm"
+                            :readonly="readonly"
                         ></v-text-field>
+                    </v-col>
+                    <!-- Ausente -->
+                    <v-col cols="12" v-if="form.Cancelado">
+                        <v-textarea dense outlined
+                            rows="2"
+                            label="MotivoAusencia"
+                            v-model="form.MotivoAusencia"
+                            hide-details="auto"
+                            :error="form.errors.has('MotivoAusencia')"
+                            :error-messages="form.errors.get('MotivoAusencia')"
+                            :readonly="readonly"
+                        ></v-textarea>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -125,24 +147,25 @@
                     :error="form.errors.has('Cancelado')"
                     :error-messages="form.errors.get('Cancelado')"
                     v-if="item?.Estado!=2"
+                    :readonly="readonly"
                 ></v-checkbox>
 
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
-                    v-if="action=='create' && item?.Estado!=2"
+                    v-if="action=='create' && item?.Estado!=2 && readonly==false"
                     :loading="saving"
                     :disabled="loadingForm"
                 >Guardar</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
-                    v-if="action=='edit' && item?.Estado!=2"
+                    v-if="action=='edit' && item?.Estado!=2 && readonly==false"
                     :loading="saving"
                     :disabled="loadingForm"
                 >Guardar</v-btn>
                 <v-btn color="error"
                     @click="onSubmit()"
-                    v-if="action=='delete' && item?.Estado!=2"
+                    v-if="action=='delete' && item?.Estado!=2 && readonly==false"
                     :loading="saving"
                     :disabled="loadingForm"
                 >Eliminar</v-btn>
@@ -172,6 +195,7 @@ export default {
             form: new Form({
                 IdSesion: null,
                 IdOrdenTerapia: null,
+                FechaEjecucion: this.$moment().format('YYYY-MM-DDTHH:mm'),
                 Temp: null,
                 Peso: null,
                 Talla: null,
@@ -181,7 +205,9 @@ export default {
                 Fr: null,
                 PresionSistolica: null,
                 PresionDiastolica: null,
+                Presion: null,
                 Cancelado: false,
+                MotivoAusencia: null,
             }),
 
             item: null,
@@ -196,10 +222,16 @@ export default {
             FR: 8,
             PULSO: 9,
             SAT: 10,
+
+            loadingTriajeCE: false,
         }
     },
 
     computed: {
+        readonly() {
+            return this.action==='show'
+        },
+
         ...mapState({
             triajeValoresNormales: state => state.repo.maestras.triajeValoresNormales,
         }),
@@ -279,6 +311,20 @@ export default {
             return item
         },
 
+        async getTriajeCE(IdOrdenTerapia){
+            try {
+                this.loadingTriajeCE = true
+                const {data} = await axios.get(`/rehabilitacion/ordenes-terapias/${IdOrdenTerapia}/triaje-ce`)
+                return data.data
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al consultar el triaje CE')
+                return null
+            } finally {
+                this.loadingTriajeCE = false
+            }
+        },
+
         async open({action, item}){
             this.form.clear()
             this.form.reset()
@@ -286,12 +332,28 @@ export default {
             this.action = action
             if(action==='create'){
                 this.form.IdOrdenTerapia = item.IdOrdenTerapia
+                this.form.FechaEjecucion = this.$moment().format('YYYY-MM-DDTHH:mm')
+                const data = await this.getTriajeCE(item.IdOrdenTerapia);
+                if(data){
+                    this.form.Temp = data.Temp
+                    this.form.Peso = data.Peso
+                    this.form.Talla = data.Talla
+                    this.form.Pulso = data.Pulso
+                    this.form.Sato2 = data.Sato2
+                    this.form.Fc = data.Fc
+                    this.form.Fr = data.Fr
+                    this.form.Presion = data.Presion
+                }else {
+                    this.$toast('warning', 'El paciente no tiene triaje en el dia');
+                }
             }else{
                 this.item = JSON.parse(JSON.stringify(item))
 
                 this.form.IdSesion = this.item.IdSesion,
                 this.form.IdOrdenTerapia = this.item.IdOrdenTerapia,
+                this.form.FechaEjecucion = this.$moment(this.item.FechaEjecucion).format('YYYY-MM-DDTHH:mm')
                 this.form.Cancelado = this.item.Estado==0
+                this.form.MotivoAusencia = this.item.MotivoAusencia
 
                 this.form.Temp = this.item.SignosVitales?.Temp
                 this.form.Peso = this.item.SignosVitales?.Peso
@@ -300,8 +362,7 @@ export default {
                 this.form.Sato2 = this.item.SignosVitales?.Sato2
                 this.form.Fc = this.item.SignosVitales?.Fc
                 this.form.Fr = this.item.SignosVitales?.Fr
-                this.form.PresionSistolica = this.item.SignosVitales?.PresionSistolica
-                this.form.PresionDiastolica = this.item.SignosVitales?.PresionDiastolica
+                this.form.Presion = this.item.SignosVitales?.Presion
             }
         },
 

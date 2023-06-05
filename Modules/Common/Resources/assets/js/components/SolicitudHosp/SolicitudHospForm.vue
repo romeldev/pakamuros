@@ -29,7 +29,7 @@
                 </div>
                 <div class="col-4">
                     <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen"
-                        :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="meta.servicios"
+                        :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="servicios"
                         :error="form.errors.has('servicio_id')"
                         :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
                 </div>
@@ -86,7 +86,7 @@
     </c-resource-form>
 </template>
 <script>
-import { mapGetters, mapActions } from "vuex";
+import { mapGetters, mapActions, mapState } from "vuex";
 //import FormItemExamenesPreDonacion from './FormItemExamenLab.vue';
 export default {
     props: { apiResource: { type: String } },
@@ -96,7 +96,6 @@ export default {
         dialog: false,
         dialogWidth: "60rem",
         metaService: "getMetaCRUDOrdenHosp", //si es null no hace request
-        meta: [],
         camas: [],
         loading: false,
         action: "create",
@@ -135,6 +134,9 @@ export default {
         ],
     }),
     computed: {
+        ...mapState({
+            servicios: (state) => state.repo.maestras.servicios,
+        }),
         readonly() {
             return this.action === "delete" || this.action === "show";
         },
@@ -142,14 +144,11 @@ export default {
             return this.action === "edit";
         },
         serv_dest() {
-            if (this.meta.servicios) {
-                return this.meta.servicios.filter(x => [2, 3, 4].includes(x.IdTipoServicio));
+            if (this.servicios) {
+                return this.servicios.filter(x => [2, 3, 4].includes(x.IdTipoServicio));
             }
             return [];
         }
-    },
-    created() {
-        this.getMeta();
     },
     methods: {
         ...mapActions({
@@ -172,7 +171,6 @@ export default {
         async openForm(data) {
             this.form.clear();
             this.form.reset();
-            await this.getMeta();
             await this.getCamasDisponibles();
             this.action = data.action;
             this.dialog = true;
@@ -184,12 +182,6 @@ export default {
                     this.paciente.ApellidosNombres = data.item.paciente_text;
                 });
             }
-        },
-        async getMeta() {
-            if (!this.metaService) return;
-            if (this.meta.length != 0) return;
-            const { data } = await this.fetchHospCommon(this.metaService);
-            this.meta = data;
         },
         async getCamasDisponibles() {
             const { data } = await this.fetchHospCommon("getCamasDisponibles");

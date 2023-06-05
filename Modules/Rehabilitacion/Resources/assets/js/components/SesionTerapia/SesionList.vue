@@ -5,6 +5,7 @@
             {{ title }}
 
             <v-spacer></v-spacer>
+
             <v-btn rounded class="ml-3" x-small color="primary"
                 @click="clickTriajeCrud('create')"
                 v-if="!readMode && loadedOrder"
@@ -25,8 +26,11 @@
                 <template v-slot:[`item.index`]="{ index }" >
                     {{ items.length - index }}
                 </template>
-                <template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
+                <!-- <template v-slot:[`item.Fecha`]="{ item }" >
+                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
+                </template> -->
+                <template v-slot:[`item.FechaEjecucion`]="{ item }" >
+                    {{ item.FechaEjecucion | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
                 <template v-slot:[`item.EstadoItem`]="{ item }" >
@@ -44,13 +48,13 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="clickCrud('edit', item)" v-if="item.Estado!=0">
+                            <v-list-item @click="clickCrud( esHoy(item.Fecha)?'edit':'show', item)" v-if="item.Estado!=0">
                                 <v-list-item-title>Atencion</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickTriajeCrud('edit', item)">
+                            <v-list-item @click="clickTriajeCrud(esHoy(item.Fecha)?'edit':'show', item)">
                                 <v-list-item-title>Triaje</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="onDelete(item)">
+                            <v-list-item @click="onDelete(item)" v-if="esHoy(item.Fecha)">
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -80,7 +84,8 @@ export default {
             headers: [
                 // { text: 'N°', value: 'index' },
                 { text: 'ID', value: 'IdSesion' },
-                { text: 'Fecha', value: 'Fecha' },
+                // { text: 'F.Registro', value: 'Fecha' },
+                { text: 'Fecha', value: 'FechaEjecucion' },
                 { text: 'Responable', value: 'Empleado' },
                 { text: 'Estado', value: 'EstadoItem' },
                 { text: '', value: 'actions', align: 'center', width: 80 },
@@ -93,6 +98,11 @@ export default {
 
 
     methods: {
+        esHoy(fecha) {
+            const diff = this.$moment().diff(this.$moment(fecha), 'days')
+            return diff==0
+        },
+
         clickTriajeCrud(action='create', item=null, index=null){
             if(action=='create') {
                 item = {
@@ -129,7 +139,7 @@ export default {
         },
 
         async onDelete(item) {
-            if( !confirm(`Desea eliminar la sesion N° ${item.IdSesion}?`)) return
+            if( !confirm(`Desea eliminar la sesion con codigo: ${item.IdSesion}?`)) return
             try {
                 const { data } = await axios.delete(`/rehabilitacion/sesiones-terapias/${item.IdSesion}`)
                 this.$toast('success', 'Sesion eliminada!')

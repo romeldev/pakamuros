@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Common\Http\Resources\InterconsultaShowResource;
 use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 
@@ -93,6 +94,8 @@ class AtencionShowResource extends JsonResource
             'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),
 
             'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
+
+            'Interconsultas' => InterconsultaShowResource::collection($this->AtencionInterconsultas),
         ];
     }
 }
