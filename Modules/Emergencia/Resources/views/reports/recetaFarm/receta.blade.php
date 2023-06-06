@@ -44,6 +44,10 @@
 
     $esSis = $atencion->FuenteFinanciamiento->IdFuenteFinanciamiento==3;
     $CodigoAsegurado = $esSis? $atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado: 'x';
+
+
+    // dd($receta->idReceta);
+
 @endphp
 
 <table border="0" class="table" >
@@ -58,7 +62,7 @@
                     <td width="100px" class="text-center">
                         <table width="80px" border="1" style="margin: 0 auto; border-collapse: collapse !important;">
                             <tr><th>N° de Receta</th></tr>
-                            <tr><th>123456</th></tr>
+                            <tr><th>{{$receta->idReceta}}</th></tr>
                         </table>
                     </td>
                 </tr>
