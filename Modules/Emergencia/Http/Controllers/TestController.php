@@ -56,38 +56,41 @@ use phpseclib\Net\SSH2;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use App\SIGH\Models\Maestra\Etnia;
+use Modules\SIS\Models\FuaAtencion;
 
 class TestController extends Controller
 {
-
-
     public function index(Request $request)
     {
-
-
-
-        $data = TriajeCe::whereRaw("CONVERT(varchar(10), TriajeFecha, 120) = '2023-05-31'")
-        ->whereHas('Atencion', function($q){
-            $q->where('IdPaciente', 5224);
-        })
-        ->with('Atencion')
-        ->first()
-        ;
-
-        dd($data->toArray());
-
-
-        $fuaExcel = FuaExcel::with([
+        $fuaAtencion = FuaAtencion::with([
             'FuaAtencionDiagnosticos',
             'FuaAtencionMedicamentos',
             'FuaAtencionProcedimientos',
-        ])->where('IdAtencion', 449294)
+        ])->where('IdFuaAtencion', 19)
         ->first();
+        $fuaAtencion->generateExcel();
+        dd('ok');
+    }
 
+    public function mostrarExcel()
+    {
+        $rutaArchivo = "C:\Users\ADMINISTRADOR\Documents\ROMEL\DiasSemana.xlsx";
+        // Verificar si el archivo existe
+        if (!file_exists($rutaArchivo)) {
+            abort(404);
+        }
 
-        $fuaExcel->generate();
+        // Obtener el nombre del archivo
+        $nombreArchivo = basename($rutaArchivo);
 
-        dd($fuaExcel->toArray());
+        // Obtener el tipo MIME del archivo
+        $tipoMime = mime_content_type($rutaArchivo);
+
+        // Devolver el archivo como respuesta HTTP al navegador
+        return response()->file($rutaArchivo, [
+            'Content-Type' => $tipoMime,
+            'Content-Disposition' => 'inline; filename="' . $nombreArchivo . '"'
+        ]);
     }
 
     public function indexFuaExcel(Request $request)

@@ -14,7 +14,7 @@ class CreateFuaAtencionesTable extends Migration
     public function up()
     {
         Schema::create('fua_atenciones', function (Blueprint $table) {
-            $table->id();
+            $table->id('IdFuaAtencion');
 
             $table->string('FuaDisa');
             $table->string('FuaLote');

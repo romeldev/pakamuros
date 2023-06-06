@@ -14,8 +14,8 @@ class CreateFuaAtencionesInsumosTable extends Migration
     public function up()
     {
         Schema::create('fua_atenciones_insumos', function (Blueprint $table) {
-            $table->foreignId('IdAtencion');
-            $table->integer('Codigo');
+            $table->foreignId('IdFuaAtencion')->constrained('fua_atenciones', 'IdFuaAtencion');
+            $table->string('Codigo');
             $table->integer('CantidadPrescrita');
             $table->integer('CantidadEntregada');
             $table->decimal('PrecioUnitario');

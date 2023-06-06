@@ -57,14 +57,13 @@
                     <!-- IdDiagnostico -->
                     <v-col cols="12">
                         <v-select dense outlined
-                            :items="meta.evolucionDiagnosticos"
+                            :items="evolucionDiagnosticos"
                             label="Diagnostico"
                             v-model="form.IdDiagnostico"
                             hide-details="auto"
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
                             :readonly="readonly"
-                            :loading="loadingMeta"
                         ></v-select>
                     </v-col>
 
@@ -99,7 +98,7 @@
 
 <script>
 
-import { mapState } from 'vuex'
+import { mapState, mapGetters } from 'vuex'
 export default {
     data() {
         return {
@@ -122,19 +121,16 @@ export default {
                 EsObservacionEmergencia: false,
             }),
 
-            meta: { evolucionDiagnosticos: [] },
-            loadingMeta: false,
-            metaLoaded: false,
             index: null,
             action: null,
-
-            IdServicioEnvio: null,
         }
     },
 
     mounted() {
 
     },
+
+    
 
     computed: {
         readonly() {
@@ -150,17 +146,16 @@ export default {
             return this.servicios.filter(servicio => servicio.IdTipoServicio==2)
         },
 
-        medicosEmergencia() {
-            const IdServiciosPorTipo = this.serviciosEmergencia.map(servicio => servicio.IdServicio)
+        ...mapGetters({
+            evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
+        }),
 
-            return this.medicos.filter(medico => {
-                return medico.Servicios.some( IdServicio => IdServiciosPorTipo.includes(IdServicio))
-            })
-        },
-
-        medicosReciben() {
-            return this.medicosEmergencia.filter(medico => {
-                return medico.Servicios.includes(this.form.IdServicio)
+        evolucionDiagnosticos(){
+            return this.evolucionActual.Diagnosticos.map(dx => {
+                return {
+                    value: dx.IdDiagnostico,
+                    text: `${dx.Codigo} - ${dx.Diagnostico}`
+                }
             })
         }
     },
@@ -180,8 +175,6 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
-
-            if(!this.metaLoaded) this.getMeta(config.IdAtencion)
 
             if(action!='create'){
                 this.form.fill(item)
@@ -207,19 +200,6 @@ export default {
             this.dialog = false
         },
 
-        async getMeta(IdAtencion) {
-            try {
-                this.loadingMeta = true
-                const params = { service: 'getMetaDerivacionForm', IdAtencion }
-                const {data} = await this.form.get('/emergencia/common', {params})
-                this.meta = data
-                this.metaLoaded = true
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingMeta = false
-            }
-        },
 
         async onSubmit() {
             try {

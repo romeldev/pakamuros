@@ -14,6 +14,7 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
+                height="300px"
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}

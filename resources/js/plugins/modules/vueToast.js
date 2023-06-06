@@ -33,6 +33,7 @@ const plugin = {
                         preventDuplicates: true, //Default is false,
                         // style: { backgroundColor: "blue", width: "150px" } // bind inline style to toast  (check [Vue doc](https://vuejs.org/v2/guide/class-and-style.html#Binding-Inline-Styles) for more examples)
                     }
+                    
                     config.type = type
                     config.msg = message
                     Object.assign(config, newConfig)

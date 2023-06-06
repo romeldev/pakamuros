@@ -11,6 +11,13 @@ const mixin = {
             console.log('hola ' + value)
         },
 
+        $datediff(fecha1, fecha2=null, format='days'){
+            if(fecha2==null){
+                fecha2 = this.$moment()
+            }
+            return this.$moment(fecha2).diff(fecha1, format)
+        },
+
         $isIcon(value) {
             let parts = value.split('-');
             if(parts.length && parts[0]=='mdi') {

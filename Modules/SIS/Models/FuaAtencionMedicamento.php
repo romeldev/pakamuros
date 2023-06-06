@@ -16,7 +16,7 @@ class FuaAtencionMedicamento extends ModelBase {
     public $timestamps = false;
 
     protected $fillable = [
-        'IdAtencion',
+        'IdFuaAtencion',
         'Codigo',
         'CantidadPrescrita',
         'CantidadEntregada',
@@ -26,7 +26,7 @@ class FuaAtencionMedicamento extends ModelBase {
     ];
 
     protected $casts = [
-        'IdAtencion' => 'integer',
+        'IdFuaAtencion' => 'integer',
     ];
 
     public function producto()

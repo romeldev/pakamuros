@@ -7,14 +7,15 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\Etnia;
+use Modules\SIS\Traits\FuaGenerateExcel;
 
 class FuaAtencion extends ModelBase {
 
+    use FuaGenerateExcel;
+
     protected $table = 'fua_atenciones';
 
-    protected $primaryKey =  null;
-
-    public $incrementing = false;
+    protected $primaryKey =  'IdFuaAtencion';
 
     public $timestamps = false;
 
@@ -125,6 +126,11 @@ class FuaAtencion extends ModelBase {
         return $this->belongsTo(Establecimiento::class, 'OrigenRefRenaes', 'Codigo')->withDefault();
     }
 
+    public function ipress()
+    {
+        return $this->belongsTo(Establecimiento::class, 'IpressRenaes', 'Codigo')->withDefault();
+    }
+
     public function etnia()
     {
         return $this->belongsTo(Etnia::class, 'IdEtnia', 'codetni')->withDefault();
@@ -142,17 +148,17 @@ class FuaAtencion extends ModelBase {
 
     public function fuaAtencionDiagnosticos()
     {
-        return $this->hasMany(FuaAtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
+        return $this->hasMany(FuaAtencionDiagnostico::class, 'IdFuaAtencion', 'IdFuaAtencion');
     }
 
     public function fuaAtencionMedicamentos()
     {
-        return $this->hasMany(FuaAtencionMedicamento::class, 'IdAtencion', 'IdAtencion');
+        return $this->hasMany(FuaAtencionMedicamento::class, 'IdFuaAtencion', 'IdFuaAtencion');
     }
 
     public function fuaAtencionProcedimientos()
     {
-        return $this->hasMany(FuaAtencionProcedimiento::class, 'IdAtencion', 'IdAtencion');
+        return $this->hasMany(FuaAtencionProcedimiento::class, 'IdFuaAtencion', 'IdFuaAtencion');
     }
 
     public static function personalAtiendeOptions()
@@ -161,6 +167,15 @@ class FuaAtencion extends ModelBase {
             (object) [ 'value' => self::PA_IPRESS, 'text' => 'DE LA IPRESS' ],
             (object) [ 'value' => self::PA_ITINERANTE, 'text' => 'ITINERANTE' ],
             (object) [ 'value' => self::PA_OFERTAFLEX, 'text' => 'OFERTA FLEXIBLE' ],
+        ]);
+    }
+
+    public function getNroFormatoAttribute()
+    {
+        return implode('-', [
+            $this->FuaDisa,
+            $this->FuaLote,
+            $this->FuaNumero,
         ]);
     }
 
@@ -228,46 +243,122 @@ class FuaAtencion extends ModelBase {
         $this->FechaAltaHos = $request->FechaAltaHos;
         $this->FechaCorteAdmin = $request->FechaCorteAdmin;
 
+        // Salida
+        $this->IdDestinoAsegurado = $request->IdDestinoAsegurado;
+        $this->DestinoRefRenaes = $request->DestinoRefRenaes;
+        $this->DestinoRefNumero = $request->DestinoRefNumero;
+
+        $this->save();
+
+        $this->saveAdicional($request);
+
         $this->saveFuaAtencionDiagnosticos($request->Diagnosticos);
         $this->saveFuaAtencionMedicamentos($request->Medicamentos);
         $this->saveFuaAtencionProcedimientos($request->Procedimientos);
 
-        $this->save();
 
         $this->load([
-            'FuaAtencionDiagnosticos',
-            'FuaAtencionMedicamentos',
-            'FuaAtencionProcedimientos',
+            'FuaAtencionDiagnosticos.Diagnostico',
+            'FuaAtencionMedicamentos.Producto',
+            'FuaAtencionProcedimientos.Producto',
         ]);
+
+        // dd('fueAtencion', $this->toArray());
+
+        $this->generateExcel();
 
         // dd('FuaAtencion', $this->toArray());
         return $this;
     }
 
+    public function saveAdicional($request)
+    {
+        $this->Adicional->Peso = $request->Peso;
+        $this->Adicional->Talla = $request->Talla;
+        $this->Adicional->Presion = $request->Presion;
+        // de la gestante
+        $this->Adicional->GesCpn = $request->GesCpn;
+        $this->Adicional->GesEdadGestacional = $request->GesEdadGestacional;
+        $this->Adicional->GesAlturaUterina = $request->GesAlturaUterina;
+        $this->Adicional->GesPartoVertical = $request->GesPartoVertical;
+        $this->Adicional->GesNroCtrlPuerperio = $request->GesNroCtrlPuerperio;
+        // Del recien nacido
+        $this->Adicional->RnEdadGestacional = $request->RnEdadGestacional;
+        $this->Adicional->RnApgar1 = $request->RnApgar1;
+        $this->Adicional->RnApgar5 = $request->RnApgar5;
+        $this->Adicional->RnCorteTardioCordon = $request->RnCorteTardioCordon;
+        // Todos
+        $this->Adicional->TodosNroCred = $request->TodosNroCred;
+        $this->Adicional->TodosRnPrematuro = $request->TodosRnPrematuro;
+        $this->Adicional->TodosBajoPesoNacer = $request->TodosBajoPesoNacer;
+        $this->Adicional->TodosEnfCongenita = $request->TodosEnfCongenita;
+        $this->Adicional->TodosNroFamiliaresGest = $request->TodosNroFamiliaresGest;
+        $this->Adicional->TodosPab = $request->TodosPab;
+        $this->Adicional->TodosTabEedpTepsi = $request->TodosTabEedpTepsi;
+        $this->Adicional->TodosConsejeriaNutricional = $request->TodosConsejeriaNutricional;
+        $this->Adicional->TodosConsejeriaIntegral = $request->TodosConsejeriaIntegral;
+        $this->Adicional->TodosImc = $request->TodosImc;
+
+        // Joven y adulto
+        $this->Adicional->JoadEvaluacionIntegral = $request->JoadEvaluacionIntegral;
+        // Adulto mayor
+        $this->Adicional->AdmaVacam = $request->AdmaVacam;
+        $this->Adicional->AdmaTamizajeSaludMental = $request->AdmaTamizajeSaludMental;
+
+        // Vacunas
+        $this->Adicional->VacunaBcg = $request->VacunaBcg;
+        $this->Adicional->VacunaDtp = $request->VacunaDtp;
+        $this->Adicional->VacunaApo = $request->VacunaApo;
+        $this->Adicional->VacunaAsa = $request->VacunaAsa;
+        $this->Adicional->VacunaSpr = $request->VacunaSpr;
+        $this->Adicional->VacunaSr = $request->VacunaSr;
+        $this->Adicional->VacunaHvb = $request->VacunaHvb;
+        $this->Adicional->VacunaInfluenza = $request->VacunaInfluenza;
+        $this->Adicional->VacunaParotid = $request->VacunaParotid;
+        $this->Adicional->VacunaRubeola = $request->VacunaRubeola;
+        $this->Adicional->VacunaRotavirus = $request->VacunaRotavirus;
+        $this->Adicional->VacunaDtAdulto = $request->VacunaDtAdulto;
+        $this->Adicional->VacunaIpv = $request->VacunaIpv;
+        $this->Adicional->VacunaPentaval = $request->VacunaPentaval;
+        $this->Adicional->VacunaAntiamarilica = $request->VacunaAntiamarilica;
+        $this->Adicional->VacunaAntineumoc = $request->VacunaAntineumoc;
+        $this->Adicional->VacunaAntitetanica = $request->VacunaAntitetanica;
+        $this->Adicional->VacunaCompletasEdad = $request->VacunaCompletasEdad;
+        $this->Adicional->VacunaVph = $request->VacunaVph;
+        $this->Adicional->VacunaOtraVacuna = $request->VacunaOtraVacuna;
+        $this->Adicional->VacunaGruposRiesgoHvb = $request->VacunaGruposRiesgoHvb;
+        $this->Adicional->save();
+
+        dd('Adicional', $this->Adicional->toArray());
+        return $adicional;
+    }
+
     public function saveFuaAtencionDiagnosticos($data)
     {
-        $diagnosticos = collect($data)->map(function($row){
+        $detalles = collect($data)->map(function($row){
             return new FuaAtencionDiagnostico($row);
         });
-        $this->fuaAtencionDiagnosticos()->saveMany($diagnosticos);
-        return $diagnosticos;
+        $this->fuaAtencionDiagnosticos()->saveMany($detalles);
+        return $detalles;
     }
 
     public function saveFuaAtencionMedicamentos($data)
     {
-        $medicamentos = collect($data)->map(function($row){
+        $detalles = collect($data)->map(function($row){
             return new FuaAtencionMedicamento($row);
         });
-        $this->fuaAtencionMedicamentos()->saveMany($medicamentos);
-        return $medicamentos;
+        $this->fuaAtencionMedicamentos()->saveMany($detalles);
+        // dd($detalles->toArray());
+        return $detalles;
     }
 
     public function saveFuaAtencionProcedimientos($data)
     {
-        $procedimientos = collect($data)->map(function($row){
+        $detalles = collect($data)->map(function($row){
             return new FuaAtencionProcedimiento($row);
         });
-        $this->fuaAtencionProcedimientos()->saveMany($procedimientos);
-        return $procedimientos;
+
+        $this->fuaAtencionProcedimientos()->saveMany($detalles);
+        return $detalles;
     }
 }
