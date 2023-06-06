@@ -10,8 +10,8 @@
                             outlined clearable dense hide-details="auto"></v-autocomplete>
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <SearchNroCuenta @selected="handlerNroCuenta($event)" @cleared="clearCuenta"
-                            @input:changed="handlerChangeCuenta"></SearchNroCuenta>
+                        <SearchPaciente @selected="handlerNroCuenta($event)" @cleared="clearCuenta"
+                            @input:changed="handlerChangeCuenta"></SearchPaciente>
                     </div>
                 </template>
             </c-basic-filters>
