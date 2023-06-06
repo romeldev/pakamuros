@@ -22,7 +22,9 @@
 
     $opQuirurgicas = explode("\n", $alta->OpQuirurgicas);
 
-    $prescripcion = $ultimaEvolucion? $ultimaEvolucion->Prescripcion??[]: [];
+    $prescripcion = $ultimaEvolucion? $ultimaEvolucion->Prescripcion: null;
+    $prescripcion = explode("\n", trim($prescripcion));
+
 
     $diagnosticosIngreso = $atencion->diagnosticosIngreso;
 
@@ -46,6 +48,7 @@
 
 
     $estanciaActual = $atencion->estanciaActual;
+
 @endphp
 
 <style>
@@ -118,7 +121,7 @@
         <div class="col-xs-12">
             <b>1. ANAMNESIS:</b>
 
-            <div class="descrip text-justify">
+            <div class="descrip">
                 <p>Motivo de consulta: {{$consultaEmergencia->Motivo }}</p>
                 <p>Tiempo de enfermadad: {{$consultaEmergencia->TE }}</p>
                 <p>Relato: {{$consultaEmergencia->Relato }}</p>
@@ -179,8 +182,8 @@
             <b>4. TERAPÉUTICA:</b>
             <div class="descrip">
                 <ol style="padding-left: 20px;">
-                    @foreach ($prescripcion as $item)
-                        <li>{{ $item['text'] }}</li>
+                    @foreach ($prescripcion as $value)
+                        <li>{{ $value }}</li>
                     @endforeach
                 </ol>
             </div>
