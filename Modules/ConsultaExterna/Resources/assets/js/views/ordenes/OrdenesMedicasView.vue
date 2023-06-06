@@ -1,8 +1,8 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <c-basic-filters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
-                @clicked="$refs.dataRef.getRecordsByFilter()">
+            <CBasicFilters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
+                @clicked="$refs.dataRef.getRecordsByFilter(true)">
                 <template v-slot:title> CE: ORDENES MEDICAS </template>
                 <template slot="filters" slot-scope="{ meta }">
                     <div class="col-md-2 col-lg-2">
@@ -14,10 +14,10 @@
                             @input:changed="handlerChangeCuenta"></SearchPaciente>
                     </div>
                 </template>
-            </c-basic-filters>
+            </CBasicFilters>
         </v-card-title>
         <v-card-text class="py-1">
-            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
+            <CSimpleDataTable :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
                 ref="dataRef">
                 <template slot="Interconsultas" slot-scope="{ item }">
                     <v-chip v-for="(row, index) in item.Interconsultas" :key="index" color="primary" small label outlined
@@ -50,7 +50,7 @@
                         </v-list>
                     </v-menu>
                 </template>
-            </c-simple-data-table>
+            </CSimpleDataTable>
         </v-card-text>
     </v-card>
 </template>
