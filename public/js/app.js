@@ -91246,7 +91246,7 @@ var render = function render() {
     staticClass: "ml-3",
     attrs: {
       TienePaquetes: true,
-      IdFarmacia: 8,
+      IdFarmacia: 211,
       IdPuntoCarga: this.form.IdPuntoCarga,
       IdTipoFinanciamiento: _vm.atencion.IdTipoFinanciamiento,
       title: "Farmacia"

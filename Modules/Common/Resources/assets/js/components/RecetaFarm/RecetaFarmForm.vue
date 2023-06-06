@@ -7,7 +7,7 @@
 
                 <BuscadorServMed class="ml-3"
                     :TienePaquetes="true"
-                    :IdFarmacia="8"
+                    :IdFarmacia="211"
                     :IdPuntoCarga="this.form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     @click:row="handleBuscar"
