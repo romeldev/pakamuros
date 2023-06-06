@@ -62,14 +62,16 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $fuaAtencion = FuaAtencion::with([
-            'FuaAtencionDiagnosticos',
-            'FuaAtencionMedicamentos',
-            'FuaAtencionProcedimientos',
-        ])->where('IdFuaAtencion', 19)
-        ->first();
-        $fuaAtencion->generateExcel();
-        dd('ok');
+        $data =  [
+            'IdAtencion' => '123456',
+            'IdCuenta' => '123456',
+            'IdIngreso' => '6368',
+            'IdTriaje' => '5719',
+            'Mensaje' => 'Nueva admisión (123456) de emergencia para el triaje (5719)',
+        ];
+
+        GenericEvent::dispatch('auth', 'emergencia-nueva-admision', $data);
+        dd('ok!');
     }
 
     public function mostrarExcel()
