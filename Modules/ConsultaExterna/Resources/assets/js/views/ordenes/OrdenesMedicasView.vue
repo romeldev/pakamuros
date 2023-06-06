@@ -146,7 +146,7 @@ export default {
             this.filters.hc = data.NroHistoriaClinica;
         },
         handlerChangeCuenta(data) {
-            this.filters.hc = data;
+            this.filters.hc = data.NroHistoriaClinica;
         },
         clearCuenta() {
             this.filters.hc = null;
