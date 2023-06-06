@@ -16,7 +16,7 @@ class FuaAtencionDiagnostico extends ModelBase {
     public $timestamps = false;
 
     protected $fillable = [
-        'IdAtencion',
+        'IdFuaAtencion',
         'CodigoDx',
         'NumeroDx',
         'TipoIE',
@@ -24,7 +24,7 @@ class FuaAtencionDiagnostico extends ModelBase {
     ];
 
     protected $casts = [
-        'IdAtencion' => 'integer',
+        'IdFuaAtencion' => 'integer',
     ];
 
     public function diagnostico()

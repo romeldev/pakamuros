@@ -78,21 +78,6 @@ class CommonController extends Controller
         }
     }
 
-    public function getMetaDerivacionForm($request)
-    {
-
-        $atencion = Atencion::find($request->IdAtencion);
-        $atencion->load('EvolucionActual.EvolucionDiagnosticos.Diagnostico');
-        $data['evolucionDiagnosticos'] = $atencion->EvolucionActual->EvolucionDiagnosticos->map(function($dx){
-            return [
-                'value' => $dx->Diagnostico->IdDiagnostico,
-                'text' => $dx->Diagnostico->CodigoNombre,
-            ];
-        });
-
-        return response()->json($data);
-    }
-
     public function getMetaAdmisionRegistro($request)
     {
         $data['servicio_tipos'] = Procedure::TiposServicioSeleccionarDeEmergencia();

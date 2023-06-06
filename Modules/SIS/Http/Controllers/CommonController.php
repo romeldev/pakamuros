@@ -17,6 +17,7 @@ use Modules\SIS\Models\IENivel;
 use Modules\SIS\Models\IETurno;
 use Modules\SIS\Models\LugarAtencion;
 use Modules\SIS\Models\ModalidadAtencion;
+use Modules\SIS\Models\MServicio;
 use Modules\SIS\Models\TipoAtencion;
 
 class CommonController extends Controller
@@ -55,7 +56,7 @@ class CommonController extends Controller
         $data['IEGrados'] = IEGrado::displaySelect();
         $data['IETurnos'] = IETurno::displaySelect();
 
-
+        $data['mServicios'] = MServicio::displaySelect();
 
         return response()->json($data);
     }

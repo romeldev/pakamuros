@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="1200" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="1200" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -16,19 +16,21 @@
                             <v-col cols="12">
                                 <v-text-field dense outlined
                                     label="Número de Formato FUA"
-                                    v-model="form.NroFormato"
+                                    :value="_nroFormatoDisa"
                                     hide-details="auto"
                                     :error="form.errors.has('NroFormato')"
                                     :error-messages="form.errors.get('NroFormato')"
+                                    readonly
                                 ></v-text-field>
                             </v-col>
                             <v-col cols="12">
                                 <v-select dense outlined
-                                    label="Cod. Prestacion (SIS)"
-                                    v-model="form.FuaCodigoPrestacion"
+                                    :items="meta.mServicios"
+                                    :label="`Cod. Prestacion (SIS) ${form.CodigoPrestacion||''}`"
+                                    v-model="form.CodigoPrestacion"
                                     hide-details="auto"
-                                    :error="form.errors.has('FuaCodigoPrestacion')"
-                                    :error-messages="form.errors.get('FuaCodigoPrestacion')"
+                                    :error="form.errors.has('CodigoPrestacion')"
+                                    :error-messages="form.errors.get('CodigoPrestacion')"
                                 ></v-select>
                             </v-col>
                         </v-row>
@@ -117,7 +119,14 @@
                                 />
                             </v-tab-item>
                             <v-tab-item>
-                                N° Hoja Ref/Cont..
+                                <v-row class="ma-1">
+                                    <v-col cols="12">
+                                        <FuaServiciosPreventivos :form="form" />
+                                    </v-col>
+                                    <v-col cols="12">
+                                        <FuaVacunas :form="form" />
+                                    </v-col>
+                                </v-row>
                             </v-tab-item>
                             <v-tab-item>
                                 <FuaDiagnosticos
@@ -128,12 +137,16 @@
                                 <FuaMedicamentos
                                     :items="form.Medicamentos"
                                     :diagnosticos="form.Diagnosticos"
+                                    :form="form"
+                                    form-key="Medicamentos"
                                 />
                             </v-tab-item>
                             <v-tab-item>
                                 <FuaProcedimientos
                                     :items="form.Procedimientos"
                                     :diagnosticos="form.Diagnosticos"
+                                    :form="form"
+                                    form-key="Procedimientos"
                                 />
                             </v-tab-item>
                         </v-tabs-items>
@@ -142,6 +155,10 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
+                <v-btn color="orange" dark
+                    @click="onPrint()"
+                    v-if="form.IdFuaAtencion"
+                >Imprimir</v-btn>
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
@@ -157,6 +174,8 @@ import FuaCabecera from './FuaCabecera.vue'
 import FuaDiagnosticos from './FuaDiagnosticos.vue'
 import FuaMedicamentos from './FuaMedicamentos.vue'
 import FuaProcedimientos from './FuaProcedimientos.vue'
+import FuaVacunas from './FuaVacunas.vue'
+import FuaServiciosPreventivos from './FuaServiciosPreventivos.vue'
 
 export default {
     props: {
@@ -169,10 +188,13 @@ export default {
         FuaDiagnosticos,
         FuaMedicamentos,
         FuaProcedimientos,
+        FuaVacunas,
+        FuaServiciosPreventivos,
     },
 
     data() {
         return {
+            tab: 0,
             icon: 'mdi-table',
             title: 'FUA',
             dialog: false,
@@ -186,6 +208,11 @@ export default {
             }),
 
             form: new Form({
+                IdFuaAtencion: null,
+                FuaDisa: null,
+                FuaLote: null,
+                FuaNumero: null,
+
                 IpressRenaes: null,
                 IpressNombre: null,
 
@@ -269,12 +296,21 @@ export default {
                 ups: [],
                 modalidadesAtencion: [],
                 destinosAsegurado: [],
+                mServicios: [],
             },
             loadingMeta: false,
             loadedMeda: false,
 
-            tab: 0,
+            action: 'create',
         }
+    },
+
+    computed: {
+        _nroFormatoDisa() {
+            if(this.form.FuaDisa){
+                return `${this.form.FuaDisa}-${this.form.FuaLote}-${this.form.FuaNumero}`
+            }
+        },
     },
 
     methods: {
@@ -284,22 +320,20 @@ export default {
             this.form.IE = `${data.Codigo} - ${data.Nombre}`
         },
 
-        async open(IdCuenta){
+        async open({action, item, payload}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
+            this.action=action
+            this.tab = 0
 
             if(!this.loadedMeda) this.getMeta()
 
-
-            this.form.IdCuenta = IdCuenta
-
-            //obtener la atencion por el numero de cuenta
-            this.loading = true
-            const {data} = await axios.get(`/sis/fua-atencion/${IdCuenta}`)
-            this.loading = false
-            this.form.fill(data.data)
-
+            if(action=='create'){
+                this.form.fill(payload)
+            }else {
+                this.getItem(item.IdFuaAtencion)
+            }
         },
 
         close(){
@@ -310,7 +344,7 @@ export default {
             this.dialog = false
         },
 
-        async getMeta() {
+         async getMeta() {
             try {
                 this.loadingMeta = true
                 const params = {
@@ -327,6 +361,21 @@ export default {
             }
         },
 
+        async getItem(IdFuaAtencion) {
+            try {
+                this.loading = true
+                const {data} = await axios.get(`${this.apiResource}/${IdFuaAtencion}`)
+                data.data.FechaNacimiento = this.$moment(data.data.FechaNacimiento).format('YYYY-MM-DD')
+                data.data.FechaAtencion = this.$moment(data.data.FechaAtencion).format('YYYY-MM-DDTHH:mm')
+                this.form.fill(data.data)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los datos de la atencion')
+            } finally {
+                this.loading = false
+            }
+        },
+
         async onSubmit() {
             try {
                 this.saving = true
@@ -335,14 +384,19 @@ export default {
                 const url = `${this.apiResource}`
                 const { data } = await this.form.submit(method, url)
                 // return
+                this.form.fill(data.data)
                 this.$toast('success', 'Datos guardados!')
-                // this.close()
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
             }
         },
+
+
+        onPrint() {
+            window.open(`/sis/fua-atencion/${this.form.IdFuaAtencion}/report`, '_blank')
+        }
     }
 }
 </script>

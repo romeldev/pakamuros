@@ -16,6 +16,10 @@
         {
             "filePath": "resources\\js\\views\\interconsulta\\InterconsultaList.vue",
             "group": "Default"
+        },
+        {
+            "filePath": "resources\\js\\config\\groups\\index.js",
+            "group": "Default"
         }
     ]
 }

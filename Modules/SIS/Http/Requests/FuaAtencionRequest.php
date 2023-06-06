@@ -43,7 +43,7 @@ class FuaAtencionRequest extends FormRequest
             'ApellidoPaterno' => 'required',
             'ApellidoMaterno' => 'required',
             'PrimerNombre' => 'required',
-            'OtrosNombres' => 'required',
+            'OtrosNombres' => 'nullable',
             'IdSexo' => 'required',
             'IdEtnia' => 'required',
             'IdEdad' => 'required',

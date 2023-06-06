@@ -16,8 +16,7 @@
                             {{ atencion.IdCuenta }}
                             <v-chip class="ml-3" x-small dark
                                 :color="atencion.EstadoCuentaColor"
-                                v-html="atencion.EstadoCuenta"
-                            ></v-chip>
+                            >{{atencion.EstadoCuenta}}</v-chip>
                         </td>
                     </tr>
 
