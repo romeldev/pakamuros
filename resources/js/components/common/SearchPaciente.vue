@@ -1,124 +1,106 @@
 <template>
     <div class="row">
         <div class="col-12">
-            <v-text-field dense outlined v-model="nroCuenta" :label="labelComputed" hide-details="auto" :error="error"
+            <v-text-field dense outlined v-model="parametro" label="Paciente" hide-details="auto" :error="error"
                 :error-messages="errorMessages" append-icon="mdi-account-search-outline" clearable
-                clear-icon="mdi-close-circle" @click:append="buscarInterfaz" @click:clear="limpiarVista"
-                v-on:keyup.enter="buscarInterfaz" @change="form.isUpdated = true" :disabled="disabled" class="cust-m-0">
-                <template #prepend>
-                    <v-btn-toggle dense mandatory v-model="form.BuscarPor" @change="changeFilter">
-                        <v-btn value="Codigo">
-                            <v-icon small>mdi-pound</v-icon>
-                        </v-btn>
-
-                        <v-btn value="Descripcion">
-                            <v-icon small>mdi-format-text</v-icon>
-                        </v-btn>
-                    </v-btn-toggle>
-                </template>
+                :prepend-inner-icon="form.BuscarPor === 'Codigo' ? 'mdi-pound' : 'mdi-format-text'"
+                clear-icon="mdi-close-circle" @click:append="buscarInterfaz" @click:clear="clear"
+                :placeholder="placeholderComputed" @click:prepend-inner="changeFilter" v-on:keyup.enter="buscarInterfaz"
+                @change="form.isUpdated = true" :disabled="disabled">
             </v-text-field>
         </div>
         <c-modal-paciente ref="pacienteRef" :apiResource="apiPacienteResource" :metaService="metaPacienteService"
-            @selected="cargarPaciente($event)"></c-modal-paciente>
+            @selected="handlePaciente($event)"></c-modal-paciente>
     </div>
 </template>
 
 <script>
+import { mapActions } from "vuex";
 export default {
     components: {},
     props: {
         error: { type: Boolean, default: false },
         disabled: { type: Boolean, default: false },
-        hideFutures: { type: Boolean, default: false },
         errorMessages: { type: Array / String, default: () => Array() },
         dialogWidth: { type: String, default: "80rem" },
         apiResource: { type: String, default: "/common" },
         metaService: { type: String, default: "getAtencionesFullData" },
         apiPacienteResource: { type: String, default: "common" },
         metaPacienteService: { type: String, default: "getPacientes" },
-        apiAtencionResource: { type: String, default: "/common" },
-        metaAtencionService: { type: String, default: "getAtencionesByPacienteId" },
     },
     data: () => ({
         // Interfaz
         dialog: false,
-        nroCuenta: "",
-        // Paciente
-        paciente: {},
-        // Atencion
-        atencion: {},
+        parametro: null,
         // Otros
         loading: false,
         form: new Form({
             BuscarPor: "Codigo",
-            atencion_id: null,
+            parametro: null,
         }),
     }),
-    computed:{
-        labelComputed(){
-            return this.form.BuscarPor == 'Codigo' ? 'N° Documento' : 'Apellidos y Nombres';
+    computed: {
+        placeholderComputed() {
+            return this.form.BuscarPor == 'Codigo' ? 'N° HC' : 'Apellidos y Nombres';
+        },
+        isCodigo(){
+            return this.form.BuscarPor === 'Codigo';
         }
     },
     watch: {
-        nroCuenta: function (val) {
+        parametro: function (val) {
             this.$emit('input:changed', val)
         },
     },
     mounted() {
-        this.inicializar();
+        this.clear();
     },
     methods: {
+        ...mapActions({
+            fetchRootCommon: "FETCH_TO_COMMON",
+        }),
         changeFilter() {
-            this.search = ''
-            this.items = []
+            this.form.BuscarPor = this.form.BuscarPor == 'Codigo' ? 'Descripcion' : 'Codigo';
+            this.form.parametro = null
         },
-
-        limpiarInput() {
-            this.nroCuenta = "";
-        },
-        inicializar() {
-            this.limpiarVista();
-        },
-        sendOutputs() {
-            this.$emit("selected", {
-                atencion: this.atencion,
-                paciente: this.paciente,
-            });
-            //this.limpiarVista();
-        },
-        limpiarVista() {
-            this.setPaciente();
-            this.setAtencion();
+        clear() {
+            this.form.reset()
+            this.form.clear()
             this.$emit('cleared')
         },
-        setPaciente() {
-            this.paciente = {};
+        handlePaciente(data) {
+            this.$toast('success', data.ApellidosNombres)
+            this.$emit('selected', data)
+            if (this.isCodigo){
+                this.parametro = data.NroHistoriaClinica
+            }else{
+                this.parametro = data.ApellidosNombres
+            }
         },
-        setAtencion() {
-            this.atencion = {};
+        async buscarPaciente() {
+            let params = {
+                service: "getPaciente",
+                params: {}
+            };
+            if (this.isCodigo) {
+                params.params.hc = this.parametro;
+            } else {
+                params.params.fullName = this.parametro;
+            }
+            try {
+                let { data } = await this.fetchRootCommon(params)
+                this.handlePaciente(data)
+            } catch (error) {
+                console.log(error)
+            }
         },
-        cargarPaciente(data) {
-            this.paciente = data;
-        },
-        cargarAtencion(data) {
-            this.atencion = data;
-            this.nroCuenta = data.IdCuentaAtencion;
-            this.sendOutputs();
-        },
-        buscarInterfaz() {
-            if (this.nroCuenta == null || this.nroCuenta.length < 1) {
-                this.setPaciente();
+        async buscarInterfaz() {
+            if (this.parametro == null || this.parametro.length < 1) {
                 this.$refs.pacienteRef.openModal();
             } else {
-                // this.buscarCuenta();
+                await this.buscarPaciente();
             }
         },
     },
 };
 </script>
-<style scoped>
-.cust-m-0 >>> .v-input__prepend-outer{
-    margin-top: 0 !important;
-    margin-right: 0 !important;
-}
-</style>

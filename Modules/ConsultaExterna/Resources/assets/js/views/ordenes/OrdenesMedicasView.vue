@@ -10,7 +10,7 @@
                             outlined clearable dense hide-details="auto"></v-autocomplete>
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <SearchPaciente @selected="handlerNroCuenta($event)" @cleared="clearCuenta"
+                        <SearchPaciente @selected="handlePaciente($event)" @cleared="clearCuenta"
                             @input:changed="handlerChangeCuenta"></SearchPaciente>
                     </div>
                 </template>
@@ -72,7 +72,7 @@ export default {
             time_end: null,
             month_start: Moment().format("YYYY-MM"),
             month_end: Moment().format("YYYY-MM"),
-            nro_cuenta: null,
+            hc: null,
             user_medico_id: null,
             tipo_servicio_id: null,
             tipo_alta_id: null,
@@ -142,14 +142,14 @@ export default {
             let data = { action: "edit", item: item };
             this.$refs.frmRef.openForm(data);
         },
-        handlerNroCuenta(data) {
-            this.filters.nro_cuenta = data.atencion.IdCuentaAtencion;
+        handlePaciente(data) {
+            this.filters.hc = data.NroHistoriaClinica;
         },
         handlerChangeCuenta(data) {
-            this.filters.nro_cuenta = data;
+            this.filters.hc = data;
         },
         clearCuenta() {
-            this.filters.nro_cuenta = null;
+            this.filters.hc = null;
         },
     },
 };
