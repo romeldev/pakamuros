@@ -34911,8 +34911,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 });
               } else {
                 _IdDiagnostico = _this2.diagnosticos.length == 1 ? _this2.diagnosticos[0].IdDiagnostico : null;
-                _this2.addItem(item.IdProducto, item.Nombre, item.Precio, 1, _IdDiagnostico, item.SaldoFarm);
+                _this2.addItem(item.IdProducto, item.Nombre, item.Precio, 1, _IdDiagnostico, item.SaldoFarm, 7 // cada 24 horas
+                );
+
                 _this2.$toast('info', "Item ".concat(item.Nombre, " agregado!"));
+                _this2.$refs.BuscadorServMed.clearData();
+                _this2.$refs.BuscadorServMed.$refs.search.focus();
               }
             case 22:
             case "end":
@@ -34927,7 +34931,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     addItem: function addItem(IdProducto, Nombre, Precio, Cantidad) {
       var IdDiagnostico = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : null;
-      var Saldo = arguments.length > 5 ? arguments[5] : undefined;
+      var Saldo = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : 0;
+      var IdFrecuencia = arguments.length > 6 && arguments[6] !== undefined ? arguments[6] : null;
+      var frecuencia = IdFrecuencia ? this.meta.frecuencias.find(function (x) {
+        return x.IdFrecuencia == IdFrecuencia;
+      }) : null;
       var med = {
         IdItem: IdProducto,
         Cantidad: 1,
@@ -34940,8 +34948,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdDosis: Cantidad,
         IdVia: 0,
         Hay: Saldo > 0,
-        IdFrecuencia: null,
-        Observaciones: null
+        IdFrecuencia: IdFrecuencia,
+        Observaciones: frecuencia ? frecuencia.Descripcion : null
       };
       this.form.Detalles.push(med);
     },
@@ -45430,13 +45438,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: 'Paciente',
         value: 'ApellidosNombres'
       }, {
-        text: 'Codigo Triaje',
+        text: 'Triaje',
         value: 'IdTriaje'
-      },
-      // { text: 'Responsable', value: 'Empleado' },
-      {
-        text: 'Atencion',
-        value: 'IdAtencion'
+      }, {
+        text: 'Cuenta',
+        value: 'IdCuenta'
       }, {
         text: '',
         value: 'actions',
@@ -45468,13 +45474,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   },
   mounted: function mounted() {
-    // console.log('items', this.barItems)
-    // console.log('registraPreAdmision', this.registraPreAdmision)
-    // console.log('tomaSignosVitales', this.tomaSignosVitales)
-    // console.log('realizaTriaje', this.realizaTriaje)
-    // this.$refs.AlertPrint.open('http://192.168.81.249:88/emergencia/triajes/11/ficha?format=pdf', 'emergencia.triaje')
-
-    console.log('this.servicios', this.servicios);
+    this.startSocket();
+  },
+  beforeDestroy: function beforeDestroy() {
+    this.finishSocket();
   },
   computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])({
     barItems: 'GET_ITEMS'
@@ -45505,6 +45508,26 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   }),
   methods: {
+    startSocket: function startSocket() {
+      var _this = this;
+      Echo["private"]('auth').listen('.emergencia-nueva-admision', function (e) {
+        var data = e.payload;
+        _this.$play();
+        _this.$toast('info', data.Mensaje, {
+          timeout: 5000
+        });
+        var ingreso = _this.items.find(function (x) {
+          return x.IdTriaje == data.IdTriaje;
+        });
+        if (ingreso) {
+          ingreso.IdAtencion = data.IdAtencion;
+          ingreso.IdCuenta = data.IdCuenta;
+        }
+      });
+    },
+    finishSocket: function finishSocket() {
+      Echo.leave("auth");
+    },
     clickCrud: function clickCrud() {
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
       var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
@@ -45567,36 +45590,36 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     },
     getData: function getData() {
-      var _this = this;
+      var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var params, _yield$_this$form$get, data;
+        var params, _yield$_this2$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
-              _this.loading = true;
-              params = _objectSpread(_objectSpread({}, _this.form.data()), {}, {
-                page: _this.options.page,
-                itemsPerPage: _this.options.itemsPerPage
+              _this2.loading = true;
+              params = _objectSpread(_objectSpread({}, _this2.form.data()), {}, {
+                page: _this2.options.page,
+                itemsPerPage: _this2.options.itemsPerPage
               });
               _context.next = 5;
-              return _this.form.get('/emergencia/ingresos', {
+              return _this2.form.get('/emergencia/ingresos', {
                 params: params
               });
             case 5:
-              _yield$_this$form$get = _context.sent;
-              data = _yield$_this$form$get.data;
-              _this.items = data.data;
-              _this.totalItems = data.meta.total;
+              _yield$_this2$form$ge = _context.sent;
+              data = _yield$_this2$form$ge.data;
+              _this2.items = data.data;
+              _this2.totalItems = data.meta.total;
               _context.next = 14;
               break;
             case 11:
               _context.prev = 11;
               _context.t0 = _context["catch"](0);
-              _this.$toast('error', _context.t0.message);
+              _this2.$toast('error', _context.t0.message);
             case 14:
               _context.prev = 14;
-              _this.loading = false;
+              _this2.loading = false;
               return _context.finish(14);
             case 17:
             case "end":
@@ -62770,10 +62793,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   methods: {
-    getStockFarmacia: function getStockFarmacia(saldos) {
+    focusOnSearch: function focusOnSearch() {
       var _this = this;
+      this.$nextTick(function () {
+        _this.$refs.search.focus();
+      });
+    },
+    getStockFarmacia: function getStockFarmacia(saldos) {
+      var _this2 = this;
       var saldo = saldos.find(function (x) {
-        return x.IdAlmacen == _this.IdFarmacia;
+        return x.IdAlmacen == _this2.IdFarmacia;
       });
       return saldo ? saldo.Cantidad : 0;
     },
@@ -62810,49 +62839,49 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     getData: function getData() {
       var _arguments = arguments,
-        _this2 = this;
+        _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var resetPage, url, params, _yield$_this2$form$ge, data;
+        var resetPage, url, params, _yield$_this3$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               resetPage = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : true;
-              if (!(_this2.canFetch == false)) {
+              if (!(_this3.canFetch == false)) {
                 _context.next = 3;
                 break;
               }
-              return _context.abrupt("return", _this2.canFetch = true);
+              return _context.abrupt("return", _this3.canFetch = true);
             case 3:
-              if (resetPage) _this2.page = 1;
+              if (resetPage) _this3.page = 1;
               _context.prev = 4;
-              _this2.loading = true;
-              _this2.form.clear();
-              _this2.expanded = [];
-              url = _this2.getApiUrl();
-              params = _objectSpread(_objectSpread({}, _this2.form.data()), {}, {
-                page: _this2.page,
-                IdPuntoCarga: _this2.IdPuntoCarga,
-                IdTipoFinanciamiento: _this2.IdTipoFinanciamiento,
-                IdFarmacia: _this2.IdFarmacia
+              _this3.loading = true;
+              _this3.form.clear();
+              _this3.expanded = [];
+              url = _this3.getApiUrl();
+              params = _objectSpread(_objectSpread({}, _this3.form.data()), {}, {
+                page: _this3.page,
+                IdPuntoCarga: _this3.IdPuntoCarga,
+                IdTipoFinanciamiento: _this3.IdTipoFinanciamiento,
+                IdFarmacia: _this3.IdFarmacia
               });
               _context.next = 12;
-              return _this2.form.get(url, {
+              return _this3.form.get(url, {
                 params: params
               });
             case 12:
-              _yield$_this2$form$ge = _context.sent;
-              data = _yield$_this2$form$ge.data;
-              _this2.items = data.data;
-              _this2.pageCount = data.meta.last_page;
+              _yield$_this3$form$ge = _context.sent;
+              data = _yield$_this3$form$ge.data;
+              _this3.items = data.data;
+              _this3.pageCount = data.meta.last_page;
               _context.next = 21;
               break;
             case 18:
               _context.prev = 18;
               _context.t0 = _context["catch"](4);
-              _this2.$toast('error', _context.t0.message);
+              _this3.$toast('error', _context.t0.message);
             case 21:
               _context.prev = 21;
-              _this2.loading = false;
+              _this3.loading = false;
               return _context.finish(21);
             case 24:
             case "end":
@@ -91243,6 +91272,7 @@ var render = function render() {
       left: ""
     }
   }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n            " + _vm._s(_vm.title) + "\n\n            "), _vm.readonly == false ? _c("BuscadorServMed", {
+    ref: "BuscadorServMed",
     staticClass: "ml-3",
     attrs: {
       TienePaquetes: true,
@@ -91789,16 +91819,6 @@ var render = function render() {
             left: ""
           }
         }, [_vm._v("mdi-pencil")]), _vm._v("\n                                Editar\n                            ")], 1)], 1) : _vm._e(), _vm._v(" "), _c("v-list-item", {
-          on: {
-            click: function click($event) {
-              return _vm.generaTicket(item);
-            }
-          }
-        }, [_c("v-list-item-title", [_c("v-icon", {
-          attrs: {
-            left: ""
-          }
-        }, [_vm._v("mdi-receipt")]), _vm._v("\n                                Ticket\n                            ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.generaPrescripcion(item);
@@ -105203,6 +105223,7 @@ var render = function render() {
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       type: "search",
       label: "Codigo Triaje",
       "hide-details": "auto",
@@ -105230,6 +105251,7 @@ var render = function render() {
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       type: "search",
       label: "ID Ingreso",
       "hide-details": "auto",
@@ -105257,6 +105279,7 @@ var render = function render() {
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       type: "search",
       label: "N° Documento",
       "hide-details": "auto",
@@ -105284,6 +105307,7 @@ var render = function render() {
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
+      outlined: "",
       type: "search",
       label: "Paciente",
       "hide-details": "auto",
@@ -105312,6 +105336,7 @@ var render = function render() {
     attrs: {
       dense: "",
       clearable: "",
+      outlined: "",
       type: "date",
       label: "Fecha",
       "hide-details": "auto",
@@ -105382,10 +105407,10 @@ var render = function render() {
       }
     },
     scopedSlots: _vm._u([{
-      key: "item.IdAtencion",
+      key: "item.IdCuenta",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [item.IdAtencion ? _c("v-chip", {
+        return [item.IdCuenta ? _c("v-chip", {
           attrs: {
             small: "",
             color: "primary"
@@ -105400,7 +105425,7 @@ var render = function render() {
               });
             }
           }
-        }, [_vm._v("\n                    " + _vm._s(item.IdAtencion) + "\n                ")]) : _vm._e()];
+        }, [_vm._v("\n                    " + _vm._s(item.IdCuenta) + "\n                ")]) : _vm._e()];
       }
     }, {
       key: "item.FechaCreacion",
@@ -109093,11 +109118,7 @@ var render = function render() {
     attrs: {
       cama: _vm.estanciaActual.Cama || {}
     }
-  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_vm._v("\n            romel...\n        ")])], 1)], 1);
+  })], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

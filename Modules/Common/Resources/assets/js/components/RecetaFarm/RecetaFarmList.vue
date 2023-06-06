@@ -60,12 +60,12 @@
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="generaTicket(item)">
+                            <!-- <v-list-item @click="generaTicket(item)">
                                 <v-list-item-title>
                                     <v-icon left>mdi-receipt</v-icon>
                                     Ticket
                                 </v-list-item-title>
-                            </v-list-item>
+                            </v-list-item> -->
                             <v-list-item @click="generaPrescripcion(item)">
                                 <v-list-item-title>
                                     <v-icon left>mdi-book-open-outline</v-icon>

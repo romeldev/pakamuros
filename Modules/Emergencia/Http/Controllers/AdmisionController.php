@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Events\GenericEvent;
 use App\Services\Jasper;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Negocios\AtencionAdmin;
@@ -14,8 +15,6 @@ use Modules\Emergencia\Http\Resources\AtencionFormResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
 use Modules\Emergencia\Http\Resources\TriajeShowResource;
 use Modules\Emergencia\Models\Triaje;
-
-// use Barryvdh\DomPDF\Facade\Pdf;
 
 class AdmisionController extends Controller
 {
@@ -77,6 +76,15 @@ class AdmisionController extends Controller
         try {
             $atencion = new AtencionAdmin();
             $atencion->saveData($request);
+
+            $payload =  [
+                'IdAtencion' => $atencion->IdAtencion,
+                'IdCuenta' => $atencion->IdCuenta,
+                'IdIngreso' => $atencion->triajeIngreso->IdIngreso,
+                'IdTriaje' => $atencion->triajeIngreso->IdTriaje,
+                'Mensaje' => 'Nueva admisión ('.$atencion->IdCuenta.') de emergencia para el triaje ('.$atencion->triajeIngreso->IdTriaje.')',
+            ];
+            GenericEvent::dispatch('auth', 'emergencia-nueva-admision', $payload);
             // return new AtencionResource($atencion);
             DB::connection('sigh')->commit();
             return new AtencionResource($atencion);

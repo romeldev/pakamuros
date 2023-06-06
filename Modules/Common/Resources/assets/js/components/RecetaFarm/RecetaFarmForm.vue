@@ -13,6 +13,7 @@
                     @click:row="handleBuscar"
                     title="Farmacia"
                     v-if="readonly==false"
+                    ref="BuscadorServMed"
                 />
 
                 <v-spacer></v-spacer>
@@ -344,9 +345,13 @@ export default {
                         item.Precio,
                         1,
                         IdDiagnostico,
-                        item.SaldoFarm
+                        item.SaldoFarm,
+                        7 // cada 24 horas
                     )
                     this.$toast('info', `Item ${item.Nombre} agregado!`)
+
+                    this.$refs.BuscadorServMed.clearData()
+                    this.$refs.BuscadorServMed.$refs.search.focus()
                 }
             }
         },
@@ -356,7 +361,10 @@ export default {
             window.open(url, '_blank')
         },
 
-        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null, Saldo){
+        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null, Saldo=0, IdFrecuencia=null){
+
+            const frecuencia = IdFrecuencia? this.meta.frecuencias.find(x => x.IdFrecuencia == IdFrecuencia): null
+
             const med = {
                 IdItem: IdProducto,
                 Cantidad: 1,
@@ -369,8 +377,8 @@ export default {
                 IdVia: 0,
                 Hay: Saldo>0,
 
-                IdFrecuencia: null,
-                Observaciones: null,
+                IdFrecuencia: IdFrecuencia,
+                Observaciones: frecuencia? frecuencia.Descripcion: null,
             }
             this.form.Detalles.push(med)
         },

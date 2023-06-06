@@ -33,7 +33,7 @@ class IngresoController extends Controller
             'DocIdentidad',
             'FiliacionSis',
             'SignosVitales',
-            'Triaje',
+            'Triaje.Atencion',
             'SisFiliacion',
         ])
         ->when($request->IdServicioTriaje, function($query) use($request){

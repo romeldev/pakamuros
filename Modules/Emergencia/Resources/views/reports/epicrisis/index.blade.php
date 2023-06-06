@@ -49,6 +49,9 @@
 
     $estanciaActual = $atencion->estanciaActual;
 
+    // $title = 'EPICRISIS';
+    $title = 'HOJA DE ATENCION - EMERGENCIA';
+
 @endphp
 
 <style>
@@ -60,7 +63,7 @@
 <div class="container">
     <div class="row">
         <div class="col-xs-12 text-center text-bold">
-            <h3>EPICRISIS</h3>
+            <h3>{{$title}}</h3>
         </div>
 
         {{-- DATSO GENERALES --}}
