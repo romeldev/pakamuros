@@ -24,7 +24,8 @@ class OrdenesMedicasController extends Controller
         return OrdenMedicaResource::collection($raw->paginate());
     }
 
-    public function download(String $type, Request $request){
+    public function download(String $type, Request $request)
+    {
 
         $resources = [];
         $resources['records'] = OrdenMedicaResource::collection($this->getRecords($request)->get())->resolve();
@@ -32,7 +33,7 @@ class OrdenesMedicasController extends Controller
         foreach ($resources['records'] as $key => $value) {
             $resources['records'][$key]['Interconsultas'] = implode(', ', $value['Interconsultas']);
         }
-        auditStore('OrdenesMedicas','EXPORTAR', 0, 'EXPORTAR EXCEL ORDENES MEDICAS');
+        auditStore('OrdenesMedicas', 'EXPORTAR', 0, 'EXPORTAR EXCEL ORDENES MEDICAS');
 
 
         return (new CommonExport())->resources($resources)->download('Ordenes medicas.xlsx');
@@ -61,7 +62,9 @@ class OrdenesMedicasController extends Controller
             $query->where('IdEmpleado', $request->user_medico_id);
         });
 
-        isset($request->nro_cuenta) && $query->where('IdCuentaAtencion', $request->nro_cuenta);
+        isset($request->hc) && $query->whereHas('paciente', function ($query) use ($request) {
+            $query->where('NroHistoriaClinica', $request->hc);
+        });
 
         return $query;
     }
