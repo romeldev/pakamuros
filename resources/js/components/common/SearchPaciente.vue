@@ -1,16 +1,25 @@
 <template>
     <div class="row">
         <div class="col-12">
-            <v-text-field dense outlined shaped v-model="nroCuenta" label="N° Cuenta" hide-details="auto" :error="error"
+            <v-text-field dense outlined v-model="nroCuenta" :label="labelComputed" hide-details="auto" :error="error"
                 :error-messages="errorMessages" append-icon="mdi-account-search-outline" clearable
                 clear-icon="mdi-close-circle" @click:append="buscarInterfaz" @click:clear="limpiarVista"
-                v-on:keyup.enter="buscarInterfaz" @change="form.isUpdated = true" :disabled="disabled">
+                v-on:keyup.enter="buscarInterfaz" @change="form.isUpdated = true" :disabled="disabled" class="cust-m-0">
+                <template #prepend>
+                    <v-btn-toggle dense mandatory v-model="form.BuscarPor" @change="changeFilter">
+                        <v-btn value="Codigo">
+                            <v-icon small>mdi-pound</v-icon>
+                        </v-btn>
+
+                        <v-btn value="Descripcion">
+                            <v-icon small>mdi-format-text</v-icon>
+                        </v-btn>
+                    </v-btn-toggle>
+                </template>
             </v-text-field>
         </div>
         <c-modal-paciente ref="pacienteRef" :apiResource="apiPacienteResource" :metaService="metaPacienteService"
             @selected="cargarPaciente($event)"></c-modal-paciente>
-        <CModalAtencion ref="atencionRef" :apiResource="apiAtencionResource" :metaService="metaAtencionService"
-            @selected="cargarAtencion($event)"></CModalAtencion>
     </div>
 </template>
 
@@ -41,9 +50,15 @@ export default {
         // Otros
         loading: false,
         form: new Form({
+            BuscarPor: "Codigo",
             atencion_id: null,
         }),
     }),
+    computed:{
+        labelComputed(){
+            return this.form.BuscarPor == 'Codigo' ? 'N° Documento' : 'Apellidos y Nombres';
+        }
+    },
     watch: {
         nroCuenta: function (val) {
             this.$emit('input:changed', val)
@@ -53,6 +68,11 @@ export default {
         this.inicializar();
     },
     methods: {
+        changeFilter() {
+            this.search = ''
+            this.items = []
+        },
+
         limpiarInput() {
             this.nroCuenta = "";
         },
@@ -96,5 +116,9 @@ export default {
     },
 };
 </script>
-
-<style></style>
+<style scoped>
+.cust-m-0 >>> .v-input__prepend-outer{
+    margin-top: 0 !important;
+    margin-right: 0 !important;
+}
+</style>
