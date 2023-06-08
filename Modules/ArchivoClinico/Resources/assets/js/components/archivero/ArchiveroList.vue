@@ -27,8 +27,8 @@ export default {
         headers: [
             { text: 'Usuario', value: 'empleado' },
             { text: 'Digitos Asignados', value: 'digitos_asignados' },
-            { text: 'F.Creación', value: 'created_at', 'width': '10rem' },
-            { text: 'F.Actualización', value: 'updated_at', 'width': '10rem' },
+            { text: 'F.Creación', value: 'created_at', 'width': '15rem' },
+            { text: 'F.Actualización', value: 'updated_at', 'width': '15rem' },
             { text: 'Acciones', value: 'actions', sortable: false, "width":"10rem" },
         ],
     }),

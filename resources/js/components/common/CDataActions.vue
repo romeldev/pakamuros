@@ -8,7 +8,7 @@
                 </v-icon></v-btn>
         </template>
         <v-list dense>
-            <v-list-item v-if="!hiddeWatch" @click="$emit('click', 'edit')" color="success">
+            <v-list-item v-if="!hiddeWatch" @click="$emit('click', 'show')" color="success">
                 <v-list-item-title class="success--text">
                     <v-icon left x-small color="success"> mdi-eye </v-icon>
                     VER

@@ -14,6 +14,10 @@ class Archivero extends ModelBase
         "empleado_id"
     ];
 
+    public $casts = [
+        'empleado_id' => 'integer',
+    ];
+
     public function empleado()
     {
         return $this->belongsTo(User::class, 'empleado_id');

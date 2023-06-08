@@ -24,7 +24,7 @@
                             <v-list-item-content>
                                 <v-list-item-title :style="`background-color:${item.color}`">
                                     <input type="checkbox" :value="item.value" v-model="form.digitos_id"
-                                        style="height: 1.2rem!important; width: 1.2rem!important;" class="mt-1">
+                                        style="height: 1rem!important; width: 1rem!important;">
                                     <v-chip small>
                                         <strong>{{ item.text }}</strong>
                                     </v-chip>
@@ -33,20 +33,14 @@
                         </template>
                     </v-select>
                 </v-col>
-                <v-col cols="12">
-                    <v-autocomplete :items="srvFilter" dense hide-details="auto" label="Servicios" :readonly="readonly"
-                        v-model="srv_id" :error-messages="form.errors.get('servicios_id')" :clearable="!readonly" outlined
-                        append-outer-icon="mdi-plus-circle-outline" @click:append-outer="addService()">
-                    </v-autocomplete>
-                </v-col>
-                <v-col cols="12">
+                <!-- <v-col cols="12">
                     <CSlimDataTable :items="servicios_id" :respHeaders="respHeaders" @removed="rmSrv">
                         <template slot="text" slot-scope="{ item }">
                             <v-autocomplete hide-details dense :items="servicios" :value="item" readonly append-icon=""
                                 class="rm-inputline"></v-autocomplete>
                         </template>
                     </CSlimDataTable>
-                </v-col>
+                </v-col> -->
             </v-row>
         </template>
     </CDataForm>
@@ -108,8 +102,8 @@ export default {
             this.action = action;
             this.dialog = true;
             if (data) {
-                // this.form.fill(data);
-                this.find(data.id);
+                this.form.fill(data);
+                // this.find(data.id);
             }
         },
         closeForm() {
@@ -132,20 +126,9 @@ export default {
             this.meta = data;
         },
         async find(id) {
-            let { data } = await this.form.req(`${this.apiUrl}/${id}`);
+            let { data } = await this.form.get(`${this.apiUrl}/${id}`);
             this.form.fill(data);
         },
-        addService() {
-            if (!this.srv_id) return;
-            let srvExists = this.form.servicios_id.find(s => s === this.srv_id);
-            if (srvExists) return;
-            this.form.servicios_id.push(this.srv_id);
-            this.srv_id = null;
-        },
-        rmSrv(item) {
-            let index = this.form.servicios_id.findIndex(s => s === item.value);
-            this.form.servicios_id.splice(index, 1);
-        }
 
     },
 }

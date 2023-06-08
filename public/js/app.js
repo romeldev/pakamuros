@@ -31929,8 +31929,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.action = action;
       this.dialog = true;
       if (data) {
-        // this.form.fill(data);
-        this.find(data.id);
+        this.form.fill(data);
+        // this.find(data.id);
       }
     },
     closeForm: function closeForm() {
@@ -31995,15 +31995,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     find: function find(id) {
       var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var _yield$_this5$form$re, data;
+        var _yield$_this5$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
               _context3.next = 2;
-              return _this5.form.req("".concat(_this5.apiUrl, "/").concat(id));
+              return _this5.form.get("".concat(_this5.apiUrl, "/").concat(id));
             case 2:
-              _yield$_this5$form$re = _context3.sent;
-              data = _yield$_this5$form$re.data;
+              _yield$_this5$form$ge = _context3.sent;
+              data = _yield$_this5$form$ge.data;
               _this5.form.fill(data);
             case 5:
             case "end":
@@ -32011,22 +32011,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           }
         }, _callee3);
       }))();
-    },
-    addService: function addService() {
-      var _this6 = this;
-      if (!this.srv_id) return;
-      var srvExists = this.form.servicios_id.find(function (s) {
-        return s === _this6.srv_id;
-      });
-      if (srvExists) return;
-      this.form.servicios_id.push(this.srv_id);
-      this.srv_id = null;
-    },
-    rmSrv: function rmSrv(item) {
-      var index = this.form.servicios_id.findIndex(function (s) {
-        return s === item.value;
-      });
-      this.form.servicios_id.splice(index, 1);
     }
   })
 });
@@ -32060,11 +32044,11 @@ __webpack_require__.r(__webpack_exports__);
       }, {
         text: 'F.Creación',
         value: 'created_at',
-        'width': '10rem'
+        'width': '15rem'
       }, {
         text: 'F.Actualización',
         value: 'updated_at',
-        'width': '10rem'
+        'width': '15rem'
       }, {
         text: 'Acciones',
         value: 'actions',
@@ -88569,10 +88553,9 @@ var render = function render() {
                   value: _vm.form.digitos_id,
                   expression: "form.digitos_id"
                 }],
-                staticClass: "mt-1",
                 staticStyle: {
-                  height: "1.2rem!important",
-                  width: "1.2rem!important"
+                  height: "1rem!important",
+                  width: "1rem!important"
                 },
                 attrs: {
                   type: "checkbox"
@@ -88613,63 +88596,6 @@ var render = function render() {
             },
             expression: "form.digitos_id"
           }
-        })], 1), _vm._v(" "), _c("v-col", {
-          attrs: {
-            cols: "12"
-          }
-        }, [_c("v-autocomplete", {
-          attrs: {
-            items: _vm.srvFilter,
-            dense: "",
-            "hide-details": "auto",
-            label: "Servicios",
-            readonly: _vm.readonly,
-            "error-messages": _vm.form.errors.get("servicios_id"),
-            clearable: !_vm.readonly,
-            outlined: "",
-            "append-outer-icon": "mdi-plus-circle-outline"
-          },
-          on: {
-            "click:append-outer": function clickAppendOuter($event) {
-              return _vm.addService();
-            }
-          },
-          model: {
-            value: _vm.srv_id,
-            callback: function callback($$v) {
-              _vm.srv_id = $$v;
-            },
-            expression: "srv_id"
-          }
-        })], 1), _vm._v(" "), _c("v-col", {
-          attrs: {
-            cols: "12"
-          }
-        }, [_c("CSlimDataTable", {
-          attrs: {
-            items: _vm.servicios_id,
-            respHeaders: _vm.respHeaders
-          },
-          on: {
-            removed: _vm.rmSrv
-          },
-          scopedSlots: _vm._u([{
-            key: "text",
-            fn: function fn(_ref3) {
-              var item = _ref3.item;
-              return [_c("v-autocomplete", {
-                staticClass: "rm-inputline",
-                attrs: {
-                  "hide-details": "",
-                  dense: "",
-                  items: _vm.servicios,
-                  value: item,
-                  readonly: "",
-                  "append-icon": ""
-                }
-              })];
-            }
-          }])
         })], 1)], 1)];
       },
       proxy: true
@@ -130811,7 +130737,7 @@ var render = function render() {
     },
     on: {
       click: function click($event) {
-        return _vm.$emit("click", "edit");
+        return _vm.$emit("click", "show");
       }
     }
   }, [_c("v-list-item-title", {
