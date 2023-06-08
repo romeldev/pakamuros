@@ -79,8 +79,7 @@
             >
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
-
-                    horas: {{ horasTranscurridas(item.FechaHoraIngreso)}}
+                    <!-- horas: {{ horasTranscurridas(item.FechaHoraIngreso)}} -->
                 </template>
 
                 <template v-slot:[`item.EstadoCuenta`]="{ item }" >

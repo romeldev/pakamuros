@@ -17,8 +17,8 @@ class AtencionMotivoEliminarAlta extends ModelSIGH {
         'motivo',
         'idusuario',
         'fecha',
-    ];
 
+    ];
     protected $casts = [
         'IdAtencion' => 'integer',
         'idusuario' => 'integer',

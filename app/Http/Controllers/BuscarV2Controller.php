@@ -74,24 +74,40 @@ class BuscarV2Controller extends Controller
 
         $IdFarmacia = $request->IdFarmacia;
 
+        $IdFarmacias = [6, 8, 116, 155, 211];
+
+        // 6	FARMACIA 1 PRINCIPAL-SISMED	F	01	1	04210F01	6	23:59	T
+        // 8	FARMACIA 3 HOSPITALIZADOS-SISMED	F	01	1	04210F05	6	23:59	T
+        // 116	FARMACIA 4 DOSIS UNITARIA -SISMED	F	01	0	04210F04	2345671	__:__	
+        // 155	FARMACIA ESTRATEGIAS SANITARIAS-Sismed	F	01	1	04210F08	2345671	__:__	
+        // 211	FARMACIA 6 - EMERGENCIA (NUEVA) - SISMED	F	01	1	04210F06	2345671	23:59	T
+
         $data = CatalogoBienInsumo::query()
         ->when($request->search, function($query, $search) {
-            return $query->where('Nombre', 'like', "%{$search}%");
+            if(is_numeric($search)){
+                return $query->where('Codigo', $search);
+            }else {
+                return $query->where('Nombre', 'like', "%{$search}%");
+            }
         })
-        ->whereHas('Saldos', function($query) use($IdFarmacia) {
-            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+        ->whereHas('Saldos', function($query) use($IdFarmacia, $IdFarmacias) {
+            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia, $IdFarmacias) {
                 return $query->where([
                     'idTipoLocales' => 'F',
                     // 'idAlmacen' => $IdFarmacia,
-                ]);
+                ])
+                ->whereIn('idAlmacen', $IdFarmacias)
+                ;
             });
         })
-        ->with(['Saldos' => function($query) use($IdFarmacia) {
-            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+        ->with(['Saldos' => function($query) use($IdFarmacia, $IdFarmacias) {
+            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia, $IdFarmacias) {
                 return $query->where([
                     'idTipoLocales' => 'F',
                     // 'idAlmacen' => $IdFarmacia,
-                ]);
+                ])
+                ->whereIn('idAlmacen', $IdFarmacias)
+                ;
             });
         }])
         ->whereHas('Precios', function($query) use($request) {

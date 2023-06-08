@@ -47,6 +47,12 @@
                     </tr>
 
                     <tr>
+                        <th>Motivo Emergencia</th>
+                        <td>{{ atencion?.Triaje?.MotivoConsulta }}</td>
+                    </tr>
+
+
+                    <tr>
                         <th>Diagnosticos</th>
                         <td>
                             <ul class="mb-0">

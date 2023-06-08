@@ -121,6 +121,25 @@ class AtencionInfoResource extends JsonResource
 
 
             'Evoluciones' => EvolucionInfoResource::collection($this->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
+
+
+            // alta
+
+            'IdDestinoAtencion' => $this->IdDestinoAtencion,
+            'IdTipoAlta' => $this->IdTipoAlta,
+            'IdMedicoEgreso' => $this->IdMedicoEgreso,
+            'IdCondicionAlta' => $this->IdCondicionAlta,
+            'FechaHoraEgreso' => $this->FechaHoraEgreso,
+            'FechaHoraEgresoAdm' => $this->FechaHoraEgresoAdministrativo,
+            'IdCamaEgreso' => $this->IdCamaEgreso,
+            'IdServicioEgreso' => $this->IdServicioEgreso,
+            'MedicoEgreso' => $this->MedicoEgreso->Empleado->ApellidosNombres,
+            'Pronostico' => $this->datosAdicionalesAlta->Pronostico,
+            'RecomendacionesyTratamiento' => $this->datosAdicionalesAlta->RecomendacionesyTratamiento,
+            'EnfermedadActual' => $this->datosAdicionalesAlta->EnfermedadActual,
+            'NroActaDef' => $this->datosAdicionalesAlta->NroActaDef,
+            'ProcQuirurgicos' => $this->datosAdicionalesAlta->ProcQuirurgicos,
+            'ServicioEgreso' => $this->ServicioEgreso->Nombre,
         ];
     }
 }

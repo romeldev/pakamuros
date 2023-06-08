@@ -14,6 +14,7 @@ use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\RecetaDetalleFarm;
 use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Common\Servicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -62,16 +63,9 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $data =  [
-            'IdAtencion' => '123456',
-            'IdCuenta' => '123456',
-            'IdIngreso' => '6368',
-            'IdTriaje' => '5719',
-            'Mensaje' => 'Nueva admisión (123456) de emergencia para el triaje (5719)',
-        ];
+        $servicios = Servicio::withoutAccents('Nombre')->where('IdServicio', 71)->first();
 
-        GenericEvent::dispatch('auth', 'emergencia-nueva-admision', $data);
-        dd('ok!');
+        dd($servicios->toArray());
     }
 
     public function mostrarExcel()

@@ -226,4 +226,19 @@ class AdmisionController extends Controller
         return $pdf->inline();
     }
 
+    public function historia2(Request $request, Atencion $atencion)
+    {
+        $viewHeader = view('emergencia::reports.common.header')->render();
+        // return $viewHeader;
+
+        $view = view('emergencia::reports.historia.index2', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
 }

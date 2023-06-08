@@ -56,6 +56,11 @@ export default [
                 component: require('@moduleEmer/views/atencion/alta').default,
             },
             {
+                path: "historia",
+                name: "emer.atencion.historia",
+                component: require('@moduleEmer/views/atencion/historia').default,
+            },
+            {
                 path: "evoluciones/:IdEvolucion",
                 component: require('@moduleEmer/views/evolucion/index').default,
                 children: [

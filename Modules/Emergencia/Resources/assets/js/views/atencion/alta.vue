@@ -103,7 +103,11 @@
             </v-card-text>
 
             <v-card-actions>
-                <v-btn @click="generaEpicrisis()" v-if="isUpdate">
+                <v-btn @click="generaHistoria()" outlined v-if="isUpdate">
+                    Historia
+                </v-btn>
+
+                <v-btn @click="generaEpicrisis()" outlined v-if="isUpdate">
                     <v-icon left>mdi-printer</v-icon>
                     Epicrisis
                 </v-btn>
@@ -186,6 +190,10 @@ export default {
     methods: {
         generaEpicrisis() {
             window.open(`/emergencia/atenciones/${this.atencion.IdAtencion}/epicrisis`,'_blank');
+        },
+
+        generaHistoria() {
+            window.open(`/emergencia/admisiones/${this.atencion.IdAtencion}/historia`,'_blank');
         },
 
         async getMeta() {
