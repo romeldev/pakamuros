@@ -8,18 +8,21 @@ use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Enfermeria\Visita;
 use App\SIGH\Models\Facturacion\OrdenServicio;
 use App\SIGH\Models\Maestra\ClasificacionDx;
+use App\SIGH\Models\Maestra\CondicionAlta;
+use App\SIGH\Models\Maestra\DestinoAtencion;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\EstadoCuenta;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\Gravedad;
 use App\SIGH\Models\Maestra\OrigenAtencion;
+use App\SIGH\Models\Maestra\TipoAlta;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
-use Modules\Emergencia\Models\Interconsulta;
+use Modules\Common\Models\Interconsulta;
 use Modules\Emergencia\Models\Triaje;
 use Modules\SIS\Models\FuaAtencion;
 use Modules\SIS\Models\FuaAtencionIns;
@@ -194,6 +197,25 @@ class Atencion extends ModelSIGH {
     public function setIdCuentaAttribute($value)
     {
         $this->attributes['IdCuentaAtencion'] = $value;
+    }
+
+    public function destinoAtencion()
+    {
+        return $this->belongsTo(DestinoAtencion::class, 'IdDestinoAtencion', 'IdDestinoAtencion')->withDefault();
+    }
+
+    public function tipoAlta()
+    {
+        return $this->belongsTo(TipoAlta::class, 'IdTipoAlta', 'IdTipoAlta')->withDefault();
+    }
+    public function condicionAlta()
+    {
+        return $this->belongsTo(CondicionAlta::class, 'IdCondicionAlta', 'IdCondicionAlta')->withDefault();
+    }
+
+    public function motivoEliminarAlta()
+    {
+        return $this->hasOne(AtencionMotivoEliminarAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function fuaAtencion()
@@ -430,7 +452,12 @@ class Atencion extends ModelSIGH {
 
     public function medicoIngreso()
     {
-        return $this->belongsTo(Medico::class, 'IdMedicoIngreso', 'IdMedico');
+        return $this->belongsTo(Medico::class, 'IdMedicoIngreso', 'IdMedico')->withDefault();
+    }
+
+    public function medicoEgreso()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedicoEgreso', 'IdMedico')->withDefault();
     }
 
     public function servicioIngreso()
@@ -463,6 +490,14 @@ class Atencion extends ModelSIGH {
         return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
             ->orderByDesc('SecuenciaEstancia')
             ->orderByDesc('IdEvolucion');
+    }
+
+    public function evolucionCero()
+    {
+        return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
+            ->orderBy('SecuenciaEstancia')
+            // ->orderBy('IdEvolucion')
+            ;
     }
 
     public function visitasEnfermeria(): HasMany
@@ -579,7 +614,10 @@ class Atencion extends ModelSIGH {
         ;
     }
 
-
+    public function getTieneAltaAttribute()
+    {
+        return !!$this->FechaEgreso;
+    }
 
     public function financiamientoGeneraPago()
     {
@@ -617,7 +655,7 @@ class Atencion extends ModelSIGH {
     }
 
 
-    public function revertirAlta($Motivo, $IdUsuario)
+    public function revertirAlta2($Motivo, $IdUsuario)
     {
         $motivoEliminarAlta = AtencionMotivoEliminarAlta::updateOrCreate(
             ['IdAtencion' => $this->IdAtencion],

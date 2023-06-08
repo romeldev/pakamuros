@@ -1,17 +1,28 @@
 <template>
     <div>
-        Tiempo transcurrido  {{ $datediff(fecha1, fecha2)}}
-        Tiempo transcurrido  {{ $datediff(fecha1, null, 'hours')}}
+        <AltaForm ref="AltaForm" />
     </div>
 </template>
 
 <script>
+import AltaForm from '@moduleEmer/components/Alta/AltaFormDialog.vue'
+
 export default {
+
+    components: {
+        AltaForm,
+    },
+
     data() {
         return {
-            fecha1: this.$moment().subtract(3, 'days'),
-            fecha2: this.$moment(),
+            IdAtencion: '502754',
         }
+    },
+
+    mounted() {
+        this.$nextTick(() => {
+            this.$refs.AltaForm.open(this.IdAtencion)
+        })
     },
 }
 </script>

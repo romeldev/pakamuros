@@ -201,16 +201,6 @@ class EvolucionController extends Controller
         if($request->format=='html') {
             return $view;
         }
-
-        // $pdf = \SnappyPDF::loadHTML($view);
-        // $pdf->setOptions([
-        //     'margin-top' => 5,
-        //     'margin-left' => 5,
-        //     'margin-right' => 5,
-        //     'header-html' => $viewHeader,
-        // ]);
-        // return $pdf->inline();
-
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '40mm');
         $pdf->setOption('margin-bottom', '20mm');
@@ -219,7 +209,6 @@ class EvolucionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
-
 
     public function savePrescripcion(Request $request, Evolucion $evolucion)
     {
