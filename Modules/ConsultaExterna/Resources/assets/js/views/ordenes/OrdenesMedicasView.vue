@@ -1,8 +1,8 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <c-basic-filters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
-                @clicked="$refs.dataRef.getRecordsByFilter()">
+            <CBasicFilters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" :pdf="false"
+                @clicked="$refs.dataRef.getRecordsByFilter(true)">
                 <template v-slot:title> CE: ORDENES MEDICAS </template>
                 <template slot="filters" slot-scope="{ meta }">
                     <div class="col-md-2 col-lg-2">
@@ -10,14 +10,14 @@
                             outlined clearable dense hide-details="auto"></v-autocomplete>
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <SearchNroCuenta @selected="handlerNroCuenta($event)" @cleared="clearCuenta"
-                            @input:changed="handlerChangeCuenta"></SearchNroCuenta>
+                        <SearchPaciente @selected="handlePaciente($event)" @cleared="clearCuenta"
+                            @input:changed="handlerChangeCuenta"></SearchPaciente>
                     </div>
                 </template>
-            </c-basic-filters>
+            </CBasicFilters>
         </v-card-title>
         <v-card-text class="py-1">
-            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
+            <CSimpleDataTable :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
                 ref="dataRef">
                 <template slot="Interconsultas" slot-scope="{ item }">
                     <v-chip v-for="(row, index) in item.Interconsultas" :key="index" color="primary" small label outlined
@@ -50,7 +50,7 @@
                         </v-list>
                     </v-menu>
                 </template>
-            </c-simple-data-table>
+            </CSimpleDataTable>
         </v-card-text>
     </v-card>
 </template>
@@ -72,7 +72,7 @@ export default {
             time_end: null,
             month_start: Moment().format("YYYY-MM"),
             month_end: Moment().format("YYYY-MM"),
-            nro_cuenta: null,
+            hc: null,
             user_medico_id: null,
             tipo_servicio_id: null,
             tipo_alta_id: null,
@@ -142,14 +142,14 @@ export default {
             let data = { action: "edit", item: item };
             this.$refs.frmRef.openForm(data);
         },
-        handlerNroCuenta(data) {
-            this.filters.nro_cuenta = data.atencion.IdCuentaAtencion;
+        handlePaciente(data) {
+            this.filters.hc = data.NroHistoriaClinica;
         },
         handlerChangeCuenta(data) {
-            this.filters.nro_cuenta = data;
+            this.filters.hc = data.NroHistoriaClinica;
         },
         clearCuenta() {
-            this.filters.nro_cuenta = null;
+            this.filters.hc = null;
         },
     },
 };

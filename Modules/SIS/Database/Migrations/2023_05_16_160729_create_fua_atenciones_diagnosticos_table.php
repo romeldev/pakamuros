@@ -14,7 +14,7 @@ class CreateFuaAtencionesDiagnosticosTable extends Migration
     public function up()
     {
         Schema::create('fua_atenciones_diagnosticos', function (Blueprint $table) {
-            $table->foreignId('IdAtencion');
+            $table->foreignId('IdFuaAtencion')->constrained('fua_atenciones', 'IdFuaAtencion');
             $table->string('CodigoDx');
             $table->integer('NumeroDx')->nullable();
             $table->string('TipoIE');

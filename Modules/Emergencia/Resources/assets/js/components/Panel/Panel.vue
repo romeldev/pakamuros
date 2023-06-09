@@ -9,9 +9,7 @@
                         label
                         title="cuenta"
                     >
-                        <v-icon left>
-                            mdi-file-account
-                        </v-icon>
+                        <v-icon left>mdi-cash</v-icon>
                         {{atencion.IdCuenta}}
                     </v-chip>
 
@@ -79,7 +77,8 @@ export default {
                 // { text: 'TRIAJE', path: 'emer.atencion.triaje', icon: 'mdi-stethoscope' },
                 { text: 'EVOLUCIÓN', path: 'emer.atencion.evolucion', icon: 'mdi-clipboard-edit-outline' },
                 { text: 'DERIVACION', path: 'emer.atencion.derivacion', icon: 'mdi-swap-horizontal' },
-                { text: 'ALTA MÉDICA', path: 'emer.atencion.alta', icon: 'mdi-door-open' },
+                // { text: 'ALTA MÉDICA', path: 'emer.atencion.alta', icon: 'mdi-door-open' },
+                { text: 'HISTORIA', path: 'emer.atencion.historia', icon: 'mdi-file-account' },
             ],
         }
     },

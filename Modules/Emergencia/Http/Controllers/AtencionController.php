@@ -8,11 +8,13 @@ use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\AtencionEmergencia;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Negocios\AltaAdmin;
+use App\SIGH\Negocios\AtencionAlta;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\AltaRequest;
+use Modules\Emergencia\Http\Requests\AltaRevertirRequest;
 use Modules\Emergencia\Http\Requests\AtencionEmergenciaRequest;
 use Modules\Emergencia\Http\Requests\PreAltaRequest;
 use Modules\Emergencia\Http\Resources\ConsultaEmergenciaResource;
@@ -218,26 +220,30 @@ class AtencionController extends Controller
     }
 
 
-    public function saveAlta(AltaRequest $request, $IdAtencion)
+    public function saveAlta(AltaRequest $request, AtencionAlta $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $altaAdmin = new AltaAdmin($IdAtencion);
-            $altaAdmin->save();
-            dd('ok!');
+            $atencion->saveAlta();
+            $data['message'] = 'Alta registrada!';
+            // return response()->json(['data' => $data]);
             DB::connection('sigh')->commit();
+            return response()->json(['data' => $data]);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function deleteAlta(Request $request, $IdAtencion)
+    public function deleteAlta(AltaRevertirRequest $request, AtencionAlta $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            dd('revertir alta');
+            $atencion->revertAlta($request);
+            $data['message'] = 'Se a revertido el alta!';
+            // return response()->json(['data' => $data]);
             DB::connection('sigh')->commit();
+            return response()->json(['data' => $data]);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

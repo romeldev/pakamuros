@@ -14,7 +14,16 @@
                         </v-text-field>
                     </div>
                     <div class="col-md-4 col-lg-2">
-                        <v-autocomplete hide-details dense outlined clearable :items="meta.medicos" v-model="filters.user_id"></v-autocomplete>
+                        <v-autocomplete hide-details dense outlined clearable :items="medicos" item-value="IdEmpleado"
+                            v-model="filters.user_id" label="Especialista"></v-autocomplete>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <v-autocomplete hide-details dense outlined clearable :items="servicios"
+                            v-model="filters.srv_origen_id" label="Serv.Origen"></v-autocomplete>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <v-autocomplete hide-details dense outlined clearable :items="servicios"
+                            v-model="filters.srv_destino_id" label="Serv.Destino"></v-autocomplete>
                     </div>
                 </template>
             </c-basic-filters>
@@ -68,7 +77,7 @@
 <script>
 import SolicitudHospForm from "./SolicitudHospForm.vue";
 import SolicitudSalaOperacionForm from "@moduleCommon/components/SolicitudSalaOperacion/SolicitudSalaOperacionForm.vue"
-import { mapActions, mapGetters } from "vuex";
+import { mapState, mapGetters } from "vuex";
 export default {
     components: { SolicitudHospForm, SolicitudSalaOperacionForm },
     data: () => ({
@@ -88,6 +97,8 @@ export default {
             tipo_servicio_id: null,
             tipo_alta_id: null,
             user_id: null,
+            srv_origen_id: null,
+            srv_destino_id: null,
         },
         paciente: new Form({
             IdPaciente: null,
@@ -104,14 +115,20 @@ export default {
             },
         ],
     }),
-    computed:{
+    computed: {
+        ...mapState({
+            medicos: (state) => state.repo.maestras.medicos,
+            servicios: (state) => state.repo.maestras.servicios,
+        }),
         ...mapGetters({
             meta: "hosp/config/GET_META_ORDEN",
             userId: "GET_USER_ID"
         }),
     },
     async mounted() {
-        await this.getMeta();
+        if (this.inArray(this.medicos, this.userId, 'IdEmpleado')) {
+            this.filters.user_id = this.userId;
+        }
         this.headers = [
             {
                 text: "N° Cuenta",
@@ -189,9 +206,6 @@ export default {
         ];
     },
     methods: {
-        ...mapActions({
-            getMeta: "hosp/config/FETCH_META_ORDEN"
-        }),
         print(solicitud) {
             window.open(`/${this.apiResource}/print/${solicitud.id}`, "_blank");
         },

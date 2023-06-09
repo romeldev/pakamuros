@@ -14,8 +14,8 @@ class CreateFuaAtencionesProcedimientosTable extends Migration
     public function up()
     {
         Schema::create('fua_atenciones_procedimientos', function (Blueprint $table) {
-            $table->foreignId('IdAtencion');
-            $table->integer('Codigo');
+            $table->foreignId('IdFuaAtencion')->constrained('fua_atenciones', 'IdFuaAtencion');
+            $table->string('Codigo');
             $table->integer('CantidadPrescrita');
             $table->integer('CantidadEjecutada');
             $table->decimal('PrecioUnitario');

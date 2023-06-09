@@ -80,6 +80,21 @@ class CommonController extends Controller
         return InsumosResource::collection($insumos->paginate($request->per_page));
     }
 
+    private function getPaciente(Request $request)
+    {
+        $paramBusqueda = $request->parametro;
+        $query = Paciente::query();
+        isset($request->fullName) && $query->LikeFullName($request->fullName);
+        isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);
+        isset($request->documento) && $query->where('NroDocumento', $request->documento);
+
+        $record = $query->first();
+        if (!$record){
+            throw new \Exception("No se encontró el paciente", 1);
+        }
+        return response()->json(new PacienteResource($record));
+    }
+
     private function getPacientes(Request $request)
     {
         $paramBusqueda = $request->parametro;

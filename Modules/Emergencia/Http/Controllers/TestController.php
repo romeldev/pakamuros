@@ -14,6 +14,7 @@ use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\RecetaDetalleFarm;
 use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Common\Servicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -56,38 +57,36 @@ use phpseclib\Net\SSH2;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use App\SIGH\Models\Maestra\Etnia;
+use Modules\SIS\Models\FuaAtencion;
 
 class TestController extends Controller
 {
-
-
     public function index(Request $request)
     {
+        $servicios = Servicio::withoutAccents('Nombre')->where('IdServicio', 71)->first();
 
+        dd($servicios->toArray());
+    }
 
+    public function mostrarExcel()
+    {
+        $rutaArchivo = "C:\Users\ADMINISTRADOR\Documents\ROMEL\DiasSemana.xlsx";
+        // Verificar si el archivo existe
+        if (!file_exists($rutaArchivo)) {
+            abort(404);
+        }
 
-        $data = TriajeCe::whereRaw("CONVERT(varchar(10), TriajeFecha, 120) = '2023-05-31'")
-        ->whereHas('Atencion', function($q){
-            $q->where('IdPaciente', 5224);
-        })
-        ->with('Atencion')
-        ->first()
-        ;
+        // Obtener el nombre del archivo
+        $nombreArchivo = basename($rutaArchivo);
 
-        dd($data->toArray());
+        // Obtener el tipo MIME del archivo
+        $tipoMime = mime_content_type($rutaArchivo);
 
-
-        $fuaExcel = FuaExcel::with([
-            'FuaAtencionDiagnosticos',
-            'FuaAtencionMedicamentos',
-            'FuaAtencionProcedimientos',
-        ])->where('IdAtencion', 449294)
-        ->first();
-
-
-        $fuaExcel->generate();
-
-        dd($fuaExcel->toArray());
+        // Devolver el archivo como respuesta HTTP al navegador
+        return response()->file($rutaArchivo, [
+            'Content-Type' => $tipoMime,
+            'Content-Disposition' => 'inline; filename="' . $nombreArchivo . '"'
+        ]);
     }
 
     public function indexFuaExcel(Request $request)

@@ -3,7 +3,6 @@
         <v-card-title>
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-
             <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
                 <v-icon >mdi-magnify</v-icon>
             </v-btn>
@@ -12,6 +11,7 @@
 
         <v-card-text class="pa-0">
             <v-row class="pa-3 mb-3">
+
                 <!-- Fecha -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense clearable outlined
@@ -79,6 +79,7 @@
             >
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
+                    <!-- horas: {{ horasTranscurridas(item.FechaHoraIngreso)}} -->
                 </template>
 
                 <template v-slot:[`item.EstadoCuenta`]="{ item }" >
@@ -103,6 +104,10 @@
                         @click="$router.push({name: 'emer.atencion.filiacion', params: {id: item.IdAtencion} })"
                     >
                         Atencion
+                    </v-btn>
+
+                    <v-btn icon class="heartbeat-chip" v-if="mostrarAlerta(item)" :title="horasTranscurridas(item.FechaHoraIngreso)+' horas'">
+                        <v-icon :color="colorAlerta(item)">mdi-bell-alert</v-icon>
                     </v-btn>
 
                 </template>
@@ -130,6 +135,7 @@
 </template>
 
 <script>
+import { duration } from 'moment'
 import {mapState} from 'vuex'
 
 export default {
@@ -158,7 +164,6 @@ export default {
             ],
 
             headers: [
-                // { text: 'ID', value: 'IdAtencion' },
                 { text: 'Cuenta', value: 'IdCuentaAtencion' },
                 { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
@@ -166,12 +171,8 @@ export default {
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Llego AS', value: 'LlegoAlServicio', align: 'center' },
-                // { text: 'Pago Consulta', value: 'text' },
-                // { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
-                // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
                 { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Plan', value: 'Plan' },
-                // { text: 'Usuario', value: 'text' },
                 { text: '', value: 'actions', align: 'center' },
             ],
 
@@ -203,6 +204,41 @@ export default {
     },
 
     methods: {
+
+        mostrarAlerta(item) {
+            const horasTranscurridas = this.horasTranscurridas(item.FechaHoraIngreso)
+            const servicioActual = this.servicios.find(x => x.IdServicio==item.IdServicioActual)
+
+            if(item.EstadoCuenta=='Abierto'){
+                if(servicioActual.EsTriaje){
+                    return horasTranscurridas >= 6
+                }else{
+                    return horasTranscurridas >= 12
+                }
+            }else{
+                return false
+            }
+        },
+
+        colorAlerta(item) {
+            const horasTranscurridas = this.horasTranscurridas(item.FechaHoraIngreso)
+            const servicioActual = this.servicios.find(x => x.IdServicio==item.IdServicioActual)
+            const esTriaje = servicioActual.EsTriaje
+
+            if(esTriaje < 12) {
+                return 'orange'
+            }else {
+                return 'red'
+            }
+        },
+
+        horasTranscurridas(fecha) {
+            let diff = this.$moment().diff(this.$moment(fecha));
+            return Math.floor(diff / 3600000);
+            dd(diff)
+            let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            return hours
+        },
 
         clickCrud(action='create', item=null, index=null){
             this.$emit('click:crud', {action, item, index})
@@ -265,8 +301,47 @@ export default {
         margin-top: 0px !important;
     }
 
-    /* work with scoped */
-    /* /deep/ .v-input__prepend-outer {
-        margin-top: 0px !important;
-    } */
+    @keyframes heartbeat {
+        0% {
+            transform: scale(1);
+            /* background-color: red; */
+        }
+        50% {
+            transform: scale(1.5);
+            /* background-color: yellow; */
+        }
+        100% {
+            transform: scale(1);
+            /* background-color: blue; */
+        }
+    }
+
+    .heartbeat-chip {
+        animation: heartbeat 1s infinite;
+    }
+
+
+
+    .shake {
+        /* --colorA: #f24983; */
+        /* border: 1px solid red; */
+        animation: 0.1s linear 0s normal none infinite running shake;
+        /* filter: drop-shadow(0 0 2px var(--colorA)) drop-shadow(0 0 5px var(--colorA))
+            drop-shadow(0 0 10px var(--colorA)); */
+    }
+
+    @keyframes shake {
+    25% {
+        transform: translateX(4px);
+    }
+
+    50% {
+        transform: translateX(-4px);
+    }
+
+    75% {
+        transform: translateX(4px);
+    }
+    }
 </style>
+

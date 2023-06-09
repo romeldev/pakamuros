@@ -29,7 +29,7 @@
                 </div>
                 <div class="col-4">
                     <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen"
-                        :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="meta.servicios"
+                        :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="servicios"
                         :error="form.errors.has('servicio_id')"
                         :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
                 </div>
@@ -86,7 +86,7 @@
     </c-resource-form>
 </template>
 <script>
-import { mapGetters, mapActions } from "vuex";
+import { mapGetters, mapActions, mapState } from "vuex";
 //import FormItemExamenesPreDonacion from './FormItemExamenLab.vue';
 export default {
     props: { apiResource: { type: String } },
@@ -134,8 +134,8 @@ export default {
         ],
     }),
     computed: {
-        ...mapGetters({
-            meta: "hosp/config/GET_META_ORDEN",
+        ...mapState({
+            servicios: (state) => state.repo.maestras.servicios,
         }),
         readonly() {
             return this.action === "delete" || this.action === "show";
@@ -144,19 +144,15 @@ export default {
             return this.action === "edit";
         },
         serv_dest() {
-            if (this.meta.servicios) {
-                return this.meta.servicios.filter(x => [2, 3, 4].includes(x.IdTipoServicio));
+            if (this.servicios) {
+                return this.servicios.filter(x => [2, 3, 4].includes(x.IdTipoServicio));
             }
             return [];
         }
     },
-    created() {
-        this.getMeta();
-    },
     methods: {
         ...mapActions({
             fetchHospCommon: "hosp/config/FETCH_TO_COMMON",
-            getMeta: "hosp/config/FETCH_META_ORDEN"
         }),
         closeForm() {
             this.dialog = false;
@@ -175,7 +171,6 @@ export default {
         async openForm(data) {
             this.form.clear();
             this.form.reset();
-            await this.getMeta();
             await this.getCamasDisponibles();
             this.action = data.action;
             this.dialog = true;

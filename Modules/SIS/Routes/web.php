@@ -16,9 +16,12 @@ Route::prefix('sis')->group(function() {
 
     Route::get('common', 'CommonController@index');
 
-    Route::get('fua-atencion/{IdCuenta}', 'FuaAtencionController@atencion');
+    Route::get('fua-atencion/verify/cuenta', 'FuaAtencionController@verifyCuenta');
+    Route::get('fua-atencion/{fuaAtencion}/report', 'FuaAtencionController@report');
 
     // Route::put('fua-atencion', 'FuaAtencionController@generate');
-    Route::post('fua-atenciones', 'FuaAtencionController@store');
+    Route::apiResource('fua-atenciones', 'FuaAtencionController')->parameters([
+        'fua-atenciones' => 'fuaAtencion'
+    ]);
 
 });
