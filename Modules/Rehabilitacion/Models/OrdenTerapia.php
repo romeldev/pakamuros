@@ -151,6 +151,7 @@ class OrdenTerapia extends ModelBase {
     public function removeData()
     {
         $this->sesiones()->delete();
+        $this->procedimientos()->detach();
         return $this->delete();
     }
 }
