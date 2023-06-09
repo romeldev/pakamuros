@@ -12,7 +12,9 @@ class IciDiario extends Model
 
     protected $casts = [
         'PRECIO_ADQUISICION' => 'double',
-        'PRECIO_OPERACION' => 'double',
+        'PRECIO_OPERACION'   => 'double',
+        'CODIGO_MED'         => 'string',
+        'IDPRODUCTO'         => 'integer',
     ];
 
     public function getProductoAttribute()
@@ -21,6 +23,6 @@ class IciDiario extends Model
     }
     public function item()
     {
-        return $this->hasOne(FactCatalogoBienesInsumos::class, 'Codigo', 'codigo_med');
+        return $this->belongsTo(FactCatalogoBienesInsumos::class, 'IDPRODUCTO');
     }
 }
