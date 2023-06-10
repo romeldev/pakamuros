@@ -98,7 +98,6 @@ export default {
             this.form.errors.clear();
         },
         openForm(action = 'create', data) {
-            console.log(action, data);
             this.action = action;
             this.dialog = true;
             if (data) {

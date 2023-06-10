@@ -27,8 +27,6 @@ class ArchiveroController extends Controller
         $record = Archivero::create($request->all());
         $digitos_id = $request->digitos_id;
         $record->digitos_asignados()->sync($digitos_id);
-        // $srv_id = $request->servicios_id;
-        // $record->servicios()->sync($srv_id);
         return response()->json($record, 201);
     }
 
@@ -37,15 +35,12 @@ class ArchiveroController extends Controller
         $archivero->update($request->all());
         $digitos_id = $request->digitos_id;
         $archivero->digitos_asignados()->sync($digitos_id);
-        // $srv_id = $request->servicios_id;
-        // $archivero->servicios()->sync($srv_id);
         return response()->json($archivero, 200);
     }
 
     public function destroy(Archivero $archivero)
     {
         $archivero->digitos_asignados()->detach();
-        // $archivero->servicios()->detach();
         $archivero->delete();
         return response()->json(null, 204);
     }

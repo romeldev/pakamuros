@@ -17,12 +17,19 @@ class CreateArchCitasAsignadasTable extends Migration
             $table->id();
             $table->unsignedBigInteger('cita_id');
             $table->unsignedBigInteger('atencion_id');
+            $table->unsignedBigInteger('atencion_cuenta_id');
             $table->unsignedBigInteger('paciente_id');
             $table->unsignedBigInteger('medico_id');
             $table->unsignedBigInteger('especialidad_id');
             $table->unsignedBigInteger('servicio_id');
-            $table->unsignedBigInteger('hc_id');
-            $table->unsignedBigInteger('estado_id');
+            $table->unsignedBigInteger('empleado_id')->nullable();
+            $table->unsignedBigInteger('hc');
+            $table->string('digito_hc',2);
+            $table->foreignId('estado_busqueda_id')->constrained('arch_estados_busqueda_hc')->default(1);
+            $table->foreignId('gestion_id')->nullable()->constrained('arch_gestiones');
+            $table->string('observacion')->nullable();
+            $table->dateTime('fecha_cita');
+            $table->time('hora_cita');
             $table->timestamps();
         });
     }

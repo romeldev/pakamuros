@@ -6,7 +6,7 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable apiResource="/archivoclinico/archivero" ref="dataTable" :headers="headers">
+            <CDataTable apiResource="/archivoclinico/archivero" ref="dataTable" :headers="headers" autoSearch>
                 <template #actions="{ item }">
                     <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions>
                 </template>

@@ -19,4 +19,5 @@ class Colordigito extends ModelBase
                 ];
             });
     }
+
 }

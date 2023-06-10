@@ -2,10 +2,14 @@
 
 namespace Modules\ArchivoClinico\Http\Controllers;
 
+use App\SIGH\Models\Maestra\EstadoCama;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\ArchivoClinico\Models\Archivero;
 use Modules\ArchivoClinico\Models\Colordigito;
+use Modules\ArchivoClinico\Models\EstadoBusquedaHC;
+use Modules\ArchivoClinico\Models\Gestion;
 
 class CommonController extends Controller
 {
@@ -26,5 +30,68 @@ class CommonController extends Controller
         $meta['digitos'] = Colordigito::displaySelect();
 
         return response()->json($meta);
+    }
+
+
+    private function getFiltersCitaAsignada()
+    {
+        $meta['digitos'] = Colordigito::displaySelect();
+        $meta['estados'] = EstadoBusquedaHC::displaySelect();
+
+        return response()->json($meta);
+    }
+
+    private function getDigitosAsignados()
+    {
+        $userId = auth()->user()->IdEmpleado;
+        $archivero = Archivero::with('digitos_asignados')->where('empleado_id', $userId)->first();
+        if (!$archivero) {
+            throw new \Exception("No tienes digitos asignados", 1);
+        }
+        $digitos_id = $archivero->digitos_asignados->pluck('id');
+        return response()->json($digitos_id);
+    }
+
+    public function getGestionArchivos()
+    {
+        $userId = auth()->user()->IdEmpleado;
+        $gestion = Gestion::where('empleado_id', $userId)->aperturado()->first();
+        if (!$gestion) {
+            throw new \Exception("No tiene gestion aperturada", 1);
+        }
+        return response()->json($gestion);
+    }
+
+    public function abrir_gestion()
+    {
+        $userId = auth()->user()->IdEmpleado;
+        $gestion = Gestion::where('empleado_id', $userId)->aperturado()->first();
+        if ($gestion) {
+            throw new \Exception("Ya tiene gestion aperturada, actualiza la pagina", 1);
+        }
+
+        $data = [
+            'fecha_apertura' => now(),
+            'estado' => 'A',
+            'empleado_id' => $userId,
+        ];
+
+        $record = Gestion::create($data);
+        return response()->json($record, 201);
+    }
+
+    public function cerrar_gestion()
+    {
+        $user_id = auth()->user()->IdEmpleado;
+        $gestion = Gestion::where('empleado_id', $user_id)->aperturado()->first();
+        if (!$gestion) {
+            throw new \Exception("No tiene gestion aperturada", 1);
+        }
+        $archivero = Archivero::where('empleado_id', $user_id)->first();
+        $gestion->fecha_cierre = now();
+        $gestion->estado = 'C';
+        $gestion->docs_procesados = $archivero->citas_asignadas()->count();
+        $gestion->save();
+        return response()->json('Ok', 200);
     }
 }

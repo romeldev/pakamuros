@@ -9,5 +9,11 @@ export default {
             to: { name: "archivo.archivero" },
             clave: "SalaOp",
         },
+        {
+            icon: "mdi-text-box-check-outline",
+            title: "Citas Asignadas",
+            to: { name: "archivo.cita-asignada" },
+            clave: "SalaOp",
+        },
     ],
 };

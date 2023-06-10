@@ -1,0 +1,208 @@
+<template>
+    <v-card elevation="0">
+        <v-card-subtitle>
+            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="Citas Asignadas"
+                @click:search="$refs.dataTable.getRecords()" filter crud>
+                <template #crud>
+                    <v-col cols="auto">
+                        <v-spacer></v-spacer>
+                        <v-btn v-if="!haveGestion" color="primary" small outlined @click="abrir_gestion"
+                            :loading="form.busy">
+                            <v-icon left>mdi-plus</v-icon>
+                            APERTURAR GESTIÓN
+                        </v-btn>
+                        <v-btn v-else color="error" small outlined @click="cerrar_gestion" :loading="form.busy">
+                            <v-icon left>mdi-minus</v-icon>
+                            CERRAR GESTIÓN
+                        </v-btn>
+                    </v-col>
+                </template>
+                <template #body.append>
+                    <v-row>
+                        <v-col cols="12" md="4">
+                            <v-select :items="meta['digitos']" dense hide-details="auto" label="Digitos"
+                                v-model="form.digitos_id" clearable outlined multiple>
+                                <template #selection="{ item }">
+                                    <v-chip v-if="item !== null" :style="`background-color:${item.color}`" small>
+                                        <div style="background-color:white; border-radius: 10px;">
+                                            <strong class="px-1">{{ item.text }}</strong>
+                                        </div>
+                                    </v-chip>
+                                </template>
+                                <template #item="{ item }">
+                                    <v-list-item-content>
+                                        <v-list-item-title :style="`background-color:${item.color}`">
+                                            <input type="checkbox" :value="item.value" v-model="form.digitos_id"
+                                                style="height: 1rem!important; width: 1rem!important;">
+                                            <v-chip small>
+                                                <strong>{{ item.text }}</strong>
+                                            </v-chip>
+                                        </v-list-item-title>
+                                    </v-list-item-content>
+                                </template>
+                            </v-select>
+                        </v-col>
+                    </v-row>
+                </template>
+            </CDataFilter>
+        </v-card-subtitle>
+        <v-card-text>
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" sortBy="fecha_cita">
+                <template #estado_busqueda="{ item }">
+                    <v-chip x-small :color="item.estado_color">{{ item.estado_busqueda }}</v-chip>
+                </template>
+                <template #actions="{ item }">
+                    <v-menu bottom offset-y v-if="haveGestion">
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small :loading="form.busy">
+                                ACCIONES
+                                <v-icon right>
+                                    mdi-arrow-down-drop-circle-outline
+                                </v-icon></v-btn>
+                        </template>
+                        <v-list dense>
+                            <template v-for="(row, index) in meta['estados']">
+                                <v-list-item @click="update(item, row.value)" :key="index">
+                                    <v-list-item-title>
+                                        <v-icon left x-small :color="row.color"> mdi-alert-decagram </v-icon>
+                                        {{ row.text }}
+                                    </v-list-item-title>
+                                </v-list-item>
+                            </template>
+                        </v-list>
+                    </v-menu>
+                </template>
+            </CDataTable>
+        </v-card-text>
+    </v-card>
+</template>
+
+<script>
+import { stringify } from 'query-string';
+import { mapActions } from "vuex";
+export default {
+    props: {
+        permissions: {
+            type: String,
+            default: "wh.tags",
+        },
+        apiUrl: {
+            type: String,
+            default: "/archivoclinico/cita-asignada",
+        },
+    },
+    data: () => ({
+        meta: [],
+        form: new Form({
+            digitos_id: [],
+            gestion_id: null,
+        }),
+        headers: [
+            { text: 'N°Cuenta', value: 'atencion_cuenta_id' },
+            { text: 'H.C', value: 'hc' },
+            { text: 'Digito', value: 'digito_hc' },
+            { text: 'Servicio', value: 'servicio', 'sortable': true },
+            { text: 'Paciente', value: 'paciente' },
+            { text: 'Archivador', value: 'empleado', 'sortable': true },
+            { text: 'F.Cita', value: 'fecha_cita', 'width': '10rem', 'sortable': true },
+            { text: 'Estado', value: 'estado_busqueda', 'width': '10rem', 'sortable': true },
+            { text: 'F.Actualización', value: 'updated_at', 'width': '15rem' },
+            { text: 'Acciones', value: 'actions', sortable: false, "width": "10rem" },
+        ],
+    }),
+    computed: {
+        haveGestion() {
+            return this.form.gestion_id !== null;
+        }
+    },
+    async created() {
+        this.form.busy = true;
+        await this.fetchDigitosAsignados();
+        await this.getMetas();
+        await this.fetchGestionArchivos();
+        this.getRecords();
+        this.form.busy = false;
+        this.connectSocket();
+    },
+    beforeDestroy() {
+        Echo.leave("archivo-clinico");
+    },
+    methods: {
+        ...mapActions({
+            fetchCommon: "archivo/config/FETCH_TO_COMMON",
+        }),
+        getRecords() {
+            this.$refs.dataTable.getRecords();
+        },
+        async getMetas() {
+            let { data } = await this.fetchCommon('getFiltersCitaAsignada');
+            this.meta = data;
+        },
+        async fetchDigitosAsignados() {
+            try {
+                let { data } = await this.fetchCommon('getDigitosAsignados');
+                this.form.digitos_id = data;
+            } catch (error) {
+                console.log(error);
+            }
+        },
+        async fetchGestionArchivos() {
+            try {
+                let { data } = await this.fetchCommon('getGestionArchivos');
+                this.form.gestion_id = data.id;
+            } catch (error) {
+                console.log(error);
+            }
+        },
+        async abrir_gestion() {
+            try {
+                this.form.busy = true;
+                let { data } = await this.fetchCommon('abrir_gestion');
+                this.form.gestion_id = data.id;
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async cerrar_gestion() {
+            try {
+                this.form.busy = true;
+                await this.fetchCommon('cerrar_gestion');
+                this.form.gestion_id = null;
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async update(item, estadoId) {
+            item.estado_busqueda_id = estadoId;
+            item.gestion_id = this.form.gestion_id;
+            let form = new Form(item);
+            this.form.busy = true;
+            try {
+                let { data } = await form.req(this.apiUrl, 'edit');
+            } catch (error) {
+                this.$toast('error', error)
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        connectSocket() {
+            Echo.private('archivoclinico').listen(".citaasignada", (e) => {
+                this.displayEvent(e);
+            });
+        },
+        displayEvent({ citaAsignada, action, digitoId }) {
+            if (this.form.digitos_id.length === 0 || !this.form.digitos_id.includes(digitoId)) return;
+            switch (action) {
+                case "create":
+                    this.$refs.dataTable?.records.push(citaAsignada)
+                    break;
+                case "update":
+                    this.$refs.dataTable?.deepUpdate(citaAsignada);
+                    break;
+                default:
+                    break;
+            }
+        }
+    },
+};
+</script>

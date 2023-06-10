@@ -1,9 +1,9 @@
 <template>
     <v-row>
         <v-col cols="12">
-            <v-data-table dense :headers="headerComputed" :items="records" :loading="loading"
-                loading-text="Cargando..." @click:row="$emit('click:row', $event)" @dblclick:row="dblclick"
-                class="elevation-1" :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true">
+            <v-data-table dense :headers="headerComputed" :items="records" :loading="loading" loading-text="Cargando..."
+                @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-1"
+                :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true" :sort-by="sortBy" :sort-desc="sortDesc">
                 <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item }">
                     <slot :name="head.value" :item="item">{{ item[head.value] }}</slot>
 
@@ -11,9 +11,8 @@
             </v-data-table>
         </v-col>
         <v-col cols="2">
-            <v-select v-model="pagination.per_page" :items="pagesOpts" outlined dense hide-details
-                :disabled="loading" style="width: 8rem !important" label="Items por pagina"
-                @change="handlePageSizeChange"></v-select>
+            <v-select v-model="pagination.per_page" :items="pagesOpts" outlined dense hide-details :disabled="loading"
+                style="width: 8rem !important" label="Items por pagina" @change="handlePageSizeChange"></v-select>
         </v-col>
         <v-col cols="10">
             <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="5"
@@ -43,6 +42,18 @@ export default {
             type: Boolean,
             default: false,
         },
+        autoSearch: {
+            type: Boolean,
+            default: false,
+        },
+        sortBy:{
+            type: String/Array,
+            default: null,
+        },
+        sortDesc:{
+            type: Boolean/Array,
+            default: null,
+        }
     },
     data: () => ({
         loading: false,
@@ -85,14 +96,17 @@ export default {
         },
         filtersComp() {
             let temp = this.filters;
-            if (temp) {
-                //convert array attributes to string
-                Object.keys(temp).forEach((key) => {
-                    if (Array.isArray(temp[key])) {
-                        temp[key] = temp[key].join(',');
-                    }
-                });
+            if (temp?.constructor?.name === 'Form'){
+                temp = temp.data();
             }
+            // if (temp) {
+            //     //convert array attributes to string
+            //     Object.keys(temp).forEach((key) => {
+            //         if (Array.isArray(temp[key])) {
+            //             temp[key] = temp[key].join(',');
+            //         }
+            //     });
+            // }
 
             return {
                 ...temp,
@@ -100,13 +114,15 @@ export default {
             }
         }
     },
-    watch:{
-        loading(val){
+    watch: {
+        loading(val) {
             this.$emit('update:busy', val);
         }
     },
     created() {
-        this.getRecords();
+        if (this.autoSearch) {
+            this.getRecords();
+        }
     },
     methods: {
         handlePageChange(page) {
@@ -136,10 +152,10 @@ export default {
                     this.loading = false;
                 })
         },
-        download(){
+        download() {
             //download csv
             this.loading = true;
-            let apiResource = this.apiResource+'/download';
+            let apiResource = this.apiResource + '/download';
             axios
                 .get(apiResource, {
                     params: this.filtersComp,
@@ -162,6 +178,15 @@ export default {
         },
         dblclick(row) {
             this.$emit('dblclick:row', row);
+        },
+        deepUpdate(item) {
+            //update item in records array in deep reactive way
+            let index = this.records.find((record) => record.id === item.id);
+            console.log(index);
+            if (index >= 0) {
+                this.$set(this.records, index, item);
+                this.$forceUpdate();
+            }
         },
     },
 
