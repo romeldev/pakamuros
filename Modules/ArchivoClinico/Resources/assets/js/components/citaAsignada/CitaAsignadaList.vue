@@ -213,18 +213,20 @@ export default {
             switch (action) {
                 case "create":
                     this.$refs.dataTable?.records.push(citaAsignada)
+                    this.$toast('success', 'Se asigno una nueva cita con N° Cuenta: ' + citaAsignada.atencion_cuenta_id);
                     break;
                 case "update":
                     let index = this.$refs.dataTable?.records.findIndex((item) => item.id === citaAsignada.id);
                     if (index !== -1) {
                         this.$refs.dataTable?.records.splice(index, 1, citaAsignada);
+                        this.$toast('warning', 'Se actualizo una cita con N° Cuenta: ' + citaAsignada.atencion_cuenta_id);
                         // this.$set(this.records, index, item);
                     }
                     break;
                 default:
                     break;
             }
-        }
+        },
     },
 };
 </script>
