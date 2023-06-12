@@ -179,15 +179,6 @@ export default {
         dblclick(row) {
             this.$emit('dblclick:row', row);
         },
-        deepUpdate(item) {
-            //update item in records array in deep reactive way
-            let index = this.records.find((record) => record.id === item.id);
-            console.log(index);
-            if (index >= 0) {
-                this.$set(this.records, index, item);
-                this.$forceUpdate();
-            }
-        },
     },
 
 }

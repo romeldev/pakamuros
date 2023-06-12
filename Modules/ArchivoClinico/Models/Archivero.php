@@ -11,7 +11,8 @@ class Archivero extends ModelBase
     protected $table = 'arch_archiveros';
 
     protected $fillable = [
-        "empleado_id"
+        "empleado_id",
+        "observaciones"
     ];
 
     public $casts = [

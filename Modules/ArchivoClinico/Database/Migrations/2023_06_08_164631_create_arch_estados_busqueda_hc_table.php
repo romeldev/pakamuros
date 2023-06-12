@@ -23,7 +23,7 @@ class CreateArchEstadosBusquedaHcTable extends Migration
         DB::table('arch_estados_busqueda_hc')->insert([
             ['nombre' => 'Pendiente', 'color' => 'warning'],
             ['nombre' => 'Encontrado', 'color' => 'success'],
-            ['nombre' => 'No Encontrado', 'color' => 'danger'],
+            ['nombre' => 'No Encontrado', 'color' => 'error'],
             ['nombre' => 'En Proceso', 'color' => 'primary'],
         ]);
     }

@@ -34,8 +34,7 @@ class CitaAsignadaController extends Controller
         $callback($citaAsignada, 'empleado_id', auth()->user()->IdEmpleado);
         $callback($citaAsignada, 'gestion_id');
         $citaAsignada->save();
-        $citaAsig = CitaAsignada::first();
-        event(new CitaAsignadaEvent($citaAsig,'update'));
+        event(new CitaAsignadaEvent($citaAsignada,'update'));
         return response()->json($citaAsignada, 200);
     }
 

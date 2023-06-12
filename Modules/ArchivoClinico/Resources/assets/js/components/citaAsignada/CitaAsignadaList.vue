@@ -19,6 +19,10 @@
                 </template>
                 <template #body.append>
                     <v-row>
+                        <div class="col-md-2 col-lg-2">
+                            <SearchPaciente @selected="handlePaciente($event)" @cleared="clearCuenta"
+                                @input:changed="handlerChangeCuenta"></SearchPaciente>
+                        </div>
                         <v-col cols="12" md="4">
                             <v-select :items="meta['digitos']" dense hide-details="auto" label="Digitos"
                                 v-model="form.digitos_id" clearable outlined multiple>
@@ -96,6 +100,7 @@ export default {
         form: new Form({
             digitos_id: [],
             gestion_id: null,
+            hc: null,
         }),
         headers: [
             { text: 'N°Cuenta', value: 'atencion_cuenta_id' },
@@ -117,9 +122,9 @@ export default {
     },
     async created() {
         this.form.busy = true;
-        await this.fetchDigitosAsignados();
+        // await this.fetchDigitosAsignados();
         await this.getMetas();
-        await this.fetchGestionArchivos();
+        // await this.fetchGestionArchivos();
         this.getRecords();
         this.form.busy = false;
         this.connectSocket();
@@ -134,26 +139,39 @@ export default {
         getRecords() {
             this.$refs.dataTable.getRecords();
         },
+        handlePaciente(data) {
+            this.form.hc = data.NroHistoriaClinica;
+        },
+        handlerChangeCuenta(data) {
+            this.form.hc = data.NroHistoriaClinica;
+        },
+        clearCuenta() {
+            this.form.hc = null;
+        },
         async getMetas() {
-            let { data } = await this.fetchCommon('getFiltersCitaAsignada');
+            let { data } = await this.fetchCommon('getMetaCitaAsignadaList');
+            this.form.digitos_id = data.digitos_asignados || [];
+            this.form.gestion_id = data.gestion?.id || null;
+            delete(data.digitos_asignados);
+            delete(data.gestion);
             this.meta = data;
         },
-        async fetchDigitosAsignados() {
-            try {
-                let { data } = await this.fetchCommon('getDigitosAsignados');
-                this.form.digitos_id = data;
-            } catch (error) {
-                console.log(error);
-            }
-        },
-        async fetchGestionArchivos() {
-            try {
-                let { data } = await this.fetchCommon('getGestionArchivos');
-                this.form.gestion_id = data.id;
-            } catch (error) {
-                console.log(error);
-            }
-        },
+        // async fetchDigitosAsignados() {
+        //     try {
+        //         let { data } = await this.fetchCommon('getDigitosAsignados');
+        //         this.form.digitos_id = data;
+        //     } catch (error) {
+        //         console.log(error);
+        //     }
+        // },
+        // async fetchGestionArchivos() {
+        //     try {
+        //         let { data } = await this.fetchCommon('getGestionArchivos');
+        //         this.form.gestion_id = data.id;
+        //     } catch (error) {
+        //         console.log(error);
+        //     }
+        // },
         async abrir_gestion() {
             try {
                 this.form.busy = true;
@@ -191,13 +209,17 @@ export default {
             });
         },
         displayEvent({ citaAsignada, action, digitoId }) {
-            if (this.form.digitos_id.length === 0 || !this.form.digitos_id.includes(digitoId)) return;
+            if (this.form.digitos_id.length > 0 && !this.form.digitos_id.includes(digitoId)) return;
             switch (action) {
                 case "create":
                     this.$refs.dataTable?.records.push(citaAsignada)
                     break;
                 case "update":
-                    this.$refs.dataTable?.deepUpdate(citaAsignada);
+                    let index = this.$refs.dataTable?.records.findIndex((item) => item.id === citaAsignada.id);
+                    if (index !== -1) {
+                        this.$refs.dataTable?.records.splice(index, 1, citaAsignada);
+                        // this.$set(this.records, index, item);
+                    }
                     break;
                 default:
                     break;

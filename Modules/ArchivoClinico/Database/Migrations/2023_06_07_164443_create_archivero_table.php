@@ -16,6 +16,7 @@ class CreateArchiveroTable extends Migration
         Schema::create('arch_archiveros', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('empleado_id')->unique();
+            $table->string('observaciones', 500)->nullable();
             $table->timestamps();
         });
     }

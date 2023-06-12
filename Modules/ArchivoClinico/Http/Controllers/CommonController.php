@@ -32,6 +32,20 @@ class CommonController extends Controller
         return response()->json($meta);
     }
 
+    private function getMetaCitaAsignadaList(){
+        $meta['digitos'] = Colordigito::displaySelect();
+        $meta['estados'] = EstadoBusquedaHC::displaySelect();
+        //DIGITOS ASIGNADOS
+        $userId = auth()->user()->IdEmpleado;
+        $archivero = Archivero::with('digitos_asignados')->where('empleado_id', $userId)->first();
+        if ($archivero){
+            $meta['digitos_asignados'] = $archivero->digitos_asignados->pluck('id');
+        }
+        //GESTION ABIERTA
+        $meta['gestion'] = Gestion::where('empleado_id', $userId)->aperturado()->first();
+        return response()->json($meta);
+    }
+
 
     private function getFiltersCitaAsignada()
     {

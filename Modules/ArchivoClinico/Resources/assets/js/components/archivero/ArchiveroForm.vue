@@ -33,6 +33,12 @@
                         </template>
                     </v-select>
                 </v-col>
+                <v-col cols="12">
+                    <v-textarea dense hide-details="auto" label="Observaciones" v-model="form.observaciones"
+                        :error-messages="form.errors.get('observaciones')" :clearable="!readonly" :readonly="readonly"
+                        outlined>
+                    </v-textarea>
+                </v-col>
                 <!-- <v-col cols="12">
                     <CSlimDataTable :items="servicios_id" :respHeaders="respHeaders" @removed="rmSrv">
                         <template slot="text" slot-scope="{ item }">
@@ -60,6 +66,7 @@ export default {
             id: null,
             empleado_id: null,
             digitos_id: [],
+            observaciones: null,
             servicios_id: [],
         }),
         respHeaders: [
