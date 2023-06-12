@@ -118,6 +118,7 @@ export default {
     },
     methods: {
         handlePageChange(page) {
+            this.pagination.page = page;
             this.pagination.current_page = page;
             this.getRecords();
         },
