@@ -1,19 +1,19 @@
 export default {
     icon: "img-archivador",
-    clave: "CQ",
+    clave: "KA",
     title: "Archivo Clínico",
     items: [
         {
             icon: "mdi-text-box-check-outline",
             title: "Asignación de HC",
             to: { name: "archivo.archivero" },
-            clave: "SalaOp",
+            clave: "Archivero",
         },
         {
             icon: "mdi-text-box-check-outline",
             title: "Citas Asignadas",
             to: { name: "archivo.cita-asignada" },
-            clave: "SalaOp",
+            clave: "MovimientoHistoria",
         },
     ],
 };
