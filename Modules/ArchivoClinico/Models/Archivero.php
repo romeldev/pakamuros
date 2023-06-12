@@ -39,7 +39,7 @@ class Archivero extends ModelBase
 
     public function digitos_asignados()
     {
-        return $this->belongsToMany(ColorDigito::class, 'arch_archivero_colordigito');
+        return $this->belongsToMany(Colordigito::class, 'arch_archivero_colordigito');
     }
 
     public function citas_asignadas()
