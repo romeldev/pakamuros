@@ -64,7 +64,7 @@ class CitaAsignada extends ModelBase
     }
 
     public function estadoBusqueda(){
-        return $this->belongsTo(EstadoBusquedaHc::class, 'estado_busqueda_id');
+        return $this->belongsTo(EstadoBusquedaHC::class, 'estado_busqueda_id');
     }
 
     public function gestion(){
