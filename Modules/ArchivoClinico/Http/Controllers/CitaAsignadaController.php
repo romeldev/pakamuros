@@ -27,7 +27,7 @@ class CitaAsignadaController extends Controller
     public function store(Request $request){
         $d_init = $request->fecha_inicial;
         $d_end = $request->fecha_final;
-        $citas = Cita::with('paciente')->whereDate('fecha_cita', '>=', $d_init)->whereDate('fecha_cita', '<=', $d_end)->get();
+        $citas = Cita::with('paciente')->whereDate('Fecha', '>=', $d_init)->whereDate('Fecha', '<=', $d_end)->get();
         foreach ($citas as $cita) {
             $citaAsig = CitaAsignada::NewFromCita($cita);
             event(new CitaAsignadaEvent($citaAsig));
