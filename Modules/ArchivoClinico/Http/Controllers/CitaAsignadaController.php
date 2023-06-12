@@ -1,0 +1,49 @@
+<?php
+
+namespace Modules\ArchivoClinico\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\ArchivoClinico\Events\CitaAsignadaEvent;
+use Modules\ArchivoClinico\Models\CitaAsignada as BaseModel;
+use Modules\ArchivoClinico\Http\Resources\CitaAsignadaRes;
+use Modules\ArchivoClinico\Models\CitaAsignada;
+
+class CitaAsignadaController extends Controller
+{
+    public function index(Request $request)
+    {
+        $records = $this->getData($request)->paginate();
+        return CitaAsignadaRes::collection($records);
+    }
+
+    public function show(BaseModel $archivero)
+    {
+        $record = new CitaAsignadaRes($archivero);
+        return response()->json($record, 200);
+    }
+
+    public function update(Request $request, BaseModel $citaAsignada)
+    {
+        $citaAsignada->estado_busqueda_id = $request->estado_busqueda_id;
+        $callback = function (&$data, $needle, $value = null) use ($request) {
+            if (!isset($data->$needle)) {
+                $data->$needle = $value ?? $request->$needle;
+            }
+        };
+        $callback($citaAsignada, 'empleado_id', auth()->user()->IdEmpleado);
+        $callback($citaAsignada, 'gestion_id');
+        $citaAsignada->save();
+        event(new CitaAsignadaEvent($citaAsignada,'update'));
+        return response()->json($citaAsignada, 200);
+    }
+
+    private function getData($request)
+    {
+        $query = BaseModel::with(['empleado', 'digito', 'estadoBusqueda','empleado']);
+        isset($request->digitos_id) && $query->whereHas('digito', function ($q) use ($request) {
+            $q->whereIn('id', $request->digitos_id);
+        });
+        return $query;
+    }
+}

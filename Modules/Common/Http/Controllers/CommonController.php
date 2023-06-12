@@ -181,6 +181,27 @@ class CommonController extends Controller
         return response()->json("No se encontró la atención", 422);
     }
 
+    private function getEmpleado(Request $request)
+    {
+        if (!(isset($request->nroCuenta) || isset($request->atencion_id))) {
+            throw new \Exception("nroCuenta or atencion_id param not found", 1);
+        }
+        $query = Atencion::with([
+            'paciente', 'medico.empleado', 'fuenteFinanciamiento_sgh',
+            'datosAdicionales.SeguroSis', 'tipoServicio', 'facturacionCuentasAtencion'
+        ]);
+        isset($request->nroCuenta) && $query->where('IdCuentaAtencion', $request->nroCuenta);
+        isset($request->atencion_id) && $query->where('IdAtencion', $request->atencion_id);
+        $atencion = $query->first();
+        if ($atencion) {
+            $paciente = $atencion->paciente;
+            $meta['atencion'] = new CFullAtencionResource($atencion);
+            $meta['paciente'] = new PacienteResource($paciente);
+            return response()->json($meta);
+        }
+        return response()->json("No se encontró la atención", 422);
+    }
+
     private function getAtencionesFullData(Request $request)
     {
         if (!(isset($request->nroCuenta) || isset($request->atencion_id))) {

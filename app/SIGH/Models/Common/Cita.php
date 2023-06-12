@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
+use App\Models\Paciente;
 
 class Cita extends ModelSIGH {
 
@@ -42,7 +43,7 @@ class Cita extends ModelSIGH {
         'IdProgramacion' => 'integer',
         'IdProducto' => 'integer',
     ];
-    
+
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
@@ -56,5 +57,9 @@ class Cita extends ModelSIGH {
     public function servicio()
     {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio');
+    }
+
+    public function paciente(){
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
     }
 }

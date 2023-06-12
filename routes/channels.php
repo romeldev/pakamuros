@@ -23,6 +23,12 @@ Broadcast::channel('laboratorio', function ($user) {
     }
 });
 
+Broadcast::channel('archivoclinico', function ($user) {
+    if (auth()->check()) {
+        return $user->datos();
+    }
+});
+
 Broadcast::channel('emergencia', function ($user) {
     if (auth()->check()) {
         return $user->datos();
