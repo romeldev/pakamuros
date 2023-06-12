@@ -37,8 +37,10 @@ class CitaAsignadaJob implements ShouldQueue
     {
         try {
             $cita = Cita::with('paciente')->find($this->IdCita);
-            $citaAsig = CitaAsignada::NewFromCita($cita);
-            event(new CitaAsignadaEvent($citaAsig));
+            if ($cita){
+                $citaAsig = CitaAsignada::NewFromCita($cita);
+                event(new CitaAsignadaEvent($citaAsig));
+            }
 
         } catch (\Exception $e)
         {
