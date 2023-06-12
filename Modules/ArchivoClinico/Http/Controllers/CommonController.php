@@ -33,8 +33,11 @@ class CommonController extends Controller
     }
 
     private function getMetaCitaAsignadaList(){
+        $archiveros = Archivero::get();
+        $userIdS = $archiveros->pluck('empleado_id');
         $meta['digitos'] = Colordigito::displaySelect();
         $meta['estados'] = EstadoBusquedaHC::displaySelect();
+        $meta['archiveros'] = User::Activo()->whereIn('IdEmpleado', $userIdS)->DisplaySelect();
         //DIGITOS ASIGNADOS
         $userId = auth()->user()->IdEmpleado;
         $archivero = Archivero::with('digitos_asignados')->where('empleado_id', $userId)->first();

@@ -23,6 +23,18 @@
                             <SearchPaciente @selected="handlePaciente($event)" @cleared="clearCuenta"
                                 @input:changed="handlerChangeCuenta"></SearchPaciente>
                         </div>
+                        <div class="col-md-2 col-lg-2">
+                            <v-text-field dense hide-details="auto" clearable type="date" label="Fecha Cita" v-model="form.fecha_cita" outlined>
+                            </v-text-field>
+                        </div>
+                        <div class="col-md-2 col-lg-2">
+                            <v-select dense hide-details="auto" clearable type="date" label="Estado" v-model="form.estado_id" outlined :items="meta['estados']">
+                            </v-select>
+                        </div>
+                        <div class="col-md-2 col-lg-2">
+                            <v-select dense hide-details="auto" clearable type="date" label="Archivador" v-model="form.empleado_id" outlined :items="meta['archiveros']">
+                            </v-select>
+                        </div>
                         <v-col cols="12" md="4">
                             <v-select :items="meta['digitos']" dense hide-details="auto" label="Digitos"
                                 v-model="form.digitos_id" clearable outlined multiple>
@@ -100,14 +112,17 @@ export default {
         form: new Form({
             digitos_id: [],
             gestion_id: null,
+            fecha_cita: Moment().format("YYYY-MM-DD"),
             hc: null,
+            estado_id: null,
+            empleado_id: null,
         }),
         headers: [
-            { text: 'N°Cuenta', value: 'atencion_cuenta_id' },
-            { text: 'H.C', value: 'hc' },
-            { text: 'Digito', value: 'digito_hc' },
+            { text: 'N°Cuenta', value: 'atencion_cuenta_id', 'sortable': true },
+            { text: 'H.C', value: 'hc', 'sortable': true  },
+            { text: 'Digito', value: 'digito_hc', 'sortable': true  },
             { text: 'Servicio', value: 'servicio', 'sortable': true },
-            { text: 'Paciente', value: 'paciente' },
+            { text: 'Paciente', value: 'paciente', 'sortable': true  },
             { text: 'Archivador', value: 'empleado', 'sortable': true },
             { text: 'F.Cita', value: 'fecha_cita', 'width': '10rem', 'sortable': true },
             { text: 'Estado', value: 'estado_busqueda', 'width': '10rem', 'sortable': true },

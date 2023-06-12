@@ -44,6 +44,10 @@ class CitaAsignadaController extends Controller
         isset($request->digitos_id) && $query->whereHas('digito', function ($q) use ($request) {
             $q->whereIn('id', $request->digitos_id);
         });
+        isset($request->hc) && $query->where('hc', $request->hc);
+        isset($request->fecha_cita) && $query->whereDate('fecha_cita', $request->fecha_cita);
+        isset($request->estado_id) && $query->where('estado_busqueda_id', $request->estado_id);
+        isset($request->empleado_id) && $query->where('empleado_id', $request->empleado_id);
         return $query;
     }
 }
