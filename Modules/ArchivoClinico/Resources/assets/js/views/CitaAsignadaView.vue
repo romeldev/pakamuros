@@ -7,7 +7,8 @@
 
 <script>
 import CitaAsignadaList from "@moduleArchivo/components/citaAsignada/CitaAsignadaList.vue";
-import CitaAsignadaForm from "@moduleArchivo/components/citaAsignada/CitaAsignadaForm.vue";
+// import CitaAsignadaForm from "@moduleArchivo/components/citaAsignada/CitaAsignadaForm.vue";
+import CitaAsignadaForm from "@moduleArchivo/components/citaAsignada/CitaAsignadaRegenerar.vue";
 export default {
     components: {
         CitaAsignadaList,

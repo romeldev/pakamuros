@@ -2,6 +2,7 @@
 
 namespace Modules\ArchivoClinico\Http\Controllers;
 
+use App\SIGH\Models\Common\Cita;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\ArchivoClinico\Events\CitaAsignadaEvent;
@@ -23,6 +24,18 @@ class CitaAsignadaController extends Controller
         return response()->json($record, 200);
     }
 
+    public function store(Request $request){
+        $d_init = $request->fecha_inicial;
+        $d_end = $request->fecha_final;
+        $citas = Cita::with('paciente')->whereBetween('Fecha', [$d_init, $d_end])->get();
+        foreach ($citas as $cita) {
+            $citaAsig = CitaAsignada::NewFromCita($cita);
+            event(new CitaAsignadaEvent($citaAsig));
+        }
+        auditStore("CitasAsignadas", "CREAR", 0, "Citas asignadas regeneradas desde $d_init hasta $d_end");
+        return response()->json("Ok", 200);
+    }
+
     public function update(Request $request, BaseModel $citaAsignada)
     {
         $citaAsignada->estado_busqueda_id = $request->estado_busqueda_id;
@@ -34,6 +47,7 @@ class CitaAsignadaController extends Controller
         $callback($citaAsignada, 'empleado_id', auth()->user()->IdEmpleado);
         $callback($citaAsignada, 'gestion_id');
         $citaAsignada->save();
+        auditStore("CitasAsignadas", "ACTUALIZAR", $citaAsignada->id, "Nuevo Estado: $citaAsignada->estado_busqueda_id");
         event(new CitaAsignadaEvent($citaAsignada, 'update'));
         return response()->json($citaAsignada, 200);
     }

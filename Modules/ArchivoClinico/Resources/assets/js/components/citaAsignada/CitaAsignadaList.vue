@@ -6,6 +6,11 @@
                 <template #crud>
                     <v-col cols="auto">
                         <v-spacer></v-spacer>
+                        <v-btn color="success" small outlined @click="$emit('click:crud')"
+                            :loading="form.busy">
+                            <v-icon left>mdi-plus</v-icon>
+                            REGENERAR CITAS
+                        </v-btn>
                         <v-btn v-if="!haveGestion" color="primary" small outlined @click="abrir_gestion"
                             :loading="form.busy">
                             <v-icon left>mdi-plus</v-icon>
@@ -24,15 +29,18 @@
                                 @input:changed="handlerChangeCuenta"></SearchPaciente>
                         </div>
                         <div class="col-md-2 col-lg-2">
-                            <v-text-field dense hide-details="auto" clearable type="date" label="Fecha Cita" v-model="form.fecha_cita" outlined>
+                            <v-text-field dense hide-details="auto" clearable type="date" label="Fecha Cita"
+                                v-model="form.fecha_cita" outlined>
                             </v-text-field>
                         </div>
                         <div class="col-md-2 col-lg-2">
-                            <v-select dense hide-details="auto" clearable type="date" label="Estado" v-model="form.estado_id" outlined :items="meta['estados']">
+                            <v-select dense hide-details="auto" clearable type="date" label="Estado"
+                                v-model="form.estado_id" outlined :items="meta['estados']">
                             </v-select>
                         </div>
                         <div class="col-md-2 col-lg-2">
-                            <v-select dense hide-details="auto" clearable type="date" label="Archivador" v-model="form.empleado_id" outlined :items="meta['archiveros']">
+                            <v-select dense hide-details="auto" clearable type="date" label="Archivador"
+                                v-model="form.empleado_id" outlined :items="meta['archiveros']">
                             </v-select>
                         </div>
                         <v-col cols="12" md="4">
@@ -63,7 +71,8 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" sortBy="fecha_cita" sort-desc>
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" sortBy="fecha_cita"
+                sort-desc>
                 <template #estado_busqueda="{ item }">
                     <v-chip x-small :color="item.estado_color">{{ item.estado_busqueda }}</v-chip>
                 </template>
@@ -119,10 +128,10 @@ export default {
         }),
         headers: [
             { text: 'N°Cuenta', value: 'atencion_cuenta_id', 'sortable': true },
-            { text: 'H.C', value: 'hc', 'sortable': true  },
-            { text: 'Digito', value: 'digito_hc', 'sortable': true  },
+            { text: 'H.C', value: 'hc', 'sortable': true },
+            { text: 'Digito', value: 'digito_hc', 'sortable': true },
             { text: 'Servicio', value: 'servicio', 'sortable': true },
-            { text: 'Paciente', value: 'paciente', 'sortable': true  },
+            { text: 'Paciente', value: 'paciente', 'sortable': true },
             { text: 'Archivador', value: 'empleado', 'sortable': true },
             { text: 'F.Cita', value: 'fecha_cita', 'width': '10rem', 'sortable': true },
             { text: 'Estado', value: 'estado_busqueda', 'width': '10rem', 'sortable': true },
@@ -167,8 +176,8 @@ export default {
             let { data } = await this.fetchCommon('getMetaCitaAsignadaList');
             this.form.digitos_id = data.digitos_asignados || [];
             this.form.gestion_id = data.gestion?.id || null;
-            delete(data.digitos_asignados);
-            delete(data.gestion);
+            delete (data.digitos_asignados);
+            delete (data.gestion);
             this.meta = data;
         },
         // async fetchDigitosAsignados() {
