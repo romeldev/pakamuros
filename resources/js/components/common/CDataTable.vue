@@ -96,17 +96,9 @@ export default {
         },
         filtersComp() {
             let temp = this.filters;
-            if (temp?.constructor?.name === 'Form'){
+            if (temp?.originalData){
                 temp = temp.data();
             }
-            // if (temp) {
-            //     //convert array attributes to string
-            //     Object.keys(temp).forEach((key) => {
-            //         if (Array.isArray(temp[key])) {
-            //             temp[key] = temp[key].join(',');
-            //         }
-            //     });
-            // }
 
             return {
                 ...temp,
