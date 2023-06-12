@@ -320,12 +320,12 @@ class Atencion extends ModelSIGH {
 
     public function camaIngreso()
     {
-        return $this->belongsTo(Cama::class, 'IdCamaIngreso', 'IdCama');
+        return $this->belongsTo(Cama::class, 'IdCamaIngreso', 'IdCama')->withDefault();
     }
 
     public function camaEgreso()
     {
-        return $this->belongsTo(Cama::class, 'IdCamaEgreso', 'IdCama');
+        return $this->belongsTo(Cama::class, 'IdCamaEgreso', 'IdCama')->withDefault();
     }
 
     public function visitas()
@@ -473,6 +473,18 @@ class Atencion extends ModelSIGH {
     public function estancias(): HasMany
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function calTiempoEstancia($format='hours')
+    {
+        $horaFinal = $this->FechaHoraEgreso?? now();
+        $horaInicial = $this->FechaHoraIngreso;
+
+        if($format=='hours'){
+            return $horaFinal->diffInHours($horaInicial);
+        }else {
+            dd('formato no soportado');
+        }
     }
 
     public function ultimaEstancia()

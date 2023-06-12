@@ -257,17 +257,18 @@
 
         <v-card-actions>
             <v-btn  v-if="tieneAlta" outlined color="emergencia" @click="generateHistoria()">
-                <v-icon left>mdi-printer</v-icon>
-                Historia Emergencia
+                <v-icon left>mdi-file-account-outline</v-icon>
+                HISTORIA
             </v-btn>
-            <!-- <v-btn  v-if="tieneAlta">
-                <v-icon left>mdi-printer</v-icon>
-                Papeleta Alta
+            <v-btn  v-if="tieneAlta" outlined color="success" @click="generatePapeleta()">
+                <v-icon left>mdi-file-document-arrow-right-outline</v-icon>
+                PAPELETA
             </v-btn>
-            <v-btn v-if="tieneAlta">
-                <v-icon left>mdi-printer</v-icon>
-                Epicrisis
-            </v-btn> -->
+            <v-btn  v-if="tieneAlta" outlined color="orange" @click="generateEpicrisis()">
+                <v-icon left>mdi-file-replace-outline</v-icon>
+                EPICRISIS
+            </v-btn>
+
             <v-spacer></v-spacer>
             <v-btn color="success" v-if="!tieneAlta" @click="onSave()"
                 :loading="saving"
@@ -556,7 +557,17 @@ export default {
         },
 
         generateHistoria(item) {
-            const url = `/emergencia/admisiones/${this.atencion.IdAtencion}/historia2`
+            const url = `/emergencia/atenciones/${this.atencion.IdAtencion}/historia`
+            window.open(url,'_blank');
+        },
+
+        generatePapeleta(item) {
+            const url = `/emergencia/atenciones/${this.atencion.IdAtencion}/papeleta`
+            window.open(url,'_blank');
+        },
+
+        generateEpicrisis(item) {
+            const url = `/emergencia/atenciones/${this.atencion.IdAtencion}/epicrisis`
             window.open(url,'_blank');
         },
     }

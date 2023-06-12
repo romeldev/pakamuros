@@ -349,6 +349,45 @@ class AtencionController extends Controller
         }
     }
 
+    public function historia(Request $request, Atencion $atencion)
+    {
+        $viewHeader = view('emergencia::reports.common.header')->render();
+        $view = view('emergencia::reports.atencion.historia', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function papeleta(Atencion $atencion)
+    {
+        $viewHeader = view('emergencia::reports.common.header')->render();
+        $view = view('emergencia::reports.atencion.papeleta', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function epicrisis(Atencion $atencion)
+    {
+        $viewHeader = view('emergencia::reports.common.header')->render();
+        $view = view('emergencia::reports.atencion.epicrisis', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
     public function generaEpicrisis(Atencion $atencion)
     {
         $viewHeader = view('emergencia::reports.epicrisis.header')->render();
