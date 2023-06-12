@@ -34,13 +34,14 @@ class CitaAsignadaController extends Controller
         $callback($citaAsignada, 'empleado_id', auth()->user()->IdEmpleado);
         $callback($citaAsignada, 'gestion_id');
         $citaAsignada->save();
-        event(new CitaAsignadaEvent($citaAsignada,'update'));
+        event(new CitaAsignadaEvent($citaAsignada, 'update'));
         return response()->json($citaAsignada, 200);
     }
 
     private function getData($request)
     {
-        $query = BaseModel::with(['empleado', 'digito', 'estadoBusqueda','empleado']);
+        $query = BaseModel::with(['empleado', 'digito', 'estadoBusqueda', 'empleado'])
+            ->orderBy('fecha_cita', 'desc')->orderBy('hora_cita', 'desc');
         isset($request->digitos_id) && $query->whereHas('digito', function ($q) use ($request) {
             $q->whereIn('id', $request->digitos_id);
         });

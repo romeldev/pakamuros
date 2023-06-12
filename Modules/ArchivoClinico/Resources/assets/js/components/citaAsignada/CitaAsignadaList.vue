@@ -63,7 +63,7 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" sortBy="fecha_cita">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" sortBy="fecha_cita" sort-desc>
                 <template #estado_busqueda="{ item }">
                     <v-chip x-small :color="item.estado_color">{{ item.estado_busqueda }}</v-chip>
                 </template>
