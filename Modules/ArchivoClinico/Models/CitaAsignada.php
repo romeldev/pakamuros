@@ -74,6 +74,10 @@ class CitaAsignada extends ModelBase
     //convert cita into citaAsignada
     public static function NewFromCita(Cita $cita): CitaAsignada
     {
+        $citaAsignada = CitaAsignada::where('cita_id', $cita->IdCita)->first();
+        if ($citaAsignada) {
+            return $citaAsignada;
+        }
         $citaAsignada = new CitaAsignada();
         $citaAsignada->cita_id              = $cita->IdCita;
         $citaAsignada->atencion_id          = $cita->IdAtencion;

@@ -36,13 +36,12 @@ class CitaAsignadaJob implements ShouldQueue
     public function handle()
     {
         try {
-            $citaAsig = CitaAsignada::where('cita_id', $this->IdCita)->first();
-            if (!$citaAsig) {
-                $cita = Cita::with('paciente')->find($this->IdCita);
-                $citaAsig = CitaAsignada::NewFromCita($cita);
-            }
+            $cita = Cita::with('paciente')->find($this->IdCita);
+            $citaAsig = CitaAsignada::NewFromCita($cita);
             event(new CitaAsignadaEvent($citaAsig));
-        } catch (\Exception $e) {
+
+        } catch (\Exception $e)
+        {
             $this->failed($e);
         }
     }
