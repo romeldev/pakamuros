@@ -234,7 +234,7 @@ export default {
         },
         displayEvent({ citaAsignada, action, digitoId }) {
             if (this.form.digitos_id.length > 0 && !this.form.digitos_id.includes(digitoId)) return;
-            if (this.form.fecha_cita && this.form.fecha_cita !== Moment(citaAsignada.fecha_cita).format("YYYY-MM-DD")) return;
+            if (this.form.fecha_cita && this.form.fecha_cita !== citaAsignada.fecha_cita_db) return;
             if (this.form.estado_id && this.form.estado_id !== citaAsignada.estado_busqueda_id) return;
             if (this.form.empleado_id && this.form.empleado_id !== citaAsignada.empleado_id) return;
             switch (action) {

@@ -29,6 +29,7 @@ class CitaAsignadaRes extends JsonResource
             "estado_busqueda"           => $this->estadoBusqueda->nombre,
             "estado_color"              => $this->estadoBusqueda->color,
             "fecha_cita"                => dateFormat($this->fecha_cita->format('d-m-Y').' '.$this->hora_cita, 'd-m-Y H:i'),
+            "fecha_cita_db"             => $this->fecha_cita->format('Y-m-d'),
             "updated_at"                => $this->updated_at->format('Y-m-d H:i:s'),
         ];
     }
