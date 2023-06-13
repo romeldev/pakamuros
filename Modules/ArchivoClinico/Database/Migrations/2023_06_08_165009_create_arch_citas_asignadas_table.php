@@ -27,6 +27,7 @@ class CreateArchCitasAsignadasTable extends Migration
             $table->string('digito_hc',2);
             $table->foreignId('estado_busqueda_id')->constrained('arch_estados_busqueda_hc')->default(1);
             $table->foreignId('gestion_id')->nullable()->constrained('arch_gestiones');
+            $table->foreignId('motivo_hc_no_ubicada_id')->nullable()->constrained('arch_motivos_hc_no_ubicada');
             $table->string('observacion')->nullable();
             $table->dateTime('fecha_cita');
             $table->time('hora_cita');

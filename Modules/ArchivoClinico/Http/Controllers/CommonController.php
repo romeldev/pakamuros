@@ -10,6 +10,7 @@ use Modules\ArchivoClinico\Models\Archivero;
 use Modules\ArchivoClinico\Models\Colordigito;
 use Modules\ArchivoClinico\Models\EstadoBusquedaHC;
 use Modules\ArchivoClinico\Models\Gestion;
+use Modules\ArchivoClinico\Models\MotivoHCNoUbicada;
 
 class CommonController extends Controller
 {
@@ -32,6 +33,13 @@ class CommonController extends Controller
         return response()->json($meta);
     }
 
+    private function getMotivosHCNoEncontrada()
+    {
+        $meta['motivos'] = MotivoHCNoUbicada::DisplaySelect();
+
+        return response()->json($meta);
+    }
+
     private function getMetaCitaAsignadaList(){
         $archiveros = Archivero::get();
         $userIdS = $archiveros->pluck('empleado_id');
@@ -47,26 +55,6 @@ class CommonController extends Controller
         //GESTION ABIERTA
         $meta['gestion'] = Gestion::where('empleado_id', $userId)->aperturado()->first();
         return response()->json($meta);
-    }
-
-
-    private function getFiltersCitaAsignada()
-    {
-        $meta['digitos'] = Colordigito::displaySelect();
-        $meta['estados'] = EstadoBusquedaHC::displaySelect();
-
-        return response()->json($meta);
-    }
-
-    private function getDigitosAsignados()
-    {
-        $userId = auth()->user()->IdEmpleado;
-        $archivero = Archivero::with('digitos_asignados')->where('empleado_id', $userId)->first();
-        if (!$archivero) {
-            throw new \Exception("No tienes digitos asignados", 1);
-        }
-        $digitos_id = $archivero->digitos_asignados->pluck('id');
-        return response()->json($digitos_id);
     }
 
     public function getGestionArchivos()

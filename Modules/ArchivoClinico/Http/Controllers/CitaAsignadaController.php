@@ -9,6 +9,7 @@ use Modules\ArchivoClinico\Events\CitaAsignadaEvent;
 use Modules\ArchivoClinico\Models\CitaAsignada as BaseModel;
 use Modules\ArchivoClinico\Http\Resources\CitaAsignadaRes;
 use Modules\ArchivoClinico\Models\CitaAsignada;
+use Modules\ArchivoClinico\Models\MotivoHCNoUbicada;
 
 class CitaAsignadaController extends Controller
 {
@@ -38,6 +39,7 @@ class CitaAsignadaController extends Controller
 
     public function update(Request $request, BaseModel $citaAsignada)
     {
+        $json = ['estado' => $citaAsignada->estado_busqueda_id];
         $citaAsignada->estado_busqueda_id = $request->estado_busqueda_id;
         $callback = function (&$data, $needle, $value = null) use ($request) {
             if (!isset($data->$needle)) {
@@ -46,8 +48,14 @@ class CitaAsignadaController extends Controller
         };
         $callback($citaAsignada, 'empleado_id', auth()->user()->IdEmpleado);
         $callback($citaAsignada, 'gestion_id');
+        if ($request->estado_busqueda_id === 3) {
+            $citaAsignada->motivo_hc_no_ubicada_id = $request->motivo_hc_no_ubicada_id;
+            $json['motivo'] = $citaAsignada->motivo_hc_no_ubicada_id;
+        } else {
+            $citaAsignada->motivo_hc_no_ubicada_id = null;
+        }
         $citaAsignada->save();
-        auditStore("CitasAsignadas", "ACTUALIZAR", $citaAsignada->id, "Nuevo Estado: $citaAsignada->estado_busqueda_id");
+        auditStore("CitasAsignadas", "ACTUALIZAR", $citaAsignada->id, json_encode($json));
         event(new CitaAsignadaEvent($citaAsignada, 'update'));
         return response()->json($citaAsignada, 200);
     }
@@ -64,5 +72,12 @@ class CitaAsignadaController extends Controller
         isset($request->estado_id) && $query->where('estado_busqueda_id', $request->estado_id);
         isset($request->empleado_id) && $query->where('empleado_id', $request->empleado_id);
         return $query;
+    }
+
+    public function motivoStore(Request $request){
+        $userId = auth()->user()->IdEmpleado;
+        $request->merge(['empleado_id' => $userId]);
+        $store = MotivoHCNoUbicada::create($request->all());
+        return response()->json("Ok", 200);
     }
 }

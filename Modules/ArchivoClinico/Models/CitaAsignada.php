@@ -15,20 +15,21 @@ class CitaAsignada extends ModelBase
     protected $table = 'arch_citas_asignadas';
 
     public $casts = [
-        'cita_id'           => 'integer',
-        'atencion_id'       => 'integer',
-        'paciente_id'       => 'integer',
-        'medico_id'         => 'integer',
-        'especialidad_id'   => 'integer',
-        'servicio_id'       => 'integer',
-        'hc'                => 'integer',
-        'empleado_id'       => 'integer',
-        'estado_busqueda_id'=> 'integer',
-        'gestion_id'        => 'integer',
-        'digito_hc'         => 'string',
-        'observacion'       => 'string',
-        'fecha_cita'        => 'date',
-        'hora_cita'         => 'time',
+        'cita_id'                       => 'integer',
+        'atencion_id'                   => 'integer',
+        'paciente_id'                   => 'integer',
+        'medico_id'                     => 'integer',
+        'especialidad_id'               => 'integer',
+        'servicio_id'                   => 'integer',
+        'hc'                            => 'integer',
+        'empleado_id'                   => 'integer',
+        'estado_busqueda_id'            => 'integer',
+        'gestion_id'                    => 'integer',
+        'motivo_hc_no_ubicada_id'    => 'integer',
+        'digito_hc'                     => 'string',
+        'observacion'                   => 'string',
+        'fecha_cita'                    => 'date',
+        'hora_cita'                     => 'time',
     ];
 
     public function digito(){
@@ -69,6 +70,10 @@ class CitaAsignada extends ModelBase
 
     public function gestion(){
         return $this->belongsTo(Gestion::class, 'gestion_id');
+    }
+
+    public function motivoHcNoUbicada(){
+        return $this->belongsTo(MotivoHCNoUbicada::class, 'motivo_hc_no_ubicada_id');
     }
 
     //convert cita into citaAsignada

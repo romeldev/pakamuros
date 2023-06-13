@@ -6,8 +6,7 @@
                 <template #crud>
                     <v-col cols="auto">
                         <v-spacer></v-spacer>
-                        <v-btn color="success" small outlined @click="$emit('click:crud')"
-                            :loading="form.busy">
+                        <v-btn color="success" small outlined @click="$emit('click:crud')" :loading="form.busy">
                             <v-icon left>mdi-plus</v-icon>
                             REGENERAR CITAS
                         </v-btn>
@@ -34,13 +33,13 @@
                             </v-text-field>
                         </div>
                         <div class="col-md-2 col-lg-2">
-                            <v-select dense hide-details="auto" clearable type="date" label="Estado"
-                                v-model="form.estado_id" outlined :items="meta['estados']">
+                            <v-select dense hide-details="auto" clearable label="Estado" v-model="form.estado_id" outlined
+                                :items="meta['estados']">
                             </v-select>
                         </div>
                         <div class="col-md-2 col-lg-2">
-                            <v-select dense hide-details="auto" clearable type="date" label="Archivador"
-                                v-model="form.empleado_id" outlined :items="meta['archiveros']">
+                            <v-select dense hide-details="auto" clearable label="Archivador" v-model="form.empleado_id"
+                                outlined :items="meta['archiveros']">
                             </v-select>
                         </div>
                         <v-col cols="12" md="4">
@@ -87,7 +86,8 @@
                         </template>
                         <v-list dense>
                             <template v-for="(row, index) in meta['estados']">
-                                <v-list-item @click="update(item, row.value)" :key="index">
+                                <v-list-item @click="update(item, row.value)" :key="index"
+                                    v-if="item.estado_busqueda_id !== row.value">
                                     <v-list-item-title>
                                         <v-icon left x-small :color="row.color"> mdi-alert-decagram </v-icon>
                                         {{ row.text }}
@@ -98,14 +98,18 @@
                     </v-menu>
                 </template>
             </CDataTable>
+            <CitaAsignadaMotivoSelect ref="motivoForm"></CitaAsignadaMotivoSelect>
         </v-card-text>
     </v-card>
 </template>
 
 <script>
-import { stringify } from 'query-string';
+import CitaAsignadaMotivoSelect from "./CitaAsignadaMotivoSelect";
 import { mapActions } from "vuex";
 export default {
+    components: {
+        CitaAsignadaMotivoSelect,
+    },
     props: {
         permissions: {
             type: String,
@@ -133,10 +137,11 @@ export default {
             { text: 'Servicio', value: 'servicio', 'sortable': true },
             { text: 'Paciente', value: 'paciente', 'sortable': true },
             { text: 'Archivador', value: 'empleado', 'sortable': true },
-            { text: 'F.Cita', value: 'fecha_cita', 'width': '10rem', 'sortable': true },
-            { text: 'Estado', value: 'estado_busqueda', 'width': '10rem', 'sortable': true },
-            { text: 'F.Actualización', value: 'updated_at', 'width': '15rem' },
-            { text: 'Acciones', value: 'actions', sortable: false, "width": "10rem" },
+            { text: 'F.Cita', value: 'fecha_cita', 'sortable': true },
+            { text: 'Obs.', value: 'motivoHcNoUbicada', 'sortable': true },
+            { text: 'Estado', value: 'estado_busqueda', 'sortable': true },
+            { text: 'F.Actualización', value: 'updated_at' },
+            { text: 'Acciones', value: 'actions', sortable: false},
         ],
     }),
     computed: {
@@ -180,22 +185,6 @@ export default {
             delete (data.gestion);
             this.meta = data;
         },
-        // async fetchDigitosAsignados() {
-        //     try {
-        //         let { data } = await this.fetchCommon('getDigitosAsignados');
-        //         this.form.digitos_id = data;
-        //     } catch (error) {
-        //         console.log(error);
-        //     }
-        // },
-        // async fetchGestionArchivos() {
-        //     try {
-        //         let { data } = await this.fetchCommon('getGestionArchivos');
-        //         this.form.gestion_id = data.id;
-        //     } catch (error) {
-        //         console.log(error);
-        //     }
-        // },
         async abrir_gestion() {
             try {
                 this.form.busy = true;
@@ -215,9 +204,14 @@ export default {
             }
         },
         async update(item, estadoId) {
-            item.estado_busqueda_id = estadoId;
-            item.gestion_id = this.form.gestion_id;
             let form = new Form(item);
+            if (estadoId === 3) {
+                let motivo_id = await this.$refs.motivoForm.openForm();
+                if (motivo_id === null) return;
+                form.motivo_hc_no_ubicada_id = motivo_id;
+            }
+            form.estado_busqueda_id = estadoId;
+            form.gestion_id = this.form.gestion_id;
             this.form.busy = true;
             try {
                 let { data } = await form.req(this.apiUrl, 'edit');

@@ -17,6 +17,7 @@ Route::prefix('archivoclinico')->group(function() {
     Route::get('common', 'CommonController@index');
     Route::resource('archivero', ArchiveroController::class);
     Route::resource('cita-asignada', CitaAsignadaController::class);
+    Route::post('cita-asignada/motivo', 'CitaAsignadaController@motivoStore');
     // Route::group(['prefix' => 'archivero'], function () {
     //     Route::get('filter', 'ArchiveroController@filter');
     //     Route::get('', 'ArchiveroController@records');

@@ -28,6 +28,8 @@ class CitaAsignadaRes extends JsonResource
             "estado_busqueda_id"        => $this->estado_busqueda_id,
             "estado_busqueda"           => $this->estadoBusqueda->nombre,
             "estado_color"              => $this->estadoBusqueda->color,
+            "motivo_hc_no_ubicada_id"=> $this->motivo_hc_no_ubicada_id,
+            "motivoHcNoUbicada"      => optional($this->motivoHcNoUbicada)->descripcion,
             "fecha_cita"                => dateFormat($this->fecha_cita->format('d-m-Y').' '.$this->hora_cita, 'd-m-Y H:i'),
             "fecha_cita_db"             => $this->fecha_cita->format('Y-m-d'),
             "updated_at"                => $this->updated_at->format('Y-m-d H:i:s'),
