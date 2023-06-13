@@ -179,7 +179,7 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col sm="3">
-                    <v-text-field dense outlined hide-details="auto" type="time" label="TIEMPO OPERATORIO"
+                    <v-text-field dense outlined hide-details="auto" type="number" label="TIEMPO OPER. (Hrs)"
                         :error-messages="form.errors.get('tiempo_operatorio')"
                         v-model="form.tiempo_operatorio"></v-text-field>
                 </v-col>

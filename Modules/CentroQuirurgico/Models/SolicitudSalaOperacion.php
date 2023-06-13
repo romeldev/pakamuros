@@ -59,20 +59,30 @@ class SolicitudSalaOperacion extends Model
         'orden_hosp_id'   => 'integer',
     ];
 
+    // public function setTiempoOperatorioAttribute($value)
+    // {
+    //     //convert time to integer
+    //     $parts = explode(':', $value);
+    //     $value = (int) $parts[0] * 60 + (int) $parts[1];
+    //     $this->attributes['tiempo_operatorio'] = $value;
+    // }
+
+    // public function getTiempoOperatorioAttribute($value)
+    // {
+    //     //convert integer to time
+    //     $hours = floor($value / 60);
+    //     $minutes = ($value % 60);
+    //     return sprintf("%02d:%02d", $hours, $minutes);
+    // }
     public function setTiempoOperatorioAttribute($value)
     {
-        //convert time to integer
-        $parts = explode(':', $value);
-        $value = (int) $parts[0] * 60 + (int) $parts[1];
-        $this->attributes['tiempo_operatorio'] = $value;
+        //confer hours to minutes
+        $this->attributes['tiempo_operatorio'] = (float) $value * 60;
     }
 
     public function getTiempoOperatorioAttribute($value)
     {
-        //convert integer to time
-        $hours = floor($value / 60);
-        $minutes = ($value % 60);
-        return sprintf("%02d:%02d", $hours, $minutes);
+        return (float) $value / 60;
     }
 
     public function atencion()
