@@ -74,6 +74,10 @@ class CommonController extends Controller
         if ($gestion) {
             throw new \Exception("Ya tiene gestion aperturada, actualiza la pagina", 1);
         }
+        $archivero = Archivero::where('empleado_id', $userId)->first();
+        if (!$archivero) {
+            throw new \Exception("No tiene rol de archivero", 1);
+        }
 
         $data = [
             'fecha_apertura' => now(),
