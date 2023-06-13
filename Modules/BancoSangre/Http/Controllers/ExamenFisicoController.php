@@ -3,6 +3,7 @@
 namespace Modules\BancoSangre\Http\Controllers;
 
 use Illuminate\Routing\Controller;
+use Modules\BancoSangre\Events\SolicitudDonacionEvent;
 use Modules\BancoSangre\Http\Requests\ExamFisReq;
 use Modules\BancoSangre\Http\Resources\BSSolicitudResource;
 use Modules\BancoSangre\Models\ExamenFisico;
@@ -24,6 +25,7 @@ class ExamenFisicoController extends Controller
         $solicitud->save();
         $examenFisico->append('estadoexamenfisico_id');
         auditStore($examenFisico, 'Registrar', $examenFisico->id, null, false);
+        event(new SolicitudDonacionEvent($solicitud, 'examen-fisico'));
         return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(ExamFisReq $request, ExamenFisico $examen)
@@ -45,7 +47,7 @@ class ExamenFisicoController extends Controller
         auditStore($examen, 'Editar', $examen->id, null, false);
 
         $examen->append('estadoexamenfisico_id');
-
+        event(new SolicitudDonacionEvent($examen->solicitud, 'examen-fisico','actualizo'));
         return response()->json(new BSSolicitudResource($examen->solicitud));
     }
 }

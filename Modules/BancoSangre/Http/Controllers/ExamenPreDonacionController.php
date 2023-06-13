@@ -3,6 +3,7 @@
 namespace Modules\BancoSangre\Http\Controllers;
 
 use Illuminate\Routing\Controller;
+use Modules\BancoSangre\Events\SolicitudDonacionEvent;
 use Modules\BancoSangre\Http\Requests\ExamPreDonReq;
 use Modules\BancoSangre\Http\Resources\BSSolicitudResource;
 use Modules\BancoSangre\Models\ExamenFisico;
@@ -30,6 +31,7 @@ class ExamenPreDonacionController extends Controller
         }
         $detail = "DIFF: " . $request->diferido . " MOTIVO: " . $request->motivo_diferido;
         auditStore($examenPreDon, 'Registrar', $examenPreDon->id,  $detail, false);
+        event(new SolicitudDonacionEvent($solicitud, 'pre-donacion'));
         return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(ExamPreDonReq $request, ExamenPreDonacion $examen)
@@ -70,7 +72,7 @@ class ExamenPreDonacionController extends Controller
         }
         $detail = "DIFF: " . $request->diferido . " MOTIVO: " . $request->motivo_diferido;
         auditStore($examen, 'Editar', $examen->id, $detail, false);
-
+        event(new SolicitudDonacionEvent($solicitud, 'pre-donacion','actualizo'));
         return response()->json(new BSSolicitudResource($examen->solicitud));
     }
 }

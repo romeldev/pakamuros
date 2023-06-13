@@ -29,6 +29,12 @@ Broadcast::channel('archivoclinico', function ($user) {
     }
 });
 
+Broadcast::channel('bs', function ($user) {
+    if (auth()->check()) {
+        return $user->datos();
+    }
+});
+
 Broadcast::channel('emergencia', function ($user) {
     if (auth()->check()) {
         return $user->datos();

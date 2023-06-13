@@ -5,6 +5,7 @@ namespace Modules\BancoSangre\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\BancoSangre\Events\SolicitudDonacionEvent;
 use Modules\BancoSangre\Http\Resources\BSSolicitudResource;
 use Modules\BancoSangre\Models\ExamenFisico;
 use Modules\BancoSangre\Models\Respuestaencvf;
@@ -44,12 +45,12 @@ class CuestEntrevController extends Controller
             });
             $solicitud->especialista_validador_id = auth()->user()->IdEmpleado;
             $solicitud->save();
-
             DB::commit();
         } catch (\Exception $th) {
             DB::rollBack();
             return response()->json($th, 500);
         }
+        event(new SolicitudDonacionEvent($solicitud, 'cuestionario'));
         return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(Request $request, Solicitud $solicitud)
@@ -74,6 +75,7 @@ class CuestEntrevController extends Controller
             $respuestaEnc->save();
         });
 
+        event(new SolicitudDonacionEvent($solicitud, 'cuestionario','actualizo'));
         return response()->json(new BSSolicitudResource($solicitud));
     }
 }

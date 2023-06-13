@@ -24,7 +24,7 @@ class BSSolicitudListResource extends JsonResource
             "horaSolicitud"           => Carbon::parse($this->horaSolicitud)->format('H:i:s'),
             "codigoPostulante"        => $this->codigoPostulante,
             "estadoexamenfisico"      => $this->estadoExamenFisico,
-            "precalificacion"         => $this->precalificacion,
+            "precalificacion"         => $this->preCalificacion,
             "tipodonante_text"        => $this->tipodonante->nombre,
             "diferido"                => $this->diferido,
             "motivo_diferido"         => $this->motivo_diferido,

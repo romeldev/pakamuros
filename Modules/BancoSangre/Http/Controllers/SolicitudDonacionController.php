@@ -3,11 +3,10 @@
 namespace Modules\BancoSangre\Http\Controllers;
 
 use App\Helpers\PeriodoHelper;
-use Carbon\Carbon;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\BancoSangre\Events\SolicitudDonacionEvent;
 use Modules\BancoSangre\Http\Requests\SolicitudReq;
 use Modules\BancoSangre\Http\Resources\BSSolicitudListResource;
 use Modules\BancoSangre\Models\Postulante;
@@ -36,7 +35,7 @@ class SolicitudDonacionController extends Controller
     {
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
-        $query = Solicitud::with(['estadoexamenfisico','precalificacion'])
+        $query = Solicitud::with(['estadoExamenFisico','preCalificacion'])
             ->orderBy("fechaSolicitud", "DESC")
             ->orderBy("horaSolicitud", "DESC");
         $query = $query->whereBetween('fechaSolicitud', [$d_start, $d_end]);
@@ -67,6 +66,7 @@ class SolicitudDonacionController extends Controller
             DB::rollBack();
             return response()->json($th->getMessage(), 501);
         }
+        event(new SolicitudDonacionEvent($solicitud, 'registro'));
         return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(SolicitudReq $request, Solicitud $solicitud)
@@ -95,6 +95,7 @@ class SolicitudDonacionController extends Controller
             DB::rollBack();
             return response()->json($th->getMessage(), 501);
         }
+        event(new SolicitudDonacionEvent($solicitud, 'registro','actualizo'));
         return response()->json(new BSSolicitudResource($solicitud));
     }
 

@@ -159,7 +159,7 @@ export default {
         this.connectSocket();
     },
     beforeDestroy() {
-        Echo.leave("archivo-clinico");
+        Echo.leave("archivoclinico");
     },
     methods: {
         ...mapActions({
