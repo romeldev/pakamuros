@@ -6,6 +6,7 @@ use App\Helpers\PeriodoHelper;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\ArchivoClinico\Models\Archivero;
 use Modules\BancoSangre\Events\SolicitudDonacionEvent;
 use Modules\BancoSangre\Http\Requests\SolicitudReq;
 use Modules\BancoSangre\Http\Resources\BSSolicitudListResource;
@@ -112,5 +113,25 @@ class SolicitudDonacionController extends Controller
     public function show(Solicitud $solicitud)
     {
         return response()->json(new BSSolicitudResource($solicitud));
+    }
+
+    public function destroy(Solicitud $solicitud)
+    {
+        //delete relations
+        DB::beginTransaction();
+        try {
+            $solicitud->examenPreDonacion()->delete();
+            $solicitud->examenFisico()->delete();
+            $solicitud->respuestasExaminador()->delete();
+            $solicitud->respuestasEntrevistador()->delete();
+            $solicitud->delete();
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json($th->getMessage(), 501);
+        }
+        auditStore($solicitud, 'Elimino', $solicitud->id, null, false);
+        event(new SolicitudDonacionEvent($solicitud, 'registro','elimino'));
+        return response()->json('Ok');
     }
 }

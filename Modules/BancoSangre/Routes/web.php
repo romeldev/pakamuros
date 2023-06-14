@@ -28,6 +28,7 @@ Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
             Route::get('{solicitud}', 'SolicitudDonacionController@show');
             Route::post('/', 'SolicitudDonacionController@store');
             Route::put('/{solicitud}', 'SolicitudDonacionController@edit');
+            Route::delete('/{solicitud}', 'SolicitudDonacionController@destroy');
         });
         Route::prefix('examenfisico')->group(function () {
 
