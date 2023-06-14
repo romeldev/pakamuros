@@ -34,12 +34,12 @@
         </p>
         <p>Me ha informado de los riesgos, ventajas y beneficios del procedimiento;
 
-            @if (strlen($raw->complicaciones) > 0)
-                <span class="cqx_csnmt_dotted">{{ $raw->complicaciones }}
-                </span>
-            @elseif (count($raw->complicacionesMany) > 0)
+            @if (count($raw->complicacionesMany) > 0)
                 <span
                     class="cqx_csnmt_dotted">{{ $solicitud->complicacionesMany->map(function ($item) {return $item->descripcion;})->implode(', ') }}
+                </span>
+            @elseif (strlen($raw->complicaciones) > 0)
+                <span class="cqx_csnmt_dotted">{{ $raw->complicaciones }}
                 </span>
             @else
                 <span>{{ str_repeat('.', 418) }}
@@ -52,13 +52,13 @@
             </span>
         </p>
         <p> y se ha referido a las consecuencias de no tratamiento;
-            @if (strlen($raw->consecuencias_no_trat) > 0)
-                <span class="cqx_csnmt_dotted">{{ $raw->consecuencias_no_trat }}
+            @if (count($raw->consecuenciasNotratamiento) > 0)
+                <span class="cqx_csnmt_dotted">
+                    {{ $raw->consecuenciasNotratamiento->map(function ($item) {return $item->descripcion;})->implode(', ') }}
                 </span>
             @else
-            <span class="cqx_csnmt_dotted">
-                {{ $solicitud->consecuencias->map(function ($item) {return $item->descripcion;})->implode(', ') }}
-            </span>
+                <span class="cqx_csnmt_dotted">{{ $raw->consecuencias_no_trat }}
+                </span>
             @endif
         </p>
         <p>He realizado las preguntas que consideré oportunas, todas las cuales han sido absueltas y con respuestas que
