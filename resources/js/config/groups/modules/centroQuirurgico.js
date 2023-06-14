@@ -6,14 +6,14 @@ export default {
         {
             icon: "img-sala-de-operaciones",
             title: "Solic.Sala Operaciones",
-            to: { name: "CQ.salaOperaciones.solicitud" },
+            to: { name: "CQ.solicitudSOP" },
             clave: "SalaOp",
         },
         {
             icon: "img-programacion",
             title: "Programación SOP",
-            to: { name: "hospitalizacion.orden" },
-            clave: "KH.OH",
+            to: { name: "CQ.programacionSOP" },
+            clave: "PCM",
         },
     ],
 };

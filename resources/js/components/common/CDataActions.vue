@@ -45,8 +45,30 @@ export default {
             type: Boolean,
             default: false,
         },
-
-    }
+        permissions: {
+            type: String,
+        },
+    },
+    computed: {
+        hiddeWatchComp(){
+            if(this.permissions){
+                return !this.$can(this.permissions, "Consultar") && this.hiddeWatch;
+            }
+            return this.hiddeWatch;
+        },
+        hiddeEditComp(){
+            if(this.permissions){
+                return !this.$can(this.permissions, "Modificar") && this.hiddeEdit;
+            }
+            return this.hiddeEdit;
+        },
+        hiddeDeleteComp(){
+            if(this.permissions){
+                return !this.$can(this.permissions, "Eliminar") && this.hiddeDelete;
+            }
+            return this.hiddeDelete;
+        },
+    },
 }
 </script>
 
