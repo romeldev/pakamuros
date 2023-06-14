@@ -133,6 +133,7 @@ class Prueba extends Model
     {
         return $this->scopeOrdered($query)->get();
     }
+
     public function scopeParamRefDet($query)
     {
         return $query->select('IdPrueba', 'clave_p', 'val_ref_det', 'tiene_val_ref_det','Descripcion','Medida');

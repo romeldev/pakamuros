@@ -62,7 +62,7 @@ class CitaAsignadaController extends Controller
 
     private function getData($request)
     {
-        $query = BaseModel::with(['empleado', 'digito', 'estadoBusqueda', 'empleado'])
+        $query = BaseModel::with(['empleado', 'digito', 'estadoBusqueda', 'empleado','lastMovimiento.destino'])
             ->orderBy('fecha_cita', 'desc')->orderBy('hora_cita', 'desc');
         isset($request->digitos_id) && $query->whereHas('digito', function ($q) use ($request) {
             $q->whereIn('id', $request->digitos_id);
@@ -71,6 +71,7 @@ class CitaAsignadaController extends Controller
         isset($request->fecha_cita) && $query->whereDate('fecha_cita', $request->fecha_cita);
         isset($request->estado_id) && $query->where('estado_busqueda_id', $request->estado_id);
         isset($request->empleado_id) && $query->where('empleado_id', $request->empleado_id);
+        isset($request->servicio_id) && $query->where('servicio_id', $request->servicio_id);
         return $query;
     }
 

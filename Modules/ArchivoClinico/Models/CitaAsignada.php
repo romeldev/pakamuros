@@ -4,6 +4,7 @@ namespace Modules\ArchivoClinico\Models;
 
 use App\Models\Atencion;
 use App\Models\Especialidad;
+use App\Models\HistoriaClinica\MovimientoHistoriaClinica;
 use App\Models\ModelBase;
 use App\Models\Paciente;
 use App\Models\Servicio;
@@ -31,6 +32,14 @@ class CitaAsignada extends ModelBase
         'fecha_cita'                    => 'date',
         'hora_cita'                     => 'time',
     ];
+
+    public function getUbicacionAttribute()
+    {
+        if ($this->lastMovimiento){
+            return $this->lastMovimiento->destino->Nombre;
+        }
+        return null;
+    }
 
     public function digito(){
         return $this->belongsTo(Colordigito::class, 'digito_hc','digito');
@@ -74,6 +83,10 @@ class CitaAsignada extends ModelBase
 
     public function motivoHcNoUbicada(){
         return $this->belongsTo(MotivoHCNoUbicada::class, 'motivo_hc_no_ubicada_id');
+    }
+
+    public function lastMovimiento(){
+        return $this->hasOne(MovimientoHistoriaClinica::class, 'IdPaciente', 'paciente_id')->latest('FechaMovimiento');
     }
 
     //convert cita into citaAsignada

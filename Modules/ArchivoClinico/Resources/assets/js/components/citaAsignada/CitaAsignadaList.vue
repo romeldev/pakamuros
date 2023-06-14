@@ -28,14 +28,14 @@
                                 @input:changed="handlerChangeCuenta"></SearchPaciente>
                         </div>
                         <div class="col-md-2 col-lg-2">
-                            <v-text-field dense hide-details="auto" clearable type="date" label="Fecha Cita"
-                                v-model="form.fecha_cita" outlined>
-                            </v-text-field>
-                        </div>
-                        <div class="col-md-2 col-lg-2">
                             <v-select dense hide-details="auto" clearable label="Estado" v-model="form.estado_id" outlined
                                 :items="meta['estados']">
                             </v-select>
+                        </div>
+                        <div class="col-md-2 col-lg-2">
+                            <v-autocomplete dense hide-details="auto" clearable label="Servicio" v-model="form.servicio_id" outlined
+                                :items="servicios">
+                            </v-autocomplete>
                         </div>
                         <div class="col-md-2 col-lg-2">
                             <v-select dense hide-details="auto" clearable label="Archivador" v-model="form.empleado_id"
@@ -65,6 +65,11 @@
                                 </template>
                             </v-select>
                         </v-col>
+                        <div class="col-md-2 col-lg-2">
+                            <v-text-field dense hide-details="auto" clearable type="date" label="Fecha Cita"
+                                v-model="form.fecha_cita" outlined>
+                            </v-text-field>
+                        </div>
                     </v-row>
                 </template>
             </CDataFilter>
@@ -105,7 +110,7 @@
 
 <script>
 import CitaAsignadaMotivoSelect from "./CitaAsignadaMotivoSelect";
-import { mapActions } from "vuex";
+import { mapActions, mapState } from "vuex";
 export default {
     components: {
         CitaAsignadaMotivoSelect,
@@ -129,8 +134,10 @@ export default {
             hc: null,
             estado_id: null,
             empleado_id: null,
+            servicio_id: null,
         }),
         headers: [
+            { text: 'Ubicacion', value: 'ubicacion', 'sortable': true },
             { text: 'N°Cuenta', value: 'atencion_cuenta_id', 'sortable': true },
             { text: 'H.C', value: 'hc', 'sortable': true },
             { text: 'Digito', value: 'digito_hc', 'sortable': true },
@@ -145,9 +152,12 @@ export default {
         ],
     }),
     computed: {
+        ...mapState({
+            "servicios": (state) => state.repo.maestras.servicios,
+        }),
         haveGestion() {
             return this.form.gestion_id !== null;
-        }
+        },
     },
     async created() {
         this.form.busy = true;
