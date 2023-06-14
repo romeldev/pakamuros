@@ -27,7 +27,7 @@ class TriajeCe extends AtencionCe {
             $this->TriajeEdad = $atencion->EdadAnios;
         }
 
-        $this->TriajePresion = $request->PresionSistolica.'/'.$request->PresionDiastolica;
+        $this->TriajePresion = $request->Presion;
         $this->TriajeTalla = $request->Talla;
         $this->TriajeTemperatura = $request->Temperatura;
         $this->TriajePeso = $request->Peso;
@@ -35,14 +35,9 @@ class TriajeCe extends AtencionCe {
         $this->TriajeFrecRespiratoria = $request->FrecRespiratoria;
         $this->TriajeFrecCardiaca = $request->FrecCardiaca;
         $this->TriajeSaturacion = $request->SatO2;
-        // $this->TriajePerimCefalico = $request->TriajePerimCefalico;
-        // $this->TriajeOrigen = $request->TriajeOrigen;
-        // $this->TriajePerimAbdominal = $request->TriajePerimAbdominal;
-
         $this->TriajeIdUsuario = auth()->id();
         $this->save();
-        // dd('triaje', $this->toArray());
-
+        // dd('TriajeCe', $this->toArray());
         return $this;
     }
 
