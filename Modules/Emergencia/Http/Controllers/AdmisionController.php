@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Events\GenericEvent;
 use App\Services\Jasper;
+use App\Services\Procedure;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Negocios\AtencionAdmin;
 use Illuminate\Http\Request;
@@ -72,6 +73,8 @@ class AdmisionController extends Controller
 
     public function store(AdmisionRequest $request)
     {
+
+        Procedure::HomologarIdCuentaAtencion();
         DB::connection('sigh')->beginTransaction();
         try {
             $atencion = new AtencionAdmin();
@@ -90,7 +93,6 @@ class AdmisionController extends Controller
             return new AtencionResource($atencion);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
-            DB::connection('sigh')->select("EXEC HGJ_HOMOLOGAR_ID_CUENTA_ATENCION");
             return response()->json($e->getMessage(), 500);
         }
     }

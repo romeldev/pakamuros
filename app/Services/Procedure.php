@@ -33,6 +33,14 @@ class Procedure
 		return $data[0];
     }
 
+    public static function HomologarIdCuentaAtencion()
+    {
+        $query = "EXEC HGJ_HOMOLOGAR_ID_CUENTA_ATENCION;";
+		$data = self::DB()->statement($query);
+
+		return $data;
+    }
+
     public static function ValidarCodigoPrestacionHosp($FechaCreacion, $IdPaciente, $IdCuentaAtencion, $IdServicioPaciente, $idFuenteFinanciamiento, $IdUsuario, $IdUsuarioDespacho, $IdUsuarioAutoriza)
     {
         $query = "SET NOCOUNT ON;

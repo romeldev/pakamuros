@@ -59,20 +59,30 @@ class SolicitudSalaOperacion extends Model
         'orden_hosp_id'   => 'integer',
     ];
 
+    // public function setTiempoOperatorioAttribute($value)
+    // {
+    //     //convert time to integer
+    //     $parts = explode(':', $value);
+    //     $value = (int) $parts[0] * 60 + (int) $parts[1];
+    //     $this->attributes['tiempo_operatorio'] = $value;
+    // }
+
+    // public function getTiempoOperatorioAttribute($value)
+    // {
+    //     //convert integer to time
+    //     $hours = floor($value / 60);
+    //     $minutes = ($value % 60);
+    //     return sprintf("%02d:%02d", $hours, $minutes);
+    // }
     public function setTiempoOperatorioAttribute($value)
     {
-        //convert time to integer
-        $parts = explode(':', $value);
-        $value = (int) $parts[0] * 60 + (int) $parts[1];
-        $this->attributes['tiempo_operatorio'] = $value;
+        //confer hours to minutes
+        $this->attributes['tiempo_operatorio'] = (float) $value * 60;
     }
 
     public function getTiempoOperatorioAttribute($value)
     {
-        //convert integer to time
-        $hours = floor($value / 60);
-        $minutes = ($value % 60);
-        return sprintf("%02d:%02d", $hours, $minutes);
+        return (float) $value / 60;
     }
 
     public function atencion()
@@ -116,7 +126,7 @@ class SolicitudSalaOperacion extends Model
     {
         $database = $this->getConnection()->getDatabaseName();
         return $this->belongsToMany(FactCatalogoServicios::class, $database . '.dbo.cqx_tratamientos_alt_solicitud_sala_operacion', 'solicitud_id', 'producto_id')
-            ->withPivot('tipo','CodigoCIE10');
+            ->withPivot('tipo', 'CodigoCIE10');
     }
 
     public function intervencionesPivot()
@@ -129,9 +139,15 @@ class SolicitudSalaOperacion extends Model
         return $this->belongsTo(User::class, 'especialista_id');
     }
 
-    public function asistente()
+    // public function asistente()
+    // {
+    //     return $this->belongsTo(User::class, 'asistente_id');
+    // }
+
+    public function asistentes()
     {
-        return $this->belongsTo(User::class, 'asistente_id');
+        $database = $this->getConnection()->getDatabaseName();
+        return $this->belongsToMany(User::class, $database . '.dbo.cqx_asistente_solicitud_sala_operacion', 'solicitud_id', 'asistente_id');
     }
 
     public function tipo_edad()

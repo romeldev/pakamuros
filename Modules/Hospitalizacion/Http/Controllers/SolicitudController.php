@@ -38,7 +38,11 @@ class SolicitudController extends Controller
         ])
             ->withCount('solicitudesSalaOperacion')
             ->orderBy("fecha_hospitalizacion", "ASC");
-        $query = $query->whereBetween('fecha_hospitalizacion', [$d_start, $d_end]);
+        $query->whereBetween('fecha_hospitalizacion', [$d_start, $d_end]);
+        isset($request->paciente_id) && $query->where('paciente_id', $request->paciente_id);
+        isset($request->user_id) && $query->where('especialista_id', $request->user_id);
+        isset($request->srv_origen_id) && $query->where('servicio_id', $request->srv_origen_id);
+        isset($request->srv_dest_id) && $query->where('serv_dest_id', $request->srv_dest_id);
         return $query;
     }
     //store
@@ -62,7 +66,7 @@ class SolicitudController extends Controller
     public function update(HospSolicRequest $request, HospSolicitud $solicitud)
     {
         $user_id = auth()->user()->IdEmpleado;
-        $solicitud->especialista_id = $user_id;
+        // $solicitud->especialista_id = $user_id;
         $solicitud->servicio_id = $request->servicio_id;
         $solicitud->serv_dest_id = $request->serv_dest_id;
         $solicitud->fecha_hospitalizacion = $request->fecha_hospitalizacion;

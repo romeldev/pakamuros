@@ -5,7 +5,7 @@
         <template v-for="head in respHeaders" v-slot:[`item.${head.value}`]="{ item, index }">
             <slot :name="head.value" :item="item" :index="index">
                 <template v-if="head.value != 'actions'">
-                    {{ item[head.value] }}
+                    {{  item[head.value] }}
                 </template>
                 <template v-else>
                     <v-btn icon @click="removeItem(index)" small>

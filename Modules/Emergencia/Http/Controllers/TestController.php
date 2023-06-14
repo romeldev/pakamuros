@@ -19,6 +19,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
+use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Facturacion\OrdenServicio;

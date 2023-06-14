@@ -126,6 +126,10 @@ export default {
                 commit('SET_ATENCION', data)
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
+
+                commit('SET_RECETAS_FARM', data.RecetasFarm)
+                commit('SET_RECETAS_SERV', data.RecetasServ)
+                commit('SET_INTERCONSULTAS', data.Interconsultas)
             })
         },
 

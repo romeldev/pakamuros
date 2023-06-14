@@ -3,8 +3,10 @@
 namespace Modules\BancoSangre\Http\Controllers;
 
 use Illuminate\Routing\Controller;
+use Modules\BancoSangre\Events\SolicitudDonacionEvent;
 use Modules\BancoSangre\Http\Requests\ExamPreDonReq;
 use Modules\BancoSangre\Http\Resources\BSSolicitudResource;
+use Modules\BancoSangre\Models\ExamenFisico;
 use Modules\BancoSangre\Models\ExamenPreDonacion;
 use Modules\BancoSangre\Models\Solicitud;
 
@@ -14,8 +16,22 @@ class ExamenPreDonacionController extends Controller
     {
         $examenPreDon = new ExamenPreDonacion($request->all());
         $examenPreDon->save();
-        auditStore($examenPreDon, 'Registrar', $examenPreDon->id, null, false);
         $solicitud = Solicitud::findOrFail($request->solicitud_id);
+        $solicitud->diferido = $request->diferido;
+        $solicitud->motivo_diferido = $request->motivo_diferido;
+        $solicitud->save();
+        if ($request->acces_venoso_id){
+            $examFisico = $solicitud->examenFisico;
+            if (!$examFisico) {
+                $examFisico = new ExamenFisico();
+                $examFisico->solicitud_id = $solicitud->id;
+            }
+            $examFisico->acces_venoso_id = $request->acces_venoso_id;
+            $examFisico->save();
+        }
+        $detail = "DIFF: " . $request->diferido . " MOTIVO: " . $request->motivo_diferido;
+        auditStore($examenPreDon, 'Registrar', $examenPreDon->id,  $detail, false);
+        event(new SolicitudDonacionEvent($solicitud, 'pre-donacion'));
         return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(ExamPreDonReq $request, ExamenPreDonacion $examen)
@@ -38,10 +54,25 @@ class ExamenPreDonacionController extends Controller
         $examen->hemoglobina = $request->hemoglobina;
         $examen->hematocrito = $request->hematocrito;
         $examen->fenotipo_id = $request->fenotipo_id;
-        $examen->solicitud->save();
+        // $examen->solicitud->save();
         $examen->save();
-        auditStore($examen, 'Editar', $examen->id, null, false);
-
+        $solicitud = $examen->solicitud;
+        $solicitud->diferido = $request->diferido;
+        $solicitud->motivo_diferido = $request->motivo_diferido;
+        $solicitud->save();
+        //UPDATE ACCESO VENOSO IN EXAMEN FISICO
+        if ($request->acces_venoso_id){
+            $examFisico = $solicitud->examenFisico;
+            if (!$examFisico) {
+                $examFisico = new ExamenFisico();
+                $examFisico->solicitud_id = $solicitud->id;
+            }
+            $examFisico->acces_venoso_id = $request->acces_venoso_id;
+            $examFisico->save();
+        }
+        $detail = "DIFF: " . $request->diferido . " MOTIVO: " . $request->motivo_diferido;
+        auditStore($examen, 'Editar', $examen->id, $detail, false);
+        event(new SolicitudDonacionEvent($solicitud, 'pre-donacion','actualizo'));
         return response()->json(new BSSolicitudResource($examen->solicitud));
     }
 }

@@ -10,4 +10,8 @@ class FactCatalogoBienesInsumos extends Model
     protected $table = 'FactCatalogoBienesInsumos';
     protected $primaryKey = 'IdProducto';
     public $incrementing = false;
+
+    protected $casts = [
+        'Codigo' => 'string',
+    ];
 }

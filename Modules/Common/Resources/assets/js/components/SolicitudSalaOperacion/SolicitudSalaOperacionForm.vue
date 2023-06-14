@@ -149,8 +149,8 @@
                                 </v-alert>
                             </v-col>
                             <v-col cols="12">
-                                <v-textarea dense outlined hide-details="auto" label="COMPLICACIONES"
-                                    rows="4" v-model="form.complicaciones"
+                                <v-textarea dense outlined hide-details="auto" label="COMPLICACIONES" rows="4"
+                                    v-model="form.complicaciones"
                                     :error-messages="form.errors.get('complicaciones')"></v-textarea>
                             </v-col>
                             <v-col cols="12">
@@ -165,24 +165,33 @@
                     <v-autocomplete dense outlined hide-details="auto" label="CIRUJANO" v-model="form.especialista_id"
                         :items="meta.usuarios" :error-messages="form.errors.get('especialista_id')"></v-autocomplete>
                 </v-col>
-                <v-col sm="4">
-                    <v-autocomplete dense outlined hide-details="auto" label="ASISTENTE" v-model="form.asistente_id"
-                        :items="meta.usuarios" :error-messages="form.errors.get('asistente_id')"></v-autocomplete>
+                <v-col sm="8">
+                    <v-autocomplete dense outlined hide-details="auto" label="ASISTENTES" v-model="form.asistentes_ids"
+                        :items="meta.usuarios" :error-messages="form.errors.get('asistentes_ids')" multiple>
+                        <template v-slot:selection="{ item, index }">
+                            <span v-if="index === 0">
+                                {{ item.text }}
+                            </span>
+                            <span v-if="index === 1" class="ml-2 grey--text text-caption">
+                                (+{{ form.asistentes_ids.length - 1 }} otros)
+                            </span>
+                        </template>
+                    </v-autocomplete>
                 </v-col>
-                <v-col sm="4">
-                    <v-text-field dense outlined hide-details="auto" type="time" label="TIEMPO OPERATORIO"
+                <v-col sm="3">
+                    <v-text-field dense outlined hide-details="auto" type="number" label="TIEMPO OPER. (Hrs)"
                         :error-messages="form.errors.get('tiempo_operatorio')"
                         v-model="form.tiempo_operatorio"></v-text-field>
                 </v-col>
-                <v-col sm="4">
+                <v-col sm="3">
                     <v-text-field dense outlined hide-details="auto" label="HEMOGLOBINA" v-model="form.hemoglobina"
                         :error-messages="form.errors.get('hemoglobina')" :loading="loadingPacDetalle"></v-text-field>
                 </v-col>
-                <v-col sm="4">
+                <v-col sm="3">
                     <v-text-field dense outlined hide-details="auto" label="GRUPO SANGUINEO" v-model="form.grupo_sanguineo"
                         :error-messages="form.errors.get('grupo_sanguineo')" :loading="loadingPacDetalle"></v-text-field>
                 </v-col>
-                <v-col sm="4">
+                <v-col sm="3">
                     <v-text-field dense outlined hide-details="auto" label="FACTOR RH" v-model="form.factor_rh"
                         :error-messages="form.errors.get('factor_rh')" :loading="loadingPacDetalle"></v-text-field>
                 </v-col>
@@ -211,7 +220,7 @@ export default {
         icon: "mdi-clipboard-list",
         title: "SOLICITUD SALA OPERACIÓN",
         dialog: false,
-        dialogWidth: "60rem",
+        dialogWidth: "70rem",
         apiResource: "cq/salaoperacion/solicitud",
         metaService: "getMetaCRUDSolicitudSalaOpe", //si es null no hace request
         meta: [],
@@ -226,7 +235,7 @@ export default {
             atencion_id: null,
             paciente_id: null,
             especialista_id: null,
-            asistente_id: null,
+            asistentes_ids: [],
             servicio_id: null,
             tipo_edad_id: null,
             edad: null,

@@ -23,7 +23,9 @@ class Solicitud extends ModelBase
         "precalificacion_id",
         "tipodonante_id",
         "calificadonante_id",
-        "id_pacienteGalenhos"
+        "id_pacienteGalenhos",
+        "diferido",
+        "motivo_diferido",
     ];
 
     protected $casts = [
@@ -33,11 +35,13 @@ class Solicitud extends ModelBase
         'precalificacion_id' => 'integer',
         'estadoexamenfisico_id' => 'integer',
         'postulante_id' => 'integer',
+        'diferido' => 'boolean',
     ];
 
     public function getShowBtnsAttribute()
     {
         $btns = (object)['edit' => true, 'delete' => true];
+        return $btns;
         if ($this->id == 1) return $btns;
         if (auth()->check()) {
             $usr = auth()->user();
@@ -48,9 +52,19 @@ class Solicitud extends ModelBase
         return $btns;
     }
 
+    public function getCodigoPostulanteAttribute($value)
+    {
+        return str_pad($value, 7, '0', STR_PAD_LEFT);
+    }
+
+    public function getCodigoDonanteAttribute($value)
+    {
+        return str_pad($value, 7, '0', STR_PAD_LEFT);
+    }
+
     public function paciente()
     {
-        return $this->belongsTo(Paciente::class, 'id_pacienteGalenhos','IdPaciente');
+        return $this->belongsTo(Paciente::class, 'id_pacienteGalenhos', 'IdPaciente');
     }
 
     public function postulante()

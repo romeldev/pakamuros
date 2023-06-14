@@ -6,9 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Modules\Rehabilitacion\Http\Requests\SesionTerapiaEjecucionRequest;
+use Modules\Rehabilitacion\Http\Requests\SesionTerapiaEjecucionTerapia;
 use Modules\Rehabilitacion\Http\Resources\SesionTerapiaResource;
 use Modules\Rehabilitacion\Http\Requests\SesionTerapiaRequest;
 use Modules\Rehabilitacion\Http\Requests\SesionTerapiaSVRequest;
+use Modules\Rehabilitacion\Http\Requests\SesionTerapiaUpdateRequest;
 use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
 use Modules\Rehabilitacion\Http\Resources\TerapiaDetalleResource;
 use Modules\Rehabilitacion\Models\TerapiaDetalle;
@@ -93,20 +96,6 @@ class SesionTerapiaController extends Controller
         return new SesionTerapiaResource($sesionTerapia);
     }
 
-    public function update(SesionTerapiaRequest $request, SesionTerapia $sesionTerapia)
-    {
-        DB::connection()->beginTransaction();
-        try {
-            $sesionTerapia->saveData($request);
-            // return new SesionTerapiaResource($sesionTerapia);
-            DB::connection()->commit();
-            return new SesionTerapiaResource($sesionTerapia);
-        } catch (\Exception $e) {
-            DB::connection()->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
-    }
-
     public function destroy(SesionTerapia $sesionTerapia)
     {
         DB::connection()->beginTransaction();
@@ -136,7 +125,7 @@ class SesionTerapiaController extends Controller
         return $pdf->inline();
     }
 
-    public function storeSV(SesionTerapiaSVRequest $request)
+    public function storeTriaje(SesionTerapiaSVRequest $request)
     {
         DB::connection()->beginTransaction();
         try {
@@ -150,11 +139,48 @@ class SesionTerapiaController extends Controller
         }
     }
 
-    public function updateSV(SesionTerapiaSVRequest $request, SesionTerapia $sesionTerapia)
+    public function updateTriaje(SesionTerapiaSVRequest $request, SesionTerapia $sesionTerapia)
     {
         DB::connection()->beginTransaction();
         try {
             $sesionTerapia->saveSV($request);
+            // return new SesionTerapiaResource($sesionTerapia);
+            DB::connection()->commit();
+            return new SesionTerapiaResource($sesionTerapia);
+        } catch (\Exception $e) {
+            DB::connection()->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function storeEjecucion(SesionTerapiaEjecucionRequest $request, SesionTerapia $sesionTerapia)
+    {
+        DB::connection()->beginTransaction();
+        try {
+            $sesionTerapia->update([
+                'FechaEjecucion' => $request->FechaEjecucion,
+                'Comentario' => $request->Comentario,
+                'Estado' => SesionTerapia::ESTADO_EJECUTADO,
+                'IdEmpleado' => auth()->id(),
+            ]);
+            // return new SesionTerapiaResource($sesionTerapia);
+            DB::connection()->commit();
+            return new SesionTerapiaResource($sesionTerapia);
+        } catch (\Exception $e) {
+            DB::connection()->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function destroyEjecucion(SesionTerapia $sesionTerapia)
+    {
+        DB::connection()->beginTransaction();
+        try {
+            $sesionTerapia->update([
+                'Comentario' => null,
+                'Estado' => $sesionTerapia->SignosVitales? SesionTerapia::ESTADO_REGISTRADO: SesionTerapia::ESTADO_CANCELADO,
+                'IdEmpleado' => null,
+            ]);
             // return new SesionTerapiaResource($sesionTerapia);
             DB::connection()->commit();
             return new SesionTerapiaResource($sesionTerapia);

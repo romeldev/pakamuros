@@ -22,6 +22,8 @@ import { printserver } from './printserver';
 import hosp from '@moduleHosp/store';
 import cqx from '@moduleCQX/store';
 import soporte from '@moduleSoporte/store';
+import bs from '@moduleBS/store';
+import archivo from '@moduleArchivo/store';
 
 
 const dataState = new createPersistedState({
@@ -51,7 +53,9 @@ export default new Vuex.Store({
         caja,
         hosp,
         cqx,
-        soporte
+        soporte,
+        bs,
+        archivo
     },
     plugins: [dataState],
 });

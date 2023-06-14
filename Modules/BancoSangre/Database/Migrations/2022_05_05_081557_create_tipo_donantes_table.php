@@ -26,7 +26,7 @@ class CreateTipoDonantesTable extends Migration
             [
                 ['nombre' => 'AFÉRESIS' ,'req_paciente' => false],
                 ['nombre' => 'AUTÓLOGO' ,'req_paciente' => true],
-                ['nombre' => 'DEPOSITO' ,'req_paciente' => false],
+                ['nombre' => 'DEPOSITO' ,'req_paciente' => true],
                 ['nombre' => 'DIRIGIDO' ,'req_paciente' => true],
                 ['nombre' => 'REPOSICIÓN' ,'req_paciente' => true],
                 ['nombre' => 'SANGRE TOTAL' ,'req_paciente' => false],

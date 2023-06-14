@@ -563,6 +563,22 @@ class Atencion extends ModelSIGH {
         );
     }
 
+    public function atencionInterconsultas()
+    {
+        return $this->hasMany(Interconsulta::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    // public function recetasFarm()
+    // {
+    //     return $this->hasManyThrough(
+    //         RecetaFarm::class,
+    //         Evolucion::class,
+    //         'IdAtencion',
+    //         'IdEvolucion',
+    //         'IdAtencion',
+    //         'IdEvolucion'
+    //     );
+    // }
     public function EvolucionRecetasFarm()
     {
         return $this->hasManyThrough(

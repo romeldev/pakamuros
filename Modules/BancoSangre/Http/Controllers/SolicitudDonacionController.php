@@ -3,11 +3,10 @@
 namespace Modules\BancoSangre\Http\Controllers;
 
 use App\Helpers\PeriodoHelper;
-use Carbon\Carbon;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\BancoSangre\Events\SolicitudDonacionEvent;
 use Modules\BancoSangre\Http\Requests\SolicitudReq;
 use Modules\BancoSangre\Http\Resources\BSSolicitudListResource;
 use Modules\BancoSangre\Models\Postulante;
@@ -36,7 +35,7 @@ class SolicitudDonacionController extends Controller
     {
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
-        $query = Solicitud::with(['estadoexamenfisico','precalificacion'])
+        $query = Solicitud::with(['estadoExamenFisico','preCalificacion'])
             ->orderBy("fechaSolicitud", "DESC")
             ->orderBy("horaSolicitud", "DESC");
         $query = $query->whereBetween('fechaSolicitud', [$d_start, $d_end]);
@@ -52,7 +51,6 @@ class SolicitudDonacionController extends Controller
                 $postulante->updatePaciente($request->postulante);
             }
             $filtered['codigoPostulante'] = Solicitud::generateCodigoPost();
-            $filtered['codigoDonante'] = Solicitud::generateCodigoDon();
             $solicitud = new Solicitud((array)$filtered);
             $viajes = collect($request->viajes);
             $viajes = $viajes->where('id', '=', null);
@@ -68,10 +66,12 @@ class SolicitudDonacionController extends Controller
             DB::rollBack();
             return response()->json($th->getMessage(), 501);
         }
+        event(new SolicitudDonacionEvent($solicitud, 'registro'));
         return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(SolicitudReq $request, Solicitud $solicitud)
     {
+        // dd($request->all());
         throw new \Exception("No se puede editar los datos de una solicitud registrada");
         DB::beginTransaction();
         try {
@@ -79,13 +79,14 @@ class SolicitudDonacionController extends Controller
             if (needle($request->postulante)->isUpdated) {
                 $postulante->updatePaciente($request->postulante);
             }
-            $solicitud->edad_postulante_anos = $postulante->paciente->edad->Edad;
+            // $solicitud->edad_postulante_anos = $postulante->paciente->edad->Edad;
             $viajes = collect($request->viajes);
             $viajes = $viajes->where('id', '=', null);
             $viajes = $viajes->map(function ($viaje) {
                 return new Viaje($viaje);
             });
-            //$solicitud->
+            $solicitud->id_pacienteGalenhos = $request->id_pacienteGalenhos;
+            $solicitud->save();
             //$postulante->solicitudes()->save($solicitud);
             //$postulante->viajes()->saveMany($viajes);
             auditStore($solicitud, 'Editar', $solicitud->id, null, false);
@@ -94,6 +95,7 @@ class SolicitudDonacionController extends Controller
             DB::rollBack();
             return response()->json($th->getMessage(), 501);
         }
+        event(new SolicitudDonacionEvent($solicitud, 'registro','actualizo'));
         return response()->json(new BSSolicitudResource($solicitud));
     }
 

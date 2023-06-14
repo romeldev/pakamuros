@@ -80,6 +80,21 @@ class CommonController extends Controller
         return InsumosResource::collection($insumos->paginate($request->per_page));
     }
 
+    private function getPaciente(Request $request)
+    {
+        $paramBusqueda = $request->parametro;
+        $query = Paciente::query();
+        isset($request->fullName) && $query->LikeFullName($request->fullName);
+        isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);
+        isset($request->documento) && $query->where('NroDocumento', $request->documento);
+
+        $record = $query->first();
+        if (!$record){
+            throw new \Exception("No se encontró el paciente", 1);
+        }
+        return response()->json(new PacienteResource($record));
+    }
+
     private function getPacientes(Request $request)
     {
         $paramBusqueda = $request->parametro;
@@ -160,6 +175,27 @@ class CommonController extends Controller
         if ($atencion) {
             $paciente = $atencion->paciente;
             $meta['atencion'] = new CAtencionResource($atencion);
+            $meta['paciente'] = new PacienteResource($paciente);
+            return response()->json($meta);
+        }
+        return response()->json("No se encontró la atención", 422);
+    }
+
+    private function getEmpleado(Request $request)
+    {
+        if (!(isset($request->nroCuenta) || isset($request->atencion_id))) {
+            throw new \Exception("nroCuenta or atencion_id param not found", 1);
+        }
+        $query = Atencion::with([
+            'paciente', 'medico.empleado', 'fuenteFinanciamiento_sgh',
+            'datosAdicionales.SeguroSis', 'tipoServicio', 'facturacionCuentasAtencion'
+        ]);
+        isset($request->nroCuenta) && $query->where('IdCuentaAtencion', $request->nroCuenta);
+        isset($request->atencion_id) && $query->where('IdAtencion', $request->atencion_id);
+        $atencion = $query->first();
+        if ($atencion) {
+            $paciente = $atencion->paciente;
+            $meta['atencion'] = new CFullAtencionResource($atencion);
             $meta['paciente'] = new PacienteResource($paciente);
             return response()->json($meta);
         }

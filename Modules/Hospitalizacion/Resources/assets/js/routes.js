@@ -37,6 +37,6 @@ export default [
     {
         path: "/spa/hospitalizacion/solicitudes",
         name: "hospitalizacion.orden",
-        component: require('@moduleHosp/views/solicitud/Index').default,
+        component: require('@moduleHosp/views/solicitud/SolicitudHospView').default,
     },
 ];

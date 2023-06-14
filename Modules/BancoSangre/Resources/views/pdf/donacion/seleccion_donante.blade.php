@@ -4,6 +4,7 @@
     {{-- DATOS GENERALES --}}
     @php
         $post_paciente = $solicitud->postulante;
+        $examPreDon = optional($solicitud->examenPreDonacion);
     @endphp
 
     {{-- Cabecera del reporte --}}
@@ -26,10 +27,10 @@
                 N° POSTULANTE:
             </td>
             <td>
-                {{str_pad($solicitud->codigoPostulante, 7, '0', STR_PAD_LEFT)  }}
+                {{ str_pad($solicitud->codigoPostulante, 7, '0', STR_PAD_LEFT) }}
             </td>
             <td rowspan="2">
-                HEMATOCRITO:
+                HEMATOCRITO: {{ $examPreDon->hematocrito }}
             </td>
         </tr>
         <tr>
@@ -37,26 +38,33 @@
                 CÓDIGO DONANTE:
             </td>
             <td>
-                {{str_pad($solicitud->codigoDonante, 7, '0', STR_PAD_LEFT)  }}
+                {{ str_pad($solicitud->codigoDonante, 7, '0', STR_PAD_LEFT) }}
             </td>
         </tr>
         <tr>
             <td width="30%" class="pl-2">
-                D.N.I/PASAPORTE/CARNET DE EXTRANJERIA:
+                {{ optional($post_paciente->TipoDocIdentidad)->Descripcion}}:
             </td>
             <td>
                 {{ $post_paciente->NroDocumento }}
             </td>
-            <td rowspan="2">
-                G.S Y R.H FENOTIPO
+            <td>
+                G.S Y R.H FENOTIPO:
+                {{ implode(' ', [$examPreDon->grupo_sanguineo, $examPreDon->factor_rh, optional(optional($examPreDon)->fenotipo)->nombre]) }}
             </td>
         </tr>
         <tr>
             <td class="pt-2" width="10%">
                 TIPO DONANTE:
             </td>
-            <td class="pt-2">
+            <td class="pt-2" colspan="2">
                 <strong>{{ strtoupper($solicitud->tipoDonante->nombre) }}</strong>
+            </td>
+            <td class="pt-2">
+                TOMO PRUEBA:
+            </td>
+            <td class="pt-2">
+                {{ optional(optional($examPreDon)->tomoPrueba)->FullName }}
             </td>
         </tr>
     </table>
@@ -220,7 +228,7 @@
                     <td colspan="4" class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
                 </tr>
                 <tr>
-                    <td colspan="3" class="text-center">{{ $examenFisico->especialistaEvalua->FullName }}</td>
+                    <td colspan="3" class="text-center">{{ dd($examenFisico->especialistaEvalua) }}</td>
                     <td></td>
                     <td colspan="4" class="text-center">{{ $post_paciente->FullName }}</td>
                 </tr>
@@ -305,7 +313,7 @@
                     <td class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
                 </tr>
                 <tr>
-                    <td class="text-center" colspan="2">{{ $solicitud->especialistaValida->FullName }}</td>
+                    <td class="text-center" colspan="2">{{ optional($solicitud->especialistaValida)->FullName }}</td>
                     <td></td>
                     <td class="text-center">{{ $post_paciente->FullName }}</td>
                 </tr>
@@ -360,7 +368,7 @@
                 <td class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
             </tr>
             <tr>
-                <td class="text-center" colspan="2">{{ $solicitud->especialistaValida->FullName }}</td>
+                <td class="text-center" colspan="2">{{ optional($solicitud->especialistaEntrevista)->FullName }}</td>
                 <td></td>
                 <td class="text-center">{{ $post_paciente->FullName }}</td>
                 <td width="10%" class="text-center">HUELLA</td>

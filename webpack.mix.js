@@ -21,7 +21,7 @@ mix.webpackConfig({
             '@moduleSoporte': path.resolve(__dirname, 'Modules/Soporte/Resources/assets/js'),
             '@moduleHosp': path.resolve(__dirname, 'Modules/Hospitalizacion/Resources/assets/js'),
             '@moduleAlmacen': path.resolve(__dirname, 'Modules/Almacen/Resources/assets/js'),
-            '@moduleBanco': path.resolve(__dirname, 'Modules/BancoSangre/Resources/assets/js'),
+            '@moduleBS': path.resolve(__dirname, 'Modules/BancoSangre/Resources/assets/js'),
             '@moduleEmer': path.resolve(__dirname, 'Modules/Emergencia/Resources/assets/js'),
             '@moduleCQX': path.resolve(__dirname, 'Modules/CentroQuirurgico/Resources/assets/js'),
             '@moduleCE': path.resolve(__dirname, 'Modules/ConsultaExterna/Resources/assets/js'),
@@ -33,6 +33,7 @@ mix.webpackConfig({
             '@moduleCommon': path.resolve(__dirname, 'Modules/Common/Resources/assets/js'),
             '@moduleSIS': path.resolve(__dirname, 'Modules/SIS/Resources/assets/js'),
             '@moduleReh': path.resolve(__dirname, 'Modules/Rehabilitacion/Resources/assets/js'),
+            '@moduleArchivo': path.resolve(__dirname, 'Modules/ArchivoClinico/Resources/assets/js'),
             '@': path.resolve(__dirname, 'resources/js'),
         }
     }

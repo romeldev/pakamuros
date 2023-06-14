@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="1200" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -11,7 +11,7 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" md="6">
+                    <v-col cols="12" sm="6" md="5">
                         <v-row no-gutters>
                             <v-col cols="12">
                                 <v-alert text color="info" style="margin-bottom: 0px;">
@@ -63,12 +63,12 @@
                             </v-col>
                         </v-row>
                     </v-col>
-                    <v-col cols="12" md="6">
+                    <v-col cols="12" sm="6" md="7">
                         <v-row>
                             <!-- Estado -->
                             <v-col cols="6">
                                 <v-select dense outlined
-                                    :items="tiposEstados"
+                                    :items="meta.ordenEstados"
                                     label="Estado"
                                     v-model="form.Estado"
                                     hide-details="auto"
@@ -80,7 +80,7 @@
                             <!-- Evolucion -->
                             <v-col cols="6">
                                 <v-select dense outlined
-                                    :items="tiposEvoluciones"
+                                    :items="meta.tiposEvoluciones"
                                     label="Evolucion"
                                     v-model="form.Evolucion"
                                     hide-details="auto"
@@ -112,6 +112,7 @@
                                     :items="form.Sesiones"
                                     :Paciente="form.Info?.Paciente || {}"
                                     :loadedOrder="loadedOrder"
+                                    :estados="meta.sesionEstados"
                                 />
                             </v-col>
                         </v-row>
@@ -126,7 +127,6 @@
                 >
                     <v-icon>mdi-printer</v-icon>
                 </v-btn>
-
                 <v-spacer></v-spacer>
             </v-card-actions>
         </v-card>
@@ -185,18 +185,13 @@ export default {
                 Procedimientos: [],
             }),
 
-            tiposEstados: [
-                { value: 1, text: 'REGISTRADO' },
-                // { value: 2, text: 'INICIADO' },
-                { value: 3, text: 'FINALIZADO' },
-                // { value: 4, text: 'CANCELADO' },
-            ],
-
-            tiposEvoluciones: [
-                { value: 1, text: 'FAVORABLE' },
-                { value: 2, text: 'ESTACIONARIO' },
-                { value: 3, text: 'DESFAVORABLE' },
-            ],
+            meta: {
+                sesionEstados: [],
+                ordenEstados: [],
+                tiposEvoluciones: [],
+            },
+            loadedMeta: false,
+            loadingMeta: false,
 
             loadedOrder: false,
         }
@@ -218,7 +213,10 @@ export default {
             this.form.reset()
             this.dialog = true
 
+            if(!this.loadedMeta) this.getMeta()
+
             await this.getOrden(item.IdOrdenTerapia)
+
         },
 
         close(){
@@ -227,6 +225,22 @@ export default {
             this.item = null
             this.dialog = false
             this.loadedOrder = false
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaTerapiSesionForm',
+                }
+                const {data} = await this.form.get('/rehabilitacion/common', {params})
+                this.meta = data
+                this.loadedMeta = true
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
+            }
         },
 
         async getOrden(IdOrdenTerapia) {

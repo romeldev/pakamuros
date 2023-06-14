@@ -42,11 +42,24 @@
                     :error="form.errors.has('hematocrito')" :error-messages="form.errors.get('hematocrito')"
                     :loading="form.busy" :readonly="readonly" @change="form.isUpdated = true"></v-text-field>
             </div>
+            <div class="col-lg-3 col-md-3">
+                <v-select dense outlined hide-details="auto" label="Acceso Venoso" :readonly="readonly"
+                    v-model="form.acces_venoso_id" :items="meta.accesos_venosos" :error="form.errors.has('acces_venoso_id')"
+                    :error-messages="form.errors.get('acces_venoso_id')" :loading="form.busy"></v-select>
+            </div>
 
             <div class="col-12">
                 <v-autocomplete dense outlined hide-details="auto" label="Especialista Valida Prueba" :readonly="readonly"
                     v-model="form.valido_prueba_id" :items="meta.especialistas" :error="form.errors.has('valido_prueba_id')"
                     :error-messages="form.errors.get('valido_prueba_id')" :loading="form.busy"></v-autocomplete>
+            </div>
+            <div class="col-2">
+                <v-switch hide-details="auto" v-model="form.diferido" inset label="DIFERIDO"
+                    :readonly="readonly"></v-switch>
+            </div>
+            <div class="col-10" v-if="form.diferido">
+                <v-textarea dense outlined hide-details="auto" rows="3" label="MOTIVOS DIFERIDO" v-model="form.motivo_diferido"
+                    :error="form.errors.has('motivo_diferido')" :error-messages="form.errors.get('motivo_diferido')"></v-textarea>
             </div>
         </div>
     </v-container>
@@ -77,6 +90,9 @@ export default {
             hemoglobina: null,
             hematocrito: null,
             fenotipo_id: null,
+            diferido: false,
+            motivo_diferido: null,
+            acces_venoso_id: null,
         }),
     }),
     computed: {

@@ -3,6 +3,9 @@
 namespace Modules\Rehabilitacion\Http\Controllers;
 
 use App\Services\Ticket;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -163,6 +166,7 @@ class OrdenTerapiaController extends Controller
             'Atencion.Paciente',
             'Medico',
         ])
+        ->orderBy('IdOrdenTerapia', 'desc')
         ->paginate($request->itemsPerPage?? 10);
 
         return OrdenTerapiaListResource::collection($data);
@@ -184,5 +188,39 @@ class OrdenTerapiaController extends Controller
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+
+    public function triajeCE(OrdenTerapia $ordenTerapia)
+    {
+        $IdPaciente = $ordenTerapia->Atencion->IdPaciente;
+        $hoy = now()->format('Y-m-d');
+
+        // $hoy = '2023-05-31';
+        // $IdPaciente = 5224;
+
+        $triajeCe = TriajeCe::whereRaw("CONVERT(varchar(10), TriajeFecha, 120) = '$hoy'")
+        ->whereHas('Atencion', function($q) use ($IdPaciente){
+            $q->where('IdPaciente', $IdPaciente);
+        })
+        ->with('Atencion')
+        ->first()
+        ;
+
+        $data = null;
+        if($triajeCe){
+            $data = [
+                'Temp' => $triajeCe->TriajeTemperatura,
+                'Peso' => $triajeCe->TriajePeso,
+                'Talla' => $triajeCe->TriajeTalla,
+                'Pulso' => $triajeCe->TriajePulso,
+                'Sato2' => $triajeCe->TriajeSaturacion,
+                'Fc' => $triajeCe->TriajeFrecCardiaca,
+                'Fr' => $triajeCe->TriajeFrecRespiratoria,
+                'Presion' => $triajeCe->TriajePresion,
+            ];
+        }
+
+        return response()->json(['data' => $data]);
     }
 }

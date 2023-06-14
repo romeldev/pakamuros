@@ -22,6 +22,7 @@ class BSPostulanteResource extends JsonResource
         $temp['lugarTrabajo'] = $this->lugarTrabajo;
         $temp['IdTipoSexo'] = $this->IdTipoSexo;
         $temp['postulanteText'] = $this->FullName;
+        $temp['TipoDocIdentidadText'] = optional($this->TipoDocIdentidad)->Descripcion;
         return $temp;
     }
 }

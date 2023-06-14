@@ -32,6 +32,7 @@ class OrdenTerapiaResource extends JsonResource
             'Procedimientos' => $this->Procedimientos->map(function($item){
                 return [
                     'IdProcedimiento' => $item->IdProcedimiento,
+                    'Codigo' => $item->Codigo,
                     'Descripcion' => $item->Descripcion,
                     'Indicaciones' => $item->pivot->Indicaciones,
                 ];

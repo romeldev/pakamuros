@@ -23,16 +23,26 @@ class SesionTerapiaSVRequest extends FormRequest
     {
         $rules = [
             'IdOrdenTerapia' => 'required|integer',
-            'PresionSistolica' => 'required|numeric|gt:0',
-            'PresionDiastolica' => 'required|numeric|gt:0',
-            'Temp' => 'required|numeric|gt:0',
-            'Peso' => 'required|numeric|gt:0',
-            'Talla' => 'required|numeric|gt:0',
-            'Pulso' => 'required|numeric|gt:0',
-            'Sato2' => 'required|numeric|gt:0',
-            'Fc' => 'required|numeric|gt:0',
-            'Fr' => 'required|numeric|gt:0',
+            'FechaEjecucion' => 'required|date',
         ];
+
+        if(!$this->Cancelado){
+            // $rules['PresionSistolica'] = 'required|numeric|gt:0';
+            // $rules['PresionDiastolica'] = 'required|numeric|gt:0';
+            $rules['Temp'] = 'required|numeric|gt:0';
+            $rules['Peso'] = 'required|numeric|gt:0';
+            $rules['Talla'] = 'required|numeric|gt:0';
+            $rules['Pulso'] = 'required|numeric|gt:0';
+            $rules['Sato2'] = 'required|numeric|gt:0';
+            $rules['Fc'] = 'required|numeric|gt:0';
+            $rules['Fr'] = 'required|numeric|gt:0';
+
+            $rules['Presion'] = 'nullable|regex:/^\d{1,3}\/\d{1,3}$/';
+        }
+
+        if($this->Cancelado) {
+            $rules['MotivoAusencia'] = 'required';
+        }
 
         return $rules;
     }

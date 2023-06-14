@@ -28,11 +28,12 @@
     </CResourceFormV2>
 </template>
 <script>
-import FormItemExamenFisico from "./FormItemExamenFisico.vue";
 import FormItemPostulante from "./FormItemPostulante.vue";
+import FormItemExamenLab from './FormItemExamenLab.vue';
+import FormItemExamenFisico from "./FormItemExamenFisico.vue";
 import FormItemCuestExam from "./FormItemCuestExam.vue";
 import FormItemPrecalificacion from "./FormItemPrecalificacion.vue";
-import FormItemExamenLab from './FormItemExamenLab.vue';
+import { mapState, mapMutations, mapActions } from "vuex";
 export default {
     props: { apiResource: { type: String } },
     components: {
@@ -87,6 +88,9 @@ export default {
         },
     },
     methods: {
+        ...mapActions({
+            "SET_FORM": "bs/seleccion/FILL_DATA",
+        }),
         print(val) {
             console.log(val);
         },
@@ -95,10 +99,6 @@ export default {
             this.item = null;
             this.$refs.frmItemPost.cleanForm();
             this.tab = 0;
-            /*this.form.clear();
-            this.form.reset();
-            this.postulante.clear();
-            this.postulante.reset();*/
         },
         async openForm(data) {
             this.dialog = true;
