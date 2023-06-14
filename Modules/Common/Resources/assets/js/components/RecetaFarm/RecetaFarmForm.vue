@@ -22,132 +22,184 @@
                 </v-btn>
             </v-card-title>
             <v-card-text class="py-0">
-                <v-data-table
-                    :headers="headers"
-                    :items="form.Detalles"
-                    hide-default-footer
-                    disable-filtering
-                    disable-pagination
-                    disable-sort
-                    mobile-breakpoint="0"
-                >
-                    <!-- IdDiagnostico -->
-                    <template v-slot:[`item.IdDiagnostico`]="{ item, index }" >
-                        <select
-                            v-model="item.IdDiagnostico"
-                            :class="{
-                                'input-cell': true,
-                                'input-invalid': form.errors.has(`Detalles.${index}.IdDiagnostico`)
-                            }"
-                            :title="form.errors.get(`Detalles.${index}.IdDiagnostico`) || '' "
-                            :disabled="readonly"
-                        >
-                            <option :value="null">Select</option>
-                            <option
-                                v-for="(x, key) in diagnosticos"
-                                :key="key"
-                                :value="x.IdDiagnostico"
-                                v-html="x.Codigo"
-                                :title="x.Diagnostico"
-                            ></option>
-                        </select>
-                    </template>
+                <table class="table table-bordered table-sm">
+                    <thead>
+                        <tr class="text-center">
+                            <th width="50">DX</th>
+                            <th>MEDICAMENTOS</th>
+                            <th width="100">VIA</th>
+                            <th>DOSIS</th>
+                            <th>UM</th>
+                            <th>FRECUENCIA</th>
+                            <th>DURACION</th>
+                            <th width="50">CANT</th>
+                            <th>HAY</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="(item, key) in form.Detalles.filter(x => x.TipoProducto==0)" :key="`med-${key}`">
+                            <!-- DIAGNOSTICO -->
+                            <td>
+                                <select
+                                    v-model="item.IdDiagnostico"
+                                    :class="{
+                                        'input-cell': true,
+                                        'input-invalid': form.errors.has(`Detalles.${index}.IdDiagnostico`)
+                                    }"
+                                    :title="form.errors.get(`Detalles.${index}.IdDiagnostico`) || '' "
+                                    :disabled="readonly"
+                                >
+                                    <option :value="null">Select</option>
+                                    <option
+                                        v-for="(x, key) in diagnosticos"
+                                        :key="key"
+                                        :value="x.IdDiagnostico"
+                                        v-html="x.Codigo"
+                                        :title="x.Diagnostico"
+                                    ></option>
+                                </select>
+                            </td>
 
-                    <!-- Hay -->
-                    <template v-slot:[`item.Hay`]="{ item }" >
-                        <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly">
-                    </template>
+                            <!-- NOMBRE -->
+                            <td>{{item.Nombre}}</td>
 
-                    <!-- IdVia -->
-                    <template v-slot:[`item.IdVia`]="{ item, index }">
-                        <select
-                            v-model="item.IdVia"
-                            :class="{
-                                'input-cell': true,
-                                'input-invalid': form.errors.has(`Detalles.${index}.IdVia`)
-                            }"
-                            :disabled="readonly"
-                        >
-                            <option :value="null">Select</option>
-                            <option
-                                v-for="(x, key) in meta.vias"
-                                :key="key"
-                                :value="x.value"
-                                v-html="x.text"
-                            ></option>
-                        </select>
-                    </template>
+                            <!-- VIA -->
+                            <td>
+                                <select
+                                    v-model="item.IdVia"
+                                    :class="{
+                                        'input-cell': true,
+                                        'input-invalid': form.errors.has(`Detalles.${index}.IdVia`)
+                                    }"
+                                    :disabled="readonly"
+                                >
+                                    <option :value="null">Select</option>
+                                    <option
+                                        v-for="(x, key) in meta.vias"
+                                        :key="key"
+                                        :value="x.value"
+                                        v-html="x.text"
+                                    ></option>
+                                </select>
+                            </td>
 
-                    <!-- IdDosis -->
-                    <template v-slot:[`item.IdDosis`]="{ item, index }">
-                        <select
-                            v-model="item.IdDosis"
-                            :class="{
-                                'input-cell': true,
-                                'input-invalid': form.errors.has(`Detalles.${index}.IdDosis`)
-                            }"
-                            @change="calcularCantidad(item)"
-                            :disabled="readonly"
-                        >
-                            <option :value="null">Select</option>
-                            <option
-                                v-for="(x, key) in meta.dosis"
-                                :key="key"
-                                :value="x.value"
-                                v-html="x.text"
-                            ></option>
-                        </select>
-                    </template>
+                            <td>DOSIS</td>
+                            <td>UM</td>
+                            <!-- FRECUENCIA -->
+                            <td>
+                                <select
+                                        v-model="item.IdFrecuencia"
+                                        :class="{
+                                            'input-cell': true,
+                                            'input-invalid': form.errors.has(`Detalles.${index}.IdFrecuencia`)
+                                        }"
+                                        @change="changeFrecuencia(item)"
+                                        :disabled="readonly"
+                                    >
+                                        <option
+                                            v-for="(x, key) in meta.frecuencias"
+                                            :key="key"
+                                            :value="x.IdFrecuencia"
+                                            v-html="x.Descripcion"
+                                        ></option>
+                                    </select>
 
-                    <!-- Frecuencia -->
-                    <template v-slot:[`item.Frecuencia`]="{ item, index }">
-                        <select
-                            v-model="item.IdFrecuencia"
-                            :class="{
-                                'input-cell': true,
-                                'input-invalid': form.errors.has(`Detalles.${index}.IdFrecuencia`)
-                            }"
-                            @change="changeFrecuencia(item)"
-                            :disabled="readonly"
-                        >
-                            <option
-                                v-for="(x, key) in meta.frecuencias"
-                                :key="key"
-                                :value="x.IdFrecuencia"
-                                v-html="x.Descripcion"
-                            ></option>
-                        </select>
+                                    <input v-if="item.IdFrecuencia==1"
+                                        v-model="item.Observaciones"
+                                        :class="{
+                                            'input-cell': true,
+                                            'input-invalid': form.errors.has(`Detalles.${index}.Observaciones`)
+                                        }"
+                                        :title="form.errors.get(`Detalles.${index}.Observaciones`) || '' "
+                                    >
+                            </td>
+                            <!-- DURACION -->
+                            <td>
+                                <input type="number"
+                                    v-model="item.DuracionTratamiento"
+                                    :class="{
+                                        'input-cell': true,
+                                        'input-invalid': form.errors.has(`Detalles.${index}.DuracionTratamiento`)
+                                    }"
+                                    :title="form.errors.get(`Detalles.${index}.DuracionTratamiento`) || '' "
+                                    :disabled="readonly"
+                                >
+                            </td>
+                            <!-- CANTIDAD -->
+                            <td>
+                                <input type="number"
+                                    v-model="item.Cantidad"
+                                    :class="{
+                                        'input-cell': true,
+                                        'input-invalid': form.errors.has(`Detalles.${index}.Cantidad`)
+                                    }"
+                                    :title="form.errors.get(`Detalles.${index}.Cantidad`) || '' "
+                                    :disabled="readonly"
+                                >
+                            </td>
+                            <!-- HAY -->
+                            <td class="text-center">
+                                <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly">
+                            </td>
+                        </tr>
+                    </tbody>
+                    <!-- INSUMOS -->
+                    <thead>
+                        <tr class="text-center">
+                            <th>DX</th>
+                            <th colspan="6">INSUMOS</th>
+                            <th>CANT</th>
+                            <th>HAY</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="(item, key) in form.Detalles.filter(x => x.TipoProducto==1)" :key="`med-${key}`">
+                            <!-- DIAGNOSTICO -->
+                            <td>
+                                <select
+                                    v-model="item.IdDiagnostico"
+                                    :class="{
+                                        'input-cell': true,
+                                        'input-invalid': form.errors.has(`Detalles.${index}.IdDiagnostico`)
+                                    }"
+                                    :title="form.errors.get(`Detalles.${index}.IdDiagnostico`) || '' "
+                                    :disabled="readonly"
+                                >
+                                    <option :value="null">Select</option>
+                                    <option
+                                        v-for="(x, key) in diagnosticos"
+                                        :key="key"
+                                        :value="x.IdDiagnostico"
+                                        v-html="x.Codigo"
+                                        :title="x.Diagnostico"
+                                    ></option>
+                                </select>
+                            </td>
 
-                        <input v-if="item.IdFrecuencia==1"
-                            v-model="item.Observaciones"
-                            :class="{
-                                'input-cell': true,
-                                'input-invalid': form.errors.has(`Detalles.${index}.Observaciones`)
-                            }"
-                            :title="form.errors.get(`Detalles.${index}.Observaciones`) || '' "
-                        >
-                    </template>
+                            <!-- NOMBRE -->
+                            <td colspan="6">{{item.Nombre}}</td>
 
-                    <!-- Cantidad -->
-                    <template v-slot:[`item.Cantidad`]="{ item, index }">
-                        <input type="number"
-                            v-model="item.Cantidad"
-                            :class="{
-                                'input-cell': true,
-                                'input-invalid': form.errors.has(`Detalles.${index}.Cantidad`)
-                            }"
-                            :title="form.errors.get(`Detalles.${index}.Cantidad`) || '' "
-                            :disabled="readonly"
-                        >
-                    </template>
+                            <!-- CANTIDAD -->
+                            <td>
+                                <input type="number"
+                                    v-model="item.Cantidad"
+                                    :class="{
+                                        'input-cell': true,
+                                        'input-invalid': form.errors.has(`Detalles.${index}.Cantidad`)
+                                    }"
+                                    :title="form.errors.get(`Detalles.${index}.Cantidad`) || '' "
+                                    :disabled="readonly"
+                                >
+                            </td>
 
-                    <!-- Actions -->
-                    <template v-slot:[`item.actions`]="{ item, index }" >
-                        <v-btn @click="removeItem(item, index )" icon small tabindex="-1" v-if="!readonly">
-                            <v-icon small>mdi-delete</v-icon>
-                        </v-btn>
-                    </template>
-                </v-data-table>
+                            <!-- HAY -->
+                            <td class="text-center">
+                                <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly">
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
             </v-card-text>
             <v-card-actions>
                 <v-btn
@@ -214,7 +266,7 @@ export default {
     data() {
         return {
             icon: 'mdi-pill',
-            title: 'RECETA - MEDICAMENTOS',
+            title: 'RECETA - DETALLE',
             apiResource: '/common/receta-farms',
             dialog: false,
             saving: false,
@@ -240,14 +292,17 @@ export default {
             action: null,
 
             headers: [
-                { value: 'Nombre', text: ' NOMBRE' },
-                { value: 'IdDiagnostico', text: 'DX', width: '100', align: 'center' },
-                { value: 'Hay', text: 'HAY', width: '30', align: 'center' }, //Hay haySaldo
-                { value: 'IdVia', text: 'VIA', width: '130', align: 'center'  },
-                { value: 'IdDosis', text: 'DOSIS', width: '80' },
-                { value: 'Frecuencia', text: 'FRECUENCIA', width: '200', align: 'center' },
-                { value: 'Cantidad', text: 'CANT', width: '80', align: 'center' },
-                { value: 'actions', text: '', width: '50', align: 'center'  }
+                { text: 'NOMBRE', value: 'Nombre', },
+                { text: 'DX', value: 'IdDiagnostico', width: '100', align: 'center' },
+                { text: 'HAY', value: 'Hay', width: '30', align: 'center' }, //Hay haySaldo
+                { text: 'VIA', value: 'IdVia', width: '130', align: 'center'  },
+                // { value: 'IdDosis', text: 'DOSIS', width: '80', align: 'center'  },
+                { text: 'DOSIS(U)', value: 'DosisUnitaria', width: '80', align: 'center'  },
+                { text: 'UM', value: 'UnidadMedida', width: '80', align: 'center'  },
+                { text: 'FRECUENCIA', value: 'IdFrecuencia', width: '200', align: 'center' },
+                { text: 'CANT', value: 'Cantidad', width: '80', align: 'center' },
+                { text: 'DURACION', value: 'DuracionTratamiento', width: '80', align: 'center' },
+                { text: '', value: 'actions', width: '50', align: 'center'  }
             ],
 
             meta: {
@@ -271,25 +326,27 @@ export default {
 
         readonly(){
             return ['delete', 'show'].includes(this.action)
-        }
+        },
+
+
     },
 
     methods: {
         changeFrecuencia(item) {
             const frecuencia = this.meta.frecuencias.find(x => x.IdFrecuencia == item.IdFrecuencia)
             item.Observaciones = frecuencia.IdFrecuencia==1? null: frecuencia.Descripcion
-            this.calcularCantidad(item)
+            // this.calcularCantidad(item)
         },
 
         calcularCantidad(item) {
-            const frecuencia = this.meta.frecuencias.find(x => x.IdFrecuencia == item.IdFrecuencia)
-            let dosis = parseInt(item.IdDosis)
-            if( isNaN(dosis)) dosis = 0
-            if(frecuencia && frecuencia.SeCalcula) {
-                item.Cantidad = dosis * 24/parseInt(frecuencia.Factor)
-            }else {
-                item.Cantidad = 0
-            }
+            // const frecuencia = this.meta.frecuencias.find(x => x.IdFrecuencia == item.IdFrecuencia)
+            // let dosis = parseInt(item.IdDosis)
+            // if( isNaN(dosis)) dosis = 0
+            // if(frecuencia && frecuencia.SeCalcula) {
+            //     item.Cantidad = dosis * 24/parseInt(frecuencia.Factor)
+            // }else {
+            //     item.Cantidad = 0
+            // }
         },
 
         async handleBuscar({item, isPack}) {
@@ -367,18 +424,21 @@ export default {
 
             const med = {
                 IdItem: IdProducto,
-                Cantidad: 1,
+                Cantidad: Cantidad,
                 Precio: Precio,
                 IdEstadoDetalle: 1, // Recetado
-                Frecuencia: null,
                 IdDiagnostico: IdDiagnostico,
                 Nombre: Nombre,
-                IdDosis: Cantidad,
+                IdDosis: 0, // deprecated
                 IdVia: 0,
                 Hay: Saldo>0,
 
                 IdFrecuencia: IdFrecuencia,
                 Observaciones: frecuencia? frecuencia.Descripcion: null,
+
+                DosisUnitaria: null,
+                UnidadMedida: null,
+                DuracionTratamiento: null,
             }
             this.form.Detalles.push(med)
         },

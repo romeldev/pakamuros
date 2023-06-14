@@ -14,7 +14,7 @@ class UpdateRecetaDetalleTable extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('RecetaDetalle', function (Blueprint $table) {
-            if( !Schema::connection('sigh')->hasColumn('IdFrecuencia', 'TieneAlergias') ){
+            if( !Schema::connection('sigh')->hasColumn('RecetaDetalle', 'IdFrecuencia') ){
                 $table->foreignId('IdFrecuencia')->default(1);
             }
         });

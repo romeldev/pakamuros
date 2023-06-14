@@ -46,7 +46,7 @@ class RecetaFarmController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $receta = (new RecetaFarm())->saveData($request);
-            // return new RecetaFarmResource($receta);
+            return new RecetaFarmResource($receta);
             DB::connection('sigh')->commit();
             return new RecetaFarmResource($receta);
         } catch (\Exception $e) {

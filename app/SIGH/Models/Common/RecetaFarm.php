@@ -76,6 +76,11 @@ class RecetaFarm extends Receta {
                     'idDiagnostico' => $row['IdDiagnostico'],
                     'IdFrecuencia' => $row['IdFrecuencia'],
                     'observaciones' => $row['Observaciones'],
+
+                    // ASDFAS
+                    'DosisUnitaria' => $row['DosisUnitaria'],
+                    'UnidadMedida' => $row['UnidadMedida'],
+                    'DosisUnidad' => $row['DosisUnidad'],
                 ]
             ];
         })->toArray();

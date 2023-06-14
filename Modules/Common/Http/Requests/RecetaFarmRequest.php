@@ -36,6 +36,11 @@ class RecetaFarmRequest extends FormRequest
             'Detalles.*.IdFrecuencia' => 'required|integer',
             'Detalles.*.Observaciones' => 'required',
             'Detalles.*.IdEstadoDetalle' => 'required|integer',
+
+            // (new)
+            'DosisUnitaria' => 'required|numeric|gt:0',
+            'UnidadMedida' => 'required',
+            'DuracionTratamiento' => 'required',
         ];
         return $rules;
     }
