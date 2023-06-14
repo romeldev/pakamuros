@@ -38,9 +38,14 @@
                                     EDITAR</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generateDoc(item.id)">
-                                <v-list-item-title class="error--text">
-                                    <v-icon color="error" left dark> mdi-file-document </v-icon>
+                                <v-list-item-title class="success--text">
+                                    <v-icon color="success" left dark> mdi-file-document </v-icon>
                                     GENERAR DOCUMENTO</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="eliminar(item)">
+                                <v-list-item-title class="error--text">
+                                    <v-icon color="error" left dark> mdi-trash-can-outline </v-icon>
+                                    ELIMINAR</v-list-item-title>
                             </v-list-item>
                         </template>
                     </CEmptyActionsBtn>
@@ -142,6 +147,15 @@ export default {
         generateDoc(id) {
             window.open(`/${this.apiResource}/print/${id}`, "_blank");
         },
+        async eliminar(item) {
+            try {
+                if (!confirm("¿Está seguro de eliminar este registro?")) return;
+                let form = new Form(item);
+                let { data } = await form.req('/'+this.apiResource, 'delete');
+            } catch (error) {
+                this.$toast('error', error);
+            }
+        },
         connectSocket() {
             Echo.private('bs').listen(".solicituddonacion", (e) => {
                 this.displayEvent(e);
@@ -152,9 +166,16 @@ export default {
             let type = 'info';
             switch (action) {
                 case "actualizo":
-                    let index = this.$refs.dataTable?.records.findIndex((item) => item.id === record.id);
+                    var index = this.$refs.dataTable?.records.findIndex((item) => item.id === record.id);
                     if (index !== -1) {
                         this.$refs.dataTable?.records.splice(index, 1, record);
+                    }
+                    type = 'warning';
+                    break;
+                case "elimino":
+                    var index = this.$refs.dataTable?.records.findIndex((item) => item.id === record.id);
+                    if (index !== -1) {
+                        this.$refs.dataTable?.records.splice(index, 1);
                     }
                     type = 'warning';
                     break;

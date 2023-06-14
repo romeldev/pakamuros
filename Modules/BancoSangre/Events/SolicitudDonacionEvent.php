@@ -27,7 +27,11 @@ class SolicitudDonacionEvent implements ShouldBroadcastNow
     public function __construct(Solicitud $solicitud, $fase = 'registro', $action = 'registro')
     {
         $postulante =  $solicitud->postulante->FullName;
-        $this->record = new BSSolicitudListResource($solicitud->refresh());
+        if ($action !== 'elimino'){
+            $this->record = new BSSolicitudListResource($solicitud->refresh());
+        }else{
+            $this->record = $solicitud;
+        }
         $this->action = $action;
         $mssg = '';
         switch ($fase) {
