@@ -27,11 +27,8 @@ class TriajeResource extends JsonResource
             'TriajeIdUsuario' => $this->TriajeIdUsuario,
             'TriajePulso' => $this->TriajePulso,
             'TriajeFrecRespiratoria' => $this->TriajeFrecRespiratoria,
-            'TriajePerimCefalico' => $this->TriajePerimCefalico,
             'TriajeFrecCardiaca' => $this->TriajeFrecCardiaca,
             'TriajeOrigen' => $this->TriajeOrigen,
-            'TriajePerimAbdominal' => $this->TriajePerimAbdominal,
-            'TriajeSaturacion' => $this->TriajeSaturacion,
 
             // RELACIONES
             'NombrePaciente' => $this->Paciente->ApellidosNombres,

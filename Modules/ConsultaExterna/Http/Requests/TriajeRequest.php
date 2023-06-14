@@ -42,8 +42,8 @@ class TriajeRequest extends FormRequest
             'SatO2' => ['required', 'numeric' ],
             'FrecCardiaca' => [ 'nullable', 'numeric' ],
             'FrecRespiratoria' => ['required', 'numeric' ],
-            'PresionSistolica' => ['nullable', 'numeric' ],
-            'PresionDiastolica' => ['nullable', 'numeric' ],
+
+            'Presion' => 'nullable|regex:/^\d{1,3}\/\d{1,3}$/',
         ];
 
         $rules = $this->validarValoresNormales($rules);
@@ -67,13 +67,13 @@ class TriajeRequest extends FormRequest
     {
         $valoresNormales = TriajeValorNormal::valoresNormales($this->IdTipoSexo, $this->IdTipoEdad, $this->Edad);
 
-        if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::PS) ){
-            foreach($rulesTmp as $key => $rule) $rules['PresionSistolica'][] = $rule;
-        }
+        // if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::PS) ){
+        //     foreach($rulesTmp as $key => $rule) $rules['PresionSistolica'][] = $rule;
+        // }
 
-        if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::PD) ){
-            foreach($rulesTmp as $key => $rule) $rules['PresionDiastolica'][] = $rule;
-        }
+        // if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::PD) ){
+        //     foreach($rulesTmp as $key => $rule) $rules['PresionDiastolica'][] = $rule;
+        // }
 
         if( $rulesTmp = $this->validarMinMax($valoresNormales, TriajeVariable::TEMP) ){
             foreach($rulesTmp as $key => $rule) $rules['Temp'][] = $rule;

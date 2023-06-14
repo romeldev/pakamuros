@@ -3,6 +3,15 @@ import Vue from "vue"
 const mixin = {
     methods: {
 
+        $beforeDate(value) {
+            let fechaAnterior = this.$moment()
+            let fechaLimite = this.$moment(value)
+            let diff = fechaLimite.diff(fechaAnterior, 'minutes')
+            // console.log('diff', diff)
+            return diff >=0
+        },
+
+
         $user() {
             return this.$store.getters['GET_USER']
         },
