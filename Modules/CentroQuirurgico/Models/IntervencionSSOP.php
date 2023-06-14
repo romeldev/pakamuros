@@ -4,7 +4,7 @@ namespace Modules\CentroQuirurgico\Models;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Configuracion\FactCatalogoServicios;
 
-class IntervencionSolicitudSalaOperacion extends Model
+class IntervencionSSOP extends Model
 {
     protected $table = 'cqx_intervencion_solicitud_sala_operacion';
     public $timestamps = false;

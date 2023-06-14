@@ -5,9 +5,9 @@ namespace Modules\CentroQuirurgico\Models;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Diagnostico;
 
-class ComorbilidadSolicitudSalaOperacion extends Model
+class DiagnosticoSSOP extends Model
 {
-    protected $table = 'cqx_comorbilidad_solicitud_sala_operacion';
+    protected $table = 'cqx_diagnostico_solicitud_sala_operacion';
     public $timestamps = false;
     protected $fillable = [
         "diagnostico_id",

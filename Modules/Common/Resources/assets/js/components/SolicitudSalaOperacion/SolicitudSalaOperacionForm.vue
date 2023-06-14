@@ -149,14 +149,17 @@
                                 </v-alert>
                             </v-col>
                             <v-col cols="12">
-                                <v-textarea dense outlined hide-details="auto" label="COMPLICACIONES" rows="4"
-                                    v-model="form.complicaciones"
-                                    :error-messages="form.errors.get('complicaciones')"></v-textarea>
+                                <CCrudAutocomplete dense clearable label="COMPLICACIONES" v-model="form.complicaciones_ids"
+                                    outlined :items="meta['complicaciones']" @click:crud="$refs.complicacionForm.openForm()"
+                                    multiple rows="4" :errorMessages="form.errors.get('complicaciones_ids')">
+                                </CCrudAutocomplete>
                             </v-col>
                             <v-col cols="12">
-                                <v-textarea dense outlined hide-details="auto" label="CONSECUENCIAS DE NO TRATAMIENTO"
-                                    rows="4" v-model="form.consecuencias_no_trat"
-                                    :error-messages="form.errors.get('consecuencias_no_trat')"></v-textarea>
+                                <CCrudAutocomplete dense clearable label="CONSECUENCIAS DE NO TRATAMIENTO"
+                                    v-model="form.consecuencias_ids" outlined :items="meta['consecuencias']"
+                                    @click:crud="$refs.consecuenciaForm.openForm()" multiple rows="4"
+                                    :errorMessages="form.errors.get('consecuencias_ids')">
+                                </CCrudAutocomplete>
                             </v-col>
                         </v-tab-item>
                     </v-tabs-items>
@@ -200,6 +203,8 @@
                         :error-messages="form.errors.get('observacion')"></v-textarea>
                 </v-col>
             </v-row>
+            <ComplicacionForm ref="complicacionForm" @event:success="fetchMeta()"></ComplicacionForm>
+            <ConsecuenciaNotratamForm ref="consecuenciaForm" @event:success="fetchMeta()"></ConsecuenciaNotratamForm>
         </template>
         <template #actionsprependspacer>
             <v-btn color="primary" @click="print('consentimiento')" :disabled="!form.id">
@@ -215,7 +220,10 @@
 </template>
 <script>
 import { mapGetters, mapActions } from "vuex";
+import ComplicacionForm from './ComplicacionForm.vue';
+import ConsecuenciaNotratamForm from "./ConsecuenciaNotratamForm.vue";
 export default {
+    components: { ComplicacionForm, ConsecuenciaNotratamForm },
     data: () => ({
         icon: "mdi-clipboard-list",
         title: "SOLICITUD SALA OPERACIÓN",
@@ -251,7 +259,8 @@ export default {
             diagnosticos: [],
             comorbilidades: [],
             intervenciones: [],
-            complicaciones: null,
+            consecuencias_ids: [1],
+            complicaciones_ids: [],
             tratamientos_alt: [],
             observacion: null,
             consecuencias_no_trat: "Progresión de la enfermedad",
@@ -329,7 +338,6 @@ export default {
         async openForm({ action = 'create', item, hosp }) {
             this.form.clear();
             this.form.reset();
-            await this.fetchMeta();
             this.action = action;
             this.dialog = true;
             if (item) {
@@ -347,7 +355,6 @@ export default {
         },
         async fetchMeta() {
             if (!this.metaService) return;
-            if (this.meta.length != 0) return;
             const { data } = await this.fetchCQXCommon(this.metaService);
             this.meta = data;
         },

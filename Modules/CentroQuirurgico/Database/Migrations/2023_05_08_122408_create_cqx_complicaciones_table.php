@@ -17,7 +17,7 @@ class CreateCqxComplicacionesTable extends Migration
         Schema::create('cqx_complicaciones', function (Blueprint $table) {
             $table->id();
             $table->foreignId('tipo_complicacion_id')->constrained('cqx_tipos_complicaciones');
-            $table->string('descripcion');
+            $table->string('descripcion')->unique();
 
             $table->timestamps();
         });

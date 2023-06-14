@@ -38,7 +38,7 @@ class SolicitudSalaOperacion extends Model
         'factor_rh',
         'observacion',
         'consecuencias_no_trat',
-        'complicaciones',
+        // 'complicaciones',
     ];
 
     /**
@@ -111,10 +111,15 @@ class SolicitudSalaOperacion extends Model
         return $this->belongsToMany(Diagnostico::class, $database . '.dbo.cqx_diagnostico_solicitud_sala_operacion', 'solicitud_id', 'diagnostico_id');
     }
 
-    // public function complicaciones()
-    // {
-    //     return $this->belongsToMany(Complicacion::class, 'cqx_complicacion_solicitud_sala_operacion', 'solicitud_id', 'complicacion_id');
-    // }
+    public function complicacionesMany()
+    {
+        return $this->belongsToMany(Complicacion::class, 'cqx_complicacion_solicitud_sala_operacion', 'solicitud_id', 'complicacion_id');
+    }
+
+    public function consecuenciasNotratamiento()
+    {
+        return $this->belongsToMany(ConsecuenciaNotratamiento::class, 'cqx_consecuencias_notratamiento_ssop', 'solicitud_id', 'consecuencia_id');
+    }
 
     public function comorbilidades()
     {
@@ -131,7 +136,7 @@ class SolicitudSalaOperacion extends Model
 
     public function intervencionesPivot()
     {
-        return $this->hasMany(IntervencionSolicitudSalaOperacion::class, 'solicitud_id');
+        return $this->hasMany(IntervencionSSOP::class, 'solicitud_id');
     }
 
     public function especialista()

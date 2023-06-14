@@ -10,6 +10,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\CentroQuirurgico\Http\Resources\PacienteCQXDatosResource;
 use Modules\CentroQuirurgico\Models\Complicacion;
+use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
+use Modules\CentroQuirurgico\Models\TipoComplicacion;
 
 class CommonController extends Controller
 {
@@ -24,12 +26,20 @@ class CommonController extends Controller
         }
     }
 
+    private function getMetaCRUDComplicacion()
+    {
+        $meta['tipos_complicacion'] = TipoComplicacion::DisplaySelect();
+
+        return response()->json($meta);
+    }
+
     private function getMetaCRUDSolicitudSalaOpe()
     {
         $meta['servicios'] = Servicio::orderBy('Nombre')->DisplaySelect();
         $meta['usuarios'] = User::DisplaySelect();
         $meta['tipos_interv'] = ['A', 'B', 'C', 'D'];
         $meta['complicaciones'] = Complicacion::DisplaySelect();
+        $meta['consecuencias'] = ConsecuenciaNotratamiento::DisplaySelect();
 
         return response()->json($meta);
     }
