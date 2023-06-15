@@ -5,7 +5,7 @@ export default {
     items: [
         {
             icon: "img-sala-de-operaciones",
-            title: "Solic.Sala Operaciones",
+            title: "Solicitud SOP",
             to: { name: "CQ.solicitudSOP" },
             clave: "SalaOp",
         },

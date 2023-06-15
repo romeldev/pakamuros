@@ -9,10 +9,10 @@ use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\CentroQuirurgico\Http\Resources\PacienteCQXDatosResource;
-use Modules\CentroQuirurgico\Http\Resources\SolicitudSalaOperacionListResource;
+use Modules\CentroQuirurgico\Http\Resources\SolicitudSOPListResource;
 use Modules\CentroQuirurgico\Models\Complicacion;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
-use Modules\CentroQuirurgico\Models\SolicitudSalaOperacion;
+use Modules\CentroQuirurgico\Models\SolicitudSOP;
 use Modules\CentroQuirurgico\Models\TipoComplicacion;
 
 class CommonController extends Controller
@@ -97,8 +97,8 @@ class CommonController extends Controller
     }
 
     private function gethistoricoSSSOP(Request $request){
-        $records = SolicitudSalaOperacion::where('atencion_id', $request->atencion_id)->get();
-        $records = SolicitudSalaOperacionListResource::collection($records);
+        $records = SolicitudSOP::where('atencion_id', $request->atencion_id)->get();
+        $records = SolicitudSOPListResource::collection($records);
         return response()->json($records);
     }
 }

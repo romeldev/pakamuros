@@ -5,7 +5,7 @@ namespace Modules\CentroQuirurgico\Http\Resources;
 use App\Http\Resources\CBasicSisFiliacionAltResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class SolicitudSalaOperacionResource extends JsonResource
+class SolicitudSOPResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

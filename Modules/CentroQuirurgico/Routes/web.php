@@ -16,11 +16,11 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('cq')->group(function() {
     Route::get('common', 'CommonController@index');
     Route::prefix('salaoperacion/solicitud')->group(function() {
-        Route::post('complicacion', 'SolicitudSalaOperacionController@complicacionStore');
-        Route::post('consecuencia-notratam', 'SolicitudSalaOperacionController@consecuenciaNotratamStore');
-        Route::get('records', 'SolicitudSalaOperacionController@records');
-        Route::get('filter', 'SolicitudSalaOperacionController@filter');
-        Route::get('print/{solicitud}', 'SolicitudSalaOperacionController@print');
+        Route::post('complicacion', 'SolicitudSOPController@complicacionStore');
+        Route::post('consecuencia-notratam', 'SolicitudSOPController@consecuenciaNotratamStore');
+        Route::get('records', 'SolicitudSOPController@records');
+        Route::get('filter', 'SolicitudSOPController@filter');
+        Route::get('print/{solicitud}', 'SolicitudSOPController@print');
     });
-    Route::resource('salaoperacion/solicitud', SolicitudSalaOperacionController::class);
+    Route::resource('salaoperacion/solicitud', SolicitudSOPController::class);
 });

@@ -3,19 +3,19 @@
 namespace Modules\CentroQuirurgico\Http\Controllers;
 
 use App\Models\Auditoria;
-use Modules\CentroQuirurgico\Models\SolicitudSalaOperacion;
+use Modules\CentroQuirurgico\Models\SolicitudSOP;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Almacen\Models\Solicitud;
 use Modules\CentroQuirurgico\Http\Requests\SolicSalaOpeRequest;
-use Modules\CentroQuirurgico\Http\Resources\SolicitudSalaOperacionListResource;
-use Modules\CentroQuirurgico\Http\Resources\SolicitudSalaOperacionResource;
+use Modules\CentroQuirurgico\Http\Resources\SolicitudSOPListResource;
+use Modules\CentroQuirurgico\Http\Resources\SolicitudSOPResource;
 use Modules\CentroQuirurgico\Models\Complicacion;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
 use Modules\CentroQuirurgico\Models\DiagnosticoSSOP;
 use Modules\CentroQuirurgico\Models\IntervencionSSOP;
 
-class SolicitudSalaOperacionController extends Controller
+class SolicitudSOPController extends Controller
 {
 
     public function filter()
@@ -27,16 +27,16 @@ class SolicitudSalaOperacionController extends Controller
     public function records(Request $request)
     {
         $records = $this->getData($request);
-        return SolicitudSalaOperacionListResource::collection($records->paginate());
+        return SolicitudSOPListResource::collection($records->paginate());
     }
 
     public function show($id)
     {
-        $solic = SolicitudSalaOperacion::with([
+        $solic = SolicitudSOP::with([
             'paciente.TipoDocIdentidad', 'servicio', 'especialista', 'diagnosticos',
             'comorbilidades', 'intervencionesPivot.producto'
         ])->findOrFail($id);
-        return response()->json(new SolicitudSalaOperacionResource($solic));
+        return response()->json(new SolicitudSOPResource($solic));
     }
 
     private function getData($request)
@@ -44,7 +44,7 @@ class SolicitudSalaOperacionController extends Controller
         $periodo = (perdiodohelper($request->all()))->getPeriod('Y-m-d');
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
-        $query = SolicitudSalaOperacion::with([
+        $query = SolicitudSOP::with([
             'paciente.TipoDocIdentidad', 'servicio', 'especialista'
         ])->orderBy("fecha_estimada_qx", "ASC");
         $query->whereBetween('fecha_estimada_qx', [$d_start, $d_end]);
@@ -56,7 +56,7 @@ class SolicitudSalaOperacionController extends Controller
     //store
     public function store(SolicSalaOpeRequest $request)
     {
-        $solic = new SolicitudSalaOperacion();
+        $solic = new SolicitudSOP();
         $user_id = auth()->user()->IdEmpleado;
         $request->merge(['usuario_id' => $user_id]);
         $solic->fill($request->all());
@@ -99,10 +99,10 @@ class SolicitudSalaOperacionController extends Controller
         });
         $solic->intervencionesPivot()->saveMany($intervenciones);
         Auditoria::Registrar($user_id, 'cqx_solicitud_sala_operaciones', 'Registrar', $solic->id, $request->ip());
-        return response()->json(new SolicitudSalaOperacionResource($solic));
+        return response()->json(new SolicitudSOPResource($solic));
     }
     //store
-    public function update(SolicitudSalaOperacion $solicitud, SolicSalaOpeRequest $request)
+    public function update(SolicitudSOP $solicitud, SolicSalaOpeRequest $request)
     {
         $user_id = auth()->user()->IdEmpleado;
         $request->merge(['usuario_id' => $user_id]);
@@ -147,13 +147,13 @@ class SolicitudSalaOperacionController extends Controller
         $solicitud->intervencionesPivot()->delete();
         $solicitud->intervencionesPivot()->saveMany($intervenciones);
         Auditoria::Registrar($user_id, 'cqx_solicitud_sala_operaciones', 'Actualizar', $solicitud->id, $request->ip());
-        return response()->json(new SolicitudSalaOperacionResource($solicitud));
+        return response()->json(new SolicitudSOPResource($solicitud));
     }
 
-    public function print(SolicitudSalaOperacion $solicitud, Request $request)
+    public function print(SolicitudSOP $solicitud, Request $request)
     {
         $raw = $solicitud;
-        $solicitud = (new SolicitudSalaOperacionResource($solicitud))->resolve();
+        $solicitud = (new SolicitudSOPResource($solicitud))->resolve();
         $diagnosticos = $solicitud['diagnosticos'];
         $pdf_config = ["margin_top" => 18, "margin_bottom" => 15];
         if (isset($request->tipo) && $request->tipo == 'consentimiento') {
@@ -173,7 +173,7 @@ class SolicitudSalaOperacionController extends Controller
         }
     }
 
-    public function destroy(SolicitudSalaOperacion $solicitud){
+    public function destroy(SolicitudSOP $solicitud){
         $atencion_id = $solicitud->atencion_id;
         $solicitud->diagnosticos()->detach();
         $solicitud->comorbilidades()->detach();

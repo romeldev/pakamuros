@@ -13,7 +13,7 @@ use App\Models\SisFiliacion;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 
-class SolicitudSalaOperacion extends Model
+class SolicitudSOP extends Model
 {
 
     protected $dateFormat = "d-m-Y H:i:s";
