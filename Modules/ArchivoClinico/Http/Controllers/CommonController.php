@@ -40,16 +40,18 @@ class CommonController extends Controller
         return response()->json($meta);
     }
 
-    private function getMetaCitaAsignadaList(){
+    private function getMetaCitaAsignadaList()
+    {
         $archiveros = Archivero::get();
         $userIdS = $archiveros->pluck('empleado_id');
         $meta['digitos'] = Colordigito::displaySelect();
         $meta['estados'] = EstadoBusquedaHC::displaySelect();
         $meta['archiveros'] = User::Activo()->whereIn('IdEmpleado', $userIdS)->DisplaySelect();
+        $meta['turnos'] = [['value' => 'M', 'text' => 'Mañana'], ['value' => 'T', 'text' => 'Tarde']];
         //DIGITOS ASIGNADOS
         $userId = auth()->user()->IdEmpleado;
         $archivero = Archivero::with('digitos_asignados')->where('empleado_id', $userId)->first();
-        if ($archivero){
+        if ($archivero) {
             $meta['digitos_asignados'] = $archivero->digitos_asignados->pluck('id');
         }
         //GESTION ABIERTA

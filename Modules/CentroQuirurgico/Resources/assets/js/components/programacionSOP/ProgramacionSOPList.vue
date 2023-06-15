@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="Archivero" @click:create="$emit('click:crud')"
+            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="PROGRMACION SOP" @click:create="$emit('click:crud')"
                 @click:search="$refs.dataTable.getRecords()" :crud="can(permissions, 'Agregar')">
             </CDataFilter>
         </v-card-subtitle>

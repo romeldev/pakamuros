@@ -70,6 +70,11 @@
                                 v-model="form.fecha_cita" outlined>
                             </v-text-field>
                         </div>
+                        <div class="col-md-2 col-lg-2">
+                            <v-select dense hide-details="auto" clearable label="Turno" v-model="form.turno"
+                                outlined :items="meta['turnos']">
+                            </v-select>
+                        </div>
                     </v-row>
                 </template>
             </CDataFilter>
@@ -135,6 +140,7 @@ export default {
             estado_id: null,
             empleado_id: null,
             servicio_id: null,
+            turno: null,
         }),
         headers: [
             { text: 'Ubicacion', value: 'ubicacion', 'sortable': true },
