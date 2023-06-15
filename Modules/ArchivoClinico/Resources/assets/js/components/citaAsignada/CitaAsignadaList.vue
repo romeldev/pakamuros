@@ -33,8 +33,8 @@
                             </v-select>
                         </div>
                         <div class="col-md-2 col-lg-2">
-                            <v-autocomplete dense hide-details="auto" clearable label="Servicio" v-model="form.servicio_id" outlined
-                                :items="servicios">
+                            <v-autocomplete dense hide-details="auto" clearable label="Servicio" v-model="form.servicio_id"
+                                outlined :items="servicios">
                             </v-autocomplete>
                         </div>
                         <div class="col-md-2 col-lg-2">
@@ -71,8 +71,8 @@
                             </v-text-field>
                         </div>
                         <div class="col-md-2 col-lg-2">
-                            <v-select dense hide-details="auto" clearable label="Turno" v-model="form.turno"
-                                outlined :items="meta['turnos']">
+                            <v-select dense hide-details="auto" clearable label="Turno" v-model="form.turno" outlined
+                                :items="meta['turnos']">
                             </v-select>
                         </div>
                     </v-row>
@@ -154,7 +154,7 @@ export default {
             { text: 'Obs.', value: 'motivoHcNoUbicada', 'sortable': true },
             { text: 'Estado', value: 'estado_busqueda', 'sortable': true },
             { text: 'F.Actualización', value: 'updated_at' },
-            { text: 'Acciones', value: 'actions', sortable: false},
+            { text: 'Acciones', value: 'actions', sortable: false },
         ],
     }),
     computed: {
@@ -247,6 +247,16 @@ export default {
             if (this.form.fecha_cita && this.form.fecha_cita !== citaAsignada.fecha_cita_db) return;
             if (this.form.estado_id && this.form.estado_id !== citaAsignada.estado_busqueda_id) return;
             if (this.form.empleado_id && this.form.empleado_id !== citaAsignada.empleado_id) return;
+            if (this.form.turno) {
+                let turno = this.meta['turnos'].find((item) => item.value === citaAsignada.turno);
+                var horaCitaFormulario = new Date('2023-06-15T' + turno['hora'] );
+                var horaCitaAsignada = new Date('2023-06-15T' + citaAsignada.hora_cita );
+                if (this.form.turno === 'M') {
+                    if (horaCitaAsignada > horaCitaFormulario) return;
+                } else {
+                    if (horaCitaAsignada < horaCitaFormulario) return;
+                }
+            };
             switch (action) {
                 case "create":
                     this.$refs.dataTable?.records.push(citaAsignada)

@@ -47,7 +47,10 @@ class CommonController extends Controller
         $meta['digitos'] = Colordigito::displaySelect();
         $meta['estados'] = EstadoBusquedaHC::displaySelect();
         $meta['archiveros'] = User::Activo()->whereIn('IdEmpleado', $userIdS)->DisplaySelect();
-        $meta['turnos'] = [['value' => 'M', 'text' => 'Mañana'], ['value' => 'T', 'text' => 'Tarde']];
+        $meta['turnos'] = [
+            ['value' => 'M', 'text' => 'Mañana', 'hora' => '14:00'],
+            ['value' => 'T', 'text' => 'Tarde', 'hora' => '13:00']
+        ];
         //DIGITOS ASIGNADOS
         $userId = auth()->user()->IdEmpleado;
         $archivero = Archivero::with('digitos_asignados')->where('empleado_id', $userId)->first();
