@@ -86,7 +86,7 @@
     </c-resource-form>
 </template>
 <script>
-import { mapGetters, mapActions, mapState } from "vuex";
+import { mapActions, mapState } from "vuex";
 //import FormItemExamenesPreDonacion from './FormItemExamenLab.vue';
 export default {
     props: { apiResource: { type: String } },

@@ -4,207 +4,224 @@
         <template v-slot:titleappend>
         </template>
         <template v-slot:body>
-            <v-row dense>
-                <v-col sm="3">
-                    <SearchNroCuenta :error="form.errors.has('atencion_id')" :disabled="readonly_edit"
-                        :errorMessages="form.errors.get('atencion_id')" ref="nroCuentaRef" @selected="handleAtencion"
-                        @cleared="cleared"></SearchNroCuenta>
-                </v-col>
-                <v-col sm="9">
-                    <v-text-field dense outlined hide-details="auto" label="APELLIDOS Y NOMBRES (PACIENTE)"
-                        v-model="paciente.ApellidosNombres" readonly></v-text-field>
-                </v-col>
-                <v-col sm="3">
-                    <v-text-field dense outlined hide-details="auto" :label="paciente.tipoDocIdentidad"
-                        v-model="paciente.NroDocumento" readonly></v-text-field>
-                </v-col>
-                <v-col sm="3">
-                    <v-text-field dense outlined readonly hide-details="auto" label="EDAD" v-model="form.edad_text"
-                        :error="form.errors.has('edad')" :error-messages="form.errors.get('edad')"></v-text-field>
-                </v-col>
-                <v-col sm="3">
-                    <v-text-field dense outlined readonly hide-details="auto" label="H.C."
-                        v-model="paciente.NroHistoriaClinica">
-                    </v-text-field>
-                </v-col>
-                <v-col sm="3">
-                    <v-text-field dense outlined readonly hide-details="auto" v-model="paciente.seguroSis.sis"
-                        :label="paciente.seguroSis.id ? paciente.seguroSis.descTipoSeguro : 'SIS'"
-                        :error-messages="form.errors.get('IdSiaSis')">
-                    </v-text-field>
-                </v-col>
-                <v-col cols="4">
-                    <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen"
-                        :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="meta.servicios"
-                        :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
-                </v-col>
-                <v-col sm="4">
-                    <v-radio-group v-model="form.es_emergencia" row :error-messages="form.errors.get('es_emergencia')">
-                        <v-radio label="EMERGENCIA" :value="true" class="fix_radio"></v-radio>
-                        <v-radio label="ELECTIVA" :value="false" class="fix_radio"></v-radio>
-                    </v-radio-group>
-                </v-col>
-                <v-col sm="4">
-                    <v-text-field dense outlined hide-details="auto" type="date" label="FECHA (CIRUGÍA)"
-                        :error-messages="form.errors.get('fecha_estimada_qx')" :disabled="form.es_emergencia"
-                        v-model="form.fecha_estimada_qx"></v-text-field>
-                </v-col>
-                <v-col cols="12">
-                    <v-tabs v-model="tab" centered dense>
-                        <v-tabs-slider></v-tabs-slider>
-                        <v-tab href="#tab-1">
-                            <v-icon v-if="form.errors.has('diagnosticos') || form.errors.has('intervenciones')" left
-                                color="error">
-                                mdi-alert</v-icon>
-                            DIAGNOSTICOS/INTERVENCIÓN
-                        </v-tab>
-                        <v-tab href="#tab-2">
-                            <v-icon v-if="form.errors.has('comorbilidades')" left color="error">mdi-alert</v-icon>
-                            COMORBILIDADES/COMPLICACIONES
-                        </v-tab>
-                    </v-tabs>
-                    <v-tabs-items v-model="tab">
-                        <v-tab-item value="tab-1">
-                            <v-row>
-                                <v-col cols="6">
-                                    <BuscadorDiagnostico @selected="handleDiagnostico"></BuscadorDiagnostico>
-                                </v-col>
-                                <v-col cols="12">
-                                    <CSlimDataTable :respHeaders.sync="headerDiagnosticos" :items="form.diagnosticos"
-                                        showSelect singleSelect itemKey="CodigoCIE10" :selected.sync="selectedDiag"
-                                        @removed="rmDiagnostico">
-                                    </CSlimDataTable>
-                                    <v-alert v-if="form.errors.has('diagnosticos')" dense type="error" outlined>
-                                        {{ form.errors.get('diagnosticos') }}
-                                    </v-alert>
-                                </v-col>
-                                <template v-if="form.diagnosticos.length > 0">
+            <v-row>
+                <v-col cols="12" md="9">
+                    <v-row dense>
+                        <v-col sm="3">
+                            <SearchNroCuenta :error="form.errors.has('atencion_id')" :disabled="readonly_edit"
+                                :errorMessages="form.errors.get('atencion_id')" ref="nroCuentaRef"
+                                @selected="handleAtencion" @cleared="cleared"></SearchNroCuenta>
+                        </v-col>
+                        <v-col sm="9">
+                            <v-text-field dense outlined hide-details="auto" label="APELLIDOS Y NOMBRES (PACIENTE)"
+                                v-model="paciente.ApellidosNombres" readonly></v-text-field>
+                        </v-col>
+                        <v-col sm="3">
+                            <v-text-field dense outlined hide-details="auto" :label="paciente.tipoDocIdentidad"
+                                v-model="paciente.NroDocumento" readonly></v-text-field>
+                        </v-col>
+                        <v-col sm="3">
+                            <v-text-field dense outlined readonly hide-details="auto" label="EDAD" v-model="form.edad_text"
+                                :error="form.errors.has('edad')" :error-messages="form.errors.get('edad')"></v-text-field>
+                        </v-col>
+                        <v-col sm="3">
+                            <v-text-field dense outlined readonly hide-details="auto" label="H.C."
+                                v-model="paciente.NroHistoriaClinica">
+                            </v-text-field>
+                        </v-col>
+                        <v-col sm="3">
+                            <v-text-field dense outlined readonly hide-details="auto" v-model="paciente.seguroSis.sis"
+                                :label="paciente.seguroSis.id ? paciente.seguroSis.descTipoSeguro : 'SIS'"
+                                :error-messages="form.errors.get('IdSiaSis')">
+                            </v-text-field>
+                        </v-col>
+                        <v-col cols="4">
+                            <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen"
+                                :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="meta.servicios"
+                                :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
+                        </v-col>
+                        <v-col sm="4">
+                            <v-radio-group v-model="form.es_emergencia" row
+                                :error-messages="form.errors.get('es_emergencia')">
+                                <v-radio label="EMERGENCIA" :value="true" class="fix_radio"></v-radio>
+                                <v-radio label="ELECTIVA" :value="false" class="fix_radio"></v-radio>
+                            </v-radio-group>
+                        </v-col>
+                        <v-col sm="4">
+                            <v-text-field dense outlined hide-details="auto" type="date" label="FECHA (CIRUGÍA)"
+                                :error-messages="form.errors.get('fecha_estimada_qx')" :disabled="form.es_emergencia"
+                                v-model="form.fecha_estimada_qx"></v-text-field>
+                        </v-col>
+                        <v-col cols="12">
+                            <v-tabs v-model="tab" centered dense>
+                                <v-tabs-slider></v-tabs-slider>
+                                <v-tab href="#tab-1">
+                                    <v-icon v-if="form.errors.has('diagnosticos') || form.errors.has('intervenciones')" left
+                                        color="error">
+                                        mdi-alert</v-icon>
+                                    DIAGNOSTICOS/INTERVENCIÓN
+                                </v-tab>
+                                <v-tab href="#tab-2">
+                                    <v-icon v-if="form.errors.has('comorbilidades')" left color="error">mdi-alert</v-icon>
+                                    COMORBILIDADES/COMPLICACIONES
+                                </v-tab>
+                            </v-tabs>
+                            <v-tabs-items v-model="tab">
+                                <v-tab-item value="tab-1">
+                                    <v-row>
+                                        <v-col cols="6">
+                                            <BuscadorDiagnostico @selected="handleDiagnostico"></BuscadorDiagnostico>
+                                        </v-col>
+                                        <v-col cols="12">
+                                            <CSlimDataTable :respHeaders.sync="headerDiagnosticos"
+                                                :items="form.diagnosticos" showSelect singleSelect itemKey="CodigoCIE10"
+                                                :selected.sync="selectedDiag" @removed="rmDiagnostico">
+                                            </CSlimDataTable>
+                                            <v-alert v-if="form.errors.has('diagnosticos')" dense type="error" outlined>
+                                                {{ form.errors.get('diagnosticos') }}
+                                            </v-alert>
+                                        </v-col>
+                                        <template v-if="form.diagnosticos.length > 0">
+                                            <v-col cols="6">
+                                                <BuscadorCatalogoServicio @selected="handleProducto"
+                                                    placeholder="Intervención Quirurgica"
+                                                    ptsCarga="7,8,10,506,507,553,555,556,570,622">
+                                                </BuscadorCatalogoServicio>
+                                            </v-col>
+                                            <v-col cols="12">
+                                                <CSlimDataTable :respHeaders.sync="headerIntervenciones"
+                                                    :items="form.intervenciones">
+                                                    <template slot="CodigoCIE10" slot-scope="{ item, index }">
+                                                        <v-select :items="form.diagnosticos" item-text="CodigoCIE10"
+                                                            item-value="CodigoCIE10"
+                                                            :error-messages="form.errors.get(`intervenciones.${index}.CodigoCIE10`)"
+                                                            v-model="item.CodigoCIE10" hide-details="auto" dense>
+                                                        </v-select>
+                                                    </template>
+                                                    <template slot="tipo" slot-scope="{ item, index }">
+                                                        <v-select :items="meta.tipos_interv"
+                                                            :error-messages="form.errors.get(`intervenciones.${index}.tipo`)"
+                                                            v-model="item.tipo" hide-details="auto" dense>
+                                                        </v-select>
+                                                    </template>
+                                                </CSlimDataTable>
+                                                <v-alert v-if="form.errors.has('intervenciones')" dense type="error"
+                                                    outlined>
+                                                    {{ form.errors.get('intervenciones') }}
+                                                </v-alert>
+                                            </v-col>
+                                        </template>
+                                        <v-col cols="6">
+                                            <BuscadorCatalogoServicio @selected="handleTratamientoAlt"
+                                                placeholder="Tratamiento Quirúrgico alternativo"
+                                                ptsCarga="7,8,10,506,507,553,555,556,570,622">
+                                            </BuscadorCatalogoServicio>
+                                        </v-col>
+                                        <v-col cols="12">
+                                            <CSlimDataTable :respHeaders.sync="headerIntervenciones"
+                                                :items="form.tratamientos_alt">
+                                                <template slot="CodigoCIE10" slot-scope="{ item, index }">
+                                                    <v-select :items="form.diagnosticos" item-text="CodigoCIE10"
+                                                        item-value="CodigoCIE10"
+                                                        :error-messages="form.errors.get(`tratamientos_alt.${index}.CodigoCIE10`)"
+                                                        v-model="item.CodigoCIE10" hide-details="auto" dense>
+                                                    </v-select>
+                                                </template>
+                                                <template slot="tipo" slot-scope="{ item, index }">
+                                                    <v-select :items="meta.tipos_interv"
+                                                        :error-messages="form.errors.get(`tratamientos_alt.${index}.tipo`)"
+                                                        v-model="item.tipo" hide-details="auto" dense>
+                                                    </v-select>
+                                                </template>
+                                            </CSlimDataTable>
+                                            <v-alert v-if="form.errors.has('tratamientos_alt')" dense type="error" outlined>
+                                                {{ form.errors.get('tratamientos_alt') }}
+                                            </v-alert>
+                                        </v-col>
+                                    </v-row>
+                                </v-tab-item>
+                                <v-tab-item value="tab-2">
                                     <v-col cols="6">
-                                        <BuscadorCatalogoServicio @selected="handleProducto"
-                                            placeholder="Intervención Quirurgica"
-                                            ptsCarga="7,8,10,506,507,553,555,556,570,622">
-                                        </BuscadorCatalogoServicio>
+                                        <BuscadorDiagnostico @selected="handleComorbilidad"
+                                            placeholder="Buscar comorbilidad">
+                                        </BuscadorDiagnostico>
                                     </v-col>
                                     <v-col cols="12">
-                                        <CSlimDataTable :respHeaders.sync="headerIntervenciones"
-                                            :items="form.intervenciones">
-                                            <template slot="CodigoCIE10" slot-scope="{ item, index }">
-                                                <v-select :items="form.diagnosticos" item-text="CodigoCIE10"
-                                                    item-value="CodigoCIE10"
-                                                    :error-messages="form.errors.get(`intervenciones.${index}.CodigoCIE10`)"
-                                                    v-model="item.CodigoCIE10" hide-details="auto" dense>
-                                                </v-select>
-                                            </template>
-                                            <template slot="tipo" slot-scope="{ item, index }">
-                                                <v-select :items="meta.tipos_interv"
-                                                    :error-messages="form.errors.get(`intervenciones.${index}.tipo`)"
-                                                    v-model="item.tipo" hide-details="auto" dense>
-                                                </v-select>
-                                            </template>
+                                        <CSlimDataTable :respHeaders.sync="headerDiagnosticos" :items="form.comorbilidades"
+                                            itemKey="CodigoCIE10" :selected.sync="selectedDiag" @removed="rmDiagnostico">
                                         </CSlimDataTable>
-                                        <v-alert v-if="form.errors.has('intervenciones')" dense type="error" outlined>
-                                            {{ form.errors.get('intervenciones') }}
+                                        <v-alert v-if="form.errors.has('comorbilidades')" dense type="error" outlined>
+                                            {{ form.errors.get('comorbilidades') }}
                                         </v-alert>
                                     </v-col>
+                                    <v-col cols="12">
+                                        <CCrudAutocomplete dense clearable label="COMPLICACIONES"
+                                            v-model="form.complicaciones_ids" outlined :items="meta['complicaciones']"
+                                            @click:crud="$refs.complicacionForm.openForm()" multiple rows="4"
+                                            :errorMessages="form.errors.get('complicaciones_ids')">
+                                        </CCrudAutocomplete>
+                                    </v-col>
+                                    <v-col cols="12">
+                                        <CCrudAutocomplete dense clearable label="CONSECUENCIAS DE NO TRATAMIENTO"
+                                            v-model="form.consecuencias_ids" outlined :items="meta['consecuencias']"
+                                            @click:crud="$refs.consecuenciaForm.openForm()" multiple rows="4"
+                                            :errorMessages="form.errors.get('consecuencias_ids')">
+                                        </CCrudAutocomplete>
+                                    </v-col>
+                                </v-tab-item>
+                            </v-tabs-items>
+                        </v-col>
+                        <v-col sm="4">
+                            <v-autocomplete dense outlined hide-details="auto" label="CIRUJANO"
+                                v-model="form.especialista_id" :items="meta.usuarios"
+                                :error-messages="form.errors.get('especialista_id')"></v-autocomplete>
+                        </v-col>
+                        <v-col sm="8">
+                            <v-autocomplete dense outlined hide-details="auto" label="ASISTENTES"
+                                v-model="form.asistentes_ids" :items="meta.usuarios"
+                                :error-messages="form.errors.get('asistentes_ids')" multiple>
+                                <template v-slot:selection="{ item, index }">
+                                    <span v-if="index === 0">
+                                        {{ item.text }}
+                                    </span>
+                                    <span v-if="index === 1" class="ml-2 grey--text text-caption">
+                                        (+{{ form.asistentes_ids.length - 1 }} otros)
+                                    </span>
                                 </template>
-                                <v-col cols="6">
-                                    <BuscadorCatalogoServicio @selected="handleTratamientoAlt"
-                                        placeholder="Tratamiento Quirúrgico alternativo"
-                                        ptsCarga="7,8,10,506,507,553,555,556,570,622">
-                                    </BuscadorCatalogoServicio>
-                                </v-col>
-                                <v-col cols="12">
-                                    <CSlimDataTable :respHeaders.sync="headerIntervenciones" :items="form.tratamientos_alt">
-                                        <template slot="CodigoCIE10" slot-scope="{ item, index }">
-                                            <v-select :items="form.diagnosticos" item-text="CodigoCIE10"
-                                                item-value="CodigoCIE10"
-                                                :error-messages="form.errors.get(`tratamientos_alt.${index}.CodigoCIE10`)"
-                                                v-model="item.CodigoCIE10" hide-details="auto" dense>
-                                            </v-select>
-                                        </template>
-                                        <template slot="tipo" slot-scope="{ item, index }">
-                                            <v-select :items="meta.tipos_interv"
-                                                :error-messages="form.errors.get(`tratamientos_alt.${index}.tipo`)"
-                                                v-model="item.tipo" hide-details="auto" dense>
-                                            </v-select>
-                                        </template>
-                                    </CSlimDataTable>
-                                    <v-alert v-if="form.errors.has('tratamientos_alt')" dense type="error" outlined>
-                                        {{ form.errors.get('tratamientos_alt') }}
-                                    </v-alert>
-                                </v-col>
-                            </v-row>
-                        </v-tab-item>
-                        <v-tab-item value="tab-2">
-                            <v-col cols="6">
-                                <BuscadorDiagnostico @selected="handleComorbilidad" placeholder="Buscar comorbilidad">
-                                </BuscadorDiagnostico>
-                            </v-col>
-                            <v-col cols="12">
-                                <CSlimDataTable :respHeaders.sync="headerDiagnosticos" :items="form.comorbilidades"
-                                    itemKey="CodigoCIE10" :selected.sync="selectedDiag" @removed="rmDiagnostico">
-                                </CSlimDataTable>
-                                <v-alert v-if="form.errors.has('comorbilidades')" dense type="error" outlined>
-                                    {{ form.errors.get('comorbilidades') }}
-                                </v-alert>
-                            </v-col>
-                            <v-col cols="12">
-                                <CCrudAutocomplete dense clearable label="COMPLICACIONES" v-model="form.complicaciones_ids"
-                                    outlined :items="meta['complicaciones']" @click:crud="$refs.complicacionForm.openForm()"
-                                    multiple rows="4" :errorMessages="form.errors.get('complicaciones_ids')">
-                                </CCrudAutocomplete>
-                            </v-col>
-                            <v-col cols="12">
-                                <CCrudAutocomplete dense clearable label="CONSECUENCIAS DE NO TRATAMIENTO"
-                                    v-model="form.consecuencias_ids" outlined :items="meta['consecuencias']"
-                                    @click:crud="$refs.consecuenciaForm.openForm()" multiple rows="4"
-                                    :errorMessages="form.errors.get('consecuencias_ids')">
-                                </CCrudAutocomplete>
-                            </v-col>
-                        </v-tab-item>
-                    </v-tabs-items>
+                            </v-autocomplete>
+                        </v-col>
+                        <v-col sm="3">
+                            <v-text-field dense outlined hide-details="auto" type="number" label="TIEMPO OPER. (Hrs)"
+                                :error-messages="form.errors.get('tiempo_operatorio')"
+                                v-model="form.tiempo_operatorio"></v-text-field>
+                        </v-col>
+                        <v-col sm="3">
+                            <v-text-field dense outlined hide-details="auto" label="HEMOGLOBINA" v-model="form.hemoglobina"
+                                :error-messages="form.errors.get('hemoglobina')"
+                                :loading="loadingPacDetalle"></v-text-field>
+                        </v-col>
+                        <v-col sm="3">
+                            <v-text-field dense outlined hide-details="auto" label="GRUPO SANGUINEO"
+                                v-model="form.grupo_sanguineo" :error-messages="form.errors.get('grupo_sanguineo')"
+                                :loading="loadingPacDetalle"></v-text-field>
+                        </v-col>
+                        <v-col sm="3">
+                            <v-text-field dense outlined hide-details="auto" label="FACTOR RH" v-model="form.factor_rh"
+                                :error-messages="form.errors.get('factor_rh')" :loading="loadingPacDetalle"></v-text-field>
+                        </v-col>
+                        <v-col cols="12">
+                            <v-textarea dense outlined hide-details="auto" label="OBSERVACIONES" rows="4"
+                                v-model="form.observacion" :error-messages="form.errors.get('observacion')"></v-textarea>
+                        </v-col>
+                    </v-row>
                 </v-col>
-                <v-col sm="4">
-                    <v-autocomplete dense outlined hide-details="auto" label="CIRUJANO" v-model="form.especialista_id"
-                        :items="meta.usuarios" :error-messages="form.errors.get('especialista_id')"></v-autocomplete>
-                </v-col>
-                <v-col sm="8">
-                    <v-autocomplete dense outlined hide-details="auto" label="ASISTENTES" v-model="form.asistentes_ids"
-                        :items="meta.usuarios" :error-messages="form.errors.get('asistentes_ids')" multiple>
-                        <template v-slot:selection="{ item, index }">
-                            <span v-if="index === 0">
-                                {{ item.text }}
-                            </span>
-                            <span v-if="index === 1" class="ml-2 grey--text text-caption">
-                                (+{{ form.asistentes_ids.length - 1 }} otros)
-                            </span>
-                        </template>
-                    </v-autocomplete>
-                </v-col>
-                <v-col sm="3">
-                    <v-text-field dense outlined hide-details="auto" type="number" label="TIEMPO OPER. (Hrs)"
-                        :error-messages="form.errors.get('tiempo_operatorio')"
-                        v-model="form.tiempo_operatorio"></v-text-field>
-                </v-col>
-                <v-col sm="3">
-                    <v-text-field dense outlined hide-details="auto" label="HEMOGLOBINA" v-model="form.hemoglobina"
-                        :error-messages="form.errors.get('hemoglobina')" :loading="loadingPacDetalle"></v-text-field>
-                </v-col>
-                <v-col sm="3">
-                    <v-text-field dense outlined hide-details="auto" label="GRUPO SANGUINEO" v-model="form.grupo_sanguineo"
-                        :error-messages="form.errors.get('grupo_sanguineo')" :loading="loadingPacDetalle"></v-text-field>
-                </v-col>
-                <v-col sm="3">
-                    <v-text-field dense outlined hide-details="auto" label="FACTOR RH" v-model="form.factor_rh"
-                        :error-messages="form.errors.get('factor_rh')" :loading="loadingPacDetalle"></v-text-field>
-                </v-col>
-                <v-col cols="12">
-                    <v-textarea dense outlined hide-details="auto" label="OBSERVACIONES" rows="4" v-model="form.observacion"
-                        :error-messages="form.errors.get('observacion')"></v-textarea>
+                <v-col cols="12" md="3">
+                    <HistorialSSOP ref="historialSSOP"></HistorialSSOP>
                 </v-col>
             </v-row>
             <ComplicacionForm ref="complicacionForm" @event:success="fetchMeta()"></ComplicacionForm>
-            <ConsecuenciaNotratamForm ref="consecuenciaForm" @event:success="fetchMeta()"></ConsecuenciaNotratamForm>
+            <ConsecuenciaNotratamForm ref="consecuenciaForm" @event:success="fetchMeta()">
+            </ConsecuenciaNotratamForm>
         </template>
         <template #actionsprependspacer>
             <v-btn color="primary" @click="print('consentimiento')" :disabled="!form.id">
@@ -222,13 +239,14 @@
 import { mapGetters, mapActions } from "vuex";
 import ComplicacionForm from './ComplicacionForm.vue';
 import ConsecuenciaNotratamForm from "./ConsecuenciaNotratamForm.vue";
+import HistorialSSOP from "./HistorialSSOP.vue";
 export default {
-    components: { ComplicacionForm, ConsecuenciaNotratamForm },
+    components: { ComplicacionForm, ConsecuenciaNotratamForm, HistorialSSOP },
     data: () => ({
         icon: "mdi-clipboard-list",
         title: "SOLICITUD SALA OPERACIÓN",
         dialog: false,
-        dialogWidth: "70rem",
+        dialogWidth: "80rem",
         apiResource: "cq/salaoperacion/solicitud",
         metaService: "getMetaCRUDSolicitudSalaOpe", //si es null no hace request
         meta: [],
@@ -312,7 +330,6 @@ export default {
                 }
             }
         }
-
     },
     created() {
         this.fetchMeta();
@@ -329,6 +346,7 @@ export default {
         cleanForm() {
             this.cleared();
             this.$refs.nroCuentaRef.limpiarInput();
+            this.$refs.historialSSOP.clean();
             this.selectedDiag = [];
             this.tab = "tab-1";
         },
@@ -343,6 +361,7 @@ export default {
             if (item) {
                 this.$nextTick(() => {
                     this.fetchSolicitud(item.id);
+                    this.$refs.historialSSOP.fetchHistorico(item.atencion_id)
                 });
             }
             if (hosp) {
@@ -350,6 +369,7 @@ export default {
                     this.form.innerAssignForm(hosp);
                     this.fetchAtencionData(hosp.atencion_id);
                     this.fetchPacienteDatosAdicionales(hosp.paciente_id);
+                    this.$refs.historialSSOP.fetchHistorico(hosp.atencion_id)
                 });
             }
         },
@@ -419,11 +439,8 @@ export default {
                 this.$store.dispatch("SHOW_ERROR", error);
             }
         },
-        closeForm() {
-            this.dialog = false;
-            this.cleanForm();
-        },
         handleAtencion(data) {
+            let nroCuenta = data.atencion.IdCuentaAtencion;
             this.paciente.innerAssignForm(data.paciente);
             this.form.servicio_id = data.atencion.IdServicioIngreso;
             this.form.atencion_id = data.atencion.IdAtencion;
@@ -432,7 +449,8 @@ export default {
             this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
             this.form.paciente_id = data.paciente.IdPaciente;
             this.form.IdSiaSis = data.atencion.IdSiaSis;
-            this.$refs.nroCuentaRef.nroCuenta = data.atencion.IdCuentaAtencion;
+            this.$refs.historialSSOP.fetchHistorico(data.atencion.IdAtencion)
+            this.$refs.nroCuentaRef.nroCuenta = nroCuenta;
             if (data.atencion.seguroSis != null) {
                 this.paciente.seguroSis = data.atencion.seguroSis;
             }
@@ -500,8 +518,6 @@ export default {
     },
 };
 </script>
-<style scoped>
-.v-radio>>>label {
+<style scoped>.v-radio>>>label {
     margin-bottom: 0 !important;
-}
-</style>
+}</style>
