@@ -6,6 +6,7 @@ use App\Models\Auditoria;
 use Modules\CentroQuirurgico\Models\SolicitudSalaOperacion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Almacen\Models\Solicitud;
 use Modules\CentroQuirurgico\Http\Requests\SolicSalaOpeRequest;
 use Modules\CentroQuirurgico\Http\Resources\SolicitudSalaOperacionListResource;
 use Modules\CentroQuirurgico\Http\Resources\SolicitudSalaOperacionResource;
@@ -170,6 +171,20 @@ class SolicitudSalaOperacionController extends Controller
             $pdf->addView('centroquirurgico::pdf.salaOperacion.solicitud', compact('solicitud'));
             return $pdf->stream();
         }
+    }
+
+    public function destroy(SolicitudSalaOperacion $solicitud){
+        $atencion_id = $solicitud->atencion_id;
+        $solicitud->diagnosticos()->detach();
+        $solicitud->comorbilidades()->detach();
+        $solicitud->complicacionesMany()->detach();
+        $solicitud->consecuenciasNotratamiento()->detach();
+        $solicitud->asistentes()->detach();
+        $solicitud->tratamientos_alt()->detach();
+        $solicitud->intervencionesPivot()->delete();
+        $solicitud->delete();
+        auditStore($solicitud, 'Eliminar', $solicitud->id, "IdAtencion:$atencion_id");
+        return response()->json("Ok");
     }
 
     public function complicacionStore(Request $request)
