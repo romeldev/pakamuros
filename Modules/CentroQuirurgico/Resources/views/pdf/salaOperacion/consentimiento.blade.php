@@ -36,7 +36,7 @@
 
             @if (count($raw->complicacionesMany) > 0)
                 <span
-                    class="cqx_csnmt_dotted">{{ $solicitud->complicacionesMany->map(function ($item) {return $item->descripcion;})->implode(', ') }}
+                    class="cqx_csnmt_dotted">{{ $raw->complicacionesMany->map(function ($item) {return $item->descripcion;})->implode(', ') }}
                 </span>
             @elseif (strlen($raw->complicaciones) > 0)
                 <span class="cqx_csnmt_dotted">{{ $raw->complicaciones }}
