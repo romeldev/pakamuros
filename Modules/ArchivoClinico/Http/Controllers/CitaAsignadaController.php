@@ -72,6 +72,13 @@ class CitaAsignadaController extends Controller
         isset($request->estado_id) && $query->where('estado_busqueda_id', $request->estado_id);
         isset($request->empleado_id) && $query->where('empleado_id', $request->empleado_id);
         isset($request->servicio_id) && $query->where('servicio_id', $request->servicio_id);
+        if(isset($request->turno)){
+            if($request->turno === 'M'){
+                $query->whereTime('hora_cita', '<=', '14:00:00');
+            }else{
+                $query->whereTime('hora_cita', '>=', '13:00:00');
+            }
+        }
         return $query;
     }
 
