@@ -4,10 +4,12 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
+
+            <!-- v-if="estanciaActual.LlegoAlServicio" -->
+
             <v-btn color="primary"
                 small text
                 @click="clickCrud('create', null, null)"
-                v-if="estanciaActual.LlegoAlServicio"
             >
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo

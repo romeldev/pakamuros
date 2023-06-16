@@ -23,6 +23,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
 use Modules\Common\Models\Interconsulta;
+use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\SIS\Models\FuaAtencion;
 use Modules\SIS\Models\FuaAtencionIns;
@@ -199,6 +200,11 @@ class Atencion extends ModelSIGH {
         $this->attributes['IdCuentaAtencion'] = $value;
     }
 
+    public function historiaEmergencia()
+    {
+        return $this->hasOne(HistoriaEmergencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
     public function destinoAtencion()
     {
         return $this->belongsTo(DestinoAtencion::class, 'IdDestinoAtencion', 'IdDestinoAtencion')->withDefault();
@@ -320,12 +326,12 @@ class Atencion extends ModelSIGH {
 
     public function camaIngreso()
     {
-        return $this->belongsTo(Cama::class, 'IdCamaIngreso', 'IdCama');
+        return $this->belongsTo(Cama::class, 'IdCamaIngreso', 'IdCama')->withDefault();
     }
 
     public function camaEgreso()
     {
-        return $this->belongsTo(Cama::class, 'IdCamaEgreso', 'IdCama');
+        return $this->belongsTo(Cama::class, 'IdCamaEgreso', 'IdCama')->withDefault();
     }
 
     public function visitas()
@@ -473,6 +479,18 @@ class Atencion extends ModelSIGH {
     public function estancias(): HasMany
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function calTiempoEstancia($format='hours')
+    {
+        $horaFinal = $this->FechaHoraEgreso?? now();
+        $horaInicial = $this->FechaHoraIngreso;
+
+        if($format=='hours'){
+            return $horaFinal->diffInHours($horaInicial);
+        }else {
+            dd('formato no soportado');
+        }
     }
 
     public function ultimaEstancia()

@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\AltaRequest;
 use Modules\Emergencia\Http\Requests\AltaRevertirRequest;
 use Modules\Emergencia\Http\Requests\AtencionEmergenciaRequest;
+use Modules\Emergencia\Http\Requests\HistoriaEmergenciaRequest;
 use Modules\Emergencia\Http\Requests\PreAltaRequest;
 use Modules\Emergencia\Http\Resources\ConsultaEmergenciaResource;
 use Modules\Emergencia\Http\Resources\AtencionAltaResource;
@@ -27,6 +28,7 @@ use Modules\Emergencia\Http\Resources\AtencionInfoResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
 use Modules\Emergencia\Http\Resources\AtencionShowInConsultaResource;
 use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
+use Modules\Emergencia\Http\Resources\HistoriaEmergenciaResource;
 use Modules\Emergencia\Http\Resources\IngresoFullResource;
 use Modules\Emergencia\Http\Resources\PreAltaResource;
 use Modules\Emergencia\Models\Triaje;
@@ -328,6 +330,45 @@ class AtencionController extends Controller
         }
     }
 
+    public function historia(Request $request, Atencion $atencion)
+    {
+        $viewHeader = view('emergencia::reports.common.header')->render();
+        $view = view('emergencia::reports.atencion.historia', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function papeleta(Atencion $atencion)
+    {
+        $viewHeader = view('emergencia::reports.common.header')->render();
+        $view = view('emergencia::reports.atencion.papeleta', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function epicrisis(Atencion $atencion)
+    {
+        $viewHeader = view('emergencia::reports.common.header')->render();
+        $view = view('emergencia::reports.atencion.epicrisis', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
     public function generaEpicrisis(Atencion $atencion)
     {
         $viewHeader = view('emergencia::reports.epicrisis.header')->render();
@@ -398,5 +439,32 @@ class AtencionController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+
+    public function getHistoriaEmergencia(Atencion $atencion)
+    {
+        $historia = $atencion->HistoriaEmergencia;
+        if($historia->IdHistoria==null){
+            $historia->llenarConPrimeraEvolucion();
+        }
+        return new HistoriaEmergenciaResource($historia);
+    }
+
+    public function saveHistoriaEmergencia(HistoriaEmergenciaRequest $request, Atencion $atencion)
+    {
+        $historia = $atencion->HistoriaEmergencia;
+        DB::beginTransaction();
+        try {
+            $historia = $historia->saveData($request);
+            // return new HistoriaEmergenciaResource($historia);
+            DB::commit();
+            return new HistoriaEmergenciaResource($historia);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+
+        return $atencion;
     }
 }

@@ -55,7 +55,7 @@
         <v-col cols="8">
             <v-row>
                 <v-col cols="12">
-                    <v-btn-toggle 
+                    <v-btn-toggle
                         v-model="buttonIndex"
                         mandatory
                         >
@@ -100,7 +100,7 @@ export default {
                 { title: 'Atencion', name: 'consulta', icon: 'mdi-information' },
                 { title: 'Diagnosticos', name: 'diagnosticos', icon: 'mdi-emoticon-sick-outline' },
                 { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
-                { title: 'Dietas', name: 'dietas', icon: 'mdi-food' },
+                // { title: 'Dietas', name: 'dietas', icon: 'mdi-food' },
                 { title: 'Medicamentos', name: 'recetas', icon: 'mdi-pill' },
                 { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },
                 { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },

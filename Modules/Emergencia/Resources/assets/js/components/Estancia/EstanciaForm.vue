@@ -130,7 +130,7 @@ export default {
 
     },
 
-    
+
 
     computed: {
         readonly() {
@@ -151,7 +151,8 @@ export default {
         }),
 
         evolucionDiagnosticos(){
-            return this.evolucionActual.Diagnosticos.map(dx => {
+            const diagnosticos = this.evolucionActual?.Diagnosticos || []
+            return diagnosticos.map(dx => {
                 return {
                     value: dx.IdDiagnostico,
                     text: `${dx.Codigo} - ${dx.Diagnostico}`

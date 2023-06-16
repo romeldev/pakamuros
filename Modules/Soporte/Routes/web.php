@@ -21,4 +21,9 @@ Route::group(['prefix' => 'soporte'], function () {
         Route::post('', 'PrinterController@store');
         Route::post('{printer}', 'PrinterController@update');
     });
+
+
+    Route::get('catalogo/bienes-insumos', 'CatalogoBienInsumoController@index');
+    Route::put('catalogo/bienes-insumos/{bienInsumo}/tipo-producto', 'CatalogoBienInsumoController@updateTipoProducto');
+
 });

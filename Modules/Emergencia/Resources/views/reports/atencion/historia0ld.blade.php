@@ -1,5 +1,9 @@
 @extends('emergencia::layouts.bootstrap')
 
+@section('title')
+    Historia
+@endsection
+
 @section('content')
 
 @php
@@ -23,11 +27,7 @@
     $tieneAlta = $atencion->TieneAlta;
 
     // dd($diagnosticosIngreso->toArray());
-
-
-
     // dd($evolucionCero->toArray());
-
 @endphp
 
 <style>
@@ -256,11 +256,11 @@
     {{-- DIAGNOSTICOS DE INGRESO --}}
 
     @php
-        $diagnosticosIngreso = [];
-        if($atencion->IdServicioIngreso == 299 || $atencion->IdServicioIngreso == 1359) {
-            $diagnosticosIngreso = $atencion->AtencionDiagnosticosIngreso;
-        }
-
+        // $diagnosticosIngreso = [];
+        // if($atencion->IdServicioIngreso == 299 || $atencion->IdServicioIngreso == 1359) {
+        //     $diagnosticosIngreso = $atencion->AtencionDiagnosticosIngreso;
+        // }
+        $diagnosticosIngreso = $atencion->atencionDiagnosticos->where('IdClasificacionDx', 3);
     @endphp
     <div class="col-xs-12" style="margin-bottom: 20px">
         <table class="table table-bordered table-condensed" style="margin-bottom: 0px">
@@ -483,7 +483,7 @@
 
 
        @php
-           
+
         //    dd($atencion->IdTipoAlta, $atencion->TipoAlta);
        @endphp
 

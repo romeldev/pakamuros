@@ -115,12 +115,20 @@
 
         <v-card-actions class="mx-3" v-if="form.IdEvolucion">
             <v-btn
-                color="info"
                 v-if="form.IdEvolucion"
                 @click="printEvolucion()"
                 title="Imprimir evolucion"
             >
-                <v-icon>mdi-printer</v-icon>
+                <v-icon left>mdi-printer</v-icon>
+            </v-btn>
+
+            <v-btn
+                v-if="form.IdEvolucion && esEvolucionCero"
+                @click="$refs.HistoriaEmergencia.open()"
+                title="Historia de emergencia"
+            >
+                HISTORIA
+                <v-chip color="error" x-small class="ml-2">new</v-chip>
             </v-btn>
 
             <v-spacer></v-spacer>
@@ -141,6 +149,7 @@
             </v-btn>
 
         </v-card-actions>
+        <HistoriaEmergencia ref="HistoriaEmergencia" :IdAtencion="form.IdAtencion" />
     </v-card>
 </template>
 
@@ -148,7 +157,7 @@
 import ExamenFisico from './ExamenFisico.vue'
 import EvolucionSV from './EvolucionSV.vue'
 import { mapState } from 'vuex'
-
+import HistoriaEmergencia from './../Atencion/HistoriaEmergencia.vue'
 export default {
     props: {
         esEvolucionCero: { type: Boolean, default: false },
@@ -159,6 +168,7 @@ export default {
     components: {
         ExamenFisico,
         EvolucionSV,
+        HistoriaEmergencia,
     },
 
     data() {
