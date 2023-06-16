@@ -1830,6 +1830,12 @@ __webpack_require__.r(__webpack_exports__);
     to: {
       name: "soporte.sis_atencion_fix"
     }
+  }, {
+    icon: "mdi-pill",
+    title: "Discriminar Med/Ins",
+    to: {
+      name: "soporte.discriminar_med_ins"
+    }
   }]
 });
 
