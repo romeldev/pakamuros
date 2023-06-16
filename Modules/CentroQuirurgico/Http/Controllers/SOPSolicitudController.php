@@ -3,18 +3,17 @@
 namespace Modules\CentroQuirurgico\Http\Controllers;
 
 use App\Models\Auditoria;
-use Modules\CentroQuirurgico\Models\SolicitudSOP;
+use Modules\CentroQuirurgico\Models\SOPSolicitud;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Modules\CentroQuirurgico\Http\Requests\SolicSalaOpeRequest;
-use Modules\CentroQuirurgico\Http\Resources\SolicitudSOPListResource;
-use Modules\CentroQuirurgico\Http\Resources\SolicitudSOPResource;
+use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
+use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudResource;
 use Modules\CentroQuirurgico\Models\Complicacion;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
 use Modules\CentroQuirurgico\Models\IntervencionSSOP;
 
-class SolicitudSOPController extends Controller
+class SOPSolicitudController extends Controller
 {
 
     public function filter()
@@ -26,16 +25,16 @@ class SolicitudSOPController extends Controller
     public function records(Request $request)
     {
         $records = $this->getData($request);
-        return SolicitudSOPListResource::collection($records->paginate());
+        return SOPSolicitudListResource::collection($records->paginate());
     }
 
     public function show($id)
     {
-        $solic = SolicitudSOP::with([
+        $solic = SOPSolicitud::with([
             'paciente.TipoDocIdentidad', 'servicio', 'especialista', 'diagnosticos',
             'comorbilidades', 'intervencionesPivot.producto'
         ])->findOrFail($id);
-        return response()->json(new SolicitudSOPResource($solic));
+        return response()->json(new SOPSolicitudResource($solic));
     }
 
     private function getData($request)
@@ -43,7 +42,7 @@ class SolicitudSOPController extends Controller
         $periodo = (perdiodohelper($request->all()))->getPeriod('Y-m-d');
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
-        $query = SolicitudSOP::with([
+        $query = SOPSolicitud::with([
             'paciente.TipoDocIdentidad', 'servicio', 'especialista'
         ])->orderBy("fecha_estimada_qx", "ASC");
         $query->whereBetween('fecha_estimada_qx', [$d_start, $d_end]);
@@ -57,7 +56,7 @@ class SolicitudSOPController extends Controller
     {
         $user_id = auth()->user()->IdEmpleado;
         $request->merge(['usuario_id' => $user_id]);
-        $solic = new SolicitudSOP();
+        $solic = new SOPSolicitud();
 
         $solic->fill($request->all());
         $solic->save();
@@ -101,10 +100,10 @@ class SolicitudSOPController extends Controller
 
         // throw new \Exception("Error Processing Request", 1);
         Auditoria::Registrar($user_id, 'cqx_solicitud_sala_operaciones', 'Registrar', $solic->id, $request->ip());
-        return response()->json(new SolicitudSOPResource($solic));
+        return response()->json(new SOPSolicitudResource($solic));
     }
     //store
-    public function update(SolicitudSOP $solicitud, SolicSalaOpeRequest $request)
+    public function update(SOPSolicitud $solicitud, SolicSalaOpeRequest $request)
     {
         $user_id = auth()->user()->IdEmpleado;
         $request->merge(['usuario_id' => $user_id]);
@@ -149,13 +148,13 @@ class SolicitudSOPController extends Controller
         $solicitud->intervencionesPivot()->delete();
         $solicitud->intervencionesPivot()->saveMany($intervenciones);
         Auditoria::Registrar($user_id, 'cqx_solicitud_sala_operaciones', 'Actualizar', $solicitud->id, $request->ip());
-        return response()->json(new SolicitudSOPResource($solicitud));
+        return response()->json(new SOPSolicitudResource($solicitud));
     }
 
-    public function print(SolicitudSOP $solicitud, Request $request)
+    public function print(SOPSolicitud $solicitud, Request $request)
     {
         $raw = $solicitud;
-        $solicitud = (new SolicitudSOPResource($solicitud))->resolve();
+        $solicitud = (new SOPSolicitudResource($solicitud))->resolve();
         $diagnosticos = $solicitud['diagnosticos'];
         $pdf_config = ["margin_top" => 18, "margin_bottom" => 15];
         if (isset($request->tipo) && $request->tipo == 'consentimiento') {
@@ -175,7 +174,7 @@ class SolicitudSOPController extends Controller
         }
     }
 
-    public function destroy(SolicitudSOP $solicitud)
+    public function destroy(SOPSolicitud $solicitud)
     {
         $atencion_id = $solicitud->atencion_id;
         $solicitud->diagnosticos()->detach();

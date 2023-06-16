@@ -84,7 +84,7 @@ export default {
         SolicitudSalaOperacionForm,
     },
     data: () => ({
-        apiResource: "cq/salaoperacion/solicitud",
+        apiResource: "cqx/sop/solicitud",
         headers: [],
         filters: {
             period: "between_dates",

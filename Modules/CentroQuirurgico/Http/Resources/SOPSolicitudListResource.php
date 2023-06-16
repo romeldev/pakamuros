@@ -4,7 +4,7 @@ namespace Modules\CentroQuirurgico\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class SolicitudSOPListResource extends JsonResource
+class SOPSolicitudListResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

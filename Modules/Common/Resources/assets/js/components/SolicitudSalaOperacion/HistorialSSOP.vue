@@ -81,7 +81,7 @@ export default {
             }
         },
         print(id, type) {
-            window.open(`/cq/salaoperacion/solicitud/print/${id}?tipo=${type}`, "_blank");
+            window.open(`/cqx/sop/solicitud/print/${id}?tipo=${type}`, "_blank");
         },
         clean() {
             this.records = [];

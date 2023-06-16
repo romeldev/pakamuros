@@ -7,6 +7,6 @@ export default [
     {
         path: "/spa/cq/programacion-sop",
         name: "CQ.programacionSOP",
-        component: require('@moduleCQX/views/ProgramacionSOPView').default,
+        component: require('@moduleCQX/views/SOPProgramacionView').default,
     },
 ];

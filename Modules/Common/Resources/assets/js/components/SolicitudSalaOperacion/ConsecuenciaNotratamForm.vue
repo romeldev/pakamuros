@@ -19,7 +19,7 @@ export default {
     data: () => ({
         title: "FORMULARIO COMPLICACIONES",
         dialog: false,
-        apiUrl: "/cq/salaoperacion/solicitud/consecuencia-notratam",
+        apiUrl: "/cqx/sop/solicitud/consecuencia-notratam",
         srv_id: null,
         action: 'create',
         meta: [],

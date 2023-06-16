@@ -247,7 +247,7 @@ export default {
         title: "SOLICITUD SALA OPERACIÓN",
         dialog: false,
         dialogWidth: "80rem",
-        apiResource: "cq/salaoperacion/solicitud",
+        apiResource: "cqx/sop/solicitud",
         metaService: "getMetaCRUDSolicitudSalaOpe", //si es null no hace request
         meta: [],
         selectedDiag: [],

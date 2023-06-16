@@ -25,7 +25,7 @@ export default {
     data: () => ({
         title: "FORMULARIO COMPLICACIONES",
         dialog: false,
-        apiUrl: "/cq/salaoperacion/solicitud/complicacion",
+        apiUrl: "/cqx/sop/solicitud/complicacion",
         srv_id: null,
         action: 'create',
         meta: [],
