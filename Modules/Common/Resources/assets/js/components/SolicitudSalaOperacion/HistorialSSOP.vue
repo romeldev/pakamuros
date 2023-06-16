@@ -3,7 +3,7 @@
         <thead>
             <tr>
                 <th>
-                    <h3>HISTORIAL SSOP</h3>
+                    <h3>HISTORIAL SOP</h3>
                 </th>
             </tr>
             <tr>
