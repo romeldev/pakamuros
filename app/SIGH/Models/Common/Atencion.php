@@ -23,6 +23,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
 use Modules\Common\Models\Interconsulta;
+use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\SIS\Models\FuaAtencion;
 use Modules\SIS\Models\FuaAtencionIns;
@@ -197,6 +198,11 @@ class Atencion extends ModelSIGH {
     public function setIdCuentaAttribute($value)
     {
         $this->attributes['IdCuentaAtencion'] = $value;
+    }
+
+    public function historiaEmergencia()
+    {
+        return $this->hasOne(HistoriaEmergencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function destinoAtencion()

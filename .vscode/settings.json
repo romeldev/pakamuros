@@ -20,6 +20,14 @@
         {
             "filePath": "resources\\js\\config\\groups\\index.js",
             "group": "Default"
+        },
+        {
+            "filePath": "resources\\js\\mixin.js",
+            "group": "Default"
+        },
+        {
+            "filePath": "resources\\js\\filters",
+            "group": "Default"
         }
     ]
 }

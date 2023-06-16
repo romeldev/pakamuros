@@ -51,6 +51,9 @@ class RecetaFarmResource extends JsonResource
                     // 'Diagnostico' => $detalle->diagnostico->Descripcion,
 
                     'TipoProducto' => $detalle->Item->TipoProducto,
+                    'DosisUnitaria' => $detalle->DosisUnitaria,
+                    'UnidadMedida' => $detalle->UnidadMedida,
+                    'DuracionTratamiento' => $detalle->DuracionTratamiento,
                 ];
             }),
 

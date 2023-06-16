@@ -61,6 +61,8 @@ class RecetaFarm extends Receta {
         $data = collect($request->Detalles);
 
         $data = $data->mapWithKeys(function($row){
+            $tipoProducto = $row['TipoProducto'];
+
             return [
                 $row['IdItem'] => [
                     'CantidadPedida' => $row['Cantidad'],
@@ -74,13 +76,13 @@ class RecetaFarm extends Receta {
                     // 'MotivoAnulacionMedico' => null,
                     'IdViaAdministracion' => $row['IdVia'],
                     'idDiagnostico' => $row['IdDiagnostico'],
-                    'IdFrecuencia' => $row['IdFrecuencia'],
                     'observaciones' => $row['Observaciones'],
-
-                    // ASDFAS
-                    'DosisUnitaria' => $row['DosisUnitaria'],
-                    'UnidadMedida' => $row['UnidadMedida'],
-                    'DosisUnidad' => $row['DosisUnidad'],
+                    
+                    // new
+                    'IdFrecuencia' => $row['IdFrecuencia'],
+                    'DosisUnitaria' => $tipoProducto==0? $row['DosisUnitaria']: null,
+                    'UnidadMedida' => $tipoProducto==0? $row['UnidadMedida']: null,
+                    'DuracionTratamiento' => $tipoProducto==0? $row['DuracionTratamiento']: null,
                 ]
             ];
         })->toArray();

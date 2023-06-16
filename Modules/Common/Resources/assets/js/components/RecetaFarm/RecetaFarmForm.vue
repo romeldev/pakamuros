@@ -34,19 +34,20 @@
                             <th>DURACION</th>
                             <th width="50">CANT</th>
                             <th>HAY</th>
+                            <th></th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="(item, key) in form.Detalles.filter(x => x.TipoProducto==0)" :key="`med-${key}`">
+                        <tr v-for="(item, index) in form.Detalles.filter(x => x.TipoProducto==0)" :key="`med-${index}`">
                             <!-- DIAGNOSTICO -->
                             <td>
                                 <select
                                     v-model="item.IdDiagnostico"
                                     :class="{
                                         'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${index}.IdDiagnostico`)
+                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.IdDiagnostico`)
                                     }"
-                                    :title="form.errors.get(`Detalles.${index}.IdDiagnostico`) || '' "
+                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.IdDiagnostico`) || '' "
                                     :disabled="readonly"
                                 >
                                     <option :value="null">Select</option>
@@ -69,8 +70,9 @@
                                     v-model="item.IdVia"
                                     :class="{
                                         'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${index}.IdVia`)
+                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.IdVia`)
                                     }"
+                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.IdVia`) || '' "
                                     :disabled="readonly"
                                 >
                                     <option :value="null">Select</option>
@@ -82,16 +84,37 @@
                                     ></option>
                                 </select>
                             </td>
-
-                            <td>DOSIS</td>
-                            <td>UM</td>
+                            <!-- DOSIS UNITARIA -->
+                            <td>
+                                <input type="number"
+                                    v-model="item.DosisUnitaria"
+                                    :class="{
+                                        'input-cell': true,
+                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.DosisUnitaria`)
+                                    }"
+                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.DosisUnitaria`) || '' "
+                                    :disabled="readonly"
+                                >
+                            </td>
+                            <!-- UNIDAD MEDIDA -->
+                            <td>
+                                <input
+                                    v-model="item.UnidadMedida"
+                                    :class="{
+                                        'input-cell': true,
+                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.UnidadMedida`)
+                                    }"
+                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.UnidadMedida`) || '' "
+                                    :disabled="readonly"
+                                >
+                            </td>
                             <!-- FRECUENCIA -->
                             <td>
                                 <select
                                         v-model="item.IdFrecuencia"
                                         :class="{
                                             'input-cell': true,
-                                            'input-invalid': form.errors.has(`Detalles.${index}.IdFrecuencia`)
+                                            'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.IdFrecuencia`)
                                         }"
                                         @change="changeFrecuencia(item)"
                                         :disabled="readonly"
@@ -108,20 +131,20 @@
                                         v-model="item.Observaciones"
                                         :class="{
                                             'input-cell': true,
-                                            'input-invalid': form.errors.has(`Detalles.${index}.Observaciones`)
+                                            'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.Observaciones`)
                                         }"
-                                        :title="form.errors.get(`Detalles.${index}.Observaciones`) || '' "
+                                        :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.Observaciones`) || '' "
                                     >
                             </td>
                             <!-- DURACION -->
                             <td>
-                                <input type="number"
+                                <input
                                     v-model="item.DuracionTratamiento"
                                     :class="{
                                         'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${index}.DuracionTratamiento`)
+                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.DuracionTratamiento`)
                                     }"
-                                    :title="form.errors.get(`Detalles.${index}.DuracionTratamiento`) || '' "
+                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.DuracionTratamiento`) || '' "
                                     :disabled="readonly"
                                 >
                             </td>
@@ -131,15 +154,21 @@
                                     v-model="item.Cantidad"
                                     :class="{
                                         'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${index}.Cantidad`)
+                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.Cantidad`)
                                     }"
-                                    :title="form.errors.get(`Detalles.${index}.Cantidad`) || '' "
+                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.Cantidad`) || '' "
                                     :disabled="readonly"
                                 >
                             </td>
                             <!-- HAY -->
                             <td class="text-center">
                                 <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly">
+                            </td>
+                            <!-- actions -->
+                            <td class="text-center">
+                                <v-btn @click="removeItem(item)" icon small tabindex="-1" v-if="!readonly">
+                                    <v-icon small>mdi-delete</v-icon>
+                                </v-btn>
                             </td>
                         </tr>
                     </tbody>
@@ -160,9 +189,9 @@
                                     v-model="item.IdDiagnostico"
                                     :class="{
                                         'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${index}.IdDiagnostico`)
+                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.IdDiagnostico`)
                                     }"
-                                    :title="form.errors.get(`Detalles.${index}.IdDiagnostico`) || '' "
+                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.IdDiagnostico`) || '' "
                                     :disabled="readonly"
                                 >
                                     <option :value="null">Select</option>
@@ -185,9 +214,9 @@
                                     v-model="item.Cantidad"
                                     :class="{
                                         'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${index}.Cantidad`)
+                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.Cantidad`)
                                     }"
-                                    :title="form.errors.get(`Detalles.${index}.Cantidad`) || '' "
+                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.Cantidad`) || '' "
                                     :disabled="readonly"
                                 >
                             </td>
@@ -196,9 +225,14 @@
                             <td class="text-center">
                                 <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly">
                             </td>
+                            <!-- actions -->
+                            <td class="text-center">
+                                <v-btn @click="removeItem(item)" icon small tabindex="-1" v-if="!readonly">
+                                    <v-icon small>mdi-delete</v-icon>
+                                </v-btn>
+                            </td>
                         </tr>
                     </tbody>
-
                 </table>
             </v-card-text>
             <v-card-actions>
@@ -332,6 +366,13 @@ export default {
     },
 
     methods: {
+    
+
+        realIndex(IdItem) {
+            return this.form.Detalles.findIndex(x => x.IdItem == IdItem)
+        },
+
+
         changeFrecuencia(item) {
             const frecuencia = this.meta.frecuencias.find(x => x.IdFrecuencia == item.IdFrecuencia)
             item.Observaciones = frecuencia.IdFrecuencia==1? null: frecuencia.Descripcion
@@ -403,7 +444,8 @@ export default {
                         1,
                         IdDiagnostico,
                         item.SaldoFarm,
-                        7 // cada 24 horas
+                        7, // cada 24 horas
+                        item.TipoProducto
                     )
                     this.$toast('info', `Item ${item.Nombre} agregado!`)
 
@@ -418,7 +460,7 @@ export default {
             window.open(url, '_blank')
         },
 
-        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null, Saldo=0, IdFrecuencia=null){
+        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null, Saldo=0, IdFrecuencia=null, TipoProducto){
 
             const frecuencia = IdFrecuencia? this.meta.frecuencias.find(x => x.IdFrecuencia == IdFrecuencia): null
 
@@ -439,11 +481,13 @@ export default {
                 DosisUnitaria: null,
                 UnidadMedida: null,
                 DuracionTratamiento: null,
+                TipoProducto: TipoProducto,
             }
             this.form.Detalles.push(med)
         },
 
-        removeItem(item, index) {
+        removeItem(item) {
+            const index = this.form.Detalles.findIndex(x => x.IdItem == item.IdItem)
             this.form.Detalles.splice(index, 1)
         },
 

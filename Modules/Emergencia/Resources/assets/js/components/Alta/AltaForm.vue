@@ -256,10 +256,10 @@
         </v-card-text>
 
         <v-card-actions>
-            <v-btn  v-if="tieneAlta" outlined color="emergencia" @click="generateHistoria()">
+            <!-- <v-btn  v-if="tieneAlta" outlined color="emergencia" @click="generateHistoria()">
                 <v-icon left>mdi-file-account-outline</v-icon>
                 HISTORIA
-            </v-btn>
+            </v-btn> -->
             <v-btn  v-if="tieneAlta" outlined color="success" @click="generatePapeleta()">
                 <v-icon left>mdi-file-document-arrow-right-outline</v-icon>
                 PAPELETA
@@ -310,11 +310,11 @@ export default {
     },
     data() {
         return {
-            tab: 'tab-file-account-outline',
+            tab: 0,
             // title: 'ALTA MEDICA',
-            // icon: 'mdi-door-open',
+            icon: 'mdi-door-open',
             icon: 'mdi-file',
-            title: 'HISTORIA - EMERGENCIA',
+            title: 'EGRESO',
             loading: false,
             saving: false,
             deleting: false,
