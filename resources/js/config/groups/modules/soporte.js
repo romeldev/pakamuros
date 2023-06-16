@@ -31,5 +31,10 @@ export default {
             title: "Fix Atencion SIS",
             to: { name: "soporte.sis_atencion_fix" }
         },
+        {
+            icon: "mdi-pill",
+            title: "Discriminar Med/Ins",
+            to: { name: "soporte.discriminar_med_ins" }
+        },
     ],
 };
