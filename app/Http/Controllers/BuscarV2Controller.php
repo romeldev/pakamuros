@@ -212,7 +212,11 @@ class BuscarV2Controller extends Controller
             return $query->where('idPuntoCarga', $IdPuntoCarga);
         })
         ->when($request->search, function($query, $search) {
-            return $query->where('Nombre', 'like', "%{$search}%");
+            return $query->where(function($q) use($search){
+                return $q->where('Nombre', 'like', "%{$search}%")
+                    ->orWhere('Codigo', 'like', "{$search}%")
+                    ;
+            });
         })
         ->whereHas('Precios', function($query) use($request) {
             return $query->where('Activo', true)

@@ -51,14 +51,9 @@ export default [
                 component: require('@moduleEmer/views/atencion/derivacion').default,
             },
             {
-                path: "alta",
-                name: "emer.atencion.alta",
-                component: require('@moduleEmer/views/atencion/alta').default,
-            },
-            {
-                path: "historia",
-                name: "emer.atencion.historia",
-                component: require('@moduleEmer/views/atencion/historia').default,
+                path: "egreso",
+                name: "emer.atencion.egreso",
+                component: require('@moduleEmer/views/atencion/egreso').default,
             },
             {
                 path: "evoluciones/:IdEvolucion",

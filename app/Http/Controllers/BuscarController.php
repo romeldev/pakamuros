@@ -391,10 +391,14 @@ class BuscarController extends Controller
             if($request->searchBy == 'Codigo') {
                 $query->where('CodigoCIE10', 'like', "%$request->searchText%");
             }else if($request->searchBy == 'Descripcion') {
-
                 // dd($request->searchText);
-
-                $query->where('Descripcion', 'like', "%$request->searchText%");
+                // $query->where('Descripcion', 'like', "%$request->searchText%");
+                $search = trim($request->searchText);
+                return $query->where(function($q) use($search){
+                    return $q->where('Descripcion', 'like', "%{$search}%")
+                        ->orWhere('CodigoCIE10', 'like', "{$search}%")
+                        ;
+                });
             }
         });
 
