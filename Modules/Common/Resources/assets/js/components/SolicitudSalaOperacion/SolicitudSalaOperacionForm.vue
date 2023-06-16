@@ -155,18 +155,66 @@
                                         </v-alert>
                                     </v-col>
                                     <v-col cols="12">
-                                        <CCrudAutocomplete dense clearable label="COMPLICACIONES"
-                                            v-model="form.complicaciones_ids" outlined :items="meta['complicaciones']"
-                                            @click:crud="$refs.complicacionForm.openForm()" multiple rows="4"
-                                            :errorMessages="form.errors.get('complicaciones_ids')">
-                                        </CCrudAutocomplete>
+                                        <table width="100%">
+                                            <thead>
+                                                <tr>
+                                                    <th colspan="2">
+                                                        <CCrudAutocomplete dense clearable label="COMPLICACIONES"
+                                                            v-model="form.complicaciones_ids" outlined
+                                                            :items="meta['complicaciones']"
+                                                            @click:crud="$refs.complicacionForm.openForm()" multiple
+                                                            rows="4" :errorMessages="form.errors.get('complicaciones_ids')"
+                                                            hiddeSelected>
+                                                        </CCrudAutocomplete>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr v-for="(id, index) in form.complicaciones_ids" :key="id">
+                                                    <td width="95%">
+                                                        <v-autocomplete hide-details dense :items="meta['complicaciones']"
+                                                            :value="id" readonly append-icon=""
+                                                            class="rm-inputline mx-2"></v-autocomplete>
+                                                    </td>
+                                                    <td>
+                                                        <v-btn icon @click="rmComplicacion(index)">
+                                                            <v-icon color="red">mdi-close</v-icon>
+                                                        </v-btn>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
                                     </v-col>
                                     <v-col cols="12">
-                                        <CCrudAutocomplete dense clearable label="CONSECUENCIAS DE NO TRATAMIENTO"
-                                            v-model="form.consecuencias_ids" outlined :items="meta['consecuencias']"
-                                            @click:crud="$refs.consecuenciaForm.openForm()" multiple rows="4"
-                                            :errorMessages="form.errors.get('consecuencias_ids')">
-                                        </CCrudAutocomplete>
+                                        <table width="100%">
+                                            <thead>
+                                                <tr>
+                                                    <th colspan="2">
+                                                        <CCrudAutocomplete dense clearable
+                                                            label="CONSECUENCIAS DE NO TRATAMIENTO"
+                                                            v-model="form.consecuencias_ids" outlined
+                                                            :items="meta['consecuencias']" hiddeSelected
+                                                            @click:crud="$refs.consecuenciaForm.openForm()" multiple
+                                                            rows="4" :errorMessages="form.errors.get('consecuencias_ids')">
+                                                        </CCrudAutocomplete>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr v-for="(id, index) in form.consecuencias_ids" :key="id">
+                                                    <td width="95%">
+                                                        <v-autocomplete hide-details dense :items="meta['consecuencias']"
+                                                            :value="id" readonly append-icon=""
+                                                            class="rm-inputline mx-2"></v-autocomplete>
+                                                    </td>
+                                                    <td>
+                                                        <v-btn icon @click="rmConsecuencia(index)">
+                                                            <v-icon color="red">mdi-close</v-icon>
+                                                        </v-btn>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
                                     </v-col>
                                 </v-tab-item>
                             </v-tabs-items>
@@ -509,6 +557,12 @@ export default {
                 (x) => x.CodigoCIE10 != item.CodigoCIE10
             );
         },
+        rmComplicacion(index) {
+            this.form.complicaciones_ids.splice(index, 1);
+        },
+        rmConsecuencia(index) {
+            this.form.consecuencias_ids.splice(index, 1);
+        },
         cleared() {
             this.form.clear();
             this.form.reset();
@@ -518,6 +572,8 @@ export default {
     },
 };
 </script>
-<style scoped>.v-radio>>>label {
+<style scoped>
+.v-radio>>>label {
     margin-bottom: 0 !important;
-}</style>
+}
+</style>

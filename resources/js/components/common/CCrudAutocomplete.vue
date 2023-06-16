@@ -3,7 +3,9 @@
         :error-messages="errorMessages" :clearable="clearable" :readonly="readonly" :solo="solo" :single-line="singleLine"
         :append-outer-icon="appendOuterIcon" @click:append-outer="$emit('click:appendOuter')" :loading="loading"
         :multiple="multiple">
-        <template v-slot:label v-if="!hideCrud">
+        <template v-if="hiddeSelected" #selection="data">
+        </template>
+        <template #label v-if="!hideCrud">
             <slot name="label">
                 <span>{{ label }}</span>
                 <v-btn class="font-weight-bold font-custom control-label" color="success" small text
@@ -64,6 +66,14 @@ export default {
             type: Boolean,
             default: false
         },
+        autoHideCrud: {
+            type: Boolean,
+            default: false
+        },
+        hiddeSelected: {
+            type: Boolean,
+            default: false
+        }
     },
     computed: {
         valueComputed: {
@@ -75,10 +85,13 @@ export default {
             }
         },
         hideCrud() {
-            if (Array.isArray(this.value)) {
-                return this.value.length > 0;
+            if (this.autoHideCrud) {
+                if (Array.isArray(this.value)) {
+                    return this.value.length > 0;
+                }
+                return this.value;
             }
-            return this.value;
+            return false;
         }
     }
 
