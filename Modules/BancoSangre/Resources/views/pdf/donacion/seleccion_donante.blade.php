@@ -199,7 +199,7 @@
                 <td>TALLA:</td>
                 <td>{{ $examenFisico->talla }} mt.</td>
                 <td>PRESIÓN ARTERIAL:</td>
-                <td>{{ $examenFisico->presion }} mmHg</td>
+                <td>{{ $examenFisico->presion_sistolica }} / {{ $examenFisico->presion_diastolica }} mmHg</td>
             </tr>
             <tr>
                 <td width="15%">FREC. CARD. :</td>
