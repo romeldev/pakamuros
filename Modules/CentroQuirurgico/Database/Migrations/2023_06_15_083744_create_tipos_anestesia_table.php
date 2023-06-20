@@ -28,6 +28,7 @@ class CreateTiposAnestesiaTable extends Migration
      */
     public function down()
     {
+
         Schema::dropIfExists('cqx_tipos_anestesia');
     }
 }

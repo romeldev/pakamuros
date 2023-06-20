@@ -4,34 +4,52 @@
         <template v-slot:body>
             <v-row>
                 <v-col cols="12">
-                    <v-autocomplete dense hide-details="auto" label="USUARIO" v-model="form.empleado_id"
-                        :items="meta['usuarios']" :error-messages="form.errors.get('empleado_id')" :clearable="!readonly"
-                        :readonly="readonly" outlined>
-                    </v-autocomplete>
+                    <v-text-field dense hide-details="auto" label="FECHA" type="date" v-model="form.fecha"
+                        :error-messages="form.errors.get('fecha')" :clearable="!readonly" :readonly="readonly" outlined>
+                    </v-text-field>
                 </v-col>
                 <v-col cols="12">
-                    <v-select :items="meta['digitos']" dense hide-details="auto" label="Digitos" v-model="form.digitos_id"
-                        :error-messages="form.errors.get('digitos_id')" :clearable="!readonly" :readonly="readonly" outlined
-                        multiple>
-                        <template #selection="{ item }">
-                            <v-chip v-if="item !== null" :style="`background-color:${item.color}`" small>
-                                <div style="background-color:white; border-radius: 10px;">
-                                    <strong class="px-1">{{ item.text }}</strong>
-                                </div>
-                            </v-chip>
-                        </template>
-                        <template #item="{ item }">
-                            <v-list-item-content>
-                                <v-list-item-title :style="`background-color:${item.color}`">
-                                    <input type="checkbox" :value="item.value" v-model="form.digitos_id"
-                                        style="height: 1rem!important; width: 1rem!important;">
-                                    <v-chip small>
-                                        <strong>{{ item.text }}</strong>
-                                    </v-chip>
-                                </v-list-item-title>
-                            </v-list-item-content>
-                        </template>
-                    </v-select>
+                    <table width="100%" border="1">
+                        <thead>
+                            <tr>
+                                <th colspan="3">
+                                    <h4> PROGRAMACIÓN TURNOS</h4>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th width="60%">MEDICO</th>
+                                <th>TURNO</th>
+                                <th width="5%"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(item, index) in form.detalles" :key="index">
+                                <td>
+                                    <v-autocomplete dense hide-details="auto" v-model="item.medico_id" placeholder="SELECCIONAR"
+                                        :items="medicos" :error-messages="form.errors.get('medico_id')"
+                                        :clearable="!readonly" :readonly="readonly" class="rm-inputline placeholder-red">
+                                    </v-autocomplete>
+                                </td>
+                                <td>
+                                    <v-autocomplete dense hide-details="auto" v-model="item.turno_id" placeholder="SELECCIONAR"
+                                        :items="meta['turnos']" :error-messages="form.errors.get('turno_id')"
+                                        :clearable="!readonly" :readonly="readonly" class="rm-inputline placeholder-red">
+                                    </v-autocomplete>
+                                </td>
+                                <td>
+                                    <v-btn x-small color="error" @click="form.detalles.splice(index, 1)" icon>
+                                        <v-icon  color="error">mdi-delete-empty</v-icon>
+                                    </v-btn>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="3">
+                                    <v-btn x-small color="primary" outlined
+                                        @click="form.detalles.push({ medico_id: null })">+NUEVO</v-btn>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </v-col>
                 <v-col cols="12">
                     <v-textarea dense hide-details="auto" label="Observaciones" v-model="form.observaciones"
@@ -39,14 +57,6 @@
                         outlined>
                     </v-textarea>
                 </v-col>
-                <!-- <v-col cols="12">
-                    <CSlimDataTable :items="servicios_id" :respHeaders="respHeaders" @removed="rmSrv">
-                        <template slot="text" slot-scope="{ item }">
-                            <v-autocomplete hide-details dense :items="servicios" :value="item" readonly append-icon=""
-                                class="rm-inputline"></v-autocomplete>
-                        </template>
-                    </CSlimDataTable>
-                </v-col> -->
             </v-row>
         </template>
     </CDataForm>
@@ -56,18 +66,17 @@
 import { mapActions, mapState } from "vuex";
 export default {
     data: () => ({
-        title: "ARCHIVERO",
+        title: "FORMULARIO PROGRAMACIÓN SOP",
         dialog: false,
         action: "create",
-        apiUrl: "/archivoclinico/archivero",
+        apiUrl: "/cqx/sop/programacion-cab",
         srv_id: null,
         meta: [],
         form: new Form({
             id: null,
-            empleado_id: null,
-            digitos_id: [],
+            date: null,
             observaciones: null,
-            servicios_id: [],
+            detalles: [],
         }),
         respHeaders: [
             { text: "Servicio", value: "text" },
@@ -76,28 +85,18 @@ export default {
     }),
     computed: {
         ...mapState({
-            servicios: state => state.repo.maestras.servicios,
+            medicos: state => state.repo.maestras.medicos,
         }),
-        srvFilter() {
-            return this.servicios.filter(s => !this.form.servicios_id.includes(s.value));
-        },
-        digitosFilter() {
-            if (!this.meta.digitos) return [];
-            return this.meta['digitos'].filter(d => !this.form.digitos_id.includes(d.value));
-        },
         readonly() {
             return ['delete', 'watch'].includes(this.action);
         },
-        servicios_id() {
-            return this.form.servicios_id.map(s => new Object({ "value": s }));
-        }
     },
     mounted() {
         this.getResources();
     },
     methods: {
         ...mapActions({
-            fetchCommon: "archivo/config/FETCH_TO_COMMON",
+            fetchCommon: "cqx/config/FETCH_TO_COMMON",
         }),
         clearForm() {
             this.form.reset();
@@ -128,7 +127,7 @@ export default {
             }
         },
         async getResources() {
-            let { data } = await this.fetchCommon('getCRUDArchivero');
+            let { data } = await this.fetchCommon('getCRUDProgramacionCab');
             this.meta = data;
         },
         async find(id) {
@@ -140,12 +139,9 @@ export default {
 }
 </script>
 <style scoped>
-.rm-inputline>>> ::before,
-::after {
-    content: none !important;
+
+.placeholder-red>>> input::placeholder{
+    color: rgb(255, 80, 80)!important;
 }
 
-.rm-inputline>>>.v-input__slot::after {
-    content: none !important;
-}
 </style>

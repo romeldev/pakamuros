@@ -14,6 +14,7 @@ use Modules\CentroQuirurgico\Models\Complicacion;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
 use Modules\CentroQuirurgico\Models\TipoComplicacion;
+use Modules\CentroQuirurgico\Models\Turno;
 
 class CommonController extends Controller
 {
@@ -100,5 +101,11 @@ class CommonController extends Controller
         $records = SOPSolicitud::where('atencion_id', $request->atencion_id)->get();
         $records = SOPSolicitudListResource::collection($records);
         return response()->json($records);
+    }
+
+    private function getCRUDProgramacionCab(){
+        $meta['turnos'] = Turno::IsSOP()->DisplaySelect();
+
+        return response()->json($meta);
     }
 }

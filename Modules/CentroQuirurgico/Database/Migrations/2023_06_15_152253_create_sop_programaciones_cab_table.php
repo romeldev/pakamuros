@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateProgramacionesSopCabTable extends Migration
+class CreateSopProgramacionesCabTable extends Migration
 {
     /**
      * Run the migrations.
@@ -17,8 +17,7 @@ class CreateProgramacionesSopCabTable extends Migration
             $table->id();
             $table->date('fecha');
             $table->unsignedBigInteger('empleado_reg_id');
-            // $table->unsignedBigInteger('empleado_emer_dia_id')->nullable();
-            // $table->unsignedBigInteger('empleado_emer_noche_id')->nullable();
+            $table->string('observaciones')->nullable();
             $table->timestamps();
         });
     }
@@ -30,6 +29,6 @@ class CreateProgramacionesSopCabTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('programaciones_sop_cab');
+        Schema::dropIfExists('cqx_sop_programaciones_cab');
     }
 }

@@ -15,6 +15,11 @@ class SOPProgramacionCabController extends Controller
         return response()->json($data);
     }
 
+    public function store(Request $request){
+        $data = $request->all();
+        dd($data);
+    }
+
     private function getData($request){
         $query = SOPProgramacionCab::query();
 

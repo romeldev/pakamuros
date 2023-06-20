@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateSopsTable extends Migration
+class CreateSopProgramacionesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,14 @@ class CreateSopsTable extends Migration
      */
     public function up()
     {
-        Schema::create('cqx_sops', function (Blueprint $table) {
+        Schema::create('cqx_sop_programaciones', function (Blueprint $table) {
             $table->id();
+            $table->integer('orden');
+            $table->unsignedBigInteger('paciente_id');
+            $table->unsignedBigInteger('hc');
+            $table->integer('edad');
+            $table->unsignedTinyInteger('tipo_edad_id');
+
             $table->timestamps();
         });
     }
@@ -26,6 +32,6 @@ class CreateSopsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('cqx_sops');
+        Schema::dropIfExists('cqx_sop_programaciones');
     }
 }

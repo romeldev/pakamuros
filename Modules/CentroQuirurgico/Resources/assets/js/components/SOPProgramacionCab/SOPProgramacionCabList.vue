@@ -11,7 +11,7 @@
                                         width="290px">
                                         <template v-slot:activator="{ on, attrs }">
                                             <v-text-field v-model="form.date" dense hide-details prepend-icon="mdi-calendar"
-                                                readonly v-bind="attrs" v-on="on" clearable>
+                                                readonly v-bind="attrs" v-on="on" clearable placeholder="MES">
                                             </v-text-field>
                                         </template>
                                         <v-date-picker v-model="form.date" type="month" scrollable @change="getRecords()">
@@ -24,7 +24,7 @@
                                             </v-btn>
                                         </v-date-picker>
                                     </v-dialog>
-                                    <v-btn small color="primary">+NUEVO</v-btn>
+                                    <v-btn small color="primary" @click="$emit('click:crud')">+NUEVO</v-btn>
                                 </th>
                                 <th></th>
                             </tr>
@@ -55,7 +55,7 @@ export default {
         records: [],
         dateModal: false,
         form: new Form({
-            fecha: null
+            date: new Date().toISOString().substr(0, 7),
         }),
     }),
     mounted() {

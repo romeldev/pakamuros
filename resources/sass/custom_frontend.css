@@ -1,0 +1,23 @@
+
+.border-box {
+    border: thin solid #333;
+}
+
+.border-top {
+    border-top: thin solid #333;
+}
+
+.border-bottom {
+    border-bottom: thin solid #333;
+}
+
+/* vuetify custom */
+
+.rm-inputline>>> ::before,
+::after {
+    content: none !important;
+}
+
+.rm-inputline>>>.v-input__slot::after {
+    content: none !important;
+}

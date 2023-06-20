@@ -4,11 +4,12 @@ namespace Modules\CentroQuirurgico\Models;
 
 use App\Models\ModelBase;
 
-class SOPTurno extends ModelBase
+class Turno extends ModelBase
 {
-    protected $table = 'cqx_sop_turnos';
+    protected $table = 'cqx_turnos';
     protected $fillable = [
         "descripcion",
+        "sop",
         "activo"
     ];
 
@@ -20,5 +21,10 @@ class SOPTurno extends ModelBase
                 'text' =>  $row->descripcion
             ];
         });
+    }
+
+    public function scopeIsSOP($query)
+    {
+        return $query->where('sop', true);
     }
 }
