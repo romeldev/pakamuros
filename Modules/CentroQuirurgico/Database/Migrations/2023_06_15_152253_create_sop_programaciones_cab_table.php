@@ -15,7 +15,7 @@ class CreateSopProgramacionesCabTable extends Migration
     {
         Schema::create('cqx_sop_programaciones_cab', function (Blueprint $table) {
             $table->id();
-            $table->date('fecha');
+            $table->date('fecha')->unique();
             $table->unsignedBigInteger('empleado_reg_id');
             $table->string('observaciones')->nullable();
             $table->timestamps();

@@ -13,39 +13,40 @@
                         <thead>
                             <tr>
                                 <th colspan="3">
-                                    <h4> PROGRAMACIÓN TURNOS</h4>
+                                    <h4 class="primary--text"> PROGRAMACIÓN TURNOS</h4>
                                 </th>
                             </tr>
                             <tr>
-                                <th width="60%">MEDICO</th>
-                                <th>TURNO</th>
-                                <th width="5%"></th>
+                                <th width="60%" class="primary--text">MEDICO</th>
+                                <th colspan="2" class="primary--text">TURNO</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(item, index) in form.detalles" :key="index">
+                            <tr v-for="(item, index) in form.turnos" :key="index">
                                 <td>
-                                    <v-autocomplete dense hide-details="auto" v-model="item.medico_id" placeholder="SELECCIONAR"
-                                        :items="medicos" :error-messages="form.errors.get('medico_id')"
+                                    <v-autocomplete dense hide-details="auto" v-model="item.empleado_id"
+                                        placeholder="SELECCIONAR" :items="medicos"
+                                        :error-messages="form.errors.get(`turnos.${index}.empleado_id`)"
                                         :clearable="!readonly" :readonly="readonly" class="rm-inputline placeholder-red">
                                     </v-autocomplete>
                                 </td>
                                 <td>
-                                    <v-autocomplete dense hide-details="auto" v-model="item.turno_id" placeholder="SELECCIONAR"
-                                        :items="meta['turnos']" :error-messages="form.errors.get('turno_id')"
+                                    <v-autocomplete dense hide-details="auto" v-model="item.turno_id"
+                                        placeholder="SELECCIONAR" :items="meta['turnos']"
+                                        :error-messages="form.errors.get(`turnos.${index}.turno_id`)"
                                         :clearable="!readonly" :readonly="readonly" class="rm-inputline placeholder-red">
                                     </v-autocomplete>
                                 </td>
-                                <td>
-                                    <v-btn x-small color="error" @click="form.detalles.splice(index, 1)" icon>
-                                        <v-icon  color="error">mdi-delete-empty</v-icon>
+                                <td width="5%">
+                                    <v-btn x-small color="error" @click="form.turnos.splice(index, 1)" icon>
+                                        <v-icon color="error">mdi-delete-empty</v-icon>
                                     </v-btn>
                                 </td>
                             </tr>
                             <tr>
                                 <td colspan="3">
                                     <v-btn x-small color="primary" outlined
-                                        @click="form.detalles.push({ medico_id: null })">+NUEVO</v-btn>
+                                        @click="form.turnos.push({ medico_id: null })">+NUEVO</v-btn>
                                 </td>
                             </tr>
                         </tbody>
@@ -74,9 +75,9 @@ export default {
         meta: [],
         form: new Form({
             id: null,
-            date: null,
+            fecha: Moment().format('YYYY-MM-DD'),
             observaciones: null,
-            detalles: [],
+            turnos: [],
         }),
         respHeaders: [
             { text: "Servicio", value: "text" },
@@ -107,8 +108,8 @@ export default {
             this.action = action;
             this.dialog = true;
             if (data) {
-                this.form.fill(data);
-                // this.find(data.id);
+                // this.form.fill(data);
+                this.find(data.id);
             }
         },
         closeForm() {
@@ -139,9 +140,7 @@ export default {
 }
 </script>
 <style scoped>
-
-.placeholder-red>>> input::placeholder{
-    color: rgb(255, 80, 80)!important;
+.placeholder-red>>>input::placeholder {
+    color: rgb(255, 80, 80) !important;
 }
-
 </style>

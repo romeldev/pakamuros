@@ -15,7 +15,9 @@ class SOPProgramacionCabListResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'fecha' => $this->fecha,
+            'id'            => $this->id,
+            'fecha'         => $this->fecha->format('Y-m-d'),
+            'fecha_texto'   => $this->fecha->format('d-m-Y'),
         ];
     }
 }

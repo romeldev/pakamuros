@@ -13,6 +13,11 @@ class Turno extends ModelBase
         "activo"
     ];
 
+    public $casts = [
+        'sop'       => 'boolean',
+        'activo'    => 'boolean'
+    ];
+
     public function scopeDisplaySelect($query)
     {
         return $query->orderBy('descripcion')->get()->transform(function ($row) {
