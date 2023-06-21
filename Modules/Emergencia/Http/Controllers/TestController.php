@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Events\GenericEvent;
 use App\Imports\ReadImport;
+use App\Models\Parametros;
 use App\Models\TipoFinanciamiento;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cama;
@@ -14,6 +15,7 @@ use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\RecetaDetalleFarm;
 use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Common\TmpCatalogoProductoFarmaceutico;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -58,21 +60,54 @@ use App\SIGH\Models\Maestra\Etnia;
 
 class TestController extends Controller
 {
-
-
     public function index(Request $request)
     {
-        $fuaExcel = FuaExcel::with([
-            'FuaAtencionDiagnosticos',
-            'FuaAtencionMedicamentos',
-            'FuaAtencionProcedimientos',
-        ])->where('IdAtencion', 449294)
-        ->first();
+        dd('test...');
+        // $this->migrarCatalogoProductoFarmaceutico();
+    }  
 
+    public function migrarCatalogoProductoFarmaceutico()
+    {
+        $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/Common/Database/Seeders/data/catalogoProductosFarmaceuticos2.xlsx'));
+        $data = $hojas[0];
 
-        $fuaExcel->generate();
+        // 19*1000 = 19000 Parametros
+        // maximo de parametros sql server 2101
 
-        dd($fuaExcel->toArray());
+        $items = $data->map(function($item){
+            $row = [
+                'cod_sismed' => $item['cod_sismed'],
+                'codigo_siga' => $item['codigo_siga'],
+                'codigo_atc' => $item['codigo_atc'],
+                'cod_unspsc' => $item['cod_unspsc'],
+                'descripcion_sismed' => $item['descripcion_sismed'],
+                'concentracion' => $item['concentracion'],
+                'forma_farmaceutica' => $item['forma_farmaceutica'],
+                'presentacion' => $item['presentacion'],
+                'tipo' => $item['tipo'],
+                'peti2015' => $item['peti2015'],
+                'peti2012' => $item['peti2012'],
+                'peti2010' => $item['peti2010'],
+                'venta' => $item['venta'],
+                'estado' => $item['estado'],
+                'registro_sanitario' => $item['registro_sanitario'],
+                'descripcion_siga' => $item['descripcion_siga'],
+                'unidad_medida_siga' => $item['unidad_medida_siga'],
+                'grupo' => $item['grupo'],
+                'programas' => $item['programas'],
+            ];
+            return $row;
+        });
+
+        //dividir una coleccion en bloques de 1000 registros
+        $blocks = $items->chunk(100);
+
+        TmpCatalogoProductoFarmaceutico::truncate();
+        foreach($blocks as $block)
+        {
+            TmpCatalogoProductoFarmaceutico::insert($block->toArray());
+        }
+        dd('catalogo migrado!');
     }
 
     public function indexFuaExcel(Request $request)
