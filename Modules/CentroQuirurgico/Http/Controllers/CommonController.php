@@ -38,10 +38,13 @@ class CommonController extends Controller
 
     private function getMetaCRUDSolicitudSalaOpe()
     {
-        $meta['servicios'] = Servicio::orderBy('Nombre')->DisplaySelect();
         $meta['usuarios'] = User::DisplaySelect();
         $meta['tipos_interv'] = ['A', 'B', 'C', 'D'];
-        $meta['complicaciones'] = Complicacion::DisplaySelect();
+        $complicaciones = Complicacion::DisplaySelect();
+        //SORT BY TEXT
+        $meta['complicaciones'] = $complicaciones->sortBy(function ($item) {
+            return $item['text'];
+        })->values()->all();
         $meta['consecuencias'] = ConsecuenciaNotratamiento::DisplaySelect();
 
         return response()->json($meta);
@@ -97,7 +100,8 @@ class CommonController extends Controller
         return response()->json(new PacienteCQXDatosResource($paciente));
     }
 
-    private function gethistoricoSSSOP(Request $request){
+    private function gethistoricoSSSOP(Request $request)
+    {
         $records = SOPSolicitud::where('atencion_id', $request->atencion_id)->get();
         $records = SOPSolicitudListResource::collection($records);
         return response()->json($records);

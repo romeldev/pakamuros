@@ -17,7 +17,7 @@ class Complicacion extends ModelBase
         return $query->orderBy('descripcion')->get()->transform(function ($row) {
             return [
                 'value' => $row->id,
-                'text' =>  $row->descripcion . ' - ' . $row->tipoComplicacion->descripcion
+                'text' =>  $row->tipoComplicacion->descripcion . ' - ' .$row->descripcion
             ];
         });
     }

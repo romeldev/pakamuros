@@ -24,8 +24,8 @@ Route::prefix('cqx')->group(function () {
             Route::get('records', 'SOPSolicitudController@records');
             Route::get('filter', 'SOPSolicitudController@filter');
             Route::get('print/{solicitud}', 'SOPSolicitudController@print');
-            Route::resource('', SOPSolicitudController::class);
         });
+        Route::resource('solicitud', SOPSolicitudController::class);
 
         Route::resource('programacion-cab', SOPProgramacionCabController::class);
     });
