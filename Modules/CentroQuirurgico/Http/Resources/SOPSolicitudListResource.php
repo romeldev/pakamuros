@@ -23,6 +23,8 @@ class SOPSolicitudListResource extends JsonResource
             'paciente_text'         => $paciente->FullName,
             'NroHistoriaClinica'    => $paciente->NroHistoriaClinica,
             'es_emergencia'         => $this->es_emergencia,
+            'estado_id'             => $this->estado_id,
+            'estado'                => $this->estado,
             'tipoSolicitud'         => $this->es_emergencia ? 'EMERGENCIA' : 'ELECTIVA',
             'tipoDocIdentidad'      => needle($paciente->TipoDocIdentidad)->Descripcion,
             'NroDocumento'          => needle($paciente)->NroDocumento ?? 'S/N',

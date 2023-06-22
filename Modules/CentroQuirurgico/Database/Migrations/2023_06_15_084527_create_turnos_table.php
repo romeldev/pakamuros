@@ -24,10 +24,12 @@ class CreateTurnosTable extends Migration
         });
 
         DB::table('cqx_turnos')->insert([
-            ['descripcion' => 'EMERGENCIA DIA'],
-            ['descripcion' => 'CE MAÑANA/TARDE'],
-            ['descripcion' => 'URPA MAÑANA'],
-            ['descripcion' => 'EMERGENCIA NOCHE']
+            ['descripcion' => 'EMERGENCIA DIA', 'sop' => true],
+            ['descripcion' => 'CE MAÑANA/TARDE', 'sop' => true],
+            ['descripcion' => 'URPA MAÑANA', 'sop' => true],
+            ['descripcion' => 'EMERGENCIA NOCHE', 'sop' => true],
+            ['descripcion' => 'MAÑANA', 'sop' => false],
+            ['descripcion' => 'NOCHE', 'sop' => false],
         ]);
     }
 

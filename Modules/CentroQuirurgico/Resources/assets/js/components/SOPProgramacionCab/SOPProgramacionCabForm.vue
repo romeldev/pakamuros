@@ -25,7 +25,7 @@
                             <tr v-for="(item, index) in form.turnos" :key="index">
                                 <td>
                                     <v-autocomplete dense hide-details="auto" v-model="item.empleado_id"
-                                        placeholder="SELECCIONAR" :items="medicos"
+                                        placeholder="SELECCIONAR" :items="medicos" item-value="IdEmpleado"
                                         :error-messages="form.errors.get(`turnos.${index}.empleado_id`)"
                                         :clearable="!readonly" :readonly="readonly" class="rm-inputline placeholder-red">
                                     </v-autocomplete>

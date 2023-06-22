@@ -4,7 +4,7 @@ namespace Modules\CentroQuirurgico\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class SOPEstado extends Model
+class SOPSEstado extends Model
 {
-    protected $table = 'cqx_sop_estados';
+    protected $table = 'cqx_sops_estados';
 }

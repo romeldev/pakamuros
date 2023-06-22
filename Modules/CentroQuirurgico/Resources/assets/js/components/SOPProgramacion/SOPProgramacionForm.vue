@@ -1,6 +1,12 @@
 <template>
     <CDataForm dialogWidth="40rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
+        <template #title>
+            <span class="headline"> PROGRAMACIÓN SOP </span>
+            <v-text-field placeholder="N° Solicitud SOP" outlined dense hide-details="auto" v-model="form.solicitud_id"
+                :error-messages="form.errors.get('solicitud_id')" :clearable="!readonly"
+                :readonly="readonly"></v-text-field>
+        </template>
         <template v-slot:body>
             <v-row>
                 <v-col cols="12">
@@ -17,7 +23,7 @@
 import { mapActions, mapState } from "vuex";
 export default {
     data: () => ({
-        title: "FORMULARIO PROGRAMACIÓN SOP",
+        title: "PROGRAMACIÓN SOP",
         dialog: false,
         action: "create",
         apiUrl: "/cqx/sop/programacion",
@@ -26,6 +32,13 @@ export default {
         form: new Form({
             id: null,
             cab_id: null,
+            solicitud_id: null,
+            estado_id: null,
+            orden: null,
+            paciente_id: null,
+            hc: null,
+            atencion_id: null,
+            cuenta_id: null,
             observaciones: null,
         }),
         respHeaders: [

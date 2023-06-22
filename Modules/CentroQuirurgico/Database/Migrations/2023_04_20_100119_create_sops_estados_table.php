@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-class CreateSopEstadosTable extends Migration
+class CreateSopsEstadosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -14,7 +14,7 @@ class CreateSopEstadosTable extends Migration
      */
     public function up()
     {
-        Schema::create('cqx_sop_estados', function (Blueprint $table) {
+        Schema::create('cqx_sops_estados', function (Blueprint $table) {
             $table->id();
             $table->string('descripcion', 100);
             $table->string('color', 10)->nullable();
@@ -23,7 +23,7 @@ class CreateSopEstadosTable extends Migration
             $table->timestamps();
         });
 
-        DB::table('cqx_sop_estados')->insert([
+        DB::table('cqx_sops_estados')->insert([
             ['descripcion' => 'Pendiente', 'color' => null, 'icon' => null],
             ['descripcion' => 'Programado', 'color' => 'primary', 'icon' => 'mdi mdi-calendar-month'],
             ['descripcion' => 'Completado', 'color' => 'success', 'icon' => 'mdi-check'],
@@ -40,6 +40,6 @@ class CreateSopEstadosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('sop_estados');
+        Schema::dropIfExists('cqx_sops_estados');
     }
 }

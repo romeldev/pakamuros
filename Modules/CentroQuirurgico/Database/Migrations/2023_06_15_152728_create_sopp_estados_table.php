@@ -36,6 +36,6 @@ class CreateSoppEstadosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('sopp_estados');
+        Schema::dropIfExists('cqx_sopp_estados');
     }
 }

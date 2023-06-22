@@ -18,10 +18,15 @@ class CreateSopProgramacionesTable extends Migration
             $table->unsignedBigInteger('cab_id')->constrainted('cqx_sop_cabecera');
             $table->unsignedBigInteger('solicitud_id')->nullable()->constrainted('cqx_solicitud_sala_operaciones');
             $table->unsignedBigInteger('estado_id')->constrainted('cqx_sopp_estados');
-            $table->integer('orden');
+            $table->unsignedBigInteger('turno_id')->constrainted('cqx_turnos');
+            $table->integer('orden')->nullable();
             $table->unsignedBigInteger('paciente_id');
             $table->unsignedBigInteger('hc');
-            $table->integer('edad');
+            $table->unsignedBigInteger('atencion_id');
+            $table->unsignedBigInteger('cuenta_id');
+            $table->unsignedInteger('edad');
+            $table->unsignedTinyInteger('edad_tipo_id');
+            $table->unsignedInteger('tiempo');
             $table->unsignedTinyInteger('tipo_edad_id');
 
             $table->timestamps();

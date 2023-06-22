@@ -184,4 +184,8 @@ class SOPSolicitud extends Model
     {
         return $this->belongsTo(SisFiliacion::class, 'IdSiaSis', 'idSiaSis');
     }
+
+    public function estado(){
+        return $this->belongsTo(SOPSEstado::class, 'estado_id');
+    }
 }

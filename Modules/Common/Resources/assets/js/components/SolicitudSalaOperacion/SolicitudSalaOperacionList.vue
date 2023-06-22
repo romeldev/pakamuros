@@ -29,6 +29,9 @@
                         {{ item.tipoSolicitud }}
                     </v-chip>
                 </template>
+                <template slot="estado" slot-scope="{ item }">
+                    <CStateV2 :values="item.estado" small></CStateV2>
+                </template>
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -152,6 +155,12 @@ export default {
                 align: "start",
                 sortable: false,
                 value: "created_at",
+            },
+            {
+                text: "Estado",
+                align: "start",
+                sortable: false,
+                value: "estado",
             },
             {
                 text: "",
