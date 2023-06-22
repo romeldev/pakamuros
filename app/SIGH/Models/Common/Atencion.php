@@ -314,6 +314,7 @@ class Atencion extends ModelSIGH {
         return $this->belongsTo(Gravedad::class, 'IdTipoGravedad', 'IdTipoGravedad')->withDefault();
     }
 
+    // interconsultas
     public function solicitudesProcedimientos()
     {
         return $this->hasMany(SolicitudProcedimiento::class, 'IdCuenta', 'IdCuentaAtencion');
@@ -474,6 +475,12 @@ class Atencion extends ModelSIGH {
     public function servicioEgreso()
     {
         return $this->belongsTo(Servicio::class, 'IdServicioEgreso', 'IdServicio');
+    }
+
+    // Interconsultas
+    public function solicitudesEspecialidades(): HasMany
+    {
+        return $this->hasMany(AtencionSolicitudEspecialidad::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function estancias(): HasMany
@@ -668,7 +675,9 @@ class Atencion extends ModelSIGH {
     {
         if($this->FechaEgreso){
             if($this->HoraEgreso){
-                return Carbon::parse($this->FechaEgreso->format('d-m-Y').' '.$this->HoraEgreso);
+                $x = Carbon::parse($this->FechaEgreso->format('d-m-Y').' '.$this->HoraEgreso);
+                return $x;
+                // dd($this->FechaEgreso->format('d-m-Y').' '.$this->HoraEgreso, $x->format('d-m-Y H:i'));
             }else{
                 return $this->FechaEgreso;
             }

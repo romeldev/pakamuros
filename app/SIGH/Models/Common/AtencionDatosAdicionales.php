@@ -63,6 +63,7 @@ class AtencionDatosAdicionales extends ModelSIGH {
 
         'TieneNecropsia' => 'boolean',
         'HuboInfeccionIntraHospitalaria' => 'boolean',
+        'ProximaCita' => 'date',
     ];
 
     public function tipoReferenciaOrigen()
