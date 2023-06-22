@@ -4,7 +4,7 @@
     @php
         $solicitud = needle($solicitud);
     @endphp
-    <h3 class="text-center"><strong>SOLICITUD SALA DE OPERACIONES</strong></h3>
+    <h3 class="text-center"><strong>SOLICITUD SALA DE OPERACIONES N° {{$solicitud->id}}</strong></h3>
     <div style="width: 100%">
         <svg viewBox="0 0 1900 150" preserveAspectRatio="none">
             <style>

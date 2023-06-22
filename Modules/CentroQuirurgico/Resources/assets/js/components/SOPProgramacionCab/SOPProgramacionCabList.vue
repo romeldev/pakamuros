@@ -28,10 +28,11 @@
             </v-card-title>
             <v-card-text>
                 <v-list shaped dense>
-                    <v-list-item-group v-model="selected" color="primary">
-                        <v-list-item v-for="item in records" :key="item.id" @click="$emit('click:row', item)">
+                    <v-list-item-group color="primary">
+                        <v-list-item v-for="item in records" :key="item.id" @click="selectedCab(item)"
+                            :to="{ name: 'CQ.programacionSOP', params: { id: item.id } }" router exact>
                             <v-list-item-content>
-                                <v-list-item-title>{{ item.fecha_texto }}</v-list-item-title>
+                                <v-list-item-title>{{ item.fecha_fmt }}</v-list-item-title>
                             </v-list-item-content>
                             <v-list-item-action>
                                 <v-btn small color="primary" @click="$emit('click:crud', 'edit', item)" icon>
@@ -47,6 +48,7 @@
 </template>
 
 <script>
+import { mapMutations } from 'vuex';
 export default {
     props: {
         permissions: {
@@ -57,7 +59,6 @@ export default {
     data: () => ({
         apiUrl: "/cqx/sop/programacion-cab",
         records: [],
-        selected: null,
         dateModal: false,
         firstSearch: true,
         form: new Form({
@@ -68,19 +69,28 @@ export default {
         this.getRecords();
     },
     methods: {
+        ...mapMutations({
+            setCab: "cqx/sopp/setCab"
+        }),
         async getRecords(clear = false) {
             let url = this.apiUrl;
             if (!clear && this.form.date) url += "?fecha=" + this.form.date;
             const { data } = await this.form.get(url);
             this.records = data;
             let index = 0;
+            let id = this.$route.params.id;
             if (this.firstSearch && data.length) {
-                index = data.findIndex((item) => item.fecha == this.form.date);
+                if (id) index = data.findIndex((item) => item.id == id);
+                else
+                    index = data.findIndex((item) => item.fecha == this.form.date);
                 if (index == -1) index = 0;
-                this.$emit("click:row", data[index]);
+                this.selectedCab(data[index]);
             }
-            if (data.length) this.selected = index;
             this.firstSearch = false;
+        },
+        selectedCab(item) {
+            this.$emit('click:row', item);
+            this.setCab(item);
         },
     },
 };

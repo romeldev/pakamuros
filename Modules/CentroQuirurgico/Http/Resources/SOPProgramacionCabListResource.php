@@ -17,7 +17,7 @@ class SOPProgramacionCabListResource extends JsonResource
         return [
             'id'            => $this->id,
             'fecha'         => $this->fecha->format('Y-m-d'),
-            'fecha_texto'   => $this->fecha->format('d-m-Y'),
+            'fecha_fmt'   => $this->fecha->format('d-m-Y'),
         ];
     }
 }

@@ -1,10 +1,11 @@
 <template>
-    <CDataForm dialogWidth="30rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
+    <CDataForm dialogWidth="40rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
         <template v-slot:body>
             <v-row>
                 <v-col cols="12">
-                    <v-text-field dense hide-details="auto" clearable label="DESCRIPCION MOTIVO" v-model="form.descripcion" outlined>
+                    <v-text-field dense hide-details="auto" label="FECHA" type="date" v-model="form.fecha"
+                        :error-messages="form.errors.get('fecha')" :clearable="!readonly" :readonly="readonly" outlined>
                     </v-text-field>
                 </v-col>
             </v-row>
@@ -13,49 +14,58 @@
 </template>
 
 <script>
-import { mapActions } from "vuex";
+import { mapActions, mapState } from "vuex";
 export default {
     data: () => ({
-        title: "FORMULARIO NUEVO MOTIVO",
+        title: "FORMULARIO PROGRAMACIÓN SOP",
         dialog: false,
+        action: "create",
         apiUrl: "/cqx/sop/programacion",
         srv_id: null,
-        action: 'create',
         meta: [],
         form: new Form({
             id: null,
-            descripcion: null,
+            cab_id: null,
+            observaciones: null,
         }),
-        resolve: null,
+        respHeaders: [
+            { text: "Servicio", value: "text" },
+            { text: "", value: "actions", sortable: false, "width": "3rem" }
+        ],
     }),
+    computed: {
+        ...mapState({
+            medicos: state => state.repo.maestras.medicos,
+        }),
+        readonly() {
+            return ['delete', 'watch'].includes(this.action);
+        },
+    },
+    mounted() {
+        this.getResources();
+    },
     methods: {
         ...mapActions({
-            fetchCommon: "archivo/config/FETCH_TO_COMMON",
+            fetchCommon: "cqx/config/FETCH_TO_COMMON",
         }),
         clearForm() {
             this.form.reset();
             this.form.clear();
             this.form.errors.clear();
         },
-        async openForm() {
+        openForm(action = 'create', data) {
+            this.action = action;
             this.dialog = true;
-            await this.fetchDigitosAsignados();
-            return new Promise((resolve) => {
-                this.resolve = resolve;
-            });
+            let id = this.$route.params.id;
+            this.form.cab_id = id;
+            if (data) {
+                // this.form.fill(data);
+                this.find(data.id);
+            }
         },
         closeForm() {
             this.clearForm();
             this.dialog = false;
-            this.resolve("Valor de retorno");
-        },
-        async fetchDigitosAsignados() {
-            try {
-                let { data } = await this.fetchCommon('getMotivosHCNoEncontrada');
-                this.meta = data;
-            } catch (error) {
-                console.log(error);
-            }
         },
         async submit() {
             try {
@@ -67,8 +77,21 @@ export default {
             } catch (error) {
                 this.$toast('error', error);
             }
-
         },
+        async getResources() {
+            let { data } = await this.fetchCommon('getCRUDProgramacionCab');
+            this.meta = data;
+        },
+        async find(id) {
+            let { data } = await this.form.get(`${this.apiUrl}/${id}`);
+            this.form.fill(data);
+        },
+
     },
 }
 </script>
+<style scoped>
+.placeholder-red>>>input::placeholder {
+    color: rgb(255, 80, 80) !important;
+}
+</style>

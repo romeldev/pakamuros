@@ -1,8 +1,17 @@
 <template>
     <v-card elevation="0">
         <v-card-text>
-            <table width="100%" border="1">
+            <table width="100%" border="1" v-if="cabId">
                 <thead>
+                    <tr>
+                        <th colspan="16">
+                            <div class="d-flex">
+                                <h4>CENTRO QUIRURGICO - PROGRAMACIÓN DE SALAS <strong>{{ fechaFmt }}</strong></h4>
+                                <v-spacer></v-spacer>
+                                <v-btn small color="primary" @click="$emit('click:crud')">+NUEVO</v-btn>
+                            </div>
+                        </th>
+                    </tr>
                     <tr>
                         <th>SALA</th>
                         <th>N°</th>
@@ -28,12 +37,20 @@
 </template>
 
 <script>
-import { mapActions, mapState } from "vuex";
+import { mapGetters } from "vuex";
 export default {
     props: {
         permissions: {
             type: String,
         },
+        cabId: {
+            default: null,
+        },
+    },
+    computed: {
+        ...mapGetters({
+            fechaFmt: "cqx/sopp/GET_FECHA_FMT",
+        }),
     },
     data: () => ({
         meta: [],

@@ -15,6 +15,9 @@ class CreateSopProgramacionesTable extends Migration
     {
         Schema::create('cqx_sop_programaciones', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('cab_id')->constrainted('cqx_sop_cabecera');
+            $table->unsignedBigInteger('solicitud_id')->nullable()->constrainted('cqx_solicitud_sala_operaciones');
+            $table->unsignedBigInteger('estado_id')->constrainted('cqx_sopp_estados');
             $table->integer('orden');
             $table->unsignedBigInteger('paciente_id');
             $table->unsignedBigInteger('hc');
