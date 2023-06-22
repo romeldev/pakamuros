@@ -21,5 +21,11 @@ export default {
             to: {name: "ce.triajes"},
             clave: "AtencionesTriaje",
         },
+        {
+            icon: "mdi-chart-bell-curve",
+            title: "Demanda Insatisfecha",
+            to: {name: "ce.demanda"},
+            clave: "AtencionesTriaje",
+        },
     ],
 };

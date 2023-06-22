@@ -3,6 +3,9 @@
 namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\Models\Configuracion\SubclasificacionDiagnostico;
+use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\Sexo;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -78,4 +81,21 @@ class CommonController extends Controller
 
         return $data;
     }
+
+    public function getMetaDemandaForm($request) {
+        //$IdTipoServicio = $request->IdTipoServicio;
+        $data['edades'] = Edad::displaySelect();
+        $data['sexos'] = Sexo::displaySelect();
+        $data['documentosIdentidad'] = DocIdentidad::whereIn('IdDocIdentidad', [0,1,2,3,4,11])->displaySelect();
+        
+        /*
+        if($IdTipoServicio){
+            $data['origenes'] = OrigenAtencion::where('IdTipoServicio', $IdTipoServicio)->displaySelect();
+            $data['serviciosTriaje'] = Servicio::where('IdTipoServicio', $IdTipoServicio)->where('EsTriaje', true)->displaySelect();
+        }else{
+            $data['origenes'] = [];
+            $data['servicios'] = [];
+        }*/
+        return response()->json($data);
+    }    
 }

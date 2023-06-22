@@ -1,5 +1,5 @@
 <?php
-
+use Illuminate\Support\Facades\Route;
 Route::prefix('emergencia')->group(function() {
 
     Route::get('/common', 'CommonController@index');

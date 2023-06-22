@@ -6,6 +6,10 @@ Route::group(['prefix' => 'ce'], function () {
 
     Route::get('common', 'CommonController@index');
 
+    //PERSONA -- DEMANDA  
+    Route::apiResource('/persona', 'PersonaController');
+    Route::get('/personas/buscar/reniec-local', 'PersonaController@buscarReniecLocal');
+
     // ATENCIONES
     Route::group(['prefix' => 'atencion'], function () {
 

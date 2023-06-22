@@ -21,6 +21,13 @@ export default [
         component: require('./views/triajes.vue').default,
     },
 
+     //DEMANDA
+     {
+        path: "/spa/ce/demanda",
+        name: "ce.demanda",
+        component: require('./views/demanda/gestion').default,
+    },
+
     {
         path: "/spa/externa/atenciones",
         name: "externa.atenciones",
@@ -69,4 +76,6 @@ export default [
             },
         ]
     },
+    
+
 ];
