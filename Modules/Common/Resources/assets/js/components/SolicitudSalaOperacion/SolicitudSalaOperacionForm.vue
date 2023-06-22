@@ -37,7 +37,7 @@
                         </v-col>
                         <v-col cols="4">
                             <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen"
-                                :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="meta.servicios"
+                                :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="servicios"
                                 :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
                         </v-col>
                         <v-col sm="4">
@@ -284,7 +284,7 @@
     </CResourceForm>
 </template>
 <script>
-import { mapGetters, mapActions } from "vuex";
+import { mapState, mapActions } from "vuex";
 import ComplicacionForm from './ComplicacionForm.vue';
 import ConsecuenciaNotratamForm from "./ConsecuenciaNotratamForm.vue";
 import HistorialSSOP from "./HistorialSSOP.vue";
@@ -356,6 +356,9 @@ export default {
         ],
     }),
     computed: {
+        ...mapState({
+            servicios: state => state.repo.maestras.servicios,
+        }),
         readonly() {
             return this.action === "delete" || this.action === "show";
         },
@@ -363,8 +366,8 @@ export default {
             return this.form.id !== null;
         },
         serv_dest() {
-            if (this.meta.servicios) {
-                return this.meta.servicios.filter(x => [2, 3, 4].includes(x.IdTipoServicio));
+            if (this.servicios) {
+                return this.servicios.filter(x => [2, 3, 4].includes(x.IdTipoServicio));
             }
             return [];
         },
