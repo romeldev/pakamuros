@@ -38,6 +38,4 @@ class OrdenServicioPago extends ModelSIGH {
     {
         return $this->hasMany(FacturacionServicioPago::class, 'idOrdenPago', 'idOrdenPago');
     }
-
-
 }

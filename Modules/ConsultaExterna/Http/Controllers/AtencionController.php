@@ -110,6 +110,7 @@ class AtencionController extends Controller
             return '('.$item->Diagnostico->Codigo.'-'.$item->SubClasificacionDx->Codigo.' -'.$item->Diagnostico->Descripcion.')';
         })->implode("\n");
 
+
         $atencion->Paciente->DatosAdicionales->update([
             'antecedQuirurgico' => $request->AntecedentesQuirurgicos,
             'antecedPatologico' => $request->AntecedentesPatologicos,
@@ -163,6 +164,19 @@ class AtencionController extends Controller
     public function getConsulta(Atencion $atencion)
     {
         return new AtencionConsultaResource($atencion);
+    }
+
+
+    public function hojaAtencion(Atencion $atencion)
+    {
+        $view = view('consultaexterna::reports.atencion.hoja_atencion', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', view('common::reports.partials.header')->render());
+        $pdf->loadHTML(utf8_decode($view));
+        return $pdf->inline();
     }
 
 }

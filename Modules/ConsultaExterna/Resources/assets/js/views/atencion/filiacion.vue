@@ -10,6 +10,13 @@
             <v-col cols="12" sm="6">
                 <FiliacionPaciente :paciente="paciente || {}" />
             </v-col>
+
+            <v-col cols="12">
+                <v-btn color="externa" @click="generateHojaAtencion()">
+                    <v-icon left>mdi-printer</v-icon>
+                    ATENCION
+                </v-btn>
+            </v-col>
         </v-row>
     </v-card>
 </template>
@@ -32,6 +39,12 @@ export default {
             paciente: (state) => state.externa.atencion.atencion.Paciente,
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
         }),
+    },
+
+    methods: {
+        generateHojaAtencion() {
+            window.open(`/externa/atenciones/${this.atencion.IdAtencion}/hoja-atencion`, '_blank')
+        }
     },
 }
 </script>
