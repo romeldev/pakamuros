@@ -62,7 +62,9 @@
                             </td>
 
                             <!-- NOMBRE -->
-                            <td>{{item.Nombre}}</td>
+                            <td>
+                                {{item.Nombre}}
+                            </td>
 
                             <!-- VIA -->
                             <td>
@@ -366,7 +368,7 @@ export default {
     },
 
     methods: {
-    
+
 
         realIndex(IdItem) {
             return this.form.Detalles.findIndex(x => x.IdItem == IdItem)
@@ -418,7 +420,7 @@ export default {
                     }else{
                         this.addItem(
                             detalle.Producto.IdProducto,
-                            detalle.Producto.Nombre,
+                            detalle.Producto.Codigo+' - '+detalle.Producto.Nombre,
                             detalle.Producto.Precio,
                             parseInt(detalle.Cantidad),
                             IdDiagnostico
@@ -439,7 +441,7 @@ export default {
                     const IdDiagnostico = this.diagnosticos.length==1 ? this.diagnosticos[0].IdDiagnostico : null
                     this.addItem(
                         item.IdProducto,
-                        item.Nombre,
+                        item.Codigo+' - '+item.Nombre,
                         item.Precio,
                         1,
                         IdDiagnostico,

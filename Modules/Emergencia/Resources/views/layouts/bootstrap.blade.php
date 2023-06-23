@@ -25,6 +25,11 @@
                 font-weight: bold;
             }
 
+            .text-cursive {
+                font-style: italic;
+            }
+
+
             body {
                 font-size: 16px;
             }
