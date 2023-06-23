@@ -102,7 +102,7 @@ class RecetaFarmController extends Controller
     {
         $receta = $recetaFarm;
         $view = view('common::reports.receta.medicamentos', compact('receta'));
-        // return $view;
+        return $view;
 
         $pdf = \SnappyPDF::loadHTML($view);
 

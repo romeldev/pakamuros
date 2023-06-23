@@ -1,5 +1,10 @@
 @extends('emergencia::layouts.bootstrap')
 
+
+@section('title')
+    Receta Medica
+@endsection
+
 @section('content')
 
 <style>
@@ -33,15 +38,16 @@
         <div class="col-xs-7">
             <div class="panel panel-default">
                 <div class="panel-body">
-                    <div class="row text-center">
-                        <div class="col-xs-4">
+                    <div class="row">
+                        {{-- <div class="col-xs-4">
                             <img src="{{url('/img/logo/logo-digesa2.png')}}" alt="logo" height="50px">
-                        </div>
-                        <div class="col-xs-4">
-                            <span class="receta-codigo">N° {{ $receta->idReceta }}</span>
-                        </div>
+                        </div> --}}
+                       
                         <div class="col-xs-4">
                             <img src="http://sgh.hospitaljaen.gob.pe/img/logo/logo.png" alt="logo" height="50px">
+                        </div>
+                        <div class="col-xs-8 text-right">
+                            <span class="receta-codigo">N° {{ $receta->idReceta }}</span>
                         </div>
                     </div>
 
@@ -113,35 +119,29 @@
                     </div>
 
                     <div class="row mt-20">
-                        <div class="col-xs-12 text-bold">Datos del Acompañante o Personal de Salud:</div>
-                        {{-- <div class="col-xs-12">
+                        <div class="col-xs-12 text-bold">
+                            Datos del Acompañante o Personal de Salud: <br>
                             <br>
-                        </div> --}}
-                        {{-- <div class="col-xs-12">Nombre:</div> --}}
-                        {{-- <div class="col-xs-12">Direccion:</div>
-                        <div class="col-xs-6">DNI:</div>
-                        <div class="col-xs-6">Celular:</div> --}}
+                            <hr class="sign-line">
+                            <br>
+                        </div>
                     </div>
 
-                    <div class="row" style="margin-top: 60px;">
+                    <div class="row mt-20">
                         <div class="col-xs-4 text-bold text-center">
-                            {{-- <span class="firma">
-                                {{ $receta->Medico->Empleado->ApellidosNombres }}
-                            </span>
-                            <br> --}}
-                            ______________________ <br>
+                            <hr class="sign-line">
                             {{ $receta->Medico->Empleado->ApellidosNombres }} <br>
                             N° Colegiatura: {{ $receta->Medico->Colegiatura }}
                         </div>
                         <div class="col-xs-4 text-bold text-center">
-                            ______________________ <br>
+                            <hr class="sign-line">
                             Responsable de Farmacia
                             {{-- <span class="firma">
                                 Responsable de Farmacia
                             </span> --}}
                         </div>
                         <div class="col-xs-4 text-bold text-center">
-                            ______________________ <br>
+                            <hr class="sign-line">
                             Firma del Padre o Apoderado
                             {{-- <span class="firma">
                                 Firma del Padre o Apoderado
@@ -160,11 +160,11 @@
             <div class="panel panel-default">
                 <div class="panel-body">
 
-                    <div class="row text-center">
+                    <div class="row">
                         <div class="col-xs-6">
                             <img src="http://sgh.hospitaljaen.gob.pe/img/logo/logo.png" alt="logo" height="50px">
                         </div>
-                        <div class="col-xs-6">
+                        <div class="col-xs-6 text-right">
                             <span class="receta-codigo">N° {{ $receta->idReceta }}</span>
                         </div>
                     </div>
@@ -217,6 +217,8 @@
     <style>
         body {
             color: #2B547D;
+            /* color de texto */
+
         }
 
         .title-indicaciones {
@@ -268,5 +270,10 @@
         .mt-20 {
             margin-top: 20px;
         }
+
+        .sign-line {
+            border-top: 1px solid #2B547D;
+        },
+
     </style>
 @endsection
