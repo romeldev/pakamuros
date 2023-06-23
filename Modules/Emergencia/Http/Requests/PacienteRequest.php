@@ -34,7 +34,9 @@ class PacienteRequest extends FormRequest
         // $regName = '/^([a-zA-Z\u00D1\u00F1]+\s)*[a-zA-Z\u00D1\u00F1]+$/'; // ñ Ñ
         // $regName = '/^([a-zA-Z\u00D1\u00F1]+\s)*[a-zA-Z\u00D1\u00F1]+$/';
 
-        $regName = '/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/';
+        // $regName = '/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/';
+        $regName = '/^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/';
+
 
         $rules = [
             'IdTipoNumeracion' => 'required',

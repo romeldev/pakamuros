@@ -63,9 +63,10 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $servicios = Servicio::withoutAccents('Nombre')->where('IdServicio', 71)->first();
 
-        dd($servicios->toArray());
+        $receta = RecetaFarm::find(44552);
+
+        return view('common::reports.receta.medicamentos', compact('receta'));
     }
 
     public function mostrarExcel()

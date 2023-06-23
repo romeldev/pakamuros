@@ -64,7 +64,7 @@ class RecetaFarmRequest extends FormRequest
             if($tipoProducto==0) { //medicamento
                 $rules['Detalles.'.$key.'.DosisUnitaria'] = 'required|numeric|gt:0';
                 $rules['Detalles.'.$key.'.UnidadMedida'] = 'required';
-                $rules['Detalles.'.$key.'.DuracionTratamiento'] = 'required';
+                // $rules['Detalles.'.$key.'.DuracionTratamiento'] = 'required';
             }else if($tipoProducto==1){ // insumo
 
             }
