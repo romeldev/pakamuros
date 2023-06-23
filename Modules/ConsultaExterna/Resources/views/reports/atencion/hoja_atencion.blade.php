@@ -7,9 +7,10 @@
     body { margin: 10px; } */
 
     body {
-        font-size: 11px !important;
+        font-size: 12px !important;
 
-        font-family: Tahoma !important;
+        /* font-family: Tahoma !important; */
+        /* font-family: Arial !important; */
 
         /* font-family: Verdana, Geneva, Tahoma, sans-serif !important; */
 
@@ -96,7 +97,7 @@
             </div>
 
             {{-- Antecedentes Personales --}}
-            <div class="col-xs-12">
+            <div class="col-xs-12 text-justify">
                 <span class="text-bold">Antecedentes Personales:</span><br>
                 <span class="text-bold">Quirúrgico:</span>{{ $pda->antecedQuirurgico }} <br>
                 <span class="text-bold">Patológico:</span> {{ $pda->antecedPatologico }} <br>
@@ -108,7 +109,7 @@
             </div>
 
 
-            <div class="col-xs-12">
+            <div class="col-xs-12 text-justify">
 
 
 
@@ -117,7 +118,9 @@
                 <br>
 
                 <span class="text-bold">Exámen Clínico:</span><br>
-                {{ $consulta->CitaExamenClinico }}<br>
+                <div class="text-justify">
+                    {{ $consulta->CitaExamenClinico }}<br>
+                </div>
                 <br>
 
                 <span class="text-bold">Diagnósticos CIE-10:</span><br>
