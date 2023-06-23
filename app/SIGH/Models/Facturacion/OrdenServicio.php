@@ -64,6 +64,12 @@ class OrdenServicio extends ModelSIGH {
         // ->where('IdProducto', '4598') // para emergencia
     }
 
+    public function serviciosDespachos()
+    {
+        return $this->hasMany(ServicioDespacho::class, 'idOrden', 'IdOrden');
+        // ->where('IdProducto', '4598') // para emergencia
+    }
+
     public function despacho()
     {
         return $this->hasOne(ServicioDespacho::class, 'idOrden', 'IdOrden');

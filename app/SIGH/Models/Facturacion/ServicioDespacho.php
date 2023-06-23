@@ -32,4 +32,10 @@ class ServicioDespacho extends ModelSIGH {
         'idReceta' => 'integer',
         'idDiagnostico' => 'integer',
     ];
+
+
+    public function producto()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto');
+    }
 }
