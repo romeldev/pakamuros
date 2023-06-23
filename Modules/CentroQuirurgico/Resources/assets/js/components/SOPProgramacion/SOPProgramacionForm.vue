@@ -4,15 +4,40 @@
         <template #title>
             <span class="headline"> PROGRAMACIÓN SOP </span>
             <v-text-field placeholder="N° Solicitud SOP" outlined dense hide-details="auto" v-model="form.solicitud_id"
-                :error-messages="form.errors.get('solicitud_id')" :clearable="!readonly"
-                :readonly="readonly"></v-text-field>
+                :error-messages="form.errors.get('solicitud_id')" :clearable="!readonly" :readonly="readonly"
+                shaped></v-text-field>
         </template>
         <template v-slot:body>
             <v-row>
-                <v-col cols="12">
-                    <v-text-field dense hide-details="auto" label="FECHA" type="date" v-model="form.fecha"
-                        :error-messages="form.errors.get('fecha')" :clearable="!readonly" :readonly="readonly" outlined>
+                <v-col cols="6">
+                    <v-text-field dense hide-details="auto" label="SALA" v-model="form.sala"
+                        :error-messages="form.errors.get('sala')" :clearable="!readonly" :readonly="readonly" outlined>
                     </v-text-field>
+                </v-col>
+                <v-col cols="6">
+                    <v-select dense hide-details="auto" label="TURNO" v-model="form.turno_id" :items="meta.turnos"
+                        :error-messages="form.errors.get('turno_id')" :clearable="!readonly" :readonly="readonly" outlined>
+                    </v-select>
+                </v-col>
+                <v-col cols="6">
+                    <v-select dense hide-details="auto" label="ESTADO" v-model="form.estado_id" :items="meta.estados"
+                        :error-messages="form.errors.get('estado_id')" :clearable="!readonly" :readonly="readonly" outlined>
+                    </v-select>
+                </v-col>
+                <v-col cols="12">
+                    <v-alert outlined color="primary">
+                        <table width="100%">
+                            <tr>
+                                <td class="text-h10" width="70%">{{ form.paciente }}</td>
+                                <td class="text-h6">H.C {{ form.hc }}</td>
+                            </tr>
+                            <tr>
+                                <td>
+
+                                </td>
+                            </tr>
+                        </table>
+                    </v-alert>
                 </v-col>
             </v-row>
         </template>
@@ -33,12 +58,17 @@ export default {
             id: null,
             cab_id: null,
             solicitud_id: null,
-            estado_id: null,
+            estado_id: 1,
+            turno_id: null,
             orden: null,
             paciente_id: null,
-            hc: null,
+            paciente: "TORRES FARRO DENIS JOEL",
+            hc: 123456,
             atencion_id: null,
             cuenta_id: null,
+            edad: null,
+            edad_tipo_id: null,
+            tiempo: null,
             observaciones: null,
         }),
         respHeaders: [
@@ -92,7 +122,7 @@ export default {
             }
         },
         async getResources() {
-            let { data } = await this.fetchCommon('getCRUDProgramacionCab');
+            let { data } = await this.fetchCommon('getCRUDProgramacion');
             this.meta = data;
         },
         async find(id) {

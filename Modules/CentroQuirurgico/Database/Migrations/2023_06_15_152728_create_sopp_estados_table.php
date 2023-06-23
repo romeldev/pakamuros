@@ -23,7 +23,7 @@ class CreateSoppEstadosTable extends Migration
         });
 
         DB::table('cqx_sopp_estados')->insert([
-            ['descripcion' => 'Aprobado', 'color' => 'success', 'icon' => 'mdi-calendar'],
+            ['descripcion' => 'Programado', 'color' => 'success', 'icon' => 'mdi-calendar'],
             ['descripcion' => 'RE-Programado', 'color' => 'warning', 'icon' => 'mdi-alert'],
             ['descripcion' => 'Cancelado', 'color' => 'error', 'icon' => 'mdi-times']
         ]);

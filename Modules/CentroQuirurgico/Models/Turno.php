@@ -32,4 +32,9 @@ class Turno extends ModelBase
     {
         return $query->where('sop', true);
     }
+
+    public function scopeIsNotSOP($query)
+    {
+        return $query->where('sop', false);
+    }
 }
