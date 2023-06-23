@@ -68,7 +68,9 @@ class AtencionCe extends ModelEXT {
 
     public function getImcAttribute()
     {
-        return number_format($this->TriajePeso / (($this->TriajeTalla / 100) ** 2), 2);
+        if( $this->TriajePeso && $this->TriajeTalla){
+            return number_format($this->TriajePeso / (($this->TriajeTalla / 100) ** 2), 2);
+        }
     }
 
     public function saveTriaje($request)
