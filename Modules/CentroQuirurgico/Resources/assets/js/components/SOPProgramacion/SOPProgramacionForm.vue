@@ -9,6 +9,20 @@
         </template>
         <template v-slot:body>
             <v-row>
+                <v-col cols="12">
+                    <v-alert outlined color="primary">
+                        <v-row dense no-gutters>
+                            <v-col cols="12" md="9" class="text-h6">{{ form.paciente }}</v-col>
+                            <v-col cols="12" md="3" class="text-h6">H.C {{ form.hc }}</v-col>
+                            <v-col cols="12" md="6">{{ form.dni }}</v-col>
+                            <v-col cols="12" md="6">
+                                <div v-if="form.edad && tipoEdad">
+                                    {{ form.edad + '(' + tipoEdad + ')' }}
+                                </div>
+                            </v-col>
+                        </v-row>
+                    </v-alert>
+                </v-col>
                 <v-col cols="6">
                     <v-text-field dense hide-details="auto" label="SALA" v-model="form.sala"
                         :error-messages="form.errors.get('sala')" :clearable="!readonly" :readonly="readonly" outlined>
@@ -23,21 +37,6 @@
                     <v-select dense hide-details="auto" label="ESTADO" v-model="form.estado_id" :items="meta.estados"
                         :error-messages="form.errors.get('estado_id')" :clearable="!readonly" :readonly="readonly" outlined>
                     </v-select>
-                </v-col>
-                <v-col cols="12">
-                    <v-alert outlined color="primary">
-                        <table width="100%">
-                            <tr>
-                                <td class="text-h10" width="70%">{{ form.paciente }}</td>
-                                <td class="text-h6">H.C {{ form.hc }}</td>
-                            </tr>
-                            <tr>
-                                <td>
-
-                                </td>
-                            </tr>
-                        </table>
-                    </v-alert>
                 </v-col>
             </v-row>
         </template>
@@ -67,7 +66,7 @@ export default {
             atencion_id: null,
             cuenta_id: null,
             edad: null,
-            edad_tipo_id: null,
+            edad_tipo_id: 1,
             tiempo: null,
             observaciones: null,
         }),
@@ -79,10 +78,16 @@ export default {
     computed: {
         ...mapState({
             medicos: state => state.repo.maestras.medicos,
+            tiposEdad: state => state.repo.maestras.tiposEdad,
         }),
         readonly() {
             return ['delete', 'watch'].includes(this.action);
         },
+        tipoEdad() {
+            if (!this.meta.edad_tipo_id) return null;
+            let item = this.tiposEdad.find(x => x.value == this.meta.edad_tipo_id);
+            return item ? item.text : null;
+        }
     },
     mounted() {
         this.getResources();
@@ -129,7 +134,9 @@ export default {
             let { data } = await this.form.get(`${this.apiUrl}/${id}`);
             this.form.fill(data);
         },
+        async finSolicitud(id){
 
+        }
     },
 }
 </script>
