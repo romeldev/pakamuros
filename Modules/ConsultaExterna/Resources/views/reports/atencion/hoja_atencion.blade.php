@@ -49,7 +49,7 @@
             <div class="col-xs-4">
                 <span class="text-bold">Fecha Consulta:</span> {{ $atencion->FechaIngreso->format('d/m/Y') }} <br>
                 {{-- <span class="text-bold">Hora Atencion:</span> {{ $atencion->HoraEgreso }}<br> --}}
-                <span class="text-bold">Hora Atencion:</span> {{ $atencion->FechaHoraEgreso->format('h:i A') }}<br>
+                <span class="text-bold">Hora Atencion:</span> {{ $atencion->FechaHoraEgreso? $atencion->FechaHoraEgreso->format('h:i A'): '--:--' }}<br>
                 <span class="text-bold">N° Cuenta:</span> {{ $atencion->IdCuenta }}<br>
                 <span class="text-bold">Fecha Próxima:</span> {{ $datosAdicionales->ProximaCita? $datosAdicionales->ProximaCita->format('d/m/Y'): '' }}<br>
             </div>
