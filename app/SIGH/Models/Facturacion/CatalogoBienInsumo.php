@@ -55,6 +55,11 @@ class CatalogoBienInsumo extends ModelSIGH
         'Presentacion',
     ];
 
+    public function getCodigoNombreAttribute()
+    {
+        return $this->attributes['Codigo'] . ' - ' . $this->attributes['Nombre'];
+    }
+
     public function getDenominacionAttribute()
     {
         return trim($this->attributes['Denominacion']);

@@ -37417,7 +37417,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 if (foundItem) {
                   noAdded.push(detalle.Producto.Nombre);
                 } else {
-                  _this2.addItem(detalle.Producto.IdProducto, detalle.Producto.Nombre, detalle.Producto.Precio, parseInt(detalle.Cantidad), IdDiagnostico);
+                  _this2.addItem(detalle.Producto.IdProducto, detalle.Producto.Codigo + ' - ' + detalle.Producto.Nombre, detalle.Producto.Precio, parseInt(detalle.Cantidad), IdDiagnostico);
                   added.push(detalle.Producto.Nombre);
                 }
               });
@@ -37435,7 +37435,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 });
               } else {
                 _IdDiagnostico = _this2.diagnosticos.length == 1 ? _this2.diagnosticos[0].IdDiagnostico : null;
-                _this2.addItem(item.IdProducto, item.Nombre, item.Precio, 1, _IdDiagnostico, item.SaldoFarm, 7,
+                _this2.addItem(item.IdProducto, item.Codigo + ' - ' + item.Nombre, item.Precio, 1, _IdDiagnostico, item.SaldoFarm, 7,
                 // cada 24 horas
                 item.TipoProducto);
                 _this2.$toast('info', "Item ".concat(item.Nombre, " agregado!"));
@@ -38043,7 +38043,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 });
               } else {
                 _IdDiagnostico = _this2.diagnosticos.length == 1 ? _this2.diagnosticos[0].IdDiagnostico : null;
-                _this2.addItem(item.IdProducto, item.Nombre, item.Precio, 1, _IdDiagnostico);
+                _this2.addItem(item.IdProducto, item.Codigo + ' - ' + item.Nombre, item.Precio, 1, _IdDiagnostico);
                 _this2.$toast('info', "Item ".concat(item.Nombre, " agregado!"));
               }
             case 22:
@@ -96367,7 +96367,7 @@ var render = function render() {
           innerHTML: _vm._s(x.Codigo)
         }
       });
-    })], 2)]), _vm._v(" "), _c("td", [_vm._v(_vm._s(item.Nombre))]), _vm._v(" "), _c("td", [_c("select", {
+    })], 2)]), _vm._v(" "), _c("td", [_vm._v("\n                            " + _vm._s(item.Nombre) + "\n                        ")]), _vm._v(" "), _c("td", [_c("select", {
       directives: [{
         name: "model",
         rawName: "v-model",
@@ -116072,7 +116072,7 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", [_vm._v("\n    evolucion > blank.vue\n")]);
+  return _c("div");
 };
 var staticRenderFns = [];
 render._withStripped = true;

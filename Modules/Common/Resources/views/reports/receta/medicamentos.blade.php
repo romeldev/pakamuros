@@ -188,7 +188,7 @@
                         <div class="col-xs-12">
                             <span class="text-bold">Medicamentos: </span>
                             <ol style="padding-left: 14px;">
-                                @foreach ($receta->Detalles->where('TipoProducto', 0) as $key => $detalle)
+                                @foreach ($receta->Detalles->where('Item.TipoProducto', 0) as $key => $detalle)
                                     <li>{{ $detalle->Indicacion }}</li>
                                 @endforeach
                             </ol>
