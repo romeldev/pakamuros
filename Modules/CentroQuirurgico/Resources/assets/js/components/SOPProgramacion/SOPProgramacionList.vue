@@ -6,7 +6,6 @@
                     <tr>
                         <th colspan="16">
                             <div class="d-flex">
-                                <h4>CENTRO QUIRURGICO - PROGRAMACIÓN DE SALAS <strong>{{ fechaFmt }}</strong></h4>
                                 <v-spacer></v-spacer>
                                 <v-btn small color="primary" @click="$emit('click:crud')">+NUEVO</v-btn>
                             </div>
@@ -31,6 +30,26 @@
                         <th>TIEMPO</th>
                     </tr>
                 </thead>
+                <tbody>
+                    <tr v-for="(item, index) in records" :key="index">
+                        <td>{{ item.sala }}</td>
+                        <td>{{ item.orden }}</td>
+                        <td>{{ item.paciente_text }}</td>
+                        <td>{{ item.hc }}</td>
+                        <td>{{ item.dni }}</td>
+                        <td>{{ item.edad_text }}</td>
+                        <td>{{ item.diagnostico }}</td>
+                        <td>{{ item.procedimiento }}</td>
+                        <td>{{ item.cormobilidad }}</td>
+                        <td>{{ item.especialidad }}</td>
+                        <td>{{ item.t_anestesia }}</td>
+                        <td>{{ item.cirujano }}</td>
+                        <td>{{ item.anestesiologo }}</td>
+                        <td>{{ item.observacion }}</td>
+                        <td>{{ item.turno_text }}</td>
+                        <td>{{ item.tiempo }}</td>
+                    </tr>
+                </tbody>
             </table>
         </v-card-text>
     </v-card>
@@ -47,17 +66,31 @@ export default {
             default: null,
         },
     },
+    data: () => ({
+        apiUrl: "/cqx/sop/programacion",
+        records: [],
+        meta: [],
+        form: new Form({}),
+    }),
     computed: {
         ...mapGetters({
             fechaFmt: "cqx/sopp/GET_FECHA_FMT",
         }),
     },
-    data: () => ({
-        meta: [],
-        apiUrl: "/cqx/sop/programacion",
-        form: new Form({}),
-    }),
+    mounted() {
+        this.getRecords();
+    },
     methods: {
+        async getRecords() {
+            let cabId = this.$route.params.id;
+            if (!cabId) return;
+            try {
+                const { data } = await axios.get(this.apiUrl + `?cab_id=${cabId}`);
+                this.records = data;
+            } catch (error) {
+                this.$toast('error', error)
+            }
+        }
     },
 };
 </script>

@@ -28,5 +28,6 @@ Route::prefix('cqx')->group(function () {
         Route::resource('solicitud', SOPSolicitudController::class);
 
         Route::resource('programacion-cab', SOPProgramacionCabController::class);
+        Route::resource('programacion', SOPProgramacionController::class);
     });
 });

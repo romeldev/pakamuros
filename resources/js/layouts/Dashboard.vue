@@ -172,7 +172,8 @@
             </v-btn>-->
     </v-app-bar>
     <v-main>
-      <div class="mx-2">
+      <!-- <div class="mx-2"> -->
+      <div>
         <transition mode="out-in">
           <router-view />
         </transition>

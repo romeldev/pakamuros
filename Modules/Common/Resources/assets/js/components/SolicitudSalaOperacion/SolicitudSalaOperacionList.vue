@@ -118,7 +118,7 @@ export default {
                 text: "N° Cuenta",
                 align: "start",
                 sortable: false,
-                value: "atencion_id",
+                value: "IdCuentaAtencion",
             },
             {
                 text: "Paciente",

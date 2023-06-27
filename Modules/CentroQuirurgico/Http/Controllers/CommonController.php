@@ -2,6 +2,7 @@
 
 namespace Modules\CentroQuirurgico\Http\Controllers;
 
+use App\Models\Admision\TipoEdad;
 use App\Models\Configuracion\FactCatalogoServicios;
 use App\Models\Paciente;
 use App\Models\Servicio;
@@ -117,6 +118,7 @@ class CommonController extends Controller
     private function getCRUDProgramacion(){
         $meta['turnos'] = Turno::IsNotSOP()->DisplaySelect();
         $meta['estados'] = SOPPEstado::DisplaySelect();
+        $meta['tipos_edad'] = TipoEdad::DisplaySelect();
 
         return response()->json($meta);
     }
