@@ -41,11 +41,7 @@ class WsReniecMQ
     private static function fetchWS($dni, $config)
     {
         $servicio   = "http://wsvmin.minsa.gob.pe/wsreniecmq/serviciomq.asmx";
-        $credenciales = (object)[
-            'app' => 'HJDC',
-            'usuario' => '42910316',
-            'clave' => 'j4-3nM_4rC4'
-        ];
+        $credenciales = (object)config('wsreniecmq.credentials');
 
         $xml = view($config['template'], compact('dni', 'credenciales'))->render();
         $fetchService = config('app.fetch_bridge');
@@ -67,7 +63,11 @@ class WsReniecMQ
             $xml = simplexml_load_string($xml);
             if (isset($xml->Body->obtenerDatosBasicosResponse->obtenerDatosBasicosResult->string)) {
                 $respuesta = $xml->Body->obtenerDatosBasicosResponse->obtenerDatosBasicosResult->string;
-                return (array)$respuesta;
+                $respuesta = (array)$respuesta;
+                if ($respuesta[0] != '0000'){
+                    throw new \Exception($respuesta[1], 1);
+                }
+                return $respuesta;
             }
         }
         return null;
