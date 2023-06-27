@@ -8,6 +8,7 @@ use App\Models\Paciente;
 use App\Models\Parametros;
 use App\Models\TipoFinanciamiento;
 use App\Services\ServicePersonData;
+use App\Services\WsReniecMQ;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
@@ -281,7 +282,11 @@ class CommonController extends Controller
             $person = Person::where('number', $number)->whereType($type)->first();
             if (!$person) {
                 $type_str = $type == 1 ? 'dni' : 'ruc';
-                $srv_res = (object)ServicePersonData::service($type_str, $number);
+                if ($type_str == 'dni') {
+                    $srv_res = WsReniecMQ::basicToPerson($number);
+                } else {
+                    $srv_res = (object)ServicePersonData::service($type_str, $number);
+                }
                 if ($srv_res->success) {
                     $data = (object)$srv_res->data;
                     $person = new Person();
