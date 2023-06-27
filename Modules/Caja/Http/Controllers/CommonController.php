@@ -280,7 +280,7 @@ class CommonController extends Controller
 
         if ($type == 1 || $type == 6) {
             $person = Person::where('number', $number)->whereType($type)->first();
-            if ($person) {
+            if (!$person) {
                 $type_str = $type == 1 ? 'dni' : 'ruc';
                 if ($type_str == 'dni') {
                     $srv_res = WsReniecMQ::basicToPerson($number);
