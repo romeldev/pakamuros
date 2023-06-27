@@ -64,9 +64,58 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        $receta = RecetaFarm::find(44552);
+       $this->decode();
+    }
 
-        return view('common::reports.receta.medicamentos', compact('receta'));
+    public function decode()
+    {
+        $atenciones = file_get_contents('C:\Users\ADMINISTRADOR\Documents\ROMEL\0000421020211000076\ATENCION.TXT');
+        $atenciones = explode("\n", trim($atenciones));
+
+        foreach($atenciones as $atencion)
+        {
+            $parts = explode('|', $atencion);
+
+            dd($parts);
+
+        }
+    }
+
+    public function generarTramas()
+    {
+
+        $fuaAtencion = FuaAtencion::with([
+            'FuaAtencionDiagnosticos',
+            'FuaAtencionMedicamentos',
+        ])->find(17);
+
+        $tramaAtencion = $fuaAtencion->trama;
+
+        $tramaDiagnosticos = [];
+        $tramaMedicamentos = [];
+        $tramaProcedimientos = [];
+
+        foreach($fuaAtencion->FuaAtencionDiagnosticos as $fuaAtencionDiagnostico)
+        {
+            $tramaDiagnosticos[] = $fuaAtencionDiagnostico->trama;
+        }
+
+        foreach($fuaAtencion->FuaAtencionMedicamentos as $fuaAtencionMedicamento)
+        {
+            $tramaMedicamentos[] = $fuaAtencionMedicamento->trama;
+        }
+
+        foreach($fuaAtencion->FuaAtencionInsumos as $fuaAtencionInsumo)
+        {
+            $tramaInsumos[] = $fuaAtencionInsumo->trama;
+        }
+
+        foreach($fuaAtencion->FuaAtencionProcedimientos as $fuaAtencionProcedimiento)
+        {
+            $tramaProcedimientos[] = $fuaAtencionProcedimiento->trama;
+        }
+
+        dd(compact('tramaDiagnosticos', 'tramaMedicamentos', 'tramaInsumos', 'tramaProcedimientos'));
     }
 
     public function mostrarExcel()

@@ -78,7 +78,40 @@ class FuaAtencionRequest extends FormRequest
             'IdDestinoAsegurado' => 'required',
             'DestinoRefRenaes' => 'nullable',
             'DestinoRefNumero' => 'required_with:DestinoRefRenaes',
+
+            // Diagnosticos
+            'Diagnosticos' => 'required|array|min:1',
+            'Diagnosticos.*.CodigoDx' => 'required',
+            'Diagnosticos.*.TipoDPR' => 'required',
+            'Diagnosticos.*.TipoIE' => 'required',
         ];
+
+        // TODO: validar que la atencion tenga medicamentos o  procedimientos o ambos
+        if(isset($this->Medicamentos[0])){
+            $rules['Medicamentos'] = 'required|array|min:1';
+            $rules['Medicamentos.*.Codigo'] = 'required';
+            $rules['Medicamentos.*.CodigoDx'] = 'required';
+            $rules['Medicamentos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
+            $rules['Medicamentos.*.CantidadEntregada'] = 'required|numeric|gte:0';
+        }
+
+        // TODO: validar que la atencion tenga medicamentos o  procedimientos o ambos
+        if(isset($this->Procedimientos[0])){
+            $rules['Procedimientos'] = 'required|array|min:1';
+            $rules['Procedimientos.*.Codigo'] = 'required';
+            $rules['Procedimientos.*.CodigoDx'] = 'required';
+            $rules['Procedimientos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
+            $rules['Procedimientos.*.CantidadEjecutada'] = 'required|numeric|gte:0';
+        }
+
+        // Los insumos son opcionales
+        if(isset($this->Insumos[0])){
+            $rules['Insumos'] = 'required|array|min:1';
+            $rules['Insumos.*.Codigo'] = 'required';
+            $rules['Insumos.*.CodigoDx'] = 'required';
+            $rules['Insumos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
+            $rules['Insumos.*.CantidadEntregada'] = 'required|numeric|gte:0';
+        }
 
         if($this->CodigoIE) {
             $rules['IdNivelIE'] = 'required';

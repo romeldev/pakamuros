@@ -11,6 +11,9 @@ class CatalogoBienInsumo extends ModelSIGH
 
     protected $primaryKey = 'IdProducto';
 
+    const TIPO_MEDICAMENTO = '0';
+    const TIPO_INSUMO = '1';
+
     protected $fillable = [
         'Codigo',
         'Nombre',

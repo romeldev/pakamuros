@@ -140,6 +140,13 @@
                                     :form="form"
                                     form-key="Medicamentos"
                                 />
+
+                                <FuaInsumos
+                                    :items="form.Insumos"
+                                    :diagnosticos="form.Diagnosticos"
+                                    :form="form"
+                                    form-key="Insumos"
+                                />
                             </v-tab-item>
                             <v-tab-item>
                                 <FuaProcedimientos
@@ -160,9 +167,23 @@
                     v-if="form.IdFuaAtencion"
                 >Imprimir</v-btn>
                 <v-spacer></v-spacer>
+                <v-btn color="error"
+                    @click="onSubmit()"
+                    :loading="saving"
+                    v-if="action === 'delete'"
+                    :disabled="loading"
+                >Eliminar</v-btn>
+                <v-btn color="success"
+                    @click="onSubmit()"
+                    :loading="saving"
+                    v-if="action === 'edit'"
+                    :disabled="loading"
+                >Actualizar</v-btn>
                 <v-btn color="primary"
                     @click="onSubmit()"
                     :loading="saving"
+                    v-if="action === 'create'"
+                    :disabled="loading"
                 >Guardar</v-btn>
             </v-card-actions>
         </v-card>
@@ -174,6 +195,7 @@ import FuaCabecera from './FuaCabecera.vue'
 import FuaDiagnosticos from './FuaDiagnosticos.vue'
 import FuaMedicamentos from './FuaMedicamentos.vue'
 import FuaProcedimientos from './FuaProcedimientos.vue'
+import FuaInsumos from './FuaInsumos.vue'
 import FuaVacunas from './FuaVacunas.vue'
 import FuaServiciosPreventivos from './FuaServiciosPreventivos.vue'
 
@@ -187,6 +209,7 @@ export default {
         FuaCabecera,
         FuaDiagnosticos,
         FuaMedicamentos,
+        FuaInsumos,
         FuaProcedimientos,
         FuaVacunas,
         FuaServiciosPreventivos,
@@ -218,6 +241,7 @@ export default {
 
                 Diagnosticos: [],
                 Medicamentos: [],
+                Insumos: [],
                 Procedimientos: [],
 
                 // Colegio
@@ -327,7 +351,7 @@ export default {
             this.action=action
             this.tab = 0
 
-            if(!this.loadedMeda) this.getMeta()
+            if(!this.loadedMeta) this.getMeta()
 
             if(action=='create'){
                 this.form.fill(payload)
@@ -376,18 +400,49 @@ export default {
             }
         },
 
+        // async onSubmit() {
+        //     try {
+        //         this.saving = true
+        //         this.form.clear()
+        //         const method = 'POST'
+        //         const url = `${this.apiResource}`
+        //         const { data } = await this.form.submit(method, url)
+        //         // return
+        //         this.form.fill(data.data)
+        //         this.$toast('success', 'Datos guardados!')
+        //     } catch (error) {
+        //         this.$toast('error', error.message)
+        //     } finally {
+        //         this.saving = false
+        //     }
+        // },
+
         async onSubmit() {
             try {
                 this.saving = true
                 this.form.clear()
-                const method = 'POST'
-                const url = `${this.apiResource}`
+
+                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdFuaAtencion}`
                 const { data } = await this.form.submit(method, url)
                 // return
-                this.form.fill(data.data)
-                this.$toast('success', 'Datos guardados!')
+                if( this.action== 'create'){
+                    this.$toast('success', 'FUA Generado!')
+                    this.$emit('submited', {action: this.action, item: data.data })
+                }else if( this.action== 'edit'){
+                    this.$toast('success', 'FUA Actualizado!')
+                    this.$emit('submited', {action: this.action, item: data.data })
+                }else if( this.action== 'delete'){
+                    this.$toast('info', 'FUA Eliminado!')
+                    this.$emit('submited', {action: this.action, item: this.form.data() })
+                }
+                this.close()
             } catch (error) {
-                this.$toast('error', error.message)
+                if(error.response && error.response.status == 422){
+                    if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))
+                }else {
+                    this.$toast('error', error.message)
+                }
             } finally {
                 this.saving = false
             }

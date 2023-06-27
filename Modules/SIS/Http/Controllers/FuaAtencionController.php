@@ -111,6 +111,12 @@ class FuaAtencionController extends Controller
     {
         $atencion = AtencionTmp::where('IdCuentaAtencion', $request->IdCuenta)
         ->with([
+            'RecetasFarm.Detalles.Item',
+            'RecetasFarm.Detalles.Diagnostico',
+
+            'RecetasServ.Detalles.Item',
+            'RecetasServ.Detalles.Diagnostico',
+
             // Para consulta externa
             'AtencionDiagnosticos.Diagnostico',
             'AtencionDiagnosticos.SubClasificacionDx',

@@ -15,6 +15,7 @@ class CreateFuaAtencionAdicionalesTable extends Migration
     {
         Schema::create('fua_atencion_adicionales', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('IdFuaAtencion')->constrained('fua_atenciones', 'IdFuaAtencion');
 
             $table->string('Peso')->nullable();
             $table->string('Talla')->nullable();

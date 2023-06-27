@@ -33,4 +33,17 @@ class FuaAtencionMedicamento extends ModelBase {
     {
         return $this->belongsTo(CatalogoBienInsumo::class, 'Codigo', 'Codigo')->withDefault();
     }
+
+    public function getTramaAttribute()
+    {
+        $data = [
+            $this->IdFuaAtencion,
+            $this->Codigo,
+            $this->NumeroDx,
+            $this->CantidadPrescrita,
+            $this->CantidadEntregada,
+        ];
+
+        return implode('|', $data);
+    }
 }

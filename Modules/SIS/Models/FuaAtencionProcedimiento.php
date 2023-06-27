@@ -23,6 +23,12 @@ class FuaAtencionProcedimiento extends ModelBase {
         'PrecioUnitario',
         'NumeroDx',
         'CodigoDx',
+
+        // (new)
+        'CodigoCPMS', //obligatorio
+        'Resultado',
+        'IdTipoDocProf',
+        'NroDocProf',
     ];
 
     protected $casts = [
@@ -32,5 +38,23 @@ class FuaAtencionProcedimiento extends ModelBase {
     public function producto()
     {
         return $this->belongsTo(CatalogoServicio::class, 'Codigo', 'Codigo')->withDefault();
+    }
+
+    public function getTramaAttribute()
+    {
+        $data = [
+            $this->IdFuaAtencion,
+            $this->Codigo,
+            $this->CodigoCPMS,
+            $this->NumeroDx,
+            $this->CantidadPrescrita,
+            $this->CantidadEjecutada,
+            $this->Resultado,
+            $this->IdTipoDocProf,
+            $this->NroDocProf,
+            null
+        ];
+
+        return implode('|', $data);
     }
 }

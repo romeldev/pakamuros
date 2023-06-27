@@ -14,13 +14,29 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
-                height="300px"
+                height="150px"
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
-                <template v-slot:[`item.NumeroDx`]="{ item, index }" >
+                <template v-slot:[`item.CodigoDx`]="{ item, index }" >
                     <select v-model="item.CodigoDx"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.NumeroDx`)
+                        }"
+                    >
+                        <option v-for="(item, key) in diagnosticos"
+                            :key="key"
+                            :value="item.CodigoDx"
+                            :title="item.Descripcion"
+                        >
+                            {{ item.CodigoDx }}
+                        </option>
+                    </select>
+                </template>
+                <template v-slot:[`item.NumeroDx`]="{ item, index }" >
+                    <select v-model="item.CodigoDx" disabled
                         :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.NumeroDx`)
@@ -54,15 +70,15 @@ export default {
     data() {
         return {
             icon: 'mdi-pill',
-            title: 'FARMACIA',
+            title: 'MEDICAMENTOS',
 
             headers: [
-                { text: 'CODIGO', value: 'Codigo' },
+                { text: 'CODIGO', value: 'Codigo', width: 100 },
                 { text: 'DESCRIPCION', value: 'Descripcion' },
-                { text: 'PRES', value: 'CantidadPrescrita' },
-                { text: 'ENTR', value: 'CantidadEntregada' },
-                { text: 'CodigoDx', value: 'CodigoDx', align: 'center' },
-                { text: 'NumeroDx', value: 'NumeroDx', align: 'center', width: 100 },
+                { text: 'PRES', value: 'CantidadPrescrita', align: 'center', width: 100 },
+                { text: 'ENTR', value: 'CantidadEntregada', align: 'center', width: 100 },
+                { text: 'CodigoDx', value: 'CodigoDx', align: 'center', width: 100 },
+                // { text: 'NumeroDx', value: 'NumeroDx', align: 'center', width: 100 },
             ],
         }
     },

@@ -73,6 +73,7 @@ export default {
                 data.data.FechaAtencion = this.$moment(data.data.FechaAtencion).format('YYYY-MM-DDTHH:mm')
                 this.fuaAtencion = data.data
                 this.$emit('verified', this.fuaAtencion)
+                this.close()
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos de la atencion')

@@ -21,6 +21,11 @@ class CreateFuaAtencionesProcedimientosTable extends Migration
             $table->decimal('PrecioUnitario');
             $table->integer('NumeroDx')->nullable();
             $table->string('CodigoDx');
+
+            $table->string('CodigoCPMS')->nullable();
+            $table->string('Resultado')->nullable();
+            $table->foreignId('IdTipoDocProf')->nullable();
+            $table->string('NroDocProf')->nullable();
         });
     }
 

@@ -19,5 +19,6 @@
     "SIS": true,
     "Rehabilitacion": true,
     "CreateRehTiposTerapiasTable": true,
-    "ArchivoClinico": true
+    "ArchivoClinico": true,
+    "SISPRO": true
 }

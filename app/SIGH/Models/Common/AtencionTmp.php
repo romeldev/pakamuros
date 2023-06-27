@@ -2,6 +2,7 @@
 
 namespace App\SIGH\Models\Common;
 
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\SIS\Models\Fua;
@@ -24,35 +25,73 @@ class AtencionTmp extends Atencion {
     }
 
 
-    public function calRecetaDetallesFarm()
+    public function calRecetaMedicamentos()
     {
-        $detalles = $this->EvolucionRecetasFarm->flatMap(function ($evolucionRecetaFarm) {
-            return $evolucionRecetaFarm->Detalles;
-        });
-        return $detalles;
+        if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            $detalles = $this->RecetasFarm->flatMap(function ($recetasFarm) {
+                return $recetasFarm->Detalles->where('Item.TipoProducto', CatalogoBienInsumo::TIPO_MEDICAMENTO);
+            });
+            return $detalles;
+        }
+
+        if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            $detalles = $this->EvolucionRecetasFarm->flatMap(function ($evolucionRecetaFarm) {
+                return $evolucionRecetaFarm->Detalles;
+            });
+            return $detalles;
+        }
+    }
+
+    public function calRecetaInsumos()
+    {
+        if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            $detalles = $this->RecetasFarm->flatMap(function ($recetasFarm) {
+                return $recetasFarm->Detalles->where('Item.TipoProducto', CatalogoBienInsumo::TIPO_INSUMO);
+            });
+            return $detalles;
+        }
+
+        if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            dd('anlizar emergencia calRecetaInsumos');
+            $detalles = $this->EvolucionRecetasFarm->flatMap(function ($evolucionRecetaFarm) {
+                return $evolucionRecetaFarm->Detalles;
+            });
+            return $detalles;
+        }
     }
 
     public function calRecetaDetallesServ()
     {
-        $detalles = $this->EvolucionRecetasServ->flatMap(function ($evolucionRecetaServ) {
-            return $evolucionRecetaServ->Detalles;
-        });
-        return $detalles;
+        if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            $detalles = $this->RecetasServ->flatMap(function ($recetasServ) {
+                return $recetasServ->Detalles;
+            });
+            return $detalles;
+        }
+
+        if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            $detalles = $this->EvolucionRecetasServ->flatMap(function ($evolucionRecetaServ) {
+                return $evolucionRecetaServ->Detalles;
+            });
+            return $detalles;
+        }
     }
 
     public function calDiagnosticos()
     {
-        // return $this->EvolucionDiagnosticos;
 
-        $evolucionDiagnosticos = $this->EvolucionDiagnosticos;
+        if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            // seleccionar diagnosticos usados con recetas
+            $this->atencionDiagnosticos->load('Diagnostico');
+            return $this->atencionDiagnosticos;
+        }
 
-        // Agrupar por el atributo CodigoDX
-        $grupos = $evolucionDiagnosticos->unique('IdDiagnostico')->values();
-
-        // dd($grupos->toArray());
-
-        return $grupos;
-
+        if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            $evolucionDiagnosticos = $this->EvolucionDiagnosticos;
+            // Agrupar por el atributo CodigoDX
+            $grupos = $evolucionDiagnosticos->unique('IdDiagnostico')->values();
+            return $grupos;
+        }
     }
 
     public function build()
@@ -120,6 +159,7 @@ class AtencionTmp extends Atencion {
         $fuaAtencion->DestinoRefRenaes = null;
         $fuaAtencion->DestinoRefNumero = null;
 
+        // Diagnosticos
         $fuaAtencionDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){
             $x = new FuaAtencionDiagnostico([
                 'NumeroDx' => $index+1,
@@ -131,7 +171,8 @@ class AtencionTmp extends Atencion {
         });
         $fuaAtencion->setRelation('FuaAtencionDiagnosticos', $fuaAtencionDiagnosticos);
 
-        $fuaAtencionMedicamentos = $this->calRecetaDetallesFarm()->map(function($detalle){
+        // Medicamentos
+        $fuaAtencionMedicamentos = $this->calRecetaMedicamentos()->map(function($detalle){
             $x = new FuaAtencionMedicamento([
                 'Codigo' => $detalle->Item->Codigo,
                 'CantidadPrescrita' => $detalle->CantidadPedida,
@@ -144,7 +185,23 @@ class AtencionTmp extends Atencion {
         });
         $fuaAtencion->setRelation('FuaAtencionMedicamentos', $fuaAtencionMedicamentos);
 
+        // Insumos
+        $fuaAtencionInsumos = $this->calRecetaInsumos()->map(function($detalle){
+            $x = new FuaAtencionMedicamento([
+                'Codigo' => $detalle->Item->Codigo,
+                'CantidadPrescrita' => $detalle->CantidadPedida,
+                'CantidadEntregada' => $detalle->CantidadDespachada?? 0,
+                'PrecioUnitario' => $detalle->Precio,
+                'Descripcion' => trim($detalle->Item->Nombre),
+                'CodigoDx' => trim($detalle->Diagnostico->codigoCIEsinPto),
+            ]);
+            return $x;
+        });
+        $fuaAtencion->setRelation('FuaAtencionInsumos', $fuaAtencionInsumos);
+
+        // Procedimientos
         $fuaAtencionProcedimientos = $this->calRecetaDetallesServ()->map(function($detalle){
+            $responsable = $detalle->Receta->Medico->Empleado;
             $x = new FuaAtencionProcedimiento([
                 'Codigo' => $detalle->Item->Codigo,
                 'CantidadPrescrita' => $detalle->CantidadPedida,
@@ -152,7 +209,12 @@ class AtencionTmp extends Atencion {
                 'PrecioUnitario' => $detalle->Precio,
                 'Descripcion' => trim($detalle->Item->Nombre),
                 'Tipo' => $detalle->Receta->PuntoCarga->Descripcion,
-                'CodigoDx' => trim($detalle->Diagnostico->codigoCIEsinPto)
+                'CodigoDx' => trim($detalle->Diagnostico->codigoCIEsinPto),
+
+                'CodigoCPMS' => $detalle->Item->Codigo,
+                'Resultado' => null,
+                'IdTipoDocProf' => $responsable->idTipoDocumento,
+                'NroDocProf' => trim($responsable->DNI),
             ]);
             return $x;
         });

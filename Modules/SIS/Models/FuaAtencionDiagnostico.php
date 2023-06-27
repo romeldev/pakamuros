@@ -27,8 +27,40 @@ class FuaAtencionDiagnostico extends ModelBase {
         'IdFuaAtencion' => 'integer',
     ];
 
+    public function getTipoDPR2Attribute()
+    {
+        switch($this->TipoDPR){
+            case 'D':
+                return 1;
+            case 'P':
+                return 2;
+            case 'R':
+                return 4;
+            default:
+                throw new \Exception("TipoDPR no definido");
+        }
+    }
+
+    public function fuaAtencion()
+    {
+        return $this->belongsTo(FuaAtencion::class, 'IdFuaAtencion', 'IdFuaAtencion');
+    }
+
     public function diagnostico()
     {
-        return $this->belongsTo(DiagnosticoV::class, 'CodigoDx', 'codigoCIEsinPto')->withDefault();
+        return $this->belongsTo(DiagnosticoV::class, 'CodigoDx', 'codigoCIEsinPto');
+    }
+
+    public function getTramaAttribute()
+    {
+        $data = [
+            $this->IdFuaAtencion,
+            $this->CodigoDx,
+            $this->NumeroDx,
+            $this->TipoIE,
+            $this->TipoDPR,
+        ];
+
+        return implode('|', $data);
     }
 }

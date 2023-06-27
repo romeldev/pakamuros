@@ -24,7 +24,7 @@ export default {
         },
         valueNull: {
             type: String,
-            default: 'NULL',
+            default: null,
         },
         value: {
             type: undefined

@@ -229,11 +229,13 @@ export default {
             }
         },
 
-        updateItem({action, item, index}){
-            console.log(action, item, index)
+        updateItem({action, item}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdPaciente==item.IdPaciente)
+                const index = this.items.findIndex(x => x.IdFuaAtencion==item.IdFuaAtencion)
                 this.items.splice(index, 1, item)
+            }else if(action=='delete'){
+                const index = this.items.findIndex(x => x.IdFuaAtencion==item.IdFuaAtencion)
+                this.items.splice(index, 1)
             }else{
                 this.clearFiltro()
             }

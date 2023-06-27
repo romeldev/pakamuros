@@ -141,6 +141,11 @@ class FuaAtencion extends ModelBase {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
     }
 
+    public function adicional()
+    {
+        return $this->hasOne(FuaAtencionAdicional::class, 'IdFuaAtencion', 'IdFuaAtencion')->withDefault();
+    }
+
     public function tipoDocumento()
     {
         return $this->belongsTo(DocIdentidad::class, 'IdTipoDocumento', 'IdDocIdentidad');
@@ -154,6 +159,11 @@ class FuaAtencion extends ModelBase {
     public function fuaAtencionMedicamentos()
     {
         return $this->hasMany(FuaAtencionMedicamento::class, 'IdFuaAtencion', 'IdFuaAtencion');
+    }
+
+    public function fuaAtencionInsumos()
+    {
+        return $this->hasMany(FuaAtencionInsumo::class, 'IdFuaAtencion', 'IdFuaAtencion');
     }
 
     public function fuaAtencionProcedimientos()
@@ -177,6 +187,16 @@ class FuaAtencion extends ModelBase {
             $this->FuaLote,
             $this->FuaNumero,
         ]);
+    }
+
+    public function deleteData()
+    {
+        $this->fuaAtencionDiagnosticos()->delete();
+        $this->fuaAtencionMedicamentos()->delete();
+        $this->fuaAtencionInsumos()->delete();
+        $this->fuaAtencionProcedimientos()->delete();
+        $this->adicional()->delete();
+        return $this->delete();
     }
 
     public function saveData($request)
@@ -251,21 +271,22 @@ class FuaAtencion extends ModelBase {
         $this->save();
 
         $this->saveAdicional($request);
-
         $this->saveFuaAtencionDiagnosticos($request->Diagnosticos);
         $this->saveFuaAtencionMedicamentos($request->Medicamentos);
+        $this->saveFuaAtencionInsumos($request->Insumos);
         $this->saveFuaAtencionProcedimientos($request->Procedimientos);
 
 
         $this->load([
             'FuaAtencionDiagnosticos.Diagnostico',
             'FuaAtencionMedicamentos.Producto',
+            'FuaAtencionInsumos.Producto',
             'FuaAtencionProcedimientos.Producto',
         ]);
 
         // dd('fueAtencion', $this->toArray());
 
-        $this->generateExcel();
+        // $this->generateExcel();
 
         // dd('FuaAtencion', $this->toArray());
         return $this;
@@ -328,37 +349,118 @@ class FuaAtencion extends ModelBase {
         $this->Adicional->VacunaOtraVacuna = $request->VacunaOtraVacuna;
         $this->Adicional->VacunaGruposRiesgoHvb = $request->VacunaGruposRiesgoHvb;
         $this->Adicional->save();
-
-        dd('Adicional', $this->Adicional->toArray());
-        return $adicional;
+        // dd('Adicional', $this->Adicional->toArray());
+        return $this->Adicional;
     }
 
     public function saveFuaAtencionDiagnosticos($data)
     {
-        $detalles = collect($data)->map(function($row){
+        $detalles = collect($data)->map(function($row, $key){
+            $row['NumeroDx'] = $key +1;
             return new FuaAtencionDiagnostico($row);
         });
         $this->fuaAtencionDiagnosticos()->saveMany($detalles);
+        // dd('diagnosticos', $this->fuaAtencionDiagnosticos->toArray());
         return $detalles;
     }
 
     public function saveFuaAtencionMedicamentos($data)
     {
         $detalles = collect($data)->map(function($row){
+            $row['NumeroDx'] = $this->fuaAtencionDiagnosticos->where('CodigoDx', $row['CodigoDx'])->first()->NumeroDx;
             return new FuaAtencionMedicamento($row);
         });
         $this->fuaAtencionMedicamentos()->saveMany($detalles);
-        // dd($detalles->toArray());
+        // dd('medicamentos', $detalles->toArray());
         return $detalles;
     }
+
+    public function saveFuaAtencionInsumos($data)
+    {
+        $detalles = collect($data)->map(function($row){
+            $row['NumeroDx'] = $this->fuaAtencionDiagnosticos->where('CodigoDx', $row['CodigoDx'])->first()->NumeroDx;
+            return new FuaAtencionInsumo($row);
+        });
+        $this->fuaAtencionMedicamentos()->saveMany($detalles);
+        // dd('insumos', $detalles->toArray());
+        return $detalles;
+    }
+
 
     public function saveFuaAtencionProcedimientos($data)
     {
         $detalles = collect($data)->map(function($row){
+            $row['NumeroDx'] = $this->fuaAtencionDiagnosticos->where('CodigoDx', $row['CodigoDx'])->first()->NumeroDx;
             return new FuaAtencionProcedimiento($row);
         });
-
         $this->fuaAtencionProcedimientos()->saveMany($detalles);
+        // dd('procedimientos', $detalles->toArray());
         return $detalles;
     }
+
+    public function getTramaAttribute()
+    {
+        // 1. Identificador unico de la atencion
+        $trama[] = $this->IdFuaAtencion;
+
+        // 2. DISA del FUA de la Atencion
+        $trama[] = $this->FuaDisa;
+
+        // 3. Lote del FUA de la atencion
+        $trama[] = $this->FuaLote;
+
+        // 4. Numero del formato del FUA de la atencion
+        $trama[] = $this->FuaNumero;
+
+        // 5. Unidad Desconcentrada Regional
+        $trama[] = 'TODO';
+
+        // 6. IPRESS que realiza la atencion
+        $trama[] = $this->IpressRenaes;
+
+        // 7. Categoria de la IPRESS que realiza la atencion
+        $trama[] = 'TODO';
+
+        // 8. Nivel de IPRESS que realiza la atencion
+        $trama[] = 'TODO';
+
+        // 9. Punto de digitación
+
+        // 10. Indica si el FUA es por reconsideración
+
+        // 11. DISA del FUA de reconsideración
+
+        // 12. Lote del FUA de reconsideración
+
+        // 13. Número de formato del FUA a reconsiderar
+
+        // 14. Identificador del Convenio
+
+        // 15. Componente del asegurado
+
+        // 16. DISA del formato del asegurado SIS
+
+        // 17. Lote del formato del asegurado SIS
+
+        // 18. Número del formato del asegurado SIS
+
+        // 19. Correlativo del integrante del asegurado y secuencia para las inscripciones
+
+        // 20. Tipo de tabla del contrato del asegurado SIS
+
+        // 21. Identificador del contrato del asegurado SIS
+
+        // 22. Plan de cobertura del asegurado
+
+        // 23. Grupo poblacional de asegurado
+        
+        // 24. Tipo de documento de identidad del asegurado
+        
+        
+
+
+
+
+        dd($trama);
+     }
 }

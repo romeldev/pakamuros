@@ -19,8 +19,24 @@
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
-                <template v-slot:[`item.NumeroDx`]="{ item, index }" >
+                <template v-slot:[`item.CodigoDx`]="{ item, index }" >
                     <select v-model="item.CodigoDx"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.NumeroDx`)
+                        }"
+                    >
+                        <option v-for="(item, key) in diagnosticos"
+                            :key="key"
+                            :value="item.CodigoDx"
+                            :title="item.Descripcion"
+                        >
+                            {{ item.CodigoDx }}
+                        </option>
+                    </select>
+                </template>
+                <template v-slot:[`item.NumeroDx`]="{ item, index }" >
+                    <select v-model="item.CodigoDx" disabled
                         :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.NumeroDx`)
@@ -58,13 +74,14 @@ export default {
             title: 'PROCEDIMIENTOS',
 
             headers: [
-                { text: 'TIPO', value: 'Tipo' },
+                // { text: 'TIPO', value: 'Tipo' },
                 { text: 'CODIGO', value: 'Codigo' },
+                // { text: 'CPMS', value: 'CodigoCPMS' },
                 { text: 'DESCRIPCION', value: 'Descripcion' },
                 { text: 'IND', value: 'CantidadPrescrita' },
                 { text: 'EJE', value: 'CantidadEjecutada' },
                 { text: 'CodigoDx', value: 'CodigoDx', align: 'center' },
-                { text: 'NumeroDx', value: 'NumeroDx', align: 'center', width: 100 },
+                // { text: 'NumeroDx', value: 'NumeroDx', align: 'center', width: 100 },
             ],
         }
     },
