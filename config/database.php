@@ -122,14 +122,14 @@ return [
             'prefix_indexes' => true,
         ],
 
-        'sis2' => [
+        'sispro' => [
             'driver' => 'sqlsrv',
             'url' => env('DATABASE_URL'),
-            'host' => env('DB_HOST_SIS', 'localhost'),
-            'port' => env('DB_PORT_SIS', '1433'),
-            'database' => env('DB_DATABASE_SIS', 'forge'),
-            'username' => env('DB_USERNAME_SIS', 'forge'),
-            'password' => env('DB_PASSWORD_SIS', ''),
+            'host' => env('DB_HOST_SISPRO', 'localhost'),
+            'port' => env('DB_PORT_SISPRO', '1433'),
+            'database' => env('DB_DATABASE_SISPRO', 'forge'),
+            'username' => env('DB_USERNAME_SISPRO', 'forge'),
+            'password' => env('DB_PASSWORD_SISPRO', ''),
             'charset' => 'utf8',
             'prefix' => '',
             'prefix_indexes' => true,
