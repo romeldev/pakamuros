@@ -103,10 +103,10 @@
 </template>
 
 <script>
-import DocumentDialog from "./components/DocumentDialog.vue";
-import CreditNoteForm from "./components/CreditNoteForm.vue";
-import OpeningForm from "./components/OpeningForm.vue";
-import DocumentForm from "./components/DocumentForm.vue";
+import DocumentDialog from "@moduleCaja/components/gestion/DocumentDialog.vue";
+import CreditNoteForm from "@moduleCaja/components/gestion/CreditNoteForm.vue";
+import OpeningForm from "@moduleCaja/components/gestion/OpeningForm.vue";
+import DocumentForm from "@moduleCaja/components/gestion/DocumentForm.vue";
 import { mapActions, mapGetters } from "vuex";
 export default {
     components: {
