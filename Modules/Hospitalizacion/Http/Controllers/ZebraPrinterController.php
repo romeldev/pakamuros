@@ -14,7 +14,7 @@ class ZebraPrinterController extends Controller
 {
     public function print(Atencion $atencion, Request $request)
     {
-        $etapa = $request->etapa;
+        $etapa = $request->etapa ?? 'adulto';
         $estancia = null;
         $data['is_estancia'] = false;
         if ($request->idEstancia) {
