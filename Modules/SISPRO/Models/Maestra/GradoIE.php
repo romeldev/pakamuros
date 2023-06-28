@@ -23,4 +23,15 @@ class GradoIE extends ModelSISPRO
     {
         return $this->belongsTo(NivelIe::class, 'IdNivel', 'IdNivel');
     }
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdGrado,
+                'text'  => $item->Descripcion,
+                'IdNivel'  => $item->IdNivel,
+            ];
+        });
+    }
 }

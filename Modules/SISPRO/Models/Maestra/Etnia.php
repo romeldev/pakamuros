@@ -16,4 +16,15 @@ class Etnia extends ModelSISPRO
         'Descripcion',
         'OtraDenominacion',
     ];
+
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEtnia,
+                'text'  => $item->Descripcion,
+            ];
+        });
+    }
 }

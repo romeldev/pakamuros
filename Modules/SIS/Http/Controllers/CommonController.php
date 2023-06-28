@@ -3,22 +3,21 @@
 namespace Modules\SIS\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\SIGH\Models\Maestra\DocIdentidad;
-use App\SIGH\Models\Maestra\Etnia;
-use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\UpsRenaes;
 use Illuminate\Http\Request;
-use Modules\SIS\Models\CondicionMaterna;
-use Modules\SIS\Models\DestinoAsegurado;
-use Modules\SIS\Models\DestinoAtencion;
 use Modules\SIS\Models\FuaAtencion;
-use Modules\SIS\Models\IEGrado;
-use Modules\SIS\Models\IENivel;
-use Modules\SIS\Models\IETurno;
-use Modules\SIS\Models\LugarAtencion;
-use Modules\SIS\Models\ModalidadAtencion;
-use Modules\SIS\Models\MServicio;
-use Modules\SIS\Models\TipoAtencion;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
+use Modules\SISPRO\Models\Maestra\DestinoAsegurado;
+use Modules\SISPRO\Models\Maestra\Etnia;
+use Modules\SISPRO\Models\Maestra\GradoIE;
+use Modules\SISPRO\Models\Maestra\LugarAtencion;
+use Modules\SISPRO\Models\Maestra\ModalidadAtencion;
+use Modules\SISPRO\Models\Maestra\NivelIE;
+use Modules\SISPRO\Models\Maestra\Servicio;
+use Modules\SISPRO\Models\Maestra\Sexo;
+use Modules\SISPRO\Models\Maestra\TipoAtencion;
+use Modules\SISPRO\Models\Maestra\TipoDocumento;
+use Modules\SISPRO\Models\Maestra\TurnoIE;
 
 class CommonController extends Controller
 {
@@ -37,26 +36,27 @@ class CommonController extends Controller
         $data['personalAtencionOptions'] = FuaAtencion::personalAtiendeOptions();
 
         $data['lugaresAtencion'] = LugarAtencion::displaySelect();
+
         $data['tiposAtencion'] = TipoAtencion::displaySelect();
-        $data['tiposDocumentos'] = DocIdentidad::whereIn('IdDocIdentidad', [0, 1, 2, 7])->displaySelect();
+
+        $data['tiposDocumentos'] = TipoDocumento::whereIn('IdTipoDocumento', [1, 3, 4, 2])->displaySelect();
+
         $data['sexos'] = Sexo::displaySelect();
-        $data['etnias'] = Etnia::displaySelect();
 
-
-        $data['condicionesMaterna'] = CondicionMaterna::where('cdm_IdEstado', 0)->displaySelect();
+        $data['condicionesMaterna'] = CondicionMaterna::displaySelect();
 
         $data['etnias'] = Etnia::displaySelect();
-        $data['ups'] = UpsRenaes::displaySelect();
-        // $data['conceptosPrestacionales'] = ServicioCodPrestacional::all();
-        $data['modalidadesAtencion'] = ModalidadAtencion::where('mod_IdEstado', 0)->whereIn('mod_IdModalidad', [1, 3])->displaySelect();
+
+        $data['ups'] = UpsRenaes::displaySelect(); // ORIGINAL
+
+        $data['modalidadesAtencion'] = ModalidadAtencion::whereIn('IdModalidadAtencion', [1, 3])->displaySelect();
 
         $data['destinosAsegurado'] = DestinoAsegurado::displaySelect();
 
-        $data['IENiveles'] = IENivel::displaySelect();
-        $data['IEGrados'] = IEGrado::displaySelect();
-        $data['IETurnos'] = IETurno::displaySelect();
-
-        $data['mServicios'] = MServicio::displaySelect();
+        $data['IENiveles'] = NivelIE::displaySelect();
+        $data['IEGrados'] = GradoIE::displaySelect();
+        $data['IETurnos'] = TurnoIE::displaySelect();
+        $data['mServicios'] = Servicio::displaySelect();
 
         return response()->json($data);
     }

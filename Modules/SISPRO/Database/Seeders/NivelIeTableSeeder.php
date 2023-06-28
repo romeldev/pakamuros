@@ -6,7 +6,7 @@ use App\Imports\ReadImport;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
-use Modules\SISPRO\Models\Maestra\NivelIe;
+use Modules\SISPRO\Models\Maestra\NivelIE;
 use Maatwebsite\Excel\Facades\Excel;
 
 
@@ -32,11 +32,11 @@ class NivelIeTableSeeder extends Seeder
             ];
         })->values()->toArray();
 
-        DB::connection('sispro')->unprepared('SET IDENTITY_INSERT '.NivelIe::tableName().' ON');
+        DB::connection('sispro')->unprepared('SET IDENTITY_INSERT '.NivelIE::tableName().' ON');
         foreach($items as $item)
         {
-            NivelIe::updateOrCreate(['IdNivel' => $item['IdNivel']], $item);
+            NivelIE::updateOrCreate(['IdNivel' => $item['IdNivel']], $item);
         }
-        DB::connection('sispro')->unprepared('SET IDENTITY_INSERT '.NivelIe::tableName().' OFF');
+        DB::connection('sispro')->unprepared('SET IDENTITY_INSERT '.NivelIE::tableName().' OFF');
     }
 }
