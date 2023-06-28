@@ -4,8 +4,8 @@ namespace Modules\SIS\Models;
 
 use App\Models\ModelSIS;
 
-class MServicio extends ModelSIS {
 
+class MServicio extends ModelSIS {
     protected $table = 'm_servicios';
 
     protected $primaryKey =  null;
