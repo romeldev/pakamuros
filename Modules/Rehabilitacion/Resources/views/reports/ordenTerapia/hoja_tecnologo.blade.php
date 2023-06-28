@@ -16,12 +16,36 @@
 @endphp
     <div class="row">
 
+        @php
+
+            $atencion = $ordenTerapia->Atencion;
+            $paciente = $atencion->Paciente;
+            
+            // dd( $paciente->toArray() );
+        @endphp
+
         <div class="col-xs-12">
             <table class="table" style="margin-bottom:0;">
                 <tr>
                     <th colspan="2" class="text-center">
                         <h3 style="margin-top: 10px">HOJA DE TERAPIA - TECNÓLOGO</h3>
                     </th>
+                </tr>
+                <tr>
+                    <th width="100px">PACIENTE:</th>
+                    <td>
+                        {{ $paciente->ApellidosNombres }}
+                        <b style="margin-left: 20px;">EDAD:</b>
+                        {{$paciente->EdadText}}
+                    </td>
+                </tr>
+                <tr>
+                    <th width="100px">HISTORIA:</th>
+                    <td>
+                        {{ $paciente->NroHistoriaClinica }}
+                        <b style="margin-left: 20px;">{{ $paciente->DocIdentidad->Descripcion }}:</b>
+                        {{$paciente->NroDocumento}}
+                    </td>
                 </tr>
                 <tr>
                     <th width="100px">ORDEN:</th>
