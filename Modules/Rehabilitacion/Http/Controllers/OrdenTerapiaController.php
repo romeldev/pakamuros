@@ -127,15 +127,12 @@ class OrdenTerapiaController extends Controller
 
     public function hojaTecnologo(OrdenTerapia $ordenTerapia)
     {
-        $viewHeader = view('reports.common.header')->render();
-        // return $viewHeader;
-
         $view = view('rehabilitacion::reports.ordenTerapia.hoja_tecnologo', compact('ordenTerapia'))->render();
         // return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('header-html', $viewHeader);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
