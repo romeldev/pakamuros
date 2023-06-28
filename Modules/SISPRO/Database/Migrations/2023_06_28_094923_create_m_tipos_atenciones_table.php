@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\TipoAtencionTableSeeder;
 
 class CreateMTiposAtencionesTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMTiposAtencionesTable extends Migration
             $table->id('IdTipoAtencion');
             $table->string('Descripcion');
         });
+
+        (new TipoAtencionTableSeeder())->run();
     }
 
     /**

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\TipoDocumentoTableSeeder;
 
 class CreateMTiposDocumentosTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMTiposDocumentosTable extends Migration
             $table->id('IdTipoDocumento');
             $table->string('Descripcion');
         });
+
+        (new TipoDocumentoTableSeeder())->run();
     }
 
     /**

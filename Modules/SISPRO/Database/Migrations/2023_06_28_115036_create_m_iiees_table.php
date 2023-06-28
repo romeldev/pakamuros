@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\IieeTableSeeder;
 
 class CreateMIieesTable extends Migration
 {
@@ -18,6 +19,8 @@ class CreateMIieesTable extends Migration
             $table->string('Codigo');
             $table->string('Descripcion');
         });
+
+        (new IieeTableSeeder())->run();
     }
 
     /**

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\SexoTableSeeder;
 
 class CreateMSexosTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMSexosTable extends Migration
             $table->id('IdSexo');
             $table->string('Descripcion');
         });
+
+        (new SexoTableSeeder())->run();
     }
 
     /**

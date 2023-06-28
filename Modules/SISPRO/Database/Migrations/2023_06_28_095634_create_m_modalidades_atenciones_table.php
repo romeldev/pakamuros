@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\ModalidadAtencionTableSeeder;
 
 class CreateMModalidadesAtencionesTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMModalidadesAtencionesTable extends Migration
             $table->id('IdModalidadAtencion');
             $table->string('Descripcion');
         });
+
+        (new ModalidadAtencionTableSeeder())->run();
     }
 
     /**

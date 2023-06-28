@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\GrupoRiesgoTableSeeder;
 
 class CreateMGruposRiesgoTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMGruposRiesgoTable extends Migration
             $table->string('IdGrupoRiesgo')->primary();
             $table->string('Descripcion');
         });
+
+        (new GrupoRiesgoTableSeeder())->run();
     }
 
     /**

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\TipoPersonalTableSeeder;
 
 class CreateMTiposPersonalTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMTiposPersonalTable extends Migration
             $table->string('IdTipoPersonal')->primary();
             $table->string('Descripcion');
         });
+
+        (new TipoPersonalTableSeeder())->run();
     }
 
     /**

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\EspecialidadTableSeeder;
 
 class CreateMEspecialidadesTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMEspecialidadesTable extends Migration
             $table->string('IdEspecialidad')->primary();
             $table->string('Descripcion');
         });
+
+        (new EspecialidadTableSeeder())->run();
     }
 
     /**

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\UdrTableSeeder;
 
 class CreateMUdrsTable extends Migration
 {
@@ -18,6 +19,8 @@ class CreateMUdrsTable extends Migration
             $table->string('Descripcion');
             $table->string('IdDisa');
         });
+
+        (new UdrTableSeeder())->run();
     }
 
     /**

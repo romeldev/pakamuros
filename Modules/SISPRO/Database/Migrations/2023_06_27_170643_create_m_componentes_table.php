@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\ComponenteTableSeeder;
 
 class CreateMComponentesTable extends Migration
 {
@@ -17,6 +18,7 @@ class CreateMComponentesTable extends Migration
             $table->id('IdComponente');
             $table->string('Descripcion');
         });
+        (new ComponenteTableSeeder())->run();
     }
 
     /**

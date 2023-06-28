@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\LugarAtencionTableSeeder;
 
 class CreateMLugaresAtencionTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMLugaresAtencionTable extends Migration
             $table->id('IdLugarAtencion');
             $table->string('Descripcion');
         });
+
+        (new LugarAtencionTableSeeder())->run();
     }
 
     /**

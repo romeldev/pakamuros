@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\ServicioTableSeeder;
 
 class CreateMServiciosTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMServiciosTable extends Migration
             $table->string('IdServicio')->primary();
             $table->string('Descripcion');
         });
+
+        (new ServicioTableSeeder())->run();
     }
 
     /**

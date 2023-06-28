@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\NivelIeTableSeeder;
 
 class CreateMNivelesIeTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMNivelesIeTable extends Migration
             $table->id('IdNivel');
             $table->string('Descripcion');
         });
+
+        (new NivelIeTableSeeder())->run();
     }
 
     /**

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\UpsTableSeeder;
 
 class CreateMUpsTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMUpsTable extends Migration
             $table->string('IdUps')->primary();
             $table->string('Descripcion');
         });
+
+        (new UpsTableSeeder())->run();
     }
 
     /**

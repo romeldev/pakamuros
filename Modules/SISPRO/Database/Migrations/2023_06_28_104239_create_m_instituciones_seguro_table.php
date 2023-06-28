@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\InstitucionSeguroTableSeeder;
 
 class CreateMInstitucionesSeguroTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMInstitucionesSeguroTable extends Migration
             $table->id('IdInstitucionSeguro');
             $table->string('Descripcion');
         });
+
+        (new InstitucionSeguroTableSeeder())->run();
     }
 
     /**

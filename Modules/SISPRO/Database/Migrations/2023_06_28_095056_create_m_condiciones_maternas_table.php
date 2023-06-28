@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\CondicionMaternaTableSeeder;
 
 class CreateMCondicionesMaternasTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMCondicionesMaternasTable extends Migration
             $table->id('IdCondicionMaterna');
             $table->string('Descripcion');
         });
+
+        (new CondicionMaternaTableSeeder())->run();
     }
 
     /**

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\OrigenPersonalTableSeeder;
 
 class CreateMOrigenesPersonalTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMOrigenesPersonalTable extends Migration
             $table->id('IdOrigenPersonal');
             $table->string('Descripcion');
         });
+
+        (new OrigenPersonalTableSeeder())->run();
     }
 
     /**

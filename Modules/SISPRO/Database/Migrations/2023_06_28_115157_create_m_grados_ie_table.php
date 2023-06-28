@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\GradoIeTableSeeder;
 
 class CreateMGradosIeTable extends Migration
 {
@@ -18,6 +19,8 @@ class CreateMGradosIeTable extends Migration
             $table->string('Descripcion');
             $table->integer('IdNivel');
         });
+
+        (new GradoIeTableSeeder())->run();
     }
 
     /**

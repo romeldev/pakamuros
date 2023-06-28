@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\DisaTableSeeder;
+use Modules\SISPRO\Models\Maestra\Disa;
 
 class CreateMDisasTable extends Migration
 {
@@ -18,6 +20,8 @@ class CreateMDisasTable extends Migration
             $table->string('Descripcion');
 
         });
+
+        (new DisaTableSeeder())->run();
     }
 
     /**

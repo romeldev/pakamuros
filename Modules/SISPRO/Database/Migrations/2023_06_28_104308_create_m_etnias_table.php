@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\EtniaTableSeeder;
 
 class CreateMEtniasTable extends Migration
 {
@@ -18,6 +19,8 @@ class CreateMEtniasTable extends Migration
             $table->string('Descripcion');
             $table->text('OtraDenominacion')->nullable();
         });
+
+        (new EtniaTableSeeder())->run();
     }
 
     /**

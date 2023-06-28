@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\SISPRO\Database\Seeders\GrupoFocalizadoTableSeeder;
 
 class CreateMGruposFocalizadosTable extends Migration
 {
@@ -17,6 +18,8 @@ class CreateMGruposFocalizadosTable extends Migration
             $table->id('IdGrupoFocalizado');
             $table->string('Descripcion');
         });
+
+        (new GrupoFocalizadoTableSeeder())->run();
     }
 
     /**
