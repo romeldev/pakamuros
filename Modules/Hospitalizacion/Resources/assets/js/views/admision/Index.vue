@@ -196,10 +196,10 @@
       ref="don_mdl_don"
       @selected="cargarPaciente($event)"
     ></c-modal-paciente>
-    <c-modal-report-view
+    <CModalReportView
       ref="don_mdl_rep_vw"
       @printed="LogPrinted()"
-    ></c-modal-report-view>
+    ></CModalReportView>
   </v-card>
 </template>
 
