@@ -59,6 +59,11 @@ export default {
             },
         },
         url_formatted() {
+            //check if contains ?
+            if (this.url.indexOf("?") >= 0) {
+                let qr = `&etapa=${this.fmtSelected}`
+                return this.url + qr;
+            }
             let qr = `?etapa=${this.fmtSelected}`
             return this.url + qr;
         },
