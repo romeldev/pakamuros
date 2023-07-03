@@ -26,6 +26,7 @@ class ZebraPrinterController extends Controller
         }
         $paciente = $atencion->paciente;
         $data['nroDoc'] = needle($paciente)->NroDocumento ?? 'S/N';
+        $data['sexo'] = strtoupper($paciente->tipoSexo->Descripcion);
         $data['paciente_text'] = $paciente->full_name;
         $data['fechaNacimiento'] = dateFormat($paciente->FechaNacimiento, 'd/m/Y');
         $data['edad_text'] = $paciente->edad->Edad . ' ' . $paciente->edad->TipoEdad;
