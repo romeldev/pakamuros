@@ -10,6 +10,9 @@ class LugarAtencion extends ModelSISPRO
 
     protected $primaryKey =  'IdLugarAtencion';
 
+    CONST INTRAMURAL = 1;
+    CONST EXTRAMURAL = 2;
+
     protected $fillable = [
         'Descripcion'
     ];

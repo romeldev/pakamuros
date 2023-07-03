@@ -1,14 +1,24 @@
 <?php
 
-namespace Modules\SIS\Models;
+namespace Modules\SISPRO\Traits;
 
 use App\SIGH\Models\Maestra\Sexo;
+use Illuminate\Support\Facades\Storage;
+use Modules\SISPRO\Models\FuaAtencion;
+use Modules\SISPRO\Models\Maestra\DestinoAsegurado;
+use Modules\SISPRO\Models\Maestra\LugarAtencion;
+use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
-class FuaExcel extends FuaAtencion {
+trait FuaGenerateExcel
+{
+    public function fileExcel()
+    {
+        return Storage::path("public\FUA-$this->IdFuaAtencion.xlsx");
+    }
 
-    public function generate()
+    public function generateExcel()
     {
         $spreadsheet = IOFactory::load('C:/laragon/www/FormatoPrueba.xlsx');
 
@@ -19,6 +29,9 @@ class FuaExcel extends FuaAtencion {
         $hoja1->setCellValue('FuaDisa', $this->FuaDisa);
         $hoja1->setCellValue('FuaLote', $this->FuaLote);
         $hoja1->setCellValue('FuaNumero', $this->FuaNumero);
+
+        $hoja1->setCellValue('CodigoIpress', $this->IpressRenaes);
+        $hoja1->setCellValue('NombreIpress', $this->Ipress->Nombre);
 
         $hoja1->setCellValue('DeLaIpress', $this->PersonalAtiende==FuaAtencion::PA_IPRESS? 'X' : null);
         $hoja1->setCellValue('Itinerante', $this->PersonalAtiende==FuaAtencion::PA_ITINERANTE? 'X' : null);
@@ -74,6 +87,17 @@ class FuaExcel extends FuaAtencion {
         $hoja1->setCellValue('AteUps', $this->CodigoUps);
         $hoja1->setCellValue('CodPres', $this->CodigoPrestacion);
 
+        $hoja1->setCellValue('DestinoAlta', $this->IdDestinoAsegurado==DestinoAsegurado::ALTA? 'X': null);
+        $hoja1->setCellValue('DestinoCita', $this->IdDestinoAsegurado==DestinoAsegurado::CITA? 'X': null);
+        $hoja1->setCellValue('DestinoHos', $this->IdDestinoAsegurado==DestinoAsegurado::HOS? 'X': null);
+        $hoja1->setCellValue('DestinoRefEmer', $this->IdDestinoAsegurado==DestinoAsegurado::REF_EMER? 'X': null);
+        $hoja1->setCellValue('DestinoRefCe', $this->IdDestinoAsegurado==DestinoAsegurado::REF_CE? 'X': null);
+        $hoja1->setCellValue('DestinoRefApoyoDx', $this->IdDestinoAsegurado==DestinoAsegurado::REF_APOYO_DX? 'X': null);
+        $hoja1->setCellValue('DestinoContraRef', $this->IdDestinoAsegurado==DestinoAsegurado::CONTRA_REF? 'X': null);
+        $hoja1->setCellValue('DestinoFallecido', $this->IdDestinoAsegurado==DestinoAsegurado::FALLECIDO? 'X': null);
+        $hoja1->setCellValue('DestinoCorteAdmin', $this->IdDestinoAsegurado==DestinoAsegurado::CORTE_ADMIN? 'X': null);
+        
+
         // $hoja1->setCellValue('MedicoDni', $fuaAtencion->FuaMedicoDNI);
         // $hoja1->setCellValue('MedicoNombre', $fuaAtencion->FuaMedico);
         // $hoja1->setCellValue('MedicoColegiatura', $fuaAtencion->medicoAtiende->Colegiatura);
@@ -96,7 +120,7 @@ class FuaExcel extends FuaAtencion {
         $writer = new Xlsx($spreadsheet);
         // $writer->save( __DIR__. '\\MiFua.xlsx');
 
-        $path = storage_path("app/public/FUA-$this->IdAtencion.xlsx");
+        $path = storage_path("app/public/FUA-$this->IdFuaAtencion.xlsx");
 
         $writer->save($path);
         return $path;
@@ -226,16 +250,5 @@ class FuaExcel extends FuaAtencion {
                 $col = 2;
             }
         }
-    }
-
-    public function demo() {
-        $spreadsheet = IOFactory::load('C:/laragon/www/FormatoPrueba.xlsx');
-        $hoja1 = $spreadsheet->getSheet(0);
-        // $hoja1->setCellValue('NroCuenta', $this->Atencion->IdCuenta);
-        // Guardar cambios en el archivo
-        $writer = new Xlsx($spreadsheet);
-        // $writer->save( __DIR__. '\\MiFua.xlsx');
-
-        return $writer->save(storage_path('app/public/FUA.xlsx'));
     }
 }

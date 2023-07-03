@@ -1,11 +1,10 @@
 <?php
 
-namespace Modules\SIS\Models;
+namespace Modules\SISPRO\Models;
 
-use App\Models\ModelBase;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 
-class FuaAtencionProcedimiento extends ModelBase {
+class FuaAtencionProcedimiento extends ModelSISPRO {
 
     protected $table = 'fua_atenciones_procedimientos';
 

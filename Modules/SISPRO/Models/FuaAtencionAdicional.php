@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\SIS\Models;
+namespace Modules\SISPRO\Models;
 
-use App\Models\ModelBase;
+use App\Models\ModelSISPRO;
 
-class FuaAtencionAdicional extends ModelBase {
+class FuaAtencionAdicional extends ModelSISPRO {
 
     protected $table = 'fua_atencion_adicionales';
 

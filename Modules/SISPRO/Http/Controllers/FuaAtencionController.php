@@ -1,17 +1,17 @@
 <?php
 
-namespace Modules\SIS\Http\Controllers;
+namespace Modules\SISPRO\Http\Controllers;
 
 use App\SIGH\Models\Common\AtencionTmp;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-use Modules\SIS\Http\Requests\FuaAtencionRequest;
-use Modules\SIS\Http\Requests\FuaVerifyCuentaRequest;
-use Modules\SIS\Http\Resources\FuaAtencionResource;
-use Modules\SIS\Http\Resources\FuaAtencionShowResource;
-use Modules\SIS\Models\FuaAtencion;
+use Modules\SISPRO\Http\Requests\FuaAtencionRequest;
+use Modules\SISPRO\Http\Requests\FuaVerifyCuentaRequest;
+use Modules\SISPRO\Http\Resources\FuaAtencionResource;
+use Modules\SISPRO\Http\Resources\FuaAtencionShowResource;
+use Modules\SISPRO\Models\FuaAtencion;
 
 class FuaAtencionController extends Controller
 {

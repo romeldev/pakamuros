@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\SIS\Http\Controllers;
+namespace Modules\SISPRO\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\SIGH\Models\Maestra\UpsRenaes;
 use Illuminate\Http\Request;
-use Modules\SIS\Models\FuaAtencion;
+use Modules\SISPRO\Models\FuaAtencion;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\SISPRO\Models\Maestra\DestinoAsegurado;
 use Modules\SISPRO\Models\Maestra\Etnia;

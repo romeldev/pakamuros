@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\SIS\Models;
+namespace Modules\SISPRO\Models;
 
-use App\Models\ModelBase;
+use App\Models\ModelSISPRO;
 use App\SIGH\Models\Common\DiagnosticoV;
 
-class FuaAtencionDiagnostico extends ModelBase {
+class FuaAtencionDiagnostico extends ModelSISPRO {
 
     protected $table = 'fua_atenciones_diagnosticos';
 

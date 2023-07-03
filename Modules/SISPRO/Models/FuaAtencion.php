@@ -1,15 +1,15 @@
 <?php
 
-namespace Modules\SIS\Models;
+namespace Modules\SISPRO\Models;
 
-use App\Models\ModelBase;
+use App\Models\ModelSISPRO;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Establecimiento;
-use App\SIGH\Models\Maestra\Etnia;
-use Modules\SIS\Traits\FuaGenerateExcel;
+use Modules\SISPRO\Models\Maestra\Etnia;
+use Modules\SISPRO\Models\Maestra\TipoDocumento;
+use Modules\SISPRO\Traits\FuaGenerateExcel;
 
-class FuaAtencion extends ModelBase {
+class FuaAtencion extends ModelSISPRO {
 
     use FuaGenerateExcel;
 
@@ -133,7 +133,7 @@ class FuaAtencion extends ModelBase {
 
     public function etnia()
     {
-        return $this->belongsTo(Etnia::class, 'IdEtnia', 'codetni')->withDefault();
+        return $this->belongsTo(Etnia::class, 'IdEtnia', 'IdEtnia')->withDefault();
     }
 
     public function atencion()
@@ -148,7 +148,7 @@ class FuaAtencion extends ModelBase {
 
     public function tipoDocumento()
     {
-        return $this->belongsTo(DocIdentidad::class, 'IdTipoDocumento', 'IdDocIdentidad');
+        return $this->belongsTo(TipoDocumento::class, 'IdTipoDocumento', 'IdTipoDocumento');
     }
 
     public function fuaAtencionDiagnosticos()

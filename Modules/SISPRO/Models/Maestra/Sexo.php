@@ -10,6 +10,10 @@ class Sexo extends ModelSISPRO
 
     protected $primaryKey =  'IdSexo';
 
+    const MASCULINO = 1;
+    
+    const FEMENINO = 0;
+
     protected $fillable = [
         'Descripcion'
     ];

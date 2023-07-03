@@ -1,8 +1,10 @@
 <?php
 
-namespace Modules\SIS\Models;
+namespace Modules\SISPRO\Models;
 
-use App\SIGH\Models\Maestra\Sexo;
+use Modules\SISPRO\Models\Maestra\LugarAtencion;
+use Modules\SISPRO\Models\Maestra\Sexo;
+use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
