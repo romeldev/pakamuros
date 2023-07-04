@@ -15,5 +15,6 @@ class CategoriaEess extends ModelSISPRO
     protected $fillable = [
         'Descripcion',
         'Nivel',
+        'Abreviatura',
     ];
 }

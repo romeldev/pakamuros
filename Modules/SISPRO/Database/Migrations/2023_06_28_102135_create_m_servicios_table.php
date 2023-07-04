@@ -17,6 +17,7 @@ class CreateMServiciosTable extends Migration
         Schema::connection('sispro')->create('m_servicios', function (Blueprint $table) {
             $table->string('IdServicio')->primary();
             $table->string('Descripcion');
+            $table->string('Hospitalaria')->nullable();
         });
 
         (new ServicioTableSeeder())->run();

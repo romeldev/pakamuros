@@ -2,24 +2,14 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\Events\GenericEvent;
-use App\Imports\ReadImport;
 use App\Models\TipoFinanciamiento;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\DiagnosticoHis;
-use App\SIGH\Models\Common\Estancia;
-use App\SIGH\Models\Common\Evolucion;
-use App\SIGH\Models\Common\Medico;
-use App\SIGH\Models\Common\RecetaDetalleFarm;
-use App\SIGH\Models\Common\RecetaFarm;
-use App\SIGH\Models\Common\Servicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
-use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Facturacion\OrdenServicio;
@@ -27,57 +17,129 @@ use App\SIGH\Models\Facturacion\OrdenServicioPago;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
 use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
 use App\SIGH\Models\Facturacion\ServicioPago;
-use App\SIGH\Models\Laboratorio\ResultadoItem;
-use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\EstadoCuenta;
-use App\SIGH\Models\Maestra\RecetaFrecuencia;
+
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Models\SIS\SISFuaAtencion;
-use Illuminate\Support\Facades\Hash;
-use Modules\Caja\Models\EstadoFacturacion;
-use Modules\Emergencia\Events\NuevoTriaje;
-use Modules\Emergencia\Http\Resources\EstanciaEvolucionResource;
-use Modules\Emergencia\Models\Triaje;
-use Modules\Enfermeria\Models\SignoVital;
 
-use Goutte\Client;
-use Maatwebsite\Excel\Facades\Excel;
-use Modules\ConsultaExterna\Models\AtencionTerapia;
-use Modules\ConsultaExterna\Models\AtencionTerapiaDetalle;
-use Modules\ConsultaExterna\Models\TerapiaSesion;
-use Modules\Enfermeria\Models\NandaClase;
-use Modules\Enfermeria\Models\NicCampo;
-use Modules\Enfermeria\Models\NocClase;
-use Modules\SIS\Models\FuaExcel;
-use Modules\SIS\Models\InstitucionEducativa;
-use PHPExcel_IOFactory;
-use Symfony\Component\HttpClient\HttpClient;
 
-use phpseclib\Net\SSH2;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-use App\SIGH\Models\Maestra\Etnia;
 use Modules\SIS\Models\FuaAtencion;
+use Modules\SISPRO\Models\FuaResumen;
+use ZipArchive;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
 
-       $this->decode();
+
+        $zip = \Zip::create('file.zip');
+        $zip->addFromString('ATENCION.TXT', 'contenido...');
+        $zip->addFromString('DIAGNOSTICOS.TXT', 'contenido...');
+        $zip->setPassword('123456');
+        $zip->setMask(0644);
+        $zip->close();
+
+        dd($zip);
     }
+
+    public function createZipWithPassword2()
+    {
+        // Nombre del archivo zip
+        $zipFilename = 'archivos.zip';
+
+        $zipFilename = storage_path('app\\fua\\' . $zipFilename);
+
+
+        // Contenido de los archivos
+        $fileContents = [
+            'ATENCION.TXT' => 'Contenido del archivo ATENCION.TXT',
+            'ATENCIONDIA.TXT' => 'Contenido del archivo ATENCIONDIA.TXT',
+            'ATENCIONINS.TXT' => 'Contenido del archivo ATENCIONINS.TXT',
+            'ATENCIONMED.TXT' => 'Contenido del archivo ATENCIONMED.TXT',
+            'ATENCIONPRO.TXT' => 'Contenido del archivo ATENCIONPRO.TXT',
+            'ATENCIONRN.TXT' => 'Contenido del archivo ATENCIONRN.TXT',
+            'ATENCIONSER.TXT' => 'Contenido del archivo ATENCIONSER.TXT',
+            'ATENCIONSMI.TXT' => 'Contenido del archivo ATENCIONSMI.TXT',
+            'RESUMEN.TXT' => 'Contenido del archivo RESUMEN.TXT',
+        ];
+
+        // Crea una nueva instancia de ZipStream
+        $zip = new ZipStream($zipFilename);
+
+        // Establece la contraseña para el archivo zip
+        $zip->setPassword('123456');
+
+        // Agrega los archivos al zip
+        foreach ($fileContents as $filename => $content) {
+            $zip->addFile($filename, $content);
+        }
+
+        // Finaliza la creación del archivo zip
+        $zip->finish();
+    }
+
+    public function createZipWithPassword()
+    {
+        // Nombre del archivo zip
+        $zipFilename = 'archivos.zip';
+
+        // Contenido de los archivos
+        $fileContents = [
+            'ATENCION.TXT' => 'Contenido del archivo ATENCION.TXT',
+            'ATENCIONDIA.TXT' => 'Contenido del archivo ATENCIONDIA.TXT',
+            'ATENCIONINS.TXT' => 'Contenido del archivo ATENCIONINS.TXT',
+            'ATENCIONMED.TXT' => 'Contenido del archivo ATENCIONMED.TXT',
+            'ATENCIONPRO.TXT' => 'Contenido del archivo ATENCIONPRO.TXT',
+            'ATENCIONRN.TXT' => 'Contenido del archivo ATENCIONRN.TXT',
+            'ATENCIONSER.TXT' => 'Contenido del archivo ATENCIONSER.TXT',
+            'ATENCIONSMI.TXT' => 'Contenido del archivo ATENCIONSMI.TXT',
+            'RESUMEN.TXT' => 'Contenido del archivo RESUMEN.TXT',
+        ];
+
+        // Ruta completa al archivo zip
+        $pathToZip = public_path($zipFilename);
+
+        // $pathToZip = storage_path('app\\fua\\' . $zipFilename);
+
+
+        // Crea una nueva instancia de ZipArchive
+        $zip = new ZipArchive();
+
+        // Abre el archivo zip en modo creación
+        if ($zip->open($pathToZip, ZipArchive::CREATE | ZipArchive::OVERWRITE) === true) {
+            // Establece la contraseña para el archivo zip
+            $zip->setPassword('123456');
+
+            // Agrega los archivos al zip
+            foreach ($fileContents as $filename => $content) {
+                $zip->addFromString($filename, $content);
+            }
+
+            // Cierra el archivo zip
+            $zip->close();
+
+            // Descarga el archivo zip
+            return response()->download($pathToZip)->deleteFileAfterSend();
+        } else {
+            // Si no se pudo abrir el archivo zip, devuelve un mensaje de error
+            return 'No se pudo crear el archivo zip.';
+        }
+    }
+
+
+
 
     public function decode()
     {
         $atenciones = file_get_contents('C:\Users\ADMINISTRADOR\Documents\ROMEL\0000421020211000076\ATENCION.TXT');
         $atenciones = explode("\n", trim($atenciones));
 
-        foreach($atenciones as $atencion)
-        {
+        foreach ($atenciones as $atencion) {
             $parts = explode('|', $atencion);
-
             dd($parts);
-
         }
     }
 
@@ -95,23 +157,19 @@ class TestController extends Controller
         $tramaMedicamentos = [];
         $tramaProcedimientos = [];
 
-        foreach($fuaAtencion->FuaAtencionDiagnosticos as $fuaAtencionDiagnostico)
-        {
+        foreach ($fuaAtencion->FuaAtencionDiagnosticos as $fuaAtencionDiagnostico) {
             $tramaDiagnosticos[] = $fuaAtencionDiagnostico->trama;
         }
 
-        foreach($fuaAtencion->FuaAtencionMedicamentos as $fuaAtencionMedicamento)
-        {
+        foreach ($fuaAtencion->FuaAtencionMedicamentos as $fuaAtencionMedicamento) {
             $tramaMedicamentos[] = $fuaAtencionMedicamento->trama;
         }
 
-        foreach($fuaAtencion->FuaAtencionInsumos as $fuaAtencionInsumo)
-        {
+        foreach ($fuaAtencion->FuaAtencionInsumos as $fuaAtencionInsumo) {
             $tramaInsumos[] = $fuaAtencionInsumo->trama;
         }
 
-        foreach($fuaAtencion->FuaAtencionProcedimientos as $fuaAtencionProcedimiento)
-        {
+        foreach ($fuaAtencion->FuaAtencionProcedimientos as $fuaAtencionProcedimiento) {
             $tramaProcedimientos[] = $fuaAtencionProcedimiento->trama;
         }
 
@@ -155,14 +213,14 @@ class TestController extends Controller
                 'fuaAtencionDias.Diagnostico',
             ])
 
-        ->first();
+            ->first();
 
         // dd($atencion->AtencionDiagnosticos->toArray());
 
         $fuaAtencion = $atencion->FuaAtencion;
         $establecimientoOrigen = $atencion->DatosAdicionales->EstablecimientoOrigen;
 
-        $esRefencia = $atencion->Origen->Codigo=='R';
+        $esRefencia = $atencion->Origen->Codigo == 'R';
 
         // dd($fuaAtencion->Etnia->toArray());
         // dd($fuaAtencion->toArray());
@@ -180,11 +238,11 @@ class TestController extends Controller
         $hoja1->setCellValue('LugarAtencionIntramural', 'X');
         $hoja1->setCellValue('LugarAtencionExtramural', null);
 
-        $hoja1->setCellValue('AtencionAmbulatoria', $atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA && !$esRefencia? 'X' : null);
+        $hoja1->setCellValue('AtencionAmbulatoria', $atencion->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA && !$esRefencia ? 'X' : null);
         $hoja1->setCellValue('AtencionReferencia', $esRefencia ? 'X' : null);
-        $hoja1->setCellValue('AtencionEmergencia', $atencion->IdTipoServicio==TipoServicio::EMERGENCIA && !$esRefencia? 'X' : null);
+        $hoja1->setCellValue('AtencionEmergencia', $atencion->IdTipoServicio == TipoServicio::EMERGENCIA && !$esRefencia ? 'X' : null);
 
-        if($esRefencia) {
+        if ($esRefencia) {
             $hoja1->setCellValue('ReferenciaOrigenCodigo', $fuaAtencion->FuaReferidoOrigenCodigoRenaes);
             $hoja1->setCellValue('ReferenciaOrigenNombre', $establecimientoOrigen->Nombre);
             $hoja1->setCellValue('ReferenciaOrigenNumero', $fuaAtencion->FuaReferidoOrigenNreferencia);
@@ -205,12 +263,12 @@ class TestController extends Controller
         $hoja1->setCellValue('PNombre', $fuaAtencion->Pnombre);
         $hoja1->setCellValue('ONombres', $fuaAtencion->Onombre);
 
-        $hoja1->setCellValue('SexoF', $fuaAtencion->Genero==0? 'X': null);
-        $hoja1->setCellValue('SexoM', $fuaAtencion->Genero==1? 'X': null);
+        $hoja1->setCellValue('SexoF', $fuaAtencion->Genero == 0 ? 'X' : null);
+        $hoja1->setCellValue('SexoM', $fuaAtencion->Genero == 1 ? 'X' : null);
 
-        $hoja1->setCellValue('FPartoDia', $fuaAtencion->FechaParto? $fuaAtencion->FechaParto->format('d'): null);
-        $hoja1->setCellValue('FPartoMes', $fuaAtencion->FechaParto? $fuaAtencion->FechaParto->format('m'): null);
-        $hoja1->setCellValue('FPartoAnio', $fuaAtencion->FechaParto? $fuaAtencion->FechaParto->format('Y'): null);
+        $hoja1->setCellValue('FPartoDia', $fuaAtencion->FechaParto ? $fuaAtencion->FechaParto->format('d') : null);
+        $hoja1->setCellValue('FPartoMes', $fuaAtencion->FechaParto ? $fuaAtencion->FechaParto->format('m') : null);
+        $hoja1->setCellValue('FPartoAnio', $fuaAtencion->FechaParto ? $fuaAtencion->FechaParto->format('Y') : null);
 
         $hoja1->setCellValue('FNacDia', $fuaAtencion->FechaNacimiento->format('d'));
         $hoja1->setCellValue('FNacMes', $fuaAtencion->FechaNacimiento->format('m'));
@@ -246,7 +304,7 @@ class TestController extends Controller
 
         // Guardar cambios en el archivo
         $writer = new Xlsx($spreadsheet);
-        $writer->save( __DIR__. '\\MiFua.xlsx');
+        $writer->save(__DIR__ . '\\MiFua.xlsx');
         dd('ok');
     }
 
@@ -264,21 +322,20 @@ class TestController extends Controller
 
         foreach ($items as $key => $dx) {
 
-            $hoja->setCellValue('B'.$fila, $key+1);
-            $hoja->setCellValue('D'.$fila, $dx->Diagnostico->Descripcion);
+            $hoja->setCellValue('B' . $fila, $key + 1);
+            $hoja->setCellValue('D' . $fila, $dx->Diagnostico->Descripcion);
 
-            if( $dx->DxTipoIE=='I'){
-                $hoja->setCellValue('AM'.$fila, $dx->DxTipoDPR=='P'? 'X': null);
-                $hoja->setCellValue('AO'.$fila, $dx->DxTipoDPR=='D'? 'X': null);
-                $hoja->setCellValue('AQ'.$fila, $dx->DxTipoDPR=='R'? 'X': null);
-                $hoja->setCellValue('AS'.$fila, $dx->DxCodigo);
-
+            if ($dx->DxTipoIE == 'I') {
+                $hoja->setCellValue('AM' . $fila, $dx->DxTipoDPR == 'P' ? 'X' : null);
+                $hoja->setCellValue('AO' . $fila, $dx->DxTipoDPR == 'D' ? 'X' : null);
+                $hoja->setCellValue('AQ' . $fila, $dx->DxTipoDPR == 'R' ? 'X' : null);
+                $hoja->setCellValue('AS' . $fila, $dx->DxCodigo);
             }
 
-            if($dx->DxTipoIE=='E') {
-                $hoja->setCellValue('AV'.$fila, $dx->DxTipoDPR=='D'? 'X': null);
-                $hoja->setCellValue('AX'.$fila, $dx->DxTipoDPR=='R'? 'X': null);
-                $hoja->setCellValue('AZ'.$fila, $dx->DxCodigo);
+            if ($dx->DxTipoIE == 'E') {
+                $hoja->setCellValue('AV' . $fila, $dx->DxTipoDPR == 'D' ? 'X' : null);
+                $hoja->setCellValue('AX' . $fila, $dx->DxTipoDPR == 'R' ? 'X' : null);
+                $hoja->setCellValue('AZ' . $fila, $dx->DxCodigo);
             }
 
             // $hoja1->fromArray($datos, null, \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($inicioColumna) . $fila);
@@ -288,11 +345,11 @@ class TestController extends Controller
 
     public function agreagarInsumos($items, $hoja)
     {
-        $nroFilas = (int) ceil($items->count()/2);
+        $nroFilas = (int) ceil($items->count() / 2);
 
-        $fila = $hoja->getCell('IndexIns')->getRow()+1;
+        $fila = $hoja->getCell('IndexIns')->getRow() + 1;
 
-        for ($i=0; $i <$nroFilas-1 ; $i++) {
+        for ($i = 0; $i < $nroFilas - 1; $i++) {
             $hoja->insertNewRowBefore($fila);
 
             $hoja->mergeCells("B$fila:D$fila");
@@ -311,25 +368,24 @@ class TestController extends Controller
         $index = 0;
         $col = 1; //1 o 2
 
-        foreach($items as $item)
-        {
-            if($col == 1){
-                $hoja->setCellValue('B'.($fila+$index), $item->Codigo);
-                $hoja->setCellValue('E'.($fila+$index), $item->Producto->Nombre);
-                $hoja->setCellValue('V'.($fila+$index), $item->CantidadPrescrita);
-                $hoja->setCellValue('X'.($fila+$index), $item->CantidadEntregada);
-                $hoja->setCellValue('Z'.($fila+$index), $item->DxNumero);
+        foreach ($items as $item) {
+            if ($col == 1) {
+                $hoja->setCellValue('B' . ($fila + $index), $item->Codigo);
+                $hoja->setCellValue('E' . ($fila + $index), $item->Producto->Nombre);
+                $hoja->setCellValue('V' . ($fila + $index), $item->CantidadPrescrita);
+                $hoja->setCellValue('X' . ($fila + $index), $item->CantidadEntregada);
+                $hoja->setCellValue('Z' . ($fila + $index), $item->DxNumero);
             }
-            if($col == 2){
-                $hoja->setCellValue('AB'.($fila+$index), $item->Codigo);
-                $hoja->setCellValue('AE'.($fila+$index), $item->Producto->Nombre);
-                $hoja->setCellValue('AV'.($fila+$index), $item->CantidadPrescrita);
-                $hoja->setCellValue('AX'.($fila+$index), $item->CantidadEntregada);
-                $hoja->setCellValue('AZ'.($fila+$index), $item->DxNumero);
+            if ($col == 2) {
+                $hoja->setCellValue('AB' . ($fila + $index), $item->Codigo);
+                $hoja->setCellValue('AE' . ($fila + $index), $item->Producto->Nombre);
+                $hoja->setCellValue('AV' . ($fila + $index), $item->CantidadPrescrita);
+                $hoja->setCellValue('AX' . ($fila + $index), $item->CantidadEntregada);
+                $hoja->setCellValue('AZ' . ($fila + $index), $item->DxNumero);
             }
 
             $index++;
-            if($index==$nroFilas){
+            if ($index == $nroFilas) {
                 $index = 0;
                 $col = 2;
             }
@@ -338,11 +394,11 @@ class TestController extends Controller
 
     public function agreagarProcedimientos($procedimientos, $hoja)
     {
-        $nroFilas = (int) ceil($procedimientos->count()/2);
+        $nroFilas = (int) ceil($procedimientos->count() / 2);
 
-        $fila = $hoja->getCell('IndexProc')->getRow()+1;
+        $fila = $hoja->getCell('IndexProc')->getRow() + 1;
 
-        for ($i=0; $i <$nroFilas-1 ; $i++) {
+        for ($i = 0; $i < $nroFilas - 1; $i++) {
             $hoja->insertNewRowBefore($fila);
 
             $hoja->mergeCells("B$fila:D$fila");
@@ -362,23 +418,22 @@ class TestController extends Controller
 
         $index = 0;
         $col = 1; //1 o 2
-        foreach($procedimientos as $item)
-        {
-            if($col == 1){
-                $hoja->setCellValue('B'.($fila+$index), $item->Codigo);
-                $hoja->setCellValue('E'.($fila+$index), $item->Producto->Nombre);
-                $hoja->setCellValue('T'.($fila+$index), $item->CantidadPrescrita);
-                $hoja->setCellValue('X'.($fila+$index), $item->DxNumero);
+        foreach ($procedimientos as $item) {
+            if ($col == 1) {
+                $hoja->setCellValue('B' . ($fila + $index), $item->Codigo);
+                $hoja->setCellValue('E' . ($fila + $index), $item->Producto->Nombre);
+                $hoja->setCellValue('T' . ($fila + $index), $item->CantidadPrescrita);
+                $hoja->setCellValue('X' . ($fila + $index), $item->DxNumero);
             }
-            if($col == 2){
-                $hoja->setCellValue('AB'.($fila+$index), $item->Codigo);
-                $hoja->setCellValue('AE'.($fila+$index), $item->Producto->Nombre);
-                $hoja->setCellValue('AT'.($fila+$index), $item->CantidadPrescrita);
-                $hoja->setCellValue('AX'.($fila+$index), $item->DxNumero);
+            if ($col == 2) {
+                $hoja->setCellValue('AB' . ($fila + $index), $item->Codigo);
+                $hoja->setCellValue('AE' . ($fila + $index), $item->Producto->Nombre);
+                $hoja->setCellValue('AT' . ($fila + $index), $item->CantidadPrescrita);
+                $hoja->setCellValue('AX' . ($fila + $index), $item->DxNumero);
             }
 
             $index++;
-            if($index==$nroFilas){
+            if ($index == $nroFilas) {
                 $index = 0;
                 $col = 2;
             }
@@ -409,7 +464,7 @@ class TestController extends Controller
         $hoja1->setCellValue('InicioDx', "escribir los diagnosticos a partir de esta posicion");
 
         $writer = new Xlsx($spreadsheet);
-        $writer->save( __DIR__. '\\MiFua.xlsx');
+        $writer->save(__DIR__ . '\\MiFua.xlsx');
     }
 
 
@@ -433,9 +488,9 @@ class TestController extends Controller
             // 'IdTipoFinanciamiento' => $atencion->IdTipoFinanciamiento,
         ])->first();
 
-        if( $servicioHos->PrecioUnitario == 0 && $servicioHos->SeUsaSinPrecio == false){
+        if ($servicioHos->PrecioUnitario == 0 && $servicioHos->SeUsaSinPrecio == false) {
             $codigoNombre = $servicio->Codigo . " " . $servicio->Nombre;
-            $errorMessage = "Tiene problemas con el ID SERVICIO: ".$codigoNombre." para el PRODUCTO/PLAN: ".$this->IdTipoFinanciamiento." ...consulte al ADMINISTRADOR DEL SISTEMA....";
+            $errorMessage = "Tiene problemas con el ID SERVICIO: " . $codigoNombre . " para el PRODUCTO/PLAN: " . $this->IdTipoFinanciamiento . " ...consulte al ADMINISTRADOR DEL SISTEMA....";
             throw new \Exception($errorMessage);
         }
 
@@ -480,7 +535,7 @@ class TestController extends Controller
         // ]);
 
 
-        if($tipoFinanciamiento->GeneraPago!=1){
+        if ($tipoFinanciamiento->GeneraPago != 1) {
 
             $ordenServicioPago = OrdenServicioPago::create([
                 'idOrden' => $ordenServicio->IdOrden,
@@ -502,7 +557,7 @@ class TestController extends Controller
 
             // dd('servicioPago', $servicioPago->toArray());
 
-        }else {
+        } else {
             $servicioFinanciamiento = ServicioFinanciamiento::create([
                 'idOrden' => $ordenServicio->IdOrden,
                 'idProducto' => $servicio->IdProducto,
@@ -539,7 +594,7 @@ class TestController extends Controller
 
         $especialidades = $programacion->unique('Especialidad.IdEspecialidad')->pluck('Especialidad')->sortBy('IdEspecialidad')->values();
 
-        foreach($especialidades as $especialidad){
+        foreach ($especialidades as $especialidad) {
 
             $medicos = $programacion->where('IdEspecialidad', $especialidad->IdEspecialidad);
 
@@ -564,8 +619,8 @@ class TestController extends Controller
             'FuaAtencionPRO',
             'fuaAtencionSMI',
         ])
-        ->find('410388') // de emergencia cono todos datos fua
-        // ->find('366029')
+            ->find('410388') // de emergencia cono todos datos fua
+            // ->find('366029')
         ;
 
         dd($fuaAtencion->toArray());
@@ -574,14 +629,14 @@ class TestController extends Controller
     public function buscarCuentasEmergSinAltaYVariasEstancias()
     {
         $atenciones = Atencion::where('IdTipoServicio', TipoServicio::CONSULTORIOS_EMERGENCIA)
-        ->whereHas('Cuenta', function($q){
-            $q->where('IdEstado', EstadoCuenta::ABIERTO);
-        })
-        ->with('Estancias')
-        ->get()
-        ->filter(function($atencion){
-            return $atencion->Estancias->count() > 1;
-        });
+            ->whereHas('Cuenta', function ($q) {
+                $q->where('IdEstado', EstadoCuenta::ABIERTO);
+            })
+            ->with('Estancias')
+            ->get()
+            ->filter(function ($atencion) {
+                return $atencion->Estancias->count() > 1;
+            });
 
         dd($atenciones->toArray());
     }
@@ -592,13 +647,12 @@ class TestController extends Controller
 
         $match = 0;
 
-        foreach($diagnosticoHis as $diagnosticoHis)
-        {
+        foreach ($diagnosticoHis as $diagnosticoHis) {
             $diagnostico = Diagnostico::where('CodigoCIE10', $diagnosticoHis->Codigo)->first();
-            if($diagnostico){
+            if ($diagnostico) {
                 $match++;
 
-                $datosOriginales = $diagnostico->CorreccionHis['original']?? [
+                $datosOriginales = $diagnostico->CorreccionHis['original'] ?? [
                     'EdadMinDias' => $diagnostico->EdadMinDias,
                     'EdadMaxDias' => $diagnostico->EdadMaxDias,
                     'IdTipoSexo' => $diagnostico->IdTipoSexo,

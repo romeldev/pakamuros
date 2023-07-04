@@ -21,15 +21,15 @@ class CategoriaEessTableSeeder extends Seeder
     {
         Model::unguard();
 
-        $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGOS_v3.xlsx'));
-        $data = $hojas[18];
-
+        $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGO_SIS.xlsx'));
+        $data = $hojas[24];
 
         $items = $data->map(function($item) {
             return [
-                'IdCategoriaEess' => $item['idcategoriaeess'],
+                'IdCategoriaEess' => $item['categoriaeess'],
                 'Descripcion' => $item['descripcion'],
                 'Nivel' => $item['niveleess'],
+                'Abreviatura' => $item['abreviatura'],
             ];
         })->values()->toArray();
 

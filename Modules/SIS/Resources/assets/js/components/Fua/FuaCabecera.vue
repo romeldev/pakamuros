@@ -171,7 +171,7 @@
                         <v-col cols="12" sm="4">
                             <v-select dense outlined
                                 :items="meta.etnias"
-                                label="Etnia"
+                                :label="`Etnia ${form.IdEtnia}`"
                                 v-model="form.IdEtnia"
                                 hide-details="auto"
                                 :error="form.errors.has('IdEtnia')"

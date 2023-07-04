@@ -2,6 +2,7 @@
 
 namespace Modules\SISPRO\Models;
 
+use App\Models\ModelSISPRO;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 
 class FuaAtencionProcedimiento extends ModelSISPRO {

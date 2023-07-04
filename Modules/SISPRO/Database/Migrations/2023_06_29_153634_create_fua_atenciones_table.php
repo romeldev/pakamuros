@@ -13,7 +13,7 @@ class CreateFuaAtencionesTable extends Migration
      */
     public function up()
     {
-        Schema::create('fua_atenciones', function (Blueprint $table) {
+        Schema::connection('sispro')->create('fua_atenciones', function (Blueprint $table) {
             $table->id('IdFuaAtencion');
 
             $table->string('FuaDisa');
@@ -48,7 +48,7 @@ class CreateFuaAtencionesTable extends Migration
             $table->string('PrimerNombre');
             $table->string('OtrosNombres')->nullable();
             $table->foreignId('IdSexo');
-            $table->foreignId('IdEtnia')->nullable();
+            $table->string('IdEtnia')->nullable();
             $table->foreignId('IdEdad')->nullable();
             $table->integer('Edad')->nullable();
             $table->foreignId('IdCondicionMaterna')->nullable();
@@ -90,6 +90,6 @@ class CreateFuaAtencionesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('fua_atenciones');
+        Schema::connection('sispro')->dropIfExists('fua_atenciones');
     }
 }

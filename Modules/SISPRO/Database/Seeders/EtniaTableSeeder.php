@@ -21,15 +21,14 @@ class EtniaTableSeeder extends Seeder
     {
         Model::unguard();
 
-        $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGOS_v3.xlsx'));
-        $data = $hojas[17];
-
+        $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGO_SIS.xlsx'));
+        $data = $hojas[23];
 
         $items = $data->map(function($item) {
             return [
-                'IdEtnia' => $item['id'],
+                'IdEtnia' => $item['idetnia'],
                 'Descripcion' => $item['descripcion'],
-                'OtraDenominacion' => $item['otra_denominacion'],
+                'OtraDenominacion' => $item['otradenominacion'],
             ];
         })->values()->toArray();
 

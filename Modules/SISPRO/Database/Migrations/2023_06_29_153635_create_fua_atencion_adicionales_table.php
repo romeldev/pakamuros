@@ -13,7 +13,7 @@ class CreateFuaAtencionAdicionalesTable extends Migration
      */
     public function up()
     {
-        Schema::create('fua_atencion_adicionales', function (Blueprint $table) {
+        Schema::connection('sispro')->create('fua_atencion_adicionales', function (Blueprint $table) {
             $table->id();
             $table->foreignId('IdFuaAtencion')->constrained('fua_atenciones', 'IdFuaAtencion');
 
@@ -81,6 +81,6 @@ class CreateFuaAtencionAdicionalesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('fua_atencion_adicionales');
+        Schema::connection('sispro')->dropIfExists('fua_atencion_adicionales');
     }
 }

@@ -21,9 +21,8 @@ class GrupoFocalizadoTableSeeder extends Seeder
     {
         Model::unguard();
 
-        $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGOS_v3.xlsx'));
-        $data = $hojas[13];
-
+        $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGO_SIS.xlsx'));
+        $data = $hojas[19];
 
         $items = $data->map(function($item) {
             return [

@@ -130468,7 +130468,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       items: _vm.meta.etnias,
-      label: "Etnia",
+      label: "Etnia ".concat(_vm.form.IdEtnia),
       "hide-details": "auto",
       error: _vm.form.errors.has("IdEtnia"),
       "error-messages": _vm.form.errors.get("IdEtnia")

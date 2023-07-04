@@ -5,6 +5,7 @@ namespace Modules\SISPRO\Models;
 use App\Models\ModelSISPRO;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\Establecimiento;
+use Modules\SIS\Models\Fua;
 use Modules\SISPRO\Models\Maestra\Etnia;
 use Modules\SISPRO\Models\Maestra\TipoDocumento;
 use Modules\SISPRO\Traits\FuaGenerateExcel;
@@ -97,7 +98,7 @@ class FuaAtencion extends ModelSISPRO {
         // Datos del asegurado/Usuario
         'IdTipoDocumento' => 'integer',
         'IdSexo' => 'integer',
-        'IdEtnia' => 'integer',
+        'IdEtnia' => 'string',
         'IdEdad' => 'integer',
         'Edad' => 'integer',
         'IdCondicionMaterna' => 'integer',
@@ -453,10 +454,10 @@ class FuaAtencion extends ModelSISPRO {
         // 22. Plan de cobertura del asegurado
 
         // 23. Grupo poblacional de asegurado
-        
+
         // 24. Tipo de documento de identidad del asegurado
-        
-        
+
+
 
 
 

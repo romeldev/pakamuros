@@ -18,6 +18,7 @@ class CreateMCategoriasEessTable extends Migration
             $table->string('IdCategoriaEess')->primary();
             $table->string('Descripcion');
             $table->string('Nivel');
+            $table->string('Abreviatura')->nullable();
         });
 
         (new CategoriaEessTableSeeder())->run();

@@ -21,13 +21,13 @@ class EspecialidadTableSeeder extends Seeder
     {
         Model::unguard();
 
-        $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGOS_v3.xlsx'));
-        $data = $hojas[14];
+        $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGO_SIS.xlsx'));
+        $data = $hojas[20];
 
 
         $items = $data->map(function($item) {
             return [
-                'IdEspecialidad' => $item['idespecialidad'],
+                'IdEspecialidad' => str_pad($item['idespecialidad'], 2, '0', STR_PAD_LEFT),
                 'Descripcion' => $item['cnombre'],
             ];
         })->values()->toArray();

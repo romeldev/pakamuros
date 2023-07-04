@@ -21,8 +21,8 @@ class UpsTableSeeder extends Seeder
     {
         Model::unguard();
 
-        $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGOS_v3.xlsx'));
-        $data = $hojas[16];
+        $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGO_SIS.xlsx'));
+        $data = $hojas[22];
 
 
         $items = $data->map(function($item) {
@@ -32,11 +32,7 @@ class UpsTableSeeder extends Seeder
             ];
         })->values()->toArray();
 
-        // DB::connection('sispro')->unprepared('SET IDENTITY_INSERT '.Ups::tableName().' ON');
-        foreach($items as $item)
-        {
-            Ups::updateOrCreate(['IdUps' => $item['IdUps']], $item);
-        }
-        // DB::connection('sispro')->unprepared('SET IDENTITY_INSERT '.Ups::tableName().' OFF');
+        Ups::truncate();
+        Ups::insert($items);
     }
 }

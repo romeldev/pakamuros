@@ -21,14 +21,14 @@ class ServicioTableSeeder extends Seeder
     {
         Model::unguard();
 
-        $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGOS_v3.xlsx'));
+        $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGO_SIS.xlsx'));
         $data = $hojas[6];
-
 
         $items = $data->map(function($item) {
             return [
                 'IdServicio' => $item['idservicio'],
                 'Descripcion' => $item['descripcion'],
+                'Hospitalaria' => $item['hospitalaria'],
             ];
         })->values()->toArray();
 

@@ -14,6 +14,9 @@ class TipoDocumento extends ModelSISPRO
         'Descripcion'
     ];
 
+    const DNI = 1;
+    const CE = 3;
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

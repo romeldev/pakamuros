@@ -13,7 +13,7 @@ class CreateFuaAtencionesInsumosTable extends Migration
      */
     public function up()
     {
-        Schema::create('fua_atenciones_insumos', function (Blueprint $table) {
+        Schema::connection('sispro')->create('fua_atenciones_insumos', function (Blueprint $table) {
             $table->foreignId('IdFuaAtencion')->constrained('fua_atenciones', 'IdFuaAtencion');
             $table->string('Codigo');
             $table->integer('CantidadPrescrita');
@@ -31,6 +31,6 @@ class CreateFuaAtencionesInsumosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('fua_atenciones_insumos');
+        Schema::connection('sispro')->dropIfExists('fua_atenciones_insumos');
     }
 }

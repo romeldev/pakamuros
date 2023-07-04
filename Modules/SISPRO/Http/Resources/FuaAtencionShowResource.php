@@ -37,6 +37,7 @@ class FuaAtencionShowResource extends JsonResource
             'IdTipoAtencion' => $this->IdTipoAtencion,
             'OrigenRefRenaes' => $this->OrigenRefRenaes,
             'OrigenRefNumero' => $this->OrigenRefNumero,
+            'OrigenRef' => $this->EstablecimientoOrigen->CodigoNombre,
 
             // Datos del asegurado/Usuario
             'IdTipoDocumento' => $this->IdTipoDocumento,

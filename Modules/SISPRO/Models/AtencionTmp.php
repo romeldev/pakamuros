@@ -1,15 +1,17 @@
 <?php
 
-namespace App\SIGH\Models\Common;
+namespace Modules\SISPRO\Models;
 
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\SIS\Models\Fua;
-use Modules\SIS\Models\FuaAtencion;
-use Modules\SIS\Models\FuaAtencionDiagnostico;
-use Modules\SIS\Models\FuaAtencionMedicamento;
-use Modules\SIS\Models\FuaAtencionProcedimiento;
+use Modules\SISPRO\Models\FuaAtencion;
+use Modules\SISPRO\Models\FuaAtencionDiagnostico;
+use Modules\SISPRO\Models\FuaAtencionMedicamento;
+use Modules\SISPRO\Models\FuaAtencionProcedimiento;
+use Modules\SISPRO\Models\Maestra\Sexo;
 
 // usado para realizar los calculos par el fua
 class AtencionTmp extends Atencion {
@@ -21,9 +23,19 @@ class AtencionTmp extends Atencion {
 
     public function getTipoAtencionAttribute()
     {
-        return  $this->EsRefencia? 2: ($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA? 1: ($this->IdTipoServicio==TipoServicio::EMERGENCIA? 3: null));
+        return  $this->EsReferencia? 2: ($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA? 1: ($this->IdTipoServicio==TipoServicio::EMERGENCIA? 3: null));
     }
 
+    public function calIdSexo()
+    {
+        if($this->Paciente->IdTipoSexo==1) {
+            return Sexo::MASCULINO;
+        }
+
+        if($this->Paciente->IdTipoSexo==2) {
+            return Sexo::FEMENINO;
+        }
+    }
 
     public function calRecetaMedicamentos()
     {
@@ -119,6 +131,7 @@ class AtencionTmp extends Atencion {
         $fuaAtencion->IdTipoAtencion = $this->TipoAtencion;
         $fuaAtencion->OrigenRefRenaes = $this->DatosAdicionales->EstablecimientoOrigen->Codigo;
         $fuaAtencion->OrigenRefNumero = $this->DatosAdicionales->NroReferenciaOrigen;
+
         // Datos del asegurado/Usuario
         $fuaAtencion->IdTipoDocumento = $this->Paciente->IdDocIdentidad;
         $fuaAtencion->NumeroDocumento = $this->Paciente->NroDocumento;
@@ -127,7 +140,7 @@ class AtencionTmp extends Atencion {
         $fuaAtencion->ApellidoMaterno = $this->Paciente->ApellidoMaterno;
         $fuaAtencion->PrimerNombre = $this->Paciente->PrimerNombre;
         $fuaAtencion->OtrosNombres = $this->Paciente->OtrosNombres;
-        $fuaAtencion->IdSexo = $this->Paciente->IdTipoSexo;
+        $fuaAtencion->IdSexo = $this->calIdSexo();
         $fuaAtencion->IdEtnia = $this->Paciente->IdEtnia;
         $fuaAtencion->IdEdad = $this->IdTipoEdad;
         $fuaAtencion->Edad = $this->Edad;

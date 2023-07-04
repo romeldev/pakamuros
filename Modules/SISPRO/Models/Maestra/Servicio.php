@@ -13,7 +13,8 @@ class Servicio extends ModelSISPRO
     protected $keyType = 'string';
 
     protected $fillable = [
-        'Descripcion'
+        'Descripcion',
+        'Hospitalaria',
     ];
 
     public function scopeDisplaySelect($builder)
