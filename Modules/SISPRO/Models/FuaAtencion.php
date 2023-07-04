@@ -4,8 +4,10 @@ namespace Modules\SISPRO\Models;
 
 use App\Models\ModelSISPRO;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\SIS\Models\Fua;
+use Modules\SISPRO\Models\Maestra\CategoriaEess;
 use Modules\SISPRO\Models\Maestra\Etnia;
 use Modules\SISPRO\Models\Maestra\TipoDocumento;
 use Modules\SISPRO\Traits\FuaGenerateExcel;
@@ -65,6 +67,7 @@ class FuaAtencion extends ModelSISPRO {
         'AfiliacionDisa',
         'AfiliacionTipoFormato',
         'AfiliacionNroFormato',
+        'IdSiasis',
 
         // Datos de la atencion
         'FechaAtencion',
@@ -172,6 +175,12 @@ class FuaAtencion extends ModelSISPRO {
         return $this->hasMany(FuaAtencionProcedimiento::class, 'IdFuaAtencion', 'IdFuaAtencion');
     }
 
+    public function sisFiliacion()
+    {
+        // return $this->hasMany(SisFiliacion::class, 'IdSiasis', 'idSiasis');
+        return $this->belongsTo(SisFiliacion::class, 'IdSiasis', 'idSiasis');
+    }
+
     public static function personalAtiendeOptions()
     {
         return collect([
@@ -245,6 +254,7 @@ class FuaAtencion extends ModelSISPRO {
         $this->AfiliacionDisa = $request->AfiliacionDisa;
         $this->AfiliacionTipoFormato = $request->AfiliacionTipoFormato;
         $this->AfiliacionNroFormato = $request->AfiliacionNroFormato;
+        $this->IdSiasis = $request->IdSiasis;
 
         // Datos de la atencion
         $this->IdAtencion = $request->IdAtencion;
@@ -401,6 +411,19 @@ class FuaAtencion extends ModelSISPRO {
 
     public function getTramaAttribute()
     {
+        $codigoUdr = parametro(305);
+
+        $categoriaEess = CategoriaEess::find(parametro(303));
+
+        $puntoDigitacion = parametro(304);
+
+        dd();
+
+
+
+        // dd($afiliacion->toArray());
+
+
         // 1. Identificador unico de la atencion
         $trama[] = $this->IdFuaAtencion;
 
@@ -413,39 +436,50 @@ class FuaAtencion extends ModelSISPRO {
         // 4. Numero del formato del FUA de la atencion
         $trama[] = $this->FuaNumero;
 
-        // 5. Unidad Desconcentrada Regional
-        $trama[] = 'TODO';
+        // 5. Unidad Desconcentrada Regional (parametro: 305)
+        $trama[] = $codigoUdr;
 
         // 6. IPRESS que realiza la atencion
         $trama[] = $this->IpressRenaes;
 
         // 7. Categoria de la IPRESS que realiza la atencion
-        $trama[] = 'TODO';
+        $trama[] = $categoriaEess->IdCategoriaEess;
 
         // 8. Nivel de IPRESS que realiza la atencion
-        $trama[] = 'TODO';
+        $trama[] = $categoriaEess->Nivel;
 
         // 9. Punto de digitación
+        $trama[] = $puntoDigitacion;
 
         // 10. Indica si el FUA es por reconsideración
+        $trama[] = 'N';
 
         // 11. DISA del FUA de reconsideración
+        $trama[] = null;
 
         // 12. Lote del FUA de reconsideración
+        $trama[] = null;
 
         // 13. Número de formato del FUA a reconsiderar
+        $trama[] = null;
 
-        // 14. Identificador del Convenio
+        // 14. Identificador del Convenio (0 en caso de no existir)
+        $trama[] = 0; //TODO
 
         // 15. Componente del asegurado
+        $trama[] = 1; //TODO
 
         // 16. DISA del formato del asegurado SIS
+        $trama[] = $this->sisFiliacion->AfiliacionDisa;
 
         // 17. Lote del formato del asegurado SIS
+        $trama[] = $this->sisFiliacion->AfiliacionTipoFormato;
 
         // 18. Número del formato del asegurado SIS
+        $trama[] = $this->sisFiliacion->AfiliacionNroFormato;
 
         // 19. Correlativo del integrante del asegurado y secuencia para las inscripciones
+        $trama[] = null;
 
         // 20. Tipo de tabla del contrato del asegurado SIS
 

@@ -140,11 +140,11 @@
 
                         <v-col cols="12" sm="4">
                             <v-text-field dense outlined
-                                label="Cod.Afiliación"
+                                :label="`Filiación ID: ${form.IdSiasis}`"
                                 :value="_Afiliacion"
                                 hide-details="auto"
-                                :error="form.errors.has('CodigoAfiliacion')"
-                                :error-messages="form.errors.get('CodigoAfiliacion')"
+                                :error="form.errors.has('CodigoAfiliacion') || form.errors.has('IdSiasis')"
+                                :error-messages="form.errors.get('CodigoAfiliacion') || form.errors.get('IdSiasis')"
                                 readonly
                             ></v-text-field>
                         </v-col>

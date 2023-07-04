@@ -55,6 +55,7 @@ class FuaAtencionRequest extends FormRequest
             'AfiliacionDisa' => 'required',
             'AfiliacionTipoFormato' => 'required',
             'AfiliacionNroFormato' => 'required',
+            'IdSiasis' => 'required',
 
             // Datos de la atencion
             'IdAtencion' => 'required',

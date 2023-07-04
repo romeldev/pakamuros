@@ -63286,6 +63286,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         AfiliacionDisa: null,
         AfiliacionTipoFormato: null,
         AfiliacionNroFormato: null,
+        IdSiasis: null,
         // Datos de la atencion
         IdAtencion: null,
         FechaAtencion: null,
@@ -130408,11 +130409,11 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "Cod.Afiliación",
+      label: "Filiaci\xF3n ID: ".concat(_vm.form.IdSiasis),
       value: _vm._Afiliacion,
       "hide-details": "auto",
-      error: _vm.form.errors.has("CodigoAfiliacion"),
-      "error-messages": _vm.form.errors.get("CodigoAfiliacion"),
+      error: _vm.form.errors.has("CodigoAfiliacion") || _vm.form.errors.has("IdSiasis"),
+      "error-messages": _vm.form.errors.get("CodigoAfiliacion") || _vm.form.errors.get("IdSiasis"),
       readonly: ""
     }
   })], 1), _vm._v(" "), _c("v-col", {

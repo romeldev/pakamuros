@@ -280,6 +280,7 @@ export default {
                 AfiliacionDisa: null,
                 AfiliacionTipoFormato: null,
                 AfiliacionNroFormato: null,
+                IdSiasis: null,
 
                 // Datos de la atencion
                 IdAtencion: null,

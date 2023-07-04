@@ -58,6 +58,7 @@ class FuaAtencionShowResource extends JsonResource
             'AfiliacionDisa' => $this->AfiliacionDisa,
             'AfiliacionTipoFormato' => $this->AfiliacionTipoFormato,
             'AfiliacionNroFormato' => $this->AfiliacionNroFormato,
+            'IdSiasis' => $this->IdSiasis,
 
             // Datos de la atencion
             'FechaAtencion' => $this->FechaAtencion,

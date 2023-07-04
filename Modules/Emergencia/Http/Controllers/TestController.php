@@ -25,20 +25,46 @@ use App\SIGH\Models\SIS\SISFuaAtencion;
 
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-use Modules\SIS\Models\FuaAtencion;
 use Modules\SISPRO\Models\FuaResumen;
 use ZipArchive;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
+use Modules\SISPRO\Models\FuaAtencion;
 
 class TestController extends Controller
 {
-
-
-    public function index()
+    public function index(Request $request)
     {
-        $this->decode();
+
+        if($request->action=='decode'){
+            $this->decode();
+            return;
+        }
+
+        $fuaAtencion = FuaAtencion::first();
+
+        dd($fuaAtencion->trama);
+        // $this->decode();
+        // $this->generaZip();
+    }
+
+    public function generaZip()
+    {
+        $bin = base_path('bin\\zipped\\zipped');
+
+        $folder = "C:\\fake-sis-zip\\0000421020211000050";
+
+        $password = "PilotoFUAE123";
+
+        $zipname = storage_path("app/fua/_0000421020211000050.zip");
+
+        $comando = "{$bin} --dir=$folder --filepath=$zipname --password=$password";
+
+        exec($comando, $salida, $resultado);
+
+        $res = $resultado===0 && isset($salida[0])? json_decode($salida[0]): null;
+        dd($res);
     }
 
     public function registrarFua(Request $request)
@@ -90,90 +116,6 @@ class TestController extends Controller
 
 
         dd($responseBody);
-    }
-
-    public function createZipWithPassword2()
-    {
-        // Nombre del archivo zip
-        $zipFilename = 'archivos.zip';
-
-        $zipFilename = storage_path('app\\fua\\' . $zipFilename);
-
-
-        // Contenido de los archivos
-        $fileContents = [
-            'ATENCION.TXT' => 'Contenido del archivo ATENCION.TXT',
-            'ATENCIONDIA.TXT' => 'Contenido del archivo ATENCIONDIA.TXT',
-            'ATENCIONINS.TXT' => 'Contenido del archivo ATENCIONINS.TXT',
-            'ATENCIONMED.TXT' => 'Contenido del archivo ATENCIONMED.TXT',
-            'ATENCIONPRO.TXT' => 'Contenido del archivo ATENCIONPRO.TXT',
-            'ATENCIONRN.TXT' => 'Contenido del archivo ATENCIONRN.TXT',
-            'ATENCIONSER.TXT' => 'Contenido del archivo ATENCIONSER.TXT',
-            'ATENCIONSMI.TXT' => 'Contenido del archivo ATENCIONSMI.TXT',
-            'RESUMEN.TXT' => 'Contenido del archivo RESUMEN.TXT',
-        ];
-
-        // Crea una nueva instancia de ZipStream
-        $zip = new ZipStream($zipFilename);
-
-        // Establece la contraseña para el archivo zip
-        $zip->setPassword('123456');
-
-        // Agrega los archivos al zip
-        foreach ($fileContents as $filename => $content) {
-            $zip->addFile($filename, $content);
-        }
-
-        // Finaliza la creación del archivo zip
-        $zip->finish();
-    }
-
-    public function createZipWithPassword()
-    {
-        // Nombre del archivo zip
-        $zipFilename = 'archivos.zip';
-
-        // Contenido de los archivos
-        $fileContents = [
-            'ATENCION.TXT' => 'Contenido del archivo ATENCION.TXT',
-            'ATENCIONDIA.TXT' => 'Contenido del archivo ATENCIONDIA.TXT',
-            'ATENCIONINS.TXT' => 'Contenido del archivo ATENCIONINS.TXT',
-            'ATENCIONMED.TXT' => 'Contenido del archivo ATENCIONMED.TXT',
-            'ATENCIONPRO.TXT' => 'Contenido del archivo ATENCIONPRO.TXT',
-            'ATENCIONRN.TXT' => 'Contenido del archivo ATENCIONRN.TXT',
-            'ATENCIONSER.TXT' => 'Contenido del archivo ATENCIONSER.TXT',
-            'ATENCIONSMI.TXT' => 'Contenido del archivo ATENCIONSMI.TXT',
-            'RESUMEN.TXT' => 'Contenido del archivo RESUMEN.TXT',
-        ];
-
-        // Ruta completa al archivo zip
-        $pathToZip = public_path($zipFilename);
-
-        // $pathToZip = storage_path('app\\fua\\' . $zipFilename);
-
-
-        // Crea una nueva instancia de ZipArchive
-        $zip = new ZipArchive();
-
-        // Abre el archivo zip en modo creación
-        if ($zip->open($pathToZip, ZipArchive::CREATE | ZipArchive::OVERWRITE) === true) {
-            // Establece la contraseña para el archivo zip
-            $zip->setPassword('123456');
-
-            // Agrega los archivos al zip
-            foreach ($fileContents as $filename => $content) {
-                $zip->addFromString($filename, $content);
-            }
-
-            // Cierra el archivo zip
-            $zip->close();
-
-            // Descarga el archivo zip
-            return response()->download($pathToZip)->deleteFileAfterSend();
-        } else {
-            // Si no se pudo abrir el archivo zip, devuelve un mensaje de error
-            return 'No se pudo crear el archivo zip.';
-        }
     }
 
     public function decode()
@@ -241,275 +183,6 @@ class TestController extends Controller
         ]);
     }
 
-    public function indexFuaExcel(Request $request)
-    {
-
-        $atencion = Atencion::where('IdAtencion', 449294)
-            ->with([
-                'AtencionDiagnosticos.Diagnostico',
-                'AtencionDiagnosticos.SubclasificacionDx',
-                'DatosAdicionales.SisFiliacion',
-                'DatosAdicionales.EstablecimientoOrigen',
-                'FuaAtencion',
-                'Origen',
-                'FuaAtencionPros.Producto',
-                'FuaAtencionInss.Producto',
-                'fuaAtencionDias.Diagnostico',
-            ])
-
-            ->first();
-
-        // dd($atencion->AtencionDiagnosticos->toArray());
-
-        $fuaAtencion = $atencion->FuaAtencion;
-        $establecimientoOrigen = $atencion->DatosAdicionales->EstablecimientoOrigen;
-
-        $esRefencia = $atencion->Origen->Codigo == 'R';
-
-        // dd($fuaAtencion->Etnia->toArray());
-        // dd($fuaAtencion->toArray());
-
-        $spreadsheet = IOFactory::load('C:/laragon/www/FormatoPrueba.xlsx');
-
-        $hoja1 = $spreadsheet->getSheet(0);
-
-        $hoja1->setCellValue('NroCuenta', $atencion->IdCuenta);
-
-        $hoja1->setCellValue('FuaDisa', $fuaAtencion->FuaDisa);
-        $hoja1->setCellValue('FuaLote', $fuaAtencion->FuaLote);
-        $hoja1->setCellValue('FuaNumero', $fuaAtencion->FuaNumero);
-
-        $hoja1->setCellValue('LugarAtencionIntramural', 'X');
-        $hoja1->setCellValue('LugarAtencionExtramural', null);
-
-        $hoja1->setCellValue('AtencionAmbulatoria', $atencion->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA && !$esRefencia ? 'X' : null);
-        $hoja1->setCellValue('AtencionReferencia', $esRefencia ? 'X' : null);
-        $hoja1->setCellValue('AtencionEmergencia', $atencion->IdTipoServicio == TipoServicio::EMERGENCIA && !$esRefencia ? 'X' : null);
-
-        if ($esRefencia) {
-            $hoja1->setCellValue('ReferenciaOrigenCodigo', $fuaAtencion->FuaReferidoOrigenCodigoRenaes);
-            $hoja1->setCellValue('ReferenciaOrigenNombre', $establecimientoOrigen->Nombre);
-            $hoja1->setCellValue('ReferenciaOrigenNumero', $fuaAtencion->FuaReferidoOrigenNreferencia);
-        }
-
-        $hoja1->setCellValue('LugarAtencionIntramural', 'X');
-
-
-        $hoja1->setCellValue('TipoDocumento', $fuaAtencion->DocIdentidad->Descripcion);
-        $hoja1->setCellValue('NroDocumento', $fuaAtencion->DocumentoNumero);
-
-        $hoja1->setCellValue('FiliacionDisa', $fuaAtencion->AfiliacionDisa);
-        $hoja1->setCellValue('FiliacionFormato', $fuaAtencion->AfiliacionTipoFormato);
-        $hoja1->setCellValue('FiliacionNumero', $fuaAtencion->AfiliacionNroFormato);
-
-        $hoja1->setCellValue('APaterno', $fuaAtencion->Apaterno);
-        $hoja1->setCellValue('AMaterno', $fuaAtencion->Amaterno);
-        $hoja1->setCellValue('PNombre', $fuaAtencion->Pnombre);
-        $hoja1->setCellValue('ONombres', $fuaAtencion->Onombre);
-
-        $hoja1->setCellValue('SexoF', $fuaAtencion->Genero == 0 ? 'X' : null);
-        $hoja1->setCellValue('SexoM', $fuaAtencion->Genero == 1 ? 'X' : null);
-
-        $hoja1->setCellValue('FPartoDia', $fuaAtencion->FechaParto ? $fuaAtencion->FechaParto->format('d') : null);
-        $hoja1->setCellValue('FPartoMes', $fuaAtencion->FechaParto ? $fuaAtencion->FechaParto->format('m') : null);
-        $hoja1->setCellValue('FPartoAnio', $fuaAtencion->FechaParto ? $fuaAtencion->FechaParto->format('Y') : null);
-
-        $hoja1->setCellValue('FNacDia', $fuaAtencion->FechaNacimiento->format('d'));
-        $hoja1->setCellValue('FNacMes', $fuaAtencion->FechaNacimiento->format('m'));
-        $hoja1->setCellValue('FNacAnio', $fuaAtencion->FechaNacimiento->format('Y'));
-
-        $hoja1->setCellValue('NroHistoria', $fuaAtencion->FuaNrohistoria);
-        $hoja1->setCellValue('Etnia', trim($fuaAtencion->Etnia->etnias));
-
-        $hoja1->setCellValue('FAteDia', $fuaAtencion->FechaAtencion->format('d'));
-        $hoja1->setCellValue('FAteMes', $fuaAtencion->FechaAtencion->format('m'));
-        $hoja1->setCellValue('FAteAnio', $fuaAtencion->FechaAtencion->format('Y'));
-        $hoja1->setCellValue('FAteHora', $fuaAtencion->FuaAtencionHora);
-
-
-        $hoja1->setCellValue('CodPres', $fuaAtencion->FuaCodigoPrestacion);
-
-        $hoja1->setCellValue('MedicoDni', $fuaAtencion->FuaMedicoDNI);
-        $hoja1->setCellValue('MedicoNombre', $fuaAtencion->FuaMedico);
-        $hoja1->setCellValue('MedicoColegiatura', $fuaAtencion->medicoAtiende->Colegiatura);
-        $hoja1->setCellValue('PersonaAtiende', $fuaAtencion->FuaPersonalQatiende);
-
-
-        $diagnosticos = $atencion->fuaAtencionDias;
-        $this->agregarDiagnosticos($diagnosticos, $hoja1);
-
-        $hoja2 = $spreadsheet->getSheet(1);
-        $procedimientos = $atencion->FuaAtencionPros;
-        $insumos = $atencion->FuaAtencionInss;
-
-        $this->agreagarInsumos($insumos, $hoja2);
-        $this->agreagarProcedimientos($procedimientos, $hoja2);
-
-
-        // Guardar cambios en el archivo
-        $writer = new Xlsx($spreadsheet);
-        $writer->save(__DIR__ . '\\MiFua.xlsx');
-        dd('ok');
-    }
-
-    public function agregarDiagnosticos($items, $hoja)
-    {
-        // Obtener la celda "InicioDx"
-        $inicioDx = $hoja->getCell('InicioDx');
-
-        // Obtener el número de fila y columna de la celda "InicioDx"
-        $inicioFila = $inicioDx->getRow();
-        $inicioColumna = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::columnIndexFromString($inicioDx->getColumn());
-
-        // Iterar a través de los diagnósticos y agregar cada uno en una nueva fila debajo de la celda "InicioDx"
-        $fila = $inicioFila + 2;
-
-        foreach ($items as $key => $dx) {
-
-            $hoja->setCellValue('B' . $fila, $key + 1);
-            $hoja->setCellValue('D' . $fila, $dx->Diagnostico->Descripcion);
-
-            if ($dx->DxTipoIE == 'I') {
-                $hoja->setCellValue('AM' . $fila, $dx->DxTipoDPR == 'P' ? 'X' : null);
-                $hoja->setCellValue('AO' . $fila, $dx->DxTipoDPR == 'D' ? 'X' : null);
-                $hoja->setCellValue('AQ' . $fila, $dx->DxTipoDPR == 'R' ? 'X' : null);
-                $hoja->setCellValue('AS' . $fila, $dx->DxCodigo);
-            }
-
-            if ($dx->DxTipoIE == 'E') {
-                $hoja->setCellValue('AV' . $fila, $dx->DxTipoDPR == 'D' ? 'X' : null);
-                $hoja->setCellValue('AX' . $fila, $dx->DxTipoDPR == 'R' ? 'X' : null);
-                $hoja->setCellValue('AZ' . $fila, $dx->DxCodigo);
-            }
-
-            // $hoja1->fromArray($datos, null, \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($inicioColumna) . $fila);
-            $fila++;
-        }
-    }
-
-    public function agreagarInsumos($items, $hoja)
-    {
-        $nroFilas = (int) ceil($items->count() / 2);
-
-        $fila = $hoja->getCell('IndexIns')->getRow() + 1;
-
-        for ($i = 0; $i < $nroFilas - 1; $i++) {
-            $hoja->insertNewRowBefore($fila);
-
-            $hoja->mergeCells("B$fila:D$fila");
-            $hoja->mergeCells("E$fila:U$fila");
-            $hoja->mergeCells("V$fila:W$fila");
-            $hoja->mergeCells("X$fila:Y$fila");
-            $hoja->mergeCells("Z$fila:AA$fila");
-
-            $hoja->mergeCells("AB$fila:AD$fila");
-            $hoja->mergeCells("AE$fila:AU$fila");
-            $hoja->mergeCells("AV$fila:AW$fila");
-            $hoja->mergeCells("AX$fila:AY$fila");
-            $hoja->mergeCells("AZ$fila:BA$fila");
-        }
-
-        $index = 0;
-        $col = 1; //1 o 2
-
-        foreach ($items as $item) {
-            if ($col == 1) {
-                $hoja->setCellValue('B' . ($fila + $index), $item->Codigo);
-                $hoja->setCellValue('E' . ($fila + $index), $item->Producto->Nombre);
-                $hoja->setCellValue('V' . ($fila + $index), $item->CantidadPrescrita);
-                $hoja->setCellValue('X' . ($fila + $index), $item->CantidadEntregada);
-                $hoja->setCellValue('Z' . ($fila + $index), $item->DxNumero);
-            }
-            if ($col == 2) {
-                $hoja->setCellValue('AB' . ($fila + $index), $item->Codigo);
-                $hoja->setCellValue('AE' . ($fila + $index), $item->Producto->Nombre);
-                $hoja->setCellValue('AV' . ($fila + $index), $item->CantidadPrescrita);
-                $hoja->setCellValue('AX' . ($fila + $index), $item->CantidadEntregada);
-                $hoja->setCellValue('AZ' . ($fila + $index), $item->DxNumero);
-            }
-
-            $index++;
-            if ($index == $nroFilas) {
-                $index = 0;
-                $col = 2;
-            }
-        }
-    }
-
-    public function agreagarProcedimientos($procedimientos, $hoja)
-    {
-        $nroFilas = (int) ceil($procedimientos->count() / 2);
-
-        $fila = $hoja->getCell('IndexProc')->getRow() + 1;
-
-        for ($i = 0; $i < $nroFilas - 1; $i++) {
-            $hoja->insertNewRowBefore($fila);
-
-            $hoja->mergeCells("B$fila:D$fila");
-            $hoja->mergeCells("E$fila:S$fila");
-            $hoja->mergeCells("T$fila:U$fila");
-            $hoja->mergeCells("V$fila:W$fila");
-            $hoja->mergeCells("X$fila:Y$fila");
-            $hoja->mergeCells("Z$fila:AA$fila");
-
-            $hoja->mergeCells("AB$fila:AD$fila");
-            $hoja->mergeCells("AE$fila:AS$fila");
-            $hoja->mergeCells("AT$fila:AU$fila");
-            $hoja->mergeCells("AV$fila:AW$fila");
-            $hoja->mergeCells("AX$fila:AY$fila");
-            $hoja->mergeCells("AZ$fila:BA$fila");
-        }
-
-        $index = 0;
-        $col = 1; //1 o 2
-        foreach ($procedimientos as $item) {
-            if ($col == 1) {
-                $hoja->setCellValue('B' . ($fila + $index), $item->Codigo);
-                $hoja->setCellValue('E' . ($fila + $index), $item->Producto->Nombre);
-                $hoja->setCellValue('T' . ($fila + $index), $item->CantidadPrescrita);
-                $hoja->setCellValue('X' . ($fila + $index), $item->DxNumero);
-            }
-            if ($col == 2) {
-                $hoja->setCellValue('AB' . ($fila + $index), $item->Codigo);
-                $hoja->setCellValue('AE' . ($fila + $index), $item->Producto->Nombre);
-                $hoja->setCellValue('AT' . ($fila + $index), $item->CantidadPrescrita);
-                $hoja->setCellValue('AX' . ($fila + $index), $item->DxNumero);
-            }
-
-            $index++;
-            if ($index == $nroFilas) {
-                $index = 0;
-                $col = 2;
-            }
-        }
-    }
-
-    public function llenarTemplate()
-    {
-        $spreadsheet = IOFactory::load('C:/laragon/www/FormatoPrueba.xlsx');
-
-        $dignosticos = [
-            [
-                'Id' => 1,
-                'Codigo' => 'A00',
-                'Descripcion' => 'Cólera',
-            ],
-            [
-                'Id' => 2,
-                'Codigo' => 'A01',
-                'Descripcion' => 'Fiebre tifoidea y paratifoidea',
-            ],
-        ];
-
-        $hoja1 = $spreadsheet->getSheet(0);
-
-        $hoja1->setCellValue('PersonaAtiende', 'Juan');
-
-        $hoja1->setCellValue('InicioDx', "escribir los diagnosticos a partir de esta posicion");
-
-        $writer = new Xlsx($spreadsheet);
-        $writer->save(__DIR__ . '\\MiFua.xlsx');
-    }
 
 
     public function esCampoTitulo($text)

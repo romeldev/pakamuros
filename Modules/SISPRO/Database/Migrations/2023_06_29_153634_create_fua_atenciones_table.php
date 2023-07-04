@@ -58,6 +58,8 @@ class CreateFuaAtencionesTable extends Migration
             $table->string('AfiliacionDisa');
             $table->string('AfiliacionTipoFormato');
             $table->string('AfiliacionNroFormato');
+            $table->foreignId('IdSiasis');
+
 
             // Datos de la atencion
             $table->datetime('FechaAtencion');

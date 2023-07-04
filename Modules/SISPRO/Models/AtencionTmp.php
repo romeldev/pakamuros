@@ -151,6 +151,7 @@ class AtencionTmp extends Atencion {
         $fuaAtencion->AfiliacionDisa = $this->DatosAdicionales->sisFiliacion->AfiliacionDisa;
         $fuaAtencion->AfiliacionTipoFormato = $this->DatosAdicionales->sisFiliacion->AfiliacionTipoFormato;
         $fuaAtencion->AfiliacionNroFormato = $this->DatosAdicionales->sisFiliacion->AfiliacionNroFormato;
+        $fuaAtencion->IdSiasis = $this->DatosAdicionales->sisFiliacion->idSiasis;
         // Datos de la atencion
         $fuaAtencion->IdAtencion = $this->IdAtencion;
 
