@@ -29,20 +29,67 @@ use Modules\SIS\Models\FuaAtencion;
 use Modules\SISPRO\Models\FuaResumen;
 use ZipArchive;
 
+use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\Request as GuzzleRequest;
+
 class TestController extends Controller
 {
-    public function index(Request $request)
+
+
+    public function index()
+    {
+        $this->decode();
+    }
+
+    public function registrarFua(Request $request)
     {
 
 
-        $zip = \Zip::create('file.zip');
-        $zip->addFromString('ATENCION.TXT', 'contenido...');
-        $zip->addFromString('DIAGNOSTICOS.TXT', 'contenido...');
-        $zip->setPassword('123456');
-        $zip->setMask(0644);
-        $zip->close();
+        // Crear una instancia del cliente Guzzle
+        $client = new Client();
 
-        dd($zip);
+        // URL del servicio SOAP
+        $url = 'http://pruebaws01.sis.gob.pe/cxf/esb/negocio/registroFuaBatch/v2/';
+
+        // Construir el cuerpo de la petición SOAP con el archivo adjunto
+        $body = '
+            <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:v2="http://sis.gob.pe/esb/negocio/registroFuaBatch/v2/">
+                <soapenv:Header>
+                    <v2:requestHeader>
+                        <v2:canal>OpenClinic</v2:canal>
+                        <v2:usuario>HGJAEN</v2:usuario>
+                        <v2:autorizacion>123456</v2:autorizacion>
+                    </v2:requestHeader>
+                </soapenv:Header>
+                <soapenv:Body>
+                    <v2:registrarFuaRequest>
+                        <v2:nombreZip>0000421020230700001.zip</v2:nombreZip>
+                        <v2:dataZip>cid:0000421020230700001.zip</v2:dataZip>
+                    </v2:registrarFuaRequest>
+                </soapenv:Body>
+            </soapenv:Envelope>
+        ';
+
+        // Adjuntar el archivo al cuerpo de la petición
+        $fileContents = file_get_contents('C:\fake-sis-zip\0000421020230700002\0000421020230700002.zip');
+
+        $body = str_replace('cid:0000421020230700001.zip', base64_encode($fileContents), $body);
+
+        // dd($body);
+
+        // Configurar la petición HTTP con el cuerpo y las cabeceras adecuadas
+        $request = new GuzzleRequest('POST', $url, [
+            'Content-Type' => 'text/xml; charset=UTF8',
+        ], $body);
+
+        // Enviar la petición y obtener la respuesta
+        $response = $client->send($request);
+
+        // Obtener el cuerpo de la respuesta
+        $responseBody = $response->getBody()->getContents();
+
+
+        dd($responseBody);
     }
 
     public function createZipWithPassword2()
@@ -129,12 +176,9 @@ class TestController extends Controller
         }
     }
 
-
-
-
     public function decode()
     {
-        $atenciones = file_get_contents('C:\Users\ADMINISTRADOR\Documents\ROMEL\0000421020211000076\ATENCION.TXT');
+        $atenciones = file_get_contents('C:\fake-sis-zip\0000421020230700002\ATENCION.TXT');
         $atenciones = explode("\n", trim($atenciones));
 
         foreach ($atenciones as $atencion) {

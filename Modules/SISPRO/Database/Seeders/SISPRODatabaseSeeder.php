@@ -48,6 +48,8 @@ class SISPRODatabaseSeeder extends Seeder
             DiagnosticoTableSeeder::class,
             InsumoTableSeeder::class,
             MedicamentoTableSeeder::class,
+
+            CptTableSeeder::class,
         ]);
     }
 }

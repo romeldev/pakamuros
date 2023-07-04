@@ -76,7 +76,7 @@ class FuaResumen extends ModelSISPRO {
         $this->IdTipoDocEmisor = TipoDocumento::DNI;
         $this->NroDocEmisor = '72918104';
         $this->save();
-        // dd('trama', $this->toArray());
+        dd('trama', $this->toArray());
 
         $this->generaZip();
         return $this;
