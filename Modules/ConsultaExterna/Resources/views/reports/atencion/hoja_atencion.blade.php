@@ -140,9 +140,13 @@
                 @endforeach
                 <br>
 
-                <span class="text-bold">Ord.Médicas:</span><br>
+                <span class="text-bold">Solicitudes Médicas:</span><br>
                 @foreach ($recetasServ as $receta)
-                    <i style="text-decoration: underline">{{ $receta->PuntoCarga->Descripcion }} - N° Receta: {{ $receta->idReceta }}</i> <br>
+
+                    @php
+                        $puntoCarga = $receta->IdPuntoCarga==22? 'Tomografías/Procedimientos': $receta->PuntoCarga->Descripcion
+                    @endphp
+                    <i style="text-decoration: underline">{{ $puntoCarga }} - N° Receta: {{ $receta->idReceta }}</i> <br>
 
                     @foreach ($receta->Detalles as $detalle)
                         ({{ str_pad($detalle->CantidadPedida, 2, '0', STR_PAD_LEFT) }})
