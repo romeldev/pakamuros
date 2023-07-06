@@ -25,7 +25,7 @@
         <v-card-text>
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" ref="seleccionfiltersref">
                 <template slot="tipoSolicitud" slot-scope="{ item }">
-                    <v-chip :color="item.es_emergencia ? 'error' : 'success'" text x-small>
+                    <v-chip :color="item.es_emergencia === null ? 'warning' : (item.es_emergencia ? 'error' : 'success')" text x-small>
                         {{ item.tipoSolicitud }}
                     </v-chip>
                 </template>
