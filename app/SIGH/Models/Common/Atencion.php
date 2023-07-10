@@ -25,10 +25,7 @@ use Carbon\Carbon;
 use Modules\Common\Models\Interconsulta;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
-use Modules\SIS\Models\FuaAtencion;
-use Modules\SIS\Models\FuaAtencionIns;
-use Modules\SIS\Models\FuaAtencionPro;
-use Modules\SIS\Models\FuaAtencionDia;
+use Modules\SISPRO\Models\FuaAtencion;
 
 class Atencion extends ModelSIGH {
 
@@ -78,6 +75,9 @@ class Atencion extends ModelSIGH {
         'FyHInicioI',
         'FyHFinal',
         'idCondicionMaterna',
+
+        // (new)
+        'IdFuaAtencion',
     ];
 
     protected $casts = [
@@ -111,6 +111,7 @@ class Atencion extends ModelSIGH {
 
         'idSunasaPacienteHistorico' => 'integer',
         'idCondicionMaterna' => 'integer',
+        'IdFuaAtencion' => 'integer',
     ];
 
     protected $appends = [
@@ -200,6 +201,11 @@ class Atencion extends ModelSIGH {
         $this->attributes['IdCuentaAtencion'] = $value;
     }
 
+    public function fuaAtencion()
+    {
+        return $this->hasOne(FuaAtencion::class, 'IdFuaAtencion', 'IdFuaAtencion')->withDefault();
+    }
+
     public function historiaEmergencia()
     {
         return $this->hasOne(HistoriaEmergencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -222,45 +228,6 @@ class Atencion extends ModelSIGH {
     public function motivoEliminarAlta()
     {
         return $this->hasOne(AtencionMotivoEliminarAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
-    }
-
-    public function fuaAtencion()
-    {
-        return $this->hasOne(FuaAtencion::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    public function fuaAtencionDias()
-    {
-        return $this->hasMany(FuaAtencionDia::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    public function fuaAtencionFuas()
-    {
-        return $this->hasOne(FuaAtencionFuas::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    // insumos
-    public function fuaAtencionInss()
-    {
-        return $this->hasMany(FuaAtencionIns::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    // medicamentos
-    public function FuaAtencionMeds()
-    {
-        return $this->hasMany(FuaAtencionMed::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    // Procedimientos
-    public function FuaAtencionPros()
-    {
-        return $this->hasMany(FuaAtencionPro::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    // contexto?
-    public function FuaAtencionSmis()
-    {
-        return $this->hasMany(FuaAtencionSmi::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
 
@@ -469,12 +436,12 @@ class Atencion extends ModelSIGH {
 
     public function servicioIngreso()
     {
-        return $this->belongsTo(Servicio::class, 'IdServicioIngreso', 'IdServicio');
+        return $this->belongsTo(Servicio::class, 'IdServicioIngreso', 'IdServicio')->withDefault();
     }
 
     public function servicioEgreso()
     {
-        return $this->belongsTo(Servicio::class, 'IdServicioEgreso', 'IdServicio');
+        return $this->belongsTo(Servicio::class, 'IdServicioEgreso', 'IdServicio')->withDefault();
     }
 
     // Interconsultas

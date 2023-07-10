@@ -2,12 +2,15 @@
 
 namespace Modules\SISPRO\Http\Controllers;
 
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Modules\SISPRO\Http\Requests\FuaAtencionRequest;
 use Modules\SISPRO\Http\Requests\FuaVerifyCuentaRequest;
+use Modules\SISPRO\Http\Resources\AtencionResource;
 use Modules\SISPRO\Http\Resources\FuaAtencionResource;
 use Modules\SISPRO\Http\Resources\FuaAtencionShowResource;
 use Modules\SISPRO\Models\AtencionTmp;
@@ -18,75 +21,106 @@ class FuaAtencionController extends Controller
     public function index(Request $request)
     {
         $validator = Validator::make($request->all(), [
-
+            'IdTipoServicio' => 'required|integer',
         ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $data = FuaAtencion::query()
-        ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($q) use($request) {
-            return $q->whereHas('Atencion', function($q) use($request) {
-                return $q->where('IdCuentaAtencion', $request->BuscarTexto);
-            });
+        $data = Atencion::with([
+            'ServicioIngreso',
+            'Paciente',
+            'FuaAtencion.FuaResumen'
+        ])
+        ->where('IdFuenteFinanciamiento', FuenteFinanciamiento::SIS)
+        ->where('IdTipoServicio', $request->IdTipoServicio)
+        ->when($request->IdServicio, function($q) use($request) {
+            return $q->where('IdServicioIngreso', $request->IdServicio);
         })
-        ->when($request->BuscarPor=='NroDocumento' && $request->BuscarTexto, function($q) use($request) {
-            return $q->where('NumeroDocumento', $request->BuscarTexto);
+        ->when($request->Fecha, function($q) use($request) {
+            return $q->whereDate('FechaIngreso', $request->Fecha);
         })
-        ->when($request->BuscarPor=='NroHistoria' && $request->BuscarTexto, function($q) use($request) {
-            return $q->where('NumeroHistoria', $request->BuscarTexto);
-        })
-        ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function($query) use($request){
-            return $query->whereHas('Atencion.Paciente', function($query) use($request){
-                $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
-                return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
-            });
-        })
-        ->paginate($request->itemsPerPage?? 10);
+        ->whereNotNull('FechaEgreso')
+        // ->orderBy('HoraIngreso', 'desc')
+        ->orderBy('FechaIngreso', 'desc')
+        ->paginate($request->itemsPerPage?? 10)
+        ;
 
-        return FuaAtencionResource::collection($data);
+        return AtencionResource::collection($data);
+
+        // $data = FuaAtencion::query()
+        // ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($q) use($request) {
+        //     return $q->whereHas('Atencion', function($q) use($request) {
+        //         return $q->where('IdCuentaAtencion', $request->BuscarTexto);
+        //     });
+        // })
+        // ->when($request->BuscarPor=='NroDocumento' && $request->BuscarTexto, function($q) use($request) {
+        //     return $q->where('NumeroDocumento', $request->BuscarTexto);
+        // })
+        // ->when($request->BuscarPor=='NroHistoria' && $request->BuscarTexto, function($q) use($request) {
+        //     return $q->where('NumeroHistoria', $request->BuscarTexto);
+        // })
+        // ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function($query) use($request){
+        //     return $query->whereHas('Atencion.Paciente', function($query) use($request){
+        //         $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
+        //         return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
+        //     });
+        // })
+        // ->paginate($request->itemsPerPage?? 10);
+        // return FuaAtencionResource::collection($data);
     }
 
     public function store(FuaAtencionRequest $request)
     {
-        DB::beginTransaction();
+        DB::connection('sispro')->beginTransaction();
         try {
             $fuaAtencion = (new FuaAtencion())->saveData($request);
-            // return new FuaAtencionResource($fuaAtencion);
-            DB::commit();
-            return new FuaAtencionResource($fuaAtencion);
+            $atenciones = Atencion::whereIn('IdCuentaAtencion', $fuaAtencion->IdCuentas)->get();
+            // return AtencionResource::collection($atenciones);
+            DB::connection('sispro')->commit();
+            return AtencionResource::collection($atenciones);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sispro')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
+    // public function update(FuaAtencionRequest $request, FuaAtencion $fuaAtencion)
     public function update(FuaAtencionRequest $request, FuaAtencion $fuaAtencion)
     {
-        DB::beginTransaction();
+        DB::connection('sispro')->beginTransaction();
         try {
             $fuaAtencion->saveData($request);
             // return new FuaAtencionResource($fuaAtencion);
-            DB::commit();
+            DB::connection('sispro')->commit();
             return new FuaAtencionResource($fuaAtencion);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sispro')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
     public function show(FuaAtencion $fuaAtencion )
     {
+        $fuaAtencion->load([
+            'FuaAtencionMedicamentos.Producto',
+            'FuaAtencionInsumos.Producto',
+            'FuaAtencionProcedimientos.Producto',
+            'FuaAtencionDiagnosticos.Diagnostico',
+            'FuaAtencionSmis',
+        ]);
+
         return new FuaAtencionShowResource($fuaAtencion);
     }
 
     public function destroy(FuaAtencion $fuaAtencion)
     {
-        DB::connection()->beginTransaction();
+        DB::connection('sispro')->beginTransaction();
         try {
             $deleted = $fuaAtencion->deleteData();
             // return response()->json([ 'deleted' => $deleted ]);
-            DB::connection()->commit();
+            DB::connection('sispro')->commit();
             return response()->json([ 'deleted' => $deleted ]);
         } catch (\Exception $e) {
-            DB::connection()->rollBack();
+            DB::connection('sispro')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
@@ -107,9 +141,9 @@ class FuaAtencionController extends Controller
         ]);
     }
 
-    public function verifyCuenta(FuaVerifyCuentaRequest $request)
+    public function buildData(Request $request)
     {
-        $atencion = AtencionTmp::where('IdCuentaAtencion', $request->IdCuenta)
+        $atencion = AtencionTmp::where('IdCuentaAtencion', $request->IdCuentas[0])
         ->with([
             'RecetasFarm.Detalles.Item',
             'RecetasFarm.Detalles.Diagnostico',

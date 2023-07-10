@@ -14,4 +14,9 @@ class Iiee extends ModelSISPRO
         'Codigo',
         'Descripcion',
     ];
+
+    public function getCodigoNombreAttribute()
+    {
+        return $this->Codigo . ' - ' . $this->Descripcion;
+    }
 }

@@ -16,7 +16,7 @@ Route::prefix('sis')->group(function() {
 
     Route::get('common', 'CommonController@index');
 
-    Route::get('fua-atencion/verify/cuenta', 'FuaAtencionController@verifyCuenta');
+    Route::get('fua-atencion/build/data', 'FuaAtencionController@buildData');
     Route::get('fua-atencion/{fuaAtencion}/report', 'FuaAtencionController@report');
 
     // Route::put('fua-atencion', 'FuaAtencionController@generate');

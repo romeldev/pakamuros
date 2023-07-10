@@ -8,15 +8,18 @@ use Illuminate\Http\Request;
 use Modules\SISPRO\Models\FuaAtencion;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\SISPRO\Models\Maestra\DestinoAsegurado;
+use Modules\SISPRO\Models\Maestra\Especialidad;
 use Modules\SISPRO\Models\Maestra\Etnia;
 use Modules\SISPRO\Models\Maestra\GradoIE;
 use Modules\SISPRO\Models\Maestra\LugarAtencion;
 use Modules\SISPRO\Models\Maestra\ModalidadAtencion;
 use Modules\SISPRO\Models\Maestra\NivelIE;
+use Modules\SISPRO\Models\Maestra\OrigenPersonal;
 use Modules\SISPRO\Models\Maestra\Servicio;
 use Modules\SISPRO\Models\Maestra\Sexo;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use Modules\SISPRO\Models\Maestra\TipoDocumento;
+use Modules\SISPRO\Models\Maestra\TipoPersonal;
 use Modules\SISPRO\Models\Maestra\TurnoIE;
 
 class CommonController extends Controller
@@ -33,7 +36,8 @@ class CommonController extends Controller
 
     public function getMetaFuaAtencionForm($request)
     {
-        $data['personalAtencionOptions'] = FuaAtencion::personalAtiendeOptions();
+        // $data['personalAtencionOptions'] = FuaAtencion::personalAtiendeOptions();
+        $data['personalAtencionOptions'] = OrigenPersonal::displaySelect();
 
         $data['lugaresAtencion'] = LugarAtencion::displaySelect();
 
@@ -57,6 +61,9 @@ class CommonController extends Controller
         $data['IEGrados'] = GradoIE::displaySelect();
         $data['IETurnos'] = TurnoIE::displaySelect();
         $data['mServicios'] = Servicio::displaySelect();
+
+        $data['tiposPersonal'] = TipoPersonal::displaySelect();
+        $data['especialidades'] = Especialidad::displaySelect();
 
         return response()->json($data);
     }

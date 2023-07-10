@@ -12,6 +12,7 @@ use Modules\SISPRO\Models\FuaAtencionDiagnostico;
 use Modules\SISPRO\Models\FuaAtencionMedicamento;
 use Modules\SISPRO\Models\FuaAtencionProcedimiento;
 use Modules\SISPRO\Models\Maestra\Sexo;
+use Modules\SISPRO\Models\Maestra\TipoDocumento;
 
 // usado para realizar los calculos par el fua
 class AtencionTmp extends Atencion {
@@ -91,7 +92,6 @@ class AtencionTmp extends Atencion {
 
     public function calDiagnosticos()
     {
-
         if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
             // seleccionar diagnosticos usados con recetas
             $this->atencionDiagnosticos->load('Diagnostico');
@@ -103,6 +103,59 @@ class AtencionTmp extends Atencion {
             // Agrupar por el atributo CodigoDX
             $grupos = $evolucionDiagnosticos->unique('IdDiagnostico')->values();
             return $grupos;
+        }
+    }
+
+    public function calSmis()
+    {
+        if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            // dd('obtener los signos vitales', $this->TriajeCe->toArray());
+
+            // Peso, Talla, Presion
+            $data = [];
+
+            if($this->TriajeCe->TriajePeso){
+                $data[] = [
+                    'Codigo' => '003',
+                    'Resultado' => $this->TriajeCe->TriajePeso,
+                ];
+            }
+
+            if($this->TriajeCe->TriajeTalla){
+                $data[] = [
+                    'Codigo' => '004',
+                    'Resultado' => $this->TriajeCe->TriajeTalla,
+                ];
+            }
+
+            if($this->TriajeCe->TriajePresion){
+                $parts = explode('/', $this->TriajeCe->TriajePresion);
+                $data[] = [
+                    'Codigo' => '901',
+                    'Resultado' => $parts[0]?? null
+                ];
+                $data[] = [
+                    'Codigo' => '301',
+                    'Resultado' => $parts[1]?? null
+                ];
+            }
+
+            return collect($data);
+        }
+
+        if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            dd('calSmis - emergencia');
+        }
+    }
+
+    public function medicoResponsable()
+    {
+        if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            return $this->medicoIngreso;
+        }
+
+        if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            dd('calIdResponsable - emergencia');
         }
     }
 
@@ -153,7 +206,7 @@ class AtencionTmp extends Atencion {
         $fuaAtencion->AfiliacionNroFormato = $this->DatosAdicionales->sisFiliacion->AfiliacionNroFormato;
         $fuaAtencion->IdSiasis = $this->DatosAdicionales->sisFiliacion->idSiasis;
         // Datos de la atencion
-        $fuaAtencion->IdAtencion = $this->IdAtencion;
+        $fuaAtencion->IdCuentas = request()->IdCuentas;
 
         $fuaAtencion->FechaAtencion = $this->FechaHoraIngreso->format('Y-m-d\TH:i');
         $fuaAtencion->CodigoUps = $this->ServicioIngreso->codigoServicioRenaes;
@@ -234,7 +287,36 @@ class AtencionTmp extends Atencion {
         });
         $fuaAtencion->setRelation('FuaAtencionProcedimientos', $fuaAtencionProcedimientos);
 
+
+        $medicoResponsable = $this->medicoResponsable();
+        $fuaResponsable = new FuaResponsable();
+        if($medicoResponsable){
+            $empleado = $medicoResponsable->Empleado;
+            $fuaResponsable->IdEmpleado = $empleado->IdEmpleado;
+            $fuaResponsable->IdTipoDocumento = $empleado->TipoDocumento->CodigoSIS;
+            $fuaResponsable->NumeroDocumento = trim($empleado->DNI);
+            $fuaResponsable->IdTipoPersonal = null;
+            $fuaResponsable->IdEspecialidad = null;
+            $fuaResponsable->EsEgresado = 0; // 0=Egresado, 1=No Egresado
+            $fuaResponsable->Colegiatura = $medicoResponsable->Colegiatura;
+            $fuaResponsable->Rne = $medicoResponsable->rne;
+        }
+        $fuaAtencion->setRelation('FuaResponsable', $fuaResponsable);
+
+
+       // Procedimientos
+        $fuaAtencionSmis = $this->calSmis()->map(function($detalle){
+            $x = new FuaAtencionSmi([
+                'Codigo' => $detalle['Codigo'],
+                'Resultado' => $detalle['Resultado'],
+            ]);
+            return $x;
+        });
+        $fuaAtencion->setRelation('FuaAtencionSmis', $fuaAtencionSmis);
+
         return $fuaAtencion;
     }
+
+
 
 }

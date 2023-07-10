@@ -38,7 +38,7 @@
                                         hide-details="auto"
                                         :error="form.errors.has('CodigoOfertaFlexible')"
                                         :error-messages="form.errors.get('CodigoOfertaFlexible')"
-                                        :disabled="form.PersonalAtiende!=3"
+                                        :disabled="form.PersonalAtiende!=4"
                                     ></v-text-field>
                                 </v-col>
 
@@ -87,7 +87,7 @@
                                 <v-col cols="12">
                                     <v-select dense outlined
                                         :items="meta.tiposAtencion"
-                                        label="Atencion"
+                                        label="Tipo de Atencion"
                                         v-model="form.IdTipoAtencion"
                                         hide-details="auto"
                                         :error="form.errors.has('IdTipoAtencion')"
@@ -301,7 +301,7 @@
                         <v-col cols="12">
                             <v-select dense outlined
                                 :items="meta.modalidadesAtencion"
-                                label="Prestacion"
+                                label="Modalidad Atencion"
                                 v-model="form.IdModalidadAtencion"
                                 hide-details="auto"
                                 :error="form.errors.has('IdModalidadAtencion')"
@@ -361,7 +361,7 @@
                         <v-col cols="12">
                             <v-text-field dense outlined
                                 type="date"
-                                label="F.Alta Admin."
+                                label="F.Corte Admin."
                                 v-model="form.FechaCorteAdmin"
                                 hide-details="auto"
                                 :error="form.errors.has('FechaCorteAdmin')"
@@ -425,14 +425,25 @@
             </v-card>
         </v-col>
 
+        <v-col cols="12">
+            <FuaResponsable :form="form" :meta="meta" />
+        </v-col>
+
     </v-row>
 </template>
 
 <script>
+
+import FuaResponsable from './FuaResponsable.vue'
+
 export default {
     props: {
         form: { type: Object },
         meta: { type: Object },
+    },
+
+    components: {
+        FuaResponsable
     },
 
     data() {

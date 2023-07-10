@@ -4,16 +4,42 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
-            <v-btn small rounded class="primary" @click="clickCrud('create')">
+            <!-- <v-btn small rounded class="primary" @click="clickCrud('create')">
                 <v-icon>mdi-plus</v-icon>
                 Nuevo
-            </v-btn>
+            </v-btn> -->
         </v-card-title>
 
         <v-card-text class="pa-0">
             <v-row class="pa-3 mb-3">
+                <!-- IdTipoServicio -->
+                <v-col cols="12" sm="6" md="2">
+                    <v-select dense outlined
+                        :items="tiposServicios"
+                        label="Tipo Servicio"
+                        v-model="form.IdTipoServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdTipoServicio')"
+                        :error-messages="form.errors.get('IdTipoServicio')"
+                        @change="changeTipoServicio"
+                    ></v-select>
+                </v-col>
+
+                <!-- IdServicio -->
+                <v-col cols="12" sm="6" md="3">
+                    <v-autocomplete dense outlined clearable
+                        :items="serviciosPorTipo"
+                        label="Servicio"
+                        v-model="form.IdServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdServicio')"
+                        :error-messages="form.errors.get('IdServicio')"
+                        @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
+
                 <!-- Fecha -->
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="6" md="3">
                     <v-text-field dense clearable outlined
                         type="date"
                         label="Fecha"
@@ -21,6 +47,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Fecha')"
                         :error-messages="form.errors.get('Fecha')"
+                        @keypress.enter="getData()"
                     ></v-text-field>
                 </v-col>
 
@@ -35,6 +62,8 @@
                         :error-messages="form.errors.get('BuscarTexto')"
                         @search="getData()"
                         class="input-prepend"
+                        append-outer-icon="mdi-magnify"
+                        @click:append-outer="getData()"
                     >
                         <template #prepend>
                             <div style="width: 150px;">
@@ -45,7 +74,6 @@
                                     hide-details="auto"
                                     :error="form.errors.has('BuscarPor')"
                                     :error-messages="form.errors.get('BuscarPor')"
-                                    @search="getData()"
                                 ></v-select>
                             </div>
                         </template>
@@ -66,10 +94,16 @@
                 <template v-slot:[`item.FechaAtencion`]="{ item }" >
                     {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
                 </template>
-
-                <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
-                    <v-icon color="green" v-if="item.LlegoAlServicio" small title="Confirmado">mdi-check</v-icon>
-                    <v-icon color="error" v-else small title="Pendiente">mdi-clock-outline</v-icon>
+                <template v-slot:[`item.ApellidosNombres`]="{ item }" >
+                    {{ `${item.ApellidosNombres}  (H: ${item.NroHistoria})` }}
+                </template>
+                <template v-slot:[`item.Fua`]="{ item }" >
+                    <v-btn rounded x-small outlined v-if="item.Fua.Numero==null" @click="clickCrud('create', item)">
+                        Generar
+                    </v-btn>
+                    <v-btn rounded x-small outlined color="info" v-else @click="clickCrud('show', item)">
+                        {{ item.Fua.Numero }}
+                    </v-btn>
                 </template>
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-menu offset-y>
@@ -149,7 +183,9 @@ export default {
             form: new Form({
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
-                IdServicio: null,
+                IdTipoServicio: 1, // ConsultaExterna
+                IdServicio: 160, // CE CIRUGIA GENERAL 1 HGJ
+                Fecha: null,
                 page: 1,
                 itemsPerPage: 10,
             }),
@@ -162,31 +198,38 @@ export default {
             ],
 
             headers: [
-                { text: 'ID', value: 'IdFuaAtencion' },
-                { text: 'Formato', value: 'NroFormato' },
-                { text: 'Historia', value: 'NroHistoria' },
+                { text: 'F.Atencion', value: 'FechaAtencion', width: 160 },
+                { text: 'Cuenta', value: 'IdCuenta', width: 120 },
+                { text: 'Documento', value: 'NroDocumento', width: 120 },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Documento', value: 'NroDocumento' },
-                { text: 'Cuenta', value: 'IdCuenta' },
-                { text: 'F.Atencion(FUA)', value: 'FechaAtencion' },
-                { text: '', value: 'actions', align: 'center' },
+                { text: 'Servicio', value: 'Servicio' },
+                { text: 'FUA', value: 'Fua', width: 180, align: 'center' },
+                // { text: '', value: 'actions', align: 'center' },
             ],
 
             items: [],
             totalItems: 0,
 
-            meta: { servicios: [] },
-
             options: {
                 page: 1,
             },
             totalItems: 0,
+
+            tiposServicios: [
+                { value: 1, text: 'Consulta Externa' },
+                { value: 2, text: 'Emergencia' },
+                { value: 3, text: 'Hospitalizacion' },
+            ]
         }
     },
 
     computed: {
         ...mapState({
             servicios: state => state.repo.maestras.servicios,
+
+            serviciosPorTipo() {
+                return this.servicios.filter(servicio => servicio.IdTipoServicio == this.form.IdTipoServicio)
+            }
         }),
 
         serviciosEmergencia() {
@@ -199,6 +242,11 @@ export default {
     },
 
     methods: {
+
+        changeTipoServicio() {
+            this.form.IdServicio = null
+            this.getData()
+        },
 
         clickCrud(action='create', item=null, index=null){
             this.$emit('click:crud', {action, item, index})

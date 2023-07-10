@@ -1,8 +1,5 @@
 <template>
     <div class="mt-3">
-        <FuaVerifyCuenta ref="FuaVerifyCuenta"
-            @verified="handleVerified($event)"
-        />
         <FuaAtencionForm ref="FuaAtencionForm"
             @submited="$refs.FuaAtencionList.updateItem($event)"
         />
@@ -15,12 +12,10 @@
 <script>
 import FuaAtencionList from '../components/Fua/FuaAtencionList.vue'
 import FuaAtencionForm from '../components/Fua/FuaAtencionForm.vue'
-import FuaVerifyCuenta from '../components/Fua/FuaVerifyCuenta.vue'
 export default {
     components: {
         FuaAtencionList,
         FuaAtencionForm,
-        FuaVerifyCuenta,
     },
 
     data() {
@@ -39,11 +34,7 @@ export default {
 
     methods: {
         handleClickCrud({action , item}){
-            if(action=='create'){
-                this.$refs.FuaVerifyCuenta.open()
-            }else{
-                this.$refs.FuaAtencionForm.open({action, item})
-            }
+            this.$refs.FuaAtencionForm.open({action, item})
         },
 
         handleVerified(data) {

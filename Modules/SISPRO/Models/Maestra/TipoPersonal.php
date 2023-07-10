@@ -15,4 +15,14 @@ class TipoPersonal extends ModelSISPRO
     protected $fillable = [
         'Descripcion'
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdTipoPersonal,
+                'text'  => $item->Descripcion,
+            ];
+        });
+    }
 }

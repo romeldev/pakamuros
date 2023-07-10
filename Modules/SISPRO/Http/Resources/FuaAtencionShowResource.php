@@ -20,15 +20,17 @@ class FuaAtencionShowResource extends JsonResource
             'FuaLote' => $this->FuaLote,
             'FuaNumero' => $this->FuaNumero,
 
-            'IdAtencion' => $this->IdAtencion,
+            'IdCuentas' => $this->IdCuentas,
             'IpressRenaes' => $this->IpressRenaes,
             'IpressNombre' => $this->Ipress->Nombre,
 
             // Colegio
+            'IE' => $this->Iiee->CodigoNombre,
             'CodigoIE' => $this->CodigoIE,
             'IdNivelIE' => $this->IdNivelIE,
             'IdGradoIE' => $this->IdGradoIE,
             'SeccionIE' => $this->SeccionIE,
+            'IdTurnoIE' => $this->IdTurnoIE,
 
             // Personal que atiende
             'PersonalAtiende' => $this->PersonalAtiende,
@@ -134,6 +136,41 @@ class FuaAtencionShowResource extends JsonResource
                 ];
             }),
 
+            
+
+            'Responsable' =>  [
+                'IdEmpleado' => $this->FuaResponsable->IdEmpleado,
+                'IdTipoDocumento' => $this->FuaResponsable->IdTipoDocumento,
+                'NumeroDocumento' => $this->FuaResponsable->NumeroDocumento,
+                'IdTipoPersonal' => $this->FuaResponsable->IdTipoPersonal,
+                'IdEspecialidad' => $this->FuaResponsable->IdEspecialidad,
+                'EsEgresado' => $this->FuaResponsable->EsEgresado,
+                'Colegiatura' => $this->FuaResponsable->Colegiatura,
+                'Rne' => $this->FuaResponsable->Rne,
+                'ApellidosNombres' => $this->FuaResponsable->Empleado->ApellidosNombres,
+            ],
+
+
+            'Smis' => $this->buidlSmiVariables($this->FuaAtencionSmis),
+     
+
         ];
+    }
+
+    public function buidlSmiVariables($items)
+    {
+        $variables = [];
+        foreach($items as $item){
+            if($item->Codigo=='901' || $item->Codigo=='301'){
+                $item901 = $items->firstWhere('Codigo', '901');
+                $item301 = $items->firstWhere('Codigo', '301');
+                $variables['Actividad_901301'] = $item901->Resultado.'/'.$item301->Resultado;
+
+            }else{
+                $variables['Actividad_'.$item->Codigo] = $item->Resultado;
+            }
+        }
+
+        return $variables;
     }
 }

@@ -36,14 +36,25 @@ class FuaAtencionInsumo extends ModelSISPRO {
 
     public function getTramaAttribute()
     {
-        $data = [
-            $this->IdFuaAtencion,
-            $this->Codigo,
-            $this->NumeroDx,
-            $this->CantidadPrescrita,
-            $this->CantidadEntregada,
-        ];
+        $trama = new GeneradorTrama('Insumos');
 
-        return implode('|', $data);
+        // 1. Id de la atención a la que pertenece
+        $trama->setValue(1, $this->IdFuaAtencion);
+
+        // 2. Código del insumo
+        $trama->setValue(2, $this->Codigo);
+
+        // 3. Correlativo del diagnóstico al que pertenece
+        $trama->setValue(3, $this->NumeroDx);
+
+        // 4. Cantidad prescrita
+        $trama->setValue(4, $this->CantidadPrescrita);
+
+        // 5. Cantidad entregada
+        $trama->setValue(5, $this->CantidadEntregada);
+
+        $parts = $trama->getParts();
+
+        return implode('|', $parts);
     }
 }

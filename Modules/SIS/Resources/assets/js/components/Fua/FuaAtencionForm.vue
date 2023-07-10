@@ -4,6 +4,10 @@
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
+
+                <span class="ml-3">
+                    CUENTA: {{form.IdCuentas.join('-')}}
+                </span>
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -250,6 +254,7 @@ export default {
                 IdNivelIE: null,
                 IdGradoIE: null,
                 SeccionIE: null,
+                IdTurnoIE: null,
 
                 // Personal que atiende
                 PersonalAtiende: null,
@@ -283,7 +288,7 @@ export default {
                 IdSiasis: null,
 
                 // Datos de la atencion
-                IdAtencion: null,
+                IdCuentas: [],
                 FechaAtencion: null,
                 CodigoUps: null,
                 CodigoAutorizacion: null,
@@ -305,6 +310,21 @@ export default {
                 DestinoRefRenaes: null,
                 DestinoRefNumero: null,
                 DestinoRef: null,
+
+
+                Responsable: {
+                    IdEmpleado: null,
+                    IdTipoDocumento: null,
+                    NumeroDocumento: null,
+                    IdTipoPersonal: null,
+                    IdEspecialidad: null,
+                    EsEgresado: null,
+                    Colegiatura: null,
+                    Rne: null,
+                    ApellidosNombres: null,
+                },
+
+                Smis: {}
             }),
 
             meta: {
@@ -322,6 +342,9 @@ export default {
                 modalidadesAtencion: [],
                 destinosAsegurado: [],
                 mServicios: [],
+
+                tiposPersonal: [],
+                especialidades: [],
             },
             loadingMeta: false,
             loadedMeda: false,
@@ -355,7 +378,7 @@ export default {
             if(!this.loadedMeta) this.getMeta()
 
             if(action=='create'){
-                this.form.fill(payload)
+                this.buildItem(item.IdCuenta)
             }else {
                 this.getItem(item.IdFuaAtencion)
             }
@@ -386,13 +409,14 @@ export default {
             }
         },
 
-        async getItem(IdFuaAtencion) {
+        async buildItem(IdCuenta){
             try {
                 this.loading = true
-                const {data} = await axios.get(`${this.apiResource}/${IdFuaAtencion}`)
-                data.data.FechaNacimiento = this.$moment(data.data.FechaNacimiento).format('YYYY-MM-DD')
-                data.data.FechaAtencion = this.$moment(data.data.FechaAtencion).format('YYYY-MM-DDTHH:mm')
-                this.form.fill(data.data)
+                const params = { 
+                    IdCuentas: [IdCuenta]
+                }
+                const {data} = await this.form.get(`/sis/fua-atencion/build/data`, {params})
+                this.fillItem(data.data)
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos de la atencion')
@@ -401,22 +425,26 @@ export default {
             }
         },
 
-        // async onSubmit() {
-        //     try {
-        //         this.saving = true
-        //         this.form.clear()
-        //         const method = 'POST'
-        //         const url = `${this.apiResource}`
-        //         const { data } = await this.form.submit(method, url)
-        //         // return
-        //         this.form.fill(data.data)
-        //         this.$toast('success', 'Datos guardados!')
-        //     } catch (error) {
-        //         this.$toast('error', error.message)
-        //     } finally {
-        //         this.saving = false
-        //     }
-        // },
+        async getItem(IdFuaAtencion) {
+            try {
+                this.loading = true
+                const {data} = await axios.get(`${this.apiResource}/${IdFuaAtencion}`)
+                this.fillItem(data.data)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los datos de la atencion')
+            } finally {
+                this.loading = false
+            }
+        },
+
+        fillItem(data){
+            data.FechaNacimiento = this.$moment(data.FechaNacimiento).format('YYYY-MM-DD')
+            data.FechaAtencion = this.$moment(data.FechaAtencion).format('YYYY-MM-DDTHH:mm')
+            data.FechaParto = data.FechaParto? this.$moment(data.FechaParto).format('YYYY-MM-DD'): null
+            data.FechaCorteAdmin = data.FechaCorteAdmin? this.$moment(data.FechaCorteAdmin).format('YYYY-MM-DD'): null
+            this.form.fill(data)
+        },
 
         async onSubmit() {
             try {
@@ -439,6 +467,9 @@ export default {
                 }
                 this.close()
             } catch (error) {
+
+                if(this.form.errors.has('NoTieneConsumos'))  this.$toast('error', 'No tiene consumos registrados (Medicamentos, Insumos, Procedimientos)');
+
                 if(error.response && error.response.status == 422){
                     if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))
                 }else {

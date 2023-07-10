@@ -3,7 +3,8 @@
 namespace Modules\SISPRO\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Modules\SISPRO\Models\FuaAtencion;
+use Modules\SISPRO\Models\Maestra\OrigenPersonal;
+use Modules\SISPRO\Models\Maestra\TipoAtencion;
 
 class FuaAtencionRequest extends FormRequest
 {
@@ -23,18 +24,12 @@ class FuaAtencionRequest extends FormRequest
     public function rules()
     {
         $rules = [
-
-
-            // 'Diagnosticos' => 'required|array|min:1',
             'IpressRenaes' => 'required',
 
             // Personal que atiende
             'PersonalAtiende' => 'required',
-            'CodigoOfertaFlexible' => 'required_if:PersonalAtiende,' . FuaAtencion::PA_OFERTAFLEX . '|nullable',
             'IdLugarAtencion' => 'required',
             'IdTipoAtencion' => 'required',
-            'OrigenRefRenaes' => 'nullable',
-            'OrigenRefNumero' => 'required_with:OrigenRefRenaes',
 
             // Datos del asegurado/Usuario
             'IdTipoDocumento' => 'required',
@@ -49,7 +44,6 @@ class FuaAtencionRequest extends FormRequest
             'IdEdad' => 'required',
             'Edad' => 'required',
             'IdCondicionMaterna' => 'required',
-            'FechaParto' => 'nullable|date',
             'FechaNacimiento' => 'required|date',
             'FechaFallecimiento' => 'nullable|date',
             'AfiliacionDisa' => 'required',
@@ -58,7 +52,7 @@ class FuaAtencionRequest extends FormRequest
             'IdSiasis' => 'required',
 
             // Datos de la atencion
-            'IdAtencion' => 'required',
+            'IdCuentas' => 'required|array|min:1',
             'FechaAtencion' => 'required|date',
             'CodigoUps' => 'required',
             'CodigoAutorizacion' => 'nullable',
@@ -66,26 +60,61 @@ class FuaAtencionRequest extends FormRequest
 
             // Concepto Prestacional
             'IdModalidadAtencion' => 'required',
-            'CpAutorizacion' => 'nullable',
-            'CpMonto' => 'nullable',
             'CodigoPrestacion' => 'required',
 
             // Hospitalizacion
             'FechaIngresoHos' => 'nullable|date',
             'FechaAltaHos' => 'nullable|date',
-            'FechaCorteAdmin' => 'nullable|date',
+            // 'FechaCorteAdmin' => 'nullable|date',
 
             // Salida
             'IdDestinoAsegurado' => 'required',
-            'DestinoRefRenaes' => 'nullable',
-            'DestinoRefNumero' => 'required_with:DestinoRefRenaes',
 
             // Diagnosticos
             'Diagnosticos' => 'required|array|min:1',
             'Diagnosticos.*.CodigoDx' => 'required',
             'Diagnosticos.*.TipoDPR' => 'required',
             'Diagnosticos.*.TipoIE' => 'required',
+
+            //Responsable
+            'Responsable.IdEmpleado' => 'required',
+            'Responsable.IdTipoDocumento' => 'required',
+            'Responsable.NumeroDocumento' => 'required',
+            'Responsable.IdTipoPersonal' => 'required',
+            // 'Responsable.IdEspecialidad' => 'required',
+            'Responsable.EsEgresado' => 'required',
+            // 'Responsable.Colegiatura' => 'required',
+            // 'Responsable.Rne' => 'required',
         ];
+
+
+        if( $this->PersonalAtiende == OrigenPersonal::ORFERTA_FLEXIBLE){
+            $rules['CodigoOfertaFlexible'] = 'required';
+        }
+
+        if( $this->IdTipoAtencion == TipoAtencion::REFERENCIA){
+            $rules['OrigenRefRenaes'] = 'required';
+            $rules['OrigenRefNumero'] = 'required|digits_between:1,20';
+        }
+
+        if( in_array($this->IdModalidadAtencion, [2,3,6]) ){
+            $rules['CpAutorizacion'] = 'required';
+            $rules['CpMonto'] = ['required', 'regex:/^\d{1,8}(\.\d{1,4})?$/'];
+        }
+
+        if( in_array($this->IdDestinoAsegurado, [3,4,5,6]) ){
+            $rules['DestinoRefRenaes'] = 'required';
+            $rules['DestinoRefNumero'] = 'required|digits_between:1,20';
+        }
+
+        if(in_array($this->IdCondicionMaterna, [1, 2])){
+            $rules['FechaParto'] = 'date';
+        }
+
+        if( $this->IdDestinoAsegurado == 9 ){
+            $rules['FechaCorteAdmin'] = 'required|date';
+        }
+
 
         // TODO: validar que la atencion tenga medicamentos o  procedimientos o ambos
         if(isset($this->Medicamentos[0])){
@@ -121,15 +150,19 @@ class FuaAtencionRequest extends FormRequest
             $rules['SeccionIE'] = 'required';
         }
 
+        if(count($this->Medicamentos)==0 && count($this->Insumos)==0 && count($this->Procedimientos)==0 ){
+            $rules['NoTieneConsumos'] = 'required';
+        }
+
         return $rules;
     }
 
-    public function withValidator($validator)
-    {
-        if( !$validator->fails() ) {
-            $validator->after(function ($validator) {
+    // public function withValidator($validator)
+    // {
+    //     if( !$validator->fails() ) {
+    //         $validator->after(function ($validator) {
 
-            });
-        }
-    }
+    //         });
+    //     }
+    // }
 }

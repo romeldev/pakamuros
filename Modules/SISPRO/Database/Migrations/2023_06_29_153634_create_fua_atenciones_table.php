@@ -15,13 +15,13 @@ class CreateFuaAtencionesTable extends Migration
     {
         Schema::connection('sispro')->create('fua_atenciones', function (Blueprint $table) {
             $table->id('IdFuaAtencion');
+            $table->foreignId('IdResumen')->nullable();
 
             $table->string('FuaDisa');
             $table->string('FuaLote');
             $table->string('FuaNumero');
 
-
-            $table->foreignId('IdAtencion')->nullable();
+            $table->json('IdCuentas')->nullable();
             $table->string('IpressRenaes');
 
             // Colegio
@@ -82,6 +82,8 @@ class CreateFuaAtencionesTable extends Migration
             $table->string('IdDestinoAsegurado')->nullable();
             $table->string('DestinoRefRenaes')->nullable();
             $table->string('DestinoRefNumero')->nullable();
+
+            $table->text('Observaciones')->nullable();
         });
     }
 

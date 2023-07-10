@@ -53,14 +53,25 @@ class FuaAtencionDiagnostico extends ModelSISPRO {
 
     public function getTramaAttribute()
     {
-        $data = [
-            $this->IdFuaAtencion,
-            $this->CodigoDx,
-            $this->NumeroDx,
-            $this->TipoIE,
-            $this->TipoDPR,
-        ];
+        $trama = new GeneradorTrama('Diagnosticos');
 
-        return implode('|', $data);
+        // 1. Id de la atención a la que pertenece
+        $trama->setValue(1, $this->IdFuaAtencion);
+
+        // 2. Código del diagnóstico
+        $trama->setValue(2, $this->CodigoDx);
+
+        // 3. Número correlativo del diagnóstico
+        $trama->setValue(3, $this->NumeroDx);
+
+        // 4. Tipo según el movimiento
+        $trama->setValue(4, $this->TipoIE);
+
+        // 5. Tipo de diagnóstico
+        $trama->setValue(5, $this->TipoDPR);
+
+        $parts = $trama->getParts();
+
+        return implode('|', $parts);
     }
 }

@@ -18,7 +18,7 @@ use App\SIGH\Models\Facturacion\ServicioDespacho;
 use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
 use App\SIGH\Models\Facturacion\ServicioPago;
 use App\SIGH\Models\Maestra\EstadoCuenta;
-
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Models\SIS\SISFuaAtencion;
 
@@ -31,22 +31,44 @@ use ZipArchive;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
 use Modules\SISPRO\Models\FuaAtencion;
+use Modules\SISPRO\Models\GeneradorTrama;
+use Modules\SISPRO\Models\Maestra\DiccionarioTrama;
 
 class TestController extends Controller
 {
+
     public function index(Request $request)
     {
+        // $this->consultaAtencionesFull();
 
         if($request->action=='decode'){
             $this->decode();
             return;
         }
 
-        $fuaAtencion = FuaAtencion::first();
+        $fuaResumen = FuaResumen::generate('2023', '07', [18, 19]);
 
-        dd($fuaAtencion->trama);
-        // $this->decode();
-        // $this->generaZip();
+        
+    }
+
+    public function consultaAtencionesFull()
+    {
+        // Consultar una atencion de consulta extyerna que tenga recetas de farmacia y estudios
+        $atenciones = Atencion::where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
+        ->where('idFuenteFinanciamiento', FuenteFinanciamiento::SIS)
+        ->whereHas('AtencionDiagnosticos')
+        ->has('RecetasFarm.Detalles', '>', 2)
+        ->has('RecetasServ.Detalles', '>', 2)
+        ->with([
+            'AtencionDiagnosticos.Diagnostico',
+            'RecetasFarm.Detalles.Item',
+            'RecetasServ.Detalles.Item',
+        ])
+        ->limit(10)
+        ->get()
+        ;
+
+        dd($atenciones->toArray());
     }
 
     public function generaZip()
@@ -123,7 +145,15 @@ class TestController extends Controller
         $atenciones = file_get_contents('C:\fake-sis-zip\0000421020230700002\ATENCION.TXT');
         $atenciones = explode("\n", trim($atenciones));
 
+
+        $trama = new GeneradorTrama('Atencion');
+
         foreach ($atenciones as $atencion) {
+
+            $struct = $trama->decode($atencion);
+
+            dd($trama->print());
+
             $parts = explode('|', $atencion);
             dd($parts);
         }

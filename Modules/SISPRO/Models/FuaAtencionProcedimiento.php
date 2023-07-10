@@ -42,19 +42,43 @@ class FuaAtencionProcedimiento extends ModelSISPRO {
 
     public function getTramaAttribute()
     {
-        $data = [
-            $this->IdFuaAtencion,
-            $this->Codigo,
-            $this->CodigoCPMS,
-            $this->NumeroDx,
-            $this->CantidadPrescrita,
-            $this->CantidadEjecutada,
-            $this->Resultado,
-            $this->IdTipoDocProf,
-            $this->NroDocProf,
-            null
-        ];
+        $trama = new GeneradorTrama('Procedimientos');
 
-        return implode('|', $data);
+        // 1. Id de la atención a la que pertenece
+        $trama->setValue(1, $this->IdFuaAtencion);
+
+        // 2. Código CPT del procedimiento
+        $trama->setValue(2, $this->Codigo);
+
+        // 3. Código CPMS del procedimiento
+        $trama->setValue(3, $this->NumeroDx);
+
+        // 4. Correlativo del diagnóstico al que pertenece
+        $trama->setValue(4, $this->CantidadPrescrita);
+
+        // 5. Cantidad prescrita
+        $trama->setValue(5, $this->CantidadEntregada);
+
+        // 6. Cantidad entregada
+        $trama->setValue(6, $this->CantidadEjecutada);
+
+        // 7. Resultado del procedimiento
+        $trama->setValue(7, $this->Resultado);
+
+        // 8. Tipo de documento del profesional que realiza el procedimiento
+        $trama->setValue(8, $this->IdTipoDocProf);
+
+        // 9. Numero de documento del profesional que realiza el procedimiento
+        $trama->setValue(9, $this->NroDocProf);
+
+        // 10. Tipo de personal del salud
+        $trama->setValue(10, null);
+
+        // 11. Especialidad del profesional
+        $trama->setValue(11, null);
+
+        $parts = $trama->getParts();
+
+        return implode('|', $parts);
     }
 }

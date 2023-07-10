@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateFuaResumenDetallesTable extends Migration
+class CreateFuaAtencionesSmiTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,10 @@ class CreateFuaResumenDetallesTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sispro')->create('fua_resumen_detalles', function (Blueprint $table) {
-            $table->foreignId('IdResumen')->constrained('fua_resumenes', 'IdResumen');
+        Schema::connection('sispro')->create('fua_atenciones_smi', function (Blueprint $table) {
             $table->foreignId('IdFuaAtencion')->constrained('fua_atenciones', 'IdFuaAtencion');
+            $table->string('Codigo');
+            $table->string('Resultado');
         });
     }
 
@@ -26,6 +27,6 @@ class CreateFuaResumenDetallesTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sispro')->dropIfExists('fua_resumen_detalles');
+        Schema::connection('sispro')->dropIfExists('fua_atenciones_smi');
     }
 }
