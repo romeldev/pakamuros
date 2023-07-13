@@ -39,7 +39,8 @@ export default {
         },
         itemsWithIndex() {
             return this.items.map((item, index) => {
-                return { ...item, idx_xyz: index };
+                item.idx_xyz = index;
+                return item;
             });
         },
     },
