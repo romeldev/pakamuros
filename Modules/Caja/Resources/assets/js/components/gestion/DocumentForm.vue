@@ -73,7 +73,7 @@
                                     @click:clear="clearPerson"></v-text-field>
                             </v-col>
                             <v-col cols="6">
-                                <v-text-field v-model="form.RazonSocial" label="Razón Social ó Apellidos y Nombres" dense
+                                <v-text-field v-model="form.RazonSocial" label="Apellidos y Nombres Paciente" dense
                                     :error-messages="form.errors.get('RazonSocial')" hide-details="auto" clearable
                                     background-color="blue lighten-5" :loading="loadingPerson"></v-text-field>
                             </v-col>
