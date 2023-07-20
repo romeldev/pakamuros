@@ -4,7 +4,7 @@ namespace Modules\SIS\Models;
 
 use App\SIGH\Models\Common\ModelEXT;
 
-class FuaAtencionTrama extends ModelEXT {
+class FuaEstadoTrama extends ModelEXT {
 
     protected $table = 'SisFuaEstadosTrama';
 

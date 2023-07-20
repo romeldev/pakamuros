@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\CentroQuirurgico\Http\Controllers;
+namespace Modules\CentroQuirurgico\Http\Controllers\deprecated;
 
 use App\Http\Controllers\Controller;
 use App\Models\DepartamentoHospital;

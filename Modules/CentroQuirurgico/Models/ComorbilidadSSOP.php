@@ -5,7 +5,7 @@ namespace Modules\CentroQuirurgico\Models;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Diagnostico;
 
-class ComorbilidadSolicitudSSOP extends Model
+class ComorbilidadSSOP extends Model
 {
     protected $table = 'cqx_comorbilidad_solicitud_sala_operacion';
     public $timestamps = false;
