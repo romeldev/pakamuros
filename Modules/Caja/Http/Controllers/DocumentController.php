@@ -104,6 +104,9 @@ class DocumentController extends Controller
 
     public function store(ComprobanteStoreRequest $request)
     {
+        if ((float)$request->Total <= 0) {
+            throw new \Exception("No se puede registrar un comprobante con total menor o igual a 0");
+        }
         $serie = $request->NroSerie;
         $nrocomprobante = $request->NroComprobante;
         $comprobante = CajaComprobantePago::whereSerie($serie)->WhereNroDocumento($nrocomprobante)->first();
