@@ -5,7 +5,6 @@ namespace Modules\SISPRO\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\SIGH\Models\Maestra\UpsRenaes;
 use Illuminate\Http\Request;
-use Modules\SISPRO\Models\FuaAtencion;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\SISPRO\Models\Maestra\DestinoAsegurado;
 use Modules\SISPRO\Models\Maestra\Especialidad;
@@ -15,6 +14,7 @@ use Modules\SISPRO\Models\Maestra\LugarAtencion;
 use Modules\SISPRO\Models\Maestra\ModalidadAtencion;
 use Modules\SISPRO\Models\Maestra\NivelIE;
 use Modules\SISPRO\Models\Maestra\OrigenPersonal;
+use Modules\SISPRO\Models\Maestra\PasoSemaforo;
 use Modules\SISPRO\Models\Maestra\Servicio;
 use Modules\SISPRO\Models\Maestra\Sexo;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
@@ -36,7 +36,6 @@ class CommonController extends Controller
 
     public function getMetaFuaAtencionForm($request)
     {
-        // $data['personalAtencionOptions'] = FuaAtencion::personalAtiendeOptions();
         $data['personalAtencionOptions'] = OrigenPersonal::displaySelect();
 
         $data['lugaresAtencion'] = LugarAtencion::displaySelect();
@@ -65,6 +64,12 @@ class CommonController extends Controller
         $data['tiposPersonal'] = TipoPersonal::displaySelect();
         $data['especialidades'] = Especialidad::displaySelect();
 
+        return response()->json($data);
+    }
+
+    public function getMetaConsultaPaquete($request)
+    {
+        $data['pasosSemaforo'] = PasoSemaforo::all();
         return response()->json($data);
     }
 

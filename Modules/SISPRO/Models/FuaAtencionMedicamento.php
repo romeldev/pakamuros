@@ -4,6 +4,7 @@ namespace Modules\SISPRO\Models;
 
 use App\Models\ModelSISPRO;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Modules\SISPRO\Models\Maestra\Diagnostico;
 
 class FuaAtencionMedicamento extends ModelSISPRO {
 
@@ -28,6 +29,11 @@ class FuaAtencionMedicamento extends ModelSISPRO {
     protected $casts = [
         'IdFuaAtencion' => 'integer',
     ];
+
+    public function diagnostico()
+    {
+        return $this->belongsTo(Diagnostico::class, 'CodigoDx', 'Codigo')->withDefault();
+    }
 
     public function producto()
     {

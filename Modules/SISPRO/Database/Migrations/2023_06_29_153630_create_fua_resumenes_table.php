@@ -33,7 +33,6 @@ class CreateFuaResumenesTable extends Migration
             $table->string('VersionEnvio')->nullable();
             $table->integer('IdTipoDocEmisor')->nullable();
             $table->string('NroDocEmisor')->nullable();
-
         });
     }
 

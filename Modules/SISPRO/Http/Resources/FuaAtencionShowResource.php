@@ -122,6 +122,9 @@ class FuaAtencionShowResource extends JsonResource
                     'Resultado' => $detalle->Resultado,
                     'IdTipoDocProf' => $detalle->IdTipoDocProf,
                     'NroDocProf' => $detalle->NroDocProf,
+
+                    'IdTipoPersonal' => $detalle->IdTipoPersonal,
+                    'IdEspecialidad' => $detalle->IdEspecialidad,
                 ];
             }),
 
@@ -135,8 +138,6 @@ class FuaAtencionShowResource extends JsonResource
                     'Descripcion' => $detalle->Diagnostico->Descripcion,
                 ];
             }),
-
-            
 
             'Responsable' =>  [
                 'IdEmpleado' => $this->FuaResponsable->IdEmpleado,

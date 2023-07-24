@@ -2,17 +2,27 @@
 
 namespace Modules\SISPRO\Traits;
 
-use App\SIGH\Models\Maestra\Sexo;
 use Illuminate\Support\Facades\Storage;
 use Modules\SISPRO\Models\FuaAtencion;
 use Modules\SISPRO\Models\Maestra\DestinoAsegurado;
 use Modules\SISPRO\Models\Maestra\LugarAtencion;
+use Modules\SISPRO\Models\Maestra\OrigenPersonal;
+use Modules\SISPRO\Models\Maestra\Sexo;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 trait FuaGenerateExcel
 {
+
+    public function demo() {
+        $spreadsheet = IOFactory::load('C:/laragon/www/FormatoPrueba.xlsx');
+        $hoja1 = $spreadsheet->getSheet(0);
+        $hoja1->setCellValue('FuaDisa', '162');
+        $writer = new Xlsx($spreadsheet);
+        return $writer->save(storage_path('app/public/FUA.xlsx'));
+    }
+
     public function fileExcel()
     {
         return Storage::path("public\FUA-$this->IdFuaAtencion.xlsx");
@@ -20,22 +30,29 @@ trait FuaGenerateExcel
 
     public function generateExcel()
     {
-        $spreadsheet = IOFactory::load('C:/laragon/www/FormatoPrueba.xlsx');
+        $template = base_path('Modules\SISPRO\Resources\views\formatos\FormatoPrueba2.xlsx');
+
+        $spreadsheet = IOFactory::load($template);
 
         $hoja1 = $spreadsheet->getSheet(0);
 
-        $hoja1->setCellValue('NroCuenta', $this->Atencion->IdCuenta);
+        $IdCuenta = $this->IdCuentas[0]?? null;
+
+        $hoja1->setCellValue('NroCuenta', $IdCuenta);
 
         $hoja1->setCellValue('FuaDisa', $this->FuaDisa);
         $hoja1->setCellValue('FuaLote', $this->FuaLote);
         $hoja1->setCellValue('FuaNumero', $this->FuaNumero);
+        $hoja1->setCellValue('FuaDisa2', $this->FuaDisa);
+        $hoja1->setCellValue('FuaLote2', $this->FuaLote);
+        $hoja1->setCellValue('FuaNumero2', $this->FuaNumero);
 
         $hoja1->setCellValue('CodigoIpress', $this->IpressRenaes);
         $hoja1->setCellValue('NombreIpress', $this->Ipress->Nombre);
 
-        $hoja1->setCellValue('DeLaIpress', $this->PersonalAtiende==FuaAtencion::PA_IPRESS? 'X' : null);
-        $hoja1->setCellValue('Itinerante', $this->PersonalAtiende==FuaAtencion::PA_ITINERANTE? 'X' : null);
-        $hoja1->setCellValue('OfertaFlexible', $this->PersonalAtiende==FuaAtencion::PA_OFERTAFLEX? 'X' : null);
+        $hoja1->setCellValue('DeLaIpress', $this->PersonalAtiende==OrigenPersonal::DEL_ESTABLECIMIENTO? 'X' : null);
+        $hoja1->setCellValue('Itinerante', $this->PersonalAtiende==OrigenPersonal::ITINERANTE? 'X' : null);
+        $hoja1->setCellValue('OfertaFlexible', $this->PersonalAtiende==OrigenPersonal::ORFERTA_FLEXIBLE? 'X' : null);
         $hoja1->setCellValue('CodigoOfertaFlexible', $this->CodigoOfertaFlexible?? null);
 
 
@@ -77,7 +94,8 @@ trait FuaGenerateExcel
         $hoja1->setCellValue('FNacAnio', $this->FechaNacimiento->format('Y'));
 
         $hoja1->setCellValue('NroHistoria', $this->NumeroHistoria);
-        $hoja1->setCellValue('Etnia', $this->Etnia->Nombre);
+
+        $hoja1->setCellValue('Etnia', $this->Etnia->Descripcion);
 
         $hoja1->setCellValue('FAteDia', $this->FechaAtencion->format('d'));
         $hoja1->setCellValue('FAteMes', $this->FechaAtencion->format('m'));
@@ -96,31 +114,32 @@ trait FuaGenerateExcel
         $hoja1->setCellValue('DestinoContraRef', $this->IdDestinoAsegurado==DestinoAsegurado::CONTRA_REF? 'X': null);
         $hoja1->setCellValue('DestinoFallecido', $this->IdDestinoAsegurado==DestinoAsegurado::FALLECIDO? 'X': null);
         $hoja1->setCellValue('DestinoCorteAdmin', $this->IdDestinoAsegurado==DestinoAsegurado::CORTE_ADMIN? 'X': null);
-        
 
-        // $hoja1->setCellValue('MedicoDni', $fuaAtencion->FuaMedicoDNI);
-        // $hoja1->setCellValue('MedicoNombre', $fuaAtencion->FuaMedico);
-        // $hoja1->setCellValue('MedicoColegiatura', $fuaAtencion->medicoAtiende->Colegiatura);
-        // $hoja1->setCellValue('PersonaAtiende', $fuaAtencion->FuaPersonalQatiende);
 
+        $responsable = $this->fuaResponsable;
+
+        $hoja1->setCellValue('ResponsableDni', $responsable->NumeroDocumento);
+        $hoja1->setCellValue('ResponsableNombre', $responsable->Empleado->ApellidosNombres);
+        $hoja1->setCellValue('ResponsableColegiatura', $responsable->Colegiatura);
+        $hoja1->setCellValue('ResponsableTipoPersonal', $responsable->IdTipoPersonal);
+        $hoja1->setCellValue('ResponsableEspecialidad', $responsable->Especialidad->Descripcion);
+        $hoja1->setCellValue('ResponsableRne', $responsable->Rne);
+        $hoja1->setCellValue('ResponsableEgresado', $responsable->EsEgresado? 'X': null);
 
         $this->agregarDiagnosticos($this->FuaAtencionDiagnosticos, $hoja1);
-        $this->agreagarInsumos($this->fuaAtencionMedicamentos, $hoja1);
-        $this->agreagarProcedimientos($this->FuaAtencionProcedimientos, $hoja1);
+        $this->agregarMedicamentos($this->FuaAtencionMedicamentos, $hoja1);
+        $this->agregarInsumos($this->FuaAtencionInsumos, $hoja1);
+        $this->agregarProcedimientos($this->FuaAtencionProcedimientos, $hoja1);
 
 
-        // $hoja2 = $spreadsheet->getSheet(1);
-        // $procedimientos = $atencion->FuaAtencionPros;
-        // $insumos = $atencion->FuaAtencionInss;
-        // $this->agreagarInsumos($insumos, $hoja2);
-        // $this->agreagarProcedimientos($procedimientos, $hoja2);
+
 
 
         // Guardar cambios en el archivo
         $writer = new Xlsx($spreadsheet);
         // $writer->save( __DIR__. '\\MiFua.xlsx');
 
-        $path = storage_path("app/public/FUA-$this->IdFuaAtencion.xlsx");
+        $path = storage_path("app/sis/fuas/FUA-$this->IdFuaAtencion.xlsx");
 
         $writer->save($path);
         return $path;
@@ -133,26 +152,26 @@ trait FuaGenerateExcel
         $inicioFila = $inicioDx->getRow();
         $fila = $inicioFila + 2;
         foreach ($items as $key => $dx) {
-            $hoja->setCellValue('B'.$fila, $key+1);
-            $hoja->setCellValue('D'.$fila, $dx->Diagnostico->Descripcion);
+            $hoja->setCellValue('A'.$fila, $key+1);
+            $hoja->setCellValue('C'.$fila, $dx->Diagnostico->Descripcion);
 
-            if( $dx->DxTipoIE=='I'){
-                $hoja->setCellValue('AM'.$fila, $dx->TipoDPR=='P'? 'X': null);
-                $hoja->setCellValue('AO'.$fila, $dx->TipoDPR=='D'? 'X': null);
-                $hoja->setCellValue('AQ'.$fila, $dx->TipoDPR=='R'? 'X': null);
-                $hoja->setCellValue('AS'.$fila, $dx->CodigoDx);
+            if( $dx->TipoIE=='I'){
+                $hoja->setCellValue('AK'.$fila, $dx->TipoDPR=='P'? 'X': null);
+                $hoja->setCellValue('AM'.$fila, $dx->TipoDPR=='D'? 'X': null);
+                $hoja->setCellValue('AO'.$fila, $dx->TipoDPR=='R'? 'X': null);
+                $hoja->setCellValue('AQ'.$fila, $dx->CodigoDx);
             }
 
-            if($dx->DxTipoIE=='E') {
-                $hoja->setCellValue('AV'.$fila, $dx->TipoDPR=='D'? 'X': null);
-                $hoja->setCellValue('AX'.$fila, $dx->TipoDPR=='R'? 'X': null);
-                $hoja->setCellValue('AZ'.$fila, $dx->CodigoDx);
+            if($dx->TipoIE=='E') {
+                $hoja->setCellValue('AT'.$fila, $dx->TipoDPR=='D'? 'X': null);
+                $hoja->setCellValue('AV'.$fila, $dx->TipoDPR=='R'? 'X': null);
+                $hoja->setCellValue('AX'.$fila, $dx->CodigoDx);
             }
             $fila++;
         }
     }
 
-    public function agreagarProcedimientos($items, $hoja)
+    public function agregarProcedimientos($items, $hoja)
     {
         $nroFilas = (int) ceil($items->count()/2);
 
@@ -161,19 +180,19 @@ trait FuaGenerateExcel
         for ($i=0; $i <$nroFilas-1 ; $i++) {
             $hoja->insertNewRowBefore($fila);
 
-            $hoja->mergeCells("B$fila:D$fila");
-            $hoja->mergeCells("E$fila:S$fila");
-            $hoja->mergeCells("T$fila:U$fila");
-            $hoja->mergeCells("V$fila:W$fila");
-            $hoja->mergeCells("X$fila:Y$fila");
-            $hoja->mergeCells("Z$fila:AA$fila");
+            $hoja->mergeCells("A$fila:C$fila");
+            $hoja->mergeCells("D$fila:R$fila");
+            $hoja->mergeCells("S$fila:T$fila");
+            $hoja->mergeCells("U$fila:V$fila");
+            $hoja->mergeCells("W$fila:X$fila");
+            $hoja->mergeCells("Y$fila:Z$fila");
 
-            $hoja->mergeCells("AB$fila:AD$fila");
-            $hoja->mergeCells("AE$fila:AS$fila");
-            $hoja->mergeCells("AT$fila:AU$fila");
-            $hoja->mergeCells("AV$fila:AW$fila");
-            $hoja->mergeCells("AX$fila:AY$fila");
-            $hoja->mergeCells("AZ$fila:BA$fila");
+            $hoja->mergeCells("AA$fila:AC$fila");
+            $hoja->mergeCells("AD$fila:AR$fila");
+            $hoja->mergeCells("AS$fila:AT$fila");
+            $hoja->mergeCells("AU$fila:AV$fila");
+            $hoja->mergeCells("AW$fila:AX$fila");
+            $hoja->mergeCells("AY$fila:AZ$fila");
         }
 
         $index = 0;
@@ -182,16 +201,20 @@ trait FuaGenerateExcel
         foreach($items as $item)
         {
             if($col == 1){
-                $hoja->setCellValue('B'.($fila+$index), $item->Codigo);
-                $hoja->setCellValue('E'.($fila+$index), $item->Producto->Nombre);
-                $hoja->setCellValue('T'.($fila+$index), $item->CantidadPrescrita);
-                $hoja->setCellValue('X'.($fila+$index), $item->DxNumero);
+                $hoja->setCellValue('A'.($fila+$index), $item->Codigo);
+                $hoja->setCellValue('D'.($fila+$index), $item->Producto->Nombre);
+                $hoja->setCellValue('S'.($fila+$index), $item->CantidadPrescrita);
+                $hoja->setCellValue('U'.($fila+$index), $item->CantidadEjecutada);
+                $hoja->setCellValue('W'.($fila+$index), $item->NumeroDx);
+                $hoja->setCellValue('Y'.($fila+$index), $item->Resultado);
             }
             if($col == 2){
-                $hoja->setCellValue('AB'.($fila+$index), $item->Codigo);
-                $hoja->setCellValue('AE'.($fila+$index), $item->Producto->Nombre);
-                $hoja->setCellValue('AT'.($fila+$index), $item->CantidadPrescrita);
-                $hoja->setCellValue('AX'.($fila+$index), $item->DxNumero);
+                $hoja->setCellValue('AA'.($fila+$index), $item->Codigo);
+                $hoja->setCellValue('AD'.($fila+$index), $item->Producto->Nombre);
+                $hoja->setCellValue('AS'.($fila+$index), $item->CantidadPrescrita);
+                $hoja->setCellValue('AU'.($fila+$index), $item->CantidadEjecutada);
+                $hoja->setCellValue('AW'.($fila+$index), $item->NumeroDx);
+                $hoja->setCellValue('AY'.($fila+$index), $item->Resultado);
             }
 
             $index++;
@@ -202,26 +225,76 @@ trait FuaGenerateExcel
         }
     }
 
-    public function agreagarInsumos($items, $hoja)
+    public function agregarMedicamentos($items, $hoja)
     {
-        $nroFilas = (int) ceil($items->count()/2);
+        $filasAdicionales = (int) ceil($items->count()/2) - 1;
 
-        $fila = $hoja->getCell('IndexIns')->getRow()+2;
+        $fila = $hoja->getCell('IndexMed')->getRow()+2;
 
-        for ($i=0; $i <$nroFilas-1 ; $i++) {
+        for ($i=0; $i < $filasAdicionales; $i++) {
             $hoja->insertNewRowBefore($fila);
 
-            $hoja->mergeCells("B$fila:D$fila");
-            $hoja->mergeCells("E$fila:U$fila");
-            $hoja->mergeCells("V$fila:W$fila");
-            $hoja->mergeCells("X$fila:Y$fila");
-            $hoja->mergeCells("Z$fila:AA$fila");
+            $hoja->mergeCells("A$fila:C$fila");
+            $hoja->mergeCells("D$fila:T$fila");
+            $hoja->mergeCells("U$fila:V$fila");
+            $hoja->mergeCells("W$fila:X$fila");
+            $hoja->mergeCells("Y$fila:Z$fila");
 
-            $hoja->mergeCells("AB$fila:AD$fila");
-            $hoja->mergeCells("AE$fila:AU$fila");
-            $hoja->mergeCells("AV$fila:AW$fila");
-            $hoja->mergeCells("AX$fila:AY$fila");
-            $hoja->mergeCells("AZ$fila:BA$fila");
+            $hoja->mergeCells("AA$fila:AC$fila");
+            $hoja->mergeCells("AD$fila:AT$fila");
+            $hoja->mergeCells("AU$fila:AV$fila");
+            $hoja->mergeCells("AW$fila:AX$fila");
+            $hoja->mergeCells("AY$fila:AZ$fila");
+        }
+
+        $index = 0;
+        $col = 1; //1 o 2
+        $fila = $fila-1;
+        foreach($items as $item)
+        {
+            if($col == 1){
+                $hoja->setCellValue('A'.($fila+$index), $item->Codigo);
+                $hoja->setCellValue('D'.($fila+$index), $item->Producto->Nombre);
+                $hoja->setCellValue('U'.($fila+$index), $item->CantidadPrescrita);
+                $hoja->setCellValue('W'.($fila+$index), $item->CantidadEntregada);
+                $hoja->setCellValue('Y'.($fila+$index), $item->NumeroDx);
+            }
+            if($col == 2){
+                $hoja->setCellValue('AA'.($fila+$index), $item->Codigo);
+                $hoja->setCellValue('AD'.($fila+$index), $item->Producto->Nombre);
+                $hoja->setCellValue('AU'.($fila+$index), $item->CantidadPrescrita);
+                $hoja->setCellValue('AW'.($fila+$index), $item->CantidadEntregada);
+                $hoja->setCellValue('AY'.($fila+$index), $item->NumeroDx);
+            }
+
+            $index++;
+            if($index==$filasAdicionales+1){
+                $index = 0;
+                $col = 2;
+            }
+        }
+    }
+
+    public function agregarInsumos($items, $hoja)
+    {
+        $filasAdicionales = (int) ceil($items->count()/2) - 1;
+
+        $fila = $hoja->getCell('IndexMed')->getRow()+2;
+
+        for ($i=0; $i < $filasAdicionales; $i++) {
+            $hoja->insertNewRowBefore($fila);
+
+            $hoja->mergeCells("A$fila:C$fila");
+            $hoja->mergeCells("D$fila:T$fila");
+            $hoja->mergeCells("U$fila:V$fila");
+            $hoja->mergeCells("W$fila:X$fila");
+            $hoja->mergeCells("Y$fila:Z$fila");
+
+            $hoja->mergeCells("AA$fila:AC$fila");
+            $hoja->mergeCells("AD$fila:AT$fila");
+            $hoja->mergeCells("AU$fila:AV$fila");
+            $hoja->mergeCells("AW$fila:AX$fila");
+            $hoja->mergeCells("AY$fila:AZ$fila");
         }
 
         $index = 0;
@@ -231,21 +304,21 @@ trait FuaGenerateExcel
         {
             if($col == 1){
                 $hoja->setCellValue('B'.($fila+$index), $item->Codigo);
-                $hoja->setCellValue('E'.($fila+$index), $item->Producto->Nombre);
-                $hoja->setCellValue('V'.($fila+$index), $item->CantidadPrescrita);
-                $hoja->setCellValue('X'.($fila+$index), $item->CantidadEntregada);
-                $hoja->setCellValue('Z'.($fila+$index), $item->DxNumero);
+                $hoja->setCellValue('D'.($fila+$index), $item->Producto->Nombre);
+                $hoja->setCellValue('U'.($fila+$index), $item->CantidadPrescrita);
+                $hoja->setCellValue('V'.($fila+$index), $item->CantidadEntregada);
+                $hoja->setCellValue('Y'.($fila+$index), $item->NumeroDx);
             }
             if($col == 2){
-                $hoja->setCellValue('AB'.($fila+$index), $item->Codigo);
-                $hoja->setCellValue('AE'.($fila+$index), $item->Producto->Nombre);
-                $hoja->setCellValue('AV'.($fila+$index), $item->CantidadPrescrita);
-                $hoja->setCellValue('AX'.($fila+$index), $item->CantidadEntregada);
-                $hoja->setCellValue('AZ'.($fila+$index), $item->DxNumero);
+                $hoja->setCellValue('AA'.($fila+$index), $item->Codigo);
+                $hoja->setCellValue('AD'.($fila+$index), $item->Producto->Nombre);
+                $hoja->setCellValue('AU'.($fila+$index), $item->CantidadPrescrita);
+                $hoja->setCellValue('AW'.($fila+$index), $item->CantidadEntregada);
+                $hoja->setCellValue('AY'.($fila+$index), $item->NumeroDx);
             }
 
             $index++;
-            if($index==$nroFilas){
+            if($index==$filasAdicionales+1){
                 $index = 0;
                 $col = 2;
             }

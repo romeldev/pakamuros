@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Modules\SISPRO\Http\Requests\FuaAtencionRequest;
-use Modules\SISPRO\Http\Requests\FuaVerifyCuentaRequest;
 use Modules\SISPRO\Http\Resources\AtencionResource;
 use Modules\SISPRO\Http\Resources\FuaAtencionResource;
 use Modules\SISPRO\Http\Resources\FuaAtencionShowResource;
@@ -28,7 +27,7 @@ class FuaAtencionController extends Controller
         $data = Atencion::with([
             'ServicioIngreso',
             'Paciente',
-            'FuaAtencion.FuaResumen'
+            'FuaAtencion.FuaResumen.Paquete'
         ])
         ->where('IdFuenteFinanciamiento', FuenteFinanciamiento::SIS)
         ->where('IdTipoServicio', $request->IdTipoServicio)
@@ -45,27 +44,6 @@ class FuaAtencionController extends Controller
         ;
 
         return AtencionResource::collection($data);
-
-        // $data = FuaAtencion::query()
-        // ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($q) use($request) {
-        //     return $q->whereHas('Atencion', function($q) use($request) {
-        //         return $q->where('IdCuentaAtencion', $request->BuscarTexto);
-        //     });
-        // })
-        // ->when($request->BuscarPor=='NroDocumento' && $request->BuscarTexto, function($q) use($request) {
-        //     return $q->where('NumeroDocumento', $request->BuscarTexto);
-        // })
-        // ->when($request->BuscarPor=='NroHistoria' && $request->BuscarTexto, function($q) use($request) {
-        //     return $q->where('NumeroHistoria', $request->BuscarTexto);
-        // })
-        // ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function($query) use($request){
-        //     return $query->whereHas('Atencion.Paciente', function($query) use($request){
-        //         $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
-        //         return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
-        //     });
-        // })
-        // ->paginate($request->itemsPerPage?? 10);
-        // return FuaAtencionResource::collection($data);
     }
 
     public function store(FuaAtencionRequest $request)
@@ -115,10 +93,13 @@ class FuaAtencionController extends Controller
     {
         DB::connection('sispro')->beginTransaction();
         try {
+            $idCuentas = $fuaAtencion->IdCuentas;
             $deleted = $fuaAtencion->deleteData();
-            // return response()->json([ 'deleted' => $deleted ]);
+
+            $data = Atencion::whereIn('IdCuentaAtencion', $idCuentas)->get();
+            // return AtencionResource::collection($data);
             DB::connection('sispro')->commit();
-            return response()->json([ 'deleted' => $deleted ]);
+            return AtencionResource::collection($data);
         } catch (\Exception $e) {
             DB::connection('sispro')->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -127,6 +108,11 @@ class FuaAtencionController extends Controller
 
     public function report(FuaAtencion $fuaAtencion)
     {
+
+        $path = $fuaAtencion->generateExcel();
+
+        dd($path);
+
         $path = $fuaAtencion->fileExcel();
         // Obtener el nombre del archivo
         $filename = basename($path);

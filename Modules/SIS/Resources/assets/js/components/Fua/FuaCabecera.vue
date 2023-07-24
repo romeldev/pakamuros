@@ -29,6 +29,9 @@
                                         hide-details="auto"
                                         :error="form.errors.has('PersonalAtiende')"
                                         :error-messages="form.errors.get('PersonalAtiende')"
+                                        @change="() => {
+                                            form.CodigoOfertaFlexible = null
+                                        }"
                                     ></v-select>
                                 </v-col>
                                 <v-col cols="12" md="3" sm="4">
@@ -55,8 +58,9 @@
                                             form.OrigenRef = null;
                                             form.OrigenRefRenaes = null;
                                         }"
+                                        :disabled="form.IdTipoAtencion!=2"
                                     >
-                                        <template #append>
+                                        <template #append v-if="form.IdTipoAtencion==2">
                                             <BuscadorIPRESS @click:row="handleBuscadorIPRESS"/>
                                         </template>
                                     </v-text-field>
@@ -68,6 +72,7 @@
                                         hide-details="auto"
                                         :error="form.errors.has('OrigenRefNumero')"
                                         :error-messages="form.errors.get('OrigenRefNumero')"
+                                        :disabled="form.IdTipoAtencion!=2"
                                     ></v-text-field>
                                 </v-col>
                             </v-row>
@@ -82,6 +87,7 @@
                                         hide-details="auto"
                                         :error="form.errors.has('IdLugarAtencion')"
                                         :error-messages="form.errors.get('IdLugarAtencion')"
+                                        
                                     ></v-select>
                                 </v-col>
                                 <v-col cols="12">
@@ -92,6 +98,11 @@
                                         hide-details="auto"
                                         :error="form.errors.has('IdTipoAtencion')"
                                         :error-messages="form.errors.get('IdTipoAtencion')"
+                                        @change="() => {
+                                            form.OrigenRef = null
+                                            form.OrigenRefRenaes = null
+                                            form.OrigenRefNumero = null
+                                        }"
                                     ></v-select>
                                 </v-col>
                             </v-row>
@@ -186,6 +197,11 @@
                                 hide-details="auto"
                                 :error="form.errors.has('IdCondicionMaterna')"
                                 :error-messages="form.errors.get('IdCondicionMaterna')"
+                                @change="() => {
+                                    if(![1, 2].includes(form.IdCondicionMaterna)){
+                                        form.FechaParto = null
+                                    }
+                                }"
                             ></v-select>
                         </v-col>
 
@@ -197,6 +213,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('FechaParto')"
                                 :error-messages="form.errors.get('FechaParto')"
+                                :disabled="![1, 2].includes(form.IdCondicionMaterna)"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="4">
@@ -306,6 +323,10 @@
                                 hide-details="auto"
                                 :error="form.errors.has('IdModalidadAtencion')"
                                 :error-messages="form.errors.get('IdModalidadAtencion')"
+                                @change="() => {
+                                    form.CpAutorizacion = null;
+                                    form.CpMonto = null;
+                                }"
                             ></v-select>
                         </v-col>
                         <v-col cols="12">
@@ -315,6 +336,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CpAutorizacion')"
                                 :error-messages="form.errors.get('CpAutorizacion')"
+                                :disabled="![2,3,6].includes(form.IdModalidadAtencion)"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
@@ -324,6 +346,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CpMonto')"
                                 :error-messages="form.errors.get('CpMonto')"
+                                :disabled="![2,3,6].includes(form.IdModalidadAtencion)"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -366,6 +389,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('FechaCorteAdmin')"
                                 :error-messages="form.errors.get('FechaCorteAdmin')"
+                                :disabled="form.IdDestinoAsegurado!=9"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -394,8 +418,9 @@
                                     form.DestinoRef = null;
                                     form.DestinoRefRenaes = null;
                                 }"
+                                :disabled="![3,4,5,6].includes(form.IdDestinoAsegurado)"
                             >
-                                <template #append>
+                                <template #append v-if="[3,4,5,6].includes(form.IdDestinoAsegurado)">
                                     <BuscadorIPRESS @click:row="handleBuscadorIPRESSDestino"/>
                                 </template>
                             </v-text-field>
@@ -407,6 +432,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('DestinoRefNumero')"
                                 :error-messages="form.errors.get('DestinoRefNumero')"
+                                :disabled="![3,4,5,6].includes(form.IdDestinoAsegurado)"
                             ></v-text-field>
                         </v-col>
 
@@ -418,6 +444,14 @@
                                 hide-details="auto"
                                 :error="form.errors.has('IdDestinoAsegurado')"
                                 :error-messages="form.errors.get('IdDestinoAsegurado')"
+                                @change="() => {
+                                    if( ![3,4,5,6].includes(form.IdDestinoAsegurado) ){
+                                        form.DestinoRef = null
+                                        form.DestinoRefRenaes = null
+                                        form.DestinoRefNumero = null
+                                    }
+                                    this.form.FechaCorteAdmin = null
+                                }"
                             ></v-select>
                         </v-col>
                     </v-row>
@@ -486,6 +520,12 @@ export default {
             console.log('handleBuscadorIPRESSDestino', data)
             this.form.DestinoRefRenaes = data.Codigo
             this.form.DestinoRef = `${data.Codigo} - ${data.Nombre}`
+        },
+
+        changeModalidadAtencion() {
+            if( [2,3,6].includes(this.form.IdModalidadAtencion) ){
+
+            }
         }
     }
 }

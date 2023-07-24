@@ -26,6 +26,9 @@ class CreateFuaAtencionesProcedimientosTable extends Migration
             $table->string('Resultado')->nullable();
             $table->foreignId('IdTipoDocProf')->nullable();
             $table->string('NroDocProf')->nullable();
+
+            $table->string('IdTipoPersonal', 2)->nullable();
+            $table->string('IdEspecialidad', 4)->nullable();
         });
     }
 

@@ -109,7 +109,7 @@
                             dark
                         >
                             <v-tab>CABECERA</v-tab>
-                            <v-tab>HOJA REF/CONT</v-tab>
+                            <!-- <v-tab>HOJA REF/CONT</v-tab> -->
                             <v-tab>DIAGNÓSTICOS</v-tab>
                             <v-tab>FARMACIA</v-tab>
                             <v-tab>PROCEDIMIENTOS</v-tab>
@@ -122,7 +122,7 @@
                                     :meta="meta"
                                 />
                             </v-tab-item>
-                            <v-tab-item>
+                            <!-- <v-tab-item>
                                 <v-row class="ma-1">
                                     <v-col cols="12">
                                         <FuaServiciosPreventivos :form="form" />
@@ -131,10 +131,11 @@
                                         <FuaVacunas :form="form" />
                                     </v-col>
                                 </v-row>
-                            </v-tab-item>
+                            </v-tab-item> -->
                             <v-tab-item>
                                 <FuaDiagnosticos
                                     :items="form.Diagnosticos"
+                                    :form="form"
                                 />
                             </v-tab-item>
                             <v-tab-item>
@@ -392,7 +393,7 @@ export default {
             this.dialog = false
         },
 
-         async getMeta() {
+        async getMeta() {
             try {
                 this.loadingMeta = true
                 const params = {
@@ -412,7 +413,7 @@ export default {
         async buildItem(IdCuenta){
             try {
                 this.loading = true
-                const params = { 
+                const params = {
                     IdCuentas: [IdCuenta]
                 }
                 const {data} = await this.form.get(`/sis/fua-atencion/build/data`, {params})
@@ -463,7 +464,7 @@ export default {
                     this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'FUA Eliminado!')
-                    this.$emit('submited', {action: this.action, item: this.form.data() })
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }
                 this.close()
             } catch (error) {

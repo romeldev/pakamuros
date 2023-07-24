@@ -47,6 +47,7 @@ class GeneradorTrama {
         // $model = $this->struct->where('Indice', $index)->first();
         $model = $this->struct->get($index);
         $model->Valor = $value;
+        return $model;
     }
 
     public function getParts()

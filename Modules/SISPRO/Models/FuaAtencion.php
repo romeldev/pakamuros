@@ -139,6 +139,11 @@ class FuaAtencion extends ModelSISPRO {
 
     ];
 
+    public function atenciones()
+    {
+        return $this->hasMany(Atencion::class, 'IdFuaAtencion', 'IdFuaAtencion');
+    }
+
     public function fuaResumen()
     {
         return $this->hasOne(FuaResumen::class, 'IdResumen', 'IdResumen')->withDefault();
@@ -232,23 +237,27 @@ class FuaAtencion extends ModelSISPRO {
 
     public function deleteData()
     {
-        $this->fuaAtencionDiagnosticos()->delete();
-        $this->fuaAtencionMedicamentos()->delete();
-        $this->fuaAtencionInsumos()->delete();
-        $this->fuaAtencionProcedimientos()->delete();
-        $this->adicional()->delete();
-        $this->fuaResponsable()->delete();
-        return $this->delete();
+        // $this->fuaAtencionSmis()->delete();
+        // $this->fuaAtencionDiagnosticos()->delete();
+        // $this->fuaAtencionMedicamentos()->delete();
+        // $this->fuaAtencionInsumos()->delete();
+        // $this->fuaAtencionProcedimientos()->delete();
+        // $this->adicional()->delete();
+        // $this->fuaResponsable()->delete();
+        // return $this->delete();
+
+        // Buscar el resumen y eliminar todas sus relaciones
+        $resumen = $this->fuaResumen;
+        return $resumen->deleteData();
     }
 
     public function saveData($request)
     {
-        $fua = Fua::first();
+        $fua = Fua::next();
 
-        $this->FuaDisa = $fua->FuaDisa;
-        $this->FuaLote = $fua->FuaLote;
-        $this->FuaNumero = $fua->NextNumber;
-        // $fua->updateNextNumber();
+        $this->FuaDisa = $fua->Disa;
+        $this->FuaLote = $fua->Lote;
+        $this->FuaNumero = $fua->Numero;
 
         $this->IpressRenaes = $request->IpressRenaes;
 
@@ -384,7 +393,6 @@ class FuaAtencion extends ModelSISPRO {
         // dd('FuaAtencion', $this->toArray());
 
         FuaResumen::generate($this->FechaAtencion->format('Y'), $this->FechaAtencion->format('m'), [$this->IdFuaAtencion]);
-
         return $this;
     }
 
@@ -573,10 +581,11 @@ class FuaAtencion extends ModelSISPRO {
         $trama->setValue(4, $this->FuaNumero);
 
         // 5. Unidad Desconcentrada Regional (parametro: 305)
-        $trama->setValue(5, $this->codigoUdr);
+        $trama->setValue(5, $codigoUdr);
 
+        $codigoIpress = str_pad($this->IpressRenaes, 8, '0', STR_PAD_LEFT);
         // 6. IPRESS que realiza la atencion
-        $trama->setValue(6, $this->IpressRenaes);
+        $trama->setValue(6, $codigoIpress);
 
         // 7. Categoria de la IPRESS que realiza la atencion
         $trama->setValue(7, $categoriaEess->IdCategoriaEess);
@@ -678,7 +687,7 @@ class FuaAtencion extends ModelSISPRO {
         $trama->setValue(39, $this->FechaAtencion->format('d/m/Y H:i'));
 
         // 40. RENAES de la IPRESS de referencia
-        $trama->setValue(40, $this->OrigenRefRenaes);
+        $trama->setValue(40, $this->OrigenRefRenaes? str_pad($this->OrigenRefRenaes, '10', '0', STR_PAD_LEFT): null);
 
         // 41. Número de hoja de referencia
         $trama->setValue(41, $this->OrigenRefNumero);
@@ -738,7 +747,7 @@ class FuaAtencion extends ModelSISPRO {
         $trama->setValue(59, $this->FechaFallecimiento? $this->FechaFallecimiento->format('d/m/Y') : null);
 
         // 60. RENAES de la IPRESS de oferta flexible que atiende
-        $trama->setValue(60, '?');
+        $trama->setValue(60, $this->CodigoOfertaFlexible);
 
         // 61. Etnia
         $trama->setValue(61, $this->IdEtnia);
@@ -750,7 +759,7 @@ class FuaAtencion extends ModelSISPRO {
         $trama->setValue(63, null);
 
         // 64. Unidad de Prestación de Servicio (UPS)
-        $trama->setValue(64, '?');
+        $trama->setValue(64, $this->CodigoUps);
 
         // 65. Fecha de corte administrativo
         $trama->setValue(65, $this->FechaCorteAdmin? $this->FechaCorteAdmin->format('d/m/Y') : null);
@@ -777,7 +786,7 @@ class FuaAtencion extends ModelSISPRO {
         $trama->setValue(72, $this->fuaResponsable->IdTipoDocumento);
 
         // 73. Número de documento del responsable de la atención
-        $trama->setValue(73, $this->fuaResponsable->IdTipoDocumento);
+        $trama->setValue(73, $this->fuaResponsable->NumeroDocumento);
 
         // 74. Tipo de personal de salud del responsable de la atención
         $trama->setValue(74, $this->fuaResponsable->IdTipoPersonal);

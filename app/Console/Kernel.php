@@ -13,7 +13,8 @@ class Kernel extends ConsoleKernel
      * @var array
      */
     protected $commands = [
-        //
+        \Modules\SISPRO\Console\ConsultarPaquetes::class,
+        \Modules\SISPRO\Console\TCPServer::class,
     ];
 
     /**
@@ -25,7 +26,10 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
-       // $schedule->call('App\Http\Controllers\Oxigeno\PrescripcionController@calcConsumoDiario')->cron('0 8 * * *');;
+        //    $schedule->call('App\Http\Controllers\Oxigeno\PrescripcionController@calcConsumoDiario')->cron('0 8 * * *');
+
+        // $schedule->command('sis:consultar-paquetes')->everyMinute();
+        $schedule->command('sis:consultar-paquetes')->everyTwoMinutes();
     }
 
     /**
@@ -36,7 +40,8 @@ class Kernel extends ConsoleKernel
     protected function commands()
     {
         $this->load(__DIR__.'/Commands');
-
         require base_path('routes/console.php');
+
+
     }
 }

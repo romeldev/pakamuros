@@ -71,7 +71,7 @@ class FuaAtencionRequest extends FormRequest
             'IdDestinoAsegurado' => 'required',
 
             // Diagnosticos
-            'Diagnosticos' => 'required|array|min:1',
+            'Diagnosticos' => 'required|array|min:3',
             'Diagnosticos.*.CodigoDx' => 'required',
             'Diagnosticos.*.TipoDPR' => 'required',
             'Diagnosticos.*.TipoIE' => 'required',
@@ -132,6 +132,8 @@ class FuaAtencionRequest extends FormRequest
             $rules['Procedimientos.*.CodigoDx'] = 'required';
             $rules['Procedimientos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
             $rules['Procedimientos.*.CantidadEjecutada'] = 'required|numeric|gte:0';
+            $rules['Procedimientos.*.IdTipoPersonal'] = 'required|string';
+            // $rules['Procedimientos.*.IdTipoEmpleado'] = 'required|string|length:4';
         }
 
         // Los insumos son opcionales

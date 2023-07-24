@@ -1,14 +1,32 @@
 <template>
     <div>
-        <v-icon2>img-file</v-icon2>
-        <v-icon2>mdi-file</v-icon2>
-        <v-icon>mdi-file</v-icon>
+        hola
     </div>
 </template>
 
 <script>
 export default {
 
+    mounted() {
+        this.startSocket()
+    },
+
+    beforeDestroy() {
+        this.finishSocket()
+    },
+
+    methods: {
+        startSocket() {
+            Echo.private('auth').listen('.tcp-message', (e) => {
+                console.log(e.payload.message)
+               
+            })
+        },
+
+        finishSocket() {
+            Echo.leave("auth");
+        },
+    }
 }
 </script>
 

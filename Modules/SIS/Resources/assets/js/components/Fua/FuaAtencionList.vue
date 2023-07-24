@@ -91,20 +91,42 @@
                 hide-default-footer
                 mobile-breakpoint="0"
             >
+
+
+                <template v-slot:[`item.Paquete`]="{ item }" >
+                    <div v-if="item.NroFua">
+                        <v-icon
+                            v-if="item.FuaResumen.EstadoEnvio"
+                            :color="`#${item.FuaResumen.EstadoEnvio.Color}`"
+                            :title="item.FuaResumen.EstadoEnvio.Descripcion + (item.FuaResumen.RespuestaEnvio? `: ${item.FuaResumen.RespuestaEnvio}`: '')"
+                        >
+                            {{ item.FuaResumen.EstadoEnvio.Icon }}
+                        </v-icon>
+
+                        <v-chip small label dark
+                            v-if="item.FuaResumen.EstadoPaquete"
+                            :color="`#${item.FuaResumen.EstadoPaquete.Color}`"
+                            @click="showConsultaestado(item)"
+                        >
+                            {{ item.FuaResumen.EstadoPaquete.Descripcion }}
+                        </v-chip>   
+                    </div>
+                </template>
+
                 <template v-slot:[`item.FechaAtencion`]="{ item }" >
                     {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
                 </template>
                 <template v-slot:[`item.ApellidosNombres`]="{ item }" >
                     {{ `${item.ApellidosNombres}  (H: ${item.NroHistoria})` }}
                 </template>
-                <template v-slot:[`item.Fua`]="{ item }" >
-                    <v-btn rounded x-small outlined v-if="item.Fua.Numero==null" @click="clickCrud('create', item)">
+                <!-- <template v-slot:[`item.NroFua`]="{ item }" >
+                    <v-btn rounded x-small outlined v-if="item.NroFua==null" @click="clickCrud('create', item)">
                         Generar
                     </v-btn>
                     <v-btn rounded x-small outlined color="info" v-else @click="clickCrud('show', item)">
-                        {{ item.Fua.Numero }}
+                        {{ item.NroFua }}
                     </v-btn>
-                </template>
+                </template> -->
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -116,6 +138,12 @@
                             </v-btn>
                         </template>
                         <v-list>
+                            <v-list-item @click="clickCrud('create', item)">
+                                <v-list-item-title>
+                                    <v-icon left>mdi-auto-fix</v-icon>
+                                    Generar
+                                </v-list-item-title>
+                            </v-list-item>
                             <v-list-item @click="clickCrud('show', item)">
                                 <v-list-item-title>
                                     <v-icon left>mdi-eye</v-icon>
@@ -135,7 +163,7 @@
                                     Eliminar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="generaTicket(item)">
+                            <v-list-item @click="generateReport(item)">
                                 <v-list-item-title>
                                     <v-icon left>mdi-receipt</v-icon>
                                     Imprimir
@@ -165,13 +193,20 @@
                 @input="getData(false)"
             ></v-pagination>
         </v-card-actions>
+
+        <ConsultaPaquete ref="ConsultaPaquete" />
     </v-card>
 </template>
 
 <script>
 import {mapState} from 'vuex'
+import ConsultaPaquete from './ConsultaPaquete.vue'
 
 export default {
+    components: {
+        ConsultaPaquete,
+    },
+
     data() {
         return {
             icon: 'mdi-table',
@@ -203,8 +238,9 @@ export default {
                 { text: 'Documento', value: 'NroDocumento', width: 120 },
                 { text: 'Paciente', value: 'ApellidosNombres' },
                 { text: 'Servicio', value: 'Servicio' },
-                { text: 'FUA', value: 'Fua', width: 180, align: 'center' },
-                // { text: '', value: 'actions', align: 'center' },
+                { text: 'FUA', value: 'NroFua', width: 180, align: 'center' },
+                { text: 'Paquete', value: 'Paquete' },
+                { text: '', value: 'actions', align: 'center' },
             ],
 
             items: [],
@@ -234,14 +270,53 @@ export default {
 
         serviciosEmergencia() {
             return this.servicios.filter(servicio => servicio.IdTipoServicio == 2)
-        }
+        },
     },
 
     mounted() {
+        this.startSocket()
         this.getData()
     },
 
+    beforeDestroy() {
+        this.finishSocket()
+    },
+
     methods: {
+        generateReport(item) {
+            window.open(`/sis/fua-atencion/${item.IdFuaAtencion}/report`,'_blank');
+        },
+
+        startSocket() {
+            Echo.private('auth').listen('.paquete-consultado', (e) => {
+                const data = e.payload
+                // console.log(data)
+                this.items.forEach(item => {
+                    if(item.FuaResumen.IdResumen===data.IdResumen){
+                        item.FuaResumen.EstadoEnvio = data.EstadoEnvio
+                        item.FuaResumen.EstadoPaquete = data.EstadoPaquete
+                        item.FuaResumen.NombrePaquete = data.NombrePaquete
+                    }
+                })
+            })
+        },
+
+        finishSocket() {
+            Echo.leave("auth");
+        },
+
+        handleClickCrud({action , item}){
+            this.$refs.FuaAtencionForm.open({action, item})
+        },
+
+        handleVerified(data) {
+            this.$refs.FuaAtencionForm.open({action: 'create', item: null, payload: data})
+        },
+
+        showConsultaestado(item){
+            this.$refs.ConsultaPaquete.open(item)
+        },
+
 
         changeTipoServicio() {
             this.form.IdServicio = null
@@ -278,15 +353,12 @@ export default {
         },
 
         updateItem({action, item}){
-            if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdFuaAtencion==item.IdFuaAtencion)
-                this.items.splice(index, 1, item)
-            }else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdFuaAtencion==item.IdFuaAtencion)
-                this.items.splice(index, 1)
-            }else{
-                this.clearFiltro()
-            }
+            const atenciones = item
+
+            atenciones.forEach( atencion => {
+                const index = this.items.findIndex(x => x.IdAtencion==atencion.IdAtencion)
+                this.items.splice(index, 1, atencion)
+            })
         },
 
         async getEstancia(IdEstancia) {

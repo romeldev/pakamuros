@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Events\GenericEvent;
 use App\Models\TipoFinanciamiento;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
@@ -30,25 +31,123 @@ use ZipArchive;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
+use Modules\SISPRO\Http\Resources\ResumenResource;
+use Modules\SISPRO\Jobs\EnviarPaqueteFua;
 use Modules\SISPRO\Models\FuaAtencion;
+use Modules\SISPRO\Models\GeneradorPaquete;
 use Modules\SISPRO\Models\GeneradorTrama;
 use Modules\SISPRO\Models\Maestra\DiccionarioTrama;
+use Modules\SISPRO\Models\Maestra\EstadoEnvio;
+use Modules\SISPRO\Models\Maestra\EstadoPaquete;
+use Modules\SISPRO\Models\Paquete;
 
 class TestController extends Controller
 {
 
-    public function index(Request $request)
+    public function convertirExcelToPdf()
     {
-        // $this->consultaAtencionesFull();
+        $excelFile = 'C:\laragon\www\sgh\storage\app\sis\fuas\FUA-6.xlsx';
+        $pdfFile  = 'C:\laragon\www\sgh\storage\app\sis\fuas\FUA-6.pdf';
 
-        if($request->action=='decode'){
-            $this->decode();
-            return;
+        try {
+            // Crear una instancia de Excel
+            $excel = new \COM('Excel.Application');
+
+            // Ocultar la interfaz de Excel para que no se muestre durante la conversión
+            $excel->Visible = false;
+
+            // Abrir el archivo Excel
+            $workbook = $excel->Workbooks->Open(realpath($excelFile));
+
+            // Seleccionar todas las hojas del archivo
+            $worksheets = $workbook->Worksheets;
+            $worksheets->Select();
+
+            // Guardar el archivo en formato PDF
+            $workbook->ExportAsFixedFormat(0, $pdfFile, 0, true, true);
+
+            // Cerrar el archivo Excel sin guardar cambios
+            $workbook->Close(false);
+
+            // Cerrar la instancia de Excel
+            $excel->Quit();
+
+            // Liberar la memoria
+            unset($excel);
+
+            // Muestra un mensaje de éxito
+            echo 'El archivo Excel se ha convertido correctamente a PDF.';
+        } catch (Exception $e) {
+            echo 'Error: ' . $e->getMessage();
         }
 
-        $fuaResumen = FuaResumen::generate('2023', '07', [18, 19]);
 
-        
+        dd('ok');
+    }
+
+    public function index(Request $request)
+    {
+
+        $fuaAtencion = FuaAtencion::find(6);
+
+        $x = $fuaAtencion->generateExcel();
+
+        dd($x);
+
+
+
+        $paquete = Paquete::find(2);
+        dd($paquete->enviar());
+
+
+        $paquetes = Paquete::query()
+            ->where('IdEstadoEnvio', EstadoEnvio::DATOS_EXITOSOS)
+            ->where(function($q) {
+                $q->where('IdEstado', EstadoPaquete::PROCESANDO)
+                    ->orWhere('IdEstado', EstadoPaquete::LOCAL);
+            })
+            ->get();
+
+        dd($paquetes->toArray());
+
+        $resumen = FuaResumen::find(18);
+        $data = new ResumenResource($resumen);
+        GenericEvent::dispatch('auth', 'paquete-consultado', $data);
+
+        dd('ok');
+
+
+        dd($resumen->paquete->consulta());
+
+        if($request->action=='decode'){
+            $resumen = FuaAtencion::find(20);
+            $this->decode();
+        }
+
+        if($request->action=='generate'){
+            $resumen = FuaResumen::find(20);
+            dd('Generado', $resumen->generaZip());
+        }
+
+        // if($request->action=='send'){
+        //     $paquete = Paquete::firstWhere('IdResumen', $resumen->IdResumen);
+        //     $paquete->send();
+        // }
+
+        // if($request->action=='consulta'){
+        //     $paquete = Paquete::firstWhere('IdResumen', $resumen->IdResumen);
+        //     $paquete->consulta();
+        // }
+
+        if($request->action=='queue'){
+            $paquete = Paquete::with('FuaResumen')->firstWhere('IdResumen', 1);
+            // dd($paquete->toArray());
+            $x = RegistroPaquete::dispatch($paquete->IdResumen)
+                ->onQueue('fua')
+                // ->delay(now()->addMinutes(5))
+                ;
+            dd('paquete en cola', $x);
+        }
     }
 
     public function consultaAtencionesFull()
@@ -71,23 +170,6 @@ class TestController extends Controller
         dd($atenciones->toArray());
     }
 
-    public function generaZip()
-    {
-        $bin = base_path('bin\\zipped\\zipped');
-
-        $folder = "C:\\fake-sis-zip\\0000421020211000050";
-
-        $password = "PilotoFUAE123";
-
-        $zipname = storage_path("app/fua/_0000421020211000050.zip");
-
-        $comando = "{$bin} --dir=$folder --filepath=$zipname --password=$password";
-
-        exec($comando, $salida, $resultado);
-
-        $res = $resultado===0 && isset($salida[0])? json_decode($salida[0]): null;
-        dd($res);
-    }
 
     public function registrarFua(Request $request)
     {

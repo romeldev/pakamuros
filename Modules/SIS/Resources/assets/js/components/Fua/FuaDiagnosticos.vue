@@ -20,6 +20,8 @@
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
             </v-data-table>
+
+            <error-message :message="form.errors.get('Diagnosticos')" class="ml-2" />
         </v-card-text>
     </v-card>
 </template>
@@ -30,6 +32,7 @@ export default {
     props: {
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
+        form: { type: Object },
     },
 
     data() {

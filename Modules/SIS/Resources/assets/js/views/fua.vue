@@ -26,12 +26,6 @@ export default {
         }
     },
 
-    mounted() {
-        // this.$nextTick(() => {
-        //     this.openFua({action: 'create', item: null, payload: {} })
-        // })
-    },
-
     methods: {
         handleClickCrud({action , item}){
             this.$refs.FuaAtencionForm.open({action, item})
@@ -39,7 +33,7 @@ export default {
 
         handleVerified(data) {
             this.$refs.FuaAtencionForm.open({action: 'create', item: null, payload: data})
-        }
+        },
     }
 }
 </script>

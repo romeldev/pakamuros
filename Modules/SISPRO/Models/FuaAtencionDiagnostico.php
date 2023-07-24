@@ -4,6 +4,7 @@ namespace Modules\SISPRO\Models;
 
 use App\Models\ModelSISPRO;
 use App\SIGH\Models\Common\DiagnosticoV;
+use Modules\SISPRO\Models\Maestra\Diagnostico;
 
 class FuaAtencionDiagnostico extends ModelSISPRO {
 
@@ -27,7 +28,7 @@ class FuaAtencionDiagnostico extends ModelSISPRO {
         'IdFuaAtencion' => 'integer',
     ];
 
-    public function getTipoDPR2Attribute()
+    public function getCodigoDPRAttribute()
     {
         switch($this->TipoDPR){
             case 'D':
@@ -46,9 +47,13 @@ class FuaAtencionDiagnostico extends ModelSISPRO {
         return $this->belongsTo(FuaAtencion::class, 'IdFuaAtencion', 'IdFuaAtencion');
     }
 
+    public function diagnosticoV()
+    {
+        return $this->belongsTo(DiagnosticoV::class, 'CodigoDx', 'CodigoSis');
+    }
     public function diagnostico()
     {
-        return $this->belongsTo(DiagnosticoV::class, 'CodigoDx', 'codigoCIEsinPto');
+        return $this->belongsTo(Diagnostico::class, 'CodigoDx', 'Codigo')->withDefault();
     }
 
     public function getTramaAttribute()
@@ -68,7 +73,7 @@ class FuaAtencionDiagnostico extends ModelSISPRO {
         $trama->setValue(4, $this->TipoIE);
 
         // 5. Tipo de diagnóstico
-        $trama->setValue(5, $this->TipoDPR);
+        $trama->setValue(5, $this->CodigoDPR);
 
         $parts = $trama->getParts();
 

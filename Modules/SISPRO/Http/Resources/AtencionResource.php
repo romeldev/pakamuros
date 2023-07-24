@@ -30,11 +30,18 @@ class AtencionResource extends JsonResource
             'NroDocumento' => $this->Paciente->NroDocumento,
             'NroHistoria' => $this->Paciente->NroHistoria,
 
-            'Fua' => [
-                'IdFuaAtencion' => $this->FuaAtencion->IdFuaAtencion,
-                'Numero' => $this->FuaAtencion->NroFua,
-                'FuaResumen' => $this->FuaAtencion->FuaResumen,
-            ]
+
+            'IdFuaAtencion' => $this->FuaAtencion->IdFuaAtencion,
+            'NroFua' => $this->FuaAtencion->NroFua,
+            'FuaResumen' => new ResumenResource($this->FuaAtencion->FuaResumen),
+
+            // 'Fua' => [
+            //     'IdFuaAtencion' => $this->FuaAtencion->IdFuaAtencion,
+            //     'Numero' => $this->FuaAtencion->NroFua,
+            //     'FuaResumen' => $this->FuaAtencion->FuaResumen,
+            //     'EstadoPaquete' => $this->FuaAtencion->FuaResumen->Paquete->Estado,
+            // ],
+
         ];
     }
 }

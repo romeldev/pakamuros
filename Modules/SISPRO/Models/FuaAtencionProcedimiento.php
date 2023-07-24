@@ -4,6 +4,7 @@ namespace Modules\SISPRO\Models;
 
 use App\Models\ModelSISPRO;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
+use Modules\SISPRO\Models\Maestra\Diagnostico;
 
 class FuaAtencionProcedimiento extends ModelSISPRO {
 
@@ -29,15 +30,24 @@ class FuaAtencionProcedimiento extends ModelSISPRO {
         'Resultado',
         'IdTipoDocProf',
         'NroDocProf',
+
+        // (new)
+        'IdTipoPersonal',
+        'IdEspecialidad',
     ];
 
     protected $casts = [
         'IdFuaAtencion' => 'integer',
     ];
 
+    public function diagnostico()
+    {
+        return $this->belongsTo(Diagnostico::class, 'CodigoDx', 'Codigo')->withDefault();
+    }
+
     public function producto()
     {
-        return $this->belongsTo(CatalogoServicio::class, 'Codigo', 'Codigo')->withDefault();
+        return $this->belongsTo(CatalogoServicio::class, 'Codigo', 'codigoSIS')->withDefault();
     }
 
     public function getTramaAttribute()
@@ -51,13 +61,13 @@ class FuaAtencionProcedimiento extends ModelSISPRO {
         $trama->setValue(2, $this->Codigo);
 
         // 3. Código CPMS del procedimiento
-        $trama->setValue(3, $this->NumeroDx);
+        $trama->setValue(3, $this->CodigoCPMS);
 
         // 4. Correlativo del diagnóstico al que pertenece
-        $trama->setValue(4, $this->CantidadPrescrita);
+        $trama->setValue(4, $this->NumeroDx);
 
         // 5. Cantidad prescrita
-        $trama->setValue(5, $this->CantidadEntregada);
+        $trama->setValue(5, $this->CantidadPrescrita);
 
         // 6. Cantidad entregada
         $trama->setValue(6, $this->CantidadEjecutada);
@@ -72,10 +82,10 @@ class FuaAtencionProcedimiento extends ModelSISPRO {
         $trama->setValue(9, $this->NroDocProf);
 
         // 10. Tipo de personal del salud
-        $trama->setValue(10, null);
+        $trama->setValue(10, str_pad($this->IdTipoPersonal, 2, '0', STR_PAD_LEFT));
 
         // 11. Especialidad del profesional
-        $trama->setValue(11, null);
+        $trama->setValue(11, $this->IdEspecialidad);
 
         $parts = $trama->getParts();
 

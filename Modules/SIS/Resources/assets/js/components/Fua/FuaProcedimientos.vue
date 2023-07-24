@@ -35,21 +35,13 @@
                         </option>
                     </select>
                 </template>
-                <template v-slot:[`item.NumeroDx`]="{ item, index }" >
-                    <select v-model="item.CodigoDx" disabled
+                <template v-slot:[`item.CantidadEjecutada`]="{ item, index }" >
+                    <input v-model="item.CantidadEjecutada"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`${formKey}.${index}.NumeroDx`)
+                            'input-invalid': form.errors.has(`${formKey}.${index}.CantidadEjecutada`)
                         }"
-                    >
-                        <option v-for="(item, key) in diagnosticos"
-                            :key="key"
-                            :value="item.CodigoDx"
-                            :title="item.Descripcion"
-                        >
-                            {{ item.NumeroDx }}
-                        </option>
-                    </select>
+                    />
                 </template>
             </v-data-table>
         </v-card-text>
@@ -79,8 +71,10 @@ export default {
                 // { text: 'CPMS', value: 'CodigoCPMS' },
                 { text: 'DESCRIPCION', value: 'Descripcion' },
                 { text: 'IND', value: 'CantidadPrescrita' },
-                { text: 'EJE', value: 'CantidadEjecutada' },
+                { text: 'EJE', value: 'CantidadEjecutada', align: 'center', width: 80 },
                 { text: 'CodigoDx', value: 'CodigoDx', align: 'center' },
+                { text: 'TP', value: 'IdTipoPersonal', align: 'center' },
+                { text: 'E', value: 'IdEspecialidad', align: 'center' },
                 // { text: 'NumeroDx', value: 'NumeroDx', align: 'center', width: 100 },
             ],
         }

@@ -13,6 +13,7 @@ use Modules\SISPRO\Models\FuaAtencionMedicamento;
 use Modules\SISPRO\Models\FuaAtencionProcedimiento;
 use Modules\SISPRO\Models\Maestra\Sexo;
 use Modules\SISPRO\Models\Maestra\TipoDocumento;
+use Mpdf\Tag\Sub;
 
 // usado para realizar los calculos par el fua
 class AtencionTmp extends Atencion {
@@ -159,6 +160,17 @@ class AtencionTmp extends Atencion {
         }
     }
 
+    public function calIdDestinoAsegurado()
+    {
+        if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            return $this->DestinoAtencion->id_destinoAseguradoSIS;
+        }
+
+        if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            dd('calIdDestinoAsegurado - emergencia');
+        }
+    }
+
     public function build()
     {
         $fua = Fua::where('FuaLote', 23)->first();
@@ -222,7 +234,7 @@ class AtencionTmp extends Atencion {
         $fuaAtencion->FechaAltaHos = null;
         $fuaAtencion->FechaCorteAdmin = null;
         // Salida
-        $fuaAtencion->IdDestinoAsegurado = null;
+        $fuaAtencion->IdDestinoAsegurado = $this->calIdDestinoAsegurado();
         $fuaAtencion->DestinoRefRenaes = null;
         $fuaAtencion->DestinoRefNumero = null;
 
@@ -230,7 +242,8 @@ class AtencionTmp extends Atencion {
         $fuaAtencionDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){
             $x = new FuaAtencionDiagnostico([
                 'NumeroDx' => $index+1,
-                'CodigoDx' => trim($detalle->Diagnostico->codigoCIEsinPto),
+                'CodigoDx' => $detalle->Diagnostico->CodigoSis,
+                // 'CodigoDx' => substr(trim($detalle->Diagnostico->codigoCIEsinPto), 4),
                 'TipoIE' => $detalle->TipoIE,
                 'TipoDPR' => $detalle->SubClasificacionDx->Codigo,
             ]);
@@ -246,7 +259,7 @@ class AtencionTmp extends Atencion {
                 'CantidadEntregada' => $detalle->CantidadDespachada?? 0,
                 'PrecioUnitario' => $detalle->Precio,
                 'Descripcion' => trim($detalle->Item->Nombre),
-                'CodigoDx' => trim($detalle->Diagnostico->codigoCIEsinPto),
+                'CodigoDx' => $detalle->Diagnostico->CodigoSis,
             ]);
             return $x;
         });
@@ -260,15 +273,21 @@ class AtencionTmp extends Atencion {
                 'CantidadEntregada' => $detalle->CantidadDespachada?? 0,
                 'PrecioUnitario' => $detalle->Precio,
                 'Descripcion' => trim($detalle->Item->Nombre),
-                'CodigoDx' => trim($detalle->Diagnostico->codigoCIEsinPto),
+                'CodigoDx' => $detalle->Diagnostico->CodigoSis,
             ]);
             return $x;
         });
         $fuaAtencion->setRelation('FuaAtencionInsumos', $fuaAtencionInsumos);
 
+
         // Procedimientos
         $fuaAtencionProcedimientos = $this->calRecetaDetallesServ()->map(function($detalle){
             $responsable = $detalle->Receta->Medico->Empleado;
+
+            $IdTipoPersonal = $responsable->TipoEmpleado->TipoEmpleadoSIS;
+
+            $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
+
             $x = new FuaAtencionProcedimiento([
                 'Codigo' => $detalle->Item->Codigo,
                 'CantidadPrescrita' => $detalle->CantidadPedida,
@@ -276,12 +295,15 @@ class AtencionTmp extends Atencion {
                 'PrecioUnitario' => $detalle->Precio,
                 'Descripcion' => trim($detalle->Item->Nombre),
                 'Tipo' => $detalle->Receta->PuntoCarga->Descripcion,
-                'CodigoDx' => trim($detalle->Diagnostico->codigoCIEsinPto),
+                'CodigoDx' => $detalle->Diagnostico->CodigoSis,
 
                 'CodigoCPMS' => $detalle->Item->Codigo,
                 'Resultado' => null,
                 'IdTipoDocProf' => $responsable->idTipoDocumento,
                 'NroDocProf' => trim($responsable->DNI),
+
+                'IdTipoPersonal' => $IdTipoPersonal,
+                'IdEspecialidad' => null
             ]);
             return $x;
         });
@@ -292,10 +314,14 @@ class AtencionTmp extends Atencion {
         $fuaResponsable = new FuaResponsable();
         if($medicoResponsable){
             $empleado = $medicoResponsable->Empleado;
+
+            $IdTipoPersonal = $empleado->TipoEmpleado->TipoEmpleadoSIS;
+            $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
+
             $fuaResponsable->IdEmpleado = $empleado->IdEmpleado;
             $fuaResponsable->IdTipoDocumento = $empleado->TipoDocumento->CodigoSIS;
             $fuaResponsable->NumeroDocumento = trim($empleado->DNI);
-            $fuaResponsable->IdTipoPersonal = null;
+            $fuaResponsable->IdTipoPersonal = $IdTipoPersonal;
             $fuaResponsable->IdEspecialidad = null;
             $fuaResponsable->EsEgresado = 0; // 0=Egresado, 1=No Egresado
             $fuaResponsable->Colegiatura = $medicoResponsable->Colegiatura;

@@ -67,6 +67,24 @@ class Diagnostico extends ModelSIGH {
         return trim($this->CodigoCIE10);
     }
 
+    public function getCodigoSisAttribute()
+    {
+        switch (trim($this->codigoCIEsinPto)){
+            case 'E669':
+                return 'E6690';
+            case 'J128':
+                return 'J1289';
+            case 'P0711':
+                return 'P0711';
+            case 'P0712':
+                return 'P0712';
+            case 'R652':
+                return 'R6521';
+            default:
+                return substr($this->codigoCIEsinPto, 0, 4);
+        }
+    }
+
     public function validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad)
     {
         $errors = null;

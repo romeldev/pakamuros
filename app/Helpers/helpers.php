@@ -15,7 +15,17 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Jenssegers\Agent\Agent;
 
+function failedJob($job, $exception)
+{
+    $data = [
+        'connection' => $job->getConnectionName(),
+        'queue' => $job->getQueue(),
+        'payload' => json_encode($job->payload()),
+        'exception' => $exception
+    ];
 
+    return DB::table('failed_jobs')->insert($data);
+}
 
 function zipped($input, $output, $password)
 {

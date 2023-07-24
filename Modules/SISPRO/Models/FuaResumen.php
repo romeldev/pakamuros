@@ -4,6 +4,10 @@ namespace Modules\SISPRO\Models;
 
 use App\Models\ModelSISPRO;
 use App\SIGH\Models\Common\Empleado;
+use Modules\SISPRO\Jobs\EnviarPaquete;
+use Modules\SISPRO\Models\Maestra\CodigoEnvio;
+use Modules\SISPRO\Models\Maestra\EstadoEnvio;
+use Modules\SISPRO\Models\Maestra\EstadoPaquete;
 
 class FuaResumen extends ModelSISPRO {
 
@@ -43,6 +47,16 @@ class FuaResumen extends ModelSISPRO {
         'CantNRN' => 'integer',
         'IdTipoDocEmisor' => 'integer',
     ];
+
+    public function fuaAtenciones()
+    {
+        return $this->hasMany(FuaAtencion::class, 'IdResumen', 'IdResumen');
+    }
+
+    public function paquete()
+    {
+        return $this->hasOne(Paquete::class, 'IdResumen', 'IdResumen')->withDefault();
+    }
 
     public function getTramaAttribute()
     {
@@ -104,32 +118,42 @@ class FuaResumen extends ModelSISPRO {
 
         $parts = $trama->getParts();
 
-        return implode('|', $parts);
-    }
-
-    public static function calCodigoRenaes()
-    {
-        $codigo = parametro(280); //'COD RENAES'
-        $codigo = str_pad($codigo, 8, '0', STR_PAD_LEFT);
-        return $codigo;
+        return implode("\n", $parts);
     }
 
 
-    public static function calNroEnvio($anio, $mes)
+    public function deleteData()
     {
-        $ultimoResumen = FuaResumen::where('Anio', $anio)
-            ->where('Mes', $mes)
-            ->orderBy('NroEnvio', 'desc')
-            ->first();
+        foreach($this->fuaAtenciones as $fuaAtencion) {
+            // Librerar atenciones SIGH enlazadas
+            foreach($fuaAtencion->Atenciones as $atencion) {
+                $atencion->update(['IdFuaAtencion' => null]);
+            }
 
-        return $ultimoResumen==null? '00001': str_pad($ultimoResumen->NroEnvio+1, 5, '0', STR_PAD_LEFT);
+            $fuaAtencion->adicional()->delete();
+            $fuaAtencion->fuaResponsable()->delete();
+
+            $fuaAtencion->fuaAtencionSmis()->delete();
+            $fuaAtencion->fuaAtencionDiagnosticos()->delete();
+            $fuaAtencion->fuaAtencionMedicamentos()->delete();
+            $fuaAtencion->fuaAtencionInsumos()->delete();
+            $fuaAtencion->fuaAtencionProcedimientos()->delete();
+            $fuaAtencion->delete();
+
+            FuaTmp::add($fuaAtencion->FuaDisa, $fuaAtencion->FuaLote, $fuaAtencion->FuaNumero); // conservar numero para reusarlo
+        }
+
+        $this->deleteZip();
+        $this->paquete()->delete();
+        $this->delete();
+        return true;
     }
 
     public static function generate($anio, $mes, $IdFuaAtenciones=[])
     {
-        $nroEnvio = self::calNroEnvio($anio, $mes);
+        $generadorPaquete = GeneradorPaquete::next();
 
-        $nombrePaquete = implode('', [self::calCodigoRenaes(), $anio, $mes, $nroEnvio]);
+        $nombrePaquete = $generadorPaquete->nombre();
 
         $emisor = Empleado::find(auth()->id());
 
@@ -138,7 +162,56 @@ class FuaResumen extends ModelSISPRO {
             'FuaAtencionProcedimientos',
             'FuaAtencionMedicamentos',
             'FuaAtencionInsumos',
+            'FuaAtencionSmis',
         ])->get();
+
+        $resumen = new FuaResumen();
+        $resumen->Anio = $generadorPaquete->Anio;
+        $resumen->Mes = $generadorPaquete->Mes;
+        $resumen->NroEnvio = $generadorPaquete->Numero;
+        $resumen->NombrePaquete = $nombrePaquete.'.zip';
+        $resumen->VersionTrama = '0230'; // Version 2.3
+        $resumen->CantATE = $fuaAtenciones->count();
+        // $resumen->CantSMI = $fuaAtenciones->pluck('FuaAtencionSmis')->flatten()->count();
+        $resumen->CantSMI = 0;
+        $resumen->CantDIA = $fuaAtenciones->pluck('FuaAtencionDiagnosticos')->flatten()->count();
+        $resumen->CantMED = $fuaAtenciones->pluck('FuaAtencionMedicamentos')->flatten()->count();
+        $resumen->CantINS = $fuaAtenciones->pluck('FuaAtencionInsumos')->flatten()->count();
+        $resumen->CantPRO = $fuaAtenciones->pluck('FuaAtencionProcedimientos')->flatten()->count();
+        $resumen->CantSER = 0;
+        $resumen->CantNRN = 0;
+        $resumen->NombreApp = env('APP_NAME', 'SISPRO');
+        $resumen->VersionApp = env('APP_VERSION', '1.0.1');
+        $resumen->VersionEnvio = '1';
+        $resumen->IdTipoDocEmisor = $emisor->TipoDocumento->CodigoSIS;
+        $resumen->NroDocEmisor = trim($emisor->DNI);
+        $resumen->save();
+        // Vincular el resumen a cada FuaAtencion
+        foreach($fuaAtenciones as $fuaAtencion){
+            $fuaAtencion->update(['IdResumen' => $resumen->IdResumen]);
+        }
+
+        $sizGenerado = $resumen->generaZip();
+
+        $resumen->Paquete->IdEstadoEnvio = EstadoEnvio::PENDIENTE;
+        $resumen->Paquete->IdEstado = EstadoPaquete::LOCAL;
+        $resumen->Paquete->save();
+
+        EnviarPaquete::dispatch($resumen->IdResumen)->onQueue('EnviarPaquete');
+
+        return $resumen;
+    }
+
+    public function generaZip()
+    {
+        $fuaAtenciones = $this->FuaAtenciones->load([
+            'FuaAtencionDiagnosticos',
+            'FuaAtencionProcedimientos',
+            'FuaAtencionMedicamentos',
+            'FuaAtencionInsumos',
+            'FuaAtencionSmis',
+        ]);
+        // dd('fuaAtenciones', $fuaAtenciones->toArray());
 
         $tramas = [
             'Atenciones' => [],
@@ -171,57 +244,22 @@ class FuaResumen extends ModelSISPRO {
                 $tramas['Procedimientos'][] = $fuaAtencionProcedimiento->trama;
             }
 
-            foreach($fuaAtencion->FuaAtencionSmis as $fuaAtencionSmi){
-                $tramas['Smis'][] = $fuaAtencionSmi->trama;
-            }
+            // foreach($fuaAtencion->FuaAtencionSmis as $fuaAtencionSmi){
+            //     $tramas['Smis'][] = $fuaAtencionSmi->trama;
+            // }
         }
 
-        $resumen = new FuaResumen();
-        $resumen->Anio = $anio;
-        $resumen->Mes = $mes;
-        $resumen->NroEnvio = $nroEnvio;
-        $resumen->NombrePaquete = $nombrePaquete.'.zip';
-        $resumen->VersionTrama = '0230'; // Version 2.3
-        $resumen->CantATE = count($tramas['Atenciones']);
-        $resumen->CantSMI = count($tramas['Smis']);
-        $resumen->CantDIA = count($tramas['Diagnosticos']);
-        $resumen->CantMED = count($tramas['Medicamentos']);
-        $resumen->CantINS = count($tramas['Insumos']);
-        $resumen->CantPRO = count($tramas['Procedimientos']);
-        $resumen->CantSER = 0;
-        $resumen->CantNRN = 0;
-        $resumen->NombreApp = env('APP_NAME', 'SISPRO');
-        $resumen->VersionApp = env('APP_VERSION', '1.0.1');
-        $resumen->VersionEnvio = '1';
-        $resumen->IdTipoDocEmisor = $emisor->TipoDocumento->CodigoSIS;
-        $resumen->NroDocEmisor = trim($emisor->DNI);
-        $resumen->save();
-        $tramas['Resumen'][] = $resumen->trama;
-        // dd('resumen', $resumen->toArray());
+        $tramas['Resumen'][] = $this->trama;
 
-        // Vincular el resumen a cada FuaAtencion
-        foreach($fuaAtenciones as $fuaAtencion){
-            $fuaAtencion->update(['IdResumen' => $resumen->IdResumen]);
-        }
-
-        $password = env('SIS_ZIP_CRYPKEY', '123456');
-        $output = storage_path("app/fua/$nombrePaquete.zip");
-        self::generaZip($tramas, $output, $password);
-
-        return $resumen;
-    }
-
-    public static function generaZip($data, $output, $password)
-    {
-        $textAtenciones = implode("\n", $data['Atenciones']);
-        $textDiagnosticos = implode("\n", $data['Diagnosticos']);
-        $textMedicamentos = implode("\n", $data['Medicamentos']);
-        $textInsumos = implode("\n", $data['Insumos']);
-        $textProcedimientos = implode("\n", $data['Procedimientos']);
-        $textSmis = implode("\n", $data['Smis']);
-        $textRns = implode("\n", $data['Rns']);
-        $textServicios = implode("\n", $data['Servicios']);
-        $textResumen = implode("\n", $data['Resumen']);
+        $textAtenciones = implode("\n", $tramas['Atenciones']);
+        $textDiagnosticos = implode("\n", $tramas['Diagnosticos']);
+        $textMedicamentos = implode("\n", $tramas['Medicamentos']);
+        $textInsumos = implode("\n", $tramas['Insumos']);
+        $textProcedimientos = implode("\n", $tramas['Procedimientos']);
+        $textSmis = implode("\n", $tramas['Smis']);
+        $textRns = implode("\n", $tramas['Rns']);
+        $textServicios = implode("\n", $tramas['Servicios']);
+        $textResumen = implode("\n", $tramas['Resumen']);
 
         // dd([
         //     $textAtenciones,
@@ -252,7 +290,17 @@ class FuaResumen extends ModelSISPRO {
         file_put_contents($tempFolder.'\\'.'ATENCIONSMI.TXT', $textSmis);
         file_put_contents($tempFolder.'\\'.'RESUMEN.TXT', $textResumen);
 
+
+        $password = env('SIS_ZIP_CRYPKEY', '123456');
+        $output = storage_path("app/fua/$this->NombrePaquete");
         $res = zipped($tempFolder, $output, $password);
         return $res->success;
+    }
+
+    public function deleteZip(){
+        $path = storage_path("app/fua/$this->NombrePaquete");
+        if(file_exists($path)){
+            unlink($path);
+        }
     }
 }
