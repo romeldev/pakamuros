@@ -183,9 +183,6 @@ return [
         App\Providers\RouteServiceProvider::class,
 
         Mccarlosen\LaravelMpdf\LaravelMpdfServiceProvider::class,
-
-        ZanySoft\Zip\ZipServiceProvider::class,
-
     ],
 
     /*

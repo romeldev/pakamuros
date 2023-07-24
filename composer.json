@@ -38,8 +38,7 @@
         "phpseclib/phpseclib": "^3.0",
         "pusher/pusher-php-server": "^4.1",
         "react/dns": "^1.4",
-        "robgridley/zebra": "^2.0",
-        "zanysoft/laravel-zip": "^2.0"
+        "robgridley/zebra": "^2.0"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.7",
