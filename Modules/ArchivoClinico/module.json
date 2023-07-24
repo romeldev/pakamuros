@@ -1,0 +1,13 @@
+{
+    "name": "ArchivoClinico",
+    "alias": "archivoclinico",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\ArchivoClinico\\Providers\\ArchivoClinicoServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

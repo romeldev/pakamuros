@@ -97,4 +97,18 @@ class Receta extends ModelSIGH {
     {
         return $this->hasMany(RecetaDetalle::class, 'idReceta', 'idReceta');
     }
+
+    // paciente atravez de la tabla atencion
+    public function paciente()
+    {
+        return $this->hasOneThrough(
+            Paciente::class,
+            Atencion::class,
+            'IdCuentaAtencion',
+            'IdPaciente',
+            'idCuentaAtencion',
+            'IdPaciente'
+        );
+    }
+
 }

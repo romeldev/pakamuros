@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
+use App\Exports\CommonExport;
 use App\Models\Atencion;
 use App\User;
 use Illuminate\Http\Request;
@@ -21,6 +22,21 @@ class OrdenesMedicasController extends Controller
     {
         $raw = $this->getRecords($request);
         return OrdenMedicaResource::collection($raw->paginate());
+    }
+
+    public function download(String $type, Request $request)
+    {
+
+        $resources = [];
+        $resources['records'] = OrdenMedicaResource::collection($this->getRecords($request)->get())->resolve();
+        //convert Interconsultas array in string
+        foreach ($resources['records'] as $key => $value) {
+            $resources['records'][$key]['Interconsultas'] = implode(', ', $value['Interconsultas']);
+        }
+        auditStore('OrdenesMedicas', 'EXPORTAR', 0, 'EXPORTAR EXCEL ORDENES MEDICAS');
+
+
+        return (new CommonExport())->resources($resources)->download('Ordenes medicas.xlsx');
     }
 
     private function getRecords($request)
@@ -46,7 +62,9 @@ class OrdenesMedicasController extends Controller
             $query->where('IdEmpleado', $request->user_medico_id);
         });
 
-        isset($request->nro_cuenta) && $query->where('IdCuentaAtencion', $request->nro_cuenta);
+        isset($request->hc) && $query->whereHas('paciente', function ($query) use ($request) {
+            $query->where('NroHistoriaClinica', $request->hc);
+        });
 
         return $query;
     }

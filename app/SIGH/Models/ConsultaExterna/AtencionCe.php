@@ -66,6 +66,13 @@ class AtencionCe extends ModelEXT {
         return $this->belongsTo(Paciente::class, 'NroHistoriaClinica', 'NroHistoriaClinica')->withDefault();
     }
 
+    public function getImcAttribute()
+    {
+        if( $this->TriajePeso && $this->TriajeTalla){
+            return number_format($this->TriajePeso / (($this->TriajeTalla / 100) ** 2), 2);
+        }
+    }
+
     public function saveTriaje($request)
     {
         if($this->idAtencion==null){

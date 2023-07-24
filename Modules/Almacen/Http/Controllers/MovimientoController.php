@@ -44,8 +44,7 @@ class MovimientoController extends Controller
         $estados_mov = EstadoMovimiento::DisplaySelect();
         $tipos_mov = Movimiento::TiposMovimiento();
         $conceptos_mov = TipoConcepto::NotReqSolicitud()->DisplaySelect();
-        $responsables =  User::orderBy('ApellidoPaterno')
-            ->DisplaySelect();
+        $responsables =  User::DisplaySelect();
         $tipos_doc = TipoDocumento::DisplaySelect();
 
         return compact('inventario_origen', 'inventario_destino', 'estados_mov', 'tipos_mov', 'conceptos_mov', 'tipos_doc', 'responsables');

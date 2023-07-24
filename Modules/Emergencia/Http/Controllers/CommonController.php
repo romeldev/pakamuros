@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Dieta;
 use App\SIGH\Models\Common\MedicoEspecialidad;

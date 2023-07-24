@@ -40,8 +40,7 @@ class ZebraPrinterController extends Controller
         $pdf = new MPDFClass(["margin_top" => 1, "margin_bottom" => 1, 'format' => [25, 280], "orientation" => "landscape"]);
         $pdf->getMpdf()->showImageErrors = true;
         $pdf->loadView('hospitalizacion::zebra.printer', compact('data'));
-        //dd($pdf);
-        $save = json_encode(['NroCuenta' => $atencion->IdAtencion, 'NroHistoria' => $data['hc']]);
+        $save = json_encode(['NroCuenta' => $atencion->IdCuentaAtencion, 'NroHistoria' => $data['hc']]);
         Auditoria::Registrar(auth()->user()->IdEmpleado, 'Atenciones', 'imprimir-brazalete', $atencion->IdAtencion,  $save);
         return $pdf->stream();
     }

@@ -22,6 +22,7 @@ class AtencionController extends Controller
             'Estancias.Servicio',
             'Cuenta.Estado',
             'Cuenta.UsuarioCrea',
+            'Estado',
         ])
         ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
         ->where('EsPacienteExterno', '<>', 1);
@@ -93,6 +94,7 @@ class AtencionController extends Controller
             'RecetasServ.PuntoCarga',
             'RecetasServ.Detalles.Item',
 
+            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico'
         ]);
         return new AtencionShowResource($atencion);
     }
@@ -107,6 +109,7 @@ class AtencionController extends Controller
         $CitaDiagMed = $atencion->diagnosticos->map(function($item) {
             return '('.$item->Diagnostico->Codigo.'-'.$item->SubClasificacionDx->Codigo.' -'.$item->Diagnostico->Descripcion.')';
         })->implode("\n");
+
 
         $atencion->Paciente->DatosAdicionales->update([
             'antecedQuirurgico' => $request->AntecedentesQuirurgicos,
@@ -161,6 +164,19 @@ class AtencionController extends Controller
     public function getConsulta(Atencion $atencion)
     {
         return new AtencionConsultaResource($atencion);
+    }
+
+
+    public function hojaAtencion(Atencion $atencion)
+    {
+        $view = view('consultaexterna::reports.atencion.hoja_atencion', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', view('common::reports.partials.header')->render());
+        $pdf->loadHTML(utf8_decode($view));
+        return $pdf->inline();
     }
 
 }

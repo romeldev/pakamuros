@@ -54,6 +54,8 @@ class GestionController extends Controller
             'paciente', 'estadoComprobante', 'tipoOrden', 'farmacia'
         ])
             ->whereRaw("FechaCobranza BETWEEN {ts'$date_ini'} AND {ts'$date_end'}")
+            // ->whereDate('FechaCobranza', '>=', $date_ini)
+            // ->whereDate('FechaCobranza', '<=', $date_end)
             ->orderBy('IdComprobantePago', 'desc');
 
 
@@ -66,6 +68,7 @@ class GestionController extends Controller
         isset($request->cajero_id) && $query->where('IdCajero', $request->cajero_id);
         isset($request->turno_id) && $query->where('idTurno', $request->turno_id);
         isset($request->estado_id) && $query->where('IdEstadoComprobante', $request->estado_id);
+        isset($request->razon) && $query->where('RazonSocial','like', '%'.$request->razon.'%');
         isset($ruc) && $query->where('RUC', $ruc);
         return $query;
     }

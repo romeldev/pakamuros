@@ -99,7 +99,41 @@
                         Atencion
                     </v-btn>
 
+
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small
+                                v-bind="attrs"
+                                v-on="on"
+                            >
+                                 <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list dense class="py-0">
+                            <v-list-item @click="generatePapeleta(item)" :disabled="!item.TieneAlta">
+                                <v-list-item-title>
+                                    <v-icon left>mdi-file-document-arrow-right-outline</v-icon>
+                                    Papeleta
+                                </v-list-item-title>
+                            </v-list-item>
+                             <v-list-item @click="generateHistoria(item)" :disabled="!item.TieneAlta">
+                                <v-list-item-title>
+                                    <v-icon left>mdi-file-account-outline</v-icon>
+                                    Historia
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="generateEpicrisis(item)" :disabled="!item.TieneAlta">
+                                <v-list-item-title>
+                                    <v-icon left>mdi-file-replace-outline</v-icon>
+                                    Epicrisis
+                                </v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+
                 </template>
+
+
             </v-data-table>
         </v-card-text>
 
@@ -237,6 +271,21 @@ export default {
             }else{
                 this.clearFiltro()
             }
+        },
+
+        generateHistoria(item) {
+            const url = `/emergencia/atenciones/${item.IdAtencion}/historia`
+            window.open(url,'_blank');
+        },
+
+        generatePapeleta(item) {
+            const url = `/emergencia/atenciones/${item.IdAtencion}/papeleta`
+            window.open(url,'_blank');
+        },
+
+        generateEpicrisis(item) {
+            const url = `/emergencia/atenciones/${item.IdAtencion}/epicrisis`
+            window.open(url,'_blank');
         },
     }
 }

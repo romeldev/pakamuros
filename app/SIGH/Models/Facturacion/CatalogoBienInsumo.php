@@ -11,6 +11,9 @@ class CatalogoBienInsumo extends ModelSIGH
 
     protected $primaryKey = 'IdProducto';
 
+    const TIPO_MEDICAMENTO = '0';
+    const TIPO_INSUMO = '1';
+
     protected $fillable = [
         'Codigo',
         'Nombre',
@@ -54,6 +57,11 @@ class CatalogoBienInsumo extends ModelSIGH
         'Concentracion',
         'Presentacion',
     ];
+
+    public function getCodigoNombreAttribute()
+    {
+        return $this->attributes['Codigo'] . ' - ' . $this->attributes['Nombre'];
+    }
 
     public function getDenominacionAttribute()
     {

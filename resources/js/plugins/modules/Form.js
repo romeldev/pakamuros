@@ -1,6 +1,4 @@
-import Vue from 'vue'
 import BaseForm from 'vform'
-import axios from 'axios'
 
 class Form extends BaseForm {
     constructor(data = {}) {

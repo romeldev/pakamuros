@@ -13,7 +13,7 @@ export default [
     {
         path: "/spa/ce/ordenes",
         name: "ce.ordenes",
-        component: require('./views/ordenes/Index').default,
+        component: require('./views/ordenes/OrdenesMedicasView').default,
     },
     {
         path: "/spa/ce/triajes",
@@ -72,10 +72,5 @@ export default [
                 component: require('@moduleCE/views/atencion/terapias').default,
             },
         ],
-    },
-    {
-        path: "/spa/externa/terapias-ordenes",
-        name: "externa.terapias",
-        component: require('@moduleCE/views/terapias-ordenes').default,
     },
 ];

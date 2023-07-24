@@ -1,8 +1,9 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <c-basic-filters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" create :pdf="false"
-                :excel="false" @clicked="$refs.dataRef.getRecordsByFilter()">
+            <CBasicFilters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" create :pdf="false"
+                :excel="false" @clicked="$refs.dataRef.getRecordsByFilter()" icon="mdi-cash-register">
+                <template #title>{{ cajaText }}</template>
                 <template slot="optButtons">
                     <template v-if="!IdGestioncaja">
                         <v-btn color="primary" small class="mr-2" @click="openOpeningForm()" :loading="loading"
@@ -53,11 +54,14 @@
                             dense clearable />
                     </div>
                     <div class="col-md-2 col-lg-2">
+                        <v-text-field v-model="filters.razon" label="Raz.Social" hide-details outlined dense clearable />
+                    </div>
+                    <div class="col-md-2 col-lg-2">
                         <v-select v-model="filters.estado_id" :items="meta['estados']" label="Estado" hide-details outlined
                             dense clearable />
                     </div>
                 </template>
-            </c-basic-filters>
+            </CBasicFilters>
         </v-card-title>
         <v-card-text class="py-1">
             <c-simple-data-table @dblclick:row="openDoc" :apiResource="apiResource" :filters="filters"
@@ -124,6 +128,7 @@ export default {
             time_end: null,
             month_start: Moment().format("YYYY-MM"),
             month_end: Moment().format("YYYY-MM"),
+            razon: null,
             serie: null,
             numero: null,
             RUC: null,
@@ -139,6 +144,7 @@ export default {
             IdTurno: "caja/opening/GET_ID_TURNO",
             IdCaja: "caja/opening/GET_ID_CAJA",
             loading: "caja/opening/GET_LOADING",
+            cajaText: "caja/opening/GET_CAJA_TEXT",
         }),
     },
     created() {
@@ -147,7 +153,8 @@ export default {
             { text: "N°Serie", value: "NroSerie" },
             { text: "N°Doc", value: "NroDocumento" },
             { text: "Total", value: "Total" },
-            { text: "Raz.Soc.", value: "RazonSocial" },
+            { text: "Paciente", value: "RazonSocial" },
+            { text: "Raz.Social", value: "razon_social_receptor" },
             { text: "Turno", value: "cajaTurno_text" },
             { text: "Caja", value: "caja_text" },
             { text: "Cajero", value: "cajero_text" },

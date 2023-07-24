@@ -1,0 +1,108 @@
+<?php
+
+namespace Modules\CentroQuirurgico\Http\Controllers;
+
+use App\Models\Configuracion\FactCatalogoServicios;
+use App\Models\Paciente;
+use App\Models\Servicio;
+use App\User;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\CentroQuirurgico\Http\Resources\PacienteCQXDatosResource;
+use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
+use Modules\CentroQuirurgico\Models\Complicacion;
+use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
+use Modules\CentroQuirurgico\Models\SOPSolicitud;
+use Modules\CentroQuirurgico\Models\TipoComplicacion;
+
+class CommonController extends Controller
+{
+
+    public function index(Request $request)
+    {
+        $func = $request->service;
+        try {
+            return $this->$func($request);
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    private function getMetaCRUDComplicacion()
+    {
+        $meta['tipos_complicacion'] = TipoComplicacion::DisplaySelect();
+
+        return response()->json($meta);
+    }
+
+    private function getMetaCRUDSolicitudSalaOpe()
+    {
+        $meta['usuarios'] = User::DisplaySelect();
+        $meta['tipos_interv'] = ['A', 'B', 'C', 'D'];
+        $complicaciones = Complicacion::DisplaySelect();
+        //SORT BY TEXT
+        $meta['complicaciones'] = $complicaciones->sortBy(function ($item) {
+            return $item['text'];
+        })->values()->all();
+        $meta['consecuencias'] = ConsecuenciaNotratamiento::DisplaySelect();
+
+        return response()->json($meta);
+    }
+
+    private function buscarCatalogoServicios(Request $request)
+    {
+        $query = FactCatalogoServicios::select("IdProducto", "Codigo", "Nombre", "NoCubreSIS")
+            ->where('idEstado', '<>', 0);
+        if (isset($request->ptsCarga)) {
+            $pto_carga = explode(',', $request->ptsCarga);
+            $query->whereHas('puntosCargaPivot', function ($q) use ($request, $pto_carga) {
+                $q->whereIn('idPuntoCarga', $pto_carga);
+            });
+        }
+        if (isset($request->searchBy) && strtolower($request->searchBy) == 'codigo') {
+            $query->where('Codigo', 'like', '%' . $request->searchText . '%');
+        } else {
+            $query->where('Nombre', 'like', '%' . $request->searchText . '%');
+        }
+        $servicios = $query->orderBy('Nombre', 'ASC')->get();
+        return response()->json($servicios);
+    }
+
+
+    private function getPacienteDatosAdicionales($request)
+    {
+        //create callback
+        $callbackPrueba =  function ($qwr) {
+            //hemoglobina, factorRh, grupoSanguineo
+            $qwr->whereIn('clave_p', [18, 31, 32]);
+        };
+        $callbackExamen = function ($qwr) use ($callbackPrueba) {
+            $qwr->with(['subexamenes', 'pruebas' => $callbackPrueba])->whereHas('pruebas', $callbackPrueba);
+        };
+        $callbackOrdenLab = function ($qwr) use ($callbackExamen) {
+            $qwr->with(['examenes' => $callbackExamen])->whereHas('examenes', $callbackExamen);
+            $qwr->orderBy('FechaCreacion', 'desc');
+        };
+        $callbackAtencion = function ($qwr) use ($callbackOrdenLab) {
+            $qwr->with(['ordenesLaboratorio' => $callbackOrdenLab]);
+            $qwr->orderBy('FechaIngreso', 'desc');
+        };
+        //atenciones.ordenesLaboratorio.examenes
+        $paciente = Paciente::with(['atenciones' => $callbackAtencion])
+            ->find($request->paciente_id);
+        if (!$paciente) throw new \Exception("No se encontró al paciente");
+        $atenciones = $paciente->atenciones->filter(function ($item) {
+            return $item->ordenesLaboratorio->count() > 0;
+        });
+        $paciente->setRelation('atenciones', $atenciones);
+
+        return response()->json(new PacienteCQXDatosResource($paciente));
+    }
+
+    private function gethistoricoSSSOP(Request $request)
+    {
+        $records = SOPSolicitud::where('atencion_id', $request->atencion_id)->get();
+        $records = SOPSolicitudListResource::collection($records);
+        return response()->json($records);
+    }
+}

@@ -1,6 +1,5 @@
 <template>
 <div>
-    <!-- <pre>{{evolucionCero}}</pre> -->
     <EvolucionForm ref="EvolucionForm"
         :IdEvolucion="evolucion.IdEvolucion"
         :evoluciones="evoluciones"
@@ -21,13 +20,22 @@ export default {
         EvolucionForm,
     },
 
+    data() {
+        return {
+            loading: false,
+            IdEvolucion: null,
+        }
+    },
+
     computed: {
         ...mapState({
             evoluciones: (state) => state.emergencia.atencion.evoluciones,
-            evolucion: (state) => state.emergencia.evo.evolucion,
-            diagnosticos: (state) => state.emergencia.evo.diagnosticos,
-            dietas: (state) => state.emergencia.evo.dietas,
         }),
+
+        evolucion() {
+            return this.evoluciones.find(x => x.IdEvolucion == this.IdEvolucion) || {}
+        },
+
         ...mapGetters({
             evolucionCero: 'emergencia/atencion/GET_EVOLUCION_CERO',
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
@@ -38,39 +46,31 @@ export default {
         },
 
         esEvolucionActual(){
-            return this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion
+            const esMedicoDeEvolucion = this.evolucion.IdMedico == this.$user().IdMedico
+            const esEvolucionActual = this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion
+            return esEvolucionActual && esMedicoDeEvolucion
         },
     },
 
-    data() {
-        return {
-            loading: false,
-        }
-    },
-
     watch: {
-        '$route': {
+        '$route.params.IdEvolucion': {
             immediate: true,
-            handler() {
-                this.$nextTick(() => {
-                    this.$refs.EvolucionForm.setData(this.evolucion)
-                })
+            handler: function (val) {
+                this.IdEvolucion = val
+                this.setDataForm()
             },
         }
     },
 
-
-    mounted() {
-        // this.getData()
-    },
-
     methods: {
-        async getData() {
-            this.loading = true
-            await this.$store.dispatch('emergencia/evo/getEvolucion')
-            this.loading = false
+        setDataForm() {
+            this.$nextTick(() => {
+                this.$refs.EvolucionForm.setData(
+                    JSON.parse(JSON.stringify(this.evolucion))
+                )
+            })
         }
-    },
+    }
 }
 </script>
 

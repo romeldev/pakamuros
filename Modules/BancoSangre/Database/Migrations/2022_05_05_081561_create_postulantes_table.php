@@ -23,7 +23,7 @@ class CreatePostulantesTable extends Migration
             $table->string('Nombres');
             $table->date('FechaNacimiento');
             $table->string('NroDocumento');
-            $table->string('Telefono');
+            $table->string('Telefono')->nullable();
             $table->string('DireccionDomicilio');
             $table->unsignedInteger('IdTipoSexo');
             $table->unsignedInteger('IdEstadoCivil');

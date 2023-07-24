@@ -37,95 +37,21 @@ class IntegracionFacturacionFarmaciaController extends Controller
 
         // DATOS DEL PACIENTE
         $cliente = array();
+        $datosAdicales = $objComprobante->datoAdicional;
+        $cliente["codigo_tipo_documento_identidad"] = $datosAdicales->fact_doc_id_receptor;
+        $cliente["numero_documento"] = $datosAdicales->nro_doc_receptor;
+        $cliente["apellidos_y_nombres_o_razon_social"] =  $datosAdicales->razon_social_receptor;
+        $cliente["codigo_pais"] = "PE";
+        $cliente["ugibeo"] = "60801";
+        $cliente["telefono"] = null;
+        $cliente["direccion"] = null;
+        $cliente["correo_electronico"] = null;
 
-        if (!empty($objComprobante->RUC)) {
-            // Comprobante emitido con factura
-            $objProveedor = needle(Proveedor::where('Ruc', $objComprobante->RUC)->first());
-            $cliente["codigo_tipo_documento_identidad"] = "6";
-            $cliente["numero_documento"] = $objProveedor->Ruc ?? $objComprobante->RUC;
-            $cliente["apellidos_y_nombres_o_razon_social"] = $objProveedor->RazonSocial ?? $objComprobante->RazonSocial;
-            $cliente["codigo_pais"] = "PE";
-            $cliente["ugibeo"] = "60801";
+        //RUC
+        if ($datosAdicales->fact_doc_id_receptor === '6') {
+            $objProveedor = needle(Proveedor::where('Ruc', $datosAdicales->nro_doc_receptor)->first());
             $cliente["direccion"] = $objProveedor->direccion;
             $cliente["correo_electronico"] = $objProveedor->email;
-            $cliente["telefono"] = null;
-        } else if (!empty($objComprobante->IdPaciente)) {
-            $objPaciente = Paciente::find($objComprobante->IdPaciente);
-            switch ($objPaciente->IdDocIdentidad) {
-                case 1:
-                    {
-                        $cliente["codigo_tipo_documento_identidad"] = "1";
-                        $cliente["numero_documento"] = $objPaciente->NroDocumento ?? $objComprobante->DNI;
-                    }
-                    break;
-                case 2:
-                    {
-                        $cliente["codigo_tipo_documento_identidad"] = "4";
-                        $cliente["numero_documento"] = $objPaciente->NroDocumento;
-                    }
-                    break;
-                case 3:
-                    {
-                        $cliente["codigo_tipo_documento_identidad"] = "7";
-                        $cliente["numero_documento"] = $objPaciente->NroDocumento;
-                    }
-                    break;
-                case null:
-                    {
-                        if ($objComprobante->Total > 700)
-                        {
-                            $cliente["codigo_tipo_documento_identidad"] = "1";
-                            $cliente["numero_documento"] = $objComprobante->DNI;
-                            $cliente["apellidos_y_nombres_o_razon_social"] = $objComprobante->RazonSocial;
-                            $cliente["codigo_pais"] = "PE";
-                            $cliente["ugibeo"] = "60801";
-                            $cliente["direccion"] = "-";
-                            $cliente["correo_electronico"] = null;
-                            $cliente["telefono"] = null;
-                        }
-                        else
-                        {
-                            goto LINEDEFAULT;
-                        }
-                    }
-                    break;
-                LINEDEFAULT:
-                default:
-                {
-                    $cliente["codigo_tipo_documento_identidad"] = "0";
-                    $cliente["numero_documento"] = "99999999";
-                    $cliente["apellidos_y_nombres_o_razon_social"] = $objComprobante->RazonSocial;
-                    $cliente["codigo_pais"] = "PE";
-                    $cliente["ugibeo"] = "60801";
-                    $cliente["direccion"] = "-";
-                    $cliente["correo_electronico"] = null;
-                    $cliente["telefono"] = null;
-                }
-            }
-
-            if (in_array($objPaciente->IdDocIdentidad, ["1", "4", "7"])) {
-                $cliente["apellidos_y_nombres_o_razon_social"] = $objPaciente->nombre_completo;
-                $cliente["codigo_pais"] = "PE";
-                $cliente["ugibeo"] = "60801";
-                $cliente["direccion"] = $objPaciente->DireccionDomicilio;
-                $cliente["correo_electronico"] = null;
-                $cliente["telefono"] = $objPaciente->Telefono;
-            }
-        } else {
-            if (strlen($objComprobante->DNI ?? '') == 8) {
-                $cliente["codigo_tipo_documento_identidad"] = "1";
-                $cliente["numero_documento"] = $objComprobante->DNI;
-            } else {
-                $cliente["codigo_tipo_documento_identidad"] = "0";
-                $cliente["numero_documento"] = "99999999";
-            }
-
-            $cliente["apellidos_y_nombres_o_razon_social"] = $objComprobante->RazonSocial;
-            $cliente["codigo_pais"] = "PE";
-            $cliente["ugibeo"] = "60801";
-            $cliente["direccion"] = "-";
-            $cliente["correo_electronico"] = null;
-            $cliente["telefono"] = null;
         }
 
         $comprobanteAPI["datos_del_cliente_o_receptor"] = $cliente;
@@ -290,80 +216,93 @@ class IntegracionFacturacionFarmaciaController extends Controller
 
         // DATOS DEL PACIENTE ------------------------------------------------------------------------------------------
         $cliente = array();
-
-        if (!empty($objComprobante->RUC)) {
-            // Comprobante emitido con factura
-            $objProveedor = needle(Proveedor::where('Ruc', $objComprobante->RUC)->first());
-            $cliente["codigo_tipo_documento_identidad"] = "6";
-            $cliente["numero_documento"] = $objProveedor->Ruc  ?? $objComprobante->RUC;;
-            $cliente["apellidos_y_nombres_o_razon_social"] = $objProveedor->RazonSocial  ?? $objComprobante->RazonSocial;;
+        $datosAdicales = $objComprobante->datoAdicional;
+        if (isset($datosAdicales)) {
+            $cliente["codigo_tipo_documento_identidad"] = $datosAdicales->fact_doc_id_receptor;
+            $cliente["numero_documento"] = $datosAdicales->nro_doc_receptor;
+            $cliente["apellidos_y_nombres_o_razon_social"] =  $datosAdicales->razon_social_receptor;
             $cliente["codigo_pais"] = "PE";
             $cliente["ugibeo"] = "60801";
-            $cliente["direccion"] = $objProveedor->direccion;
-            $cliente["correo_electronico"] = $objProveedor->email;
             $cliente["telefono"] = null;
+            $cliente["direccion"] = null;
+            $cliente["correo_electronico"] = null;
 
-        } else if (!empty($objComprobante->IdPaciente)) {
-            $objPaciente = Paciente::find($objComprobante->IdPaciente);
-
-
-            switch ($objPaciente->IdDocIdentidad) {
-                case 1:
-                    {
-                        $cliente["codigo_tipo_documento_identidad"] = "1";
-                        $cliente["numero_documento"] = $objPaciente->NroDocumento;
-                    }
-                    break;
-                case 2:
-                    {
-                        $cliente["codigo_tipo_documento_identidad"] = "4";
-                        $cliente["numero_documento"] = $objPaciente->NroDocumento;
-                    }
-                    break;
-                case 3:
-                    {
-                        $cliente["codigo_tipo_documento_identidad"] = "7";
-                        $cliente["numero_documento"] = $objPaciente->NroDocumento;
-                    }
-                    break;
-                default:
-                {
-                    $cliente["codigo_tipo_documento_identidad"] = "0";
-                    $cliente["numero_documento"] = "99999999";
-                    $cliente["apellidos_y_nombres_o_razon_social"] = $objComprobante->RazonSocial;
-                    $cliente["codigo_pais"] = "PE";
-                    $cliente["ugibeo"] = "60801";
-                    $cliente["direccion"] = "-";
-                    $cliente["correo_electronico"] = null;
-                    $cliente["telefono"] = null;
-                }
-            }
-
-            if (in_array($objPaciente->IdDocIdentidad, ["1", "4", "7"])) {
-                $cliente["apellidos_y_nombres_o_razon_social"] = $objPaciente->nombre_completo;
-                $cliente["codigo_pais"] = "PE";
-                $cliente["ugibeo"] = "60801";
-                $cliente["direccion"] = $objPaciente->DireccionDomicilio;
-                $cliente["correo_electronico"] = null;
-                $cliente["telefono"] = $objPaciente->Telefono;
+            //RUC
+            if ($datosAdicales->fact_doc_id_receptor === '6') {
+                $objProveedor = needle(Proveedor::where('Ruc', $datosAdicales->nro_doc_receptor)->first());
+                $cliente["direccion"] = $objProveedor->direccion;
+                $cliente["correo_electronico"] = $objProveedor->email;
             }
         } else {
+            if (!empty($objComprobante->RUC)) {
+                // Comprobante emitido con factura
+                $objProveedor = needle(Proveedor::where('Ruc', $objComprobante->RUC)->first());
+                $cliente["codigo_tipo_documento_identidad"] = "6";
+                $cliente["numero_documento"] = $objProveedor->Ruc  ?? $objComprobante->RUC;;
+                $cliente["apellidos_y_nombres_o_razon_social"] = $objProveedor->RazonSocial  ?? $objComprobante->RazonSocial;;
+                $cliente["codigo_pais"] = "PE";
+                $cliente["ugibeo"] = "60801";
+                $cliente["direccion"] = $objProveedor->direccion;
+                $cliente["correo_electronico"] = $objProveedor->email;
+                $cliente["telefono"] = null;
+            } else if (!empty($objComprobante->IdPaciente)) {
+                $objPaciente = Paciente::find($objComprobante->IdPaciente);
 
 
-            if (strlen($objComprobante->DNI ?? '') == 8) {
-                $cliente["codigo_tipo_documento_identidad"] = "1";
-                $cliente["numero_documento"] = $objComprobante->DNI;
+                switch ($objPaciente->IdDocIdentidad) {
+                    case 1: {
+                            $cliente["codigo_tipo_documento_identidad"] = "1";
+                            $cliente["numero_documento"] = $objPaciente->NroDocumento;
+                        }
+                        break;
+                    case 2: {
+                            $cliente["codigo_tipo_documento_identidad"] = "4";
+                            $cliente["numero_documento"] = $objPaciente->NroDocumento;
+                        }
+                        break;
+                    case 3: {
+                            $cliente["codigo_tipo_documento_identidad"] = "7";
+                            $cliente["numero_documento"] = $objPaciente->NroDocumento;
+                        }
+                        break;
+                    default: {
+                            $cliente["codigo_tipo_documento_identidad"] = "0";
+                            $cliente["numero_documento"] = "99999999";
+                            $cliente["apellidos_y_nombres_o_razon_social"] = $objComprobante->RazonSocial;
+                            $cliente["codigo_pais"] = "PE";
+                            $cliente["ugibeo"] = "60801";
+                            $cliente["direccion"] = "-";
+                            $cliente["correo_electronico"] = null;
+                            $cliente["telefono"] = null;
+                        }
+                }
+
+                if (in_array($objPaciente->IdDocIdentidad, ["1", "4", "7"])) {
+                    $cliente["apellidos_y_nombres_o_razon_social"] = $objPaciente->nombre_completo;
+                    $cliente["codigo_pais"] = "PE";
+                    $cliente["ugibeo"] = "60801";
+                    $cliente["direccion"] = $objPaciente->DireccionDomicilio;
+                    $cliente["correo_electronico"] = null;
+                    $cliente["telefono"] = $objPaciente->Telefono;
+                }
             } else {
-                $cliente["codigo_tipo_documento_identidad"] = "0";
-                $cliente["numero_documento"] = "99999999";
-            }
 
-            $cliente["apellidos_y_nombres_o_razon_social"] = $objComprobante->RazonSocial;
-            $cliente["codigo_pais"] = "PE";
-            $cliente["ugibeo"] = "60801";
-            $cliente["direccion"] = "-";
-            $cliente["correo_electronico"] = null;
-            $cliente["telefono"] = null;
+
+                if (strlen($objComprobante->DNI ?? '') == 8) {
+                    $cliente["codigo_tipo_documento_identidad"] = "1";
+                    $cliente["numero_documento"] = $objComprobante->DNI;
+                } else {
+                    $cliente["codigo_tipo_documento_identidad"] = "0";
+                    $cliente["numero_documento"] = "99999999";
+                }
+
+                $cliente["apellidos_y_nombres_o_razon_social"] = $objComprobante->RazonSocial;
+                $cliente["codigo_pais"] = "PE";
+                $cliente["ugibeo"] = "60801";
+                $cliente["direccion"] = "-";
+                $cliente["correo_electronico"] = null;
+                $cliente["telefono"] = null;
+            }
         }
 
         $comprobanteAPI["datos_del_cliente_o_receptor"] = $cliente;
@@ -372,9 +311,9 @@ class IntegracionFacturacionFarmaciaController extends Controller
         $totalesRest = array();
         // ######################################################################################
         // Solo enviar si existe un descuento registrado
-//        if ($objComprobante->Exoneraciones > 0.00) {
-//            $totalesRest["total_descuentos"] = $objComprobante->Exoneraciones;
-//        }
+        //        if ($objComprobante->Exoneraciones > 0.00) {
+        //            $totalesRest["total_descuentos"] = $objComprobante->Exoneraciones;
+        //        }
         // ######################################################################################
 
         $totalesRest["total_exportacion"] = 0.00;
@@ -448,8 +387,8 @@ class IntegracionFacturacionFarmaciaController extends Controller
         $adicional_usuarioDespacho                  = "Usuario caja: {$cajero->nombre_completo}";
         $comprobanteAPI["informacion_adicional"]    = "$adicional_idCajero|$adicional_idCajaGestion|$adicional_nombreCaja|$adicional_usuarioDespacho";
         if (isset($objComprobante->paciente)) {
-            $adicional_nombrepaciente =  "Nombre Paciente: ".needle($objComprobante->paciente)->FullName;
-            $adicional_docpaciente =  "Doc. Paciente: ".needle($objComprobante->paciente)->NroDocumento;
+            $adicional_nombrepaciente =  "Nombre Paciente: " . needle($objComprobante->paciente)->FullName;
+            $adicional_docpaciente =  "Doc. Paciente: " . needle($objComprobante->paciente)->NroDocumento;
             $comprobanteAPI["informacion_adicional"] .= "|$adicional_nombrepaciente|$adicional_docpaciente";
         }
         $comprobanteAPI["informacion_adicional"] .= "|Observaciones: $objComprobante->Observaciones";

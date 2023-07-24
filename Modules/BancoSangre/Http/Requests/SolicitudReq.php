@@ -55,9 +55,22 @@ class SolicitudReq extends FormRequest
     public function attributes()
     {
         return [
+            'tipodonante_id' => 'Tipo de donante',
             'postulante.ApellidoPaterno' => 'Apellido Paterno',
             'postulante.edad' => 'Edad postulante',
             'postulante.telefono' => 'Telefono postulante',
+            'postulante.IdDocIdentidad' => 'Tipo de documento',
+            'postulante.NroDocumento' => 'Numero de documento',
+            'postulante.IdTipoSexo' => 'Sexo',
+            'postulante.IdEstadoCivil' => 'Estado civil',
+            'postulante.IdTipoOcupacion' => 'Ocupacion',
+            'postulante.IdPaisDomicilio' => 'Pais de domicilio',
+            'postulante.IdDepartamentoDomicilio' => 'Departamento de domicilio',
+            'postulante.IdProvinciaDomicilio' => 'Provincia de domicilio',
+            'postulante.IdDistritoDomicilio' => 'Distrito de domicilio',
+            'postulante.IdCentroPobladoDomicilio' => 'Centro poblado de domicilio',
+            'postulante.DireccionDomicilio' => 'Direccion de domicilio',
+            'postulante.IdEtnia' => 'Etnia',
         ];
     }
 }

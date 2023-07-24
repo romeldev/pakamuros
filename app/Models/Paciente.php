@@ -25,12 +25,13 @@ class Paciente extends Model
 
 
     protected $casts = [
-        'IdEstadoCivil' => 'integer',
-        'IdTipoNumeracion' => 'integer',
-        'IdPaisNacimiento' => 'integer',
+        'IdEstadoCivil'     => 'integer',
+        'IdTipoNumeracion'  => 'integer',
+        'IdPaisNacimiento'  => 'integer',
         'IdPaisProcedencia' => 'integer',
-        'IdTipoOcupacion' => 'integer',
-        'FechaNacimiento' => 'datetime:d-m-Y'
+        'IdTipoOcupacion'   => 'integer',
+        'IdTipoSexo'        => 'integer',
+        'FechaNacimiento'   => 'datetime:d-m-Y'
     ];
 
 

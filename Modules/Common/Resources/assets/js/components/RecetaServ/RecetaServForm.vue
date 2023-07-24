@@ -266,7 +266,7 @@ export default {
                     const IdDiagnostico = this.diagnosticos.length==1 ? this.diagnosticos[0].IdDiagnostico : null
                     this.addItem(
                         item.IdProducto,
-                        item.Nombre,
+                        item.Codigo+' - '+item.Nombre,
                         item.Precio,
                         1,
                         IdDiagnostico

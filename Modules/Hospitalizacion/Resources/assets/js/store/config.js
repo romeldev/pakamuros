@@ -3,34 +3,28 @@ export default {
     namespaced: true,
     state: () => ({
         servicios: [],
-        diagnosticos: [],
+        metaOrden: {},
     }),
     mutations: {
     },
     actions: {
         FETCH_TO_COMMON: async ({ dispatch }, values) => {
             let { FETCH } = providers;
-            let service = values;
-            let params = {};
-            if (typeof values === 'object') {
-                service = values.service;
-                params = values.params;
-            }
-            return new Promise((resolve, reject) => {
-                FETCH['FETCH_TO_COMMON']('/hospitalizacion/common', service, params)
-                    .then((response) => {
-                        resolve(response);
-                    })
-                    .catch((error) => {
-                        store.dispatch("SHOW_ERROR", error);
-                        reject(error);
-                    });
-            });
+            let fallback = (error) => { store.dispatch("SHOW_ERROR", error) }
+            return FETCH['COMMON_V2']('/hospitalizacion/common', values, fallback);
+        },
+        FETCH_META_ORDEN: async ({ dispatch, state }) => {
+            if (state.metaOrden.hasOwnProperty('medicos')) return;
+            let {data} = await dispatch('FETCH_TO_COMMON', "getMetaCRUDOrdenHosp");
+            state.metaOrden = data;
         },
     },
     getters: {
         GET_SERVICIOS(state) {
             return state.servicios;
         },
+        GET_META_ORDEN(state) {
+            return state.metaOrden;
+        }
     }
 }

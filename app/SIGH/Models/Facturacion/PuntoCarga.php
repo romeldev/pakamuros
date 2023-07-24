@@ -11,6 +11,9 @@ class PuntoCarga extends ModelSIGH {
 
     protected $primaryKey = 'IdPuntoCarga';
 
+    const CONSUMO_EN_SERVICIO = 1;
+    const ADMISION_CE = 6;
+
     protected $fillable = [
         'Descripcion',
         'TipoPunto',

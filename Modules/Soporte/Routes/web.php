@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'soporte'], function () {
     Route::post('reprogramacion', 'ReprogramacionController@reprogramacion_cita');
+    Route::get('common', 'CommonController@index');
 
     Route::group(['prefix' => 'solicitud'], function () {
         Route::get('filter', 'SolicitudController@filter');
@@ -20,4 +21,9 @@ Route::group(['prefix' => 'soporte'], function () {
         Route::post('', 'PrinterController@store');
         Route::post('{printer}', 'PrinterController@update');
     });
+
+
+    Route::get('catalogo/bienes-insumos', 'CatalogoBienInsumoController@index');
+    Route::put('catalogo/bienes-insumos/{bienInsumo}/tipo-producto', 'CatalogoBienInsumoController@updateTipoProducto');
+
 });

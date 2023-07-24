@@ -126,6 +126,10 @@ export default {
                 commit('SET_ATENCION', data)
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
+
+                commit('SET_RECETAS_FARM', data.RecetasFarm)
+                commit('SET_RECETAS_SERV', data.RecetasServ)
+                commit('SET_INTERCONSULTAS', data.Interconsultas)
             })
         },
 
@@ -167,7 +171,7 @@ export default {
 
         fetchTerapias({ state, dispatch, commit }) {
             return new Promise((resolve, reject) => {
-                axios.get(`/externa/terapias-ordenes?IdAtencion=${state.IdAtencion}`)
+                axios.get(`/rehabilitacion/ordenes-terapias?IdAtencion=${state.IdAtencion}`)
                 .then( ({data}) => {
                     commit('SET_TERAPIAS', data.data)
                     resolve(data.data)

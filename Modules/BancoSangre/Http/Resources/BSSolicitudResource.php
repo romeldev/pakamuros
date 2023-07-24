@@ -16,6 +16,7 @@ class BSSolicitudResource extends JsonResource
      */
     public function toArray($request)
     {
+        $examenPreDonacion = $this->examenPreDonacion ? $this->examenPreDonacion->append('diferido', 'motivo_diferido','acces_venoso_id') : $this->examenPreDonacion;
         return [
             "id"                      => $this->id,
             "postulante_id"           => $this->postulante_id,
@@ -26,7 +27,7 @@ class BSSolicitudResource extends JsonResource
             "codigoPostulante"        => $this->codigoPostulante,
             "estadoexamenfisico_id"   => $this->estadoexamenfisico_id,
             "estadoexamenfisico"      => $this->estadoExamenFisico,
-            "examenPreDonacion"      => $this->examenPreDonacion,
+            "examenPreDonacion"       => $examenPreDonacion,
             "examenFisico"            => isset($this->examenFisico) ? $this->examenFisico->append('estadoexamenfisico_id') : (object)['solicitud_id' =>  $this->id],
             "respuestasExaminador"    => BSRespuestaEncResource::collection($this->respuestasExaminador),
             "respuestasEntrevistador" => BSRespuestaEncResource::collection($this->respuestasEntrevistador),
@@ -39,6 +40,8 @@ class BSSolicitudResource extends JsonResource
             "calificadonante_id"      => $this->calificadonante_id,
             "id_pacienteGalenhos"     => $this->id_pacienteGalenhos,
             "paciente"                => new PacienteResource($this->paciente),
+            "diferido"                => $this->diferido,
+            "motivo_diferido"         => $this->motivo_diferido,
             'show_btns'               => $this->show_btns
         ];
         return parent::toArray($request);

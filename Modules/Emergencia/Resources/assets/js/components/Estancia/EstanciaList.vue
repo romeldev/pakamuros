@@ -4,10 +4,12 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
             <v-spacer></v-spacer>
+
+            <!-- v-if="estanciaActual.LlegoAlServicio" -->
+
             <v-btn color="primary"
                 small text
                 @click="clickCrud('create', null, null)"
-                v-if="estanciaActual.LlegoAlServicio"
             >
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
@@ -78,6 +80,7 @@ export default {
                 { text: 'Medico Envia', value: 'MedicoEnvia' },
                 { text: 'Medico Recibe', value: 'MedicoRecibe' },
                 { text: 'Llego', value: 'LlegoAlServicio', align: 'center' },
+                { text: 'DX', value: 'CodigoDiagnostico', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'right' },
             ],
 

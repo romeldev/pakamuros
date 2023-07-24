@@ -14,6 +14,7 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
+                height="300px"
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
@@ -37,11 +38,11 @@ export default {
             title: 'DIAGNÓSTICOS',
 
             headers: [
-                { text: 'Numero', value: 'NumeroDx' },
+                { text: 'Numero', value: 'NumeroDx', width: 100, align: 'center' },
+                { text: 'Codigo', value: 'CodigoDx', width: 100, align: 'center' },
                 { text: 'Descripcion', value: 'Descripcion' },
-                { text: 'Tipo', value: 'TipoDPR' },
-                { text: 'Codigo', value: 'CodigoDx' },
-                { text: 'I/E', value: 'TipoIE' },
+                { text: 'Tipo', value: 'TipoDPR', width: 100, align: 'center' },
+                { text: 'I/E', value: 'TipoIE', width: 100, align: 'center' },
             ],
         }
     },

@@ -37,6 +37,15 @@ class User extends Authenticatable
         'Consultar' => 'boolean',
     ];
 
+    // public $appends = [
+    //     'ApellidosNombres'
+    // ];
+
+    public function getApellidosNombresAttribute()
+    {
+        return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->Nombres]));
+    }
+
     public function getIdAttribute()
     {
         return $this->IdEmpleado;
@@ -51,7 +60,7 @@ class User extends Authenticatable
                 return [
                     'value' => $item->IdEmpleado,
                     'text'  => $item->full_name,
-                    'dni'   => $item->DNI,
+                    'dni'   => trim($item->DNI),
                 ];
             });
     }
@@ -77,6 +86,11 @@ class User extends Authenticatable
         return $query->whereHas('roles.items', function ($q) use ($clave) {
             $q->whereIn('ListBarItems.Clave', $clave);
         });
+    }
+
+    public function scopeActivo($query)
+    {
+        return $query->where('esActivo', 1);
     }
 
     public function scopeIsMedico($query)

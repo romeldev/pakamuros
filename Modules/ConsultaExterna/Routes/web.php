@@ -29,6 +29,7 @@ Route::group(['prefix' => 'ce'], function () {
         Route::group(['prefix' => 'ordenes-medicas'], function () {
             Route::get('filter', 'OrdenesMedicasController@filter');
             Route::get('records', 'OrdenesMedicasController@records');
+            Route::get('{type}', 'OrdenesMedicasController@download');
         });
     });
 
@@ -46,34 +47,5 @@ Route::group(['prefix' => 'externa'], function () {
 
     Route::put('atenciones/{atencion}/consulta', 'AtencionController@saveConsulta');
     Route::get('atenciones/{atencion}/consulta', 'AtencionController@getConsulta');
-
-    Route::apiResource('terapias-planes', 'TerapiaPlanController')->parameters([
-        'terapias-planes' => 'terapiaPlan'
-    ]);
-
-    Route::get('terapias-planes/{terapiaPlan}/report', 'TerapiaPlanController@report');
-
-
-    Route::apiResource('terapias-ordenes', 'TerapiaOrdenController')->parameters([
-        'terapias-ordenes' => 'terapiaOrden'
-    ]);
-    Route::get('terapias-ordenes/{terapiaOrden}/hoja-medico', 'TerapiaOrdenController@hojaMedico');
-    Route::get('terapias-ordenes/{terapiaOrden}/ticket-medico', 'TerapiaOrdenController@ticketMedico');
-    Route::get('terapias-ordenes/{terapiaOrden}/hoja-tecnologo', 'TerapiaOrdenController@hojaTecnologo');
-
-    Route::put('terapias-ordenes/{terapiaOrden}/estado', 'TerapiaOrdenController@updateEstado');
-
-
-    Route::get('terapias/ordenes', 'TerapiaOrdenController@ordenes');
-
-    Route::post('sesion-terapia-sv', 'TerapiaSesionController@storeSV');
-    Route::put('sesion-terapia-sv/{terapiaSesion}', 'TerapiaSesionController@updateSV');
-
-
-    Route::apiResource('terapias-sesiones', 'TerapiaSesionController')->parameters([
-        'terapias-sesiones' => 'terapiaSesion'
-    ]);
-
-
-
+    Route::get('atenciones/{atencion}/hoja-atencion', 'AtencionController@hojaAtencion');
 });

@@ -2,7 +2,9 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Events\GenericEvent;
 use App\Services\Jasper;
+use App\Services\Procedure;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Negocios\AtencionAdmin;
 use Illuminate\Http\Request;
@@ -15,8 +17,6 @@ use Modules\Emergencia\Http\Resources\AtencionResource;
 use Modules\Emergencia\Http\Resources\TriajeShowResource;
 use Modules\Emergencia\Models\Triaje;
 
-// use Barryvdh\DomPDF\Facade\Pdf;
-
 class AdmisionController extends Controller
 {
     public function index(Request $request)
@@ -28,6 +28,7 @@ class AdmisionController extends Controller
             'FuenteFinanciamiento',
             'Cuenta.Estado',
             'Cuenta.UsuarioCrea',
+            'Estado',
         ])
         ->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);
@@ -72,10 +73,21 @@ class AdmisionController extends Controller
 
     public function store(AdmisionRequest $request)
     {
+
+        Procedure::HomologarIdCuentaAtencion();
         DB::connection('sigh')->beginTransaction();
         try {
             $atencion = new AtencionAdmin();
             $atencion->saveData($request);
+
+            $payload =  [
+                'IdAtencion' => $atencion->IdAtencion,
+                'IdCuenta' => $atencion->IdCuenta,
+                'IdIngreso' => $atencion->triajeIngreso->IdIngreso,
+                'IdTriaje' => $atencion->triajeIngreso->IdTriaje,
+                'Mensaje' => 'Nueva admisión ('.$atencion->IdCuenta.') de emergencia para el triaje ('.$atencion->triajeIngreso->IdTriaje.')',
+            ];
+            GenericEvent::dispatch('auth', 'emergencia-nueva-admision', $payload);
             // return new AtencionResource($atencion);
             DB::connection('sigh')->commit();
             return new AtencionResource($atencion);
@@ -213,5 +225,4 @@ class AdmisionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
-
 }

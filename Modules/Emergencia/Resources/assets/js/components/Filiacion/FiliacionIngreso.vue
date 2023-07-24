@@ -16,8 +16,7 @@
                             {{ atencion.IdCuenta }}
                             <v-chip class="ml-3" x-small dark
                                 :color="atencion.EstadoCuentaColor"
-                                v-html="atencion.EstadoCuenta"
-                            ></v-chip>
+                            >{{atencion.EstadoCuenta}}</v-chip>
                         </td>
                     </tr>
 
@@ -46,6 +45,12 @@
                         <th>Medico</th>
                         <td>{{ estanciaIngreso.MedicoRecibe }}</td>
                     </tr>
+
+                    <tr>
+                        <th>Motivo Emergencia</th>
+                        <td>{{ atencion?.Triaje?.MotivoConsulta }}</td>
+                    </tr>
+
 
                     <tr>
                         <th>Diagnosticos</th>

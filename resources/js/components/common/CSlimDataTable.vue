@@ -1,11 +1,11 @@
 <template>
-    <v-data-table dense :headers="respHeaders" :items="items" loading-text="Cargando..." :footer-props="{
-        'items-per-page-options': [perPage],
-    }" :items-per-page="perPage">
+    <v-data-table dense :headers="respHeaders" :items="items" loading-text="Cargando..." :show-select="showSelect"
+        :item-key="itemKey" :single-select="singleSelect" v-model="selectedComp" :items-per-page="perPage"
+        :footer-props="{ 'items-per-page-options': [perPage], }">
         <template v-for="head in respHeaders" v-slot:[`item.${head.value}`]="{ item, index }">
             <slot :name="head.value" :item="item" :index="index">
                 <template v-if="head.value != 'actions'">
-                    {{ item[head.value] }}
+                    {{  item[head.value] }}
                 </template>
                 <template v-else>
                     <v-btn icon @click="removeItem(index)" small>
@@ -23,10 +23,25 @@ export default {
         actions: { type: String, default: "CREATE" },
         items: { type: Array, default: () => Array() },
         perPage: { type: Number, default: 5 },
+        showSelect: { type: Boolean, default: false },
+        itemKey: { type: String, default: "id" },
+        singleSelect: { type: Boolean, default: false },
+        selected: { type: Array, default: () => Array() },
+    },
+    computed:{
+        selectedComp: {
+            get() {
+                return this.selected;
+            },
+            set(val) {
+                this.$emit("update:selected", val);
+            },
+        },
     },
     methods: {
         removeItem(index) {
-            this.items.splice(index, 1);
+            let rm = this.items.splice(index, 1);
+            this.$emit("removed", rm[0]);
         },
     },
 };

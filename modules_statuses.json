@@ -16,5 +16,9 @@
     "Enfermeria": true,
     "Imagenologia": true,
     "Common": true,
-    "SIS": true
+    "SIS": true,
+    "Rehabilitacion": true,
+    "CreateRehTiposTerapiasTable": true,
+    "ArchivoClinico": true,
+    "SISPRO": true
 }

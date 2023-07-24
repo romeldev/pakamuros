@@ -2,7 +2,7 @@
     <v-card flat class="d-flex">
         <v-autocomplete dense solo
             :items="items"
-            placeholder="Buscar diagnostico"
+            :placeholder="placeholder"
             hide-details="auto"
             :loading="isLoading"
             :search-input.sync="search"
@@ -43,6 +43,7 @@ export default {
 
     props: {
         showBtnClose: { type: Boolean, default: false },
+        placeholder: { type: String, default: 'Buscar diagnostico' },
     },
     data() {
         return {
@@ -77,7 +78,7 @@ export default {
 
 
     methods: {
- 
+
         fetchEntriesDebounced() {
             clearTimeout(this._searchTimerId)
             this._searchTimerId = setTimeout(() => {

@@ -1067,6 +1067,7 @@ var groupsLeft = dataset;
 var map = {
 	"./1laboratorio.js": "./resources/js/config/groups/modules/1laboratorio.js",
 	"./almacen.js": "./resources/js/config/groups/modules/almacen.js",
+	"./archivoClinico.js": "./resources/js/config/groups/modules/archivoClinico.js",
 	"./bancoSangre.js": "./resources/js/config/groups/modules/bancoSangre.js",
 	"./caja.js": "./resources/js/config/groups/modules/caja.js",
 	"./centroQuirurgico.js": "./resources/js/config/groups/modules/centroQuirurgico.js",
@@ -1227,6 +1228,38 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/config/groups/modules/archivoClinico.js":
+/*!**************************************************************!*\
+  !*** ./resources/js/config/groups/modules/archivoClinico.js ***!
+  \**************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  icon: "img-archivador",
+  clave: "KA",
+  title: "Archivo Clínico",
+  items: [{
+    icon: "mdi-text-box-check-outline",
+    title: "Asignación de HC",
+    to: {
+      name: "archivo.archivero"
+    },
+    clave: "Archivero"
+  }, {
+    icon: "mdi-text-box-check-outline",
+    title: "Citas Asignadas",
+    to: {
+      name: "archivo.cita-asignada"
+    },
+    clave: "MovimientoHistoria"
+  }]
+});
+
+/***/ }),
+
 /***/ "./resources/js/config/groups/modules/bancoSangre.js":
 /*!***********************************************************!*\
   !*** ./resources/js/config/groups/modules/bancoSangre.js ***!
@@ -1237,18 +1270,18 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
-  icon: "mdi-water",
+  icon: "img-banco-de-sangre",
   clave: "bs",
   title: "Banco Sangre",
   items: [{
-    icon: "mdi-blood-bag",
-    title: "Donación",
+    icon: "img-consentimiento",
+    title: "Selección de Donante",
     to: {
-      name: "bs.donacion"
+      name: "bs.seleccion"
     },
-    clave: "BS"
+    clave: "bs.seleccion"
   }, {
-    icon: "mdi-water-plus-outline",
+    icon: "img-gota-de-sangre",
     title: "Banco Sangre",
     to: {
       name: "bs.ordenes"
@@ -1293,6 +1326,13 @@ __webpack_require__.r(__webpack_exports__);
       name: "caja-reporte"
     },
     clave: "GestionCaja"
+  }, {
+    icon: "mdi-file-document",
+    title: "Reporte detallado",
+    to: {
+      name: "caja.comprobante.detalle"
+    },
+    clave: "GestionCaja"
   }]
 });
 
@@ -1308,46 +1348,23 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
-  icon: "mdi-charity",
+  icon: "img-cirugia",
   clave: "CQ",
   title: "Centro Quirurgico",
   items: [{
-    icon: "mdi-clipboard-edit-outline",
-    title: "Orden Pre-Operatoria",
+    icon: "img-sala-de-operaciones",
+    title: "Solicitud SOP",
     to: {
-      name: "CQ-solicitud-sala-operaciones"
+      name: "CQ.solicitudSOP"
     },
-    clave: "CQSalas"
+    clave: "SalaOp"
   }, {
-    icon: "mdi-clipboard-check-outline",
-    title: "Admision de Orden Operatoria",
-    to: "/spa/personal",
-    clave: "CPO"
-  }, {
-    icon: "mdi-hand-saw",
-    title: "Módulo Quirúrgico",
-    to: "/spa/examen-plantillas",
-    clave: "PO"
-  }, {
-    icon: "mdi-medical-bag",
-    title: "Dirección Medica",
-    to: "/spa/items-plantilla",
-    clave: "DireccionM"
-  }, {
-    icon: "mdi-clipboard-list-outline",
-    title: "Programación de Salas",
-    to: "/spa/items-plantilla",
+    icon: "img-programacion",
+    title: "Programación SOP",
+    to: {
+      name: "CQ.programacionSOP"
+    },
     clave: "PCM"
-  }, {
-    icon: "mdi-knife",
-    title: "Sala de Operaciones",
-    to: "/spa/items-plantilla",
-    clave: "SalaOp"
-  }, {
-    icon: "mdi-doctor",
-    title: "Asignación de Anestesiologos",
-    to: "/spa/items-plantilla",
-    clave: "SalaOp"
   }]
 });
 
@@ -1522,8 +1539,8 @@ __webpack_require__.r(__webpack_exports__);
   clave: "KH",
   title: "Hospitalización",
   items: [{
-    icon: "mdi-file-document-outline",
-    title: "Ordenes de hospitalización",
+    icon: "img-solicitud-hosp",
+    title: "Solicitudes Hosp.",
     to: {
       name: "hospitalizacion.orden"
     },
@@ -1727,16 +1744,16 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
-  icon: "mdi-cube",
-  clave: "SI",
+  icon: "img-rehabilitacion",
+  clave: "RE",
   title: "Rehabilitación",
   items: [{
     icon: "mdi-file",
-    title: "Terapias",
+    title: "Ordenes Terapia",
     to: {
-      name: "externa.terapias"
+      name: "rehabilitacion.ordenes-terapias"
     },
-    clave: "Fua"
+    clave: "OrdenTerapia"
   }]
 });
 
@@ -1806,6 +1823,18 @@ __webpack_require__.r(__webpack_exports__);
     title: "Printers",
     to: {
       name: "soporte.impresoras"
+    }
+  }, {
+    icon: "mdi-progress-wrench",
+    title: "Fix Atencion SIS",
+    to: {
+      name: "soporte.sis_atencion_fix"
+    }
+  }, {
+    icon: "mdi-pill",
+    title: "Discriminar Med/Ins",
+    to: {
+      name: "soporte.discriminar_med_ins"
     }
   }]
 });

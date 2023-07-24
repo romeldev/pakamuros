@@ -1,9 +1,13 @@
 <template>
-    <v-dialog v-model="dialog" width="1200" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="1200" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
+
+                <span class="ml-3">
+                    CUENTA: {{form.IdCuentas.join('-')}}
+                </span>
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -16,19 +20,21 @@
                             <v-col cols="12">
                                 <v-text-field dense outlined
                                     label="Número de Formato FUA"
-                                    v-model="form.NroFormato"
+                                    :value="_nroFormatoDisa"
                                     hide-details="auto"
                                     :error="form.errors.has('NroFormato')"
                                     :error-messages="form.errors.get('NroFormato')"
+                                    readonly
                                 ></v-text-field>
                             </v-col>
                             <v-col cols="12">
                                 <v-select dense outlined
-                                    label="Cod. Prestacion (SIS)"
-                                    v-model="form.FuaCodigoPrestacion"
+                                    :items="meta.mServicios"
+                                    :label="`Cod. Prestacion (SIS) ${form.CodigoPrestacion||''}`"
+                                    v-model="form.CodigoPrestacion"
                                     hide-details="auto"
-                                    :error="form.errors.has('FuaCodigoPrestacion')"
-                                    :error-messages="form.errors.get('FuaCodigoPrestacion')"
+                                    :error="form.errors.has('CodigoPrestacion')"
+                                    :error-messages="form.errors.get('CodigoPrestacion')"
                                 ></v-select>
                             </v-col>
                         </v-row>
@@ -117,7 +123,14 @@
                                 />
                             </v-tab-item>
                             <v-tab-item>
-                                N° Hoja Ref/Cont..
+                                <v-row class="ma-1">
+                                    <v-col cols="12">
+                                        <FuaServiciosPreventivos :form="form" />
+                                    </v-col>
+                                    <v-col cols="12">
+                                        <FuaVacunas :form="form" />
+                                    </v-col>
+                                </v-row>
                             </v-tab-item>
                             <v-tab-item>
                                 <FuaDiagnosticos
@@ -128,12 +141,23 @@
                                 <FuaMedicamentos
                                     :items="form.Medicamentos"
                                     :diagnosticos="form.Diagnosticos"
+                                    :form="form"
+                                    form-key="Medicamentos"
+                                />
+
+                                <FuaInsumos
+                                    :items="form.Insumos"
+                                    :diagnosticos="form.Diagnosticos"
+                                    :form="form"
+                                    form-key="Insumos"
                                 />
                             </v-tab-item>
                             <v-tab-item>
                                 <FuaProcedimientos
                                     :items="form.Procedimientos"
                                     :diagnosticos="form.Diagnosticos"
+                                    :form="form"
+                                    form-key="Procedimientos"
                                 />
                             </v-tab-item>
                         </v-tabs-items>
@@ -142,10 +166,28 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
+                <v-btn color="orange" dark
+                    @click="onPrint()"
+                    v-if="form.IdFuaAtencion"
+                >Imprimir</v-btn>
                 <v-spacer></v-spacer>
+                <v-btn color="error"
+                    @click="onSubmit()"
+                    :loading="saving"
+                    v-if="action === 'delete'"
+                    :disabled="loading"
+                >Eliminar</v-btn>
+                <v-btn color="success"
+                    @click="onSubmit()"
+                    :loading="saving"
+                    v-if="action === 'edit'"
+                    :disabled="loading"
+                >Actualizar</v-btn>
                 <v-btn color="primary"
                     @click="onSubmit()"
                     :loading="saving"
+                    v-if="action === 'create'"
+                    :disabled="loading"
                 >Guardar</v-btn>
             </v-card-actions>
         </v-card>
@@ -157,6 +199,9 @@ import FuaCabecera from './FuaCabecera.vue'
 import FuaDiagnosticos from './FuaDiagnosticos.vue'
 import FuaMedicamentos from './FuaMedicamentos.vue'
 import FuaProcedimientos from './FuaProcedimientos.vue'
+import FuaInsumos from './FuaInsumos.vue'
+import FuaVacunas from './FuaVacunas.vue'
+import FuaServiciosPreventivos from './FuaServiciosPreventivos.vue'
 
 export default {
     props: {
@@ -168,11 +213,15 @@ export default {
         FuaCabecera,
         FuaDiagnosticos,
         FuaMedicamentos,
+        FuaInsumos,
         FuaProcedimientos,
+        FuaVacunas,
+        FuaServiciosPreventivos,
     },
 
     data() {
         return {
+            tab: 0,
             icon: 'mdi-table',
             title: 'FUA',
             dialog: false,
@@ -186,11 +235,17 @@ export default {
             }),
 
             form: new Form({
+                IdFuaAtencion: null,
+                FuaDisa: null,
+                FuaLote: null,
+                FuaNumero: null,
+
                 IpressRenaes: null,
                 IpressNombre: null,
 
                 Diagnosticos: [],
                 Medicamentos: [],
+                Insumos: [],
                 Procedimientos: [],
 
                 // Colegio
@@ -199,6 +254,7 @@ export default {
                 IdNivelIE: null,
                 IdGradoIE: null,
                 SeccionIE: null,
+                IdTurnoIE: null,
 
                 // Personal que atiende
                 PersonalAtiende: null,
@@ -229,9 +285,10 @@ export default {
                 AfiliacionDisa: null,
                 AfiliacionTipoFormato: null,
                 AfiliacionNroFormato: null,
+                IdSiasis: null,
 
                 // Datos de la atencion
-                IdAtencion: null,
+                IdCuentas: [],
                 FechaAtencion: null,
                 CodigoUps: null,
                 CodigoAutorizacion: null,
@@ -253,6 +310,21 @@ export default {
                 DestinoRefRenaes: null,
                 DestinoRefNumero: null,
                 DestinoRef: null,
+
+
+                Responsable: {
+                    IdEmpleado: null,
+                    IdTipoDocumento: null,
+                    NumeroDocumento: null,
+                    IdTipoPersonal: null,
+                    IdEspecialidad: null,
+                    EsEgresado: null,
+                    Colegiatura: null,
+                    Rne: null,
+                    ApellidosNombres: null,
+                },
+
+                Smis: {}
             }),
 
             meta: {
@@ -269,12 +341,24 @@ export default {
                 ups: [],
                 modalidadesAtencion: [],
                 destinosAsegurado: [],
+                mServicios: [],
+
+                tiposPersonal: [],
+                especialidades: [],
             },
             loadingMeta: false,
             loadedMeda: false,
 
-            tab: 0,
+            action: 'create',
         }
+    },
+
+    computed: {
+        _nroFormatoDisa() {
+            if(this.form.FuaDisa){
+                return `${this.form.FuaDisa}-${this.form.FuaLote}-${this.form.FuaNumero}`
+            }
+        },
     },
 
     methods: {
@@ -284,22 +368,20 @@ export default {
             this.form.IE = `${data.Codigo} - ${data.Nombre}`
         },
 
-        async open(IdCuenta){
+        async open({action, item, payload}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
+            this.action=action
+            this.tab = 0
 
-            if(!this.loadedMeda) this.getMeta()
+            if(!this.loadedMeta) this.getMeta()
 
-
-            this.form.IdCuenta = IdCuenta
-
-            //obtener la atencion por el numero de cuenta
-            this.loading = true
-            const {data} = await axios.get(`/sis/fua-atencion/${IdCuenta}`)
-            this.loading = false
-            this.form.fill(data.data)
-
+            if(action=='create'){
+                this.buildItem(item.IdCuenta)
+            }else {
+                this.getItem(item.IdFuaAtencion)
+            }
         },
 
         close(){
@@ -310,7 +392,7 @@ export default {
             this.dialog = false
         },
 
-        async getMeta() {
+         async getMeta() {
             try {
                 this.loadingMeta = true
                 const params = {
@@ -327,22 +409,81 @@ export default {
             }
         },
 
+        async buildItem(IdCuenta){
+            try {
+                this.loading = true
+                const params = { 
+                    IdCuentas: [IdCuenta]
+                }
+                const {data} = await this.form.get(`/sis/fua-atencion/build/data`, {params})
+                this.fillItem(data.data)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los datos de la atencion')
+            } finally {
+                this.loading = false
+            }
+        },
+
+        async getItem(IdFuaAtencion) {
+            try {
+                this.loading = true
+                const {data} = await axios.get(`${this.apiResource}/${IdFuaAtencion}`)
+                this.fillItem(data.data)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los datos de la atencion')
+            } finally {
+                this.loading = false
+            }
+        },
+
+        fillItem(data){
+            data.FechaNacimiento = this.$moment(data.FechaNacimiento).format('YYYY-MM-DD')
+            data.FechaAtencion = this.$moment(data.FechaAtencion).format('YYYY-MM-DDTHH:mm')
+            data.FechaParto = data.FechaParto? this.$moment(data.FechaParto).format('YYYY-MM-DD'): null
+            data.FechaCorteAdmin = data.FechaCorteAdmin? this.$moment(data.FechaCorteAdmin).format('YYYY-MM-DD'): null
+            this.form.fill(data)
+        },
+
         async onSubmit() {
             try {
                 this.saving = true
                 this.form.clear()
-                const method = 'POST'
-                const url = `${this.apiResource}`
+
+                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdFuaAtencion}`
                 const { data } = await this.form.submit(method, url)
                 // return
-                this.$toast('success', 'Datos guardados!')
-                // this.close()
+                if( this.action== 'create'){
+                    this.$toast('success', 'FUA Generado!')
+                    this.$emit('submited', {action: this.action, item: data.data })
+                }else if( this.action== 'edit'){
+                    this.$toast('success', 'FUA Actualizado!')
+                    this.$emit('submited', {action: this.action, item: data.data })
+                }else if( this.action== 'delete'){
+                    this.$toast('info', 'FUA Eliminado!')
+                    this.$emit('submited', {action: this.action, item: this.form.data() })
+                }
+                this.close()
             } catch (error) {
-                this.$toast('error', error.message)
+
+                if(this.form.errors.has('NoTieneConsumos'))  this.$toast('error', 'No tiene consumos registrados (Medicamentos, Insumos, Procedimientos)');
+
+                if(error.response && error.response.status == 422){
+                    if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))
+                }else {
+                    this.$toast('error', error.message)
+                }
             } finally {
                 this.saving = false
             }
         },
+
+
+        onPrint() {
+            window.open(`/sis/fua-atencion/${this.form.IdFuaAtencion}/report`, '_blank')
+        }
     }
 }
 </script>

@@ -21,5 +21,11 @@ export default {
             to: { name: "caja-reporte" },
             clave: "GestionCaja",
         },
+        {
+            icon: "mdi-file-document",
+            title: "Reporte detallado",
+            to: { name: "caja.comprobante.detalle" },
+            clave: "GestionCaja",
+        },
     ],
 };

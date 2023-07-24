@@ -7,16 +7,24 @@
         :items="terapias"
         :loading="loading"
         :Diagnosticos="diagnosticos"
+
+        :readMode="!canEdit"
     />
 </template>
 
 <script>
 import {mapState} from 'vuex'
-import Terapias from './../../components/TerapiaOrden/Index.vue'
+import Terapias from '@moduleReh/components/OrdenTerapia/Index.vue'
 
 export default {
     components: {
         Terapias,
+    },
+
+    data() {
+        return {
+            loading: false,
+        }
     },
 
     computed: {
@@ -25,15 +33,12 @@ export default {
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
             terapias: (state) => state.externa.atencion.terapias,
         }),
-    },
 
-    data() {
-        return {
-            items: [],
-            loading: false,
-        }
+        canEdit(){
+            const esMedicoIngreso = this.$user().IdMedico && this.$user().IdMedico==this.atencion.IdMedicoIngreso
+            return esMedicoIngreso
+        },
     },
-
 
     mounted() {
         this.getData()

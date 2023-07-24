@@ -5,6 +5,7 @@ namespace Modules\Hospitalizacion\Http\Controllers;
 use App\Models\Diagnostico;
 use App\Models\Servicio;
 use App\SIGH\Models\Common\Cama;
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Hospitalizacion\Http\Resources\CamaDisponibleResource;
@@ -25,6 +26,7 @@ class CommonController extends Controller
     private function getMetaCRUDOrdenHosp(Request $request)
     {
         $meta['servicios'] = Servicio::orderBy('Nombre')->DisplaySelect();
+        $meta['medicos'] = User::IsMedico()->Activo()->DisplaySelect();
         //$meta['diagnosticos'] = Diagnostico::DisplaySelect();
 
         return response()->json($meta);

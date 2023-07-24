@@ -6,6 +6,7 @@ export default {
         ImpresoraDefault: null,
         IdTurno: null,
         IdCaja: null,
+        cajaText: null,
         IdTipoComprobante: null,
         documentos: []
     }),
@@ -32,9 +33,25 @@ export default {
             state.IdGestionCaja = value.IdGestionCaja;
             state.IdTurno = value.IdTurno;
             state.IdCaja = value.IdCaja;
+            state.IdTipoComprobante = value.IdTipoComprobante;
+            state.documentos = value.documentos;
+            state.ImpresoraDefault = value.ImpresoraDefault;
+            state.cajaText = value.cajaText;
+        },
+        CLEAR_GESTION(state) {
+            state.IdGestionCaja = null;
+            state.IdTurno = null;
+            state.IdCaja = null;
+            state.IdTipoComprobante = null;
+            state.documentos = [];
+            state.ImpresoraDefault = null;
+            state.cajaText = null;
         },
         SET_IMPRESION_DEFAULT(state, value) {
             state.ImpresoraDefault = value;
+        },
+        SET_CAJA_TEXT(state, value) {
+            state.cajaText = value;
         }
     },
     actions: {
@@ -43,12 +60,7 @@ export default {
             try {
                 let { FETCH } = providers;
                 let { data } = await FETCH['FETCH_TO_COMMON']('/caja/common', 'getCajaAperturada');
-                commit("SET_ID_GESTION_CAJA", data.IdGestionCaja);
-                commit("SET_ID_TURNO", data.IdTurno);
-                commit("SET_ID_CAJA", data.IdCaja);
-                commit("SET_ID_TIPO_COMPROBANTE", data.IdTipoComprobante);
-                commit("SET_DOCUMENTOS", data.documentos);
-                commit("SET_IMPRESION_DEFAULT", data.ImpresoraDefault);
+                commit("SET_GESTION", data);
                 commit("SET_LOADING", false);
                 return data;
             } catch (error) {
@@ -57,9 +69,7 @@ export default {
             }
         },
         CLEAR_APERTURA({ commit }) {
-            commit("SET_ID_GESTION_CAJA", null);
-            commit("SET_ID_TURNO", null);
-            commit("SET_ID_CAJA", null);
+            commit("CLEAR_GESTION");
         },
         INCREMENTAR_CORRELATIVO({state}, serie){
             let documento = state.documentos.find(x => x.NroSerie == serie);
@@ -84,6 +94,9 @@ export default {
         },
         GET_ID_TIPO_COMPROBANTE(state) {
             return state.IdTipoComprobante;
+        },
+        GET_CAJA_TEXT(state) {
+            return state.cajaText;
         },
         GET_LOADING(state) {
             return state.loading;

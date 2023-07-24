@@ -47,6 +47,8 @@ class CajaComprobantePago extends ModelSIGH
         "idTipoFinanciamiento",
         'fact_doc_id',
         'idsis',
+        "IdPreventa",
+        "IdOrdenPago",
         /*"fechaEmision",
         "DNI",
         "TieneCredito"*/
@@ -265,6 +267,11 @@ class CajaComprobantePago extends ModelSIGH
     public function factIdenDoc()
     {
         return $this->belongsTo(FactIdenDoc::class, 'fact_doc_id');
+    }
+
+    public function datoAdicional()
+    {
+        return $this->hasOne(ComprobanteDatoAdicional::class, 'IdComprobantePago', 'IdComprobantePago');
     }
 
     public function getTicket($format = 80, $height = null)

@@ -1,0 +1,71 @@
+<?php
+
+namespace Modules\SISPRO\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\SIGH\Models\Maestra\UpsRenaes;
+use Illuminate\Http\Request;
+use Modules\SISPRO\Models\FuaAtencion;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
+use Modules\SISPRO\Models\Maestra\DestinoAsegurado;
+use Modules\SISPRO\Models\Maestra\Especialidad;
+use Modules\SISPRO\Models\Maestra\Etnia;
+use Modules\SISPRO\Models\Maestra\GradoIE;
+use Modules\SISPRO\Models\Maestra\LugarAtencion;
+use Modules\SISPRO\Models\Maestra\ModalidadAtencion;
+use Modules\SISPRO\Models\Maestra\NivelIE;
+use Modules\SISPRO\Models\Maestra\OrigenPersonal;
+use Modules\SISPRO\Models\Maestra\Servicio;
+use Modules\SISPRO\Models\Maestra\Sexo;
+use Modules\SISPRO\Models\Maestra\TipoAtencion;
+use Modules\SISPRO\Models\Maestra\TipoDocumento;
+use Modules\SISPRO\Models\Maestra\TipoPersonal;
+use Modules\SISPRO\Models\Maestra\TurnoIE;
+
+class CommonController extends Controller
+{
+    public function index(Request $request)
+    {
+        $func = $request->service;
+        try {
+            return $this->$func($request);
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function getMetaFuaAtencionForm($request)
+    {
+        // $data['personalAtencionOptions'] = FuaAtencion::personalAtiendeOptions();
+        $data['personalAtencionOptions'] = OrigenPersonal::displaySelect();
+
+        $data['lugaresAtencion'] = LugarAtencion::displaySelect();
+
+        $data['tiposAtencion'] = TipoAtencion::displaySelect();
+
+        $data['tiposDocumentos'] = TipoDocumento::whereIn('IdTipoDocumento', [1, 3, 4, 2])->displaySelect();
+
+        $data['sexos'] = Sexo::displaySelect();
+
+        $data['condicionesMaterna'] = CondicionMaterna::displaySelect();
+
+        $data['etnias'] = Etnia::displaySelect();
+
+        $data['ups'] = UpsRenaes::displaySelect(); // ORIGINAL
+
+        $data['modalidadesAtencion'] = ModalidadAtencion::whereIn('IdModalidadAtencion', [1, 3])->displaySelect();
+
+        $data['destinosAsegurado'] = DestinoAsegurado::displaySelect();
+
+        $data['IENiveles'] = NivelIE::displaySelect();
+        $data['IEGrados'] = GradoIE::displaySelect();
+        $data['IETurnos'] = TurnoIE::displaySelect();
+        $data['mServicios'] = Servicio::displaySelect();
+
+        $data['tiposPersonal'] = TipoPersonal::displaySelect();
+        $data['especialidades'] = Especialidad::displaySelect();
+
+        return response()->json($data);
+    }
+
+}

@@ -6,15 +6,17 @@ use App\SIGH\Models\Common\Alta;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\AtencionEmergencia;
-use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Negocios\AltaAdmin;
+use App\SIGH\Negocios\AtencionAlta;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\AltaRequest;
+use Modules\Emergencia\Http\Requests\AltaRevertirRequest;
 use Modules\Emergencia\Http\Requests\AtencionEmergenciaRequest;
+use Modules\Emergencia\Http\Requests\HistoriaEmergenciaRequest;
 use Modules\Emergencia\Http\Requests\PreAltaRequest;
 use Modules\Emergencia\Http\Resources\ConsultaEmergenciaResource;
 use Modules\Emergencia\Http\Resources\AtencionAltaResource;
@@ -25,8 +27,8 @@ use Modules\Emergencia\Http\Resources\AtencionInfoEvoResource;
 use Modules\Emergencia\Http\Resources\AtencionInfoResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
 use Modules\Emergencia\Http\Resources\AtencionShowInConsultaResource;
-use Modules\Emergencia\Http\Resources\EstanciaEvolucionResource;
 use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
+use Modules\Emergencia\Http\Resources\HistoriaEmergenciaResource;
 use Modules\Emergencia\Http\Resources\IngresoFullResource;
 use Modules\Emergencia\Http\Resources\PreAltaResource;
 use Modules\Emergencia\Models\Triaje;
@@ -131,8 +133,38 @@ class AtencionController extends Controller
             'AtencionDiagnosticos.SubClasificacionDx',
             'AtencionDiagnosticos.OrdenDx',
 
+            'Evoluciones' => function($query){
+                return $query->with([
+                    'Servicio',
+                    'Medico.Empleado',
 
-            'Evoluciones.Medico.Empleado',
+                    'EvolucionDiagnosticos.Diagnostico',
+                    'EvolucionDiagnosticos.OrdenDx',
+                    'EvolucionDiagnosticos.SubClasificacionDx',
+
+                    'EvolucionDietas.TipoRacion',
+                    'EvolucionDietas.Consistencia',
+                    'EvolucionDietas.DietaTipo1',
+                    'EvolucionDietas.DietaTipo2',
+
+                    'RecetasFarm',
+                    'RecetasFarm.Estado',
+                    'RecetasFarm.PuntoCarga',
+                    'RecetasFarm.Detalles.Item',
+
+                    'RecetasServ',
+                    'RecetasServ.Estado',
+                    'RecetasServ.PuntoCarga',
+                    'RecetasServ.Detalles.Item',
+
+                    'EvolucionInterconsultas.EspecialidadSolicitante',
+                    'EvolucionInterconsultas.EspecialidadSolicitada',
+                    'EvolucionInterconsultas.MedicoSolicitante.Empleado',
+                    'EvolucionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+                    'SignoVital',
+                ]);
+            },
         ]);
         return new AtencionInfoResource($atencion);
     }
@@ -190,26 +222,30 @@ class AtencionController extends Controller
     }
 
 
-    public function saveAlta(AltaRequest $request, $IdAtencion)
+    public function saveAlta(AltaRequest $request, AtencionAlta $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $altaAdmin = new AltaAdmin($IdAtencion);
-            $altaAdmin->save();
-            dd('ok!');
+            $atencion->saveAlta();
+            $data['message'] = 'Alta registrada!';
+            // return response()->json(['data' => $data]);
             DB::connection('sigh')->commit();
+            return response()->json(['data' => $data]);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function deleteAlta(Request $request, $IdAtencion)
+    public function deleteAlta(AltaRevertirRequest $request, AtencionAlta $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            dd('revertir alta');
+            $atencion->revertAlta($request);
+            $data['message'] = 'Se a revertido el alta!';
+            // return response()->json(['data' => $data]);
             DB::connection('sigh')->commit();
+            return response()->json(['data' => $data]);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -253,6 +289,8 @@ class AtencionController extends Controller
             'Interconsultas.EspecialidadSolicitante',
             'Interconsultas.EspecialidadSolicitada',
             'Interconsultas.MedicoSolicitante.Empleado',
+            'Interconsultas.MedicoSolicitado.Empleado',
+            'Interconsultas.TipoInterconsulta',
             'Interconsultas.InterconsultaDiagnosticos.Diagnostico',
         ]);
 
@@ -290,6 +328,45 @@ class AtencionController extends Controller
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function historia(Request $request, Atencion $atencion)
+    {
+        $viewHeader = view('emergencia::reports.common.header')->render();
+        $view = view('emergencia::reports.atencion.historia', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function papeleta(Atencion $atencion)
+    {
+        $viewHeader = view('emergencia::reports.common.header')->render();
+        $view = view('emergencia::reports.atencion.papeleta', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
+    public function epicrisis(Atencion $atencion)
+    {
+        $viewHeader = view('emergencia::reports.common.header')->render();
+        $view = view('emergencia::reports.atencion.epicrisis', compact('atencion'))->render();
+        // return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
     }
 
     public function generaEpicrisis(Atencion $atencion)
@@ -362,5 +439,32 @@ class AtencionController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+
+    public function getHistoriaEmergencia(Atencion $atencion)
+    {
+        $historia = $atencion->HistoriaEmergencia;
+        if($historia->IdHistoria==null){
+            $historia->llenarConPrimeraEvolucion();
+        }
+        return new HistoriaEmergenciaResource($historia);
+    }
+
+    public function saveHistoriaEmergencia(HistoriaEmergenciaRequest $request, Atencion $atencion)
+    {
+        $historia = $atencion->HistoriaEmergencia;
+        DB::beginTransaction();
+        try {
+            $historia = $historia->saveData($request);
+            // return new HistoriaEmergenciaResource($historia);
+            DB::commit();
+            return new HistoriaEmergenciaResource($historia);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+
+        return $atencion;
     }
 }

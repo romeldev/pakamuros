@@ -24,8 +24,8 @@ class CatalogoMedicamentoResource extends JsonResource
             'Nombre' => $this->Nombre,
             'SaldoFarm' => $SaldosFarm->sum('cantidad'),
             'StockGeneral' => $this->Saldos->sum('cantidad'),
-
             'Precio' => $precio? $precio->PrecioUnitario : 0,
+
             '_Saldos' => $this->Saldos,
             '_SaldosFarm' => $this->Saldos,
 
@@ -43,6 +43,9 @@ class CatalogoMedicamentoResource extends JsonResource
             //         'Precio' => $saldo->Precio,
             //     ];
             // }),
+
+            'TipoProducto' => $this->TipoProducto,
+            'TipoProductoSismed' => $this->TipoProductoSismed,
         ];
     }
 }

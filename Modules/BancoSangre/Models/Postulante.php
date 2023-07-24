@@ -100,10 +100,7 @@ class Postulante extends ModelBase
 
     public function getFullNameAttribute()
     {
-        $full_name = $this->ApellidoPaterno;
-        $full_name .= " " . $this->ApellidoMaterno;
-        $full_name .= " " . rtrim(ltrim($this->Nombres));
-        return rtrim(strtoupper($full_name));
+        return strtoupper(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno, trim($this->Nombres)]));
     }
 
     public function getNamesAttribute()

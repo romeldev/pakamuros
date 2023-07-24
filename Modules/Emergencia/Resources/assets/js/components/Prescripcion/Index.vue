@@ -4,6 +4,7 @@
             <ResourceForm ref="ResourceForm"
                 @submited="$refs.PrescripcionHistory.updateItem($event)"
                 :IdEvolucion="IdEvolucion"
+                :readMode="readMode"
             />
         </v-col>
         <v-col cols="12" md="6">
@@ -38,8 +39,8 @@ export default {
     },
 
     methods: {
-        setData(data) {
-            this.$refs.ResourceForm.setData(data)
+        setData(IdEvolucion, Prescripcion) {
+            this.$refs.ResourceForm.setData(IdEvolucion, Prescripcion)
         },
     },
 }

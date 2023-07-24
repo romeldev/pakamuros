@@ -173,14 +173,13 @@ export default {
         },
 
         ADD_EVOLUCION: (state, value) => {
-            state.evoluciones.unshift({
-                IdEvolucion: value.IdEvolucion,
-                IdServicio: value.IdServicio,
-                IdMedico: value.IdMedico,
-                Fecha: value.Fecha,
-                SecuenciaEstancia: value.SecuenciaEstancia,
-                Medico: value.Medico,
-                Prescripcion: value.Prescripcion,
+            state.evoluciones.unshift(value)
+        },
+
+        UPDATE_EVOLUCION: (state, value) => {
+            let evolucion = state.evoluciones.find(x => x.IdEvolucion == value.IdEvolucion)
+            Object.keys(value).forEach(val => {
+                evolucion[val] = value[val]
             })
         },
     },

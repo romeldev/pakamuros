@@ -240,6 +240,13 @@ export default {
     },
 
     methods: {
+
+        focusOnSearch() {
+            this.$nextTick(() => {
+                this.$refs.search.focus()
+            })
+        },
+
         getStockFarmacia(saldos){
             const saldo = saldos.find(x => x.IdAlmacen==this.IdFarmacia)
             return saldo? saldo.Cantidad: 0

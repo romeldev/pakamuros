@@ -22,4 +22,15 @@ export default [
         name: "soporte.impresoras",
         component: require('./views/impresoras/Index.vue').default,
     },
+    {
+        path: "/spa/soporte/sis_atencion_fix",
+        name: "soporte.sis_atencion_fix",
+        component: require('./views/atencionsis/FixAtencionSis.vue').default,
+    },
+
+    {
+        path: "/spa/soporte/discriminar-med-ins",
+        name: "soporte.discriminar_med_ins",
+        component: require('./views/discriminar_med_ins.vue').default,
+    },
 ];

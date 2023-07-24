@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Requests\EvolucionDiagnosticoRequest;
 use Modules\Emergencia\Http\Resources\EvolucionDiagnosticoResource;
 use Illuminate\Support\Facades\Validator;
+use Modules\Emergencia\Http\Requests\EvolucionDiagnosticoDeleteRequest;
 
 class EvolucionDiagnosticoController extends Controller
 {
@@ -72,7 +73,7 @@ class EvolucionDiagnosticoController extends Controller
         }
     }
 
-    public function destroy(EvolucionDiagnostico $evolucionDiagnostico)
+    public function destroy(EvolucionDiagnosticoDeleteRequest $request, EvolucionDiagnostico $evolucionDiagnostico)
     {
         DB::beginTransaction();
         try {

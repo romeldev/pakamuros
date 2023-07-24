@@ -41,4 +41,9 @@ class Establecimiento extends ModelSIGH {
     {
         return $this->belongsTo(Distrito::class, 'IdDistrito', 'IdDistrito');
     }
+
+    public function getCodigoNombreAttribute()
+    {
+        return $this->Codigo . ' - ' . $this->Nombre;
+    }
 }

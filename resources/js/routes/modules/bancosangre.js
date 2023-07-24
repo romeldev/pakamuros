@@ -1,4 +1,4 @@
-import routesList from '@moduleBanco/routes';
+import routesList from '@moduleBS/routes';
 export default [
     ...routesList
 ];

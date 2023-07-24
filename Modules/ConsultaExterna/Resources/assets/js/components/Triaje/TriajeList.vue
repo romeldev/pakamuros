@@ -6,7 +6,7 @@
                     <v-icon left>{{icon}}</v-icon>
                     {{ title }}
 
-                    <v-btn icon @click="onSearch()" title="Buscar" class="ml-3">
+                    <v-btn icon @click="getData()" title="Buscar" class="ml-3">
                         <v-icon>mdi-magnify</v-icon>
                     </v-btn>
 
@@ -21,64 +21,43 @@
                 </v-col>
                 <v-col cols="12">
                     <v-row>
-                        <!-- IdCuenta -->
+                        <!-- Buscar -->
                         <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 type="search"
-                                label="Cuenta"
-                                v-model="form.IdCuenta"
+                                placeholder="Buscar filtro"
+                                v-model="form.BuscarTexto"
                                 hide-details="auto"
-                                :error="form.errors.has('IdCuenta')"
-                                :error-messages="form.errors.get('IdCuenta')"
-                                @search="onSearch()"
-                            ></v-text-field>
-                        </v-col>
-                        <!-- NroDocumento -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
-                                type="search"
-                                label="N° Documento"
-                                v-model="form.NroDocumento"
-                                hide-details="auto"
-                                :error="form.errors.has('NroDocumento')"
-                                :error-messages="form.errors.get('NroDocumento')"
-                                @search="onSearch()"
-                            ></v-text-field>
-                        </v-col>
-                        <!-- NroHistoria -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
-                                type="search"
-                                label="N° Historia"
-                                v-model="form.NroHistoria"
-                                hide-details="auto"
-                                :error="form.errors.has('NroHistoria')"
-                                :error-messages="form.errors.get('NroHistoria')"
-                                @search="onSearch()"
-                            ></v-text-field>
-                        </v-col>
-                        <!-- ApellidosNombres -->
-                        <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
-                                type="search"
-                                label="Paciente"
-                                v-model="form.ApellidosNombres"
-                                hide-details="auto"
-                                :error="form.errors.has('ApellidosNombres')"
-                                :error-messages="form.errors.get('ApellidosNombres')"
-                                @search="onSearch()"
-                            ></v-text-field>
+                                :error="form.errors.has('BuscarTexto')"
+                                :error-messages="form.errors.get('BuscarTexto')"
+                                @search="getData()"
+                                class="input-prepend"
+                            >
+                                <template #prepend>
+                                    <div style="width: 150px;">
+                                        <v-select dense outlined
+                                            :items="filtros"
+                                            placeholder="Filtro"
+                                            v-model="form.BuscarPor"
+                                            hide-details="auto"
+                                            :error="form.errors.has('BuscarPor')"
+                                            :error-messages="form.errors.get('BuscarPor')"
+                                        ></v-select>
+                                    </div>
+                                </template>
+                            </v-text-field>
                         </v-col>
                         <!-- Fecha -->
                         <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense clearable
+                            <v-text-field dense outlined
+                                clearable
                                 type="date"
                                 label="Fecha"
                                 v-model="form.Fecha"
                                 hide-details="auto"
                                 :error="form.errors.has('v')"
                                 :error-messages="form.errors.get('Fecha')"
-                                @keyup.enter="onSearch()"
+                                @keyup.enter="getData()"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -93,12 +72,8 @@
                 disable-sort
                 disable-filtering
                 disable-pagination
+                hide-default-footer
                 :loading="loading"
-                :options.sync="options"
-                :footer-props="{
-                    'items-per-page-options': pageOptions
-                }"
-                :server-items-length="totalItems"
                 mobile-breakpoint="0"
             >
                 <template v-slot:[`item.TriajeFecha`]="{ item }" >
@@ -131,6 +106,23 @@
                 </template>
             </v-data-table>
         </v-card-text>
+        <v-card-actions>
+            <div style="width: 120px;">
+                <v-select dense outlined
+                    v-model="itemsPerPage"
+                    :items="[10, 25, 50, 100]"
+                    label="Item por pagina"
+                    hide-details="auto"
+                    @change="getData()"
+                ></v-select>
+            </div>
+            <v-pagination class="mx-auto"
+                v-model="page"
+                :length="pageCount"
+                total-visible="7"
+                @input="getData(false)"
+            ></v-pagination>
+        </v-card-actions>
     </v-card>
 </template>
 
@@ -146,10 +138,8 @@ export default {
 
             form: new Form({
                 IdCuenta: null,
-                NroDocumento: null,
-                NroHistoria: null,
-                ApellidosNombres: null,
-                // Fecha: this.$moment('2023-01-11').format('YYYY-MM-DD'),
+                BuscarPor: 'NroCuenta',
+                BuscarTexto: null,
                 Fecha: this.$moment().format('YYYY-MM-DD'),
             }),
 
@@ -159,36 +149,29 @@ export default {
                 { text: 'Historia', value: 'NroHistoriaClinica' },
                 { text: 'Paciente', value: 'NombrePaciente' },
                 { text: 'Servicio', value: 'ServicioIngreso' },
-                // { text: 'Responsable', value: 'Empleado' },
                 { text: 'Atencion', value: 'IdAtencion' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
             items: [],
 
-            meta: {},
-
-            options: {
-                page: 1,
-                itemsPerPage: 10,
-            },
-
-            totalItems: 0,
+            page: 1,
+            pageCount: 0,
+            itemsPerPage: 10,
 
             pageOptions: [ 10, 25, 50, 100 ],
 
+            filtros: [
+                { text: 'Cuenta', value: 'NroCuenta' },
+                { text: 'Documento', value: 'NroDocumento' },
+                { text: 'Historia', value: 'NroHistoria' },
+                { text: 'Apellidos', value: 'ApellidosNombres' },
+            ],
         }
     },
 
-    watch: {
-        options: {
-            deep: true,
-            handler (data, dataOld) {
-                if( data.page != dataOld.page.page){
-                    this.getData()
-                }
-            },
-        },
+    mounted() {
+        this.getData()  
     },
 
     methods: {
@@ -196,25 +179,21 @@ export default {
             this.$emit('click:crud', {action, item, index})
         },
 
-        onSearch() {
-            if(this.options.page==1){
-                this.getData()
-            }else{
-                this.options.page = 1 //busca en automatico
-            }
-        },
-
-        async getData() {
+        async getData(resetPage=true) {
+            if(resetPage) this.page = 1
             try {
                 this.loading = true
                 const params = {
                     ...this.form.data(),
-                    page: this.options.page,
-                    itemsPerPage: this.options.itemsPerPage,
+                    page: this.page,
+                    itemsPerPage: this.itemsPerPage,
                 }
                 const {data} = await this.form.get('/ce/triajes', {params})
                 this.items = data.data
                 this.totalItems = data.meta.total
+
+                this.items = data.data
+                this.pageCount = data.meta.last_page
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -222,27 +201,23 @@ export default {
             }
         },
 
-        updateItem({action, item, index}){
-            // console.log({action, item, index})
+        updateItem({action, item}){
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
-                console.log('updated', action, item, index)
                 this.items.splice(index, 1, item)
             } else if(action=='delete'){
-                // const index = this.items.findIndex(x => x.Id==item.Id)
-                // this.items.splice(index, 1)
-                // this.getData()
-                this.onSearch()
+                const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
+                this.items.splice(index, 1)
             }else{
-                // this.items.push(item)
-                // this.getData()
-                this.onSearch()
+                this.getData()
             }
         },
     }
 }
 </script>
 
-<style>
-
+<style scoped>
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 </style>

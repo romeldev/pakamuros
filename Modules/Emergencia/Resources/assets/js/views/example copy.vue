@@ -1,93 +1,41 @@
 <template>
-<div style="width: 500px; background: red">
-    <table>
-        <tr><th class="headcol">1</th>
-        <td class="long">QWERTYUIOPASDFGHJKLZXCVBNM</td>
-        <td class="long">QWERTYUIOPASDFGHJKLZXCVBNM</td>
-        <td class="headcol2">END</td></tr>
-        <tr><th class="headcol">2</th>
-        <td class="long">QWERTYUIOPASDFGHJKLZXCVBNM</td>
-        <td class="long">QWERTYUIOPASDFGHJKLZXCVBNM</td>
-        <td class="headcol2">END</td></tr>
-        <tr><th class="headcol">3</th>
-        <td class="long">QWERTYUIOPASDFGHJKLZXCVBNM</td>
-        <td class="long">QWERTYUIOPASDFGHJKLZXCVBNM</td>
-        <td class="headcol2">END</td></tr>
-        <tr><th class="headcol">4</th>
-        <td class="long">QWERTYUIOPASDFGHJKLZXCVBNM</td>
-        <td class="long">QWERTYUIOPASDFGHJKLZXCVBNM</td>
-        <td class="headcol2">END</td></tr>
-        <tr><th class="headcol">5</th>
-        <td class="long">QWERTYUIOPASDFGHJKLZXCVBNM</td>
-        <td class="long">QWERTYUIOPASDFGHJKLZXCVBNM</td>
-        <td class="headcol2">END</td></tr>
-        <tr><th class="headcol">6</th>
-        <td class="long">QWERTYUIOPASDFGHJKLZXCVBNM</td>
-        <td class="long">QWERTYUIOPASDFGHJKLZXCVBNM</td>
-        <td class="headcol2">END</td>
-        </tr>
-    </table>
-</div>
+    <v-row class="mt-5">
+        <v-col cols="12" sm="6">
+            <v-textarea dense outlined
+                rows="5"
+                label="Descripcion"
+                v-model="descripcion"
+                hide-details="auto"
+                :error="true"
+                :error-messages="`el campo es requerido asdf asd fa sdfa sd fas fd asd fas df sad f sadf ads fa dsf asd fa sdf as dfa sdf asd fas df sadf`"
+            ></v-textarea>
+        </v-col>
+        <v-col cols="12" sm="6">
+            <v-textarea-list
+                v-model="descripcion"
+                :readonly="false"
+                firstword="Dieta: "
+                :error="true"
+                :error-messages="`el campo es requerido asdf asd fa sdfa sd fas fd asd fas df sad f sadf ads fa dsf asd fa sdf as dfa sdf asd fas df sadf`"
+            ></v-textarea-list>
+        </v-col>
+    </v-row>
 </template>
 
 <script>
 export default {
+    data() {
+        return {
+            descripcion: null,
+        }
+    },
 
+    mounted() {
+        console.log(this.$user().medico)
+    }
 }
 </script>
 
-<style scoped>
-
-table {
-  border-spacing: 0;
-  border-top: 1px solid grey;
-}
-
-td, th {
-  margin: 0;
-  border: 1px solid grey;
-  white-space: nowrap;
-  border-top-width: 0px;
-}
-
-div {
-  width: 500px;
-  overflow-x: scroll;
-  margin-left: 5em;
-  overflow-y: visible;
-  padding: 0;
-}
-
-.headcol {
-  position: absolute;
-  width: 5em;
-  left: 0;
-  top: auto;
-  border-top-width: 1px;
-  /*only relevant for first row*/
-  margin-top: -1px;
-  /*compensate for top border*/
-}
-
-.headcol2 {
-  position: absolute;
-  width: 5em;
-  right: 0;
-  top: auto;
-  border-top-width: 1px;
-  /*only relevant for first row*/
-  margin-top: -1px;
-  /*compensate for top border*/
-  background-color: white;
-}
-
-.headcol:before {
-  content: 'Row ';
-}
-
-.long {
-  background: yellow;
-  letter-spacing: 1em;
-}
+<style>
 
 </style>

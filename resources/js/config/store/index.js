@@ -20,6 +20,10 @@ import ceStore from "@moduleCE/store";
 import { repo } from '@moduleRepo/store/index';
 import { printserver } from './printserver';
 import hosp from '@moduleHosp/store';
+import cqx from '@moduleCQX/store';
+import soporte from '@moduleSoporte/store';
+import bs from '@moduleBS/store';
+import archivo from '@moduleArchivo/store';
 
 
 const dataState = new createPersistedState({
@@ -47,7 +51,11 @@ export default new Vuex.Store({
         repo,
         printserver,
         caja,
-        hosp
+        hosp,
+        cqx,
+        soporte,
+        bs,
+        archivo
     },
     plugins: [dataState],
 });

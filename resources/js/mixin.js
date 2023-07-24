@@ -2,8 +2,29 @@ import Vue from "vue"
 
 const mixin = {
     methods: {
+
+        $beforeDate(value) {
+            let fechaAnterior = this.$moment()
+            let fechaLimite = this.$moment(value)
+            let diff = fechaLimite.diff(fechaAnterior, 'minutes')
+            // console.log('diff', diff)
+            return diff >=0
+        },
+
+
+        $user() {
+            return this.$store.getters['GET_USER']
+        },
+
         $saludar(value) {
             console.log('hola ' + value)
+        },
+
+        $datediff(fecha1, fecha2=null, format='days'){
+            if(fecha2==null){
+                fecha2 = this.$moment()
+            }
+            return this.$moment(fecha2).diff(fecha1, format)
         },
 
         $isIcon(value) {

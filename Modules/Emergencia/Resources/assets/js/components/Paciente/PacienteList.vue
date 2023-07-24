@@ -221,17 +221,6 @@ export default {
                 this.$refs[ref].focus()
             })
         },
-
-        onSearch() {
-
-
-            if(this.options.page==1){
-                this.getData()
-            }else{
-                this.options.page = 1 //busca en automatico
-            }
-        },
-
         async getData(resetPage=true) {
             if(resetPage) this.page = 1
             try {

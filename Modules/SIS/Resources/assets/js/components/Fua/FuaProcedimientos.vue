@@ -8,7 +8,7 @@
         <v-card-text class="px-0 py-0">
             <v-data-table dense
                 :headers="headers"
-                :items="items"
+                :items="form[formKey]"
                 disable-sort
                 disable-filtering
                 disable-pagination
@@ -19,11 +19,33 @@
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
-                <template v-slot:[`item.NumeroDx`]="{ item }" >
-                    <select v-model="item.CodigoDx" style="width: 25px;">
+                <template v-slot:[`item.CodigoDx`]="{ item, index }" >
+                    <select v-model="item.CodigoDx"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.NumeroDx`)
+                        }"
+                    >
                         <option v-for="(item, key) in diagnosticos"
                             :key="key"
                             :value="item.CodigoDx"
+                            :title="item.Descripcion"
+                        >
+                            {{ item.CodigoDx }}
+                        </option>
+                    </select>
+                </template>
+                <template v-slot:[`item.NumeroDx`]="{ item, index }" >
+                    <select v-model="item.CodigoDx" disabled
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.NumeroDx`)
+                        }"
+                    >
+                        <option v-for="(item, key) in diagnosticos"
+                            :key="key"
+                            :value="item.CodigoDx"
+                            :title="item.Descripcion"
                         >
                             {{ item.NumeroDx }}
                         </option>
@@ -41,6 +63,9 @@ export default {
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
         diagnosticos: { type: Array, default: () => [] },
+
+        form: { type: Object },
+        formKey: { type: String },
     },
 
     data() {
@@ -49,19 +74,37 @@ export default {
             title: 'PROCEDIMIENTOS',
 
             headers: [
-                { text: 'TIPO', value: 'Tipo' },
+                // { text: 'TIPO', value: 'Tipo' },
                 { text: 'CODIGO', value: 'Codigo' },
+                // { text: 'CPMS', value: 'CodigoCPMS' },
                 { text: 'DESCRIPCION', value: 'Descripcion' },
                 { text: 'IND', value: 'CantidadPrescrita' },
                 { text: 'EJE', value: 'CantidadEjecutada' },
                 { text: 'CodigoDx', value: 'CodigoDx', align: 'center' },
-                { text: 'NumeroDx', value: 'NumeroDx', align: 'center' },
+                // { text: 'NumeroDx', value: 'NumeroDx', align: 'center', width: 100 },
             ],
         }
     },
 }
 </script>
 
-<style>
+<style scoped>
+    .input-cell {
+        width: 100% !important;
+        outline: 0 !important;
 
+        text-align-last:center !important;
+    }
+
+    .input-cell:focus {
+        border: solid;
+        border-width: 1px !important;
+        border-color: #2B81D6 !important
+    }
+
+    .input-invalid {
+        border: solid;
+        border-width: 1px !important;
+        border-color: red !important
+    }
 </style>

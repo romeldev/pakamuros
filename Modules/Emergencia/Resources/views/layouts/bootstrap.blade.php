@@ -5,7 +5,9 @@
         {{-- <meta http-equiv="X-UA-Compatible" content="IE=edge"> --}}
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-        <title>Module Emergencia</title>
+        <title>
+            @yield('title', 'Bootstrap')
+        </title>
 
 
        {{-- Laravel Mix - CSS File --}}
@@ -22,6 +24,11 @@
             .text-bold {
                 font-weight: bold;
             }
+
+            .text-cursive {
+                font-style: italic;
+            }
+
 
             body {
                 font-size: 16px;
@@ -49,7 +56,7 @@
             }
         </style>
 
-    
+
 
     </head>
     <body>

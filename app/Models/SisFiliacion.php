@@ -53,6 +53,17 @@ class SisFiliacion extends Model
         return DB::connection("sqlsrv_sigh_sis")->select("EXEC TipoFormatoSIS");
     }
 
+    public function getFecCaducidadAttribute()
+    {
+        $value = $this->attributes['Fbaja'];
+        return str_replace('/', '-', $value);
+    }
+
+    public function getSisTextAttribute()
+    {
+        return implode('-', [$this->AfiliacionDisa, $this->AfiliacionTipoFormato, $this->AfiliacionNroFormato]);
+    }
+
     public static function buscarAseguradosDocIdent($tipoDocumento, $nroDocumento)
     {
         $servicio   = "http://app.sis.gob.pe/edi/sisws.asmx?wsdl";

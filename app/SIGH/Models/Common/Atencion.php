@@ -8,23 +8,24 @@ use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Enfermeria\Visita;
 use App\SIGH\Models\Facturacion\OrdenServicio;
 use App\SIGH\Models\Maestra\ClasificacionDx;
+use App\SIGH\Models\Maestra\CondicionAlta;
+use App\SIGH\Models\Maestra\DestinoAtencion;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\EstadoCuenta;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\Gravedad;
 use App\SIGH\Models\Maestra\OrigenAtencion;
+use App\SIGH\Models\Maestra\TipoAlta;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
-use Modules\Emergencia\Models\Interconsulta;
+use Modules\Common\Models\Interconsulta;
+use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
-use Modules\SIS\Models\FuaAtencion;
-use Modules\SIS\Models\FuaAtencionIns;
-use Modules\SIS\Models\FuaAtencionPro;
-use Modules\SIS\Models\FuaAtencionDia;
+use Modules\SISPRO\Models\FuaAtencion;
 
 class Atencion extends ModelSIGH {
 
@@ -74,6 +75,9 @@ class Atencion extends ModelSIGH {
         'FyHInicioI',
         'FyHFinal',
         'idCondicionMaterna',
+
+        // (new)
+        'IdFuaAtencion',
     ];
 
     protected $casts = [
@@ -107,6 +111,7 @@ class Atencion extends ModelSIGH {
 
         'idSunasaPacienteHistorico' => 'integer',
         'idCondicionMaterna' => 'integer',
+        'IdFuaAtencion' => 'integer',
     ];
 
     protected $appends = [
@@ -198,41 +203,31 @@ class Atencion extends ModelSIGH {
 
     public function fuaAtencion()
     {
-        return $this->hasOne(FuaAtencion::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+        return $this->hasOne(FuaAtencion::class, 'IdFuaAtencion', 'IdFuaAtencion')->withDefault();
     }
 
-    public function fuaAtencionDias()
+    public function historiaEmergencia()
     {
-        return $this->hasMany(FuaAtencionDia::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+        return $this->hasOne(HistoriaEmergencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-    public function fuaAtencionFuas()
+    public function destinoAtencion()
     {
-        return $this->hasOne(FuaAtencionFuas::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+        return $this->belongsTo(DestinoAtencion::class, 'IdDestinoAtencion', 'IdDestinoAtencion')->withDefault();
     }
 
-    // insumos
-    public function fuaAtencionInss()
+    public function tipoAlta()
     {
-        return $this->hasMany(FuaAtencionIns::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+        return $this->belongsTo(TipoAlta::class, 'IdTipoAlta', 'IdTipoAlta')->withDefault();
+    }
+    public function condicionAlta()
+    {
+        return $this->belongsTo(CondicionAlta::class, 'IdCondicionAlta', 'IdCondicionAlta')->withDefault();
     }
 
-    // medicamentos
-    public function FuaAtencionMeds()
+    public function motivoEliminarAlta()
     {
-        return $this->hasMany(FuaAtencionMed::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    // Procedimientos
-    public function FuaAtencionPros()
-    {
-        return $this->hasMany(FuaAtencionPro::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    // contexto?
-    public function FuaAtencionSmis()
-    {
-        return $this->hasMany(FuaAtencionSmi::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+        return $this->hasOne(AtencionMotivoEliminarAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
 
@@ -286,6 +281,7 @@ class Atencion extends ModelSIGH {
         return $this->belongsTo(Gravedad::class, 'IdTipoGravedad', 'IdTipoGravedad')->withDefault();
     }
 
+    // interconsultas
     public function solicitudesProcedimientos()
     {
         return $this->hasMany(SolicitudProcedimiento::class, 'IdCuenta', 'IdCuentaAtencion');
@@ -298,12 +294,12 @@ class Atencion extends ModelSIGH {
 
     public function camaIngreso()
     {
-        return $this->belongsTo(Cama::class, 'IdCamaIngreso', 'IdCama');
+        return $this->belongsTo(Cama::class, 'IdCamaIngreso', 'IdCama')->withDefault();
     }
 
     public function camaEgreso()
     {
-        return $this->belongsTo(Cama::class, 'IdCamaEgreso', 'IdCama');
+        return $this->belongsTo(Cama::class, 'IdCamaEgreso', 'IdCama')->withDefault();
     }
 
     public function visitas()
@@ -430,22 +426,45 @@ class Atencion extends ModelSIGH {
 
     public function medicoIngreso()
     {
-        return $this->belongsTo(Medico::class, 'IdMedicoIngreso', 'IdMedico');
+        return $this->belongsTo(Medico::class, 'IdMedicoIngreso', 'IdMedico')->withDefault();
+    }
+
+    public function medicoEgreso()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedicoEgreso', 'IdMedico')->withDefault();
     }
 
     public function servicioIngreso()
     {
-        return $this->belongsTo(Servicio::class, 'IdServicioIngreso', 'IdServicio');
+        return $this->belongsTo(Servicio::class, 'IdServicioIngreso', 'IdServicio')->withDefault();
     }
 
     public function servicioEgreso()
     {
-        return $this->belongsTo(Servicio::class, 'IdServicioEgreso', 'IdServicio');
+        return $this->belongsTo(Servicio::class, 'IdServicioEgreso', 'IdServicio')->withDefault();
+    }
+
+    // Interconsultas
+    public function solicitudesEspecialidades(): HasMany
+    {
+        return $this->hasMany(AtencionSolicitudEspecialidad::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function estancias(): HasMany
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function calTiempoEstancia($format='hours')
+    {
+        $horaFinal = $this->FechaHoraEgreso?? now();
+        $horaInicial = $this->FechaHoraIngreso;
+
+        if($format=='hours'){
+            return $horaFinal->diffInHours($horaInicial);
+        }else {
+            dd('formato no soportado');
+        }
     }
 
     public function ultimaEstancia()
@@ -463,6 +482,14 @@ class Atencion extends ModelSIGH {
         return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
             ->orderByDesc('SecuenciaEstancia')
             ->orderByDesc('IdEvolucion');
+    }
+
+    public function evolucionCero()
+    {
+        return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
+            ->orderBy('SecuenciaEstancia')
+            // ->orderBy('IdEvolucion')
+            ;
     }
 
     public function visitasEnfermeria(): HasMany
@@ -484,18 +511,6 @@ class Atencion extends ModelSIGH {
     {
         return $this->hasManyThrough(
             EvolucionDiagnostico::class,
-            Evolucion::class,
-            'IdAtencion',
-            'IdEvolucion',
-            'IdAtencion',
-            'IdEvolucion'
-        );
-    }
-
-    public function evolucionPrescripciones()
-    {
-        return $this->hasManyThrough(
-            EvolucionPrescripcion::class,
             Evolucion::class,
             'IdAtencion',
             'IdEvolucion',
@@ -528,6 +543,11 @@ class Atencion extends ModelSIGH {
         );
     }
 
+    public function atencionInterconsultas()
+    {
+        return $this->hasMany(Interconsulta::class, 'IdAtencion', 'IdAtencion');
+    }
+
     // public function recetasFarm()
     // {
     //     return $this->hasManyThrough(
@@ -539,22 +559,36 @@ class Atencion extends ModelSIGH {
     //         'IdEvolucion'
     //     );
     // }
+    public function EvolucionRecetasFarm()
+    {
+        return $this->hasManyThrough(
+            RecetaFarm::class,
+            Evolucion::class,
+            'IdAtencion',
+            'IdEvolucion',
+            'IdAtencion',
+            'IdEvolucion'
+        );
+    }
+
+    public function EvolucionRecetasServ()
+    {
+        return $this->hasManyThrough(
+            RecetaServ::class,
+            Evolucion::class,
+            'IdAtencion',
+            'IdEvolucion',
+            'IdAtencion',
+            'IdEvolucion'
+        );
+    }
+
     public function recetasFarm()
     {
         return $this->hasMany(RecetaFarm::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
-    // public function recetasServ()
-    // {
-    //     return $this->hasManyThrough(
-    //         RecetaServ::class,
-    //         Evolucion::class,
-    //         'IdAtencion',
-    //         'IdEvolucion',
-    //         'IdAtencion',
-    //         'IdEvolucion'
-    //     );
-    // }
+
     public function recetasServ()
     {
         return $this->hasMany(RecetaServ::class, 'idCuentaAtencion', 'IdCuentaAtencion');
@@ -588,7 +622,10 @@ class Atencion extends ModelSIGH {
         ;
     }
 
-
+    public function getTieneAltaAttribute()
+    {
+        return !!$this->FechaEgreso;
+    }
 
     public function financiamientoGeneraPago()
     {
@@ -605,7 +642,9 @@ class Atencion extends ModelSIGH {
     {
         if($this->FechaEgreso){
             if($this->HoraEgreso){
-                return Carbon::parse($this->FechaEgreso->format('d-m-Y').' '.$this->HoraEgreso);
+                $x = Carbon::parse($this->FechaEgreso->format('d-m-Y').' '.$this->HoraEgreso);
+                return $x;
+                // dd($this->FechaEgreso->format('d-m-Y').' '.$this->HoraEgreso, $x->format('d-m-Y H:i'));
             }else{
                 return $this->FechaEgreso;
             }
@@ -626,7 +665,7 @@ class Atencion extends ModelSIGH {
     }
 
 
-    public function revertirAlta($Motivo, $IdUsuario)
+    public function revertirAlta2($Motivo, $IdUsuario)
     {
         $motivoEliminarAlta = AtencionMotivoEliminarAlta::updateOrCreate(
             ['IdAtencion' => $this->IdAtencion],
@@ -673,6 +712,7 @@ class Atencion extends ModelSIGH {
 
         if($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
             // calcular el servicio de mayor costo
+            return '062';
             return null;
         }
 

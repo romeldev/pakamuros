@@ -14,12 +14,11 @@ class CreateInterconsultaDiagnosticosTable extends Migration
     public function up()
     {
         Schema::create('interconsulta_diagnosticos', function (Blueprint $table) {
+            $table->id('IdInterconsultaDiagnostico');
             $table->foreignId('IdInterconsulta')->constrained('interconsultas', 'IdInterconsulta');
             $table->foreignId('IdDiagnostico');
             $table->foreignId('IdSubclasificacionDx')->nullable();
             $table->integer('Tipo');
-
-            $table->primary(['IdInterconsulta', 'IdDiagnostico', 'Tipo']);
         });
     }
 

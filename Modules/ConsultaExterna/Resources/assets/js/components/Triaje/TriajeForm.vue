@@ -29,31 +29,20 @@
 
                     <v-col cols="12" sm="7">
                         <v-row>
-                            <!-- PresionSistolica -->
+                            <!-- Presion -->
                             <v-col cols="6" sm="6">
-                                <v-text-field dense
+                                <v-text-field dense outlined
                                     type="tel"
-                                    :label="`P.Sist ${rangeStr(vnPS)}`"
-                                    v-model="form.PresionSistolica"
+                                    :label="`P.A ${rangeStr(vnPS)}/${rangeStr(vnPD)}`"
+                                    v-model="form.Presion"
                                     hide-details="auto"
-                                    :error="form.errors.has('PresionSistolica')"
-                                    :error-messages="form.errors.get('PresionSistolica')"
-                                ></v-text-field>
-                            </v-col>
-                            <!-- PresionDiastolica-->
-                            <v-col cols="6" sm="6">
-                                <v-text-field dense
-                                    type="tel"
-                                    :label="`P.Diast ${rangeStr(vnPD)}`"
-                                    v-model="form.PresionDiastolica"
-                                    hide-details="auto"
-                                    :error="form.errors.has('PresionDiastolica')"
-                                    :error-messages="form.errors.get('PresionDiastolica')"
+                                    :error="form.errors.has('Presion')"
+                                    :error-messages="form.errors.get('Presion')"
                                 ></v-text-field>
                             </v-col>
                             <!-- Temperatura -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense
+                                <v-text-field dense outlined
                                     type="tel"
                                     :label="`Temp ${rangeStr(vnTemp)}`"
                                     v-model="form.Temperatura"
@@ -63,9 +52,55 @@
                                     suffix="°C"
                                 ></v-text-field>
                             </v-col>
+
+                            <!-- Pulso -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense outlined
+                                    type="tel"
+                                    :label="`Pulso ${rangeStr(vnPulso)}`"
+                                    v-model="form.Pulso"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Pulso')"
+                                    :error-messages="form.errors.get('Pulso')"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- FrecRespiratoria -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense outlined
+                                    type="tel"
+                                    :label="`F.R ${rangeStr(vnFR)}`"
+                                    v-model="form.FrecRespiratoria"
+                                    hide-details="auto"
+                                    :error="form.errors.has('FrecRespiratoria')"
+                                    :error-messages="form.errors.get('FrecRespiratoria')"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- FrecCardiaca -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense outlined
+                                    type="tel"
+                                    :label="`F.C ${rangeStr(vnFC)}`"
+                                    v-model="form.FrecCardiaca"
+                                    hide-details="auto"
+                                    :error="form.errors.has('FrecCardiaca')"
+                                    :error-messages="form.errors.get('FrecCardiaca')"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- SatO2 -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense outlined
+                                    type="tel"
+                                    :label="`SATO2 ${rangeStr(vnSAT)}`"
+                                    v-model="form.SatO2"
+                                    hide-details="auto"
+                                    :error="form.errors.has('SatO2')"
+                                    :error-messages="form.errors.get('SatO2')"
+                                    suffix="%"
+                                ></v-text-field>
+                            </v-col>
                             <!-- Peso -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense
+                                <v-text-field dense outlined
                                     type="tel"
                                     label="Peso"
                                     v-model="form.Peso"
@@ -77,7 +112,7 @@
                             </v-col>
                             <!-- Talla -->
                             <v-col cols="12" sm="6">
-                                <v-text-field dense
+                                <v-text-field dense outlined
                                     type="tel"
                                     label="Talla"
                                     v-model="form.Talla"
@@ -87,52 +122,18 @@
                                     suffix="cm"
                                 ></v-text-field>
                             </v-col>
-                            <!-- Pulso -->
-                            <v-col cols="12" sm="6">
-                                <v-text-field dense
-                                    type="tel"
-                                    :label="`Pulso ${rangeStr(vnPulso)}`"
-                                    v-model="form.Pulso"
-                                    hide-details="auto"
-                                    :error="form.errors.has('Pulso')"
-                                    :error-messages="form.errors.get('Pulso')"
-                                ></v-text-field>
-                            </v-col>
-                            <!-- FrecRespiratoria -->
-                            <v-col cols="12" sm="6">
-                                <v-text-field dense
-                                    type="tel"
-                                    :label="`F.Respiratoria ${rangeStr(vnFR)}`"
-                                    v-model="form.FrecRespiratoria"
-                                    hide-details="auto"
-                                    :error="form.errors.has('FrecRespiratoria')"
-                                    :error-messages="form.errors.get('FrecRespiratoria')"
-                                ></v-text-field>
-                            </v-col>
-                            <!-- FrecCardiaca -->
-                            <v-col cols="12" sm="6">
-                                <v-text-field dense
-                                    type="tel"
-                                    :label="`F.Cardiaca ${rangeStr(vnFC)}`"
-                                    v-model="form.FrecCardiaca"
-                                    hide-details="auto"
-                                    :error="form.errors.has('FrecCardiaca')"
-                                    :error-messages="form.errors.get('FrecCardiaca')"
-                                ></v-text-field>
-                            </v-col>
-                            <!-- SatO2 -->
-                            <v-col cols="12" sm="6">
-                                <v-text-field dense
-                                    type="tel"
-                                    :label="`SATO2 ${rangeStr(vnSAT)}`"
-                                    v-model="form.SatO2"
-                                    hide-details="auto"
-                                    :error="form.errors.has('SatO2')"
-                                    :error-messages="form.errors.get('SatO2')"
-                                    suffix="%"
-                                ></v-text-field>
-                            </v-col>
                         </v-row>
+                    </v-col>
+
+                    <v-col cols="12" v-if="$beforeDate('2023-06-21')" class="py-0">
+                         <v-alert text prominent dense
+                            type="warning"
+                            icon="mdi-alert"
+                            class="mb-0 text-caption"
+                        >
+                            <b>Actualizacion! </b> Se unifico el ingreso de la presión sistólica y diastólica en un solo campo llamado presión arterial (PA)
+                            debe ingresar los valores separados por una diagonal (/) Ejemplo: 120/80. Además si es menor de edad puede dejarlo vacío
+                        </v-alert>
                     </v-col>
                 </v-row>
 
@@ -188,16 +189,12 @@ export default {
                 IdAtencion: null,
                 Pulso: null,
                 Temperatura: null,
-                PresionSistolica: null,
-                PresionDiastolica: null,
+                Presion: null,
                 FrecCardiaca: null,
                 FrecRespiratoria: null,
                 Peso: null,
                 Talla: null,
                 SatO2: null,
-                // PerimCefalico: null,
-                // Origen: null,
-                // PerimAbdominal: null,
             }),
 
             meta: {
@@ -276,6 +273,8 @@ export default {
     },
 
     methods: {
+
+        
         rangeStr(vn, dev=false) {
             let range = this.rangeArr(vn)
 
@@ -326,7 +325,7 @@ export default {
             this.action = action
             this.index = index
 
-            if(!this.loadedMeta) await this.getMeta()
+            if(!this.loadedMeta) this.getMeta()
 
             // this.$nextTick(() => {
             //     this.$refs.BuscarCuenta.clearForm()
@@ -349,13 +348,7 @@ export default {
                     this.form.Peso = item.TriajePeso
                     this.form.Talla = item.TriajeTalla
                     this.form.SatO2 = item.TriajeSaturacion
-
-                    if(item.TriajePresion) {
-                        const parts = item.TriajePresion.split('/')
-                        this.form.PresionSistolica = parts[0]?? null
-                        this.form.PresionDiastolica = parts[1]?? null
-                    }
-
+                    this.form.Presion = item.TriajePresion
                     this.atencion = item.Atencion
                     this.paciente = item.Paciente
 

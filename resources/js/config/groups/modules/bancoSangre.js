@@ -1,16 +1,16 @@
 export default {
-    icon: "mdi-water",
+    icon: "img-banco-de-sangre",
     clave: "bs",
     title: "Banco Sangre",
     items: [
         {
-            icon: "mdi-blood-bag",
-            title: "Donación",
-            to: { name: "bs.donacion" },
-            clave: "BS",
+            icon: "img-consentimiento",
+            title: "Selección de Donante",
+            to: { name: "bs.seleccion" },
+            clave: "bs.seleccion",
         },
         {
-            icon: "mdi-water-plus-outline",
+            icon: "img-gota-de-sangre",
             title: "Banco Sangre",
             to: { name: "bs.ordenes" },
             clave: "BS",

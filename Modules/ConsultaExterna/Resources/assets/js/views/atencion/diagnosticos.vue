@@ -22,12 +22,7 @@ export default {
         Diagnosticos,
     },
 
-    computed: {
-        ...mapState({
-            atencion: (state) => state.externa.atencion.atencion,
-            diagnosticos: (state) => state.externa.atencion.diagnosticos,
-        }),
-    },
+
 
     data() {
         return {
@@ -47,17 +42,16 @@ export default {
         }
     },
 
+    computed: {
+        ...mapState({
+            atencion: (state) => state.externa.atencion.atencion,
+            diagnosticos: (state) => state.externa.atencion.diagnosticos,
+        }),
 
-    mounted() {
-        // this.getData()
-    },
-
-    methods: {
-        async getData() {
-            this.loading = true
-            await this.$store.dispatch('externa/atencion/getDiagnosticos')
-            this.loading = false
-        }
+        canEdit(){
+            const esMedicoIngreso = this.$user().IdMedico && this.$user().IdMedico==this.atencion.IdMedicoIngreso
+            return esMedicoIngreso
+        },
     },
 }
 </script>

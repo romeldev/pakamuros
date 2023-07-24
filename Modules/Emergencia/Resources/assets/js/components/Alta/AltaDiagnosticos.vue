@@ -2,13 +2,9 @@
     <v-card outlined>
         <v-card-subtitle class="pb-0 pt-2">
             {{ title }}
-            <v-btn icon small color="primary" @click="openForm('create', null)">
-                <v-icon small>mdi-plus</v-icon>
-            </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
-
-            <BuscadorDiagnostico ref="BuscadorDiagnostico" class="px-3 py-2" @selected="addItem" />
+            <BuscadorDiagnostico ref="BuscadorDiagnostico" class="px-3 py-2" @selected="addItem" v-if="!readonly"/>
 
             <v-data-table dense
                 :headers="headers"
@@ -29,14 +25,14 @@
                     </v-icon>
                 </template>
 
-                <template v-slot:[`item.IdSubclasificacionDx`]="{ item, index }" >
+                <template v-slot:[`item.IdSubClasificacionDx`]="{ item, index }" >
                     <select
-                        v-model="item.IdSubclasificacionDx"
+                        v-model="item.IdSubClasificacionDx"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`${formKey}.${index}.IdSubclasificacionDx`)
+                            'input-invalid': form.errors.has(`${formKey}.${index}.IdSubClasificacionDx`)
                         }"
-                        :title="form.errors.get(`${formKey}.${index}.IdSubclasificacionDx`) || '' "
+                        :title="form.errors.get(`${formKey}.${index}.IdSubClasificacionDx`) || '' "
                     >
                         <option :value="null">Seleccione</option>
                         <option
@@ -68,7 +64,7 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-btn @click="removeItem(item, index )" icon small>
+                    <v-btn @click="removeItem(item, index )" icon small v-if="!readonly">
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>
                 </template>
@@ -92,14 +88,15 @@ export default {
 
         title: { type: String },
         IdClasificacionDx: { type: Number },
+        readonly: { type: Boolean },
     },
 
     data() {
         return {
             headers: [
-                { text: 'CIE', value: 'CodigoDiagnostico' },
+                { text: 'CIE', value: 'Codigo' },
                 { text: 'Descripcion', value: 'Diagnostico' },
-                { text: 'Tipo', value: 'IdSubclasificacionDx', align: 'center', width: 120 },
+                { text: 'Tipo', value: 'IdSubClasificacionDx', align: 'center', width: 120 },
                 { text: 'Orden', value: 'IdOrdenDx', align: 'center', width: 120 },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
@@ -133,19 +130,15 @@ export default {
 
             this.items.push({
                 IdDiagnostico: item.IdDiagnostico,
-                CodigoDiagnostico: item.Codigo,
+                Codigo: item.Codigo,
                 Diagnostico: item.Descripcion,
-                IdSubclasificacionDx: null,
+                IdSubClasificacionDx: null,
                 IdOrdenDx: null,
             })
         },
 
         removeItem(item, index) {
             this.items.splice(index, 1)
-        },
-
-        openForm(action='create', item=null, index=null) {
-            this.$refs.DiagnosticoForm.openForm(action, item, index)
         },
 
         handleForm({action, item, index}){
@@ -165,10 +158,6 @@ export default {
             } else if(action=='edit'){
                 // itemsTmp.splice(index, 1, item)
             }
-
-            // this.form[this.formKey].push()
-            this.$refs.DiagnosticoForm.closeForm()
-            // this.$emit('update:items', itemsTmp)
         },
     }
 }

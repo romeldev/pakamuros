@@ -102,20 +102,21 @@ class OrdenLaboratorioController extends Controller
     public function completarOrden(Request $request)
     {
         $estado = 'Completado';
+        $user_id = auth()->user()->IdEmpleado;
         try {
             DB::beginTransaction();
             foreach ($request->examenes as $key => $area) {
                 foreach ($area as $key => $value) {
                     if ($value['child']) {
                         $examen = Examen::find($value['IdExamen']);
-                        $this->saveExamen($value, $examen, $request->IdEmpleado);
+                        $this->saveExamen($value, $examen, $user_id);
                         if ($examen->IdEmpleadoValido === NULL) {
                             $estado = 'Procesando';
                         }
                     } else {
                         foreach ($value['subexamenes'] as $key => $subexamen) {
                             $examen = Examen::find($subexamen['IdExamen']);
-                            $this->saveExamen($subexamen, $examen, $request->IdEmpleado);
+                            $this->saveExamen($subexamen, $examen, $user_id);
                             if ($examen->IdEmpleadoValido === NULL) {
                                 $estado = 'Procesando';
                             }
@@ -127,13 +128,13 @@ class OrdenLaboratorioController extends Controller
                 ->where('IdOrdenLaboratorio', $request->IdOrdenLaboratorio)
                 ->update(['Estado' => $estado]);
             DB::commit();
-            auditStore('OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio, null, true, $request->IdEmpleado);
+            auditStore('OrdenesLaboratorio', 'Resultado', $request->IdOrdenLaboratorio, null, true, $user_id);
         } catch (\Throwable $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
-        event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Resultado", $request->IdEmpleado));
+        event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "Resultado", $user_id));
         return ['status' => 200, 'message' => 'Registro actualizado'];
     }
     /**
@@ -147,16 +148,17 @@ class OrdenLaboratorioController extends Controller
         $value = $request->examen;
         $examen = Examen::find($value['IdExamen']);
         $idOrdenLaboratorio = $value['IdOrdenLaboratorio'];
+        $user_id = auth()->user()->IdEmpleado;
         try {
             DB::beginTransaction();
-            $this->saveExamen($value, $examen, $request->IdEmpleado);
+            $this->saveExamen($value, $examen, $user_id);
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
         Cache::forget('OL.ExamenesPorIdOL.' . $idOrdenLaboratorio);
-        event(new OrdenEvent((int)$idOrdenLaboratorio, "Resultado", $request->IdEmpleado));
+        event(new OrdenEvent((int)$idOrdenLaboratorio, "Resultado", $user_id));
         return ['status' => 200, 'message' => 'Registro actualizado'];
     }
 

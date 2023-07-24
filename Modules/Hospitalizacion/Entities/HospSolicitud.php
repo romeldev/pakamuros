@@ -9,6 +9,7 @@ use App\Models\Servicio;
 use App\SIGH\Models\Common\Cama;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
+use Modules\CentroQuirurgico\Models\SOPSolicitud;
 
 class HospSolicitud extends Model
 {
@@ -65,7 +66,7 @@ class HospSolicitud extends Model
         return $this->belongsTo(Servicio::class, 'serv_dest_id');
     }
 
-    public function diagnosticos()
+    public function diagnosticosPivot()
     {
         return $this->hasMany(HospDiagnosticoSolicitud::class, 'solicitud_id');
     }
@@ -78,6 +79,11 @@ class HospSolicitud extends Model
     public function tipo_edad()
     {
         return $this->belongsTo(TipoEdad::class, 'tipo_edad_id');
+    }
+
+    public function solicitudesSalaOperacion()
+    {
+        return $this->hasMany(SOPSolicitud::class, 'solicitud_hosp_id');
     }
 
     public function cama_sgh()

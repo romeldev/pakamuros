@@ -11,11 +11,10 @@ class InterconsultaDiagnostico extends ModelBase {
 
     protected $table = "interconsulta_diagnosticos";
 
-    protected $primaryKey = null;
+    protected $primaryKey = "IdInterconsultaDiagnostico";
 
     public $timestamps = false;
 
-    public $incrementing = false;
 
     const TIPO_SOLICITUD = 1;
 

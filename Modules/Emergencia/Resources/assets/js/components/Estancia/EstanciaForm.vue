@@ -56,22 +56,15 @@
 
                     <!-- IdDiagnostico -->
                     <v-col cols="12">
-                        <v-textarea dense rows="1" outlined
+                        <v-select dense outlined
+                            :items="evolucionDiagnosticos"
                             label="Diagnostico"
-                            :value="form.IdDiagnostico? `${form.CodigoDiagnostico} - ${form.Diagnostico}`: ''"
+                            v-model="form.IdDiagnostico"
                             hide-details="auto"
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
-                            :append-icon="readonly?'':'mdi-magnify'"
-                            @click:append="showBuscardorDiagnostico=true"
-                            readonly
-                            v-if="showBuscardorDiagnostico==false"
-                        ></v-textarea>
-                        <BuscadorDiagnostico v-else showBtnClose
-                            ref="BuscadorDiagnostico"
-                            @selected="handleBuscarDiagnostico"
-                            @onClose="showBuscardorDiagnostico=false"
-                        />
+                            :readonly="readonly"
+                        ></v-select>
                     </v-col>
 
                     <v-col class="12 pb-0" v-if="form.errors.has('evoluciones')">
@@ -105,7 +98,7 @@
 
 <script>
 
-import { mapState } from 'vuex'
+import { mapState, mapGetters } from 'vuex'
 export default {
     data() {
         return {
@@ -114,7 +107,6 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
-            loadingMeta: false,
 
             form: new Form({
                 IdEstanciaHospitalaria: null,
@@ -126,25 +118,19 @@ export default {
                 IdDiagnostico: null,
 
                 Diagnostico: null,
-                CodigoDiagnostico: null,
-                IdCama: null, //solo para opcion recibir
                 EsObservacionEmergencia: false,
-
             }),
 
-            metaLoaded: false,
             index: null,
             action: null,
-
-            IdServicioEnvio: null,
-
-            showBuscardorDiagnostico: false
         }
     },
 
     mounted() {
 
     },
+
+
 
     computed: {
         readonly() {
@@ -160,34 +146,25 @@ export default {
             return this.servicios.filter(servicio => servicio.IdTipoServicio==2)
         },
 
-        medicosEmergencia() {
-            const IdServiciosPorTipo = this.serviciosEmergencia.map(servicio => servicio.IdServicio)
+        ...mapGetters({
+            evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
+        }),
 
-            return this.medicos.filter(medico => {
-                return medico.Servicios.some( IdServicio => IdServiciosPorTipo.includes(IdServicio))
-            })
-        },
-
-        medicosReciben() {
-            return this.medicosEmergencia.filter(medico => {
-                return medico.Servicios.includes(this.form.IdServicio)
+        evolucionDiagnosticos(){
+            const diagnosticos = this.evolucionActual?.Diagnosticos || []
+            return diagnosticos.map(dx => {
+                return {
+                    value: dx.IdDiagnostico,
+                    text: `${dx.Codigo} - ${dx.Diagnostico}`
+                }
             })
         }
     },
 
     methods: {
-
         handleBuscadorMedico(medico){
             this.form.IdMedicoEnvia = medico.IdMedico
             this.form.MedicoEnvia = medico.ApellidosNombres
-        },
-
-        handleBuscarDiagnostico({item}) {
-            // console.log('handleBuscarDiagnostico', data)
-            this.form.IdDiagnostico = item.IdDiagnostico
-            this.form.Diagnostico = item.Descripcion
-            this.form.CodigoDiagnostico = item.Codigo
-            this.showBuscardorDiagnostico = false
         },
 
         changeServicio() {
@@ -206,6 +183,12 @@ export default {
             }else{
                 this.form.IdAtencion = config.IdAtencion
                 this.form.FechaHoraRecepcion = this.$moment().format('YYYY-MM-DDTHH:mm')
+
+                //asignar medico automatico
+                if(this.$user().IdMedico){
+                    this.form.IdMedicoEnvia = this.$user().IdMedico
+                    this.form.MedicoEnvia = this.$user().ApellidosNombres
+                }
             }
         },
 
@@ -217,6 +200,7 @@ export default {
             this.index = null,
             this.dialog = false
         },
+
 
         async onSubmit() {
             try {

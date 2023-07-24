@@ -1,6 +1,6 @@
 <template>
     <v-card outlined>
-        <EvolucionSV :form="form" v-if="!readMode" />
+        <EvolucionSV :form="form" :readMode="readMode" />
 
         <v-card-subtitle class="py-2">
             <v-icon left>mdi-information</v-icon>
@@ -40,7 +40,10 @@
         <!-- Subjetivo -->
         <v-row class="m-2" v-if="esEvolucionCero==false">
             <v-col cols="12">
-                <v-textarea dense rows="2" label="Subjetivo" v-model="form.Subjetivo" hide-details="auto"
+                <v-textarea dense rows="2" outlined
+                    v-model="form.Subjetivo"
+                    label="Subjetivo*"
+                    hide-details="auto"
                     :error="form.errors.has('Subjetivo')"
                     :error-messages="form.errors.get('Subjetivo')"></v-textarea>
             </v-col>
@@ -112,12 +115,20 @@
 
         <v-card-actions class="mx-3" v-if="form.IdEvolucion">
             <v-btn
-                color="info"
                 v-if="form.IdEvolucion"
                 @click="printEvolucion()"
                 title="Imprimir evolucion"
             >
-                <v-icon>mdi-printer</v-icon>
+                <v-icon left>mdi-printer</v-icon>
+            </v-btn>
+
+            <v-btn
+                v-if="form.IdEvolucion && esEvolucionCero"
+                @click="$refs.HistoriaEmergencia.open()"
+                title="Historia de emergencia"
+            >
+                HISTORIA
+                <v-chip color="error" x-small class="ml-2">new</v-chip>
             </v-btn>
 
             <v-spacer></v-spacer>
@@ -138,6 +149,7 @@
             </v-btn>
 
         </v-card-actions>
+        <HistoriaEmergencia ref="HistoriaEmergencia" :IdAtencion="form.IdAtencion" />
     </v-card>
 </template>
 
@@ -145,7 +157,7 @@
 import ExamenFisico from './ExamenFisico.vue'
 import EvolucionSV from './EvolucionSV.vue'
 import { mapState } from 'vuex'
-
+import HistoriaEmergencia from './../Atencion/HistoriaEmergencia.vue'
 export default {
     props: {
         esEvolucionCero: { type: Boolean, default: false },
@@ -156,6 +168,7 @@ export default {
     components: {
         ExamenFisico,
         EvolucionSV,
+        HistoriaEmergencia,
     },
 
     data() {
@@ -231,10 +244,8 @@ export default {
                 const url = `/emergencia/evoluciones/${this.form.IdEvolucion}`
                 const { data } = await this.form.submit(method, url)
                 // return;
-                this.$toast('success', 'Datos guardados!')
-
-                this.$store.commit('emergencia/evo/SET_EVOLUCION', data.data)
-
+                this.$toast('success', 'Datos guardados!', { })
+                this.$store.commit('emergencia/atencion/UPDATE_EVOLUCION', data.data)
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

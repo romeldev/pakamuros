@@ -16,6 +16,7 @@ use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\TipoSexo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Modules\BancoSangre\Http\Resources\BSPostulanteResource;
 use Modules\BancoSangre\Models\AccesoVenoso;
 use Modules\BancoSangre\Models\Calificacion;
 use Modules\BancoSangre\Models\Especialista;
@@ -73,6 +74,7 @@ class CommonController extends Controller
 
     private function getMetaCRUDExamenPreDon()
     {
+        $meta['accesos_venosos'] = AccesoVenoso::DisplaySelect();
         $meta['especialistas'] = Especialista::DisplaySelect();
         $meta['fenotipos'] = Fenotipo::DisplaySelect();
         $meta['grupos_saguineos'] = GrupoSanguineo::DisplaySelect();
@@ -82,7 +84,7 @@ class CommonController extends Controller
 
     private function getMetaCRUDProtocoloSeleccion()
     {
-        $meta['preguntas'] = Preguntavf::where('catalogo_id', 1)->get();
+        $meta['preguntas'] = Preguntavf::where('catalogo_id', 1)->orderby('orden_pregunta')->get();
         $meta['preguntas']->append('respuesta');
         $meta['preguntas']->append('respuestasRePregunta');
         $meta['vacunas'] = FactCatalogoBienesInsumos::select('Denominacion')
@@ -117,7 +119,7 @@ class CommonController extends Controller
         $postulante = [];
         $nroDoc = $request->nroDoc;
         $tipoDoc = $request->tipoDoc;
-        $postulante = Postulante::where('NroDocumento', $nroDoc)
+        $postulante = Postulante::with('solicitudes')->where('NroDocumento', $nroDoc)
             ->where('IdDocIdentidad', $tipoDoc)
             ->first();
         if ($postulante) {
@@ -129,7 +131,7 @@ class CommonController extends Controller
         if (isset($postulante->NroDocumento)) {
             return response()->json($postulante);
         }else{
-            return response()->json(['error' => 'No se encontró el postulante']);
+            return response()->json('No se encontró el postulante',500);
         }
     }
 }

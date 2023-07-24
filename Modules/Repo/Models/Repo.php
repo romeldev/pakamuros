@@ -31,7 +31,7 @@ class Repo extends ModelBase {
         ])
         ->get();
 
-        $servicios = Servicio::with('CodigoPrestacional')->get();
+        $servicios = Servicio::withoutAccents('Nombre')->with('CodigoPrestacional')->get();
         $especialidades = Especialidad::get();
         // $diagnosticos = Diagnostico::get();
 

@@ -43,7 +43,7 @@ export default {
                 { text: 'Atencion', href: 'tab-datos', icon: 'mdi-information' },
                 { text: 'Diagnosticos', href: 'tab-diagnosticos', icon: 'mdi-emoticon-sick-outline' },
                 { text: 'Prescripcion', href: 'tab-prescripciones', icon: 'mdi-prescription' },
-                { text: 'Dietas', href: 'tab-dietas', icon: 'mdi-food' },
+                // { text: 'Dietas', href: 'tab-dietas', icon: 'mdi-food' },
                 { text: 'Medicamentos', href: 'tab-medicamentos', icon: 'mdi-pill' },
                 { text: 'Apoyo Diagnostico', href: 'tab-procedimientos', icon: 'mdi-water' },
                 { text: 'Interconsultas', href: 'tab-interconsultas', icon: 'mdi-handshake' },

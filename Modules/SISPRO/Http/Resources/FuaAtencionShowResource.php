@@ -1,0 +1,176 @@
+<?php
+
+namespace Modules\SISPRO\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class FuaAtencionShowResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'IdFuaAtencion' => $this->IdFuaAtencion,
+            'FuaDisa' => $this->FuaDisa,
+            'FuaLote' => $this->FuaLote,
+            'FuaNumero' => $this->FuaNumero,
+
+            'IdCuentas' => $this->IdCuentas,
+            'IpressRenaes' => $this->IpressRenaes,
+            'IpressNombre' => $this->Ipress->Nombre,
+
+            // Colegio
+            'IE' => $this->Iiee->CodigoNombre,
+            'CodigoIE' => $this->CodigoIE,
+            'IdNivelIE' => $this->IdNivelIE,
+            'IdGradoIE' => $this->IdGradoIE,
+            'SeccionIE' => $this->SeccionIE,
+            'IdTurnoIE' => $this->IdTurnoIE,
+
+            // Personal que atiende
+            'PersonalAtiende' => $this->PersonalAtiende,
+            'CodigoOfertaFlexible' => $this->CodigoOfertaFlexible,
+            'IdLugarAtencion' => $this->IdLugarAtencion,
+            'IdTipoAtencion' => $this->IdTipoAtencion,
+            'OrigenRefRenaes' => $this->OrigenRefRenaes,
+            'OrigenRefNumero' => $this->OrigenRefNumero,
+            'OrigenRef' => $this->EstablecimientoOrigen->CodigoNombre,
+
+            // Datos del asegurado/Usuario
+            'IdTipoDocumento' => $this->IdTipoDocumento,
+            'NumeroDocumento' => $this->NumeroDocumento,
+            'NumeroHistoria' => $this->NumeroHistoria,
+            'ApellidoPaterno' => $this->ApellidoPaterno,
+            'ApellidoMaterno' => $this->ApellidoMaterno,
+            'PrimerNombre' => $this->PrimerNombre,
+            'OtrosNombres' => $this->OtrosNombres,
+            'IdSexo' => $this->IdSexo,
+            'IdEtnia' => $this->IdEtnia,
+            'IdEdad' => $this->IdEdad,
+            'Edad' => $this->Edad,
+            'IdCondicionMaterna' => $this->IdCondicionMaterna,
+            'FechaParto' => $this->FechaParto,
+            'FechaNacimiento' => $this->FechaNacimiento,
+            'FechaFallecimiento' => $this->FechaFallecimiento,
+            'AfiliacionDisa' => $this->AfiliacionDisa,
+            'AfiliacionTipoFormato' => $this->AfiliacionTipoFormato,
+            'AfiliacionNroFormato' => $this->AfiliacionNroFormato,
+            'IdSiasis' => $this->IdSiasis,
+
+            // Datos de la atencion
+            'FechaAtencion' => $this->FechaAtencion,
+            'CodigoUps' => $this->CodigoUps,
+            'CodigoAutorizacion' => $this->CodigoAutorizacion,
+            'NroFuaVincular' => $this->NroFuaVincular,
+
+            // Concepto Prestacional
+            'IdModalidadAtencion' => $this->IdModalidadAtencion,
+            'CpAutorizacion' => $this->CpAutorizacion,
+            'CpMonto' => $this->CpMonto,
+            'CodigoPrestacion' => $this->CodigoPrestacion,
+
+            // Hospitalizacion
+            'FechaIngresoHos' => $this->FechaIngresoHos,
+            'FechaAltaHos' => $this->FechaAltaHos,
+            'FechaCorteAdmin' => $this->FechaCorteAdmin,
+
+            // Salida
+            'IdDestinoAsegurado' => $this->IdDestinoAsegurado,
+            'DestinoRefRenaes' => $this->DestinoRefRenaes,
+            'DestinoRefNumero' => $this->DestinoRefNumero,
+
+            'Medicamentos' => $this->FuaAtencionMedicamentos->map(function($detalle){
+                return [
+                    'Codigo' => $detalle->Codigo,
+                    'CantidadPrescrita' => $detalle->CantidadPrescrita,
+                    'CantidadEntregada' => $detalle->CantidadEntregada,
+                    'PrecioUnitario' => $detalle->PrecioUnitario,
+                    'CodigoDx' => $detalle->CodigoDx,
+                    'Descripcion' => $detalle->Producto->Nombre,
+                    'NumeroDx' => $detalle->NumeroDx,
+                ];
+            }),
+
+            'Insumos' => $this->FuaAtencionInsumos->map(function($detalle){
+                return [
+                    'Codigo' => $detalle->Codigo,
+                    'CantidadPrescrita' => $detalle->CantidadPrescrita,
+                    'CantidadEntregada' => $detalle->CantidadEntregada,
+                    'PrecioUnitario' => $detalle->PrecioUnitario,
+                    'CodigoDx' => $detalle->CodigoDx,
+                    'Descripcion' => $detalle->Producto->Nombre,
+                    'NumeroDx' => $detalle->NumeroDx,
+                ];
+            }),
+
+            'Procedimientos' => $this->FuaAtencionProcedimientos->map(function($detalle){
+                return [
+                    'Codigo' => $detalle->Codigo,
+                    'CantidadPrescrita' => $detalle->CantidadPrescrita,
+                    'CantidadEjecutada' => $detalle->CantidadEjecutada,
+                    'PrecioUnitario' => $detalle->PrecioUnitario,
+                    'CodigoDx' => $detalle->CodigoDx,
+                    'Descripcion' => $detalle->Producto->Nombre,
+                    'NumeroDx' => $detalle->NumeroDx,
+                    // (new)
+                    'CodigoCPMS' => $detalle->CodigoCPMS,
+                    'Resultado' => $detalle->Resultado,
+                    'IdTipoDocProf' => $detalle->IdTipoDocProf,
+                    'NroDocProf' => $detalle->NroDocProf,
+                ];
+            }),
+
+            'Diagnosticos' => $this->FuaAtencionDiagnosticos->map(function($detalle){
+                return [
+                    'NumeroDx' => $detalle->NumeroDx,
+                    'CodigoDx' => $detalle->CodigoDx,
+                    'NumeroDx' => $detalle->NumeroDx,
+                    'TipoIE' => $detalle->TipoIE,
+                    'TipoDPR' => $detalle->TipoDPR,
+                    'Descripcion' => $detalle->Diagnostico->Descripcion,
+                ];
+            }),
+
+            
+
+            'Responsable' =>  [
+                'IdEmpleado' => $this->FuaResponsable->IdEmpleado,
+                'IdTipoDocumento' => $this->FuaResponsable->IdTipoDocumento,
+                'NumeroDocumento' => $this->FuaResponsable->NumeroDocumento,
+                'IdTipoPersonal' => $this->FuaResponsable->IdTipoPersonal,
+                'IdEspecialidad' => $this->FuaResponsable->IdEspecialidad,
+                'EsEgresado' => $this->FuaResponsable->EsEgresado,
+                'Colegiatura' => $this->FuaResponsable->Colegiatura,
+                'Rne' => $this->FuaResponsable->Rne,
+                'ApellidosNombres' => $this->FuaResponsable->Empleado->ApellidosNombres,
+            ],
+
+
+            'Smis' => $this->buidlSmiVariables($this->FuaAtencionSmis),
+     
+
+        ];
+    }
+
+    public function buidlSmiVariables($items)
+    {
+        $variables = [];
+        foreach($items as $item){
+            if($item->Codigo=='901' || $item->Codigo=='301'){
+                $item901 = $items->firstWhere('Codigo', '901');
+                $item301 = $items->firstWhere('Codigo', '301');
+                $variables['Actividad_901301'] = $item901->Resultado.'/'.$item301->Resultado;
+
+            }else{
+                $variables['Actividad_'.$item->Codigo] = $item->Resultado;
+            }
+        }
+
+        return $variables;
+    }
+}

@@ -20,28 +20,6 @@ class RecetaFarm extends Receta {
 
     public function items()
     {
-        // return $this->hasManyThrough(
-        //     CatalogoBienInsumo::class,
-        //     RecetaDetalleFarm::class,
-        //     'idReceta', // Foreign key on RecetaDetalleFarm table...
-        //     'IdProducto', // Foreign key on CatalogoBienInsumo table...
-        //     'idReceta', // Local key on RecetaFarm table...
-        //     'idItem' // Local key on RecetaDetalleFarm table...
-        // )
-        // ->withPivot([
-        //     'CantidadPedida',
-        //     'Precio',
-        //     'Total',
-        //     'SaldoEnRegistroReceta',
-        //     'idDosisRecetada',
-        //     'idEstadoDetalle',
-        //     'IdViaAdministracion',
-        //     'idDiagnostico',
-        //     'IdFrecuencia',
-        //     'observaciones',
-        // ])
-        // ;
-
         return $this->belongsToMany(CatalogoBienInsumo::class, 'RecetaDetalle', 'idReceta', 'idItem', 'idReceta', 'IdProducto')
         // ->withPivot([
         //     'CantidadPedida',
@@ -83,6 +61,8 @@ class RecetaFarm extends Receta {
         $data = collect($request->Detalles);
 
         $data = $data->mapWithKeys(function($row){
+            $tipoProducto = $row['TipoProducto'];
+
             return [
                 $row['IdItem'] => [
                     'CantidadPedida' => $row['Cantidad'],
@@ -96,8 +76,13 @@ class RecetaFarm extends Receta {
                     // 'MotivoAnulacionMedico' => null,
                     'IdViaAdministracion' => $row['IdVia'],
                     'idDiagnostico' => $row['IdDiagnostico'],
-                    'IdFrecuencia' => $row['IdFrecuencia'],
                     'observaciones' => $row['Observaciones'],
+                    
+                    // new
+                    'IdFrecuencia' => $row['IdFrecuencia'],
+                    'DosisUnitaria' => $tipoProducto==0? $row['DosisUnitaria']: null,
+                    'UnidadMedida' => $tipoProducto==0? $row['UnidadMedida']: null,
+                    'DuracionTratamiento' => $tipoProducto==0? $row['DuracionTratamiento']: null,
                 ]
             ];
         })->toArray();

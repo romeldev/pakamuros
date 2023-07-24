@@ -107,17 +107,39 @@ class AtencionInfoResource extends JsonResource
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
 
             'IdEvolucionActual' => $this->EvolucionActual? $this->EvolucionActual->IdEvolucion : null,
-            'Evoluciones' => $this->Evoluciones->map(function ($evolucion) {
-                return [
-                    'IdEvolucion' => $evolucion->IdEvolucion,
-                    'IdServicio' => $evolucion->IdServicio,
-                    'IdMedico' => $evolucion->IdMedico,
-                    'Fecha' => $evolucion->Fecha,
-                    'SecuenciaEstancia' => $evolucion->SecuenciaEstancia,
-                    'Medico' => $evolucion->Medico->Empleado->ApellidosNombres,
-                    'Prescripcion' => $evolucion->Prescripcion,
-                ];
-            })->sortByDesc('IdEvolucion')->values()->all(),
+            // 'Evoluciones' => $this->Evoluciones->map(function ($evolucion) {
+            //     return [
+            //         'IdEvolucion' => $evolucion->IdEvolucion,
+            //         'IdServicio' => $evolucion->IdServicio,
+            //         'IdMedico' => $evolucion->IdMedico,
+            //         'Fecha' => $evolucion->Fecha,
+            //         'SecuenciaEstancia' => $evolucion->SecuenciaEstancia,
+            //         'Medico' => $evolucion->Medico->Empleado->ApellidosNombres,
+            //         'Prescripcion' => $evolucion->Prescripcion,
+            //     ];
+            // })->sortByDesc('IdEvolucion')->values()->all(),
+
+
+            'Evoluciones' => EvolucionInfoResource::collection($this->Evoluciones)->sortByDesc('IdEvolucion')->values()->toArray(),
+
+
+            // alta
+
+            'IdDestinoAtencion' => $this->IdDestinoAtencion,
+            'IdTipoAlta' => $this->IdTipoAlta,
+            'IdMedicoEgreso' => $this->IdMedicoEgreso,
+            'IdCondicionAlta' => $this->IdCondicionAlta,
+            'FechaHoraEgreso' => $this->FechaHoraEgreso,
+            'FechaHoraEgresoAdm' => $this->FechaHoraEgresoAdministrativo,
+            'IdCamaEgreso' => $this->IdCamaEgreso,
+            'IdServicioEgreso' => $this->IdServicioEgreso,
+            'MedicoEgreso' => $this->MedicoEgreso->Empleado->ApellidosNombres,
+            'Pronostico' => $this->datosAdicionalesAlta->Pronostico,
+            'RecomendacionesyTratamiento' => $this->datosAdicionalesAlta->RecomendacionesyTratamiento,
+            'EnfermedadActual' => $this->datosAdicionalesAlta->EnfermedadActual,
+            'NroActaDef' => $this->datosAdicionalesAlta->NroActaDef,
+            'ProcQuirurgicos' => $this->datosAdicionalesAlta->ProcQuirurgicos,
+            'ServicioEgreso' => $this->ServicioEgreso->Nombre,
         ];
     }
 }
