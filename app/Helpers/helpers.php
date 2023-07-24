@@ -40,6 +40,20 @@ function zipped($input, $output, $password)
     return $res;
 }
 
+
+function zipped($input, $output, $password)
+{
+    $bin = base_path('bin\\zipped\\zipped');
+
+    $comando = "{$bin} --dir=$input --filepath=$output --password=$password";
+
+    exec($comando, $salida, $resultado);
+
+    $res = $resultado===0 && isset($salida[0])? json_decode($salida[0]): null;
+
+    return $res;
+}
+
 function imgB64($path)
 {
 

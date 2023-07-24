@@ -393,7 +393,7 @@ export default {
             this.dialog = false
         },
 
-        async getMeta() {
+         async getMeta() {
             try {
                 this.loadingMeta = true
                 const params = {
