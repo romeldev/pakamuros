@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateSopsTable extends Migration
+class AddHl7ToPruebaTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,8 @@ class CreateSopsTable extends Migration
      */
     public function up()
     {
-        Schema::create('cqx_sops', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+        Schema::table('Pruebas', function (Blueprint $table) {
+            $table->string('hl7ObsIden')->nullable();
         });
     }
 
@@ -26,6 +25,8 @@ class CreateSopsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('cqx_sops');
+        Schema::table('Pruebas', function (Blueprint $table) {
+            $table->dropColumn('hl7ObsIden');
+        });
     }
 }

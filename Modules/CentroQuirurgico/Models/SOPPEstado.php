@@ -2,15 +2,13 @@
 
 namespace Modules\CentroQuirurgico\Models;
 
-use App\Models\ModelBase;
+use Illuminate\Database\Eloquent\Model;
 
-class SOPTurno extends ModelBase
+class SOPPEstado extends Model
 {
-    protected $table = 'cqx_sop_turnos';
-    protected $fillable = [
-        "descripcion",
-        "activo"
-    ];
+    protected $table = 'cqx_sopp_estados';
+
+
 
     public function scopeDisplaySelect($query)
     {

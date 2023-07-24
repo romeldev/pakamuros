@@ -2,6 +2,7 @@
 
 namespace Modules\CentroQuirurgico\Http\Controllers;
 
+use App\Models\Admision\TipoEdad;
 use App\Models\Configuracion\FactCatalogoServicios;
 use App\Models\Paciente;
 use App\Models\Servicio;
@@ -12,8 +13,10 @@ use Modules\CentroQuirurgico\Http\Resources\PacienteCQXDatosResource;
 use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
 use Modules\CentroQuirurgico\Models\Complicacion;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
+use Modules\CentroQuirurgico\Models\SOPPEstado;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
 use Modules\CentroQuirurgico\Models\TipoComplicacion;
+use Modules\CentroQuirurgico\Models\Turno;
 
 class CommonController extends Controller
 {
@@ -104,5 +107,19 @@ class CommonController extends Controller
         $records = SOPSolicitud::where('atencion_id', $request->atencion_id)->get();
         $records = SOPSolicitudListResource::collection($records);
         return response()->json($records);
+    }
+
+    private function getCRUDProgramacionCab(){
+        $meta['turnos'] = Turno::IsSOP()->DisplaySelect();
+
+        return response()->json($meta);
+    }
+
+    private function getCRUDProgramacion(){
+        $meta['turnos'] = Turno::IsNotSOP()->DisplaySelect();
+        $meta['estados'] = SOPPEstado::DisplaySelect();
+        $meta['tipos_edad'] = TipoEdad::DisplaySelect();
+
+        return response()->json($meta);
     }
 }

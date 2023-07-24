@@ -43,7 +43,7 @@ class SOPSolicitudController extends Controller
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
         $query = SOPSolicitud::with([
-            'paciente.TipoDocIdentidad', 'servicio', 'especialista'
+            'paciente.TipoDocIdentidad', 'servicio', 'especialista', 'atencion'
         ])->orderBy("fecha_estimada_qx", "ASC");
         $query->whereBetween('fecha_estimada_qx', [$d_start, $d_end]);
         isset($request->user_id) && $query->where('especialista_id', $request->user_id);

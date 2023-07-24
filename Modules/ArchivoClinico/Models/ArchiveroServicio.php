@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\ArchiveroClinico\Models;
+namespace Modules\ArchivoClinico\Models;
 
 use App\Models\ModelSIGH;
 

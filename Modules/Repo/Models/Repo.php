@@ -2,6 +2,7 @@
 
 namespace Modules\Repo\Models;
 
+use App\Models\Admision\TipoEdad;
 use App\Models\FuenteFinanciamiento;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Diagnostico;
@@ -54,6 +55,8 @@ class Repo extends ModelBase {
                 'TienePaquetes'  => $item->CatalogoPaquetes->count()>0,
             ];
         });
+
+        $data['tiposEdad'] = TipoEdad::displaySelect();
 
         return $data;
     }

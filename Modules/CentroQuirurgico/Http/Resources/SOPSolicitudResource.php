@@ -26,6 +26,7 @@ class SOPSolicitudResource extends JsonResource
         return [
             'id'                    => $this->id,
             'atencion_id'           => $this->atencion_id,
+            'IdCuentaAtencion'      => optional($this->atencion)->IdCuentaAtencion,
             /** BEGIN PACIENTE**/
             'paciente_id'           => $this->paciente_id,
             'paciente_text'         => $paciente->FullName,

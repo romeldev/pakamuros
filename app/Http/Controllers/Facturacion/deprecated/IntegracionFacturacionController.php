@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Facturacion;
+namespace App\Http\Controllers\Facturacion\deprecated;
 
 use App\Http\Controllers\Controller;
 use App\Jobs\NuevoComprobante;

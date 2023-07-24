@@ -45,6 +45,7 @@
                                 :error-messages="form.errors.get('es_emergencia')">
                                 <v-radio label="EMERGENCIA" :value="true" class="fix_radio"></v-radio>
                                 <v-radio label="ELECTIVA" :value="false" class="fix_radio"></v-radio>
+                                <v-radio label="CIRUGIA DIA/PROCEDIMIENTO" :value="null" class="fix_radio"></v-radio>
                             </v-radio-group>
                         </v-col>
                         <v-col sm="4">

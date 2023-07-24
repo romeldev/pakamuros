@@ -4,7 +4,7 @@
     @php
         $solicitud = needle($solicitud);
     @endphp
-    <h3 class="text-center"><strong>SOLICITUD SALA DE OPERACIONES</strong></h3>
+    <h3 class="text-center"><strong>SOLICITUD SALA DE OPERACIONES N° {{ $solicitud->id }}</strong></h3>
     <div style="width: 100%">
         <svg viewBox="0 0 1900 150" preserveAspectRatio="none">
             <style>
@@ -12,15 +12,17 @@
                     font-weight: bold;
                 }
             </style>
-            <rect id="check" x="1530" y="45" width="50" height="50" stroke="black" fill="white" />
-            <use xlink:href="#check" transform="translate(300 0)" />
+            <rect id="check" x="1130" y="45" width="50" height="40" stroke="black" fill="white" />
+            <use xlink:href="#check" transform="translate(250 0)" />
+            <use xlink:href="#check" transform="translate(630 0)" />
             <text>
                 <tspan y="30" font-size="30" font-weight="bold">FECHA CQX:</tspan>
                 <tspan x="700" y="30" font-size="30" font-weight="bold">HC:</tspan>
                 <tspan x="1300" y="30" font-size="30" font-weight="bold">SIS:</tspan>
                 <tspan x="0" y="80" font-size="30" font-weight="bold">SERV.PROCEDE:</tspan>
-                <tspan x="1300" y="80" font-size="30" font-weight="bold">EMERGENCIA:</tspan>
-                <tspan x="1650" y="80" font-size="30" font-weight="bold">ELECTIVA:</tspan>
+                <tspan x="900" y="80" font-size="30" font-weight="bold">EMERGENCIA:</tspan>
+                <tspan x="1200" y="80" font-size="30" font-weight="bold">ELECTIVA:</tspan>
+                <tspan x="1450" y="80" font-size="30" font-weight="bold">CIRUGIA DIA/PROC:</tspan>
                 <tspan x="0" y="130" font-size="30" font-weight="bold">PACIENTE:</tspan>
                 <tspan x="1300" y="130" font-size="30" font-weight="bold">EDAD:</tspan>
             </text>
@@ -31,9 +33,13 @@
                 </tspan>
                 <tspan x="250" y="80" font-size="30">{{ $solicitud->servicio_text }}</tspan>
                 @if ($solicitud->es_emergencia)
-                    <tspan x="1540" y="80" font-size="30" font-weight="bold">X</tspan>
-                @else
-                    <tspan x="1840" y="80" font-size="30" font-weight="bold">X</tspan>
+                    <tspan x="1140" y="80" font-size="30" font-weight="bold">X</tspan>
+                @endif
+                @if ($solicitud->es_emergencia !== null && !$solicitud->es_emergencia)
+                    <tspan x="1395" y="80" font-size="30" font-weight="bold">X</tspan>
+                @endif
+                @if ($solicitud->es_emergencia === null)
+                    <tspan x="1775" y="80" font-size="30" font-weight="bold">X</tspan>
                 @endif
                 <tspan x="250" y="130" font-size="30">{{ $solicitud->paciente_text }}</tspan>
                 <tspan x="1400" y="130" font-size="30">{{ $solicitud->edad_text }}</tspan>

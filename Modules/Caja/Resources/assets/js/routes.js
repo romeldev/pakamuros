@@ -2,7 +2,7 @@ export default [
     {
         path: "/spa/caja/gestion",
         name: "caja.gestion",
-        component: require('./views/gestion/Index').default,
+        component: require('./views/GestionView').default,
         props: { clave: "GestionCaja" },
     },
     {

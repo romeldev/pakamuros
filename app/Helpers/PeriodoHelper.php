@@ -8,15 +8,17 @@ use Carbon\Carbon;
 class PeriodoHelper extends Needle
 {
 
+    public $periodo;
     /**
      * Create a new Periodo instance.
      *
      * @param  array  $resource
      * @return array
      */
-    public function __construct(array $resource)
+    public function __construct(array $resource, $format = 'd-m-Y')
     {
         parent::__construct($this->setData($resource));
+        $this->periodo = $this->getPeriod($format);
     }
 
     /**
@@ -64,5 +66,16 @@ class PeriodoHelper extends Needle
                 break;
         }
         return (object)['start' => $d_start, 'end' => $d_end];
+    }
+
+    public function __get($property)
+    {
+        if ($property === 'start'){
+            return $this->periodo->start;
+        }
+        if ($property === 'end'){
+            return $this->periodo->end;
+        }
+        return parent::__get($property);
     }
 }

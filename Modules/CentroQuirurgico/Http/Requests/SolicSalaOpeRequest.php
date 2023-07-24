@@ -24,7 +24,7 @@ class SolicSalaOpeRequest extends FormRequest
             "edad"              => "required",
             "solicitud_hosp_id" => "nullable",
             "IdSiaSis"          => "nullable",
-            "es_emergencia"     => "required",
+            "es_emergencia"     => "nullable",
             "tiempo_operatorio" => "required",
             "fecha_estimada_qx" => "required",
             "hemoglobina"       => "nullable",

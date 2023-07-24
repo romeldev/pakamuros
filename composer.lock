@@ -4,7 +4,11 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
+<<<<<<< HEAD
     "content-hash": "041e1a46062a000412cdb5940cc32707",
+=======
+    "content-hash": "0cb622dd611787cb862bbb2c8efa4982",
+>>>>>>> c1e484376c7127e2e084ae95e52cf5b0040457d0
     "packages": [
         {
             "name": "aranyasen/hl7",

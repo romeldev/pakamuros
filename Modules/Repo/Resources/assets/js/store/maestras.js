@@ -11,6 +11,7 @@ export default {
         puntosOrdenesMedicas: [],
         triajeValoresNormales: [],
         tiposTerapias: [],
+        tiposEdad: [],
         loadedData: false
     },
 
@@ -79,6 +80,8 @@ export default {
 
 
             state.triajeValoresNormales = data.triajeValoresNormales
+
+            state.tiposEdad = data.tiposEdad
 
             state.loadedData = true
         },

@@ -10,7 +10,8 @@ class SOPProgramacionCab extends ModelBase
 
     protected $fillable = [
         "fecha",
-        "empleado_reg_id"
+        "empleado_reg_id",
+        "observaciones"
     ];
 
     public $casts = [
@@ -21,5 +22,11 @@ class SOPProgramacionCab extends ModelBase
     public function detalles()
     {
         return $this->hasMany(SOPProgramacion::class, 'programacion_cab_id');
+    }
+
+    public function turnos()
+    {
+        return $this->belongsToMany(Turno::class, 'cqx_sop_programacion_turno', 'programacion_cab_id', 'turno_id')
+            ->withPivot('empleado_id');
     }
 }

@@ -25,7 +25,7 @@ class CreateCqxSolicitudSalaOperacionesTable extends Migration
             $table->unsignedBigInteger('tipo_edad_id');
             $table->unsignedBigInteger('IdSiaSis');
             $table->unsignedInteger('edad');
-            $table->boolean('es_emergencia')->default(0); // 0: Urgencia, 1: Programada
+            $table->boolean('es_emergencia')->default(0)->nullable(); // 0: Urgencia, 1: Programada
             $table->unsignedBigInteger('tiempo_operatorio');
             $table->date('fecha_estimada_qx')->nullable();
             $table->string("hemoglobina")->nullable();

@@ -38,6 +38,7 @@ class SOPSolicitud extends Model
         'factor_rh',
         'observacion',
         'consecuencias_no_trat',
+        'estado_id'
         // 'complicaciones',
     ];
 
@@ -74,6 +75,20 @@ class SOPSolicitud extends Model
     //     $minutes = ($value % 60);
     //     return sprintf("%02d:%02d", $hours, $minutes);
     // }
+
+    public function getEdadTextAttribute()
+    {
+        return $this->edad . ' ' . needle($this->tipo_edad)->Descripcion;
+    }
+
+    public function getCamaTextAttribute()
+    {
+        return isset($this->cama_sgh) ? trim(implode('-', [
+            "CAMA " . $this->cama_sgh->Codigo,
+            $this->cama_sgh->servicioUbicacionActual->Nombre,
+        ])) : $this->cama;
+    }
+
     public function setTiempoOperatorioAttribute($value)
     {
         //confer hours to minutes
@@ -170,16 +185,7 @@ class SOPSolicitud extends Model
         return $this->belongsTo(SisFiliacion::class, 'IdSiaSis', 'idSiaSis');
     }
 
-    public function getEdadTextAttribute()
-    {
-        return $this->edad . ' ' . needle($this->tipo_edad)->Descripcion;
-    }
-
-    public function getCamaTextAttribute()
-    {
-        return isset($this->cama_sgh) ? trim(implode('-', [
-            "CAMA " . $this->cama_sgh->Codigo,
-            $this->cama_sgh->servicioUbicacionActual->Nombre,
-        ])) : $this->cama;
+    public function estado(){
+        return $this->belongsTo(SOPSEstado::class, 'estado_id');
     }
 }

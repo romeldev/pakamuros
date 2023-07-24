@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\CentroQuirurgico\Http\Controllers;
+namespace Modules\CentroQuirurgico\Http\Controllers\deprecated;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
