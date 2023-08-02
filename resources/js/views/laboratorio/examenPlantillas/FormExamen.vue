@@ -88,7 +88,7 @@
                     label="Plantillas"
                     v-model="form.parents_id"
                     :items="padres"
-                    :error-messages="errors.ExamenPlantilla_id"
+                    :error-messages="errors.parents_id"
                     item-value="IdExamenPlantilla"
                     item-text="Descripcion"
                   >
