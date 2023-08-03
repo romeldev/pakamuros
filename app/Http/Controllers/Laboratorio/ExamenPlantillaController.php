@@ -70,6 +70,8 @@ class ExamenPlantillaController extends Controller
                 throw new Exception("La plantilla que ingreso no se encuentra registrada");
             }
         }
+        //remove subexamenes
+        unset($request['ExamenPlantilla_id']);
 
         $examenPlantilla = ExamenPlantilla::create($request->all());
         $examenPlantilla->parents()->sync($request['parents_id']);

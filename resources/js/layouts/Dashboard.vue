@@ -1,11 +1,13 @@
 <template>
-  <v-app dark>
+  <v-app dark >
+
     <navegation-drawer-left
       :drawer.sync="drawer"
       :clipped.sync="clipped"
       :miniVariant.sync="miniVariant"
       :noAction.sync="noAction"
     ></navegation-drawer-left>
+
     <v-app-bar :clipped-left="clipped" fixed app>
       <v-app-bar-nav-icon @click.stop="drawer = !drawer" />
       <!--<v-btn icon @click.stop="miniVariant = !miniVariant">
@@ -116,7 +118,7 @@
             </v-menu>
           </v-list>
         </v-menu>
-        <v-btn
+        <!-- <v-btn
           @click="changeTheme()"
           text
           :color="darkTheme === true ? 'warning' : ''"
@@ -125,7 +127,7 @@
             {{ darkTheme === true ? "mdi-brightness-5" : "mdi-brightness-3" }}
           </v-icon>
           {{ themeMessage }}
-        </v-btn>
+        </v-btn> -->
       </v-toolbar-title>
       <v-spacer />
       <v-chip
@@ -167,10 +169,12 @@
       >
         <v-icon>mdi-refresh</v-icon>
       </v-btn>
-      <!--      <v-btn icon @click.stop="rightDrawer = !rightDrawer">
-              <v-icon>mdi-menu</v-icon>
-            </v-btn>-->
+
+        <v-btn icon @click.stop="rightDrawer = !rightDrawer">
+            <v-icon>mdi-cog</v-icon>
+        </v-btn>
     </v-app-bar>
+
     <v-main>
       <!-- <div class="mx-2"> -->
       <div>
@@ -179,12 +183,12 @@
         </transition>
       </div>
     </v-main>
-    <!--    <navegation-drawer-right
-          :right.sync="right"
-          :rightDrawer.sync="rightDrawer"
-          :showDialog.sync="showPassForm"
-          :noAction.sync="noAction"
-        ></navegation-drawer-right>-->
+
+    <navegation-drawer-right id="custom-nav-right"
+        :right.sync="right"
+        :rightDrawer.sync="rightDrawer"
+    ></navegation-drawer-right>
+
     <!-- <v-footer :absolute="!fixed" app>
                              <span>&copy; {{ new Date().getFullYear() }}</span>
                             </v-footer> -->
@@ -198,15 +202,19 @@
 <script>
 import passwordForm from "../components/DialogPassChange";
 import navegationDrawerLeft from "./NavegationDraweLeft.vue";
-// import NavegationDrawerRight from "./NavegationDrawerRight.vue";
+import NavegationDrawerRight from "./NavegationDrawerRight.vue";
 import notifications from "./Notifications.vue";
 import {reportOptions} from '../config/reports';
+
+import { mapState } from 'vuex';
+
+
 export default {
   components: {
     passwordForm,
     navegationDrawerLeft,
     notifications,
-    // NavegationDrawerRight,
+    NavegationDrawerRight,
   },
   props: ["user"],
   data() {
@@ -241,11 +249,19 @@ export default {
     this.VueEnv = this.$store.getters.GET_ENV_VUE;
     this.LaravelEnv = this.$store.getters.GET_ENV_LARAVEL;
     this.ReportGroups = reportOptions;
+
+
+
+    this.$store.commit('SET_ZOOM', this.zoom);
   },
   computed: {
     themeMessage() {
       return this.darkTheme === true ? "MODO DIA" : "MODO NOCHE";
     },
+
+    ...mapState({
+        zoom: state => state.config.zoom,
+    }),
   },
   methods: {
     changeTheme() {

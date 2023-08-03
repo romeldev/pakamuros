@@ -1,5 +1,5 @@
 <template>
-    <v-navigation-drawer
+    <v-navigation-drawer style="height: calc(100%) !important;"
         v-model="drawerLeft"
         :mini-variant="miniVariant"
         :clipped="clipped"

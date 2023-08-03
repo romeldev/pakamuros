@@ -1,161 +1,97 @@
 <template>
-  <v-navigation-drawer v-model="drawerRight" :right="rightD" temporary fixed>
-    <v-list>
-      <v-list-group
-        v-for="(grupo, i) in grupos"
-        :key="i"
-        :value="false"
-        :prepend-icon="grupo.icon"
-        v-if="$canReportGroup(grupo.clave)"
-        :no-action="noAction"
-      >
-        <template v-slot:activator>
-          <v-list-item-content>
-            <v-list-item-title>
-              <div class="text-wrap" style="width: 6rem">
-                {{ grupo.title }}
-              </div>
-            </v-list-item-title>
-          </v-list-item-content>
-        </template>
+    <v-navigation-drawer
+        v-model="_rightDrawer"
+        :right="_right"
+        temporary
+        fixed
+    >
+        <v-list>
+            <v-list-item>
+                <v-list-item-title>CONFIGURACION</v-list-item-title>
+            </v-list-item>
+            <v-divider class="ma-0"></v-divider>
+            <ZoomPicker />
+            <v-divider class="ma-0"></v-divider>
+            <ClearCache />
+            <v-divider class="ma-0"></v-divider>
+            <ModoTema />
+            <v-divider class="ma-0"></v-divider>
 
-        <v-list-item
-          v-for="(item, j) in grupo.items"
-          :key="j"
-          :to="item.to"
-          router
-          exact
-          v-if="canReportItem(item.clave)"
-          class="ml-3"
-        >
-          <v-list-item-action>
-            <v-icon>{{ item.icon }}</v-icon>
-          </v-list-item-action>
-          <v-list-item-content>
-            <v-list-item-title>
-              <div class="text-wrap" style="width: 6rem">
-                {{ item.title }}
-              </div>
-            </v-list-item-title>
-          </v-list-item-content>
-        </v-list-item>
-      </v-list-group>
-      <v-list-item-group>
-        <v-list-item @click.native="rightD = !rightD">
-          <v-list-item-action>
-            <v-icon light>mdi-repeat</v-icon>
-          </v-list-item-action>
-          <v-list-item-title>Switch drawer (click me)</v-list-item-title>
-        </v-list-item>
-        <v-list-item @click.native="displayPassForm">
-          <v-list-item-action>
-            <v-icon light>mdi-shield-lock-outline</v-icon>
-          </v-list-item-action>
-          <v-list-item-title>Cambiar contraseña</v-list-item-title>
-        </v-list-item>
-        <v-list-item @click.native="logout">
-          <v-list-item-action>
-            <v-icon light>mdi-power-standby</v-icon>
-          </v-list-item-action>
-          <v-list-item-title>Cerrar sesión</v-list-item-title>
-        </v-list-item>
-      </v-list-item-group>
-    </v-list>
-  </v-navigation-drawer>
+        </v-list>
+    </v-navigation-drawer>
 </template>
 
 <script>
+import { mapState } from 'vuex';
+
+import ZoomPicker from '../components/Tools/ZoomPicker.vue'
+import ClearCache from '../components/Tools/ClearCache.vue'
+import ModoTema from '../components/Tools/ModoTema.vue'
+
 export default {
-  props: ["rightDrawer", "right", "showDialog", "noAction"],
-  data: () => ({
-    grupos: [
-      {
-        icon: "mdi-file-document",
-        clave: "ARCHIVO CLINICO",
-        title: "Reportes Arch.Clin.",
-        items: [
-          {
-            icon: "mdi-file-document",
-            title: "Citas Solicitadas",
-            to: { name: "report-hc-solicitudes" },
-            clave: "ID_HCSOLICPORSERV",
-          },
-        ],
-      },
-      {
-        icon: "mdi-file-document",
-        clave: "LABORATORIO",
-        title: "Reportes Laboratorio",
-        items: [
-          {
-            icon: "mdi-file-document",
-            title: "Grupos Examenes",
-            to: { name: "laboratorio.reportes.grupo.pruebas" },
-            clave: "ID_LabTipoAnalisisResultados",
-          },
-        ],
-      },
-    ],
-  }),
-  computed: {
-    drawerRight: {
-      get() {
-        return this.rightDrawer;
-      },
-      set(val) {
-        this.$emit("update:rightDrawer", val);
-      },
+    props: ["rightDrawer", "right"],
+
+    components: {
+        ZoomPicker,
+        ClearCache,
+        ModoTema,
     },
-    rightD: {
-      get() {
-        return this.right;
-      },
-      set(val) {
-        this.$emit("update:right", val);
-      },
+
+    data() {
+        return {
+            // zoom: localStorage.getItem("zoom") || 100,
+
+            items: [
+                { value: 80, text: '80%' },
+                { value: 90, text: '90%' },
+                { value: 100, text: '100%' },
+                { value: 110, text: '110%' },
+                { value: 120, text: '120%' },
+            ]
+        }
     },
-    showPassForm: {
-      get() {
-        return this.showDialog;
-      },
-      set(val) {
-        this.$emit("update:showDialog", val);
-      },
+
+    watch: {
+        zoom(val) {
+            localStorage.setItem("zoom", val);
+        },
     },
-  },
-  methods: {
-    update() {
-      axios
-        .get("/cache/clear")
-        .then((response) => {})
-        .catch((error) => {
-          //console.log(error.config);
-        })
-        .finally(() => {
-          window.location.reload(true);
-        });
+
+    computed: {
+
+        ...mapState({
+            zoom: state => state.config.zoom,
+        }),
+
+        _zoom: {
+            get() {
+                return this.zoom;
+            },
+            set(val) {
+                this.$store.commit('SET_ZOOM', val);
+            },
+        },
+
+        _rightDrawer: {
+            get() {
+                return this.rightDrawer;
+            },
+            set(val) {
+                this.$emit("update:rightDrawer", val);
+            },
+        },
+        _right: {
+            get() {
+                return this.right;
+            },
+            set(val) {
+                this.$emit("update:right", val);
+            },
+        },
     },
-    logout() {
-      const crsfToken = document
-        .querySelector('meta[name="csrf-token"]')
-        .getAttribute("content");
-      window.axios.defaults.headers.common["X-CSRF-TOKEN"] = crsfToken;
-      axios
-        .post("/logout")
-        .then((response) => {
-          location.reload(true);
-        })
-        .catch((error) => {
-          console.log(error.config);
-        });
-    },
-    displayPassForm() {
-      //this.rightDrawer = false;
-      this.showPassForm = true;
-    },
-  },
-};
+}
 </script>
 
 <style>
+
 </style>
