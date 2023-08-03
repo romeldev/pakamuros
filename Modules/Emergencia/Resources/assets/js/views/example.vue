@@ -1,14 +1,20 @@
 <template>
     <div>
-        <v-icon2>img-file</v-icon2>
-        <v-icon2>mdi-file</v-icon2>
-        <v-icon>mdi-file</v-icon>
+        <zoom-picker></zoom-picker>
     </div>
 </template>
 
 <script>
 export default {
+    data() {
+        return {
 
+        }
+    },
+
+    methods: {
+
+    }
 }
 </script>
 
