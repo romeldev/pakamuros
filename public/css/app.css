@@ -629,7 +629,203 @@ svg .svg-odonto-container * {
  * @license MIT licensed
  *
  * Copyright (C) 2018 Varun A P
- */.toastify{padding:12px 20px;color:#fff;display:inline-block;box-shadow:0 3px 6px -1px rgba(0,0,0,.12),0 10px 36px -4px rgba(77,96,232,.3);background:linear-gradient(135deg,#73a5ff,#5477f5);position:fixed;opacity:0;transition:all .4s cubic-bezier(.215,.61,.355,1);border-radius:2px;cursor:pointer;text-decoration:none;max-width:calc(50% - 20px);z-index:2147483647}.toastify.on{opacity:1}.toast-close{background:transparent;border:0;color:#fff;cursor:pointer;font-family:inherit;font-size:1em;opacity:.4;padding:0 5px}.toastify-right{right:15px}.toastify-left{left:15px}.toastify-top{top:-150px}.toastify-bottom{bottom:-150px}.toastify-rounded{border-radius:25px}.toastify-avatar{width:1.5em;height:1.5em;margin:-7px 5px;border-radius:2px}.toastify-center{margin-left:auto;margin-right:auto;left:0;right:0;max-width:fit-content;max-width:-moz-fit-content}@media only screen and (max-width:360px){.toastify-left,.toastify-right{margin-left:auto;margin-right:auto;left:0;right:0;max-width:-moz-fit-content;max-width:fit-content}}@keyframes chartjs-render-animation{0%{opacity:.99}to{opacity:1}}.chartjs-render-monitor{animation:chartjs-render-animation 1ms}.chartjs-size-monitor,.chartjs-size-monitor-expand,.chartjs-size-monitor-shrink{position:absolute;direction:ltr;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1}.chartjs-size-monitor-expand>div{position:absolute;width:1000000px;height:1000000px;left:0;top:0}.chartjs-size-monitor-shrink>div{position:absolute;width:200%;height:200%;left:0;top:0}@charset "UTF-8";fieldset{display:block;-webkit-margin-start:2px!important;margin-inline-start:2px!important;-webkit-margin-end:2px!important;margin-inline-end:2px!important;-webkit-padding-before:.35em!important;padding-block-start:.35em!important;-webkit-padding-start:.75em!important;padding-inline-start:.75em!important;-webkit-padding-end:.75em!important;padding-inline-end:.75em!important;-webkit-padding-after:.625em!important;padding-block-end:.625em!important;min-inline-size:-moz-min-content!important;min-inline-size:min-content!important;border:1px groove threedface!important;-o-border-image:initial!important;border-image:initial!important;width:100%}legend{font-size:14px;display:block!important;-webkit-padding-start:2px!important;padding-inline-start:2px!important;-webkit-padding-end:2px!important;padding-inline-end:2px!important;border:initial none!important;border-color:initial!important;-o-border-image:initial!important;border-image:initial!important}.info-text-sm{height:1rem;font-size:.75rem}.info-text-xs{height:1rem;font-size:.5rem}.info-text-lg{font-size:1.5rem}.border-box{border:thin solid #333}.border-top{border-top:thin solid #333}.border-bottom{border-bottom:thin solid #333}:after{content:none!important}
+ */
+
+.toastify {
+    padding: 12px 20px;
+    color: #ffffff;
+    display: inline-block;
+    box-shadow: 0 3px 6px -1px rgba(0, 0, 0, 0.12), 0 10px 36px -4px rgba(77, 96, 232, 0.3);
+    background: linear-gradient(135deg, #73a5ff, #5477f5);
+    position: fixed;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    max-width: calc(50% - 20px);
+    z-index: 2147483647;
+}
+
+.toastify.on {
+    opacity: 1;
+}
+
+.toast-close {
+    background: transparent;
+    border: 0;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1em;
+    opacity: 0.4;
+    padding: 0 5px;
+}
+
+.toastify-right {
+    right: 15px;
+}
+
+.toastify-left {
+    left: 15px;
+}
+
+.toastify-top {
+    top: -150px;
+}
+
+.toastify-bottom {
+    bottom: -150px;
+}
+
+.toastify-rounded {
+    border-radius: 25px;
+}
+
+.toastify-avatar {
+    width: 1.5em;
+    height: 1.5em;
+    margin: -7px 5px;
+    border-radius: 2px;
+}
+
+.toastify-center {
+    margin-left: auto;
+    margin-right: auto;
+    left: 0;
+    right: 0;
+    max-width: fit-content;
+    max-width: -moz-fit-content;
+}
+
+@media only screen and (max-width: 360px) {
+    .toastify-right, .toastify-left {
+        margin-left: auto;
+        margin-right: auto;
+        left: 0;
+        right: 0;
+        max-width: -moz-fit-content;
+        max-width: fit-content;
+    }
+}
+/*
+ * DOM element rendering detection
+ * https://davidwalsh.name/detect-node-insertion
+ */
+@keyframes chartjs-render-animation {
+	from { opacity: 0.99; }
+	to { opacity: 1; }
+}
+
+.chartjs-render-monitor {
+	animation: chartjs-render-animation 0.001s;
+}
+
+/*
+ * DOM element resizing detection
+ * https://github.com/marcj/css-element-queries
+ */
+.chartjs-size-monitor,
+.chartjs-size-monitor-expand,
+.chartjs-size-monitor-shrink {
+	position: absolute;
+	direction: ltr;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	overflow: hidden;
+	pointer-events: none;
+	visibility: hidden;
+	z-index: -1;
+}
+
+.chartjs-size-monitor-expand > div {
+	position: absolute;
+	width: 1000000px;
+	height: 1000000px;
+	left: 0;
+	top: 0;
+}
+
+.chartjs-size-monitor-shrink > div {
+	position: absolute;
+	width: 200%;
+	height: 200%;
+	left: 0;
+	top: 0;
+}
+@charset "UTF-8";
+
+fieldset {
+  display: block;
+  -webkit-margin-start: 2px !important;
+          margin-inline-start: 2px !important;
+  -webkit-margin-end: 2px !important;
+          margin-inline-end: 2px !important;
+  -webkit-padding-before: 0.35em !important;
+          padding-block-start: 0.35em !important;
+  -webkit-padding-start: 0.75em !important;
+          padding-inline-start: 0.75em !important;
+  -webkit-padding-end: 0.75em !important;
+          padding-inline-end: 0.75em !important;
+  -webkit-padding-after: 0.625em !important;
+          padding-block-end: 0.625em !important;
+  min-inline-size: -moz-min-content !important;
+  min-inline-size: min-content !important;
+  border-width: 1px !important;
+  border-style: groove !important;
+  border-color: threedface !important;
+  -o-border-image: initial !important;
+     border-image: initial !important;
+  width: 100%;
+}
+
+legend {
+  font-size: 14px;
+  display: block !important;
+  -webkit-padding-start: 2px !important;
+          padding-inline-start: 2px !important;
+  -webkit-padding-end: 2px !important;
+          padding-inline-end: 2px !important;
+  border-width: initial !important;
+  border-style: none !important;
+  border-color: initial !important;
+  -o-border-image: initial !important;
+     border-image: initial !important;
+}
+
+.info-text-sm {
+  height: 1rem;
+  font-size: 0.75rem;
+}
+
+.info-text-xs {
+  height: 1rem;
+  font-size: 0.5rem;
+}
+
+.info-text-lg {
+  font-size: 1.5rem;
+}
+
+.border-box {
+  border: thin solid #333;
+}
+
+.border-top {
+  border-top: thin solid #333;
+}
+
+.border-bottom {
+  border-bottom: thin solid #333;
+}
+
+/* vuetify custom */
+
+::after {
+  content: none !important;
+}
 
 /*!
  * Bootstrap v4.6.2 (https://getbootstrap.com/)

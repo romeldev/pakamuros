@@ -19,6 +19,14 @@
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
                 </template>
+
+                <template v-slot:[`item.Codigo`]="{ item }" >
+
+
+                    buscar...
+
+                </template>
+
             </v-data-table>
 
             <error-message :message="form.errors.get('Diagnosticos')" class="ml-2" />
