@@ -16,7 +16,16 @@ Route::prefix('sis')->group(function() {
 
     Route::get('common', 'CommonController@index');
 
-    Route::get('fua-atencion/build/data', 'FuaAtencionController@buildData');
+    Route::get('fuas/buscar/atenciones', 'FuaController@buscarAtenciones');
+    Route::get('fuas/build/data', 'FuaController@buildData');
+    Route::apiResource('fuas', 'FuaController');
+
+    Route::get('fuas/listado/pendientes-envio', 'FuaController@listadoPendientesEnvio');
+
+
+    Route::apiResource('paquetes', 'PaqueteController');
+
+
     Route::get('fua-atencion/{fuaAtencion}/report', 'FuaAtencionController@report');
 
     Route::view('fua/reporte', 'sispro::reports.hoja_fua');
@@ -27,9 +36,6 @@ Route::prefix('sis')->group(function() {
     ])->only(['show']);
 
 
-    // Route::put('fua-atencion', 'FuaAtencionController@generate');
-    Route::apiResource('fua-atenciones', 'FuaAtencionController')->parameters([
-        'fua-atenciones' => 'fuaAtencion'
-    ]);
+
 
 });

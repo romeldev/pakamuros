@@ -14,8 +14,8 @@ class UpdateAtencionesTable extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('Atenciones', function (Blueprint $table) {
-            if( !Schema::connection('sigh')->hasColumn('Atenciones', 'IdFuaAtencion') ){
-                $table->foreignId('IdFuaAtencion')->nullable();
+            if( !Schema::connection('sigh')->hasColumn('Atenciones', 'IdFua') ){
+                $table->foreignId('IdFua')->nullable();
             }
         });
     }

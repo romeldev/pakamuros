@@ -1,0 +1,188 @@
+<?php
+
+namespace Modules\SISPRO\Http\Controllers;
+
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Modules\SISPRO\Http\Requests\FuaRequest;
+use Modules\SISPRO\Http\Resources\AtencionResource;
+use Modules\SISPRO\Http\Resources\BuscarAtencionResource;
+use Modules\SISPRO\Http\Resources\PaqueteFuaResource;
+use Modules\SISPRO\Http\Resources\FuaResource;
+use Modules\SISPRO\Http\Resources\FuaShowResource;
+use Modules\SISPRO\Models\AtencionTmp;
+use Modules\SISPRO\Models\Fua;
+
+class FuaController extends Controller
+{
+    public function index(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            // 'IdTipoServicio' => 'required|integer',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = Fua::query()
+            ->with(['Digitador', 'Servicio'])
+            ->whereIn('Estado', [Fua::ESTADO_ABIERTO, Fua::ESTADO_CERRADO] )
+            ->orderBy('FechaAtencion', 'desc')
+            ->paginate($request->itemsPerPage?? 10)
+            ;
+
+        return FuaResource::collection($data);
+    }
+
+    public function store(FuaRequest $request)
+    {
+        DB::connection('sispro')->beginTransaction();
+        try {
+            $fua = (new Fua())->saveData($request);
+            // return new FuaResource($fua);
+            DB::connection('sispro')->commit();
+            return new FuaResource($fua);
+        } catch (\Exception $e) {
+            DB::connection('sispro')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    // public function update(FuaRequest $request, Fua $fua)
+    public function update(FuaRequest $request, Fua $fua)
+    {
+        DB::connection('sispro')->beginTransaction();
+        try {
+            $fua->saveData($request);
+            // return new FuaResource($fua);
+            DB::connection('sispro')->commit();
+            return new FuaResource($fua);
+        } catch (\Exception $e) {
+            DB::connection('sispro')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function show(Fua $fua )
+    {
+        $fua->load([
+            'FuaMedicamentos.Producto',
+            'FuaInsumos.Producto',
+            'FuaProcedimientos.Producto',
+            'FuaDiagnosticos.Diagnostico',
+            'FuaSmis',
+        ]);
+
+        return new FuaShowResource($fua);
+    }
+
+    public function destroy(Fua $fua)
+    {
+        DB::connection('sispro')->beginTransaction();
+        try {
+            $deleted = $fua->deleteData();
+            return response()->json(['data' => $deleted]);
+            DB::connection('sispro')->commit();
+            return response()->json(['data' => $deleted]);
+        } catch (\Exception $e) {
+            DB::connection('sispro')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function report(Fua $fua)
+    {
+
+        $path = $fua->generateExcel();
+
+        dd($path);
+
+        $path = $fua->fileExcel();
+        // Obtener el nombre del archivo
+        $filename = basename($path);
+
+        // Obtener el tipo MIME del archivo
+        $mimetype = mime_content_type($path);
+
+         // Devolver el archivo como respuesta HTTP al navegador
+        return response()->file($path, [
+            'Content-Type' => $mimetype,
+            'Content-Disposition' => 'inline; filename="' . $filename . '"'
+        ]);
+    }
+
+    public function buscarAtenciones(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            // 'IdTipoServicio' => 'required|integer',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = Atencion::with([
+            'ServicioIngreso',
+            'Paciente',
+        ])
+        ->where('IdFuenteFinanciamiento', FuenteFinanciamiento::SIS)
+        // ->where('IdTipoServicio', $request->IdTipoServicio)
+        ->when($request->IdServicio, function($q) use($request) {
+            return $q->where('IdServicioIngreso', $request->IdServicio);
+        })
+        ->when($request->Fecha, function($q) use($request) {
+            return $q->whereDate('FechaIngreso', $request->Fecha);
+        })
+        ->whereNotNull('FechaEgreso')
+        ->orderBy('FechaIngreso', 'desc')
+        ->orderBy('HoraIngreso', 'desc')
+        ->paginate($request->itemsPerPage?? 10)
+        ;
+
+        return BuscarAtencionResource::collection($data);
+    }
+
+    public function buildData(Request $request)
+    {
+        $atencion = AtencionTmp::where('IdCuentaAtencion', $request->IdCuentas[0])
+        ->with([
+            'RecetasFarm.Detalles.Item',
+            'RecetasFarm.Detalles.Diagnostico',
+
+            'RecetasServ.Detalles.Item',
+            'RecetasServ.Detalles.Diagnostico',
+
+            // Para consulta externa
+            'AtencionDiagnosticos.Diagnostico',
+            'AtencionDiagnosticos.SubClasificacionDx',
+
+            'RecetasDetallesFarm.Item',
+            'RecetasDetallesFarm.Diagnostico',
+            'RecetasDetallesServ.Item',
+            'RecetasDetallesServ.Diagnostico',
+            'RecetasDetallesServ.Receta.PuntoCarga',
+
+            // Para emergencia y hospitalizacion (evolucion)
+            'EvolucionDiagnosticos.Diagnostico',
+
+            'EvolucionRecetasFarm.Detalles.Item',
+            'EvolucionRecetasFarm.Detalles.Diagnostico',
+            'EvolucionRecetasServ.Detalles.Item',
+            'EvolucionRecetasServ.Detalles.Diagnostico',
+            'EvolucionRecetasServ.PuntoCarga',
+        ])
+        ->first();
+
+        $fua = $atencion->build();
+        return new FuaShowResource($fua);
+    }
+
+
+    public function listadoPendientesEnvio(Request $request)
+    {
+        $data = Fua::where('Anio', $request->Anio)
+        ->where('Mes', $request->Mes)
+        ->get();
+
+        return PaqueteFuaResource::collection($data);
+    }
+}

@@ -88,66 +88,9 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        $fuaAtencion = FuaAtencion::find(6);
+        $css = file_get_contents('http://sgh.hospitaljaen.gob.pe/css/style_pdf_print.css');
 
-        $x = $fuaAtencion->generateExcel();
-
-        dd($x);
-
-
-
-        $paquete = Paquete::find(2);
-        dd($paquete->enviar());
-
-
-        $paquetes = Paquete::query()
-            ->where('IdEstadoEnvio', EstadoEnvio::DATOS_EXITOSOS)
-            ->where(function($q) {
-                $q->where('IdEstado', EstadoPaquete::PROCESANDO)
-                    ->orWhere('IdEstado', EstadoPaquete::LOCAL);
-            })
-            ->get();
-
-        dd($paquetes->toArray());
-
-        $resumen = FuaResumen::find(18);
-        $data = new ResumenResource($resumen);
-        GenericEvent::dispatch('auth', 'paquete-consultado', $data);
-
-        dd('ok');
-
-
-        dd($resumen->paquete->consulta());
-
-        if($request->action=='decode'){
-            $resumen = FuaAtencion::find(20);
-            $this->decode();
-        }
-
-        if($request->action=='generate'){
-            $resumen = FuaResumen::find(20);
-            dd('Generado', $resumen->generaZip());
-        }
-
-        // if($request->action=='send'){
-        //     $paquete = Paquete::firstWhere('IdResumen', $resumen->IdResumen);
-        //     $paquete->send();
-        // }
-
-        // if($request->action=='consulta'){
-        //     $paquete = Paquete::firstWhere('IdResumen', $resumen->IdResumen);
-        //     $paquete->consulta();
-        // }
-
-        if($request->action=='queue'){
-            $paquete = Paquete::with('FuaResumen')->firstWhere('IdResumen', 1);
-            // dd($paquete->toArray());
-            $x = RegistroPaquete::dispatch($paquete->IdResumen)
-                ->onQueue('fua')
-                // ->delay(now()->addMinutes(5))
-                ;
-            dd('paquete en cola', $x);
-        }
+        dd($css);
     }
 
     public function consultaAtencionesFull()

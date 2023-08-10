@@ -10,7 +10,7 @@ use Modules\SISPRO\Models\Maestra\TipoPersonal;
 
 class FuaResponsable extends ModelSISPRO {
 
-    protected $table = 'fua_responsables';
+    protected $table = 'fuas_responsables';
 
     protected $primaryKey =  null;
 
@@ -19,7 +19,7 @@ class FuaResponsable extends ModelSISPRO {
     public $timestamps = false;
 
     protected $fillable = [
-        'IdFuaAtencion',
+        'IdFua',
         'IdEmpleado',
         'IdTipoDocumento',
         'NumeroDocumento',
@@ -31,7 +31,7 @@ class FuaResponsable extends ModelSISPRO {
     ];
 
     protected $casts = [
-        'IdFuaAtencion' => 'integer',
+        'IdFua' => 'integer',
         'IdEmpleado' => 'integer',
         'IdTipoDocumento' => 'integer',
         'IdTipoPersonal' => 'string',
@@ -39,9 +39,9 @@ class FuaResponsable extends ModelSISPRO {
         'EsEgresado' => 'integer',
     ];
 
-    public function fuaAtencion()
+    public function fua()
     {
-        return $this->belongsTo(FuaAtencion::class, 'IdFuaAtencion', 'IdFuaAtencion');
+        return $this->belongsTo(FuaAtencion::class, 'IdFua', 'IdFua');
     }
 
     public function empleado()

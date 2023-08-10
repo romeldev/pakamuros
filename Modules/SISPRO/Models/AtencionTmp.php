@@ -6,11 +6,11 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
-use Modules\SIS\Models\Fua;
-use Modules\SISPRO\Models\FuaAtencion;
-use Modules\SISPRO\Models\FuaAtencionDiagnostico;
-use Modules\SISPRO\Models\FuaAtencionMedicamento;
-use Modules\SISPRO\Models\FuaAtencionProcedimiento;
+use Modules\SIS\Models\Fua as FuaGenerator;
+use Modules\SISPRO\Models\Fua;
+use Modules\SISPRO\Models\FuaDiagnostico;
+use Modules\SISPRO\Models\FuaMedicamento;
+use Modules\SISPRO\Models\FuaProcedimiento;
 use Modules\SISPRO\Models\Maestra\Sexo;
 use Modules\SISPRO\Models\Maestra\TipoDocumento;
 use Mpdf\Tag\Sub;
@@ -173,74 +173,75 @@ class AtencionTmp extends Atencion {
 
     public function build()
     {
-        $fua = Fua::where('FuaLote', 23)->first();
+        $fua = FuaGenerator::first();
 
         $ipress = Establecimiento::firstWhere('Codigo', parametro('280'));
 
-        $fuaAtencion = new FuaAtencion();
+        $fua = new Fua();
 
-        $fuaAtencion->FuaDisa = $fua->FuaDisa;
-        $fuaAtencion->FuaLote = $fua->FuaLote;
-        $fuaAtencion->FuaNumero = 'AUTO';
+        $fua->Estado = Fua::ESTADO_ABIERTO;
+        $fua->FuaDisa = $fua->FuaDisa;
+        $fua->FuaLote = $fua->FuaLote;
+        $fua->FuaNumero = 'AUTO';
 
-        $fuaAtencion->IpressRenaes = $ipress->Codigo;
+        $fua->IpressRenaes = $ipress->Codigo;
         // Colegio
-        $fuaAtencion->CodigoIE = null;
-        $fuaAtencion->IdNivelIE = null;
-        $fuaAtencion->IdGradoIE = null;
-        $fuaAtencion->SeccionIE = null;
+        $fua->CodigoIE = null;
+        $fua->IdNivelIE = null;
+        $fua->IdGradoIE = null;
+        $fua->SeccionIE = null;
         // Personal que atiende
-        $fuaAtencion->PersonalAtiende = 1; // DE LA IPRESS;
-        $fuaAtencion->CodigoOfertaFlexible = null;
-        $fuaAtencion->IdLugarAtencion = 1; // INTRAMURAL
-        $fuaAtencion->IdTipoAtencion = $this->TipoAtencion;
-        $fuaAtencion->OrigenRefRenaes = $this->DatosAdicionales->EstablecimientoOrigen->Codigo;
-        $fuaAtencion->OrigenRefNumero = $this->DatosAdicionales->NroReferenciaOrigen;
+        $fua->PersonalAtiende = 1; // DE LA IPRESS;
+        $fua->CodigoOfertaFlexible = null;
+        $fua->IdLugarAtencion = 1; // INTRAMURAL
+        $fua->IdTipoAtencion = $this->TipoAtencion;
+        $fua->OrigenRefRenaes = $this->DatosAdicionales->EstablecimientoOrigen->Codigo;
+        $fua->OrigenRefNumero = $this->DatosAdicionales->NroReferenciaOrigen;
 
         // Datos del asegurado/Usuario
-        $fuaAtencion->IdTipoDocumento = $this->Paciente->IdDocIdentidad;
-        $fuaAtencion->NumeroDocumento = $this->Paciente->NroDocumento;
-        $fuaAtencion->NumeroHistoria = $this->Paciente->NroHistoriaClinica;
-        $fuaAtencion->ApellidoPaterno = $this->Paciente->ApellidoPaterno;
-        $fuaAtencion->ApellidoMaterno = $this->Paciente->ApellidoMaterno;
-        $fuaAtencion->PrimerNombre = $this->Paciente->PrimerNombre;
-        $fuaAtencion->OtrosNombres = $this->Paciente->OtrosNombres;
-        $fuaAtencion->IdSexo = $this->calIdSexo();
-        $fuaAtencion->IdEtnia = $this->Paciente->IdEtnia;
-        $fuaAtencion->IdEdad = $this->IdTipoEdad;
-        $fuaAtencion->Edad = $this->Edad;
-        $fuaAtencion->IdCondicionMaterna = 0;
-        $fuaAtencion->FechaParto = null;
-        $fuaAtencion->FechaNacimiento = $this->Paciente->FechaNacimiento->format('Y-m-d');
-        $fuaAtencion->FechaFallecimiento = null;
-        $fuaAtencion->AfiliacionDisa = $this->DatosAdicionales->sisFiliacion->AfiliacionDisa;
-        $fuaAtencion->AfiliacionTipoFormato = $this->DatosAdicionales->sisFiliacion->AfiliacionTipoFormato;
-        $fuaAtencion->AfiliacionNroFormato = $this->DatosAdicionales->sisFiliacion->AfiliacionNroFormato;
-        $fuaAtencion->IdSiasis = $this->DatosAdicionales->sisFiliacion->idSiasis;
+        $fua->IdTipoDocumento = $this->Paciente->IdDocIdentidad;
+        $fua->NumeroDocumento = $this->Paciente->NroDocumento;
+        $fua->NumeroHistoria = $this->Paciente->NroHistoriaClinica;
+        $fua->ApellidoPaterno = $this->Paciente->ApellidoPaterno;
+        $fua->ApellidoMaterno = $this->Paciente->ApellidoMaterno;
+        $fua->PrimerNombre = $this->Paciente->PrimerNombre;
+        $fua->OtrosNombres = $this->Paciente->OtrosNombres;
+        $fua->IdSexo = $this->calIdSexo();
+        $fua->IdEtnia = $this->Paciente->IdEtnia;
+        $fua->IdEdad = $this->IdTipoEdad;
+        $fua->Edad = $this->Edad;
+        $fua->IdCondicionMaterna = 0;
+        $fua->FechaParto = null;
+        $fua->FechaNacimiento = $this->Paciente->FechaNacimiento->format('Y-m-d');
+        $fua->FechaFallecimiento = null;
+        $fua->AfiliacionDisa = $this->DatosAdicionales->sisFiliacion->AfiliacionDisa;
+        $fua->AfiliacionTipoFormato = $this->DatosAdicionales->sisFiliacion->AfiliacionTipoFormato;
+        $fua->AfiliacionNroFormato = $this->DatosAdicionales->sisFiliacion->AfiliacionNroFormato;
+        $fua->IdSiasis = $this->DatosAdicionales->sisFiliacion->idSiasis;
         // Datos de la atencion
-        $fuaAtencion->IdCuentas = request()->IdCuentas;
+        $fua->IdCuentas = request()->IdCuentas;
 
-        $fuaAtencion->FechaAtencion = $this->FechaHoraIngreso->format('Y-m-d\TH:i');
-        $fuaAtencion->CodigoUps = $this->ServicioIngreso->codigoServicioRenaes;
-        $fuaAtencion->CodigoAutorizacion = null;
-        $fuaAtencion->NroFuaVincular = null;
+        $fua->FechaAtencion = $this->FechaHoraIngreso->format('Y-m-d\TH:i');
+        $fua->CodigoUps = $this->ServicioIngreso->codigoServicioRenaes;
+        $fua->CodigoAutorizacion = null;
+        $fua->NroFuaVincular = null;
         // Concepto Prestacional
-        $fuaAtencion->IdModalidadAtencion = 1; // Atencion Directa
-        $fuaAtencion->CpAutorizacion = null;
-        $fuaAtencion->CpMonto = null;
-        $fuaAtencion->CodigoPrestacion = $this->calCodigoPrestacional();
+        $fua->IdModalidadAtencion = 1; // Atencion Directa
+        $fua->CpAutorizacion = null;
+        $fua->CpMonto = null;
+        $fua->CodigoPrestacion = $this->calCodigoPrestacional();
         // Hospitalizacion
-        $fuaAtencion->FechaIngresoHos = null;
-        $fuaAtencion->FechaAltaHos = null;
-        $fuaAtencion->FechaCorteAdmin = null;
+        $fua->FechaIngresoHos = null;
+        $fua->FechaAltaHos = null;
+        $fua->FechaCorteAdmin = null;
         // Salida
-        $fuaAtencion->IdDestinoAsegurado = $this->calIdDestinoAsegurado();
-        $fuaAtencion->DestinoRefRenaes = null;
-        $fuaAtencion->DestinoRefNumero = null;
+        $fua->IdDestinoAsegurado = $this->calIdDestinoAsegurado();
+        $fua->DestinoRefRenaes = null;
+        $fua->DestinoRefNumero = null;
 
         // Diagnosticos
-        $fuaAtencionDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){
-            $x = new FuaAtencionDiagnostico([
+        $fuaDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){
+            $x = new FuaDiagnostico([
                 'NumeroDx' => $index+1,
                 'CodigoDx' => $detalle->Diagnostico->CodigoSis,
                 // 'CodigoDx' => substr(trim($detalle->Diagnostico->codigoCIEsinPto), 4),
@@ -249,11 +250,11 @@ class AtencionTmp extends Atencion {
             ]);
             return $x;
         });
-        $fuaAtencion->setRelation('FuaAtencionDiagnosticos', $fuaAtencionDiagnosticos);
+        $fua->setRelation('FuaDiagnosticos', $fuaDiagnosticos);
 
         // Medicamentos
-        $fuaAtencionMedicamentos = $this->calRecetaMedicamentos()->map(function($detalle){
-            $x = new FuaAtencionMedicamento([
+        $fuaMedicamentos = $this->calRecetaMedicamentos()->map(function($detalle){
+            $x = new FuaMedicamento([
                 'Codigo' => $detalle->Item->Codigo,
                 'CantidadPrescrita' => $detalle->CantidadPedida,
                 'CantidadEntregada' => $detalle->CantidadDespachada?? 0,
@@ -263,11 +264,11 @@ class AtencionTmp extends Atencion {
             ]);
             return $x;
         });
-        $fuaAtencion->setRelation('FuaAtencionMedicamentos', $fuaAtencionMedicamentos);
+        $fua->setRelation('FuaMedicamentos', $fuaMedicamentos);
 
         // Insumos
-        $fuaAtencionInsumos = $this->calRecetaInsumos()->map(function($detalle){
-            $x = new FuaAtencionMedicamento([
+        $fuaInsumos = $this->calRecetaInsumos()->map(function($detalle){
+            $x = new FuaInsumo([
                 'Codigo' => $detalle->Item->Codigo,
                 'CantidadPrescrita' => $detalle->CantidadPedida,
                 'CantidadEntregada' => $detalle->CantidadDespachada?? 0,
@@ -277,18 +278,17 @@ class AtencionTmp extends Atencion {
             ]);
             return $x;
         });
-        $fuaAtencion->setRelation('FuaAtencionInsumos', $fuaAtencionInsumos);
-
+        $fua->setRelation('FuaInsumos', $fuaInsumos);
 
         // Procedimientos
-        $fuaAtencionProcedimientos = $this->calRecetaDetallesServ()->map(function($detalle){
+        $fuaProcedimientos = $this->calRecetaDetallesServ()->map(function($detalle){
             $responsable = $detalle->Receta->Medico->Empleado;
 
             $IdTipoPersonal = $responsable->TipoEmpleado->TipoEmpleadoSIS;
 
             $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
 
-            $x = new FuaAtencionProcedimiento([
+            $x = new FuaProcedimiento([
                 'Codigo' => $detalle->Item->Codigo,
                 'CantidadPrescrita' => $detalle->CantidadPedida,
                 'CantidadEjecutada' => $detalle->CantidadDespachada?? 0,
@@ -307,8 +307,7 @@ class AtencionTmp extends Atencion {
             ]);
             return $x;
         });
-        $fuaAtencion->setRelation('FuaAtencionProcedimientos', $fuaAtencionProcedimientos);
-
+        $fua->setRelation('FuaProcedimientos', $fuaProcedimientos);
 
         $medicoResponsable = $this->medicoResponsable();
         $fuaResponsable = new FuaResponsable();
@@ -327,20 +326,19 @@ class AtencionTmp extends Atencion {
             $fuaResponsable->Colegiatura = $medicoResponsable->Colegiatura;
             $fuaResponsable->Rne = $medicoResponsable->rne;
         }
-        $fuaAtencion->setRelation('FuaResponsable', $fuaResponsable);
+        $fua->setRelation('FuaResponsable', $fuaResponsable);
 
-
-       // Procedimientos
-        $fuaAtencionSmis = $this->calSmis()->map(function($detalle){
-            $x = new FuaAtencionSmi([
+       // Smis
+        $fuaSmis = $this->calSmis()->map(function($detalle){
+            $x = new FuaSmi([
                 'Codigo' => $detalle['Codigo'],
                 'Resultado' => $detalle['Resultado'],
             ]);
             return $x;
         });
-        $fuaAtencion->setRelation('FuaAtencionSmis', $fuaAtencionSmis);
+        $fua->setRelation('FuaAtencionSmis', $fuaSmis);
 
-        return $fuaAtencion;
+        return $fua;
     }
 
 

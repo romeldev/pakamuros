@@ -21,6 +21,7 @@ use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use Modules\SISPRO\Models\Maestra\TipoDocumento;
 use Modules\SISPRO\Models\Maestra\TipoPersonal;
 use Modules\SISPRO\Models\Maestra\TurnoIE;
+use Modules\SISPRO\Models\Periodo;
 
 class CommonController extends Controller
 {
@@ -70,6 +71,12 @@ class CommonController extends Controller
     public function getMetaConsultaPaquete($request)
     {
         $data['pasosSemaforo'] = PasoSemaforo::all();
+        return response()->json($data);
+    }
+
+    public function getMetaPaqueteForm($request)
+    {
+        $data['periodos'] = Periodo::all();
         return response()->json($data);
     }
 
