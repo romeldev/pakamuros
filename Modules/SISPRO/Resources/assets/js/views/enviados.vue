@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h1>Paquetes</h1>
+        <h1>Enviados</h1>
     </div>
 </template>
 

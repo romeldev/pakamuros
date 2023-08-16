@@ -21,13 +21,13 @@ class CreatePaquetesTable extends Migration
 
 
             // Operacion: registrarFuaPublico
-            $table->foreignId('IdEstadoEnvio')->constrained('m_estados_envios', 'IdEstado');
+            $table->foreignId('IdEstadoEnvio')->nullable()->constrained('m_estados_envios', 'IdEstado');
             $table->string('Nombre')->nullable();
             $table->string('Respuesta')->nullable(); // En caso de rechazo
             $table->string('PaqueteId')->nullable();
 
             // Operacion: consultaFua
-            $table->foreignId('PasoId')->nullable()->constrained('pasos_semaforo', 'IdPaso');
+            $table->foreignId('PasoId')->nullable()->nullable()->constrained('pasos_semaforo', 'IdPaso');
             $table->string('PasoDescripcion')->nullable();
             $table->string('PasoEstado')->nullable();
             $table->string('AteCargadas')->nullable();
@@ -39,8 +39,12 @@ class CreatePaquetesTable extends Migration
 
             $table->foreignId('IdDigitador')->nullable();
             $table->datetime('FechaRegistro')->nullable();
+
             $table->datetime('FechaEnvio')->nullable();
             $table->datetime('FechaConsulta')->nullable();
+
+            $table->json('RespuestaEnvio')->nullable();
+            $table->json('RespuestaConsulta')->nullable();
         });
     }
 

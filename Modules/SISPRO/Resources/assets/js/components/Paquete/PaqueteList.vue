@@ -22,37 +22,66 @@
                 :loading="loading"
             >
                 <template v-slot:[`item.FechaAtencion`]="{ item }" >
-                    {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
-                </template>
-                <template v-slot:[`item.FechaRegistro`]="{ item }" >
-                    {{ item.FechaRegistro | moment('DD/MM/YYYY HH:mm') }}
+                    {{ item.FechaAtencion? $moment(item.FechaAtencion).format('DD/MM/YYYY HH:mm'): '' }}
                 </template>
 
-                <template v-slot:[`item.EstadoEnvio`]="{ item }" >
-                    <v-chip x-small dark
-                        :color="`#${item.EstadoEnvio.Color}`"
-                    >{{item.EstadoEnvio.Descripcion}}</v-chip>
+                <template v-slot:[`item.FechaEnvio`]="{ item }" >
+                    {{ item.FechaEnvio? $moment(item.FechaEnvio).format('DD/MM/YYYY HH:mm'): '' }}
+                </template>
 
+                <template v-slot:[`item.FechaConsulta`]="{ item }" >
+                    {{ item.FechaConsulta? $moment(item.FechaConsulta).format('DD/MM/YYYY HH:mm'): '' }}
+                </template>
+
+                <template v-slot:[`item.Estado`]="{ item }" >
+                    <v-chip x-small :color="`#${item.Estado.Color}`" dark>
+                        {{ item.Estado.Descripcion }}
+                    </v-chip>
+                </template>
+
+                <template v-slot:[`item.Info`]="{ item }" >
+                     <v-btn @click="$refs.InfoPaquete.open(item)" small icon title="Informacion">
+                        <v-icon small>mdi-information-outline</v-icon>
+                    </v-btn>
                 </template>
 
                 <template v-slot:[`item.opciones`]="{ item }" >
-                    <v-btn @click="enviar(item)" small icon color="orange" title="Enviar">
-                        <v-icon small>mdi-send</v-icon>
-                    </v-btn>
-                    <v-btn @click="eliminar(item)" small icon color="error" title="Eliminar">
-                        <v-icon small>mdi-delete-outline</v-icon>
-                    </v-btn>
-                    <v-btn @click="consultar(item)" small icon color="success" title="Consultar">
-                        <v-icon small>mdi-reload</v-icon>
-                    </v-btn>
+                    <v-btn-toggle dense>
+                        <v-btn @click="enviar(item)" small
+                            title="Enviar"
+                            :loading="sending==item.IdPaquete"
+                            :disabled="item.Estado.IdEstado!=0"
+                        >
+                            <v-icon small>mdi-send</v-icon>
+                        </v-btn>
+                        <v-btn @click="eliminar(item)" small
+                            title="Eliminar"
+                            :loading="deleting==item.IdPaquete"
+                        >
+                            <v-icon small>mdi-delete-outline</v-icon>
+                        </v-btn>
+                        <v-btn @click="consultar(item)" small
+                            title="Consultar"
+                            :loading="consulting==item.IdPaquete"
+                        >
+                            <v-icon small>mdi-reload</v-icon>
+                        </v-btn>
+                    </v-btn-toggle>
                 </template>
             </v-data-table>
         </v-card-text>
+
+        <InfoPaquete ref="InfoPaquete" />
     </v-card>
 </template>
 
 <script>
+import InfoPaquete from './InfoPaquete.vue'
 export default {
+
+    components: {
+        InfoPaquete,
+    },
 
     data() {
         return {
@@ -69,20 +98,28 @@ export default {
                 { text: 'NRO', value: 'IdPaquete' },
                 { text: 'PERIODO', value: 'Periodo' },
                 { text: 'PAQUETE', value: 'Nombre' },
-                { text: 'F.ENVIO', value: 'FechaEnvio' },
-                { text: 'ENVIADOS', value: 'CantATE' },
+                { text: 'NºATE', value: 'CantATE' },
                 { text: 'OPCIONES', value: 'opciones', align: 'center'  },
-                { text: 'ESTADO', value: 'EstadoEnvio' },
-                { text: 'F.RPTA', value: 'FechaConsulta' },
-                { text: 'PROCESO', value: 'PasoEstado' },
+                { text: 'ESTADO', value: 'Estado', align: 'center' },
+                { text: 'F.ENVIO', value: 'FechaEnvio' },
+                { text: 'F.CONSULTA', value: 'FechaConsulta' },
+                { text: 'PROCESO', value: 'PasoDescripcion' },
                 { text: 'RECEPCIONADO', value: 'AteCargadas' },
                 { text: 'CONSOLIDADO', value: 'AteConsolidadas' },
                 { text: 'PRODUCCION', value: 'AteProduccion' },
                 { text: 'OBSERVADOS', value: 'AteObservadas' },
                 { text: 'DUPLICADOS', value: 'AteDuplicadas' },
+                { text: 'INFO', value: 'Info' },
             ],
 
             items: [],
+
+
+            sending: -1,
+
+            deleting: -1,
+
+            consulting: -1,
         }
     },
 
@@ -125,13 +162,22 @@ export default {
         },
 
         async enviar(paquete) {
+            if( !confirm(`¿Desea enviar el paquete ${paquete.Nombre}?`) ) return
             try {
                 this.sending = paquete.IdPaquete
                 const {data} = await this.form.post(`${this.apiResource}/${paquete.IdPaquete}/enviar`)
-                this.items = data.data
-                this.loading = true
+                const res = data.data
+
+                if(res.envio.status==false){
+                    this.$toast('error', res.envio.message )
+                }else {
+                    this.$toast('success', res.envio.message )
+                    const paqueteTmp = res.paquete
+                    let index = this.items.findIndex(x => x.IdPaquete == paqueteTmp.IdPaquete)
+                    this.items.splice(index, 1, paqueteTmp)
+                }
             } catch (error) {
-                console.log(error.message)
+                console.error(error.message)
                 this.$toast('error', 'Error al enviar el paquete')
             } finally {
                 this.sending = -1
@@ -140,29 +186,39 @@ export default {
 
         async consultar(paquete) {
             try {
-                this.sending = paquete.IdPaquete
+                this.consulting = paquete.IdPaquete
                 const {data} = await this.form.post(`${this.apiResource}/${paquete.IdPaquete}/consultar`)
-                this.items = data.data
-                this.loading = true
+                const res = data.data
+
+                if(res.consulta.status==false){
+                    this.$toast('error', res.consulta.message )
+                }else {
+                    this.$toast('success', res.consulta.message )
+                    const paqueteTmp = res.paquete
+                    let index = this.items.findIndex(x => x.IdPaquete == paqueteTmp.IdPaquete)
+                    this.items.splice(index, 1, paqueteTmp)
+                }
             } catch (error) {
-                console.log(error.message)
-                this.$toast('error', 'Error al enviar el paquete')
+                console.error(error.message)
+                this.$toast('error', 'Error al consultar el paquete')
             } finally {
-                this.sending = -1
+                this.consulting = -1
             }
         },
 
         async eliminar(paquete) {
+            if( !confirm(`¿Desea elimnar el paquete ${paquete.Nombre}?`) ) return
             try {
-                this.sending = paquete.IdPaquete
+                this.deleting = paquete.IdPaquete
                 const {data} = await this.form.delete(`${this.apiResource}/${paquete.IdPaquete}`)
-                this.items = data.data
-                this.loading = true
+                const index = this.items.findIndex(x => x.IdPaquete == paquete.IdPaquete)
+                this.items.splice(index, 1);
+                this.$toast('warning', 'Paquete eliminado')
             } catch (error) {
-                console.log(error.message)
-                this.$toast('error', 'Error al enviar el paquete')
+                console.error(error.message)
+                this.$toast('error', 'Error al eliminar el paquete')
             } finally {
-                this.sending = -1
+                this.deleting = -1
             }
         },
     }

@@ -24,6 +24,8 @@ Route::prefix('sis')->group(function() {
 
 
     Route::apiResource('paquetes', 'PaqueteController');
+    Route::post('paquetes/{paquete}/enviar', 'PaqueteController@enviar');
+    Route::post('paquetes/{paquete}/consultar', 'PaqueteController@consultar');
 
 
     Route::get('fua-atencion/{fuaAtencion}/report', 'FuaAtencionController@report');

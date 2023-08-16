@@ -16,6 +16,7 @@ use Modules\SISPRO\Http\Resources\FuaResource;
 use Modules\SISPRO\Http\Resources\FuaShowResource;
 use Modules\SISPRO\Models\AtencionTmp;
 use Modules\SISPRO\Models\Fua;
+use Modules\SISPRO\Models\Maestra\EstadoFua;
 
 class FuaController extends Controller
 {
@@ -27,8 +28,8 @@ class FuaController extends Controller
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $data = Fua::query()
-            ->with(['Digitador', 'Servicio'])
-            ->whereIn('Estado', [Fua::ESTADO_ABIERTO, Fua::ESTADO_CERRADO] )
+            ->with(['Digitador', 'Servicio', 'Estado'])
+            ->whereIn('IdEstado', [EstadoFua::ABIERTO, EstadoFua::CERRADO] )
             ->orderBy('FechaAtencion', 'desc')
             ->paginate($request->itemsPerPage?? 10)
             ;
@@ -179,8 +180,10 @@ class FuaController extends Controller
 
     public function listadoPendientesEnvio(Request $request)
     {
-        $data = Fua::where('Anio', $request->Anio)
+        $data = Fua::with(['Estado'])
+        ->where('Anio', $request->Anio)
         ->where('Mes', $request->Mes)
+        ->where('IdEstado', EstadoFua::CERRADO)
         ->get();
 
         return PaqueteFuaResource::collection($data);

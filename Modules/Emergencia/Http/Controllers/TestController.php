@@ -33,6 +33,7 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
 use Modules\SISPRO\Http\Resources\ResumenResource;
 use Modules\SISPRO\Jobs\EnviarPaqueteFua;
+use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
 use Modules\SISPRO\Models\GeneradorPaquete;
 use Modules\SISPRO\Models\GeneradorTrama;
@@ -87,10 +88,10 @@ class TestController extends Controller
 
     public function index(Request $request)
     {
+        $paquete = Paquete::find(26);
+        
 
-        $css = file_get_contents('http://sgh.hospitaljaen.gob.pe/css/style_pdf_print.css');
-
-        dd($css);
+        dd( $paquete->deleteData() );
     }
 
     public function consultaAtencionesFull()

@@ -15,9 +15,7 @@ class CreateFuasTable extends Migration
     {
         Schema::connection('sispro')->create('fuas', function (Blueprint $table) {
             $table->id('IdFua');
-            $table->foreignId('IdPaquete')->nullable()->constrained('paquetes', 'IdPaquete');
-
-            $table->integer('Estado');
+            $table->foreignId('IdEstado')->constrained('m_estados_fua', 'IdEstado');
             $table->string('Anio');
             $table->string('Mes');
 
@@ -92,6 +90,8 @@ class CreateFuasTable extends Migration
             $table->text('Observaciones')->nullable();
             $table->datetime('FechaRegistro');
             $table->foreignId('IdDigitador');
+
+            $table->json('EstadoObservaciones')->nullable();
         });
     }
 

@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h1>Envio</h1>
+        <h1>Observados</h1>
     </div>
 </template>
 

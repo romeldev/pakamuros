@@ -15,7 +15,7 @@ class EstadoPaqueteTableSeeder extends Seeder
      */
     public function run()
     {
-        EstadoPaquete::truncate();
+        EstadoPaquete::query()->delete();
         DB::connection('sispro')->unprepared('SET IDENTITY_INSERT '.EstadoPaquete::tableName().' ON');
         EstadoPaquete::insert($this->data());
         DB::connection('sispro')->unprepared('SET IDENTITY_INSERT '.EstadoPaquete::tableName().' OFF');
@@ -24,11 +24,12 @@ class EstadoPaqueteTableSeeder extends Seeder
     public function data()
     {
         return [
-            [ 'IdEstado' => -1, 'Descripcion' => 'Local', 'Color' =>  '9E9E9E', 'local' => true ],
-            [ 'IdEstado' => 0, 'Descripcion' => 'No Encontrado', 'Color' =>  'FF9800', 'local' => false ],
-            [ 'IdEstado' => 1, 'Descripcion' => 'Procesando', 'Color' =>  '2196F3', 'local' => false ],
-            [ 'IdEstado' => 2, 'Descripcion' => 'Error', 'Color' =>  'F44336', 'local' => false ],
-            [ 'IdEstado' => 3, 'Descripcion' => 'Finalizado', 'Color' =>  '4CAF50', 'local' => false ],
+            [ 'IdEstado' => 0, 'Descripcion' => 'Registrado', 'Color' =>  '9E9E9E', 'local' => true ],
+            [ 'IdEstado' => 1, 'Descripcion' => 'Enviado', 'Color' =>  '2196F3', 'local' => true ],
+            [ 'IdEstado' => 2, 'Descripcion' => 'Procesando', 'Color' =>  'FF9800', 'local' => false ],
+            [ 'IdEstado' => 3, 'Descripcion' => 'Error', 'Color' =>  'F44336', 'local' => false ],
+            [ 'IdEstado' => 4, 'Descripcion' => 'Finalizado', 'Color' =>  '4CAF50', 'local' => false ],
+            [ 'IdEstado' => 5, 'Descripcion' => 'No Encontrado', 'Color' =>  '000000', 'local' => false ],
         ];
     }
 }

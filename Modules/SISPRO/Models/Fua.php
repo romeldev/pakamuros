@@ -10,6 +10,7 @@ use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\SIS\Models\Fua as FuaGenerator;
 use Modules\SIS\Models\InstitucionEducativa;
 use Modules\SISPRO\Models\Maestra\CategoriaEess;
+use Modules\SISPRO\Models\Maestra\EstadoFua;
 use Modules\SISPRO\Models\Maestra\Etnia;
 use Modules\SISPRO\Models\Maestra\Iiee;
 use Modules\SISPRO\Models\Maestra\OrigenPersonal;
@@ -28,20 +29,10 @@ class Fua extends ModelSISPRO {
 
     public $timestamps = false;
 
-    const ESTADO_ABIERTO = 1;
-
-    const ESTADO_CERRADO = 2;
-
-    const ESTADO_EMPAQUETADO = 3;
-
-    const ESTADO_ENVIADO = 4;
-
-    const ESTADO_OBSERVADO = 5;
-
     protected $fillable = [
         'IdPaquete',
 
-        'Estado',
+        'IdEstado',
         'IdServicio',
         'Anio',
         'Mes',
@@ -114,12 +105,15 @@ class Fua extends ModelSISPRO {
         'Observaciones',
         'FechaRegistro',
         'IdDigitador',
+
+        'EstadoObservaciones'
     ];
 
     protected $casts = [
         'IdPaquete' => 'integer',
         'IdServicio' => 'integer',
-        'Estado' => 'integer',
+        'IdEstado' => 'integer',
+        'EstadoObservaciones' => 'array',
 
         //colegio
         'IdNivelIE' => 'integer',
@@ -256,6 +250,11 @@ class Fua extends ModelSISPRO {
         return $this->belongsTo(SisFiliacion::class, 'IdSiasis', 'idSiasis');
     }
 
+    public function estado()
+    {
+        return $this->belongsTo(EstadoFua::class, 'IdEstado', 'IdEstado');
+    }
+
     public function getNroFormatoAttribute()
     {
         return implode('-', [
@@ -281,7 +280,7 @@ class Fua extends ModelSISPRO {
     {
         if($this->Correlativo){
             return implode('-', [
-                $this->IpressRenaes,
+                str_pad($this->IpressRenaes, 8, '0', STR_PAD_LEFT),
                 $this->Lote,
                 $this->Correlativo,
             ]);
@@ -327,7 +326,7 @@ class Fua extends ModelSISPRO {
             $this->Mes = '08';
         }
 
-        $this->Estado = Fua::ESTADO_CERRADO;
+        $this->IdEstado = EstadoFua::CERRADO;
 
         $this->FuaDisa = $fuaGenerator->Disa;
         $this->Lote = $fuaGenerator->Lote;
@@ -454,6 +453,7 @@ class Fua extends ModelSISPRO {
             'FuaInsumos.Producto',
             'FuaProcedimientos.Producto',
         ]);
+
 
         // Asociar el fua con las atenciones
         foreach($this->IdCuentas as $IdCuenta){

@@ -11,9 +11,8 @@ use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaDiagnostico;
 use Modules\SISPRO\Models\FuaMedicamento;
 use Modules\SISPRO\Models\FuaProcedimiento;
+use Modules\SISPRO\Models\Maestra\EstadoFua;
 use Modules\SISPRO\Models\Maestra\Sexo;
-use Modules\SISPRO\Models\Maestra\TipoDocumento;
-use Mpdf\Tag\Sub;
 
 // usado para realizar los calculos par el fua
 class AtencionTmp extends Atencion {
@@ -179,7 +178,7 @@ class AtencionTmp extends Atencion {
 
         $fua = new Fua();
 
-        $fua->Estado = Fua::ESTADO_ABIERTO;
+        $fua->Estado = EstadoFua::ABIERTO;
         $fua->FuaDisa = $fua->FuaDisa;
         $fua->FuaLote = $fua->FuaLote;
         $fua->FuaNumero = 'AUTO';

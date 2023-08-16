@@ -25,6 +25,7 @@ use Carbon\Carbon;
 use Modules\Common\Models\Interconsulta;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
+use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
 
 class Atencion extends ModelSIGH {
@@ -77,7 +78,7 @@ class Atencion extends ModelSIGH {
         'idCondicionMaterna',
 
         // (new)
-        'IdFuaAtencion',
+        'IdFua',
     ];
 
     protected $casts = [
@@ -111,7 +112,7 @@ class Atencion extends ModelSIGH {
 
         'idSunasaPacienteHistorico' => 'integer',
         'idCondicionMaterna' => 'integer',
-        'IdFuaAtencion' => 'integer',
+        'IdFua' => 'integer',
     ];
 
     protected $appends = [
@@ -203,7 +204,12 @@ class Atencion extends ModelSIGH {
 
     public function fuaAtencion()
     {
-        return $this->hasOne(FuaAtencion::class, 'IdFuaAtencion', 'IdFuaAtencion')->withDefault();
+        return $this->belongsTo(Fua::class, 'IdFua', 'IdFua')->withDefault();
+    }
+
+    public function fua()
+    {
+        return $this->belongsTo(Fua::class, 'IdFua', 'IdFua')->withDefault();
     }
 
     public function historiaEmergencia()

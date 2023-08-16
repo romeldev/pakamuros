@@ -29,14 +29,9 @@
                 </template>
 
                 <template v-slot:[`item.Estado`]="{ item }" >
-                    <v-chip x-small
-                        v-if="item.Estado==1"
-                        color="error"
-                    >Abierto</v-chip>
-                    <v-chip x-small
-                        v-if="item.Estado==2"
-                        color="info"
-                    >Cerrado</v-chip>
+                    <v-chip x-small dark
+                        :color="`#${item.Estado.Color}`"
+                    >{{item.Estado.Descripcion}}</v-chip>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >

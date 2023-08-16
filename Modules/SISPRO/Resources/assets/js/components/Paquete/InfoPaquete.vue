@@ -1,0 +1,202 @@
+<template>
+    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+        <v-card :loading="loading">
+            <v-card-title>
+                <v-icon left v-if="icon">{{icon}}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <v-col cols="12" sm="6">
+                        <v-card outlined>
+
+                            <v-card-subtitle class="d-flex py-2">
+                                <b>{{ form.Nombre }}</b>
+                                <v-spacer></v-spacer>
+                                <v-chip x-small :color="`#${form.Estado.Color}`" dark v-if="form.Estado">
+                                    {{ form.Estado.Descripcion }}
+                                </v-chip>
+                            </v-card-subtitle>
+
+                            <v-card-text>
+                                <v-row no-gutters>
+
+                                    <v-col cols="12">
+                                        ID: {{ form.IdPaquete }}
+                                    </v-col>
+
+                                    <v-col cols="12">
+                                        Periodo: {{ form.Periodo }}
+                                    </v-col>
+
+                                    <v-col cols="12">
+                                        Fecha Registro: {{ form.FechaRegistro? $moment(form.FechaRegistro).format('DD/MM/YYYY HH:mm'): '' }}
+                                    </v-col>
+
+                                    <v-col cols="12">
+                                        Fecha Envio: {{ form.FechaEnvio? $moment(form.FechaEnvio).format('DD/MM/YYYY HH:mm'): '' }}
+                                    </v-col>
+
+                                    <v-col cols="12">
+                                        Fecha Consulta: {{ form.FechaConsulta? $moment(form.FechaConsulta).format('DD/MM/YYYY HH:mm'): '' }}
+                                    </v-col>
+                                </v-row>
+                            </v-card-text>
+                        </v-card>
+                    </v-col>
+
+                    <v-col cols="12">
+                        <v-card outlined>
+                            <v-card-subtitle class="d-flex py-2">
+                                OBSERVACIONES
+                            </v-card-subtitle>
+                            <v-divider class="ma-0" />
+                            <v-data-table dense
+                                :headers="obsHeaders"
+                                :items="form.Observaciones"
+                                disable-sort
+                                disable-filtering
+                                disable-pagination
+                                hide-default-footer
+                            >
+                            </v-data-table>
+                        </v-card>
+                    </v-col>
+
+                    <v-col cols="12">
+                        <v-card outlined>
+                            <v-data-table dense
+                                :headers="fuaHeaders"
+                                :items="form.Fuas"
+                                disable-sort
+                                disable-filtering
+                                disable-pagination
+                                hide-default-footer
+                            >
+                                <template v-slot:[`item.FechaAtencion`]="{ item }" >
+                                    {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
+                                </template>
+
+                                <template v-slot:[`item.Estado`]="{ item }" >
+                                    <v-chip x-small dark
+                                        :color="`#${item.Estado.Color}`"
+                                    >{{item.Estado.Descripcion}}</v-chip>
+                                </template>
+                            </v-data-table>
+                        </v-card>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+            <v-card-actions>
+                Total Fuas: {{form.Fuas.length}}
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
+</template>
+
+<script>
+export default {
+    data() {
+        return {
+            tab: 0,
+            icon: 'mdi-package',
+            title: 'INFORMACION DEL PAQUETE',
+            dialog: false,
+            saving: false,
+            loading: false,
+            apiResource: '/sis/paquetes',
+            loadingFuas: false,
+
+            filtro: new Form({
+                TipoTerapia: null,
+                Terapia: null,
+            }),
+
+            form: new Form({
+                IdPaquete: null,
+                Nombre: null,
+                Periodo: null,
+                Estado: null,
+
+                FechaRegistro: null,
+                FechaEnvio: null,
+                FechaConsulta: null,
+                RespuestaEnvio: null,
+                RespuestaConsulta: null,
+                Observaciones: [],
+                Fuas: [],
+            }),
+
+            meta: {
+                Periodos: [],
+            },
+            loadingMeta: false,
+            loadedMeda: false,
+
+            fuaHeaders: [
+                { text: 'FUA', value: 'Numero' },
+                { text: 'FECHA', value: 'FechaAtencion' },
+                { text: 'PACIENTE', value: 'Paciente' },
+                { text: 'SERVICIO', value: 'Servicio' },
+                { text: 'PERIODO', value: 'Periodo' },
+                { text: 'ESTADO', value: 'Estado' },
+                { text: 'OPCIONES', value: '' },
+            ],
+
+            obsHeaders: [
+                { text: 'FUA', value: 'fua' },
+                { text: 'MENSAJE', value: 'mensaje' },
+            ],
+        }
+    },
+
+    methods: {
+        async open(item){
+            this.form.clear()
+            this.form.reset()
+            this.dialog = true
+            this.getItem(item.IdPaquete)
+        },
+
+        close(){
+            this.form.clear()
+            this.form.reset()
+            this.dialog = false
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaPaqueteForm',
+                }
+                const {data} = await axios.get(`/sis/common`, {params})
+                this.meta = data
+                this.loadedMeta = true
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los datos meta')
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+
+        async getItem(id) {
+            try {
+                this.loading = true
+                const {data} = await axios.get(`/sis/paquetes/${id}`)
+                this.form.fill(data.data)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al consultar la informacion del paquete')
+            } finally {
+                this.loading = false
+            }
+        },
+    }
+}
+</script>

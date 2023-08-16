@@ -52,14 +52,9 @@
                                 </template>
 
                                 <template v-slot:[`item.Estado`]="{ item }" >
-                                    <v-chip x-small
-                                        v-if="item.Estado==1"
-                                        color="error"
-                                    >Abierto</v-chip>
-                                    <v-chip x-small
-                                        v-if="item.Estado==2"
-                                        color="info"
-                                    >Cerrado</v-chip>
+                                    <v-chip x-small dark
+                                        :color="`#${item.Estado.Color}`"
+                                    >{{item.Estado.Descripcion}}</v-chip>
                                 </template>
                             </v-data-table>
                         </v-card>
@@ -182,6 +177,7 @@ export default {
             this.item = null
             this.index = null
             this.dialog = false
+            this.fuas = []
         },
 
         async getMeta() {
@@ -230,13 +226,13 @@ export default {
                 const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'FUA Generado!')
+                    this.$toast('success', 'Paquete generado!')
                     this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'FUA Actualizado!')
+                    this.$toast('success', 'Paquete actualizado!')
                     this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'FUA Eliminado!')
+                    this.$toast('info', 'Paquete eliminado!')
                     this.$emit('submited', {action: this.action, item: data.data })
                 }
                 this.close()

@@ -10,11 +10,14 @@ class EstadoPaquete extends ModelSISPRO
 
     protected $primaryKey =  'IdEstado';
 
-    const LOCAL = -1; // Registrado Localmente aun no se envia al servicio web #registrarFua
-    const NO_ENCONTRADO = 0;
-    const PROCESANDO = 1;
-    const ERROR = 2;
-    const FINALIZADO = 3;
+    const REGISTRADO = 0;
+    const ENVIADO = 1;
+
+    const PROCESANDO = 2;
+    const ERROR = 3;
+    const FINALIZADO = 4;
+    const NO_ENCONTRADO = 5;
+
 
     protected $fillable = [
         'Descripcion',
