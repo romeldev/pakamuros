@@ -4,7 +4,6 @@ namespace Modules\ConsultaExterna\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Common\Http\Resources\InterconsultaShowResource;
-use Modules\Emergencia\Http\Resources\AtencionDiagnosticoResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 
 use Modules\Common\Http\Resources\RecetaFarmResource;

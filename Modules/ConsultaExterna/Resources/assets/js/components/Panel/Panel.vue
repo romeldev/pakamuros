@@ -60,7 +60,7 @@ export default {
             menus: [
                 { text: 'FILIACIÓN', path: 'externa.atencion.filiacion', icon: 'mdi-information-outline' },
                 // { text: 'ANAM/EX.FISICO', path: 'externa.atencion.consulta', icon: 'mdi-clipboard-edit-outline' },
-                // { text: 'DIAGNOSTICOS', path: 'externa.atencion.diagnosticos', icon: 'mdi-emoticon-sick-outline' },
+                { text: 'DIAGNOSTICOS', path: 'externa.atencion.diagnosticos', icon: 'mdi-emoticon-sick-outline' },
                 { text: 'RECETAS', path: 'externa.atencion.recetas', icon: 'mdi-pill' },
                 { text: 'SOLICITUDES', path: 'externa.atencion.solicitudes', icon: 'mdi-ab-testing' },
                 { text: 'INTERCONSULTAS', path: 'externa.atencion.interconsultas', icon: 'mdi-handshake' },

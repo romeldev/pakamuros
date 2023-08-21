@@ -1,6 +1,5 @@
 <?php
-
-namespace Modules\Emergencia\Http\Controllers;
+namespace App\Http\Controllers;
 
 use App\Events\GenericEvent;
 use App\Imports\ReadImport;
@@ -9,6 +8,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\DiagnosticoHis;
+use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Common\Medico;
@@ -24,6 +24,7 @@ use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Facturacion\OrdenServicio;
 use App\SIGH\Models\Facturacion\OrdenServicioPago;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
 use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
 use App\SIGH\Models\Facturacion\ServicioPago;
@@ -63,10 +64,19 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+        $empleado = Empleado::where('DNI', 44477551)->first();
 
-        $receta = RecetaFarm::find(44552);
+        $atenciones = Atencion::where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
+            ->where('IdMedicoIngreso', $empleado->Medico->IdMedico)
+            ->where('IdServicioIngreso', 160)
+            ->whereDate('FechaIngreso', '<', '2023-08-01')
+            ->orderBy('FechaIngreso', 'desc')
+            ->limit(10)
+            ->get();
 
-        return view('common::reports.receta.medicamentos', compact('receta'));
+
+        dd($atenciones->toArray());
+
     }
 
     public function mostrarExcel()

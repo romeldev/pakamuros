@@ -21,7 +21,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Fecha')"
                         :error-messages="form.errors.get('Fecha')"
-                        @change="getData()"
+                        @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
 
@@ -47,7 +47,7 @@
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
                         :error-messages="form.errors.get('BuscarTexto')"
-                        @search="getData()"
+                        @keyup.enter="getData()"
                         class="input-prepend"
                     >
                         <template #prepend>

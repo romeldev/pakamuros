@@ -16,6 +16,9 @@ DB::listen(function($e){
     echo($e->sql);
 });*/
 
+Route::get('/test', 'TestController@index');
+
+
 //Paginas
 //Route::get('resultados', 'Resultados\PageController@index')->middleware('guest');
 Route::get('/', 'HomeController@welcome')->middleware('guest');
@@ -130,6 +133,8 @@ Route::group(['prefix' => 'buscar'], function () {
 });
 
 Route::group(['prefix' => 'buscarV2'], function () {
+    Route::get('diagnosticos', 'BuscarV2Controller@diagnosticos');
+
     Route::get('catalogo/medicamentos', 'BuscarV2Controller@catalogoMedicamentos');
     Route::get('catalogo/paquetes-medicamentos', 'BuscarV2Controller@catalogoPaquetesMedicamentos');
 

@@ -1,28 +1,34 @@
 <template>
-    <Diagnosticos ref="Interconsultas"
-        :IdAtencion="atencion.IdAtencion"
-        :Diagnosticos="diagnosticos"
 
-        :items="diagnosticos"
-        :loading="loading"
-        :IdClasificacion="1"
-
-        hide-orden
-        show-lab-his
-        :customHeaders="headers"
-    />
+    <v-row>
+        <!-- Diagnosticos -->
+        <v-col cols="12">
+            <Diagnosticos ref="Interconsultas"
+                :IdAtencion="atencion.IdAtencion"
+                :items="diagnosticos"
+                :loading="loading"
+                :IdClasificacionDx="1"
+            />
+        </v-col>
+        
+        <!-- DestinoAtencion -->
+        <v-col cols="12">
+            <DestinoAtencion />
+        </v-col>
+    </v-row>
 </template>
 
 <script>
 import {mapState} from 'vuex'
-import Diagnosticos from '@moduleCommon/components/AtencionDiagnostico/Index.vue'
+import Diagnosticos from '../../components/Diagnostico/Index.vue'
+
+import DestinoAtencion from '../../components/DestinoAtencion/Index.vue'
 
 export default {
     components: {
         Diagnosticos,
+        DestinoAtencion,
     },
-
-
 
     data() {
         return {

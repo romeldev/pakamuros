@@ -12,6 +12,9 @@ export default {
         triajeValoresNormales: [],
         tiposTerapias: [],
         tiposEdad: [],
+        tiposFinanciamiento: [],
+        fuentesFinanciamiento: [],
+        destinosAtencion: [],
         loadedData: false
     },
 
@@ -70,11 +73,33 @@ export default {
                 }
             })
 
-            state.puntosOrdenesMedicas = data.puntosOrdenesMedicas.map(punto => {
+            state.puntosOrdenesMedicas = data.puntosOrdenesMedicas.map(item => {
                 return {
-                    ...punto,
-                    value: punto.IdPuntoCarga,
-                    text: punto.Descripcion,
+                    ...item,
+                    value: item.IdPuntoCarga,
+                    text: item.Descripcion,
+                }
+            })
+
+            state.tiposFinanciamiento = data.tiposFinanciamiento.map(item => {
+                return {
+                    ...item,
+                    value: item.IdTipoFinanciamiento,
+                    text: item.Descripcion,
+                }
+            })
+            state.fuentesFinanciamiento = data.fuentesFinanciamiento.map(item => {
+                return {
+                    ...item,
+                    value: item.IdFuenteFinanciamiento,
+                    text: item.Descripcion,
+                }
+            })
+            state.destinosAtencion = data.destinosAtencion.map(item => {
+                return {
+                    ...item,
+                    value: item.IdDestinoAtencion,
+                    text: item.Codigo+' - '+item.Descripcion,
                 }
             })
 

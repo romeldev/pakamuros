@@ -9,6 +9,8 @@
         :loading="loading"
 
         :readMode="!canEdit"
+
+        :IdFarmacia="8"
     />
 </template>
 

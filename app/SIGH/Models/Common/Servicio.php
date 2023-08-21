@@ -64,6 +64,18 @@ class Servicio extends ModelSIGH {
         'EsTriaje' => 'boolean',
     ];
 
+    public static function serviciosQueSonPuntosCarga($IdTipoServicio)
+    {
+        $data = \DB::connection('sigh')->select("exec DevuelveServiciosQueSonPuntosCarga '($IdTipoServicio) and  dbo.Servicios.idEstado=1 ORDER BY dbo.TiposServicio.Descripcion,dbo.Servicios.Nombre'");
+        return collect($data)->map(function($item) {
+            return [
+                'IdServicio' => (int) $item->IdServicio,
+                'IdPuntoCarga' => (int) $item->IdPuntoCarga,
+                'DservicioHosp' => $item->DservicioHosp,
+            ];
+        });
+    }
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

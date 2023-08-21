@@ -27,6 +27,7 @@ import { mapState, mapGetters } from 'vuex'
 import FiliacionIngreso from './../../components/Filiacion/FiliacionIngreso.vue'
 import FiliacionPaciente from './../../components/Filiacion/FiliacionPaciente.vue'
 
+
 export default {
     components: {
         FiliacionIngreso,
