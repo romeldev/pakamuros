@@ -4,12 +4,9 @@
         :diagnosticos="diagnosticos"
         :IdMedico="atencion.IdMedicoIngreso"
         :IdServicio="atencion.IdServicioIngreso"
-
         :items="recetasFarm"
         :loading="loading"
-
         :readMode="!canEdit"
-
         :IdFarmacia="8"
     />
 </template>

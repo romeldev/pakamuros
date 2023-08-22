@@ -1,18 +1,20 @@
 <template>
-    <v-row class="px-3">
-        <v-col cols="12">
-            <ResourceForm ref="resourceForm" @submited="$refs.resourceList.updateItem($event)"
-                :IdAtencion="IdAtencion"
-                :IdClasificacionDx="IdClasificacionDx"
-                :SubClasificacionesDx="SubClasificacionesDx"
-            />
-        </v-col>
+    <v-row>
         <v-col cols="12">
             <ResourceList ref="resourceList" @click:crud="$refs.resourceForm.openForm($event)"
                 :SubClasificacionesDx="SubClasificacionesDx"
                 :IdAtencion="IdAtencion"
                 :items="items"
-            />
+            >
+                <template v-slot:form>
+                    <ResourceForm ref="resourceForm" @submited="$refs.resourceList.updateItem($event)"
+                        :IdAtencion="IdAtencion"
+                        :IdClasificacionDx="IdClasificacionDx"
+                        :SubClasificacionesDx="SubClasificacionesDx"
+                        class="pa-3"
+                    />
+                </template>
+            </ResourceList>
         </v-col>
     </v-row>
 </template>

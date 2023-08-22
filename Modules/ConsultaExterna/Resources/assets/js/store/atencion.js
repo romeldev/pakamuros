@@ -3,7 +3,11 @@ export default {
 
     state: {
         IdAtencion: null,
-        atencion: { paciente: {} },
+        atencion: {
+            Paciente: {},
+            Egreso: {},
+            Antecedentes: {},
+        },
         atencionLoaded: false,
 
         paciente: {},
@@ -72,6 +76,14 @@ export default {
         SET_TERAPIAS: (state, value) => {
             state.terapias = value
             state.terapiasLoaded = true
+        },
+
+        SET_EGRESO: (state, value) => {
+            state.atencion.Egreso = value
+        },
+
+        SET_ANTECEDENTES: (state, value) => {
+            state.atencion.Antecedentes = value
         },
 
         RESET_STATE: (state) => {

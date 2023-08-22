@@ -7,9 +7,14 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
+use Modules\ConsultaExterna\Http\Resources\AntecedentesResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
+use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+use Modules\ConsultaExterna\Http\Resources\ExamenFisicoResource;
 
 class AtencionController extends Controller
 {
@@ -177,6 +182,48 @@ class AtencionController extends Controller
         $pdf->setOption('header-html', view('common::reports.partials.header')->render());
         $pdf->loadHTML(utf8_decode($view));
         return $pdf->inline();
+    }
+
+    public function saveEgreso(EgresoRequest $request, Atencion $atencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $atencion->saveEgreso($request);
+            // return new EgresoResource($atencion);
+            DB::connection('sigh')->commit();
+            return new EgresoResource($atencion);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function saveAntecedentes(Request $request, Atencion $atencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $atencion->saveAntecedentes($request);
+            // return new AntecedentesResource($atencion);
+            DB::connection('sigh')->commit();
+            return new AntecedentesResource($atencion);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function saveExamenFisico(Request $request, Atencion $atencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $atencion->saveExamenFisico($request);
+            return new ExamenFisicoResource($atencion);
+            DB::connection('sigh')->commit();
+            return new ExamenFisicoResource($atencion);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 
 }

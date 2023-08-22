@@ -2,11 +2,12 @@
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
-            {{ title }}
+            <b class="mt-1">{{ title }}</b>
             <v-spacer></v-spacer>
         </v-card-subtitle>
-
+        <v-divider class="ma-0"></v-divider>
         <v-card-text class="px-0 py-0">
+            <slot name="form"></slot>
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -16,11 +17,11 @@
                 hide-default-footer
                 :loading="loading"
             >
-                <template v-slot:[`item.actions`]="{ item }" >
-                    <!-- <v-btn @click="clickCrud('edit', item, index )" icon small>
-                        <v-icon small>mdi-pencil</v-icon>
-                    </v-btn> -->
 
+                <template v-slot:[`item.Codigo`]="{ item }" >
+                    <v-chip x-small class="success" oulined>{{ item.Codigo }}</v-chip>
+                </template>
+                <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn @click="onDelete(item)" icon small
                         :disabled="deleting!=-1"
                         :loading="deleting==item.IdAtencionDiagnostico"

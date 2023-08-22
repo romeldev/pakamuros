@@ -3,23 +3,25 @@
 
          <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
-            <b>{{ title }}</b>
+            <b class="mt-1">{{ title }}</b>
             <v-spacer></v-spacer>
+            <v-btn text small color="primary" @click="onSave()" :loading="saving">Guardar</v-btn>
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
 
         <v-card-text>
             <v-row>
-                <v-col cols="12">
-                    <v-checkbox dense outlined
-                        label="Alta definitiva"
-                        v-model="form.AltaDefinitiva"
+                <v-col cols="12" sm="6">
+                    <v-text-field dense outlined
+                        type="datetime-local"
+                        label="Fecha"
+                        v-model="form.FechaHoraEgreso"
                         hide-details="auto"
-                        :error="form.errors.has('AltaDefinitiva')"
-                        :error-messages="form.errors.get('AltaDefinitiva')"
-                    ></v-checkbox>
+                        :error="form.errors.has('FechaHoraEgreso')"
+                        :error-messages="form.errors.get('FechaHoraEgreso')"
+                    ></v-text-field>
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" sm="6">
                     <v-select dense outlined
                         :items="destinosAtencionPorTipoServicio"
                         label="Destino"
@@ -30,8 +32,7 @@
                         @change="changeDestino"
                     ></v-select>
                 </v-col>
-
-                <v-col cols="12">
+                <v-col cols="12" sm="6">
                     <v-select dense outlined clearable
                         :items="tiposReferencia"
                         label="Tipo de referencia"
@@ -40,7 +41,18 @@
                         :error="form.errors.has('IdTipoReferencia')"
                         :error-messages="form.errors.get('IdTipoReferencia')"
                         @change="changeTipoReferencia"
+                        :disabled="!enableReferencia"
                     ></v-select>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <v-text-field dense outlined
+                        label="N° Referencia"
+                        v-model="form.NroReferencia"
+                        hide-details="auto"
+                        :error="form.errors.has('NroReferencia')"
+                        :error-messages="form.errors.get('NroReferencia')"
+                        :disabled="!enableReferencia"
+                    ></v-text-field>
                 </v-col>
                 <v-col cols="12">
                     <select-establecimiento dense outlined
@@ -50,27 +62,18 @@
                         :error="form.errors.has('IdEstablecimiento')"
                         :error-messages="form.errors.get('IdEstablecimiento')"
                         :IdTipoReferencia="form.IdTipoReferencia"
+                        :disabled="!enableReferencia"
                     ></select-establecimiento>
                 </v-col>
                 <v-col cols="12">
-                    <v-text-field dense outlined
-                        label="N° Referencia"
-                        v-model="form.NroReferencia"
+                    <v-textarea dense outlined rows="2"
+                        label="Observaciones"
+                        v-model="form.Observaciones"
                         hide-details="auto"
-                        :error="form.errors.has('NroReferencia')"
-                        :error-messages="form.errors.get('NroReferencia')"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12">
-                    <v-textarea dense outlined rows="3"
-                        label="Otras observaciones"
-                        v-model="form.OtrasObservaciones"
-                        hide-details="auto"
-                        :error="form.errors.has('OtrasObservaciones')"
-                        :error-messages="form.errors.get('OtrasObservaciones')"
+                        :error="form.errors.has('Observaciones')"
+                        :error-messages="form.errors.get('Observaciones')"
                     ></v-textarea>
                 </v-col>
-
             </v-row>
         </v-card-text>
     </v-card>
@@ -86,24 +89,47 @@ export default {
         SelectEstablecimiento,
     },
 
+    props: {
+        IdAtencion: { type: Number },
+        Egreso: { type: Object },
+    },
+
     data() {
         return {
             icon: 'mdi-door-open',
             title: 'EGRESO',
+            saving: false,
 
             form: new Form({
-                AltaDefinitiva: '',
-                IdDestinoAtencion: '',
-                IdTipoReferencia: '',
-                IdEstablecimiento: '',
-                NroReferencia: '',
-                OtrasObservaciones: '',
+                // AltaDefinitiva: '',
+                FechaHoraEgreso: null,
+                IdDestinoAtencion: null,
+                IdTipoReferencia: null,
+                IdEstablecimiento: null,
+                NroReferencia: null,
+                Observaciones: null,
             }),
 
             tiposReferencia: [
                 { text: 'MINSA', value: 1 },
                 { text: 'OTROS', value: 2 },
             ],
+        }
+    },
+
+    watch: {
+        Egreso: {
+            immediate: true,
+            deep: true,
+            handler(value) {
+                if(value){
+                    const data = JSON.parse(JSON.stringify(value))
+                    if(data.FechaHoraEgreso){
+                        data.FechaHoraEgreso = this.$moment(data.FechaHoraEgreso).format('YYYY-MM-DDTHH:mm')
+                    }
+                    this.form.fill(data)
+                }
+            }
         }
     },
 
@@ -134,6 +160,19 @@ export default {
                 this.form.IdTipoReferencia = null
                 this.form.IdEstablecimiento = null
                 this.form.NroReferencia = null
+            }
+        },
+
+        async onSave() {
+            try {
+                this.saving = true
+                const {data} = await this.form.put(`/externa/atenciones/${this.IdAtencion}/egreso`)
+                this.$store.commit('externa/atencion/SET_EGRESO', data.data)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al guardar datos de l egreso')
+            } finally {
+                this.saving = false
             }
         }
     }

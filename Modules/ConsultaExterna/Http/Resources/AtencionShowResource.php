@@ -8,6 +8,7 @@ use Modules\Emergencia\Http\Resources\PacienteShowResource;
 
 use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Common\Http\Resources\RecetaServResource;
+use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 
 class AtencionShowResource extends JsonResource
 {
@@ -95,6 +96,10 @@ class AtencionShowResource extends JsonResource
             'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
 
             'Interconsultas' => InterconsultaShowResource::collection($this->AtencionInterconsultas),
+
+
+            'Egreso' => new EgresoResource($this),
+            'Antecedentes' => new AntecedentesResource($this),
         ];
     }
 }

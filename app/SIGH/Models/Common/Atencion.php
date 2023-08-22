@@ -17,6 +17,7 @@ use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\Gravedad;
 use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\TipoAlta;
+use App\SIGH\Models\Maestra\TipoReferencia;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
@@ -752,6 +753,62 @@ class Atencion extends ModelSIGH {
         if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION) {
             return null;
         }
+    }
+
+    public function saveEgreso($request)
+    {
+        $fechaHoraEgreso = Carbon::parse($request->FechaHoraEgreso);
+        $this->FechaEgreso = $fechaHoraEgreso->format('Y-m-d');
+        $this->HoraEgreso = $fechaHoraEgreso->format('H:i');
+        $this->IdDestinoAtencion = $request->IdDestinoAtencion;
+        $this->save();
+
+        if(in_array($this->DestinoAtencion->Codigo, ['C', 'R'])) {
+            $this->DatosAdicionales->IdTipoReferenciaDestino = $request->IdTipoReferencia;
+            $this->DatosAdicionales->IdEstablecimientoDestino = $request->IdTipoReferencia == TipoReferencia::MINSA? $request->IdEstablecimiento: null;
+            $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = $request->IdTipoReferencia == TipoReferencia::NO_MINSA? $request->IdEstablecimiento: null;
+            $this->DatosAdicionales->NroReferenciaDestino = $request->NroReferencia;
+        }else {
+            $this->DatosAdicionales->IdTipoReferenciaDestino = null;
+            $this->DatosAdicionales->IdEstablecimientoDestino = null;
+            $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
+            $this->DatosAdicionales->NroReferenciaDestino = null;
+        }
+        $this->DatosAdicionales->save();
+
+        $this->AtencionCe->CitaObservaciones = $request->Observaciones;
+        $this->AtencionCe->save();
+
+
+        // Cerrar Atencion y Cuenta
+        // $this->IdEstado = EstadoAtencion::CERRADO;
+        // $this->Cuenta->IdEstado = EstadoCuenta::CERRADO;
+    }
+
+    public function saveAntecedentes($request)
+    {
+        $this->Paciente->DatosAdicionales->antecedentes = $request->Otros;
+        $this->Paciente->DatosAdicionales->antecedAlergico = $request->Alergicos;
+        $this->Paciente->DatosAdicionales->antecedObstetrico = $request->Obstetricos;
+        $this->Paciente->DatosAdicionales->antecedQuirurgico = $request->Quirurgicos;
+        $this->Paciente->DatosAdicionales->antecedFamiliar = $request->Familiares;
+        $this->Paciente->DatosAdicionales->antecedPatologico = $request->Patologicos;
+        $this->Paciente->DatosAdicionales->save();
+    }
+
+    public function saveExamenFisico($request)
+    {
+        dd('save examen Fisico', $request);
+        $this->AtencionCe->CitaMotivo = $request->Observaciones;
+        // $this->AtencionCe->CitaExamenClinico = $request->Observaciones;
+
+    }
+
+    public function saveAnamnesis($request)
+    {
+        dd('save examen Fisico', $request);
+        $this->AtencionCe->CitaMotivo = $request->Observaciones;
+        $this->AtencionCe->save();
     }
 
 }

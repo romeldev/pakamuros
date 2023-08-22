@@ -13,6 +13,7 @@
         :error="error"
         :error-messages="errorMessages"
         :return-object="returnObject"
+        :disabled="disabled"
     >
         <template #append>
             <v-icon>mdi-magnify</v-icon>
@@ -48,6 +49,7 @@ export default {
         returnObject: { type: Boolean },
         dense: { type: Boolean },
         outlined: { type: Boolean },
+        disabled: { type: Boolean },
         error: { type: Boolean },
         errorMessages: { type: undefined },
 

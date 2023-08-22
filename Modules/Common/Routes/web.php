@@ -14,6 +14,7 @@
 Route::prefix('common')->group(function() {
     Route::get('/', 'CommonController@index');
 
+
     Route::post('/terminal', 'TerminalController@index');
 
     // RECETAS FARMACIA
