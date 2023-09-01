@@ -91,7 +91,7 @@
                                 <th>PESO</th>
                                 <th>TALLA</th>
                             </tr>
-                            <tr class="text-center">
+                            <tr class="text-center" v-if="form.SignosVitales">
                                 <td>{{ form.SignosVitales.Presion || '-' }}</td>
                                 <td>{{ form.SignosVitales.Fc || '-' }}</td>
                                 <td>{{ form.SignosVitales.Fr || '-' }}</td>
@@ -356,6 +356,8 @@
                                 </td>
                             </tr>
                         </table>
+
+                        <error-message :message="form.errors.get(`IdMedico`)" />
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -365,8 +367,15 @@
                     @click="onPrint()"
                 >Imprimir</v-btn>
                 <v-spacer></v-spacer>
+
+                <v-btn outlined v-if="form.IdHistoria"
+                    color="error"
+                    @click="deleteHistoriaEmergencia()"
+                    :loading="deleting"
+                >Eliminar</v-btn>
+
                 <v-btn outlined
-                    color="emergencia"
+                    color="primary"
                     @click="saveHistoriaEmergencia()"
                     :loading="saving"
                 >{{form.IdHistoria? 'Actualizar': 'Generar'}}</v-btn>
@@ -441,6 +450,7 @@ export default {
 
 
             dialogDx: false,
+            deleting: false,
         }
     },
 
@@ -536,6 +546,20 @@ export default {
                 this.$toast('error', 'Error al cargar los datos de la historia clínica de emergencia.')
             } finally {
                 this.saving = false
+            }
+        },
+
+        async deleteHistoriaEmergencia() {
+            try {
+                this.deleting = true
+                const {data} = await this.form.delete(`/emergencia/atenciones/${this.IdAtencion}/historia-emergencia`)
+                this.$toast('info', 'Datos eliminados.')
+                this.close()
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al borrar los datos de la historia.')
+            } finally {
+                this.deleting = false
             }
         },
 
