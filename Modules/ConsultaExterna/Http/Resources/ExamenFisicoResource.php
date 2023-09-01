@@ -14,15 +14,32 @@ class ExamenFisicoResource extends JsonResource
      */
     public function toArray($request)
     {
+        $data = $this->getDataObject();
+
         return [
-            'General' => null,
-            'Cardiovascular' => null,
-            'Neurologico' => null,
-            'Locomotor' => null,
-            'Respiratorio' => null,
-            'Abdomen' => null,
-            'Genitourinario' => null,
-            'Otros' => null,
+            'General' => $data->General?? null,
+            'Cardiovascular' => $data->Cardiovascular?? null,
+            'Neurologico' => $data->Neurologico?? null,
+            'Locomotor' => $data->Locomotor?? null,
+            'Respiratorio' => $data->Respiratorio?? null,
+            'Abdomen' => $data->Abdomen?? null,
+            'Genitourinario' => $data->Genitourinario?? null,
+            'Otros' => $data->Otros?? null,
         ];
+    }
+
+    public function getDataObject()
+    {
+        $data = $this->AtencionCe->CitaExamenClinico;
+
+        $data = json_decode($data);
+
+        if($data==null) {
+            return (object) [
+                'Otros' => $this->AtencionCe->CitaMotivo
+            ];
+        }else {
+            return $data;
+        }
     }
 }

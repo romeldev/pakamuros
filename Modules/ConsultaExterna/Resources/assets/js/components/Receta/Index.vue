@@ -12,7 +12,6 @@
             :SecuenciaEstancia="SecuenciaEstancia"
             :IdEvolucion="IdEvolucion"
 
-
             :items="items"
             :loading="loading"
         />

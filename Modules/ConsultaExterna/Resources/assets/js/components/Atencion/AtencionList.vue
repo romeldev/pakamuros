@@ -177,7 +177,6 @@ export default {
                 page: 1,
                 itemsPerPage: 10,
             },
-            totalItems: 0,
         }
     },
 
@@ -219,7 +218,7 @@ export default {
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
-                this.pageCount = data.meta.last_page
+                this.pageCount = data.data.length==0? 0: data.meta.last_page
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

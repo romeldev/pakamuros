@@ -10,6 +10,8 @@
         hide-details="auto"
         :error="error"
         :error-messages="errorMessages"
+        @change="$emit('change', $event)"
+        :return-object="returnObject"
     >
         <template #append>
             <v-icon>mdi-magnify</v-icon>
@@ -40,6 +42,7 @@
 export default {
     props: {
         value: { type: undefined },
+        returnObject: { type: Boolean },
         error: { type: Boolean },
         errorMessages: { type: Array },
     },
@@ -73,9 +76,19 @@ export default {
             })
         },
 
+        reset() {
+            this.search = ''
+            // this.page = 0
+            // this.items = []
+            // this.pageCount = 0
+            this.$refs.input.reset()
+        },
+
         async getData(resetPage=true) {
             if(resetPage) this.page = 1
             try {
+                this.items = []
+                this.pageCount = 0
                 this.loading = true
                 const params = {
                     search: this.search,
@@ -88,9 +101,7 @@ export default {
                     text: this.search,
                 }))
 
-                console.log('items', this.items)
-
-                this.pageCount = data.meta.last_page
+                this.pageCount = data.data.length==0? 0: data.meta.last_page
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al consultar datos')

@@ -1,0 +1,87 @@
+<?php
+
+namespace Modules\Common\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\Common\Http\Requests\Seguridad\EmpleadoRequest;
+use Modules\Common\Http\Resources\Seguridad\EmpleadoResource;
+use Modules\Common\Http\Resources\Seguridad\EmpleadoShowResource;
+use Modules\Common\Models\Empleado;
+
+class EmpleadoController extends Controller
+{
+    public function index(Request $request)
+    {
+        $data = Empleado::query()
+            ->with(['TipoEmpleado', 'CondicionEmpleado', 'TipoDocumento'])
+            ->when($request->SoloMedicos==1, function($q) use($request){
+                $q->has('Medico');
+            })
+            ->when($request->BuscarPor=='NroDocumento' && $request->BuscarTexto, function($q) use($request){
+                $q->where('DNI', $request->BuscarTexto);
+            })
+            ->when($request->BuscarPor=='Apellidos' && $request->BuscarTexto, function($q) use($request){
+                $search = str_replace(' ', '', $request->BuscarTexto);
+                $q->whereRaw("CONCAT(ApellidoPaterno, ApellidoMaterno) like '%$search%'");
+            })
+            ->when($request->BuscarPor=='Nombres' && $request->BuscarTexto, function($q) use($request){
+                $search = str_replace(' ', '', $request->BuscarTexto);
+                $q->where("Nombres", "like", "%$search%");
+            })
+            ->orderBy('ApellidoPaterno')
+            ->orderBy('ApellidoMaterno')
+            ->orderBy('Nombres')
+            ->paginate($request->itemsPerPage?? 10);
+
+        return EmpleadoResource::collection($data);
+    }
+
+    public function store(EmpleadoRequest $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $empleado = (new Empleado())->saveData($request);
+            // return new EmpleadoResource($empleado);
+            DB::connection('sigh')->commit();
+            return new EmpleadoResource($empleado);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function update(EmpleadoRequest $request, Empleado $empleado)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $empleado->saveData($request);
+            // return new EmpleadoResource($empleado);
+            DB::connection('sigh')->commit();
+            return new EmpleadoResource($empleado);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function show(Empleado $empleado)
+    {
+        return new EmpleadoShowResource($empleado);
+    }
+
+    public function destroy(Empleado $empleado)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $deleted = $empleado->deleteData();
+            // return response()->json(['deleted' => $deleted]);
+            DB::connection('sigh')->commit();
+            return response()->json(['deleted' => $deleted]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+}

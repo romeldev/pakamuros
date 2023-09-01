@@ -1,14 +1,10 @@
 <template>
     <v-card outlined>
-
-         <v-card-subtitle class="d-flex py-2">
+        <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-spacer></v-spacer>
-            <v-btn text small color="primary" @click="onSave()" :loading="saving">Guardar</v-btn>
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
-
         <v-card-text>
             <v-row>
                 <v-col cols="12" sm="6">
@@ -93,6 +89,10 @@
                 </v-col>
             </v-row>
         </v-card-text>
+        <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn text small color="primary" @click="onSave()" :loading="saving">Guardar</v-btn>
+        </v-card-actions>
     </v-card>
 </template>
 

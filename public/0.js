@@ -1738,6 +1738,7 @@ var map = {
 	"./bancoSangre.js": "./resources/js/config/groups/modules/bancoSangre.js",
 	"./caja.js": "./resources/js/config/groups/modules/caja.js",
 	"./centroQuirurgico.js": "./resources/js/config/groups/modules/centroQuirurgico.js",
+	"./common.js": "./resources/js/config/groups/modules/common.js",
 	"./configuracion.js": "./resources/js/config/groups/modules/configuracion.js",
 	"./consultaExterna.js": "./resources/js/config/groups/modules/consultaExterna.js",
 	"./emergencia.js": "./resources/js/config/groups/modules/emergencia.js",
@@ -2031,6 +2032,38 @@ __webpack_require__.r(__webpack_exports__);
       name: "CQ.programacionSOP"
     },
     clave: "PCM"
+  }]
+});
+
+/***/ }),
+
+/***/ "./resources/js/config/groups/modules/common.js":
+/*!******************************************************!*\
+  !*** ./resources/js/config/groups/modules/common.js ***!
+  \******************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  icon: "mdi-shield-lock",
+  clave: "SG",
+  title: "Seguridad",
+  items: [{
+    icon: "mdi-account-group",
+    title: "Empleados",
+    to: {
+      name: "common.seguridad.empleados"
+    },
+    clave: "Empleado"
+  }, {
+    icon: "mdi-tag-multiple",
+    title: "Roles",
+    to: {
+      name: "common.seguridad.roles"
+    },
+    clave: "Roles"
   }]
 });
 

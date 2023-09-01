@@ -1,0 +1,89 @@
+<template>
+    <v-row>
+        <!-- Recetas -->
+        <v-col cols="12" sm="6">
+            <Recetas ref="Recetas"
+                :atencion="atencion"
+                :diagnosticos="diagnosticos"
+                :IdMedico="atencion.IdMedicoIngreso"
+                :IdServicio="atencion.IdServicioIngreso"
+                :items="recetasFarm"
+                :IdFarmacia="8"
+            />
+        </v-col>
+        <!-- ApoyoDx -->
+        <v-col cols="12" sm="6">
+            <ApoyoDx ref="ApoyoDx"
+                :atencion="atencion"
+                :diagnosticos="diagnosticos"
+                :IdMedico="atencion.IdMedicoIngreso"
+                :IdServicio="atencion.IdServicioIngreso"
+                :items="recetasServ"
+            />
+        </v-col>
+        <!-- SolicitudesProcedimientos -->
+        <v-col cols="12">
+            <SolicitudesProcedimientos ref="SolicitudesProcedimientos"
+                :IdCuenta="atencion.IdCuenta"
+                :diagnosticos="diagnosticos"
+                :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+                :IdPuntoCarga="atencion.IdPuntoCargaSI"
+                :items="solicitudesProcedimientos"
+            />
+        </v-col>
+        <!-- OrdenTerapias -->
+        <v-col cols="12">
+            <OrdenTerapias ref="OrdenTerapias"
+                :IdAtencion="atencion.IdAtencion"
+                :IdPaciente="atencion.IdPaciente"
+                :IdServicio="atencion.IdServicioIngreso"
+                :IdMedico="atencion.IdMedicoIngreso"
+                :items="ordenesTerapias"
+                :Diagnosticos="diagnosticos"
+                :readMode="readonly"
+            />
+        </v-col>
+    </v-row>
+</template>
+
+<script>
+import { mapState } from 'vuex'
+import Recetas from '../../components/Receta/Index.vue'
+import ApoyoDx from '../../components/ApoyoDx/Index.vue'
+import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimiento/Index.vue'
+import OrdenTerapias from '@moduleReh/components/OrdenTerapia/Index.vue'
+
+export default {
+    components: {
+        Recetas,
+        ApoyoDx,
+        SolicitudesProcedimientos,
+        OrdenTerapias,
+    },
+
+    data() {
+        return {
+
+        }
+    },
+
+    computed: {
+        readonly() {
+            return false
+        },
+
+        ...mapState({
+            atencion: (state) => state.externa.atencion.atencion,
+            diagnosticos: (state) => state.externa.atencion.diagnosticos,
+            recetasFarm: (state) => state.externa.atencion.recetasFarm,
+            recetasServ: (state) => state.externa.atencion.recetasServ,
+            solicitudesProcedimientos: (state) => state.externa.atencion.solicitudesProcedimientos,
+            ordenesTerapias: (state) => state.externa.atencion.ordenesTerapias,
+        }),
+    },
+}
+</script>
+
+<style>
+
+</style>

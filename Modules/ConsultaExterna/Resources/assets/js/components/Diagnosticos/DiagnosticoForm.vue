@@ -11,29 +11,30 @@
         </v-col>
 
         <!-- IdSubClasificacionDx -->
-        <v-col cols="12" sm="6" md="3">
+        <v-col cols="12" sm="12" md="4">
             <v-select dense outlined
-                :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==form.IdClasificacionDx)"
+                :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)"
                 label="Tipo"
                 v-model="form.IdSubClasificacionDx"
                 hide-details="auto"
                 :error="form.errors.has('IdSubClasificacionDx')"
                 :error-messages="form.errors.get('IdSubClasificacionDx')"
-            ></v-select>
-        </v-col>
-        <v-col cols="12" sm="6" md="1">
-            <v-btn color="primary" icon @click="onSubmit()" v-if="action=='create'" :loading="saving">
-                <v-icon>mdi-content-save-plus-outline</v-icon>
-            </v-btn>
-            <v-btn color="success" icon @click="onSubmit()" v-if="action=='edit'" :loading="saving">
-                <v-icon>mdi-content-save-edit-outline</v-icon>
-            </v-btn>
+            >
+                <template #append>
+                    <v-btn color="primary" icon @click="onSubmit()" v-if="action=='create'" :loading="saving">
+                        <v-icon>mdi-content-save-plus-outline</v-icon>
+                    </v-btn>
+                    <v-btn color="success" icon @click="onSubmit()" v-if="action=='edit'" :loading="saving">
+                        <v-icon>mdi-content-save-edit-outline</v-icon>
+                    </v-btn>
+                </template>
+            </v-select>
         </v-col>
     </v-row>
 </template>
 
 <script>
-import SelectDx from './SelectDx.vue'
+import SelectDx from '@moduleCommon/components/Select/SelectDx.vue'
 
 export default {
     props: {
@@ -69,22 +70,6 @@ export default {
         }
     },
 
-    watch: {
-        IdAtencion: {
-            immediate: true,
-            handler(val) {
-                this.form.IdAtencion = val
-            }
-        },
-        IdClasificacionDx: {
-            immediate: true,
-            handler(val) {
-                this.form.IdClasificacionDx = val
-                console.log('set IdClasificacionDx in form', this.form.data())
-            }
-        },
-    },
-
     computed: {
         _Diagnostico() {
             if(this.form.IdDiagnostico){
@@ -116,6 +101,8 @@ export default {
         },
 
         async onSubmit() {
+            this.form.IdAtencion = this.IdAtencion
+            this.form.IdClasificacionDx = this.IdClasificacionDx
             try {
                 this.saving = true
                 this.form.clear()

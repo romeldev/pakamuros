@@ -13,31 +13,37 @@ class CreateDiagnosticosView extends Migration
      */
     public function up()
     {
-        DB::connection('sigh')->statement("CREATE VIEW DiagnosticosView AS
-            SELECT  
-            IdDiagnostico,
-            CodigoCIE2004,
-            Descripcion,
-            IdCapitulo,
-            IdGrupo,
-            IdCategoria,
-            CodigoExportacion,
-            CodigoCIE9,
-            CodigoCIE10,
-            Gestacion,
-            Morbilidad,
-            Intrahospitalario,
-            Restriccion,
-            EdadMaxDias,
-            EdadMinDias,
-            IdTipoSexo,
-            ClaseDxHIS,
-            DescripcionMINSA,
-            RTRIM(codigoCIEsinPto) AS codigoCIEsinPto,
-            FechaInicioVigencia,
-            EsActivo
-            FROM Diagnosticos
-        ");
+
+        $viewExists = DB::connection('sigh')->selectOne("SELECT COUNT(*) as view_count FROM sys.views WHERE object_id = OBJECT_ID(N'dbo.DiagnosticosView')");
+
+        if ($viewExists->view_count == 0) {
+            DB::connection('sigh')->statement("CREATE VIEW DiagnosticosView AS
+                SELECT  
+                IdDiagnostico,
+                CodigoCIE2004,
+                Descripcion,
+                IdCapitulo,
+                IdGrupo,
+                IdCategoria,
+                CodigoExportacion,
+                CodigoCIE9,
+                CodigoCIE10,
+                Gestacion,
+                Morbilidad,
+                Intrahospitalario,
+                Restriccion,
+                EdadMaxDias,
+                EdadMinDias,
+                IdTipoSexo,
+                ClaseDxHIS,
+                DescripcionMINSA,
+                RTRIM(codigoCIEsinPto) AS codigoCIEsinPto,
+                FechaInicioVigencia,
+                EsActivo
+                FROM Diagnosticos
+            ");
+        }
+
     }
 
     /**

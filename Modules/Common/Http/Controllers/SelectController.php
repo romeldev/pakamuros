@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use App\SIGH\Models\Maestra\TipoReferencia;
@@ -9,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Common\Http\Resources\Select\EstablecimientoNoMinsaResource;
 use Modules\Common\Http\Resources\Select\EstablecimientoResource;
+use Modules\Common\Http\Resources\Select\ProcedimientosResource;
 
 class SelectController extends Controller
 {
@@ -41,5 +43,36 @@ class SelectController extends Controller
         }
 
         return EstablecimientoNoMinsaResource::collection([]);
+    }
+
+    public function procedimientos(Request $request)
+    {
+
+        if($request->findId){
+            $data = CatalogoServicio::find($request->findId);
+            return new ProcedimientosResource($data);
+        }
+
+
+        $data = CatalogoServicio::query()
+            ->where('EsCPT', 1)
+            ->whereHas('Puntos', function($q) use($request) {
+                return $q->where('IdPuntoCarga', $request->IdPuntoCarga);
+            })
+            ->whereHas('Precios', function($q) use($request) {
+                return $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
+                    ->where(function($q) {
+                        return $q->where('PrecioUnitario', '>', 0)
+                            ->orWhere('SeUsaSinPrecio', 1);
+                    });
+            })
+            ->with(['Precios' => function($q) use($request) {
+                return $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            }])
+            ->where('Nombre', 'like', "%{$request->search}%")
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage?? 10);
+
+        return ProcedimientosResource::collection($data);
     }
 }

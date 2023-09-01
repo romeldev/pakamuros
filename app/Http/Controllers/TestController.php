@@ -58,24 +58,23 @@ use phpseclib\Net\SSH2;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use App\SIGH\Models\Maestra\Etnia;
+use Modules\Common\Models\Rol;
 use Modules\SIS\Models\FuaAtencion;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $empleado = Empleado::where('DNI', 44477551)->first();
+        $atencionesOliva = Atencion::where('IdServicioIngreso', 160)
+        ->whereHas('MedicoIngreso.Empleado', function($q){
+            $q->where('DNI', 44477551);
+        })
+        ->orderBy('FechaIngreso', 'desc')
+        ->limit(10)
+        ->get()
+        ;
 
-        $atenciones = Atencion::where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
-            ->where('IdMedicoIngreso', $empleado->Medico->IdMedico)
-            ->where('IdServicioIngreso', 160)
-            ->whereDate('FechaIngreso', '<', '2023-08-01')
-            ->orderBy('FechaIngreso', 'desc')
-            ->limit(10)
-            ->get();
-
-
-        dd($atenciones->toArray());
+        dd($atencionesOliva->toArray());
 
     }
 

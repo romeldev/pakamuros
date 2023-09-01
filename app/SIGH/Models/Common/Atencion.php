@@ -24,8 +24,11 @@ use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
 use Modules\Common\Models\Interconsulta;
+use Modules\Common\Models\SolicitudProcedimiento;
+use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SIS\Models\FuaAtencion;
 use Modules\SIS\Models\FuaAtencionIns;
 use Modules\SIS\Models\FuaAtencionPro;
@@ -201,6 +204,16 @@ class Atencion extends ModelSIGH {
         $this->attributes['IdCuentaAtencion'] = $value;
     }
 
+    public function procedimientos()
+    {
+        return $this->hasMany(AtencionProcedimiento::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function ordenesTerapias()
+    {
+        return $this->hasMany(OrdenTerapia::class, 'IdAtencion', 'IdAtencion');
+    }
+
     public function historiaEmergencia()
     {
         return $this->hasOne(HistoriaEmergencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -315,7 +328,6 @@ class Atencion extends ModelSIGH {
         return $this->belongsTo(Gravedad::class, 'IdTipoGravedad', 'IdTipoGravedad')->withDefault();
     }
 
-    // interconsultas
     public function solicitudesProcedimientos()
     {
         return $this->hasMany(SolicitudProcedimiento::class, 'IdCuenta', 'IdCuentaAtencion');
@@ -776,14 +788,54 @@ class Atencion extends ModelSIGH {
         }
         $this->DatosAdicionales->save();
 
+        $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
         $this->AtencionCe->CitaObservaciones = $request->Observaciones;
         $this->AtencionCe->save();
-
-
         // Cerrar Atencion y Cuenta
         // $this->IdEstado = EstadoAtencion::CERRADO;
         // $this->Cuenta->IdEstado = EstadoCuenta::CERRADO;
     }
+
+
+    public function saveConsulta($request)
+    {
+        // GUARDAR ANTECEDENTES
+        $this->Paciente->DatosAdicionales->antecedentes = $request['Antecedentes.Otros']?? null;
+        $this->Paciente->DatosAdicionales->antecedAlergico = $request['Antecedentes.Alergicos']?? null;
+        $this->Paciente->DatosAdicionales->antecedObstetrico = $request['Antecedentes.Obstetricos']?? null;
+        $this->Paciente->DatosAdicionales->antecedQuirurgico = $request['Antecedentes.Quirurgicos']?? null;
+        $this->Paciente->DatosAdicionales->antecedFamiliar = $request['Antecedentes.Familiares']?? null;
+        $this->Paciente->DatosAdicionales->antecedPatologico = $request['Antecedentes.Patologicos']?? null;
+        $this->Paciente->DatosAdicionales->save();
+        // dd('antecedentes', $this->Paciente->DatosAdicionales->toArray());
+
+        // GUARDAR ANAMNESIS
+        $data = null;
+        if(trim($request['Anamnesis.MotivoConsulta'])!='') $data['MotivoConsulta'] = $request['Anamnesis.MotivoConsulta'];
+        if(trim($request['Anamnesis.TiempoEnfermedad'])!='') $data['TiempoEnfermedad'] = $request['Anamnesis.TiempoEnfermedad'];
+        if(trim($request['Anamnesis.Relato'])!='') $data['Relato'] = $request['Anamnesis.Relato'];
+        $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
+        $this->AtencionCe->CitaMotivo = json_encode($data);
+        $this->AtencionCe->save();
+        // dd('anamnesis', $this->AtencionCe->CitaMotivo);
+
+        // GUARDAR EXAMEN FISICO
+        $data = null;
+        if(trim($request['EF.General'])!='') $data['General'] = $request['EF.General'];
+        if(trim($request['EF.Cardiovascular'])!='') $data['Cardiovascular'] = $request['EF.Cardiovascular'];
+        if(trim($request['EF.Neurologico'])!='') $data['Neurologico'] = $request['EF.Neurologico'];
+        if(trim($request['EF.Locomotor'])!='') $data['Locomotor'] = $request['EF.Locomotor'];
+        if(trim($request['EF.Respiratorio'])!='') $data['Respiratorio'] = $request['EF.Respiratorio'];
+        if(trim($request['EF.Abdomen'])!='') $data['Abdomen'] = $request['EF.Abdomen'];
+        if(trim($request['EF.Genitourinario'])!='') $data['Genitourinario'] = $request['EF.Genitourinario'];
+        if(trim($request['EF.Otros'])!='') $data['Otros'] = $request['EF.Otros'];
+
+        $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
+        $this->AtencionCe->CitaExamenClinico = json_encode($data);
+        $this->AtencionCe->save();
+        // dd('examen fisico', $this->AtencionCe->CitaExamenClinico);
+    }
+
 
     public function saveAntecedentes($request)
     {
@@ -798,16 +850,30 @@ class Atencion extends ModelSIGH {
 
     public function saveExamenFisico($request)
     {
-        dd('save examen Fisico', $request);
-        $this->AtencionCe->CitaMotivo = $request->Observaciones;
-        // $this->AtencionCe->CitaExamenClinico = $request->Observaciones;
+        $data = null;
+        if($request->General) $data['General'] = $request->General;
+        if($request->Cardiovascular) $data['Cardiovascular'] = $request->Cardiovascular;
+        if($request->Neurologico) $data['Neurologico'] = $request->Neurologico;
+        if($request->Locomotor) $data['Locomotor'] = $request->Locomotor;
+        if($request->Respiratorio) $data['Respiratorio'] = $request->Respiratorio;
+        if($request->Abdomen) $data['Abdomen'] = $request->Abdomen;
+        if($request->Genitourinario) $data['Genitourinario'] = $request->Genitourinario;
+        if($request->Otros) $data['Otros'] = $request->Otros;
 
+        $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
+        $this->AtencionCe->CitaExamenClinico = json_encode($data);
+        $this->AtencionCe->save();
     }
 
     public function saveAnamnesis($request)
     {
-        dd('save examen Fisico', $request);
-        $this->AtencionCe->CitaMotivo = $request->Observaciones;
+        $data = null;
+        if($request->MotivoConsulta) $data['MotivoConsulta'] = $request->MotivoConsulta;
+        if($request->TiempoEnfermedad) $data['TiempoEnfermedad'] = $request->TiempoEnfermedad;
+        if($request->Relato) $data['Relato'] = $request->Relato;
+
+        $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
+        $this->AtencionCe->CitaMotivo = json_encode($data);
         $this->AtencionCe->save();
     }
 

@@ -17,7 +17,6 @@
                 hide-default-footer
                 :loading="loading"
             >
-
                 <template v-slot:[`item.Codigo`]="{ item }" >
                     <v-chip x-small class="success" oulined>{{ item.Codigo }}</v-chip>
                 </template>
@@ -25,6 +24,7 @@
                     <v-btn @click="onDelete(item)" icon small
                         :disabled="deleting!=-1"
                         :loading="deleting==item.IdAtencionDiagnostico"
+                        tabindex="-1"
                     >
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>

@@ -20,7 +20,8 @@ class Especialidad extends ModelSIGH {
     ];
 
     protected $casts = [
-        'IdEspecialidad' => 'integer'
+        'IdEspecialidad' => 'integer',
+        'IdDepartamento' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)

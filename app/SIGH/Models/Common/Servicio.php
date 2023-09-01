@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\TipoServicio;
@@ -74,6 +75,11 @@ class Servicio extends ModelSIGH {
                 'DservicioHosp' => $item->DservicioHosp,
             ];
         });
+    }
+
+    public function puntoCarga()
+    {
+        return $this->hasOne(PuntoCarga::class, 'idServicio', 'IdServicio')->withDefault();
     }
 
     public function scopeDisplaySelect($builder)

@@ -3,7 +3,6 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-
             <v-btn small color="primary" class="ml-3"
                 icon
                 @click="clickCrud('create', null, null)"
@@ -12,12 +11,10 @@
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
-
             <v-spacer></v-spacer>
         </v-card-subtitle>
-        <v-divider class="ma-0"></v-divider>
-
-        <v-card-text class="px-0 py-0">
+        <v-divider class="ma-0" v-if="items.length"></v-divider>
+        <v-card-text class="pa-0" v-if="items.length">
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -74,11 +71,12 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-menu offset-y>
+                    <v-menu offset-y tabindex="-1">
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
                                 v-bind="attrs"
                                 v-on="on"
+                                tabindex="-1"
                             >
                                  <v-icon small>mdi-cog</v-icon>
                             </v-btn>
@@ -90,19 +88,12 @@
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <!-- Solo se puede modificar si el estado esta en Registrado = 1 -->
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <!-- <v-list-item @click="generaTicket(item)">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-receipt</v-icon>
-                                    Ticket
-                                </v-list-item-title>
-                            </v-list-item> -->
                             <v-list-item @click="generaPrescripcion(item)">
                                 <v-list-item-title>
                                     <v-icon left>mdi-book-open-outline</v-icon>
@@ -117,7 +108,6 @@
                             </v-list-item>
                         </v-list>
                     </v-menu>
-
                 </template>
             </v-data-table>
         </v-card-text>
@@ -156,7 +146,7 @@ export default {
                 { text: 'Codigo', value: 'IdReceta' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
-                { text: 'Punto', value: 'PuntoCarga' },
+                // { text: 'Punto', value: 'PuntoCarga' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
