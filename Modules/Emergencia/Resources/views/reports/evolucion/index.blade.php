@@ -5,6 +5,8 @@
 
 @php
 
+
+
     $atencion = $evolucion->atencion;
     $paciente = $atencion->paciente;
 
@@ -33,8 +35,10 @@
     ])->get();
 
 
-
     $recetasDetallesFarm = $evolucion->recetasDetallesFarm()
+    ->whereHas('Item', function($q){
+        $q->where('TipoProducto', 0);
+    })
     ->with([
         'Item',
         'Via',
@@ -51,6 +55,9 @@
         'RecetaServ.PuntoCarga',
     ])
     ->orderBy('idReceta', 'desc')->get();
+
+    // dd('agregar los procedimientos al plan', $recetasDetallesServ->toArray());
+
 
 
     // dd( $evolucion->recetasDetallesServ );
@@ -237,8 +244,25 @@
                     @foreach ($prescripcion as $value)
                         <li>{{ $value }}</li>
                     @endforeach
+
+                    {{-- Recetas Medicas --}}
+                    @foreach ($recetasDetallesFarm as $recetaDetalle)
+                        <li>{{ $recetaDetalle->Indicacion }}</li>
+                    @endforeach
+
+                    {{-- Solicitudes Apoyo DX --}}
+                    @foreach ($recetasDetallesServ as $recetaDetalleServ)
+                        <li>{{ $recetaDetalleServ->Item->Nombre }}</li>
+                    @endforeach
+
+                    {{-- Interconsultas --}}
+                    @foreach ($interconsultas as $interconsulta)
+                        <li>INTERCONSULTA: {{ $interconsulta->EspecialidadSolicitada->Nombre }}</li>
+                    @endforeach
+
                 </ol>
             </div>
+
         </div>
 
         <div class="col-xs-12">

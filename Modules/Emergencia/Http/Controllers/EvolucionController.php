@@ -191,10 +191,6 @@ class EvolucionController extends Controller
 
     public function historia(Request $request, Evolucion $evolucion)
     {
-        $viewHeader = view('emergencia::reports.evolucion.header')->render();
-        $viewFooter = view('emergencia::reports.evolucion.footer')->render();
-        // return $viewHeader;
-
         $view = view('emergencia::reports.evolucion.index', compact('evolucion'))->render();
         // return $view;
 
@@ -204,8 +200,8 @@ class EvolucionController extends Controller
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '40mm');
         $pdf->setOption('margin-bottom', '20mm');
-        $pdf->setOption('header-html', $viewHeader);
-        $pdf->setOption('footer-html', $viewFooter);
+        $pdf->setOption('header-html', view('emergencia::reports.evolucion.header')->render());
+        $pdf->setOption('footer-html', view('emergencia::reports.evolucion.footer')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
