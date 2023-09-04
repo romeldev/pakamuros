@@ -38,7 +38,6 @@ class Receta extends ModelSIGH {
         'idServicioReceta' => 'integer',
         'idEstado' => 'integer',
         'IdPuntoCarga' => 'integer',
-        'idServicioReceta' => 'integer',
         'idEstado' => 'integer',
         'idMedicoReceta' => 'integer',
         'FechaReceta' => 'datetime',

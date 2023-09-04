@@ -6,7 +6,7 @@
 
             :atencion="atencion"
             :diagnosticos="diagnosticos"
-            :IdServicio="IdMedico"
+            :IdServicio="IdServicio"
             :IdMedico="IdMedico"
             
             :SecuenciaEstancia="SecuenciaEstancia"
