@@ -37714,7 +37714,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return __webpack_require__.e(/*! import() */ 1).then(__webpack_require__.bind(null, /*! ./components/SeleccionForm.vue */ "./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionForm.vue"));
     },
     seleccionfilters: function seleccionfilters() {
-      return __webpack_require__.e(/*! import() */ 10).then(__webpack_require__.bind(null, /*! ./components/SeleccionFilters.vue */ "./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue"));
+      return __webpack_require__.e(/*! import() */ 9).then(__webpack_require__.bind(null, /*! ./components/SeleccionFilters.vue */ "./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue"));
     }
   },
   data: function data() {
@@ -67818,7 +67818,7 @@ __webpack_require__.r(__webpack_exports__);
       return Promise.resolve(/*! import() */).then(__webpack_require__.bind(null, /*! @common/CSimpleDataTable.vue */ "./resources/js/components/common/CSimpleDataTable.vue"));
     },
     notasalidafilters: function notasalidafilters() {
-      return __webpack_require__.e(/*! import() */ 11).then(__webpack_require__.bind(null, /*! ./components/NotaSalidaFilters.vue */ "./Modules/Farmacia/Resources/assets/js/views/reports/components/NotaSalidaFilters.vue"));
+      return __webpack_require__.e(/*! import() */ 10).then(__webpack_require__.bind(null, /*! ./components/NotaSalidaFilters.vue */ "./Modules/Farmacia/Resources/assets/js/views/reports/components/NotaSalidaFilters.vue"));
     }
   },
   data: function data() {
@@ -84415,7 +84415,7 @@ __webpack_require__.r(__webpack_exports__);
   name: "patologia",
   components: {
     FormOrden: function FormOrden() {
-      return __webpack_require__.e(/*! import() */ 5).then(__webpack_require__.bind(null, /*! ./FormOrden.vue */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue"));
+      return __webpack_require__.e(/*! import() */ 4).then(__webpack_require__.bind(null, /*! ./FormOrden.vue */ "./resources/js/views/laboratorio/anatomiaPatologica/orden/FormOrden.vue"));
     }
   },
   data: function data() {
@@ -88769,7 +88769,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              return _context.abrupt("return", __webpack_require__.e(/*! import() */ 6).then(__webpack_require__.bind(null, /*! ./componente-examenes.vue */ "./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue")));
+              return _context.abrupt("return", __webpack_require__.e(/*! import() */ 5).then(__webpack_require__.bind(null, /*! ./componente-examenes.vue */ "./resources/js/views/laboratorio/laboratorio/resultados/componente-examenes.vue")));
             case 1:
             case "end":
               return _context.stop();
@@ -94915,19 +94915,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   components: {
     PrescripcionForm: function PrescripcionForm() {
-      return __webpack_require__.e(/*! import() */ 8).then(__webpack_require__.bind(null, /*! ./PrescripcionForm.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue"));
+      return __webpack_require__.e(/*! import() */ 7).then(__webpack_require__.bind(null, /*! ./PrescripcionForm.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue"));
     },
     PrescripcionDetalles: function PrescripcionDetalles() {
       return __webpack_require__.e(/*! import() */ 13).then(__webpack_require__.bind(null, /*! ./PrescripcionDetalles.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue"));
     },
     ContabilizarProdForm: function ContabilizarProdForm() {
-      return __webpack_require__.e(/*! import() */ 7).then(__webpack_require__.bind(null, /*! ./ContabilizarProdForm.vue */ "./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue"));
+      return __webpack_require__.e(/*! import() */ 6).then(__webpack_require__.bind(null, /*! ./ContabilizarProdForm.vue */ "./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue"));
     },
     FinalizarForm: function FinalizarForm() {
       return Promise.resolve(/*! import() */).then(__webpack_require__.bind(null, /*! ./FinalizarForm.vue */ "./resources/js/views/oxigeno/produccion/FinalizarForm.vue"));
     },
     PrescripcionProductionReport: function PrescripcionProductionReport() {
-      return __webpack_require__.e(/*! import() */ 9).then(__webpack_require__.bind(null, /*! ./PrescripcionProductionReport.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue"));
+      return __webpack_require__.e(/*! import() */ 8).then(__webpack_require__.bind(null, /*! ./PrescripcionProductionReport.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionProductionReport.vue"));
     }
   },
   data: function data() {
@@ -196190,7 +196190,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.v-tab[data-v-ad52c4ac] {\n    text-transform: none !important;\n    cursor: auto !important;\n    color: #616161 !important;\n}\n", ""]);
+exports.push([module.i, "\n.v-tab[data-v-ad52c4ac] {\r\n    text-transform: none !important;\r\n    cursor: auto !important;\r\n    color: #616161 !important;\n}\r\n", ""]);
 
 // exports
 
@@ -407447,7 +407447,7 @@ __webpack_require__.r(__webpack_exports__);
   path: "/spa/example",
   name: "example",
   component: function component() {
-    return __webpack_require__.e(/*! import() */ 4).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
+    return __webpack_require__.e(/*! import() */ 11).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
   }
 }]);
 

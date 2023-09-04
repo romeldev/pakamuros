@@ -86,11 +86,11 @@ export default {
     methods: {
         startConnection() {
 
-            this.setCertificate()
+            // this.setCertificate()
 
             const config = {
                 host: this.host,
-                usingSecure: true,
+                usingSecure: false,
             }
 
 
@@ -131,29 +131,67 @@ export default {
             }
         },
 
-        getUpdatedConfig(cleanConditions) {
-            if (cfg == null) {
-                cfg = qz.configs.create(null);
+        getUpdatedConfig() {
+            if (this.cfg == null) {
+                this.cfg = qz.configs.create(null);
             }
 
-            this.updateConfig(cleanConditions || {});
-            return cfg
+            this.cfg.setPrinter({
+                name: '\\\\Prueba01\\informatica.desarrollo.triaje'
+            });
+
+            // updateConfig
+            this.cfg.reconfigure({
+                forceRaw: false,
+                encoding: null,
+                spool: {},
+
+                bounds: null,
+                colorType: 'color', // color, grayscale, blackwhite
+                copies: 1,
+                density: 0,
+                duplex: null, // duplex, long-edge, short-edge, tumble
+                interpolation: null, // bicubic, bilinear, nearest-neighbor
+                jobName: null,
+                margins: {
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "5"
+                },
+                orientation: null, // portrait, landscape, reverse-landscape
+                paperThickness: null,
+                printerTray: null,
+                rasterize: false,
+                rotation: 0,    // ej. 0, 90, 180, 270
+                scaleContent: true, // true, false
+                size: null,
+                units: 'mm' // in, cm, mm
+            });
+
+            return this.cfg
+
         },
 
-
         printPdf() {
-            var config = getUpdatedConfig();
+            var config = this.getUpdatedConfig();
             var opts = this.getUpdatedOptions(true);
 
+            const file = 'http://prueba01.hjaen.local/Triaje.pdf'
+
             var printData = [
-                { type: 'pixel', format: 'pdf', flavor: 'file', data: '/qz/assets/pdf_sample.pdf', options: opts }
+                { type: 'pixel', format: 'pdf', flavor: 'file', data: file, options: opts }
             ];
 
-            qz.print(config, printData).catch(error => {
+            qz.print(config, printData)
+            .then(data => {
+                this.$toast('success', 'Impreso!')
+            })
+            .catch(error => {
                 this.$toast('error', error.message)
             });
 
-
+            return
             const demo = {
                 "printer": {
                     "name": "\\\\Prueba01\\informatica.desarrollo.triaje"
