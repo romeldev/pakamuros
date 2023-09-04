@@ -97,6 +97,7 @@ export default {
             month_end: Moment().format("YYYY-MM"),
             user_id: null,
             srv_origen_id: null,
+            paciente_id: null,
         },
         paciente: {},
     }),
@@ -176,10 +177,12 @@ export default {
             window.open(`/${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
         },
         handlePaciente(paciente) {
-
+            this.paciente = paciente;
+            this.filters.paciente_id = paciente.IdPaciente;
         },
         clearPaciente() {
-
+            this.paciente = {};
+            this.filters.paciente_id = null;
         },
     }
 }
