@@ -107,7 +107,7 @@
                 <strong>ASISTENTE:</strong>
             </td>
             <td width="30%">
-                {{ $solicitud->asistente_text }}
+                {{ $solicitud->asistentes_text }}
             </td>
         </tr>
         <tr>
