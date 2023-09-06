@@ -13,6 +13,12 @@ class  ComprobanteStoreRequest extends FormRequest
      */
     public function rules()
     {
+        $ruleDocRecep = "required";
+        $tipoComprobante = $this->get('IdTipoComprobante');
+        if ($tipoComprobante == 2){
+            $ruleDocRecep .= "|numeric|digits:11";
+        }
+
         return [
             "NroSerie"              => "required",
             "NroComprobante"        => "required",
@@ -46,7 +52,7 @@ class  ComprobanteStoreRequest extends FormRequest
             "detalles"              => "array",
             //DATOS ADICIONALES
             "fact_doc_id_receptor"  => "required",
-            "nro_doc_receptor"      => "required",
+            "nro_doc_receptor"      => $ruleDocRecep,
             "razon_social_receptor" => "required",
         ];
     }

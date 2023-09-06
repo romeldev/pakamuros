@@ -73,7 +73,6 @@ export default {
         },
         INCREMENTAR_CORRELATIVO({state}, serie){
             let documento = state.documentos.find(x => x.NroSerie == serie);
-            console.log(documento);
             if(documento){
                 documento.NroDocumento++;
             }

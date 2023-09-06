@@ -62,8 +62,8 @@
                         <!-- PACIENTE-RECEPTOR -->
                         <v-row>
                             <v-col cols="2" md="3">
-                                <v-select v-model="form.fact_doc_id" :items="meta['tipos_documento']" label="Documento"
-                                    dense hide-details></v-select>
+                                <v-select v-model="form.fact_doc_id" :items="documentosPaciente" label="Documento" dense
+                                    hide-details></v-select>
                             </v-col>
                             <v-col cols="4" md="3">
                                 <v-text-field v-model="form.RUC" label="N°Documento"
@@ -73,9 +73,17 @@
                                     @click:clear="clearPerson"></v-text-field>
                             </v-col>
                             <v-col cols="6">
-                                <v-text-field v-model="form.RazonSocial" label="Apellidos y Nombres Paciente" dense
+                                <v-text-field v-model="form.RazonSocial" dense
                                     :error-messages="form.errors.get('RazonSocial')" hide-details="auto" clearable
-                                    background-color="blue lighten-5" :loading="loadingPerson"></v-text-field>
+                                    background-color="blue lighten-5" :loading="loadingPerson">
+                                    <template #label>
+                                        <span>Apellidos y Nombres</span>
+                                        <v-btn class="font-weight-bold font-custom control-label" color="error" small text
+                                            tabindex="-1" readonly>
+                                            <strong>(PACIENTE)</strong>
+                                        </v-btn>
+                                    </template>
+                                </v-text-field>
                             </v-col>
                             <template v-if="sisData?.filiacion?.idSiasis">
                                 <v-col cols="12">
@@ -316,6 +324,10 @@ export default {
             idTurno: "caja/opening/GET_ID_TURNO",
             idCaja: "caja/opening/GET_ID_CAJA",
         }),
+        documentosPaciente() {
+            if (!this.meta?.tipos_documento) return [];
+            return this.meta['tipos_documento'].filter(x => x.value != "6");
+        },
         vuelto() {
             let val = this.form.Efectivo - this.total;
             return val > 0 ? parseFloat(val).toFixed(2) : 0;
@@ -567,7 +579,7 @@ export default {
                 if (paciente) {
                     this.form.RazonSocial = data.name;
                     this.form.Direccion = data.address;
-                }else{
+                } else {
                     this.form.razon_social_receptor = data.name;
                     this.form.Direccion = data.address;
                 }
