@@ -52,7 +52,11 @@ export default {
         sortDesc:{
             type: Boolean/Array,
             default: null,
-        }
+        },
+        per_page:{
+            type: Number,
+            default: 15,
+        },
     },
     data: () => ({
         loading: false,
@@ -114,6 +118,7 @@ export default {
         if (this.autoSearch) {
             this.getRecords();
         }
+        this.pagination.per_page = this.per_page;
     },
     methods: {
         handlePageChange(page) {
@@ -135,6 +140,8 @@ export default {
                 })
                 .then(({ data }) => {
                     this.records = data.data;
+                    let meta = data.meta;
+                    meta.per_page = parseInt(meta.per_page);
                     this.pagination = data.meta;
                 })
                 .catch((error) => {

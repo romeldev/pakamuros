@@ -9,4 +9,9 @@ export default [
         name: "archivo.cita-asignada",
         component: require('@moduleArchivo/views/CitaAsignadaView').default,
     },
+    {
+        path: "/spa/archivo/buscador",
+        name: "archivo.buscador",
+        component: require('@moduleArchivo/views/BuscadorHCView').default,
+    },
 ];

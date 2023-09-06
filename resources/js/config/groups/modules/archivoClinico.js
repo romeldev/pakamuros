@@ -15,5 +15,11 @@ export default {
             to: { name: "archivo.cita-asignada" },
             clave: "MovimientoHistoria",
         },
+        {
+            icon: "mdi-magnify",
+            title: "Buscador",
+            to: { name: "archivo.buscador" },
+            clave: "MovimientoHistoria",
+        },
     ],
 };
