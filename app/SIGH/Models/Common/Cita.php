@@ -3,7 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\Models\Paciente;
+use Carbon\Carbon;
 
 class Cita extends ModelSIGH {
 
@@ -32,7 +32,6 @@ class Cita extends ModelSIGH {
     protected $casts = [
         'Fecha' => 'date',
         'FechaSolicitud' => 'date',
-        'FechaReferencia' => 'date',
 
         'IdPaciente' => 'integer',
         'IdEstadoCita' => 'integer',
@@ -61,5 +60,16 @@ class Cita extends ModelSIGH {
 
     public function paciente(){
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
+    }
+
+    public function getFechaRefAttribute()
+    {
+        $fecha = $this->FechaReferencia;
+
+        if(trim($fecha)!==''){
+            return Carbon::createFromFormat('d/m/Y', $fecha);
+        }else {
+            return null;
+        }
     }
 }

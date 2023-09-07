@@ -30,6 +30,7 @@ use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
 use App\SIGH\Models\Facturacion\ServicioPago;
 use App\SIGH\Models\Laboratorio\ResultadoItem;
 use App\SIGH\Models\Maestra\ClasificacionDx;
+use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\EstadoCuenta;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\TipoServicio;
@@ -58,6 +59,7 @@ use phpseclib\Net\SSH2;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use App\SIGH\Models\Maestra\Etnia;
+use Carbon\Carbon;
 use Modules\Common\Models\Rol;
 use Modules\SIS\Models\FuaAtencion;
 
@@ -65,16 +67,10 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $atencionesOliva = Atencion::where('IdServicioIngreso', 160)
-        ->whereHas('MedicoIngreso.Empleado', function($q){
-            $q->where('DNI', 44477551);
-        })
-        ->orderBy('FechaIngreso', 'desc')
-        ->limit(10)
-        ->get()
-        ;
 
-        dd($atencionesOliva->toArray());
+        $especialidad = Especialidad::with('EspecialidadCe.ProductoConsulta')->find(1);
+
+        dd($especialidad->toArray());
 
     }
 

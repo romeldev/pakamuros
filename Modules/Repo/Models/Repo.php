@@ -14,8 +14,10 @@ use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\OrdenDx;
+use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use Modules\Repo\Http\Resources\RepoDiagnosticoResource;
 use Modules\Repo\Http\Resources\RepoEspecialidadResource;
@@ -45,7 +47,7 @@ class Repo extends ModelBase {
 
 
         $data['tiposFinanciamiento'] = TipoFinanciamiento::all();
-        $data['fuentesFinanciamiento'] = FuenteFinanciamiento::all();
+        $data['fuentesFinanciamiento'] = FuenteFinanciamiento::with('tarifas')->get();
 
 
         $data['diagnosticos'] = RepoEspecialidadResource::collection($especialidades);
@@ -66,6 +68,8 @@ class Repo extends ModelBase {
         $data['tiposEdad'] = TipoEdad::displaySelect();
 
         $data['destinosAtencion'] = DestinoAtencion::all();
+        $data['origenesAtencion'] = OrigenAtencion::all();
+        $data['tiposServicios'] = TipoServicio::all();
 
         return $data;
     }

@@ -34,6 +34,11 @@ class Especialidad extends ModelSIGH {
         });
     }
 
+    public function especialidadCe()
+    {
+        return $this->hasOne(EspecialidadCe::class, 'IdEspecialidad', 'IdEspecialidad');
+    }
+
     public function medicos()
     {
         return $this->hasManyThrough(Medico::class, MedicoEspecialidad::class, 'IdEspecialidad', 'IdMedico', 'IdEspecialidad', 'IdMedico');
@@ -46,6 +51,10 @@ class Especialidad extends ModelSIGH {
 
     public function programacionesMedicas()
     {
+        return $this->hasMany(ProgramacionMedica::class, 'IdEspecialidad', 'IdEspecialidad');
+    }
+
+    public function programaciones() {
         return $this->hasMany(ProgramacionMedica::class, 'IdEspecialidad', 'IdEspecialidad');
     }
 }

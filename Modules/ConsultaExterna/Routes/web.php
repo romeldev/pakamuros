@@ -62,4 +62,14 @@ Route::group(['prefix' => 'externa'], function () {
     Route::apiResource('atencion-procedimientos', 'AtencionProcedimientoController')->only(['store', 'update', 'destroy'])
         ->parameters(['atencion-procedimientos' => 'atencionProcedimiento']);
 
+
+
+    Route::apiResource('citas', 'CitaController')->only(['store', 'show', 'update', 'destroy'])
+        ->parameters(['citas' => 'cita']);
+
+    Route::get('citas/buscar/citas', 'CitaController@buscar');
+
+
+        
+
 });

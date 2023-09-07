@@ -18,6 +18,11 @@ DB::listen(function($e){
 
 Route::get('/test', 'TestController@index');
 
+Route::get('/hola', function() {
+    return 'hola desde romel';
+});
+
+
 
 //Paginas
 //Route::get('resultados', 'Resultados\PageController@index')->middleware('guest');
