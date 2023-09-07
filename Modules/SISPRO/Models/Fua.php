@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Maestra\Establecimiento;
+use Carbon\Carbon;
 use Modules\SIS\Models\Fua as FuaGenerator;
 use Modules\SIS\Models\InstitucionEducativa;
 use Modules\SISPRO\Models\Maestra\CategoriaEess;
@@ -321,10 +322,14 @@ class Fua extends ModelSISPRO {
         if($this->IdFua==null) {
             $this->IdDigitador = auth()->id();
             $this->FechaRegistro = now();
-
-            $this->Anio = '2023';
-            $this->Mes = '08';
+            // $this->Anio = '2023';
+            // $this->Mes = '08';
         }
+
+        $fechaAtencion = Carbon::create($request->FechaAtencion);
+        $this->Anio = $fechaAtencion->year;
+        $this->Mes = str_pad($fechaAtencion->month, 2, '0', STR_PAD_LEFT);
+
 
         $this->IdEstado = EstadoFua::CERRADO;
 

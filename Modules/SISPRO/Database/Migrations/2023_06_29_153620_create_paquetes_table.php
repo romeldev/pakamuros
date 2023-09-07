@@ -18,7 +18,7 @@ class CreatePaquetesTable extends Migration
             $table->foreignId('IdEstado')->constrained('m_estados_paquetes', 'IdEstado');
             $table->string('Anio')->nullable();
             $table->string('Mes')->nullable();
-
+            $table->foreignId('IdPeriodo')->nullable()->constrained('periodos', 'IdPeriodo');
 
             // Operacion: registrarFuaPublico
             $table->foreignId('IdEstadoEnvio')->nullable()->constrained('m_estados_envios', 'IdEstado');

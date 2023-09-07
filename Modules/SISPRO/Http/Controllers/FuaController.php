@@ -17,6 +17,7 @@ use Modules\SISPRO\Http\Resources\FuaShowResource;
 use Modules\SISPRO\Models\AtencionTmp;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
+use Modules\SISPRO\Models\Periodo;
 
 class FuaController extends Controller
 {
@@ -180,9 +181,18 @@ class FuaController extends Controller
 
     public function listadoPendientesEnvio(Request $request)
     {
+
+        $anio = $request->Anio;
+        $mes = $request->Mes;
+
+        if($request->IdPeriodo && $periodo = Periodo::find($request->IdPeriodo)){
+            $anio = $periodo->Anio;
+            $mes = $periodo->Mes;
+        }
+
         $data = Fua::with(['Estado'])
-        ->where('Anio', $request->Anio)
-        ->where('Mes', $request->Mes)
+        ->where('Anio', $anio)
+        ->where('Mes', $mes)
         ->where('IdEstado', EstadoFua::CERRADO)
         ->get();
 

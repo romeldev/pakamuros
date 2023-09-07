@@ -17,10 +17,12 @@ class CreatePeriodosTable extends Migration
             $table->id('IdPeriodo');
             $table->string('Anio');
             $table->string('Mes');
-            $table->string('FechaApertura');
-            $table->string('FechaCierre')->nullable();
+            $table->datetime('FechaApertura')->nullable();
+            $table->datetime('FechaCierre')->nullable();
             $table->foreignId('IdUsuarioApertura')->nullable();
             $table->foreignId('IdUsuarioCierre')->nullable();
+            $table->datetime('FechaRegistro');
+            $table->string('Correlativo');
         });
     }
 

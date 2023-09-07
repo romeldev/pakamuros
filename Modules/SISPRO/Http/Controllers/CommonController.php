@@ -76,7 +76,16 @@ class CommonController extends Controller
 
     public function getMetaPaqueteForm($request)
     {
-        $data['periodos'] = Periodo::all();
+        $data['periodos'] = Periodo::orderBy('Anio', 'desc')->orderBy('Mes', 'desc')->get()->transform(function($item) {
+            return [
+                'IdPeriodo' => $item->IdPeriodo,
+                'Anio' => $item->Anio,
+                'Mes' => $item->Mes,
+                'DescripcionMes' => $item->DescripcionMes,
+                'FechaApertura' => $item->FechaApertura,
+                'FechaCierre' => $item->FechaCierre,
+            ];
+        });
         return response()->json($data);
     }
 

@@ -96,7 +96,7 @@ export default {
 
             headers: [
                 { text: 'NRO', value: 'IdPaquete' },
-                { text: 'PERIODO', value: 'Periodo' },
+                { text: 'PERIODO', value: 'AnioMes' },
                 { text: 'PAQUETE', value: 'Nombre' },
                 { text: 'NºATE', value: 'CantATE' },
                 { text: 'OPCIONES', value: 'opciones', align: 'center'  },

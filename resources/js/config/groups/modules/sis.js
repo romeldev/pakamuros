@@ -5,27 +5,33 @@ export default {
     items: [
         {
             icon: "mdi-file-document-edit-outline",
-            title: "Registros de Fuas",
+            title: "Registro",
             to: { name: "sis.fua.registros" },
-            clave: "Fua",
+            clave: "SisRegistro",
         },
         {
             icon: "mdi-package",
-            title: "Paquetes SOASIS",
+            title: "Paquetes",
             to: { name: "sis.fua.paquetes" },
-            clave: "Fua",
+            clave: "SisRegistro",
         },
         {
             icon: "mdi-file-check-outline",
             title: "Fuas Enviados",
             to: { name: "sis.fua.enviados" },
-            clave: "Fua",
+            clave: "SisEnviados",
         },
         {
             icon: "mdi-file-cancel-outline",
             title: "Fuas Observados",
             to: { name: "sis.fua.observados" },
-            clave: "Fua",
+            clave: "SisObservados",
+        },
+        {
+            icon: "mdi-calendar",
+            title: "Periodos",
+            to: { name: "sis.periodos" },
+            clave: "SisPeriodos",
         },
     ],
 };

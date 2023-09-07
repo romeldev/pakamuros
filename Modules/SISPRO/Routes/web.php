@@ -38,6 +38,11 @@ Route::prefix('sis')->group(function() {
     ])->only(['show']);
 
 
+    Route::apiResource('periodos', 'PeriodoController')
+        ->parameters(['periodos' => 'periodo'])
+        ->only(['index', 'store', 'update', 'destroy']);
 
-
+    Route::put('periodos/{periodo}/abrir', 'PeriodoController@abrir');
+    Route::put('periodos/{periodo}/cerrar', 'PeriodoController@cerrar');
+    Route::put('periodos/{periodo}/reapertura', 'PeriodoController@reapertura');
 });

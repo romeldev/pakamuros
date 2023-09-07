@@ -22,8 +22,9 @@ class PaqueteRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'Anio' => 'required',
-            'Mes' => 'required',
+            // 'Anio' => 'required',
+            // 'Mes' => 'required',
+            'IdPeriodo' => 'required|integer',
             'Fuas' => 'required|array|min:1',
         ];
         return $rules;

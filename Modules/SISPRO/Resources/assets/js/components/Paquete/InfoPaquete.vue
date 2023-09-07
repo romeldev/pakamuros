@@ -30,7 +30,7 @@
                                     </v-col>
 
                                     <v-col cols="12">
-                                        Periodo: {{ form.Periodo }}
+                                        Periodo: {{ form.AnioMes }}
                                     </v-col>
 
                                     <v-col cols="12">
@@ -120,6 +120,7 @@ export default {
                 IdPaquete: null,
                 Nombre: null,
                 Periodo: null,
+                AnioMes: null,
                 Estado: null,
 
                 FechaRegistro: null,

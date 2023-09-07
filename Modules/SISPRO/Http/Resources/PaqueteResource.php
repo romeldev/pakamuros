@@ -18,6 +18,7 @@ class PaqueteResource extends JsonResource
             'IdPaquete' => $this->IdPaquete,
             'Estado' => $this->Estado,
             'Periodo' => $this->Periodo,
+            'AnioMes' => $this->AnioMes,
             'CantATE' => $this->Resumen->CantATE,
 
             'Nombre' => $this->Nombre,

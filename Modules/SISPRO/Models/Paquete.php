@@ -32,6 +32,7 @@ class Paquete extends ModelSISPRO {
     protected $fillable = [
         'Anio',
         'Mes',
+        'IdPeriodo',
 
         'IdEstadoEnvio',
         'Nombre',
@@ -60,6 +61,7 @@ class Paquete extends ModelSISPRO {
     ];
 
     protected $casts = [
+        'IdPeriodo' => 'integer',
         'IdEstadoEnvio' => 'integer',
         'IdEstado' => 'integer',
         'IdDigitador' => 'integer',
@@ -72,6 +74,15 @@ class Paquete extends ModelSISPRO {
         'RespuestaConsulta' => 'array',
     ];
 
+    public function getAnioMesAttribute()
+    {
+        return $this->Anio.'-'.$this->Mes;
+    }
+
+    public function periodo()
+    {
+        return $this->belongsTo(Periodo::class, 'IdPeriodo', 'IdPeriodo');
+    }
 
     public function semaforo()
     {
@@ -104,20 +115,13 @@ class Paquete extends ModelSISPRO {
         return $this->belongsToMany(Fua::class, 'paquetes_fuas', 'IdPaquete', 'IdFua');
     }
 
-    public function getPeriodoAttribute()
-    {
-        return $this->Anio.'-'.$this->Mes;
-    }
-
     public function saveData($request)
     {
-        $generadorPaquete = GeneradorPaquete::next();
-        $nombrePaquete = $generadorPaquete->nombre();
-
         $this->IdEstado = EstadoPaquete::REGISTRADO;
-        $this->Anio = $request->Anio;
-        $this->Mes = $request->Mes;
-        $this->Nombre = $nombrePaquete.'.zip';
+        $this->IdPeriodo = $request->IdPeriodo;
+        $this->Anio = $this->Periodo->Anio;
+        $this->Mes = $this->Periodo->Mes;
+        $this->Nombre = $this->Periodo->generaNombrePaquete().'.zip';
         // $this->IdEstado = EstadoPaquete::LOCAL;
         // $this->IdEstadoEnvio = EstadoEnvio::PENDIENTE;
         $this->FechaRegistro = now();
@@ -337,6 +341,8 @@ class Paquete extends ModelSISPRO {
                 $json = json_encode($xmlObject);
                 $response = json_decode($json, true);
                 $data = $response['Body']['registrarFuaResponse']?? null;
+
+                // dd('data respuesta', $data);
 
                 $this->guardarRespuestaEnvio($data);
 

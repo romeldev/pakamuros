@@ -11,7 +11,7 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" sm="6">
+                    <!-- <v-col cols="12" sm="6">
                         <v-select dense outlined
                             :items="anios"
                             label="Año"
@@ -32,6 +32,47 @@
                             :error-messages="form.errors.get('Mes')"
                             @change="getFuas()"
                         ></v-select>
+                    </v-col> -->
+                    <v-col cols="12">
+                        <v-select dense outlined
+                            :items="meta.periodos"
+                            item-value="IdPeriodo"
+                            label="Periodo"
+                            v-model="form.IdPeriodo"
+                            hide-details="auto"
+                            :error="form.errors.has('IdPeriodo')"
+                            :error-messages="form.errors.get('IdPeriodo')"
+                            @change="getFuas()"
+                            :loading="loadingMeta"
+                        >
+                            <template v-slot:selection="{item}">
+                                {{ `${item.Anio} - ${item.DescripcionMes}` }}
+                                <v-chip class="ml-3"
+                                    v-if="item.FechaApertura!=null"
+                                    x-small
+                                    :color="item.FechaCierre? 'error': 'success'"
+                                >
+                                    {{ item.FechaCierre? 'Cerrado': 'Abierto' }}
+                                </v-chip>
+                            </template>
+                            <template v-slot:item="{item}">
+                                <v-list-item-content>
+                                    <v-list-item-title>
+                                        {{ `${item.Anio} - ${item.DescripcionMes}` }}
+                                    </v-list-item-title>
+                                </v-list-item-content>
+                                <v-list-item-action>
+                                    <v-chip
+                                        v-if="item.FechaApertura!=null"
+                                        x-small
+                                        :color="item.FechaCierre? 'error': 'success'"
+                                    >
+                                        {{ item.FechaCierre? 'Cerrado': 'Abierto' }}
+                                    </v-chip>
+                                </v-list-item-action>
+                            </template>
+
+                        </v-select>
                     </v-col>
                     <v-col cols="12">
                         <v-card outlined>
@@ -100,23 +141,19 @@ export default {
             apiResource: '/sis/paquetes',
             loadingFuas: false,
 
-            filtro: new Form({
-                TipoTerapia: null,
-                Terapia: null,
-            }),
-
             form: new Form({
                 IdPaquete: null,
-                Anio: null,
-                Mes: null,
+                IdPeriodo: null,
+                // Anio: null,
+                // Mes: null,
                 Fuas: [],
             }),
 
             meta: {
-                Periodos: [],
+                periodos: [],
             },
             loadingMeta: false,
-            loadedMeda: false,
+            loadedMeta: false,
 
             action: 'create',
 
@@ -198,13 +235,11 @@ export default {
         },
 
         async getFuas() {
-            if( !(this.form.Anio && this.form.Mes)) return false
-
+            // if( !(this.form.Anio && this.form.Mes)) return false
             try {
                 this.loadingFuas = true
                 const params = {
-                    Anio: this.form.Anio,
-                    Mes: this.form.Mes,
+                    IdPeriodo: this.form.IdPeriodo,
                 }
                 const {data} = await axios.get(`/sis/fuas/listado/pendientes-envio`, {params})
                 this.fuas = data.data

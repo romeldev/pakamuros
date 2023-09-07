@@ -46,12 +46,14 @@ class GeneradorPaquete extends ModelSISPRO {
     {
         $generator = self::data();
 
+        dd($generator);
+
         // si cambia de mes o anio se actualizan los mismo y se reinicia el numero
-        if($generator->Anio!==date('Y') || $generator->Mes!==date('m')) {
-            $generator->Anio = date('Y');
-            $generator->Mes = date('m');
-            $generator->Numero = '00000';
-        }
+        // if($generator->Anio!==date('Y') || $generator->Mes!==date('m')) {
+        //     $generator->Anio = date('Y');
+        //     $generator->Mes = date('m');
+        //     $generator->Numero = '00000';
+        // }
 
         $generator->Numero = str_pad( intval($generator->Numero) + 1, 5, '0', STR_PAD_LEFT);
         $generator->save();
