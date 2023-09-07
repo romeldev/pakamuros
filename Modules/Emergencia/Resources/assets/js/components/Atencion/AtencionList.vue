@@ -21,13 +21,13 @@
                         hide-details="auto"
                         :error="form.errors.has('Fecha')"
                         :error-messages="form.errors.get('Fecha')"
-                        @change="getData()"
+                        @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
 
                 <!-- IdServicio -->
                 <v-col cols="12" sm="6" md="4">
-                    <v-select dense outlined clearable
+                    <v-autocomplete dense outlined clearable
                         :items="serviciosEmergencia"
                         label="Servicio"
                         v-model="form.IdServicio"
@@ -35,7 +35,7 @@
                         :error="form.errors.has('IdServicio')"
                         :error-messages="form.errors.get('IdServicio')"
                         @change="getData()"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
 
                 <!-- BuscarTexto / BuscarPor -->

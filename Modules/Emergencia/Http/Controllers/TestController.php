@@ -7,6 +7,13 @@ use App\Models\TipoFinanciamiento;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\DiagnosticoHis;
+use App\SIGH\Models\Common\Estancia;
+use App\SIGH\Models\Common\Evolucion;
+use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\RecetaDetalleFarm;
+use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Common\RecetaServ;
+use App\SIGH\Models\Common\Servicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -88,134 +95,26 @@ class TestController extends Controller
 
     public function index(Request $request)
     {
-        $paquete = Paquete::find(26);
-        
+        // $receta = RecetaFarm::find(44552);
+        // return view('common::reports.receta.medicamentos', compact('receta'));
 
-        dd( $paquete->deleteData() );
     }
 
-    public function consultaAtencionesFull()
+    public function reconstruirIdRecetaServEmergencia()
     {
-        // Consultar una atencion de consulta extyerna que tenga recetas de farmacia y estudios
-        $atenciones = Atencion::where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
-        ->where('idFuenteFinanciamiento', FuenteFinanciamiento::SIS)
-        ->whereHas('AtencionDiagnosticos')
-        ->has('RecetasFarm.Detalles', '>', 2)
-        ->has('RecetasServ.Detalles', '>', 2)
-        ->with([
-            'AtencionDiagnosticos.Diagnostico',
-            'RecetasFarm.Detalles.Item',
-            'RecetasServ.Detalles.Item',
-        ])
-        ->limit(10)
+        $recetas = RecetaServ::whereNotNull('IdEvolucion')
+        ->has('Evolucion')
         ->get()
         ;
 
-        dd($atenciones->toArray());
-    }
-
-
-    public function registrarFua(Request $request)
-    {
-
-
-        // Crear una instancia del cliente Guzzle
-        $client = new Client();
-
-        // URL del servicio SOAP
-        $url = 'http://pruebaws01.sis.gob.pe/cxf/esb/negocio/registroFuaBatch/v2/';
-
-        // Construir el cuerpo de la petición SOAP con el archivo adjunto
-        $body = '
-            <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:v2="http://sis.gob.pe/esb/negocio/registroFuaBatch/v2/">
-                <soapenv:Header>
-                    <v2:requestHeader>
-                        <v2:canal>OpenClinic</v2:canal>
-                        <v2:usuario>HGJAEN</v2:usuario>
-                        <v2:autorizacion>123456</v2:autorizacion>
-                    </v2:requestHeader>
-                </soapenv:Header>
-                <soapenv:Body>
-                    <v2:registrarFuaRequest>
-                        <v2:nombreZip>0000421020230700001.zip</v2:nombreZip>
-                        <v2:dataZip>cid:0000421020230700001.zip</v2:dataZip>
-                    </v2:registrarFuaRequest>
-                </soapenv:Body>
-            </soapenv:Envelope>
-        ';
-
-        // Adjuntar el archivo al cuerpo de la petición
-        $fileContents = file_get_contents('C:\fake-sis-zip\0000421020230700002\0000421020230700002.zip');
-
-        $body = str_replace('cid:0000421020230700001.zip', base64_encode($fileContents), $body);
-
-        // dd($body);
-
-        // Configurar la petición HTTP con el cuerpo y las cabeceras adecuadas
-        $request = new GuzzleRequest('POST', $url, [
-            'Content-Type' => 'text/xml; charset=UTF8',
-        ], $body);
-
-        // Enviar la petición y obtener la respuesta
-        $response = $client->send($request);
-
-        // Obtener el cuerpo de la respuesta
-        $responseBody = $response->getBody()->getContents();
-
-
-        dd($responseBody);
-    }
-
-    public function decode()
-    {
-        $atenciones = file_get_contents('C:\fake-sis-zip\0000421020230700002\ATENCION.TXT');
-        $atenciones = explode("\n", trim($atenciones));
-
-
-        $trama = new GeneradorTrama('Atencion');
-
-        foreach ($atenciones as $atencion) {
-
-            $struct = $trama->decode($atencion);
-
-            dd($trama->print());
-
-            $parts = explode('|', $atencion);
-            dd($parts);
-        }
-    }
-
-    public function generarTramas()
-    {
-
-        $fuaAtencion = FuaAtencion::with([
-            'FuaAtencionDiagnosticos',
-            'FuaAtencionMedicamentos',
-        ])->find(17);
-
-        $tramaAtencion = $fuaAtencion->trama;
-
-        $tramaDiagnosticos = [];
-        $tramaMedicamentos = [];
-        $tramaProcedimientos = [];
-
-        foreach ($fuaAtencion->FuaAtencionDiagnosticos as $fuaAtencionDiagnostico) {
-            $tramaDiagnosticos[] = $fuaAtencionDiagnostico->trama;
+        foreach($recetas as $receta)
+        {
+            $receta->idServicioReceta = $receta->Evolucion->IdServicio;
+            // $receta->save();
+            // dd($receta->idServicioReceta, $receta->Evolucion->IdServicio);
         }
 
-        foreach ($fuaAtencion->FuaAtencionMedicamentos as $fuaAtencionMedicamento) {
-            $tramaMedicamentos[] = $fuaAtencionMedicamento->trama;
-        }
-
-        foreach ($fuaAtencion->FuaAtencionInsumos as $fuaAtencionInsumo) {
-            $tramaInsumos[] = $fuaAtencionInsumo->trama;
-        }
-
-        foreach ($fuaAtencion->FuaAtencionProcedimientos as $fuaAtencionProcedimiento) {
-            $tramaProcedimientos[] = $fuaAtencionProcedimiento->trama;
-        }
-
-        dd(compact('tramaDiagnosticos', 'tramaMedicamentos', 'tramaInsumos', 'tramaProcedimientos'));
+        dd('oki');
     }
 
     public function mostrarExcel()

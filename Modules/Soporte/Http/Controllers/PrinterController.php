@@ -44,4 +44,9 @@ class PrinterController extends Controller
         $printer->update($data);
         return response()->json($printer);
     }
+
+    public function destroy(Impresora $printer) {
+        $printer->delete();
+        return response()->json('Ok');
+    }
 }

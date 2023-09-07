@@ -76,7 +76,7 @@ export default {
                 const {data} = await this.form.submit(method, url)
                 this.$toast('success', 'Datos guardados!')
 
-                this.$store.commit('emergencia/evo/SET_PRESCRIPCION', data.data)
+                // this.$store.commit('emergencia/evo/SET_PRESCRIPCION', data.data)
                 this.$store.commit('emergencia/atencion/SET_PRESCRIPCION', {
                     IdEvolucion: this.IdEvolucion,
                     Prescripcion: data.data,

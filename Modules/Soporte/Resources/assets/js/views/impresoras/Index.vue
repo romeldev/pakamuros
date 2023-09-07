@@ -36,7 +36,7 @@
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item>
+                            <v-list-item @click="deleteItem(item)">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">
                                         mdi-trash-can-outline
@@ -85,6 +85,21 @@ export default {
         openForm(item) {
             console.log(item);
             this.$refs.printerFormRef.open(item);
+        },
+        deleteItem(item){
+            this.$store.dispatch("SHOW_CONFIRM", {
+                title: "ELIMINAR IMPRESORA",
+                message: "Estas seguro de realizar esta accion?",
+                icon: "question",
+                callback: () => {
+                    this.saveDeleteItem(item);
+                },
+            });
+        },
+        saveDeleteItem(item) {
+            axios.delete(this.apiResource + "/" + item.IdImpresora).then((response) => {
+                this.getRecords();
+            });
         },
     },
 };

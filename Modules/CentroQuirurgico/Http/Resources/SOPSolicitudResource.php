@@ -38,6 +38,9 @@ class SOPSolicitudResource extends JsonResource
             'especialista_id'       => $this->especialista_id,
             'especialista_text'     => $this->especialista->FullName,
             'asistentes_ids'        => $this->asistentes->pluck('IdEmpleado'),
+            'asistentes_text'       => $this->asistentes->map(function ($item) {
+                return $item->FullName;
+            })->implode(', '),
             // 'asistente_text'        => $this->asistente->FullName,
             'servicio_id'           => $this->servicio_id,
             'servicio_text'         => $this->servicio->Nombre,

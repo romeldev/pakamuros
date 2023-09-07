@@ -21,7 +21,13 @@
         <table class="table table-condensed noborder" style="margin-bottom: 0px;">
             <tr>
                 <th width="100px;">Historia:</th>
-                <td>{{ $atencion->IdCuenta }}</td>
+                <td>
+                    {{ $atencion->Paciente->NroHistoria }}
+
+                    <span style="margin-left: 50px;">
+                        <b>Cuenta: </b>{{ $atencion->IdCuenta }}
+                    </span>
+                </td>
             </tr>
             <tr>
                 <th>Paciente:</th>

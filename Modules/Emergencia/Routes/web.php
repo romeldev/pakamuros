@@ -63,6 +63,7 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/atenciones/{atencion}/historia', 'AtencionController@historia');
 
     Route::get('/atenciones/{atencion}/historia-emergencia', 'AtencionController@getHistoriaEmergencia');
+    Route::delete('/atenciones/{atencion}/historia-emergencia', 'AtencionController@deleteHistoriaEmergencia');
     Route::put('/atenciones/{atencion}/historia-emergencia', 'AtencionController@saveHistoriaEmergencia');
 
     //PRE-ALTA

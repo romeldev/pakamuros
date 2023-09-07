@@ -31,6 +31,7 @@ use Modules\Emergencia\Http\Resources\EstanciasInfoResource;
 use Modules\Emergencia\Http\Resources\HistoriaEmergenciaResource;
 use Modules\Emergencia\Http\Resources\IngresoFullResource;
 use Modules\Emergencia\Http\Resources\PreAltaResource;
+use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Emergencia\Models\TriajeDiagnostico;
 
@@ -451,6 +452,14 @@ class AtencionController extends Controller
         return new HistoriaEmergenciaResource($historia);
     }
 
+
+    public function getHistoriaEmergenciaRegenerar(Atencion $atencion)
+    {
+        $historia = $atencion->HistoriaEmergencia;
+        $historia->llenarConPrimeraEvolucion();
+        return new HistoriaEmergenciaResource($historia);
+    }
+
     public function saveHistoriaEmergencia(HistoriaEmergenciaRequest $request, Atencion $atencion)
     {
         $historia = $atencion->HistoriaEmergencia;
@@ -460,6 +469,23 @@ class AtencionController extends Controller
             // return new HistoriaEmergenciaResource($historia);
             DB::commit();
             return new HistoriaEmergenciaResource($historia);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+
+        return $atencion;
+    }
+
+    public function deleteHistoriaEmergencia(Atencion $atencion)
+    {
+        $historia = HistoriaEmergencia::firstWhere('IdAtencion', $atencion->IdAtencion);
+        DB::beginTransaction();
+        try {
+            $deleted = $historia->deleteData();
+            // return response()->json(['deleted' => $deleted]);
+            DB::commit();
+            return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);

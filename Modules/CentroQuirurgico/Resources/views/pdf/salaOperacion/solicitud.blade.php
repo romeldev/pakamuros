@@ -49,12 +49,9 @@
     <table width="100%" class="mt-2">
         <thead>
             <tr>
-                <td colspan="3" class="title text-left">DIAGNOSTICOS</td>
-            </tr>
-            <tr>
                 <th width="5%">#</th>
                 <th width="10%">CIE10</th>
-                <th>Nombre</th>
+                <th>DIAGNOSTICO</th>
             </tr>
         </thead>
         <tbody>
@@ -70,14 +67,11 @@
     <table width="100%" class="mt-2">
         <thead>
             <tr>
-                <td colspan="5" class="title text-left">INTERVENCIONES QUIRÚRGICAS</td>
-            </tr>
-            <tr>
                 <th width="5%">#</th>
                 <th width="10%">Codigo</th>
                 <th width="10%">CIE10</th>
                 <th width="5%">Tipo</th>
-                <th>Nombre</th>
+                <th>INTERVENCIÓN QUIRÚRGICA</th>
             </tr>
         </thead>
         <tbody>
@@ -95,6 +89,27 @@
             @endforeach
         </tbody>
     </table>
+    @if (count($solicitud->comorbilidades) > 0)
+        <table width="100%" class="mt-2">
+            <thead>
+                <tr>
+                    <th width="5%">#</th>
+                    <th width="10%">CIE10</th>
+                    <th><strong>COMORBILIDAD</strong></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($solicitud->comorbilidades as $detalle)
+                    <tr>
+                        <td class="text-center">{{ $loop->iteration }}</td>
+                        <td class="text-center">{{ $detalle->CodigoCIE10 }}</td>
+                        <td>{{ $detalle->Descripcion }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+
+    @endif
     <table width="100%" class="mt-2">
         <tr>
             <td width="20%">
@@ -107,7 +122,7 @@
                 <strong>ASISTENTE:</strong>
             </td>
             <td width="30%">
-                {{ $solicitud->asistente_text }}
+                {{ $solicitud->asistentes_text }}
             </td>
         </tr>
         <tr>

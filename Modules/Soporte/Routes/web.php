@@ -20,6 +20,7 @@ Route::group(['prefix' => 'soporte'], function () {
         Route::get('form', 'PrinterController@form');
         Route::post('', 'PrinterController@store');
         Route::post('{printer}', 'PrinterController@update');
+        Route::delete('{printer}', 'PrinterController@destroy');
     });
 
 

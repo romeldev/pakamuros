@@ -9,6 +9,11 @@
         }
     </style>
 
+
+    @php
+        // dd($receta->toArray());
+    @endphp
+
     @include('emergencia::tickets.header')
 
     <p class="text-center"><strong>{{ $title }}</strong></p>
@@ -16,8 +21,10 @@
     <p class="info">F.Atencion: {{ $receta->atencion->FechaHoraIngreso->format('d/m/Y H:i') }}</p>
     <p class="info">
         <span>{{ $subTitle }}: {{ $receta->idReceta }}</span>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        &nbsp;&nbsp;&nbsp;
         <span>Cuenta: {{ $receta->idCuentaAtencion }}</span>
+        &nbsp;&nbsp;&nbsp;
+        <span>H: {{ $receta->atencion->paciente->NroHistoriaClinica }}</span>
     </p>
     <p class="info">Consultorio: {{ $receta->servicio->Nombre }}</p>
     <p class="info">Prof.Salud: {{ $receta->medico->empleado->ApellidosNombres }}</p>
