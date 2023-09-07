@@ -66,6 +66,23 @@
                     </template>
                 </v-data-table>
             </v-card-text>
+            <v-card-actions>
+                <div style="width: 120px;">
+                    <v-select dense outlined
+                        v-model="itemsPerPage"
+                        :items="[10, 25, 50, 100]"
+                        label="Item por pagina"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-select>
+                </div>
+                <v-pagination class="mx-auto"
+                    v-model="page"
+                    :length="pageCount"
+                    total-visible="7"
+                    @input="getData(false)"
+                ></v-pagination>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -101,6 +118,10 @@ export default {
                 { text: 'Paciente', value: 'ApellidosNombres' },
                 { text: 'ID FUA', value: 'IdFua' },
             ],
+
+            page: 1,
+            pageCount: 0,
+            itemsPerPage: 10,
         }
     },
 
@@ -154,14 +175,18 @@ export default {
             // }
         },
 
-        async getData() {
+        async getData(resetPage=true) {
+            if(resetPage) this.page = 1
             try {
                 this.loading = true
                 const params = {
-                    ...this.form.data()
+                    ...this.form.data(),
+                    page: this.page,
+                    itemsPerPage: this.itemsPerPage
                 }
                 const {data} = await this.form.get(`${this.apiResource}`, {params})
                 this.items = data.data
+                this.pageCount = data.data.length==0? 0: data.meta.last_page
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

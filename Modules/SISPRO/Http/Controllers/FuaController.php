@@ -131,8 +131,8 @@ class FuaController extends Controller
         ->when($request->IdServicio, function($q) use($request) {
             return $q->where('IdServicioIngreso', $request->IdServicio);
         })
-        ->when($request->Fecha, function($q) use($request) {
-            return $q->whereDate('FechaIngreso', $request->Fecha);
+        ->when($request->FechaAtencion, function($q) use($request) {
+            return $q->whereDate('FechaIngreso', $request->FechaAtencion);
         })
         ->whereNotNull('FechaEgreso')
         ->orderBy('FechaIngreso', 'desc')

@@ -71,6 +71,8 @@
             </v-data-table>
         </v-card-text>
 
+
+
         <InfoPaquete ref="InfoPaquete" />
     </v-card>
 </template>
@@ -114,12 +116,11 @@ export default {
 
             items: [],
 
-
             sending: -1,
-
             deleting: -1,
-
             consulting: -1,
+
+
         }
     },
 
