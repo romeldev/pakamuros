@@ -224,12 +224,11 @@ if (!function_exists('formatMoneyToLetter')) {
         $decimal = $value[1] ?? 0;
         $value = $value[0];
         $decimal = $decimal;
-        // $f = new NumberFormatter("es", NumberFormatter::SPELLOUT);
-        // //completed with 2 digits
-        // $decimal = str_pad($decimal, 2, '0', STR_PAD_LEFT);
-        // //upper case all letters
-        // return strtoupper($f->format($value)) . " CON $decimal/100";
-        return strtoupper("----") . " CON $decimal/100";
+        $f = new NumberFormatter("es", NumberFormatter::SPELLOUT);
+        //completed with 2 digits
+        $decimal = str_pad($decimal, 2, '0', STR_PAD_LEFT);
+        //upper case all letters
+        return strtoupper($f->format($value)) . " CON $decimal/100";
     }
 }
 
