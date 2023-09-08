@@ -4,12 +4,17 @@
             <CDataFilter iconTag="mdi-text-box-check-outline" textTag="Buscador de HC"
                 @click:search="$refs.dataTable.getRecords()" filter>
                 <template #body.append>
-                    <v-row>
-                        <div class="col-md-6">
-                            <SearchPacienteV2 @selected="handlePaciente($event)" @cleared="clearPaciente">
-                            </SearchPacienteV2>
-                        </div>
-                    </v-row>
+                    <v-col md="2">
+                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
+                            <template v-slot:activator>
+                                <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
+                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
+                                    @click:append="$refs.pacienteMenu.openEvent()"
+                                    @click:clear="clearPaciente"></v-text-field>
+                            </template>
+                        </SearchPacienteMenu>
+                    </v-col>
+                    <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -32,6 +37,10 @@ export default {
         },
     },
     data: () => ({
+        showModal: true,
+        form: new Form({
+            hc: null,
+        }),
         headers: [
             { text: 'Usuario', value: 'empleado' },
             { text: 'Digitos Asignados', value: 'digitos_asignados' },
@@ -46,7 +55,8 @@ export default {
         },
         clearPaciente() {
         },
-        handlePaciente(paciente) {
+        handlePaciente(data) {
+            this.form.hc = data.NroHistoriaClinica;
         },
     },
 };

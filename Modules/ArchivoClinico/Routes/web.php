@@ -14,6 +14,7 @@
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('archivoclinico')->group(function() {
+    Route::get('files', 'HCFilesController@index');
     Route::get('common', 'CommonController@index');
     Route::resource('archivero', ArchiveroController::class);
     Route::resource('cita-asignada', CitaAsignadaController::class);

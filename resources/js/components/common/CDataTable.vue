@@ -1,9 +1,10 @@
 <template>
-    <v-row>
+    <v-row dense>
         <v-col cols="12">
             <v-data-table dense :headers="headerComputed" :items="records" :loading="loading" loading-text="Cargando..."
                 @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-1"
-                :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true" :sort-by="sortBy" :sort-desc="sortDesc">
+                :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true" :sort-by="sortBy"
+                :sort-desc="sortDesc">
                 <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item }">
                     <slot :name="head.value" :item="item">{{ item[head.value] }}</slot>
                 </template>
@@ -15,7 +16,7 @@
         </v-col>
         <v-col cols="10">
             <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="5"
-                :disabled="loading" @input="handlePageChange"></v-pagination>
+                :disabled="loading" @input="handlePageChange" dense></v-pagination>
         </v-col>
     </v-row>
 </template>
@@ -45,15 +46,15 @@ export default {
             type: Boolean,
             default: false,
         },
-        sortBy:{
-            type: String/Array,
+        sortBy: {
+            type: String / Array,
             default: null,
         },
-        sortDesc:{
-            type: Boolean/Array,
+        sortDesc: {
+            type: Boolean / Array,
             default: null,
         },
-        per_page:{
+        per_page: {
             type: Number,
             default: 15,
         },
@@ -99,7 +100,7 @@ export default {
         },
         filtersComp() {
             let temp = this.filters;
-            if (temp?.originalData){
+            if (temp?.originalData) {
                 temp = temp.data();
             }
 
@@ -177,6 +178,10 @@ export default {
         },
         dblclick(row) {
             this.$emit('dblclick:row', row);
+        },
+        clear() {
+            this.records = [];
+            this.pagination = { per_page: 15 };
         },
     },
 

@@ -91,9 +91,10 @@ if (!function_exists('getDatosEncabezadoPdf')) {
     }
 }
 
-if (!function_exists('establecimiento')){
-    function establecimiento(){
-        $parametros = Parametro::whereIn('IdParametro', [205, 206, 207,208, 339])->get();
+if (!function_exists('establecimiento')) {
+    function establecimiento()
+    {
+        $parametros = Parametro::whereIn('IdParametro', [205, 206, 207, 208, 339])->get();
         $data['nombre'] = $parametros->where('IdParametro', 205)->first()->ValorTexto;
         $data['direccion'] = $parametros->where('IdParametro', 206)->first()->ValorTexto;
         $data['telefono'] = $parametros->where('IdParametro', 207)->first()->ValorTexto;
@@ -139,8 +140,8 @@ if (!function_exists('auditStore')) {
      */
     function auditStore($tabla, $accion = 'REGISTRO', $id = null, $detalle = '', bool $showDetails = true, $userId = null)
     {
-        if ($tabla instanceof Illuminate\Database\Eloquent\Model){
-            if ($id == null){
+        if ($tabla instanceof Illuminate\Database\Eloquent\Model) {
+            if ($id == null) {
                 $id = $tabla->id;
             }
             $tabla = $tabla->getTable();
@@ -277,5 +278,12 @@ if (!function_exists('htmlStyle')) {
         }
 
         return trim($styles);
+    }
+}
+
+if (!function_exists('respError')) {
+    function respError($msg, $code = 500)
+    {
+        return response()->json($msg, $code);
     }
 }
