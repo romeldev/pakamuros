@@ -71,7 +71,6 @@
                                     </v-chip>
                                 </v-list-item-action>
                             </template>
-
                         </v-select>
                     </v-col>
                     <v-col cols="12">
@@ -98,6 +97,11 @@
                                     >{{item.Estado.Descripcion}}</v-chip>
                                 </template>
                             </v-data-table>
+
+                            <error-message class="ml-3"
+                                :v-if="form.errors.has('Fuas')"
+                                :message="form.errors.get('Fuas')"
+                            ></error-message>
                         </v-card>
                     </v-col>
                 </v-row>

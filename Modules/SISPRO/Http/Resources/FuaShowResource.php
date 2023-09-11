@@ -18,8 +18,8 @@ class FuaShowResource extends JsonResource
             'IdFua' => $this->IdFua,
             'Estado' => $this->Estado,
             'FuaDisa' => $this->FuaDisa,
-            'FuaLote' => $this->FuaLote,
-            'FuaNumero' => $this->FuaNumero,
+            'Lote' => $this->Lote,
+            'Correlativo' => $this->Correlativo,
 
             'IdCuentas' => $this->IdCuentas,
             'IpressRenaes' => $this->IpressRenaes,

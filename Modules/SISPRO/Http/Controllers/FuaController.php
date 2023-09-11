@@ -85,7 +85,7 @@ class FuaController extends Controller
         DB::connection('sispro')->beginTransaction();
         try {
             $deleted = $fua->deleteData();
-            return response()->json(['data' => $deleted]);
+            // return response()->json(['data' => $deleted]);
             DB::connection('sispro')->commit();
             return response()->json(['data' => $deleted]);
         } catch (\Exception $e) {

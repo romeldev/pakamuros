@@ -239,8 +239,8 @@ export default {
                 IdFua: null,
                 Estado: null,
                 FuaDisa: null,
-                FuaLote: null,
-                FuaNumero: null,
+                Lote: null,
+                Correlativo: null,
 
                 IpressRenaes: null,
                 IpressNombre: null,
@@ -358,7 +358,7 @@ export default {
     computed: {
         _nroFormatoDisa() {
             if(this.form.FuaDisa){
-                return `${this.form.FuaDisa}-${this.form.FuaLote}-${this.form.FuaNumero}`
+                return `${this.form.FuaDisa}-${this.form.Lote}-${this.form.Correlativo}`
             }
         },
     },

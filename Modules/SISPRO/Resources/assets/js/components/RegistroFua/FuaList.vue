@@ -63,12 +63,12 @@
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <!-- <v-list-item @click="clickCrud('delete', item, index )">
+                            <v-list-item @click="clickCrud('delete', item, index )">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
                                 </v-list-item-title>
-                            </v-list-item> -->
+                            </v-list-item>
                         </v-list>
                     </v-menu>
 
