@@ -301,18 +301,18 @@ class Fua extends ModelSISPRO {
 
     public function deleteData()
     {
-        // $this->fuaSmis()->delete();
-        // $this->fuaDiagnosticos()->delete();
-        // $this->fuaMedicamentos()->delete();
-        // $this->fuaInsumos()->delete();
-        // $this->fuaProcedimientos()->delete();
-        // $this->adicional()->delete();
-        // $this->fuaResponsable()->delete();
-        // return $this->delete();
+        $s = $this->fuaSmis()->delete();
+        $p = $this->fuaProcedimientos()->delete();
+        $i = $this->fuaInsumos()->delete();
+        $m = $this->fuaMedicamentos()->delete();
+        $d = $this->fuaDiagnosticos()->delete();
+        $r = $this->fuaResponsable()->delete();
+        $a = $this->adicional()->delete();
+        $f = $this->delete();
 
-        // Buscar el resumen y eliminar todas sus relaciones
-        $resumen = $this->resumen;
-        return $resumen->deleteData();
+        $this->atenciones()->update(['IdFua' => null]);
+        // dd(compact('s', 'p', 'i', 'm', 'd', 'r', 'a', 'f'));
+        return true;
     }
 
     public function saveData($request)
@@ -329,7 +329,6 @@ class Fua extends ModelSISPRO {
         $fechaAtencion = Carbon::create($request->FechaAtencion);
         $this->Anio = $fechaAtencion->year;
         $this->Mes = str_pad($fechaAtencion->month, 2, '0', STR_PAD_LEFT);
-
 
         $this->IdEstado = EstadoFua::CERRADO;
 
