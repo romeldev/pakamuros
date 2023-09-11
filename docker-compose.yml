@@ -1,0 +1,20 @@
+version: '1.0'
+services:
+  web:
+    container_name: pakamuros.soft
+    restart: on-failure
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    build: .
+    stdin_open: true
+    tty: true
+    ports:
+      - "80:80"
+    networks:
+      - dockernet
+
+networks:
+  dockernet:
+    driver: bridge
+    name: dockernet
