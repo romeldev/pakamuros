@@ -16,9 +16,9 @@ export default {
             clave: "MovimientoHistoria",
         },
         {
-            icon: "mdi-magnify",
-            title: "Buscador",
-            to: { name: "archivo.buscador" },
+            icon: "img-pergamino",
+            title: "Repositorio S/NC",
+            to: { name: "archivo.antiguas" },
             clave: "MovimientoHistoria",
         },
     ],

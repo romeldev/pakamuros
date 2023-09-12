@@ -21,7 +21,11 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch>
                 <template #actions="{ item }">
-                    <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions>
+                    <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
+                    <v-btn fab x-small outlined color="success" title="Visualizar"
+                        :to="{ name: `archivo.antiguas.id`, params: { id: item.name } }">
+                        <v-icon x-small color="success"> mdi-eye </v-icon>
+                    </v-btn>
                 </template>
             </CDataTable>
         </v-card-text>
@@ -33,7 +37,7 @@ export default {
     props: {
         apiUrl: {
             type: String,
-            default: "/archivoclinico/cita-asignada",
+            default: "/archivoclinico/files",
         },
     },
     data: () => ({
@@ -42,11 +46,9 @@ export default {
             hc: null,
         }),
         headers: [
-            { text: 'Usuario', value: 'empleado' },
-            { text: 'Digitos Asignados', value: 'digitos_asignados' },
-            { text: 'F.Creación', value: 'created_at', 'width': '15rem' },
-            { text: 'F.Actualización', value: 'updated_at', 'width': '15rem' },
-            { text: 'Acciones', value: 'actions', sortable: false, "width": "10rem" },
+            { text: 'Archivo', value: 'name' },
+            { text: 'F.Actualización', value: 'date', 'width': '15rem' },
+            { text: '', value: 'actions', sortable: false, "width": "5rem" },
         ],
     }),
     methods: {

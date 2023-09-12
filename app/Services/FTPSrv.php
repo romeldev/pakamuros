@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use Modules\ArchivoClinico\Models\FTPReader;
+
 // use FTP\Connection;
 
 class FTPSrv
@@ -62,10 +64,20 @@ class FTPSrv
         }
     }
 
-    public function nlist($directory)
+    public function list($directory)
     {
         $this->chdir($directory);
-        return ftp_nlist($this->conn, ".");
+        $fileList = ftp_mlsd($this->conn, ".");
+        if ($fileList === false) {
+            throw new \Exception("No se pudo listar los archivos en el directorio: $directory");
+        }
+        $fileList = collect($fileList)->map(function ($file) use ($directory) {
+            return new FTPReader($file, $directory);
+        });
+        //short by name
+        $fileList = $fileList->sortBy('name')->values();
+
+        return $fileList;
     }
 
 

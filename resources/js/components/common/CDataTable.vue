@@ -141,9 +141,21 @@ export default {
                 })
                 .then(({ data }) => {
                     this.records = data.data;
-                    let meta = data.meta;
-                    meta.per_page = parseInt(meta.per_page);
-                    this.pagination = data.meta;
+                    if (data.hasOwnProperty('meta')) {
+                        this.pagination = data.meta;
+                        this.pagination.per_page = parseInt(data.meta.per_page);
+                    } else {
+                        let meta = {
+                            current_page: data.current_page,
+                            from: data.from,
+                            last_page: data.last_page,
+                            path: data.path,
+                            per_page: parseInt(data.per_page),
+                            to: data.to,
+                            total: data.total,
+                        };
+                        this.pagination = meta;
+                    }
                 })
                 .catch((error) => {
                     this.$toast('error', error);

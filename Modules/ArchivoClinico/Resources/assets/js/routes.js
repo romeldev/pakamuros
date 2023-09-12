@@ -10,8 +10,14 @@ export default [
         component: require('@moduleArchivo/views/CitaAsignadaView').default,
     },
     {
-        path: "/spa/archivo/buscador",
-        name: "archivo.buscador",
-        component: require('@moduleArchivo/views/BuscadorHCView').default,
+        path: "/spa/archivo/antiguas",
+        name: "archivo.antiguas",
+        component: require('@moduleArchivo/views/HCAntiguasView').default,
+    },
+    {
+        path: "/spa/archivo/antiguas/:id",
+        name: "archivo.antiguas.id",
+        props: true,
+        component: require('@moduleArchivo/components/hcAntiguas/VisorRegistros').default,
     },
 ];
