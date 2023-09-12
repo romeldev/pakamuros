@@ -20,4 +20,15 @@ export default [
         props: true,
         component: require('@moduleArchivo/components/hcAntiguas/VisorRegistros').default,
     },
+    {
+        path: "/spa/archivo/informatizado",
+        name: "archivo.informatizado",
+        component: require('@moduleArchivo/views/HCInformatizadaView').default,
+    },
+    {
+        path: "/spa/archivo/informatizado/:id",
+        name: "archivo.informatizado.id",
+        props: true,
+        component: require('@moduleArchivo/components/hcInformatizada/VisorRegistros').default,
+    },
 ];

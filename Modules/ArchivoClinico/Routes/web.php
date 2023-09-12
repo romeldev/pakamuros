@@ -13,10 +13,15 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('archivoclinico')->group(function() {
-    Route::get('files/stream', 'HCFilesController@stream');
-    Route::resource('files', HCFilesController::class);
+Route::prefix('archivoclinico')->group(function () {
     Route::get('common', 'CommonController@index');
+
+    Route::prefix('repositorio')->group(function () {
+        Route::get('antiguas/stream', 'RepoAntiguasController@stream');
+        Route::resource('antiguas', RepoAntiguasController::class);
+        Route::resource('informatizado', RepoInformatizadoController::class);
+    });
+
     Route::resource('archivero', ArchiveroController::class);
     Route::resource('cita-asignada', CitaAsignadaController::class);
     Route::post('cita-asignada/motivo', 'CitaAsignadaController@motivoStore');

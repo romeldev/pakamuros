@@ -6,9 +6,8 @@ use App\Services\FTPSrv;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Modules\ArchivoClinico\Models\FTPReader;
 
-class HCFilesController extends Controller
+class RepoAntiguasController extends Controller
 {
     function index(Request $request)
     {

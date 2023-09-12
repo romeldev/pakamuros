@@ -45,7 +45,7 @@ export default {
     props: {
         apiUrl: {
             type: String,
-            default: "/archivoclinico/files",
+            default: "/archivoclinico/repositorio/antiguas",
         },
         id: {
             type: String,

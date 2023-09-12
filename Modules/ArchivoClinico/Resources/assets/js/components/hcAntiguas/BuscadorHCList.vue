@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="Buscador de HC"
+            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC S/N CUENTA"
                 @click:search="$refs.dataTable.getRecords()" filter>
                 <template #body.append>
                     <v-col md="2">
@@ -37,7 +37,7 @@ export default {
     props: {
         apiUrl: {
             type: String,
-            default: "/archivoclinico/files",
+            default: "/archivoclinico/repositorio/antiguas",
         },
     },
     data: () => ({
