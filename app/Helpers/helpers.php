@@ -281,9 +281,11 @@ if (!function_exists('htmlStyle')) {
     }
 }
 
-if (!function_exists('respError')) {
-    function respError($msg, $code = 500)
+if (!function_exists('likeCondition')) {
+    function likeCondition($text, $condition)
     {
-        return response()->json($msg, $code);
+        $patron = str_replace('%', '.*?', $condition);
+        $expresion_regular = "/^$patron$/i";
+        return preg_match($expresion_regular, $text);
     }
 }

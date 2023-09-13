@@ -19,7 +19,7 @@ class RepoInformatizadoController extends Controller
         $query = Atencion::select('Atenciones.*')
             ->with(['facturacionCuentasAtencion', 'servicio', 'medico.empleado', 'fuenteFinanciamiento_sgh', 'paciente'])
             ->whereHas('facturacionCuentasAtencion', function ($query) {
-                $query->where([['IdEstado', 9]]);
+                $query->where('IdEstado', '!=', 9);
             })
             ->join('Pacientes as PAC', 'Atenciones.IdPaciente', '=', 'PAC.IdPaciente')
             ->orderBy('PAC.ApellidoPaterno', 'asc')
@@ -35,19 +35,37 @@ class RepoInformatizadoController extends Controller
         return RepoCuentasRes::collection($records);
     }
 
-    public function show($dir)
+    public function show($cuenta)
     {
-        $paciente = Paciente::whereHas('atenciones', function ($query) use ($dir) {
-            $query->where('IdCuentaAtencion', $dir);
+        $paciente = Paciente::whereHas('atenciones', function ($query) use ($cuenta) {
+            $query->where('IdCuentaAtencion', $cuenta);
         })->first();
         $hc = $paciente->NroHistoriaClinica;
+        $iden = null;
 
-        $hc_dir = self::ROOT_DIR;
-        $hc_dir .= "/" . $dir;
+        $root_dir = self::ROOT_DIR;
         $ftpSrv = new FTPSrv();
-        $files_arr = $ftpSrv->where('name', 'like', "$hc" . "_")->list($hc_dir);
+        $pac_dir = $ftpSrv->where('name', 'like', "$hc%")->list($root_dir);
+        $pac_dir = $pac_dir->first();
 
-        // return $this->where('name','like', "$hc"."_")->show_dir($dir);
+        $cuenta_dir = $ftpSrv->list($pac_dir->getDir());
+        $filter_cuenta = null;
+        foreach ($cuenta_dir as $dir) {
+            if ($dir->is_file()) {
+                $iden = $dir;
+                break;
+            }
+            if (likeCondition($dir->getName(), "$cuenta%")) {
+                $filter_cuenta = $dir;
+            }
+        }
+
+        $files_arr = $ftpSrv->list($filter_cuenta->getDir());
+        $records = (object)[
+            'ident' => $iden,
+            'data' => $files_arr
+        ];
+        return response()->json($records);
     }
 
     public function stream(Request $request)

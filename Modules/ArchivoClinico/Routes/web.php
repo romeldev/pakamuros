@@ -19,6 +19,7 @@ Route::prefix('archivoclinico')->group(function () {
     Route::prefix('repositorio')->group(function () {
         Route::get('antiguas/stream', 'RepoAntiguasController@stream');
         Route::resource('antiguas', RepoAntiguasController::class);
+        Route::get('informatizado/stream', 'RepoInformatizadoController@stream');
         Route::resource('informatizado', RepoInformatizadoController::class);
     });
 

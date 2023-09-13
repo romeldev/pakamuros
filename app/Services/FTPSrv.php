@@ -53,8 +53,16 @@ class FTPSrv
         ftp_close($this->conn);
     }
 
-    public function where($key, $operator = null, $value) : FTPSrv
+    public function clearConditions()
     {
+        $this->conditions = collect([]);
+    }
+
+    public function where($key, $operator = null, $value, $rm_all = true): FTPSrv
+    {
+        if ($rm_all) {
+            $this->clearConditions();
+        }
         $this->conditions->push([
             'key' => $key,
             'operator' => $operator,
@@ -86,24 +94,27 @@ class FTPSrv
         }
         $readers = collect([]);
         foreach ($fileList as $file) {
-            if ($this->check_conditions($file)){
+            // if ($file['name'] == '372897_30112022_CE OTORRINOLARINGOLOGIA 1 HGJ') {
+            //     dd($this->check_conditions((object)$file));
+            // }
+            if ($this->check_conditions((object)$file)) {
                 $readers->push(new FTPReader($file, $directory));
             }
         }
-        // $fileList = collect($fileList)->map(function ($file) use ($directory) {
-        //     return new FTPReader($file, $directory);
-        // });
-        //short by name
+
         $readers = $readers->sortBy('name')->values();
+        $this->clearConditions();
 
         return $readers;
     }
 
-    private function check_conditions($file){
-        $this->conditions->each(function ($condition) use ($file) {
+    private function check_conditions(object $file)
+    {
+        foreach ($this->conditions as $condition) {
             $key = $condition['key'];
             $operator = $condition['operator'];
             $value = $condition['value'];
+            // $condition->where($value, 'like', $file->$key);
             if ($operator == null) {
                 if ($file->$key != $value) {
                     return false;
@@ -121,7 +132,7 @@ class FTPSrv
                         }
                         break;
                     case 'like':
-                        if (strpos($file->$key, $value) === false) {
+                        if (!likeCondition($file->$key, $value)) {
                             return false;
                         }
                         break;
@@ -134,7 +145,7 @@ class FTPSrv
                         throw new \Exception("Operador no soportado: $operator");
                 }
             }
-        });
+        }
         return true;
     }
 }
