@@ -48155,12 +48155,24 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     return {
       icon: 'mdi-calendar',
       title: 'Cupos',
-      loadingCitas: false,
+      loadingItems: false,
       citas: [],
-      cupos: []
+      cupos: [],
+      items: []
     };
   },
+  computed: {
+    citasTipoProcedimiento: function citasTipoProcedimiento() {
+      return false;
+    }
+  },
   methods: {
+    clickCrud: function clickCrud(action, item) {
+      this.$refs.CitaForm.open({
+        action: action,
+        item: item
+      });
+    },
     openFormCita: function openFormCita(cupo) {
       console.log({
         cupo: cupo,
@@ -48188,34 +48200,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         });
       }
     },
-    generateCupos: function generateCupos(programacion) {
-      if (programacion == null || programacion.length == 0) {
-        this.cupos = [];
-        return;
-      }
-      var fechaInicio = this.$moment("".concat(programacion.Fecha, " ").concat(programacion.HoraInicio));
-      var fechaFin = this.$moment("".concat(programacion.Fecha, " ").concat(programacion.HoraFin));
-      var items = [];
-      while (fechaInicio.isSameOrBefore(fechaFin)) {
-        items.push({
-          IdProgramacion: programacion.IdProgramacion,
-          Fecha: fechaInicio.format('YYYY-MM-DD'),
-          HoraInicio: fechaInicio.format('HH:mm'),
-          HoraFin: fechaInicio.add(15, 'minutes').format('HH:mm'),
-          Cita: null
-        });
-      }
-      this.cupos = items;
-    },
     getCitas: function getCitas(IdProgramacion) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var params, _yield$axios$get, data;
+        var params, _yield$axios$get, data, citas, citasAdicionales;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
-              _this.loadingCitas = true;
+              _this.loadingItems = true;
               params = {
                 IdProgramacion: IdProgramacion
               };
@@ -48226,36 +48219,75 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 5:
               _yield$axios$get = _context.sent;
               data = _yield$axios$get.data;
-              _this.citas = data.data;
-              _this.ubicarCitasEnCupos();
-              _context.next = 14;
+              // this.citas = data.data
+              // this.ubicarCitasEnCupos()
+
+              // si el servicio es para procedimientos no se genera cupos
+              if (_this.citasTipoProcedimiento) {
+                _this.items = data.data;
+              } else {
+                // 1. Genera los cupos en base al horario de la programacion
+                _this.items = _this.generarCupos(_this.programacion);
+
+                // 2. Ubicar las citas en los cupos
+                citas = data.data.filter(function (cita) {
+                  return cita.EsCitaAdicional === false;
+                });
+                _this.ubicarCitasEnCupos(citas);
+
+                // 3. Agregar citas que son adicionales
+                citasAdicionales = data.data.filter(function (cita) {
+                  return cita.EsCitaAdicional === true;
+                });
+                if (citasAdicionales.length) {
+                  _this.items = _this.items.concat(citasAdicionales);
+                }
+              }
+              _context.next = 13;
               break;
-            case 11:
-              _context.prev = 11;
+            case 10:
+              _context.prev = 10;
               _context.t0 = _context["catch"](0);
               _this.$toast('error', 'Erro al consultar las citas del dia seleccionado');
-            case 14:
-              _context.prev = 14;
-              _this.loadingCitas = false;
-              return _context.finish(14);
-            case 17:
+            case 13:
+              _context.prev = 13;
+              _this.loadingItems = false;
+              return _context.finish(13);
+            case 16:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 11, 14, 17]]);
+        }, _callee, null, [[0, 10, 13, 16]]);
       }))();
     },
-    ubicarCitasEnCupos: function ubicarCitasEnCupos() {
-      var _this2 = this;
-      // console.log({
-      //     cupos: this.cupos,
-      //     citas: this.citas,
-      // })
-
-      this.cupos.forEach(function (cupo) {
-        cupo.Cita = _this2.citas.find(function (cita) {
-          return cita.Fecha == cupo.Fecha && cita.HoraInicio == cupo.HoraInicio && cita.HoraFin == cupo.HoraFin;
-        }) || null;
+    generarCupos: function generarCupos(programacion) {
+      if (programacion == null || programacion.length == 0) {
+        return [];
+      }
+      var fechaInicio = this.$moment("".concat(programacion.Fecha, " ").concat(programacion.HoraInicio));
+      var fechaFin = this.$moment("".concat(programacion.Fecha, " ").concat(programacion.HoraFin));
+      var items = [];
+      while (fechaInicio.isSameOrBefore(fechaFin)) {
+        items.push({
+          IdCita: null,
+          IdProgramacion: programacion.IdProgramacion,
+          Fecha: fechaInicio.format('YYYY-MM-DD'),
+          HoraInicio: fechaInicio.format('HH:mm'),
+          HoraFin: fechaInicio.add(15, 'minutes').format('HH:mm'),
+          IdMedico: programacion.IdMedico,
+          IdServicio: programacion.IdServicio,
+          IdEspecialidad: programacion.IdEspecialidad
+        });
+      }
+      return items;
+    },
+    ubicarCitasEnCupos: function ubicarCitasEnCupos(citas) {
+      this.items = this.items.map(function (item) {
+        // const cita = citas.find(cita => cita.Fecha==item.Fecha && cita.HoraInicio==item.HoraInicio && cita.HoraFin==item.HoraFin)
+        var cita = citas.find(function (cita) {
+          return cita.Fecha == item.Fecha && cita.HoraInicio == item.HoraInicio;
+        });
+        return cita !== null && cita !== void 0 ? cita : item;
       });
     }
   }
@@ -48311,11 +48343,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       saving: false,
       loading: false,
       form: new Form({
+        IdCita: null,
         IdAtencion: null,
         IdTipoServicio: 1,
         IdOrigenAtencion: null,
-        IdTipoFinanciamiento: null,
         IdFuenteFinanciamiento: null,
+        IdTipoFinanciamiento: null,
         IdTipoEdad: null,
         Edad: null,
         IdTipoReferenciaOrigen: null,
@@ -48325,7 +48358,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         HoraInicio: null,
         HoraFin: null,
         IdPaciente: null,
-        IdEstadoCita: null,
+        IdEstadoCita: 1,
+        // separada
         IdMedico: null,
         // IdEspecialidad: null,
         IdServicio: null,
@@ -48333,7 +48367,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdProducto: null,
         // FechaSolicitud: null,
         // HoraSolicitud: null,
-        EsCitaAdicional: null,
+        EsCitaAdicional: false,
         FechaReferencia: null,
         IdSiaSis: null,
         //relaciones
@@ -48378,32 +48412,29 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     // }
     // this.open({action: 'create', item: citaTmp})
 
-    var citaTmp2 = {
-      "IdCita": 156252,
-      "Fecha": "2023-08-16",
-      "HoraInicio": "16:00",
-      "HoraFin": "16:15",
-      "IdPaciente": 37044,
-      "IdEstadoCita": 1,
-      "IdAtencion": 537807,
-      "IdMedico": 53,
-      "IdEspecialidad": 1,
-      "IdServicio": 37,
-      "IdProgramacion": 24395,
-      "IdProducto": 4584,
-      "FechaSolicitud": "2023-07-21T05:00:00.000000Z",
-      "HoraSolicitud": "07:45",
-      "EsCitaAdicional": "0",
-      "FechaReferencia": "",
-      "IdCuenta": 537807,
-      "TipoFinanciamiento": "SIS",
-      "NroHistoria": "35075",
-      "ApellidosNombres": "PASTOR ORDINOLA LEONEL GERONIMO"
-    };
-    this.open({
-      action: 'edit',
-      item: citaTmp2
-    });
+    // const citaTmp2 = {
+    //     "IdCita": 156252,
+    //     "Fecha": "2023-08-16",
+    //     "HoraInicio": "16:00",
+    //     "HoraFin": "16:15",
+    //     "IdPaciente": 37044,
+    //     "IdEstadoCita": 1,
+    //     "IdAtencion": 537807,
+    //     "IdMedico": 53,
+    //     "IdEspecialidad": 1,
+    //     "IdServicio": 37,
+    //     "IdProgramacion": 24395,
+    //     "IdProducto": 4584,
+    //     "FechaSolicitud": "2023-07-21T05:00:00.000000Z",
+    //     "HoraSolicitud": "07:45",
+    //     "EsCitaAdicional": "0",
+    //     "FechaReferencia": "",
+    //     "IdCuenta": 537807,
+    //     "TipoFinanciamiento": "SIS",
+    //     "NroHistoria": "35075",
+    //     "ApellidosNombres": "PASTOR ORDINOLA LEONEL GERONIMO"
+    // }
+    // this.open({action: 'edit', item: citaTmp2})
   },
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     tiposServicios: function tiposServicios(state) {
@@ -48530,10 +48561,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this4.action = action;
               // if(!this.loadedMeta) this.getMeta()
               if (!(action == 'create')) {
-                _context.next = 16;
+                _context.next = 15;
                 break;
               }
-              console.log('crear', item);
               _this4.form.Fecha = item.Fecha;
               _this4.form.HoraInicio = item.HoraInicio;
               _this4.form.HoraFin = item.HoraFin;
@@ -48549,12 +48579,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this4.form.Servicio = ((_this4$servicios$find = _this4.servicios.find(function (x) {
                 return x.IdServicio == item.IdServicio;
               })) === null || _this4$servicios$find === void 0 ? void 0 : _this4$servicios$find.Nombre) || null;
-              _context.next = 22;
+              _context.next = 21;
               break;
-            case 16:
-              _context.next = 18;
+            case 15:
+              _context.next = 17;
               return _this4.getCita(item.IdCita);
-            case 18:
+            case 17:
               item = _context.sent;
               // console.log('editar item', item)
               _this4.form.fill(item);
@@ -48564,7 +48594,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this4.form.Servicio = ((_this4$servicios$find2 = _this4.servicios.find(function (x) {
                 return x.IdServicio == item.IdServicio;
               })) === null || _this4$servicios$find2 === void 0 ? void 0 : _this4$servicios$find2.Nombre) || null;
-            case 22:
+            case 21:
             case "end":
               return _context.stop();
           }
@@ -48630,7 +48660,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this6.saving = true;
               _this6.form.clear();
               method = _this6.action == 'edit' ? 'PUT' : _this6.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this6.apiResource) : "".concat(_this6.apiResource, "/").concat(_this6.form.IdReceta);
+              url = method == 'POST' ? "".concat(_this6.apiResource) : "".concat(_this6.apiResource, "/").concat(_this6.form.IdCita);
               _context3.next = 9;
               return _this6.form.submit(method, url);
             case 9:
@@ -48641,25 +48671,22 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _this6.$toast('success', 'Cita Registrada!');
                 _this6.$emit('submited', {
                   action: _this6.action,
-                  item: data.data,
-                  index: _this6.index
+                  item: data.data
                 });
               } else if (_this6.action == 'edit') {
                 _this6.$toast('success', 'Cita Actualizada!');
                 _this6.$emit('submited', {
                   action: _this6.action,
-                  item: data.data,
-                  index: _this6.index
+                  item: data.data
                 });
               } else if (_this6.action == 'delete') {
                 _this6.$toast('info', 'Cita Eliminada!');
                 _this6.$emit('submited', {
                   action: _this6.action,
-                  item: _this6.form.data(),
-                  index: _this6.index
+                  item: _this6.form.data()
                 });
               }
-              _this6.closeForm();
+              _this6.close();
               _context3.next = 18;
               break;
             case 15:
@@ -52219,7 +52246,6 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     };
   },
   created: function created() {
-    var _this = this;
     var programacionTmp = {
       "IdProgramacion": 24394,
       "IdMedico": 53,
@@ -52238,18 +52264,19 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       "TiempoPromedioAtencion": "15",
       "HoraFinProgramacion": "18:00"
     };
-    this.$nextTick(function () {
-      _this.$refs.CitaCupos.generateCupos(programacionTmp);
-    });
+
+    // this.$nextTick(() => {
+    //     this.$refs.CitaCupos.generateCupos(programacionTmp)
+    // })
   },
   mounted: function mounted() {
     this.getProgramacion();
   },
   computed: {
     medicosPorEspecialidad: function medicosPorEspecialidad() {
-      var _this2 = this;
+      var _this = this;
       var programacionesTmp = this.programaciones.filter(function (x) {
-        return x.IdEspecialidad == _this2.form.IdEspecialidad;
+        return x.IdEspecialidad == _this.form.IdEspecialidad;
       });
       var ids = programacionesTmp.map(function (x) {
         return x.IdMedico;
@@ -52261,26 +52288,27 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       return medicosFiltrados;
     },
     programacionesFiltradas: function programacionesFiltradas() {
-      var _this3 = this;
+      var _this2 = this;
       return this.programaciones.filter(function (x) {
-        return x.IdEspecialidad == _this3.form.IdEspecialidad && x.IdMedico == _this3.form.IdMedico;
+        return x.IdEspecialidad == _this2.form.IdEspecialidad && x.IdMedico == _this2.form.IdMedico;
       });
     },
     fechasProgramadas: function fechasProgramadas() {
-      var _this4 = this;
+      var _this3 = this;
       return this.programacionesFiltradas.map(function (x) {
-        return _this4.$moment(x.Fecha).format('YYYY-MM-DD');
+        return _this3.$moment(x.Fecha).format('YYYY-MM-DD');
       });
     }
   },
   methods: {
     handleClickCalendar: function handleClickCalendar(dia) {
-      var _this5 = this;
+      var _this4 = this;
       // console.log('obtener programacion por fecha', dia)
       this.programacion = this.programaciones.find(function (x) {
-        return x.IdEspecialidad == _this5.form.IdEspecialidad && x.IdMedico == _this5.form.IdMedico && x.Fecha == dia.fecha;
+        return x.IdEspecialidad == _this4.form.IdEspecialidad && x.IdMedico == _this4.form.IdMedico && x.Fecha == dia.fecha;
       }) || null;
-      this.$refs.CitaCupos.generateCupos(this.programacion);
+
+      // this.$refs.CitaCupos.generateCupos(this.programacion)
       this.$refs.CitaCupos.getCitas(this.programacion.IdProgramacion);
     },
     changePeriodo: function changePeriodo() {
@@ -52293,29 +52321,29 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       this.getProgramacion();
     },
     getProgramacion: function getProgramacion() {
-      var _this6 = this;
+      var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var params, _yield$_this6$form$ge, data;
+        var params, _yield$_this5$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
-              _this6.loadingProgramaciones = true;
+              _this5.loadingProgramaciones = true;
               params = {
                 service: 'getProgramaciones',
-                periodo: _this6.form.Periodo
+                periodo: _this5.form.Periodo
               };
               _context.next = 5;
-              return _this6.form.get('/externa/common', {
+              return _this5.form.get('/externa/common', {
                 params: params
               });
             case 5:
-              _yield$_this6$form$ge = _context.sent;
-              data = _yield$_this6$form$ge.data;
-              _this6.medicos = data.data.medicos;
-              _this6.especialidades = data.data.especialidades;
-              _this6.programaciones = data.data.programaciones.map(function (item) {
-                item.Fecha = _this6.$moment(item.Fecha).format('YYYY-MM-DD');
+              _yield$_this5$form$ge = _context.sent;
+              data = _yield$_this5$form$ge.data;
+              _this5.medicos = data.data.medicos;
+              _this5.especialidades = data.data.especialidades;
+              _this5.programaciones = data.data.programaciones.map(function (item) {
+                item.Fecha = _this5.$moment(item.Fecha).format('YYYY-MM-DD');
                 return item;
               });
               _context.next = 16;
@@ -52324,10 +52352,10 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
               _context.prev = 12;
               _context.t0 = _context["catch"](0);
               console.error(_context.t0.message);
-              _this6.$toast('error', 'No se pudo cargar las especialidades');
+              _this5.$toast('error', 'No se pudo cargar las especialidades');
             case 16:
               _context.prev = 16;
-              _this6.loadingProgramaciones = false;
+              _this5.loadingProgramaciones = false;
               return _context.finish(16);
             case 19:
             case "end":
@@ -52337,36 +52365,36 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       }))();
     },
     getMedicosProg: function getMedicosProg() {
-      var _this7 = this;
+      var _this6 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var params, _yield$_this7$form$ge, data;
+        var params, _yield$_this6$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _context2.prev = 0;
-              _this7.loadingMedicos = true;
+              _this6.loadingMedicos = true;
               params = {
                 service: 'getMedicosProg',
-                periodo: _this7.form.Periodo
+                periodo: _this6.form.Periodo
               };
               _context2.next = 5;
-              return _this7.form.get('/externa/common', {
+              return _this6.form.get('/externa/common', {
                 params: params
               });
             case 5:
-              _yield$_this7$form$ge = _context2.sent;
-              data = _yield$_this7$form$ge.data;
-              _this7.especialidades = data.data;
+              _yield$_this6$form$ge = _context2.sent;
+              data = _yield$_this6$form$ge.data;
+              _this6.especialidades = data.data;
               _context2.next = 14;
               break;
             case 10:
               _context2.prev = 10;
               _context2.t0 = _context2["catch"](0);
               console.error(_context2.t0.message);
-              _this7.$toast('error', 'No se pudo cargar los médicos programados');
+              _this6.$toast('error', 'No se pudo cargar los médicos programados');
             case 14:
               _context2.prev = 14;
-              _this7.loadingMedicos = false;
+              _this6.loadingMedicos = false;
               return _context2.finish(14);
             case 17:
             case "end":
@@ -116019,7 +116047,7 @@ var render = function render() {
   return _c("v-card", {
     attrs: {
       outlined: "",
-      loading: _vm.loadingCitas
+      loading: _vm.loadingItems
     }
   }, [_c("v-card-subtitle", {
     staticClass: "d-flex py-2"
@@ -116045,18 +116073,13 @@ var render = function render() {
     staticClass: "ma-0"
   }), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0 cupos-scroll"
-  }, [_vm._l(_vm.cupos, function (cupo, key) {
+  }, [_vm._l(_vm.items, function (item, key) {
     return [_c("v-card", {
-      key: "cupo-".concat(key),
+      key: "item-".concat(key),
       attrs: {
         flat: "",
         tile: "",
-        color: cupo.Cita ? "#9C8DD1" : "#B2EDB2"
-      },
-      on: {
-        click: function click($event) {
-          return _vm.openFormCita(cupo);
-        }
+        color: item.IdCita ? "#9C8DD1" : "#B2EDB2"
       }
     }, [_c("v-row", {
       staticClass: "pa-1",
@@ -116067,25 +116090,73 @@ var render = function render() {
       attrs: {
         cols: "12"
       }
-    }, [_c("v-icon", {
+    }, [_c("v-menu", {
       attrs: {
-        small: ""
+        "offset-y": ""
+      },
+      scopedSlots: _vm._u([{
+        key: "activator",
+        fn: function fn(_ref) {
+          var on = _ref.on,
+            attrs = _ref.attrs;
+          return [_c("v-btn", _vm._g(_vm._b({
+            staticClass: "ma-0",
+            attrs: {
+              icon: "",
+              color: "primary",
+              small: ""
+            }
+          }, "v-btn", attrs, false), on), [_c("v-icon", {
+            attrs: {
+              small: ""
+            }
+          }, [_vm._v("mdi-clock-time-three-outline")])], 1)];
+        }
+      }], null, true)
+    }, [_vm._v(" "), _c("v-list", {
+      staticClass: "py-0",
+      attrs: {
+        dense: ""
       }
-    }, [_vm._v("mdi-clock-time-three-outline")]), _vm._v(" "), _c("span", {
+    }, [item.IdCita == null ? _c("v-list-item", {
+      on: {
+        click: function click($event) {
+          return _vm.clickCrud("create", item);
+        }
+      }
+    }, [_c("v-list-item-title", [_vm._v("\n                                        Nuevo\n                                    ")])], 1) : _vm._e(), _vm._v(" "), _c("v-list-item", {
+      on: {
+        click: function click($event) {
+          return _vm.clickCrud("show", item);
+        }
+      }
+    }, [_c("v-list-item-title", [_vm._v("\n                                        Ver\n                                    ")])], 1), _vm._v(" "), _c("v-list-item", {
+      on: {
+        click: function click($event) {
+          return _vm.clickCrud("edit", item);
+        }
+      }
+    }, [_c("v-list-item-title", [_vm._v("\n                                        Editar\n                                    ")])], 1), _vm._v(" "), _c("v-list-item", {
+      on: {
+        click: function click($event) {
+          return _vm.clickCrud("delete", item);
+        }
+      }
+    }, [_c("v-list-item-title", [_vm._v("\n                                        Eliminar\n                                    ")])], 1)], 1)], 1), _vm._v(" "), _c("span", {
       staticClass: "font-weight-medium"
-    }, [_vm._v(_vm._s("".concat(cupo.HoraInicio, " - ").concat(cupo.HoraFin)))])], 1), _vm._v(" "), _c("v-col", {
+    }, [_vm._v(_vm._s("".concat(item.HoraInicio, " - ").concat(item.HoraFin)))])], 1), _vm._v(" "), _c("v-col", {
       attrs: {
         cols: "12"
       }
-    }, [cupo.Cita ? _c("span", [_c("span", [_vm._v(_vm._s(cupo.Cita.ApellidosNombres))])]) : _c("span", [_vm._v(".")])]), _vm._v(" "), _c("v-col", {
+    }, [item.IdCita ? _c("span", [_c("span", [_vm._v(_vm._s(item.ApellidosNombres))])]) : _c("span", [_vm._v(".")])]), _vm._v(" "), _c("v-col", {
       attrs: {
         cols: "12"
       }
-    }, [cupo.Cita ? _c("span", [_c("span", {
+    }, [item.IdCita ? _c("span", [_c("span", {
       staticClass: "mr-3"
-    }, [_vm._v("H: " + _vm._s(cupo.Cita.NroHistoria))]), _vm._v(" "), _c("span", {
+    }, [_vm._v("H: " + _vm._s(item.NroHistoria))]), _vm._v(" "), _c("span", {
       staticClass: "mr-3"
-    }, [_vm._v("C: " + _vm._s(cupo.Cita.IdCuenta))]), _vm._v(" "), _c("span", [_vm._v(" " + _vm._s(cupo.Cita.TipoFinanciamiento))])]) : _c("span", [_vm._v(".")])])], 1)], 1), _vm._v(" "), _c("v-divider", {
+    }, [_vm._v("C: " + _vm._s(item.IdCuenta))]), _vm._v(" "), _c("span", [_vm._v(" " + _vm._s(item.TipoFinanciamiento))])]) : _c("span", [_vm._v(".")])])], 1)], 1), _vm._v(" "), _c("v-divider", {
       key: "line-".concat(key),
       staticClass: "ma-0",
       attrs: {
@@ -116147,9 +116218,7 @@ var render = function render() {
         return _vm.close();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", {
-    staticClass: "mt-3"
-  }, [_c("v-col", {
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -116183,11 +116252,12 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_vm._v("\n                                    " + _vm._s(_vm.infoPaciente) + "\n                                ")]), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("\n                                    " + _vm._s(_vm.infoPaciente) + "\n                                ")])], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("error-message", {
+    staticClass: "ml-3",
     attrs: {
-      cols: "12"
+      message: _vm.form.errors.get("IdPaciente")
     }
-  }, [_c("pre", [_vm._v(_vm._s(_vm.form.Paciente.Filiacion))])])], 1)], 1) : _vm._e()], 1)], 1), _vm._v(" "), _c("v-col", {
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       md: "6"
@@ -116210,7 +116280,7 @@ var render = function render() {
       label: "Tipo de servicio",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdTipoServicio"),
-      "error-message": _vm.form.errors.get("IdTipoServicio"),
+      "error-messages": _vm.form.errors.get("IdTipoServicio"),
       disabled: ""
     },
     model: {
@@ -116232,7 +116302,7 @@ var render = function render() {
       label: "Origen",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdOrigenAtencion"),
-      "error-message": _vm.form.errors.get("IdOrigenAtencion")
+      "error-messages": _vm.form.errors.get("IdOrigenAtencion")
     },
     on: {
       change: _vm.changeOrigenAtencion
@@ -116255,7 +116325,7 @@ var render = function render() {
       label: "Médico",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdMedico"),
-      "error-message": _vm.form.errors.get("IdMedico"),
+      "error-messages": _vm.form.errors.get("IdMedico"),
       readonly: ""
     },
     model: {
@@ -116276,7 +116346,7 @@ var render = function render() {
       label: "Servicio",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdServicio"),
-      "error-message": _vm.form.errors.get("IdServicio"),
+      "error-messages": _vm.form.errors.get("IdServicio"),
       readonly: ""
     },
     model: {
@@ -116298,7 +116368,7 @@ var render = function render() {
       label: "Fecha",
       "hide-details": "auto",
       error: _vm.form.errors.has("Fecha"),
-      "error-message": _vm.form.errors.get("Fecha")
+      "error-messages": _vm.form.errors.get("Fecha")
     },
     model: {
       value: _vm.form.Fecha,
@@ -116319,7 +116389,7 @@ var render = function render() {
       label: "H.Inicio",
       "hide-details": "auto",
       error: _vm.form.errors.has("HoraInicio"),
-      "error-message": _vm.form.errors.get("HoraInicio")
+      "error-messages": _vm.form.errors.get("HoraInicio")
     },
     model: {
       value: _vm.form.HoraInicio,
@@ -116340,7 +116410,7 @@ var render = function render() {
       label: "H.Fin",
       "hide-details": "auto",
       error: _vm.form.errors.has("HoraFin"),
-      "error-message": _vm.form.errors.get("HoraFin")
+      "error-messages": _vm.form.errors.get("HoraFin")
     },
     model: {
       value: _vm.form.HoraFin,
@@ -116365,7 +116435,7 @@ var render = function render() {
       label: "Edad",
       "hide-details": "auto",
       error: _vm.form.errors.has("Edad"),
-      "error-message": _vm.form.errors.get("Edad")
+      "error-messages": _vm.form.errors.get("Edad")
     },
     model: {
       value: _vm.form.Edad,
@@ -116386,7 +116456,7 @@ var render = function render() {
       label: "T.Edad",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdTipoEdad"),
-      "error-message": _vm.form.errors.get("IdTipoEdad")
+      "error-messages": _vm.form.errors.get("IdTipoEdad")
     },
     model: {
       value: _vm.form.IdTipoEdad,
@@ -116430,7 +116500,7 @@ var render = function render() {
       label: "Fuente de financiamiento",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdFuenteFinanciamiento"),
-      "error-message": _vm.form.errors.get("IdFuenteFinanciamiento")
+      "error-messages": _vm.form.errors.get("IdFuenteFinanciamiento")
     },
     on: {
       change: _vm.changeFuenteFinanciamiento
@@ -116454,7 +116524,7 @@ var render = function render() {
       label: "Tipo de financiamiento",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdTipoFinanciamiento"),
-      "error-message": _vm.form.errors.get("IdTipoFinanciamiento")
+      "error-messages": _vm.form.errors.get("IdTipoFinanciamiento")
     },
     model: {
       value: _vm.form.IdTipoFinanciamiento,
@@ -116475,7 +116545,7 @@ var render = function render() {
       label: "ID SIS",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdSiaSis"),
-      "error-message": _vm.form.errors.get("IdSiaSis"),
+      "error-messages": _vm.form.errors.get("IdSiaSis"),
       disabled: ""
     },
     model: {
@@ -116507,7 +116577,7 @@ var render = function render() {
       label: "Tipo referencia",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdTipoReferenciaOrigen"),
-      "error-message": _vm.form.errors.get("IdTipoReferenciaOrigen"),
+      "error-messages": _vm.form.errors.get("IdTipoReferenciaOrigen"),
       disabled: !_vm.enableReferencia
     },
     model: {
@@ -116528,7 +116598,7 @@ var render = function render() {
       label: "N° Referencia",
       "hide-details": "auto",
       error: _vm.form.errors.has("NroReferenciaOrigen"),
-      "error-message": _vm.form.errors.get("NroReferenciaOrigen"),
+      "error-messages": _vm.form.errors.get("NroReferenciaOrigen"),
       disabled: !_vm.enableReferencia
     },
     model: {
@@ -116549,7 +116619,7 @@ var render = function render() {
       label: "N° Referencia",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdEstablecimientoOrigen"),
-      "error-message": _vm.form.errors.get("IdEstablecimientoOrigen"),
+      "error-messages": _vm.form.errors.get("IdEstablecimientoOrigen"),
       IdTipoReferencia: _vm.form.IdTipoReferenciaOrigen,
       disabled: !_vm.enableReferencia
     },
@@ -116572,7 +116642,7 @@ var render = function render() {
       label: "Fecha Referencia",
       "hide-details": "auto",
       error: _vm.form.errors.has("FechaReferencia"),
-      "error-message": _vm.form.errors.get("FechaReferencia")
+      "error-messages": _vm.form.errors.get("FechaReferencia")
     },
     model: {
       value: _vm.form.FechaReferencia,

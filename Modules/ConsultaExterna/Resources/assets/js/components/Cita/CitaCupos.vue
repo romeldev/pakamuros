@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined :loading="loadingCitas">
+    <v-card outlined :loading="loadingItems">
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
@@ -15,28 +15,62 @@
         <v-divider class="ma-0"></v-divider>
 
         <v-card-text class="pa-0 cupos-scroll">
-            <template v-for="(cupo, key) in cupos">
+            <template v-for="(item, key) in items">
                 <v-card flat tile
-                    :key="`cupo-${key}`"
-                    :color="cupo.Cita? '#9C8DD1': '#B2EDB2'"
-                    @click="openFormCita(cupo)"
+                    :key="`item-${key}`"
+                    :color="item.IdCita? '#9C8DD1': '#B2EDB2'"
                 >
                     <v-row no-gutters class="pa-1">
                         <v-col cols="12">
-                            <v-icon small>mdi-clock-time-three-outline</v-icon>
-                            <span class="font-weight-medium">{{`${cupo.HoraInicio} - ${cupo.HoraFin}`}}</span>
+                            <v-menu offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon
+                                        class="ma-0"
+                                        v-bind="attrs"
+                                        v-on="on"
+                                        color="primary"
+                                        small
+                                    >
+                                        <v-icon small>mdi-clock-time-three-outline</v-icon>
+                                    </v-btn>
+                                </template>
+                                <v-list dense class="py-0">
+                                    <v-list-item @click="clickCrud('create', item)" v-if="item.IdCita==null">
+                                        <v-list-item-title>
+                                            Nuevo
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('show', item)">
+                                        <v-list-item-title>
+                                            Ver
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('edit', item)">
+                                        <v-list-item-title>
+                                            Editar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                    <v-list-item @click="clickCrud('delete', item)">
+                                        <v-list-item-title>
+                                            Eliminar
+                                        </v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+
+                            <span class="font-weight-medium">{{`${item.HoraInicio} - ${item.HoraFin}`}}</span>
                         </v-col>
                         <v-col cols="12">
-                            <span v-if="cupo.Cita">
-                                <span>{{cupo.Cita.ApellidosNombres}}</span>
+                            <span v-if="item.IdCita">
+                                <span>{{item.ApellidosNombres}}</span>
                             </span>
                             <span v-else>.</span>
                         </v-col>
                         <v-col cols="12">
-                            <span v-if="cupo.Cita">
-                                <span class="mr-3">H: {{cupo.Cita.NroHistoria}}</span>
-                                <span class="mr-3">C: {{cupo.Cita.IdCuenta}}</span>
-                                <span> {{cupo.Cita.TipoFinanciamiento}}</span>
+                            <span v-if="item.IdCita">
+                                <span class="mr-3">H: {{item.NroHistoria}}</span>
+                                <span class="mr-3">C: {{item.IdCuenta}}</span>
+                                <span> {{item.TipoFinanciamiento}}</span>
                             </span>
                             <span v-else>.</span>
                         </v-col>
@@ -67,13 +101,24 @@ export default {
             icon: 'mdi-calendar',
             title: 'Cupos',
 
-            loadingCitas: false,
+            loadingItems: false,
             citas: [],
             cupos: [],
+
+            items: [],
+        }
+    },
+
+    computed: {
+        citasTipoProcedimiento() {
+            return false
         }
     },
 
     methods: {
+        clickCrud(action, item) {
+            this.$refs.CitaForm.open({action, item})
+        },
 
         openFormCita(cupo) {
 
@@ -100,10 +145,44 @@ export default {
             }
         },
 
-        generateCupos(programacion) {
+        async getCitas(IdProgramacion) {
+            try {
+                this.loadingItems = true
+                const params = {
+                    IdProgramacion: IdProgramacion,
+                }
+
+                const {data} = await axios.get('/externa/citas/buscar/citas', {params})
+                // this.citas = data.data
+                // this.ubicarCitasEnCupos()
+
+                // si el servicio es para procedimientos no se genera cupos
+                if(this.citasTipoProcedimiento) {
+                    this.items = data.data
+                }else {
+                    // 1. Genera los cupos en base al horario de la programacion
+                    this.items = this.generarCupos(this.programacion)
+
+                    // 2. Ubicar las citas en los cupos
+                    const citas = data.data.filter(cita => cita.EsCitaAdicional===false)
+                    this.ubicarCitasEnCupos(citas)
+
+                    // 3. Agregar citas que son adicionales
+                    const citasAdicionales = data.data.filter(cita => cita.EsCitaAdicional===true)
+                    if(citasAdicionales.length){
+                        this.items = this.items.concat(citasAdicionales)
+                    }
+                }
+            } catch (error) {
+                this.$toast('error', 'Erro al consultar las citas del dia seleccionado')
+            } finally {
+                this.loadingItems = false
+            }
+        },
+
+        generarCupos(programacion) {
             if(programacion==null || programacion.length==0) {
-                this.cupos = []
-                return
+                return []
             }
 
             let fechaInicio = this.$moment(`${programacion.Fecha} ${programacion.HoraInicio}`)
@@ -112,42 +191,25 @@ export default {
 
             while (fechaInicio.isSameOrBefore(fechaFin)) {
                 items.push({
+                    IdCita: null,
                     IdProgramacion: programacion.IdProgramacion,
                     Fecha: fechaInicio.format('YYYY-MM-DD'),
                     HoraInicio: fechaInicio.format('HH:mm'),
                     HoraFin: fechaInicio.add(15, 'minutes').format('HH:mm'),
-                    Cita: null,
+
+                    IdMedico: programacion.IdMedico,
+                    IdServicio: programacion.IdServicio,
+                    IdEspecialidad: programacion.IdEspecialidad,
                 })
             }
-            this.cupos = items
+            return items
         },
 
-        async getCitas(IdProgramacion) {
-            try {
-                this.loadingCitas = true
-
-                const params = {
-                    IdProgramacion: IdProgramacion,
-                }
-
-                const {data} = await axios.get('/externa/citas/buscar/citas', {params})
-                this.citas = data.data
-                this.ubicarCitasEnCupos()
-            } catch (error) {
-                this.$toast('error', 'Erro al consultar las citas del dia seleccionado')
-            } finally {
-                this.loadingCitas = false
-            }
-        },
-
-        ubicarCitasEnCupos() {
-            // console.log({
-            //     cupos: this.cupos,
-            //     citas: this.citas,
-            // })
-
-            this.cupos.forEach(cupo => {
-                cupo.Cita = this.citas.find(cita => cita.Fecha==cupo.Fecha && cita.HoraInicio==cupo.HoraInicio && cita.HoraFin==cupo.HoraFin) || null
+        ubicarCitasEnCupos(citas) {
+            this.items = this.items.map(item => {
+                // const cita = citas.find(cita => cita.Fecha==item.Fecha && cita.HoraInicio==item.HoraInicio && cita.HoraFin==item.HoraFin)
+                const cita = citas.find(cita => cita.Fecha==item.Fecha && cita.HoraInicio==item.HoraInicio)
+                return cita?? item
             })
         }
     }

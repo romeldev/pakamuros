@@ -109,9 +109,9 @@ export default {
         }
 
 
-        this.$nextTick(() => {
-            this.$refs.CitaCupos.generateCupos(programacionTmp)
-        })
+        // this.$nextTick(() => {
+        //     this.$refs.CitaCupos.generateCupos(programacionTmp)
+        // })
     },
 
     mounted() {
@@ -141,7 +141,7 @@ export default {
             // console.log('obtener programacion por fecha', dia)
             this.programacion = this.programaciones.find( x => (x.IdEspecialidad == this.form.IdEspecialidad && x.IdMedico == this.form.IdMedico && x.Fecha==dia.fecha) ) || null
 
-            this.$refs.CitaCupos.generateCupos(this.programacion)
+            // this.$refs.CitaCupos.generateCupos(this.programacion)
             this.$refs.CitaCupos.getCitas(this.programacion.IdProgramacion)
         },
 

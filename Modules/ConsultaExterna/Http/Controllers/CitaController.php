@@ -15,14 +15,14 @@ class CitaController extends Controller
 {
     public function store(CitaRequest $request)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
             $cita = (new Cita())->saveData($request);
-            // return new CitaResource($cita);
-            DB::commit();
-            return new CitaResource($cita);
+            // return new CitaShowResource($cita);
+            DB::connection('sigh')->commit();
+            return new CitaShowResource($cita);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
@@ -34,28 +34,28 @@ class CitaController extends Controller
 
     public function update(CitaRequest $request, Cita $cita)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
             $cita->saveData($request);
             // return new CitaResource($cita);
-            DB::commit();
+            DB::connection('sigh')->commit();
             return new CitaResource($cita);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
     public function destroy(Cita $cita)
     {
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $cita->deleteData();
             // return response()->json(['data' => $deleted]);
-            DB::commit();
+            DB::connection('sigh')->commit();
             return response()->json(['data' => $deleted]);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }

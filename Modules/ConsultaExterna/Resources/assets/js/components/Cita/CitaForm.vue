@@ -10,7 +10,7 @@
                 </v-btn>
             </v-card-title>
             <v-card-text>
-                <v-row class="mt-3">
+                <v-row>
                     <!-- Paciente -->
                     <v-col cols="12">
                         <v-card outlined>
@@ -30,12 +30,13 @@
                                     <v-col cols="12">
                                         {{ infoPaciente }}
                                     </v-col>
-                                    <v-col cols="12">
+                                    <!-- <v-col cols="12">
                                         <pre>{{form.Paciente.Filiacion }}</pre>
-                                    </v-col>
+                                    </v-col> -->
                                 </v-row>
                             </v-card-text>
                         </v-card>
+                        <error-message class="ml-3" :message="form.errors.get('IdPaciente')" />
                     </v-col>
 
                     <!-- ATENCIÓN -->
@@ -54,7 +55,7 @@
                                             v-model="form.IdTipoServicio"
                                             hide-details="auto"
                                             :error="form.errors.has('IdTipoServicio')"
-                                            :error-message="form.errors.get('IdTipoServicio')"
+                                            :error-messages="form.errors.get('IdTipoServicio')"
                                             disabled
                                         ></v-select>
                                     </v-col>
@@ -66,7 +67,7 @@
                                             v-model="form.IdOrigenAtencion"
                                             hide-details="auto"
                                             :error="form.errors.has('IdOrigenAtencion')"
-                                            :error-message="form.errors.get('IdOrigenAtencion')"
+                                            :error-messages="form.errors.get('IdOrigenAtencion')"
                                             @change="changeOrigenAtencion"
                                         ></v-select>
                                     </v-col>
@@ -77,7 +78,7 @@
                                             v-model="form.Medico"
                                             hide-details="auto"
                                             :error="form.errors.has('IdMedico')"
-                                            :error-message="form.errors.get('IdMedico')"
+                                            :error-messages="form.errors.get('IdMedico')"
                                             readonly
                                         ></v-text-field>
                                     </v-col>
@@ -88,7 +89,7 @@
                                             v-model="form.Servicio"
                                             hide-details="auto"
                                             :error="form.errors.has('IdServicio')"
-                                            :error-message="form.errors.get('IdServicio')"
+                                            :error-messages="form.errors.get('IdServicio')"
                                             readonly
                                         ></v-text-field>
                                     </v-col>
@@ -101,7 +102,7 @@
                                             v-model="form.Fecha"
                                             hide-details="auto"
                                             :error="form.errors.has('Fecha')"
-                                            :error-message="form.errors.get('Fecha')"
+                                            :error-messages="form.errors.get('Fecha')"
                                         ></v-text-field>
                                     </v-col>
                                     <!-- HoraInicial -->
@@ -112,7 +113,7 @@
                                             v-model="form.HoraInicio"
                                             hide-details="auto"
                                             :error="form.errors.has('HoraInicio')"
-                                            :error-message="form.errors.get('HoraInicio')"
+                                            :error-messages="form.errors.get('HoraInicio')"
                                         ></v-text-field>
                                     </v-col>
                                     <!-- HoraFin -->
@@ -123,7 +124,7 @@
                                             v-model="form.HoraFin"
                                             hide-details="auto"
                                             :error="form.errors.has('HoraFin')"
-                                            :error-message="form.errors.get('HoraFin')"
+                                            :error-messages="form.errors.get('HoraFin')"
                                         ></v-text-field>
                                     </v-col>
 
@@ -138,7 +139,7 @@
                                                     v-model="form.Edad"
                                                     hide-details="auto"
                                                     :error="form.errors.has('Edad')"
-                                                    :error-message="form.errors.get('Edad')"
+                                                    :error-messages="form.errors.get('Edad')"
                                                 ></v-text-field>
                                             </v-col>
                                             <v-col cols="6">
@@ -148,7 +149,7 @@
                                                     v-model="form.IdTipoEdad"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdTipoEdad')"
-                                                    :error-message="form.errors.get('IdTipoEdad')"
+                                                    :error-messages="form.errors.get('IdTipoEdad')"
                                                 ></v-select>
                                             </v-col>
                                         </v-row>
@@ -179,7 +180,7 @@
                                                     v-model="form.IdFuenteFinanciamiento"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdFuenteFinanciamiento')"
-                                                    :error-message="form.errors.get('IdFuenteFinanciamiento')"
+                                                    :error-messages="form.errors.get('IdFuenteFinanciamiento')"
                                                     @change="changeFuenteFinanciamiento"
                                                 ></v-select>
                                             </v-col>
@@ -191,7 +192,7 @@
                                                     v-model="form.IdTipoFinanciamiento"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdTipoFinanciamiento')"
-                                                    :error-message="form.errors.get('IdTipoFinanciamiento')"
+                                                    :error-messages="form.errors.get('IdTipoFinanciamiento')"
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdSiaSis -->
@@ -201,7 +202,7 @@
                                                     v-model="form.IdSiaSis"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdSiaSis')"
-                                                    :error-message="form.errors.get('IdSiaSis')"
+                                                    :error-messages="form.errors.get('IdSiaSis')"
                                                     disabled
                                                 ></v-text-field>
                                             </v-col>
@@ -213,7 +214,7 @@
                                                     v-model="form.CodigoPrestacional"
                                                     hide-details="auto"
                                                     :error="form.errors.has('CodigoPrestacional')"
-                                                    :error-message="form.errors.get('CodigoPrestacional')"
+                                                    :error-messages="form.errors.get('CodigoPrestacional')"
                                                     disabled
                                                 ></v-select>
                                             </v-col> -->
@@ -238,7 +239,7 @@
                                                     v-model="form.IdTipoReferenciaOrigen"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdTipoReferenciaOrigen')"
-                                                    :error-message="form.errors.get('IdTipoReferenciaOrigen')"
+                                                    :error-messages="form.errors.get('IdTipoReferenciaOrigen')"
                                                     :disabled="!enableReferencia"
                                                 ></v-select>
                                             </v-col>
@@ -249,7 +250,7 @@
                                                     v-model="form.NroReferenciaOrigen"
                                                     hide-details="auto"
                                                     :error="form.errors.has('NroReferenciaOrigen')"
-                                                    :error-message="form.errors.get('NroReferenciaOrigen')"
+                                                    :error-messages="form.errors.get('NroReferenciaOrigen')"
                                                     :disabled="!enableReferencia"
                                                 ></v-text-field>
                                             </v-col>
@@ -260,7 +261,7 @@
                                                     v-model="form.IdEstablecimientoOrigen"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdEstablecimientoOrigen')"
-                                                    :error-message="form.errors.get('IdEstablecimientoOrigen')"
+                                                    :error-messages="form.errors.get('IdEstablecimientoOrigen')"
                                                     :IdTipoReferencia="form.IdTipoReferenciaOrigen"
                                                     :disabled="!enableReferencia"
                                                 />
@@ -274,7 +275,7 @@
                                                     v-model="form.FechaReferencia"
                                                     hide-details="auto"
                                                     :error="form.errors.has('FechaReferencia')"
-                                                    :error-message="form.errors.get('FechaReferencia')"
+                                                    :error-messages="form.errors.get('FechaReferencia')"
                                                 ></v-text-field>
                                             </v-col>
                                         </v-row>
@@ -340,12 +341,12 @@ export default {
             loading: false,
 
             form: new Form({
-
+                IdCita: null,
                 IdAtencion: null,
                 IdTipoServicio: 1,
                 IdOrigenAtencion: null,
-                IdTipoFinanciamiento: null,
                 IdFuenteFinanciamiento: null,
+                IdTipoFinanciamiento: null,
 
                 IdTipoEdad: null,
                 Edad: null,
@@ -354,13 +355,11 @@ export default {
                 IdEstablecimientoOrigen: null,
                 NroReferenciaOrigen: null,
 
-
-
                 Fecha: null,
                 HoraInicio: null,
                 HoraFin: null,
                 IdPaciente: null,
-                IdEstadoCita: null,
+                IdEstadoCita: 1, // separada
                 IdMedico: null,
                 // IdEspecialidad: null,
                 IdServicio: null,
@@ -368,7 +367,7 @@ export default {
                 IdProducto: null,
                 // FechaSolicitud: null,
                 // HoraSolicitud: null,
-                EsCitaAdicional: null,
+                EsCitaAdicional: false,
                 FechaReferencia: null,
 
                 IdSiaSis: null,
@@ -407,7 +406,6 @@ export default {
     },
 
     mounted() {
-
         // const citaTmp = {
         //     "Fecha": "2023-08-16",
         //     "HoraInicio": "14:00",
@@ -419,30 +417,29 @@ export default {
         // }
         // this.open({action: 'create', item: citaTmp})
 
-
-        const citaTmp2 = {
-            "IdCita": 156252,
-            "Fecha": "2023-08-16",
-            "HoraInicio": "16:00",
-            "HoraFin": "16:15",
-            "IdPaciente": 37044,
-            "IdEstadoCita": 1,
-            "IdAtencion": 537807,
-            "IdMedico": 53,
-            "IdEspecialidad": 1,
-            "IdServicio": 37,
-            "IdProgramacion": 24395,
-            "IdProducto": 4584,
-            "FechaSolicitud": "2023-07-21T05:00:00.000000Z",
-            "HoraSolicitud": "07:45",
-            "EsCitaAdicional": "0",
-            "FechaReferencia": "",
-            "IdCuenta": 537807,
-            "TipoFinanciamiento": "SIS",
-            "NroHistoria": "35075",
-            "ApellidosNombres": "PASTOR ORDINOLA LEONEL GERONIMO"
-        }
-        this.open({action: 'edit', item: citaTmp2})
+        // const citaTmp2 = {
+        //     "IdCita": 156252,
+        //     "Fecha": "2023-08-16",
+        //     "HoraInicio": "16:00",
+        //     "HoraFin": "16:15",
+        //     "IdPaciente": 37044,
+        //     "IdEstadoCita": 1,
+        //     "IdAtencion": 537807,
+        //     "IdMedico": 53,
+        //     "IdEspecialidad": 1,
+        //     "IdServicio": 37,
+        //     "IdProgramacion": 24395,
+        //     "IdProducto": 4584,
+        //     "FechaSolicitud": "2023-07-21T05:00:00.000000Z",
+        //     "HoraSolicitud": "07:45",
+        //     "EsCitaAdicional": "0",
+        //     "FechaReferencia": "",
+        //     "IdCuenta": 537807,
+        //     "TipoFinanciamiento": "SIS",
+        //     "NroHistoria": "35075",
+        //     "ApellidosNombres": "PASTOR ORDINOLA LEONEL GERONIMO"
+        // }
+        // this.open({action: 'edit', item: citaTmp2})
 
     },
 
@@ -557,8 +554,6 @@ export default {
             // if(!this.loadedMeta) this.getMeta()
 
             if(action=='create') {
-                console.log('crear', item)
-
                 this.form.Fecha = item.Fecha
                 this.form.HoraInicio = item.HoraInicio
                 this.form.HoraFin = item.HoraFin
@@ -566,7 +561,6 @@ export default {
                 this.form.IdMedico = item.IdMedico
                 this.form.IdEspecialidad = item.IdEspecialidad
                 this.form.IdServicio = item.IdServicio
-
 
                 //obtener el medico
                 this.form.Medico = this.medicos.find(x => x.IdMedico == item.IdMedico)?.text || null
@@ -609,20 +603,20 @@ export default {
                 this.saving = true
                 this.form.clear()
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReceta}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdCita}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Cita Registrada!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Cita Actualizada!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'Cita Eliminada!')
-                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                    this.$emit('submited', {action: this.action, item: this.form.data() })
                 }
-                this.closeForm()
+                this.close()
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

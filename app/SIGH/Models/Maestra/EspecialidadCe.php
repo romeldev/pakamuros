@@ -3,7 +3,7 @@
 namespace App\SIGH\Models\Maestra;
 
 use App\Models\ModelSIGH;
-use App\SIGH\Models\Common\FactCatalogoServicio;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 
 class EspecialidadCe extends ModelSIGH {
 
@@ -33,7 +33,7 @@ class EspecialidadCe extends ModelSIGH {
 
     public function productoConsulta()
     {
-        return $this->belongsTo(FactCatalogoServicio::class, 'IdProductoConsulta', 'IdProducto')->withDefault();
+        return $this->belongsTo(CatalogoServicio::class, 'IdProductoConsulta', 'IdProducto')->withDefault();
     }
 
 }

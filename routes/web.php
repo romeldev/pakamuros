@@ -18,6 +18,9 @@ DB::listen(function($e){
 
 Route::get('/test', 'TestController@index');
 
+Route::view('fua', 'consultaexterna::fua');
+
+
 Route::get('/hola', function() {
     return 'hola desde romel';
 });
