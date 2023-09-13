@@ -19,7 +19,7 @@
       >
         <template v-slot:top>
           <v-toolbar flat>
-            <v-toolbar-title>Examenes</v-toolbar-title>
+            <v-toolbar-title>Exámenes</v-toolbar-title>
             <v-divider class="mx-4" inset vertical></v-divider>
             <v-spacer></v-spacer>
             <v-btn
@@ -182,7 +182,7 @@ export default {
           value: "IdExamenPlantilla",
         },
         { text: "CPT", value: "codigo" },
-        { text: "Descripcion", value: "Descripcion" },
+        { text: "Descripción", value: "Descripcion" },
         { text: "Estado", value: "Estado" },
         { text: "Area", value: "Nombre" },
         { text: "N° de items", value: "pruebas_count" },

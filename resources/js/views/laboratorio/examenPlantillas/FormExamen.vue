@@ -23,7 +23,7 @@
                   <v-text-field
                     dense
                     outline
-                    label="Codigo SIS"
+                    label="Código SIS"
                     :error-messages="errors.codigo"
                     v-model="form.codigo"
                   ></v-text-field>
@@ -42,7 +42,7 @@
                     id="aut_check"
                     v-model="form.automatico"
                   />
-                  <label for="aut_check"> <strong>RESUL.AUTOMATICO</strong> </label>
+                  <label for="aut_check"> <strong>RESUL.AUTOMÁTICO</strong> </label>
                 </v-col>
                 <v-col cols="6" sm="6" md="6" class="pt-0">
                   <input
@@ -119,7 +119,7 @@
           </v-container>
         </v-card-text>
         <v-card-actions class="py-0 my-0 red--text"
-          >*Examens registrados similares:
+          >*Exámenes registrados similares:
         </v-card-actions>
         <v-card-actions class="py-0 my-0"
           ><ul>

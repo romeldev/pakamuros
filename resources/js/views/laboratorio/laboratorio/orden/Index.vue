@@ -9,7 +9,7 @@
                                 :items="tiposBusquedasOrd" item-value="id" item-text="value" persistent-hint></v-select>
                         </div>
                         <v-text-field class="my-0 py-0" style="width: 25rem !important" v-model="search.parametro"
-                            label="Parametro busqueda de paciente" outlined dense hide-details
+                            label="Parámetro búsqueda de paciente" outlined dense hide-details
                             v-on:keyup.enter="searchOrdenes"></v-text-field>
                         <div style="width: 130px !important">
                             <v-select outlined dense hide-details :dark="search.estado === 'Incompleto'"

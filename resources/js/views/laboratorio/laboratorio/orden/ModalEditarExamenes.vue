@@ -5,8 +5,8 @@
         <v-card-text>
           <v-row justify="center">
             <v-col class="text-center">
-              Examenes disponibles
-              <v-icon>mdi-arrow-right-bold-outline</v-icon> Examenes Actuales
+              Exámenes disponibles
+              <v-icon>mdi-arrow-right-bold-outline</v-icon> Exámenes Actuales
             </v-col>
           </v-row>
           <v-row>
@@ -263,7 +263,7 @@ export default {
       } else {
         Toast.fire({
           icon: "warning",
-          title: "Los examenes validados no pueden ser eliminados",
+          title: "Los exámenes validados no pueden ser eliminados",
         });
       }
     },

@@ -49,7 +49,7 @@
                     <v-col cols="auto" class="py-0 grey--text">
                       <div class="d-flex flex-row">
                         <div class="p-2 small">
-                          Buscar automaticamente Ordenes previas 24hrs del
+                          Buscar automáticamente Ordenes previas 24hrs del
                           paciente seleccionado?
                         </div>
                         <div class="p-2">

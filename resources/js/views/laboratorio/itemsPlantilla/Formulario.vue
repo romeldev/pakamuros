@@ -13,14 +13,14 @@
                   <v-text-field
                     :error-messages="errors.Descripcion"
                     v-model="editedItem.Descripcion"
-                    label="Descripcion."
+                    label="Descripción"
                   ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6" md="6" class="py-0">
                   <v-text-field
                     :error-messages="errors.Metodo"
                     v-model="editedItem.Metodo"
-                    label="Metodo"
+                    label="Método"
                   ></v-text-field>
                 </v-col>
               </v-row>
@@ -68,7 +68,7 @@
                     :error-messages="errors.DatosCombo"
                     :disabled="editedItem.TipoCampo != 'combo'"
                     v-model="editedItem.DatosCombo"
-                    label="Opciones a mostrar (Cada opcion debe estar separada de una coma)"
+                    label="Opciones a mostrar (Cada opción debe estar separada de una coma)"
                   ></v-text-field>
                 </v-col>
               </v-row>
@@ -283,7 +283,7 @@ export default {
     formTitle() {
       return this.editedIndex === -1
         ? "Formulario Prueba"
-        : "Edicion de Prueba";
+        : "Edición de Prueba";
     },
     dialogState: {
       get() {
