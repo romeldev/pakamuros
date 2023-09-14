@@ -1,88 +1,74 @@
+
 <template>
     <v-card elevation="0">
-        <v-card-title>
-            <v-tabs next-icon="mdi-arrow-right-bold-box-outline" prev-icon="mdi-arrow-left-bold-box-outline" show-arrows
-                v-model="tab">
-                <v-tab href="#tab-1">
-                    INDENTIFICACIÓN
-                </v-tab>
-                <v-tab href="#tab-2">
-                    ATENCIONES
-                </v-tab>
-            </v-tabs>
-            <v-tabs-items v-model="tab">
-                <v-tab-item value="tab-1">
-                    <div style="width: 100vw; height: 100vh;">
-                        <iframe type="application/pdf" id="printf" name="printf" frameborder="0"
-                            :style="`overflow: hidden; height: 100%; width: 100%`" height="100%" width="100%"
-                            :src="url_formatted(ident)" eager>
-                        </iframe>
-                    </div>
-                </v-tab-item>
-                <v-tab-item value="tab-2">
-                    <v-card width="100vw">
-                        <v-card-title>
-                            <v-text-field v-model="search" append-icon="mdi-magnify" label="Buscador" single-line
-                                hide-details></v-text-field>
-                        </v-card-title>
-                        <v-data-table :headers="headers" :items="atenciones" :search="search">
-                            <template #item.actions="{ item }">
-                                <v-btn fab x-small outlined color="success" title="Visualizar" @click="openPDF(item)">
-                                    <v-icon x-small color="success"> mdi-eye </v-icon>
-                                </v-btn>
-                            </template>
-                        </v-data-table>
-                        <PDFDialog ref="pdfDialog"></PDFDialog>
-                    </v-card>
-                </v-tab-item>
-            </v-tabs-items>
-        </v-card-title>
+        <v-card-text>
+            <v-row dense no-gutters>
+                <v-col cols="12" sm="3" md="3" lg="3" xl="3">
+                    <HCIdentificacion ref="hcIdentRef" elevation="1"></HCIdentificacion>
+                </v-col>
+                <v-col cols="12" sm="9" md="9" lg="9" xl="9">
+                    <v-container fluid>
+                        <v-row>
+                            <v-col v-for="(opt, i) in options" :key="i" cols="6" sm="2" md="2" lg="2" xl="2">
+                                <v-hover v-slot="{ hover }">
+                                    <v-card hover>
+                                        <v-img :src="`/img/assets/${opt.icon}`" :alt="opt.text" class="image align-center justify-center"
+                                            height="100%" width="100%">
+                                            <v-card-title>
+                                                <div class="custom-title">
+                                                    {{ opt.text }}
+                                                </div>
+                                            </v-card-title>
+                                        </v-img>
+                                    </v-card>
+                                </v-hover>
+                            </v-col>
+                        </v-row>
+                    </v-container>
+                </v-col>
+            </v-row>
+        </v-card-text>
     </v-card>
 </template>
 
 <script>
+import HCIdentificacion from "@moduleArchivo/components/common/HCIdentificacion.vue";
 export default {
     props: {
-        apiUrl: {
-            type: String,
-            default: "/archivoclinico/repositorio/informatizado",
-        },
         id: {
-            type: String,
+            type: String / Number,
             default: null,
         },
     },
     data: () => ({
-        tab: 'tab-1',
-        search: null,
-        ident: new Object(),
-        atenciones: [],
-        headers: [
-            { text: 'Archivo', value: 'name' },
-            { text: 'F.Actualización', value: 'date', 'width': '15rem' },
-            { text: '', value: 'actions', sortable: false, "width": "5rem" },
+        options: [
+            { text: 'SOLICITUDES MEDICAS', icon: 'img-solicitudes.png', color: 'primary' },
+            { text: 'APOYO AL DIAGNOSTICO', icon: 'img-bioingenieria.png', color: 'primary' },
+            { text: 'APOYO AL TRATAMIENTO', icon: 'img-farmacia.png', color: 'primary' },
+            { text: 'OTROS DOCUMENTOS', icon: 'img-aglutinante.png', color: 'primary' },
         ]
     }),
+    components: {
+        HCIdentificacion,
+    },
     mounted() {
-        //next tick
-        this.getRecords(this.id);
-    },
-    methods: {
-        url_formatted(item) {
-            return this.apiUrl + "/stream?file_dir=" + item.dir;
-        },
-        getRecords(name_dir) {
-            axios.get(this.apiUrl + "/" + name_dir).then(({ data }) => {
-                this.ident = data.ident;
-                this.atenciones = data.data;
-            });
-        },
-        openPDF(item) {
-            let url = this.url_formatted(item);
-            this.$refs.pdfDialog.openForm(url);
-        },
-    },
+        this.$nextTick(() => {
+            this.$refs.hcIdentRef.getPaciente(this.id);
+        });
+    }
 }
 </script>
 
-<style></style>
+<style scoped>
+.v-card__text,
+.v-card__title {
+    word-break: normal;
+    padding: 0.2rem !important;
+    /* maybe !important  */
+}
+
+.custom-title {
+    background-color: rgba(255, 255, 255, 0.9);
+    font: 1.5rem;
+}
+</style>

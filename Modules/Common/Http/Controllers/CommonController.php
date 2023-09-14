@@ -393,4 +393,23 @@ class CommonController extends Controller
         // return view('common::fua');
         return $pdf->stream();
     }
+
+    private function getPacienteByDir(Request $request){
+        $param = $request->param;
+        $query = Paciente::query();
+        if (is_numeric($param)) {
+            $query->whereHas('atenciones', function ($q) use ($param) {
+                $q->where('IdCuentaAtencion', $param);
+            });
+        }else{
+            $parts = explode(' ', $request->param);
+            $hc = $parts[1];
+            $query->where('NroHistoriaClinica', $hc);
+        }
+        $paciente = $query->first();
+        if (!$paciente) {
+            throw new \Exception("No se encontró el paciente", 1);
+        }
+        return response()->json(new PacienteResource($paciente));
+    }
 }
