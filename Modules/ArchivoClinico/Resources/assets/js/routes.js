@@ -27,8 +27,18 @@ export default [
     },
     {
         path: "/spa/archivo/informatizado/:id",
-        name: "archivo.informatizado.id",
-        props: true,
-        component: require('@moduleArchivo/components/hcInformatizada/VisorRegistros').default,
+        component: require('@moduleArchivo/views/HCRegistroIndex').default,
+        children: [
+            {
+                path: "",
+                redirect: "registro",
+                name: "archivo.informatizado.index",
+            },
+            {
+                path: "registro",
+                name: "archivo.informatizado.registro",
+                component: require('@moduleArchivo/components/hcInformatizada/VisorRegistros').default,
+            },
+        ]
     },
 ];
