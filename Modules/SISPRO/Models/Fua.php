@@ -14,15 +14,17 @@ use Modules\SISPRO\Models\Maestra\CategoriaEess;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
 use Modules\SISPRO\Models\Maestra\Etnia;
 use Modules\SISPRO\Models\Maestra\Iiee;
+use Modules\SISPRO\Models\Maestra\ModalidadAtencion;
 use Modules\SISPRO\Models\Maestra\OrigenPersonal;
 use Modules\SISPRO\Models\Maestra\Servicio;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use Modules\SISPRO\Models\Maestra\TipoDocumento;
+use Modules\SISPRO\Traits\FuaBuilder;
 use Modules\SISPRO\Traits\FuaGenerateExcel;
 
 class Fua extends ModelSISPRO {
 
-    use FuaGenerateExcel;
+    use FuaGenerateExcel, FuaBuilder;
 
     protected $table = 'fuas';
 
@@ -31,6 +33,7 @@ class Fua extends ModelSISPRO {
     public $timestamps = false;
 
     protected $fillable = [
+        'IdAtencion',
         'IdPaquete',
 
         'IdEstado',
@@ -42,7 +45,6 @@ class Fua extends ModelSISPRO {
         'Lote',
         'Correlativo',
 
-        'IdCuentas',
         'IpressRenaes',
 
         // Colegio
@@ -111,6 +113,7 @@ class Fua extends ModelSISPRO {
     ];
 
     protected $casts = [
+        'IdAtencion' => 'integer',
         'IdPaquete' => 'integer',
         'IdServicio' => 'integer',
         'IdEstado' => 'integer',
@@ -138,7 +141,6 @@ class Fua extends ModelSISPRO {
         'FechaFallecimiento' => 'date',
 
         // Datos de la atencion
-        'IdCuentas' => 'array',
         'FechaAtencion' => 'datetime',
 
         // Concepto Prestacional
@@ -164,6 +166,21 @@ class Fua extends ModelSISPRO {
     public function getCodigoAttribute()
     {
         return $this->Anio . $this->Mes;
+    }
+
+    public function DestinoRefEstab()
+    {
+        return $this->belongsTo(Establecimiento::class, 'DestinoRefRenaes', 'Codigo')->withDefault();
+    }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function modalidadAtencion()
+    {
+        return $this->belongsTo(ModalidadAtencion::class, 'IdModalidadAtencion', 'IdModalidadAtencion')->withDefault();
     }
 
     public function digitador()
@@ -310,7 +327,7 @@ class Fua extends ModelSISPRO {
         $a = $this->adicional()->delete();
         $f = $this->delete();
 
-        $this->atenciones()->update(['IdFua' => null]);
+        // $this->atenciones()->update(['IdFua' => null]);
         // dd(compact('s', 'p', 'i', 'm', 'd', 'r', 'a', 'f'));
         return true;
     }
@@ -400,7 +417,7 @@ class Fua extends ModelSISPRO {
         $this->IdSiasis = $request->IdSiasis;
 
         // Datos de la atencion
-        $this->IdCuentas = $request->IdCuentas;
+        $this->IdAtencion = $request->IdAtencion;
         $this->FechaAtencion = $request->FechaAtencion;
         $this->CodigoUps = $request->CodigoUps;
         $this->CodigoAutorizacion = $request->CodigoAutorizacion;
@@ -442,8 +459,14 @@ class Fua extends ModelSISPRO {
 
         $this->save();
 
+
         $this->saveAdicional($request);
+
+
+
         $this->saveFuaResponsable($request->Responsable);
+
+
         $this->saveFuaDiagnosticos($request->Diagnosticos);
         $this->saveFuaMedicamentos($request->Medicamentos);
         $this->saveFuaInsumos($request->Insumos);
@@ -458,43 +481,15 @@ class Fua extends ModelSISPRO {
             'FuaProcedimientos.Producto',
         ]);
 
-
-        // Asociar el fua con las atenciones
-        foreach($this->IdCuentas as $IdCuenta){
-            $atencion = Atencion::findCuenta($IdCuenta);
-            $atencion->update(['IdFua' => $this->IdFua]);
-        }
-
+        // dd('fua', $this->toArray());
         return $this;
     }
 
-    public function saveFuaSmis($variables)
+    public function saveFuaSmis($data)
     {
-        $detalles = [];
-        foreach($variables as $variable => $resultado){
-            $codigo = explode('_', $variable)[1];
-
-            if($codigo && trim($resultado)){
-                if($codigo=='901301'){
-                    $parts = explode('/', $resultado);
-                    $detalles[] = new FuaSmi([
-                        'Codigo' => '901',
-                        'Resultado' => $parts[0]?? null,
-                    ]);
-                    $detalles[] = new FuaSmi([
-                        'Codigo' => '301',
-                        'Resultado' => $parts[1]?? null,
-                    ]);
-                }else{
-                    $detalles[] = new FuaSmi([
-                        'Codigo' => $codigo,
-                        'Resultado' => $resultado,
-                    ]);
-                }
-            }
-
-        }
-
+        $detalles = collect($data)->map(function($row){
+            return new FuaSmi($row);
+        });
         $this->FuaSmis()->delete();
         $this->FuaSmis()->saveMany($detalles);
     }

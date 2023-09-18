@@ -10,10 +10,11 @@ class ModalidadAtencion extends ModelSISPRO
 
     protected $primaryKey =  'IdModalidadAtencion';
 
+    const ATENCION_DIRECTA = 1;
+
     protected $fillable = [
         'Descripcion'
     ];
-
 
     public function scopeDisplaySelect($builder)
     {

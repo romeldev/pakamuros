@@ -115,6 +115,26 @@ class FuaController extends Controller
         ]);
     }
 
+    public function pdf(Fua $fua)
+    {
+        $view = view('sispro::fua.index', compact('fua'))->render();
+
+        if(request()->format=='html'){
+            return $view;
+        }
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '5mm');
+        $pdf->setOption('margin-left', '5mm');
+        $pdf->setOption('margin-right', '5mm');
+        $pdf->setOption('margin-bottom', '30mm');
+
+        $pdf->setOption('footer-html', view('sispro::fua.footer')->render());
+
+        $pdf->loadHTML($view);
+        return $pdf->inline("FUA-{$fua->NroFua}.pdf");
+    }
+
     public function buscarAtenciones(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -125,9 +145,12 @@ class FuaController extends Controller
         $data = Atencion::with([
             'ServicioIngreso',
             'Paciente',
+            'Fua',
         ])
         ->where('IdFuenteFinanciamiento', FuenteFinanciamiento::SIS)
-        // ->where('IdTipoServicio', $request->IdTipoServicio)
+        ->when($request->IdCuenta, function($q) use($request) {
+            return $q->where('IdCuentaAtencion', $request->IdCuenta);
+        })
         ->when($request->IdServicio, function($q) use($request) {
             return $q->where('IdServicioIngreso', $request->IdServicio);
         })
@@ -145,7 +168,15 @@ class FuaController extends Controller
 
     public function buildData(Request $request)
     {
-        $atencion = AtencionTmp::where('IdCuentaAtencion', $request->IdCuentas[0])
+        $fua = new Fua(['IdAtencion' => $request->IdAtencion]);
+        $fua->build();
+
+        return new FuaShowResource($fua);
+    }
+
+    public function buildData0(Request $request)
+    {
+        $atencion = AtencionTmp::where('IdAtencion', $request->IdAtencion)
         ->with([
             'RecetasFarm.Detalles.Item',
             'RecetasFarm.Detalles.Diagnostico',

@@ -1,0 +1,167 @@
+<template>
+    <v-card outlined>
+        <v-card-subtitle class="d-flex py-2">
+            <v-icon left>{{icon}}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+
+            <v-btn x-small color="primary" rounded @click="clickCrud()">
+                <v-icon left>mdi-plus</v-icon>
+                Nuevo
+            </v-btn>
+        </v-card-subtitle>
+
+        <v-card-text class="px-0 py-0">
+            <v-data-table dense
+                :headers="headers"
+                :items="items"
+                disable-sort
+                disable-filtering
+                disable-pagination
+                hide-default-footer
+                :loading="loading"
+            >
+                <template v-slot:[`item.FechaAtencion`]="{ item }" >
+                    {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
+                </template>
+                <template v-slot:[`item.FechaRegistro`]="{ item }" >
+                    {{ item.FechaRegistro | moment('DD/MM/YYYY HH:mm') }}
+                </template>
+
+                <template v-slot:[`item.Estado`]="{ item }" >
+                    <v-chip x-small dark
+                        :color="`#${item.Estado.Color}`"
+                    >{{item.Estado.Descripcion}}</v-chip>
+                </template>
+
+                <template v-slot:[`item.actions`]="{ item, index }" >
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small
+                                v-bind="attrs"
+                                v-on="on"
+                            >
+                                 <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list>
+                            <v-list-item @click="generaReporte(item)">
+                                <v-list-item-title>
+                                    <v-icon left>mdi-file</v-icon>
+                                    Reporte
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('show', item, index )">
+                                <v-list-item-title>
+                                    <v-icon left>mdi-file</v-icon>
+                                    Ver FUA
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('show', item, index )"  v-if="item.Estado==2">
+                                <v-list-item-title>
+                                    <v-icon left>mdi-lock-open-variant-outline</v-icon>
+                                    Abrir FUA
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('edit', item, index )">
+                                <v-list-item-title>
+                                    <v-icon left>mdi-pencil</v-icon>
+                                    Editar
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item, index )">
+                                <v-list-item-title class="error--text">
+                                    <v-icon left color="error">mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+
+                </template>
+            </v-data-table>
+        </v-card-text>
+    </v-card>
+</template>
+
+<script>
+export default {
+
+    data() {
+        return {
+            icon: 'mdi-file-multiple-outline',
+            title: 'REGISTRO DE FUAS',
+            loading: false,
+            apiResource: '/sis/fuas',
+
+            form: new Form({
+
+            }),
+
+            headers: [
+                { text: 'Id', value: 'IdFua' },
+                { text: 'Fecha', value: 'FechaAtencion' },
+                { text: 'Lote', value: 'Lote' },
+                { text: 'Correlativo', value: 'Correlativo' },
+                { text: 'Servicio', value: 'CodigoPrestacion' },
+                { text: 'Periodo', value: 'Periodo' },
+                { text: 'Mes', value: 'Mes' },
+                { text: 'Asegurado', value: 'Asegurado' },
+                { text: 'F.Creacion', value: 'FechaRegistro' },
+                { text: 'Digitador', value: 'Digitador' },
+                { text: 'Estado', value: 'Estado' },
+                { text: '', value: 'actions', width: 100, align: 'center' },
+            ],
+
+            items: [],
+        }
+    },
+
+    mounted() {
+        this.getData()
+    },
+
+    methods: {
+        clickCrud(action='create', item=null, index=null) {
+            this.$emit('click:crud', { action, item, index })
+        },
+
+        updateItem({action, item, index}){
+            if(action=='create'){
+                this.items.unshift(item)
+            } else if(action=='delete'){
+                const foundIndex = this.items.findIndex(x => x.IdFua == item.IdFua)
+                this.items.splice(foundIndex, 1)
+            } else if(action=='edit'){
+                const foundIndex = this.items.findIndex(x => x.IdFua == item.IdFua)
+                this.items.splice(foundIndex, 1, item)
+            }
+        },
+
+        async getData() {
+            try {
+                this.loading = true
+                const params = {
+
+                }
+                const {data} = await this.form.get(`${this.apiResource}`, {params})
+                this.items = data.data
+                this.loading = true
+            } catch (error) {
+                console.log(error)
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        },
+
+        generaReporte(item) {
+            window.open(`/sis/fuas/${item.IdFua}/pdf`,'_blank');
+        },
+    }
+}
+</script>
+
+<style>
+
+</style>

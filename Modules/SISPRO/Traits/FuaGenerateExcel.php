@@ -36,10 +36,6 @@ trait FuaGenerateExcel
 
         $hoja1 = $spreadsheet->getSheet(0);
 
-        $IdCuenta = $this->IdCuentas[0]?? null;
-
-        $hoja1->setCellValue('NroCuenta', $IdCuenta);
-
         $hoja1->setCellValue('FuaDisa', $this->FuaDisa);
         $hoja1->setCellValue('FuaLote', $this->FuaLote);
         $hoja1->setCellValue('FuaNumero', $this->FuaNumero);

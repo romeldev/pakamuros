@@ -5,6 +5,7 @@ namespace Modules\SISPRO\Models;
 use App\Models\ModelSISPRO;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Modules\SISPRO\Models\Maestra\Diagnostico;
+use Modules\SISPRO\Models\Maestra\Insumo;
 
 class FuaInsumo extends ModelSISPRO {
 
@@ -30,9 +31,14 @@ class FuaInsumo extends ModelSISPRO {
         'IdFua' => 'integer',
     ];
 
+    // public function producto()
+    // {
+    //     return $this->belongsTo(CatalogoBienInsumo::class, 'Codigo', 'Codigo')->withDefault();
+    // }
+
     public function producto()
     {
-        return $this->belongsTo(CatalogoBienInsumo::class, 'Codigo', 'Codigo')->withDefault();
+        return $this->belongsTo(Insumo::class, 'Codigo', 'Codigo')->withDefault();
     }
 
     public function diagnostico()

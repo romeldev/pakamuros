@@ -16,15 +16,24 @@
                 :loading="loading"
                 height="150px"
             >
-                <template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
+                <template v-slot:[`item.Codigo`]="{ item, index }" >
+                    <input v-model="item.Codigo"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.Codigo`)
+                        }"
+                        :title="form.errors.get(`${formKey}.${index}.Codigo`)"
+                        :readonly="true"
+                    />
                 </template>
                 <template v-slot:[`item.CodigoDx`]="{ item, index }" >
                     <select v-model="item.CodigoDx"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`${formKey}.${index}.NumeroDx`)
+                            'input-invalid': form.errors.has(`${formKey}.${index}.CodigoDx`)
                         }"
+                        :title="form.errors.get(`${formKey}.${index}.CodigoDx`)"
+                        :readonly="true"
                     >
                         <option v-for="(item, key) in diagnosticos"
                             :key="key"
@@ -35,21 +44,25 @@
                         </option>
                     </select>
                 </template>
-                <template v-slot:[`item.NumeroDx`]="{ item, index }" >
-                    <select v-model="item.CodigoDx" disabled
+                <template v-slot:[`item.CantidadPrescrita`]="{ item, index }" >
+                    <input v-model="item.CantidadPrescrita"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`${formKey}.${index}.NumeroDx`)
+                            'input-invalid': form.errors.has(`${formKey}.${index}.CantidadPrescrita`)
                         }"
-                    >
-                        <option v-for="(item, key) in diagnosticos"
-                            :key="key"
-                            :value="item.CodigoDx"
-                            :title="item.Descripcion"
-                        >
-                            {{ item.NumeroDx }}
-                        </option>
-                    </select>
+                        :title="form.errors.get(`${formKey}.${index}.CantidadPrescrita`)"
+                        :readonly="true"
+                    />
+                </template>
+                <template v-slot:[`item.CantidadEntregada`]="{ item, index }" >
+                    <input v-model="item.CantidadEntregada"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.CantidadEntregada`)
+                        }"
+                        :title="form.errors.get(`${formKey}.${index}.CantidadEntregada`)"
+                        :readonly="true"
+                    />
                 </template>
             </v-data-table>
         </v-card-text>

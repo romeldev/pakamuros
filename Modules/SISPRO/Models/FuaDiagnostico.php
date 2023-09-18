@@ -51,6 +51,7 @@ class FuaDiagnostico extends ModelSISPRO {
     {
         return $this->belongsTo(DiagnosticoV::class, 'CodigoDx', 'CodigoSis');
     }
+
     public function diagnostico()
     {
         return $this->belongsTo(Diagnostico::class, 'CodigoDx', 'Codigo')->withDefault();

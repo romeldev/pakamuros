@@ -120,6 +120,21 @@ class Atencion extends ModelSIGH {
         'IdCuenta',
     ];
 
+    public function getIdCondicionMaternaSisAttribute()
+    {
+        switch($this->idCondicionMaterna)
+        {
+            case 1: // Gestante
+                return 1;
+            case 2: // Puerpera
+                return 2;
+            case 3: // Ninguna
+                return 0;
+            default:
+                return 0;
+        }
+    }
+
     public function getEdadTextAttribute()
     {
         $IdTipoEdad = $this->IdTipoEdad;
@@ -209,7 +224,7 @@ class Atencion extends ModelSIGH {
 
     public function fua()
     {
-        return $this->belongsTo(Fua::class, 'IdFua', 'IdFua')->withDefault();
+        return $this->hasOne(Fua::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function historiaEmergencia()
@@ -724,6 +739,17 @@ class Atencion extends ModelSIGH {
 
         if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION) {
             return null;
+        }
+    }
+
+    public function calIdDestinoAsegurado()
+    {
+        if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            return $this->DestinoAtencion->id_destinoAseguradoSIS;
+        }
+
+        if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            dd('calIdDestinoAsegurado - emergencia');
         }
     }
 

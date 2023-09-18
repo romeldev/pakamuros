@@ -5,6 +5,7 @@ namespace Modules\SISPRO\Models;
 use App\Models\ModelSISPRO;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Modules\SISPRO\Models\Maestra\Diagnostico;
+use Modules\SISPRO\Models\Maestra\Medicamento;
 
 class FuaMedicamento extends ModelSISPRO {
 
@@ -35,9 +36,13 @@ class FuaMedicamento extends ModelSISPRO {
         return $this->belongsTo(Diagnostico::class, 'CodigoDx', 'Codigo')->withDefault();
     }
 
+    // public function producto()
+    // {
+    //     return $this->belongsTo(CatalogoBienInsumo::class, 'Codigo', 'Codigo')->withDefault();
+    // }
     public function producto()
     {
-        return $this->belongsTo(CatalogoBienInsumo::class, 'Codigo', 'Codigo')->withDefault();
+        return $this->belongsTo(Medicamento::class, 'Codigo', 'Codigo')->withDefault();
     }
 
     public function getTrama2Attribute()

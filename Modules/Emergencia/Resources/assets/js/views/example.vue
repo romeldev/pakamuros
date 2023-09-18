@@ -1,10 +1,22 @@
 <template>
-    <h1>example</h1>
+    <div>
+        
+
+        <FuaForm ref="FuaForm" />
+    </div>
 </template>
 
 <script>
-export default {
 
+import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
+export default {
+    components: {
+        FuaForm,
+    },
+
+    mounted() {
+        // this.$refs.FuaForm.open({action: 'create', item: { IdAtencion: '362954' }})
+    }
 }
 </script>
 

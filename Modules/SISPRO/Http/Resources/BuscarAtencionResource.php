@@ -19,7 +19,7 @@ class BuscarAtencionResource extends JsonResource
             'IdCuenta' => $this->IdCuenta,
             'FechaAtencion' => $this->FechaHoraIngreso,
             'IdServicioIngreso' => $this->IdServicioIngreso,
-            'IdFua' => $this->IdFua,
+            'IdFua' => $this->Fua->IdFua,
 
             //relaciones
             'ServicioIngreso' => $this->ServicioIngreso->Nombre,

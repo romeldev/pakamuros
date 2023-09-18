@@ -16,12 +16,14 @@ class FuaShowResource extends JsonResource
     {
         return [
             'IdFua' => $this->IdFua,
+            'IdEstado' => $this->IdEstado,
             'Estado' => $this->Estado,
             'FuaDisa' => $this->FuaDisa,
             'Lote' => $this->Lote,
             'Correlativo' => $this->Correlativo,
 
-            'IdCuentas' => $this->IdCuentas,
+            'IdAtencion' => $this->IdAtencion,
+            'IdCuenta' => $this->Atencion->IdCuenta,
             'IpressRenaes' => $this->IpressRenaes,
             'IpressNombre' => $this->Ipress->Nombre,
 
@@ -153,7 +155,7 @@ class FuaShowResource extends JsonResource
             ],
 
 
-            'Smis' => $this->buidlSmiVariables($this->FuaSmis),
+            'Smis' => $this->FuaSmis,
         ];
     }
 

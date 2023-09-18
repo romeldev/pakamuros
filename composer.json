@@ -35,6 +35,7 @@
         "mpdf/mpdf": "^8.0",
         "nwidart/laravel-modules": "^8.2",
         "phpoffice/phpexcel": "^1.8",
+        "phpoffice/phpword": "^1.1",
         "phpseclib/phpseclib": "^3.0",
         "pusher/pusher-php-server": "^4.1",
         "react/dns": "^1.4",

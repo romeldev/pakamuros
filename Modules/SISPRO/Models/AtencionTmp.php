@@ -178,7 +178,7 @@ class AtencionTmp extends Atencion {
 
         $fua = new Fua();
 
-        $fua->Estado = EstadoFua::ABIERTO;
+        $fua->IdEstado = EstadoFua::ABIERTO;
         $fua->FuaDisa = $fua->FuaDisa;
         $fua->FuaLote = $fua->FuaLote;
         $fua->FuaNumero = 'AUTO';
@@ -218,7 +218,6 @@ class AtencionTmp extends Atencion {
         $fua->AfiliacionNroFormato = $this->DatosAdicionales->sisFiliacion->AfiliacionNroFormato;
         $fua->IdSiasis = $this->DatosAdicionales->sisFiliacion->idSiasis;
         // Datos de la atencion
-        $fua->IdCuentas = request()->IdCuentas;
 
         $fua->FechaAtencion = $this->FechaHoraIngreso->format('Y-m-d\TH:i');
         $fua->CodigoUps = $this->ServicioIngreso->codigoServicioRenaes;

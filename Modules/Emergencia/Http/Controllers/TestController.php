@@ -11,6 +11,7 @@ use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\RecetaDetalleFarm;
+use App\SIGH\Models\Common\RecetaDetalleServ;
 use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Common\Servicio;
@@ -44,13 +45,122 @@ use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
 use Modules\SISPRO\Models\GeneradorPaquete;
 use Modules\SISPRO\Models\GeneradorTrama;
+use Modules\SISPRO\Models\Maestra\Cpms;
+use Modules\SISPRO\Models\Maestra\Cpt;
 use Modules\SISPRO\Models\Maestra\DiccionarioTrama;
 use Modules\SISPRO\Models\Maestra\EstadoEnvio;
 use Modules\SISPRO\Models\Maestra\EstadoPaquete;
 use Modules\SISPRO\Models\Paquete;
 
+use PhpOffice\PhpWord\TemplateProcessor;
+
 class TestController extends Controller
 {
+
+
+
+    public function index(Request $request)
+    {
+        // $data = Atencion::where('IdTipoServicio', 1)
+        // ->whereHas('RecetasFarm', function($q){
+        //     return $q->whereHas('Items', function($q){
+        //         return $q->where('TipoProducto', 1); //insumo
+        //     });
+        // })
+        // //que tengas mas de 5 RecetasServ
+        // ->whereHas('RecetasServ', function($q){
+        //     return $q->whereHas('Items', function($q){
+        //         return $q->where('TipoProducto', 0); //medicamento
+        //     });
+        // })
+        // ->limit(10)
+        // ->get()
+        // ;
+
+        // dd($data->toArray());
+
+
+        // $this->generateWordDocument($request);
+    }
+
+    public function fillPdf()
+    {
+        // Cargar el PDF base
+        $pdf = new PDF();
+        $pdf->setSourceFile(public_path('plantilla.pdf')); // Reemplaza 'plantilla.pdf' con tu PDF base
+        $tplIdx = $pdf->importPage(1);
+        $pdf->AddPage();
+
+        // Agregar un campo de texto rellenable
+        $pdf->SetFont('helvetica', '', 12);
+        $pdf->SetFillColor(255, 255, 255);
+        $pdf->SetXY(50, 50); // Posición del campo de texto
+        $pdf->Cell(100, 10, 'Nombre:', 0, 0, 'L', 1); // Etiqueta
+        $pdf->TextField('nombre', 80, 8, array('border' => 1), array('v' => 'John Doe')); // Campo de texto
+
+        // Puedes agregar más campos de la misma manera
+
+        // Generar el PDF
+        return $pdf->Output('formulario.pdf');
+    }
+
+    public function contrasteCatServWithCptCpms()
+    {
+        $detalles = RecetaDetalleServ::whereHas('Receta.Atencion', function($q){
+            return $q->where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
+                ->where('IdFuenteFinanciamiento', FuenteFinanciamiento::SIS)
+                ;
+        })->with('Item')->get();
+
+        $codigos = $detalles->pluck('Item.Codigo')->unique();
+
+        // dd($codigos);
+
+        $servicios = CatalogoServicio::whereIn('Codigo', $codigos)->get();
+        $cpts = Cpt::whereIn('Codigo', $codigos)->get();
+        $cpms = Cpms::whereIn('Codigo', $codigos)->get();
+
+        echo "<table border='1'>";
+        echo "<tr>";
+        echo "<th>CODIGO</th>";
+        echo "<th>PRODUCTO</th>";
+        echo "<th>CPT</th>";
+        echo "<th>CPMS</th>";
+        echo "</tr>";
+
+        foreach ($servicios as $servicio) {
+
+            $cpm = $cpms->where('Codigo', $servicio->Codigo)->first();
+            $cpt = $cpts->where('Codigo', $servicio->Codigo)->first();
+            echo "<tr>";
+            echo "<td>".$servicio->Codigo."</td>";
+            echo "<td>".$servicio->Nombre."</td>";
+            echo "<td>".($cpt? $cpt->Descripcion: null)."</td>";
+            echo "<td>".($cpm? $cpm->Descripcion: null)."</td>";
+            echo "</tr>";
+        }
+
+        echo "</table>";
+    }
+
+    public function generateWordDocument(Request $request)
+    {
+        // Carga la plantilla
+        $template = new TemplateProcessor('C:/Users/ADMINISTRADOR/Documents/ROMEL/documentos/Hola.docx');
+
+        // Reemplaza las variables en la plantilla
+        $template->setValue('cliente', 'Diaz Ramos, Romel');
+        $template->setValue('comentario', 'mi comentario');
+
+        // Genera un nombre único para el archivo
+        $filename = 'documento_' . time() . '.docx';
+
+        // Guarda el documento generado en la carpeta de almacenamiento público
+        $template->saveAs(storage_path('app/public/' . $filename));
+
+        // Devuelve una respuesta para descargar el archivo
+        return response()->download(storage_path('app/public/' . $filename))->deleteFileAfterSend(true);
+    }
 
     public function convertirExcelToPdf()
     {
@@ -91,13 +201,6 @@ class TestController extends Controller
 
 
         dd('ok');
-    }
-
-    public function index(Request $request)
-    {
-        // $receta = RecetaFarm::find(44552);
-        // return view('common::reports.receta.medicamentos', compact('receta'));
-
     }
 
     public function reconstruirIdRecetaServEmergencia()

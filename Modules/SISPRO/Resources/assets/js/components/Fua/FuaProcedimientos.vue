@@ -16,8 +16,25 @@
                 :loading="loading"
                 height="300px"
             >
-                <template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
+                <template v-slot:[`item.Codigo`]="{ item, index }" >
+                    <input v-model="item.Codigo"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.Codigo`)
+                        }"
+                        :title="form.errors.get(`${formKey}.${index}.Codigo`)"
+                        :readonly="true"
+                    />
+                </template>
+                <template v-slot:[`item.CodigoCPMS`]="{ item, index }" >
+                    <input v-model="item.CodigoCPMS"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.CodigoCPMS`)
+                        }"
+                        :title="form.errors.get(`${formKey}.${index}.CodigoCPMS`)"
+                        :readonly="true"
+                    />
                 </template>
                 <template v-slot:[`item.CodigoDx`]="{ item, index }" >
                     <select v-model="item.CodigoDx"
@@ -25,6 +42,7 @@
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.NumeroDx`)
                         }"
+                        :readonly="true"
                     >
                         <option v-for="(item, key) in diagnosticos"
                             :key="key"
@@ -41,6 +59,7 @@
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
                         }"
+                        :readonly="false"
                     />
                 </template>
                 <template v-slot:[`item.CantidadEjecutada`]="{ item, index }" >
@@ -49,6 +68,8 @@
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.CantidadEjecutada`)
                         }"
+                        :title="form.errors.get(`${formKey}.${index}.CantidadEjecutada`)"
+                        :readonly="false"
                     />
                 </template>
             </v-data-table>
@@ -76,7 +97,7 @@ export default {
             headers: [
                 // { text: 'TIPO', value: 'Tipo' },
                 { text: 'CODIGO', value: 'Codigo' },
-                // { text: 'CPMS', value: 'CodigoCPMS' },
+                { text: 'CPMS', value: 'CodigoCPMS' },
                 { text: 'DESCRIPCION', value: 'Descripcion' },
                 { text: 'IND', value: 'CantidadPrescrita' },
                 { text: 'EJE', value: 'CantidadEjecutada', align: 'center', width: 80 },

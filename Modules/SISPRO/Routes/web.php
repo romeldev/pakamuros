@@ -20,6 +20,9 @@ Route::prefix('sis')->group(function() {
     Route::get('fuas/build/data', 'FuaController@buildData');
     Route::apiResource('fuas', 'FuaController');
 
+    Route::get('fuas/{fua}/pdf', 'FuaController@pdf');
+
+
     Route::get('fuas/listado/pendientes-envio', 'FuaController@listadoPendientesEnvio');
 
 

@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import RegistrosFua from '../components/RegistroFua/Index.vue'
+import RegistrosFua from '../components/Fua/Index.vue'
 
 export default {
     components: {

@@ -15,17 +15,15 @@ class CreateFuasTable extends Migration
     {
         Schema::connection('sispro')->create('fuas', function (Blueprint $table) {
             $table->id('IdFua');
+            $table->foreignId('IdAtencion');
             $table->foreignId('IdEstado')->constrained('m_estados_fua', 'IdEstado');
             $table->string('Anio');
             $table->string('Mes');
-
-            $table->foreignId('IdResumen')->nullable();
 
             $table->string('FuaDisa');
             $table->string('Lote');
             $table->string('Correlativo');
 
-            $table->json('IdCuentas')->nullable();
             $table->string('IpressRenaes');
 
             // Colegio

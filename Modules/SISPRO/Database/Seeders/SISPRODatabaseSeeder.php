@@ -50,6 +50,7 @@ class SISPRODatabaseSeeder extends Seeder
             MedicamentoTableSeeder::class,
 
             CptTableSeeder::class,
+            CpmsTableSeeder::class,
         ]);
     }
 }
