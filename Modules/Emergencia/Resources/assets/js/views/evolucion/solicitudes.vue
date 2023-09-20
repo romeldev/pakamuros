@@ -1,17 +1,22 @@
 <template>
-    <Recetas ref="Recetas"
-        :atencion="atencion"
-        :diagnosticos="diagnosticos"
-        :IdMedico="evolucion.IdMedico"
-        :IdServicio="evolucion.IdServicio"
 
-        :items="recetasServ"
-        :loading="loading"
 
-        :IdEvolucion="evolucion.IdEvolucion"
+    <div>
+        <Recetas ref="Recetas"
+            :atencion="atencion"
+            :diagnosticos="diagnosticos"
+            :IdMedico="evolucion.IdMedico"
+            :IdServicio="evolucion.IdServicio"
 
-        :readMode="!esEvolucionActual"
-    />
+            :items="recetasServ"
+            :loading="loading"
+
+            :IdEvolucion="evolucion.IdEvolucion"
+
+            :readMode="!esEvolucionActual"
+        />
+    </div>
+
 </template>
 
 <script>

@@ -14,6 +14,7 @@ use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\RecetaDetalleFarm;
 use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Common\Servicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -63,10 +64,26 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+        // $receta = RecetaFarm::find(44552);
+        // return view('common::reports.receta.medicamentos', compact('receta'));
 
-        $receta = RecetaFarm::find(44552);
+    }
 
-        return view('common::reports.receta.medicamentos', compact('receta'));
+    public function reconstruirIdRecetaServEmergencia()
+    {
+        $recetas = RecetaServ::whereNotNull('IdEvolucion')
+        ->has('Evolucion')
+        ->get()
+        ;
+
+        foreach($recetas as $receta)
+        {
+            $receta->idServicioReceta = $receta->Evolucion->IdServicio;
+            // $receta->save();
+            // dd($receta->idServicioReceta, $receta->Evolucion->IdServicio);
+        }
+
+        dd('oki');
     }
 
     public function mostrarExcel()

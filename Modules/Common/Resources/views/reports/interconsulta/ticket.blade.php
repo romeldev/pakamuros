@@ -75,6 +75,13 @@
         </td>
     </tr>
 
+    <tr>
+        <td colspan="2" class="text-resumen">
+            <b>Resumen: </b> <br>
+            <span>{{ $interconsulta->Resumen }}</span>
+        </td>
+    </tr>
+
     <tfoot>
         <tr>
             <td colspan="2" class="text-center">
@@ -89,3 +96,11 @@
     </tfoot>
 </table>
 @endsection
+
+
+<style>
+    .text-resumen {
+        /* jutificar texto */
+        text-align: justify;
+    }
+</style>

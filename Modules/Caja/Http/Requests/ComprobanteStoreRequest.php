@@ -3,6 +3,7 @@
 namespace Modules\Caja\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Caja\Models\FactIdenDoc;
 
 class  ComprobanteStoreRequest extends FormRequest
 {
@@ -13,6 +14,29 @@ class  ComprobanteStoreRequest extends FormRequest
      */
     public function rules()
     {
+        $ruleDocRecep = "required";
+        $tipoComprobante = $this->get('IdTipoComprobante');
+        $facDocs = FactIdenDoc::get();
+        $callValDoc = function($docId) use ($facDocs){
+            $ruleDocRecep = "required";
+            $facDoc = $facDocs->where('id', $docId)->first();
+            if ($facDoc->type != 'text') {
+                $ruleDocRecep .= "|numeric";
+            }
+            if ($facDoc->exact_length) {
+                $ruleDocRecep .= "|digits:" . $facDoc->length;
+            }else{
+                $ruleDocRecep .= "|max:" . $facDoc->length;
+            }
+            return $ruleDocRecep;
+        };
+
+        if ($tipoComprobante == 2){
+            $ruleDocRecep .= "|numeric|digits:11";
+        }else{
+            $ruleDocRecep = $callValDoc($this->get('fact_doc_id_receptor'));
+        }
+
         return [
             "NroSerie"              => "required",
             "NroComprobante"        => "required",
@@ -46,7 +70,7 @@ class  ComprobanteStoreRequest extends FormRequest
             "detalles"              => "array",
             //DATOS ADICIONALES
             "fact_doc_id_receptor"  => "required",
-            "nro_doc_receptor"      => "required",
+            "nro_doc_receptor"      => $ruleDocRecep,
             "razon_social_receptor" => "required",
         ];
     }
@@ -64,9 +88,10 @@ class  ComprobanteStoreRequest extends FormRequest
     public function attributes()
     {
         return [
-            'caja_id'       => 'Caja',
-            'turno_id'      => 'Turno',
-            'RUC'           => 'N°Documento',
+            'caja_id'           => 'Caja',
+            'turno_id'          => 'Turno',
+            'RUC'               => 'N°Documento',
+            'nro_doc_receptor'  => 'N°Documento',
         ];
     }
 }
