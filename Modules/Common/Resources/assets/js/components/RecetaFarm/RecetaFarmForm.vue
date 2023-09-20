@@ -7,7 +7,7 @@
 
                 <BuscadorServMed class="ml-3"
                     :TienePaquetes="true"
-                    :IdFarmacia="211"
+                    :IdFarmacia="IdFarmacia"
                     :IdPuntoCarga="this.form.IdPuntoCarga"
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     @click:row="handleBuscar"
@@ -238,7 +238,7 @@
                 </table>
             </v-card-text>
             <v-card-actions>
-                <v-btn
+                <!-- <v-btn
                     @click="$emit('generaTicket', form.data())"
                     v-if="form.IdReceta"
                     text
@@ -246,7 +246,7 @@
                 >
                     <v-icon left>mdi-receipt</v-icon>
                     Ticket
-                </v-btn>
+                </v-btn> -->
                 <v-btn
                     @click="$emit('generaPrescripcion', form.data())"
                     v-if="form.IdReceta"
@@ -297,6 +297,7 @@ export default {
     props: {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
+        IdFarmacia: { type: Number },
     },
 
     data() {

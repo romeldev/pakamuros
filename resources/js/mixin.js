@@ -3,6 +3,18 @@ import Vue from "vue"
 const mixin = {
     methods: {
 
+        $canItem(clave, accion) {
+            const ObPermissions = this.$store.getters['GET_ITEMS']
+            var _return = false;
+            for (var i = 0; i < ObPermissions.length; i++) {
+                if (ObPermissions[i].ClaveItem === clave && ObPermissions[i][accion]) {
+                    _return = true;
+                    break;
+                }
+            }
+            return _return;
+        },
+
         $beforeDate(value) {
             let fechaAnterior = this.$moment()
             let fechaLimite = this.$moment(value)

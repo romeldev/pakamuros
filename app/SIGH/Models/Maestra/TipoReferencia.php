@@ -10,6 +10,10 @@ class TipoReferencia extends ModelSIGH {
 
     protected $primaryKey = 'IdTipoReferencia';
 
+    const MINSA = 1;
+
+    const NO_MINSA = 2;
+
     protected $fillable = [
         'Descripcion'
     ];

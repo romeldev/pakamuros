@@ -20,7 +20,8 @@ class Especialidad extends ModelSIGH {
     ];
 
     protected $casts = [
-        'IdEspecialidad' => 'integer'
+        'IdEspecialidad' => 'integer',
+        'IdDepartamento' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -31,6 +32,11 @@ class Especialidad extends ModelSIGH {
                 'text'  => $item->Nombre,
             ];
         });
+    }
+
+    public function especialidadCe()
+    {
+        return $this->hasOne(EspecialidadCe::class, 'IdEspecialidad', 'IdEspecialidad');
     }
 
     public function medicos()
@@ -45,6 +51,10 @@ class Especialidad extends ModelSIGH {
 
     public function programacionesMedicas()
     {
+        return $this->hasMany(ProgramacionMedica::class, 'IdEspecialidad', 'IdEspecialidad');
+    }
+
+    public function programaciones() {
         return $this->hasMany(ProgramacionMedica::class, 'IdEspecialidad', 'IdEspecialidad');
     }
 }

@@ -14,6 +14,7 @@
 Route::prefix('common')->group(function() {
     Route::get('/', 'CommonController@index');
 
+
     Route::post('/terminal', 'TerminalController@index');
 
     // RECETAS FARMACIA
@@ -35,4 +36,20 @@ Route::prefix('common')->group(function() {
     Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
     Route::get('/interconsultas/especialidades/programadas', 'InterconsultaController@especialidadesProgramadas');
     Route::get('/interconsultas/{interconsulta}/info', 'InterconsultaController@info');
+
+
+    Route::apiResource('solicitudes-procedimientos', 'SolicitudProcedimientoController')
+        ->parameters(['solicitudes-procedimientos' => 'solicitudProcedimiento']);
+
+
+    Route::get('/select/establecimientos', 'SelectController@establecimientos');
+    Route::get('/select/procedimientos', 'SelectController@procedimientos');
+
+
+    Route::prefix('seguridad')->group(function() {
+
+        Route::apiResource('roles', 'RolController')->parameters(['roles' => 'rol']);
+        Route::apiResource('empleados', 'EmpleadoController')->parameters(['empleados' => 'empleado']);
+
+    });
 });

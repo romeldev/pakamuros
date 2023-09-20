@@ -21,7 +21,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Fecha')"
                         :error-messages="form.errors.get('Fecha')"
-                        @change="getData()"
+                        @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
 
@@ -47,7 +47,7 @@
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
                         :error-messages="form.errors.get('BuscarTexto')"
-                        @search="getData()"
+                        @keyup.enter="getData()"
                         class="input-prepend"
                     >
                         <template #prepend>
@@ -177,7 +177,6 @@ export default {
                 page: 1,
                 itemsPerPage: 10,
             },
-            totalItems: 0,
         }
     },
 
@@ -219,7 +218,7 @@ export default {
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
-                this.pageCount = data.meta.last_page
+                this.pageCount = data.data.length==0? 0: data.meta.last_page
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

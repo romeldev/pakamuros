@@ -11,6 +11,7 @@
         :IdEvolucion="evolucion.IdEvolucion"
 
         :readMode="!esEvolucionActual"
+        :IdFarmacia="211"
     />
 </template>
 

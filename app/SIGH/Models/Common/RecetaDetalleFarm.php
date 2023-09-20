@@ -63,6 +63,11 @@ class RecetaDetalleFarm extends RecetaDetalle {
             $indicacion = $item->Denominacion;
             $indicacion .= " en dosis de {$this->DosisUnitaria} {$this->UnidadMedida}";
             $indicacion .= " {$frecuencia}";
+
+            if($this->IdViaAdministracion){
+                $indicacion .= ", vía {$this->Via->Descripcion}";
+            }
+
             if($this->DuracionTratamiento){
                 $indicacion .= " por {$this->DuracionTratamiento}";
             }

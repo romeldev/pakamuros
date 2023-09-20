@@ -3,12 +3,15 @@
 namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
+use App\Traits\HasCompositePrimaryKey;
 
 class ServicioPago extends ModelSIGH {
 
+    use HasCompositePrimaryKey;
+
     protected $table = 'FacturacionServicioPagos';
 
-    protected $primaryKey = null;
+    protected $primaryKey = ['idOrdenPago', 'idProducto'];
 
     public $incrementing = false;
 

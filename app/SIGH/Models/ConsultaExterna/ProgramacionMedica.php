@@ -76,4 +76,5 @@ class ProgramacionMedica extends ModelSIGH {
     {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
     }
+    
 }

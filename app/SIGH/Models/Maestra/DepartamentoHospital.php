@@ -23,4 +23,9 @@ class DepartamentoHospital extends ModelSIGH {
             ];
         });
     }
+
+    public function especialidades()
+    {
+        return $this->hasMany(Especialidad::class, 'IdDepartamento', 'IdDepartamento');
+    }
 }

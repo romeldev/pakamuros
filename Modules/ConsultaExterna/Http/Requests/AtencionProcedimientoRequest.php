@@ -1,0 +1,45 @@
+<?php
+
+namespace Modules\ConsultaExterna\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class AtencionProcedimientoRequest extends FormRequest
+{
+    /**
+     * Determina si el usuario tiene autorización
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+
+    /**
+     *  Reglas de validación que se aplicaran al request
+     * @return array
+     */
+    public function rules()
+    {
+        $id = ($model = $this->route('atencionProcedimiento'))? $model->IdAtencionProcedimiento : 'NULL';
+
+        $rules = [
+            'IdAtencion' => 'required|integer',
+            'IdProducto' => "required|integer|unique:atenciones_procedimientos,IdProducto,$id,IdAtencionProcedimiento",
+            'IdDiagnostico' => "required|integer",
+            'CantidadSolicitada' => "required|integer|gt:0",
+            'CantidadEjecutada' => "required|integer|gt:0|lte:CantidadSolicitada",
+        ];
+
+        return $rules;
+    }
+
+    public function withValidator($validator)
+    {
+        if( !$validator->fails() ) {
+            $validator->after(function ($validator) {
+
+            });
+        }
+    }
+}
