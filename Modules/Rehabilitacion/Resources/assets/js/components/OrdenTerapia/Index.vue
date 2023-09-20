@@ -28,7 +28,7 @@ export default {
         IdMedico: { type: Number },
 
         items: { type: Array, default: () => [] },
-        loading: { type: Boolean, default: () => [] },
+        loading: { type: Boolean },
 
         Diagnosticos: { type: Array, default: () => [] },
     },

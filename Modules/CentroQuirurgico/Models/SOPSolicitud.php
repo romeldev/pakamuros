@@ -188,4 +188,9 @@ class SOPSolicitud extends Model
     public function estado(){
         return $this->belongsTo(SOPSEstado::class, 'estado_id');
     }
+
+    public function usuario()
+    {
+        return $this->belongsTo(User::class, 'usuario_id');
+    }
 }

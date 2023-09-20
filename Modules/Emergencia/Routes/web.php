@@ -4,9 +4,6 @@ Route::prefix('emergencia')->group(function() {
 
     Route::get('/common', 'CommonController@index');
 
-    Route::get('/test', 'TestController@index');
-
-
     Route::apiResource('/ingresos', 'IngresoController');
     Route::get('/ingresos/{ingreso}/ticket', 'IngresoController@ticket');
 

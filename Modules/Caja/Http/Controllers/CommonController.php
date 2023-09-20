@@ -294,9 +294,9 @@ class CommonController extends Controller
                     $person->number = $number;
                     $trn_name = $data->nombre_completo ?? $data->nombre_o_razon_social;
                     $person->name = str_replace(',', '', $trn_name);
-                    $person->department_id = $data->ubigeo[0];
-                    $person->province_id = $data->ubigeo[1];
-                    $person->district_id = $data->ubigeo[2];
+                    $person->department_id = $data->ubigeo[0] ?? 0;
+                    $person->province_id = $data->ubigeo[1] ?? 0;
+                    $person->district_id = $data->ubigeo[2] ?? 0;
                     $person->address = $data->direccion ?? "";
                     $person->full_address = $data->direccion_completa ?? "";
                     $person->condition = $data->condicion ?? 'HABIDO';

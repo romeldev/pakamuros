@@ -136,3 +136,14 @@ Object.defineProperty(Map.prototype, 'intoMap', {
         return this;
     }
 });
+
+Object.defineProperty(String.prototype, 'likeCondition', {
+    value: function (condition) {
+        var that = this;
+        that = that.replace(/\./g, '_');
+        condition = condition.replace(/\./g, '_');
+        const pattern = new RegExp('^' + condition.replace(/%/g, '.*?') + '$', 'i');
+        // const pattern = new RegExp('^' + condition.replace(/%/g, '.*').replace(/\./g, '\\.') + '$', 'i');
+        return pattern.test(that);
+    }
+});

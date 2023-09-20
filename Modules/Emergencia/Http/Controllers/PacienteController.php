@@ -31,7 +31,7 @@ class PacienteController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $query = Paciente::with(['historia', 'tipoNumeracion'])
+        $query = Paciente::with(['DocIdentidad', 'TipoNumeracion', 'Sexo'])
         ->when($request->NroDocumento, function ($query) use ($request) {
             return $query->where('NroDocumento', $request->NroDocumento);
         })

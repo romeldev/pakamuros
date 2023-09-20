@@ -19,4 +19,13 @@ class TipoEmpleado extends ModelSIGH {
         'tipoEmpleadoSEM',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdTipoEmpleado,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
 }

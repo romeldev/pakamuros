@@ -20,5 +20,6 @@
     "Rehabilitacion": true,
     "CreateRehTiposTerapiasTable": true,
     "ArchivoClinico": true,
+    "Facturacion": true,
     "SISPRO": true
 }

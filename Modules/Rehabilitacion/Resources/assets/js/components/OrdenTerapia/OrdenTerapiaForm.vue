@@ -37,6 +37,7 @@
                                     :error="form.errors.has('IdTerapia')"
                                     :error-messages="form.errors.get('IdTerapia')"
                                     :readonly="form.Procedimientos.length>0"
+                                    :loading="loadingMeta"
                                 ></v-select>
                             </v-col>
                             <!-- Frecuencia -->

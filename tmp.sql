@@ -1,0 +1,112 @@
+exec RolesPermisosXidEmpleado 4792
+go
+exec TiposFinanciamientoSegunFiltro 'esFuenteFinanciamiento=1'
+go
+exec CitasSeleccionarPorId 164227
+go
+exec PacientesSeleccionarPorId 101511
+go
+exec AtencionesSeleccionarPorId 546777
+go
+exec EspecialidadesSeleccionarPorMedico 5
+go
+exec MedicosSeleccionarPorId 5
+go
+exec EmpleadosSeleccionarPorId 1786
+go
+exec MedicosEspecialidadSeleccionarPorMedico 5
+go
+exec sp_reset_connection
+go
+exec FactCatalogoServiciosSeleccionarTipoConsulta 207
+go
+exec sp_reset_connection
+go
+exec FactCatalogoServiciosSeleccionarTipoConsulta 207
+go
+exec ServiciosSeleccionarConsultoriosPorEspecialidad 207
+go
+exec sp_reset_connection
+go
+exec TiposFinanciamientoSeleccionarPorId 2
+go
+exec SunasaPacientesHistoricosSeleccionarPorIdPaciente 101511
+go
+exec AtencionesDatosAdicionalesSeleccionarPorId 546777
+go
+exec sp_reset_connection
+go
+exec EstablecimientosSeleccionarPorId 150
+go
+exec sp_reset_connection
+go
+exec CentrosPobladosDevuelveDptoProvDistritoSegunIdCentroPoblado 0
+go
+exec sp_reset_connection
+go
+exec CentrosPobladosDevuelveDptoProvDistritoSegunIdCentroPoblado 0
+go
+exec sp_reset_connection
+go
+exec CentrosPobladosDevuelveDptoProvDistritoSegunIdCentroPoblado 0
+go
+exec sp_reset_connection
+go
+exec TiposNumeracionHistoriaSeleccionarTodos 
+go
+exec sp_reset_connection
+go
+exec HistoriasClinicasSeleccionarPorId 97383
+go
+exec sp_reset_connection
+go
+exec EmpleadosSeleccionarPorId 0
+go
+exec sp_reset_connection
+go
+exec PacientesDatosAdicionalesSeleccionarPorId 101511
+go
+exec SelecionarNroExpediente 546777
+go
+exec SeleccionarFechaReferencia 546777
+go
+exec sp_reset_connection
+go
+exec ServiciosFacturadosPorIdAtencion 546777
+go
+exec ParametrosObtenerCodigoDeDuplicadoCarnet 
+go
+exec ParametrosObtenerCodigoDeNuevoCarnet 
+go
+exec ParametrosObtenerCodigoDeFolder 
+go
+exec FacturacionCuentasAtencionSeleccionarPorId 546777
+go
+exec DevuelveEstadoActualDeEstadoCuenta 'idEstado=1'
+go
+exec FactOrdenServicioPagosPorIdAtencion 546777
+go
+exec AtencionesXidPaciente 101511
+go
+exec FacturacionCuentasAtencionSeleccionarPorIdPaciente 101511
+go
+exec HistoriasClinicasXIdPaciente 101511
+go
+exec sp_reset_connection
+go
+exec FacturacionPaquetesSeleccionarPorFiltro1 'dbo.FacturacionPaquetes.AtencionId=546777'
+go
+exec sp_reset_connection
+go
+exec ServiciosSeleccionarXidentificador 321
+go
+exec sp_reset_connection
+go
+exec AtencionesEpisodiosDetalleSeleccionarXpaciente 101511
+go
+exec AtencionesEpisodiosDetalleSeleccionarXpaciente 101511
+go
+exec ParametrosSeleccionarPorId 302
+go
+exec sp_reset_connection
+go

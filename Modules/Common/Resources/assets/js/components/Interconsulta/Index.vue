@@ -2,7 +2,6 @@
     <div>
         <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
-            :Diagnosticos="Diagnosticos"
         />
 
         <ResourceList ref="ResourceList"
@@ -44,8 +43,6 @@ export default {
         IdServicio: { type: Number },
         IdMedicoSolicitante: { type: Number },
         IdEspecialidadSolicitante: { type: Number },
-        Diagnosticos: { type: Array, default: () => [] },
-
         IdTipoServicio: { type: Number },
         IdEvolucion: { type: Number },
 

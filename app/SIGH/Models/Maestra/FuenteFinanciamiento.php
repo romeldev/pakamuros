@@ -27,6 +27,10 @@ class FuenteFinanciamiento extends ModelSIGH {
         'esActivo',
     ];
 
+    protected $casts = [
+        'IdTipoFinanciamiento' => 'integer'
+    ];
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

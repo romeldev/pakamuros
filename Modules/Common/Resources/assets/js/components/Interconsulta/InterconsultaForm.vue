@@ -135,10 +135,6 @@ export default {
         InterconsultaDiagnosticos,
     },
 
-    props: {
-        Diagnosticos: { type: Array, default: () => [] },
-    },
-
     data() {
         return {
             icon: 'mdi-handshake',

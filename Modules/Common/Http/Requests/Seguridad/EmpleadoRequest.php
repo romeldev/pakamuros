@@ -1,0 +1,53 @@
+<?php
+
+namespace Modules\Common\Http\Requests\Seguridad;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class EmpleadoRequest extends FormRequest
+{
+    /**
+     * Determina si el usuario tiene autorización
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+
+    /**
+     *  Reglas de validación que se aplicaran al request
+     * @return array
+     */
+    public function rules()
+    {
+        $id = ($model = $this->route('empleado'))? $model->IdEmpleado: 'NULL';
+
+        $rules = [
+            'IdTipoDocumento' => "required|integer",
+            'NroDocumento' => "required|unique:sigh.Empleados,DNI,$id,IdEmpleado,idTipoDocumento,$this->IdTipoDocumento",
+            'CodigoPlanilla' => "required|unique:sigh.Empleados,CodigoPlanilla,$id,IdEmpleado",
+            'ApellidoPaterno' => "required",
+            'ApellidoMaterno' => "required",
+            'Nombres' => "required",
+            'Telefono' => "nullable|digits_between:6,15",
+            'Correo' => "nullable|email",
+            'FechaNacimiento' => "required|date",
+            'IdTipoEmpleado' => "required|integer",
+            'IdCondicionTrabajo' => "required|integer",
+            'Usuario' => "required",
+        ];
+
+        if($this->EsMedico) {
+            $idMedico = $this->Medico['IdMedico']?? 'NULL';
+
+            $rules['Medico.Colegiatura'] = "required|unique:sigh.Medicos,Colegiatura,$idMedico,IdMedico";
+            $rules['Medico.Rne'] = "required|unique:sigh.Medicos,rne,$idMedico,IdMedico";
+            // $rules['Medico.LoteHis'] = "required";
+            $rules['Medico.IdColegioHis'] = "required";
+        }
+
+
+        return $rules;
+    }
+}

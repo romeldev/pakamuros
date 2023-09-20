@@ -1,0 +1,152 @@
+<template>
+    <v-card outlined>
+        <v-card-text>
+            <table width="100%" border="1">
+                <thead>
+                    <tr class="text-center">
+                        <th width="14.2%">Lunes</th>
+                        <th width="14.2%">Martes</th>
+                        <th width="14.2%">Miércoles</th>
+                        <th width="14.2%">Jueves</th>
+                        <th width="14.2%">Viernes</th>
+                        <th width="14.2%">Sábado</th>
+                        <th width="14.2%">Domingo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="semana in calendar" :key="semana.numero">
+                        <td v-for="dia in semana.dias" :key="`${semana.numero}-${dia.numero}`" height="48" class="text-center">
+
+                            <v-card tile v-if="dia.fecha!=null" height="100%" @click="onClick(dia)">
+                                {{  dia.fecha.split('-')[2] }}
+                                <br>
+                                <v-icon color="blue" v-if="dia.programacion">
+                                    mdi-clock-time-four-outline
+                                </v-icon>
+                            </v-card>
+                            <v-card tile v-else height="100%" color="grey lighten-2">
+                                <!-- X -->
+                            </v-card>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </v-card-text>
+    </v-card>
+</template>
+
+<script>
+export default {
+    props: {
+        periodo: {
+            type: String,
+            required: true
+        },
+        fechasProgramadas: {
+            type: Array,
+            default: () => []
+        },
+    },
+
+    data() {
+        return {
+            calendar: []
+        }
+    },
+
+    watch: {
+        periodo: {
+            handler: function (value) {
+                this.buildStruct()
+                this.setDates()
+            },
+            immediate: true
+        },
+
+        fechasProgramadas: {
+            handler: function (value) {
+                this.calendar.forEach(semana => {
+                    semana.dias.forEach(dia => {
+                        dia.programacion = value.includes(dia.fecha)
+                    })
+                })
+            },
+            immediate: true
+        },
+    },
+
+    methods: {
+
+        calendarItem(semana, dia) {
+            return this.calendar.find(x => x.dia==dia && x.semana==semana)
+        },
+
+        onClick(data) {
+            console.log(data)
+            this.$emit('click', data)
+        },
+
+        getNumeroDia(value) {
+            // 0: Domingo
+            // 1: Lunes
+            // 2: Martes
+            // 3: Miercoles
+            // 4: Jueves
+            // 5: Viernes
+            // 6: Sabado
+            if(value==0) return 7
+            return value
+        },
+
+        buildStruct() {
+            this.calendar = []
+            for (let semana = 1; semana <= 6; semana++) {
+                let dias = []
+                for (let dia = 1; dia <= 7; dia++) {
+                    dias.push({
+                        semana: semana,
+                        numero: dia,
+                        fecha: null,
+                        programacion: false,
+                    })
+                }
+                this.calendar.push({
+                    numero: semana,
+                    dias: dias,
+                })
+            }
+        },
+
+        setDates() {
+            const momentPeriodo = this.$moment(this.periodo, 'YYYY-MM');
+            const diaInicial = this.getNumeroDia(momentPeriodo.startOf('month').day())
+            let dayCounter = 1
+
+            this.calendar.forEach(semana => {
+                semana.dias.forEach(dia => {
+                    if(semana.numero==1 && dia.numero<diaInicial) {
+                        dia.fecha = null
+                        dia.eventos = []
+                        return
+                    }else {
+                        if(dayCounter>momentPeriodo.daysInMonth()) {
+                            dia.fecha = null
+                            dia.eventos = []
+                            return
+                        }else {
+                            dia.fecha = this.$moment(`${this.periodo}-${dayCounter}`, 'YYYY-MM-DD').format('YYYY-MM-DD')
+                            dayCounter++
+                        }
+                    }
+                })
+            })
+        }
+    }
+
+
+}
+</script>
+
+<style>
+
+</style>

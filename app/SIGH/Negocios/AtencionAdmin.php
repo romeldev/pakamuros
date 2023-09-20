@@ -77,7 +77,6 @@ class AtencionAdmin extends Atencion {
         // 'Agregar estancia en el servicio (y cama si es requerido)
         $this->saveEstanciaIngreso();
 
-
         // Agregar Triaje (New)
         $this->saveTriaje();
         // dd('ok');

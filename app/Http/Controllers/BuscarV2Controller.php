@@ -7,12 +7,14 @@ use App\Http\Resources\Buscar\CatalogoMedicamentoResource;
 use App\Http\Resources\Buscar\CatalogoPaqueteMedicamentoResource;
 use App\Http\Resources\Buscar\CatalogoPaqueteResource;
 use App\Http\Resources\Buscar\CatalogoPaqueteServicioResource;
+use App\Http\Resources\Buscar\DiagnosticosResource;
 use App\Http\Resources\Buscar\EmpleadoMedicoResource;
 use App\Http\Resources\Buscar\EstablecimientoNoMinsaRequest;
 use App\Http\Resources\Buscar\EstablecimientoRequest;
 use App\Http\Resources\Buscar\IEOldResource;
 use App\Http\Resources\Buscar\IEResource;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
@@ -30,6 +32,19 @@ use Modules\SISPRO\Models\Maestra\Iiee;
 
 class BuscarV2Controller extends Controller
 {
+    public function diagnosticos(Request $request)
+    {
+        $data = Diagnostico::query()
+            ->where('CodigoCIE10', $request->search)
+            ->orWhere('Descripcion', 'like', "{$request->search}%")
+            ->orderBy('CodigoCIE10')
+            ->orderBy('Descripcion')
+            ->paginate($request->itemsPerPage?? 10);
+
+        return DiagnosticosResource::collection($data);
+    }
+
+
     public function medicos(Request $request) {
         $validator = Validator::make($request->all(), [
             'SearchBy' => 'required',

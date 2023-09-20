@@ -3,12 +3,13 @@ import VueRouter from "vue-router";
 import store from '../config/store/index';
 import { unauthorizedRoute } from './unauthorized';
 import { noFound } from './noFound';
+require('@/plugins/js-prototype');
+import events from '@/routes/events/index';
 
 Vue.use(VueRouter);
 
 
 const files = require.context('./modules/', true, /\.js$/i)
-
 let homeChildrens = new Array();
 files.keys().forEach(function (e) { homeChildrens.push(...files(e).default) });
 const routes = [
@@ -35,7 +36,7 @@ const router = new VueRouter({
     routes
 });
 
-if( !process.env.MIX_DEV_WITHOUT_CSRF ) {
+if (!process.env.MIX_DEV_WITHOUT_CSRF) {
     router.beforeEach((to, from, next) => {
         if (to.matched.some(record => record.meta.requiresAuth)) {
             store.dispatch('authenticate').then((res) => {
@@ -52,46 +53,16 @@ if( !process.env.MIX_DEV_WITHOUT_CSRF ) {
 }
 
 router.beforeEach(async (to, from, next) => {
-    if(to.name==null) {
+    if (to.name == null) {
         next();
-    }else {
-        if(to.name.includes('emer.atencion.')){
-            const IdAtencion = parseInt(to.params.id)
-            await store.dispatch('emergencia/atencion/getAtencion', IdAtencion)
+    } else {
+        let event = events.find((e) => to.name.likeCondition(e.condition));
+        let events_filter = events.filter((e) => !to.name.likeCondition(e.condition));
+        if (event) {
+            await event.callback(to, from, next);
             next();
-        }else {
-            store.dispatch('emergencia/atencion/resetState')
-            next();
-        }
-    }
-});
-
-router.beforeEach(async (to, from, next) => {
-    if(to.name==null) {
-        next();
-    }else {
-        if(to.name.includes('enfermeria.atencion.')){
-            const IdAtencion = parseInt(to.params.id)
-            await store.dispatch('enfermeria/atencion/getAtencion', IdAtencion)
-            next();
-        }else {
-            store.dispatch('enfermeria/atencion/resetState')
-            localStorage.removeItem('IdIterconsultaResponder')
-            next();
-        }
-    }
-});
-
-router.beforeEach(async (to, from, next) => {
-    if(to.name==null) {
-        next();
-    }else {
-        if(to.name.includes('externa.atencion.')){
-            const IdAtencion = parseInt(to.params.id)
-            await store.dispatch('externa/atencion/getAtencion', IdAtencion)
-            next();
-        }else {
-            store.dispatch('externa/atencion/resetState')
+        } else {
+            events_filter.map(async (e) => await e.fallback(to, from, next));
             next();
         }
     }

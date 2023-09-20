@@ -76,6 +76,7 @@ class SOPSolicitudResource extends JsonResource
                 ];
             }),
             'usuario_id'            => $this->usuario_id,
+            'usuario_text'          => $this->usuario->FullName,
             'complicaciones_ids'    => $this->complicacionesMany->pluck('id'),
             'consecuencias_ids'     => $this->consecuenciasNotratamiento->pluck('id'),
             'observacion'           => $this->observacion,
