@@ -117,7 +117,7 @@
                               <v-card>
                                 <v-card-text>
                                   <div class="row">
-                                    <div class="col-2">
+                                    <div class="col-sm-12 col-md-2">
                                       <v-text-field
                                         dense
                                         hide-details
@@ -134,7 +134,7 @@
                                         clear-icon="mdi-close-circle"
                                       ></v-text-field>
                                     </div>
-                                    <div class="col-10">
+                                    <div class="col-sm-12 col-md-10">
                                       <SearchPacienteAndCuenta
                                         :error="form.errors.has('atencion_id')"
                                         :errorMessages="

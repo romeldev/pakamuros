@@ -1,6 +1,6 @@
 <template>
   <div class="row">
-    <div class="col-4">
+    <div class="col-sm-12 col-md-4">
       <v-select
         dense
         :outlined="outlined"
@@ -10,7 +10,7 @@
         label="TIPO FILTRO"
       ></v-select>
     </div>
-    <div class="col-8">
+    <div class="col-sm-12 col-md-8">
       <v-text-field
         dense
         :outlined="outlined"

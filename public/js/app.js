@@ -76676,10 +76676,10 @@ __webpack_require__.r(__webpack_exports__);
       sortable: false,
       value: "IdDiagnostico"
     }, {
-      text: "Descripcion",
+      text: "Descripción",
       value: "Descripcion"
     }, {
-      text: "Codigo CIE 10",
+      text: "Código CIE 10",
       value: "CodigoCIE10"
     }, {
       text: "",
@@ -77959,7 +77959,7 @@ function _typeof(obj) { "@babel/helpers - typeof"; return _typeof = "function" =
     defaultValues: function defaultValues() {
       this.tiposValorReferencial = [{
         id: "rango",
-        value: "Rango"
+        value: "rango"
       }, {
         id: "menorQue",
         value: "Menor qué"
@@ -77979,7 +77979,7 @@ function _typeof(obj) { "@babel/helpers - typeof"; return _typeof = "function" =
         value: "Mujeres"
       }, {
         id: "neonato",
-        value: "Recién nacidos"
+        value: "Recien nacidos"
       }, {
         id: "niño",
         value: "Niños"
@@ -78586,7 +78586,7 @@ __webpack_require__.r(__webpack_exports__);
         } else {
           Toast.fire({
             icon: "warning",
-            title: "No se encontraron examenes asociados a esta comprobante de pago"
+            title: "No se encontraron exámenes asociados a esta comprobante de pago"
           });
         }
       })["catch"](function (error) {
@@ -80026,7 +80026,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             _this3.$store.dispatch("ADD_NOTIFICATION", {
               key: "OrdenesPendientes",
               "class": "ordenes-pendientes text--white",
-              message: "".concat(_cant, " ordenes sin completar en los ultimos 7 dias")
+              message: "".concat(_cant, " ordenes sin completar en los \xFAltimos 7 d\xEDas")
             });
           }
         }
@@ -80061,7 +80061,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var _this5 = this;
       Swal.fire({
         title: "Estas seguro?",
-        text: "Esta acción no se podra revertir!",
+        text: "Esta acción no se podrá revertir!",
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#3085d6",
@@ -80154,7 +80154,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         if (!this.cargos("Respons.Laboratorio")) {
           Toast.fire({
             icon: "warning",
-            title: "No tienes autorizacion para editar examenes impresos"
+            title: "No tienes autorización para editar examenes impresos"
           });
           return true;
         }
@@ -82002,7 +82002,7 @@ __webpack_require__.r(__webpack_exports__);
   },
   computed: {
     formTitle: function formTitle() {
-      return this.editedIndex === -1 ? "Nuevo Personal" : "Edicion de Personal";
+      return this.editedIndex === -1 ? "Nuevo Personal" : "Edición de Personal";
     }
   },
   watch: {
@@ -82040,7 +82040,7 @@ __webpack_require__.r(__webpack_exports__);
         text: "N° Doc.",
         value: "NumeroDocumento"
       }, {
-        text: "Profesion",
+        text: "Profesión",
         value: "Profesion"
       }, {
         text: "Edad",
@@ -143192,7 +143192,7 @@ var render = function render() {
   return _c("div", {
     staticClass: "row"
   }, [_c("div", {
-    staticClass: "col-4"
+    staticClass: "col-sm-12 col-md-4"
   }, [_c("v-select", {
     attrs: {
       dense: "",
@@ -143209,7 +143209,7 @@ var render = function render() {
       expression: "filter.type"
     }
   })], 1), _vm._v(" "), _c("div", {
-    staticClass: "col-8"
+    staticClass: "col-sm-12 col-md-8"
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
@@ -146532,7 +146532,7 @@ var render = function render() {
       text: "",
       type: "warning"
     }
-  }, [_vm._v("\n        Seleccionar la atencion es un requisito obligatorio en el\n        formulario,Si la atención en cuestion no se encuentra aperturada, identificar el servicio origen\n        "), _c("b", [_vm._v("(EMERGENCIA, HOSPITLIZACIÓN, CONSULTA EXTERNA)")]), _vm._v(" del paciente\n        y comunicarse con el admisionista de dicha area para la regularización\n        correspondiente, brindandole a este el DNI o N° Historia y la\n        procedencia del paciente a regularizar.\n      ")])], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v("\n        Seleccionar la atención es un requisito obligatorio en el\n        formulario,Si la atención en cuestión no se encuentra aperturada, identificar el servicio origen\n        "), _c("b", [_vm._v("(EMERGENCIA, HOSPITALIZACIÓN, CONSULTA EXTERNA)")]), _vm._v(" del paciente\n        y comunicarse con el admisionista de dicha area para la regularización\n        correspondiente, brindándole a este el DNI o N° Historia y la\n        procedencia del paciente a regularizar.\n      ")])], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       color: "blue darken-1",
       text: ""
@@ -146580,7 +146580,7 @@ var render = function render() {
       },
       expression: "showModal"
     }
-  }, [_c("v-card", [_c("v-card-title", [_vm._v("\n        Diagnosticos encontrado en base a :\n        "), _c("strong", [_vm._v(_vm._s(" ".concat(_vm.searchParam.toUpperCase())))])]), _vm._v(" "), _c("v-card-text", {
+  }, [_c("v-card", [_c("v-card-title", [_vm._v("\n        Diagnósticos encontrado en base a :\n        "), _c("strong", [_vm._v(_vm._s(" ".concat(_vm.searchParam.toUpperCase())))])]), _vm._v(" "), _c("v-card-text", {
     staticClass: "pb-0"
   }, [_c("v-data-table", {
     staticClass: "elevation-1",
@@ -146588,7 +146588,7 @@ var render = function render() {
       headers: _vm.headers,
       items: _vm.diagnosticos,
       loading: _vm.loading,
-      "loading-text": "Consultando diagnosticos...",
+      "loading-text": "Consultando diagnósticos...",
       "disable-pagination": "",
       "hide-default-footer": true
     },
@@ -148930,7 +148930,7 @@ var render = function render() {
     staticStyle: {
       display: "block !important"
     }
-  }, [_vm._v("\n                  Este formulario se utiliza cuando es un paciente particular\n                  el cual previamente"), _c("br"), _vm._v(" "), _c("strong", [_vm._v("ah realizado en caja el respectivo pago por los exámenes\n                    a realizar.")])])]), _vm._v(" "), _c("v-card-text", {
+  }, [_vm._v("\n                  Este formulario se utiliza cuando es un paciente particular\n                  el cual previamente"), _c("br"), _vm._v(" "), _c("strong", [_vm._v("ha realizado en caja el respectivo pago por los exámenes\n                    a realizar.")])])]), _vm._v(" "), _c("v-card-text", {
     staticClass: "pb-0"
   }, [_c("div", {
     staticClass: "row"
@@ -149228,7 +149228,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       "hide-details": "",
-      label: "N° Historia Clinica (Si no tiene historia ingresar 0)"
+      label: "N° Historia Clínica (Si no tiene historia ingresar 0)"
     },
     model: {
       value: _vm.paciente.NroHistoriaClinica,
@@ -150599,7 +150599,7 @@ var render = function render() {
       outlined: "",
       dense: "",
       "hide-details": "",
-      label: "Tipo Busqueda Paciente",
+      label: "Tipo Búsqueda Paciente",
       items: _vm.tiposBusquedasOrd,
       "item-value": "id",
       "item-text": "value",
@@ -150697,7 +150697,7 @@ var render = function render() {
     staticClass: "btn btn-outline-secondary mb-2",
     attrs: {
       depressed: "",
-      color: "secundary",
+      color: "secondary",
       loading: _vm.loading
     },
     on: {
@@ -150947,7 +150947,7 @@ var render = function render() {
             color: "blue",
             left: ""
           }
-        }, [_vm._v(" mdi-pencil-outline ")]), _vm._v("\n                                Editar examenes")], 1)], 1) : _vm._e(), _vm._v(" "), false ? undefined : _vm._e(), _vm._v(" "), _vm.verificarPermiso(item) && _vm.puedeEliminar ? _c("v-list-item", {
+        }, [_vm._v(" mdi-pencil-outline ")]), _vm._v("\n                                Editar exámenes")], 1)], 1) : _vm._e(), _vm._v(" "), false ? undefined : _vm._e(), _vm._v(" "), _vm.verificarPermiso(item) && _vm.puedeEliminar ? _c("v-list-item", {
           attrs: {
             color: "red"
           },
@@ -151664,7 +151664,7 @@ var render = function render() {
   }, [_c("v-card", [_c("v-card-text", [_c("div", {
     staticClass: "row"
   }, [_c("div", {
-    staticClass: "col-2"
+    staticClass: "col-sm-12 col-md-2"
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
@@ -151691,7 +151691,7 @@ var render = function render() {
       expression: "form.orden_id"
     }
   })], 1), _vm._v(" "), _c("div", {
-    staticClass: "col-10"
+    staticClass: "col-sm-12 col-md-10"
   }, [_c("SearchPacienteAndCuenta", {
     ref: "nroCuentaRef",
     attrs: {
@@ -152508,7 +152508,7 @@ var render = function render() {
         attrs: {
           left: ""
         }
-      }, [_vm._v("\n                        " + _vm._s(examen.empleado_valido === null ? "mdi-close-octagon-outline" : "mdi-book-check-outline") + "\n                      ")]), _vm._v("\n                      " + _vm._s(examen.empleado_valido === null ? "Validacion pendiente" : "Validado por: ".concat(examen.empleado_valido.ApellidoPaterno, " ").concat(examen.empleado_valido.ApellidoMaterno, " ").concat(examen.empleado_valido.Nombres, " ")) + "\n                    ")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), examen.empleado_valido === null && _vm.verificarInputsExamen(examen) ? _c("v-btn", {
+      }, [_vm._v("\n                        " + _vm._s(examen.empleado_valido === null ? "mdi-close-octagon-outline" : "mdi-book-check-outline") + "\n                      ")]), _vm._v("\n                      " + _vm._s(examen.empleado_valido === null ? "Validación pendiente" : "Validado por: ".concat(examen.empleado_valido.ApellidoPaterno, " ").concat(examen.empleado_valido.ApellidoMaterno, " ").concat(examen.empleado_valido.Nombres, " ")) + "\n                    ")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), examen.empleado_valido === null && _vm.verificarInputsExamen(examen) ? _c("v-btn", {
         attrs: {
           color: "primary",
           disabled: _vm.loadingGuardar,
@@ -152567,7 +152567,7 @@ var render = function render() {
         attrs: {
           left: ""
         }
-      }, [_vm._v("\n                        " + _vm._s(examen.empleado_verifico === null ? "mdi-close-octagon-outline" : "mdi-book-check-outline") + "\n                      ")]), _vm._v("\n                      " + _vm._s(examen.empleado_verifico === null ? "Verificacion pendiente" : "Verificado por: ".concat(examen.empleado_verifico.ApellidoPaterno, " ").concat(examen.empleado_verifico.ApellidoMaterno, " ").concat(examen.empleado_verifico.Nombres, " ")) + "\n                    ")], 1)], 1) : _vm._e(), _vm._v(" "), examen.FechaVerificacion ? _c("v-card-actions", {
+      }, [_vm._v("\n                        " + _vm._s(examen.empleado_verifico === null ? "mdi-close-octagon-outline" : "mdi-book-check-outline") + "\n                      ")]), _vm._v("\n                      " + _vm._s(examen.empleado_verifico === null ? "Verificación pendiente" : "Verificado por: ".concat(examen.empleado_verifico.ApellidoPaterno, " ").concat(examen.empleado_verifico.ApellidoMaterno, " ").concat(examen.empleado_verifico.Nombres, " ")) + "\n                    ")], 1)], 1) : _vm._e(), _vm._v(" "), examen.FechaVerificacion ? _c("v-card-actions", {
         staticClass: "my-0 py-0"
       }, [examen.FechaVerificacion ? _c("v-chip", {
         staticClass: "ma-2",
@@ -152576,7 +152576,7 @@ var render = function render() {
           outlined: "",
           label: ""
         }
-      }, [_vm._v("\n                      " + _vm._s("Fecha y hora de verificacion: ".concat(examen.FechaVerificacion)) + "\n                    ")]) : _vm._e()], 1) : _vm._e()], 1)], 1)] : _vm._e(), _vm._v(" "), !examen.child ? [_c("div", {
+      }, [_vm._v("\n                      " + _vm._s("Fecha y hora de verificaci\xF3n: ".concat(examen.FechaVerificacion)) + "\n                    ")]) : _vm._e()], 1) : _vm._e()], 1)], 1)] : _vm._e(), _vm._v(" "), !examen.child ? [_c("div", {
         key: index_e,
         staticClass: "col-12"
       }, [_c("v-card", {
@@ -152674,7 +152674,7 @@ var render = function render() {
         attrs: {
           left: ""
         }
-      }, [_vm._v("\n                        " + _vm._s(examen.empleado_valido === null ? "mdi-close-octagon-outline" : "mdi-book-check-outline") + "\n                      ")]), _vm._v("\n                      " + _vm._s(examen.empleado_valido === null ? "Validacion pendiente" : "Validado por: ".concat(examen.empleado_valido.ApellidoPaterno, " ").concat(examen.empleado_valido.ApellidoMaterno, " ").concat(examen.empleado_valido.Nombres, " ")) + "\n                    ")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), examen.empleado_valido === null ? _c("v-btn", {
+      }, [_vm._v("\n                        " + _vm._s(examen.empleado_valido === null ? "mdi-close-octagon-outline" : "mdi-book-check-outline") + "\n                      ")]), _vm._v("\n                      " + _vm._s(examen.empleado_valido === null ? "Validación pendiente" : "Validado por: ".concat(examen.empleado_valido.ApellidoPaterno, " ").concat(examen.empleado_valido.ApellidoMaterno, " ").concat(examen.empleado_valido.Nombres, " ")) + "\n                    ")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), examen.empleado_valido === null ? _c("v-btn", {
         attrs: {
           color: "primary",
           disabled: _vm.loadingGuardar,
@@ -152733,7 +152733,7 @@ var render = function render() {
         attrs: {
           left: ""
         }
-      }, [_vm._v("\n                        " + _vm._s(examen.empleado_verifico === null ? "mdi-close-octagon-outline" : "mdi-book-check-outline") + "\n                      ")]), _vm._v("\n                      " + _vm._s(examen.empleado_verifico === null ? "Verificacion pendiente" : "Verificado por: ".concat(examen.empleado_verifico.ApellidoPaterno, " ").concat(examen.empleado_verifico.ApellidoMaterno, " ").concat(examen.empleado_verifico.Nombres, " ")) + "\n                    ")], 1)], 1) : _vm._e(), _vm._v(" "), examen.FechaVerificacion ? _c("v-card-actions", {
+      }, [_vm._v("\n                        " + _vm._s(examen.empleado_verifico === null ? "mdi-close-octagon-outline" : "mdi-book-check-outline") + "\n                      ")]), _vm._v("\n                      " + _vm._s(examen.empleado_verifico === null ? "Verificación pendiente" : "Verificado por: ".concat(examen.empleado_verifico.ApellidoPaterno, " ").concat(examen.empleado_verifico.ApellidoMaterno, " ").concat(examen.empleado_verifico.Nombres, " ")) + "\n                    ")], 1)], 1) : _vm._e(), _vm._v(" "), examen.FechaVerificacion ? _c("v-card-actions", {
         staticClass: "my-0 py-0"
       }, [examen.FechaVerificacion ? _c("v-chip", {
         staticClass: "ma-2",
@@ -152742,14 +152742,15 @@ var render = function render() {
           outlined: "",
           label: ""
         }
-      }, [_vm._v("\n                      " + _vm._s("Fecha y hora de verificacion: ".concat(examen.FechaVerificacion)) + "\n                    ")]) : _vm._e()], 1) : _vm._e()], 1)], 1)] : _vm._e()];
+      }, [_vm._v("\n                      " + _vm._s("Fecha y hora de verificaci\xF3n: ".concat(examen.FechaVerificacion)) + "\n                    ")]) : _vm._e()], 1) : _vm._e()], 1)], 1)] : _vm._e()];
     })], 2)])], 1);
-  }), 1), _vm._v(" "), _c("v-footer", {
-    staticClass: "text--accent-3",
+  }), 1), _vm._v(" "), _c("v-card-actions", {
+    staticClass: "text--accent-3 sticky-element py-3",
     staticStyle: {
       height: "3rem"
     },
     attrs: {
+      fixed: "",
       app: ""
     }
   }, [_c("v-btn", {
@@ -152765,12 +152766,13 @@ var render = function render() {
       }
     }
   }, [_c("v-icon", {
+    staticClass: "mr-1",
     attrs: {
       left: "",
       dark: "",
       color: "white"
     }
-  }, [_vm._v("\n        mdi-arrow-left-bold-box-outline\n      ")]), _vm._v("\n      Atras\n    ")], 1), _vm._v(" "), _vm.Paciente.nombre ? _c("span", {
+  }, [_vm._v("\n        mdi-arrow-left-bold-box-outline\n      ")]), _vm._v("\n      Atrás\n    ")], 1), _vm._v(" "), _vm.Paciente.nombre ? _c("span", {
     staticClass: "deep-orange--text accent-4"
   }, [_vm._v("PACIENTE:\n      " + _vm._s("".concat(_vm.Paciente.nombre, " - ").concat(_vm.Paciente.categoria, " - ").concat(_vm.Paciente.sexo)))]) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
@@ -154736,7 +154738,7 @@ var render = function render() {
     attrs: {
       id: "inputGroup-sizing-default"
     }
-  }, [_vm._v("Tipo Busqueda de paciente:")]), _vm._v(" "), _c("div", {
+  }, [_vm._v("Tipo búsqueda de paciente:")]), _vm._v(" "), _c("div", {
     staticStyle: {
       width: "200px !important"
     }
@@ -154768,7 +154770,7 @@ var render = function render() {
     },
     attrs: {
       disabled: !_vm.parametros.filtrarPaciente,
-      label: "Parametro busqueda de paciente",
+      label: "Parámetro búsqueda de paciente",
       "single-line": "",
       "hide-details": ""
     },
@@ -183911,7 +183913,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\ntable > tr > td[data-v-bf737728] {\r\n  display: table-cell;\r\n  vertical-align: top;\n}\r\n", ""]);
+exports.push([module.i, "\ntable > tr > td[data-v-bf737728] {\r\n  display: table-cell;\r\n  vertical-align: top;\n}\n.sticky-element[data-v-bf737728] {\r\n  position: sticky;\r\n  bottom: 0;\r\n  z-index: 1000;\r\n  background-color: white;\n}\r\n", ""]);
 
 // exports
 

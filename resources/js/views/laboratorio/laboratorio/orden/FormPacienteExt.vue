@@ -16,7 +16,7 @@
                     Este formulario se utiliza cuando es un paciente particular
                     el cual previamente<br />
                     <strong
-                      >ah realizado en caja el respectivo pago por los exámenes
+                      >ha realizado en caja el respectivo pago por los exámenes
                       a realizar.</strong
                     >
                   </div>
@@ -215,7 +215,7 @@
                     dense
                     outlined
                     hide-details
-                    label="N° Historia Clinica (Si no tiene historia ingresar 0)"
+                    label="N° Historia Clínica (Si no tiene historia ingresar 0)"
                     v-model="paciente.NroHistoriaClinica"
                   ></v-text-field>
                 </div>
@@ -310,7 +310,7 @@ export default {
             Toast.fire({
               icon: "warning",
               title:
-                "No se encontraron examenes asociados a esta comprobante de pago",
+                "No se encontraron exámenes asociados a esta comprobante de pago",
             });
           }
         })

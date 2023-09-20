@@ -896,25 +896,30 @@ var render = function render() {
             left: "",
             dark: ""
           }
-        }, [_vm._v(_vm._s(_vm.idUser == 4076 ? "mdi-heart-circle-outline" : "mdi-account-circle-outline") + "\n            ")]), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-icon", {
+        }, [_vm._v("\n                " + _vm._s(_vm.idUser == 4076 ? "mdi-heart-circle-outline" : "mdi-account-circle-outline") + "\n              ")]), _vm._v(" "), _c("span", {
+          staticClass: "d-none d-sm-inline-flex"
+        }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-icon", {
+          staticClass: "d-none d-sm-block",
           attrs: {
             right: "",
             dark: ""
           }
-        }, [_vm._v(" mdi-arrow-down-drop-circle-outline ")])], 1)];
+        }, [_vm._v("mdi-arrow-down-drop-circle-outline")])], 1)];
       }
     }])
   }, [_vm._v(" "), _c("v-list", [_c("v-list-item", {
+    staticClass: "pr-4",
     on: {
       click: function click($event) {
         _vm.showPassForm = true;
       }
     }
-  }, [_c("v-list-item-action", [_c("v-icon", {
+  }, [_c("v-icon", {
     attrs: {
       light: ""
     }
-  }, [_vm._v("mdi-shield-lock-outline")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Cambiar clave web")])], 1), _vm._v(" "), _c("v-list-item", {
+  }, [_vm._v("mdi-shield-lock-outline")]), _vm._v(" "), _c("v-list-item-title", [_vm._v("Cambiar clave web")])], 1), _vm._v(" "), _c("v-list-item", {
+    staticClass: "pr-4",
     on: {
       click: function click($event) {
         return _vm.$router.push({
@@ -922,19 +927,20 @@ var render = function render() {
         });
       }
     }
-  }, [_c("v-list-item-action", [_c("v-icon", {
+  }, [_c("v-icon", {
     attrs: {
       light: ""
     }
-  }, [_vm._v("mdi-fingerprint")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Registro de actividades")])], 1), _vm._v(" "), _c("v-list-item", {
+  }, [_vm._v("mdi-fingerprint")]), _vm._v(" "), _c("v-list-item-title", [_vm._v("Registro de actividades")])], 1), _vm._v(" "), _c("v-list-item", {
+    staticClass: "pr-4",
     on: {
       click: _vm.logout
     }
-  }, [_c("v-list-item-action", [_c("v-icon", {
+  }, [_c("v-icon", {
     attrs: {
       light: ""
     }
-  }, [_vm._v("mdi-power-standby")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Cerrar sesión")])], 1)], 1)], 1), _vm._v(" "), _c("v-menu", {
+  }, [_vm._v("mdi-power-standby")]), _vm._v(" "), _c("v-list-item-title", [_vm._v("Cerrar sesión")])], 1)], 1)], 1), _vm._v(" "), _c("v-menu", {
     attrs: {
       bottom: "",
       "offset-y": "",
@@ -960,7 +966,10 @@ var render = function render() {
             left: "",
             dark: ""
           }
-        }, [_vm._v("mdi-file-document")]), _vm._v("\n            REPORTES\n            "), _c("v-icon", {
+        }, [_vm._v("mdi-file-document")]), _vm._v(" "), _c("span", {
+          staticClass: "d-none d-sm-inline-flex"
+        }, [_vm._v("REPORTES")]), _vm._v(" "), _c("v-icon", {
+          staticClass: "d-none d-sm-block",
           attrs: {
             right: "",
             dark: ""
@@ -981,12 +990,14 @@ var render = function render() {
         fn: function fn(_ref3) {
           var on = _ref3.on,
             attrs = _ref3.attrs;
-          return [_c("v-list-item", _vm._g(_vm._b({}, "v-list-item", attrs, false), on), [_c("v-list-item-title", [_c("v-icon", {
+          return [_c("v-list-item", _vm._g(_vm._b({}, "v-list-item", attrs, false), on), [_c("v-list-item-title", {
+            staticClass: "pr-4"
+          }, [_c("v-icon", {
             attrs: {
               light: "",
               color: grupo.color
             }
-          }, [_vm._v(_vm._s(grupo.icon))]), _vm._v("\n                  " + _vm._s(grupo.title) + "\n                ")], 1)], 1)];
+          }, [_vm._v("\n                    " + _vm._s(grupo.icon) + "\n                  ")]), _vm._v("\n                  " + _vm._s(grupo.title) + "\n                ")], 1)], 1)];
         }
       }], null, true)
     }, [_vm._v(" "), _c("v-list", {
@@ -996,7 +1007,6 @@ var render = function render() {
     }, _vm._l(grupo.items, function (item, j) {
       return _vm.canReportItem(item.clave) ? _c("v-list-item", {
         key: j,
-        staticClass: "ml-3",
         attrs: {
           to: item.to,
           router: "",
@@ -1007,12 +1017,9 @@ var render = function render() {
             _vm.showReports = false;
           }
         }
-      }, [_c("v-list-item-action", [_c("v-icon", [_vm._v(_vm._s(item.icon))])], 1), _vm._v(" "), _c("v-list-item-content", [_c("v-list-item-title", [_c("div", {
-        staticClass: "text-wrap",
-        staticStyle: {
-          width: "6rem"
-        }
-      }, [_vm._v("\n                      " + _vm._s(item.title) + "\n                    ")])])], 1)], 1) : _vm._e();
+      }, [_c("v-list-item-content", [_c("v-list-item-title", {
+        staticClass: "pr-4"
+      }, [_c("v-icon", [_vm._v(_vm._s(item.icon))]), _vm._v("\n                      " + _vm._s(item.title) + "\n                  ")], 1)], 1)], 1) : _vm._e();
     }), 1)], 1) : _vm._e();
   }), 1)], 1)], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), (_vm.VueEnv === "development" ? true : false) ? _c("v-chip", {
     staticClass: "ma-2",

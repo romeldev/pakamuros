@@ -137,7 +137,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var id = this.$store.getters.GET_USER_ID;
       Swal.fire({
         title: "Estas seguro?",
-        text: "Una vez validado no se podran modificar los resultados de este examen!",
+        text: "Una vez validado no se podrán modificar los resultados de este examen!",
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#3085d6",
@@ -771,7 +771,7 @@ var render = function render() {
       attrs: {
         left: ""
       }
-    }, [_vm._v("\n            " + _vm._s(subexamen.empleado_valido === null ? "mdi-close-octagon-outline" : "mdi-book-check-outline") + "\n          ")]), _vm._v("\n          " + _vm._s(subexamen.empleado_valido === null ? "Validacion pendiente" : "Validado por: ".concat(subexamen.empleado_valido.ApellidoPaterno, " ").concat(subexamen.empleado_valido.ApellidoMaterno, " ").concat(subexamen.empleado_valido.Nombres, " ")) + "\n        ")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), subexamen.empleado_valido === null && _vm.verificarInputsExamen(subexamen) ? _c("v-btn", {
+    }, [_vm._v("\n            " + _vm._s(subexamen.empleado_valido === null ? "mdi-close-octagon-outline" : "mdi-book-check-outline") + "\n          ")]), _vm._v("\n          " + _vm._s(subexamen.empleado_valido === null ? "Validación pendiente" : "Validado por: ".concat(subexamen.empleado_valido.ApellidoPaterno, " ").concat(subexamen.empleado_valido.ApellidoMaterno, " ").concat(subexamen.empleado_valido.Nombres, " ")) + "\n        ")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), subexamen.empleado_valido === null && _vm.verificarInputsExamen(subexamen) ? _c("v-btn", {
       staticClass: "mr-2",
       attrs: {
         color: "primary",
@@ -831,7 +831,7 @@ var render = function render() {
       attrs: {
         left: ""
       }
-    }, [_vm._v("\n            " + _vm._s(subexamen.empleado_verifico === null ? "mdi-close-octagon-outline" : "mdi-book-check-outline") + "\n          ")]), _vm._v("\n          " + _vm._s(subexamen.empleado_verifico === null ? "Verificacion pendiente" : "Verificado por: ".concat(subexamen.empleado_verifico.ApellidoPaterno, " ").concat(subexamen.empleado_verifico.ApellidoMaterno, " ").concat(subexamen.empleado_verifico.Nombres, " ")) + "\n        ")], 1)], 1) : _vm._e(), _vm._v(" "), subexamen.FechaVerificacion ? _c("v-card-actions", {
+    }, [_vm._v("\n            " + _vm._s(subexamen.empleado_verifico === null ? "mdi-close-octagon-outline" : "mdi-book-check-outline") + "\n          ")]), _vm._v("\n          " + _vm._s(subexamen.empleado_verifico === null ? "Verificación pendiente" : "Verificado por: ".concat(subexamen.empleado_verifico.ApellidoPaterno, " ").concat(subexamen.empleado_verifico.ApellidoMaterno, " ").concat(subexamen.empleado_verifico.Nombres, " ")) + "\n        ")], 1)], 1) : _vm._e(), _vm._v(" "), subexamen.FechaVerificacion ? _c("v-card-actions", {
       staticClass: "my-0 py-0"
     }, [subexamen.FechaVerificacion ? _c("v-chip", {
       staticClass: "ma-2",
@@ -840,7 +840,7 @@ var render = function render() {
         outlined: "",
         label: ""
       }
-    }, [_vm._v("\n          " + _vm._s("Fecha y hora de verificacion: ".concat(subexamen.FechaVerificacion)) + "\n        ")]) : _vm._e()], 1) : _vm._e()], 1)], 1);
+    }, [_vm._v("\n          " + _vm._s("Fecha y hora de verificaci\xF3n: ".concat(subexamen.FechaVerificacion)) + "\n        ")]) : _vm._e()], 1) : _vm._e()], 1)], 1);
   }), 0);
 };
 var staticRenderFns = [];

@@ -205,7 +205,7 @@
               </v-icon>
               {{
                 subexamen.empleado_valido === null
-                  ? "Validacion pendiente"
+                  ? "Validación pendiente"
                   : `Validado por: ${subexamen.empleado_valido.ApellidoPaterno} ${subexamen.empleado_valido.ApellidoMaterno} ${subexamen.empleado_valido.Nombres} `
               }}
             </v-chip>
@@ -729,7 +729,7 @@ export default {
       if (_index !== -1) {
         this.swalMessage(
           "El sistema no pudo comunicarse con el servidor",
-          "Error de conexion",
+          "Error de conexión",
           "error"
         );
         this.$store.dispatch("STORE_LOG", {

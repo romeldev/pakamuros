@@ -230,7 +230,7 @@
                     </v-icon>
                     {{
                       examen.empleado_valido === null
-                        ? "Validacion pendiente"
+                        ? "Validación pendiente"
                         : `Validado por: ${examen.empleado_valido.ApellidoPaterno} ${examen.empleado_valido.ApellidoMaterno} ${examen.empleado_valido.Nombres} `
                     }}
                   </v-chip>
@@ -391,7 +391,7 @@
                     </v-icon>
                     {{
                       examen.empleado_valido === null
-                        ? "Validacion pendiente"
+                        ? "Validación pendiente"
                         : `Validado por: ${examen.empleado_valido.ApellidoPaterno} ${examen.empleado_valido.ApellidoMaterno} ${examen.empleado_valido.Nombres} `
                     }}
                   </v-chip>
@@ -734,7 +734,7 @@ export default {
       let id = this.$store.getters.GET_USER_ID;
       Swal.fire({
         title: "Estas seguro?",
-        text: "Una vez validado no se podran modificar los resultados de este examen!",
+        text: "Una vez validado no se podrán modificar los resultados de este examen!",
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#3085d6",

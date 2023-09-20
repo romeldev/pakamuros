@@ -5,7 +5,7 @@
                 <v-col cols="auto">
                     <div class="input-group">
                         <div style="width: 200px !important">
-                            <v-select outlined dense hide-details label="Tipo Busqueda Paciente" v-model="search.tipo"
+                            <v-select outlined dense hide-details label="Tipo Búsqueda Paciente" v-model="search.tipo"
                                 :items="tiposBusquedasOrd" item-value="id" item-text="value" persistent-hint></v-select>
                         </div>
                         <v-text-field class="my-0 py-0" style="width: 25rem !important" v-model="search.parametro"
@@ -26,7 +26,7 @@
                             @click="searchOrdenes">
                             Buscar
                         </v-btn>
-                        <v-btn depressed class="btn btn-outline-secondary mb-2" color="secundary" :loading="loading"
+                        <v-btn depressed class="btn btn-outline-secondary mb-2" color="secondary" :loading="loading"
                             @click="limpiar()">
                             Limpiar
                         </v-btn>
@@ -136,7 +136,7 @@
                             <v-list-item v-if="puedeEditar" @click="editarExamenes(item)">
                                 <v-list-item-title class="blue--text">
                                     <v-icon color="blue" left> mdi-pencil-outline </v-icon>
-                                    Editar examenes</v-list-item-title>
+                                    Editar exámenes</v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="false" @click="cambiarEstadoImpresion(item)">
                                 <v-list-item-title class="black--text">
@@ -433,7 +433,7 @@ export default {
                             this.$store.dispatch("ADD_NOTIFICATION", {
                                 key: "OrdenesPendientes",
                                 class: "ordenes-pendientes text--white",
-                                message: `${_cant} ordenes sin completar en los ultimos 7 dias`,
+                                message: `${_cant} ordenes sin completar en los últimos 7 días`,
                             });
                         }
                     }
@@ -470,7 +470,7 @@ export default {
         eliminar(orden) {
             Swal.fire({
                 title: "Estas seguro?",
-                text: "Esta acción no se podra revertir!",
+                text: "Esta acción no se podrá revertir!",
                 icon: "warning",
                 showCancelButton: true,
                 confirmButtonColor: "#3085d6",
@@ -566,7 +566,7 @@ export default {
                 if (!this.cargos("Respons.Laboratorio")) {
                     Toast.fire({
                         icon: "warning",
-                        title: "No tienes autorizacion para editar examenes impresos",
+                        title: "No tienes autorización para editar examenes impresos",
                     });
                     return true;
                 }
