@@ -1,6 +1,5 @@
 <template>
     <div>
-        readonly: {{readonly}}
         <ResourceList ref="ResourceList"
             @click:crud="$refs.ResourceForm.openForm($event)"
             :readonly="readonly"
