@@ -6,7 +6,7 @@
 
         <ResourceList ref="ResourceList"
             @click:crud="$refs.ResourceForm.openForm($event)"
-            :readMode="readMode"
+            :readonly="readonly"
             :IdEvolucion="IdEvolucion"
             :IdAtencion="IdAtencion"
             :IdPaciente="IdPaciente"
@@ -26,7 +26,7 @@ import ResourceList from './InterconsultaList.vue'
 
 export default {
     props: {
-        readMode: { type: Boolean, default: false },
+        readonly: { type: Boolean, default: false },
 
         IdAtencion: { type: Number },
         IdPaciente: { type: Number },

@@ -6,7 +6,7 @@
             <v-btn small color="primary" class="ml-3"
                 icon
                 @click="clickCrud()"
-                v-if="!readMode"
+                v-if="!readonly"
                 title="Nueva Interconsulta"
             >
                 <v-icon>mdi-plus</v-icon>
@@ -46,10 +46,10 @@
                             <v-list-item @click="clickCrud('show', item, index )">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="item.Estado==1 && !readMode">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="item.Estado==1 && !readonly">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="item.Estado==1 && !readMode">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="item.Estado==1 && !readonly">
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generateTickent(item)">
@@ -69,7 +69,7 @@
 <script>
 export default {
     props: {
-        readMode: { type: Boolean, default: false },
+        readonly: { type: Boolean, default: false },
 
         IdAtencion: { type: Number },
         IdPaciente: { type: Number },

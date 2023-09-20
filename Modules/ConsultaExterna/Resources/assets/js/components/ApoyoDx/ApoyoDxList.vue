@@ -3,7 +3,7 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-menu offset-y v-if="!readMode">
+            <v-menu offset-y v-if="!readonly">
                 <template v-slot:activator="{ attrs, on }">
                     <v-btn small color="primary"
                         v-bind="attrs"
@@ -87,13 +87,13 @@
                             <v-list-item @click="clickCrud('show', item, index )">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readonly" :disabled="item.IdEstado!=1">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generaTicket(item)">
                                 <v-list-item-title>Ticket</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readonly" :disabled="item.IdEstado!=1">
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -109,7 +109,7 @@ import { mapState } from 'vuex'
 
 export default {
     props: {
-        readMode: { type: Boolean, default: false },
+        readonly: { type: Boolean, default: false },
 
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },

@@ -4,15 +4,16 @@ const mixin = {
     methods: {
 
         $canItem(clave, accion) {
-            const ObPermissions = this.$store.getters['GET_ITEMS']
-            var _return = false;
-            for (var i = 0; i < ObPermissions.length; i++) {
-                if (ObPermissions[i].ClaveItem === clave && ObPermissions[i][accion]) {
-                    _return = true;
+            const permisos = this.$store.getters['GET_ITEMS']
+            var success = false;
+            for (var i = 0; i < permisos.length; i++) {
+                const permiso = permisos[i]
+                if (permiso.ClaveItem === clave && (accion && permiso[accion])) {
+                    success = true;
                     break;
                 }
             }
-            return _return;
+            return success;
         },
 
         $beforeDate(value) {

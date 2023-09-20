@@ -9,7 +9,26 @@
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ({});
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      url: null,
+      reports: [{
+        text: 'Receta',
+        value: 'http://prueba01.hjaen.local/common/receta-farms/80548/prescripcion'
+      }, {
+        text: 'Apoyo DX',
+        value: 'http://prueba01.hjaen.local/common/receta-servs/80549/ticket'
+      }, {
+        text: 'Orden Terapia',
+        value: 'http://prueba01.hjaen.local/rehabilitacion/ordenes-terapias/11042/hoja-medico'
+      }, {
+        text: 'Interconsulta',
+        value: 'http://prueba01.hjaen.local/common/interconsultas/8/ticket'
+      }]
+    };
+  }
+});
 
 /***/ }),
 
@@ -27,23 +46,41 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", [_c("v-hover", {
-    scopedSlots: _vm._u([{
-      key: "default",
-      fn: function fn(_ref) {
-        var hover = _ref.hover;
-        return [_c("v-card", {
-          staticClass: "mx-auto",
-          attrs: {
-            width: "300",
-            elevation: hover ? 16 : 0,
-            tile: "",
-            flat: ""
-          }
-        }, [_c("v-card-title", [_vm._v("\n                Example\n            ")]), _vm._v(" "), _c("v-card-text", [_vm._v("\n                hola mundo!\n            ")])], 1)];
-      }
-    }])
-  })], 1);
+  return _c("div", [_c("v-card", {
+    staticClass: "mx-auto",
+    attrs: {
+      outlined: "",
+      width: "500"
+    }
+  }, [_c("v-card-title"), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      items: _vm.reports,
+      "item-text": "text",
+      "item-value": "value",
+      label: "Reporte",
+      outlined: "",
+      dense: ""
+    },
+    model: {
+      value: _vm.url,
+      callback: function callback($$v) {
+        _vm.url = $$v;
+      },
+      expression: "url"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("PDFViewer", {
+    attrs: {
+      url: _vm.url
+    }
+  })], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

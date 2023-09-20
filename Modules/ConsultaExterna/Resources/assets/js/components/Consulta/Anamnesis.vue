@@ -14,6 +14,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Anamnesis.MotivoConsulta')"
                         :error-messages="form.errors.get('Anamnesis.MotivoConsulta')"
+                        :readonly="readonly"
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12">
@@ -23,6 +24,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Anamnesis.TiempoEnfermedad')"
                         :error-messages="form.errors.get('Anamnesis.TiempoEnfermedad')"
+                        :readonly="readonly"
                     ></v-textarea>
                 </v-col>
                 <v-col cols="12">
@@ -32,6 +34,7 @@
                         hide-details="auto"
                         :error="form.errors.has('Anamnesis.Relato')"
                         :error-messages="form.errors.get('Anamnesis.Relato')"
+                        :readonly="readonly"
                     ></v-textarea>
                 </v-col>
             </v-row>
@@ -42,6 +45,7 @@
 <script>
 export default {
     props: {
+        readonly: { type: Boolean },
         form: { type: Object },
     },
 

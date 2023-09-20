@@ -16,6 +16,7 @@ class EgresoResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'TieneEgreso' => $this->TieneEgreso,
             'FechaHoraEgreso' => $this->FechaHoraEgreso,
             'IdDestinoAtencion' => $this->IdDestinoAtencion,
 

@@ -1,7 +1,7 @@
 <template>
     <v-row>
         <!-- IdDiagnostico -->
-        <v-col cols="12" sm="12" md="8">
+        <v-col cols="12">
             <SelectDx
                 v-model="form.IdDiagnostico"
                 :error="form.errors.has('IdDiagnostico')"
@@ -11,7 +11,7 @@
         </v-col>
 
         <!-- IdSubClasificacionDx -->
-        <v-col cols="12" sm="12" md="4">
+        <v-col cols="12">
             <v-select dense outlined
                 :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)"
                 label="Tipo"
@@ -21,7 +21,7 @@
                 :error-messages="form.errors.get('IdSubClasificacionDx')"
             >
                 <template #append>
-                    <v-btn color="primary" icon @click="onSubmit()" v-if="action=='create'" :loading="saving">
+                    <v-btn color="primary" small icon @click="onSubmit()" v-if="action=='create'" :loading="saving">
                         <v-icon>mdi-content-save-plus-outline</v-icon>
                     </v-btn>
                     <v-btn color="success" icon @click="onSubmit()" v-if="action=='edit'" :loading="saving">

@@ -116,7 +116,7 @@
                 ></v-select>
             </div>
             <v-pagination class="mx-auto"
-                v-model="form.page"
+                v-model="page"
                 :length="pageCount"
                 total-visible="7"
                 @input="getData(false)"
@@ -134,8 +134,7 @@ export default {
             icon: 'mdi-clipboard-file-outline',
             title: 'ANTENCIONES - CONSULTA EXTERNA',
             loading: false,
-            pageCount: 0,
-            itemsPerPage: 10,
+
             apiResource: '/externa/atenciones',
 
             form: new Form({
@@ -144,7 +143,6 @@ export default {
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
                 IdServicio: null,
-                page: 1,
             }),
 
             filtros: [
@@ -169,14 +167,11 @@ export default {
             ],
 
             items: [],
-            totalItems: 0,
+            itemsPerPage: 10,
+            pageCount: 0,
+            page: 1,
 
             meta: { servicios: [] },
-
-            options: {
-                page: 1,
-                itemsPerPage: 10,
-            },
         }
     },
 
@@ -191,7 +186,8 @@ export default {
     },
 
     mounted() {
-        this.getData()
+        this.loadFiltro()
+        // this.getData()
     },
 
     methods: {
@@ -207,14 +203,16 @@ export default {
         },
 
         async getData(resetPage=true) {
+            if(resetPage) this.page = 1
 
-            if(resetPage) this.form.page = 1
+            this.saveFiltro()
 
             try {
                 this.loading = true
                 const params = {
                     ...this.form.data(),
                     itemsPerPage: this.itemsPerPage,
+                    page: this.page,
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
@@ -223,6 +221,36 @@ export default {
                 this.$toast('error', error.message)
             } finally {
                 this.loading = false
+            }
+        },
+
+        loadFiltro(){
+            if(this.$route.query.Fecha) this.form.Fecha = this.$route.query.Fecha
+            if(this.$route.query.IdServicio) this.form.IdServicio = parseInt(this.$route.query.IdServicio)
+            if(this.$route.query.BuscarPor) this.form.BuscarPor = this.$route.query.BuscarPor
+            if(this.$route.query.BuscarTexto) this.form.BuscarTexto = this.$route.query.BuscarTexto
+            if(this.$route.query.Page) this.page = parseInt(this.$route.query.Page)
+            if(this.$route.query.Page) this.itemsPerPage = parseInt(this.$route.query.ItemsPerPage)
+
+            this.getData(false)
+        },
+
+        saveFiltro(){
+            const beforeQuery = {...this.$route.query}
+            const newQuery = {}
+
+            if(this.form.Fecha) newQuery.Fecha = this.form.Fecha
+            if(this.form.IdServicio) newQuery.IdServicio = this.form.IdServicio+''
+            if(this.form.BuscarPor) newQuery.BuscarPor = this.form.BuscarPor
+            if(this.form.BuscarTexto) newQuery.BuscarTexto = this.form.BuscarTexto
+            if(this.page) newQuery.Page = this.page+''
+            if(this.itemsPerPage) newQuery.ItemsPerPage = this.itemsPerPage+''
+
+            if( JSON.stringify(beforeQuery) !== JSON.stringify(newQuery) ){
+                this.$router.push({
+                    name: this.$route.name,
+                    query: newQuery
+                })
             }
         },
 

@@ -2,7 +2,7 @@
     <v-autocomplete
         :dense="dense"
         :outlined="outlined"
-        ref="input"
+        ref="autocomplete"
         :label="label"
         :items="items"
         :value="value"
@@ -14,8 +14,9 @@
         :error-messages="errorMessages"
         :return-object="returnObject"
         :disabled="disabled"
+        :readonly="readonly"
     >
-        <template #append>
+        <template #append v-if="!readonly">
             <v-icon>mdi-magnify</v-icon>
         </template>
 
@@ -44,6 +45,7 @@
 <script>
 export default {
     props: {
+        readonly: { type: Boolean },
         value: { type: undefined },
         label: { type: String },
         returnObject: { type: Boolean },
@@ -65,7 +67,7 @@ export default {
             pageCount: 0,
             search: '',
 
-            api: '/common/select/establecimientos'
+            apiResource: '/common/select/establecimientos'
         }
     },
 
@@ -87,6 +89,31 @@ export default {
             })
         },
 
+        async findAndSelect(IdEstablecimiento, IdTipoReferencia) {
+            try {
+                this.items = []
+                this.loading = true
+                const params = {IdEstablecimiento, IdTipoReferencia}
+                const {data} = await axios.get(`${this.apiResource}`, {params})
+
+                if(data.data.length==1) {
+                    const item = data.data[0] || null
+                    this.items.push(item)
+
+                    //selecciona el primer elemento del autocomplete
+                    this.$nextTick(() => {
+                        this.$refs.autocomplete.selectItem(item)
+                        this.$emit('input', IdEstablecimiento)
+                    })
+                }
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al consultar y seleccionar el procedimientos')
+            } finally {
+                this.loading = false
+            }
+        },
+
         async getData(resetPage=true) {
             if(resetPage) this.page = 1
             try {
@@ -96,7 +123,7 @@ export default {
                     search: this.search,
                     IdTipoReferencia: this.IdTipoReferencia, // 1: MINSA, 2: NO MINSA
                 }
-                const {data} = await axios.get(this.api, {params})
+                const {data} = await axios.get(this.apiResource, {params})
                 this.items = data.data.map(item => ({
                     ...item,
                     value: item.IdEstablecimiento,

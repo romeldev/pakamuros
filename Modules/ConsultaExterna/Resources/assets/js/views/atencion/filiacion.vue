@@ -15,6 +15,10 @@
                     <v-icon left>mdi-printer</v-icon>
                     ATENCION
                 </v-btn>
+                <v-btn color="info" @click="openFua()">
+                    <v-icon left>mdi-format-line-style</v-icon>
+                    FUA
+                </v-btn>
             </v-col>
         </v-row>
 </template>
@@ -43,6 +47,10 @@ export default {
     methods: {
         generateHojaAtencion() {
             window.open(`/externa/atenciones/${this.atencion.IdAtencion}/hoja-atencion`, '_blank')
+        },
+
+        openFua() {
+            console.log('open fua');
         }
     },
 }

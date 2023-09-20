@@ -51,10 +51,6 @@ Route::group(['prefix' => 'externa'], function () {
 
     Route::put('atenciones/{atencion}/egreso', 'AtencionController@saveEgreso');
     Route::put('atenciones/{atencion}/consulta', 'AtencionController@saveConsulta');
-    Route::put('atenciones/{atencion}/antecedentes', 'AtencionController@saveAntecedentes');
-    Route::put('atenciones/{atencion}/examen-fisico', 'AtencionController@saveExamenFisico');
-    Route::put('atenciones/{atencion}/anamnesis', 'AtencionController@saveAnamnesis');
-
 
     Route::apiResource('atencion-diagnosticos', 'AtencionDiagnosticoController')->only(['store', 'update', 'destroy'])
         ->parameters(['atencion-diagnosticos' => 'atencionDiagnostico']);
@@ -70,6 +66,6 @@ Route::group(['prefix' => 'externa'], function () {
     Route::get('citas/buscar/citas', 'CitaController@buscar');
 
 
-        
+
 
 });

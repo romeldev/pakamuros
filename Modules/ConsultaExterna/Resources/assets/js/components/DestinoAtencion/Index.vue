@@ -15,6 +15,7 @@
                         hide-details="auto"
                         :error="form.errors.has('FechaHoraEgreso')"
                         :error-messages="form.errors.get('FechaHoraEgreso')"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6">
@@ -26,6 +27,7 @@
                         :error="form.errors.has('IdDestinoAtencion')"
                         :error-messages="form.errors.get('IdDestinoAtencion')"
                         @change="changeDestino"
+                        :readonly="readonly"
                     ></v-select>
                 </v-col>
                 <v-col cols="12" sm="6">
@@ -38,6 +40,7 @@
                         :error-messages="form.errors.get('IdTipoReferencia')"
                         @change="changeTipoReferencia"
                         :disabled="!enableReferencia"
+                        :readonly="readonly"
                     ></v-select>
                 </v-col>
                 <v-col cols="12" sm="6">
@@ -48,17 +51,20 @@
                         :error="form.errors.has('NroReferencia')"
                         :error-messages="form.errors.get('NroReferencia')"
                         :disabled="!enableReferencia"
+                        :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12">
                     <select-establecimiento dense outlined
-                        label="Estab. Referencia"
+                        ref="SelectEstablecimiento"
+                        :label="`Estab. Referencia ${form.IdEstablecimiento || ''}`"
                         v-model="form.IdEstablecimiento"
                         hide-details="auto"
                         :error="form.errors.has('IdEstablecimiento')"
                         :error-messages="form.errors.get('IdEstablecimiento')"
                         :IdTipoReferencia="form.IdTipoReferencia"
                         :disabled="!enableReferencia"
+                        :readonly="readonly"
                     ></select-establecimiento>
                 </v-col>
                 <v-col cols="12">
@@ -68,21 +74,28 @@
                         hide-details="auto"
                         :error="form.errors.has('Observaciones')"
                         :error-messages="form.errors.get('Observaciones')"
+                        :readonly="readonly"
                     ></v-textarea>
                 </v-col>
             </v-row>
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn text small color="primary" @click="onSave()" :loading="saving">Guardar</v-btn>
+            <v-btn text small
+                @click="onSave()"
+                :loading="saving"
+                :disabled="readonly"
+                :color="form.TieneEgreso ? 'success' : 'primary'"
+            >
+                {{ form.TieneEgreso? 'Actualizar' : 'Guardar'}}
+            </v-btn>
         </v-card-actions>
     </v-card>
 </template>
 
 <script>
 import { mapState } from 'vuex'
-import SelectEstablecimiento from './SelectEstablecimiento.vue'
-
+import SelectEstablecimiento from '@moduleCommon/components/Select/SelectEstablecimiento.vue'
 
 export default {
     components: {
@@ -90,6 +103,7 @@ export default {
     },
 
     props: {
+        readonly: { type: Boolean },
         IdAtencion: { type: Number },
         Egreso: { type: Object },
     },
@@ -102,6 +116,7 @@ export default {
 
             form: new Form({
                 // AltaDefinitiva: '',
+                TieneEgreso: false,
                 FechaHoraEgreso: null,
                 IdDestinoAtencion: null,
                 IdTipoReferencia: null,
@@ -114,6 +129,8 @@ export default {
                 { text: 'MINSA', value: 1 },
                 { text: 'OTROS', value: 2 },
             ],
+
+            autoloadEstabOnlyOnce: true,
         }
     },
 
@@ -128,6 +145,14 @@ export default {
                         data.FechaHoraEgreso = this.$moment(data.FechaHoraEgreso).format('YYYY-MM-DDTHH:mm')
                     }
                     this.form.fill(data)
+
+
+                    if(this.form.IdEstablecimiento && this.autoloadEstabOnlyOnce) {
+                        this.$nextTick(() => {
+                            this.$refs.SelectEstablecimiento.findAndSelect(this.form.IdEstablecimiento, this.form.IdTipoReferencia)
+                        })
+                        this.autoloadEstabOnlyOnce = false
+                    }
                 }
             }
         }
@@ -169,8 +194,10 @@ export default {
                 const {data} = await this.form.put(`/externa/atenciones/${this.IdAtencion}/egreso`)
                 this.$store.commit('externa/atencion/SET_EGRESO', data.data)
             } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al guardar datos de l egreso')
+                if(error.response?.status != 422){
+                    console.error(error.message)
+                    this.$toast('error', 'Ocurrió un error al guardar datos de l egreso')
+                }
             } finally {
                 this.saving = false
             }

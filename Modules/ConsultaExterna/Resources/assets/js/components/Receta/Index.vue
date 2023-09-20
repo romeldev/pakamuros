@@ -1,8 +1,9 @@
 <template>
     <div>
+        readonly: {{readonly}}
         <ResourceList ref="ResourceList"
             @click:crud="$refs.ResourceForm.openForm($event)"
-            :readMode="readMode"
+            :readonly="readonly"
 
             :atencion="atencion"
             :diagnosticos="diagnosticos"
@@ -34,7 +35,7 @@ import ResourceList from './RecetaList.vue'
 
 export default {
     props: {
-        readMode: { type: Boolean, default: false },
+        readonly: { type: Boolean, default: false },
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdServicio: { type: Number },

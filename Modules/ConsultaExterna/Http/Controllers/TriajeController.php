@@ -26,6 +26,7 @@ class TriajeController extends Controller
             'paciente',
             'atencion.servicioIngreso',
         ])
+        ->whereNotNull('TriajeFecha')
         ->whereHas('atencion', function($query) use($request) {
             return $query
                 ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use($request) {

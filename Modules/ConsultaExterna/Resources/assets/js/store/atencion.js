@@ -15,6 +15,9 @@ export default {
         paciente: {},
         pacienteLoaded: false,
 
+        consulta: {},
+        consultaLoaded: false,
+
         diagnosticos: [],
         diagnosticosLoaded: false,
 
@@ -171,6 +174,7 @@ export default {
                 method: 'GET',
             }).then( data => {
                 commit('SET_ATENCION', data)
+                commit('SET_CONSULTA', data.Consulta)
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
 

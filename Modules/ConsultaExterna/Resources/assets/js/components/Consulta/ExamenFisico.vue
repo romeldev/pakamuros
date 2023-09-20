@@ -16,6 +16,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('EF.General')"
                                 :error-messages="form.errors.get('EF.General')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
@@ -25,6 +26,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Cardiovascular')"
                                 :error-messages="form.errors.get('EF.Cardiovascular')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
@@ -34,6 +36,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Neurologico')"
                                 :error-messages="form.errors.get('EF.Neurologico')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
@@ -43,6 +46,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Locomotor')"
                                 :error-messages="form.errors.get('EF.Locomotor')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                      </v-row>
@@ -56,6 +60,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Respiratorio')"
                                 :error-messages="form.errors.get('EF.Respiratorio')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
@@ -65,6 +70,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Abdomen')"
                                 :error-messages="form.errors.get('EF.Abdomen')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
@@ -74,6 +80,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Genitourinario')"
                                 :error-messages="form.errors.get('EF.Genitourinario')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
@@ -83,6 +90,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('EF.Otros')"
                                 :error-messages="form.errors.get('EF.Otros')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                      </v-row>
@@ -95,6 +103,7 @@
 <script>
 export default {
     props: {
+        readonly: { type: Boolean },
         form: { type: Object },
     },
 
