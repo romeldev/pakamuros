@@ -3,6 +3,7 @@
         <!-- DestinoAtencion -->
         <v-col cols="12" sm="6">
             <DestinoAtencion
+                :readonly="readonly"
                 :IdAtencion="atencion.IdAtencion"
                 :Egreso="atencion.Egreso"
             />
@@ -10,6 +11,7 @@
         <!-- Interconsultas -->
         <v-col cols="12" sm="6">
             <Interconsultas
+                :readonly="readonly"
                 :IdAtencion="atencion.IdAtencion"
                 :IdPaciente="atencion.IdPaciente"
                 :IdServicio="atencion.IdServicioIngreso"
@@ -34,8 +36,6 @@ export default {
     components: {
         DestinoAtencion,
         Interconsultas,
-
-
     },
 
     data() {
@@ -50,6 +50,11 @@ export default {
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
             interconsultas: (state) => state.externa.atencion.interconsultas,
         }),
+
+        readonly() {
+            return this.atencion.IdMedicoIngreso != this.$user().IdMedico
+                && !this.$canItem('AtencionCE', 'Modificar')
+        },
     },
 }
 </script>

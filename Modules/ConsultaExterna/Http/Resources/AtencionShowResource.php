@@ -114,6 +114,8 @@ class AtencionShowResource extends JsonResource
             'OrdenesTerapias' => OrdenTerapiaResource::collection($this->OrdenesTerapias),
 
             'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
+
+            'Consulta' => new ConsultaResource($this),
         ];
     }
 }

@@ -25,6 +25,7 @@
                         :disabled="deleting!=-1"
                         :loading="deleting==item.IdAtencionDiagnostico"
                         tabindex="-1"
+                        v-if="!readonly"
                     >
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>
@@ -37,6 +38,7 @@
 <script>
 export default {
     props: {
+        readonly: { type: Boolean },
         IdAtencion: { type: Number },
         items: { type: Array, default: () => [] },
         SubClasificacionesDx: { type: Array, default: () => [] },

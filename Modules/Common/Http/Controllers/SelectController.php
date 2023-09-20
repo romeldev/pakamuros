@@ -24,6 +24,9 @@ class SelectController extends Controller
                 }, function ($query) use($request) {
                     return $query->where('Nombre', 'like', "%{$request->search}%");
                 })
+                ->when($request->IdEstablecimiento, function($q) use($request) {
+                    $q->where('IdEstablecimiento', $request->IdEstablecimiento);
+                })
                 ->paginate($request->itemsPerPage?? 10);
 
             return EstablecimientoResource::collection($data);
@@ -36,6 +39,9 @@ class SelectController extends Controller
                     return $query->where('Codigo', $request->search);
                 }, function ($query) use($request) {
                     return $query->where('Nombre', 'like', "%{$request->search}%");
+                })
+                ->when($request->IdEstablecimiento, function($q) use($request) {
+                    $q->where('IdEstablecimiento', $request->IdEstablecimiento);
                 })
                 ->paginate($request->itemsPerPage?? 10);
 

@@ -165,6 +165,11 @@ class Atencion extends ModelSIGH {
         ]);
     }
 
+    public function getTieneEgresoAttribute()
+    {
+        return !!$this->FechaEgreso;
+    }
+
     public function getTipoCondicionALEstabAttribute()
     {
         $condicion = self::tiposCondicion()->firstWhere('value', $this->IdTipoCondicionALEstab);
@@ -845,46 +850,6 @@ class Atencion extends ModelSIGH {
     }
 
 
-    public function saveAntecedentes($request)
-    {
-        $this->Paciente->DatosAdicionales->antecedentes = $request->Otros;
-        $this->Paciente->DatosAdicionales->antecedAlergico = $request->Alergicos;
-        $this->Paciente->DatosAdicionales->antecedObstetrico = $request->Obstetricos;
-        $this->Paciente->DatosAdicionales->antecedQuirurgico = $request->Quirurgicos;
-        $this->Paciente->DatosAdicionales->antecedFamiliar = $request->Familiares;
-        $this->Paciente->DatosAdicionales->antecedPatologico = $request->Patologicos;
-        $this->Paciente->DatosAdicionales->save();
-    }
-
-    public function saveExamenFisico($request)
-    {
-        $data = null;
-        if($request->General) $data['General'] = $request->General;
-        if($request->Cardiovascular) $data['Cardiovascular'] = $request->Cardiovascular;
-        if($request->Neurologico) $data['Neurologico'] = $request->Neurologico;
-        if($request->Locomotor) $data['Locomotor'] = $request->Locomotor;
-        if($request->Respiratorio) $data['Respiratorio'] = $request->Respiratorio;
-        if($request->Abdomen) $data['Abdomen'] = $request->Abdomen;
-        if($request->Genitourinario) $data['Genitourinario'] = $request->Genitourinario;
-        if($request->Otros) $data['Otros'] = $request->Otros;
-
-        $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
-        $this->AtencionCe->CitaExamenClinico = json_encode($data);
-        $this->AtencionCe->save();
-    }
-
-    public function saveAnamnesis($request)
-    {
-        $data = null;
-        if($request->MotivoConsulta) $data['MotivoConsulta'] = $request->MotivoConsulta;
-        if($request->TiempoEnfermedad) $data['TiempoEnfermedad'] = $request->TiempoEnfermedad;
-        if($request->Relato) $data['Relato'] = $request->Relato;
-
-        $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
-        $this->AtencionCe->CitaMotivo = json_encode($data);
-        $this->AtencionCe->save();
-    }
-
     public function calCondicionPaciente($FechaIngreso, $IdAtencion=null, $IdServicio, $IdPaciente)
     {
         return ReglasComunes::TiposCondicionPacienteCondicionAlEstablecimientoYservicio(
@@ -906,7 +871,7 @@ class Atencion extends ModelSIGH {
         $OrdenesServicio = OrdenServicio::where('IdCuentaAtencion', $this->IdCuentaAtencion)->get();
 
         $_ServiciosFinanciamiento = ServicioFinanciamiento::whereIn('idOrden', $OrdenesServicio->pluck('IdOrden'))->delete();
-        
+
         // $_ServiciosDespacho = ServicioDespacho::whereIn('IdOrden', $OrdenesServicio->pluck('IdOrden'))->delete();
 
         // $OrdenesServicioPago = OrdenServicioPago::whereIn('idOrden', $OrdenesServicio->pluck('get'))->get();
@@ -957,8 +922,8 @@ class Atencion extends ModelSIGH {
     {
         // CUENTA
         $this->saveCuentaAtencion($IdPaciente, $FechaIngreso, $HoraIngreso);
-        
-        
+
+
         // ATENCION
         $condicionPaciente = $this->calCondicionPaciente($FechaIngreso, $this->IdAtencion, $IdServicioIngreso, $IdPaciente);
         $isNew = $this->IdAtencion==null;
@@ -1036,7 +1001,7 @@ class Atencion extends ModelSIGH {
         if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
             $this->saveAtencionCe();
         }
-       
+
         return $this;
     }
 
@@ -1123,7 +1088,7 @@ class Atencion extends ModelSIGH {
         if($this->HistoriaSolicitada->IdHistoriaSolicitada==null) {
             $this->HistoriaSolicitada->FechaHoraReg = now();
         }
-        
+
         $this->HistoriaSolicitada->FechaSolicitud = now()->format('Y-m-d');
         $this->HistoriaSolicitada->HoraSolicitud = now()->format('H:i');
         $this->HistoriaSolicitada->IdPaciente = $this->IdPaciente;

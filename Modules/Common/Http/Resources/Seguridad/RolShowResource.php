@@ -27,7 +27,7 @@ class RolShowResource extends JsonResource
                     'Consultar' => $item->pivot->Consultar==1,
                     'Eliminar' => $item->pivot->Eliminar==1,
                 ];
-            }),
+            })->sortBy('Modulo')->values(),
 
             'Reportes' => $this->Reportes->map(function($item) {
                 return [

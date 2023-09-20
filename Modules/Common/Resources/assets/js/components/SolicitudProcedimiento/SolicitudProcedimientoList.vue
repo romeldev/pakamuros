@@ -6,7 +6,7 @@
             <v-btn small color="primary" class="ml-3"
                 icon
                 @click="clickCrud()"
-                v-if="!readMode"
+                v-if="!readonly"
                 title="Nueva Solicitud de Procedimiento"
             >
                 <v-icon>mdi-plus</v-icon>
@@ -34,6 +34,7 @@
                         :disabled="deleting!=-1"
                         :loading="deleting==item.IdSolicitudProc"
                         tabindex="-1"
+                        v-if="!readonly"
                     >
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>
@@ -46,7 +47,7 @@
 <script>
 export default {
     props: {
-        readMode: { type: Boolean },
+        readonly: { type: Boolean },
         items: { type: Array, default: () => [] },
         IdCuenta: { type: Number },
     },

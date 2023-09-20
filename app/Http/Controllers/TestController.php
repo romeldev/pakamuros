@@ -68,9 +68,7 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        $especialidad = Especialidad::with('EspecialidadCe.ProductoConsulta')->find(1);
-
-        dd($especialidad->toArray());
+        return view('word');
 
     }
 
@@ -93,117 +91,6 @@ class TestController extends Controller
             'Content-Type' => $tipoMime,
             'Content-Disposition' => 'inline; filename="' . $nombreArchivo . '"'
         ]);
-    }
-
-    public function indexFuaExcel(Request $request)
-    {
-
-        $atencion = Atencion::where('IdAtencion', 449294)
-            ->with([
-                'AtencionDiagnosticos.Diagnostico',
-                'AtencionDiagnosticos.SubclasificacionDx',
-                'DatosAdicionales.SisFiliacion',
-                'DatosAdicionales.EstablecimientoOrigen',
-                'FuaAtencion',
-                'Origen',
-                'FuaAtencionPros.Producto',
-                'FuaAtencionInss.Producto',
-                'fuaAtencionDias.Diagnostico',
-            ])
-
-        ->first();
-
-        // dd($atencion->AtencionDiagnosticos->toArray());
-
-        $fuaAtencion = $atencion->FuaAtencion;
-        $establecimientoOrigen = $atencion->DatosAdicionales->EstablecimientoOrigen;
-
-        $esRefencia = $atencion->Origen->Codigo=='R';
-
-        // dd($fuaAtencion->Etnia->toArray());
-        // dd($fuaAtencion->toArray());
-
-        $spreadsheet = IOFactory::load('C:/laragon/www/FormatoPrueba.xlsx');
-
-        $hoja1 = $spreadsheet->getSheet(0);
-
-        $hoja1->setCellValue('NroCuenta', $atencion->IdCuenta);
-
-        $hoja1->setCellValue('FuaDisa', $fuaAtencion->FuaDisa);
-        $hoja1->setCellValue('FuaLote', $fuaAtencion->FuaLote);
-        $hoja1->setCellValue('FuaNumero', $fuaAtencion->FuaNumero);
-
-        $hoja1->setCellValue('LugarAtencionIntramural', 'X');
-        $hoja1->setCellValue('LugarAtencionExtramural', null);
-
-        $hoja1->setCellValue('AtencionAmbulatoria', $atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA && !$esRefencia? 'X' : null);
-        $hoja1->setCellValue('AtencionReferencia', $esRefencia ? 'X' : null);
-        $hoja1->setCellValue('AtencionEmergencia', $atencion->IdTipoServicio==TipoServicio::EMERGENCIA && !$esRefencia? 'X' : null);
-
-        if($esRefencia) {
-            $hoja1->setCellValue('ReferenciaOrigenCodigo', $fuaAtencion->FuaReferidoOrigenCodigoRenaes);
-            $hoja1->setCellValue('ReferenciaOrigenNombre', $establecimientoOrigen->Nombre);
-            $hoja1->setCellValue('ReferenciaOrigenNumero', $fuaAtencion->FuaReferidoOrigenNreferencia);
-        }
-
-        $hoja1->setCellValue('LugarAtencionIntramural', 'X');
-
-
-        $hoja1->setCellValue('TipoDocumento', $fuaAtencion->DocIdentidad->Descripcion);
-        $hoja1->setCellValue('NroDocumento', $fuaAtencion->DocumentoNumero);
-
-        $hoja1->setCellValue('FiliacionDisa', $fuaAtencion->AfiliacionDisa);
-        $hoja1->setCellValue('FiliacionFormato', $fuaAtencion->AfiliacionTipoFormato);
-        $hoja1->setCellValue('FiliacionNumero', $fuaAtencion->AfiliacionNroFormato);
-
-        $hoja1->setCellValue('APaterno', $fuaAtencion->Apaterno);
-        $hoja1->setCellValue('AMaterno', $fuaAtencion->Amaterno);
-        $hoja1->setCellValue('PNombre', $fuaAtencion->Pnombre);
-        $hoja1->setCellValue('ONombres', $fuaAtencion->Onombre);
-
-        $hoja1->setCellValue('SexoF', $fuaAtencion->Genero==0? 'X': null);
-        $hoja1->setCellValue('SexoM', $fuaAtencion->Genero==1? 'X': null);
-
-        $hoja1->setCellValue('FPartoDia', $fuaAtencion->FechaParto? $fuaAtencion->FechaParto->format('d'): null);
-        $hoja1->setCellValue('FPartoMes', $fuaAtencion->FechaParto? $fuaAtencion->FechaParto->format('m'): null);
-        $hoja1->setCellValue('FPartoAnio', $fuaAtencion->FechaParto? $fuaAtencion->FechaParto->format('Y'): null);
-
-        $hoja1->setCellValue('FNacDia', $fuaAtencion->FechaNacimiento->format('d'));
-        $hoja1->setCellValue('FNacMes', $fuaAtencion->FechaNacimiento->format('m'));
-        $hoja1->setCellValue('FNacAnio', $fuaAtencion->FechaNacimiento->format('Y'));
-
-        $hoja1->setCellValue('NroHistoria', $fuaAtencion->FuaNrohistoria);
-        $hoja1->setCellValue('Etnia', trim($fuaAtencion->Etnia->etnias));
-
-        $hoja1->setCellValue('FAteDia', $fuaAtencion->FechaAtencion->format('d'));
-        $hoja1->setCellValue('FAteMes', $fuaAtencion->FechaAtencion->format('m'));
-        $hoja1->setCellValue('FAteAnio', $fuaAtencion->FechaAtencion->format('Y'));
-        $hoja1->setCellValue('FAteHora', $fuaAtencion->FuaAtencionHora);
-
-
-        $hoja1->setCellValue('CodPres', $fuaAtencion->FuaCodigoPrestacion);
-
-        $hoja1->setCellValue('MedicoDni', $fuaAtencion->FuaMedicoDNI);
-        $hoja1->setCellValue('MedicoNombre', $fuaAtencion->FuaMedico);
-        $hoja1->setCellValue('MedicoColegiatura', $fuaAtencion->medicoAtiende->Colegiatura);
-        $hoja1->setCellValue('PersonaAtiende', $fuaAtencion->FuaPersonalQatiende);
-
-
-        $diagnosticos = $atencion->fuaAtencionDias;
-        $this->agregarDiagnosticos($diagnosticos, $hoja1);
-
-        $hoja2 = $spreadsheet->getSheet(1);
-        $procedimientos = $atencion->FuaAtencionPros;
-        $insumos = $atencion->FuaAtencionInss;
-
-        $this->agreagarInsumos($insumos, $hoja2);
-        $this->agreagarProcedimientos($procedimientos, $hoja2);
-
-
-        // Guardar cambios en el archivo
-        $writer = new Xlsx($spreadsheet);
-        $writer->save( __DIR__. '\\MiFua.xlsx');
-        dd('ok');
     }
 
     public function agregarDiagnosticos($items, $hoja)

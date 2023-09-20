@@ -6,7 +6,7 @@
             <v-btn small color="primary" class="ml-3"
                 icon
                 @click="clickCrud('create', null, null)"
-                v-if="!readMode"
+                v-if="!readonly"
                 title="Nueva Receta"
             >
                 <v-icon>mdi-plus</v-icon>
@@ -88,7 +88,7 @@
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readonly" :disabled="item.IdEstado!=1">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
@@ -100,7 +100,7 @@
                                     Prescripción
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode" :disabled="item.IdEstado!=1">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readonly" :disabled="item.IdEstado!=1">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
@@ -117,7 +117,7 @@
 <script>
 export default {
     props: {
-        readMode: { type: Boolean, default: false },
+        readonly: { type: Boolean, default: false },
 
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },

@@ -22,7 +22,9 @@ class EgresoRequest extends FormRequest
      */
     public function rules()
     {
+        // $atencion = $this->route('atencion');
         $rules = [
+            // 'FechaHoraEgreso' => 'required|date|after:'. $atencion->FechaHoraIngreso->format('Y-m-d H:i'),
             'FechaHoraEgreso' => 'required|date',
             'IdDestinoAtencion' => 'required|integer',
         ];
@@ -37,7 +39,7 @@ class EgresoRequest extends FormRequest
                 }
             }
 
-            
+
         }
 
         return $rules;
@@ -47,7 +49,7 @@ class EgresoRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                
+
             });
         }
     }

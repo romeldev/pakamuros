@@ -31,6 +31,9 @@
             <v-tab>
                 FC: {{ triaje.Fc }}
             </v-tab>
+            <v-tab>
+                IMC: {{ imc }} {{ nivel? `(${nivel})`: '' }}
+            </v-tab>
         </v-tabs>
     </v-card>
 </template>
@@ -46,6 +49,35 @@ export default {
 
         }
     },
+
+    computed: {
+        imc() {
+            if (!this.triaje.Peso || !this.triaje.Talla) {
+                return null
+            }
+
+            return (this.triaje.Peso / Math.pow(this.triaje.Talla / 100, 2)).toFixed(1)
+        },
+
+        nivel() {
+            // Por debajo de 18.5	Bajo peso
+            // 18.5—24.9	Peso saludable
+            // 25.0—29.9	Sobrepeso
+            // 30.0 o más	Obesi
+
+            if(this.imc===null) return null
+
+            if (this.imc < 18.5) {
+                return 'Bajo peso'
+            } else if (this.imc >= 18.5 && this.imc <= 24.9) {
+                return 'Peso saludable'
+            } else if (this.imc >= 25.0 && this.imc <= 29.9) {
+                return 'Sobrepeso'
+            } else if (this.imc >= 30.0) {
+                return 'Obesidad'
+            }
+        }
+    }
 }
 </script>
 <style scoped>

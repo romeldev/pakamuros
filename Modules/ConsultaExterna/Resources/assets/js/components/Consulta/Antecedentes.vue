@@ -16,6 +16,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Quirurgicos')"
                                 :error-messages="form.errors.get('Antecedentes.Quirurgicos')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
@@ -25,6 +26,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Patologicos')"
                                 :error-messages="form.errors.get('Antecedentes.Patologicos')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
@@ -34,6 +36,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Obstetricos')"
                                 :error-messages="form.errors.get('Antecedentes.Obstetricos')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                      </v-row>
@@ -47,6 +50,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Alergicos')"
                                 :error-messages="form.errors.get('Antecedentes.Alergicos')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
@@ -56,6 +60,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Familiares')"
                                 :error-messages="form.errors.get('Antecedentes.Familiares')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                         <v-col cols="12">
@@ -65,6 +70,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('Antecedentes.Otros')"
                                 :error-messages="form.errors.get('Antecedentes.Otros')"
+                                :readonly="readonly"
                             ></v-textarea>
                         </v-col>
                      </v-row>
@@ -77,6 +83,7 @@
 <script>
 export default {
     props: {
+        readonly: { type: Boolean },
         form: { type: Object },
     },
 

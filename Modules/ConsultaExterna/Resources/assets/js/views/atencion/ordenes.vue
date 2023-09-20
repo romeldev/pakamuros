@@ -3,6 +3,7 @@
         <!-- Recetas -->
         <v-col cols="12" sm="6">
             <Recetas ref="Recetas"
+                :readonly="readonly"
                 :atencion="atencion"
                 :diagnosticos="diagnosticos"
                 :IdMedico="atencion.IdMedicoIngreso"
@@ -14,6 +15,7 @@
         <!-- ApoyoDx -->
         <v-col cols="12" sm="6">
             <ApoyoDx ref="ApoyoDx"
+                :readonly="readonly"
                 :atencion="atencion"
                 :diagnosticos="diagnosticos"
                 :IdMedico="atencion.IdMedicoIngreso"
@@ -24,6 +26,7 @@
         <!-- SolicitudesProcedimientos -->
         <v-col cols="12">
             <SolicitudesProcedimientos ref="SolicitudesProcedimientos"
+                :readonly="readonly"
                 :IdCuenta="atencion.IdCuenta"
                 :diagnosticos="diagnosticos"
                 :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
@@ -34,6 +37,7 @@
         <!-- OrdenTerapias -->
         <v-col cols="12">
             <OrdenTerapias ref="OrdenTerapias"
+                :readonly="readonly"
                 :IdAtencion="atencion.IdAtencion"
                 :IdPaciente="atencion.IdPaciente"
                 :IdServicio="atencion.IdServicioIngreso"
@@ -68,10 +72,6 @@ export default {
     },
 
     computed: {
-        readonly() {
-            return false
-        },
-
         ...mapState({
             atencion: (state) => state.externa.atencion.atencion,
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
@@ -80,6 +80,11 @@ export default {
             solicitudesProcedimientos: (state) => state.externa.atencion.solicitudesProcedimientos,
             ordenesTerapias: (state) => state.externa.atencion.ordenesTerapias,
         }),
+
+        readonly() {
+            return this.atencion.IdMedicoIngreso != this.$user().IdMedico
+                && !this.$canItem('AtencionCE', 'Modificar')
+        },
     },
 }
 </script>

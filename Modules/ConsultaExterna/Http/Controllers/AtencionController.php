@@ -118,68 +118,6 @@ class AtencionController extends Controller
         return new AtencionShowResource($atencion);
     }
 
-    public function saveConsultaOld(Request $request, Atencion $atencion)
-    {
-        $atencion->load([
-            'Diagnosticos.Diagnostico',
-            'Diagnosticos.SubClasificacionDx'
-        ]);
-
-        $CitaDiagMed = $atencion->diagnosticos->map(function($item) {
-            return '('.$item->Diagnostico->Codigo.'-'.$item->SubClasificacionDx->Codigo.' -'.$item->Diagnostico->Descripcion.')';
-        })->implode("\n");
-
-
-        $atencion->Paciente->DatosAdicionales->update([
-            'antecedQuirurgico' => $request->AntecedentesQuirurgicos,
-            'antecedPatologico' => $request->AntecedentesPatologicos,
-            'antecedObstetrico' => $request->AntecedentesObstetricos,
-            'antecedAlergico' => $request->AntecedentesAlergias,
-            'antecedFamiliar' => $request->AntecedentesFamiliares,
-            'antecedentes' => $request->AntecedentesOtros,
-        ]);
-        // dd('Paciente->DatosAdicionales', $atencion->Paciente->DatosAdicionales->toArray());
-
-        $cita = $atencion->Cita;
-
-        $atencion->AtencionCe->update([
-            'NroHistoriaClinica' => $atencion->Paciente->NroHistoriaClinica,
-            'CitaDniMedicoJamo' => NULL,
-            'CitaFecha' => $cita->Fecha->format('Y-m-d').' '. $cita->HoraInicio,
-            'CitaMedico' => $cita->Medico->Empleado->ApellidosNombres,
-            'CitaServicioJamo' => $cita->Servicio->Nombre,
-            'CitaIdServicio' => $cita->IdServicio,
-            'CitaMotivo' => $request->MotivoConsulta,
-            'CitaExamenClinico' => $request->ExamenClinico,
-            'CitaDiagMed' => $CitaDiagMed,
-            'CitaExClinicos' => NULL,
-            'CitaTratamiento' => NULL,
-            'CitaObservaciones' => NULL,
-            'CitaFechaAtencion' => now(),
-            'CitaIdUsuario' => auth()->id(),
-        ]);
-
-        // dd('atencion->AtencionCe', $atencion->AtencionCe->toArray());
-        return new AtencionConsultaResource($atencion);
-        // $atencionCe = [
-        //     'idAtencion' => 458497,
-        //     'NroHistoriaClinica' => 23183,
-        //     'CitaDniMedicoJamo' => NULL,
-        //     'CitaFecha' => '2023-04-14 18:00:00',
-        //     'CitaMedico' => 'Lopez CORREA MARIO STIVEN',
-        //     'CitaServicioJamo' => 'TERAPIA FISICA 3',
-        //     'CitaIdServicio' => 252,
-        //     'CitaMotivo' => 'motivo..',
-        //     'CitaExamenClinico' => 'clinico...',
-        //     'CitaDiagMed' => '(K29.0-P -Gastritis aguda hemorragica)',
-        //     'CitaExClinicos' => NULL,
-        //     'CitaTratamiento' => NULL,
-        //     'CitaObservaciones' => NULL,
-        //     'CitaFechaAtencion' => '2023-04-14 16:13:00',
-        //     'CitaIdUsuario' => 479,
-        // ];
-    }
-
     public function getConsulta(Atencion $atencion)
     {
         return new AtencionConsultaResource($atencion);
@@ -220,48 +158,6 @@ class AtencionController extends Controller
             // return new ConsultaResource($atencion);
             DB::connection('sigh')->commit();
             return new ConsultaResource($atencion);
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
-    }
-
-    public function saveAntecedentes(Request $request, Atencion $atencion)
-    {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            $atencion->saveAntecedentes($request);
-            // return new AntecedentesResource($atencion);
-            DB::connection('sigh')->commit();
-            return new AntecedentesResource($atencion);
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
-    }
-
-    public function saveExamenFisico(Request $request, Atencion $atencion)
-    {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            $atencion->saveExamenFisico($request);
-            // return new ExamenFisicoResource($atencion);
-            DB::connection('sigh')->commit();
-            return new ExamenFisicoResource($atencion);
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
-    }
-
-    public function saveAnamnesis(Request $request, Atencion $atencion)
-    {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            $atencion->saveAnamnesis($request);
-            // return new AnamnesisResource($atencion);
-            DB::connection('sigh')->commit();
-            return new AnamnesisResource($atencion);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

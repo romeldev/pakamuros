@@ -57,7 +57,11 @@ class RolController extends Controller
 
     public function show(Rol $rol)
     {
-        $rol->load('BarItems.Grupo');
+        $rol->load([
+            'BarItems.Grupo',
+            'Reportes',
+            'Permisos',
+        ]);
         return new RolShowResource($rol);
     }
 
