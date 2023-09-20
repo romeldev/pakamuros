@@ -14,6 +14,7 @@
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('archivoclinico')->group(function () {
+    Route::get('atenciones/{atencion}', 'CommonController@atencion');
     Route::get('common', 'CommonController@index');
 
     Route::prefix('repositorio')->group(function () {

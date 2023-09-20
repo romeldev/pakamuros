@@ -1,3 +1,4 @@
+import store from '@/config/store/index'
 export default {
     namespaced: true,
 
@@ -101,12 +102,14 @@ export default {
 
     actions: {
         fetch( store, {url, method, data={}, params={}} ) {
+            let fallback = (error) => { store.dispatch("SHOW_ERROR", error) }
             return new Promise((resolve, reject) => {
                 axios({ method, url, data, params})
                 .then( ({data}) => {
                     resolve(data.data)
                     return data.data
                 }, err => {
+                    fallback(err)
                     reject(err)
                     return null
                 })
@@ -120,7 +123,7 @@ export default {
         fetchAtencion({ dispatch, commit }, IdAtencion) {
             commit('SET_ID_ATENCION', IdAtencion)
             return dispatch('fetch', {
-                url: `/externa/atenciones/${IdAtencion}`,
+                url: `/archivoclinico/atenciones/${IdAtencion}`,
                 method: 'GET',
             }).then( data => {
                 commit('SET_ATENCION', data)

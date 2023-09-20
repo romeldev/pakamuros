@@ -48,4 +48,5 @@ Route::group(['prefix' => 'externa'], function () {
     Route::put('atenciones/{atencion}/consulta', 'AtencionController@saveConsulta');
     Route::get('atenciones/{atencion}/consulta', 'AtencionController@getConsulta');
     Route::get('atenciones/{atencion}/hoja-atencion', 'AtencionController@hojaAtencion');
+    Route::get('reportes', 'ReportesController@index');
 });

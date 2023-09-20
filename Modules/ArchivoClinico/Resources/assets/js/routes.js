@@ -27,7 +27,7 @@ export default [
     },
     {
         path: "/spa/archivo/informatizado/:id",
-        component: require('@moduleArchivo/views/HCRegistroIndex').default,
+        component: require('@moduleArchivo/views/HCRegistroView').default,
         children: [
             {
                 path: "",
