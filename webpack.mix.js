@@ -47,7 +47,7 @@ mix.js('resources/js/app.js', 'public/js')
     .copy('resources/img', 'public/img');
 
     mix.version();
-if (mix.inProduction()) {
+if (!mix.inProduction()) {
+    mix.browserSync('http://sgh.test:88/');
 }
 
-mix.browserSync('http://sgh.test:88/');
