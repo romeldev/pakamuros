@@ -1,0 +1,249 @@
+<?php
+
+namespace Modules\Common\Models;
+
+use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Maestra\CondicionTrabajo;
+use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\TipoCargo;
+use App\SIGH\Models\Maestra\TipoEmpleado;
+
+class Empleado extends ModelSIGH
+{
+
+    protected $table = 'Empleados';
+
+    protected $primaryKey = 'IdEmpleado';
+
+    protected $fillable = [
+        'ApellidoPaterno',
+        'ApellidoMaterno',
+        'Nombres',
+        'IdCondicionTrabajo',
+        'IdTipoEmpleado',
+        'DNI',
+        'CodigoPlanilla',
+        'FechaIngreso',
+        'FechaAlta',
+        'Usuario',
+        'Clave',
+        'loginEstado',
+        'loginPC',
+        'FechaNacimiento',
+        'idTipoDestacado',
+        'IdEstablecimientoExterno',
+        'HisCodigoDigitador',
+        'ReniecAutorizado',
+        'idTipoDocumento',
+        'idSupervisor',
+        'esActivo',
+        'AccedeVWeb',
+        'ClaveVWeb',
+        'Ris_estado',
+        'telefono',
+        'correo',
+        'Interconsultas',
+        'esAuditor',
+        'sexo',
+        'pais',
+        'AccesoCE',
+        'idArea',
+        'session_id',
+        'password',
+        'key_fact',
+
+    ];
+
+    protected $casts = [
+        'IdCondicionTrabajo' => 'integer',
+        'IdTipoEmpleado' => 'integer',
+        'loginEstado' => 'integer',
+        'idTipoDestacado' => 'integer',
+        'IdEstablecimientoExterno' => 'integer',
+        'ReniecAutorizado' => 'boolean',
+        'idTipoDocumento' => 'integer',
+        'idSupervisor' => 'integer',
+        'esActivo' => 'boolean',
+        'AccedeVWeb' => 'boolean',
+
+        'FechaIngreso' => 'datetime',
+        'FechaAlta' => 'datetime',
+        'FechaNacimiento' => 'datetime',
+
+        'Interconsultas' => 'integer',
+        'esAuditor' => 'integer',
+        'sexo' => 'integer',
+        'AccesoCE' => 'integer',
+        'idArea' => 'integer',
+
+
+    ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEmpleado,
+                'text'  => $item->ApellidosNombres,
+            ];
+        });
+    }
+
+    public function getApellidosNombresAttribute()
+    {
+        return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->Nombres]));
+    }
+
+    public function getNroDocumentoAttribute()
+    {
+        return trim($this->attributes['DNI']);
+    }
+
+    public function setNroDocumentoAttribute($value)
+    {
+        $this->attributes['DNI'] = $value;
+    }
+
+    public function tipoEmpleado()
+    {
+        return $this->belongsTo(TipoEmpleado::class, 'IdTipoEmpleado', 'IdTipoEmpleado')->withDefault();
+    }
+
+    public function condicionEmpleado()
+    {
+        return $this->belongsTo(CondicionTrabajo::class, 'IdCondicionTrabajo', 'IdCondicionTrabajo')->withDefault();
+    }
+
+    public function tipoDocumento()
+    {
+        return $this->belongsTo(DocIdentidad::class, 'idTipoDocumento', 'IdDocIdentidad')->withDefault();
+    }
+
+    public function empleadoCargos()
+    {
+        return $this->hasMany(EmpleadoCargo::class, 'idEmpleado', 'IdEmpleado');
+    }
+
+    public function medico()
+    {
+        return $this->hasOne(Medico::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
+    }
+
+    public function roles()
+    {
+        return $this->belongsToMany(Rol::class, 'UsuariosRoles', 'IdEmpleado', 'IdRol', 'IdEmpleado', 'IdRol');
+    }
+
+    public function cargos()
+    {
+        return $this->belongsToMany(TipoCargo::class, 'EmpleadosCargos', 'idEmpleado', 'idCargo', 'IdEmpleado', 'idTipoCargo');
+    }
+
+    public function lugaresTrabajo()
+    {
+        return $this->hasMany(EmpleadoLugarTrabajo::class, 'idEmpleado', 'IdEmpleado');
+    }
+
+
+    public function saveData($request)
+    {
+        $isNew = $this->IdEmpleado == null;
+
+        $this->ApellidoPaterno = $request->ApellidoPaterno;
+        $this->ApellidoMaterno = $request->ApellidoMaterno;
+        $this->Nombres = $request->Nombres;
+        $this->CodigoPlanilla = $request->CodigoPlanilla;
+        $this->NroDocumento = $request->NroDocumento;
+        $this->idTipoDocumento = $request->IdTipoDocumento;
+        $this->IdTipoEmpleado = $request->IdTipoEmpleado;
+        $this->IdCondicionTrabajo = $request->IdCondicionTrabajo;
+        $this->idTipoDestacado = $request->IdTipoDestacado;
+        $this->FechaNacimiento = $request->FechaNacimiento;
+        $this->correo = $request->Correo;
+        $this->telefono = $request->Telefono;
+        $this->Usuario = $request->Usuario;
+
+        // Configurar password
+        if($isNew){
+            $this->esActivo = true;
+            $this->AccedeVWeb = true;
+            $this->FechaIngreso = now();
+            $this->FechaAlta = now();
+
+            if( $request->Password) {
+                $this->Password = \Hash::make($request->Password);
+            }else {
+                $this->Password = \Hash::make($request->NroDocumento);
+            }
+        }else {
+            if( $request->Password) {
+                $this->Password = \Hash::make($request->Password);
+            }
+        }
+
+        $this->save();
+        $this->saveRoles($request->Roles);
+        $this->saveCargos($request->Cargos);
+        $this->saveLugaresTrabajo($request->LugaresTrabajo);
+
+        $this->saveMedico($request->EsMedico, $request->Medico);
+        // dd('empleado', $this->toArray());
+        return $this;
+    }
+
+    public function deleteData()
+    {
+        $this->Roles()->detach();
+        $this->Cargos()->detach();
+        $this->LugaresTrabajo()->delete();
+
+        $this->Medico->Especialidades2()->detach();
+        $this->Medico()->delete();
+        $this->delete();
+        return true;
+    }
+
+    public function saveRoles($data)
+    {
+        $data = collect($data)->pluck('IdRol');
+        $this->Roles()->sync($data);
+    }
+
+    public function saveCargos($data)
+    {
+        $data = collect($data)->pluck('IdCargo');
+        $this->Cargos()->sync($data);
+    }
+
+    public function saveLugaresTrabajo($data)
+    {
+        $data = collect($data)->map(function($item){
+            return new EmpleadoLugarTrabajo([
+                'idLaboraArea' => $item['IdArea'],
+                'idLaboraSubArea' => $item['IdSubArea'],
+            ]);
+        });
+
+        $this->LugaresTrabajo()->delete();
+        $this->LugaresTrabajo()->saveMany($data);
+    }
+
+    public function saveMedico($esMedico, $data)
+    {
+        if($esMedico) {
+            $this->Medico->Colegiatura = $data['Colegiatura'];
+            $this->Medico->LoteHIS = $data['LoteHis'];
+            $this->Medico->idColegioHIS = $data['IdColegioHis'];
+            $this->Medico->rne = $data['Rne'];
+            $this->Medico->egresado = $data['Egresado']?? false;
+            $this->Medico->save();
+
+            $dataEspecialidades = collect($data['Especialidades'])->pluck('IdEspecialidad');
+            $this->Medico->Especialidades2()->sync($dataEspecialidades);
+        }else {
+            $this->Medico->Especialidades2()->detach();
+            $this->Medico->delete();
+        }
+    }
+}

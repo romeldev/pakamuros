@@ -16,7 +16,7 @@
                     Este formulario se utiliza cuando es un paciente particular
                     el cual previamente<br />
                     <strong
-                      >ah realizado en caja el respectivo pago por los examenes
+                      >ha realizado en caja el respectivo pago por los exámenes
                       a realizar.</strong
                     >
                   </div>
@@ -52,11 +52,11 @@
                     <div class="col-md-12 py-0">
                       <v-alert dense outlined type="info">
                         <div style="display: block !important">
-                          La busqueda del comprobante retorna los datos de la
+                          La búsqueda del comprobante retorna los datos de la
                           persona que realizó el pago<br />
                           <strong class="red--text"
-                            >Si la busqueda no retorna los datos del paciente, sobreescribirlos con los que
-                            devolvio la busqueda.</strong
+                            >Si la búsqueda no retorna los datos del paciente, sobreescribirlos con los que
+                            devolvió la búsqueda.</strong
                           >
                         </div>
                       </v-alert>
@@ -107,7 +107,7 @@
                         dense
                         outlined
                         hide-details
-                        label="N° Historia Clinica (Si no tiene historia ingresar 0)"
+                        label="N° Historia Clínica (Si no tiene historia ingresar 0)"
                         clearable
                         v-model="paciente.NroHistoriaClinica"
                       ></v-text-field>
@@ -146,10 +146,10 @@
             <v-alert dense outlined type="error">
               <div style="display: block !important">
                 Este formulario solo debe ser utilizado si es que no se localizo
-                al paciente despues de buscarlo mediante todos los diferentes
-                tipos de busqueda. <br />
+                al paciente después de buscarlo mediante todos los diferentes
+                tipos de búsqueda. <br />
                 <strong
-                  >Los pacientes ingresados por esta opcion seran monitoreados y
+                  >Los pacientes ingresados por esta opción serán monitorizados y
                   verificados.</strong
                 >
               </div>
@@ -215,7 +215,7 @@
                     dense
                     outlined
                     hide-details
-                    label="N° Historia Clinica (Si no tiene historia ingresar 0)"
+                    label="N° Historia Clínica (Si no tiene historia ingresar 0)"
                     v-model="paciente.NroHistoriaClinica"
                   ></v-text-field>
                 </div>
@@ -310,7 +310,7 @@ export default {
             Toast.fire({
               icon: "warning",
               title:
-                "No se encontraron examenes asociados a esta comprobante de pago",
+                "No se encontraron exámenes asociados a esta comprobante de pago",
             });
           }
         })

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[12],{
 
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=script&lang=js&":
@@ -386,3 +387,6 @@ __webpack_require__.r(__webpack_exports__);
 /***/ })
 
 }]);
+=======
+(window.webpackJsonp=window.webpackJsonp||[]).push([[12],{mnRW:function(t,e,a){"use strict";a.r(e);var l={data:function(){return{url:null,reports:[{text:"Receta",value:"http://prueba01.hjaen.local/common/receta-farms/80548/prescripcion"},{text:"Apoyo DX",value:"http://prueba01.hjaen.local/common/receta-servs/80549/ticket"},{text:"Orden Terapia",value:"http://prueba01.hjaen.local/rehabilitacion/ordenes-terapias/11042/hoja-medico"},{text:"Interconsulta",value:"http://prueba01.hjaen.local/common/interconsultas/8/ticket"}]}}},r=a("KHd+"),o=Object(r.a)(l,(function(){var t=this,e=t._self._c;return e("div",[e("v-card",{staticClass:"mx-auto",attrs:{outlined:"",width:"500"}},[e("v-card-title"),t._v(" "),e("v-card-text",[e("v-row",[e("v-col",{attrs:{cols:"12"}},[e("v-select",{attrs:{items:t.reports,"item-text":"text","item-value":"value",label:"Reporte",outlined:"",dense:""},model:{value:t.url,callback:function(e){t.url=e},expression:"url"}})],1),t._v(" "),e("v-col",{attrs:{cols:"12"}},[e("PDFViewer",{attrs:{url:t.url}})],1)],1)],1)],1)],1)}),[],!1,null,null,null);e.default=o.exports}}]);
+>>>>>>> 01f964586b1edb7c5bf6cd9579d066715c4ee347

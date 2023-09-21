@@ -9,6 +9,8 @@ use App\SIGH\Models\Maestra\SubClasificacionDx;
 
 class AtencionDiagnostico extends ModelSIGH {
 
+    use \Awobaz\Compoships\Compoships;
+
     protected $table = 'AtencionesDiagnosticos';
 
     protected $primaryKey = 'IdAtencionDiagnostico';
@@ -36,6 +38,11 @@ class AtencionDiagnostico extends ModelSIGH {
         'GrupoHIS' => 0,
         'SubGrupoHIS' => 0,
     ];
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
+    }
 
     public function diagnostico()
     {
@@ -65,5 +72,56 @@ class AtencionDiagnostico extends ModelSIGH {
             return 'E';
         }
         return null;
+    }
+
+    public function getIdSubClasificacionDxAttribute()
+    {
+        return $this->attributes['IdSubclasificacionDx'];
+    }
+
+    public function setIdSubClasificacionDxAttribute($value)
+    {
+        $this->attributes['IdSubclasificacionDx'] = $value;
+    }
+
+    public function getIdOrdenDxAttribute()
+    {
+        return $this->attributes['idordenDx'];
+    }
+
+    public function setIdOrdenDxAttribute($value)
+    {
+        $this->attributes['idordenDx'] = $value;
+    }
+
+    public function getGrupoHisAttribute()
+    {
+        return $this->attributes['GrupoHIS'];
+    }
+
+    public function setGrupoHisAttribute($value)
+    {
+        $this->attributes['GrupoHIS'] = $value;
+    }
+
+    public function saveData($request)
+    {
+        $this->IdAtencion = $request->IdAtencion;
+        $this->IdClasificacionDx = $request->IdClasificacionDx;
+        $this->IdDiagnostico = $request->IdDiagnostico;
+        $this->IdSubClasificacionDx = $request->IdSubClasificacionDx;
+        $this->LabConfHis = $request->LabConfHis;
+        // $this->GrupoHis = $request->GrupoHis;
+        // $this->SubGrupoHis = $request->SubGrupoHis;
+        $this->IdOrdenDx = $request->IdOrdenDx;
+        $this->save();
+        // dd('atencionDiagnostico', $this->toArray());
+        return $this;
+    }
+
+    public function deleteData()
+    {
+        $this->delete();
+        return true;
     }
 }

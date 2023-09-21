@@ -79,7 +79,7 @@
               class="form-control my-0 py-0"
               style="width: 200px !important"
               v-model="searchValue"
-              label="Parametro busqueda de paciente"
+              label="Parámetro búsqueda de paciente"
               single-line
               hide-details
               v-on:keyup.enter="searchOrdenes"

@@ -17,6 +17,8 @@
 
     <title>{{ config('app.name', 'Laravel') }}</title>
 
+    <script src="{{ asset('qz/js/qz-tray.js') }}" ></script>
+
     <!-- Scripts -->
     <script src="{{ mix('/js/app.js') }}" defer></script>
     <!-- Styles -->

@@ -30,7 +30,16 @@
 
     $codigoAsegurado = $atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado;
 
-    $servicio = $receta->Evolucion->Servicio;
+    $servicio = null;
+
+    if($atencion->IdTipoServicio == 1){ // consulta externa
+        $servicio = $receta->Servicio;
+    }
+
+    if($atencion->IdTipoServicio == 2){ // emergencia
+        $servicio = $receta->Evolucion->Servicio;
+    }
+
 
     $diagnosticos = $receta->Detalles->pluck('Diagnostico')->unique('Codigo')->values();
 @endphp
@@ -42,7 +51,7 @@
                         {{-- <div class="col-xs-4">
                             <img src="{{url('/img/logo/logo-digesa2.png')}}" alt="logo" height="50px">
                         </div> --}}
-                       
+
                         <div class="col-xs-4">
                             <img src="http://sgh.hospitaljaen.gob.pe/img/logo/logo.png" alt="logo" height="50px">
                         </div>

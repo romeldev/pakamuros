@@ -1,5 +1,16 @@
 <template>
-    <vue-pdf-app :style="`height: ${height}`" :pdf="url" :config="config" :theme="theme"></vue-pdf-app>
+    <vue-pdf-app :style="`height: ${height}`" :pdf="url" :config="config" :theme="theme">
+
+
+        <template #viewer-prepend>
+            <div class="viewer-prepend">
+                prepend
+            </div>
+        </template>
+
+
+
+    </vue-pdf-app>
 </template>
 <script>
 import VuePdfApp from "vue-pdf-app";

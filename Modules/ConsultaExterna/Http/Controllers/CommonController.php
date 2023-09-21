@@ -3,7 +3,11 @@
 namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\Models\Configuracion\SubclasificacionDiagnostico;
+use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
+use App\SIGH\Models\Maestra\Especialidad;
 use App\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
@@ -32,6 +36,33 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function getProgramaciones($request)
+    {
+        // $data = Especialidad::whereHas('Programaciones', function($query) use($request) {
+        //     $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
+        //     ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
+        // })->get(['IdEspecialidad', 'Nombre']);
+
+        $programaciones = ProgramacionMedica::query()
+            ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
+            ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
+            ->get();
+
+        $data['programaciones'] = $programaciones;
+
+        $data['especialidades'] = Especialidad::whereIn('IdEspecialidad', $programaciones->pluck('IdEspecialidad')->unique())->get(['IdEspecialidad', 'Nombre']);
+
+        $data['medicos'] = Medico::whereIn('IdMedico', $programaciones->pluck('IdMedico')->unique())->with('Empleado')->get()->transform(function($medico){
+            return [
+                'IdMedico' => $medico->IdMedico,
+                'IdEmpleado' => $medico->IdEmpleado,
+                'ApellidosNombres' => $medico->Empleado->ApellidosNombres,
+            ];
+        });
+
+        return response()->json(['data' => $data]);
     }
 
     private function getMetaCRUDOdonto($request)

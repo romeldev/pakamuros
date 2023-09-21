@@ -167,7 +167,7 @@ export default {
 
   computed: {
     formTitle() {
-      return this.editedIndex === -1 ? "Nuevo Personal" : "Edicion de Personal";
+      return this.editedIndex === -1 ? "Nuevo Personal" : "Edición de Personal";
     },
   },
 
@@ -200,7 +200,7 @@ export default {
         { text: "Apellidos y Nombres", value: "ApellidoPaterno" },
         { text: "Tip. Doc.", value: "TipoDocumento" },
         { text: "N° Doc.", value: "NumeroDocumento" },
-        { text: "Profesion", value: "Profesion" },
+        { text: "Profesión", value: "Profesion" },
         { text: "Edad", value: "FechaNacimiento" },
         { text: "Fecha Ingreso", value: "FechaIngreso" },
         { text: "Actions", value: "actions", sortable: false },

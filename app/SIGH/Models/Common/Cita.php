@@ -3,7 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
-use App\Models\Paciente;
+use Carbon\Carbon;
 
 class Cita extends ModelSIGH {
 
@@ -32,7 +32,6 @@ class Cita extends ModelSIGH {
     protected $casts = [
         'Fecha' => 'date',
         'FechaSolicitud' => 'date',
-        'FechaReferencia' => 'date',
 
         'IdPaciente' => 'integer',
         'IdEstadoCita' => 'integer',
@@ -42,11 +41,12 @@ class Cita extends ModelSIGH {
         'IdServicio' => 'integer',
         'IdProgramacion' => 'integer',
         'IdProducto' => 'integer',
+        'EsCitaAdicional' => 'boolean',
     ];
 
     public function atencion()
     {
-        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function medico()
@@ -62,4 +62,87 @@ class Cita extends ModelSIGH {
     public function paciente(){
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
     }
+
+    public function getFechaReferenciaAttribute()
+    {
+        $fecha = $this->attributes['FechaReferencia'];
+
+        if(trim($fecha)!==''){
+            return Carbon::createFromFormat('d/m/Y', $fecha);
+        }else {
+            return null;
+        }
+    }
+
+    public function saveData($request)
+    {
+        $this->Atencion->saveIngreso(
+            $request->IdPaciente,
+            $request->IdTipoServicio,
+            $request->IdOrigenAtencion,
+            $request->IdServicio,
+            $request->IdMedico,
+            null, // IdCamaIngreso
+            $request->Fecha,
+            $request->HoraInicio,
+            $request->Edad,
+            $request->IdTipoEdad,
+            $request->IdFuenteFinanciamiento,
+            $request->IdTipoFinanciamiento,
+            $request->IdSiaSis,
+            null,  // IdTipoGravedad
+            $request->IdTipoReferenciaOrigen,
+            $request->NroReferenciaOrigen,
+            $request->IdEstablecimientoOrigen,
+            $request->HoraInicio,
+            $request->HoraFin
+        );
+
+        // dd('aqui', $this->Atencion->toArray());
+
+        if($this->IdCita==null) {
+            $this->FechaSolicitud = now()->format('Y-m-d');
+            $this->HoraSolicitud = now()->format('H:i');
+        }
+
+        $this->IdAtencion = $this->Atencion->IdAtencion;
+        $this->Fecha = $request->Fecha;
+        $this->HoraInicio = $request->HoraInicio;
+        $this->HoraFin = $request->HoraFin;
+        $this->IdPaciente = $request->IdPaciente;
+        $this->IdEstadoCita = $request->IdEstadoCita;
+        $this->IdMedico = $request->IdMedico;
+        $this->IdServicio = $request->IdServicio;
+        $this->IdEspecialidad = $this->Servicio->IdEspecialidad;
+        $this->IdProgramacion = $request->IdProgramacion;
+        $this->IdProducto = $request->IdProducto;
+        $this->EsCitaAdicional = $request->EsCitaAdicional?? false;
+        $this->FechaReferencia = $request->FechaReferencia? Carbon::create($request->FechaReferencia)->format('d/m/Y') : null;
+        $this->save();
+        // dd('cita', $this->toArray([
+        //     'FechaSolicitud',
+        //     'HoraSolicitud',
+        //     'IdAtencion',
+        //     'Fecha',
+        //     'HoraInicio',
+        //     'HoraFin',
+        //     'IdPaciente',
+        //     'IdEstadoCita',
+        //     'IdMedico',
+        //     'IdServicio',
+        //     'IdEspecialidad',
+        //     'IdProgramacion',
+        //     'IdProducto',
+        //     'EsCitaAdicional',
+        //     'FechaReferencia',
+        // ]));
+        return $this;
+    }
+
+    public function deleteData()
+    {
+        $this->Atencion->deleteIngreso();
+        $this->delete();
+    }
+
 }

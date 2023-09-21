@@ -1,7 +1,7 @@
 export default {
     icon: "mdi-file-document",
     clave: "Estadistica",
-    title: "Estadistica",
+    title: "Estadística",
     color: "",
     items: [
         {

@@ -1,0 +1,64 @@
+<template>
+    <v-row>
+        <!-- DestinoAtencion -->
+        <v-col cols="12" sm="6">
+            <DestinoAtencion
+                :readonly="readonly"
+                :IdAtencion="atencion.IdAtencion"
+                :Egreso="atencion.Egreso"
+            />
+        </v-col>
+        <!-- Interconsultas -->
+        <v-col cols="12" sm="6">
+            <Interconsultas
+                :readonly="readonly"
+                :IdAtencion="atencion.IdAtencion"
+                :IdPaciente="atencion.IdPaciente"
+                :IdServicio="atencion.IdServicioIngreso"
+                :IdMedicoSolicitante="atencion.IdMedicoIngreso"
+                :IdEspecialidadSolicitante="atencion.IdEspecialidadIngreso"
+                :IdTipoServicio="1"
+                :IdEvolucion="null"
+                :items="interconsultas"
+            />
+        </v-col>
+
+    </v-row>
+</template>
+
+<script>
+import { mapState } from 'vuex'
+
+import DestinoAtencion from '../../components/DestinoAtencion/Index.vue'
+import Interconsultas from '@moduleCommon/components/Interconsulta2/Index.vue'
+
+export default {
+    components: {
+        DestinoAtencion,
+        Interconsultas,
+    },
+
+    data() {
+        return {
+
+        }
+    },
+
+    computed: {
+        ...mapState({
+            atencion: (state) => state.externa.atencion.atencion,
+            diagnosticos: (state) => state.externa.atencion.diagnosticos,
+            interconsultas: (state) => state.externa.atencion.interconsultas,
+        }),
+
+        readonly() {
+            return this.atencion.IdMedicoIngreso != this.$user().IdMedico
+                && !this.$canItem('AtencionCE', 'Modificar')
+        },
+    },
+}
+</script>
+
+<style>
+
+</style>

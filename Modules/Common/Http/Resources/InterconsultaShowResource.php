@@ -37,12 +37,8 @@ class InterconsultaShowResource extends JsonResource
 
             // RELACIONES
             'EstadoItem' => $this->estadoItem,
-            'EspecialidadSolicitante' => $this->EspecialidadSolicitante->Nombre,
-            'MedicoSolicitante' => $this->MedicoSolicitante->Empleado->ApellidosNombres,
             'EspecialidadSolicitada' => $this->EspecialidadSolicitada->Nombre,
             'MotivoInterconsulta' => $this->MotivoInterconsulta->Descripcion,
-            'MedicoSolicitado' => $this->MedicoSolicitado->Empleado->ApellidosNombres,
-            'TipoInterconsulta' => $this->TipoInterconsulta->Descripcion,
 
             'Diagnosticos' => $this->InterconsultaDiagnosticos->map(function($interconsultaDiagnostico){
                 return [

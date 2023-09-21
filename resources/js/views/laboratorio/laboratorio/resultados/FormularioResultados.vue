@@ -335,7 +335,7 @@
                         </v-icon>
                         {{
                           examen.empleado_valido === null
-                            ? "Validacion pendiente"
+                            ? "Validación pendiente"
                             : `Validado por: ${examen.empleado_valido.ApellidoPaterno} ${examen.empleado_valido.ApellidoMaterno} ${examen.empleado_valido.Nombres} `
                         }}
                       </v-chip>
@@ -422,7 +422,7 @@
                         </v-icon>
                         {{
                           examen.empleado_verifico === null
-                            ? "Verificacion pendiente"
+                            ? "Verificación pendiente"
                             : `Verificado por: ${examen.empleado_verifico.ApellidoPaterno} ${examen.empleado_verifico.ApellidoMaterno} ${examen.empleado_verifico.Nombres} `
                         }}
                       </v-chip>
@@ -439,7 +439,7 @@
                         v-if="examen.FechaVerificacion"
                       >
                         {{
-                          `Fecha y hora de verificacion: ${examen.FechaVerificacion}`
+                          `Fecha y hora de verificación: ${examen.FechaVerificacion}`
                         }}
                       </v-chip>
                     </v-card-actions>
@@ -505,7 +505,7 @@
                         </v-icon>
                         {{
                           examen.empleado_valido === null
-                            ? "Validacion pendiente"
+                            ? "Validación pendiente"
                             : `Validado por: ${examen.empleado_valido.ApellidoPaterno} ${examen.empleado_valido.ApellidoMaterno} ${examen.empleado_valido.Nombres} `
                         }}
                       </v-chip>
@@ -587,7 +587,7 @@
                         </v-icon>
                         {{
                           examen.empleado_verifico === null
-                            ? "Verificacion pendiente"
+                            ? "Verificación pendiente"
                             : `Verificado por: ${examen.empleado_verifico.ApellidoPaterno} ${examen.empleado_verifico.ApellidoMaterno} ${examen.empleado_verifico.Nombres} `
                         }}
                       </v-chip>
@@ -604,7 +604,7 @@
                         v-if="examen.FechaVerificacion"
                       >
                         {{
-                          `Fecha y hora de verificacion: ${examen.FechaVerificacion}`
+                          `Fecha y hora de verificación: ${examen.FechaVerificacion}`
                         }}
                       </v-chip>
                     </v-card-actions>
@@ -617,7 +617,7 @@
       </v-card>
     </div>
 
-    <v-footer app class="text--accent-3" style="height: 3rem">
+    <v-card-actions fixed app class="text--accent-3 sticky-element py-3" style="height: 3rem">
       <v-btn
         color="error"
         class="mx-3"
@@ -625,10 +625,10 @@
         :disabled="loadingGuardar"
         :loading="loadingGuardar"
       >
-        <v-icon left dark color="white">
+        <v-icon left dark color="white" class="mr-1">
           mdi-arrow-left-bold-box-outline
         </v-icon>
-        Atras
+        Atrás
       </v-btn>
       <span class="deep-orange--text accent-4" v-if="Paciente.nombre"
         >PACIENTE:
@@ -645,7 +645,7 @@
       >
         Guardar
       </v-btn>
-    </v-footer>
+    </v-card-actions>
     <time-line
       :showModal.sync="see_more"
       :idOrden="IdOrdenLaboratorio"
@@ -1241,5 +1241,12 @@ export default {
 table > tr > td {
   display: table-cell;
   vertical-align: top;
+}
+
+.sticky-element {
+  position: sticky;
+  bottom: 0;
+  z-index: 1000;
+  background-color: white;
 }
 </style>

@@ -23,6 +23,8 @@
             :diagnosticos="diagnosticos"
             @generaTicket="$refs.ResourceList.generaTicket($event)"
             @generaPrescripcion="$refs.ResourceList.generaPrescripcion($event)"
+
+            :IdFarmacia="IdFarmacia"
         />
     </div>
 </template>
@@ -45,6 +47,8 @@ export default {
 
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
+
+        IdFarmacia: { type: Number },
     },
 
     components: {

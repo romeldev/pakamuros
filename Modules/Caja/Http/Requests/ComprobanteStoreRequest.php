@@ -68,6 +68,7 @@ class  ComprobanteStoreRequest extends FormRequest
             "Adelantos"             => "required",
             "idTipoFinanciamiento"  => "required",
             "detalles"              => "array",
+            "detalles.*.Total"      => "required|gt:0",
             //DATOS ADICIONALES
             "fact_doc_id_receptor"  => "required",
             "nro_doc_receptor"      => $ruleDocRecep,
@@ -87,11 +88,26 @@ class  ComprobanteStoreRequest extends FormRequest
 
     public function attributes()
     {
-        return [
+        $detalles = $this->get('detalles');
+        $i = count($detalles);
+        $attr = [
             'caja_id'           => 'Caja',
             'turno_id'          => 'Turno',
             'RUC'               => 'N°Documento',
             'nro_doc_receptor'  => 'N°Documento',
+        ];
+        for ($i = 0; $i <= 11; $i++) {
+            $attr['detalles.' . $i . '.Total'] = '';
+            $attr['detalles.' . $i . '.Total'] = '';
+        }
+        return $attr;
+    }
+
+    public function messages()
+    {
+        //gt:0
+        return [
+            'gt' => ':attribute debe ser mayor a 0.',
         ];
     }
 }

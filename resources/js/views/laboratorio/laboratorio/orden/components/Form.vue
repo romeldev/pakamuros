@@ -1,5 +1,5 @@
 <template>
-  <v-dialog fullscreen v-model="showDialog">
+  <v-dialog persistent v-model="showDialog" max-width="1400px">
     <v-card>
       <v-card-title class="title font-weight-regular justify-space-between">
         <span>{{ currentTitle }}</span>
@@ -8,7 +8,8 @@
           class="subheading white--text"
           size="24"
           v-text="step"
-        ></v-avatar>
+        >
+        </v-avatar>
       </v-card-title>
       <v-card-text>
         <v-window v-model="step">
@@ -49,7 +50,7 @@
                   <v-col cols="auto" class="py-0 grey--text">
                     <div class="d-flex flex-row">
                       <div class="p-2 small">
-                        Buscar automaticamente Ordenes previas 24hrs del
+                        Buscar automáticamente Ordenes previas 24hrs del
                         paciente seleccionado?
                       </div>
                       <div class="p-2">
@@ -116,7 +117,7 @@
                               <v-card>
                                 <v-card-text>
                                   <div class="row">
-                                    <div class="col-2">
+                                    <div class="col-sm-12 col-md-2">
                                       <v-text-field
                                         dense
                                         hide-details
@@ -133,7 +134,7 @@
                                         clear-icon="mdi-close-circle"
                                       ></v-text-field>
                                     </div>
-                                    <div class="col-10">
+                                    <div class="col-sm-12 col-md-10">
                                       <SearchPacienteAndCuenta
                                         :error="form.errors.has('atencion_id')"
                                         :errorMessages="
@@ -419,44 +420,52 @@
               </v-card-text>
             </v-card>
           </v-window-item>
-          <v-window-item eager :value="2">
-            <ExamenesForm ref="exmsForm"></ExamenesForm>
-          </v-window-item>
+            <v-window-item eager :value="2">
+              <ExamenesForm ref="exmsForm"></ExamenesForm>
+            </v-window-item>
         </v-window>
       </v-card-text>
-    </v-card>
-    <v-footer app class="text--accent-3" style="height: 3rem">
-      <v-btn v-if="step === 1" @click="closeDialog" color="error">
-        Cancelar
-      </v-btn>
-      <v-btn
-        :disabled="step === 1"
-        @click="step--"
-        v-if="step != 1"
-        color="blue-grey"
-        class="white--text"
-      >
-        <v-icon left dark color="white">
-          mdi-arrow-left-bold-box-outline
+      <v-card-actions app class="text--accent-3 pb-5" style="height: 3rem">
+        <v-btn v-if="step === 1" @click="closeDialog" color="error">
+          <v-icon left dark color="white" class="mx-0">
+            mdi-close-box-outline
+          </v-icon>
+          Cancelar
+        </v-btn>
+        <v-btn
+          :disabled="step === 1"
+          @click="step--"
+          v-if="step != 1"
+          color="blue-grey"
+          class="white--text"
+        >
+          <v-icon left dark color="white" class="mx-0">
+            mdi-arrow-left-bold-box-outline
+          </v-icon>
+          Atrás
+        </v-btn>
+        <v-spacer></v-spacer>
+        <v-btn
+          :disabled="step === 3 || loading"
+          color="primary"
+          :loading="loading"
+          depressed
+          @click="siguiente"
+        >
+        <v-icon left dark color="white" class="mx-0">
+          {{ textoBotonSiguiente === 'Siguiente' ? 'mdi-arrow-right-bold-box-outline' : 'mdi-content-save' }}
         </v-icon>
-        Atras
-      </v-btn>
-      <v-spacer></v-spacer>
-      <v-btn
-        :disabled="step === 3 || loading"
-        color="primary"
-        :loading="loading"
-        depressed
-        @click="siguiente"
-      >
-        {{ textoBotonSiguiente }}
-      </v-btn>
-    </v-footer>
+          {{ textoBotonSiguiente }}
+        </v-btn>
+      </v-card-actions>
+    </v-card>
     <ModalOrdenesPrevias
-      :showModal.sync="dialogoBusquedaOrdenesPrevias"
-      :paciente="paciente"
-      :ordenesPrevias="ordenesPrevias"
-    ></ModalOrdenesPrevias>
+    :showModal.sync="dialogoBusquedaOrdenesPrevias"
+    :paciente="paciente"
+    :ordenesPrevias="ordenesPrevias"
+    >
+    </ModalOrdenesPrevias>  
+    
   </v-dialog>
 </template>
 
@@ -805,7 +814,7 @@ export default {
             Toast.fire({
               icon: "warning",
               title:
-                "No se encontraron examenes asociados a esta comprobante de pago",
+                "No se encontraron exámenes asociados a esta comprobante de pago",
             });
           }
         })
@@ -838,7 +847,7 @@ export default {
         this.cleanForm();
         return this.$store.dispatch("SHOW_WARNING", {
           message:
-            "LOS PACIENTES PARTICULARES SE INGRESAN MEDIANTE LA OPCION PARTICULAR(CON BOLETA)",
+            "LOS PACIENTES PARTICULARES SE INGRESAN MEDIANTE LA OPCIÓN PARTICULAR(CON BOLETA)",
         });
       }
       this.form.innerAssignForm(paciente);
@@ -902,7 +911,7 @@ export default {
             //this.errors = error.response.data.errors;
             this.step = 1;
             if (this.errors.examenes) {
-              this.swalMessage("No se seleccionado ningun examen");
+              this.swalMessage("No se seleccionado ningún examen");
             }
           } else {
             Toast.fire({
@@ -937,4 +946,5 @@ export default {
 </script>
 
 <style>
+
 </style>

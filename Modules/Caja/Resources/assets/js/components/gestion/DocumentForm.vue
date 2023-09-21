@@ -160,6 +160,8 @@
                         </v-row>
 
                     </v-col>
+
+                    <!-- DETALLES DE COMPROBANTE -->
                     <v-col cols="12" md="6">
                         <v-row>
                             <v-col cols="10">
@@ -178,6 +180,11 @@
                                             :readonly="disables.items" v-model="item.Cantidad" hide-details="auto"
                                             dense></v-text-field>
                                     </template>
+                                    <template slot="Total" slot-scope="{ item, index }">
+                                        <v-text-field class="rm-inputline" readonly v-model="item.Total" hide-details="auto"
+                                            :error-messages="form.errors.get('detalles.' + index + '.Total')"
+                                            dense></v-text-field>
+                                    </template>
                                     <template slot="actions" slot-scope="{ item, index }">
                                         <v-btn :disabled="disables.rmItems" @click="removeService(item, index)"
                                             color="error" x-small icon><v-icon small>mdi-delete</v-icon></v-btn>
@@ -189,11 +196,11 @@
                 </v-row>
                 <v-row justify="end">
                     <v-col cols="4" md="1">
-                        <v-text-field v-model="form.SubTotal" label="SubTotal" min="0" dense hide-details type="number"
+                        <v-text-field class="rm-inputline" v-model="form.SubTotal" label="SubTotal" min="0" dense hide-details type="number"
                             readonly></v-text-field>
                     </v-col>
                     <v-col cols="4" md="1">
-                        <v-text-field v-model="igv" label="IGV" min="0" dense hide-details type="number"
+                        <v-text-field class="rm-inputline" v-model="igv" label="IGV" min="0" dense hide-details type="number"
                             readonly></v-text-field>
                     </v-col>
                 </v-row>
@@ -203,19 +210,19 @@
                             background-color="blue lighten-5" type="number"></v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
-                        <v-text-field v-model="form.PagoCuenta" label="Pago a cuenta" dense hide-details readonly
+                        <v-text-field class="rm-inputline" v-model="form.PagoCuenta" label="Pago a cuenta" dense hide-details readonly
                             type="number"></v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
-                        <v-text-field v-model="total" label="Total" dense hide-details readonly
+                        <v-text-field class="rm-inputline" v-model="total" label="Total" dense hide-details readonly
                             type="number"></v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
-                        <v-text-field v-model="vuelto" label="Vuelto" dense hide-details readonly
+                        <v-text-field class="rm-inputline" v-model="vuelto" label="Vuelto" dense hide-details readonly
                             type="number"></v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
-                        <v-text-field v-model="falta" label="Falta" dense hide-details readonly
+                        <v-text-field class="rm-inputline" v-model="falta" label="Falta" dense hide-details readonly
                             background-color="red lighten-5" type="number"></v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
@@ -840,4 +847,13 @@ export default {
 };
 </script>
 
-<style></style>
+<style scoped>
+.rm-inputline>>> ::before,
+::after {
+    content: none !important;
+}
+
+.rm-inputline>>>.v-input__slot::after {
+    content: none !important;
+}
+</style>

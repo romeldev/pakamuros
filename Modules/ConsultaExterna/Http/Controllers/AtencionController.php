@@ -7,9 +7,16 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
+use Modules\ConsultaExterna\Http\Resources\AnamnesisResource;
+use Modules\ConsultaExterna\Http\Resources\AntecedentesResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
+use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
+use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+use Modules\ConsultaExterna\Http\Resources\ExamenFisicoResource;
 
 class AtencionController extends Controller
 {
@@ -94,71 +101,21 @@ class AtencionController extends Controller
             'RecetasServ.PuntoCarga',
             'RecetasServ.Detalles.Item',
 
-            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico'
+            'SolicitudesProcedimientos.Producto',
+            'SolicitudesProcedimientos.Diagnostico',
+
+            'AtencionInterconsultas.EspecialidadSolicitada',
+            'AtencionInterconsultas.MotivoInterconsulta',
+            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+            'OrdenesTerapias.Terapia',
+            'OrdenesTerapias.Procedimientos',
+
+            'Procedimientos.Producto',
+            'Procedimientos.Diagnostico',
         ]);
+
         return new AtencionShowResource($atencion);
-    }
-
-    public function saveConsulta(Request $request, Atencion $atencion)
-    {
-        $atencion->load([
-            'Diagnosticos.Diagnostico',
-            'Diagnosticos.SubClasificacionDx'
-        ]);
-
-        $CitaDiagMed = $atencion->diagnosticos->map(function($item) {
-            return '('.$item->Diagnostico->Codigo.'-'.$item->SubClasificacionDx->Codigo.' -'.$item->Diagnostico->Descripcion.')';
-        })->implode("\n");
-
-
-        $atencion->Paciente->DatosAdicionales->update([
-            'antecedQuirurgico' => $request->AntecedentesQuirurgicos,
-            'antecedPatologico' => $request->AntecedentesPatologicos,
-            'antecedObstetrico' => $request->AntecedentesObstetricos,
-            'antecedAlergico' => $request->AntecedentesAlergias,
-            'antecedFamiliar' => $request->AntecedentesFamiliares,
-            'antecedentes' => $request->AntecedentesOtros,
-        ]);
-        // dd('Paciente->DatosAdicionales', $atencion->Paciente->DatosAdicionales->toArray());
-
-        $cita = $atencion->Cita;
-
-        $atencion->AtencionCe->update([
-            'NroHistoriaClinica' => $atencion->Paciente->NroHistoriaClinica,
-            'CitaDniMedicoJamo' => NULL,
-            'CitaFecha' => $cita->Fecha->format('Y-m-d').' '. $cita->HoraInicio,
-            'CitaMedico' => $cita->Medico->Empleado->ApellidosNombres,
-            'CitaServicioJamo' => $cita->Servicio->Nombre,
-            'CitaIdServicio' => $cita->IdServicio,
-            'CitaMotivo' => $request->MotivoConsulta,
-            'CitaExamenClinico' => $request->ExamenClinico,
-            'CitaDiagMed' => $CitaDiagMed,
-            'CitaExClinicos' => NULL,
-            'CitaTratamiento' => NULL,
-            'CitaObservaciones' => NULL,
-            'CitaFechaAtencion' => now(),
-            'CitaIdUsuario' => auth()->id(),
-        ]);
-
-        // dd('atencion->AtencionCe', $atencion->AtencionCe->toArray());
-        return new AtencionConsultaResource($atencion);
-        // $atencionCe = [
-        //     'idAtencion' => 458497,
-        //     'NroHistoriaClinica' => 23183,
-        //     'CitaDniMedicoJamo' => NULL,
-        //     'CitaFecha' => '2023-04-14 18:00:00',
-        //     'CitaMedico' => 'Lopez CORREA MARIO STIVEN',
-        //     'CitaServicioJamo' => 'TERAPIA FISICA 3',
-        //     'CitaIdServicio' => 252,
-        //     'CitaMotivo' => 'motivo..',
-        //     'CitaExamenClinico' => 'clinico...',
-        //     'CitaDiagMed' => '(K29.0-P -Gastritis aguda hemorragica)',
-        //     'CitaExClinicos' => NULL,
-        //     'CitaTratamiento' => NULL,
-        //     'CitaObservaciones' => NULL,
-        //     'CitaFechaAtencion' => '2023-04-14 16:13:00',
-        //     'CitaIdUsuario' => 479,
-        // ];
     }
 
     public function getConsulta(Atencion $atencion)
@@ -179,4 +136,31 @@ class AtencionController extends Controller
         return $pdf->inline();
     }
 
+    public function saveEgreso(EgresoRequest $request, Atencion $atencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $atencion->saveEgreso($request);
+            // return new EgresoResource($atencion);
+            DB::connection('sigh')->commit();
+            return new EgresoResource($atencion);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function saveConsulta(Request $request, Atencion $atencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $atencion->saveConsulta($request);
+            // return new ConsultaResource($atencion);
+            DB::connection('sigh')->commit();
+            return new ConsultaResource($atencion);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
 }

@@ -2,17 +2,19 @@
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
-            {{ title }}
-
-            <v-spacer></v-spacer>
-            <v-btn rounded class="ml-3" x-small color="primary"
-                @click="clickCrud('create')"
+            <b class="mt-1">{{ title }}</b>
+            <v-btn small color="primary" class="ml-3"
+                icon
+                @click="clickCrud('create', null, null)"
                 v-if="!readMode"
+                title="Nueva Orden"
             >
-                <v-icon small left>mdi-plus</v-icon> Nuevo
+                <v-icon>mdi-plus</v-icon>
             </v-btn>
+            <v-spacer></v-spacer>
         </v-card-subtitle>
-        <v-card-text class="pa-0">
+        <v-divider class="ma-0" v-if="items.length"></v-divider>
+        <v-card-text class="pa-0" v-if="items.length">
             <v-data-table dense
                 :headers="headers"
                 :items="items"

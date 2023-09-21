@@ -3,11 +3,20 @@ export default {
 
     state: {
         IdAtencion: null,
-        atencion: { paciente: {} },
+        atencion: {
+            Paciente: {},
+            Egreso: {},
+            Antecedentes: {},
+            ExamenFisico: {},
+            Anamnesis: {},
+        },
         atencionLoaded: false,
 
         paciente: {},
         pacienteLoaded: false,
+
+        consulta: {},
+        consultaLoaded: false,
 
         diagnosticos: [],
         diagnosticosLoaded: false,
@@ -21,8 +30,14 @@ export default {
         interconsultas: [],
         interconsultasLoaded: false,
 
-        terapias: [],
-        terapiasLoaded: false,
+        solicitudesProcedimientos: [],
+        solicitudesProcedimientostasLoaded: false,
+
+        ordenesTerapias: [],
+        ordenesTerapiasLoaded: false,
+
+        procedimientos: [],
+        procedimientosLoaded: false,
     },
 
     getters: {
@@ -64,14 +79,40 @@ export default {
             state.interconsultasLoaded = true
         },
 
+        SET_SOLICITUDES_PROCEDIMIENTOS: (state, value) => {
+            state.solicitudesProcedimientos = value
+            state.solicitudesProcedimientosLoaded = true
+        },
+
+        SET_PROCEDIMIENTOS: (state, value) => {
+            state.procedimientos = value
+            state.procedimientosLoaded = true
+        },
+
         SET_CONSULTA: (state, value) => {
             state.consulta = value
             state.consultaLoaded = true
         },
 
-        SET_TERAPIAS: (state, value) => {
-            state.terapias = value
-            state.terapiasLoaded = true
+        SET_ORDENES_TERAPIAS: (state, value) => {
+            state.ordenesTerapias = value
+            state.ordenesTerapiasLoaded = true
+        },
+
+        SET_EGRESO: (state, value) => {
+            state.atencion.Egreso = value
+        },
+
+        SET_ANTECEDENTES: (state, value) => {
+            state.atencion.Antecedentes = value
+        },
+
+        SET_EXAMEN_FISICO: (state, value) => {
+            state.atencion.ExamenFisico = value
+        },
+
+        SET_ANAMNESIS: (state, value) => {
+            state.atencion.Anamnesis = value
         },
 
         RESET_STATE: (state) => {
@@ -94,8 +135,17 @@ export default {
             state.consulta = {}
             state.consultaLoaded = false
 
-            state.terapias = []
-            state.terapiasLoaded = false
+            state.ordenesTerapias = []
+            state.ordenesTerapiasLoaded = false
+
+            state.interconsultas = []
+            state.interconsultasLoaded = false
+
+            state.solicitudesProcedimientos = []
+            state.solicitudesProcedimientosLoaded = false
+
+            state.procedimientos = []
+            state.procedimientosLoaded = false
         },
     },
 
@@ -124,12 +174,16 @@ export default {
                 method: 'GET',
             }).then( data => {
                 commit('SET_ATENCION', data)
+                commit('SET_CONSULTA', data.Consulta)
                 commit('SET_PACIENTE', data.Paciente)
                 commit('SET_DIAGNOSTICOS', data.Diagnosticos)
 
                 commit('SET_RECETAS_FARM', data.RecetasFarm)
                 commit('SET_RECETAS_SERV', data.RecetasServ)
                 commit('SET_INTERCONSULTAS', data.Interconsultas)
+                commit('SET_SOLICITUDES_PROCEDIMIENTOS', data.SolicitudesProcedimientos)
+                commit('SET_ORDENES_TERAPIAS', data.OrdenesTerapias)
+                commit('SET_PROCEDIMIENTOS', data.Procedimientos)
             })
         },
 
@@ -171,9 +225,9 @@ export default {
 
         fetchTerapias({ state, dispatch, commit }) {
             return new Promise((resolve, reject) => {
-                axios.get(`/rehabilitacion/ordenes-terapias?IdAtencion=${state.IdAtencion}`)
+                axios.get(`/rehabilitacion/ordenes-ordenesTerapias?IdAtencion=${state.IdAtencion}`)
                 .then( ({data}) => {
-                    commit('SET_TERAPIAS', data.data)
+                    commit('SET_ORDENES_TERAPIAS', data.data)
                     resolve(data.data)
                 }, error => {
                     console.error('fetchTerapias', error.message)
@@ -226,8 +280,8 @@ export default {
         },
 
         getTerapias({dispatch, state}) {
-            if(state.terapiasLoaded) {
-                return state.terapias
+            if(state.ordenesTerapiasLoaded) {
+                return state.ordenesTerapias
             }else {
                 return dispatch('fetchTerapias')
             }
