@@ -8,7 +8,7 @@
     <title>Template</title>
 
     {{-- <link rel="stylesheet" href="{{ asset('bootstrap336/css/bootstrap.min.css') }}"> --}}
-    {{-- <link rel="stylesheet" href="{{ asset('css/style_pdf_print.css') }}"> --}}
+    <link rel="stylesheet" href="{{ asset('css/style_pdf_print.css') }}">
 
     <style>
         body {

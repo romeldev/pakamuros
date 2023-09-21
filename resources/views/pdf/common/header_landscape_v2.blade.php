@@ -6,7 +6,7 @@
             <tr>
                 <td width="15%" rowspan="3" class="border-bottom">
                     <img src="{{ asset(isset($img_1) ? $img_1 : 'img/logo.escudo.png') }}" alt=""
-                        style="width: 100px; height: 60px;">
+                        style="width: 150px; height: 60px;">
                 </td>
                 <td width="70%" class="text-center border-bottom">
                     <strong>GOBIERNO REGIONAL DE CAJAMARCA</strong> <br>

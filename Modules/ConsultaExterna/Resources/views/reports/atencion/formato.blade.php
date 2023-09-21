@@ -4,67 +4,69 @@
     @php
         $datAdic = $atencion->paciente->DatosAdicionales;
         $atencionCE = $atencion->atencionCe;
+        $callbackValStr = function ($item, $len = 80) {
+            return strlen($item) > 0 ? $item : str_repeat('_ ', $len);
+        };
         $diagnosticos = $atencion->diagnosticos
             ->map(function ($item) {
                 return '(' . $item->Diagnostico->Codigo . '-' . $item->SubClasificacionDx->Codigo . ' -' . $item->Diagnostico->Descripcion . ')';
             })
-            ->implode("\n");
+            ->implode(', ');
     @endphp
-    <h3 class="text-center"><strong>FORMATO DE CONSULTA EXTERNA</strong></h3>
+    <h3 class="text-center">
+        <strong>FORMATO DE CONSULTA EXTERNA</strong>
+    </h3>
     {{-- DATOS GENERALES --}}
     <strong>I. DATOS GENERALES</strong>
-    <div style="width: 100%">
-        <svg viewBox="0 0 1900 150" preserveAspectRatio="none">
-            <rect id="check" x="1270" y="0" width="50" height="40" stroke="black" fill="withe" />
-            <use xlink:href="#check" transform="translate(300 0)" />
-            <use xlink:href="#check" transform="translate(490 0)" />
-            <text>
-                <tspan y="30" font-size="25" font-weight="bold">FECHA:</tspan>
-                <tspan x="400" y="30" font-size="25" font-weight="bold">HORA ATENCIÓN:
-                </tspan>
-                <tspan x="900" y="30" font-size="25" font-weight="bold">N°HC:</tspan>
-                <tspan x="1200" y="30" font-size="25" font-weight="bold">SIS:</tspan>
-                <tspan x="1350" y="30" font-size="25" font-weight="bold">PARTICULAR:</tspan>
-                <tspan x="1650" y="30" font-size="25" font-weight="bold">OTRO:</tspan>
-                <tspan x="0" y="70" font-size="25" font-weight="bold">NOMBRE Y APELLIDOS
-                    DEL PACIENTE:
-                </tspan>
-                <tspan x="0" y="110" font-size="25" font-weight="bold">EDAD:</tspan>
-                <tspan x="200" y="110" font-size="25" font-weight="bold">PESO:</tspan>
-                <tspan x="370" y="110" font-size="25" font-weight="bold">TALLA:</tspan>
-                <tspan x="550" y="110" font-size="25" font-weight="bold">ESPECIALIDAD:</tspan>
-                <tspan x="1200" y="110" font-size="25" font-weight="bold">N°REF:</tspan>
-                <tspan x="1500" y="110" font-size="25" font-weight="bold">EST.DE REF:</tspan>
-            </text>
-            <text>
-                <tspan x="100" y="30" font-size="25">{{ $atencion->FechaIngreso->format('d/m/Y') }}
-                </tspan>
-                <tspan x="630" y="30" font-size="25">{{ $atencion->HoraIngreso }}</tspan>
-                <tspan x="990" y="30" font-size="25">{{ $atencion->NroHistoriaClinica }}</tspan>
-                <tspan x="500" y="70" font-size="25">{{ $atencion->paciente->ApellidosNombres }}</tspan>
-                <tspan x="80" y="110" font-size="25">{{ $atencion->EdadText }}</tspan>
-                <tspan x="280" y="110" font-size="25">{{ $atencionCE->TriajePeso }}</tspan>
-                <tspan x="460" y="110" font-size="25">{{ $atencionCE->TriajeTalla }}</tspan>
-                <tspan x="750" y="110" font-size="25">
-                    {{ $atencion->servicioIngreso->especialidad->Nombre }}
-                </tspan>
-                <tspan x="1300" y="110" font-size="25">
-                    {{ $atencion->datosAdicionales->NroReferenciaOrigen }}</tspan>
-                @switch($atencion->idFuenteFinanciamiento)
-                    @case(1)
-                        <tspan x="1285" y="30" font-size="25" font-weight="bold">X</tspan>
-                    @break
+    <table width="100%">
+        <tr>
+            <td width="20%"><strong>FECHA:</strong> {{ $atencion->FechaIngreso->format('d/m/Y') }}</td>
+            <td width="20%"><strong>HORA ATENCION:</strong> {{ $atencion->HoraIngreso }}</td>
+            <td width="20%"><strong>N°HC:</strong> {{ $atencion->NroHistoriaClinica }}</td>
+            <td width="40%">
+                <svg viewBox="0 0 230 20" preserveAspectRatio="none">
+                    <rect id="check" x="25" y="1" width="20" height="15" stroke="black"
+                        fill="withe" />
+                    <use xlink:href="#check" transform="translate(100 0)" />
+                    <use xlink:href="#check" transform="translate(175 0)" />
+                    <text>
+                        <tspan x="0" y="12" font-size="10" font-weight="bold">SIS:</tspan>
+                        <tspan x="50" y="12" font-size="10" font-weight="bold">PARTICULAR:</tspan>
+                        <tspan x="160" y="12" font-size="10" font-weight="bold">OTRO:</tspan>
+                        @switch($atencion->idFuenteFinanciamiento)
+                            @case(1)
+                                <tspan x="32" y="12" font-size="10" font-weight="bold">X</tspan>
+                            @break
 
-                    @case(3)
-                        <tspan x="1585" y="30" font-size="25" font-weight="bold">X</tspan>
-                    @break
+                            @case(3)
+                                <tspan x="131" y="12" font-size="10" font-weight="bold">X</tspan>
+                            @break
 
-                    @default
-                        <tspan x="1775" y="30" font-size="25" font-weight="bold">X</tspan>
-                @endswitch
-            </text>
-        </svg>
-    </div>
+                            @default
+                                <tspan x="205" y="12" font-size="10" font-weight="bold">X</tspan>
+                        @endswitch
+                    </text>
+                </svg>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4"><strong>NOMBRE Y APELLIDOS DEL PACIENTE:</strong>
+                {{ $atencion->paciente->ApellidosNombres }}
+            </td>
+
+        </tr>
+    </table>
+    <table>
+        <tr>
+            <td><strong>EDAD: </strong>{{ $atencion->EdadText }}</td>
+            <td class="pl-1"><strong>PESO: </strong>{{ $atencionCE->TriajePeso }}</td>
+            <td class="pl-1"><strong>TALLA: </strong>{{ $atencionCE->TriajeTalla }}</td>
+            <td class="pl-1"><strong>ESPECIALIDAD: </strong>{{ $atencion->servicioIngreso->especialidad->Nombre }}</td>
+            <td class="pl-1"><strong>N°REF: </strong>{{ $atencion->datosAdicionales->NroReferenciaOrigen }}</td>
+            <td class="pl-1"><strong>EST.DE REF: </strong>{{ $atencion->datosAdicionales->establecimientoOrigen->Nombre }}
+            </td>
+        </tr>
+    </table>
     {{-- ANAMNESIS --}}
     <strong>II. ANAMNESIS</strong> <br>
     <div class="pl-4">
@@ -111,46 +113,77 @@
     <div class="pl-5">{{ $diagnosticos }}</div><br>
     {{-- PLAN DE TRABAJO --}}
     <strong>V. PLAN DE TRABAJO</strong>
+    @php
+        /*ORDENES MEDICAS*/
+        $solicitudes = $atencion->RecetasServ;
+        $labSol = $solicitudes->whereIn('IdPuntoCarga', [2, 3, 11]);
+        $callback = function ($item) {
+            $item->Detalles = $item->Detalles
+                ->map(function ($diag) {
+                    return '(' . $diag->item->Codigo . ' - ' . $diag->item->Nombre . ')';
+                })
+                ->implode(', ');
+            return $item;
+        };
+        $labSol = $labSol->map($callback);
+        $labImgs = $solicitudes->whereIn('IdPuntoCarga', [4, 20, 21, 22, 23]);
+        $labImgs = $labImgs->map($callback);
+
+        /*OTRAS ORDENES*/
+        $otrasSol = $solicitudes->whereNotIn('IdPuntoCarga', [2, 3, 4, 11, 20, 21, 22, 23]);
+        $otrasSol = $otrasSol->map($callback);
+        // dd($otrasSol);
+
+        /*RECETAS*/
+        $recetas = $atencion->RecetasFarm;
+        $recetas = $recetas->map(function ($item) {
+            $item->Detalles = $item->Detalles->filter(function ($detalle) {
+                return $detalle->item->TipoProducto == 0;
+            });
+            return $item;
+        });
+        $recetas = $recetas->filter(function ($item) {
+            return $item->Detalles->count() > 0;
+        });
+        /*INTERCONSULTAS*/
+        $interconsulta = $atencion->solicitudesEspecialidades
+            ->map(function ($item) {
+                return '(' . $item->diagnostico->CodigoCIE10 . ') ' . $item->especialidad->Nombre;
+            })
+            ->implode(', ');
+        /*REFERENCIA*/
+        $referencia = $atencion->datosAdicionales->establecimientoDestino;
+        $referencia = $referencia->Codigo ? "$referencia->Nombre" : '';
+        // dd($labSol);
+    @endphp
     <div class="pl-4">
         <strong>EXAMENES DE AYUDA DIAGNOSTICA:</strong>
         <div class="pl-4">
             <strong>Laboratorio (Especifique):</strong>
-            <span></span><br>
+            @foreach ($labSol as $value)
+                <span>{{ $value->Detalles }}</span>
+            @endforeach
+            <br>
             <strong>Imágenes (Especifique):</strong>
-            <span></span><br>
+            @foreach ($labImgs as $value)
+                <span>{{ $value->Detalles }}</span>
+            @endforeach
+            <br>
             <strong>Resultado RX:</strong>
             <span></span><br>
         </div>
         <strong>PROCEDIMIENTOS DE CONSULTA AMBULATORIA:</strong>
-        <div class="pl-4">
-            <span>Curación(__), Retiro de puntos(__), Nebulización(__), Colocación de Sonda
-                Foley(__), Debridación Abseso (__), Colocación de Yeso (__), Retiro de Yeso (__), Extracción Uña (__),
-                Excisión
-                (especificar)</span><br>
-            <span>Otros (especificar):</span>
-            <span>{{ str_repeat('_', 100) }}</span><br>
-            <strong>INTERCONSULTA:</strong>
-            <span>{{ str_repeat('_', 100) }}</span><br>
-            <strong>REFERENCIA A OTRO ESTABLECIMIENTO:</strong>
-            <span>{{ str_repeat('_', 70) }}</span><br>
+        @foreach ($otrasSol as $value)
+            <span>{{ $value->Detalles }}</span>
+        @endforeach
+        <br>
+        <strong>INTERCONSULTA:</strong>
+        <span>{{ $callbackValStr($interconsulta) }}</span><br>
+        <strong>REFERENCIA A OTRO ESTABLECIMIENTO:</strong>
+        <span>{{ $callbackValStr($referencia, 64) }}</span><br>
+        @if ($recetas->count() > 0)
             <strong>TRATAMIENTO:</strong><br>
-            @php
-                $recetas = $atencion->RecetasFarm;
-                $recetas = $recetas->map(function ($item) {
-                    $item->Detalles = $item->Detalles->filter(function ($detalle) {
-                        return $detalle->item->TipoProducto == 0;
-                    });
-                    return $item;
-                });
-                $recetas = $recetas->filter(function ($item) {
-                    return $item->Detalles->count() > 0;
-                });
-            @endphp
             @foreach ($recetas as $receta)
-                <div class="col-12">
-                    <div class="col-6">{{ strtoupper($receta->Estado->Estado) }}</div>
-                    <div class="col-3"><strong>Emitido: {{ $receta->FechaReceta->format('d-m-Y H:i') }}</strong></div>
-                </div>
                 <table width="100%">
                     <thead>
                         <tr>
@@ -176,6 +209,29 @@
                     </tbody>
                 </table>
             @endforeach
+        @endif
+        <br>
+        <div class="col-12">
+            <div class="col-9">
+                <strong>HOSPITALIZACIÓN(Especifique el servicio):</strong>
+                {{ str_repeat('_ ', 35) }}
+                @if ($atencion->IdDestinoAtencion == 11)
+                @endif
+                <br>
+                <div class="col-12">
+                    <div class="col-3">
+                        <span>FECHA:</span>
+                    </div>
+                    <div class="col-3">
+                        <span>HORA:</span>
+                    </div>
+                </div>
+                <span>CONTRAREFERENCIA AL ESTABLECIMIENTO DE ORIGEN</span>
+                {{ str_repeat('_ ', 90) }}
+            </div>
+            <div class="col-3">
+                @include('common::signature', ['mssg' => 'Firma y Sello del Médico Tratante'])
+            </div>
         </div>
     </div>
 @endsection
