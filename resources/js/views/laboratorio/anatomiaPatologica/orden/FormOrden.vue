@@ -635,12 +635,12 @@
                 <table class="table">
                   <thead>
                     <tr>
-                      <th width="5%">Codigo</th>
+                      <th width="5%">Código</th>
                       <th>Descripción</th>
                       <th width="5%">Cantidad</th>
                       <th width="5%">P.U.(S/.)</th>
                       <th width="5%">Sub Total</th>
-                      <th width="10%">Resultado Automatico</th>
+                      <th width="10%">Resultado Automático</th>
                       <th width="25%">Obs. Receta</th>
                       <th width="3%"></th>
                     </tr>
@@ -825,11 +825,11 @@ export default {
     title() {
       switch (this.action) {
         case "edit":
-          return "Modificar Órdenes Anatomía Patologica";
+          return "Modificar Órdenes Anatomía Patológica";
         case "search":
-          return "Consultar Órdenes Anatomía Patologica";
+          return "Consultar Órdenes Anatomía Patológica";
         default:
-          return "Agregar Órdenes Anatomía Patologica";
+          return "Agregar Órdenes Anatomía Patológica";
       }
     },
     modalState: {

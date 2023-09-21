@@ -29,5 +29,8 @@
             "filePath": "resources\\js\\filters",
             "group": "Default"
         }
+    ],
+    "cSpell.words": [
+        "Interconsulta"
     ]
 }

@@ -2,12 +2,12 @@
   <v-card-text>
     <v-row justify="center">
       <v-col class="text-center">
-        Examenes disponibles
-        <v-icon>mdi-arrow-right-bold-outline</v-icon> Examenes seleccionados
+        Exámenes disponibles
+        <v-icon>mdi-arrow-right-bold-outline</v-icon> Exámenes seleccionados
       </v-col>
     </v-row>
     <v-row>
-      <v-col cols="6">
+      <v-col cols="12" sm="6">
         <v-card>
           <v-card-title>
             <v-btn v-show="items.length > 0" @click="addAll" color="primary"
@@ -31,7 +31,7 @@
           </v-data-table>
         </v-card>
       </v-col>
-      <v-col cols="6">
+      <v-col cols="12" sm="6">
         <v-card>
           <v-card-title>
             <v-btn

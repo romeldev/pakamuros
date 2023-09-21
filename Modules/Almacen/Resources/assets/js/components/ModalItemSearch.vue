@@ -56,7 +56,7 @@
               dense
               hide-details
               clearable
-              label="CODIGO DEL BIEN"
+              label="CÓDIGO DEL BIEN"
               v-on:keyup.enter="getRecords(true)"
               v-model="searchValues.CODIGO_ITEM"
             >

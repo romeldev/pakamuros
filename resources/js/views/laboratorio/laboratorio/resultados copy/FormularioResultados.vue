@@ -306,7 +306,7 @@
                       </v-icon>
                       {{
                         examen.empleado_valido === null
-                          ? "Validacion pendiente"
+                          ? "Validación pendiente"
                           : `Validado por: ${examen.empleado_valido.ApellidoPaterno} ${examen.empleado_valido.ApellidoMaterno} ${examen.empleado_valido.Nombres} `
                       }}
                     </v-chip>
@@ -478,7 +478,7 @@
                       </v-icon>
                       {{
                         examen.empleado_valido === null
-                          ? "Validacion pendiente"
+                          ? "Validación pendiente"
                           : `Validado por: ${examen.empleado_valido.ApellidoPaterno} ${examen.empleado_valido.ApellidoMaterno} ${examen.empleado_valido.Nombres} `
                       }}
                     </v-chip>

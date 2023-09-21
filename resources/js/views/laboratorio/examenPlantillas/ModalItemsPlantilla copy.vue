@@ -87,7 +87,7 @@ export default {
         sortable: false,
         value: "IdItemPlantilla",
       },
-      { text: "Descripcion", value: "Descripcion" },
+      { text: "Descripción", value: "Descripcion" },
       { text: "Medida", value: "Medida" },
       { text: "Valor referencial", value: "ValorReferencial" },
       { text: "Tipo Campo", value: "TipoCampo" },

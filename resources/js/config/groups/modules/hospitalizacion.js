@@ -11,7 +11,7 @@ export default {
         },
         {
             icon: "mdi-file-document-outline",
-            title: "Admision",
+            title: "Admisión",
             to: { name: "hospitalizacion.admision"},
             clave: "AdmisionHospitalizacion",
         },

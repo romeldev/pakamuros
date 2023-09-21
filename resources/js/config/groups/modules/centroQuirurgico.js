@@ -1,7 +1,7 @@
 export default {
     icon: "img-cirugia",
     clave: "CQ",
-    title: "Centro Quirurgico",
+    title: "Centro Quirúrgico",
     items: [
         {
             icon: "img-sala-de-operaciones",

@@ -9,18 +9,18 @@ export default {
             to: { name: "laboratorio.orden.index" },
             clave: "OrdenesPatologia",
         },
-        // {
-        //     icon: "mdi-xamarin-outline",
-        //     title: "Anatomia Patológica",
-        //     to: { name: "anatomiaPatologica.orden.index" },
-        //     clave: "OrdenesPatologia",
-        // },
         /* {
-                        icon: "mdi-clipboard-edit-outline",
-                        title: "Reportes",
-                        to: { name: "laboratorio.orden.reportes" },
-                        clave: "specialItem",
-                      },*/
+            icon: "mdi-xamarin-outline",
+            title: "Anatomía Patológica",
+            to: { name: "anatomiaPatologica.orden.index" },
+            clave: "OrdenesPatologia",
+        }, 
+        {
+            icon: "mdi-clipboard-edit-outline",
+            title: "Reportes",
+            to: { name: "laboratorio.orden.reportes" },
+            clave: "specialItem",
+        }, */
         {
             icon: "mdi-account-outline",
             title: "Personal",

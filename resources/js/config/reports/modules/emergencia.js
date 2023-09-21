@@ -16,7 +16,7 @@ export default {
 
         {
             icon: "mdi-file-document-multiple",
-            title: "Ocupacion Camas",
+            title: "Ocupación Camas",
             to: {
                 name: "emer.reporte.ocupacion-camas",
             },

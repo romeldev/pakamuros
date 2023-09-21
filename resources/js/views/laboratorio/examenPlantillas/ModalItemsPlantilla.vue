@@ -90,13 +90,14 @@ export default {
         sortable: false,
         value: "IdPrueba",
       },
-      { text: "Descripcion", value: "Descripcion" },
+      { text: "Descripción", value: "Descripcion" },
       { text: "Medida", value: "Medida" },
       { text: "Valor referencial", value: "ValorReferencial" },
       { text: "Tipo Campo", value: "TipoCampo" },
-      { text: "Priridad", value: "Orden" },
+      { text: "Prioridad", value: "Orden" },
       { text: "Datos seleccionables", value: "DatosCombo" },
     ];
+    console.log(this.headers)
   },
   methods: {
     initialForm() {

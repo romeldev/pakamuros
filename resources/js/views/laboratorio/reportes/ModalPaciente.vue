@@ -22,7 +22,7 @@
                                 class="pr-4"
                             ></v-select>
                         </v-col>
-                        <v-col cols="5"class="py-0">
+                        <v-col cols="5" class="py-0">
                             <v-text-field
                                 ref="paciente_input_buscar"
                                 :error-messages="errors.IdPaciente"

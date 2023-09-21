@@ -14,22 +14,19 @@
                 :no-action="noAction"
                 v-if="barGroup(grupo.clave)"
             >
-                <template #prependIcon>
+                <template  #prependIcon>
                     <v-icon v-if="$isIcon(grupo.icon)">{{grupo.icon}}</v-icon>
                     <img v-else :src="$imgIcon(grupo.icon)" width="24" height="24" />
                 </template>
-
                 <template v-slot:activator>
-
                     <v-list-item-content>
                         <v-list-item-title>
-                            <div class="text-wrap" style="width: 6rem">
+                            <div class="text-wrap">
                                 {{ grupo.title }}
                             </div>
                         </v-list-item-title>
                     </v-list-item-content>
                 </template>
-
                 <v-list-item
                     v-for="(item, j) in grupo.items"
                     :key="j"
@@ -84,6 +81,16 @@ export default {
 </script>
 
 <style>
+.v-list-item {
+    padding: 0px 0px 0px 16px;
+}
 
+.v-application--is-ltr .v-list-item__action:first-child,
+.v-application--is-ltr .v-list-item__icon:first-child {
+    margin-right: 24px;
+}
 
+.v-application--is-ltr .v-list-item__icon:last-of-type:not(:only-child) {
+    margin-left: 0px;
+}
 </style>

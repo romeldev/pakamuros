@@ -50,4 +50,4 @@ mix.js('resources/js/app.js', 'public/js')
 if (mix.inProduction()) {
 }
 
-//mix.browserSync('sgh.test');
+mix.browserSync('http://sgh.test:88/');

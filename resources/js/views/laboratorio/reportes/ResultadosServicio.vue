@@ -92,7 +92,7 @@
                     class="input-group-text"
                     id="inputGroup-sizing-default"
                     style="width: 220px !important"
-                    >Tipo Busqueda de paciente:</span
+                    >Tipo búsqueda de paciente:</span
                   >
                   <div style="width: 200px !important">
                     <v-select
@@ -115,7 +115,7 @@
                     style="width: 170px !important"
                     :disabled="!parametros.filtrarPaciente"
                     v-model="parametros.searchValue"
-                    label="Parametro busqueda de paciente"
+                    label="Parámetro búsqueda de paciente"
                     single-line
                     hide-details
                     v-on:keyup.enter="generarReporte"

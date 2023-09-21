@@ -1,6 +1,5 @@
 <template>
   <v-app dark >
-
     <navegation-drawer-left
       :drawer.sync="drawer"
       :clipped.sync="clipped"
@@ -24,40 +23,35 @@
       </v-btn>
       <v-toolbar-title>
         <v-menu bottom offset-y>
-          <template v-slot:activator="{ on, attrs }">
+          <template v-slot:activator="{ on, attrs }" >
             <v-btn class="ma-2" v-bind="attrs" v-on="on" text>
-              <v-icon left dark
-                >{{
-                  idUser == 4076
-                    ? "mdi-heart-circle-outline"
-                    : "mdi-account-circle-outline"
-                }}
-              </v-icon>
-              {{ title }}
-              <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
+                <v-icon left dark>
+                  {{
+                    idUser == 4076
+                      ? "mdi-heart-circle-outline"
+                      : "mdi-account-circle-outline"
+                  }}
+                </v-icon>
+              <span class="d-none d-sm-inline-flex">{{ title }}</span>
+              <v-icon right dark class="d-none d-sm-block">mdi-arrow-down-drop-circle-outline</v-icon>
             </v-btn>
           </template>
           <v-list>
-            <v-list-item @click="showPassForm = true">
-              <v-list-item-action>
+            <v-list-item @click="showPassForm = true"  class="pr-4">
                 <v-icon light>mdi-shield-lock-outline</v-icon>
-              </v-list-item-action>
-              <v-list-item-title>Cambiar clave web</v-list-item-title>
+            <v-list-item-title>Cambiar clave web</v-list-item-title>
             </v-list-item>
-            <v-list-item @click="$router.push({ name: 'home.logs' })">
-              <v-list-item-action>
+            <v-list-item @click="$router.push({ name: 'home.logs' })"  class="pr-4">
                 <v-icon light>mdi-fingerprint</v-icon>
-              </v-list-item-action>
-              <v-list-item-title>Registro de actividades</v-list-item-title>
+            <v-list-item-title>Registro de actividades</v-list-item-title>
             </v-list-item>
-            <v-list-item @click="logout">
-              <v-list-item-action>
+            <v-list-item @click="logout"  class="pr-4">
                 <v-icon light>mdi-power-standby</v-icon>
-              </v-list-item-action>
-              <v-list-item-title>Cerrar sesión</v-list-item-title>
+            <v-list-item-title>Cerrar sesión</v-list-item-title>
             </v-list-item>
           </v-list>
         </v-menu>
+
         <v-menu bottom offset-y :value="showReports">
           <template v-slot:activator="{ on, attrs }">
             <v-btn
@@ -68,8 +62,8 @@
               text
             >
               <v-icon left dark>mdi-file-document</v-icon>
-              REPORTES
-              <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
+              <span class="d-none d-sm-inline-flex">REPORTES</span> 
+              <v-icon right dark class="d-none d-sm-block"> mdi-arrow-down-drop-circle-outline </v-icon>
             </v-btn>
           </template>
           <v-list>
@@ -86,8 +80,10 @@
                   <!--                  <v-list-item-action>-->
                   <!--                    <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>-->
                   <!--                  </v-list-item-action>-->
-                  <v-list-item-title>
-                    <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>
+                  <v-list-item-title class="pr-4">
+                    <v-icon light :color="grupo.color">
+                      {{ grupo.icon }}
+                    </v-icon>
                     {{ grupo.title }}
                   </v-list-item-title>
                 </v-list-item>
@@ -101,16 +97,11 @@
                   router
                   exact
                   v-if="canReportItem(item.clave)"
-                  class="ml-3"
                 >
-                  <v-list-item-action>
-                    <v-icon>{{ item.icon }}</v-icon>
-                  </v-list-item-action>
                   <v-list-item-content>
-                    <v-list-item-title>
-                      <div class="text-wrap" style="width: 6rem">
+                    <v-list-item-title class="pr-4">
+                        <v-icon>{{ item.icon }}</v-icon>
                         {{ item.title }}
-                      </div>
                     </v-list-item-title>
                   </v-list-item-content>
                 </v-list-item>
@@ -129,7 +120,7 @@
           {{ themeMessage }}
         </v-btn> -->
       </v-toolbar-title>
-      <v-spacer />
+      <v-spacer/>
       <v-chip
         class="ma-2"
         color="#3FB27F"
@@ -145,17 +136,16 @@
         outlined
         v-if="LaravelEnv === 'local' ? true : false"
       >
-        <v-icon left> mdi-laravel</v-icon>
+      <v-icon left> mdi-laravel</v-icon>
         Dev
       </v-chip>
 
-
-        <ConsultaFiliacionSis ref="ConsultaFiliacion" :show-open-btn="false" hide-button-accept />
-        <v-btn icon>
-            <v-avatar color="#00609A" size="38" @click="$refs.ConsultaFiliacion.open()">
-                <span class="white--text"> <b>SIS</b></span>
-            </v-avatar>
-        </v-btn>
+      <ConsultaFiliacionSis ref="ConsultaFiliacion" :show-open-btn="false" hide-button-accept />
+      <v-btn icon>
+          <v-avatar color="#00609A" size="38" @click="$refs.ConsultaFiliacion.open()">
+              <span class="white--text"> <b>SIS</b></span>
+          </v-avatar>
+      </v-btn>
 
       <notifications></notifications>
       <v-btn
