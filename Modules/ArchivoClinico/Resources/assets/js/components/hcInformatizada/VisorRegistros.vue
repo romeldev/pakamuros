@@ -2,7 +2,6 @@
 <template>
     <v-card elevation="0">
         <v-card-text>
-
         </v-card-text>
     </v-card>
 </template>
