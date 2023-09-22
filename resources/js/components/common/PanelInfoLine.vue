@@ -1,12 +1,12 @@
 <template>
     <div>
         <span class="d-flex">
-            {{ paciente.ApellidosNombres }} ({{ paciente.EdadText }})
-            <v-icon>
+            <v-icon dark>
                 {{ paciente.IdTipoSexo==1? 'mdi-human-male': 'mdi-human-female' }}
             </v-icon>
+            {{ paciente.ApellidosNombres }} ({{ paciente.EdadText }})
+            {{ atencion.ServicioIngreso }}
         </span>
-        {{ atencion.ServicioIngreso }}
     </div>
 </template>
 

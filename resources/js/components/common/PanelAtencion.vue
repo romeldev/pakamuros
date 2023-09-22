@@ -5,12 +5,15 @@
                 <v-row no-gutters>
                     <v-col cols="12" class="d-flex">
 
-                        <v-chip class="mr-3" color="white" label title="cuenta">
-                            <v-icon left>
-                                mdi-file-account
-                            </v-icon>
-                            {{ atencion.IdCuenta }}
-                        </v-chip>
+                        <span class="d-flex">
+                            <v-chip class="mr-3" color="white" label title="cuenta" small>
+                                <v-icon left>
+                                    mdi-file-account
+                                </v-icon>
+                                <strong>{{ atencion.IdCuenta }}</strong>
+                            </v-chip>
+                            <PanelInfoLine :atencion="atencion" :paciente="paciente" />
+                        </span>
 
                         <span class="pt-1">
                             <b>{{ menu.text }}</b>
@@ -21,9 +24,6 @@
                             :title="menu.text">
                             <v-icon>{{ menu.icon }}</v-icon>
                         </v-btn>
-                    </v-col>
-                    <v-col cols="12" md="6">
-                        <PanelInfoLine :atencion="atencion" :paciente="paciente" />
                     </v-col>
                 </v-row>
             </slot>

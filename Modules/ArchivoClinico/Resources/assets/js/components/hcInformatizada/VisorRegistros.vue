@@ -15,6 +15,9 @@ export default {
             default: null,
         },
     },
+    components: {
+        HCIdentificacion,
+    },
     data: () => ({
         options: [
             { text: 'SOLICITUDES MEDICAS', icon: 'img-solicitudes.png', color: 'primary' },
@@ -23,9 +26,10 @@ export default {
             { text: 'OTROS DOCUMENTOS', icon: 'img-aglutinante.png', color: 'primary' },
         ]
     }),
-    components: {
-        HCIdentificacion,
+    mounted() {
     },
+    methods: {
+    }
 }
 </script>
 
