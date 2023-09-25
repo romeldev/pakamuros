@@ -2,6 +2,19 @@
 <template>
     <v-card elevation="0">
         <v-card-text>
+            <v-row>
+                <v-col cols="12" sm="6">
+                    <v-card elevation="0" outlined>
+                        <v-card-subtitle class="d-flex py-2">
+                            <v-icon left>mdi-pill</v-icon>
+                            <b class="mt-1">RECETAS - MEDICAMENTOS</b>
+                        </v-card-subtitle>
+                        <v-card-text>
+
+                        </v-card-text>
+                    </v-card>
+                </v-col>
+            </v-row>
         </v-card-text>
     </v-card>
 </template>

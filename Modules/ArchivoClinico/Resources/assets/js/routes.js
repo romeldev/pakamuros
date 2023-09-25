@@ -37,7 +37,7 @@ export default [
             {
                 path: "registro",
                 name: "archivo.informatizado.registro",
-                component: require('@moduleArchivo/components/hcInformatizada/VisorRegistros').default,
+                component: require('@moduleArchivo/views/atencion/ordenes').default,
             },
         ]
     },
