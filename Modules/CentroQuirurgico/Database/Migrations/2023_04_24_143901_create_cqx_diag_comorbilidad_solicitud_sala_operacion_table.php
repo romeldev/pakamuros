@@ -16,7 +16,7 @@ class CreateCqxDiagComorbilidadSolicitudSalaOperacionTable extends Migration
         Schema::create('cqx_comorbilidad_solicitud_sala_operacion', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('diagnostico_id')->unsigned();
-            $table->foreignId('solicitud_id')->constrained('hosp_solicitudes');
+            $table->foreignId('solicitud_id')->constrained('cqx_solicitud_sala_operaciones');
         });
     }
 
