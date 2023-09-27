@@ -76,13 +76,13 @@ class SolicitudController extends Controller
         $solicitud->apoderado = $request->apoderado;
         $solicitud->save();
         //update diagnosticos
-        $solicitud->diagnosticos()->delete();
+        $solicitud->diagnosticosPivot()->delete();
         $diagnosticos = collect($request->diagnosticos)->map(function ($item) {
             return new HospDiagnosticoSolicitud([
                 'diagnostico_id' => $item['IdDiagnostico']
             ]);
         });
-        $solicitud->diagnosticos()->saveMany($diagnosticos);
+        $solicitud->diagnosticosPivot()->saveMany($diagnosticos);
         Auditoria::Registrar($user_id, 'hosp_solicitudes', 'Editar', $solicitud->id, $request->ip());
         return response()->json(new HospSolicResource($solicitud));
     }
@@ -96,5 +96,18 @@ class SolicitudController extends Controller
         $pdf->loadView('hospitalizacion::pdf.orden', compact('orden'));
         $pdf->addView('hospitalizacion::pdf.orden', compact('orden'));
         return $pdf->stream();
+    }
+
+    public function destroy(HospSolicitud $solicitud)
+    {
+        $ssop = $solicitud->solicitudesSalaOperacion;
+        if ($ssop->count() > 0) {
+            return response()->json(['error' => 'No se puede eliminar la solicitud, ya que tiene SSOP asociada'], 422);
+        }
+        $atencion_id = $solicitud->atencion_id;
+        $solicitud->diagnosticosPivot()->delete();
+        $solicitud->delete();
+        auditStore($solicitud, 'Eliminar', $solicitud->id, "IdAtencion:$atencion_id");
+        return response()->json("Ok");
     }
 }

@@ -62,6 +62,13 @@
                                     GENERAR SOLICITUD
                                 </v-list-item-title>
                             </v-list-item>
+                            <v-list-item v-if="barItem('KH.OH', 'Eliminar')"
+                                @click="$refs.frmRef.openForm({ action: 'delete', item: item })">
+                                <v-list-item-title class="error--text">
+                                    <v-icon left x-small color="error"> mdi-trash-can-outline </v-icon>
+                                    ELIMINAR
+                                </v-list-item-title>
+                            </v-list-item>
                         </v-list>
                     </v-menu>
                 </template>
