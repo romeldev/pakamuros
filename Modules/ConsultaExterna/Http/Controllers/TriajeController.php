@@ -68,7 +68,7 @@ class TriajeController extends Controller
     {
         DB::connection('sigh_ext')->beginTransaction();
         try {
-            $triaje = new Triaje();
+            $triaje = Triaje::firstWhere('idAtencion', $request->IdAtencion)?? new Triaje(['idAtencion' => $request->IdAtencion ]);
             $triaje->saveData($request);
             auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::AGREGAR, "IdAtencion: $triaje->idAtencion");
             // return new TriajeResource($triaje);

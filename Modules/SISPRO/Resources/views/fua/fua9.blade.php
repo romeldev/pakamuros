@@ -1,0 +1,33 @@
+<table>
+    <tr>
+        <td colspan="1" width="50%"></td>
+        <td colspan="1" width="20%"></td>
+        <td colspan="1" width="15%"></td>
+        <td colspan="1" width="15%"></td>
+    </tr>
+    <tr>
+        <td colspan="1" rowspan="2" class="bbrl bt">
+            <div class="card dark bold">
+                TERAPEUTICA, INSUMOS, PROCEDIMIENTOS Y APOYO AL DIAGNÓSTICO
+            </div>
+        </td>
+        <td colspan="3"  class="bbrl bt  bold dark">FORMATO DE ATENCION N°</td>
+    </tr>
+
+    <tr>
+        <!-- <td colspan="1" class="bbrl"></td> -->
+        <td colspan="1" class="bbr">{{ $fua->FuaDisa }}</td>
+        <td colspan="1" class="bbr">{{ $fua->Lote }}</td>
+        <td colspan="1" class="bbr">{{ $fua->Correlativo }}</td>
+    </tr>
+</table>
+
+<style>
+    .card {
+        padding: 5px;
+        border-radius: 3px;
+        border: 0.5px solid #000;
+
+        margin-right: 20px
+    }
+</style>

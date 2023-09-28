@@ -88,7 +88,19 @@ class FuaAtencionShowResource extends JsonResource
                     'PrecioUnitario' => $detalle->PrecioUnitario,
                     'CodigoDx' => $detalle->CodigoDx,
                     'Descripcion' => $detalle->Producto->Nombre,
-                    'NumeroDx' => null,
+                    'NumeroDx' => $detalle->NumeroDx,
+                ];
+            }),
+
+            'Insumos' => $this->FuaAtencionInsumos->map(function($detalle){
+                return [
+                    'Codigo' => $detalle->Codigo,
+                    'CantidadPrescrita' => $detalle->CantidadPrescrita,
+                    'CantidadEntregada' => $detalle->CantidadEntregada,
+                    'PrecioUnitario' => $detalle->PrecioUnitario,
+                    'CodigoDx' => $detalle->CodigoDx,
+                    'Descripcion' => $detalle->Producto->Nombre,
+                    'NumeroDx' => $detalle->NumeroDx,
                 ];
             }),
 
@@ -100,7 +112,12 @@ class FuaAtencionShowResource extends JsonResource
                     'PrecioUnitario' => $detalle->PrecioUnitario,
                     'CodigoDx' => $detalle->CodigoDx,
                     'Descripcion' => $detalle->Producto->Nombre,
-                    'NumeroDx' => null,
+                    'NumeroDx' => $detalle->NumeroDx,
+                    // (new)
+                    'CodigoCPMS' => $detalle->CodigoCPMS,
+                    'Resultado' => $detalle->Resultado,
+                    'IdTipoDocProf' => $detalle->IdTipoDocProf,
+                    'NroDocProf' => $detalle->NroDocProf,
                 ];
             }),
 

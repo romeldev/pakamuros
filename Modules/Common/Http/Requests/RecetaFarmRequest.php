@@ -54,14 +54,14 @@ class RecetaFarmRequest extends FormRequest
             $rules['Detalles.'.$key.'.IdItem'] = 'required';
             $rules['Detalles.'.$key.'.IdDiagnostico'] = 'required';
             $rules['Detalles.'.$key.'.Cantidad'] = 'required|integer|gt:0';
-            $rules['Detalles.'.$key.'.IdVia'] = 'required|integer';
-            $rules['Detalles.'.$key.'.IdDosis'] = 'required|integer';
             $rules['Detalles.'.$key.'.IdFrecuencia'] = 'required|integer';
-            $rules['Detalles.'.$key.'.Observaciones'] = 'required';
+            // $rules['Detalles.'.$key.'.IdDosis'] = 'required|integer';
+            // $rules['Detalles.'.$key.'.Observaciones'] = 'required';
             $rules['Detalles.'.$key.'.IdEstadoDetalle'] = 'required|integer';
             // dd($detalle);
 
             if($tipoProducto==0) { //medicamento
+                $rules['Detalles.'.$key.'.IdVia'] = 'required|integer';
                 $rules['Detalles.'.$key.'.DosisUnitaria'] = 'required|numeric|gt:0';
                 $rules['Detalles.'.$key.'.UnidadMedida'] = 'required';
                 // $rules['Detalles.'.$key.'.DuracionTratamiento'] = 'required';

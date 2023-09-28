@@ -1,19 +1,21 @@
 <template>
     <div>
-        <zoom-picker></zoom-picker>
+        
+
+        <FuaForm ref="FuaForm" />
     </div>
 </template>
 
 <script>
-export default {
-    data() {
-        return {
 
-        }
+import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
+export default {
+    components: {
+        FuaForm,
     },
 
-    methods: {
-
+    mounted() {
+        // this.$refs.FuaForm.open({action: 'create', item: { IdAtencion: '362954' }})
     }
 }
 </script>

@@ -13,6 +13,15 @@
                     v-if="readonly==false"
                 />
 
+                <SelectorPaqueteFarmacia class="ml-3"
+                    ref="SelectorPaqueteFarmacia"
+                    :IdPuntoCarga="this.form.IdPuntoCarga"
+                    :IdFarmacia="null"
+                    :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+                    :diagnosticos="diagnosticos"
+                    @click:select="handleSelectPack"
+                />
+
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -138,10 +147,16 @@
 <script>
 import { mapState } from 'vuex'
 
+import SelectorPaqueteFarmacia from '@moduleCommon/components/Common/SelectorPaqueteFarmacia.vue'
+
 export default {
     props: {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
+    },
+
+    components: {
+        SelectorPaqueteFarmacia,
     },
 
     data() {
@@ -205,6 +220,31 @@ export default {
     },
 
     methods: {
+        handleSelectPack({paquete, diagnostico}){
+
+            this.$refs.SelectorPaqueteFarmacia.close()
+
+            paquete.Detalles.forEach(detalle => {
+                // console.log(detalle)
+                const item = {
+                    IdItem: detalle.IdProducto,
+                    Cantidad: detalle.Cantidad,
+                    Precio: detalle.Precio,
+                    IdEstadoDetalle: 1, // Recetado
+                    Observaciones: null,
+                    IdDiagnostico: diagnostico?.IdDiagnostico || null,
+                    Nombre: detalle.Nombre,
+                }
+
+                let findItem = this.form.Detalles.find(x => x.IdItem == item.IdItem && x.IdDiagnostico == item.IdDiagnostico)
+
+                if(findItem) {
+                    findItem.Cantidad += item.Cantidad
+                }else {
+                    this.form.Detalles.push(item)
+                }
+            })
+        },
 
         openResultado(item) {
             console.log('openResultado', item)

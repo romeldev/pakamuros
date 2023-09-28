@@ -15,10 +15,8 @@ class IEResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'Codigo' => $this->IEQW_V_CODIGOCOLEGIO,
-            'Nombre' => $this->IEQW_V_NOMBREIE,
-            'Ubigeo' => $this->IEQW_V_UBIGEOIE_NOMBRE,
-            'Direccion' => $this->IEQW_V_DIRECCIONIE,
+            'Codigo' => $this->Codigo,
+            'Nombre' => $this->Descripcion,
         ];
     }
 }

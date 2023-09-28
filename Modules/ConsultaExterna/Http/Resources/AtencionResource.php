@@ -25,6 +25,7 @@ class AtencionResource extends JsonResource
             'FechaNacimiento' => $this->Paciente->FechaNacimiento,
             'FechaIngreso' => $this->FechaIngreso,
             'FechaEgreso' => $this->FechaEgreso,
+            'TieneAlta' => $this->TieneAlta,
 
             'TipoNumeracion' => $this->Paciente->TipoNumeracion->Descripcion,
             'Plan' => $this->FuenteFinanciamiento->Descripcion,
@@ -49,6 +50,11 @@ class AtencionResource extends JsonResource
             'IdUsuarioModifica' => $this->Cuenta->IdUsuarioModifica,
             // 'UsuarioCrea' => $this->Cuenta->UsuarioCrea->ApellidosNombres,
             // 'UsuarioModifica' => $this->Cuenta->UsuarioModifica->Usuario,
+
+
+            'FechaTriaje' => $this->AtencionCe->TriajeFecha,
+            'IdMedicoIngreso' => $this->IdMedicoIngreso,
+            'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
         ];
     }
 }

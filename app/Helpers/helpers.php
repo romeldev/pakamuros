@@ -15,6 +15,30 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Jenssegers\Agent\Agent;
 
+function failedJob($job, $exception)
+{
+    $data = [
+        'connection' => $job->getConnectionName(),
+        'queue' => $job->getQueue(),
+        'payload' => json_encode($job->payload()),
+        'exception' => $exception
+    ];
+
+    return DB::table('failed_jobs')->insert($data);
+}
+
+function zipped($input, $output, $password)
+{
+    $bin = base_path('bin\\zipped\\zipped');
+
+    $comando = "{$bin} --dir=$input --filepath=$output --password=$password";
+
+    exec($comando, $salida, $resultado);
+
+    $res = $resultado===0 && isset($salida[0])? json_decode($salida[0]): null;
+
+    return $res;
+}
 
 function imgB64($path)
 {

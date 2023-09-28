@@ -2,6 +2,8 @@
 
 namespace App\SIGH\Models\Common;
 
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+
 class RecetaServ extends Receta {
 
     protected static function booted()
@@ -14,6 +16,11 @@ class RecetaServ extends Receta {
     public function detalles()
     {
         return $this->hasMany(RecetaDetalleServ::class, 'idReceta', 'idReceta');
+    }
+
+    public function items()
+    {
+        return $this->belongsToMany(CatalogoBienInsumo::class, 'RecetaDetalle', 'idReceta', 'idItem', 'idReceta', 'IdProducto');
     }
 
     public function saveData($request)

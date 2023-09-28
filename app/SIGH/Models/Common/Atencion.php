@@ -37,10 +37,8 @@ use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
-use Modules\SIS\Models\FuaAtencion;
-use Modules\SIS\Models\FuaAtencionIns;
-use Modules\SIS\Models\FuaAtencionPro;
-use Modules\SIS\Models\FuaAtencionDia;
+use Modules\SISPRO\Models\Fua;
+use Modules\SISPRO\Models\FuaAtencion;
 
 class Atencion extends ModelSIGH {
 
@@ -90,6 +88,9 @@ class Atencion extends ModelSIGH {
         'FyHInicioI',
         'FyHFinal',
         'idCondicionMaterna',
+
+        // (new)
+        'IdFua',
     ];
 
     protected $casts = [
@@ -123,12 +124,28 @@ class Atencion extends ModelSIGH {
 
         'idSunasaPacienteHistorico' => 'integer',
         'idCondicionMaterna' => 'integer',
+        'IdFua' => 'integer',
     ];
 
     protected $appends = [
         'IdTipoFinanciamiento',
         'IdCuenta',
     ];
+
+    public function getIdCondicionMaternaSisAttribute()
+    {
+        switch($this->idCondicionMaterna)
+        {
+            case 1: // Gestante
+                return 1;
+            case 2: // Puerpera
+                return 2;
+            case 3: // Ninguna
+                return 0;
+            default:
+                return 0;
+        }
+    }
 
     public function getEdadTextAttribute()
     {
@@ -217,6 +234,16 @@ class Atencion extends ModelSIGH {
         $this->attributes['IdCuentaAtencion'] = $value;
     }
 
+    public function fuaAtencion()
+    {
+        return $this->belongsTo(Fua::class, 'IdFua', 'IdFua')->withDefault();
+    }
+
+    public function fua()
+    {
+        return $this->hasOne(Fua::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
     public function procedimientos()
     {
         return $this->hasMany(AtencionProcedimiento::class, 'IdAtencion', 'IdAtencion');
@@ -249,45 +276,6 @@ class Atencion extends ModelSIGH {
     public function motivoEliminarAlta()
     {
         return $this->hasOne(AtencionMotivoEliminarAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
-    }
-
-    public function fuaAtencion()
-    {
-        return $this->hasOne(FuaAtencion::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    public function fuaAtencionDias()
-    {
-        return $this->hasMany(FuaAtencionDia::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    public function fuaAtencionFuas()
-    {
-        return $this->hasOne(FuaAtencionFuas::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    // insumos
-    public function fuaAtencionInss()
-    {
-        return $this->hasMany(FuaAtencionIns::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    // medicamentos
-    public function FuaAtencionMeds()
-    {
-        return $this->hasMany(FuaAtencionMed::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    // Procedimientos
-    public function FuaAtencionPros()
-    {
-        return $this->hasMany(FuaAtencionPro::class, 'idCuentaAtencion', 'IdCuentaAtencion');
-    }
-
-    // contexto?
-    public function FuaAtencionSmis()
-    {
-        return $this->hasMany(FuaAtencionSmi::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
 
@@ -495,12 +483,12 @@ class Atencion extends ModelSIGH {
 
     public function servicioIngreso()
     {
-        return $this->belongsTo(Servicio::class, 'IdServicioIngreso', 'IdServicio');
+        return $this->belongsTo(Servicio::class, 'IdServicioIngreso', 'IdServicio')->withDefault();
     }
 
     public function servicioEgreso()
     {
-        return $this->belongsTo(Servicio::class, 'IdServicioEgreso', 'IdServicio');
+        return $this->belongsTo(Servicio::class, 'IdServicioEgreso', 'IdServicio')->withDefault();
     }
 
     // Interconsultas
@@ -780,6 +768,17 @@ class Atencion extends ModelSIGH {
         }
     }
 
+    public function calIdDestinoAsegurado()
+    {
+        if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            return $this->DestinoAtencion->id_destinoAseguradoSIS;
+        }
+
+        if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            dd('calIdDestinoAsegurado - emergencia');
+        }
+    }
+
     public function saveEgreso($request)
     {
         $fechaHoraEgreso = Carbon::parse($request->FechaHoraEgreso);
@@ -807,6 +806,23 @@ class Atencion extends ModelSIGH {
         // Cerrar Atencion y Cuenta
         // $this->IdEstado = EstadoAtencion::CERRADO;
         // $this->Cuenta->IdEstado = EstadoCuenta::CERRADO;
+    }
+
+    public function deleteEgreso()
+    {
+        $this->FechaEgreso = null;
+        $this->HoraEgreso = null;
+        $this->IdDestinoAtencion = null;
+        $this->save();
+
+        $this->DatosAdicionales->IdTipoReferenciaDestino = null;
+        $this->DatosAdicionales->IdEstablecimientoDestino = null;
+        $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
+        $this->DatosAdicionales->NroReferenciaDestino = null;
+        $this->DatosAdicionales->save();
+
+        $this->AtencionCe->CitaObservaciones = null;
+        $this->AtencionCe->save();
     }
 
 

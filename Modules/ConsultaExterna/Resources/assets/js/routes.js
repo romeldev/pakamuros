@@ -52,19 +52,34 @@ export default [
                 component: require('@moduleCE/views/atencion/consulta').default,
             },
             {
-                path: "ordenes",
-                name: "externa.atencion.ordenes",
-                component: require('@moduleCE/views/atencion/ordenes').default,
-            },
-            {
                 path: "procedimientos",
                 name: "externa.atencion.procedimientos",
                 component: require('@moduleCE/views/atencion/procedimientos').default,
             },
             {
-                path: "alta",
-                name: "externa.atencion.alta",
-                component: require('@moduleCE/views/atencion/alta').default,
+                path: "diagnosticos",
+                name: "externa.atencion.diagnosticos",
+                component: require('@moduleCE/views/atencion/diagnosticos').default,
+            },
+            {
+                path: "ordenes",
+                name: "externa.atencion.ordenes",
+                component: require('@moduleCE/views/atencion/ordenes').default,
+            },
+            {
+                path: "egreso",
+                name: "externa.atencion.egreso",
+                component: require('@moduleCE/views/atencion/egreso').default,
+            },
+            {
+                path: "historial",
+                name: "externa.atencion.historial",
+                component: require('@moduleCE/views/atencion/historial').default,
+            },
+            {
+                path: "printer",
+                name: "externa.atencion.printer",
+                component: require('@moduleCE/views/atencion/printer').default,
             },
         ],
     },

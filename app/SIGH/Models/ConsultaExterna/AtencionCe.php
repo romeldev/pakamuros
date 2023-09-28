@@ -47,6 +47,7 @@ class AtencionCe extends ModelEXT {
         'TriajeObservacion',
         'TriajeCanal',
         'TriajeSaturacion',
+        'TriajeFechaRegistro',
     ];
 
     protected $casts = [
@@ -54,6 +55,7 @@ class AtencionCe extends ModelEXT {
         'CitaFecha' => 'datetime',
         'CitaFechaAtencion' => 'datetime',
         'TriajeFecha' => 'datetime',
+        'TriajeFechaRegistro' => 'datetime',
     ];
 
     public function atencion()

@@ -11,15 +11,17 @@ class Sexo extends ModelSIGH {
     protected $primaryKey = 'IdTipoSexo';
 
     const MASCULINO = 1;
-    
+
     const FEMENINO = 2;
 
     protected $fillable = [
         'Descripcion',
+        'IdSexoSis',
     ];
 
     protected $casts = [
-        'IdTipoSexo' => 'integer'
+        'IdTipoSexo' => 'integer',
+        'IdSexoSis' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)

@@ -182,8 +182,7 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
 
-        Mccarlosen\LaravelMpdf\LaravelMpdfServiceProvider::class
-
+        Mccarlosen\LaravelMpdf\LaravelMpdfServiceProvider::class,
     ],
 
     /*
@@ -244,6 +243,8 @@ return [
 
         'SnappyPDF' => Barryvdh\Snappy\Facades\SnappyPdf::class,
         'SnappyImage' => Barryvdh\Snappy\Facades\SnappyImage::class,
+
+        'Zip' => ZanySoft\Zip\Facades\Zip::class,
     ],
 
 ];

@@ -17,14 +17,17 @@ class TriajeCe extends AtencionCe {
 
     public function saveData($request)
     {
-        if($this->idAtencion==null){
-            $this->idAtencion = $request->IdAtencion;
-            $this->NroHistoriaClinica = $request->NroHistoria;
-            $this->TriajeFecha = now();
-            $this->TriajeEdad = $request->TriajeEdad;
+        if($this->Atencion) {
+            $this->NroHistoriaClinica = $this->Atencion->Paciente->NroHistoria;
+            $this->TriajeEdad = $this->Atencion->EdadAnios;
+        }
 
-            $atencion = $this->atencion;
-            $this->TriajeEdad = $atencion->EdadAnios;
+        if(!$this->TriajaFechaRegistro) {
+            $this->TriajeFechaRegistro = now();
+        }
+
+        if(!$this->TriajeFecha) {
+            $this->TriajeFecha = now();
         }
 
         $this->TriajePresion = $request->Presion;
@@ -43,6 +46,20 @@ class TriajeCe extends AtencionCe {
 
     public function deleteData()
     {
+        // $this->TriajeEdad = null;
+        // $this->TriajePresion = null;
+        // $this->TriajeTalla = null;
+        // $this->TriajeTemperatura = null;
+        // $this->TriajePeso = null;
+        // $this->TriajePulso = null;
+        // $this->TriajeFrecRespiratoria = null;
+        // $this->TriajeFrecCardiaca = null;
+        // $this->TriajeSaturacion = null;
+        // $this->TriajeIdUsuario = null;
+        // $this->TriajeFechaRegistro = null;
+        // $this->save();
+        // return true;
+
         return $this->delete();
     }
 }

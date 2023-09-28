@@ -4,7 +4,6 @@
             :atencion="atencion"
             :consulta="consulta"
             :diagnosticos="diagnosticos"
-            :procedimientos="procedimientos"
             :readonly="readMode"
         />
     </div>
@@ -38,12 +37,10 @@ export default {
             atencion: (state) => state.externa.atencion.atencion,
             consulta: (state) => state.externa.atencion.consulta,
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
-            procedimientos: (state) => state.externa.atencion.procedimientos,
         }),
 
         readMode() {
-            return this.atencion.IdMedicoIngreso != this.$user().IdMedico
-                && !this.$canItem('AtencionCE', 'Modificar')
+            return !(this.atencion.IdMedicoIngreso === this.$user().IdMedico && this.$canItem('AtencionCE', 'Modificar')===true)
         },
     },
 }

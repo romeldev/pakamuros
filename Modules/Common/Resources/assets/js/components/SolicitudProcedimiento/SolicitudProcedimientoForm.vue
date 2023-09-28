@@ -14,12 +14,11 @@
                 <v-row class="mt-1">
                     <!-- IdProducto -->
                     <v-col cols="12" sm="12">
-                        <SelectProcedimiento
+                        <SelectProcedimiento ref="SelectProcedimiento"
                             v-model="form.IdProducto"
                             label="Procedimiento"
                             :error="form.errors.has('IdProducto')"
                             :error-messages="form.errors.get('IdProducto')"
-                            ref="SelectDx"
                             :IdTipoFinanciamiento="IdTipoFinanciamiento"
                             :IdPuntoCarga="IdPuntoCarga"
                         />
@@ -92,7 +91,7 @@
 </template>
 
 <script>
-import SelectProcedimiento from './SelectProcedimiento.vue'
+import SelectProcedimiento from '@moduleCommon/components/Select/SelectProcedimiento.vue'
 
 export default {
     props: {
@@ -136,6 +135,10 @@ export default {
 
             if(action!='create'){
                 this.form.fill(item)
+
+                this.$nextTick(() => {
+                    this.$refs.SelectProcedimiento.findAndSelect(this.form.IdProducto)
+                })
             }else {
                 this.form.IdCuenta = item.IdCuenta
             }
@@ -146,7 +149,7 @@ export default {
             this.form.reset()
             this.dialog = false
             this.action = null
-            // this.$refs.SelectDx.initFocus()
+            // this.$refs.SelectProcedimiento.initFocus()
         },
 
         async onSubmit() {

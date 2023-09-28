@@ -1,0 +1,13 @@
+{
+    "name": "SISPRO",
+    "alias": "sispro",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\SISPRO\\Providers\\SISPROServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

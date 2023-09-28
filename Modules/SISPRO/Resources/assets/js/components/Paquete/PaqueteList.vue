@@ -1,0 +1,231 @@
+<template>
+    <v-card outlined>
+        <v-card-subtitle class="d-flex py-2">
+            <v-icon left>{{icon}}</v-icon>
+            {{ title }}
+            <v-spacer></v-spacer>
+
+            <v-btn x-small color="primary" rounded @click="clickCrud()">
+                <v-icon left>mdi-plus</v-icon>
+                Nuevo
+            </v-btn>
+        </v-card-subtitle>
+
+        <v-card-text class="px-0 py-0">
+            <v-data-table dense
+                :headers="headers"
+                :items="items"
+                disable-sort
+                disable-filtering
+                disable-pagination
+                hide-default-footer
+                :loading="loading"
+            >
+                <template v-slot:[`item.FechaAtencion`]="{ item }" >
+                    {{ item.FechaAtencion? $moment(item.FechaAtencion).format('DD/MM/YYYY HH:mm'): '' }}
+                </template>
+
+                <template v-slot:[`item.FechaEnvio`]="{ item }" >
+                    {{ item.FechaEnvio? $moment(item.FechaEnvio).format('DD/MM/YYYY HH:mm'): '' }}
+                </template>
+
+                <template v-slot:[`item.FechaConsulta`]="{ item }" >
+                    {{ item.FechaConsulta? $moment(item.FechaConsulta).format('DD/MM/YYYY HH:mm'): '' }}
+                </template>
+
+                <template v-slot:[`item.Estado`]="{ item }" >
+                    <v-chip x-small :color="`#${item.Estado.Color}`" dark>
+                        {{ item.Estado.Descripcion }}
+                    </v-chip>
+                </template>
+
+                <template v-slot:[`item.Info`]="{ item }" >
+                     <v-btn @click="$refs.InfoPaquete.open(item)" small icon title="Informacion">
+                        <v-icon small>mdi-information-outline</v-icon>
+                    </v-btn>
+                </template>
+
+                <template v-slot:[`item.opciones`]="{ item }" >
+                    <v-btn-toggle dense>
+                        <v-btn @click="enviar(item)" small
+                            title="Enviar"
+                            :loading="sending==item.IdPaquete"
+                            :disabled="item.Estado.IdEstado!=0"
+                        >
+                            <v-icon small>mdi-send</v-icon>
+                        </v-btn>
+                        <v-btn @click="eliminar(item)" small
+                            title="Eliminar"
+                            :loading="deleting==item.IdPaquete"
+                        >
+                            <v-icon small>mdi-delete-outline</v-icon>
+                        </v-btn>
+                        <v-btn @click="consultar(item)" small
+                            title="Consultar"
+                            :loading="consulting==item.IdPaquete"
+                        >
+                            <v-icon small>mdi-reload</v-icon>
+                        </v-btn>
+                    </v-btn-toggle>
+                </template>
+            </v-data-table>
+        </v-card-text>
+
+
+
+        <InfoPaquete ref="InfoPaquete" />
+    </v-card>
+</template>
+
+<script>
+import InfoPaquete from './InfoPaquete.vue'
+export default {
+
+    components: {
+        InfoPaquete,
+    },
+
+    data() {
+        return {
+            icon: 'mdi-package',
+            title: 'PAQUETES',
+            loading: false,
+            apiResource: '/sis/paquetes',
+
+            form: new Form({
+
+            }),
+
+            headers: [
+                { text: 'NRO', value: 'IdPaquete' },
+                { text: 'PERIODO', value: 'AnioMes' },
+                { text: 'PAQUETE', value: 'Nombre' },
+                { text: 'NºATE', value: 'CantATE' },
+                { text: 'OPCIONES', value: 'opciones', align: 'center'  },
+                { text: 'ESTADO', value: 'Estado', align: 'center' },
+                { text: 'F.ENVIO', value: 'FechaEnvio' },
+                { text: 'F.CONSULTA', value: 'FechaConsulta' },
+                { text: 'PROCESO', value: 'PasoDescripcion' },
+                { text: 'RECEPCIONADO', value: 'AteCargadas' },
+                { text: 'CONSOLIDADO', value: 'AteConsolidadas' },
+                { text: 'PRODUCCION', value: 'AteProduccion' },
+                { text: 'OBSERVADOS', value: 'AteObservadas' },
+                { text: 'DUPLICADOS', value: 'AteDuplicadas' },
+                { text: 'INFO', value: 'Info' },
+            ],
+
+            items: [],
+
+            sending: -1,
+            deleting: -1,
+            consulting: -1,
+
+
+        }
+    },
+
+    mounted() {
+        this.getData()
+    },
+
+    methods: {
+        clickCrud(action='create', item=null, index=null) {
+            this.$emit('click:crud', { action, item, index })
+        },
+
+        updateItem({action, item, index}){
+            if(action=='create'){
+                this.items.unshift(item)
+            } else if(action=='delete'){
+                const foundIndex = this.items.findIndex(x => x.IdFuaAtencion == item.IdFuaAtencion)
+                this.items.splice(foundIndex, 1)
+            } else if(action=='edit'){
+                const foundIndex = this.items.findIndex(x => x.IdFuaAtencion == item.IdFuaAtencion)
+                this.items.splice(foundIndex, 1, item)
+            }
+        },
+
+        async getData() {
+            try {
+                this.loading = true
+                const params = {
+
+                }
+                const {data} = await this.form.get(`${this.apiResource}`, {params})
+                this.items = data.data
+                this.loading = true
+            } catch (error) {
+                console.log(error)
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        },
+
+        async enviar(paquete) {
+            if( !confirm(`¿Desea enviar el paquete ${paquete.Nombre}?`) ) return
+            try {
+                this.sending = paquete.IdPaquete
+                const {data} = await this.form.post(`${this.apiResource}/${paquete.IdPaquete}/enviar`)
+                const res = data.data
+
+                if(res.envio.status==false){
+                    this.$toast('error', res.envio.message )
+                }else {
+                    this.$toast('success', res.envio.message )
+                    const paqueteTmp = res.paquete
+                    let index = this.items.findIndex(x => x.IdPaquete == paqueteTmp.IdPaquete)
+                    this.items.splice(index, 1, paqueteTmp)
+                }
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al enviar el paquete')
+            } finally {
+                this.sending = -1
+            }
+        },
+
+        async consultar(paquete) {
+            try {
+                this.consulting = paquete.IdPaquete
+                const {data} = await this.form.post(`${this.apiResource}/${paquete.IdPaquete}/consultar`)
+                const res = data.data
+
+                if(res.consulta.status==false){
+                    this.$toast('error', res.consulta.message )
+                }else {
+                    this.$toast('success', res.consulta.message )
+                    const paqueteTmp = res.paquete
+                    let index = this.items.findIndex(x => x.IdPaquete == paqueteTmp.IdPaquete)
+                    this.items.splice(index, 1, paqueteTmp)
+                }
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al consultar el paquete')
+            } finally {
+                this.consulting = -1
+            }
+        },
+
+        async eliminar(paquete) {
+            if( !confirm(`¿Desea elimnar el paquete ${paquete.Nombre}?`) ) return
+            try {
+                this.deleting = paquete.IdPaquete
+                const {data} = await this.form.delete(`${this.apiResource}/${paquete.IdPaquete}`)
+                const index = this.items.findIndex(x => x.IdPaquete == paquete.IdPaquete)
+                this.items.splice(index, 1);
+                this.$toast('warning', 'Paquete eliminado')
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al eliminar el paquete')
+            } finally {
+                this.deleting = -1
+            }
+        },
+    }
+}
+</script>
+
+<style>
+
+</style>

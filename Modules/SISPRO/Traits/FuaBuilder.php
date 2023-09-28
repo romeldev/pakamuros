@@ -1,0 +1,379 @@
+<?php
+
+namespace Modules\SISPRO\Traits;
+
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\SIS\Models\Fua as FuaGenerator;
+use Modules\SISPRO\Models\FuaDiagnostico;
+use Modules\SISPRO\Models\FuaInsumo;
+use Modules\SISPRO\Models\FuaMedicamento;
+use Modules\SISPRO\Models\FuaProcedimiento;
+use Modules\SISPRO\Models\FuaResponsable;
+use Modules\SISPRO\Models\FuaSmi;
+use Modules\SISPRO\Models\Maestra\Cpms;
+use Modules\SISPRO\Models\Maestra\Cpt;
+use Modules\SISPRO\Models\Maestra\Diagnostico;
+use Modules\SISPRO\Models\Maestra\EstadoFua;
+use Modules\SISPRO\Models\Maestra\Insumo;
+use Modules\SISPRO\Models\Maestra\Medicamento;
+use Modules\SISPRO\Models\Maestra\ModalidadAtencion;
+use Modules\SISPRO\Models\Maestra\TipoAtencion;
+
+trait FuaBuilder
+{
+    public function calIdTipoAtencion()
+    {
+        $EsReferencia = $this->Atencion->Origen->Codigo == 'R';
+
+        return  $EsReferencia? 2: ($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA? 1: ($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA? 3: null));
+    }
+
+    public function build($IdAtencion=null)
+    {
+        if($IdAtencion) {
+            $this->IdAtencion = $IdAtencion;
+        }
+
+        $fuaGenerator = FuaGenerator::first();
+
+        $ipress = Establecimiento::firstWhere('Codigo', parametro('280'));
+
+        $this->IdEstado = EstadoFua::ABIERTO;
+        $this->FuaDisa = $fuaGenerator->FuaDisa;
+        $this->FuaLote = $fuaGenerator->FuaLote;
+        $this->FuaNumero = 'AUTO';
+
+        $this->IpressRenaes = $ipress->Codigo;
+        // Colegio
+        $this->CodigoIE = null;
+        $this->IdNivelIE = null;
+        $this->IdGradoIE = null;
+        $this->SeccionIE = null;
+        // Personal que atiende
+        $this->PersonalAtiende = 1; // DE LA IPRESS;
+        $this->CodigoOfertaFlexible = null;
+        $this->IdLugarAtencion = 1; // INTRAMURAL
+        $this->IdTipoAtencion = $this->calIdTipoAtencion();
+        $this->OrigenRefRenaes = $this->Atencion->DatosAdicionales->EstablecimientoOrigen->Codigo;
+        $this->OrigenRefNumero = $this->Atencion->DatosAdicionales->NroReferenciaOrigen;
+
+        // Datos del asegurado/Usuario
+        $this->IdTipoDocumento = $this->Atencion->Paciente->IdDocIdentidad;
+        $this->NumeroDocumento = $this->Atencion->Paciente->NroDocumento;
+        $this->NumeroHistoria = $this->Atencion->Paciente->NroHistoriaClinica;
+        $this->ApellidoPaterno = $this->Atencion->Paciente->ApellidoPaterno;
+        $this->ApellidoMaterno = $this->Atencion->Paciente->ApellidoMaterno;
+        $this->PrimerNombre = $this->Atencion->Paciente->PrimerNombre;
+        $this->OtrosNombres = $this->Atencion->Paciente->OtrosNombres;
+
+        $this->IdSexo = $this->Atencion->Paciente->Sexo->IdSexoSis;
+        $this->IdEtnia = $this->Atencion->Paciente->IdEtnia;
+        $this->IdEdad = $this->Atencion->IdTipoEdad;
+        $this->Edad = $this->Atencion->Edad;
+        $this->IdCondicionMaterna = $this->Atencion->IdCondicionMaternaSis;
+        $this->FechaParto = null;
+        $this->FechaNacimiento = $this->Atencion->Paciente->FechaNacimiento->format('Y-m-d');
+        $this->FechaFallecimiento = null;
+        $this->AfiliacionDisa = $this->Atencion->DatosAdicionales->sisFiliacion->AfiliacionDisa;
+        $this->AfiliacionTipoFormato = $this->Atencion->DatosAdicionales->sisFiliacion->AfiliacionTipoFormato;
+        $this->AfiliacionNroFormato = $this->Atencion->DatosAdicionales->sisFiliacion->AfiliacionNroFormato;
+        $this->IdSiasis = $this->Atencion->DatosAdicionales->sisFiliacion->idSiasis;
+        // Datos de la atencion
+        $this->FechaAtencion = $this->Atencion->FechaHoraIngreso->format('Y-m-d\TH:i');
+        $this->CodigoUps = $this->Atencion->ServicioIngreso->codigoServicioRenaes;
+        $this->CodigoAutorizacion = null;
+        $this->NroFuaVincular = null;
+        // Concepto Prestacional
+        $this->IdModalidadAtencion = ModalidadAtencion::ATENCION_DIRECTA;
+        $this->CpAutorizacion = null;
+        $this->CpMonto = null;
+        $this->CodigoPrestacion = $this->Atencion->calCodigoPrestacional();
+        // Hospitalizacion
+        $this->FechaIngresoHos = null;
+        $this->FechaAltaHos = null;
+        $this->FechaCorteAdmin = null;
+        // Salida
+        $this->IdDestinoAsegurado = $this->Atencion->calIdDestinoAsegurado();
+        $this->DestinoRefRenaes = null;
+        $this->DestinoRefNumero = null;
+
+
+        // Diagnosticos
+        $fuaDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){
+            // $diagnostico = Diagnostico::firstWhere('Codigo', $detalle->Diagnostico->CodigoSis);
+            $x = new FuaDiagnostico([
+                'NumeroDx' => $index+1,
+                'CodigoDx' => $detalle->Diagnostico->CodigoSis,
+                // 'CodigoDx' => $diagnostico? $diagnostico->Codigo : null,
+                'TipoIE' => $detalle->TipoIE,
+                'TipoDPR' => $detalle->SubClasificacionDx->Codigo,
+            ]);
+            return $x;
+        });
+        // dd($fuaDiagnosticos->toArray());
+        $this->setRelation('FuaDiagnosticos', $fuaDiagnosticos);
+
+        // Medicamentos
+        $fuaMedicamentos = $this->calRecetaMedicamentos()->map(function($detalle){
+            // $medicamento = Medicamento::firstWhere('Codigo', $detalle->Item->Codigo);
+            $x = new FuaMedicamento([
+                // 'Codigo' => $medicamento? $medicamento->Codigo : null,
+                'Codigo' => $detalle->Item->Codigo,
+                'CantidadPrescrita' => $detalle->CantidadPedida,
+                'CantidadEntregada' => $detalle->CantidadDespachada?? 0,
+                'PrecioUnitario' => $detalle->Precio,
+                'Descripcion' => trim($detalle->Item->Nombre),
+                'CodigoDx' => $detalle->Diagnostico->CodigoSis,
+            ]);
+            return $x;
+        });
+        // dd($fuaMedicamentos->toArray());
+        $this->setRelation('FuaMedicamentos', $fuaMedicamentos);
+
+        // Insumos
+        $fuaInsumos = $this->calRecetaInsumos()->map(function($detalle){
+            // $insumo = Insumo::firstWhere('Codigo', $detalle->Item->Codigo);
+
+            $x = new FuaInsumo([
+                'Codigo' => $detalle->Item->Codigo,
+                // 'Codigo' => $insumo? $insumo->Codigo : null,
+                'CantidadPrescrita' => $detalle->CantidadPedida,
+                'CantidadEntregada' => $detalle->CantidadDespachada?? 0,
+                'PrecioUnitario' => $detalle->Precio,
+                'Descripcion' => trim($detalle->Item->Nombre),
+                'CodigoDx' => $detalle->Diagnostico->CodigoSis,
+            ]);
+            return $x;
+        });
+        // dd('fuaInsumos', $fuaInsumos->toArray());
+        $this->setRelation('FuaInsumos', $fuaInsumos);
+
+
+
+        // Procedimientos
+        $fuaProcedimientos = $this->calRecetaDetallesServ()->map(function($detalle){
+            // $cpt = Cpt::firstWhere('Codigo', trim($detalle->Item->Codigo));
+            // $cpms = Cpms::firstWhere('Codigo', $detalle->Item->Codigo);
+            // dd($detalle->Item->Codigo, $cpms->toArray(), $cpt->toArray(), $detalle->toArray());
+
+            $responsable = $detalle->Receta->Medico->Empleado;
+
+            $IdTipoPersonal = $responsable->TipoEmpleado->TipoEmpleadoSIS;
+
+            $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
+
+            $x = new FuaProcedimiento([
+                'Codigo' => $detalle->Item->Codigo,
+                'CantidadPrescrita' => $detalle->CantidadPedida,
+                'CantidadEjecutada' => $detalle->CantidadDespachada?? 0,
+                'PrecioUnitario' => $detalle->Precio,
+                'Descripcion' => trim($detalle->Item->Nombre),
+                'Tipo' => $detalle->Receta->PuntoCarga->Descripcion,
+                'CodigoDx' => $detalle->Diagnostico->CodigoSis,
+
+                'CodigoCPMS' => $detalle->Item->Codigo,
+                'Resultado' => null,
+                'IdTipoDocProf' => $responsable->idTipoDocumento,
+                'NroDocProf' => trim($responsable->DNI),
+
+                'IdTipoPersonal' => $IdTipoPersonal,
+                'IdEspecialidad' => null
+            ]);
+            return $x;
+        });
+        // dd('fuaProcedimientos', $fuaProcedimientos->toArray());
+        $this->setRelation('FuaProcedimientos', $fuaProcedimientos);
+
+         // Smis
+         $fuaSmis = $this->calSmis()->map(function($detalle){
+            $x = new FuaSmi([
+                'Codigo' => $detalle['Codigo'],
+                'Resultado' => $detalle['Resultado'],
+            ]);
+            return $x;
+        });
+        // dd('fuaSmis', $fuaSmis->toArray());
+        $this->setRelation('FuaSmis', $fuaSmis);
+
+        // RESPONSABLE
+        $medicoResponsable = $this->calMedicoResponsable();
+        $fuaResponsable = new FuaResponsable();
+        if($medicoResponsable){
+            $empleado = $medicoResponsable->Empleado;
+
+            $IdTipoPersonal = $empleado->TipoEmpleado->TipoEmpleadoSIS;
+            $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
+
+            $fuaResponsable->IdEmpleado = $empleado->IdEmpleado;
+            $fuaResponsable->IdTipoDocumento = $empleado->TipoDocumento->CodigoSIS;
+            $fuaResponsable->NumeroDocumento = trim($empleado->DNI);
+            $fuaResponsable->IdTipoPersonal = $IdTipoPersonal;
+            $fuaResponsable->IdEspecialidad = null;
+            $fuaResponsable->EsEgresado = 0; // 0=Egresado, 1=No Egresado
+            $fuaResponsable->Colegiatura = $medicoResponsable->Colegiatura;
+            $fuaResponsable->Rne = $medicoResponsable->rne;
+        }
+        // dd('fuaResponsable', $fuaResponsable->toArray());
+        $this->setRelation('FuaResponsable', $fuaResponsable);
+
+        // dd('fua', $this->toArray());
+        return $this;
+    }
+
+    public function calDiagnosticos()
+    {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            // seleccionar diagnosticos usados con recetas
+            $this->Atencion->AtencionDiagnosticos->load('Diagnostico');
+            return $this->Atencion->AtencionDiagnosticos;
+        }
+
+        if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            dd('calDiagnosticos emer');
+            $evolucionDiagnosticos = $this->EvolucionDiagnosticos;
+            // Agrupar por el atributo CodigoDX
+            $grupos = $evolucionDiagnosticos->unique('IdDiagnostico')->values();
+            return $grupos;
+        }
+
+        if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
+            dd('calDiagnosticos hosp');
+        }
+    }
+
+    public function calRecetaMedicamentos()
+    {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            $detalles = $this->Atencion->RecetasFarm->flatMap(function ($recetasFarm) {
+                return $recetasFarm->Detalles->where('Item.TipoProducto', CatalogoBienInsumo::TIPO_MEDICAMENTO);
+            });
+            return $detalles;
+        }
+
+        if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            dd('calRecetaMedicamentos emer');
+            $detalles = $this->Atencion->EvolucionRecetasFarm->flatMap(function ($evolucionRecetaFarm) {
+                return $evolucionRecetaFarm->Detalles;
+            });
+            return $detalles;
+        }
+
+        if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
+            dd('calRecetaMedicamentos hosp');
+        }
+    }
+
+    public function calRecetaInsumos()
+    {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            $detalles = $this->Atencion->RecetasFarm->flatMap(function ($recetasFarm) {
+                return $recetasFarm->Detalles->where('Item.TipoProducto', CatalogoBienInsumo::TIPO_INSUMO);
+            });
+            return $detalles;
+        }
+
+        if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            dd('calRecetaInsumos emer');
+            $detalles = $this->EvolucionRecetasFarm->flatMap(function ($evolucionRecetaFarm) {
+                return $evolucionRecetaFarm->Detalles;
+            });
+            return $detalles;
+        }
+
+        if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
+            dd('calRecetaInsumos hosp');
+        }
+    }
+
+    public function calRecetaDetallesServ()
+    {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            $detalles = $this->Atencion->RecetasServ->flatMap(function ($recetasServ) {
+                return $recetasServ->Detalles;
+            });
+            return $detalles;
+        }
+
+        if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            dd('calRecetaDetallesServ emer');
+            $detalles = $this->EvolucionRecetasServ->flatMap(function ($evolucionRecetaServ) {
+                return $evolucionRecetaServ->Detalles;
+            });
+            return $detalles;
+        }
+
+        if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
+            dd('calRecetaDetallesServ hosp');
+        }
+    }
+
+    public function calSmis()
+    {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            // Peso, Talla, Presion
+            $data = [];
+
+            if($this->Atencion->TriajeCe->TriajePeso){
+                $data[] = [
+                    'Codigo' => '003',
+                    'Resultado' => $this->Atencion->TriajeCe->TriajePeso,
+                ];
+            }
+
+            if($this->Atencion->TriajeCe->TriajeTalla){
+                $data[] = [
+                    'Codigo' => '004',
+                    'Resultado' => $this->Atencion->TriajeCe->TriajeTalla,
+                ];
+            }
+
+            if($this->Atencion->TriajeCe->TriajePresion){
+                $data[] = [
+                    'Codigo' => '301',
+                    'Resultado' => $this->Atencion->TriajeCe->TriajePresion
+                ];
+            }
+
+            return collect($data);
+        }
+
+        if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            dd('calSmis - emer');
+        }
+
+        if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
+            dd('calSmis - hosp');
+        }
+    }
+
+    public function calMedicoResponsable()
+    {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            return $this->Atencion->MedicoIngreso;
+        }
+
+        if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            dd('calIdResponsable - emer');
+        }
+
+        if($this->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
+            dd('calIdResponsable - hosp');
+        }
+    }
+
+    public function calIdSexo()
+    {
+        if($this->Paciente->IdTipoSexo==1) {
+            return Sexo::MASCULINO;
+        }
+
+        if($this->Paciente->IdTipoSexo==2) {
+            return Sexo::FEMENINO;
+        }
+    }
+
+
+
+}

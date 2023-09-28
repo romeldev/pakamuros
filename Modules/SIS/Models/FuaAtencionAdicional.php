@@ -3,7 +3,6 @@
 namespace Modules\SIS\Models;
 
 use App\Models\ModelBase;
-use App\SIGH\Models\Common\DiagnosticoV;
 
 class FuaAtencionAdicional extends ModelBase {
 
@@ -14,6 +13,7 @@ class FuaAtencionAdicional extends ModelBase {
     public $timestamps = false;
 
     protected $fillable = [
+        'IdFuaAtencion',
         'Peso',
         'Talla',
         'Presion',

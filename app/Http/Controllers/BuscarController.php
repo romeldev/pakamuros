@@ -719,6 +719,7 @@ class BuscarController extends Controller
         $error = false;
 
         if($request->TipoBusqueda=='PorDocumento'){
+
             $params = [
                 'TipoDocumento' => $request->TipoDocumento,
                 'NroDocumento' => $request->NroDocumento,
