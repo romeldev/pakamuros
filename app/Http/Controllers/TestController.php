@@ -44,6 +44,7 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use App\SIGH\Models\Maestra\Etnia;
 use App\System;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Hash;
 use Modules\Common\Models\Rol;
 use Modules\SIS\Models\FuaAtencion;
 use setasign\Fpdi\Tcpdf\Fpdi;
@@ -54,50 +55,23 @@ class TestController extends Controller
 
     public function index(Request $request)
     {
-        // $imagesB64 = [
-        //     MediaTool::imageToBase64('C:\\Users\\ADMINISTRADOR\\Downloads\\DEMO\\PDF_EXAMPLE_001.png'),
-        //     MediaTool::imageToBase64('C:\\Users\\ADMINISTRADOR\\Downloads\\DEMO\\PDF_EXAMPLE_002.png'),
-        //     MediaTool::imageToBase64('C:\\Users\\ADMINISTRADOR\\Downloads\\DEMO\\PDF_EXAMPLE_003.png'),
-        //     MediaTool::imageToBase64('C:\\Users\\ADMINISTRADOR\\Downloads\\DEMO\\PDF_EXAMPLE_004.png'),
-        // ];
+        $this->getMedicoConPasswordUser();
+    }
 
-        $watermarkB64 = MediaTool::makeWatermark("ROMEL HAMMERLIN DIAZ RAMOS", 28, 0.1);
+    public function getMedicoConPasswordUser()
+    {
+        $medicos = Medico::limit(10)->get();
 
-        // $file = 'C:\\Users\\ADMINISTRADOR\\Downloads\\DEMO\\HISTORIA-CE.pdf';
-        // $file = 'C:\\Users\\ADMINISTRADOR\\Downloads\\DEMO\\HISTORIA-CE.pdf';
-        $file = 'C:\\Users\\ADMINISTRADOR\\Downloads\\DEMO\\RECETA.pdf';
-        $file = 'C:\\Users\\ADMINISTRADOR\\Downloads\\DEMO\\CARTA.pdf';
-        $file = 'C:\\Users\\ADMINISTRADOR\\Downloads\\DEMO\\TICKET.pdf';
+        foreach($medicos as $medico) {
+            $usuario = $medico->Empleado->Usuario;
+            $password = $medico->Empleado->password;
 
-
-       
-
-        $imagesB64 = MediaTool::pdfToImage($file, [150, 150], 'png');
-
-        // foreach($imagesB64 as $imageB64)
-        // {
-        //     echo "<img src='data:image/jpeg;base64,$imageB64'> <hr>";
-        // }
-        // return;
-
-        // $pdf = MediaTool::imageToPdf2($imagesB64);
-        // die("<iframe src='data:application/pdf;base64, $pdf' width='100%' height='700px;'></iframe>");
-
-        // $pdf = MediaTool::imageToPdf2($imagesB64);
-        // die("<iframe src='data:application/pdf;base64, $pdf' width='100%' height='700px'></iframe>");
-
-        $markedImages = [];
-        foreach($imagesB64 as $imageB64){
-            $markedImages[] = MediaTool::putWatermark($imageB64, $watermarkB64);
+            //comparar si passwordDemo hace patch con el password(hash)
+            if (Hash::check($usuario, $password)) {
+                dd($usuario);
+                break;
+            }
         }
-
-        // foreach($markedImages as $markedImage)
-        //     echo "<img src='data:image/png;base64,$markedImage'> <hr>";
-        // return;
-
-        $pdf = MediaTool::imageToPdf2($markedImages, [80, 80]);
-        die("<iframe src='data:application/pdf;base64, $pdf' width='100%' height='700px'></iframe>");
-       
     }
 
 

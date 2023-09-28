@@ -4,7 +4,7 @@
             FORMATERÍA
 
             <v-btn class="indigo ml-3" rounded dark small @click="onPrint()" :loading="printing">
-                <v-icon left small>mdi-printer</v-icon> 
+                <v-icon left small>mdi-printer</v-icon>
                 IMPRIMIR
             </v-btn>
         </v-card-title>
@@ -66,6 +66,7 @@
                         selectable
                         :open-all="true"
                         open-on-click
+                        return-object
                     ></v-treeview>
 
                     <ErrorMessage
