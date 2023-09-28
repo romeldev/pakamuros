@@ -50,10 +50,10 @@ class WatchPrinters extends Command
 
                 GenericEvent::dispatch('auth', 'watch-printers', $conexiones);
 
-                sleep($seconds); // Esperar 10 segundos antes del siguiente sondeo
             }catch (\Exception $e) {
                 VarDumper::dump($e->getMessage());
             }
+            sleep($seconds); // Esperar 10 segundos antes del siguiente sondeo
         }
     }
 }
