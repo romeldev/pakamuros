@@ -1,112 +1,185 @@
-exec RolesPermisosXidEmpleado 4792
-go
-exec TiposFinanciamientoSegunFiltro 'esFuenteFinanciamiento=1'
-go
-exec CitasSeleccionarPorId 164227
-go
-exec PacientesSeleccionarPorId 101511
-go
-exec AtencionesSeleccionarPorId 546777
-go
-exec EspecialidadesSeleccionarPorMedico 5
-go
-exec MedicosSeleccionarPorId 5
-go
-exec EmpleadosSeleccionarPorId 1786
-go
-exec MedicosEspecialidadSeleccionarPorMedico 5
-go
-exec sp_reset_connection
-go
-exec FactCatalogoServiciosSeleccionarTipoConsulta 207
-go
-exec sp_reset_connection
-go
-exec FactCatalogoServiciosSeleccionarTipoConsulta 207
-go
-exec ServiciosSeleccionarConsultoriosPorEspecialidad 207
-go
-exec sp_reset_connection
-go
-exec TiposFinanciamientoSeleccionarPorId 2
-go
-exec SunasaPacientesHistoricosSeleccionarPorIdPaciente 101511
-go
-exec AtencionesDatosAdicionalesSeleccionarPorId 546777
-go
-exec sp_reset_connection
-go
-exec EstablecimientosSeleccionarPorId 150
-go
-exec sp_reset_connection
-go
-exec CentrosPobladosDevuelveDptoProvDistritoSegunIdCentroPoblado 0
-go
-exec sp_reset_connection
-go
-exec CentrosPobladosDevuelveDptoProvDistritoSegunIdCentroPoblado 0
-go
-exec sp_reset_connection
-go
-exec CentrosPobladosDevuelveDptoProvDistritoSegunIdCentroPoblado 0
-go
-exec sp_reset_connection
-go
-exec TiposNumeracionHistoriaSeleccionarTodos 
-go
-exec sp_reset_connection
-go
-exec HistoriasClinicasSeleccionarPorId 97383
-go
-exec sp_reset_connection
-go
-exec EmpleadosSeleccionarPorId 0
-go
-exec sp_reset_connection
-go
-exec PacientesDatosAdicionalesSeleccionarPorId 101511
-go
-exec SelecionarNroExpediente 546777
-go
-exec SeleccionarFechaReferencia 546777
-go
-exec sp_reset_connection
-go
-exec ServiciosFacturadosPorIdAtencion 546777
-go
-exec ParametrosObtenerCodigoDeDuplicadoCarnet 
-go
-exec ParametrosObtenerCodigoDeNuevoCarnet 
-go
-exec ParametrosObtenerCodigoDeFolder 
-go
-exec FacturacionCuentasAtencionSeleccionarPorId 546777
-go
-exec DevuelveEstadoActualDeEstadoCuenta 'idEstado=1'
-go
-exec FactOrdenServicioPagosPorIdAtencion 546777
-go
-exec AtencionesXidPaciente 101511
-go
-exec FacturacionCuentasAtencionSeleccionarPorIdPaciente 101511
-go
-exec HistoriasClinicasXIdPaciente 101511
-go
-exec sp_reset_connection
-go
-exec FacturacionPaquetesSeleccionarPorFiltro1 'dbo.FacturacionPaquetes.AtencionId=546777'
-go
-exec sp_reset_connection
-go
-exec ServiciosSeleccionarXidentificador 321
-go
-exec sp_reset_connection
-go
-exec AtencionesEpisodiosDetalleSeleccionarXpaciente 101511
-go
-exec AtencionesEpisodiosDetalleSeleccionarXpaciente 101511
-go
-exec ParametrosSeleccionarPorId 302
-go
-exec sp_reset_connection
-go
+ALTER PROCEDURE [dbo].[AtencionesCEFiltrarPorPaciente] (
+    @NroHistoriaClinica int,
+    @apellidoPaterno varchar(40),
+    @apellidoMaterno varchar(40),
+    @primerNombre varchar(40),
+    @dni varchar(12),
+    @idCuentaAtencion int,
+    @lcFechaTriaje varchar(10),
+    @ldFechaTriaje1 datetime,
+    @ldFechaTriaje2 datetime
+) AS declare @filtroAP varchar(50) declare @filtroAM varchar(50) declare @filtroPN varchar(50) declare @Fec1 varchar(50) declare @Fec2 varchar(50)
+select
+    @filtroAP = @apellidoPaterno + '%'
+select
+    @filtroAM = @apellidoMaterno + '%'
+select
+    @filtroPN = @PrimerNombre + '%'
+select
+    @fec1 = @lcFechaTriaje + ' 00:00:01'
+select
+    @fec2 = @lcFechaTriaje + ' 23:59:59' if @lcFechaTriaje <> ''
+SELECT
+    dbo.atencionesCE.idAtencion,
+    sigh.dbo.Atenciones.IdCuentaAtencion,
+    sigh.dbo.Pacientes.NroHistoriaClinica,
+    sigh.dbo.Pacientes.ApellidoPaterno,
+    sigh.dbo.Pacientes.ApellidoMaterno,
+    sigh.dbo.Pacientes.PrimerNombre,
+    dbo.atencionesCE.TriajeFecha,
+    sigh.dbo.Servicios.Nombre AS Consultorio,
+    sigh.dbo.Atenciones.FechaIngreso AS FechaCita,
+    e.Usuario
+FROM
+    sigh.dbo.Atenciones
+    LEFT OUTER JOIN sigh.dbo.Servicios ON sigh.dbo.Atenciones.IdServicioIngreso = sigh.dbo.Servicios.IdServicio
+    LEFT OUTER JOIN sigh.dbo.Pacientes ON sigh.dbo.Atenciones.IdPaciente = sigh.dbo.Pacientes.IdPaciente
+    RIGHT OUTER JOIN dbo.atencionesCE ON dbo.atencionesCE.idAtencion = sigh.dbo.Atenciones.IdAtencion
+    INNER JOIN SIGH.dbo.empleados e on e.idempleado = dbo.atencionesCE.TriajeIdUsuario
+WHERE
+    dbo.atencionesCE.idAtencion > 0
+    and dbo.atencionesCE.TriajeFecha between @ldFechaTriaje1
+    AND @ldFechaTriaje2
+order by
+    dbo.atencionesCE.TriajeFecha DESC
+else if @idCuentaAtencion > 0
+    SELECT
+        dbo.atencionesCE.idAtencion,
+        sigh.dbo.Atenciones.IdCuentaAtencion,
+        sigh.dbo.Pacientes.NroHistoriaClinica,
+        sigh.dbo.Pacientes.ApellidoPaterno,
+        sigh.dbo.Pacientes.ApellidoMaterno,
+        sigh.dbo.Pacientes.PrimerNombre,
+        dbo.atencionesCE.TriajeFecha,
+        sigh.dbo.Servicios.Nombre AS Consultorio,
+        sigh.dbo.Atenciones.FechaIngreso AS FechaCita,
+        e.Usuario
+    FROM
+        sigh.dbo.Atenciones
+        LEFT OUTER JOIN sigh.dbo.Servicios ON sigh.dbo.Atenciones.IdServicioIngreso = sigh.dbo.Servicios.IdServicio
+        LEFT OUTER JOIN sigh.dbo.Pacientes ON sigh.dbo.Atenciones.IdPaciente = sigh.dbo.Pacientes.IdPaciente
+        RIGHT OUTER JOIN dbo.atencionesCE ON dbo.atencionesCE.idAtencion = sigh.dbo.Atenciones.IdAtencion
+        INNER JOIN SIGH.dbo.empleados e on e.idempleado = dbo.atencionesCE.TriajeIdUsuario
+    WHERE
+        dbo.atencionesCE.idAtencion > 0
+        and sigh.dbo.Atenciones.IdCuentaAtencion = @idCuentaAtencion
+    order by
+        dbo.atencionesCE.TriajeFecha DESC
+else if @NroHistoriaClinica > 0
+    SELECT
+        dbo.atencionesCE.idAtencion,
+        sigh.dbo.Atenciones.IdCuentaAtencion,
+        sigh.dbo.Pacientes.NroHistoriaClinica,
+        sigh.dbo.Pacientes.ApellidoPaterno,
+        sigh.dbo.Pacientes.ApellidoMaterno,
+        sigh.dbo.Pacientes.PrimerNombre,
+        dbo.atencionesCE.TriajeFecha,
+        sigh.dbo.Servicios.Nombre AS Consultorio,
+        sigh.dbo.Atenciones.FechaIngreso AS FechaCita,
+        e.Usuario
+    FROM
+        sigh.dbo.Atenciones
+        LEFT OUTER JOIN sigh.dbo.Servicios ON sigh.dbo.Atenciones.IdServicioIngreso = sigh.dbo.Servicios.IdServicio
+        LEFT OUTER JOIN sigh.dbo.Pacientes ON sigh.dbo.Atenciones.IdPaciente = sigh.dbo.Pacientes.IdPaciente
+        RIGHT OUTER JOIN dbo.atencionesCE ON dbo.atencionesCE.idAtencion = sigh.dbo.Atenciones.IdAtencion
+        INNER JOIN SIGH.dbo.empleados e on e.idempleado = dbo.atencionesCE.TriajeIdUsuario
+    WHERE
+        dbo.atencionesCE.idAtencion > 0
+        and sigh.dbo.Pacientes.NroHistoriaClinica = @NroHistoriaClinica
+    order by
+        dbo.atencionesCE.TriajeFecha DESC
+else if @dni <> ''
+    SELECT
+        dbo.atencionesCE.idAtencion,
+        sigh.dbo.Atenciones.IdCuentaAtencion,
+        sigh.dbo.Pacientes.NroHistoriaClinica,
+        sigh.dbo.Pacientes.ApellidoPaterno,
+        sigh.dbo.Pacientes.ApellidoMaterno,
+        sigh.dbo.Pacientes.PrimerNombre,
+        dbo.atencionesCE.TriajeFecha,
+        sigh.dbo.Servicios.Nombre AS Consultorio,
+        sigh.dbo.Atenciones.FechaIngreso AS FechaCita,
+        e.Usuario
+    FROM
+        sigh.dbo.Atenciones
+        LEFT OUTER JOIN sigh.dbo.Servicios ON sigh.dbo.Atenciones.IdServicioIngreso = sigh.dbo.Servicios.IdServicio
+        LEFT OUTER JOIN sigh.dbo.Pacientes ON sigh.dbo.Atenciones.IdPaciente = sigh.dbo.Pacientes.IdPaciente
+        RIGHT OUTER JOIN dbo.atencionesCE ON dbo.atencionesCE.idAtencion = sigh.dbo.Atenciones.IdAtencion
+        INNER JOIN SIGH.dbo.empleados e on e.idempleado = dbo.atencionesCE.TriajeIdUsuario
+    WHERE
+        dbo.atencionesCE.idAtencion > 0
+        and sigh.dbo.Pacientes.NroDocumento = @dni
+        and sigh.dbo.Pacientes.idDocIdentidad = 1
+    order by
+        dbo.atencionesCE.TriajeFecha DESC
+else if @apellidoPaterno <> '' and @apellidoMaterno <> ''
+    SELECT
+        dbo.atencionesCE.idAtencion,
+        sigh.dbo.Atenciones.IdCuentaAtencion,
+        sigh.dbo.Pacientes.NroHistoriaClinica,
+        sigh.dbo.Pacientes.ApellidoPaterno,
+        sigh.dbo.Pacientes.ApellidoMaterno,
+        sigh.dbo.Pacientes.PrimerNombre,
+        dbo.atencionesCE.TriajeFecha,
+        sigh.dbo.Servicios.Nombre AS Consultorio,
+        sigh.dbo.Atenciones.FechaIngreso AS FechaCita,
+        e.Usuario
+    FROM
+        sigh.dbo.Atenciones
+        LEFT OUTER JOIN sigh.dbo.Servicios ON sigh.dbo.Atenciones.IdServicioIngreso = sigh.dbo.Servicios.IdServicio
+        LEFT OUTER JOIN sigh.dbo.Pacientes ON sigh.dbo.Atenciones.IdPaciente = sigh.dbo.Pacientes.IdPaciente
+        RIGHT OUTER JOIN dbo.atencionesCE ON dbo.atencionesCE.idAtencion = sigh.dbo.Atenciones.IdAtencion
+        INNER JOIN SIGH.dbo.empleados e on e.idempleado = dbo.atencionesCE.TriajeIdUsuario
+    WHERE
+        dbo.atencionesCE.idAtencion > 0
+        and sigh.dbo.Pacientes.ApellidoPaterno like @filtroAP
+        and sigh.dbo.Pacientes.ApellidoMaterno like @filtroAM
+    order by
+        dbo.atencionesCE.TriajeFecha DESC
+        else
+if @apellidoPaterno <> '' and @apellidoMaterno = ''
+    SELECT
+        dbo.atencionesCE.idAtencion,
+        sigh.dbo.Atenciones.IdCuentaAtencion,
+        sigh.dbo.Pacientes.NroHistoriaClinica,
+        sigh.dbo.Pacientes.ApellidoPaterno,
+        sigh.dbo.Pacientes.ApellidoMaterno,
+        sigh.dbo.Pacientes.PrimerNombre,
+        dbo.atencionesCE.TriajeFecha,
+        sigh.dbo.Servicios.Nombre AS Consultorio,
+        sigh.dbo.Atenciones.FechaIngreso AS FechaCita,
+        e.Usuario
+    FROM
+        sigh.dbo.Atenciones
+        LEFT OUTER JOIN sigh.dbo.Servicios ON sigh.dbo.Atenciones.IdServicioIngreso = sigh.dbo.Servicios.IdServicio
+        LEFT OUTER JOIN sigh.dbo.Pacientes ON sigh.dbo.Atenciones.IdPaciente = sigh.dbo.Pacientes.IdPaciente
+        RIGHT OUTER JOIN dbo.atencionesCE ON dbo.atencionesCE.idAtencion = sigh.dbo.Atenciones.IdAtencion
+        INNER JOIN SIGH.dbo.empleados e on e.idempleado = dbo.atencionesCE.TriajeIdUsuario
+    WHERE
+        dbo.atencionesCE.idAtencion > 0
+        and sigh.dbo.Pacientes.ApellidoPaterno like @filtroAP
+    order by
+        dbo.atencionesCE.TriajeFecha DESC
+else if @apellidoPaterno = '' and @apellidoMaterno <> ''
+    SELECT
+        dbo.atencionesCE.idAtencion,
+        sigh.dbo.Atenciones.IdCuentaAtencion,
+        sigh.dbo.Pacientes.NroHistoriaClinica,
+        sigh.dbo.Pacientes.ApellidoPaterno,
+        sigh.dbo.Pacientes.ApellidoMaterno,
+        sigh.dbo.Pacientes.PrimerNombre,
+        dbo.atencionesCE.TriajeFecha,
+        sigh.dbo.Servicios.Nombre AS Consultorio,
+        sigh.dbo.Atenciones.FechaIngreso AS FechaCita,
+        e.Usuario
+    FROM
+        sigh.dbo.Atenciones
+        LEFT OUTER JOIN sigh.dbo.Servicios ON sigh.dbo.Atenciones.IdServicioIngreso = sigh.dbo.Servicios.IdServicio
+        LEFT OUTER JOIN sigh.dbo.Pacientes ON sigh.dbo.Atenciones.IdPaciente = sigh.dbo.Pacientes.IdPaciente
+        RIGHT OUTER JOIN dbo.atencionesCE ON dbo.atencionesCE.idAtencion = sigh.dbo.Atenciones.IdAtencion
+        INNER JOIN SIGH.dbo.empleados e on e.idempleado = dbo.atencionesCE.TriajeIdUsuario
+    WHERE
+        dbo.atencionesCE.idAtencion > 0
+        and sigh.dbo.Pacientes.ApellidoMaterno like @filtroAM
+    order by
+        dbo.atencionesCE.TriajeFecha DESC

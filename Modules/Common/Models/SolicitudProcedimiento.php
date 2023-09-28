@@ -3,6 +3,7 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use Modules\Facturacion\Models\CatalogoServicio;
 
@@ -33,6 +34,11 @@ class SolicitudProcedimiento extends ModelSIGH {
         'Estado' => 'integer',
         'IdDiagnostico' => 'integer',
     ];
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdCuenta', 'IdCuentaAtencion')->withDefault();
+    }
 
     public function producto()
     {

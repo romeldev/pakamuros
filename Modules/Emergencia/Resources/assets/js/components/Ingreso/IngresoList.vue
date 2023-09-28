@@ -294,6 +294,7 @@ export default {
     beforeDestroy() {
         this.finishSocket()
     },
+    
     computed: {
         ...mapGetters({
             barItems: 'GET_ITEMS'

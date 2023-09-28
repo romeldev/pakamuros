@@ -30,14 +30,42 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn @click="onDelete(item)" icon small
+
+                    <v-menu offset-y tabindex="-1">
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small
+                                v-bind="attrs"
+                                v-on="on"
+                                tabindex="-1"
+                            >
+                                 <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list>
+                            <v-list-item @click="generaTicket(item)">
+                                <v-list-item-title>Ticket</v-list-item-title>
+                            </v-list-item>
+
+                            <v-list-item @click="clickCrud('show', item, index )">
+                                <v-list-item-title>Ver</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readonly">
+                                <v-list-item-title>Editar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readonly">
+                                <v-list-item-title>Eliminar</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+
+                    <!-- <v-btn @click="onDelete(item)" icon small
                         :disabled="deleting!=-1"
                         :loading="deleting==item.IdSolicitudProc"
                         tabindex="-1"
                         v-if="!readonly"
                     >
                         <v-icon small>mdi-delete</v-icon>
-                    </v-btn>
+                    </v-btn> -->
                 </template>
             </v-data-table>
         </v-card-text>
@@ -68,7 +96,7 @@ export default {
                 { text: 'Cantidad', value: 'Cantidad' },
                 { text: 'Dx', value: 'CodigoDx' },
                 { text: 'Observacion', value: 'Observacion' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
             deleting: -1,
@@ -117,7 +145,11 @@ export default {
             } finally {
                 this.deleting = -1
             }
-        }
+        },
+
+        generaTicket(item){
+            window.open(`/common/solicitudes-procedimientos/${item.IdSolicitudProc}/ticket`,'_blank');
+        },
     }
 }
 </script>

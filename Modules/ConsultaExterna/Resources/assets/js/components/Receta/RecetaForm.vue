@@ -16,6 +16,15 @@
                     ref="BuscadorServMed"
                 />
 
+                <SelectorPaqueteFarmacia class="ml-3"
+                    ref="SelectorPaqueteFarmacia"
+                    :IdPuntoCarga="5"
+                    :IdFarmacia="8"
+                    :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+                    :diagnosticos="diagnosticos"
+                    @click:select="handleSelectPack"
+                />
+
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -293,11 +302,17 @@
 <script>
 import { mapState } from 'vuex'
 
+import SelectorPaqueteFarmacia from '@moduleCommon/components/Common/SelectorPaqueteFarmacia.vue'
+
 export default {
     props: {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdFarmacia: { type: Number },
+    },
+
+    components: {
+        SelectorPaqueteFarmacia,
     },
 
     data() {
@@ -369,7 +384,43 @@ export default {
     },
 
     methods: {
+        handleSelectPack({paquete, diagnostico}){
 
+            this.$refs.SelectorPaqueteFarmacia.close()
+
+            paquete.Detalles.forEach(detalle => {
+                // console.log(detalle)
+
+                const esInsumo = detalle.TipoProducto == '1'
+                const item = {
+                    IdItem: detalle.IdProducto,
+                    Cantidad: detalle.Cantidad,
+                    Precio: detalle.Precio,
+                    IdEstadoDetalle: 1, // Recetado
+                    IdDiagnostico: diagnostico?.IdDiagnostico || null,
+                    Nombre: detalle.Nombre,
+                    IdDosis: 0, // deprecated
+                    IdVia: 0,
+                    Hay: detalle.SaldoFarm > 0,
+
+                    IdFrecuencia: esInsumo? 1: null,
+                    Observaciones: null,
+
+                    DosisUnitaria: null,
+                    UnidadMedida: null,
+                    DuracionTratamiento: null,
+                    TipoProducto: detalle.TipoProducto,
+                }
+
+                let findItem = this.form.Detalles.find(x => x.IdItem == item.IdItem && x.IdDiagnostico == item.IdDiagnostico)
+
+                if(findItem) {
+                    findItem.Cantidad += item.Cantidad
+                }else {
+                    this.form.Detalles.push(item)
+                }
+            })
+        },
 
         realIndex(IdItem) {
             return this.form.Detalles.findIndex(x => x.IdItem == IdItem)

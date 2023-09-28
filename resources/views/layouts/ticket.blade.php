@@ -4,12 +4,18 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-        <title>Layout</title>
+        <title>Ticket</title>
 
         <style>
 
-            /* @page { margin: 20px; } */
-            /* body { margin: 10px; } */
+            @page { margin: 10px; }
+
+            body {
+                font-size: 14px !important;
+                font-family: Arial, Helvetica, sans-serif;
+
+                margin: 10px;
+            }
 
 
 
@@ -40,10 +46,7 @@
                 border-top: 1px dashed;
             }
 
-            body {
-                font-size: 10px !important;
-                font-family: Arial, Helvetica, sans-serif;
-            }
+            
 
             .table {
                 border-collapse: collapse !important;
@@ -53,10 +56,6 @@
         </style>
     </head>
     <body>
-
-
-
         @yield('content')
-
     </body>
 </html>

@@ -35,8 +35,12 @@ class BuscarV2Controller extends Controller
     public function diagnosticos(Request $request)
     {
         $data = Diagnostico::query()
-            ->where('CodigoCIE10', $request->search)
-            ->orWhere('Descripcion', 'like', "{$request->search}%")
+            ->when($request->IdDiagnostico, function($q) use($request) {
+                $q->where('IdDiagnostico', $request->IdDiagnostico);
+            }, function($q) use($request) {
+                $q->where('CodigoCIE10', $request->search);
+                $q->orWhere('Descripcion', 'like', "{$request->search}%");
+            })
             ->orderBy('CodigoCIE10')
             ->orderBy('Descripcion')
             ->paginate($request->itemsPerPage?? 10);

@@ -15,6 +15,7 @@
         "barryvdh/laravel-snappy": "^1.0",
         "beyondcode/laravel-websockets": "^1.9",
         "carlos-meneses/laravel-mpdf": "^2.1",
+        "codedge/laravel-fpdf": "^1.9",
         "doctrine/dbal": "^2.12.1",
         "econea/nusoap": "^0.9.10",
         "fabpot/goutte": "^4.0",
@@ -39,7 +40,12 @@
         "phpseclib/phpseclib": "^3.0",
         "pusher/pusher-php-server": "^4.1",
         "react/dns": "^1.4",
-        "robgridley/zebra": "^2.0"
+        "robgridley/zebra": "^2.0",
+        "setasign/fpdi": "^2.4",
+        "setasign/fpdi-fpdf": "^2.3",
+        "setasign/fpdi-tcpdf": "^2.3",
+        "spatie/image": "^2.0",
+        "tecnickcom/tcpdf": "^6.6"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.7",

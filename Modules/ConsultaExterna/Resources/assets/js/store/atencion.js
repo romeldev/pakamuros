@@ -38,6 +38,9 @@ export default {
 
         procedimientos: [],
         procedimientosLoaded: false,
+
+        historial: [],
+        historialLoaded: false,
     },
 
     getters: {
@@ -115,6 +118,15 @@ export default {
             state.atencion.Anamnesis = value
         },
 
+        SET_ID_FUA: (state, value) => {
+            state.atencion.IdFua = value
+        },
+
+        SET_HISTORIAL: (state, value) => {
+            state.historial = value
+            state.historialLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -146,6 +158,9 @@ export default {
 
             state.procedimientos = []
             state.procedimientosLoaded = false
+
+            state.historial = []
+            state.historialLoaded = false
         },
     },
 
@@ -236,6 +251,19 @@ export default {
             })
         },
 
+        fetchHistorial({ state, commit }) {
+            return new Promise((resolve, reject) => {
+                axios.get(`/externa/atenciones/${state.IdAtencion}/historial`)
+                .then( ({data}) => {
+                    commit('SET_HISTORIAL', data.data)
+                    resolve(data.data)
+                }, error => {
+                    console.error('fetchTerapias', error.message)
+                    reject([])
+                })
+            })
+        },
+
 
         // GET DE DATOS
 
@@ -284,6 +312,15 @@ export default {
                 return state.ordenesTerapias
             }else {
                 return dispatch('fetchTerapias')
+            }
+        },
+
+
+        getHistorial({dispatch, state}) {
+            if(state.historialLoaded) {
+                return state.historial
+            }else {
+                return dispatch('fetchHistorial')
             }
         },
     },

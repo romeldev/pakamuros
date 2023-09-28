@@ -41,6 +41,8 @@ Route::prefix('common')->group(function() {
     Route::apiResource('solicitudes-procedimientos', 'SolicitudProcedimientoController')
         ->parameters(['solicitudes-procedimientos' => 'solicitudProcedimiento']);
 
+    Route::get('solicitudes-procedimientos/{solicitudProcedimiento}/ticket', 'SolicitudProcedimientoController@ticket');
+
 
     Route::get('/select/establecimientos', 'SelectController@establecimientos');
     Route::get('/select/procedimientos', 'SelectController@procedimientos');
@@ -52,4 +54,15 @@ Route::prefix('common')->group(function() {
         Route::apiResource('empleados', 'EmpleadoController')->parameters(['empleados' => 'empleado']);
 
     });
+
+    Route::prefix('catalogo')->group(function() {
+
+        Route::get('paquetes', 'CatalogoController@catalogoPaquetes');
+
+    });
+
+
+    
+
+
 });

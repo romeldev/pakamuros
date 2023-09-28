@@ -20,7 +20,7 @@ class CreateMCpmsTable extends Migration
             $table->text('Descripcion');
         });
 
-        // (new CpmsTableSeeder())->run();
+        (new CpmsTableSeeder())->run();
     }
 
     /**

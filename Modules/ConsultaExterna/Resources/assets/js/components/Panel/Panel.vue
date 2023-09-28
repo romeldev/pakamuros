@@ -3,6 +3,10 @@
         <v-card-subtitle class="externa white--text" dark>
             <v-row no-gutters>
                 <v-col cols="12">
+                    <v-btn icon small class="mr-2" dark title="Volver" @click="$router.go(-1)">
+                        <v-icon>mdi-arrow-left-bold</v-icon>
+                    </v-btn>
+
                      <v-chip class="mr-3" small
                         color="white"
                         label
@@ -27,15 +31,13 @@
         </v-card-subtitle>
 
         <TriajeCe :triaje="atencion.Triaje" />
-
         <v-bottom-navigation dense
-            :value="btnNav"
+            v-model="btnNav"
             color="primary"
         >
             <template v-for="(menu, key ) in menus">
-
                 <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
-                    :to="{name: menu.path }"
+                    @click="navigateTo(menu.path)"
                 >
                     <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
                     <v-icon>{{ menu.icon }}</v-icon>
@@ -46,7 +48,7 @@
                         <v-btn
                             v-bind="attrs"
                             v-on="on"
-                            :to="{name: menu.path }"
+                            @click="navigateTo(menu.path)"
                         >
                             <v-icon>{{ menu.icon }}</v-icon>
                         </v-btn>
@@ -81,19 +83,34 @@ export default {
             drawer: false,
             group: null,
 
-
             menus: [
                 { text: 'Filiacíon', path: 'externa.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
                 { text: 'Consulta', path: 'externa.atencion.consulta', icon: 'mdi-clipboard-text-outline' },
+                { text: 'Diagnósticos', path: 'externa.atencion.diagnosticos', icon: 'mdi-loupe' },
+                { text: 'Procedimientos', path: 'externa.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
                 { text: 'Ordenes/Solicitudes', path: 'externa.atencion.ordenes', icon: 'mdi-file-sign' },
-                // { text: 'Procedimientos', path: 'externa.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
-                { text: 'Alta', path: 'externa.atencion.alta', icon: 'mdi-door-open' },
+                { text: 'Egreso', path: 'externa.atencion.egreso', icon: 'mdi-door-open' },
+                { text: 'Historial', path: 'externa.atencion.historial', icon: 'mdi-history' },
+                { text: 'Impresión', path: 'externa.atencion.printer', icon: 'mdi-printer' },
             ],
         }
     },
 
-    methods: {
+    mounted() {
+        const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
+        this.btnNav = menuIndex || 0
+    },
 
+    methods: {
+        navigateTo(path) {
+            // Obtén la ruta actual
+            const currentRoute = this.$router.currentRoute
+            // Comprueba si la ruta a la que intentas navegar es diferente de la ruta actual
+            if (currentRoute.name !== path) {
+                // Utiliza router.replace en lugar de router.push
+                this.$router.replace({ name: path })
+            }
+        },
     },
 
     computed: {

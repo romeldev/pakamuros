@@ -1,74 +1,40 @@
 <template>
-    <v-row>
-        <v-col cols="12" md="8">
 
-            <v-card outlined>
-                <v-row no-gutters>
-                    <v-col cols="12" md="6">
-                        <Antecedentes :form="form" :readonly="readonly" />
-                    </v-col>
-                    <v-col cols="12" md="6" :class="$vuetify.breakpoint.smAndDown? 'col-border-top' :'col-border-left'">
-                        <Anamnesis :form="form" :readonly="readonly" />
-                    </v-col>
-                    <v-col cols="12" class="col-border-top">
-                        <ExamenFisico :form="form" :readonly="readonly" />
-                    </v-col>
-                </v-row>
-                <v-divider class="ma-0"></v-divider>
-                <v-card-actions>
-                    <v-spacer></v-spacer>
-                    <v-btn class="primary" @click="onSave()" :loading="saving" :disabled="readonly">Guardar</v-btn>
-                </v-card-actions>
-            </v-card>
-        </v-col>
-
-        <!-- Diagnosticos -->
-        <v-col cols="12" md="4">
-            <v-row>
-                <v-col cols="12">
-                    <Diagnosticos
-                        :readonly="readonly"
-                        :IdAtencion="atencion.IdAtencion"
-                        :items="diagnosticos"
-                        :IdClasificacionDx="1"
-                    />
-                </v-col>
-                <v-col cols="12">
-                    <Procedimientos
-                        :readonly="readonly"
-                        :IdAtencion="atencion.IdAtencion"
-                        :diagnosticos="diagnosticos"
-                        :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
-                        :IdPuntoCarga="atencion.IdPuntoCargaSI"
-                        :items="procedimientos"
-                    />
-                </v-col>
-            </v-row>
-        </v-col>
-    </v-row>
+    <v-card outlined>
+        <v-row no-gutters>
+            <v-col cols="12" md="6">
+                <Antecedentes :form="form" :readonly="readonly" />
+            </v-col>
+            <v-col cols="12" md="6" :class="$vuetify.breakpoint.smAndDown? 'col-border-top' :'col-border-left'">
+                <Anamnesis :form="form" :readonly="readonly" />
+            </v-col>
+            <v-col cols="12" class="col-border-top">
+                <ExamenFisico :form="form" :readonly="readonly" />
+            </v-col>
+        </v-row>
+        <v-divider class="ma-0"></v-divider>
+        <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn class="primary" @click="onSave()" :loading="saving" :disabled="readonly">Guardar</v-btn>
+        </v-card-actions>
+    </v-card>
 </template>
 
 <script>
-import Diagnosticos from '../Diagnosticos/Index.vue'
 import Antecedentes from './Antecedentes.vue'
 import Anamnesis from './Anamnesis.vue'
 import ExamenFisico from './ExamenFisico.vue'
-import Procedimientos from '../Procedimiento/Index.vue'
 
 export default {
     props: {
         readonly: { type: Boolean },
         atencion: { type: Object },
         consulta: { type: Object },
-        diagnosticos: { type: Array, default: () => [] },
-        procedimientos: { type: Array, default: () => [] },
     },
     components: {
-        Diagnosticos,
         Antecedentes,
         Anamnesis,
         ExamenFisico,
-        Procedimientos,
     },
 
     data() {
@@ -96,7 +62,9 @@ export default {
                     Respiratorio: null,
                     Genitourinario: null,
                     Otros: null,
-                }
+                },
+
+                diagnosticos: [],
             })
         }
     },
@@ -107,7 +75,6 @@ export default {
             deep: true,
             handler(value) {
                 if(value){
-                    console.log('fill form consulta')
                     const data = JSON.parse(JSON.stringify(value))
                     this.form.fill(data)
                 }

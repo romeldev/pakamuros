@@ -20,6 +20,8 @@ class CptTableSeeder extends Seeder
     {
         Model::unguard();
 
+        ini_set('memory_limit', '-1');
+
         $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGO_SIS.xlsx'));
         $data = $hojas[11];
 

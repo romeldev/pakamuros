@@ -36,6 +36,7 @@ use Modules\Common\Models\SolicitudProcedimiento;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
 
@@ -233,7 +234,6 @@ class Atencion extends ModelSIGH {
         $this->attributes['IdCuentaAtencion'] = $value;
     }
 
-<<<<<<< HEAD
     public function fuaAtencion()
     {
         return $this->belongsTo(Fua::class, 'IdFua', 'IdFua')->withDefault();
@@ -242,7 +242,8 @@ class Atencion extends ModelSIGH {
     public function fua()
     {
         return $this->hasOne(Fua::class, 'IdAtencion', 'IdAtencion')->withDefault();
-=======
+    }
+
     public function procedimientos()
     {
         return $this->hasMany(AtencionProcedimiento::class, 'IdAtencion', 'IdAtencion');
@@ -251,7 +252,6 @@ class Atencion extends ModelSIGH {
     public function ordenesTerapias()
     {
         return $this->hasMany(OrdenTerapia::class, 'IdAtencion', 'IdAtencion');
->>>>>>> aed65a85a14bd1ca299c7617519d29e8ab29a0d7
     }
 
     public function historiaEmergencia()
@@ -768,7 +768,6 @@ class Atencion extends ModelSIGH {
         }
     }
 
-<<<<<<< HEAD
     public function calIdDestinoAsegurado()
     {
         if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
@@ -780,7 +779,6 @@ class Atencion extends ModelSIGH {
         }
     }
 
-=======
     public function saveEgreso($request)
     {
         $fechaHoraEgreso = Carbon::parse($request->FechaHoraEgreso);
@@ -808,6 +806,23 @@ class Atencion extends ModelSIGH {
         // Cerrar Atencion y Cuenta
         // $this->IdEstado = EstadoAtencion::CERRADO;
         // $this->Cuenta->IdEstado = EstadoCuenta::CERRADO;
+    }
+
+    public function deleteEgreso()
+    {
+        $this->FechaEgreso = null;
+        $this->HoraEgreso = null;
+        $this->IdDestinoAtencion = null;
+        $this->save();
+
+        $this->DatosAdicionales->IdTipoReferenciaDestino = null;
+        $this->DatosAdicionales->IdEstablecimientoDestino = null;
+        $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
+        $this->DatosAdicionales->NroReferenciaDestino = null;
+        $this->DatosAdicionales->save();
+
+        $this->AtencionCe->CitaObservaciones = null;
+        $this->AtencionCe->save();
     }
 
 
@@ -1298,5 +1313,4 @@ class Atencion extends ModelSIGH {
         }
         return $puntoCarga;
     }
->>>>>>> aed65a85a14bd1ca299c7617519d29e8ab29a0d7
 }

@@ -20,6 +20,9 @@ class CpmsTableSeeder extends Seeder
     {
         Model::unguard();
 
+        // expandir la memoria de ejecucion de php a 1G
+        ini_set('memory_limit', '-1');
+
         $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/SISPRO/Database/Seeders/data/CATALOGO_SIS.xlsx'));
         $data = $hojas[12];
 

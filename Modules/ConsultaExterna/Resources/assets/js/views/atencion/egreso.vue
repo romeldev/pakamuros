@@ -4,7 +4,7 @@
         <v-col cols="12" sm="6">
             <DestinoAtencion
                 :readonly="readonly"
-                :IdAtencion="atencion.IdAtencion"
+                :Atencion="atencion"
                 :Egreso="atencion.Egreso"
             />
         </v-col>
@@ -49,11 +49,15 @@ export default {
             atencion: (state) => state.externa.atencion.atencion,
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
             interconsultas: (state) => state.externa.atencion.interconsultas,
+
+            recetasFarm: (state) => state.externa.atencion.recetasFarm,
+            recetasServ: (state) => state.externa.atencion.recetasServ,
+            solicitudesProcedimientos: (state) => state.externa.atencion.solicitudesProcedimientos,
+            ordenesTerapias: (state) => state.externa.atencion.ordenesTerapias,
         }),
 
         readonly() {
-            return this.atencion.IdMedicoIngreso != this.$user().IdMedico
-                && !this.$canItem('AtencionCE', 'Modificar')
+            return !(this.atencion.IdMedicoIngreso === this.$user().IdMedico && this.$canItem('AtencionCE', 'Modificar')===true)
         },
     },
 }

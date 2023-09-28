@@ -1,6 +1,6 @@
 <template>
     <v-autocomplete dense outlined
-        ref="input"
+        ref="autocomplete"
         :label="label"
         :items="items"
         :value="value"
@@ -73,9 +73,32 @@ export default {
     methods: {
         initFocus() {
             this.$nextTick(() => {
-                this.$refs.input.focus()
+                this.$refs.autocomplete.focus()
             })
         },
+
+        async findAndSelect(id) {
+            try {
+                this.items = []
+                this.loading = true
+                const {data} = await axios.get(`/common/select/procedimientos?findId=${id}`)
+                this.items.push(data.data)
+
+
+                //selecciona el primer elemento del autocomplete
+                this.$nextTick(() => {
+                    this.$refs.autocomplete.selectItem(this.items[0])
+                    this.$emit('input', id)
+                })
+                
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al consultar y seleccionar el procedimientos')
+            } finally {
+                this.loading = false
+            }
+        },
+
 
         async getData(resetPage=true) {
             if(resetPage) this.page = 1

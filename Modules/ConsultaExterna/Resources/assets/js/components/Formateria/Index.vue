@@ -1,0 +1,321 @@
+<template>
+    <v-card outlined class="mt-5">
+        <v-card-title>
+            FORMATERÍA
+
+            <v-btn class="indigo ml-3" rounded dark small @click="onPrint()" :loading="printing">
+                <v-icon left small>mdi-printer</v-icon> 
+                IMPRIMIR
+            </v-btn>
+        </v-card-title>
+        <v-card-text>
+            <v-row>
+                <v-col cols="12" sm="6">
+                    <v-select dense outlined
+                        :items="printers"
+                        label="Impresora de Oficio"
+                        v-model="form.IdPrinterOficio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdPrinterOficio')"
+                        :error-messages="form.errors.get('IdPrinterOficio')"
+                    >
+                        <template v-slot:item="{item}">
+                            <v-list-item-content>
+                                <v-list-item-title>{{item.Nombre}}</v-list-item-title>
+                                <v-list-item-subtitle>{{item.Conexion}}</v-list-item-subtitle>
+                            </v-list-item-content>
+
+                            <v-list-item-action>
+                                <v-chip x-small :color="item.Online? 'success': 'error'">
+                                    {{ item.OnlineStatus }}
+                                </v-chip>
+                            </v-list-item-action>
+                        </template>
+                    </v-select>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <v-select dense outlined
+                        :items="printers"
+                        label="Impresora de Tiket"
+                        v-model="form.IdPrinterTicket"
+                        hide-details="auto"
+                        :error="form.errors.has('IdPrinterTicket')"
+                        :error-messages="form.errors.get('IdPrinterTicket')"
+                    >
+                        <template v-slot:item="{item}">
+                            <v-list-item-content>
+                                <v-list-item-title>{{item.Nombre}}</v-list-item-title>
+                                <v-list-item-subtitle>{{item.Conexion}}</v-list-item-subtitle>
+                            </v-list-item-content>
+
+                            <v-list-item-action>
+                                <v-chip x-small :color="item.Online? 'success': 'error'">
+                                    {{ item.OnlineStatus }}
+                                </v-chip>
+                            </v-list-item-action>
+                        </template>
+                    </v-select>
+                </v-col>
+
+                <v-col cols="12">
+                    <v-treeview
+                        :open="openLevel"
+                        v-model="form.Reportes"
+                        :items="reports"
+                        :selection-type="selectionType"
+                        selectable
+                        :open-all="true"
+                        open-on-click
+                    ></v-treeview>
+
+                    <ErrorMessage
+                        v-if="form.errors.has('Reportes')"
+                        :message="form.errors.get('Reportes')"
+                    />
+                </v-col>
+
+                <!-- <v-col cols="12">
+                    <pre>{{ form.Reportes }}</pre>
+                </v-col> -->
+            </v-row>
+        </v-card-text>
+    </v-card>
+</template>
+
+<script>
+import { mapState } from 'vuex'
+
+export default {
+    props: {
+        atencion: { type: Object, default: () => {} },
+        recetasFarm: { type: Array, default: () => [ ] },
+        recetasServ: { type: Array, default: () => [ ] },
+        solicitudesProcedimientos: { type: Array, default: () => [ ] },
+        ordenesTerapias: { type: Array, default: () => [ ] },
+        interconsultas: { type: Array, default: () => [ ] },
+    },
+
+    data() {
+        return {
+            selectionType: 'leaf',
+            selection: [],
+
+            form: new Form({
+                IdPrinterOficio: null,
+                IdPrinterTicket: null,
+
+                Reportes: [],
+            }),
+
+            printing: false,
+
+            openLevel: []
+        }
+    },
+
+    watch: {
+        'form.IdPrinterOficio'(value) {
+            localStorage.setItem('ce.IdPrinterOficio', value)
+        },
+        'form.IdPrinterTicket'(value) {
+            localStorage.setItem('ce.IdPrinterTicket', value)
+        },
+    },
+
+    mounted() {
+        this.form.IdPrinterOficio = localStorage.getItem('ce.IdPrinterOficio')? parseInt(localStorage.getItem('ce.IdPrinterOficio')): null
+        this.form.IdPrinterTicket = localStorage.getItem('ce.IdPrinterTicket')? parseInt(localStorage.getItem('ce.IdPrinterTicket')): null
+    },
+
+    computed: {
+        ...mapState({
+            printers: state => state.printer.printers,
+        }),
+
+        reports() {
+            let reports = []
+            let index = 0
+
+            // Hoja de atencion
+            if(this.atencion.Egreso.TieneEgreso) {
+                index++
+                reports.push({
+                    id: index,
+                    name: `Hoja de atención`,
+                    url: `/externa/atenciones/${this.atencion.IdAtencion}/hoja-atencion`,
+                })
+            }
+
+            // Fua
+            if(this.atencion.Egreso.TieneEgreso && this.atencion.IdFua ) {
+                index++
+                reports.push({
+                    id: index,
+                    name: `Hoja de atención`,
+                    url: `/sis/fuas/${this.atencion.IdFua}/pdf`,
+                })
+            }
+
+            // Recetas
+            if(this.recetasFarm.length) {
+                index++
+                let report = {
+                    id: index,
+                    name: `Farmacia (${this.recetasFarm.length})`,
+                }
+
+                report.children = this.recetasFarm.map(x => {
+                    index++
+                    return  {
+                        id: index,
+                        name: `Receta ${x.IdReceta}`,
+                        url: `/common/receta-farms/${x.IdReceta}/prescripcion`,
+                        format: 'OFICIO',
+                    }
+                })
+
+                reports.push(report)
+            }
+
+            // Apoyo DX
+            if(this.recetasServ.length) {
+                index++
+                let report = {
+                    id: index,
+                    name: `Apoyo DX (${this.recetasServ.length})`,
+                }
+
+                report.children = this.recetasServ.map(x => {
+                    index++
+                    return  {
+                        id: index,
+                        name: `Solicitud ${x.IdReceta}`,
+                        url: `/common/receta-servs/${x.IdReceta}/ticket`,
+                        format: 'TICKET',
+                    }
+                })
+
+                reports.push(report)
+            }
+
+            // Procedimientos
+            if(this.solicitudesProcedimientos.length) {
+                index++
+                let report = {
+                    id: index,
+                    name: `Procedimientos (${this.solicitudesProcedimientos.length})`,
+                }
+
+                report.children = this.solicitudesProcedimientos.map(x => {
+                    index++
+                    return  {
+                        id: index,
+                        name: `Solicitud ${x.IdSolicitudProc}`,
+                        url: `/common/solicitudes-procedimientos/${x.IdSolicitudProc}/ticket`,
+                        format: 'TICKET',
+                    }
+                })
+
+                reports.push(report)
+            }
+
+            // Terapias
+            if(this.ordenesTerapias.length) {
+                index++
+                let report = {
+                    id: index,
+                    name: `Terapias (${this.ordenesTerapias.length})`,
+                }
+
+                report.children = this.ordenesTerapias.map(x => {
+                    index++
+                    return  {
+                        id: index,
+                        name: `Orden ${x.IdOrdenTerapia}`,
+                        url: `/rehabilitacion/ordenes-terapias/${x.IdOrdenTerapia}/hoja-medico`,
+                        format: 'OFICIO',
+                    }
+                })
+
+                reports.push(report)
+            }
+
+            // Interconsultas
+            if(this.interconsultas.length) {
+                index++
+                let report = {
+                    id: index,
+                    name: `Interconsultas (${this.interconsultas.length})`,
+                }
+
+                report.children = this.interconsultas.map(x => {
+                    index++
+                    return  {
+                        id: index,
+                        name: `Solicitud ${x.IdInterconsulta}`,
+                        url: `/common/solicitudes-procedimientos/${x.IdInterconsulta}/ticket`,
+                        format: 'TICKET',
+                    }
+                })
+
+                reports.push(report)
+            }
+
+            return [{
+                id: 0,
+                name: `Reportes`,
+                children: reports,
+            }]
+        }
+    },
+
+    methods: {
+        async onPrint() {
+            if(this.validateForm()==false) return
+            try {
+                this.printing = true
+                const data = await this.form.post('/soporte/printers/print')
+
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al imprimir')
+            } finally {
+                this.printing = false
+            }
+        },
+
+        validateForm() {
+            this.form.clear()
+
+            const hayOficios = this.form.Reportes.filter(x => x.format==='OFICIO').length>0
+
+            const hayTickets = this.form.Reportes.filter(x => x.format==='TICKET').length>0
+
+            if( hayOficios==0 && hayTickets==0 ){
+                this.form.errors.set('Reportes', 'Debe seleccionar al menos un reporte')
+            }
+
+            if( hayOficios ) {
+                const printerOficio = this.printers.find(x => x.value==this.form.IdPrinterOficio)
+                if(printerOficio) {
+                    // validar si la impresora esta online
+                }else {
+                    this.form.errors.set('IdPrinterOficio', 'Debe seleccionar la impresora de oficios')
+                }
+            }
+
+            if( hayTickets ) {
+                const printerTicket = this.printers.find(x => x.value==this.form.IdPrinterTicket)
+                if(printerTicket) {
+                    // validar si la impresora esta online
+                }else {
+                    this.form.errors.set('IdPrinterTicket', 'Debe seleccionar la impresora de tickets')
+                }
+            }
+
+            return this.form.errors.any()==false
+
+        },
+    }
+  }
+</script>

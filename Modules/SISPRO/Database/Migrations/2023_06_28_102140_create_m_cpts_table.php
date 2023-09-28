@@ -20,7 +20,7 @@ class CreateMCptsTable extends Migration
             $table->text('Descripcion');
         });
 
-        // (new CptTableSeeder())->run();
+        (new CptTableSeeder())->run();
     }
 
     /**

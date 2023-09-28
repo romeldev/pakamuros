@@ -82,6 +82,16 @@
         <v-card-actions>
             <v-spacer></v-spacer>
             <v-btn text small
+                @click="onDelete()"
+                :loading="deleting"
+                :disabled="readonly"
+                v-if="form.TieneEgreso"
+                color="error"
+            >
+                Anular
+            </v-btn>
+
+            <v-btn text small
                 @click="onSave()"
                 :loading="saving"
                 :disabled="readonly"
@@ -90,6 +100,8 @@
                 {{ form.TieneEgreso? 'Actualizar' : 'Guardar'}}
             </v-btn>
         </v-card-actions>
+
+        <FuaForm ref="FuaForm"  @submited="handleSubmitedFua" />
     </v-card>
 </template>
 
@@ -97,14 +109,17 @@
 import { mapState } from 'vuex'
 import SelectEstablecimiento from '@moduleCommon/components/Select/SelectEstablecimiento.vue'
 
+import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
+
 export default {
     components: {
         SelectEstablecimiento,
+        FuaForm,
     },
 
     props: {
         readonly: { type: Boolean },
-        IdAtencion: { type: Number },
+        Atencion: { type: Object },
         Egreso: { type: Object },
     },
 
@@ -113,6 +128,7 @@ export default {
             icon: 'mdi-door-open',
             title: 'EGRESO',
             saving: false,
+            deleting: false,
 
             form: new Form({
                 // AltaDefinitiva: '',
@@ -153,6 +169,8 @@ export default {
                         })
                         this.autoloadEstabOnlyOnce = false
                     }
+                }else {
+                    this.form.reset()
                 }
             }
         }
@@ -188,20 +206,49 @@ export default {
             }
         },
 
+        handleSubmitedFua({action, item}) {
+            // console.log('handleSubmitedFua', item)
+            this.$store.commit('externa/atencion/SET_ID_FUA', item.IdFua)
+        },
+
         async onSave() {
             try {
                 this.saving = true
-                const {data} = await this.form.put(`/externa/atenciones/${this.IdAtencion}/egreso`)
+                const {data} = await this.form.put(`/externa/atenciones/${this.Atencion.IdAtencion}/egreso`)
                 this.$store.commit('externa/atencion/SET_EGRESO', data.data)
+
+                if(this.Atencion.IdFuenteFinanciamiento==3) {
+                    if(this.Atencion.IdFua==null) {
+                        this.$refs.FuaForm.open({action: 'create', item: {IdAtencion: this.Atencion.IdAtencion}})
+                    }else {
+                        this.$refs.FuaForm.open({action: 'edit', item: {IdFua: this.Atencion.IdFua}})
+                    }
+                }
             } catch (error) {
                 if(error.response?.status != 422){
                     console.error(error.message)
-                    this.$toast('error', 'Ocurrió un error al guardar datos de l egreso')
+                    this.$toast('error', 'Ocurrió un error al guardar datos del egreso')
                 }
             } finally {
                 this.saving = false
             }
-        }
+        },
+
+        async onDelete() {
+            try {
+                this.deleting = true
+                const {data} = await this.form.delete(`/externa/atenciones/${this.Atencion.IdAtencion}/egreso`)
+                this.$store.commit('externa/atencion/SET_EGRESO', data.data)
+                this.$toast('info', 'Egreso Revertido!')
+            } catch (error) {
+                if(error.response?.status != 422){
+                    console.error(error.message)
+                    this.$toast('error', 'Ocurrió un error al revertir el egreso')
+                }
+            } finally {
+                this.deleting = false
+            }
+        },
     }
 }
 </script>
