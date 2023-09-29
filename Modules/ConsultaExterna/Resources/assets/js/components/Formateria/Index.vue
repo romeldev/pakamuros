@@ -144,18 +144,19 @@ export default {
                     id: index,
                     name: `Hoja de atención`,
                     url: `/externa/atenciones/${this.atencion.IdAtencion}/hoja-atencion`,
+                    format: 'OFICIO',
                 })
             }
 
             // Fua
-            if(this.atencion.Egreso.TieneEgreso && this.atencion.IdFua ) {
-                index++
-                reports.push({
-                    id: index,
-                    name: `Hoja de atención`,
-                    url: `/sis/fuas/${this.atencion.IdFua}/pdf`,
-                })
-            }
+            // if(this.atencion.Egreso.TieneEgreso && this.atencion.IdFua ) {
+            //     index++
+            //     reports.push({
+            //         id: index,
+            //         name: `Hoja de atención`,
+            //         url: `/sis/fuas/${this.atencion.IdFua}/pdf`,
+            //     })
+            // }
 
             // Recetas
             if(this.recetasFarm.length) {
