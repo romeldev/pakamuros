@@ -2,7 +2,7 @@
     <v-row dense>
         <v-col cols="12">
             <v-data-table dense :headers="headerComputed" :items="records" :loading="loading" loading-text="Cargando..."
-                @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-1"
+                @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-0"
                 :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true" :sort-by="sortBy"
                 :sort-desc="sortDesc">
                 <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item }">
@@ -11,8 +11,8 @@
             </v-data-table>
         </v-col>
         <v-col cols="2">
-            <v-select v-model="pagination.per_page" :items="pagesOpts" outlined dense hide-details :disabled="loading"
-                style="width: 8rem !important" label="Items por pagina" @change="handlePageSizeChange"></v-select>
+            <v-select v-model="pagination.per_page" :items="pagesOpts"  class="rm-inputline" dense hide-details :disabled="loading"
+                style="width: 8rem !important" label="Items/Pagina" @change="handlePageSizeChange"></v-select>
         </v-col>
         <v-col cols="10">
             <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="5"
@@ -200,4 +200,13 @@ export default {
 }
 </script>
 
-<style></style>
+<style scoped>
+.rm-inputline>>> ::before,
+::after {
+    content: none !important;
+}
+
+.rm-inputline>>>.v-input__slot::after {
+    content: none !important;
+}
+</style>

@@ -35,9 +35,29 @@ export default [
                 name: "archivo.informatizado.index",
             },
             {
+                path: "filiacion",
+                name: "archivo.informatizado.filiacion",
+                component: require('@moduleArchivo/views/atencion/Filiacion').default,
+            },
+            {
                 path: "registro",
                 name: "archivo.informatizado.registro",
-                component: require('@moduleArchivo/views/atencion/ordenes').default,
+                component: require('@moduleArchivo/views/atencion/Ordenes').default,
+            },
+            {
+                path: "solicitudes",
+                name: "archivo.informatizado.solicitudes",
+                component: require('@moduleArchivo/views/atencion/Ordenes').default,
+            },
+            {
+                path: "interconsultas",
+                name: "archivo.informatizado.interconsultas",
+                component: require('@moduleArchivo/views/atencion/Ordenes').default,
+            },
+            {
+                path: "terapias",
+                name: "archivo.informatizado.terapias",
+                component: require('@moduleArchivo/views/atencion/Ordenes').default,
             },
         ]
     },

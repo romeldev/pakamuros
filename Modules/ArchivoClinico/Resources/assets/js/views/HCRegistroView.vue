@@ -6,11 +6,11 @@ import { mapState } from 'vuex'
 export default {
     data: () => ({
         menus: [
-            { text: 'FILIACIÓN', path: 'externa.atencion.filiacion', icon: 'mdi-information-outline' },
-            { text: 'RECETAS', path: 'externa.atencion.recetas', icon: 'mdi-pill' },
-            { text: 'SOLICITUDES', path: 'externa.atencion.solicitudes', icon: 'mdi-ab-testing' },
-            { text: 'INTERCONSULTAS', path: 'externa.atencion.interconsultas', icon: 'mdi-handshake' },
-            { text: 'TERAPIAS', path: 'externa.atencion.terapias', icon: 'mdi-gymnastics' },
+            { text: 'FILIACIÓN', path: 'archivo.informatizado.filiacion', icon: 'mdi-information-outline' },
+            { text: 'RECETAS', path: 'archivo.informatizado.registro', icon: 'mdi-pill' },
+            { text: 'SOLICITUDES', path: 'archivo.informatizado.solicitudes', icon: 'mdi-ab-testing' },
+            { text: 'INTERCONSULTAS', path: 'archivo.informatizado.interconsultas', icon: 'mdi-handshake' },
+            { text: 'TERAPIAS', path: 'archivo.informatizado.terapias', icon: 'mdi-gymnastics' },
         ],
     }),
     computed: {

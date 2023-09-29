@@ -14,10 +14,10 @@
                             </v-chip>
                             <PanelInfoLine :atencion="atencion" :paciente="paciente" />
                         </span>
-
+<!--
                         <span class="pt-1">
                             <b>{{ menu.text }}</b>
-                        </span>
+                        </span> -->
                         <v-spacer />
 
                         <v-btn icon dark v-for="(menu, key) in menus" :key="key" :to="{ name: menu.path }" router

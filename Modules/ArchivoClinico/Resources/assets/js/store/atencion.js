@@ -22,6 +22,9 @@ export default {
         interconsultas: [],
         interconsultasLoaded: false,
 
+        interconsultasOld: [],
+        interconsultasOldLoaded: false,
+
         terapias: [],
         terapiasLoaded: false,
     },
@@ -65,6 +68,11 @@ export default {
             state.interconsultasLoaded = true
         },
 
+        SET_INTERCONSULTAS_OLD: (state, value) => {
+            state.interconsultasOld = value
+            state.interconsultasOldLoaded = true
+        },
+
         SET_CONSULTA: (state, value) => {
             state.consulta = value
             state.consultaLoaded = true
@@ -94,6 +102,12 @@ export default {
 
             state.consulta = {}
             state.consultaLoaded = false
+
+            state.interconsultas= [],
+            state.interconsultasLoaded= false,
+
+            state.interconsultasOld= [],
+            state.interconsultasOldLoaded= false,
 
             state.terapias = []
             state.terapiasLoaded = false
@@ -133,6 +147,7 @@ export default {
                 commit('SET_RECETAS_FARM', data.RecetasFarm)
                 commit('SET_RECETAS_SERV', data.RecetasServ)
                 commit('SET_INTERCONSULTAS', data.Interconsultas)
+                commit('SET_INTERCONSULTAS', data.InterconsultasOld)
             })
         },
 

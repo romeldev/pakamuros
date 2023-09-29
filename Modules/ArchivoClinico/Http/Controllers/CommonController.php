@@ -139,7 +139,7 @@ class CommonController extends Controller
             'RecetasServ.PuntoCarga',
             'RecetasServ.Detalles.Item',
 
-            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico'
+            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
         ]);
         return new AtencionShowResource($atencion);
     }
