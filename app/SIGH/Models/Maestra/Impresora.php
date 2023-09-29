@@ -88,22 +88,18 @@ class Impresora extends ModelBase
         $res = Http::withHeaders([
             'User-Agent' => 'Romel',
         ])
-        ->post(config('printserver.url'), $body);
-
-        // dd( $res->json());
+        ->post(config('printserver.url').'/print', $body);
 
         if ($res->ok() && $res->status() == 200) {
             $body = $res->json();
 
-            return $body;
-            // $body = $body['Result'];
-            // dd($body);
+            $body = $body['Result'];
 
-            // if ($body['success']) {
-            //     return true;
-            // }else{
-            //     throw new \Exception($body['error'], 1);
-            // }
+            if ($body['success']) {
+                return true;
+            }else{
+                throw new \Exception($body['error'], 1);
+            }
         } else {
             //dd($res->json(), env('PRINT_SERVER_URL'));
             return false;
