@@ -19,9 +19,8 @@
                     :Diagnosticos="diagnosticos"
 
                     :items="interconsultas"
-                    :loading="loading"
 
-                    :readMode="!canEdit"
+                    readMode
                 />
             </v-col>
 
@@ -58,13 +57,13 @@ export default {
             atencion: (state) => state.archivo.atencion.atencion,
             paciente: (state) => state.archivo.atencion.atencion.Paciente,
             diagnosticos: (state) => state.archivo.atencion.diagnosticos,
-            interconsultas: (state) => state.externa.atencion.interconsultasOld,
+            interconsultas: (state) => state.archivo.atencion.interconsultasOld,
         }),
     },
 
     methods: {
         generateHojaAtencion() {
-            window.open(`/externa/atenciones/${this.atencion.IdAtencion}/hoja-atencion`, '_blank')
+            window.open(`/externa/reportes/${this.atencion.IdAtencion}/formato`, '_blank')
         },
 
         openFua() {

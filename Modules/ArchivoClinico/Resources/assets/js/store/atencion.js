@@ -147,7 +147,7 @@ export default {
                 commit('SET_RECETAS_FARM', data.RecetasFarm)
                 commit('SET_RECETAS_SERV', data.RecetasServ)
                 commit('SET_INTERCONSULTAS', data.Interconsultas)
-                commit('SET_INTERCONSULTAS', data.InterconsultasOld)
+                commit('SET_INTERCONSULTAS_OLD', data.InterconsultasOld)
             })
         },
 

@@ -17,12 +17,13 @@ class InterconsultaOldShowResource extends JsonResource
         return [
             'IdAtencion'    => $this->IdAtencion,
             'IdEspecialidad'    => $this->IdEspecialidad,
-            'EspecialidadSolicitada'  => $this->especialidad->Descripcion,
+            'EspecialidadSolicitada'  => $this->especialidad->Nombre,
             'IdUsuario'     => $this->IdUsuario,
             'IdEstado'      => $this->IdEstado,
-            'EstadoItem'    => $this->EstadoItem,
+            "EstadoItem"    => $this->estadoItem,
             'MotivoInterconsulta'    => $this->motivo,
             'IdDiagnostico'     => $this->IdDiagnostico,
+            'Diagnostico'   => $this->diagnostico->Descripcion
         ];
     }
 }

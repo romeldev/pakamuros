@@ -87,15 +87,14 @@ export default {
     data() {
         return {
             icon: 'mdi-handshake',
-            title: 'INTERCONSULTAS CE',
+            title: 'INTERCONSULTAS CE (OLD)',
             apiResource: '/common/interconsultas',
 
             headers: [
-                { text: 'Fecha', value: 'FechaSolicitud' },
                 { text: 'Especialidad', value: 'EspecialidadSolicitada' },
+                { text: 'Diagnostico', value: 'Diagnostico' },
                 { text: 'Motivo', value: 'MotivoInterconsulta' },
                 { text: 'Estado', value: 'EstadoItem' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
             ],
         }
     },

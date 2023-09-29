@@ -10,11 +10,11 @@ use Modules\ConsultaExterna\Http\Resources\AtencionFormatoResource;
 
 class ReportesController extends Controller
 {
-    public function index(Atencion $atencion, Request $request)
+    public function index(Atencion $atencion, $formato)
     {
-        $func = $request->service;
+        // $func = $request->service;
         try {
-            return $this->$func($atencion);
+            return $this->$formato($atencion);
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
