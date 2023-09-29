@@ -182,7 +182,7 @@ export default {
                 { text: 'Plan', value: 'Plan' },
                 { text: 'Servicio', value: 'ServicioIngreso' },
                 { text: 'Medico', value: 'MedicoIngreso' },
-                { text: 'Alta', value: 'TieneAlta', align: 'center' },
+                { text: 'Atendido', value: 'TieneAlta', align: 'center' },
                 { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
                 { text: '', value: 'actions', align: 'center' },
             ],

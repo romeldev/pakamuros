@@ -229,4 +229,14 @@ class FuaController extends Controller
 
         return PaqueteFuaResource::collection($data);
     }
+
+
+    public function sync(Request $request, Fua $fua)
+    {
+        if($request->Context=='farmacia') {
+            $fua->syncFarmacia();
+        }
+        
+        return $fua;
+    }
 }

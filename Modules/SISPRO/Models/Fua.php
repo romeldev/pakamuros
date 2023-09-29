@@ -21,10 +21,11 @@ use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use Modules\SISPRO\Models\Maestra\TipoDocumento;
 use Modules\SISPRO\Traits\FuaBuilder;
 use Modules\SISPRO\Traits\FuaGenerateExcel;
+use Modules\SISPRO\Traits\FuaSync;
 
 class Fua extends ModelSISPRO {
 
-    use FuaGenerateExcel, FuaBuilder;
+    use FuaGenerateExcel, FuaBuilder, FuaSync;
 
     protected $table = 'fuas';
 
@@ -178,6 +179,11 @@ class Fua extends ModelSISPRO {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    public function atenciones()
+    {
+        return $this->hasMany(Atencion::class, 'IdFua', 'IdFua');
+    }
+
     public function modalidadAtencion()
     {
         return $this->belongsTo(ModalidadAtencion::class, 'IdModalidadAtencion', 'IdModalidadAtencion')->withDefault();
@@ -191,11 +197,6 @@ class Fua extends ModelSISPRO {
     public function servicio()
     {
         return $this->belongsTo(Servicio::class, 'CodigoPrestacion', 'IdServicio')->withDefault();
-    }
-
-    public function atenciones()
-    {
-        return $this->hasMany(Atencion::class, 'IdFua', 'IdFua');
     }
 
     public function paquete()

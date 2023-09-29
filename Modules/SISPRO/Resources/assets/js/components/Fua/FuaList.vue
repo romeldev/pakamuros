@@ -40,11 +40,30 @@
                             <v-btn icon small
                                 v-bind="attrs"
                                 v-on="on"
+                                :loading="synchronizing.includes(item.IdFua)"
                             >
-                                 <v-icon small>mdi-cog</v-icon>
+                                 <v-icon>mdi-update</v-icon>
                             </v-btn>
                         </template>
-                        <v-list>
+                        <v-list dense class="py-0">
+                            <v-list-item @click="onSyncFua(item.IdFua, 'farmacia')">
+                                <v-list-item-title>
+                                    Farmacia
+                                </v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
+
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small
+                                v-bind="attrs"
+                                v-on="on"
+                            >
+                                 <v-icon>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list dense class="py-0">
                             <v-list-item @click="generaReporte(item)">
                                 <v-list-item-title>
                                     <v-icon left>mdi-file</v-icon>
@@ -53,14 +72,8 @@
                             </v-list-item>
                             <v-list-item @click="clickCrud('show', item, index )">
                                 <v-list-item-title>
-                                    <v-icon left>mdi-file</v-icon>
-                                    Ver FUA
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('show', item, index )"  v-if="item.Estado==2">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-lock-open-variant-outline</v-icon>
-                                    Abrir FUA
+                                    <v-icon left>mdi-eye</v-icon>
+                                    Ver
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )">
@@ -114,6 +127,8 @@ export default {
             ],
 
             items: [],
+
+            synchronizing: [],
         }
     },
 
@@ -141,9 +156,7 @@ export default {
         async getData() {
             try {
                 this.loading = true
-                const params = {
-
-                }
+                const params = {}
                 const {data} = await this.form.get(`${this.apiResource}`, {params})
                 this.items = data.data
                 this.loading = true
@@ -152,6 +165,22 @@ export default {
                 this.$toast('error', error.message)
             } finally {
                 this.loading = false
+            }
+        },
+
+        async onSyncFua(IdFua, Context) {
+            try {
+                this.synchronizing.push(IdFua)
+                const params = { Context }
+                const {data} = await this.form.get(`${this.apiResource}/${IdFua}/sync`, {params})
+                console.log(data)
+
+            } catch (error) {
+                console.log(error)
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+                this.synchronizing.splice(this.synchronizing.findIndex(x => x == IdFua), 1)
             }
         },
 
