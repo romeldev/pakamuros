@@ -12,6 +12,7 @@ use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\DestinoAtencion;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use App\SIGH\Models\Maestra\Impresora;
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\OrdenDx;
 use App\SIGH\Models\Maestra\OrigenAtencion;
@@ -70,6 +71,16 @@ class Repo extends ModelBase {
         $data['destinosAtencion'] = DestinoAtencion::all();
         $data['origenesAtencion'] = OrigenAtencion::all();
         $data['tiposServicios'] = TipoServicio::all();
+
+        $data['printers'] = Impresora::all()->map(function($printer) {
+            return [
+                'IdImpresora' => $printer->IdImpresora,
+                'Nombre' => $printer->Nombre,
+                'Conexion' => $printer->Conexion,
+                'Online' => false,
+                'OnlineStatus' => 'offline',
+            ];
+        });
 
         return $data;
     }

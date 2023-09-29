@@ -7,6 +7,8 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class EgresoRequest extends FormRequest
 {
+
+    public $atencion;
     /**
      * Determina si el usuario tiene autorización
      * @return bool
@@ -22,7 +24,8 @@ class EgresoRequest extends FormRequest
      */
     public function rules()
     {
-        // $atencion = $this->route('atencion');
+        $this->atencion = $this->route('atencion');
+
         $rules = [
             // 'FechaHoraEgreso' => 'required|date|after:'. $atencion->FechaHoraIngreso->format('Y-m-d H:i'),
             'FechaHoraEgreso' => 'required|date',
@@ -49,6 +52,14 @@ class EgresoRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
+
+                // validar que al menos tenga un diagnostico
+                if($this->atencion->AtencionDiagnosticos->count()==0) {
+                    $validator->errors()->add('Diagnosticos', 'La atencion no tiene diagnósticos');
+                }
+
+                // validar que la atencion tenga algun tipo de recurso consumido (medicamentos, apoyo_dx, solicitudes_procedimientos, solicitudes)
+
 
             });
         }

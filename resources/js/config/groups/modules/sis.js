@@ -4,10 +4,34 @@ export default {
     title: "SIS",
     items: [
         {
-            icon: "mdi-table",
-            title: "FORMATO FUA",
-            to: { name: "sis.fua" },
-            clave: "Fua",
+            icon: "mdi-file-document-edit-outline",
+            title: "Registro",
+            to: { name: "sis.fua.registros" },
+            clave: "SisRegistro",
+        },
+        {
+            icon: "mdi-package",
+            title: "Paquetes",
+            to: { name: "sis.fua.paquetes" },
+            clave: "SisRegistro",
+        },
+        {
+            icon: "mdi-file-check-outline",
+            title: "Fuas Enviados",
+            to: { name: "sis.fua.enviados" },
+            clave: "SisEnviados",
+        },
+        {
+            icon: "mdi-file-cancel-outline",
+            title: "Fuas Observados",
+            to: { name: "sis.fua.observados" },
+            clave: "SisObservados",
+        },
+        {
+            icon: "mdi-calendar",
+            title: "Periodos",
+            to: { name: "sis.periodos" },
+            clave: "SisPeriodos",
         },
     ],
 };

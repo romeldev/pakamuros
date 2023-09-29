@@ -7,7 +7,7 @@
 <script>
 export default {
   name: "App",
-  props: ["user", "items", "groups", "cargos", "specials", "reportes", "env", "maestras"],
+  props: ["user", "items", "groups", "cargos", "specials", "reportes", "env", "maestras", "config"],
   data() {
     return {
 
@@ -22,6 +22,7 @@ export default {
     this.$store.commit("SET_SPECIAL_PERMISSIONS", this.specials);
     this.$store.commit("SET_REPORT_PERMISSIONS", this.reportes);
     this.$store.commit("SET_ENV_LARAVEL", this.env);
+    this.$store.commit("system/SET_CONFIG", this.config);
     this.$store.dispatch("DISPATCH_LOGS"); /*
     var a = performance.now();
     var result = [1, 2, 3, 4, 5, 6, 7, 8].divides();
@@ -37,6 +38,9 @@ export default {
     setStoreMaestras() {
         console.log('size maestras: ', this.memorySizeOf(this.maestras))
         this.$store.commit("repo/maestras/SET_DATA", this.maestras);
+
+        this.$store.commit("printer/SET_PRINTERS", this.maestras.printers);
+
     },
 
     memorySizeOf(obj) {

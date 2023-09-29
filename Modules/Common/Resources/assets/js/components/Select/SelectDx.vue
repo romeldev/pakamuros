@@ -1,6 +1,6 @@
 <template>
     <v-autocomplete dense outlined
-        ref="input"
+        ref="autocomplete"
         label="Buscar"
         :items="items"
         :value="value"
@@ -12,6 +12,7 @@
         :error-messages="errorMessages"
         @change="$emit('change', $event)"
         :return-object="returnObject"
+        :readonly="readonly"
     >
         <template #append>
             <v-icon>mdi-magnify</v-icon>
@@ -45,10 +46,12 @@ export default {
         returnObject: { type: Boolean },
         error: { type: Boolean },
         errorMessages: { type: Array },
+        readonly: { type: Boolean },
     },
 
     data() {
         return {
+            apiResource: '/buscarV2/diagnosticos',
             loading: null,
             items: [],
             timer: null,
@@ -84,6 +87,31 @@ export default {
             this.$refs.input.reset()
         },
 
+        async findAndSelect(IdDiagnostico) {
+            try {
+                this.items = []
+                this.loading = true
+                const params = { IdDiagnostico }
+                const {data} = await axios.get(`${this.apiResource}`, {params})
+
+                if(data.data.length==1) {
+                    const item = data.data[0] || null
+                    this.items.push(item)
+
+                    //selecciona el primer elemento del autocomplete
+                    this.$nextTick(() => {
+                        this.$refs.autocomplete.selectItem(item)
+                        this.$emit('input', IdDiagnostico)
+                    })
+                }
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al consultar y seleccionar el diagnóstico')
+            } finally {
+                this.loading = false
+            }
+        },
+
         async getData(resetPage=true) {
             if(resetPage) this.page = 1
             try {
@@ -94,7 +122,7 @@ export default {
                     search: this.search,
                     page: this.page,
                 }
-                const {data} = await axios.get('/buscarV2/diagnosticos', {params})
+                const {data} = await axios.get(this.apiResource, {params})
                 this.items = data.data.map(item => ({
                     ...item,
                     value: item.IdDiagnostico,

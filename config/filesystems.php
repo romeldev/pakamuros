@@ -48,6 +48,13 @@ return [
             'root' => storage_path('app'),
         ],
 
+        'fua' => [
+            'driver' => 'local',
+            'root' => storage_path('app/fua'),
+            'url' => env('APP_URL').'/fua',
+            'visibility' => 'public',
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

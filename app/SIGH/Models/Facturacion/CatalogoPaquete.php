@@ -13,10 +13,10 @@ class CatalogoPaquete extends ModelSIGH {
     protected $fillable = [
         'Codigo',
         'Descripcion',
-        'idTipoFinanciamiento',
+        'idTipoFinanciamiento', // No se usa siempre en -1 (Nota: el financiamiento se debe aplicar a los detalles del paquete bienesInsumos y servicios)
         'FechaCreacion',
         'idUsuario',
-        'idEstado',
+        'idEstado', // NO se usa siempre en -1
         'TipoPaquete',
         'IdPuntoCarga',
     ];
@@ -64,4 +64,16 @@ class CatalogoPaquete extends ModelSIGH {
         return $this->hasMany(CatalogoPaqueteDetalleV::class, 'idFactPaquete', 'idFactPaquete');
     }
 
+
+    public function detallesBienesInsumos()
+    {
+        return $this->belongsToMany(CatalogoBienInsumo::class, 'FacturacionCatalogoPaquetes', 'idFactPaquete', 'idProducto', 'idFactPaquete', 'IdProducto')
+            ->withPivot('Cantidad');
+    }
+
+    public function detallesServicios()
+    {
+        return $this->belongsToMany(CatalogoServicio::class, 'FacturacionCatalogoPaquetes', 'idFactPaquete', 'idProducto', 'idFactPaquete', 'IdProducto')
+            ->withPivot('Cantidad');
+    }
 }

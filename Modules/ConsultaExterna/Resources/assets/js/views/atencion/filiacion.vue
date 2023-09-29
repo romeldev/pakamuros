@@ -15,10 +15,10 @@
                     <v-icon left>mdi-printer</v-icon>
                     ATENCION
                 </v-btn>
-                <!-- <v-btn color="info" @click="openFua()">
+                <v-btn color="info" @click="openFua()" v-if="atencion.IdFua">
                     <v-icon left>mdi-format-line-style</v-icon>
                     FUA
-                </v-btn> -->
+                </v-btn>
             </v-col>
         </v-row>
 </template>
@@ -50,7 +50,7 @@ export default {
         },
 
         openFua() {
-            console.log('open fua');
+            window.open(`/sis/fuas/${this.atencion.IdFua}/pdf`, '_blank')
         }
     },
 }

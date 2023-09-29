@@ -1,0 +1,293 @@
+<template>
+    <v-dialog v-model="dialog" width="900" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+        <v-card :loading="loading">
+            <v-card-title>
+                <v-icon left v-if="icon">{{icon}}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <!-- <v-col cols="12" sm="6">
+                        <v-select dense outlined
+                            :items="anios"
+                            label="Año"
+                            v-model="form.Anio"
+                            hide-details="auto"
+                            :error="form.errors.has('Anio')"
+                            :error-messages="form.errors.get('Anio')"
+                            @change="getFuas()"
+                        ></v-select>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-select dense outlined
+                            :items="meses"
+                            label="Mes"
+                            v-model="form.Mes"
+                            hide-details="auto"
+                            :error="form.errors.has('Mes')"
+                            :error-messages="form.errors.get('Mes')"
+                            @change="getFuas()"
+                        ></v-select>
+                    </v-col> -->
+                    <v-col cols="12">
+                        <v-select dense outlined
+                            :items="meta.periodos"
+                            item-value="IdPeriodo"
+                            label="Periodo"
+                            v-model="form.IdPeriodo"
+                            hide-details="auto"
+                            :error="form.errors.has('IdPeriodo')"
+                            :error-messages="form.errors.get('IdPeriodo')"
+                            @change="getFuas()"
+                            :loading="loadingMeta"
+                        >
+                            <template v-slot:selection="{item}">
+                                {{ `${item.Anio} - ${item.DescripcionMes}` }}
+                                <v-chip class="ml-3"
+                                    v-if="item.FechaApertura!=null"
+                                    x-small
+                                    :color="item.FechaCierre? 'error': 'success'"
+                                >
+                                    {{ item.FechaCierre? 'Cerrado': 'Abierto' }}
+                                </v-chip>
+                            </template>
+                            <template v-slot:item="{item}">
+                                <v-list-item-content>
+                                    <v-list-item-title>
+                                        {{ `${item.Anio} - ${item.DescripcionMes}` }}
+                                    </v-list-item-title>
+                                </v-list-item-content>
+                                <v-list-item-action>
+                                    <v-chip
+                                        v-if="item.FechaApertura!=null"
+                                        x-small
+                                        :color="item.FechaCierre? 'error': 'success'"
+                                    >
+                                        {{ item.FechaCierre? 'Cerrado': 'Abierto' }}
+                                    </v-chip>
+                                </v-list-item-action>
+                            </template>
+                        </v-select>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-card outlined>
+                            <v-data-table dense
+                                :headers="fuaHeaders"
+                                :items="fuas"
+                                disable-sort
+                                disable-filtering
+                                disable-pagination
+                                hide-default-footer
+                                :loading="loadingFuas"
+                                item-key="IdFua"
+                                show-select
+                                v-model="form.Fuas"
+                            >
+                                <template v-slot:[`item.FechaAtencion`]="{ item }" >
+                                    {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
+                                </template>
+
+                                <template v-slot:[`item.Estado`]="{ item }" >
+                                    <v-chip x-small dark
+                                        :color="`#${item.Estado.Color}`"
+                                    >{{item.Estado.Descripcion}}</v-chip>
+                                </template>
+                            </v-data-table>
+
+                            <error-message class="ml-3"
+                                :v-if="form.errors.has('Fuas')"
+                                :message="form.errors.get('Fuas')"
+                            ></error-message>
+                        </v-card>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+            <v-card-actions>
+                Seleccionados: {{form.Fuas.length}}
+                <v-spacer></v-spacer>
+                <v-btn color="error"
+                    @click="onSubmit()"
+                    :loading="saving"
+                    v-if="action === 'delete'"
+                    :disabled="loading"
+                >Eliminar</v-btn>
+                <v-btn color="success"
+                    @click="onSubmit()"
+                    :loading="saving"
+                    v-if="action === 'edit'"
+                    :disabled="loading"
+                >Actualizar</v-btn>
+                <v-btn color="primary"
+                    @click="onSubmit()"
+                    :loading="saving"
+                    v-if="action === 'create'"
+                    :disabled="loading"
+                >Guardar</v-btn>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
+</template>
+
+<script>
+export default {
+    data() {
+        return {
+            tab: 0,
+            icon: 'mdi-package',
+            title: 'PAQUETE',
+            dialog: false,
+            saving: false,
+            loading: false,
+            apiResource: '/sis/paquetes',
+            loadingFuas: false,
+
+            form: new Form({
+                IdPaquete: null,
+                IdPeriodo: null,
+                // Anio: null,
+                // Mes: null,
+                Fuas: [],
+            }),
+
+            meta: {
+                periodos: [],
+            },
+            loadingMeta: false,
+            loadedMeta: false,
+
+            action: 'create',
+
+            fuas: [],
+
+            fuaHeaders: [
+                { text: 'FUA', value: 'Numero' },
+                { text: 'FECHA', value: 'FechaAtencion' },
+                { text: 'PACIENTE', value: 'Paciente' },
+                { text: 'SERVICIO', value: 'Servicio' },
+                { text: 'PERIODO', value: 'Periodo' },
+                { text: 'ESTADO', value: 'Estado' },
+                { text: 'OPCIONES', value: '' },
+            ],
+        }
+    },
+
+    computed: {
+        anios() {
+            return [ '2023', '2022' ]
+        },
+
+        meses() {
+            return [
+                { value: '01', text: 'Enero' },
+                { value: '02', text: 'Febrero' },
+                { value: '03', text: 'Marzo' },
+                { value: '04', text: 'Abril' },
+                { value: '05', text: 'Mayo' },
+                { value: '06', text: 'Junio' },
+                { value: '07', text: 'Julio' },
+                { value: '08', text: 'Agosto' },
+                { value: '09', text: 'Setiembre' },
+                { value: '10', text: 'Octubre' },
+                { value: '11', text: 'Noviembre' },
+                { value: '12', text: 'Diciembre' },
+            ]
+        },
+    },
+
+    methods: {
+        async open({action, item}){
+            this.form.clear()
+            this.form.reset()
+            this.dialog = true
+            this.action=action
+
+            if(!this.loadedMeta) this.getMeta()
+
+            if(action!='create'){
+                this.form.fill(item)
+            }
+        },
+
+        close(){
+            this.form.clear()
+            this.form.reset()
+            this.item = null
+            this.index = null
+            this.dialog = false
+            this.fuas = []
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaPaqueteForm',
+                }
+                const {data} = await axios.get(`/sis/common`, {params})
+                this.meta = data
+                this.loadedMeta = true
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los datos meta')
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+
+        async getFuas() {
+            // if( !(this.form.Anio && this.form.Mes)) return false
+            try {
+                this.loadingFuas = true
+                const params = {
+                    IdPeriodo: this.form.IdPeriodo,
+                }
+                const {data} = await axios.get(`/sis/fuas/listado/pendientes-envio`, {params})
+                this.fuas = data.data
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al consultar fuas pendientes de envio')
+            } finally {
+                this.loadingFuas = false
+            }
+        },
+
+        async onSubmit() {
+            try {
+                this.saving = true
+                this.form.clear()
+
+                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdFuaAtencion}`
+                const { data } = await this.form.submit(method, url)
+                // return
+                if( this.action== 'create'){
+                    this.$toast('success', 'Paquete generado!')
+                    this.$emit('submited', {action: this.action, item: data.data })
+                }else if( this.action== 'edit'){
+                    this.$toast('success', 'Paquete actualizado!')
+                    this.$emit('submited', {action: this.action, item: data.data })
+                }else if( this.action== 'delete'){
+                    this.$toast('info', 'Paquete eliminado!')
+                    this.$emit('submited', {action: this.action, item: data.data })
+                }
+                this.close()
+            } catch (error) {
+
+                if(this.form.errors.has('NoTieneConsumos'))  this.$toast('error', 'No tiene consumos registrados (Medicamentos, Insumos, Procedimientos)');
+
+                if(error.response && error.response.status == 422){
+                    if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))
+                }else {
+                    this.$toast('error', error.message)
+                }
+            } finally {
+                this.saving = false
+            }
+        },
+    }
+}
+</script>

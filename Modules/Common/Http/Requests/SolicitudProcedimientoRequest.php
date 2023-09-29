@@ -21,9 +21,11 @@ class SolicitudProcedimientoRequest extends FormRequest
      */
     public function rules()
     {
+        $id = ($model = $this->route('solicitudProcedimiento'))? $model->IdSolicitudProc: 'NULL';
+        
         $rules = [
             'IdCuenta' => 'required:integer',
-            'IdProducto' => 'required:integer',
+            'IdProducto' => "required:integer|unique:sigh.SolicitudProcedimientos,IdProducto,{$id},IdSolicitudProc,IdCuenta,{$this->IdCuenta}",
             'Cantidad' => 'required|integer|gt:0',
             'IdDiagnostico' => 'required:integer',
         ];

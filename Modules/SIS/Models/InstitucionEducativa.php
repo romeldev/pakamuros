@@ -48,4 +48,9 @@ class InstitucionEducativa extends ModelSIS {
         'IEQW_B_FLAGREGISTROELIMINADO',
         'IEQW_V_CODIGOCOLEGIO',
     ];
+
+    public function getCodigoNombreAttribute()
+    {
+        return $this->IEQW_V_CODIGOCOLEGIO . ' - ' . $this->IEQW_V_NOMBREIE;
+    }
 }

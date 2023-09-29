@@ -76,15 +76,6 @@
 
                         class="custom-table"
                     >
-                        <template v-slot:[`item.SaldoCantidad`]="{ item }" >
-                            {{ item.SaldoCantidad | decimal(0) }}
-                        </template>
-                        <template v-slot:[`item.SaldoFarm`]="{ item }" >
-                            {{ item.SaldoFarm | decimal(0) }}
-                        </template>
-                        <template v-slot:[`item.StockGeneral`]="{ item }" >
-                            {{ item.StockGeneral | decimal(0) }}
-                        </template>
                         <template v-slot:[`item.Precio`]="{ item }" >
                             {{ item.Precio | decimal(2) }}
                         </template>
@@ -144,10 +135,8 @@ export default {
 
 
         headers: [
-            { value: 'Codigo', text: 'Planilla' },
+            { value: 'Codigo', text: 'Codigo' },
             { value: 'Nombre', text: 'Nombre' },
-            { value: 'Ubigeo', text: 'Ubigeo' },
-            { value: 'Direccion', text: 'Direccion' },
         ],
     }),
 

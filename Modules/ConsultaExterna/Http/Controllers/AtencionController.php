@@ -9,14 +9,12 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
-use Modules\ConsultaExterna\Http\Resources\AnamnesisResource;
-use Modules\ConsultaExterna\Http\Resources\AntecedentesResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
-use Modules\ConsultaExterna\Http\Resources\ExamenFisicoResource;
 
 class AtencionController extends Controller
 {
@@ -30,6 +28,8 @@ class AtencionController extends Controller
             'Cuenta.Estado',
             'Cuenta.UsuarioCrea',
             'Estado',
+            'AtencionCe',
+            'MedicoIngreso.Empleado',
         ])
         ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
         ->where('EsPacienteExterno', '<>', 1);
@@ -150,6 +150,19 @@ class AtencionController extends Controller
         }
     }
 
+    public function deleteEgreso(Atencion $atencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $atencion->deleteEgreso();
+            DB::connection('sigh')->commit();
+            return new EgresoResource($atencion);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
     public function saveConsulta(Request $request, Atencion $atencion)
     {
         DB::connection('sigh')->beginTransaction();
@@ -162,5 +175,23 @@ class AtencionController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function historial(Atencion $atencion)
+    {
+        $atenciones = Atencion::where('IdPaciente', $atencion->IdPaciente)
+        ->where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
+        ->where('IdCuentaAtencion', '<>', $atencion->IdCuentaAtencion)
+        ->whereDate('FechaIngreso', '<', $atencion->FechaIngreso->format('Y-m-d'))
+        ->orderBy('FechaIngreso', 'desc')
+        ->orderBy('HoraIngreso', 'desc')
+        ->with([
+            'ServicioIngreso',
+            'MedicoIngreso.Empleado',
+            'AtencionCe',
+        ])
+        ->get();
+        
+        return AtencionHistorialResource::collection($atenciones);
     }
 }

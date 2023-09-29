@@ -4,9 +4,9 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
+            <!-- <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
                 <v-icon >mdi-magnify</v-icon>
-            </v-btn>
+            </v-btn> -->
             <v-spacer></v-spacer>
         </v-card-title>
 
@@ -28,7 +28,7 @@
                 <!-- IdServicio -->
                 <v-col cols="12" sm="6" md="4">
                     <v-autocomplete dense outlined clearable
-                        :items="serviciosEmergencia"
+                        :items="serviciosCE"
                         label="Servicio"
                         v-model="form.IdServicio"
                         hide-details="auto"
@@ -92,13 +92,31 @@
                         :color="item.EstadoColor"
                     >{{item.Estado}}</v-chip>
                 </template>
+                <template v-slot:[`item.TieneAlta`]="{ item }" >
+                    <v-icon v-if="item.TieneAlta" color="success" small>mdi-check-bold</v-icon>
+                </template>
+
+                <template v-slot:[`item.FechaTriaje`]="{ item }" >
+                    <div v-if="servicioRequiereTriaje(item.IdServicioIngreso)">
+                        <v-icon v-if="item.FechaTriaje" color="pink lighten-2" small
+                            :title="item.FechaTriaje | moment('DD/MM/YYYY HH:mm')"
+                        >mdi-stethoscope</v-icon>
+                        <v-icon v-else color="grey" small
+                            title="Requiere triaje"
+                        >mdi-stethoscope</v-icon>
+                    </div>
+                </template>
 
                 <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn x-small rounded outlined
+                    <v-btn icon
                         color="info"
-                        @click="$router.push({name: 'externa.atencion.index', params: {id: item.IdAtencion} })"
+                        title="Ir a consulta"
+                        @click="goToConsulta(item)"
+                        :loading="itemPlaying===item.IdAtencion"
+                        :disabled="itemPlaying!==null"
                     >
-                        Atencion
+                        <!-- Atencion -->
+                        <v-icon>mdi-arrow-right-drop-circle</v-icon>
                     </v-btn>
 
                 </template>
@@ -132,7 +150,7 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ANTENCIONES - CONSULTA EXTERNA',
+            title: 'ANTENCIONES - CE',
             loading: false,
 
             apiResource: '/externa/atenciones',
@@ -159,10 +177,13 @@ export default {
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Historia', value: 'NroHistoriaClinica' },
                 { text: 'Documento', value: 'NroDocumento' },
-                { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
+                // { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
                 { text: 'A.Estado', value: 'Estado', align: 'center' },
                 { text: 'Plan', value: 'Plan' },
                 { text: 'Servicio', value: 'ServicioIngreso' },
+                { text: 'Medico', value: 'MedicoIngreso' },
+                { text: 'Alta', value: 'TieneAlta', align: 'center' },
+                { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
                 { text: '', value: 'actions', align: 'center' },
             ],
 
@@ -172,6 +193,8 @@ export default {
             page: 1,
 
             meta: { servicios: [] },
+
+            itemPlaying: null,
         }
     },
 
@@ -180,7 +203,7 @@ export default {
             servicios: state => state.repo.maestras.servicios,
         }),
 
-        serviciosEmergencia() {
+        serviciosCE() {
             return this.servicios.filter(servicio => servicio.IdTipoServicio == 1)
         }
     },
@@ -190,7 +213,24 @@ export default {
         // this.getData()
     },
 
+
     methods: {
+
+        servicioRequiereTriaje(IdServicio) {
+            return this.serviciosCE.find(x => x.IdServicio == IdServicio)?.Triaje || false
+        },
+
+        async goToConsulta(item) {
+
+            // validar triaje
+            if(this.servicioRequiereTriaje(item.IdServicioIngreso) && !item.FechaTriaje) {
+                alert('El paciente no pasó por Triaje. Este consultorio se configuró para que los pacientes pasen por triaje antes de ser atendidos.')
+                return
+            }
+
+            // this.itemPlaying = item.IdAtencion
+            const x = await this.$router.push({name: 'externa.atencion.index', params: {id: item.IdAtencion}})
+        },
 
         clickCrud(action='create', item=null, index=null){
             this.$emit('click:crud', {action, item, index})
@@ -247,7 +287,8 @@ export default {
             if(this.itemsPerPage) newQuery.ItemsPerPage = this.itemsPerPage+''
 
             if( JSON.stringify(beforeQuery) !== JSON.stringify(newQuery) ){
-                this.$router.push({
+                // this.$router.push({
+                this.$router.replace({
                     name: this.$route.name,
                     query: newQuery
                 })

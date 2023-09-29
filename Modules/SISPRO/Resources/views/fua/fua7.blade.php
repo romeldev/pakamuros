@@ -1,0 +1,74 @@
+@php
+    $fua->load('FuaDiagnosticos.Diagnostico');
+
+    $diagnosticos = [];
+
+    for ($i=0; $i < 6; $i++) {
+        $diagnosticos[$i] = $fua->FuaDiagnosticos->get($i);
+    }
+@endphp
+<table>
+    <tr>
+        <td colspan="1" width="4%"></td>
+        <td colspan="1" width=""></td>
+        <td colspan="1" width="5%"></td>
+        <td colspan="1" width="5%"></td>
+        <td colspan="1" width="5%"></td>
+        <td colspan="1" width="6%"></td>
+        <td colspan="1" width="5%"></td>
+        <td colspan="1" width="5%"></td>
+        <td colspan="1" width="6%"></td>
+    </tr>
+    <tr>
+        <td colspan="9" class="bbrl bt bold dark">DIAGNÓSTICOS</td>
+    </tr>
+    <tr>
+        <td colspan="1" class="bbrl bold dark" rowspan="2">N°</td>
+        <td colspan="1" class="bbr bold dark" rowspan="2">DESCRIPCIÓN</td>
+        <td colspan="4" class="bbr bold dark">INGRESO</td>
+        <td colspan="3" class="bbr bold dark">EGRESO</td>
+    </tr>
+    <tr>
+        <!-- <td colspan="1" class="bbrl">N°</td>
+        <td colspan="1" class="bbr">DESCRIPCIÓN</td> -->
+        <td colspan="1" class="bbr bold dark">P</td>
+        <td colspan="1" class="bbr bold dark">D</td>
+        <td colspan="1" class="bbr bold dark">R</td>
+        <td colspan="1" class="bbr bold dark">CIE-10</td>
+        <td colspan="1" class="bbr bold dark">D</td>
+        <td colspan="1" class="bbr bold dark">R</td>
+        <td colspan="1" class="bbr bold dark">CIE-10</td>
+    </tr>
+
+    @foreach ($diagnosticos as $key => $dx)
+
+        @if ($dx)
+            @php
+                $esIngreso = $dx->TipoIE=='I';
+            @endphp
+            <tr>
+                <td colspan="1" class="bbrl">{{ $key+1 }}</td>
+                <td colspan="1" class="bbr text-left">{{ $dx->Diagnostico->Descripcion }}</td>
+                <td colspan="1" class="bbr">{{ $esIngreso? ($dx->TipoDPR=='P'? 'X': null): null }}</td>
+                <td colspan="1" class="bbr">{{ $esIngreso? ($dx->TipoDPR=='D'? 'X': null): null }}</td>
+                <td colspan="1" class="bbr">{{ $esIngreso? ($dx->TipoDPR=='R'? 'X': null): null }}</td>
+                <td colspan="1" class="bbr">{{ $esIngreso? $dx->Diagnostico->Codigo: null }}</td>
+                <td colspan="1" class="bbr">{{ !$esIngreso? ($dx->TipoDPR=='D'? 'X': null): null }}</td>
+                <td colspan="1" class="bbr">{{ !$esIngreso? ($dx->TipoDPR=='R'? 'X': null): null }}</td>
+                <td colspan="1" class="bbr">{{ !$esIngreso? $dx->Diagnostico->Codigo: null }}</td>
+            </tr>          
+        @else
+            <tr>
+                <td colspan="1" class="bbrl">{{ $key+1 }}</td>
+                <td colspan="1" class="bbr"></td>
+                <td colspan="1" class="bbr"></td>
+                <td colspan="1" class="bbr"></td>
+                <td colspan="1" class="bbr"></td>
+                <td colspan="1" class="bbr"></td>
+                <td colspan="1" class="bbr"></td>
+                <td colspan="1" class="bbr"></td>
+                <td colspan="1" class="bbr"></td>
+            </tr>
+        @endif
+    @endforeach
+</table>

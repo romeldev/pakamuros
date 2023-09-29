@@ -25,6 +25,8 @@ import soporte from '@moduleSoporte/store';
 import bs from '@moduleBS/store';
 import archivo from '@moduleArchivo/store';
 
+import printer from './printer';
+import system from './system';
 
 const dataState = new createPersistedState({
     paths: ['auth.user', 'auth.cargos', 'auth.items', 'auth.groups', 'auth.reportPermissions',
@@ -55,7 +57,9 @@ export default new Vuex.Store({
         cqx,
         soporte,
         bs,
-        archivo
+        archivo,
+        printer,
+        system
     },
     plugins: [dataState],
 });

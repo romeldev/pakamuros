@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\Services\TicketGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -20,10 +21,10 @@ class SolicitudProcedimientoController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $receta = (new SolicitudProcedimiento())->saveData($request);
-            // return new SolicitudProcedimientoResource($receta);
+            $solicitudProcedimiento = (new SolicitudProcedimiento())->saveData($request);
+            // return new SolicitudProcedimientoResource($solicitudProcedimiento);
             DB::connection('sigh')->commit();
-            return new SolicitudProcedimientoResource($receta);
+            return new SolicitudProcedimientoResource($solicitudProcedimiento);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -61,5 +62,12 @@ class SolicitudProcedimientoController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function ticket(SolicitudProcedimiento $solicitudProcedimiento)
+    {
+        $view = view('common::reports.solicitud-procedimiento', compact('solicitudProcedimiento'))->render();
+        // return $view;
+        return TicketGenerator::make($view, 80, 90);
     }
 }

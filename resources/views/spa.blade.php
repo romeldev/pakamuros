@@ -47,6 +47,7 @@
             :reportes="{{json_encode($user->ReportPermissions()->get())}}"
             :env="{{json_encode(config("app.env"))}}"
             :maestras="{{json_encode($maestras)}}"
+            :config="{{ json_encode(App\System::config()) }}"
         />
     </div>
 </body>
