@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="showModal" :persistent="persistent" :fullscreen="fullscreen" :max-width="width">
+    <v-dialog v-model="showModal" :persistent="persistent" :fullscreen="$vuetify.breakpoint.smAndDown" :max-width="width">
         <v-card>
             <v-card-title class="text-h5">
                 SERVICIOS

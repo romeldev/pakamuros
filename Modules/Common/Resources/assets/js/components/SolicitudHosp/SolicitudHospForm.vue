@@ -1,6 +1,6 @@
 <template>
     <c-resource-form :icon="icon" :title="title" :dialogWidth="dialogWidth" :loading="loading" :saving="form.busy"
-        :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit">
+        :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit"  :fullscreen="$vuetify.breakpoint.smAndDown">
         <template v-slot:titleappend> </template>
         <template v-slot:body>
             <div class="row">
