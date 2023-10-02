@@ -1,6 +1,7 @@
 <template>
     <CResourceForm :icon="icon" :title="title" :dialogWidth="dialogWidth" :loading="form.busy" :saving="form.busy"
-        :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit">
+        :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit"
+        :fullscreen="$vuetify.breakpoint.smAndDown">
         <template v-slot:titleappend>
         </template>
         <template v-slot:body>
