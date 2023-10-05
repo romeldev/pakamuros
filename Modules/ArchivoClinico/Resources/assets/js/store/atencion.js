@@ -4,6 +4,7 @@ export default {
 
     state: {
         IdAtencion: null,
+        IdCuenta: null,
         atencion: { paciente: {} },
         atencionLoaded: false,
 
@@ -27,6 +28,9 @@ export default {
 
         terapias: [],
         terapiasLoaded: false,
+
+        files: [],
+        filesLoaded: false,
     },
 
     getters: {
@@ -39,6 +43,7 @@ export default {
         },
 
         SET_ATENCION: (state, value) => {
+            state.IdCuenta = value.IdCuenta
             state.atencion = value
             state.atencionLoaded = true
         },
@@ -83,8 +88,14 @@ export default {
             state.terapiasLoaded = true
         },
 
+        SET_FILES: (state, value) => {
+            state.files = value
+            state.filesLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
+            state.IdCuenta = null
             state.atencion = { paciente: {} }
             state.atencionLoaded = false
 
@@ -111,6 +122,9 @@ export default {
 
             state.terapias = []
             state.terapiasLoaded = false
+
+            state.files = []
+            state.filesLoaded = false
         },
     },
 
@@ -148,57 +162,67 @@ export default {
                 commit('SET_RECETAS_SERV', data.RecetasServ)
                 commit('SET_INTERCONSULTAS', data.Interconsultas)
                 commit('SET_INTERCONSULTAS_OLD', data.InterconsultasOld)
+                commit('SET_FILES', data.Files)
             })
         },
 
-        fetchRecetasFarm({ dispatch, commit, state }) {
+        fetchFiles({ dispatch, commit, state }) {
             return dispatch('fetch', {
-                url: `/common/receta-farms?IdAtencion=${state.IdAtencion}`,
+                url: `/common/atencion-file?IdCuenta=${state.IdCuenta}`,
                 method: 'GET',
-            }).then( data => {
-                commit('SET_RECETAS_FARM', data)
+            }).then(data => {
+                commit('SET_FILES', data)
             })
         },
 
-        fetchRecetasServ({ state, dispatch, commit }) {
-            return dispatch('fetch', {
-                url: `/common/receta-servs?IdAtencion=${state.IdAtencion}`,
-                method: 'GET',
-            }).then( data => {
-                commit('SET_RECETAS_SERV', data)
-            })
-        },
+        // fetchRecetasFarm({ dispatch, commit, state }) {
+        //     return dispatch('fetch', {
+        //         url: `/common/receta-farms?IdAtencion=${state.IdAtencion}`,
+        //         method: 'GET',
+        //     }).then( data => {
+        //         commit('SET_RECETAS_FARM', data)
+        //     })
+        // },
 
-        fetchInterconsultas({ state, dispatch, commit }) {
-            return dispatch('fetch', {
-                url: `/common/interconsultas?IdAtencion=${state.IdAtencion}`,
-                method: 'GET',
-            }).then( data => {
-                commit('SET_INTERCONSULTAS', data)
-            })
-        },
+        // fetchRecetasServ({ state, dispatch, commit }) {
+        //     return dispatch('fetch', {
+        //         url: `/common/receta-servs?IdAtencion=${state.IdAtencion}`,
+        //         method: 'GET',
+        //     }).then( data => {
+        //         commit('SET_RECETAS_SERV', data)
+        //     })
+        // },
 
-        fetchConsulta({ state, dispatch, commit }) {
-            return dispatch('fetch', {
-                url: `/externa/atenciones/${state.IdAtencion}/consulta`,
-                method: 'GET',
-            }).then( data => {
-                commit('SET_CONSULTA', data)
-            })
-        },
+        // fetchInterconsultas({ state, dispatch, commit }) {
+        //     return dispatch('fetch', {
+        //         url: `/common/interconsultas?IdAtencion=${state.IdAtencion}`,
+        //         method: 'GET',
+        //     }).then( data => {
+        //         commit('SET_INTERCONSULTAS', data)
+        //     })
+        // },
 
-        fetchTerapias({ state, dispatch, commit }) {
-            return new Promise((resolve, reject) => {
-                axios.get(`/rehabilitacion/ordenes-terapias?IdAtencion=${state.IdAtencion}`)
-                .then( ({data}) => {
-                    commit('SET_TERAPIAS', data.data)
-                    resolve(data.data)
-                }, error => {
-                    console.error('fetchTerapias', error.message)
-                    reject([])
-                })
-            })
-        },
+        // fetchConsulta({ state, dispatch, commit }) {
+        //     return dispatch('fetch', {
+        //         url: `/externa/atenciones/${state.IdAtencion}/consulta`,
+        //         method: 'GET',
+        //     }).then( data => {
+        //         commit('SET_CONSULTA', data)
+        //     })
+        // },
+
+        // fetchTerapias({ state, dispatch, commit }) {
+        //     return new Promise((resolve, reject) => {
+        //         axios.get(`/rehabilitacion/ordenes-terapias?IdAtencion=${state.IdAtencion}`)
+        //         .then( ({data}) => {
+        //             commit('SET_TERAPIAS', data.data)
+        //             resolve(data.data)
+        //         }, error => {
+        //             console.error('fetchTerapias', error.message)
+        //             reject([])
+        //         })
+        //     })
+        // },
 
 
         // GET DE DATOS
@@ -211,44 +235,44 @@ export default {
             }
         },
 
-        getRecetasFarm({dispatch, state}) {
-            if(state.recetasFarmLoaded) {
-                return state.recetasFarm
-            }else {
-                return dispatch('fetchRecetasFarm')
-            }
-        },
+        // getRecetasFarm({dispatch, state}) {
+        //     if(state.recetasFarmLoaded) {
+        //         return state.recetasFarm
+        //     }else {
+        //         return dispatch('fetchRecetasFarm')
+        //     }
+        // },
 
-        getRecetasServ({dispatch, state}) {
-            if(state.recetasServLoaded) {
-                return state.recetasServ
-            }else {
-                return dispatch('fetchRecetasServ')
-            }
-        },
+        // getRecetasServ({dispatch, state}) {
+        //     if(state.recetasServLoaded) {
+        //         return state.recetasServ
+        //     }else {
+        //         return dispatch('fetchRecetasServ')
+        //     }
+        // },
 
-        getInterconsultas({dispatch, state}) {
-            if(state.interconsultasLoaded) {
-                return state.interconsultas
-            }else {
-                return dispatch('fetchInterconsultas')
-            }
-        },
+        // getInterconsultas({dispatch, state}) {
+        //     if(state.interconsultasLoaded) {
+        //         return state.interconsultas
+        //     }else {
+        //         return dispatch('fetchInterconsultas')
+        //     }
+        // },
 
-        getConsulta({dispatch, state}) {
-            if(state.consultaLoaded) {
-                return state.consulta
-            }else {
-                return dispatch('fetchConsulta')
-            }
-        },
+        // getConsulta({dispatch, state}) {
+        //     if(state.consultaLoaded) {
+        //         return state.consulta
+        //     }else {
+        //         return dispatch('fetchConsulta')
+        //     }
+        // },
 
-        getTerapias({dispatch, state}) {
-            if(state.terapiasLoaded) {
-                return state.terapias
-            }else {
-                return dispatch('fetchTerapias')
-            }
-        },
+        // getTerapias({dispatch, state}) {
+        //     if(state.terapiasLoaded) {
+        //         return state.terapias
+        //     }else {
+        //         return dispatch('fetchTerapias')
+        //     }
+        // },
     },
 }

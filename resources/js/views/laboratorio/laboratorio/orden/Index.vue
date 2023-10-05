@@ -722,7 +722,7 @@ export default {
             });
             if (Object.keys(tempKey).length > 0) {
                 Object.assign(query, tempKey);
-                this.$router.push({ query }).catch((error) => {
+                this.$router.replace({ query }).catch((error) => {
                     console.log("load");
                 });
             }
@@ -730,7 +730,7 @@ export default {
         asignParameters(item) {
             let query = Object.assign({}, this.$route.query);
             Object.assign(query, item);
-            this.$router.push({ query }).catch((error) => {
+            this.$router.replace({ query }).catch((error) => {
                 console.log("asign");
             });
         },

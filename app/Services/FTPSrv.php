@@ -53,6 +53,73 @@ class FTPSrv
         ftp_close($this->conn);
     }
 
+    public function chdir($remote_directory)
+    {
+        if (!ftp_chdir($this->conn, $remote_directory)) {
+            throw new \Exception("No se pudo cambiar al directorio: $remote_directory");
+        }
+    }
+
+    // public function mkdir($directory)
+    // {
+    //     if (!ftp_mkdir($this->conn, $directory)) {
+    //         throw new \Exception("No se pudo crear el directorio: $directory");
+    //     }
+    // }
+
+    public function mkdir($directory)
+    {
+        $directory = str_replace('\\', '/', $directory);
+        $parts = explode('/', $directory);
+        $currentDir = '';
+
+        foreach ($parts as $part) {
+            $currentDir .= '/' . $part;
+            if (!@ftp_chdir($this->conn, $currentDir)) {
+                if (!ftp_mkdir($this->conn, $currentDir)) {
+                    throw new \Exception("No se pudo crear el directorio: $currentDir");
+                }
+            }
+        }
+    }
+
+    public function get($remote_file, $local_file)
+    {
+        if (!ftp_get($this->conn, $local_file, $remote_file, FTP_BINARY)) {
+            throw new \Exception("No se pudo descargar el archivo");
+        }
+    }
+
+    public function put($local_file, $remote_file, $destroy_original = true, $mode = FTP_BINARY)
+    {
+        if (!ftp_put($this->conn, $remote_file, $local_file, $mode)) {
+            throw new \Exception("No se pudo subir el archivo");
+        }
+        if ($destroy_original) {
+            unlink($local_file);
+        }
+    }
+
+    public function list($directory)
+    {
+        $this->chdir($directory);
+        $fileList = ftp_mlsd($this->conn, ".");
+        if ($fileList === false) {
+            throw new \Exception("No se pudo listar los archivos en el directorio: $directory");
+        }
+        $readers = collect([]);
+        foreach ($fileList as $file) {
+            if ($this->check_conditions((object)$file)) {
+                $readers->push(new FTPReader($file, $directory));
+            }
+        }
+
+        $readers = $readers->sortBy('name')->values();
+        $this->clearConditions();
+
+        return $readers;
+    }
+
     public function clearConditions()
     {
         $this->conditions = collect([]);
@@ -69,43 +136,6 @@ class FTPSrv
             'value' => $value,
         ]);
         return $this;
-    }
-
-    public function chdir($remote_directory)
-    {
-        if (!ftp_chdir($this->conn, $remote_directory)) {
-            throw new \Exception("No se pudo cambiar al directorio: $remote_directory");
-        }
-    }
-
-    public function get($remote_file, $local_file)
-    {
-        if (!ftp_get($this->conn, $local_file, $remote_file, FTP_BINARY)) {
-            throw new \Exception("No se pudo descargar el archivo");
-        }
-    }
-
-    public function list($directory)
-    {
-        $this->chdir($directory);
-        $fileList = ftp_mlsd($this->conn, ".");
-        if ($fileList === false) {
-            throw new \Exception("No se pudo listar los archivos en el directorio: $directory");
-        }
-        $readers = collect([]);
-        foreach ($fileList as $file) {
-            // if ($file['name'] == '372897_30112022_CE OTORRINOLARINGOLOGIA 1 HGJ') {
-            //     dd($this->check_conditions((object)$file));
-            // }
-            if ($this->check_conditions((object)$file)) {
-                $readers->push(new FTPReader($file, $directory));
-            }
-        }
-
-        $readers = $readers->sortBy('name')->values();
-        $this->clearConditions();
-
-        return $readers;
     }
 
     private function check_conditions(object $file)

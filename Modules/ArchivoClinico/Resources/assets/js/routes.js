@@ -31,7 +31,7 @@ export default [
         children: [
             {
                 path: "",
-                redirect: "registro",
+                redirect: "filiacion",
                 name: "archivo.informatizado.index",
             },
             {
@@ -45,19 +45,9 @@ export default [
                 component: require('@moduleArchivo/views/atencion/Ordenes').default,
             },
             {
-                path: "solicitudes",
-                name: "archivo.informatizado.solicitudes",
-                component: require('@moduleArchivo/views/atencion/Ordenes').default,
-            },
-            {
-                path: "interconsultas",
-                name: "archivo.informatizado.interconsultas",
-                component: require('@moduleArchivo/views/atencion/Ordenes').default,
-            },
-            {
-                path: "terapias",
-                name: "archivo.informatizado.terapias",
-                component: require('@moduleArchivo/views/atencion/Ordenes').default,
+                path: "resultados",
+                name: "archivo.informatizado.resultados",
+                component: require('@moduleArchivo/views/atencion/Resultados').default,
             },
         ]
     },

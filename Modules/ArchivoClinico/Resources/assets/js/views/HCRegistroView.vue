@@ -7,10 +7,8 @@ export default {
     data: () => ({
         menus: [
             { text: 'FILIACIÓN', path: 'archivo.informatizado.filiacion', icon: 'mdi-information-outline' },
-            { text: 'RECETAS', path: 'archivo.informatizado.registro', icon: 'mdi-pill' },
-            { text: 'SOLICITUDES', path: 'archivo.informatizado.solicitudes', icon: 'mdi-ab-testing' },
-            { text: 'INTERCONSULTAS', path: 'archivo.informatizado.interconsultas', icon: 'mdi-handshake' },
-            { text: 'TERAPIAS', path: 'archivo.informatizado.terapias', icon: 'mdi-gymnastics' },
+            { text: 'ORDENES/SOLICITUDES', path: 'archivo.informatizado.registro', icon: 'mdi-file-sign' },
+            { text: 'RESULTADOS', path: 'archivo.informatizado.resultados', icon: 'mdi-cloud-sync-outline' },
         ],
     }),
     computed: {
