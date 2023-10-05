@@ -45,7 +45,7 @@ class WsReniecMQ
 
         $xml = view($config['template'], compact('dni', 'credenciales'))->render();
         $fetchService = config('app.fetch_bridge');
-        $response = Http::post($fetchService.'/fetch', [
+        $response = Http::post($fetchService, [
             'url' => $servicio,
             'method' => 'POST',
             'body' => $xml,
