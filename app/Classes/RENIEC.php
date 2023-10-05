@@ -6,12 +6,58 @@ use App\Classes\SOAP\SOAPPost;
 use App\Models\Admision\Departamento;
 use App\Models\Admision\Distrito;
 use App\Models\Admision\Provincia;
+use App\Services\WsReniecMQ;
 use Carbon\Carbon;
 
 class RENIEC
 {
 
     public static function searchDNI($dni)
+    {
+        $data['dni'] = $dni;
+        $persona = (object)[];
+        $values = WsReniecMQ::buscarBasico($dni);
+        // dd($values, $dni);
+
+        if(!$values) {
+            return $persona;
+        }
+
+
+
+        if (count($values) > 0) {
+            $persona->NroDocumento = $values[22];
+            $persona->ApellidoPaterno = $values[2];
+            $persona->ApellidoMaterno = $values[3];
+            $persona->Nombres = $values[5];
+            $idReinec = (int)$values[8];
+            $persona->IdDepartamento = $idReinec;
+            $persona->IdDepartamentoDomicilio = needle(Departamento::findByIdReniec($persona->IdDepartamento))->IdDepartamento;
+            $persona->IdPaisDomicilio = $persona->IdDepartamentoDomicilio ? 166 : null;
+            $idReinec .= $values[9];
+            $persona->IdProvincia = $idReinec;
+            $persona->IdProvinciaDomicilio = needle(Provincia::findByIdReniec($idReinec))->IdProvincia;
+            $idReinec .= $values[10];
+            $persona->IdDistrito = $idReinec;
+            $persona->IdDistritoDomicilio = needle(Distrito::findByIdReniec($idReinec))->IdDistrito;
+            $persona->IdCentroPoblado = NULL;
+            $persona->Pais = $values[13];
+            $persona->Departamento = $values[14];
+            $persona->Provincia = $values[15];
+            $persona->Distrito = $values[16];
+            $persona->CentroPoblado = $values[17];
+            $persona->DireccionDomicilio = $values[18];
+            $persona->IdTipoSexo = (int)$values[19];
+            $fnac = str_replace('/', '-', $values[20]);
+            $persona->FechaNacimiento = Carbon::parse($fnac)->format('Y-m-d');
+            $persona->Edad = Carbon::parse($fnac)->diffInYears(Carbon::now());
+            $persona->IdTipoEdad = 1;
+            $persona->EdadText = $persona->Edad.' años';
+        }
+        return $persona;
+    }
+
+    public static function searchDNI_DEPRECATED($dni)
     {
         $data['dni'] = $dni;
         $persona = (object)[];
