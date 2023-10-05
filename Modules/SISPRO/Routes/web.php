@@ -32,7 +32,7 @@ Route::prefix('sis')->group(function() {
     Route::post('paquetes/{paquete}/consultar', 'PaqueteController@consultar');
 
 
-    Route::get('fua-atencion/{fuaAtencion}/report', 'FuaAtencionController@report');
+    Route::get('fuas/{fua}/report', 'FuaController@report');
 
     Route::view('fua/reporte', 'sispro::reports.hoja_fua');
 

@@ -28,4 +28,13 @@ class TipoEmpleado extends ModelSIGH {
             ];
         });
     }
+
+    public function getIdTipoPersonalAttribute()
+    {
+        if($this->TipoEmpleadoSIS){
+            return $this->TipoEmpleadoSIS? str_pad($this->TipoEmpleadoSIS, 2, '0', STR_PAD_LEFT): null;
+        }else {
+            return null;
+        }
+    }
 }

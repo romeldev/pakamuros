@@ -1,15 +1,25 @@
 <template>
     <v-card outlined>
-        <v-card-subtitle class="d-flex py-2">
+        <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-            <v-spacer></v-spacer>
 
-            <v-btn x-small color="primary" rounded @click="clickCrud()">
+            <v-btn small color="primary" rounded @click="clickCrud()" class="ml-3">
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn>
-        </v-card-subtitle>
+
+            <v-spacer></v-spacer>
+
+            <div width="300px">
+                <v-text-field rounded outlined dense
+                    placeholder="Buscar cuenta"
+                    v-model="form.IdCuenta"
+                    hide-details="auto"
+                    @keyup.enter="getData()"
+                ></v-text-field>
+            </div>
+        </v-card-title>
 
         <v-card-text class="px-0 py-0">
             <v-data-table dense
@@ -60,7 +70,7 @@
                                 v-bind="attrs"
                                 v-on="on"
                             >
-                                 <v-icon>mdi-cog</v-icon>
+                                <v-icon>mdi-cog</v-icon>
                             </v-btn>
                         </template>
                         <v-list dense class="py-0">
@@ -108,7 +118,7 @@ export default {
             apiResource: '/sis/fuas',
 
             form: new Form({
-
+                IdCuenta: null,
             }),
 
             headers: [
@@ -123,6 +133,7 @@ export default {
                 { text: 'F.Creacion', value: 'FechaRegistro' },
                 { text: 'Digitador', value: 'Digitador' },
                 { text: 'Estado', value: 'Estado' },
+                { text: 'Cuenta', value: 'Cuentas' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -133,6 +144,10 @@ export default {
     },
 
     mounted() {
+        if(this.$route.query.IdCuenta) {
+            this.form.IdCuenta = this.$route.query.IdCuenta
+        }
+
         this.getData()
     },
 
@@ -156,7 +171,7 @@ export default {
         async getData() {
             try {
                 this.loading = true
-                const params = {}
+                const params = {...this.form.data()}
                 const {data} = await this.form.get(`${this.apiResource}`, {params})
                 this.items = data.data
                 this.loading = true
@@ -173,8 +188,12 @@ export default {
                 this.synchronizing.push(IdFua)
                 const params = { Context }
                 const {data} = await this.form.get(`${this.apiResource}/${IdFua}/sync`, {params})
-                console.log(data)
 
+                if(data.success) {
+                    this.$toast('success', 'Medicamentos sincronizados correctamente')
+                } else {
+                    this.$toast('error', 'Error al sincronizar medicamentos')
+                }
             } catch (error) {
                 console.log(error)
                 this.$toast('error', error.message)

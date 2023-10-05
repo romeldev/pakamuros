@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\Especialidad;
+use Modules\Common\Models\Empleado;
 
 class Medico extends ModelSIGH {
 

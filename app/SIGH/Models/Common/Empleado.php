@@ -80,4 +80,14 @@ class Empleado extends ModelSIGH {
     {
         return $this->belongsTo(DocIdentidad::class, 'idTipoDocumento', 'IdDocIdentidad')->withDefault();
     }
+
+    public function getNroDocumentoAttribute()
+    {
+        return trim($this->attributes['DNI']) ?? null;
+    }
+
+    public function setNroDocumentoAttribute($value)
+    {
+        $this->attributes['DNI'] = $value;
+    }
 }

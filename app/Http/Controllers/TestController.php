@@ -55,7 +55,10 @@ class TestController extends Controller
 
     public function index(Request $request)
     {
-        $this->getMedicoConPasswordUser();
+
+        $atencion =  Atencion::find(567925);
+
+        dd($atencion->fua->toArray(), $atencion->fua2);
     }
 
     public function getMedicoConPasswordUser()

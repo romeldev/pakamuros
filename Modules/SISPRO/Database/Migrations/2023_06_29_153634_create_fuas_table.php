@@ -15,7 +15,7 @@ class CreateFuasTable extends Migration
     {
         Schema::connection('sispro')->create('fuas', function (Blueprint $table) {
             $table->id('IdFua');
-            $table->foreignId('IdAtencion');
+            $table->foreignId('IdAtencion')->nullable();
             $table->foreignId('IdEstado')->constrained('m_estados_fua', 'IdEstado');
             $table->string('Anio');
             $table->string('Mes');

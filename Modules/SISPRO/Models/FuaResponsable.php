@@ -41,7 +41,7 @@ class FuaResponsable extends ModelSISPRO {
 
     public function fua()
     {
-        return $this->belongsTo(FuaAtencion::class, 'IdFua', 'IdFua');
+        return $this->belongsTo(Fua::class, 'IdFua', 'IdFua');
     }
 
     public function empleado()

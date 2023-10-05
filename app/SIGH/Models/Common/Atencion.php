@@ -239,9 +239,14 @@ class Atencion extends ModelSIGH {
         return $this->belongsTo(Fua::class, 'IdFua', 'IdFua')->withDefault();
     }
 
+    // public function fua()
+    // {
+    //     return $this->hasOne(Fua::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    // }
+
     public function fua()
     {
-        return $this->hasOne(Fua::class, 'IdAtencion', 'IdAtencion')->withDefault();
+        return $this->hasOneThrough(Fua::class, FuaAtencion::class, 'IdAtencion', 'IdFua', 'IdAtencion', 'IdFua');
     }
 
     public function procedimientos()

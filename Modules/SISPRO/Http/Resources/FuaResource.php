@@ -31,6 +31,8 @@ class FuaResource extends JsonResource
             'Digitador' => $this->Digitador->ApellidosNombres,
             'CodigoPrestacion' => $this->CodigoPrestacion,
             'Servicio' => $this->Servicio->Descripcion,
+
+            'Cuentas' => $this->Atenciones->pluck('IdCuenta'),
         ];
     }
 }

@@ -67,7 +67,7 @@
         <td colspan="2" class="bbr bold dark">DIRESA/OTROS</td>
         <td colspan="4" class="bbr bold dark">NÚMERO</td>
         <td colspan="1" class="bbr bold dark">INSTITUCIÓN</td>
-        <td colspan="3" class="bbr">---</td>
+        <td colspan="3" class="bbr">{{--*--}}</td>
     </tr>
     <tr>
         <td colspan="1" class="bbrl">{{ $TipoDocumento }}</td>
@@ -76,7 +76,7 @@
         <td colspan="2" class="bbr">{{ $FiliacionFormato }}</td>
         <td colspan="2" class="bbr">{{ $FiliacionNumero }}</td>
         <td colspan="1" class="bbr bold dark">COD. SEGURO</td>
-        <td colspan="3" class="bbr">---</td>
+        <td colspan="3" class="bbr">{{--*--}}</td>
     </tr>
 
     <tr>
@@ -126,13 +126,13 @@
         <td colspan="2" class="bbr" rowspan="2">{{ $FNacMes }}</td>
         <td colspan="2" class="bbr" rowspan="2">{{ $FNacAnio }}</td>
         <td colspan="2" class="bbr bold dark">DNI/CNV/AFILIACION DEL RN1</td>
-        <td colspan="1" class="bbr">---</td>
+        <td colspan="1" class="bbr">{{--*--}}</td>
     </tr>
     <tr>
         <td colspan="2" class="bbrl bold dark">GESTANTE</td>
         <td colspan="1" class="bbrl">{{ $EsGestante }}</td>
         <td colspan="2" class="bbr bold dark">DNI/CNV/AFILIACION DEL RN2</td>
-        <td colspan="1" class="bbr">---</td>
+        <td colspan="1" class="bbr">{{--*--}}</td>
     </tr>
     <!-- DIMENSIONAR -->
     <tr>
@@ -143,6 +143,6 @@
         <td colspan="2" class="bbr">{{ $FFallMes }}</td>
         <td colspan="2" class="bbr">{{ $FFallAnio }}</td>
         <td colspan="2" class="bbr bold dark">DNI/CNV/AFILIACION DEL RN1</td>
-        <td colspan="1" class="bbr">---</td>
+        <td colspan="1" class="bbr">{{--*--}}</td>
     </tr>
 </table>

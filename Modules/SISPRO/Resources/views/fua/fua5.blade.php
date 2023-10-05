@@ -37,66 +37,66 @@
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark">CPN (N°)</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="4" class="bbr bold dark">EDAD GEST RN (SEM)</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="2" class="bbr bold dark">CRED N°</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">PAB (cm)</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">EVALUACION INTEGRAL</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
     </tr>
 
     <tr>
         <td colspan="1" class="bbrl bold dark">EDAD GEST</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr" rowspan="2">APGAR</td>
         <td colspan="1" class="bbr bold dark" rowspan="2">1°</td>
-        <td colspan="1" class="bbr wx" rowspan="2">-</td>
+        <td colspan="1" class="bbr wx" rowspan="2">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark" rowspan="2">5°</td>
-        <td colspan="1" class="bbr wx" rowspan="2">-</td>
+        <td colspan="1" class="bbr wx" rowspan="2">{{--*--}}</td>
         <td colspan="2" class="bbr bold dark">R.N PREMATURO</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">TAP/EEPD o TEPSI</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="2" class="bbr bold dark">ALDULTO MAYOR</td>
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark">ALTURA UTERINA</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <!-- <td colspan="1" class="bbr">APGAR</td>
         <td colspan="1" class="bbr">1°</td>
-        <td colspan="1" class="bbr">-</td>
+        <td colspan="1" class="bbr">{{--*--}}</td>
         <td colspan="1" class="bbr">5°</td>
-        <td colspan="1" class="bbrl">-</td> -->
+        <td colspan="1" class="bbrl">{{--*--}}</td> -->
         <td colspan="2" class="bbr bold dark">BAJO PESO AL NACER</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">CONSEJERIA NUTRICIONAL</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">VACAM</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark">PARTO VERTICAL</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="4" class="bbr bold dark">Corte Tardio de Cordón (2 a 3 min)</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="2" class="bbr bold dark">ENFER. CONGENITA / SECUELA AL NACER</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">CONSEJERIA INTEGRAL</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">TAMIZAJE DE SALUD MENTAL</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark">CONTROL PUERP (N°)</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="5" class="bbr"></td>
         <td colspan="2" class="bbr bold dark">N° FAMILIARES DE GEST / PUERP. CASA MAT.</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">IMC (Kg/M<sup>2</sup>)</td>
-        <td colspan="1" class="bbr wx">-</td>
+        <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="2" class="bbr bold dark">PAT. O</td>
     </tr>
 </table>

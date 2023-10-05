@@ -31,7 +31,7 @@ class AnamnesisResource extends JsonResource
 
         if($data==null) {
             return (object) [
-                'Otros' => $this->AtencionCe->CitaMotivo
+                'MotivoConsulta' => $this->AtencionCe->CitaMotivo
             ];
         }else {
             return $data;
