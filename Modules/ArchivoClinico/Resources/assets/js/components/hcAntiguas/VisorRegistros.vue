@@ -12,14 +12,14 @@
                     ATENCIONES
                 </v-tab>
             </v-tabs>
-            <v-tooltip bottom v-if="tab == 'tab-2'">
+            <!-- <v-tooltip bottom v-if="tab == 'tab-2'">
                 <template v-slot:activator="{ on, attrs }">
                     <v-btn v-bind="attrs" v-on="on" color="success" @click="$refs.uploadFile.open(id)" fab small dark top right absolute style="margin-top: 30px; margin-right: 10px">
                         <v-icon>mdi-cloud-upload-outline</v-icon>
                     </v-btn>
                 </template>
                 <span>SUBIR ARCHIVO</span>
-            </v-tooltip>
+            </v-tooltip> -->
         </v-card-title>
         <v-card-text>
             <v-tabs-items v-model="tab">
