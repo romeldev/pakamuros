@@ -14,8 +14,9 @@ class ConsultaResource extends JsonResource
      */
     public function toArray($request)
     {
-        $anamnesis = $this->getAnamnesisObject();
-        $examenFisico = $this->getExamenFisicoObject();
+        $anamnesis = $this->AtencionCe->CitaMotivoJson;
+        $examenFisico = $this->AtencionCe->CitaExamenClinicoJson;
+
         return [
             'Antecedentes' =>  [
                 'Quirurgicos' => $this->Paciente->DatosAdicionales->antecedQuirurgico,

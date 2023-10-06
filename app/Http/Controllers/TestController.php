@@ -56,9 +56,10 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        $atencion =  Atencion::find(567925);
 
-        dd($atencion->fua->toArray(), $atencion->fua2);
+        $atencion = Atencion::find(579810);
+
+        dd($atencion->atencionCe->CitaMotivoJson, $atencion->atencionCe->CitaExamenClinicoJson);
     }
 
     public function getMedicoConPasswordUser()
@@ -76,6 +77,8 @@ class TestController extends Controller
             }
         }
     }
+
+
 
 
 
