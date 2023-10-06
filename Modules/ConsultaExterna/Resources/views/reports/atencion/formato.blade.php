@@ -73,8 +73,8 @@
         <strong>ENFERMEDAD ACTUAL</strong>
         <div class="pl-4">
             <strong>Tiempo de enfermedad:</strong>
-            <span></span><br>
-            <span><strong>Motivo de la consulta:</strong> {{ $atencionCE->CitaMotivo }}</span><br>
+            <span>{{ $atencionCE->CitaMotivoJson->TiempoEnfermedad ?? null }}</span><br>
+            <span><strong>Motivo de la consulta:</strong> {{ $atencionCE->CitaMotivoJson->MotivoConsulta }}</span><br>
             <span><strong>Sintomas y signos principales:</strong></span><br>
             <span><strong>Funciones fisiológicas:</strong></span><br>
         </div>
@@ -103,10 +103,16 @@
                 <td width="10%">SatO: {{ $atencionCE->TriajeSaturacion }}</td>
             </tr>
         </table>
-        <strong>Examen General:</strong>
-        <span>{{ $atencionCE->CitaExamenClinico }}</span><br>
-        <strong>Examen Regional:</strong>
-        <span></span><br>
+        <strong>Examen General:</strong><br>
+        <div class="pl-2">
+            <span>{{ $atencionCE->CitaExamenClinicoJson->General }}</span><br>
+        </div>
+        <strong>Examen Regional:</strong><br>
+        <div class="pl-2">
+            @foreach (array_keys((array) $atencionCE->CitaExamenClinicoJson) as $key)
+                <span> <strong>{{ $key }}:</strong> {{ $atencionCE->CitaExamenClinicoJson->$key }}</span><br>
+            @endforeach
+        </div>
     </div><br>
     {{-- DIAGNOSTICOS --}}
     <strong>IV. DIAGNOSTICO</strong>
