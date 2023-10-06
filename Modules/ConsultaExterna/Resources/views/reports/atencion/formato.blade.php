@@ -110,7 +110,9 @@
         <strong>Examen Regional:</strong><br>
         <div class="pl-2">
             @foreach (array_keys((array) $atencionCE->CitaExamenClinicoJson) as $key)
-                <span> <strong>{{ $key }}:</strong> {{ $atencionCE->CitaExamenClinicoJson->$key }}</span><br>
+                @if ($key != 'General')
+                    <span> <strong>{{ $key }}:</strong> {{ $atencionCE->CitaExamenClinicoJson->$key }}</span><br>
+                @endif
             @endforeach
         </div>
     </div><br>
