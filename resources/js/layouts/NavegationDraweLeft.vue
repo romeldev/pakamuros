@@ -80,8 +80,8 @@ export default {
 };
 </script>
 
-<style>
-.v-list-item {
+<style scoped>
+/* .v-list-item {
     padding: 0px 0px 0px 16px;
 }
 
@@ -92,5 +92,5 @@ export default {
 
 .v-application--is-ltr .v-list-item__icon:last-of-type:not(:only-child) {
     margin-left: 0px;
-}
+} */
 </style>
