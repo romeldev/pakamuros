@@ -66,12 +66,18 @@
                     <v-col cols="12">
                            <v-card outlined>
                                 <v-card-text>
-                                    <SelectDx
+                                    <v-select dense outlined
+                                        :items="diagnosticos"
+                                        item-value="IdDiagnostico"
+                                        :item-text="x => `${x.Codigo} - ${x.Diagnostico}`"
+                                        placeholder="Buscar"
+                                        hide-details="auto"
+                                        return-object
                                         ref="SelectDx"
                                         @change="hanldeSelectDx"
-                                        return-object
-                                    />
+                                    ></v-select>
                                 </v-card-text>
+
                                 <v-data-table dense
                                     :headers="dxHeaders"
                                     :items="form.Diagnosticos.filter(x => x.Tipo==1)"
@@ -86,7 +92,6 @@
                                         </v-btn>
                                     </template>
                                 </v-data-table>
-
                                 <error-message :message="form.errors.get(`Diagnosticos`)"></error-message>
                             </v-card>
                     </v-col>
@@ -124,12 +129,10 @@
 
 <script>
 import {mapState}  from 'vuex'
-import SelectDx from '@moduleCommon/components/Select/SelectDx.vue'
 
 export default {
-
-    components: {
-        SelectDx,
+    props: {
+        diagnosticos: { type: Array, default: () => [] },
     },
 
     data() {
@@ -225,7 +228,7 @@ export default {
             this.form.Diagnosticos.push({
                 IdDiagnostico: data.IdDiagnostico,
                 CodigoDiagnostico: data.Codigo,
-                Diagnostico: data.Descripcion,
+                Diagnostico: data.Diagnostico,
                 Tipo: 1,
             })
         },

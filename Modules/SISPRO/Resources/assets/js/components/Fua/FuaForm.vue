@@ -364,8 +364,10 @@ export default {
 
     computed: {
         _nroFormatoDisa() {
-            if(this.form.FuaDisa){
+            if(this.action!=='create'){
                 return `${this.form.FuaDisa}-${this.form.Lote}-${this.form.Correlativo}`
+            }else {
+                return 'AUTO'
             }
         },
     },
@@ -492,7 +494,7 @@ export default {
 
 
         onPrint() {
-            window.open(`/sis/fua-atencion/${this.form.IdFua}/report`, '_blank')
+            window.open(`/sis/fuas/${this.form.IdFua}/pdf`, '_blank')
         }
     }
 }

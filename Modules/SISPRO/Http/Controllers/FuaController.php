@@ -29,11 +29,16 @@ class FuaController extends Controller
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $data = Fua::query()
-            ->with(['Digitador', 'Servicio', 'Estado'])
-            ->whereIn('IdEstado', [EstadoFua::ABIERTO, EstadoFua::CERRADO] )
-            ->orderBy('FechaAtencion', 'desc')
-            ->paginate($request->itemsPerPage?? 10)
-            ;
+        ->with(['Digitador', 'Servicio', 'Estado', 'Atenciones'])
+        ->whereIn('IdEstado', [EstadoFua::ABIERTO, EstadoFua::CERRADO] )
+        ->when($request->IdCuenta, function($query, $IdCuenta){
+            $query->whereHas('Atenciones', function($query) use($IdCuenta){
+                $query->where('IdCuentaAtencion', $IdCuenta);
+            });
+        })
+        ->orderBy('FechaAtencion', 'desc')
+        ->paginate($request->itemsPerPage?? 10)
+        ;
 
         return FuaResource::collection($data);
     }
@@ -228,5 +233,24 @@ class FuaController extends Controller
         ->get();
 
         return PaqueteFuaResource::collection($data);
+    }
+
+
+    public function sync(Request $request, Fua $fua)
+    {
+        DB::connection('sispro')->beginTransaction();
+        try {
+            if($request->Context=='farmacia') {
+                // $fua->syncDiagnosticos();
+                // $fua->syncProcedimientos();
+                $data = $fua->syncMedicamentosInsumos();
+            }
+            // return response()->json(['success' => $data]);
+            DB::connection('sispro')->commit();
+            return response()->json(['success' => $data]);
+        } catch (\Exception $e) {
+            DB::connection('sispro')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 }

@@ -21,6 +21,7 @@ class CreatePeriodosTable extends Migration
             $table->datetime('FechaCierre')->nullable();
             $table->foreignId('IdUsuarioApertura')->nullable();
             $table->foreignId('IdUsuarioCierre')->nullable();
+            $table->foreignId('IdUsuarioRegistro')->nullable();
             $table->datetime('FechaRegistro');
             $table->string('Correlativo');
         });

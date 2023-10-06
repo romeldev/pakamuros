@@ -111,17 +111,31 @@
 
             <div class="col-xs-12 text-justify">
 
+                @php
+                    $citaMotivo = (array) $consulta->CitaMotivoJson;
+                    $examenClinico = (array) $consulta->CitaExamenClinicoJson;
 
+                    // dd($examenClinico)
+                @endphp
 
                 <span class="text-bold">Motivo de consulta:</span><br>
-                {{ $consulta->CitaMotivo }}<br>
+                {{ $citaMotivo['MotivoConsulta'] }}<br>
+                @if ( isset($citaMotivo['TiempoEnfermedad']) )
+                    <span class="text-bold">Tiempo de enfermedad:</span> {{ $citaMotivo['TiempoEnfermedad'] }}<br>
+                @endif
+                @if ( isset($citaMotivo['Relato']) )
+                    <span class="text-bold">Relato:</span> {{ $citaMotivo['Relato'] }}<br>
+                @endif
                 <br>
 
                 <span class="text-bold">Exámen Clínico:</span><br>
                 <div class="text-justify">
-                    {{ $consulta->CitaExamenClinico }}<br>
+                    @foreach (array_keys($examenClinico) as $key)
+                        <span class="text-bold">{{$key}}: </span> {{$examenClinico[$key]}}<br>
+                    @endforeach
                 </div>
                 <br>
+                
 
                 <span class="text-bold">Diagnósticos CIE-10:</span><br>
                 @foreach ($atencion->AtencionDiagnosticos as $atencionDiagnostico)

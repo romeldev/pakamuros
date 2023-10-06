@@ -51,7 +51,7 @@ class Resumen extends ModelSISPRO {
 
     public function fuaAtenciones()
     {
-        return $this->hasMany(FuaAtencion::class, 'IdResumen', 'IdResumen');
+        return $this->hasMany(Fua::class, 'IdResumen', 'IdResumen');
     }
 
     public function paquete()

@@ -14,8 +14,9 @@ class ConsultaResource extends JsonResource
      */
     public function toArray($request)
     {
-        $anamnesis = $this->getAnamnesisObject();
-        $examenFisico = $this->getExamenFisicoObject();
+        $anamnesis = $this->AtencionCe->CitaMotivoJson;
+        $examenFisico = $this->AtencionCe->CitaExamenClinicoJson;
+
         return [
             'Antecedentes' =>  [
                 'Quirurgicos' => $this->Paciente->DatosAdicionales->antecedQuirurgico,
@@ -51,7 +52,7 @@ class ConsultaResource extends JsonResource
         $data = json_decode($data);
         if($data==null) {
             return (object) [
-                'Otros' => $this->AtencionCe->CitaMotivo
+                'MotivoConsulta' => $this->AtencionCe->CitaMotivo
             ];
         }else {
             return $data;
@@ -64,7 +65,7 @@ class ConsultaResource extends JsonResource
         $data = json_decode($data);
         if($data==null) {
             return (object) [
-                'Otros' => $this->AtencionCe->CitaMotivo
+                'Otros' => $this->AtencionCe->CitaExamenClinico
             ];
         }else {
             return $data;

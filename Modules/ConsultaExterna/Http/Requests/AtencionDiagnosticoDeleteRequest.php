@@ -58,22 +58,30 @@ class AtencionDiagnosticoDeleteRequest extends FormRequest
 
         $procedimientos = $atencion->Procedimientos()->where('IdDiagnostico', $atencionDiagnostico->IdDiagnostico)->get();
 
+        $interconsultas = $atencion->atencionInterconsultas()->whereHas('InterconsultaDiagnosticos', function($q) use($atencionDiagnostico) {
+            return $q->where('IdDiagnostico', $atencionDiagnostico->IdDiagnostico);
+        })->get();
+
         // dd($recetas->count(), $ordenes->count());
 
         if($recetas->count()) {
-            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado en Recetas de Farmacia (".$recetas->pluck('idReceta')->implode(',').")";
+            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado a Recetas de Farmacia (".$recetas->pluck('idReceta')->implode(',').")";
         }
 
         if($ordenes->count()) {
-            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado en ordenes de Apoyo DX (".$recetas->pluck('idReceta')->implode(',').")";
+            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado a ordenes de Apoyo DX (".$recetas->pluck('idReceta')->implode(',').")";
         }
 
         if($solicitudesProcedimientos->count()) {
-            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado en Solicitudes de Proc. (".$solicitudesProcedimientos->pluck('IdSolicitudProc')->implode(',').")";
+            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado a Solicitudes de Proc. (".$solicitudesProcedimientos->pluck('IdSolicitudProc')->implode(',').")";
         }
 
         if($procedimientos->count()) {
-            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado en Procedimientos (Registro: ".$procedimientos->pluck('IdAtencionProcedimiento')->implode(',').")";
+            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado a Procedimientos (Registro: ".$procedimientos->pluck('IdAtencionProcedimiento')->implode(',').")";
+        }
+
+        if($interconsultas->count()) {
+            $errors['DiagnosticoUsado'][] = "El diagnóstico esta asociado a Interconsultas (".$interconsultas->pluck('IdInterconsulta')->implode(',').")";
         }
 
         return $errors;
