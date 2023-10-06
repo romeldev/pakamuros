@@ -48,11 +48,11 @@ Route::group(['prefix' => 'externa'], function () {
     Route::put('atenciones/{atencion}/consulta', 'AtencionController@saveConsulta');
     Route::get('atenciones/{atencion}/consulta', 'AtencionController@getConsulta');
     Route::get('atenciones/{atencion}/hoja-atencion', 'AtencionController@hojaAtencion');
-    Route::get('atenciones/{atencion}/historial', 'AtencionController@historial');
+    Route::get('reportes/{atencion}/{formato}', 'ReportesController@index');
 
     Route::put('atenciones/{atencion}/egreso', 'AtencionController@saveEgreso');
     Route::delete('atenciones/{atencion}/egreso', 'AtencionController@deleteEgreso');
-    
+
     Route::put('atenciones/{atencion}/consulta', 'AtencionController@saveConsulta');
 
     Route::apiResource('atencion-diagnosticos', 'AtencionDiagnosticoController')->only(['store', 'update', 'destroy'])

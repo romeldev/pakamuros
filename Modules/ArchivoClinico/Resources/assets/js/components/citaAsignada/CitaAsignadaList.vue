@@ -121,10 +121,6 @@ export default {
         CitaAsignadaMotivoSelect,
     },
     props: {
-        permissions: {
-            type: String,
-            default: "wh.tags",
-        },
         apiUrl: {
             type: String,
             default: "/archivoclinico/cita-asignada",

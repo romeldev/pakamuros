@@ -12,7 +12,7 @@
 */
 
 Route::prefix('sis')->group(function() {
-    Route::get('/', 'SISController@index');
+    // Route::get('/', 'SISController@index');
 
     Route::get('common', 'CommonController@index');
 

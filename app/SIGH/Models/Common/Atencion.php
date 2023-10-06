@@ -31,6 +31,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
+use Modules\Common\Models\AtencionFile;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\SolicitudProcedimiento;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
@@ -667,6 +668,11 @@ class Atencion extends ModelSIGH {
         )
         ->where('recetaCabecera.IdPuntoCarga', '<>', 5)
         ;
+    }
+
+    public function files() : HasMany
+    {
+        return $this->hasMany(AtencionFile::class, 'IdCuenta', 'IdCuentaAtencion');
     }
 
     public function getTieneAltaAttribute()

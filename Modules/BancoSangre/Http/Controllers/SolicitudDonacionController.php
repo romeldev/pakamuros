@@ -103,7 +103,9 @@ class SolicitudDonacionController extends Controller
     public function print(Solicitud $solicitud)
     {
         $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15, "format" => "A4", "title" => "SOLICITUD DEL DONANTE"]);
-        $pdf->loadHeaderView('pdf.common.header_landscape_v2');
+        $departamento = 'DEPARTAMENTO DE APOYO AL TRATAMIENTO';
+        $servicio = 'SERVICIO DE HEMOTERAPIA Y BANCO DE SANGRE';
+        $pdf->loadHeaderView('pdf.common.header_landscape_v2', compact('departamento', 'servicio'));
         $pdf->loadFooterView('pdf.common.footer_landscape');
         $pdf->loadView('bancosangre::pdf.donacion.seleccion_donante', compact('solicitud'));
         //$pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . '' . '|Página {PAGENO} de {nbpg}');

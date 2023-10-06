@@ -1,21 +1,22 @@
 <template>
-    <v-row>
+    <v-row dense>
         <v-col cols="12">
             <v-data-table dense :headers="headerComputed" :items="records" :loading="loading" loading-text="Cargando..."
-                @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-1"
-                :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true" :sort-by="sortBy" :sort-desc="sortDesc">
+                @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-0"
+                :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true" :sort-by="sortBy"
+                :sort-desc="sortDesc">
                 <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item }">
                     <slot :name="head.value" :item="item">{{ item[head.value] }}</slot>
                 </template>
             </v-data-table>
         </v-col>
         <v-col cols="2">
-            <v-select v-model="pagination.per_page" :items="pagesOpts" outlined dense hide-details :disabled="loading"
-                style="width: 8rem !important" label="Items por pagina" @change="handlePageSizeChange"></v-select>
+            <v-select v-model="pagination.per_page" :items="pagesOpts"  class="rm-inputline" dense hide-details :disabled="loading"
+                style="width: 8rem !important" label="Items/Pagina" @change="handlePageSizeChange"></v-select>
         </v-col>
         <v-col cols="10">
             <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="5"
-                :disabled="loading" @input="handlePageChange"></v-pagination>
+                :disabled="loading" @input="handlePageChange" dense></v-pagination>
         </v-col>
     </v-row>
 </template>
@@ -45,14 +46,18 @@ export default {
             type: Boolean,
             default: false,
         },
-        sortBy:{
-            type: String/Array,
+        sortBy: {
+            type: String / Array,
             default: null,
         },
-        sortDesc:{
-            type: Boolean/Array,
+        sortDesc: {
+            type: Boolean / Array,
             default: null,
-        }
+        },
+        per_page: {
+            type: Number,
+            default: 15,
+        },
     },
     data: () => ({
         loading: false,
@@ -95,7 +100,7 @@ export default {
         },
         filtersComp() {
             let temp = this.filters;
-            if (temp?.originalData){
+            if (temp?.originalData) {
                 temp = temp.data();
             }
 
@@ -114,6 +119,7 @@ export default {
         if (this.autoSearch) {
             this.getRecords();
         }
+        this.pagination.per_page = this.per_page;
     },
     methods: {
         handlePageChange(page) {
@@ -135,7 +141,21 @@ export default {
                 })
                 .then(({ data }) => {
                     this.records = data.data;
-                    this.pagination = data.meta;
+                    if (data.hasOwnProperty('meta')) {
+                        this.pagination = data.meta;
+                        this.pagination.per_page = parseInt(data.meta.per_page);
+                    } else {
+                        let meta = {
+                            current_page: data.current_page,
+                            from: data.from,
+                            last_page: data.last_page,
+                            path: data.path,
+                            per_page: parseInt(data.per_page),
+                            to: data.to,
+                            total: data.total,
+                        };
+                        this.pagination = meta;
+                    }
                 })
                 .catch((error) => {
                     this.$toast('error', error);
@@ -171,9 +191,22 @@ export default {
         dblclick(row) {
             this.$emit('dblclick:row', row);
         },
+        clear() {
+            this.records = [];
+            this.pagination = { per_page: 15 };
+        },
     },
 
 }
 </script>
 
-<style></style>
+<style scoped>
+.rm-inputline>>> ::before,
+::after {
+    content: none !important;
+}
+
+.rm-inputline>>>.v-input__slot::after {
+    content: none !important;
+}
+</style>

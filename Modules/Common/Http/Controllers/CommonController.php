@@ -165,6 +165,18 @@ class CommonController extends Controller
         return response()->json(new PacienteResource($record));
     }
 
+    private function getPacientesV2(Request $request)
+    {
+        $query = Paciente::query();
+        isset($request->fullName) && $query->LikeFullName($request->fullName);
+        isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);
+        isset($request->documento) && $query->where('NroDocumento', $request->documento);
+        isset($request->id) && $query->where('IdPaciente', $request->id);
+
+        $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
+        return PacienteResource::collection($meta);
+    }
+
     private function getPacientes(Request $request)
     {
         $paramBusqueda = $request->parametro;
@@ -450,5 +462,24 @@ class CommonController extends Controller
         $pdf->loadView('common::fua');
         // return view('common::fua');
         return $pdf->stream();
+    }
+
+    private function getPacienteByDir(Request $request){
+        $param = $request->param;
+        $query = Paciente::query();
+        if (is_numeric($param)) {
+            $query->whereHas('atenciones', function ($q) use ($param) {
+                $q->where('IdCuentaAtencion', $param);
+            });
+        }else{
+            $parts = explode(' ', $request->param);
+            $hc = $parts[1];
+            $query->where('NroHistoriaClinica', $hc);
+        }
+        $paciente = $query->first();
+        if (!$paciente) {
+            throw new \Exception("No se encontró el paciente", 1);
+        }
+        return response()->json(new PacienteResource($paciente));
     }
 }

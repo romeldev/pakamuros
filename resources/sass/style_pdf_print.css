@@ -143,7 +143,7 @@ table {
 }
 
 .dotted {
-    border-style: dotted!important;
+    border-style: dotted !important;
 }
 
 .border-bottom-groove {
@@ -234,7 +234,11 @@ p {
 }
 
 .text-bottom {
-    vertical-align:bottom!important;
+    vertical-align: bottom !important;
+}
+
+.text-bold {
+    font-weight: bold !important;
 }
 
 .desc-9 {
@@ -846,20 +850,21 @@ table.borde tr th:last-child {
     transform: rotate(45deg);
 }
 
-.height-30{
-    height: 30px!important;
+.height-30 {
+    height: 30px !important;
 }
 
-.height-45{
-    height: 45px!important;
+.height-45 {
+    height: 45px !important;
 }
 
 .tbl-unbreaker {
-    page-break-inside: avoid!important;
+    page-break-inside: avoid !important;
     /*page-break-inside:auto;*/
 }
+
 .tbl-breaker {
-    page-break-inside: auto!important;
+    page-break-inside: auto !important;
     /*page-break-inside:auto;*/
 }
 
@@ -876,8 +881,34 @@ table.borde tr th:last-child {
     -ms-filter: "progid:DXImageTransform.Microsoft.BasicImage(rotation=0.083)";
     /* Standard */
     transform: rotate(-90.0deg);
-  }
-  .rotate-90 {
+}
+
+.rotate-90 {
     writing-mode: vertical-rl !important;
     text-orientation: upright;
-  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col-3 {
+    width: 25%!important;
+    float: left;
+}
+
+.col-6 {
+    width: 50%!important;
+    float: left;
+}
+
+.col-9 {
+    width: 75%!important;
+    float: left;
+}
+
+.col-12 {
+    width: 100%!important;
+    float: left;
+}

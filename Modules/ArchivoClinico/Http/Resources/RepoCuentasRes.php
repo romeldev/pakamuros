@@ -1,0 +1,27 @@
+<?php
+
+namespace Modules\ArchivoClinico\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class RepoCuentasRes extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'Paciente'          => $this->paciente->FullName,
+            'HC'                => $this->paciente->NroHistoriaClinica,
+            'Cuenta'            => $this->IdCuentaAtencion,
+            'FechaIngreso'      => dateFormat($this->FechaIngreso, 'Y-m-d'),
+            'MedicoIngreso'     => $this->medico->empleado->FullName,
+            'ServicioIngreso'   => $this->servicio->Nombre,
+            'Especialidad'      => $this->servicio->especialidad->Nombre,
+        ];
+    }
+}

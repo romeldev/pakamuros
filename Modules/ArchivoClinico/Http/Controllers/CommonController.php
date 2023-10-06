@@ -2,7 +2,8 @@
 
 namespace Modules\ArchivoClinico\Http\Controllers;
 
-use App\SIGH\Models\Maestra\EstadoCama;
+use App\SIGH\Models\Common\Atencion as AtencionCommon;
+use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -107,5 +108,39 @@ class CommonController extends Controller
         $gestion->docs_procesados = $archivero->citas_asignadas()->count();
         $gestion->save();
         return response()->json('Ok', 200);
+    }
+
+    public function atencion(AtencionCommon $atencion)
+    {
+        $atencion->load([
+            'Estancias',
+            'Estancias.Servicio',
+            'Estancias.Diagnostico',
+            'Estancias.MedicoRecibe.Empleado',
+            'Estancias.MedicoEnvia.Empleado',
+            'Estancias.Cama',
+            'Estancias.Cama.ServicioPropietario',
+            'Estancias.Cama.ServicioUbicacionActual',
+            'Estancias.Cama.TipoCama',
+            'Estancias.Cama.EstadoCama',
+
+            'AtencionDiagnosticos',
+            'AtencionDiagnosticos.Diagnostico',
+            'AtencionDiagnosticos.SubClasificacionDx',
+            'AtencionDiagnosticos.OrdenDx',
+
+            'RecetasFarm',
+            'RecetasFarm.Estado',
+            'RecetasFarm.PuntoCarga',
+            'RecetasFarm.Detalles.Item',
+
+            'RecetasServ',
+            'RecetasServ.Estado',
+            'RecetasServ.PuntoCarga',
+            'RecetasServ.Detalles.Item',
+
+            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+        ]);
+        return new AtencionShowResource($atencion);
     }
 }

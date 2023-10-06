@@ -15,5 +15,17 @@ export default {
             to: { name: "archivo.cita-asignada" },
             clave: "MovimientoHistoria",
         },
+        {
+            icon: "img-pergamino",
+            title: "Repositorio S/Cuenta",
+            to: { name: "archivo.antiguas" },
+            clave: "MovimientoHistoria",
+        },
+        {
+            icon: "img-tableta",
+            title: "Repositorio Informatizado",
+            to: { name: "archivo.informatizado" },
+            clave: "MovimientoHistoria",
+        },
     ],
 };
