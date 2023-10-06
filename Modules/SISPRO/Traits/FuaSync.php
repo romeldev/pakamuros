@@ -12,6 +12,7 @@ use App\SIGH\Models\Maestra\RecetaEstado;
 use Illuminate\Support\Facades\DB;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\SISPRO\Models\FuaDiagnostico;
+use Modules\SISPRO\Models\FuaInsumo;
 use Modules\SISPRO\Models\FuaMedicamento;
 use Modules\SISPRO\Models\FuaProcedimiento;
 
@@ -105,7 +106,7 @@ trait FuaSync
 
         $fuaInsumos = $detalles->where('TipoProducto', CatalogoBienInsumo::TIPO_INSUMO)->map(function($detalle) {
             $dx = $this->FuaDiagnosticos->where('CodigoDx', $detalle->CodigoDx)->first();
-            return new FuaMedicamento([
+            return new FuaInsumo([
                 'Codigo' => $detalle->Codigo,
                 'CantidadPrescrita' => $detalle->CantidadPrescrita,
                 'CantidadEntregada' => $detalle->CantidadEntregada?? 0,

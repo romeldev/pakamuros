@@ -65,8 +65,9 @@ class AtencionController extends Controller
             });
         });
 
-        $data = $query->orderBy('FechaIngreso', 'desc')
-        ->orderBy('HoraIngreso', 'desc')
+        $data = $query
+        ->orderBy('FechaIngreso', 'asc')
+        ->orderBy('HoraIngreso', 'asc')
         ->paginate($request->itemsPerPage?? 10);
 
         return AtencionResource::collection($data);
@@ -191,7 +192,7 @@ class AtencionController extends Controller
             'AtencionCe',
         ])
         ->get();
-        
+
         return AtencionHistorialResource::collection($atenciones);
     }
 }

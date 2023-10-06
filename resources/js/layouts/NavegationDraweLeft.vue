@@ -12,7 +12,7 @@
                 :key="i"
                 :value="false"
                 :no-action="noAction"
-                v-if="barGroup(grupo.clave)"
+                v-if="grupo.items.length > 0"
             >
                 <template  #prependIcon>
                     <v-icon v-if="$isIcon(grupo.icon)">{{grupo.icon}}</v-icon>
@@ -72,7 +72,10 @@ export default {
         },
     },
     created() {
-        this.grupos = groupsLeft;
+        this.grupos = groupsLeft.map(grupo => {
+            grupo.items = grupo.items.filter(item => this.barItem(item.clave))
+            return grupo;
+        });
     },
 
     methods: {
