@@ -21,10 +21,11 @@ use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use Modules\SISPRO\Models\Maestra\TipoDocumento;
 use Modules\SISPRO\Traits\FuaBuilder;
 use Modules\SISPRO\Traits\FuaGenerateExcel;
+use Modules\SISPRO\Traits\FuaSync;
 
 class Fua extends ModelSISPRO {
 
-    use FuaGenerateExcel, FuaBuilder;
+    use FuaGenerateExcel, FuaBuilder, FuaSync;
 
     protected $table = 'fuas';
 
@@ -178,6 +179,17 @@ class Fua extends ModelSISPRO {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+
+    public function atenciones()
+    {
+        return $this->hasManyThrough(Atencion::class, FuaAtencion::class, 'IdFua', 'IdAtencion', 'IdFua', 'IdAtencion');
+    }
+
+    public function fuaAtenciones()
+    {
+        return $this->hasMany(FuaAtencion::class, 'IdFua', 'IdFua');
+    }
+
     public function modalidadAtencion()
     {
         return $this->belongsTo(ModalidadAtencion::class, 'IdModalidadAtencion', 'IdModalidadAtencion')->withDefault();
@@ -191,11 +203,6 @@ class Fua extends ModelSISPRO {
     public function servicio()
     {
         return $this->belongsTo(Servicio::class, 'CodigoPrestacion', 'IdServicio')->withDefault();
-    }
-
-    public function atenciones()
-    {
-        return $this->hasMany(Atencion::class, 'IdFua', 'IdFua');
     }
 
     public function paquete()
@@ -334,7 +341,11 @@ class Fua extends ModelSISPRO {
 
     public function saveData($request)
     {
+
+
         $fuaGenerator = FuaGenerator::next();
+
+
 
         if($this->IdFua==null) {
             $this->IdDigitador = auth()->id();
@@ -459,20 +470,17 @@ class Fua extends ModelSISPRO {
 
         $this->save();
 
+        $this->saveAtenciones([$request->IdAtencion]);
 
         $this->saveAdicional($request);
 
-
-
         $this->saveFuaResponsable($request->Responsable);
-
 
         $this->saveFuaDiagnosticos($request->Diagnosticos);
         $this->saveFuaMedicamentos($request->Medicamentos);
         $this->saveFuaInsumos($request->Insumos);
         $this->saveFuaProcedimientos($request->Procedimientos);
         $this->saveFuaSmis($request->Smis);
-
 
         $this->load([
             'FuaDiagnosticos.Diagnostico',
@@ -483,6 +491,24 @@ class Fua extends ModelSISPRO {
 
         // dd('fua', $this->toArray());
         return $this;
+    }
+
+
+    public function saveAtenciones($IdAtenciones)
+    {
+        $atencionesToDetele = $this->fuaAtenciones()->whereNotIn('IdAtencion', $IdAtenciones)->get();
+
+        if($atencionesToDetele->count()) {
+            dd('delete olds');
+            $this->atenciones()->detach($atencionesToDetele->pluck('IdAtencion')->toArray());
+        }
+
+        foreach ($IdAtenciones as $IdAtencion) {
+            FuaAtencion::updateOrCreate([
+                'IdFua' => $this->IdFua,
+                'IdAtencion' => $IdAtencion,
+            ]);
+        }
     }
 
     public function saveFuaSmis($data)

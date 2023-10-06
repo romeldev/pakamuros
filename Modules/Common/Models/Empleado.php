@@ -97,7 +97,7 @@ class Empleado extends ModelSIGH
 
     public function getNroDocumentoAttribute()
     {
-        return trim($this->attributes['DNI']);
+        return trim($this->attributes['DNI']) ?? null;
     }
 
     public function setNroDocumentoAttribute($value)

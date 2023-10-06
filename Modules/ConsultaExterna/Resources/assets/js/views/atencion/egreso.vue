@@ -20,6 +20,7 @@
                 :IdTipoServicio="1"
                 :IdEvolucion="null"
                 :items="interconsultas"
+                :diagnosticos="diagnosticos"
             />
         </v-col>
 

@@ -5,6 +5,7 @@ namespace Modules\ConsultaExterna\Models;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
+use Modules\Common\Models\Empleado;
 use Modules\Facturacion\Models\CatalogoServicio;
 
 class AtencionProcedimiento extends ModelBase {
@@ -52,6 +53,11 @@ class AtencionProcedimiento extends ModelBase {
     public function diagnostico()
     {
         return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico')->withDefault();
+    }
+
+    public function responsable()
+    {
+        return $this->belongsTo(Empleado::class, 'IdResponsable', 'IdEmpleado')->withDefault();
     }
 
     public function saveData($request)

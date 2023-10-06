@@ -1,0 +1,219 @@
+<?php
+
+namespace Modules\SISPRO\Traits;
+
+use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\RecetaDetalleFarm;
+use App\SIGH\Models\Common\RecetaDetalleServ;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\PuntoCarga;
+use App\SIGH\Models\Maestra\RecetaEstado;
+use Illuminate\Support\Facades\DB;
+use Modules\ConsultaExterna\Models\AtencionProcedimiento;
+use Modules\SISPRO\Models\FuaDiagnostico;
+use Modules\SISPRO\Models\FuaMedicamento;
+use Modules\SISPRO\Models\FuaProcedimiento;
+
+trait FuaSync
+{
+    public function syncDiagnosticos()
+    {
+        //diagnosticos usandos en recetas (farm, serv) apoyo dx y procedimientos
+        $atencionDiagnosticos = AtencionDiagnostico::with('Diagnostico')->whereIn('IdAtencion', $this->Atenciones->pluck('IdAtencion'))->get();
+
+        $recetaDetallesFarm = RecetaDetalleFarm::whereHas('Receta', function($query) {
+            $query->whereIn('idCuentaAtencion', $this->Atenciones->pluck('IdCuentaAtencion'))
+            ->where('idEstado', RecetaEstado::DESPACHADO);
+        })->get();
+
+        $recetaDetallesServ = RecetaDetalleServ::whereHas('Receta', function($query) {
+            $query->whereIn('idCuentaAtencion', $this->Atenciones->pluck('IdCuentaAtencion'));
+        })->get();
+
+        $procedimientos = AtencionProcedimiento::whereIn('IdAtencion', $this->Atenciones->pluck('IdAtencion'))->get();
+
+        $items = collect([]);
+
+        $counterDx = 0;
+
+        foreach($atencionDiagnosticos as $atencionDiagnostico)
+        {
+            $seUsaEnProcedimientos = $procedimientos->where('IdDiagnostico', $atencionDiagnostico->IdDiagnostico)->count()>0;
+
+            $seUsaEnRecetasFarm = $recetaDetallesFarm->where('idDiagnostico', $atencionDiagnostico->IdDiagnostico)->count()>0;
+
+            $seUsaEnRecetasServ = $recetaDetallesServ->where('Detalles.idDiagnostico', $atencionDiagnostico->IdDiagnostico)->count()>0;
+
+            if($seUsaEnProcedimientos || $seUsaEnRecetasFarm || $seUsaEnRecetasServ) {
+                $counterDx++;
+                $x = new FuaDiagnostico([
+                    'NumeroDx' => $counterDx,
+                    'CodigoDx' => $atencionDiagnostico->Diagnostico->CodigoSis,
+                    'TipoIE' => $atencionDiagnostico->TipoIE,
+                    'TipoDPR' => $atencionDiagnostico->SubClasificacionDx->Codigo,
+                ]);
+                $items->push($x);
+            }
+        }
+
+        $this->FuaDiagnosticos()->delete();
+        $this->FuaDiagnosticos()->saveMany($items);
+        // dd('FuaDiagnosticos', $this->FuaDiagnosticos->toArray());
+        return true;
+    }
+
+    public function syncMedicamentosInsumos()
+    {
+        $IdAtenciones = $this->FuaAtenciones->pluck('IdAtencion');
+        // dd($IdAtenciones);
+        $detalles = DB::connection('sigh')->select("
+            select
+            rtrim(Productos.Codigo) as Codigo,
+            Detalles.Precio,
+            rtrim(Diagnosticos.CodigoSis) as CodigoDx,
+            Productos.TipoProducto,
+            Productos.Nombre,
+            sum(Detalles.CantidadPedida) as CantidadPrescrita,
+            sum(Detalles.CantidadDespachada) as CantidadEntregada
+            from RecetaCabecera as Recetas
+            left join RecetaDetalle as Detalles on Detalles.IdReceta = Recetas.IdReceta
+            left join FactCatalogoBienesInsumos as Productos on Productos.IdProducto = Detalles.IdItem
+            left join Atenciones on Atenciones.IdCuentaAtencion = Recetas.IdCuentaAtencion
+            left join Diagnosticos on Diagnosticos.IdDiagnostico = Detalles.IdDiagnostico
+            where Recetas.IdPuntoCarga = ?
+            and Recetas.IdEstado = ?
+            and Atenciones.IdAtencion in (?)
+            group by Productos.Codigo, Productos.Nombre, Detalles.Precio, Diagnosticos.CodigoSis, Productos.TipoProducto
+        ", [PuntoCarga::FARMACIA, RecetaEstado::DESPACHADO, $IdAtenciones->implode(',')]);
+
+        $detalles = collect($detalles);
+
+        $fuaMedicamentos = $detalles->where('TipoProducto', CatalogoBienInsumo::TIPO_MEDICAMENTO)->map(function($detalle) {
+            $dx = $this->FuaDiagnosticos->where('CodigoDx', $detalle->CodigoDx)->first();
+            return new FuaMedicamento([
+                'Codigo' => $detalle->Codigo,
+                'CantidadPrescrita' => $detalle->CantidadPrescrita,
+                'CantidadEntregada' => $detalle->CantidadEntregada?? 0,
+                'PrecioUnitario' => $detalle->Precio,
+                'NumeroDx' => $dx? $dx->NumeroDx: null,
+                'CodigoDx' => $dx? $dx->CodigoDx: null,
+            ]);
+        });
+        $this->FuaMedicamentos()->delete();
+        $this->FuaMedicamentos()->saveMany($fuaMedicamentos);
+
+        $fuaInsumos = $detalles->where('TipoProducto', CatalogoBienInsumo::TIPO_INSUMO)->map(function($detalle) {
+            $dx = $this->FuaDiagnosticos->where('CodigoDx', $detalle->CodigoDx)->first();
+            return new FuaMedicamento([
+                'Codigo' => $detalle->Codigo,
+                'CantidadPrescrita' => $detalle->CantidadPrescrita,
+                'CantidadEntregada' => $detalle->CantidadEntregada?? 0,
+                'PrecioUnitario' => $detalle->Precio,
+                'NumeroDx' => $dx? $dx->NumeroDx: null,
+                'CodigoDx' => $dx? $dx->CodigoDx: null,
+            ]);
+        });
+        $this->FuaInsumos()->delete();
+        $this->FuaInsumos()->saveMany($fuaInsumos);
+        // dd($fuaMedicamentos->toArray(), $fuaInsumos->toArray());
+        return true;
+    }
+
+    public function syncProcedimientos()
+    {
+        $procedimientos = AtencionProcedimiento::with([
+            'Producto',
+            'Diagnostico',
+            'Responsable.TipoEmpleado',
+            'Responsable.TipoDocumento',
+        ])
+        ->whereIn('IdAtencion', $this->Atenciones->pluck('IdAtencion'))->get();
+
+        $items = collect([]);
+
+        foreach($procedimientos as $procedimiento)
+        {
+            $dx = $this->FuaDiagnosticos->where('CodigoDx', $procedimiento->Diagnostico->CodigoSis)->first();
+            $empleado = $procedimiento->Responsable;
+
+            $fuaProcedimiento = new FuaProcedimiento([
+                'Codigo' => $procedimiento->Producto->Codigo,
+                'CantidadPrescrita' => $procedimiento->CantidadSolicitada,
+                'CantidadEjecutada' => $procedimiento->CantidadEjecutada?? 0,
+                'PrecioUnitario' => 0,
+                'NumeroDx' => $dx? $dx->NumeroDx: null,
+                'CodigoDx' => $dx? $dx->CodigoDx: null,
+                'CodigoCPMS' => $procedimiento->Producto->Codigo,
+                'Resultado' => null,
+                'IdTipoDocProf' => $empleado->TipoDocumento->CodigoSIS,
+                'NroDocProf' => $empleado->NroDocumento,
+                'IdTipoPersonal' => $empleado->TipoEmpleado->IdTipoPersonal,
+                'IdEspecialidad' => null,
+            ]);
+            // dd($fuaProcedimiento->toArray());
+            $items->push($fuaProcedimiento);
+        }
+
+        $detalles = DB::connection('sigh')->select("
+            select
+            rtrim(Productos.Codigo) as Codigo,
+            Detalles.Precio,
+            rtrim(Diagnosticos.CodigoSis) as CodigoDx,
+            Productos.Nombre,
+            sum(Detalles.CantidadPedida) as CantidadPrescrita,
+            sum(Detalles.CantidadDespachada) as CantidadEntregada,
+            Recetas.IdMedicoReceta as IdMedico
+            from RecetaCabecera as Recetas
+            left join RecetaDetalle as Detalles on Detalles.IdReceta = Recetas.IdReceta
+            left join FactCatalogoServicios as Productos on Productos.IdProducto = Detalles.IdItem
+            left join Atenciones on Atenciones.IdCuentaAtencion = Recetas.IdCuentaAtencion
+            left join Diagnosticos on Diagnosticos.IdDiagnostico = Detalles.IdDiagnostico
+            where Recetas.IdPuntoCarga <> ?
+            and Recetas.IdEstado = ?
+            and Atenciones.IdAtencion in (?)
+            group by Productos.Codigo, Productos.Nombre, Detalles.Precio, Diagnosticos.CodigoSis, Recetas.IdMedicoReceta
+        ", [PuntoCarga::FARMACIA, RecetaEstado::REGISTRADO, $this->Atenciones->pluck('IdAtencion')->implode(',')]);
+        $detalles = collect($detalles);
+
+        $detallesMedicos = Medico::with([
+            'Empleado.TipoDocumento',
+            'Empleado.TipoEmpleado',
+        ])->whereIn('IdMedico', $detalles->pluck('IdMedico')->unique()->toArray())->get();
+
+        foreach($detalles as $detalle)
+        {
+            $medico = $detallesMedicos->where('IdMedico', $detalle->IdMedico)->first();
+            $empleado = $medico->Empleado;
+
+            $dx = $this->FuaDiagnosticos->where('CodigoDx', $detalle->CodigoDx)->first();
+
+            $fuaProcedimiento = new FuaProcedimiento([
+                'Codigo' => $detalle->Codigo,
+                'CantidadPrescrita' => $detalle->CantidadPrescrita,
+                'CantidadEjecutada' => $detalle->CantidadEntregada?? 0,
+                'PrecioUnitario' => $detalle->Precio,
+                'NumeroDx' => $dx? $dx->NumeroDx: null,
+                'CodigoDx' => $dx? $dx->CodigoDx: null,
+                'CodigoCPMS' => $detalle->Codigo,
+                'Resultado' => null,
+                'IdTipoDocProf' => $empleado->TipoDocumento->CodigoSIS,
+                'NroDocProf' => $empleado->NroDocumento,
+                'IdTipoPersonal' => $empleado->TipoEmpleado->IdTipoPersonal,
+                'IdEspecialidad' => null,
+            ]);
+            // dd($fuaProcedimiento->toArray());
+            $items->push($fuaProcedimiento);
+        }
+
+        $this->FuaProcedimientos()->delete();
+        $this->FuaProcedimientos()->saveMany($items);
+        // dd('FuaProcedimientos', $this->FuaProcedimientos->toArray());
+        return true;
+    }
+
+    public function syncData()
+    {
+        dd('evaluar la posivilidad de este calculo ya que al tener varias atenciones de cual sacar los datos?');
+    }
+}

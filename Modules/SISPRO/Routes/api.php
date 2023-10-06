@@ -1,6 +1,7 @@
 <?php
 
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaFarm;
 use Illuminate\Http\Request;
 
@@ -22,11 +23,7 @@ Route::middleware('auth:api')->get('/sispro', function (Request $request) {
 Route::get('/sispro/actualiza-despacho-receta-fua', function(Request $request) {
     // return "hola";
 
-    return Empleado::first();
-
-    // $data = $request->IdReceta? RecetaFarm::find($request->IdReceta): null;
-    // return response()->json(['messaje' => $data]);
-    echo "hola";
+    return Receta::find($request->IdReceta);
 });
 
 //crear un archivo de texto con el contenido del request con el nombre de timestamp

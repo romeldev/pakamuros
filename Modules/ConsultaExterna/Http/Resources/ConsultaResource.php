@@ -51,7 +51,7 @@ class ConsultaResource extends JsonResource
         $data = json_decode($data);
         if($data==null) {
             return (object) [
-                'Otros' => $this->AtencionCe->CitaMotivo
+                'MotivoConsulta' => $this->AtencionCe->CitaMotivo
             ];
         }else {
             return $data;
@@ -64,7 +64,7 @@ class ConsultaResource extends JsonResource
         $data = json_decode($data);
         if($data==null) {
             return (object) [
-                'Otros' => $this->AtencionCe->CitaMotivo
+                'Otros' => $this->AtencionCe->CitaExamenClinico
             ];
         }else {
             return $data;

@@ -2,6 +2,7 @@
     <div>
         <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
+            :diagnosticos="diagnosticos"
         />
 
         <ResourceList ref="ResourceList"
@@ -38,6 +39,8 @@ export default {
 
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
+
+        diagnosticos: { type: Array, default: () => [] },
     },
 
     components: {

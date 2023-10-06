@@ -36,7 +36,7 @@ class ExamenFisicoResource extends JsonResource
 
         if($data==null) {
             return (object) [
-                'Otros' => $this->AtencionCe->CitaMotivo
+                'Otros' => $this->AtencionCe->CitaExamenClinico
             ];
         }else {
             return $data;

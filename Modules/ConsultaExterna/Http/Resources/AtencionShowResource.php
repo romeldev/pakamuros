@@ -103,9 +103,9 @@ class AtencionShowResource extends JsonResource
             'Interconsultas' => InterconsultaShowResource::collection($this->AtencionInterconsultas),
 
             'Egreso' => new EgresoResource($this),
-            'Antecedentes' => new AntecedentesResource($this),
-            'ExamenFisico' => new ExamenFisicoResource($this),
-            'Anamnesis' => new AnamnesisResource($this),
+            // 'Antecedentes' => new AntecedentesResource($this),
+            // 'Anamnesis' => new AnamnesisResource($this),
+            // 'ExamenFisico' => new ExamenFisicoResource($this),
             'SolicitudesProcedimientos' => SolicitudProcedimientoResource::collection($this->SolicitudesProcedimientos),
 
             'Triaje' => new TriajeCeResource($this->atencionCe),
