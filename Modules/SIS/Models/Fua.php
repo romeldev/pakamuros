@@ -51,16 +51,23 @@ class Fua extends ModelEXT {
             $fuaTmp->delete();
         }else{
             $fua = Fua::first();
-            $fua->FuaUltimoGenerado = str_pad(intval($fua->FuaUltimoGenerado)+1, 8, '0', STR_PAD_LEFT);
-
+            // $fua->FuaUltimoGenerado = str_pad(intval($fua->FuaUltimoGenerado)+1, 8, '0', STR_PAD_LEFT);
             $data = [
                 'Disa' => $fua->FuaDisa,
                 'Lote' => $fua->FuaLote,
                 'Numero' => $fua->FuaUltimoGenerado,
             ];
-            $fua->save();
+            // $fua->save();
         }
 
         return (object) $data;
+    }
+
+    public static function updateNext()
+    {
+        $fua = Fua::first();
+        $fua->FuaUltimoGenerado = str_pad(intval($fua->FuaUltimoGenerado)+1, 8, '0', STR_PAD_LEFT);
+        $fua->save();
+        return $fua;
     }
 }
