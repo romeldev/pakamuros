@@ -1,9 +1,9 @@
 <template>
     <div>
         <ResultadosList ref="list" :items="items" :loading="loading" :readMode="readMode" :idPuntoCarga="idPuntoCarga"
-            @click:crud="$refs.form.open(atencion.IdCuenta)" :title="title" :icon="icon" />
+            :idCuenta="atencion.IdCuenta" @click:crud="$refs.form.open(atencion.IdCuenta)" :title="title" :icon="icon" />
         <AtencionFilesUpload ref="form" :readMode="readMode" :loading="loading" :idPuntoCarga="idPuntoCarga"
-            @submited="$refs.list.getData(atencion.IdCuenta)" />
+            @submited="$refs.list.getData()" />
     </div>
 </template>
 

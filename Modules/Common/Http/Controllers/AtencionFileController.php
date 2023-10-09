@@ -39,8 +39,9 @@ class AtencionFileController extends Controller
         ));
     }
 
-    public function destroy($id)
+    public function destroy(AtencionFile $atencionFile)
     {
-        //
+        $atencionFile->delete();
+        return response()->json("Ok");
     }
 }

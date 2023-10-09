@@ -38,8 +38,7 @@
                                         Ver
                                     </v-list-item-title>
                                 </v-list-item>
-                                <v-list-item @click="clickCrud('delete', item, index)" v-if="!readMode"
-                                    :disabled="item.IdEstado != 1">
+                                <v-list-item @click="clickCrud('delete', item, index)" v-if="!readMode">
                                     <v-list-item-title class="error--text">
                                         <v-icon left color="error">mdi-delete</v-icon>
                                         Eliminar
@@ -64,6 +63,8 @@ export default {
         items: { type: Array, default: () => [] },
         title: { type: String, required: true },
         icon: { type: String, required: true },
+        idCuenta: {type: String/Number, required: false},
+        idPuntoCarga: {type: String/Number, required: false}
     },
     data: () => ({
         apiResource: '/common/atencion-file',
@@ -74,25 +75,35 @@ export default {
         ],
     }),
     methods: {
-        async getData(IdCuenta, IdPuntoCarga) {
+        async getData() {
             try {
                 this.loading = true
                 const params = {
-                    IdCuenta: IdCuenta,
-                    IdPuntoCarga: IdPuntoCarga,
+                    IdCuenta: this.idCuenta,
+                    IdPuntoCarga: this.idPuntoCarga,
                 }
                 const { data } = await axios.get(`${this.apiResource}`, { params })
                 this.items = data
-                this.loading = true
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.loading = false
             }
         },
-        show(item){
+        show(item) {
             let url = `${this.apiResource}/${item.id}`
             this.$refs.pdfView.openForm(url)
+        },
+        async clickCrud(event, item, index) {
+            try {
+                this.loading = true
+                const { data } = await axios.delete(`${this.apiResource}/${item.id}`);
+                this.$emit("submited");
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
         }
     },
 }

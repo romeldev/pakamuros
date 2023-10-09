@@ -2,7 +2,7 @@
     <v-row dense>
         <template v-for="(row, index) in puntosCarga">
             <v-col cols="12" sm="6" :key="index">
-                <ResultadosList :atencion="atencion" :items="atencion.Files" :idPuntoCarga="row.id" :title="row.title"
+                <Resultados :atencion="atencion" :items="atencion.Files" :idPuntoCarga="row.id" :title="row.title"
                     :icon="row.icon" />
             </v-col>
         </template>
@@ -11,12 +11,10 @@
 
 <script>
 import { mapState } from 'vuex'
-import AnatomiaPatologica from '@moduleCommon/components/Resultados/AnatomiaPatologica/Index.vue'
-import Ecografia from '@moduleCommon/components/Resultados/Ecografia/Index.vue'
-import ResultadosList from '@moduleCommon/components/Resultados/Index.vue'
+import Resultados from '@moduleCommon/components/Resultados/Index.vue'
 export default {
     components: {
-        ResultadosList
+        Resultados
     },
     data: () => ({
         puntosCarga: [

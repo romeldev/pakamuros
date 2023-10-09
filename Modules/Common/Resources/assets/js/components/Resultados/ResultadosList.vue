@@ -1,6 +1,7 @@
 <template>
     <AtencionFilesList :title="title" :icon="icon" :readMode="readMode" :loading="loading" :items="itemsComputed"
-        @click:crud="$emit('click:crud', $event)" ref="list" />
+        :idCuenta="idCuenta" :idPuntoCarga="idPuntoCarga" @click:crud="$emit('click:crud', $event)" ref="list"
+        @submited="getData()" />
 </template>
 
 <script>
@@ -9,18 +10,19 @@ export default {
         readMode: { type: Boolean, default: false },
         loading: { type: Boolean, default: false },
         items: { type: Array, default: () => [] },
+        idCuenta: { type: String / Number, required: true },
         idPuntoCarga: { type: Number, required: true },
         title: { type: String, required: true },
         icon: { type: String, required: true },
     },
-    computed:{
-        itemsComputed(){
+    computed: {
+        itemsComputed() {
             return this.items.filter(x => x.IdPuntoCarga == this.idPuntoCarga)
         }
     },
     methods: {
-        getData(IdCuenta) {
-            this.$refs.list.getData(IdCuenta, this.idPuntoCarga)
+        getData() {
+            this.$refs.list.getData()
         }
     }
 }
