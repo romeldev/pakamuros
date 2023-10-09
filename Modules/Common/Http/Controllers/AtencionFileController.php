@@ -28,9 +28,11 @@ class AtencionFileController extends Controller
         return response()->json(new AtencionFileResource($record));
     }
 
-    public function show(AtencionFile $atencionFile)
+    public function show(AtencionFile $atencionFile, Request $request)
     {
-        $path = $atencionFile->getFile();
+        $user = auth()->user();
+        $fullname = $user->FullName;
+        $path = $atencionFile->getFile($fullname);
         $content = file_get_contents($path);
         unlink($path);
         return new Response($content, 200, array(

@@ -27,6 +27,19 @@ function failedJob($job, $exception)
     return DB::table('failed_jobs')->insert($data);
 }
 
+function watermark($input, $output, $watermark, $alpha=0.5)
+{
+    $bin = base_path('bin\\helper\\helper');
+
+    $comando = "{$bin} -a watermark -i $input -o $output -w ".'"'.$watermark.'"'." --alpha $alpha";
+
+    exec($comando, $salida, $resultado);
+
+    $res = $resultado===0 && isset($salida[0])? json_decode($salida[0]): null;
+
+    return $res;
+}
+
 function zipped($input, $output, $password)
 {
     $bin = base_path('bin\\zipped\\zipped');

@@ -70,12 +70,22 @@ class AtencionFile extends ModelBase
         return $remote_dir;
     }
 
-    public function getFile(){
+    public function getFile($watermark = null){
         $temp_dir = sys_get_temp_dir();
-        $temp = $temp_dir . '/' . $this->Nombre;
+        $filename = $this->uuid . '.' . $this->Extension;
+        $temp = $temp_dir . '/' . $filename;
         $ftp = new FTPSrv();
-        $path = $this->BasePath . '/' . $this->uuid . '.' . $this->Extension;
+        $path = $this->BasePath . '/' . $filename;
         $ftp->get($path, $temp);
+        if ($watermark) {
+            $temp_wm = $temp_dir . '/' ."wm-". $filename;
+            $res = watermark($temp, $temp_wm, $watermark, 0.3);
+            if($res->error){
+                throw new \Exception($res->error, 1);
+            }
+            return $temp_wm;
+        }
+
         return $temp;
     }
 }
