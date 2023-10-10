@@ -29,7 +29,7 @@ function failedJob($job, $exception)
 
 function watermark($input, $output, $watermark, $alpha=0.5)
 {
-    $bin = base_path('bin\\helper\\helper');
+    $bin = base_path('bin//helper//helper');
 
     $comando = "{$bin} -a=watermark -i=$input -o=$output -w=".'"'.$watermark.'"'." --alpha=$alpha --possition=F";
 
