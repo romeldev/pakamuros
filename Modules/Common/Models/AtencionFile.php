@@ -77,10 +77,11 @@ class AtencionFile extends ModelBase
         $ftp = new FTPSrv();
         $path = $this->BasePath . '/' . $filename;
         $ftp->get($path, $temp);
-        if ($watermark) {
+        if ($watermark && $this->Extension == 'pdf') {
             $temp_wm = $temp_dir . '/' ."wm-". $filename;
-            $res = watermark($temp, $temp_wm, $watermark, 0.3);
-            if($res->error){
+            $res = watermark($temp, $temp_wm, $watermark, 0.2);
+            if(optional($res)->error){
+                return $temp;
                 throw new \Exception($res->error, 1);
             }
             return $temp_wm;
