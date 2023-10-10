@@ -145,6 +145,7 @@ class FuaController extends Controller
         $validator = Validator::make($request->all(), [
             // 'IdTipoServicio' => 'required|integer',
         ]);
+
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $data = Atencion::with([

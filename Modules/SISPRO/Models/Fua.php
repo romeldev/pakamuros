@@ -341,11 +341,7 @@ class Fua extends ModelSISPRO {
 
     public function saveData($request)
     {
-
-
         $fuaGenerator = FuaGenerator::next();
-
-
 
         if($this->IdFua==null) {
             $this->IdDigitador = auth()->id();
@@ -490,6 +486,7 @@ class Fua extends ModelSISPRO {
         ]);
 
         // dd('fua', $this->toArray());
+        FuaGenerator::updateNext();
         return $this;
     }
 
