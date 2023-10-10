@@ -170,6 +170,7 @@
                             :error="form.errors.has('Password')"
                             :error-messages="form.errors.get('Password')"
                             :readonly="readonly"
+                            :disabled="!this.$hasRol(1)"
                         ></v-text-field>
                     </v-col>
 
@@ -408,6 +409,10 @@ export default {
             loadingMeta: false,
             loadedMeta: false,
         }
+    },
+
+    mounted() {
+        console.log(this.$hasRol('Administrador'), this.$hasRol(1))
     },
 
     computed: {

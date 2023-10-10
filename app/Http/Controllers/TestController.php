@@ -65,7 +65,7 @@ class TestController extends Controller
         ];
 
         $options = [
-            'format' => ['pdf'],
+            'format' => ['pdf', 'xls'],
             'locale' => 'en',
             'params' => $params,
             'db_connection' => JReport::conn('sigh'),
@@ -77,11 +77,9 @@ class TestController extends Controller
         $report->setInput($input);
         $report->setOutput($output);
         $report->setOptions($options);
-        $file = $report->make();
+        $report->make();
 
-        dd($file);
-
-        return JReport::response($output, $file, false);
+        return JReport::response($output.'.pdf', 'Empleados', false);
 
     }
 

@@ -53,7 +53,7 @@
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item)">
+                            <v-list-item @click="clickCrud('edit', item)" :disabled="item.IdRol===1 && $hasRol(1)==false">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
