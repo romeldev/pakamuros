@@ -8,8 +8,7 @@ use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Carbon\Carbon;
-use Modules\SIS\Models\Fua as FuaGenerator;
-use Modules\SIS\Models\InstitucionEducativa;
+use Modules\SISPRO\Models\Generador as FuaGenerator;
 use Modules\SISPRO\Models\Maestra\CategoriaEess;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
 use Modules\SISPRO\Models\Maestra\Etnia;
@@ -486,7 +485,6 @@ class Fua extends ModelSISPRO {
         ]);
 
         // dd('fua', $this->toArray());
-        FuaGenerator::updateNext();
         return $this;
     }
 
