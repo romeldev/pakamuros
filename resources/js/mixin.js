@@ -3,6 +3,16 @@ import Vue from "vue"
 const mixin = {
     methods: {
 
+
+        $hasRol(value) {
+            //verficar si value es un numero entero
+            if (Number.isInteger(value)) {
+                return this.$store.getters['GET_ROLES'].map(x => x.IdRol).includes(value)
+            }else {
+                return this.$store.getters['GET_ROLES'].map(x => x.Nombre).includes(value)
+            }
+        },
+
         $canItem(clave, accion) {
             const permisos = this.$store.getters['GET_ITEMS']
             var success = false;

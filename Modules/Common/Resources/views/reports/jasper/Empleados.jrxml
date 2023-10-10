@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Empleados" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4ca2e24c-ceeb-4396-889d-16874503bb18">
+	<property name="ireport.zoom" value="1.1000000000000005"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="LOGO_HOSPITAL" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select
+concat(Empleados.ApellidoPaterno, ' ', Empleados.ApellidoPaterno) as Apellidos,
+Empleados.Nombres,
+TiposDocIdentidad.Descripcion as TipoDocumento,
+Empleados.DNI as NroDocumento,
+TiposCondicionTrabajo.Descripcion as CondicionTrabajo,
+TiposEmpleado.Descripcion as TipoEmpleado,
+Medicos.Colegiatura,
+Medicos.Rne,
+Empleados.EsActivo
+from Empleados
+left join TiposDocIdentidad on TiposDocIdentidad.IdDocIdentidad = Empleados.IdTipoDocumento
+left join TiposCondicionTrabajo on TiposCondicionTrabajo.IdCondicionTrabajo = Empleados.IdCondicionTrabajo
+left join TiposEmpleado on TiposEmpleado.IdTipoEmpleado = Empleados.IdTipoEmpleado
+left join Medicos on Medicos.IdEmpleado = Empleados.IdEmpleado]]>
+	</queryString>
+	<field name="Apellidos" class="java.lang.String"/>
+	<field name="Nombres" class="java.lang.String"/>
+	<field name="TipoDocumento" class="java.lang.String"/>
+	<field name="NroDocumento" class="java.lang.String"/>
+	<field name="CondicionTrabajo" class="java.lang.String"/>
+	<field name="TipoEmpleado" class="java.lang.String"/>
+	<field name="Colegiatura" class="java.lang.String"/>
+	<field name="Rne" class="java.lang.String"/>
+	<field name="EsActivo" class="java.lang.Boolean"/>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="232" y="22" width="339" height="34" uuid="8174f92c-9b51-44c9-849a-083cb7b8dbfe"/>
+				<textElement textAlignment="Center">
+					<font size="24" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE EMPLEADOS]]></text>
+			</staticText>
+			<image hAlign="Center">
+				<reportElement x="0" y="0" width="162" height="69" uuid="aa4c5b82-d694-4ab0-95f5-7bb1d85a7aab"/>
+				<imageExpression><![CDATA[$P{LOGO_HOSPITAL}]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="20" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="142" height="20" forecolor="#FFFFFF" backcolor="#00177C" uuid="5fc2632e-b9cd-4c35-a7e3-af424c25c0e4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Apellidos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="142" y="0" width="116" height="20" forecolor="#FFFFFF" backcolor="#00177C" uuid="aa38a668-1710-435f-bb20-2461c30d8dd6"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nombres]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="258" y="0" width="63" height="20" forecolor="#FFFFFF" backcolor="#00177C" uuid="2479ae7f-e394-4b4d-96a7-887fe58fc6ae"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tipo.Doc]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="321" y="0" width="62" height="20" forecolor="#FFFFFF" backcolor="#00177C" uuid="b044647e-d1da-437e-aa04-14987e5a5e5f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Documento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="383" y="0" width="113" height="20" forecolor="#FFFFFF" backcolor="#00177C" uuid="a90bddab-5d6b-4798-9ef8-5ffd79bdb69c"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Condicion Trabajo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="496" y="0" width="152" height="20" forecolor="#FFFFFF" backcolor="#00177C" uuid="d8b9c778-cd33-440a-8a9f-0d10526951e0"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[TipoEmpleado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="648" y="0" width="60" height="20" forecolor="#FFFFFF" backcolor="#00177C" uuid="b3ad4d20-56bf-4ab6-8b3a-eceb0da81fdf"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Colegiatura]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="708" y="0" width="60" height="20" forecolor="#FFFFFF" backcolor="#00177C" uuid="604566c9-5d91-4d77-81b9-df15998cf8cd"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Rne]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="768" y="0" width="33" height="20" forecolor="#FFFFFF" backcolor="#00177C" uuid="9af54572-4ed8-4b48-959d-3ab7da9657d4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Activo]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="142" height="20" uuid="fafcdcbc-99f7-4001-a002-873a73987545"/>
+				<textFieldExpression><![CDATA[$F{Apellidos}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="142" y="0" width="116" height="20" uuid="8292a443-8a62-4f99-95c5-b8c346b2a95c"/>
+				<textFieldExpression><![CDATA[$F{Nombres}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="258" y="0" width="63" height="20" uuid="999f66fe-435d-442b-b780-50098aff2382"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{TipoDocumento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="321" y="0" width="62" height="20" uuid="654f9627-ac71-4da8-a76a-bdd0c06e3e1c"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{NroDocumento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="383" y="0" width="113" height="20" uuid="c7f13b50-91bc-4920-9c91-56f1f9278e77"/>
+				<textFieldExpression><![CDATA[$F{CondicionTrabajo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="496" y="0" width="152" height="20" uuid="819f81d4-604c-460b-9ff5-6de4d20a94e3"/>
+				<textFieldExpression><![CDATA[$F{TipoEmpleado}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="648" y="0" width="60" height="20" uuid="4e6667a5-bc0b-466c-8b84-d461f20a6029"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{Colegiatura}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="708" y="0" width="60" height="20" uuid="d68516f3-d057-4e71-ad76-455c05f88178"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{Rne}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="768" y="0" width="33" height="20" uuid="79702fdb-d3d6-4f7b-af50-61c21b6e26e0"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{EsActivo}== true? "SI": "NO"]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="23" splitType="Stretch">
+			<textField>
+				<reportElement x="702" y="3" width="100" height="20" uuid="a50419cd-2813-482b-844b-bfd972bb5c84"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}+"/"+$V{COLUMN_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>
