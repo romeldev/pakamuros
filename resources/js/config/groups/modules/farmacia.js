@@ -1,5 +1,5 @@
 export default {
-    icon: "img-farmacia",
+    icon: "gif-adn",
     clave: "SG",
     title: "Farmacia",
     items: [
