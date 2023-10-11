@@ -3,17 +3,18 @@
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" filter>
                 <template #body.append>
-                    <v-col cols="12" md="2">
-                        <v-autocomplete  label="FARMACIA" :items="almacenes" v-model="form.almacenId" hide-details dense outlined
-                            clearable></v-autocomplete>
+                    <v-col md="2">
+                        <v-autocomplete label="FARMACIA" :items="almacenes" v-model="form.almacenId" hide-details dense
+                            outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
                         <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
                             <template v-slot:activator>
                                 <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
                                     append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                                    @click:append="$refs.pacienteMenu.openEvent()"
-                                    @click:clear="clearPaciente"></v-text-field>
+                                    @click:append="$refs.pacienteMenu.openEvent()" @click:clear="clearPaciente"
+                                    @change="getData()" @keydown.enter="getData()">
+                                </v-text-field>
                             </template>
                         </SearchPacienteMenu>
                     </v-col>
