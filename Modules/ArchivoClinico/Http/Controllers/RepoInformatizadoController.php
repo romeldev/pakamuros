@@ -17,7 +17,13 @@ class RepoInformatizadoController extends Controller
     function index(Request $request)
     {
         $query = Atencion::select('Atenciones.*')
-            ->with(['facturacionCuentasAtencion', 'servicio', 'medico.empleado', 'fuenteFinanciamiento_sgh', 'paciente'])
+            ->with([
+                'facturacionCuentasAtencion',
+                'servicio',
+                'medico.empleado',
+                'fuenteFinanciamiento_sgh',
+                'paciente'
+            ])
             ->whereHas('facturacionCuentasAtencion', function ($query) {
                 $query->where('IdEstado', '!=', 9);
             })
@@ -29,6 +35,9 @@ class RepoInformatizadoController extends Controller
 
         isset($request->hc) && $query->where('PAC.NroHistoriaClinica', $request->hc);
         isset($request->idCuenta) && $query->where('IdCuentaAtencion', $request->idCuenta);
+        isset($request->medicoId) && $query->where('IdMedicoIngreso', $request->medicoId);
+        isset($request->servicioId) && $query->where('IdServicioIngreso', $request->servicioId);
+        isset($request->especialidadId) && $query->where('IdEspecialidadMedico', $request->especialidadId);
 
         $records = $query->paginate();
         // return $records;

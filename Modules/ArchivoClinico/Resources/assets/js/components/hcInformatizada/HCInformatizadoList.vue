@@ -9,14 +9,29 @@
                             <template v-slot:activator>
                                 <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
                                     append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                                    @click:append="$refs.pacienteMenu.openEvent()"
-                                    @click:clear="clearPaciente"></v-text-field>
+                                    @click:append="$refs.pacienteMenu.openEvent()" @click:clear="clearPaciente"
+                                    @keydown.enter="getData()"></v-text-field>
                             </template>
                         </SearchPacienteMenu>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-autocomplete dense hide-details v-model="form.medicoId" label="MEDICO" outlined :items="medicos"
+                            item-value="IdMedico" clearable @change="getData()" @keydown.enter="getData()">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-autocomplete dense hide-details v-model="form.especialidadId" label="ESPECIALIDAD" outlined
+                            :items="especialidades" clearable @change="getData()" @keydown.enter="getData()">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-autocomplete dense hide-details v-model="form.servicioId" label="SERVICIO" outlined
+                            :items="servicios" clearable @change="getData()" @keydown.enter="getData()">
+                        </v-autocomplete>
                     </v-col>
                     <v-spacer></v-spacer>
                 </template>
@@ -37,6 +52,7 @@
 </template>
 
 <script>
+import { mapState } from "vuex";
 export default {
     props: {
         apiUrl: {
@@ -49,6 +65,9 @@ export default {
         form: new Form({
             hc: null,
             idCuenta: null,
+            medicoId: null,
+            especialidadId: null,
+            servicioId: null,
         }),
         headers: [
             { text: '#HC', value: 'HC' },
@@ -57,10 +76,17 @@ export default {
             { text: 'MedicoIngreso', value: 'MedicoIngreso' },
             { text: 'ServicioIngreso', value: 'ServicioIngreso' },
             { text: 'Especialidad', value: 'Especialidad' },
-            { text: 'F.Ingreso', value: 'FechaIngreso'},
+            { text: 'F.Ingreso', value: 'FechaIngreso' },
             { text: '', value: 'actions', sortable: false, "width": "5rem" },
         ],
     }),
+    computed: {
+        ...mapState({
+            medicos: state => state.repo.maestras.medicos,
+            especialidades: state => state.repo.maestras.especialidades,
+            servicios: state => state.repo.maestras.servicios,
+        }),
+    },
     methods: {
         clearPaciente() {
         },
