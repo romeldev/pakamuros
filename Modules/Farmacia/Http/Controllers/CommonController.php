@@ -25,7 +25,7 @@ class CommonController extends Controller
     public function getMaestras(Request $request)
     {
         $meta = [];
-        $meta['almacenes'] = FarmAlmacen::get();
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1],['idTipoLocales', 'F']])->DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::get();
         $meta['prescriptores'] = [];
         $meta['tiposRecetas'] = [];

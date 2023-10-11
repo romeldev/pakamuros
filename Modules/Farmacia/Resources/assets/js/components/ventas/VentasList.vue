@@ -4,6 +4,10 @@
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" filter>
                 <template #body.append>
                     <v-col md="2">
+                        <v-autocomplete  label="FARMACIA" :items="almacenes" v-model="form.almacenId" hide-details dense outlined
+                            clearable></v-autocomplete>
+                    </v-col>
+                    <v-col md="2">
                         <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
                             <template v-slot:activator>
                                 <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
@@ -15,6 +19,10 @@
                     </v-col>
                     <v-col md="2">
                         <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col md="2">
+                        <v-text-field label="N°DOCUMENTO" v-model="form.docNumero" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col md="2">
@@ -35,8 +43,7 @@
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch :filters="form">
                 <template #actions="{ item }">
                     <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
-                    <v-btn fab x-small outlined color="success" title="Visualizar"
-                        :to="{ name: `archivo.informatizado.index`, params: { id: item.Cuenta } }">
+                    <v-btn fab x-small outlined color="success" title="Visualizar">
                         <v-icon x-small color="success"> mdi-eye </v-icon>
                     </v-btn>
                 </template>
@@ -62,6 +69,7 @@ export default {
             hc: null,
             almacenId: null,
             idCuenta: null,
+            docNumero: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
@@ -79,6 +87,11 @@ export default {
             { text: '', value: 'actions', sortable: false, "width": "5rem" },
         ],
     }),
+    computed: {
+        ...mapState({
+            almacenes: state => state.farmacia.config.almacenes,
+        }),
+    },
     created() {
         this.getMaestras();
     },
