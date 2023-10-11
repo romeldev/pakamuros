@@ -9,6 +9,12 @@
                 Nuevo
             </v-btn>
 
+            <v-btn icon color="error" @click="showTutoFarmacia()" class="ml-3">
+                <v-icon>mdi-youtube</v-icon>
+            </v-btn>
+
+
+
             <v-spacer></v-spacer>
 
             <div width="300px">
@@ -104,11 +110,18 @@
                 </template>
             </v-data-table>
         </v-card-text>
+
+        <IframeVideo ref="IframeVideo" />
     </v-card>
 </template>
 
 <script>
+import IframeVideo from './IframeVideo.vue'
+
 export default {
+    components: {
+        IframeVideo,
+    },
 
     data() {
         return {
@@ -144,14 +157,23 @@ export default {
     },
 
     mounted() {
+
+
         if(this.$route.query.IdCuenta) {
             this.form.IdCuenta = this.$route.query.IdCuenta
         }
-
         this.getData()
     },
 
     methods: {
+        showTutoFarmacia() {
+            // const url = 'https://www.youtube.com/embed/QXridEKmQ8k?si=W3zbzrSp8wKwLj6N'
+            // const url = 'https://drive.google.com/file/d/1raqowscK4SmUAWBuYQrMdL2TSUQfgM9X/view'
+            const url = 'https://drive.google.com/file/d/1raqowscK4SmUAWBuYQrMdL2TSUQfgM9X/preview'
+
+            this.$refs.IframeVideo.open({ url: url, title: 'Actualizar despacho de farmacia'});
+        },
+
         clickCrud(action='create', item=null, index=null) {
             this.$emit('click:crud', { action, item, index })
         },

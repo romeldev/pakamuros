@@ -46,6 +46,7 @@ use App\SIGH\Models\Maestra\Etnia;
 use App\System;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Hash;
+use Modules\Common\Models\Identidad;
 use Modules\Common\Models\Rol;
 use Modules\SIS\Models\FuaAtencion;
 use Modules\SISPRO\Models\Generador;
@@ -56,7 +57,13 @@ class TestController extends Controller
 {
 
 
-    public function index(Request $request)
+    public function index(Request $request){
+        $data = Identidad::findReniec('72918104');
+
+        dd($data);
+    }
+
+    public function testRecetaJasper(Request $request)
     {
 
         $receta = RecetaFarm::with([
