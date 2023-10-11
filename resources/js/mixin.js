@@ -59,10 +59,25 @@ const mixin = {
             }
         },
 
+        $isImgIcon(value) {
+            let parts = value.split('-');
+            if(parts.length && parts[0]=='img') {
+                return true;
+            }else {
+                return false;
+            }
+        },
+
         $imgIcon(value) {
             let parts = value.split('-');
             if(parts.length>1) parts.shift();
             return `/img/icon/${parts.join('-')}.png`
+        },
+
+        $gifIcon(value) {
+            let parts = value.split('-');
+            if(parts.length>1) parts.shift();
+            return `/img/icon/${parts.join('-')}.gif`
         },
 
         async $play(value='default') {
