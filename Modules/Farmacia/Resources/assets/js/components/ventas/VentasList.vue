@@ -3,11 +3,11 @@
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" filter>
                 <template #body.append>
-                    <v-col md="2">
+                    <v-col cols="12" md="2">
                         <v-autocomplete  label="FARMACIA" :items="almacenes" v-model="form.almacenId" hide-details dense outlined
                             clearable></v-autocomplete>
                     </v-col>
-                    <v-col md="2">
+                    <v-col cols="12" md="2">
                         <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
                             <template v-slot:activator>
                                 <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
@@ -17,20 +17,20 @@
                             </template>
                         </SearchPacienteMenu>
                     </v-col>
-                    <v-col md="2">
+                    <v-col cols="12" md="2">
                         <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col md="2">
+                    <v-col cols="12" md="2">
                         <v-text-field label="N°DOCUMENTO" v-model="form.docNumero" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col md="2">
+                    <v-col cols="12" md="2">
                         <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col md="2">
+                    <v-col cols="12" md="2">
                         <v-text-field label="FECHA FINAL" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
