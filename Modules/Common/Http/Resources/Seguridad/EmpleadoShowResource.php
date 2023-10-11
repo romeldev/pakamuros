@@ -25,6 +25,7 @@ class EmpleadoShowResource extends JsonResource
             'IdTipoEmpleado' => $this->IdTipoEmpleado,
             'IdCondicionTrabajo' => $this->IdCondicionTrabajo,
             'IdTipoDestacado' => $this->idTipoDestacado,
+            'EsActivo' => $this->esActivo,
 
             'FechaNacimiento' => $this->FechaNacimiento,
             'Correo' => $this->correo,

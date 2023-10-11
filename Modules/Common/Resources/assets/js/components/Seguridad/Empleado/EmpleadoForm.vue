@@ -184,7 +184,7 @@
                                 <v-tab>Roles</v-tab>
                                 <v-tab>Cargos</v-tab>
                                 <v-tab>Lugares.T</v-tab>
-                                <v-tab>Medico</v-tab>
+                                <v-tab>Prof.Salud</v-tab>
                             </v-tabs>
 
                             <v-tabs-items v-model="tab">
@@ -219,12 +219,13 @@
                                                 <!-- EsMedico -->
                                                 <v-col cols="12">
                                                     <v-switch dense outlined inset
-                                                        label="Es medico"
+                                                        label="Profesional de la salud"
                                                         v-model="form.EsMedico"
                                                         hide-details="auto"
                                                         :error="form.errors.has('EsMedico')"
                                                         :error-messages="form.errors.get('EsMedico')"
                                                         :readonly="readonly"
+                                                        :disabled="form.Medico.IdMedico"
                                                     ></v-switch>
                                                 </v-col>
                                             </v-row>
@@ -305,6 +306,15 @@
             </v-card-text>
 
             <v-card-actions>
+
+                <v-switch dense
+                    color="success"
+                    class="ml-3"
+                    v-model="form.EsActivo"
+                    inset
+                    label="Habilitado"
+                ></v-switch>
+
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
@@ -324,7 +334,7 @@
                     :loading="saving"
                     :disabled="loading"
                     v-if="action=='delete'"
-                >Eliminar</v-btn>
+                >Anular</v-btn>
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -431,6 +441,7 @@ export default {
             if(!this.loadedMeta) this.getMeta()
 
             if(action!='create'){
+                this.form.EsActivo = false
                 this.getItem(item.IdEmpleado)
             }
 

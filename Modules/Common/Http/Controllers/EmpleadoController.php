@@ -73,11 +73,11 @@ class EmpleadoController extends Controller
         return new EmpleadoShowResource($empleado);
     }
 
-    public function destroy(Empleado $empleado)
+    public function destroy(Request $request, Empleado $empleado)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $deleted = $empleado->deleteData();
+            $deleted = $empleado->deleteData($request);
             // return response()->json(['deleted' => $deleted]);
             DB::connection('sigh')->commit();
             return response()->json(['deleted' => $deleted]);

@@ -75,6 +75,10 @@
                 hide-default-footer
                 :loading="loading"
             >
+                <template v-slot:[`item.Activo`]="{ item }" >
+                    <v-icon small v-if="item.Activo" color="success">mdi-check</v-icon>
+                    <v-icon small v-else color="error">mdi-cancel</v-icon>
+                </template>
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -85,7 +89,7 @@
                                  <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list>
+                        <v-list class="py-0">
                             <v-list-item @click="clickCrud('show', item)">
                                 <v-list-item-title>
                                     <v-icon left>mdi-eye</v-icon>
@@ -98,12 +102,18 @@
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item)" v-if="item.IdRol!==1">
+                            <!-- <v-list-item @click="clickCrud('delete', item)" v-if="item.IdRol!==1">
                                 <v-list-item-title>
-                                    <v-icon left>mdi-delete</v-icon>
-                                    Eliminar
+                                    <v-icon left>mdi-cancel</v-icon>
+                                    Suspender
                                 </v-list-item-title>
                             </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item)" v-if="item.IdRol!==1">
+                                <v-list-item-title>
+                                    <v-icon left>mdi-cancel</v-icon>
+                                    Habilitar
+                                </v-list-item-title>
+                            </v-list-item> -->
                         </v-list>
                     </v-menu>
                 </template>
@@ -157,6 +167,7 @@ export default {
                 { text: 'Nombre', value: 'ApellidosNombres' },
                 { text: 'Tipo Empleado', value: 'TipoEmpleado' },
                 { text: 'Condición Trabajo', value: 'CondicionTrabajo' },
+                { text: 'Activo', value: 'Activo', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 

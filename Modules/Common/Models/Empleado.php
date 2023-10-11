@@ -167,6 +167,7 @@ class Empleado extends ModelSIGH
         $this->correo = $request->Correo;
         $this->telefono = $request->Telefono;
         $this->Usuario = $request->Usuario;
+        $this->esActivo = $request->EsActivo;
 
         // Configurar password
         if($isNew){
@@ -196,16 +197,19 @@ class Empleado extends ModelSIGH
         return $this;
     }
 
-    public function deleteData()
+    public function deleteData($request)
     {
-        $this->Roles()->detach();
-        $this->Cargos()->detach();
-        $this->LugaresTrabajo()->delete();
+        // $this->Roles()->detach();
+        // $this->Cargos()->detach();
+        // $this->LugaresTrabajo()->delete();
 
-        $this->Medico->Especialidades2()->detach();
-        $this->Medico()->delete();
-        $this->delete();
-        return true;
+        // $this->Medico->Especialidades2()->detach();
+        // $this->Medico()->delete();
+        // $this->delete();
+        // return true;
+
+        $this->esActivo = false;
+        $this->save();
     }
 
     public function saveRoles($data)
