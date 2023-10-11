@@ -47,6 +47,7 @@
 
 <script>
 import moment from 'moment';
+import { mapState, mapActions } from "vuex";
 export default {
     props: {
         apiUrl: {
@@ -78,7 +79,13 @@ export default {
             { text: '', value: 'actions', sortable: false, "width": "5rem" },
         ],
     }),
+    created() {
+        this.getMaestras();
+    },
     methods: {
+        ...mapActions({
+            getMaestras: "farmacia/config/FETCH_MAESTRAS",
+        }),
         clearPaciente() {
             this.form.hc = null;
         },
