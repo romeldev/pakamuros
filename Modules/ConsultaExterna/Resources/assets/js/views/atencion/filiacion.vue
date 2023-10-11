@@ -46,7 +46,8 @@ export default {
 
     methods: {
         generateHojaAtencion() {
-            window.open(`/externa/atenciones/${this.atencion.IdAtencion}/hoja-atencion`, '_blank')
+            // window.open(`/externa/atenciones/${this.atencion.IdAtencion}/hoja-atencion`, '_blank')
+            window.open(`/externa/reportes/${this.atencion.IdAtencion}/formato`, '_blank')
         },
 
         openFua() {
