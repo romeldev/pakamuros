@@ -190,7 +190,7 @@ class OrdenLaboratorio extends Model
         $key = "OL.codigo.edicion.$id_empl";
         $cdg =   Cache::rememberForever($key, function () use ($id_empl) {
             $emp = User::find($id_empl);
-            return $emp->abreviatura_formal . "-" . $emp->IdEmpleado;
+            return optional($emp)->abreviatura_formal . "-" . optional($emp)->IdEmpleado;
         });
 
         return $cdg;

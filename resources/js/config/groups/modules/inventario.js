@@ -11,7 +11,7 @@ export default {
         },
         {
             icon: "mdi-database-import",
-            title: "Migracion SIGA",
+            title: "Migración SIGA",
             to: { name: "invent.migracion" },
             clave: "INVGENALM",
         },

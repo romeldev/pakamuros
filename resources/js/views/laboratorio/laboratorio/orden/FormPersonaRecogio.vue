@@ -175,7 +175,7 @@ export default {
     paciente: null,
     searchP: null,
     descriptionLimit: 40,
-    rules: [(v) => (v && v.length >= 8) || "Debe tener 8 digitos como minimo"],
+    rules: [(v) => (v && v.length >= 8) || "Debe tener 8 dígitos como mínimo"],
     personalSelected: null,
     errors: null,
     recogieron: [],

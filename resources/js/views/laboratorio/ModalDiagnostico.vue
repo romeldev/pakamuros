@@ -3,7 +3,7 @@
     <v-dialog v-model="showModal" persistent max-width="800px">
       <v-card>
         <v-card-title>
-          Diagnosticos encontrado en base a :
+          Diagnósticos encontrado en base a :
           <strong>{{ ` ${searchParam.toUpperCase()}` }}</strong>
         </v-card-title>
         <v-card-text class="pb-0">
@@ -11,7 +11,7 @@
             :headers="headers"
             :items="diagnosticos"
             :loading="loading"
-            loading-text="Consultando diagnosticos..."
+            loading-text="Consultando diagnósticos..."
             class="elevation-1"
             disable-pagination
             :hide-default-footer="true"
@@ -80,8 +80,8 @@ export default {
         sortable: false,
         value: "IdDiagnostico",
       },
-      { text: "Descripcion", value: "Descripcion" },
-      { text: "Codigo CIE 10", value: "CodigoCIE10" },
+      { text: "Descripción", value: "Descripcion" },
+      { text: "Código CIE 10", value: "CodigoCIE10" },
       { text: "", value: "actions", sortable: false },
     ];
   },

@@ -11,14 +11,3 @@
 |
 */
 
-Route::prefix('sis')->group(function() {
-    Route::get('/', 'SISController@index');
-
-    Route::get('common', 'CommonController@index');
-
-    Route::get('fua-atencion/{IdCuenta}', 'FuaAtencionController@atencion');
-
-    // Route::put('fua-atencion', 'FuaAtencionController@generate');
-    Route::post('fua-atenciones', 'FuaAtencionController@store');
-
-});

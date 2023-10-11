@@ -60,11 +60,39 @@
             }
         }
     </style>
+
+    <script>
+
+        function detectOrientation() {
+
+            var backgroundImage = document.getElementById('background-image');
+
+            if (typeof window.orientation !== 'undefined') {
+                // Orientación disponible
+                if (Math.abs(window.orientation) === 90) {
+                    // Dispositivo en modo horizontal
+                    // alert('Modo horizontal');
+                    backgroundImage.src = "{{ asset('img/background.jpg') }}";
+                } else {
+                    // Dispositivo en modo vertical
+                    // alert('Modo vertical');
+                    backgroundImage.src = "{{ asset('img/background_verical.jpg') }}";
+                }
+            } else {
+                // Orientación no disponible
+                backgroundImage.src = "{{ asset('img/background.jpg') }}";
+            }
+        }
+
+        // Ejecutar la función cuando se carga la página y cuando cambia la orientación del dispositivo
+        window.addEventListener('DOMContentLoaded', detectOrientation);
+        window.addEventListener('orientationchange', detectOrientation);
+    </script>
 </head>
 
 <body>
     <div id="app" class="bk_container">
-        <img class="bk-img" src="{{ asset('img/background.jpg') }}" alt="background" width="100vw" height="100vh">
+        <img id="background-image" class="bk-img" src="{{ asset('img/background.jpg') }}" alt="background" width="100vw" height="100vh">
         <div class="bk_center">
             <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
                 <div class="container">

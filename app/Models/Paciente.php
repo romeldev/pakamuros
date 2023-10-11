@@ -62,6 +62,25 @@ class Paciente extends Model
         ]));
     }
 
+    public function getEtapaVidaAttribute(){
+        $edad = $this->Edad;
+        if($edad->IdTipoEdad == 1){
+            if($edad->Edad >= 60){
+                return 'ADULTO MAYOR';
+            }else{
+                return 'ADULTO';
+            }
+        }else if($edad->IdTipoEdad == 2){
+            if($edad->Edad >= 12){
+                return 'ADOLESCENTE';
+            }else{
+                return 'NIÑO';
+            }
+        }else{
+            return 'NEONATO';
+        }
+    }
+
 
     public function getEdadTextAttribute()
     {

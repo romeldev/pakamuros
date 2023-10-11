@@ -97,7 +97,7 @@ export default {
 
         emitResults(data){
             const {atencion, paciente, triaje } = data
-            if(triaje) {
+            if(triaje && triaje.TriajeEdad) {
                 this.$toast('warning', 'Ya se registro el triaje para esta cuenta')
                 return
             }

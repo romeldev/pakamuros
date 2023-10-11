@@ -101,8 +101,27 @@ class RecetaFarmController extends Controller
     public function prescripcion(RecetaFarm $recetaFarm)
     {
         $receta = $recetaFarm;
-        $view = view('emergencia::reports.recetaFarm.index', compact('receta'))->render();
+        $view = view('common::reports.receta.medicamentos', compact('receta'));
         // return $view;
+
+        $pdf = \SnappyPDF::loadHTML($view);
+
+        $pdf->setOptions([
+            'margin-top' => 5,
+            'margin-left' => 5,
+            'margin-right' => 5,
+        ]);
+        // $pdf = \App::make('snappy.pdf.wrapper');
+        // $pdf->loadHTML($view);
+        return $pdf->inline();
+
+    }
+
+    public function prescripcionOld2(RecetaFarm $recetaFarm)
+    {
+        $receta = $recetaFarm;
+        $view = view('emergencia::reports.recetaFarm.index', compact('receta'))->render();
+        return $view;
 
         $pdf = \SnappyPDF::loadHTML($view);
 

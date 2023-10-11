@@ -34,11 +34,6 @@ class TransferenciaRequest extends FormRequest
             'FechaHoraRecepcion' => ['required', 'date_format:Y-m-d\TH:i', "before_or_equal:now" ],
         ];
 
-
-        //validar sexo y edad en el servicio
-
-        //validar que la fecha transferencia sea mayor a la ultima ocupacion
-
         return $rules;
     }
 

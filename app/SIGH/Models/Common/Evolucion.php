@@ -55,7 +55,6 @@ class Evolucion extends ModelBase {
         'IdMedico' => 'integer',
         'Fecha' => 'datetime',
         'Secuencia' => 'integer',
-        'Prescripcion' => 'array',
         'IdSignoVital' => 'integer',
     ];
 
@@ -133,11 +132,6 @@ class Evolucion extends ModelBase {
     public function evolucionRecetasServ()
     {
         return $this->hasMany(RecetaServ::class, 'IdEvolucion', 'IdEvolucion');
-    }
-
-    public function evolucionPrescripciones()
-    {
-        return $this->hasMany(EvolucionPrescripcion::class, 'IdEvolucion', 'IdEvolucion');
     }
 
     public function evolucionDietas()
@@ -334,9 +328,6 @@ class Evolucion extends ModelBase {
 
         // ELIMINAR DIAGNOSTICOS
         $deletes = $this->evolucionDiagnosticos()->delete();
-
-        // ELIMINAR PRESCRIPCIONES
-        $deletes = $this->evolucionPrescripciones()->delete();
 
         // ELIMINAR DIETAS
         $deletes = $this->evolucionDietas()->delete();

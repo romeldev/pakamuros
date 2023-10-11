@@ -1,8 +1,8 @@
 <template>
     <div>
         <ResourceList ref="ResourceList"
-            @click:crud="$refs.ResourceForm.open($event)"
-            @click:triaje-crud="$refs.TriajeForm.open($event)"
+            @click:crud="$refs.SesionEjecutar.open($event)"
+            @click:triaje-crud="$refs.SesionTriaje.open($event)"
             :IdOrdenTerapia="IdOrdenTerapia"
             :items="items"
             :loading="loading"
@@ -10,11 +10,12 @@
             :loadedOrder="loadedOrder"
         />
 
-        <ResourceForm ref="ResourceForm"
+        <SesionEjecutar ref="SesionEjecutar"
             @submited="$refs.ResourceList.updateItem($event)"
+            :estados="estados"
         />
 
-        <TriajeForm ref="TriajeForm"
+        <SesionTriaje ref="SesionTriaje"
             @submited="$refs.ResourceList.updateItem($event)"
             :Paciente="Paciente"
         />
@@ -23,15 +24,15 @@
 
 <script>
 
-import ResourceForm from './SesionForm.vue'
+import SesionEjecutar from './SesionEjecutar.vue'
 import ResourceList from './SesionList.vue'
-import TriajeForm from './TriajeForm.vue'
+import SesionTriaje from './SesionTriaje.vue'
 
 export default {
     components: {
-        ResourceForm,
+        SesionEjecutar,
         ResourceList,
-        TriajeForm,
+        SesionTriaje,
     },
 
     props: {
@@ -40,6 +41,7 @@ export default {
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
         loadedOrder: { type: Boolean, default: false },
+        estados: { type: Array, default: () => [] },
     }
 }
 </script>

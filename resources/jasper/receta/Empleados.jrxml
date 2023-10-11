@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Empleados" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4ca2e24c-ceeb-4396-889d-16874503bb18">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="LOGO_HOSPITAL" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select
+concat(Empleados.ApellidoPaterno, ' ', Empleados.ApellidoPaterno) as Apellidos,
+Empleados.Nombres,
+TiposDocIdentidad.Descripcion as TipoDocumento,
+Empleados.DNI as NroDocumento,
+TiposCondicionTrabajo.Descripcion as CondicionTrabajo,
+TiposEmpleado.Descripcion as TipoEmpleado,
+Medicos.Colegiatura,
+Medicos.Rne,
+Empleados.EsActivo
+from Empleados
+left join TiposDocIdentidad on TiposDocIdentidad.IdDocIdentidad = Empleados.IdTipoDocumento
+left join TiposCondicionTrabajo on TiposCondicionTrabajo.IdCondicionTrabajo = Empleados.IdCondicionTrabajo
+left join TiposEmpleado on TiposEmpleado.IdTipoEmpleado = Empleados.IdTipoEmpleado
+left join Medicos on Medicos.IdEmpleado = Empleados.IdEmpleado]]>
+	</queryString>
+	<field name="Apellidos" class="java.lang.String"/>
+	<field name="Nombres" class="java.lang.String"/>
+	<field name="TipoDocumento" class="java.lang.String"/>
+	<field name="NroDocumento" class="java.lang.String"/>
+	<field name="CondicionTrabajo" class="java.lang.String"/>
+	<field name="TipoEmpleado" class="java.lang.String"/>
+	<field name="Colegiatura" class="java.lang.String"/>
+	<field name="Rne" class="java.lang.String"/>
+	<field name="EsActivo" class="java.lang.Boolean"/>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="126" y="28" width="274" height="20" uuid="8174f92c-9b51-44c9-849a-083cb7b8dbfe"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE EMPLEADOS]]></text>
+			</staticText>
+			<image hAlign="Center">
+				<reportElement x="463" y="0" width="92" height="59" uuid="aa4c5b82-d694-4ab0-95f5-7bb1d85a7aab"/>
+				<imageExpression><![CDATA["C:\\Users\\ADMINISTRADOR\\Pictures\\ssh.png"]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="126" y="59" width="274" height="20" uuid="ab97017e-293c-4a36-9dbb-61baa4d15f4f"/>
+				<textFieldExpression><![CDATA[$P{LOGO_HOSPITAL}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="23" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="100" height="20" uuid="5fc2632e-b9cd-4c35-a7e3-af424c25c0e4"/>
+				<text><![CDATA[Apellidos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="100" y="0" width="100" height="20" uuid="aa38a668-1710-435f-bb20-2461c30d8dd6"/>
+				<text><![CDATA[Nombres]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="200" y="0" width="100" height="20" uuid="2479ae7f-e394-4b4d-96a7-887fe58fc6ae"/>
+				<text><![CDATA[TipoDocumento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="300" y="0" width="100" height="20" uuid="b044647e-d1da-437e-aa04-14987e5a5e5f"/>
+				<text><![CDATA[NroDocumento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="0" width="100" height="20" uuid="a90bddab-5d6b-4798-9ef8-5ffd79bdb69c"/>
+				<text><![CDATA[CondicionTrabajo]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="24" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="100" height="20" uuid="fafcdcbc-99f7-4001-a002-873a73987545"/>
+				<textFieldExpression><![CDATA[$F{Apellidos}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="100" y="0" width="100" height="20" uuid="8292a443-8a62-4f99-95c5-b8c346b2a95c"/>
+				<textFieldExpression><![CDATA[$F{Nombres}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="200" y="0" width="100" height="20" uuid="999f66fe-435d-442b-b780-50098aff2382"/>
+				<textFieldExpression><![CDATA[$F{TipoDocumento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="300" y="0" width="100" height="20" uuid="654f9627-ac71-4da8-a76a-bdd0c06e3e1c"/>
+				<textFieldExpression><![CDATA[$F{NroDocumento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="400" y="0" width="100" height="20" uuid="c7f13b50-91bc-4920-9c91-56f1f9278e77"/>
+				<textFieldExpression><![CDATA[$F{CondicionTrabajo}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+</jasperReport>

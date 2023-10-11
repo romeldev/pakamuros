@@ -1,5 +1,6 @@
 <template>
     <v-card outlined>
+        <!-- <pre>{{_props }}</pre> -->
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
@@ -30,6 +31,15 @@
                     >{{item.EstadoItem.text}}</v-chip>
                 </template>
 
+                <template v-slot:[`item.EspecialidadSolicitada`]="{ item }" >
+                    {{ item.EspecialidadSolicitada }}
+                    <v-chip outlined color="orange" class="ml-3" small
+                        :class="{'heartbeat-chip': item.Estado==1}"
+                        v-if="item.IdInterconsulta==IdIterconsultaResponder"
+                        @click="$emit('click:responder', item)"
+                    >Responder</v-chip>
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -44,21 +54,18 @@
                             <v-list-item @click="clickCrud('show', item, index )">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="item.Estado==1 && !readMode">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="item.Estado==1 && !readMode">
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="onPrint(item)">
-                                <v-list-item-title>Imprimir</v-list-item-title>
+                            <v-list-item @click="generateTickent(item)">
+                                <v-list-item-title>Ticket</v-list-item-title>
                             </v-list-item>
-                            <!-- <v-list-item @click="clickCrud('click:open-respuesta', item, index )">
-                                <v-list-item-title>Respuesta</v-list-item-title>
+                            <v-list-item @click="generateReport(item)" v-if="item.Estado==2">
+                                <v-list-item-title>Reporte</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('click:open-respuesta', item, index )">
-                                <v-list-item-title>Resumen</v-list-item-title>
-                            </v-list-item> -->
                         </v-list>
                     </v-menu>
                 </template>
@@ -103,13 +110,23 @@ export default {
                 { text: 'Estado', value: 'EstadoItem' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
+
+            IdIterconsultaResponder: null,
         }
+    },
+
+    mounted() {
+        this.IdIterconsultaResponder = localStorage.getItem('IdIterconsultaResponder')
     },
 
     methods: {
 
-        onPrint(item) {
-            window.open(`/common/interconsultas/${item.IdInterconsulta}/print`, '_blank')
+        generateTickent(item) {
+            window.open(`/common/interconsultas/${item.IdInterconsulta}/ticket`, '_blank')
+        },
+
+        generateReport(item) {
+            window.open(`/common/interconsultas/${item.IdInterconsulta}/report`, '_blank')
         },
 
         clickCrud(action='create', item=null, index=null){
@@ -126,6 +143,8 @@ export default {
                     IdMedicoSolicitante: this.IdMedicoSolicitante,
                     IdEspecialidadSolicitante: this.IdEspecialidadSolicitante,
                 }
+
+                console.log('create interconsulta', item)
             }
             this.$emit('click:crud',{action, item, index})
         },
@@ -160,6 +179,23 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+    @keyframes heartbeat {
+        0% {
+            transform: scale(1);
+            /* background-color: red; */
+        }
+        50% {
+            transform: scale(1.1);
+            /* background-color: yellow; */
+        }
+        100% {
+            transform: scale(1);
+            /* background-color: blue; */
+        }
+    }
 
+    .heartbeat-chip {
+        animation: heartbeat 1s infinite;
+    }
 </style>

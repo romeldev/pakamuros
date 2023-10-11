@@ -9,7 +9,7 @@ use App\Models\Servicio;
 use App\SIGH\Models\Common\Cama;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
-use Modules\CentroQuirurgico\Models\SolicitudSalaOperacion;
+use Modules\CentroQuirurgico\Models\SOPSolicitud;
 
 class HospSolicitud extends Model
 {
@@ -83,7 +83,7 @@ class HospSolicitud extends Model
 
     public function solicitudesSalaOperacion()
     {
-        return $this->hasMany(SolicitudSalaOperacion::class, 'solicitud_hosp_id');
+        return $this->hasMany(SOPSolicitud::class, 'solicitud_hosp_id');
     }
 
     public function cama_sgh()

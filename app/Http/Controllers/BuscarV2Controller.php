@@ -7,11 +7,14 @@ use App\Http\Resources\Buscar\CatalogoMedicamentoResource;
 use App\Http\Resources\Buscar\CatalogoPaqueteMedicamentoResource;
 use App\Http\Resources\Buscar\CatalogoPaqueteResource;
 use App\Http\Resources\Buscar\CatalogoPaqueteServicioResource;
+use App\Http\Resources\Buscar\DiagnosticosResource;
 use App\Http\Resources\Buscar\EmpleadoMedicoResource;
 use App\Http\Resources\Buscar\EstablecimientoNoMinsaRequest;
 use App\Http\Resources\Buscar\EstablecimientoRequest;
+use App\Http\Resources\Buscar\IEOldResource;
 use App\Http\Resources\Buscar\IEResource;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
@@ -25,9 +28,27 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Modules\SIS\Models\InstitucionEducativa;
+use Modules\SISPRO\Models\Maestra\Iiee;
 
 class BuscarV2Controller extends Controller
 {
+    public function diagnosticos(Request $request)
+    {
+        $data = Diagnostico::query()
+            ->when($request->IdDiagnostico, function($q) use($request) {
+                $q->where('IdDiagnostico', $request->IdDiagnostico);
+            }, function($q) use($request) {
+                $q->where('CodigoCIE10', $request->search);
+                $q->orWhere('Descripcion', 'like', "{$request->search}%");
+            })
+            ->orderBy('CodigoCIE10')
+            ->orderBy('Descripcion')
+            ->paginate($request->itemsPerPage?? 10);
+
+        return DiagnosticosResource::collection($data);
+    }
+
+
     public function medicos(Request $request) {
         $validator = Validator::make($request->all(), [
             'SearchBy' => 'required',
@@ -74,24 +95,40 @@ class BuscarV2Controller extends Controller
 
         $IdFarmacia = $request->IdFarmacia;
 
+        $IdFarmacias = [6, 8, 116, 155, 211];
+
+        // 6	FARMACIA 1 PRINCIPAL-SISMED	F	01	1	04210F01	6	23:59	T
+        // 8	FARMACIA 3 HOSPITALIZADOS-SISMED	F	01	1	04210F05	6	23:59	T
+        // 116	FARMACIA 4 DOSIS UNITARIA -SISMED	F	01	0	04210F04	2345671	__:__
+        // 155	FARMACIA ESTRATEGIAS SANITARIAS-Sismed	F	01	1	04210F08	2345671	__:__
+        // 211	FARMACIA 6 - EMERGENCIA (NUEVA) - SISMED	F	01	1	04210F06	2345671	23:59	T
+
         $data = CatalogoBienInsumo::query()
         ->when($request->search, function($query, $search) {
-            return $query->where('Nombre', 'like', "%{$search}%");
+            if(is_numeric($search)){
+                return $query->where('Codigo', $search);
+            }else {
+                return $query->where('Nombre', 'like', "%{$search}%");
+            }
         })
-        ->whereHas('Saldos', function($query) use($IdFarmacia) {
-            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+        ->whereHas('Saldos', function($query) use($IdFarmacia, $IdFarmacias) {
+            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia, $IdFarmacias) {
                 return $query->where([
                     'idTipoLocales' => 'F',
                     // 'idAlmacen' => $IdFarmacia,
-                ]);
+                ])
+                ->whereIn('idAlmacen', $IdFarmacias)
+                ;
             });
         })
-        ->with(['Saldos' => function($query) use($IdFarmacia) {
-            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia) {
+        ->with(['Saldos' => function($query) use($IdFarmacia, $IdFarmacias) {
+            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia, $IdFarmacias) {
                 return $query->where([
                     'idTipoLocales' => 'F',
                     // 'idAlmacen' => $IdFarmacia,
-                ]);
+                ])
+                ->whereIn('idAlmacen', $IdFarmacias)
+                ;
             });
         }])
         ->whereHas('Precios', function($query) use($request) {
@@ -196,7 +233,11 @@ class BuscarV2Controller extends Controller
             return $query->where('idPuntoCarga', $IdPuntoCarga);
         })
         ->when($request->search, function($query, $search) {
-            return $query->where('Nombre', 'like', "%{$search}%");
+            return $query->where(function($q) use($search){
+                return $q->where('Nombre', 'like', "%{$search}%")
+                    ->orWhere('Codigo', 'like', "{$search}%")
+                    ;
+            });
         })
         ->whereHas('Precios', function($query) use($request) {
             return $query->where('Activo', true)
@@ -300,6 +341,28 @@ class BuscarV2Controller extends Controller
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
 
+        $data = Iiee::query()
+        ->when($request->SearchBy=='Nombre' && $request->SearchText, function($q) use($request) {
+            return $q->where('Descripcion', 'like', "%$request->SearchText%");
+        })
+        ->when($request->SearchBy=='Codigo' && $request->SearchText, function($q) use($request) {
+            return $q->where('Codigo', $request->SearchText);
+        })
+        ->orderBy('Descripcion')
+        ->paginate($request->itemsPerPage?? 10)
+        ;
+
+        return IEResource::collection($data);
+    }
+
+    public function iesOld(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'SearchBy' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+
         $data = InstitucionEducativa::query()
         ->when($request->SearchBy=='Nombre' && $request->SearchText, function($q) use($request) {
             return $q->where('IEQW_V_NOMBREIE', 'like', "%$request->SearchText%");
@@ -312,7 +375,7 @@ class BuscarV2Controller extends Controller
         ->paginate($request->itemsPerPage?? 10)
         ;
 
-        return IEResource::collection($data);
+        return IEOldResource::collection($data);
     }
 
     public function ipress(Request $request)

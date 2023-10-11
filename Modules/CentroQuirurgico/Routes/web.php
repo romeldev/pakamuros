@@ -13,15 +13,21 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('cq')->group(function() {
+Route::prefix('cqx')->group(function () {
     Route::get('common', 'CommonController@index');
 
-    Route::prefix('salaoperacion/solicitud')->group(function() {
-        Route::get('records', 'SolicitudSalaOperacionController@records');
-        Route::get('filter', 'SolicitudSalaOperacionController@filter');
-        Route::get('print/{solicitud}', 'SolicitudSalaOperacionController@print');
-        Route::get('/{solicitud}', 'SolicitudSalaOperacionController@show');
-        Route::put('/{solicitud}', 'SolicitudSalaOperacionController@update');
-        Route::post('/', 'SolicitudSalaOperacionController@store');
+    Route::prefix('sop')->group(function () {
+
+        Route::prefix('solicitud')->group(function () {
+            Route::post('complicacion', 'SOPSolicitudController@complicacionStore');
+            Route::post('consecuencia-notratam', 'SOPSolicitudController@consecuenciaNotratamStore');
+            Route::get('records', 'SOPSolicitudController@records');
+            Route::get('filter', 'SOPSolicitudController@filter');
+            Route::get('print/{solicitud}', 'SOPSolicitudController@print');
+        });
+        Route::resource('solicitud', SOPSolicitudController::class);
+
+        Route::resource('programacion-cab', SOPProgramacionCabController::class);
+        Route::resource('programacion', SOPProgramacionController::class);
     });
 });

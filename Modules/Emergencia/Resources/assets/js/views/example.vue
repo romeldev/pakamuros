@@ -1,47 +1,25 @@
 <template>
-  <table border="1">
-    <tr>
-        <td>uno</td>
-        <td>dos</td>
-        <td>tres</td>
-    </tr>
-    <tr>
-        <td>uno</td>
-        <td>
-            <table border=1>
-                <tr>
-                    <td>rojo</td>
-                    <td>verde</td>
-                    <td>azul</td>
-                </tr>
-                <tr>
-                    <td>rojo</td>
-                    <td>verde</td>
-                    <td>azul</td>
-                </tr>
-            </table>
-        </td>
-        <td>tres</td>
-    </tr>
-    <tr>
-        <td>uno</td>
-        <td>dos</td>
-        <td>tres</td>
-    </tr>
-  </table>
+    <div>
+        
+
+        <FuaForm ref="FuaForm" />
+    </div>
 </template>
 
 <script>
-export default {
 
+import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
+export default {
+    components: {
+        FuaForm,
+    },
+
+    mounted() {
+        // this.$refs.FuaForm.open({action: 'create', item: { IdAtencion: '362954' }})
+    }
 }
 </script>
 
-<style scoped>
-    table {
-        width: 100%;
-        border-spacing: 0;
-    }
+<style>
 
-   
 </style>

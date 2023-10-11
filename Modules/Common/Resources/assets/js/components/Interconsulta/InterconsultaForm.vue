@@ -8,7 +8,7 @@
         <v-card outlined>
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
-                {{ title }}
+                {{ title }} ....
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -133,10 +133,6 @@ import {mapState}  from 'vuex'
 export default {
     components: {
         InterconsultaDiagnosticos,
-    },
-
-    props: {
-        Diagnosticos: { type: Array, default: () => [] },
     },
 
     data() {

@@ -18,5 +18,8 @@
     "Common": true,
     "SIS": true,
     "Rehabilitacion": true,
-    "CreateRehTiposTerapiasTable": true
+    "CreateRehTiposTerapiasTable": true,
+    "ArchivoClinico": true,
+    "Facturacion": true,
+    "SISPRO": true
 }

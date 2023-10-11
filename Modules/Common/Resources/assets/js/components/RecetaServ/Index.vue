@@ -6,9 +6,9 @@
 
             :atencion="atencion"
             :diagnosticos="diagnosticos"
-            :IdServicio="IdMedico"
+            :IdServicio="IdServicio"
             :IdMedico="IdMedico"
-            
+
             :SecuenciaEstancia="SecuenciaEstancia"
             :IdEvolucion="IdEvolucion"
 
@@ -31,7 +31,7 @@ import ResourceList from './RecetaServList.vue'
 export default {
     props: {
         readMode: { type: Boolean, default: false },
-        
+
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdServicio: { type: Number, default: null },
@@ -50,7 +50,7 @@ export default {
     },
 
     mounted() {
-        
+
     },
 
     methods: {

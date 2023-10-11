@@ -180,6 +180,7 @@
 </template>
 <script>
 import viajesform from "./ViajeForm.vue";
+import { mapActions } from "vuex";
 export default {
     props: {
         apiResource: { type: String },
@@ -278,6 +279,9 @@ export default {
         this.getMeta();
     },
     methods: {
+        ...mapActions({
+            fetchBSCommon: "bs/config/FETCH_TO_COMMON",
+        }),
         cleanForm() {
             this.form.clear();
             this.form.reset();
@@ -360,7 +364,7 @@ export default {
         cargarDonante(data) {
             this.postulante.fillForce(data);
             this.form.edad_postulante_anos = data.Edad;
-            this.getPostulante(data.id);
+            // this.getPostulante(data.id);
             this.postulante.isUpdated = false;
             //this.setpostulante = data;
         },
@@ -387,39 +391,25 @@ export default {
                     }
                 });
         },
-        searchPostulante(nroDoc, tipoDoc) {
+        async searchPostulante(nroDoc, tipoDoc) {
             if (!nroDoc) return;
             this.limpiarPostulante();
             this.postulante.NroDocumento = nroDoc;
             this.postulante.IdDocIdentidad = tipoDoc;
-            axios
-                .get(`/bancosangre/common`, {
-                    params: {
-                        service: "postulanteByNroDoc",
-                        nroDoc: nroDoc,
-                        tipoDoc: tipoDoc,
-                    },
-                })
-                .then(({ data }) => {
-                    if (data.error) {
-                        Toast.fire({
-                            icon: "warning",
-                            title: data.error,
-                        });
-                    } else {
-                        Toast.fire({
-                            icon: "success",
-                            title: "Postulante encontrado",
-                        });
-                        this.cargarDonante(data);
-                    }
-                })
-                .catch((error) => {
-                    Toast.fire({
-                        icon: "error",
-                        title: error.response.data.message,
-                    });
-                });
+            let params = {
+                service: "postulanteByNroDoc",
+                params: {
+                    nroDoc: nroDoc,
+                    tipoDoc: tipoDoc,
+                }
+            };
+            try {
+                const { data } = await this.fetchBSCommon(params);
+                this.cargarDonante(data);
+
+            } catch (error) {
+                // console.log(error);
+            }
         },
         async getProvincias(IdDepartamento) {
             if (!IdDepartamento) return;

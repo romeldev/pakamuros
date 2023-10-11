@@ -1,0 +1,83 @@
+<?php
+
+namespace Modules\Common\Http\Resources\Seguridad;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class EmpleadoShowResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'IdEmpleado' => $this->IdEmpleado,
+            'ApellidoPaterno' => $this->ApellidoPaterno,
+            'ApellidoMaterno' => $this->ApellidoMaterno,
+            'Nombres' => $this->Nombres,
+            'CodigoPlanilla' => $this->CodigoPlanilla,
+            'NroDocumento' => $this->NroDocumento,
+            'IdTipoDocumento' => $this->idTipoDocumento,
+            'IdTipoEmpleado' => $this->IdTipoEmpleado,
+            'IdCondicionTrabajo' => $this->IdCondicionTrabajo,
+            'IdTipoDestacado' => $this->idTipoDestacado,
+            'EsActivo' => $this->esActivo,
+
+            'FechaNacimiento' => $this->FechaNacimiento,
+            'Correo' => $this->correo,
+            'Telefono' => $this->telefono,
+            'Usuario' => $this->Usuario,
+            'Password' => null,
+
+            //relaciones
+            'TipoDocumento' => $this->TipoDocumento->Descripcion,
+            'CondicionTrabajo' => $this->CondicionEmpleado->Descripcion,
+
+
+            'EsMedico' => $this->Medico->IdMedico != null,
+
+
+            'Medico' => [
+                'IdMedico' => $this->Medico->IdMedico,
+                'Colegiatura' => $this->Medico->Colegiatura,
+                'Rne' => $this->Medico->rne,
+                'LoteHis' => $this->Medico->LoteHIS,
+                'IdColegioHis' => $this->Medico->idColegioHIS,
+                'Egresado' => $this->Medico->egresado,
+                'Especialidades' => $this->Medico->Especialidades->map(function($item) {
+                    return [
+                        "IdEspecialidad" => $item->IdEspecialidad,
+                        "Descripcion" => $item->Nombre,
+                    ];
+                }),
+            ],
+
+            'Roles' => $this->Roles->map(function($item) {
+                return [
+                    "IdRol" => $item->IdRol,
+                    "Descripcion" => $item->Nombre,
+                ];
+            }),
+
+            'Cargos' => $this->Cargos->map(function($item) {
+                return [
+                    "IdCargo" => $item->idTipoCargo,
+                    "Descripcion" => $item->Cargo,
+                ];
+            }),
+
+            'LugaresTrabajo' => $this->LugaresTrabajo->map(function($item) {
+                return [
+                    "IdArea" => $item->idLaboraArea,
+                    "IdSubArea" => $item->idLaboraArea,
+                    "Area" => $item->Area->Descripcion,
+                    "SubArea" => $item->SubArea->Descripcion,
+                ];
+            }),
+        ];
+    }
+}

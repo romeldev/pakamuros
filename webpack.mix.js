@@ -31,8 +31,11 @@ mix.webpackConfig({
             '@moduleFarm': path.resolve(__dirname, 'Modules/Farmacia/Resources/assets/js'),
             '@moduleEnfermeria': path.resolve(__dirname, 'Modules/Enfermeria/Resources/assets/js'),
             '@moduleCommon': path.resolve(__dirname, 'Modules/Common/Resources/assets/js'),
-            '@moduleSIS': path.resolve(__dirname, 'Modules/SIS/Resources/assets/js'),
+            '@moduleSIS': path.resolve(__dirname, 'Modules/SISPRO/Resources/assets/js'),
+            // '@moduleSIS': path.resolve(__dirname, 'Modules/SIS/Resources/assets/js'),
             '@moduleReh': path.resolve(__dirname, 'Modules/Rehabilitacion/Resources/assets/js'),
+            '@moduleArchivo': path.resolve(__dirname, 'Modules/ArchivoClinico/Resources/assets/js'),
+            '@moduleFact': path.resolve(__dirname, 'Modules/Facturacion/Resources/assets/js'),
             '@': path.resolve(__dirname, 'resources/js'),
         }
     }
@@ -45,7 +48,7 @@ mix.js('resources/js/app.js', 'public/js')
     .copy('resources/img', 'public/img');
 
     mix.version();
-if (mix.inProduction()) {
+if (!mix.inProduction()) {
+    // mix.browserSync('http://sgh.test:88/');
 }
 
-//mix.browserSync('sgh.test');

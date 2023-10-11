@@ -17,17 +17,20 @@ class TriajeCe extends AtencionCe {
 
     public function saveData($request)
     {
-        if($this->idAtencion==null){
-            $this->idAtencion = $request->IdAtencion;
-            $this->NroHistoriaClinica = $request->NroHistoria;
-            $this->TriajeFecha = now();
-            $this->TriajeEdad = $request->TriajeEdad;
-
-            $atencion = $this->atencion;
-            $this->TriajeEdad = $atencion->EdadAnios;
+        if($this->Atencion) {
+            $this->NroHistoriaClinica = $this->Atencion->Paciente->NroHistoria;
+            $this->TriajeEdad = $this->Atencion->EdadAnios;
         }
 
-        $this->TriajePresion = $request->PresionSistolica.'/'.$request->PresionDiastolica;
+        if(!$this->TriajaFechaRegistro) {
+            $this->TriajeFechaRegistro = now();
+        }
+
+        if(!$this->TriajeFecha) {
+            $this->TriajeFecha = now();
+        }
+
+        $this->TriajePresion = $request->Presion;
         $this->TriajeTalla = $request->Talla;
         $this->TriajeTemperatura = $request->Temperatura;
         $this->TriajePeso = $request->Peso;
@@ -35,19 +38,28 @@ class TriajeCe extends AtencionCe {
         $this->TriajeFrecRespiratoria = $request->FrecRespiratoria;
         $this->TriajeFrecCardiaca = $request->FrecCardiaca;
         $this->TriajeSaturacion = $request->SatO2;
-        // $this->TriajePerimCefalico = $request->TriajePerimCefalico;
-        // $this->TriajeOrigen = $request->TriajeOrigen;
-        // $this->TriajePerimAbdominal = $request->TriajePerimAbdominal;
-
         $this->TriajeIdUsuario = auth()->id();
         $this->save();
-        // dd('triaje', $this->toArray());
-
+        // dd('TriajeCe', $this->toArray());
         return $this;
     }
 
     public function deleteData()
     {
+        // $this->TriajeEdad = null;
+        // $this->TriajePresion = null;
+        // $this->TriajeTalla = null;
+        // $this->TriajeTemperatura = null;
+        // $this->TriajePeso = null;
+        // $this->TriajePulso = null;
+        // $this->TriajeFrecRespiratoria = null;
+        // $this->TriajeFrecCardiaca = null;
+        // $this->TriajeSaturacion = null;
+        // $this->TriajeIdUsuario = null;
+        // $this->TriajeFechaRegistro = null;
+        // $this->save();
+        // return true;
+
         return $this->delete();
     }
 }

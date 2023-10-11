@@ -26,7 +26,8 @@ class EvolucionStoreRequest extends FormRequest
             'IdAtencion' => 'required|integer',
             'IdServicio' => 'required|integer',
             'SecuenciaEstancia' => 'required|integer',
-            'IdMedico' => ['required', 'integer', new MedicoPerteneceAlServicio($this->IdServicio) ],
+            'IdMedico' => ['required', 'integer'],
+            // 'IdMedico' => ['required', 'integer', new MedicoPerteneceAlServicio($this->IdServicio) ],
             'Fecha' => 'required|date',
         ];
 

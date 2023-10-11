@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 
 class Empleado extends ModelSIGH {
@@ -40,6 +41,10 @@ class Empleado extends ModelSIGH {
         'key_fact',
     ];
 
+    protected $casts = [
+        'idTipoDocumento' => 'integer'
+    ];
+
 
     public function scopeDisplaySelect($builder)
     {
@@ -69,5 +74,20 @@ class Empleado extends ModelSIGH {
     public function medico()
     {
         return $this->hasOne(Medico::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
+    }
+
+    public function tipoDocumento()
+    {
+        return $this->belongsTo(DocIdentidad::class, 'idTipoDocumento', 'IdDocIdentidad')->withDefault();
+    }
+
+    public function getNroDocumentoAttribute()
+    {
+        return trim($this->attributes['DNI']) ?? null;
+    }
+
+    public function setNroDocumentoAttribute($value)
+    {
+        $this->attributes['DNI'] = $value;
     }
 }

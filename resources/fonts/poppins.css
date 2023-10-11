@@ -1,0 +1,43 @@
+@font-face {
+    font-family: 'Poppins'; /* Nombre de la fuente */
+    src:
+        url(./poppins/Black.ttf) format('ttf'),
+        url(./poppins/BlackItalic.ttf) format('ttf'),
+        url(./poppins/Bold.ttf) format('ttf'),
+        url(./poppins/BoldItalic.ttf) format('ttf'),
+        url(./poppins/ExtraBold.ttf) format('ttf'),
+        url(./poppins/ExtraBoldItalic.ttf) format('ttf'),
+        url(./poppins/ExtraLight.ttf) format('ttf'),
+        url(./poppins/ExtraLightItalic.ttf) format('ttf'),
+        url(./poppins/Italic.ttf) format('ttf'),
+        url(./poppins/Light.ttf) format('ttf'),
+        url(./poppins/LightItalic.ttf) format('ttf'),
+        url(./poppins/Medium.ttf) format('ttf'),
+        url(./poppins/MediumItalic.ttf) format('ttf'),
+        url(./poppins/Regular.ttf) format('ttf'),
+        url(./poppins/SemiBold.ttf) format('ttf'),
+        url(./poppins/SemiBoldItalic.ttf) format('ttf'),
+        url(./poppins/Thin.ttf) format('ttf'),
+        url(./poppins/ThinItalic.ttf) format('ttf');
+
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

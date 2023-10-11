@@ -27,4 +27,10 @@ export default [
         name: "soporte.sis_atencion_fix",
         component: require('./views/atencionsis/FixAtencionSis.vue').default,
     },
+
+    {
+        path: "/spa/soporte/discriminar-med-ins",
+        name: "soporte.discriminar_med_ins",
+        component: require('./views/discriminar_med_ins.vue').default,
+    },
 ];

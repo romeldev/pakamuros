@@ -33,6 +33,10 @@ class Diagnostico extends ModelSIGH {
         'FechaInicioVigencia',
         'EsActivo',
         'CorreccionHis',
+
+        // new
+        'CodigoSis',
+        'Validado',
     ];
 
     protected $casts = [
@@ -43,6 +47,7 @@ class Diagnostico extends ModelSIGH {
         'FechaInicioVigencia' => 'datetime',
         'EsActivo' => 'boolean',
         'CorreccionHis' => 'array',
+        'Validado' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -66,6 +71,30 @@ class Diagnostico extends ModelSIGH {
     {
         return trim($this->CodigoCIE10);
     }
+
+    // public function getCodigoSisAttribute()
+    // {
+    //     // switch (trim($this->codigoCIEsinPto)){
+    //     //     case 'E669':
+    //     //         return 'E6690';
+    //     //     case 'J128':
+    //     //         return 'J1289';
+    //     //     case 'P0711':
+    //     //         return 'P0711';
+    //     //     case 'P0712':
+    //     //         return 'P0712';
+    //     //     case 'R652':
+    //     //         return 'R6521';
+    //     //     default:
+    //     //         return substr($this->codigoCIEsinPto, 0, 4);
+    //     // }
+
+    //     $cod = $this->Codigo;
+    //     $cod = str_replace('.', '', $cod);
+    //     $cod = substr($cod, 0, 4);
+    //     return $cod;
+    // }
+
 
     public function validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad)
     {

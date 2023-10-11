@@ -5,12 +5,17 @@ export default {
         medicos: [],
         servicios: [],
         especialidades: [],
-        diagnosticos: [],
         ordenesDx: [],
         subclasificacionesDx: [],
         puntosOrdenesMedicas: [],
         triajeValoresNormales: [],
         tiposTerapias: [],
+        tiposEdad: [],
+        tiposFinanciamiento: [],
+        fuentesFinanciamiento: [],
+        destinosAtencion: [],
+        origenesAtencion: [],
+        tiposServicios: [],
         loadedData: false
     },
 
@@ -37,14 +42,6 @@ export default {
                 }
             })
 
-            // state.diagnosticos = data.diagnosticos.map(diagnostico => {
-            //     return {
-            //         ...diagnostico,
-            //         value: diagnostico.IdDiagnostico,
-            //         text: `${diagnostico.Codigo} - ${diagnostico.Descripcion}`
-            //     }
-            // })
-
             state.ordenesDx = data.ordenesDx.map(ordenDx => {
                 return {
                     ...ordenDx,
@@ -69,16 +66,55 @@ export default {
                 }
             })
 
-            state.puntosOrdenesMedicas = data.puntosOrdenesMedicas.map(punto => {
+            state.puntosOrdenesMedicas = data.puntosOrdenesMedicas.map(item => {
                 return {
-                    ...punto,
-                    value: punto.IdPuntoCarga,
-                    text: punto.Descripcion,
+                    ...item,
+                    value: item.IdPuntoCarga,
+                    text: item.Descripcion,
+                }
+            })
+
+            state.tiposFinanciamiento = data.tiposFinanciamiento.map(item => {
+                return {
+                    ...item,
+                    value: item.IdTipoFinanciamiento,
+                    text: item.Descripcion,
+                }
+            })
+            state.fuentesFinanciamiento = data.fuentesFinanciamiento.map(item => {
+                return {
+                    ...item,
+                    value: item.IdFuenteFinanciamiento,
+                    text: item.Descripcion,
+                }
+            })
+            state.destinosAtencion = data.destinosAtencion.map(item => {
+                return {
+                    ...item,
+                    value: item.IdDestinoAtencion,
+                    text: item.Codigo+' - '+item.Descripcion,
+                }
+            })
+
+            state.origenesAtencion = data.origenesAtencion.map(item => {
+                return {
+                    ...item,
+                    value: item.IdOrigenAtencion,
+                    text: item.Codigo+' - '+item.Descripcion,
+                }
+            })
+            state.tiposServicios = data.tiposServicios.map(item => {
+                return {
+                    ...item,
+                    value: item.IdTipoServicio,
+                    text: item.IdTipoServicio+' - '+item.Descripcion,
                 }
             })
 
 
             state.triajeValoresNormales = data.triajeValoresNormales
+
+            state.tiposEdad = data.tiposEdad
 
             state.loadedData = true
         },

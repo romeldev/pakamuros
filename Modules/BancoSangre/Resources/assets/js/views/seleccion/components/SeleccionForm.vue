@@ -33,7 +33,7 @@ import FormItemExamenLab from './FormItemExamenLab.vue';
 import FormItemExamenFisico from "./FormItemExamenFisico.vue";
 import FormItemCuestExam from "./FormItemCuestExam.vue";
 import FormItemPrecalificacion from "./FormItemPrecalificacion.vue";
-import { mapState, mapMutations, mapActions } from "vuex";
+import { mapActions } from "vuex";
 export default {
     props: { apiResource: { type: String } },
     components: {

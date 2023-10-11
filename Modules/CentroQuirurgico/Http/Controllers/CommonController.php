@@ -2,6 +2,7 @@
 
 namespace Modules\CentroQuirurgico\Http\Controllers;
 
+use App\Models\Admision\TipoEdad;
 use App\Models\Configuracion\FactCatalogoServicios;
 use App\Models\Paciente;
 use App\Models\Servicio;
@@ -9,7 +10,13 @@ use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\CentroQuirurgico\Http\Resources\PacienteCQXDatosResource;
+use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
 use Modules\CentroQuirurgico\Models\Complicacion;
+use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
+use Modules\CentroQuirurgico\Models\SOPPEstado;
+use Modules\CentroQuirurgico\Models\SOPSolicitud;
+use Modules\CentroQuirurgico\Models\TipoComplicacion;
+use Modules\CentroQuirurgico\Models\Turno;
 
 class CommonController extends Controller
 {
@@ -24,12 +31,23 @@ class CommonController extends Controller
         }
     }
 
+    private function getMetaCRUDComplicacion()
+    {
+        $meta['tipos_complicacion'] = TipoComplicacion::DisplaySelect();
+
+        return response()->json($meta);
+    }
+
     private function getMetaCRUDSolicitudSalaOpe()
     {
-        $meta['servicios'] = Servicio::orderBy('Nombre')->DisplaySelect();
         $meta['usuarios'] = User::DisplaySelect();
         $meta['tipos_interv'] = ['A', 'B', 'C', 'D'];
-        $meta['complicaciones'] = Complicacion::DisplaySelect();
+        $complicaciones = Complicacion::DisplaySelect();
+        //SORT BY TEXT
+        $meta['complicaciones'] = $complicaciones->sortBy(function ($item) {
+            return $item['text'];
+        })->values()->all();
+        $meta['consecuencias'] = ConsecuenciaNotratamiento::DisplaySelect();
 
         return response()->json($meta);
     }
@@ -82,5 +100,26 @@ class CommonController extends Controller
         $paciente->setRelation('atenciones', $atenciones);
 
         return response()->json(new PacienteCQXDatosResource($paciente));
+    }
+
+    private function gethistoricoSSSOP(Request $request)
+    {
+        $records = SOPSolicitud::where('atencion_id', $request->atencion_id)->get();
+        $records = SOPSolicitudListResource::collection($records);
+        return response()->json($records);
+    }
+
+    private function getCRUDProgramacionCab(){
+        $meta['turnos'] = Turno::IsSOP()->DisplaySelect();
+
+        return response()->json($meta);
+    }
+
+    private function getCRUDProgramacion(){
+        $meta['turnos'] = Turno::IsNotSOP()->DisplaySelect();
+        $meta['estados'] = SOPPEstado::DisplaySelect();
+        $meta['tipos_edad'] = TipoEdad::DisplaySelect();
+
+        return response()->json($meta);
     }
 }

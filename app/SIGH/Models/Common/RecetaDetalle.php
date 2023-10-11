@@ -40,6 +40,9 @@ class RecetaDetalle extends ModelSIGH {
 
         // (new)
         'IdFrecuencia',
+        'DosisUnitaria',
+        'UnidadMedida',
+        'DosisUnidad',
     ];
 
     protected $casts = [
@@ -49,6 +52,7 @@ class RecetaDetalle extends ModelSIGH {
         'idEstadoDetalle' => 'integer',
         'IdViaAdministracion' => 'integer',
         'idDiagnostico' => 'integer',
+        // (new)
         'IdFrecuencia' => 'integer',
     ];
 

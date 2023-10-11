@@ -4,11 +4,10 @@
             <v-icon left>mdi-heart-pulse</v-icon>
             <span>SIGNOS VITALES</span>
 
-            <v-btn icon small @click="$refs.BuscarSV.open(form.IdAtencion)">
+            <v-btn icon small @click="$refs.BuscarSV.open(form.IdAtencion)"  v-if="!readMode">
                 <v-icon small>mdi-magnify</v-icon>
             </v-btn>
-
-            <BuscarSV ref="BuscarSV" @select="handleSelectSV" />
+            <BuscarSV ref="BuscarSV" @select="handleSelectSV"/>
         </v-card-subtitle>
         <v-row class="m-2">
             <table width="100%" class="table-grey">
@@ -21,7 +20,7 @@
                     <th width="80px">Peso</th>
                     <th width="80px">Talla</th>
                 </tr>
-                <tr class="text-center" v-if="Object.keys(form.SignoVital).length > 0">
+                <tr class="text-center" v-if="Object.keys(form.SignoVital).length > 0" style="height: 30px;">
                     <td>
                         {{form.SignoVital.Temp}}
                     </td>
@@ -58,6 +57,10 @@ export default {
         form: {
             type: Object,
         },
+        readMode: {
+            type: Boolean,
+            default: false
+        }
     },
 
     components: {

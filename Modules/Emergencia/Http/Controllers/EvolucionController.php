@@ -4,7 +4,6 @@ namespace Modules\Emergencia\Http\Controllers;
 
 use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\Evolucion;
-use App\SIGH\Models\Common\EvolucionPrescripcion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -12,7 +11,6 @@ use Modules\Emergencia\Http\Requests\EvolucionRequest;
 use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Requests\EvolucionStoreRequest;
 use Modules\Emergencia\Http\Resources\EvolucionInfoResource;
-use Modules\Emergencia\Http\Resources\EvolucionPrescripcionResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaDetalleResource;
 use Modules\Emergencia\Http\Resources\RecetaPreviaResource;
 use Modules\Emergencia\Http\Resources\EvolucionResource;
@@ -31,8 +29,8 @@ class EvolucionController extends Controller
             'IdAtencion' => $request->IdAtencion,
             'SecuenciaEstancia' => $request->SecuenciaEstancia,
         ])->with([
-            'medico',
-            'servicio',
+            'Medico',
+            'Servicio',
         ])
         ->orderBy('Fecha', 'desc')
         ->get();
@@ -41,16 +39,17 @@ class EvolucionController extends Controller
 
     public function store(EvolucionStoreRequest $request)
     {
-
         DB::beginTransaction();
         try {
             $evolucion = (new Evolucion())->saveData($request);
 
             $evolucion->load([
+                'Servicio',
+                'Medico.Empleado',
+
                 'EvolucionDiagnosticos.Diagnostico',
                 'EvolucionDiagnosticos.OrdenDx',
                 'EvolucionDiagnosticos.SubClasificacionDx',
-
 
                 'EvolucionDietas.TipoRacion',
                 'EvolucionDietas.Consistencia',
@@ -67,12 +66,12 @@ class EvolucionController extends Controller
                 'RecetasServ.PuntoCarga',
                 'RecetasServ.Detalles.Item',
 
-                'EvolucionPrescripciones',
-
                 'EvolucionInterconsultas.EspecialidadSolicitante',
                 'EvolucionInterconsultas.EspecialidadSolicitada',
                 'EvolucionInterconsultas.MedicoSolicitante.Empleado',
                 'EvolucionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+                'SignoVital',
             ]);
             // return new EvolucionInfoResource($evolucion);
             DB::commit();
@@ -147,36 +146,6 @@ class EvolucionController extends Controller
         }
     }
 
-
-    public function historialPrescripciones(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'IdAtencion' => 'required',
-        ]);
-        if ($validator->fails()) return response()->json($validator->errors(), 422);
-
-        $data = EvolucionPrescripcion::whereHas('evolucion', function ($query) use ($request) {
-            $query->where('IdAtencion', $request->IdAtencion);
-        })
-        ->with(['evolucion' => function($query){
-            return $query->with(['medico.empleado']);
-        }])
-        ->get()
-        ->sortByDesc('evolucion.Fecha');
-
-        return EvolucionPrescripcionResource::collection($data);
-
-
-        // $data = Evolucion::whereHas('prescripcion')
-        // ->with([
-        //     'prescripcion',
-        //     'medico.empleado',
-        // ])->where('IdAtencion', $request->IdAtencion)
-        // ->orderBy('Fecha', 'desc')
-        // ->get();
-        // return EvolucionPrescripcionHistorialResource::collection($data);
-    }
-
     public function recetasPrevias(Request $request, Evolucion $evolucion)
     {
         $visitaMedicaAnterior = Evolucion::where('IdEvolucion', '<>', $evolucion->IdEvolucion)
@@ -222,35 +191,20 @@ class EvolucionController extends Controller
 
     public function historia(Request $request, Evolucion $evolucion)
     {
-        $viewHeader = view('emergencia::reports.evolucion.header')->render();
-        $viewFooter = view('emergencia::reports.evolucion.footer')->render();
-        // return $viewHeader;
-
         $view = view('emergencia::reports.evolucion.index', compact('evolucion'))->render();
         // return $view;
 
         if($request->format=='html') {
             return $view;
         }
-
-        // $pdf = \SnappyPDF::loadHTML($view);
-        // $pdf->setOptions([
-        //     'margin-top' => 5,
-        //     'margin-left' => 5,
-        //     'margin-right' => 5,
-        //     'header-html' => $viewHeader,
-        // ]);
-        // return $pdf->inline();
-
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '40mm');
         $pdf->setOption('margin-bottom', '20mm');
-        $pdf->setOption('header-html', $viewHeader);
-        $pdf->setOption('footer-html', $viewFooter);
+        $pdf->setOption('header-html', view('emergencia::reports.evolucion.header')->render());
+        $pdf->setOption('footer-html', view('emergencia::reports.evolucion.footer')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
-
 
     public function savePrescripcion(Request $request, Evolucion $evolucion)
     {

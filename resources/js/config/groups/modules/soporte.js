@@ -28,8 +28,13 @@ export default {
         },
         {
             icon: "mdi-progress-wrench",
-            title: "Fix Atencion SIS",
+            title: "Fix Atención SIS",
             to: { name: "soporte.sis_atencion_fix" }
+        },
+        {
+            icon: "mdi-pill",
+            title: "Discriminar Med/Ins",
+            to: { name: "soporte.discriminar_med_ins" }
         },
     ],
 };

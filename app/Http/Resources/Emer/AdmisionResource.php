@@ -56,6 +56,9 @@ class AdmisionResource extends JsonResource
             "estancias" => $estancias,
             "empleado_text" => $this->empleado_text,
             "FechaCreacion" => dateFormat($this->fecha_reg, 'Y-m-d H:i'),
+
+
+            
         ];
         return parent::toArray($request);
     }

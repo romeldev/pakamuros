@@ -15,6 +15,43 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Jenssegers\Agent\Agent;
 
+function failedJob($job, $exception)
+{
+    $data = [
+        'connection' => $job->getConnectionName(),
+        'queue' => $job->getQueue(),
+        'payload' => json_encode($job->payload()),
+        'exception' => $exception
+    ];
+
+    return DB::table('failed_jobs')->insert($data);
+}
+
+function watermark($input, $output, $watermark, $alpha=0.5, $possition='F')
+{
+    $bin = base_path('bin//helper//helper');
+
+    $comando = "{$bin} -a=watermark -i=$input -o=$output -w=".'"'.$watermark.'"'." --alpha=$alpha --possition=$possition";
+
+    exec($comando, $salida, $resultado);
+
+    $res = $resultado===0 && isset($salida[0])? json_decode($salida[0]): null;
+
+    return $res;
+}
+
+function zipped($input, $output, $password)
+{
+    $bin = base_path('bin\\zipped\\zipped');
+
+    $comando = "{$bin} --dir=$input --filepath=$output --password=$password";
+
+    exec($comando, $salida, $resultado);
+
+    $res = $resultado===0 && isset($salida[0])? json_decode($salida[0]): null;
+
+    return $res;
+}
 
 function imgB64($path)
 {
@@ -91,9 +128,10 @@ if (!function_exists('getDatosEncabezadoPdf')) {
     }
 }
 
-if (!function_exists('establecimiento')){
-    function establecimiento(){
-        $parametros = Parametro::whereIn('IdParametro', [205, 206, 207,208, 339])->get();
+if (!function_exists('establecimiento')) {
+    function establecimiento()
+    {
+        $parametros = Parametro::whereIn('IdParametro', [205, 206, 207, 208, 339])->get();
         $data['nombre'] = $parametros->where('IdParametro', 205)->first()->ValorTexto;
         $data['direccion'] = $parametros->where('IdParametro', 206)->first()->ValorTexto;
         $data['telefono'] = $parametros->where('IdParametro', 207)->first()->ValorTexto;
@@ -134,9 +172,15 @@ if (!function_exists('perdiodohelper')) {
 }
 
 if (!function_exists('auditStore')) {
-    function auditStore($tabla, $accion = 'Registrar', $id, $detalle, bool $showDetails = true, $userId = null)
+    /**
+     * @param string $accion REGISTRO, ACTUALIZO, ELIMINO
+     */
+    function auditStore($tabla, $accion = 'REGISTRO', $id = null, $detalle = '', bool $showDetails = true, $userId = null)
     {
-        if ($tabla instanceof Illuminate\Database\Eloquent\Model){
+        if ($tabla instanceof Illuminate\Database\Eloquent\Model) {
+            if ($id == null) {
+                $id = $tabla->id;
+            }
             $tabla = $tabla->getTable();
         }
         return Auditoria::Registrar($userId ?? auth()->user()->IdEmpleado, $tabla, $accion, $id, $detalle, $showDetails);
@@ -223,6 +267,7 @@ if (!function_exists('formatMoneyToLetter')) {
         $decimal = str_pad($decimal, 2, '0', STR_PAD_LEFT);
         //upper case all letters
         return strtoupper($f->format($value)) . " CON $decimal/100";
+        // return strtoupper("--". " CON $decimal/100");
     }
 }
 
@@ -271,5 +316,14 @@ if (!function_exists('htmlStyle')) {
         }
 
         return trim($styles);
+    }
+}
+
+if (!function_exists('likeCondition')) {
+    function likeCondition($text, $condition)
+    {
+        $patron = str_replace('%', '.*?', $condition);
+        $expresion_regular = "/^$patron$/i";
+        return preg_match($expresion_regular, $text);
     }
 }

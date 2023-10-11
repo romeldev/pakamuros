@@ -28,8 +28,8 @@
                         {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
                     </template>
 
-                    <template v-slot:[`item.actions`]="{item}" >
-                        <v-btn icon @click="$emit('select', item)" v-if="item.IdEvolucion==null">
+                    <template v-slot:[`item.actions`]="{item, index}" >
+                        <v-btn icon @click="$emit('select', item)" v-if="index==0? true: (item.IdEvolucion==null)">
                             <v-icon>mdi-cursor-pointer</v-icon>
                         </v-btn>
 
@@ -55,7 +55,7 @@ export default {
             dialog: false,
             loading: false,
             form: new Form({
-                
+
             }),
 
             items: [],

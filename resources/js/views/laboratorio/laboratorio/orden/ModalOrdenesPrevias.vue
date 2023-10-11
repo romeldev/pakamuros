@@ -1,12 +1,11 @@
 <template>
-  <v-row justify="center">
     <v-dialog v-model="showModal" persistent max-width="80vw">
       <v-card>
         <v-window v-model="step">
           <v-window-item :value="1">
             <v-card-title class="py-0 my-0 red--text">
               {{
-                `${paciente.ApellidosNombres} TIENE LAS SIGUIENTES ORDENES REGISTRADAS DURANTES LAS 24HRS PREVIAS`
+                `${paciente.ApellidosNombres} TIENE LAS SIGUIENTES ORDENES REGISTRADAS DURANTE LAS 24HRS PREVIAS`
               }}
             </v-card-title>
             <v-card-text class="pb-0">
@@ -81,7 +80,7 @@
         </v-window>
         <v-card-actions>
           <v-alert prominent text type="info" class="py-0 my-0">
-            Si la orden de su interes se encuentra registrada visualice el reporte completo o
+            Si la orden de su interés se encuentra registrada visualice el reporte completo o
             modifique los datos de la misma en la ventana principal. Caso contrario cierre esta mensaje y continue con
             el proceso de registro de ordenes
             (La tabla muestra solo las ordenes registradas con 24hrs de anterioridad)
@@ -93,7 +92,6 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-  </v-row>
 </template>
 <script>
 export default {

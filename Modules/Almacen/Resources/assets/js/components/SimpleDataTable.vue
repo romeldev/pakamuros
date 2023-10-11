@@ -6,7 +6,7 @@
           <div class="col-lg-8 col-md-8 py-1">
             <div class="form-group my-0">
               <label class="control-label font-custom"
-                ><strong>Filtros de busqueda</strong></label
+                ><strong>Filtros de búsqueda</strong></label
               >
               <template v-if="!see_more">
                 <a

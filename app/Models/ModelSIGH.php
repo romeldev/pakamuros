@@ -21,4 +21,20 @@ class ModelSIGH extends Model {
     {
         return with(new static)->getTable();
     }
+
+      /**
+     * Scope a query to only include records without special characters.
+     * @param args
+     * @return query
+     */
+    public function scopeWithoutAccents($query, ...$columns)
+    {
+        $sql = '*';
+
+        foreach ($columns as $column) {
+            $sql .= ", $column COLLATE SQL_Latin1_General_CP1251_CS_AS as $column";
+        }
+
+        return $query->selectRaw($sql);
+    }
 }

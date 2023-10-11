@@ -4,6 +4,8 @@ namespace App\SIGH\Models\Maestra;
 
 use App\Models\Auditoria;
 use App\Models\ModelBase;
+use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\Request;
 use Illuminate\Support\Facades\Http;
 use Mike42\Escpos\PrintConnectors\FilePrintConnector;
 use Mike42\Escpos\PrintConnectors\NetworkPrintConnector;
@@ -38,6 +40,38 @@ class Impresora extends ModelBase
         'Puntos' => 'integer',
     ];
 
+
+    public static function printMany($files)
+    {
+        $client = new Client();
+        $headers = [
+            'User-Agent' => request()->header('User-Agent'),
+            'Content-Type' => 'application/json'
+        ];
+
+        $body['files'] = $files;
+        $body = json_encode($body);
+
+        $request = new Request('POST', config('printserver.url').'/print/many', $headers, $body);
+        $res = $client->sendAsync($request)->wait();
+
+        $statusCode = $res->getStatusCode(); // Obtiene el código de estado HTTP
+        $responseBody = (string) $res->getBody(); // Obtiene el cuerpo de la respuesta
+
+        if($statusCode==200){
+            return [
+                'state' => true,
+                'data' => json_decode($responseBody),
+            ];
+
+        }else {
+            return [
+                'state' => false,
+                'message' => "Error estatus: {$statusCode}",
+            ];
+        }
+    }
+
     public function send($url)
     {
         $body = [
@@ -47,13 +81,20 @@ class Impresora extends ModelBase
             // "print_settings" => self::fit,
             "print_settings" =>  ['check-printer','scale=shrink'],
         ];
+
         // dd('body', $body, env('PRINT_SERVER_URL'));
         $UserId = auth()->check() ? auth()->user()->IdEmpleado : 0;
         Auditoria::registrar($UserId, 'Impresora', 'Impresion', 0, $this->Nombre);
-        $res = Http::post(env('PRINT_SERVER_URL'), $body);
+        $res = Http::withHeaders([
+            'User-Agent' => 'Romel',
+        ])
+        ->post(config('printserver.url').'/print', $body);
+
         if ($res->ok() && $res->status() == 200) {
             $body = $res->json();
+
             $body = $body['Result'];
+
             if ($body['success']) {
                 return true;
             }else{
@@ -91,11 +132,22 @@ class Impresora extends ModelBase
 
     public static function fetch()
     {
-        $res = Http::get(env('PRINT_SERVER_URL'));
+        $res = Http::get(config('printserver.url').'/print/list');
         if($res->ok() && $res->status()==200){
             return  $res->json();
         }else {
             throw new \Exception($res->json());
+        }
+    }
+
+    public static function connections()
+    {
+        $res = Http::get(config('printserver.url').'/print/list');
+
+        if($res->ok() && $res->status()==200){
+            return $res->json();
+        }else {
+            throw new \Exception("Error status: {$res->status()}");
         }
     }
 }

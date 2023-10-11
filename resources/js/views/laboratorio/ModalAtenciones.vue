@@ -65,11 +65,11 @@
         </v-card-text>
         <v-card-actions>
           <v-alert prominent text type="warning" class="py-0 my-0">
-            Seleccionar la atencion es un requisito obligatorio en el
-            formulario,Si la atención en cuestion no se encuentra aperturada, identificar el servicio origen
-            <b>(EMERGENCIA, HOSPITLIZACIÓN, CONSULTA EXTERNA)</b> del paciente
+            Seleccionar la atención es un requisito obligatorio en el
+            formulario,Si la atención en cuestión no se encuentra aperturada, identificar el servicio origen
+            <b>(EMERGENCIA, HOSPITALIZACIÓN, CONSULTA EXTERNA)</b> del paciente
             y comunicarse con el admisionista de dicha area para la regularización
-            correspondiente, brindandole a este el DNI o N° Historia y la
+            correspondiente, brindándole a este el DNI o N° Historia y la
             procedencia del paciente a regularizar.
           </v-alert>
         </v-card-actions>

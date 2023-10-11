@@ -13,12 +13,17 @@ export default [
     {
         path: "/spa/ce/ordenes",
         name: "ce.ordenes",
-        component: require('./views/ordenes/Index').default,
+        component: require('./views/ordenes/OrdenesMedicasView').default,
     },
     {
         path: "/spa/ce/triajes",
         name: "ce.triajes",
         component: require('./views/triajes.vue').default,
+    },
+    {
+        path: "/spa/externa/citas",
+        name: "externa.citas",
+        component: require('@moduleCE/views/citas.vue').default,
     },
     {
         path: "/spa/externa/atenciones",
@@ -42,24 +47,14 @@ export default [
                 component: require('@moduleCE/views/atencion/filiacion').default,
             },
             {
-                path: "anamnesis",
+                path: "consulta",
                 name: "externa.atencion.consulta",
                 component: require('@moduleCE/views/atencion/consulta').default,
             },
             {
-                path: "recetas",
-                name: "externa.atencion.recetas",
-                component: require('@moduleCE/views/atencion/recetas').default,
-            },
-            {
-                path: "solicitudes",
-                name: "externa.atencion.solicitudes",
-                component: require('@moduleCE/views/atencion/solicitudes').default,
-            },
-            {
-                path: "interconsultas",
-                name: "externa.atencion.interconsultas",
-                component: require('@moduleCE/views/atencion/interconsultas').default,
+                path: "procedimientos",
+                name: "externa.atencion.procedimientos",
+                component: require('@moduleCE/views/atencion/procedimientos').default,
             },
             {
                 path: "diagnosticos",
@@ -67,9 +62,24 @@ export default [
                 component: require('@moduleCE/views/atencion/diagnosticos').default,
             },
             {
-                path: "terapias",
-                name: "externa.atencion.terapias",
-                component: require('@moduleCE/views/atencion/terapias').default,
+                path: "ordenes",
+                name: "externa.atencion.ordenes",
+                component: require('@moduleCE/views/atencion/ordenes').default,
+            },
+            {
+                path: "egreso",
+                name: "externa.atencion.egreso",
+                component: require('@moduleCE/views/atencion/egreso').default,
+            },
+            {
+                path: "historial",
+                name: "externa.atencion.historial",
+                component: require('@moduleCE/views/atencion/historial').default,
+            },
+            {
+                path: "printer",
+                name: "externa.atencion.printer",
+                component: require('@moduleCE/views/atencion/printer').default,
             },
         ],
     },

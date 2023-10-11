@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="RecetaFarm" language="groovy" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4662fdb5-f368-4efb-b9aa-5336fb370dae">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="40" splitType="Stretch">
+			<staticText>
+				<reportElement x="140" y="10" width="261" height="20" uuid="f6eee845-55f1-4ac5-bc25-b464e74f5485"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RECETA UNICA ESTANDARIZADA]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="284" splitType="Stretch">
+			<staticText>
+				<reportElement x="10" y="7" width="100" height="20" uuid="b5dfffac-c4e8-4aa7-b362-b543a8a53de1"/>
+				<text><![CDATA[Paciente:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="27" width="100" height="20" uuid="271fefdf-e989-4704-a8de-f5fdcef0149d"/>
+				<text><![CDATA[F.Nacimiento:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="67" width="100" height="20" uuid="af8018f1-0bf3-480f-8d41-02c5fc43d107"/>
+				<text><![CDATA[Historia]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="47" width="100" height="20" uuid="9dfa122b-8ae8-462d-8e26-fffeb10d4ff4"/>
+				<text><![CDATA[Documento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="87" width="100" height="20" uuid="6913a155-1d41-4579-aba4-77f8b1881f26"/>
+				<text><![CDATA[Cuenta]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="264" y="7" width="100" height="20" uuid="23cc9bc7-11d7-4eef-8e12-81f3383412b5"/>
+				<text><![CDATA[Financiamiento:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="264" y="27" width="100" height="20" uuid="879757b3-0557-4757-b912-88818dbb4e79"/>
+				<text><![CDATA[Atención:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="264" y="47" width="100" height="20" uuid="db86b3a0-78e3-4398-a0e4-50dfc6befa72"/>
+				<text><![CDATA[Consultorio:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="264" y="67" width="100" height="20" uuid="d1592a8e-af54-40d0-bd57-e22004bf8627"/>
+				<text><![CDATA[Afiliacion SIS:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="264" y="87" width="100" height="20" uuid="9fd88d51-acd1-4915-a1b1-4c44a37e7520"/>
+				<text><![CDATA[N° Fua]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="125" splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+</jasperReport>

@@ -16,10 +16,14 @@ class IciMensual extends Model
 
     public function getProductoAttribute()
     {
-        return $this->item->Nombre;
+        return optional($this->item)->Nombre ?? $this->itemById->Nombre;
     }
 
     public function item(){
         return $this->hasOne(FactCatalogoBienesInsumos::class,'Codigo','codigo_med');
+    }
+
+    public function itemById(){
+        return $this->hasOne(FactCatalogoBienesInsumos::class,'IdProducto','idproducto');
     }
 }

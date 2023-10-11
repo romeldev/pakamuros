@@ -1,5 +1,16 @@
 <template>
-        <vue-pdf-app :style="`height: ${height}`" :pdf="url" :config="config" :theme="theme"></vue-pdf-app>
+    <vue-pdf-app :style="`height: ${height}`" :pdf="url" :config="config" :theme="theme">
+
+
+        <template #viewer-prepend>
+            <div class="viewer-prepend">
+                prepend
+            </div>
+        </template>
+
+
+
+    </vue-pdf-app>
 </template>
 <script>
 import VuePdfApp from "vue-pdf-app";
@@ -20,25 +31,33 @@ export default {
         height: {
             type: String,
             default: '40rem',
-        }
+        },
+        secondaryToolbar: {
+            type: Boolean,
+            default: false,
+        },
     },
     data: () => ({
         dialog: false,
-        config: {
-            secondaryToolbar: false,
-            toolbar: {
-                toolbarViewerLeft: false,
-                toolbarViewerRight: false,
-                toolbarViewerMiddle: {
-                    zoomOut: true,
-                    zoomIn: true,
-                    scaleSelectContainer: true,
-                },
-            },
-            errorWrapper: true,
-            scrollVertical: "visible",
-            scrollWrapped: "true",
-        },
     }),
+    computed: {
+        config() {
+            return {
+                secondaryToolbar: this.secondaryToolbar,
+                toolbar: {
+                    toolbarViewerLeft: false,
+                    toolbarViewerRight: false,
+                    toolbarViewerMiddle: {
+                        zoomOut: true,
+                        zoomIn: true,
+                        scaleSelectContainer: true,
+                    },
+                },
+                errorWrapper: true,
+                scrollVertical: "visible",
+                scrollWrapped: "true",
+            }
+        }
+    }
 }
 </script>

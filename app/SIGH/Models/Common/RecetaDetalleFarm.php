@@ -53,4 +53,26 @@ class RecetaDetalleFarm extends RecetaDetalle {
             ['idReceta', 'idItem'],
         )->where('TipoRecurso', 'RecetaDetalleFarm');
     }
+
+    public function getIndicacionAttribute()
+    {
+        $indicacion = null;
+        if($this->TipoProducto == 0){
+            $item = $this->Item;
+            $frecuencia = $this->observaciones;
+            $indicacion = $item->Denominacion;
+            $indicacion .= " en dosis de {$this->DosisUnitaria} {$this->UnidadMedida}";
+            $indicacion .= " {$frecuencia}";
+
+            if($this->IdViaAdministracion){
+                $indicacion .= ", vía {$this->Via->Descripcion}";
+            }
+
+            if($this->DuracionTratamiento){
+                $indicacion .= " por {$this->DuracionTratamiento}";
+            }
+        }
+
+        return $indicacion;
+    }
 }

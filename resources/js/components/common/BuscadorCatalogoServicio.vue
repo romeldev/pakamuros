@@ -77,7 +77,7 @@ export default {
 
         async fetchData() {
             try {
-                const data = await this.form.get('/cq/common', {
+                const data = await this.form.get('/cqx/common', {
                     params: {
                         service: 'buscarCatalogoServicios',
                         searchText: this.search,

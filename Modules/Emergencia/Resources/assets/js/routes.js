@@ -1,5 +1,4 @@
 export default [
-
     {
         path: "/spa/emergencia/orden_medica",
         name: "orden_medica",
@@ -47,24 +46,14 @@ export default [
                 component: require('@moduleEmer/views/atencion/filiacion').default,
             },
             {
-                path: "triaje",
-                name: "emer.atencion.triaje",
-                component: require('@moduleEmer/views/atencion/triaje').default,
-            },
-            {
-                path: "consulta",
-                name: "emer.atencion.consulta",
-                component: require('@moduleEmer/views/atencion/consulta').default,
-            },
-            {
                 path: "derivacion",
                 name: "emer.atencion.derivacion",
                 component: require('@moduleEmer/views/atencion/derivacion').default,
             },
             {
-                path: "alta",
-                name: "emer.atencion.alta",
-                component: require('@moduleEmer/views/atencion/alta').default,
+                path: "egreso",
+                name: "emer.atencion.egreso",
+                component: require('@moduleEmer/views/atencion/egreso').default,
             },
             {
                 path: "evoluciones/:IdEvolucion",

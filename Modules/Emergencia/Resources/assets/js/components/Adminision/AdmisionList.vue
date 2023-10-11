@@ -116,8 +116,13 @@
                 <template v-slot:[`item.EstadoCuenta`]="{ item }" >
                     <v-chip x-small dark
                         :color="item.EstadoCuentaColor"
-                        v-html="item.EstadoCuenta"
-                    ></v-chip>
+                    >{{item.EstadoCuenta}}</v-chip>
+                </template>
+                
+                <template v-slot:[`item.Estado`]="{ item }" >
+                    <v-chip x-small dark
+                        :color="item.EstadoColor"
+                    >{{item.Estado}}</v-chip>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
@@ -225,11 +230,10 @@ export default {
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Llego AS', value: 'LlegoAlServicio' },
-                // { text: 'Pago Consulta', value: 'text' },
                 { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
-                // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
                 { text: 'Plan', value: 'Plan' },
-                { text: 'Estado', value: 'EstadoCuenta', align: 'center' },
+                { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
+                { text: 'A.Estado', value: 'Estado', align: 'center' },
                 { text: 'Usuario', value: 'UsuarioCrea' },
                 { text: '', value: 'actions', width: 140, align: 'center' },
             ],

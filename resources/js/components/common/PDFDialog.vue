@@ -1,7 +1,7 @@
 <template>
     <v-dialog v-model="dialog" width="80%">
         <v-card>
-            <PDFViewer :url="url"></PDFViewer>
+            <PDFViewer :url="url" :secondaryToolbar="secondaryToolbar"></PDFViewer>
             <v-fab-transition>
                 <v-btn color="error" fab small dark bottom right absolute style="margin-bottom: 30px; margin-right: 10px"
                     @click="closeForm()">
@@ -13,6 +13,12 @@
 </template>
 <script>
 export default {
+    props: {
+        secondaryToolbar: {
+            type: Boolean,
+            default: false,
+        },
+    },
     data() {
         return {
             dialog: false,

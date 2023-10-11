@@ -2,6 +2,8 @@
 
 namespace Modules\Common\Http\Requests;
 
+use App\Rules\MedicoPerteneceAEspecialidad;
+use App\SIGH\Models\Common\MedicoEspecialidad;
 use Illuminate\Foundation\Http\FormRequest;
 
 class InterconsultaRespuestaRequest extends FormRequest
@@ -24,15 +26,15 @@ class InterconsultaRespuestaRequest extends FormRequest
         $rules = [
             'FechaRespuesta'=> 'nullable|date',
             'IdInterconsulta'=> 'required|integer',
-            'IdMedicoSolicitado'=> 'required|integer',
+            'IdMedicoSolicitado'=> ['required', 'integer', new MedicoPerteneceAEspecialidad($this->IdEspecialidadSolicitada) ],
             'IdTipoInterconsulta'=> 'required|integer',
+            'Estado'=> 'required|integer',
 
             'Hallazgos'=> 'required',
             'Sugerencias'=> 'required',
-            'diagnosticos'=> 'required|array|min:1',
-            'diagnosticos.*.IdDiagnostico'=> 'required|integer',
-            'diagnosticos.*.IdSubclasificacionDx'=> 'required|integer',
-            'diagnosticos.*.Tipo'=> 'required|integer|in:1,2',
+            'Diagnosticos'=> 'required|array|min:1',
+            'Diagnosticos.*.IdDiagnostico'=> 'required|integer',
+            'Diagnosticos.*.Tipo'=> 'required|integer|in:1,2',
         ];
 
         return $rules;

@@ -14,6 +14,7 @@
 Route::prefix('common')->group(function() {
     Route::get('/', 'CommonController@index');
 
+
     Route::post('/terminal', 'TerminalController@index');
 
     // RECETAS FARMACIA
@@ -30,8 +31,41 @@ Route::prefix('common')->group(function() {
     Route::get('/interconsultas/solicitudes', 'InterconsultaController@solicitudes');
     Route::apiResource('/interconsultas', 'InterconsultaController');
 
-    Route::get('/interconsultas/{interconsulta}/print', 'InterconsultaController@print');
+    Route::get('/interconsultas/{interconsulta}/ticket', 'InterconsultaController@ticket');
+    Route::get('/interconsultas/{interconsulta}/report', 'InterconsultaController@report');
     Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
     Route::get('/interconsultas/especialidades/programadas', 'InterconsultaController@especialidadesProgramadas');
     Route::get('/interconsultas/{interconsulta}/info', 'InterconsultaController@info');
+
+
+    Route::apiResource('solicitudes-procedimientos', 'SolicitudProcedimientoController')
+        ->parameters(['solicitudes-procedimientos' => 'solicitudProcedimiento']);
+
+    Route::get('solicitudes-procedimientos/{solicitudProcedimiento}/ticket', 'SolicitudProcedimientoController@ticket');
+
+
+    Route::get('/select/establecimientos', 'SelectController@establecimientos');
+    Route::get('/select/procedimientos', 'SelectController@procedimientos');
+
+
+    Route::prefix('seguridad')->group(function() {
+
+        Route::apiResource('roles', 'RolController')->parameters(['roles' => 'rol']);
+        Route::apiResource('empleados', 'EmpleadoController')->parameters(['empleados' => 'empleado']);
+        Route::get('empleados/reporte/general', 'EmpleadoController@reporteGeneral');
+
+    });
+
+    Route::prefix('catalogo')->group(function() {
+
+        Route::get('paquetes', 'CatalogoController@catalogoPaquetes');
+
+    });
+
+    //  FILE ATENCION
+    Route::apiResource('/atencion-file', 'AtencionFileController')->only(['index','store', 'show', 'destroy']);
+
+
+
+
 });

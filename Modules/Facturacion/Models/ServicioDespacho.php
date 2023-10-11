@@ -1,0 +1,48 @@
+<?php
+
+namespace Modules\Facturacion\Models;
+
+use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Diagnostico;
+
+class ServicioDespacho extends ModelSIGH {
+
+    protected $table = 'FacturacionServicioDespacho';
+
+    protected $primaryKey = null;
+
+    public $incrementing = false;
+
+    protected $fillable = [
+        'idOrden',      // pk
+        'IdProducto',   // pk
+        'Cantidad',
+        'Precio',
+        'Total',
+        'labConfHIS',
+        'GrupoHIS',
+        'SubGrupoHIS',
+        'idReceta',
+        'idDiagnostico',
+    ];
+
+    protected $casts = [
+        'idOrden' => 'integer',
+        'IdProducto' => 'integer',
+        'Cantidad' => 'integer',
+        'GrupoHIS' => 'integer',
+        'SubGrupoHIS' => 'integer',
+        'idReceta' => 'integer',
+        'idDiagnostico' => 'integer',
+    ];
+
+    public function servicio()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto')->withDefault();
+    }
+
+    public function diagnostico()
+    {
+        return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico')->withDefault();
+    }
+}

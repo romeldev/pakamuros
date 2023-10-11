@@ -36,19 +36,7 @@ class AtencionDatosAdicionales extends ModelSIGH {
         'NroReferenciaOrigen',
         'NroReferenciaDestino',
         'SeImprimioFicha',
-        'sisAfiliacion',
-        'referenciaOservicio',
-        'referenciaOidDiagnostico',
-        'referenciaDservicio',
-        'referenciaDfextension',
-        'referenciaDftramite',
-        'ReferenciaMedicoOColeg',
-        'ReferenciaMedicoOIdcolegio',
-        'idServicioDestino',
-        'idAtencionEmeg_CE',
-        'referenciaOdniMedico',
-        'acompanianteDNI',
-        'emergenciaCorrelativo',
+        'NroExpediente',
     ];
 
     protected $casts = [
@@ -63,6 +51,7 @@ class AtencionDatosAdicionales extends ModelSIGH {
 
         'TieneNecropsia' => 'boolean',
         'HuboInfeccionIntraHospitalaria' => 'boolean',
+        'ProximaCita' => 'date',
     ];
 
     public function tipoReferenciaOrigen()

@@ -43,6 +43,7 @@ use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use App\User;
 
 class CommonController extends Controller
 {
@@ -295,5 +296,10 @@ class CommonController extends Controller
     {
         $data['tiposInterconsulta'] = TipoInterconsulta::displaySelect();
         return response()->json($data);
+    }
+
+    public function getUsuariosSelect(){
+        $meta['usuarios'] = User::Activo()->DisplaySelect();
+        return response()->json($meta);
     }
 }

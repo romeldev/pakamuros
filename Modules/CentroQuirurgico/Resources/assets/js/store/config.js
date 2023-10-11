@@ -11,7 +11,7 @@ export default {
         FETCH_TO_COMMON: async ({ dispatch }, values) => {
             let { FETCH } = providers;
             let fallback = (error) => { store.dispatch("SHOW_ERROR", error) }
-            return FETCH['COMMON_V2']('/cq/common', values, fallback);
+            return FETCH['COMMON_V2']('/cqx/common', values, fallback);
         },
     },
     getters: {

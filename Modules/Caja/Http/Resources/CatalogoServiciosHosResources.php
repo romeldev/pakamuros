@@ -3,6 +3,8 @@
 namespace Modules\Caja\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Str;
+use Normalizer;
 
 class CatalogoServiciosHosResources extends JsonResource
 {
@@ -18,7 +20,7 @@ class CatalogoServiciosHosResources extends JsonResource
         return [
             'IdProducto' => $producto->IdProducto,
             'Codigo' => $producto->Codigo,
-            'Nombre' => $producto->Nombre,
+            'Nombre' => Str::ascii(Normalizer::normalize($producto->Nombre, Normalizer::FORM_D)),
             'PrecioUnitario' => formatMoney($this->PrecioUnitario),
             'Activo' => $this->Activo,
             'SeUsaSinPrecio' => $this->SeUsaSinPrecio,

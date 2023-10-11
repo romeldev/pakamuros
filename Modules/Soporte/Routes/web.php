@@ -16,9 +16,20 @@ Route::group(['prefix' => 'soporte'], function () {
     });
 
     Route::group(['prefix' => 'printers'], function () {
+
+        Route::post('print', 'PrinterController@print');
+        Route::get('printers', 'PrinterController@printers');
+        Route::get('connections', 'PrinterController@connections');
+
         Route::get('records', 'PrinterController@records');
         Route::get('form', 'PrinterController@form');
         Route::post('', 'PrinterController@store');
         Route::post('{printer}', 'PrinterController@update');
+        Route::delete('{printer}', 'PrinterController@destroy');
     });
+
+
+    Route::get('catalogo/bienes-insumos', 'CatalogoBienInsumoController@index');
+    Route::put('catalogo/bienes-insumos/{bienInsumo}/tipo-producto', 'CatalogoBienInsumoController@updateTipoProducto');
+
 });

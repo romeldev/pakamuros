@@ -2,9 +2,9 @@
 
 namespace Modules\CentroQuirurgico\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelBase;
 
-class Complicacion extends Model
+class Complicacion extends ModelBase
 {
     protected $table = 'cqx_complicaciones';
     protected $fillable = [
@@ -17,7 +17,7 @@ class Complicacion extends Model
         return $query->orderBy('descripcion')->get()->transform(function ($row) {
             return [
                 'value' => $row->id,
-                'text' =>  $row->descripcion . ' - ' . $row->tipoComplicacion->descripcion
+                'text' =>  $row->tipoComplicacion->descripcion . ' - ' .$row->descripcion
             ];
         });
     }

@@ -5,13 +5,16 @@
 
 @php
 
+
+
     $atencion = $evolucion->atencion;
     $paciente = $atencion->paciente;
 
     $sisFiliacion = $atencion->datosAdicionales->sisFiliacion;
     $codigoAsegurado = $sisFiliacion->CodigoAsegurado;
 
-    $prescripcion = $evolucion? $evolucion->Prescripcion??[]: [];
+    $prescripcion = $evolucion? $evolucion->Prescripcion: null;
+    $prescripcion = explode("\n", trim($prescripcion));
 
     $evolucionDiagnosticos = $evolucion->evolucionDiagnosticos()
     ->with([
@@ -32,8 +35,10 @@
     ])->get();
 
 
-
     $recetasDetallesFarm = $evolucion->recetasDetallesFarm()
+    ->whereHas('Item', function($q){
+        $q->where('TipoProducto', 0);
+    })
     ->with([
         'Item',
         'Via',
@@ -50,6 +55,9 @@
         'RecetaServ.PuntoCarga',
     ])
     ->orderBy('idReceta', 'desc')->get();
+
+    // dd('agregar los procedimientos al plan', $recetasDetallesServ->toArray());
+
 
 
     // dd( $evolucion->recetasDetallesServ );
@@ -232,90 +240,29 @@
         <div class="col-xs-12">
             <b>4. PLAN:</b>
             <div class="descrip">
-                {{-- Dieta --}}
-                <table class="table table-condensed table-unbreaker" style="margin-bottom: 10px">
-                    <thead>
-                        <tr>
-                            <th>Dieta</th>
-                            <th>Descripcion</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($dietas as $dieta)
-                            <tr>
-                                <td>{{ $dieta->TipoRacion->Descripcion }}</td>
-                                <td>{{ $dieta->DietaDescripcion }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                <ol style="padding-left: 20px;">
+                    @foreach ($prescripcion as $value)
+                        <li>{{ $value }}</li>
+                    @endforeach
 
-                {{-- Examenes --}}
-                <table class="table table-condensed table-unbreaker" style="margin-bottom: 10px">
-                    <thead>
-                        <tr>
-                            {{-- <th>Codigo</th> --}}
-                            <th>Examenes</th>
-                            <th>Observacion</th>
-                            <th>Area</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($recetasDetallesServ as $detalle)
-                            <tr>
-                                {{-- <td>{{ $detalle->Item->Codigo }}</td> --}}
-                                <td>{{ $detalle->Item->Codigo.' - '.$detalle->Item->Nombre }}</td>
-                                <td>{{ $detalle->observaciones }}</td>
-                                <td>{{ $detalle->RecetaServ->PuntoCarga->Descripcion }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                    {{-- Recetas Medicas --}}
+                    @foreach ($recetasDetallesFarm as $recetaDetalle)
+                        <li>{{ $recetaDetalle->Indicacion }}</li>
+                    @endforeach
 
-                {{-- Medicamentos --}}
-                <table class="table table-condensed table-unbreaker" style="margin-bottom: 10px;">
-                    <thead>
-                        <tr>
-                            {{-- <th>Codigo</th> --}}
-                            <th>Medicamentos</th>
-                            <th>Via</th>
-                            <th>Dosis</th>
-                            <th>Frecuencia</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($recetasDetallesFarm as $detalle)
-                            <tr>
-                                {{-- <td>{{ $detalle->Item->Codigo }}</td> --}}
-                                <td>{{ $detalle->Item->Nombre }}</td>
-                                <td>{{ $detalle->Via->Descripcion }}</td>
-                                <td>{{ $detalle->Dosis->NumeroDosis }}</td>
-                                <td>{{ $detalle->Frecuencia }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                    {{-- Solicitudes Apoyo DX --}}
+                    @foreach ($recetasDetallesServ as $recetaDetalleServ)
+                        <li>{{ $recetaDetalleServ->Item->Nombre }}</li>
+                    @endforeach
 
-                {{-- Interconsultas --}}
-                <table class="table table-condensed table-unbreaker" style="margin-bottom: 10px">
-                    <thead>
-                        <tr>
-                            <th>Interconsultas</th>
-                            <th>Motivo</th>
-                            <th>Resumen</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($interconsultas as $interconsulta)
-                            <tr>
-                                <td>{{ $interconsulta->EspecialidadSolicitada->Nombre }}</td>
-                                <td>{{ $interconsulta->MotivoInterconsulta->Descripcion }}</td>
-                                <td>{{ $interconsulta->Resumen }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                    {{-- Interconsultas --}}
+                    @foreach ($interconsultas as $interconsulta)
+                        <li>INTERCONSULTA: {{ $interconsulta->EspecialidadSolicitada->Nombre }}</li>
+                    @endforeach
+
+                </ol>
             </div>
+
         </div>
 
         <div class="col-xs-12">

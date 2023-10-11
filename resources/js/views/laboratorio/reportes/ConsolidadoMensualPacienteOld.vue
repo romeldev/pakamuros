@@ -2,7 +2,7 @@
   <div class="container">
     <div class="row">
       <div class="col-12">
-        <h3>CONSOLIDADO MENSUAL EXAMENES POR PACIENTE</h3>
+        <h3>CONSOLIDADO MENSUAL EXÁMENES POR PACIENTE</h3>
         <hr />
         <form @submit.prevent="generarReporte">
           <fieldset class="my-3">
@@ -88,7 +88,7 @@
                 dense
                 required
                 label="SELECCIONE MES DE REPORTE"
-                no-data-text="SELECIONE PRIMERO UN PACIENTE"
+                no-data-text="SELECCIONE PRIMERO UN PACIENTE"
               >
               </v-select>
               </v-col>
@@ -245,7 +245,7 @@ export default {
       if (p.fecha == null) {
           Toast.fire({
             icon: "error",
-            title: "Debe selecionar el mes a consolidar",
+            title: "Debe seleccionar el mes a consolidar",
           });
           return;
         }

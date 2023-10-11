@@ -91,7 +91,7 @@
             </v-card-text>
             <v-card-actions>
                 <v-btn
-                    @click="generateTicket()"
+                    @click="generaTicket()"
                     v-if="form.IdReceta"
                     text
                     color="info"
@@ -211,11 +211,9 @@ export default {
             this.$refs.ResultadoImagenologia.open(this.form.IdReceta, item.IdItem)
         },
 
-        generateTicket(item) {
-            const url = `/emergencia/solicitud-procedimientos/ticket?IdCuenta=${this.IdCuenta}`
-            window.open(url, '_blank')
+        generaTicket(item) {
+            window.open(`/common/receta-servs/${this.form.IdReceta}/ticket`,'_blank');
         },
-
         async handleBuscar({item, isPack}) {
             if(isPack) {
 
@@ -266,7 +264,7 @@ export default {
                     const IdDiagnostico = this.diagnosticos.length==1 ? this.diagnosticos[0].IdDiagnostico : null
                     this.addItem(
                         item.IdProducto,
-                        item.Nombre,
+                        item.Codigo+' - '+item.Nombre,
                         item.Precio,
                         1,
                         IdDiagnostico

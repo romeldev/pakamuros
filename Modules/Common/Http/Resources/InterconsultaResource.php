@@ -16,44 +16,34 @@ class InterconsultaResource extends JsonResource
     {
         return [
             'IdInterconsulta' => $this->IdInterconsulta,
-            'IdEvolucion' => $this->IdEvolucion,
             'IdAtencion' => $this->IdAtencion,
+            'IdEvolucion' => $this->IdEvolucion,
             'IdPaciente' => $this->IdPaciente,
             'Estado' => $this->Estado,
+
             'IdServicio' => $this->IdServicio,
             'IdEspecialidadSolicitante' => $this->IdEspecialidadSolicitante,
             'IdMedicoSolicitante' => $this->IdMedicoSolicitante,
+
             'Resumen' => $this->Resumen,
             'IdMotivoInterconsulta' => $this->IdMotivoInterconsulta,
-            'FechaSolicitud' => $this->FechaSolicitud,
+
             'IdEspecialidadSolicitada' => $this->IdEspecialidadSolicitada,
-            'IdMedicoSolicitado' => $this->IdMedicoSolicitado,
-            'FechaRespuesta' => $this->FechaRespuesta,
-            'Hallazgos' => $this->Hallazgos,
-            'Sugerencias' => $this->Sugerencias,
-            'IdTipoInterconsulta' => $this->IdTipoInterconsulta,
+            'FechaSolicitud' => $this->FechaSolicitud,
+            
 
-            // RELACIONES
-            'EstadoItem' => $this->estadoItem,
-            'Servicio' => $this->Servicio->Nombre,
-            'EspecialidadSolicitante' => $this->EspecialidadSolicitante->Nombre,
-            'MedicoSolicitante' => $this->MedicoSolicitante->empleado->ApellidosNombres,
-            'EspecialidadSolicitada' => $this->EspecialidadSolicitada->Nombre,
-            'MedicoSolicitado' => $this->MedicoSolicitado->Nombre,
+            // 'EstadoItem' => $this->estadoItem,
+            // 'EspecialidadSolicitada' => $this->EspecialidadSolicitada->Nombre,
+            // 'MotivoInterconsulta' => $this->MotivoInterconsulta->Descripcion,
 
-            'MotivoInterconsulta' => $this->MotivoInterconsulta->Descripcion,
-            'TipoInterconsulta' => $this->TipoInterconsulta->Descripcion,
-
-            'Diagnosticos' => $this->interconsultaDiagnosticos->map(function($interconsultaDiagnostico){
-                return [
-                    "IdDiagnostico" => $interconsultaDiagnostico->IdDiagnostico,
-                    "Diagnostico" => $interconsultaDiagnostico->diagnostico->Descripcion,
-                    "IdSubclasificacionDx" => $interconsultaDiagnostico->IdSubclasificacionDx,
-                    "SubclasificacionDx" => $interconsultaDiagnostico->SubclasificacionDx->Descripcion,
-                    "CodigoDiagnostico" => $interconsultaDiagnostico->diagnostico->Codigo,
-                    "Tipo" => $interconsultaDiagnostico->Tipo
-                ];
-            }),
+            // 'Diagnosticos' => $this->interconsultaDiagnosticos->map(function($item){
+            //     return [
+            //         "IdDiagnostico" => $item->IdDiagnostico,
+            //         "CodigoDiagnostico" => $item->diagnostico->Codigo,
+            //         "Diagnostico" => $item->diagnostico->Descripcion,
+            //         "Tipo" => $item->Tipo
+            //     ];
+            // }),
         ];
     }
 }

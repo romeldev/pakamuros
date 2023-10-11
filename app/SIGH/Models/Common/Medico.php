@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\Especialidad;
+use Modules\Common\Models\Empleado;
 
 class Medico extends ModelSIGH {
 
@@ -21,6 +22,7 @@ class Medico extends ModelSIGH {
 
     protected $casts = [
         'IdEmpleado' => 'integer',
+        'egresado' => 'boolean',
     ];
 
     public function empleado()
@@ -36,6 +38,11 @@ class Medico extends ModelSIGH {
     public function especialidades()
     {
         return $this->hasManyThrough(Especialidad::class, MedicoEspecialidad::class, 'IdMedico', 'IdEspecialidad', 'IdMedico', 'IdEspecialidad');
+    }
+
+    public function especialidades2()
+    {
+        return $this->belongsToMany(Especialidad::class, 'MedicosEspecialidad', 'IdMedico', 'IdEspecialidad', 'IdMedico', 'IdEspecialidad');
     }
 
 

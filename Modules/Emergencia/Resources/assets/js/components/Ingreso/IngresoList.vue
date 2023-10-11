@@ -31,7 +31,7 @@
                     <v-row>
                         <!-- IdTriaje -->
                         <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 type="search"
                                 label="Codigo Triaje"
                                 v-model="form.IdTriaje"
@@ -43,7 +43,7 @@
                         </v-col>
                         <!-- IdIngreso -->
                         <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 type="search"
                                 label="ID Ingreso"
                                 v-model="form.IdIngreso"
@@ -55,7 +55,7 @@
                         </v-col>
                         <!-- NroDocumento -->
                         <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 type="search"
                                 label="N° Documento"
                                 v-model="form.NroDocumento"
@@ -67,7 +67,7 @@
                         </v-col>
                         <!-- ApellidosNombres -->
                         <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 type="search"
                                 label="Paciente"
                                 v-model="form.ApellidosNombres"
@@ -79,7 +79,7 @@
                         </v-col>
                         <!-- Fecha -->
                         <v-col cols="12" sm="6" md="4">
-                            <v-text-field dense clearable
+                            <v-text-field dense clearable outlined
                                 type="date"
                                 label="Fecha"
                                 v-model="form.Fecha"
@@ -121,9 +121,9 @@
                 :server-items-length="totalItems"
                 mobile-breakpoint="0"
             >
-                <template v-slot:[`item.IdAtencion`]="{ item }" >
-                    <v-chip small color="primary" v-if="item.IdAtencion" @click="$router.push({name: 'emer.atencion.filiacion', params: {id: item.IdAtencion} })">
-                        {{ item.IdAtencion }}
+                <template v-slot:[`item.IdCuenta`]="{ item }" >
+                    <v-chip small color="primary" v-if="item.IdCuenta" @click="$router.push({name: 'emer.atencion.filiacion', params: {id: item.IdAtencion} })">
+                        {{ item.IdCuenta }}
                     </v-chip>
                 </template>
 
@@ -252,9 +252,8 @@ export default {
                 { text: 'S.Atencion', value: 'TriajeServicio' },
                 { text: 'Documento', value: 'NroDocumento' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Codigo Triaje', value: 'IdTriaje' },
-                // { text: 'Responsable', value: 'Empleado' },
-                { text: 'Atencion', value: 'IdAtencion' },
+                { text: 'Triaje', value: 'IdTriaje' },
+                { text: 'Cuenta', value: 'IdCuenta' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -289,15 +288,13 @@ export default {
     },
 
     mounted() {
-        // console.log('items', this.barItems)
-        // console.log('registraPreAdmision', this.registraPreAdmision)
-        // console.log('tomaSignosVitales', this.tomaSignosVitales)
-        // console.log('realizaTriaje', this.realizaTriaje)
-        // this.$refs.AlertPrint.open('http://192.168.81.249:88/emergencia/triajes/11/ficha?format=pdf', 'emergencia.triaje')
-
-        console.log('this.servicios', this.servicios)
+        this.startSocket()
     },
 
+    beforeDestroy() {
+        this.finishSocket()
+    },
+    
     computed: {
         ...mapGetters({
             barItems: 'GET_ITEMS'
@@ -324,6 +321,25 @@ export default {
     },
 
     methods: {
+        startSocket() {
+            Echo.private('auth').listen('.emergencia-nueva-admision', (e) => {
+                const data = e.payload
+                this.$play();
+                this.$toast('info', data.Mensaje, {
+                    timeout: 5000,
+                })
+
+                let ingreso = this.items.find(x => x.IdTriaje == data.IdTriaje)
+                if(ingreso){
+                    ingreso.IdAtencion = data.IdAtencion
+                    ingreso.IdCuenta = data.IdCuenta
+                }
+            })
+        },
+
+        finishSocket() {
+            Echo.leave("auth");
+        },
 
         clickCrud(action='create', item=null, index=null){
             this.$emit('click:crud', {action, item, index})

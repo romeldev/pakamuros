@@ -1,5 +1,5 @@
 <template>
-    <v-navigation-drawer
+    <v-navigation-drawer style="height: calc(100%) !important;"
         v-model="drawerLeft"
         :mini-variant="miniVariant"
         :clipped="clipped"
@@ -12,24 +12,20 @@
                 :key="i"
                 :value="false"
                 :no-action="noAction"
-                v-if="barGroup(grupo.clave)"
+                v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
             >
-                <template #prependIcon>
-                    <v-icon v-if="$isIcon(grupo.icon)">{{grupo.icon}}</v-icon>
-                    <img v-else :src="$imgIcon(grupo.icon)" width="24" height="24" />
+                <template  #prependIcon>
+                        <VueIcon :icon="grupo.icon"></VueIcon>
                 </template>
-
                 <template v-slot:activator>
-
                     <v-list-item-content>
                         <v-list-item-title>
-                            <div class="text-wrap" style="width: 6rem">
+                            <div class="text-wrap">
                                 {{ grupo.title }}
                             </div>
                         </v-list-item-title>
                     </v-list-item-content>
                 </template>
-
                 <v-list-item
                     v-for="(item, j) in grupo.items"
                     :key="j"
@@ -40,9 +36,7 @@
                     class="ml-3"
                 >
                     <v-list-item-action>
-                        <v-icon v-if="$isIcon(item.icon)">{{item.icon}}</v-icon>
-                        <img v-else :src="$imgIcon(item.icon)" width="24" height="24" />
-                        <!-- <v-icon>{{ item.icon }}</v-icon> -->
+                        <VueIcon :icon="item.icon"></VueIcon>
                     </v-list-item-action>
                     <v-list-item-content>
                         <v-list-item-title>
@@ -75,7 +69,10 @@ export default {
         },
     },
     created() {
-        this.grupos = groupsLeft;
+        this.grupos = groupsLeft.map(grupo => {
+            grupo.items = grupo.items.filter(item => this.barItem(item.clave))
+            return grupo;
+        });
     },
 
     methods: {
@@ -83,5 +80,17 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
+/* .v-list-item {
+    padding: 0px 0px 0px 16px;
+}
+
+.v-application--is-ltr .v-list-item__action:first-child,
+.v-application--is-ltr .v-list-item__icon:first-child {
+    margin-right: 24px;
+}
+
+.v-application--is-ltr .v-list-item__icon:last-of-type:not(:only-child) {
+    margin-left: 0px;
+} */
 </style>

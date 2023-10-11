@@ -29,6 +29,7 @@ Route::group(['prefix' => 'ce'], function () {
         Route::group(['prefix' => 'ordenes-medicas'], function () {
             Route::get('filter', 'OrdenesMedicasController@filter');
             Route::get('records', 'OrdenesMedicasController@records');
+            Route::get('{type}', 'OrdenesMedicasController@download');
         });
     });
 
@@ -46,4 +47,25 @@ Route::group(['prefix' => 'externa'], function () {
 
     Route::put('atenciones/{atencion}/consulta', 'AtencionController@saveConsulta');
     Route::get('atenciones/{atencion}/consulta', 'AtencionController@getConsulta');
+    Route::get('atenciones/{atencion}/hoja-atencion', 'AtencionController@hojaAtencion');
+    Route::get('reportes/{atencion}/{formato}', 'ReportesController@index');
+    Route::get('atenciones/{atencion}/historial', 'AtencionController@historial');
+
+    Route::put('atenciones/{atencion}/egreso', 'AtencionController@saveEgreso');
+    Route::delete('atenciones/{atencion}/egreso', 'AtencionController@deleteEgreso');
+
+    Route::put('atenciones/{atencion}/consulta', 'AtencionController@saveConsulta');
+
+    Route::apiResource('atencion-diagnosticos', 'AtencionDiagnosticoController')->only(['store', 'update', 'destroy'])
+        ->parameters(['atencion-diagnosticos' => 'atencionDiagnostico']);
+
+    Route::put('atencion-diagnosticos/{atencionDiagnostico}/sub-clasificacion', 'AtencionDiagnosticoController@updateSubClasificacion');
+
+    Route::apiResource('atencion-procedimientos', 'AtencionProcedimientoController')->only(['store', 'update', 'destroy'])
+        ->parameters(['atencion-procedimientos' => 'atencionProcedimiento']);
+
+    Route::apiResource('citas', 'CitaController')->only(['store', 'show', 'update', 'destroy'])
+        ->parameters(['citas' => 'cita']);
+
+    Route::get('citas/buscar/citas', 'CitaController@buscar');
 });

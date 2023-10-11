@@ -104,6 +104,9 @@ class DocumentController extends Controller
 
     public function store(ComprobanteStoreRequest $request)
     {
+        if ((float)$request->Total <= 0) {
+            throw new \Exception("No se puede registrar un comprobante con total menor o igual a 0");
+        }
         $serie = $request->NroSerie;
         $nrocomprobante = $request->NroComprobante;
         $comprobante = CajaComprobantePago::whereSerie($serie)->WhereNroDocumento($nrocomprobante)->first();
@@ -143,7 +146,8 @@ class DocumentController extends Controller
                 $query = FactOrdenBien::query();
                 $ordenFarm = $query->with('paciente', 'puntoCarga', 'atencion')->pendientePago()
                     ->where('idPreventa', $idPreventa)
-                    ->orderByDesc('FechaCreacion')->first();
+                    ->orderByDesc('FechaCreacion')
+                    ->lockForUpdate()->first();
                 //FarmDevuelveYactualizaCorrelativosDeDocumentosES
                 $numDoc = TipoDocumento::devuelveYActualizaCorrelativo(2);
                 //farmMovimientoAgregar
@@ -161,14 +165,16 @@ class DocumentController extends Controller
                 $farMov->idEstadoMovimiento = 1;
                 $farMov->save();
                 /* DETALLES */
-                foreach ($detalles as &$detalle) {
-                    //farmDevuelveSaldosConLotesSegunAlmacen
-                    $saldos = SaldoDetallado::whereProducto($detalle['IdProducto'])->whereAlmacen($request->idFarmacia)
+                $prod_ids = array_column($detalles, 'IdProducto');
+                $all_saldos = SaldoDetallado::whereProductoIn($prod_ids)->whereAlmacen($request->idFarmacia)
                         ->WhereHasSaldo()->lockForUpdate()->get();
+                foreach ($detalles as &$detalle) {
+                    //find saldos
+                    $saldos = $all_saldos->where('idProducto', $detalle['IdProducto']);
                     $detalle['saldos'] = $saldos;
                 }
                 //farmPreVentaModificar
-                $farmPreventa = FarmPreVenta::find($idPreventa);
+                $farmPreventa = FarmPreVenta::lockForUpdate()->find($idPreventa);
                 $farmPreventa->idEstadoPreVenta = 2;
                 $farmPreventa->save();
                 //farmMovimientoVentasAgregar
@@ -323,7 +329,6 @@ class DocumentController extends Controller
                     $saldo->Cantidad -= $detalle['Cantidad'];
                     Saldo::actualizaSaldosPorProducto('S', $saldo->idAlmacen, $saldo->idProducto, $saldo->Lote, $fechaVenc, $detalle['Cantidad'], $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
                     Saldo::actualizaSaldosMensual('S', $saldo->idAlmacen, $saldo->idProducto, $detalle['Cantidad'], $currentDateAlter, $saldo->Lote, $fechaVenc, $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
-                    //$saldo->save();
 
                     $farmMovDet->Cantidad         = (int)$detalle['Cantidad'];
                     $farmMovDet->Total            = $detalle['Total'];

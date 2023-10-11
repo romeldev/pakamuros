@@ -56,6 +56,8 @@ class AtencionResource extends JsonResource
             'IdUsuarioModifica' => $this->Cuenta->IdUsuarioModifica,
             // 'UsuarioCrea' => $this->Cuenta->UsuarioCrea->ApellidosNombres,
             // 'UsuarioModifica' => $this->Cuenta->UsuarioModifica->Usuario,
+
+            'TieneAlta' => $this->TieneAlta,
         ];
     }
 }

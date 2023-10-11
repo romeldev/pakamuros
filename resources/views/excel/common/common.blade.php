@@ -1,7 +1,12 @@
 <html>
 @php
-$headers = $resources['headers'];
-$records = $resources['records'];
+    $headers = [];
+    if (isset($resources['headers'])) {
+        $headers = $resources['headers'];
+    } else {
+        $headers = array_keys((array) $resources['records'][0]);
+    }
+    $records = $resources['records'];
 @endphp
 
 <body>
@@ -9,9 +14,9 @@ $records = $resources['records'];
         <thead>
             <tr>
                 @foreach ($headers as $header)
-                @php
-                    $header = needle($header)->text ?? $header;
-                @endphp
+                    @php
+                        $header = needle($header)->text ?? $header;
+                    @endphp
                     <th style="font-weight: bold;">{{ $header }}</th>
                 @endforeach
             </tr>
@@ -20,9 +25,9 @@ $records = $resources['records'];
             @foreach ($records as $record)
                 <tr>
                     @foreach ($headers as $header)
-                    @php
-                        $header = needle($header)->value ?? $header;
-                    @endphp
+                        @php
+                            $header = needle($header)->value ?? $header;
+                        @endphp
                         <td>{{ needle($record)->{$header} }}</td>
                     @endforeach
                 </tr>

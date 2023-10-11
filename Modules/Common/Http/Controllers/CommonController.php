@@ -27,6 +27,10 @@ use App\Services\Procedure;
 use App\Services\ProcedureSIS;
 use App\SIGH\Models\Common\FarmAlmacen;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
+use App\SIGH\Models\Maestra\CondicionTrabajo;
+use App\SIGH\Models\Maestra\DepartamentoHospital;
+use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\HisColegio;
 use App\SIGH\Models\Maestra\RecetaDosis;
 use App\SIGH\Models\Maestra\RecetaVia;
 use App\SIGH\Models\SIS\TipoDocumento;
@@ -37,7 +41,16 @@ use Modules\BancoSangre\Models\TiposDonante;
 
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
+use App\SIGH\Models\Maestra\TipoCargo;
+use App\SIGH\Models\Maestra\TipoDestacado;
+use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use Modules\Common\Models\BarItem;
+use Modules\Common\Models\BarReporte;
+use Modules\Common\Models\EmpleadoLugarTrabajo;
+use Modules\Common\Models\Interconsulta;
+use Modules\Common\Models\Permiso;
+use Modules\Common\Models\Rol;
 
 class CommonController extends Controller
 {
@@ -49,6 +62,71 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+
+
+    private function buscarSubAreasTrabajo(Request $request)
+    {
+        $data['subAreas'] = EmpleadoLugarTrabajo::buscarLugaresTrabajo($request->IdArea);
+
+
+
+        return response()->json($data);
+    }
+
+    private function getMetaEmpleadoForm(Request $request)
+    {
+        $meta['tiposDocumentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->displaySelect();
+        $meta['condicionesTrabajo'] = CondicionTrabajo::displaySelect();
+        $meta['tiposEmpleados'] = TipoEmpleado::displaySelect();
+        $meta['hisColegios'] = HisColegio::displaySelect();
+        $meta['tiposDestacados'] = TipoDestacado::displaySelect();
+
+        $meta['areas'] = EmpleadoLugarTrabajo::areas();
+        $meta['roles'] = Rol::orderBy('Nombre')->displaySelect();
+        $meta['cargos'] = TipoCargo::orderBy('Cargo')->displaySelect();
+        $meta['departamentos'] = DepartamentoHospital::query()
+            ->with(['Especialidades' => function ($query) {
+                $query->orderBy('Nombre');
+            }])
+            ->orderBy('IdDepartamento')
+            ->get();
+
+        return response()->json($meta);
+    }
+
+    private function getMetaRolForm(Request $request)
+    {
+        $meta['modulos'] = BarItem::with('Grupo')->get()->map(function ($item) {
+            return [
+                'IdListItem' => $item->IdListItem,
+                'Descripcion' => $item->Texto,
+                'Modulo' => $item->Grupo->Texto,
+            ];
+        });
+        $meta['permisos'] = Permiso::all()->map(function($item) {
+            return [
+                'IdPermiso' => $item->IdPermiso,
+                'Descripcion' => $item->Descripcion,
+                'Modulo' => $item->Modulo,
+            ];
+        });
+        $meta['reportes'] = BarReporte::all()->map(function($item){
+            return [
+                'IdReporte' => $item->idReporte,
+                'Descripcion' => $item->Reporte,
+                'Modulo' => $item->MODULO,
+            ];
+        });
+        return response()->json($meta);
+    }
+
+    private function getMetaInterconsultaForm(Request $request)
+    {
+        $meta['estadosInterconsulta'] = Interconsulta::estados();
+        $meta['tiposInterconsulta'] = TipoInterconsulta::DisplaySelect();
+        return response()->json($meta);
     }
 
     private function getMetaCRUDDonacion(Request $request)
@@ -70,6 +148,33 @@ class CommonController extends Controller
             $insumos->where('Codigo', '=', "$request->codigo");
         }
         return InsumosResource::collection($insumos->paginate($request->per_page));
+    }
+
+    private function getPaciente(Request $request)
+    {
+        $paramBusqueda = $request->parametro;
+        $query = Paciente::query();
+        isset($request->fullName) && $query->LikeFullName($request->fullName);
+        isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);
+        isset($request->documento) && $query->where('NroDocumento', $request->documento);
+
+        $record = $query->first();
+        if (!$record){
+            throw new \Exception("No se encontró el paciente", 1);
+        }
+        return response()->json(new PacienteResource($record));
+    }
+
+    private function getPacientesV2(Request $request)
+    {
+        $query = Paciente::query();
+        isset($request->fullName) && $query->LikeFullName($request->fullName);
+        isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);
+        isset($request->documento) && $query->where('NroDocumento', $request->documento);
+        isset($request->id) && $query->where('IdPaciente', $request->id);
+
+        $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
+        return PacienteResource::collection($meta);
     }
 
     private function getPacientes(Request $request)
@@ -152,6 +257,27 @@ class CommonController extends Controller
         if ($atencion) {
             $paciente = $atencion->paciente;
             $meta['atencion'] = new CAtencionResource($atencion);
+            $meta['paciente'] = new PacienteResource($paciente);
+            return response()->json($meta);
+        }
+        return response()->json("No se encontró la atención", 422);
+    }
+
+    private function getEmpleado(Request $request)
+    {
+        if (!(isset($request->nroCuenta) || isset($request->atencion_id))) {
+            throw new \Exception("nroCuenta or atencion_id param not found", 1);
+        }
+        $query = Atencion::with([
+            'paciente', 'medico.empleado', 'fuenteFinanciamiento_sgh',
+            'datosAdicionales.SeguroSis', 'tipoServicio', 'facturacionCuentasAtencion'
+        ]);
+        isset($request->nroCuenta) && $query->where('IdCuentaAtencion', $request->nroCuenta);
+        isset($request->atencion_id) && $query->where('IdAtencion', $request->atencion_id);
+        $atencion = $query->first();
+        if ($atencion) {
+            $paciente = $atencion->paciente;
+            $meta['atencion'] = new CFullAtencionResource($atencion);
             $meta['paciente'] = new PacienteResource($paciente);
             return response()->json($meta);
         }
@@ -336,5 +462,24 @@ class CommonController extends Controller
         $pdf->loadView('common::fua');
         // return view('common::fua');
         return $pdf->stream();
+    }
+
+    private function getPacienteByDir(Request $request){
+        $param = $request->param;
+        $query = Paciente::query();
+        if (is_numeric($param)) {
+            $query->whereHas('atenciones', function ($q) use ($param) {
+                $q->where('IdCuentaAtencion', $param);
+            });
+        }else{
+            $parts = explode(' ', $request->param);
+            $hc = $parts[1];
+            $query->where('NroHistoriaClinica', $hc);
+        }
+        $paciente = $query->first();
+        if (!$paciente) {
+            throw new \Exception("No se encontró el paciente", 1);
+        }
+        return response()->json(new PacienteResource($paciente));
     }
 }

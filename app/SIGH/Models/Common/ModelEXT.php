@@ -8,7 +8,8 @@ class ModelEXT extends Model {
 
     public $timestamps = false;
 
-    protected $connection = 'sqlsrv_sigh_externa';
+    // protected $connection = 'sqlsrv_sigh_externa';
+    protected $connection = 'sigh_ext';
 
     protected $dateFormat = 'd-m-Y H:i';
 

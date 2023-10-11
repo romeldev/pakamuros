@@ -21,7 +21,6 @@
                 >
                     <v-icon :left="!!btnText">mdi-magnify</v-icon>
                     {{ btnText }}
-                    <!-- Examen P({{IdPuntoCarga}}) -->
                 </v-btn>
             </template>
 
@@ -121,14 +120,11 @@ import { mapState } from 'vuex'
 export default {
 
     props: {
-        TienePaquetes: { type: Boolean },
-        IdPuntoCarga: { type: Number, default: null },
-        IdTipoFinanciamiento: { type: Number },
-        IdFarmacia: { type: Number },
         title: { type: String, default: 'Buscar' },
         btnText: { type: String, default: 'Buscar' },
         btnIcon: { type: Boolean, default: false },
         IdTipoServicio: { type: Number, default: 2 },
+        IdServicio: { type: Number },
     },
 
     data: () => ({
@@ -176,10 +172,7 @@ export default {
         menu(value) {
             this.clearData()
             if(value){
-                // this.clearData()
-                // this.$nextTick(() => {
-                //     this.$refs.search.focus()
-                // })
+                this.form.IdServicio = this.IdServicio
             }else {
                 // this.$refs.search.blur()
             }
@@ -246,9 +239,6 @@ export default {
                 const params = {
                     ...this.form.data(),
                     page: this.page,
-                    IdPuntoCarga: this.IdPuntoCarga,
-                    IdTipoFinanciamiento: this.IdTipoFinanciamiento,
-                    IdFarmacia: this.IdFarmacia,
                 }
 
                 const {data} = await this.form.get(url, {params})

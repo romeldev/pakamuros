@@ -46,6 +46,8 @@ class SISFiliacionService {
 
         $fetchService = config('app.fetch_bridge');
 
+        // dd($fetchService, $data);
+
         $response = Http::post($fetchService, [
             'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
             'method' => 'POST',

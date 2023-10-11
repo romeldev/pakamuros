@@ -2,9 +2,7 @@
 
 namespace Modules\SIS\Http\Resources;
 
-use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Maestra\Establecimiento;
-use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class AtencionDatosFuaResource extends JsonResource
@@ -17,6 +15,18 @@ class AtencionDatosFuaResource extends JsonResource
      */
     public function toArray($request)
     {
+
+        dd($this->FarmItems);
+        dd([
+            'IdCuenta' => $this->IdCuenta,
+            'IdAtencion' => $this->IdAtencion,
+            'EsReferencia' => $this->EsReferencia,
+            'TipoAtencion' => $this->TipoAtencion,
+            'EvolucionDiagnosticos' => $this->EvolucionDiagnosticos->toArray(),
+            'RecetasDetallesFarm' => $this->RecetasDetallesFarm->toArray(),
+            'RecetasDetallesServ' => $this->RecetasDetallesServ->toArray(),
+        ]);
+
         $diagnosticos = $this->AtencionDiagnosticos->map(function($dx, $index) {
             return [
                 // 'IdDiagnostico' => $dx->IdDiagnostico,
@@ -28,9 +38,6 @@ class AtencionDatosFuaResource extends JsonResource
             ];
         });
 
-        $esRefencia = $this->Origen->Codigo=='R';
-
-        $tipoAtencion = $esRefencia? 2: ($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA? 1: ($this->IdTipoServicio==TipoServicio::EMERGENCIA? 3: null));
 
         $ipress = Establecimiento::firstWhere('Codigo', parametro('280'));
 
@@ -48,7 +55,7 @@ class AtencionDatosFuaResource extends JsonResource
             'PersonalAtiende' => 1, // DE LA IPRESS
             'CodigoOfertaFlexible' => null,
             'IdLugarAtencion' => 1, // INTRAMURAL
-            'IdTipoAtencion' => $tipoAtencion,
+            'IdTipoAtencion' => $this->TipoAtencion,
             'OrigenRefRenaes' => $this->DatosAdicionales->EstablecimientoOrigen->Codigo,
             'OrigenRefNumero' => $this->DatosAdicionales->NroReferenciaOrigen,
             'OrigenRef' => $this->DatosAdicionales->EstablecimientoOrigen->Codigo.' - '.$this->DatosAdicionales->EstablecimientoOrigen->Nombre,
@@ -115,6 +122,8 @@ class AtencionDatosFuaResource extends JsonResource
                     'Descripcion' => trim($detalle->Item->Nombre),
                     'Tipo' => $detalle->Receta->PuntoCarga->Descripcion,
                     'CodigoDx' => trim($detalle->Diagnostico->codigoCIEsinPto)
+
+
                 ];
             }),
         ];

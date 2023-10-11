@@ -1,9 +1,7 @@
 <template>
     <div>
-        <!-- <pre>{{ _props }}</pre> -->
         <ResourceForm ref="ResourceForm"
             @submited="$refs.ResourceList.updateItem($event)"
-            :Diagnosticos="Diagnosticos"
         />
 
         <ResourceList ref="ResourceList"
@@ -17,7 +15,7 @@
             :IdEspecialidadSolicitante="IdEspecialidadSolicitante"
 
             @click:crud="$refs.ResourceForm.openForm($event)"
-            @click:open-respuesta="$refs.InterconsultaRespuestaForm.openForm($event)"
+            @click:responder="$refs.InterconsultaRespuestaForm.openForm({action: 'edit', item: $event})"
 
             :items="items"
             :loading="loading"
@@ -45,8 +43,6 @@ export default {
         IdServicio: { type: Number },
         IdMedicoSolicitante: { type: Number },
         IdEspecialidadSolicitante: { type: Number },
-        Diagnosticos: { type: Array, default: () => [] },
-
         IdTipoServicio: { type: Number },
         IdEvolucion: { type: Number },
 

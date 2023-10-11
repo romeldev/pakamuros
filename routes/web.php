@@ -1,4 +1,5 @@
 <?php
+
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,17 +17,35 @@ DB::listen(function($e){
     echo($e->sql);
 });*/
 
+Route::get('/test', 'TestController@index');
+
+Route::view('fua', 'consultaexterna::fua');
+
+
+Route::get('/hola', function() {
+    return 'hola desde romel';
+});
+
+
+
 //Paginas
 //Route::get('resultados', 'Resultados\PageController@index')->middleware('guest');
 Route::get('/', 'HomeController@welcome')->middleware('guest');
-Route::post('me/activity-log','HomeController@activity');
-Route::post('me/activity-log-sgp','HomeController@activityINSGP');
+Route::post('me/activity-log', 'HomeController@activity');
+Route::post('me/activity-log-sgp', 'HomeController@activityINSGP');
 Route::get('cache/clear', 'CacheController@clear');
 Route::get('phpinfo', 'CacheController@phpInfo');
+Route::get('numberformat', function () {
+    $decimal = 0;
+    $value = 35;
+    $f = new NumberFormatter("es", NumberFormatter::SPELLOUT);
+    $decimal = str_pad($decimal, 2, '0', STR_PAD_LEFT);
+    return strtoupper($f->format($value)) . " CON $decimal/100";
+});
 //Route::get('mantenimiento/prestacion-sis', 'Mantenimiento\PrestacionSisController@clonar');
 
 //Laboratorio
-Route::group(['prefix' => 'laboratorio','namespace' => 'Laboratorio'], function () {
+Route::group(['prefix' => 'laboratorio', 'namespace' => 'Laboratorio'], function () {
     Route::get('orden/resultado/exportar/{orden}', 'OrdenLaboratorioController@ExportPDF')->middleware('auth');
     Route::get('orden/resultado/exportar/{orden}/{area}', 'OrdenLaboratorioController@ExportPDFPorArea')->middleware('auth');
     Route::get('orden/resultado/custom-reports', 'OrdenLaboratorioController@CustomReports')->middleware('auth');
@@ -71,14 +90,14 @@ Route::group(['prefix' => 'comprobantes', 'namespace' => 'Facturacion'], functio
     Route::get('procesar/anulaciones', 'IntegracionFacturacionController@procesarAnulacionComprobantes');
 });
 
-Route::get('items/{idEmpleado}','Laboratorio\AutorizacionController@permisos');
+Route::get('items/{idEmpleado}', 'Laboratorio\AutorizacionController@permisos');
 
 //Laboratorio
-Route::group(['prefix' => 'reports','namespace' => 'Report'], function () {
+Route::group(['prefix' => 'reports', 'namespace' => 'Report'], function () {
     Route::get('hc/solicitadas', 'ArchivoClinicoController@searchReport')->middleware('auth');
 });
 
-Route::group(['prefix' => 'hc','namespace' => 'HC'], function () {
+Route::group(['prefix' => 'hc', 'namespace' => 'HC'], function () {
     Route::group(['prefix' => 'solicitadas'], function () {
         Route::get('records', 'SolicitadoController@records');
         Route::get('filter', 'SolicitadoController@filters');
@@ -130,6 +149,8 @@ Route::group(['prefix' => 'buscar'], function () {
 });
 
 Route::group(['prefix' => 'buscarV2'], function () {
+    Route::get('diagnosticos', 'BuscarV2Controller@diagnosticos');
+
     Route::get('catalogo/medicamentos', 'BuscarV2Controller@catalogoMedicamentos');
     Route::get('catalogo/paquetes-medicamentos', 'BuscarV2Controller@catalogoPaquetesMedicamentos');
 
@@ -163,6 +184,6 @@ Route::group(['prefix' => 'supervisor'], function () {
 //Facturacion
 include __DIR__ . '/modules/FacturacionRoute.php';
 include __DIR__ . '/modules/MigracionTarifarioRoute.php';
-include __DIR__.'/modules/OxigenoRouteWeb.php';
-include __DIR__.'/modules/ConsultaExternaRouteWeb.php';
-include __DIR__.'/modules/EmergenciaRouteWeb.php';
+include __DIR__ . '/modules/OxigenoRouteWeb.php';
+include __DIR__ . '/modules/ConsultaExternaRouteWeb.php';
+include __DIR__ . '/modules/EmergenciaRouteWeb.php';

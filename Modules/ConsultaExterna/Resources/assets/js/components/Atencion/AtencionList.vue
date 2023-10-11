@@ -4,9 +4,9 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
+            <!-- <v-btn icon class="ml-3" color="primary" @click="clearFiltro()">
                 <v-icon >mdi-magnify</v-icon>
-            </v-btn>
+            </v-btn> -->
             <v-spacer></v-spacer>
         </v-card-title>
 
@@ -21,14 +21,14 @@
                         hide-details="auto"
                         :error="form.errors.has('Fecha')"
                         :error-messages="form.errors.get('Fecha')"
-                        @change="getData()"
+                        @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
 
                 <!-- IdServicio -->
                 <v-col cols="12" sm="6" md="4">
                     <v-autocomplete dense outlined clearable
-                        :items="serviciosEmergencia"
+                        :items="serviciosCE"
                         label="Servicio"
                         v-model="form.IdServicio"
                         hide-details="auto"
@@ -47,7 +47,7 @@
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
                         :error-messages="form.errors.get('BuscarTexto')"
-                        @search="getData()"
+                        @keyup.enter="getData()"
                         class="input-prepend"
                     >
                         <template #prepend>
@@ -87,12 +87,36 @@
                     >{{item.EstadoCuenta}}</v-chip>
                 </template>
 
+                <template v-slot:[`item.Estado`]="{ item }" >
+                    <v-chip x-small dark
+                        :color="item.EstadoColor"
+                    >{{item.Estado}}</v-chip>
+                </template>
+                <template v-slot:[`item.TieneAlta`]="{ item }" >
+                    <v-icon v-if="item.TieneAlta" color="success" small>mdi-check-bold</v-icon>
+                </template>
+
+                <template v-slot:[`item.FechaTriaje`]="{ item }" >
+                    <div v-if="servicioRequiereTriaje(item.IdServicioIngreso)">
+                        <v-icon v-if="item.FechaTriaje" color="pink lighten-2" small
+                            :title="item.FechaTriaje | moment('DD/MM/YYYY HH:mm')"
+                        >mdi-stethoscope</v-icon>
+                        <v-icon v-else color="grey" small
+                            title="Requiere triaje"
+                        >mdi-stethoscope</v-icon>
+                    </div>
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item }" >
-                    <v-btn x-small rounded outlined
+                    <v-btn icon
                         color="info"
-                        @click="$router.push({name: 'externa.atencion.index', params: {id: item.IdAtencion} })"
+                        title="Ir a consulta"
+                        @click="goToConsulta(item)"
+                        :loading="itemPlaying===item.IdAtencion"
+                        :disabled="itemPlaying!==null"
                     >
-                        Atencion
+                        <!-- Atencion -->
+                        <v-icon>mdi-arrow-right-drop-circle</v-icon>
                     </v-btn>
 
                 </template>
@@ -110,7 +134,7 @@
                 ></v-select>
             </div>
             <v-pagination class="mx-auto"
-                v-model="form.page"
+                v-model="page"
                 :length="pageCount"
                 total-visible="7"
                 @input="getData(false)"
@@ -126,10 +150,9 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ANTENCIONES - CONSULTA EXTERNA',
+            title: 'ANTENCIONES - CE',
             loading: false,
-            pageCount: 0,
-            itemsPerPage: 10,
+
             apiResource: '/externa/atenciones',
 
             form: new Form({
@@ -138,7 +161,6 @@ export default {
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
                 IdServicio: null,
-                page: 1,
             }),
 
             filtros: [
@@ -155,22 +177,24 @@ export default {
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'Historia', value: 'NroHistoriaClinica' },
                 { text: 'Documento', value: 'NroDocumento' },
-                { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
+                // { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
+                { text: 'A.Estado', value: 'Estado', align: 'center' },
                 { text: 'Plan', value: 'Plan' },
                 { text: 'Servicio', value: 'ServicioIngreso' },
+                { text: 'Medico', value: 'MedicoIngreso' },
+                { text: 'Atendido', value: 'TieneAlta', align: 'center' },
+                { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
                 { text: '', value: 'actions', align: 'center' },
             ],
 
             items: [],
-            totalItems: 0,
+            itemsPerPage: 10,
+            pageCount: 0,
+            page: 1,
 
             meta: { servicios: [] },
 
-            options: {
-                page: 1,
-                itemsPerPage: 10,
-            },
-            totalItems: 0,
+            itemPlaying: null,
         }
     },
 
@@ -179,16 +203,34 @@ export default {
             servicios: state => state.repo.maestras.servicios,
         }),
 
-        serviciosEmergencia() {
+        serviciosCE() {
             return this.servicios.filter(servicio => servicio.IdTipoServicio == 1)
         }
     },
 
     mounted() {
-        this.getData()
+        this.loadFiltro()
+        // this.getData()
     },
 
+
     methods: {
+
+        servicioRequiereTriaje(IdServicio) {
+            return this.serviciosCE.find(x => x.IdServicio == IdServicio)?.Triaje || false
+        },
+
+        async goToConsulta(item) {
+
+            // validar triaje
+            if(this.servicioRequiereTriaje(item.IdServicioIngreso) && !item.FechaTriaje) {
+                alert('El paciente no pasó por Triaje. Este consultorio se configuró para que los pacientes pasen por triaje antes de ser atendidos.')
+                return
+            }
+
+            // this.itemPlaying = item.IdAtencion
+            const x = await this.$router.push({name: 'externa.atencion.index', params: {id: item.IdAtencion}})
+        },
 
         clickCrud(action='create', item=null, index=null){
             this.$emit('click:crud', {action, item, index})
@@ -201,22 +243,55 @@ export default {
         },
 
         async getData(resetPage=true) {
+            if(resetPage) this.page = 1
 
-            if(resetPage) this.form.page = 1
+            this.saveFiltro()
 
             try {
                 this.loading = true
                 const params = {
                     ...this.form.data(),
                     itemsPerPage: this.itemsPerPage,
+                    page: this.page,
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
-                this.pageCount = data.meta.last_page
+                this.pageCount = data.data.length==0? 0: data.meta.last_page
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.loading = false
+            }
+        },
+
+        loadFiltro(){
+            if(this.$route.query.Fecha) this.form.Fecha = this.$route.query.Fecha
+            if(this.$route.query.IdServicio) this.form.IdServicio = parseInt(this.$route.query.IdServicio)
+            if(this.$route.query.BuscarPor) this.form.BuscarPor = this.$route.query.BuscarPor
+            if(this.$route.query.BuscarTexto) this.form.BuscarTexto = this.$route.query.BuscarTexto
+            if(this.$route.query.Page) this.page = parseInt(this.$route.query.Page)
+            if(this.$route.query.Page) this.itemsPerPage = parseInt(this.$route.query.ItemsPerPage)
+
+            this.getData(false)
+        },
+
+        saveFiltro(){
+            const beforeQuery = {...this.$route.query}
+            const newQuery = {}
+
+            if(this.form.Fecha) newQuery.Fecha = this.form.Fecha
+            if(this.form.IdServicio) newQuery.IdServicio = this.form.IdServicio+''
+            if(this.form.BuscarPor) newQuery.BuscarPor = this.form.BuscarPor
+            if(this.form.BuscarTexto) newQuery.BuscarTexto = this.form.BuscarTexto
+            if(this.page) newQuery.Page = this.page+''
+            if(this.itemsPerPage) newQuery.ItemsPerPage = this.itemsPerPage+''
+
+            if( JSON.stringify(beforeQuery) !== JSON.stringify(newQuery) ){
+                // this.$router.push({
+                this.$router.replace({
+                    name: this.$route.name,
+                    query: newQuery
+                })
             }
         },
 

@@ -3,12 +3,15 @@
 namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
+use App\Traits\HasCompositePrimaryKey;
 
 class ServicioDespacho extends ModelSIGH {
-
+    
+    use HasCompositePrimaryKey;
+    
     protected $table = 'FacturacionServicioDespacho';
 
-    protected $primaryKey = null;
+    protected $primaryKey = ['idOrden', 'IdProducto'];
 
     public $incrementing = false;
 
@@ -32,4 +35,10 @@ class ServicioDespacho extends ModelSIGH {
         'idReceta' => 'integer',
         'idDiagnostico' => 'integer',
     ];
+
+
+    public function producto()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto');
+    }
 }

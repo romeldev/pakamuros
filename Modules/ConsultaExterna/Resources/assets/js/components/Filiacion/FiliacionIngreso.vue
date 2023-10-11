@@ -49,7 +49,7 @@
                     <tr>
                         <th>Diagnósticos</th>
                         <td>
-                            <ul style="padding-left: 0px; list-style-type: none;">
+                            <ul style="padding-left: 0px; margin-bottom: 0; list-style-type: none;">
                                 <li v-for="(diagnostico, key) in diagnosticos" :key="key">
                                     <b>{{diagnostico.Codigo}}:</b> {{diagnostico.Diagnostico}}
                                 </li>

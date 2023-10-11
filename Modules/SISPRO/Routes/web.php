@@ -1,0 +1,52 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::prefix('sis')->group(function() {
+    // Route::get('/', 'SISController@index');
+
+    Route::get('common', 'CommonController@index');
+
+    Route::get('fuas/buscar/atenciones', 'FuaController@buscarAtenciones');
+    Route::get('fuas/build/data', 'FuaController@buildData');
+    Route::apiResource('fuas', 'FuaController');
+
+    Route::get('fuas/{fua}/pdf', 'FuaController@pdf');
+    Route::get('fuas/{fua}/sync', 'FuaController@sync');
+
+
+    Route::get('fuas/listado/pendientes-envio', 'FuaController@listadoPendientesEnvio');
+
+
+    Route::apiResource('paquetes', 'PaqueteController');
+    Route::post('paquetes/{paquete}/enviar', 'PaqueteController@enviar');
+    Route::post('paquetes/{paquete}/consultar', 'PaqueteController@consultar');
+
+
+    Route::get('fuas/{fua}/report', 'FuaController@report');
+
+    Route::view('fua/reporte', 'sispro::reports.hoja_fua');
+
+
+    Route::apiResource('fua-resumenes', 'FuaResumenController')->parameters([
+        'fua-resumenes' => 'fuaResumen'
+    ])->only(['show']);
+
+
+    Route::apiResource('periodos', 'PeriodoController')
+        ->parameters(['periodos' => 'periodo'])
+        ->only(['index', 'store', 'update', 'destroy']);
+
+    Route::put('periodos/{periodo}/abrir', 'PeriodoController@abrir');
+    Route::put('periodos/{periodo}/cerrar', 'PeriodoController@cerrar');
+    Route::put('periodos/{periodo}/reapertura', 'PeriodoController@reapertura');
+});

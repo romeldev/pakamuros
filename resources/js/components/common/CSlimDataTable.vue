@@ -1,14 +1,14 @@
 <template>
-    <v-data-table dense :headers="respHeaders" :items="items" loading-text="Cargando..." :show-select="showSelect"
+    <v-data-table dense :headers="respHeaders" :items="itemsWithIndex" loading-text="Cargando..." :show-select="showSelect"
         :item-key="itemKey" :single-select="singleSelect" v-model="selectedComp" :items-per-page="perPage"
         :footer-props="{ 'items-per-page-options': [perPage], }">
         <template v-for="head in respHeaders" v-slot:[`item.${head.value}`]="{ item, index }">
             <slot :name="head.value" :item="item" :index="index">
                 <template v-if="head.value != 'actions'">
-                    {{ item[head.value] }}
+                    {{  item[head.value] }}
                 </template>
                 <template v-else>
-                    <v-btn icon @click="removeItem(index)" small>
+                    <v-btn icon @click="removeItem(item.idx_xyz)" small>
                         <v-icon color="error">mdi-minus-circle-outline</v-icon>
                     </v-btn>
                 </template>
@@ -36,6 +36,12 @@ export default {
             set(val) {
                 this.$emit("update:selected", val);
             },
+        },
+        itemsWithIndex() {
+            return this.items.map((item, index) => {
+                item.idx_xyz = index;
+                return item;
+            });
         },
     },
     methods: {

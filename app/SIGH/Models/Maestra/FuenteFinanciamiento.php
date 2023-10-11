@@ -11,6 +11,8 @@ class FuenteFinanciamiento extends ModelSIGH {
 
     protected $primaryKey = 'IdFuenteFinanciamiento';
 
+    const SIS = 3;
+
     protected $fillable = [
         'Descripcion',
         'IdTipoFinanciamiento',
@@ -23,6 +25,10 @@ class FuenteFinanciamiento extends ModelSIGH {
         'idTipoFinanciador',
         'codigo',
         'esActivo',
+    ];
+
+    protected $casts = [
+        'IdTipoFinanciamiento' => 'integer'
     ];
 
     public function scopeDisplaySelect($builder)

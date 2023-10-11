@@ -17,5 +17,6 @@ class AtencionDatosAdicionalesAlta extends ModelSIGH {
         'RecomendacionesyTratamiento',
         'EnfermedadActual',
         'NroActaDef',
+        'ProcQuirurgicos',
     ];
 }

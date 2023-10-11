@@ -1,7 +1,7 @@
 export default {
     icon: "mdi-floor-plan",
     clave: "ALM",
-    title: "Almacen",
+    title: "Almacén",
     items: [
         {
             icon: "mdi-warehouse",

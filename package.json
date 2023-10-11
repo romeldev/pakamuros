@@ -11,9 +11,9 @@
     },
     "devDependencies": {
         "@mdi/font": "7.1.96",
-        "vue-pdf-app": "^2.1.0",
         "axios": "^0.19",
         "bootstrap": "^4.0.0",
+        "browser-sync": "^2.29.3",
         "cross-env": "^7.0",
         "jquery": "^3.2",
         "laravel-echo": "^1.10.0",
@@ -25,6 +25,7 @@
         "sass": "^1.20.1",
         "sass-loader": "^8.0.0",
         "vue": "^2.5.17",
+        "vue-pdf-app": "^2.1.0",
         "vue-template-compiler": "^2.6.10"
     },
     "dependencies": {
@@ -33,6 +34,7 @@
         "chart.js": "^2.9.4",
         "datatables.net-dt": "^1.13.4",
         "datatables.net-responsive-dt": "^2.4.1",
+        "hashids": "^2.3.0",
         "moment": "^2.29.1",
         "path": "^0.12.7",
         "query-string": "^7.0.1",
@@ -41,6 +43,7 @@
         "toastify-js": "^1.9.3",
         "toastr": "^2.1.4",
         "v-autocomplete": "^1.8.2",
+        "v-mask": "^2.3.0",
         "vform": "^2.1.1",
         "vue-apexcharts": "^1.6.2",
         "vue-has-error-laravel": "^0.1.16",
@@ -50,6 +53,7 @@
         "vue-the-mask": "^0.11.1",
         "vue-toastr": "^2.1.2",
         "vue-web-cam": "^1.9.0",
+        "vuedraggable": "^2.24.3",
         "vuetify": "^2.4.4",
         "vuetify-mask": "^1.1.2",
         "vuex": "^3.5.1",

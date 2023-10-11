@@ -4,9 +4,6 @@ Route::prefix('emergencia')->group(function() {
 
     Route::get('/common', 'CommonController@index');
 
-    Route::get('/test', 'TestController@index');
-
-
     Route::apiResource('/ingresos', 'IngresoController');
     Route::get('/ingresos/{ingreso}/ticket', 'IngresoController@ticket');
 
@@ -50,6 +47,7 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/atenciones/{atencion}/show-in-consulta', 'AtencionController@showInConsulta');
     Route::get('/atenciones/{atencion}/show-in-alta', 'AtencionController@showInAlta');
 
+
     // EVOLUCIONES CON RELACIONES FLAT
     Route::get('/atenciones/{atencion}/evoluciones', 'AtencionController@evoluciones'); //
 
@@ -57,7 +55,13 @@ Route::prefix('emergencia')->group(function() {
     //ALTA
     Route::put('/atenciones/{atencion}/alta', 'AtencionController@saveAlta');
     Route::delete('/atenciones/{atencion}/alta', 'AtencionController@deleteAlta');
-    Route::get('/atenciones/{atencion}/epicrisis', 'AtencionController@generaEpicrisis');
+    Route::get('/atenciones/{atencion}/papeleta', 'AtencionController@papeleta');
+    Route::get('/atenciones/{atencion}/epicrisis', 'AtencionController@epicrisis');
+    Route::get('/atenciones/{atencion}/historia', 'AtencionController@historia');
+
+    Route::get('/atenciones/{atencion}/historia-emergencia', 'AtencionController@getHistoriaEmergencia');
+    Route::delete('/atenciones/{atencion}/historia-emergencia', 'AtencionController@deleteHistoriaEmergencia');
+    Route::put('/atenciones/{atencion}/historia-emergencia', 'AtencionController@saveHistoriaEmergencia');
 
     //PRE-ALTA
     Route::get('/atenciones/{atencion}/prealta', 'AtencionController@getPreAlta');

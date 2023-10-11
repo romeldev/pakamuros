@@ -1,3 +1,36 @@
 {
-    "svg.preview.background": "editor"
+    "svg.preview.background": "editor",
+    "favorites.resources": [
+        {
+            "filePath": "Modules\\Emergencia\\Resources\\assets\\js\\store\\evolucion.js",
+            "group": "Default"
+        },
+        {
+            "filePath": "resources\\js\\routes\\modules\\interconsulta.js",
+            "group": "Default"
+        },
+        {
+            "filePath": "resources\\js\\views\\interconsulta\\Index.vue",
+            "group": "Default"
+        },
+        {
+            "filePath": "resources\\js\\views\\interconsulta\\InterconsultaList.vue",
+            "group": "Default"
+        },
+        {
+            "filePath": "resources\\js\\config\\groups\\index.js",
+            "group": "Default"
+        },
+        {
+            "filePath": "resources\\js\\mixin.js",
+            "group": "Default"
+        },
+        {
+            "filePath": "resources\\js\\filters",
+            "group": "Default"
+        }
+    ],
+    "cSpell.words": [
+        "Interconsulta"
+    ]
 }

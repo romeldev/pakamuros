@@ -26,19 +26,25 @@ class TriajeController extends Controller
             'paciente',
             'atencion.servicioIngreso',
         ])
+        ->whereNotNull('TriajeFecha')
         ->whereHas('atencion', function($query) use($request) {
             return $query
-                ->when($request->IdCuenta, function($query) use($request) {
-                    return $query->where('IdCuentaAtencion', $request->IdCuenta);
+                ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use($request) {
+                    return $query->where('IdCuentaAtencion', $request->BuscarTexto);
                 })
-                ->when($request->NroDocumento, function($query) use($request) {
-                    return $query->whereHas('paciente', function($query) use($request) {
-                        return $query->where('NroDocumento', $request->NroDocumento);
+                ->when($request->BuscarPor=='NroHistoria' && $request->BuscarTexto, function($query) use($request) {
+                    return $query->whereHas('Paciente', function($query) use($request) {
+                        return $query->where('NroHistoriaClinica', $request->BuscarTexto);
                     });
                 })
-                ->when($request->ApellidosNombres, function($query) use($request) {
-                    return $query->whereHas('paciente', function($query) use($request) {
-                        $name = str_replace(' ', '', trim($request->ApellidosNombres));
+                ->when($request->BuscarPor=='NroDocumento' && $request->BuscarTexto, function($query) use($request) {
+                    return $query->whereHas('Paciente', function($query) use($request) {
+                        return $query->where('NroDocumento', $request->BuscarTexto);
+                    });
+                })
+                ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function($query) use($request) {
+                    return $query->whereHas('Paciente', function($query) use($request) {
+                        $name = str_replace(' ', '', trim($request->BuscarTexto));
                         return $query->whereRaw("RTRIM(CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre, SegundoNombre)) like '%$name%'");
                     });
                 })
@@ -52,29 +58,6 @@ class TriajeController extends Controller
         })
         ;
 
-        // if($request->IdCuenta) {
-        //     $IdAtenciones = Atencion::where('IdCuentaAtencion', $request->IdCuenta)
-        //         ->where('IdTipoServicio', TipoServicio::CONSULTORIOS_EXTERNA)
-        //         ->select('IdAtencion')->pluck('IdAtencion');
-        //     $query->whereIn('IdAtencion', $IdAtenciones);
-        // }
-
-        // if($request->ApellidosNombres) {
-        //     $name = str_replace(' ', '', trim($request->ApellidosNombres));
-        //     $NroHistorias = Paciente::whereRaw("RTRIM(CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre, SegundoNombre)) like '%$name%'")
-        //         ->select('NroHistoriaClinica')->pluck('NroHistoriaClinica');
-        //     $query->whereIn('NroHistoriaClinica', $NroHistorias);
-        // }
-
-        // if($request->NroDocumento) {
-        //     $NroHistorias = Paciente::where('NroDocumento', $request->NroDocumento)->select('NroHistoriaClinica')->pluck('NroHistoriaClinica');
-        //     $query->whereIn('NroHistoriaClinica', $NroHistorias);
-        // }
-
-        // $request->NroHistoria && $query->where('NroHistoriaClinica', $request->NroHistoria);
-
-        // $request->Fecha && $query->whereDate('TriajeFecha', $request->Fecha);
-
         $data = $query->latest('TriajeFecha')
             ->paginate($request->itemsPerPage);
 
@@ -83,30 +66,31 @@ class TriajeController extends Controller
 
     public function store(TriajeRequest $request)
     {
-        DB::beginTransaction();
+        DB::connection('sigh_ext')->beginTransaction();
         try {
-            $triaje = new Triaje();
+            $triaje = Triaje::firstWhere('idAtencion', $request->IdAtencion)?? new Triaje(['idAtencion' => $request->IdAtencion ]);
             $triaje->saveData($request);
             auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::AGREGAR, "IdAtencion: $triaje->idAtencion");
-            DB::commit();
+            // return new TriajeResource($triaje);
+            DB::connection('sigh_ext')->commit();
             return new TriajeResource($triaje);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh_ext')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
     public function update(TriajeRequest $request, Triaje $triaje)
     {
-        DB::beginTransaction();
+        DB::connection('sigh_ext')->beginTransaction();
         try {
             $triaje->saveData($request);
             auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::MODIFICAR, "IdAtencion: $triaje->idAtencion");
             // return new TriajeResource($triaje);
-            DB::commit();
+            DB::connection('sigh_ext')->commit();
             return new TriajeResource($triaje);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh_ext')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
@@ -118,15 +102,16 @@ class TriajeController extends Controller
 
     public function destroy(Triaje $triaje)
     {
-        DB::connection()->beginTransaction();
+        DB::connection('sigh_ext')->beginTransaction();
         try {
             $deleted = $triaje->deleteData();
             auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
             // return response()->json([ 'deleted' => $deleted ]);
-            DB::connection()->commit();
+            DB::connection('sigh_ext')->commit();
             return response()->json([ 'deleted' => $deleted ]);
         } catch (\Exception $e) {
-            DB::connection()->rollBack();
+            DB::connection('sigh_ext')->rollBack();
+
             return response()->json($e->getMessage(), 500);
         }
     }

@@ -100,6 +100,8 @@ export default {
             }
             return _return;
         }
+        Vue.prototype.$can = Vue.prototype.can;
+
         Vue.prototype.canReportItem = function (value) {
             const report_permissions = store.getters.GET_REPORT_PERMISSIONS;
             var _return = false;

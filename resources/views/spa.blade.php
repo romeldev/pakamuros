@@ -17,6 +17,8 @@
 
     <title>{{ config('app.name', 'Laravel') }}</title>
 
+    <script src="{{ asset('qz/js/qz-tray.js') }}" ></script>
+
     <!-- Scripts -->
     <script src="{{ mix('/js/app.js') }}" defer></script>
     <!-- Styles -->
@@ -29,15 +31,30 @@
 </head>
 
 <body>
-    <div id="app">
-        @php
-            $user = Auth::user();
-            $user->IdMedico = $user->medico? $user->medico->IdMedico: null;
+    @php
+        $user = Auth::user()->append(['ApellidosNombres']);
+        $user->IdMedico = $user->medico? $user->medico->IdMedico: null;
 
-            $maestras = Modules\Repo\Models\Repo::maestras();
-        @endphp
+        $maestras = Modules\Repo\Models\Repo::maestras();
+
+        $empleado = Modules\Common\Models\Empleado::find($user->IdEmpleado);
+
+        $roles = $empleado->roles->map(function($x) {
+            return [
+                'IdRol' => $x->IdRol,
+                'Nombre' => $x->Nombre,
+            ];
+        });
+
+
+    @endphp
+
+    <div id="app">
+        
         <app-component
-            :user="{{json_encode($user)}}"
+            :user="{{ json_encode($user) }}"
+            :roles="{{ $roles->toJson() }}"
+            
             :items="{{json_encode($user->BarItems()->get())}}"
             :groups="{{json_encode($user->BarGroups()->pluck('Clave')->toArray())}}"
             :cargos="{{json_encode($user->cargos->pluck('Cargo')->toArray())}}"
@@ -45,6 +62,7 @@
             :reportes="{{json_encode($user->ReportPermissions()->get())}}"
             :env="{{json_encode(config("app.env"))}}"
             :maestras="{{json_encode($maestras)}}"
+            :config="{{ json_encode(App\System::config()) }}"
         />
     </div>
 </body>

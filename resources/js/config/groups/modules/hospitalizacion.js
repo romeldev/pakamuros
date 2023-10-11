@@ -4,14 +4,14 @@ export default {
     title: "Hospitalización",
     items: [
         {
-            icon: "mdi-file-document-outline",
-            title: "Ordenes de hospitalización",
+            icon: "img-solicitud-hosp",
+            title: "Solicitudes Hosp.",
             to: { name: "hospitalizacion.orden" },
             clave: "KH.OH",
         },
         {
             icon: "mdi-file-document-outline",
-            title: "Admision",
+            title: "Admisión",
             to: { name: "hospitalizacion.admision"},
             clave: "AdmisionHospitalizacion",
         },

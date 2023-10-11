@@ -2,17 +2,23 @@
 
 namespace Modules\Repo\Models;
 
-use App\Models\FuenteFinanciamiento;
+use App\Models\Admision\TipoEdad;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\PuntoCarga;
+use App\SIGH\Models\Maestra\DestinoAtencion;
 use App\SIGH\Models\Maestra\Especialidad;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use App\SIGH\Models\Maestra\Impresora;
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\OrdenDx;
+use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use Modules\Repo\Http\Resources\RepoDiagnosticoResource;
 use Modules\Repo\Http\Resources\RepoEspecialidadResource;
@@ -31,7 +37,7 @@ class Repo extends ModelBase {
         ])
         ->get();
 
-        $servicios = Servicio::with('CodigoPrestacional')->get();
+        $servicios = Servicio::withoutAccents('Nombre')->with('CodigoPrestacional')->get();
         $especialidades = Especialidad::get();
         // $diagnosticos = Diagnostico::get();
 
@@ -39,6 +45,11 @@ class Repo extends ModelBase {
         $data['servicios'] = RepoServicioResource::collection($servicios);
         $data['especialidades'] = RepoEspecialidadResource::collection($especialidades);
         // $data['diagnosticos'] = RepoDiagnosticoResource::collection($diagnosticos);
+
+
+        $data['tiposFinanciamiento'] = TipoFinanciamiento::all();
+        $data['fuentesFinanciamiento'] = FuenteFinanciamiento::with('tarifas')->get();
+
 
         $data['diagnosticos'] = RepoEspecialidadResource::collection($especialidades);
         $data['ordenesDx'] = OrdenDx::all();
@@ -52,6 +63,22 @@ class Repo extends ModelBase {
                 'Descripcion'  => $item->Descripcion,
                 'TipoPunto'  => $item->TipoPunto,
                 'TienePaquetes'  => $item->CatalogoPaquetes->count()>0,
+            ];
+        });
+
+        $data['tiposEdad'] = TipoEdad::displaySelect();
+
+        $data['destinosAtencion'] = DestinoAtencion::all();
+        $data['origenesAtencion'] = OrigenAtencion::all();
+        $data['tiposServicios'] = TipoServicio::all();
+
+        $data['printers'] = Impresora::all()->map(function($printer) {
+            return [
+                'IdImpresora' => $printer->IdImpresora,
+                'Nombre' => $printer->Nombre,
+                'Conexion' => $printer->Conexion,
+                'Online' => false,
+                'OnlineStatus' => 'offline',
             ];
         });
 

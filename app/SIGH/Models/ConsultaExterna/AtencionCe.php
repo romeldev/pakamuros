@@ -47,6 +47,7 @@ class AtencionCe extends ModelEXT {
         'TriajeObservacion',
         'TriajeCanal',
         'TriajeSaturacion',
+        'TriajeFechaRegistro',
     ];
 
     protected $casts = [
@@ -54,7 +55,32 @@ class AtencionCe extends ModelEXT {
         'CitaFecha' => 'datetime',
         'CitaFechaAtencion' => 'datetime',
         'TriajeFecha' => 'datetime',
+        'TriajeFechaRegistro' => 'datetime',
     ];
+
+    public function getCitaMotivoJsonAttribute()
+    {
+        $data = json_decode($this->CitaMotivo);
+        if($data==null) {
+            return (object) [
+                'MotivoConsulta' => $this->CitaMotivo
+            ];
+        }else {
+            return $data;
+        }
+    }
+
+    public function getCitaExamenClinicoJsonAttribute()
+    {
+        $data = json_decode($this->CitaExamenClinico);
+        if($data==null) {
+            return (object) [
+                'General' => $this->CitaExamenClinico
+            ];
+        }else {
+            return $data;
+        }
+    }
 
     public function atencion()
     {
@@ -64,6 +90,13 @@ class AtencionCe extends ModelEXT {
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'NroHistoriaClinica', 'NroHistoriaClinica')->withDefault();
+    }
+
+    public function getImcAttribute()
+    {
+        if( $this->TriajePeso && $this->TriajeTalla){
+            return number_format($this->TriajePeso / (($this->TriajeTalla / 100) ** 2), 2);
+        }
     }
 
     public function saveTriaje($request)

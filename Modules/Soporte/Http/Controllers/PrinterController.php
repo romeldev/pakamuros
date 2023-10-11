@@ -5,10 +5,96 @@ namespace Modules\Soporte\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
 
 class PrinterController extends Controller
 {
+    public function print(Request $request)
+    {
+        $reportes = collect($request->Reportes)->map(function($x) {
+            $x['url'] = url($x['url']);
+            return $x;
+        });
+
+        $tickets = $reportes->where('format', 'TICKET');
+        $oficios = $reportes->where('format', 'OFICIO');
+
+        $files = [];
+
+        if($tickets->count()){
+            $printer = Impresora::find($request->IdPrinterTicket);
+            foreach ($tickets as $ticket) {
+                $files[] = [
+                    'url' => $ticket['url'],
+                    'printer_name' => $printer->Conexion,
+                    'print_settings' =>  ['check-printer','scale=shrink'],
+                ];
+            }
+        }
+
+        if($oficios->count()){
+            $printer = Impresora::find($request->IdPrinterOficio);
+            foreach ($oficios as $oficio) {
+                $files[] = [
+                    'url' => $oficio['url'],
+                    'printer_name' => $printer->Conexion,
+                    'print_settings' =>  ['check-printer','scale=shrink'],
+                ];
+            }
+        }
+
+        $data = Impresora::printMany($files);
+
+        return response()->json($data);
+    }
+
+    public function print0(Request $request)
+    {
+        $reportes = collect($request->Reportes)->map(function($x) {
+            $x['url'] = url($x['url']);
+            return $x;
+        });
+
+        $tickets = $reportes->where('format', 'TICKET');
+        $oficios = $reportes->where('format', 'OFICIO');
+
+        // dd($tickets, $oficios);
+
+        if($tickets->count()){
+            $printer = Impresora::find($request->IdPrinterTicket);
+            $urls = $tickets->pluck('url')->values()->toArray();
+            $data['tickets'] = $printer->send($urls);
+        }
+
+        if($oficios->count()){
+            $printer = Impresora::find($request->IdPrinterOficio);
+            $urls = $oficios->pluck('url')->values()->toArray();
+            $data['oficios'] = $printer->send($urls);
+        }
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function printers()
+    {
+        $data = Impresora::all()->map(function($printer) {
+            return [
+                'IdImpresora' => $printer->IdImpresora,
+                'Nombre' => $printer->Nombre,
+                'Conexion' => $printer->Conexion,
+                'Online' => false,
+                'OnlineStatus' => 'offline',
+            ];
+        });
+        return response()->json($data);
+    }
+
+    public function connections()
+    {
+        $data = Impresora::connections();
+
+        return response()->json($data);
+    }
+
     public function form(){
         $data['printers'] = Impresora::fetch();
         return response()->json($data);
@@ -43,5 +129,10 @@ class PrinterController extends Controller
         $data = request()->all();
         $printer->update($data);
         return response()->json($printer);
+    }
+
+    public function destroy(Impresora $printer) {
+        $printer->delete();
+        return response()->json('Ok');
     }
 }

@@ -41,8 +41,8 @@ class EvolucionResource extends JsonResource
             'Secuencia' => $this->Secuencia,
 
             // RELACIONES
-            'Servicio' => $this->servicio->Nombre,
-            'Medico' => $this->medico->empleado->ApellidosNombres,
+            'Servicio' => $this->Servicio->Nombre,
+            'Medico' => $this->Medico->empleado->ApellidosNombres,
 
             'IdSignoVital' => $this->IdSignoVital,
             'SignoVital' => $this->SignoVital->only([

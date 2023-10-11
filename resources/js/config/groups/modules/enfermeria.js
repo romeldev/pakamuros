@@ -1,7 +1,7 @@
 export default {
     icon: "img-nurse",
     clave: "EN",
-    title: "Enfermeria",
+    title: "Enfermería",
     items: [
         {
             icon: "mdi-bed",

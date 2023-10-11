@@ -3,11 +3,11 @@
 namespace Modules\BancoSangre\Http\Controllers;
 
 use App\Helpers\PeriodoHelper;
-use Carbon\Carbon;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\ArchivoClinico\Models\Archivero;
+use Modules\BancoSangre\Events\SolicitudDonacionEvent;
 use Modules\BancoSangre\Http\Requests\SolicitudReq;
 use Modules\BancoSangre\Http\Resources\BSSolicitudListResource;
 use Modules\BancoSangre\Models\Postulante;
@@ -36,7 +36,7 @@ class SolicitudDonacionController extends Controller
     {
         $d_start     = $periodo->start;
         $d_end       = $periodo->end;
-        $query = Solicitud::with(['estadoexamenfisico','precalificacion'])
+        $query = Solicitud::with(['estadoExamenFisico','preCalificacion'])
             ->orderBy("fechaSolicitud", "DESC")
             ->orderBy("horaSolicitud", "DESC");
         $query = $query->whereBetween('fechaSolicitud', [$d_start, $d_end]);
@@ -67,6 +67,7 @@ class SolicitudDonacionController extends Controller
             DB::rollBack();
             return response()->json($th->getMessage(), 501);
         }
+        event(new SolicitudDonacionEvent($solicitud, 'registro'));
         return response()->json(new BSSolicitudResource($solicitud));
     }
     public function edit(SolicitudReq $request, Solicitud $solicitud)
@@ -95,13 +96,16 @@ class SolicitudDonacionController extends Controller
             DB::rollBack();
             return response()->json($th->getMessage(), 501);
         }
+        event(new SolicitudDonacionEvent($solicitud, 'registro','actualizo'));
         return response()->json(new BSSolicitudResource($solicitud));
     }
 
     public function print(Solicitud $solicitud)
     {
         $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15, "format" => "A4", "title" => "SOLICITUD DEL DONANTE"]);
-        $pdf->loadHeaderView('pdf.common.header_landscape_v2');
+        $departamento = 'DEPARTAMENTO DE APOYO AL TRATAMIENTO';
+        $servicio = 'SERVICIO DE HEMOTERAPIA Y BANCO DE SANGRE';
+        $pdf->loadHeaderView('pdf.common.header_landscape_v2', compact('departamento', 'servicio'));
         $pdf->loadFooterView('pdf.common.footer_landscape');
         $pdf->loadView('bancosangre::pdf.donacion.seleccion_donante', compact('solicitud'));
         //$pdf->getMpdf()->SetFooter('Impreso el:{DATE d-m-Y h:i A}|' . '' . '|Página {PAGENO} de {nbpg}');
@@ -111,5 +115,25 @@ class SolicitudDonacionController extends Controller
     public function show(Solicitud $solicitud)
     {
         return response()->json(new BSSolicitudResource($solicitud));
+    }
+
+    public function destroy(Solicitud $solicitud)
+    {
+        //delete relations
+        DB::beginTransaction();
+        try {
+            $solicitud->examenPreDonacion()->delete();
+            $solicitud->examenFisico()->delete();
+            $solicitud->respuestasExaminador()->delete();
+            $solicitud->respuestasEntrevistador()->delete();
+            $solicitud->delete();
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            return response()->json($th->getMessage(), 501);
+        }
+        auditStore($solicitud, 'Elimino', $solicitud->id, null, false);
+        event(new SolicitudDonacionEvent($solicitud, 'registro','elimino'));
+        return response()->json('Ok');
     }
 }
