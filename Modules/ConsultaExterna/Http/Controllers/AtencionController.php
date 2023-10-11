@@ -66,8 +66,8 @@ class AtencionController extends Controller
         });
 
         $data = $query
-        ->orderBy('FechaIngreso', 'asc')
-        ->orderBy('HoraIngreso', 'asc')
+        ->orderBy('FechaIngreso', 'desc')
+        ->orderBy('HoraIngreso', 'desc')
         ->paginate($request->itemsPerPage?? 10);
 
         return AtencionResource::collection($data);

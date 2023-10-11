@@ -8,9 +8,9 @@
             <v-btn small icon class="ml-3"
                 @click="generateReport()"
                 title="Imprimir Reporte"
-                color="red"
+                color="green"
             >
-                <v-icon>mdi-file-pdf-box</v-icon>
+                <v-icon>mdi-file-excel</v-icon>
             </v-btn>
 
             <v-btn small color="primary" class="ml-3"
@@ -174,7 +174,7 @@ export default {
 
     methods: {
         generateReport() {
-            window.open(`/common/seguridad/empleados/reporte/pdf`,'_blank');
+            window.open(`/common/seguridad/empleados/reporte/general`,'_blank');
         },
 
         clickCrud(action='create', item=null) {
