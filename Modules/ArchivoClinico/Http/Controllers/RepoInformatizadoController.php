@@ -27,8 +27,8 @@ class RepoInformatizadoController extends Controller
             ->orderBy('PAC.PrimerNombre', 'asc')
             ->orderBy('IdCuentaAtencion', 'desc');
 
-        //filters
         isset($request->hc) && $query->where('PAC.NroHistoriaClinica', $request->hc);
+        isset($request->idCuenta) && $query->where('IdCuentaAtencion', $request->idCuenta);
 
         $records = $query->paginate();
         // return $records;

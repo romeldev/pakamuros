@@ -14,6 +14,10 @@
                             </template>
                         </SearchPacienteMenu>
                     </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
@@ -44,6 +48,7 @@ export default {
         showModal: true,
         form: new Form({
             hc: null,
+            idCuenta: null,
         }),
         headers: [
             { text: '#HC', value: 'HC' },
@@ -61,6 +66,9 @@ export default {
         },
         handlePaciente(data) {
             this.form.hc = data.NroHistoriaClinica;
+        },
+        getData() {
+            this.$refs.dataTable.getRecords();
         },
     },
 };
