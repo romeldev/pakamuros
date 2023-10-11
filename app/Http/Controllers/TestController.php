@@ -55,35 +55,8 @@ use TCPDF;
 class TestController extends Controller
 {
 
+
     public function index(Request $request)
-    {
-        $input = "C:\Users\ADMINISTRADOR\Documents\ROMEL\IReport\Empleados.jasper";
-        $output =  "C:\Users\ADMINISTRADOR\Documents\ROMEL\IReport\Empleados";
-
-        $params = [
-            'LOGO_HOSPITAL' => public_path('img/logo/logo.png'),
-        ];
-
-        $options = [
-            'format' => ['pdf', 'xls'],
-            'locale' => 'en',
-            'params' => $params,
-            'db_connection' => JReport::conn('sigh'),
-        ];
-
-        // dd($options);
-
-        $report = new JReport();
-        $report->setInput($input);
-        $report->setOutput($output);
-        $report->setOptions($options);
-        $report->make();
-
-        return JReport::response($output.'.pdf', 'Empleados', false);
-
-    }
-
-    public function index2(Request $request)
     {
 
         $receta = RecetaFarm::with([
@@ -94,25 +67,26 @@ class TestController extends Controller
 
 
         $input = "C:\Users\ADMINISTRADOR\Documents\ROMEL\IReport\RecetaFarm.jasper";
-        // $output =  storage_path('app\jasper\RecetaFarm.pdf');
-        $output =  "C:\Users\ADMINISTRADOR\Documents\ROMEL\IReport\RecetaFarm";
 
         $params = [
+            'IdReceta' => $receta->idReceta,
             'ApellidosNombres' => $receta->Atencion->Paciente->ApellidosNombres,
-            // 'FechaNacimiento' => $receta->Atencion->Paciente->FechaNacimiento->format('d/m/Y'),
-            // 'DocIdentidad' => $receta->Atencion->Paciente->DocIdentidad->Descripcion,
-            // 'NroDocumento' => $receta->Atencion->Paciente->NroDocumento,
-            // 'NroHistoria' => $receta->Atencion->Paciente->NroHistoria,
-            // 'Cuenta' => $receta->Atencion->IdCuenta,
-            // 'Financiamiento' => $receta->Atencion->TipoFinanciamiento->Descripcion,
-            // 'TipoAtencion' => $receta->Atencion->TipoServicio->Descripcion,
-            // 'Consultorio' => $receta->Atencion->ServicioIngreso->Nombre,
-            // 'SisFiliacion' => $receta->Atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado,
-            // 'NroFua' => "",
+            'FechaNacimiento' => $receta->Atencion->Paciente->FechaNacimiento->format('d/m/Y'),
+            'DocIdentidad' => $receta->Atencion->Paciente->DocIdentidad->Descripcion,
+            'NroDocumento' => $receta->Atencion->Paciente->NroDocumento,
+            'NroHistoria' => $receta->Atencion->Paciente->NroHistoria,
+            'Cuenta' => $receta->Atencion->IdCuenta,
+            'Financiamiento' => $receta->Atencion->TipoFinanciamiento->Descripcion,
+            'TipoAtencion' => $receta->Atencion->TipoServicio->Descripcion,
+            'Consultorio' => $receta->Atencion->ServicioIngreso->Nombre,
+            'SisFiliacion' => $receta->Atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+            'NroFua' => "",
 
 
-            'LOGO_HOSPITAL' => public_path('img/pig.png'),
+            // 'LOGO_HOSPITAL' => public_path('img/pig.png'),
         ];
+
+        // dd($params);
 
         $options = [
             'format' => ['pdf'],
@@ -125,9 +99,9 @@ class TestController extends Controller
 
         $report = new JReport();
         $report->setInput($input);
-        $report->setOutput($output);
         $report->setOptions($options);
-        $report->make();
+        $file = $report->make();
+        return JReport::response($file.'.pdf', 'Receta', true);
     }
 
     public function getMedicoConPasswordUser()
