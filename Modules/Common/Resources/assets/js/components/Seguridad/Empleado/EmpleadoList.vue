@@ -5,6 +5,14 @@
             <b>{{ title }}</b>
 
             <v-spacer></v-spacer>
+            <v-btn small icon class="ml-3"
+                @click="generateReport()"
+                title="Imprimir Reporte"
+                color="red"
+            >
+                <v-icon>mdi-file-pdf-box</v-icon>
+            </v-btn>
+
             <v-btn small color="primary" class="ml-3"
                 rounded
                 @click="clickCrud()"
@@ -165,6 +173,10 @@ export default {
     },
 
     methods: {
+        generateReport() {
+            window.open(`/common/seguridad/empleados/reporte/pdf`,'_blank');
+        },
+
         clickCrud(action='create', item=null) {
             this.$emit('click:crud', {action, item})
         },
@@ -210,5 +222,5 @@ export default {
         /* padding-bottom: 0 !important; */
 
         margin-bottom: 0px !important;
-    }   
+    }
 </style>

@@ -7,7 +7,7 @@
 <script>
 export default {
   name: "App",
-  props: ["user", "items", "groups", "cargos", "specials", "reportes", "env", "maestras", "config"],
+  props: ["user", "roles", "items", "groups", "cargos", "specials", "reportes", "env", "maestras", "config"],
   data() {
     return {
 
@@ -16,6 +16,7 @@ export default {
 
   mounted() {
     this.$store.commit("SET_USER", this.user);
+    this.$store.commit("SET_ROLES", this.roles);
     this.$store.commit("SET_CARGOS", this.cargos);
     this.$store.commit("SET_ITEMS", this.items);
     this.$store.commit("SET_GROUPS", this.groups);

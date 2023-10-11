@@ -9,6 +9,7 @@ use Modules\Common\Http\Requests\Seguridad\EmpleadoRequest;
 use Modules\Common\Http\Resources\Seguridad\EmpleadoResource;
 use Modules\Common\Http\Resources\Seguridad\EmpleadoShowResource;
 use Modules\Common\Models\Empleado;
+use App\Services\JReport;
 
 class EmpleadoController extends Controller
 {
@@ -83,5 +84,32 @@ class EmpleadoController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function reportePdf(Request $request)
+    {
+        // $input = "C:\Users\ADMINISTRADOR\Documents\ROMEL\IReport\Empleados.jasper";
+        // $output =  "C:\Users\ADMINISTRADOR\Documents\ROMEL\IReport\Empleados";
+        $input =  base_path('Modules\Common\Resources\views\reports\jasper\Empleados.jasper');
+        // $output =  base_path('Modules\Common\Resources\views\reports\jasper\Empleados');
+
+        $params = [
+            'LOGO_HOSPITAL' => public_path('img/logo/logo.png'),
+        ];
+
+        $options = [
+            'format' => ['pdf'],
+            'locale' => 'en',
+            'params' => $params,
+            'db_connection' => JReport::conn('sigh'),
+        ];
+        // dd($options);
+        $report = new JReport();
+        $report->setInput($input);
+        // $report->setOutput($output);
+        $report->setOptions($options);
+        $file = $report->make();
+
+        return JReport::response($file.'.pdf', 'Empleados', true);
     }
 }

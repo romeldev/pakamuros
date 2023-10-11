@@ -9,6 +9,7 @@ export const auth = {
         specialPermissions: null,
         reportPermissions: null,
         auth: false,
+        roles: [],
     },
     getters: {
         GET_USER: (state) => {
@@ -17,6 +18,9 @@ export const auth = {
         GET_USER_ID: (state) => {
             let user = JSON.parse(state.user);
             return user.IdEmpleado;
+        },
+        GET_ROLES: (state) => {
+            return state.roles;
         },
         GET_CARGOS: (state) => {
             return JSON.parse(state.cargos);
@@ -163,6 +167,9 @@ export const auth = {
         },
         SET_USER(state, value) {
             state.user = JSON.stringify(value);
+        },
+        SET_ROLES(state, value) {
+            state.roles = value;
         },
         SET_CARGOS(state, value) {
             state.cargos = JSON.stringify(value);

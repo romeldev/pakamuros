@@ -36,6 +36,7 @@ class JReport
 
     public function make()
     {
+        $this->output = base_path('storage\app\jasper\\').uniqid('jasper_');
         try {
             $x = $this->jasper->process(
                 $this->input,
@@ -43,7 +44,7 @@ class JReport
                 $this->options
             )
             ->execute();
-            return $this->output.'.pdf';
+            return $this->output;
         } catch (\Exception $e) {
             // dd($instance->output());
             throw $e;
@@ -58,7 +59,7 @@ class JReport
     public static function response($file, $prettyName, $deleteFileAfterSend=true)
     {
 
-        return response()->file($file, ['Content-Disposition' => 'inline; filename="'.$prettyName.'"'])->deleteFileAfterSend(true);
+        return response()->file($file, ['Content-Disposition' => 'inline; filename="'.$prettyName.'"'])->deleteFileAfterSend($deleteFileAfterSend);
     }
 
     public function generate($input, $output, $options)
