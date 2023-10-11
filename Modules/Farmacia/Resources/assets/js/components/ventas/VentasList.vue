@@ -1,8 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" :textTag="title"
-                @click:search="$refs.dataTable.getRecords()" filter>
+            <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" filter>
                 <template #body.append>
                     <v-col md="2">
                         <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
@@ -13,6 +12,20 @@
                                     @click:clear="clearPaciente"></v-text-field>
                             </template>
                         </SearchPacienteMenu>
+                    </v-col>
+                    <v-col md="2">
+                        <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col md="2">
+                        <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col md="2">
+                        <v-text-field label="FECHA FINAL" type="date" v-model="form.fechaFin" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
                     </v-col>
                     <v-spacer></v-spacer>
                 </template>
@@ -33,11 +46,12 @@
 </template>
 
 <script>
+import moment from 'moment';
 export default {
     props: {
         apiUrl: {
             type: String,
-            default: "/archivoclinico/repositorio/informatizado",
+            default: "/farmacia/venta",
         },
     },
     data: () => ({
@@ -45,24 +59,35 @@ export default {
         icon: "gif-adn",
         form: new Form({
             hc: null,
+            almacenId: null,
+            idCuenta: null,
+            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
+            fechaFin: moment().format('YYYY-MM-DD'),
         }),
         headers: [
-            { text: '#HC', value: 'HC' },
-            { text: '#Cuenta', value: 'Cuenta' },
+            { text: 'Fecha', value: 'FechaCreacion' },
+            { text: 'N°', value: 'DocumentoNumero' },
+            { text: 'Estado', value: 'Estado' },
+            { text: 'Producto/Plan', value: 'TipoFinanciamiento' },
+            { text: 'N°Cuenta', value: 'IdCuentaAtencion' },
+            { text: 'Total', value: 'Total' },
             { text: 'Paciente', value: 'Paciente' },
-            { text: 'MedicoIngreso', value: 'MedicoIngreso' },
-            { text: 'ServicioIngreso', value: 'ServicioIngreso' },
-            { text: 'Especialidad', value: 'Especialidad' },
-            { text: 'F.Ingreso', value: 'FechaIngreso'},
+            { text: 'HC', value: 'NroHistoriaClinica' },
+            { text: 'IdPreVenta', value: 'IdPreVenta' },
+            { text: 'Usuario', value: 'Usuario' },
             { text: '', value: 'actions', sortable: false, "width": "5rem" },
         ],
     }),
     methods: {
         clearPaciente() {
+            this.form.hc = null;
         },
         handlePaciente(data) {
             this.form.hc = data.NroHistoriaClinica;
         },
+        getData() {
+            this.$refs.dataTable.getRecords()
+        }
     },
 };
 </script>
