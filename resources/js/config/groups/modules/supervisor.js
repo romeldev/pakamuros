@@ -7,7 +7,7 @@ export default {
             icon: "mdi-shield-key-outline",
             title: "Tokens",
             to: { name: "supervisor.tokens" },
-            clave: "Empleado",
+            clave: "EmpleadoX",
         },
     ],
 };
