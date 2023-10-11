@@ -4,10 +4,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'farmacia'], function () {
 
-    Route::get('reporte/ici_diario', 'FarmaciaReporteController@reporte_ici_diario');
-    Route::get('reporte/ici_mensual', 'FarmaciaReporteController@reporte_ici_mensual');
-    Route::get('reporte/saldo_almacen', 'FarmaciaReporteController@reporte_saldo_almacen');
-    Route::get('reporte/consumo_paciente', 'FarmaciaReporteController@reporte_consumo_paciente_pdf');
+    Route::group(['prefix' => 'reporte'], function () {
+        Route::get('ici_diario', 'FarmaciaReporteController@reporte_ici_diario');
+        Route::get('ici_mensual', 'FarmaciaReporteController@reporte_ici_mensual');
+        Route::get('saldo_almacen', 'FarmaciaReporteController@reporte_saldo_almacen');
+        Route::get('consumo_paciente', 'FarmaciaReporteController@reporte_consumo_paciente_pdf');
+    });
 
     // Peticiones asociadas a reportes
     Route::group(['prefix' => 'reportes', 'namespace' => 'Reportes'], function () {
@@ -51,4 +53,7 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::get('{type}', 'MovimientoController@donwload');
         Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
     });
+
+    Route::apiResource('venta', 'VentaController')->only(['index', 'show']);
+
 });
