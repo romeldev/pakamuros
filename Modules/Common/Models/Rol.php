@@ -11,6 +11,8 @@ class Rol extends ModelSIGH {
 
     public $timestamps = false;
 
+    const ADMIN = 1;
+
     protected $fillable = [
         'Nombre',
     ];

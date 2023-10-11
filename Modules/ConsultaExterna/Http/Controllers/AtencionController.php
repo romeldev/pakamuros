@@ -8,6 +8,8 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Common\Models\Empleado;
+use Modules\Common\Models\Rol;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
@@ -20,6 +22,14 @@ class AtencionController extends Controller
 {
     public function index(Request $request)
     {
+
+        $empleado = Empleado::find(auth()->id());
+
+        $isAdmin = $empleado->roles()->where('Roles.IdRol', Rol::ADMIN)->count();
+
+        $IdMedico = $empleado->Medico->IdMedico?? 0;
+
+
         $query = Atencion::with([
             'FuenteFinanciamiento',
             'ServicioIngreso',
@@ -64,6 +74,11 @@ class AtencionController extends Controller
                 return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
             });
         });
+
+
+        if(!$isAdmin) {
+            $query->where('IdMedicoIngreso', $IdMedico);
+        }
 
         $data = $query
         ->orderBy('FechaIngreso', 'desc')
