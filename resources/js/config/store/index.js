@@ -24,6 +24,7 @@ import cqx from '@moduleCQX/store';
 import soporte from '@moduleSoporte/store';
 import bs from '@moduleBS/store';
 import archivo from '@moduleArchivo/store';
+import farmacia from '@moduleFarm/store';
 
 import printer from './printer';
 import system from './system';
@@ -59,6 +60,7 @@ export default new Vuex.Store({
         bs,
         archivo,
         printer,
+        farmacia,
         system
     },
     plugins: [dataState],

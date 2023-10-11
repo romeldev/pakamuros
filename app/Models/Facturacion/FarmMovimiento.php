@@ -39,6 +39,7 @@ class FarmMovimiento extends ModelSIGH
 
     protected $casts = [
         "fechaCreacion" => "datetime",
+        "Total" => "float",
     ];
 
     public static function movimientoVentas($mov_numero)

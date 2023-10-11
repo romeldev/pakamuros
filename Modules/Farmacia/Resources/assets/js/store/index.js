@@ -7,7 +7,7 @@ req.keys().forEach(file => {
     }
 })
 
-export const caja = {
+export default {
     namespaced: true,
     modules
 };

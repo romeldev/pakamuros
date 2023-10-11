@@ -4,7 +4,7 @@
             <v-row dense no-gutters justify="space-between">
                 <v-col cols="auto">
                     <v-chip small label outlined>
-                        <VueIcon :icon="iconTag"/>
+                        <VueIcon :icon="iconTag" />
                         {{ textTag }}
                     </v-chip>
                     <template v-if="filter">
@@ -12,6 +12,9 @@
                             small text @click="clickSeeMore">
                             <strong> {{ see_more ? "- Ocultar" : "+ Ver filtros" }}
                             </strong>
+                        </v-btn>
+                        <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR">
+                            <v-icon>mdi-magnify</v-icon>
                         </v-btn>
                     </template>
                 </v-col>
@@ -40,10 +43,10 @@
                 </slot> -->
                 <slot name="body.append">
                 </slot>
-                <v-col cols="12" sm="auto" class="text-right">
-                    <v-btn color="primary" @click="$emit('click:search')"><v-icon
+                <!-- <v-col cols="12" sm="auto" class="text-right">
+                    <v-btn color="primary" @click="$emit('click:search')" outlined><v-icon
                             left>mdi-magnify</v-icon>Buscar</v-btn>
-                </v-col>
+                </v-col> -->
             </v-row>
             <!-- <v-row class="mt-2" dense no-gutters justify="space-between">
                 <v-col cols="12" sm="auto" class="text-right">
