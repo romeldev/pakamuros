@@ -4,7 +4,7 @@
             <v-row dense no-gutters justify="space-between">
                 <v-col cols="auto">
                     <v-chip small label outlined>
-                        <v-icon left>{{ iconTag }}</v-icon>
+                        <VueIcon :icon="iconTag"/>
                         {{ textTag }}
                     </v-chip>
                     <template v-if="filter">

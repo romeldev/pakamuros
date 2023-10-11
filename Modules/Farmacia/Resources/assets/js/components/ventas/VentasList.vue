@@ -1,0 +1,68 @@
+<template>
+    <v-card elevation="0">
+        <v-card-subtitle>
+            <CDataFilter :iconTag="icon" :textTag="title"
+                @click:search="$refs.dataTable.getRecords()" filter>
+                <template #body.append>
+                    <v-col md="2">
+                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
+                            <template v-slot:activator>
+                                <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
+                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
+                                    @click:append="$refs.pacienteMenu.openEvent()"
+                                    @click:clear="clearPaciente"></v-text-field>
+                            </template>
+                        </SearchPacienteMenu>
+                    </v-col>
+                    <v-spacer></v-spacer>
+                </template>
+            </CDataFilter>
+        </v-card-subtitle>
+        <v-card-text>
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch :filters="form">
+                <template #actions="{ item }">
+                    <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
+                    <v-btn fab x-small outlined color="success" title="Visualizar"
+                        :to="{ name: `archivo.informatizado.index`, params: { id: item.Cuenta } }">
+                        <v-icon x-small color="success"> mdi-eye </v-icon>
+                    </v-btn>
+                </template>
+            </CDataTable>
+        </v-card-text>
+    </v-card>
+</template>
+
+<script>
+export default {
+    props: {
+        apiUrl: {
+            type: String,
+            default: "/archivoclinico/repositorio/informatizado",
+        },
+    },
+    data: () => ({
+        title: "FARMACIA-VENTAS",
+        icon: "gif-adn",
+        form: new Form({
+            hc: null,
+        }),
+        headers: [
+            { text: '#HC', value: 'HC' },
+            { text: '#Cuenta', value: 'Cuenta' },
+            { text: 'Paciente', value: 'Paciente' },
+            { text: 'MedicoIngreso', value: 'MedicoIngreso' },
+            { text: 'ServicioIngreso', value: 'ServicioIngreso' },
+            { text: 'Especialidad', value: 'Especialidad' },
+            { text: 'F.Ingreso', value: 'FechaIngreso'},
+            { text: '', value: 'actions', sortable: false, "width": "5rem" },
+        ],
+    }),
+    methods: {
+        clearPaciente() {
+        },
+        handlePaciente(data) {
+            this.form.hc = data.NroHistoriaClinica;
+        },
+    },
+};
+</script>
