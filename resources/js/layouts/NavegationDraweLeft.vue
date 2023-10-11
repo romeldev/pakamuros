@@ -12,7 +12,7 @@
                 :key="i"
                 :value="false"
                 :no-action="noAction"
-                v-if="grupo.items.length > 0"
+                v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
             >
                 <template  #prependIcon>
                     <v-icon v-if="$isIcon(grupo.icon)">{{grupo.icon}}</v-icon>

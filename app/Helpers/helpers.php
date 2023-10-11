@@ -27,11 +27,11 @@ function failedJob($job, $exception)
     return DB::table('failed_jobs')->insert($data);
 }
 
-function watermark($input, $output, $watermark, $alpha=0.5)
+function watermark($input, $output, $watermark, $alpha=0.5, $possition='F')
 {
     $bin = base_path('bin//helper//helper');
 
-    $comando = "{$bin} -a=watermark -i=$input -o=$output -w=".'"'.$watermark.'"'." --alpha=$alpha --possition=F";
+    $comando = "{$bin} -a=watermark -i=$input -o=$output -w=".'"'.$watermark.'"'." --alpha=$alpha --possition=$possition";
 
     exec($comando, $salida, $resultado);
 
