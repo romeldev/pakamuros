@@ -1,10 +1,10 @@
 export default {
-    icon: "gif-adn",
+    icon: "img-farmacia",
     clave: "SG",
     title: "Farmacia",
     items: [
         {
-            icon: "img-medicamentos",
+            icon: "img-ventas",
             title: "Ventas",
             to: { name: "farmacia.ventas" },
             clave: "Ventas",
