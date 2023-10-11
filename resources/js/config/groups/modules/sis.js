@@ -13,7 +13,7 @@ export default {
             icon: "mdi-package",
             title: "Paquetes",
             to: { name: "sis.fua.paquetes" },
-            clave: "SisRegistro",
+            clave: "SisPaquetes",
         },
         {
             icon: "mdi-file-check-outline",
