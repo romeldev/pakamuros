@@ -150,9 +150,7 @@ class SolicitadoController extends Controller
         if ($serviciosId) {
             $query->whereIn("c.IdServicio", $serviciosId);
         }
-        if ($medicoId) {
-            $query->where("e.IdEmpleado", '=', $medicoId);
-        }
+        isset($medicoId) && $query->where("c.IdMedico",  $medicoId);
         if ($time_start && $time_end) {
             $query->whereRaw("(c.HoraInicio BETWEEN '$time_start' AND '$time_end')");
         }
