@@ -41,7 +41,7 @@ class Identidad extends ModelBase {
             </soap:Header>
             <soap:Body>
                 <obtenerDatosCompletos xmlns="http://tempuri.org/">
-                <nrodoc>72918104</nrodoc>
+                <nrodoc>'.$NroDocumento.'</nrodoc>
                 </obtenerDatosCompletos>
             </soap:Body>
         </soap:Envelope>';
@@ -53,12 +53,13 @@ class Identidad extends ModelBase {
         $data = (string) $res->getBody(); // Obtiene el cuerpo de la respuesta
 
         if($code==200){
-
-            dd($data);
+            $xml = str_replace('soap:', '', $data);
+            $xml = simplexml_load_string($xml);
+            $data = (array) $xml->Body->obtenerDatosCompletosResponse->obtenerDatosCompletosResult->string;
 
             return [
                 'state' => true,
-                'data' => json_decode($data),
+                'data' => $data,
             ];
 
         }else {
