@@ -305,6 +305,7 @@ export default {
         },
         clearNroDoc() {
             this.form.nro_documento = null;
+            this.form.hc = null;
         },
         clearPaciente() {
         },
