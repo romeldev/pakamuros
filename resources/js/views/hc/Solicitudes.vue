@@ -303,11 +303,9 @@ export default {
             this.form.hc = data.NroHistoriaClinica;
             this.form.nro_documento = data.NroDocumento;
         },
-        clearNroDoc() {
+        clearPaciente() {
             this.form.nro_documento = null;
             this.form.hc = null;
-        },
-        clearPaciente() {
         },
         getData() {
             this.$refs.dataTable.getRecordsByFilter(true);
