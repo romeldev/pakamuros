@@ -331,10 +331,11 @@ class Fua extends ModelSISPRO {
         $d = $this->fuaDiagnosticos()->delete();
         $r = $this->fuaResponsable()->delete();
         $a = $this->adicional()->delete();
-        $f = $this->delete();
 
+        $fa = $this->fuaAtenciones()->delete();
+        $f = $this->delete();
+        // dd(compact('s', 'p', 'i', 'm', 'd', 'r', 'a', 'fa', 'f'));
         // $this->atenciones()->update(['IdFua' => null]);
-        // dd(compact('s', 'p', 'i', 'm', 'd', 'r', 'a', 'f'));
         return true;
     }
 

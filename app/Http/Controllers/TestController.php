@@ -58,6 +58,8 @@ class TestController extends Controller
 
 
     public function index(Request $request){
+        // $data = Identidad::findReniec('47297684');
+        // $data = Identidad::findReniec('73613100');
         $data = Identidad::findReniec('72918104');
 
         dd($data);
