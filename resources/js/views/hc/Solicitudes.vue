@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC INFORMATIZADAS"
+            <CDataFilter iconTag="gif-cita" textTag="CITAS SOLICITADAS"
                 @click:search="getData()" filter enableDownload>
                 <template #body.append>
                     <v-col md="2">
