@@ -156,6 +156,8 @@ class SolicitadoController extends Controller
         if ($time_start && $time_end) {
             $query->whereRaw("(c.HoraInicio BETWEEN '$time_start' AND '$time_end')");
         }
+        isset($request['hc']) && $query->where("p.NroHistoriaClinica",  $request['hc']);
+        isset($request['idCuenta']) && $query->where("p.IdCuentaAtencion",  $request['idCuenta']);
         isset($request['nro_documento']) && $query->where("p.NroDocumento",  $request['nro_documento']);
 
         return $query;

@@ -1,32 +1,36 @@
 <template>
     <v-card elevation="0">
         <v-card-title>
-            <c-basic-filters :form.sync="filters" :resource="apiResource" :donwload="donwload"
-                @clicked="$refs.seleccionfiltersref.getRecordsByFilter(true)"
-                @crudClicked="$refs.seleccionformref.openForm($event)">
-                <template v-slot:title> SOLICITUDES </template>
-                <template v-slot:datefilters>
-                    <div class="col-md-2 col-lg-2">
-                        <v-text-field hide-details dense outlined type="date" v-model="filters.date_start"
-                            label="Fecha Inicio"></v-text-field>
-                    </div>
-                    <div class="col-md-2 col-lg-2">
-                        <v-text-field hide-details dense outlined type="time" v-model="filters.time_start"
-                            label="Hora inicio"></v-text-field>
-                    </div>
-                    <div class="col-md-2 col-lg-2">
-                        <v-text-field hide-details dense outlined type="date" v-model="filters.date_end"
-                            label="Fecha Fin"></v-text-field>
-                    </div>
-                    <div class="col-md-2 col-lg-2">
-                        <v-text-field hide-details dense outlined type="time" v-model="filters.time_end"
-                            label="Hora fin"></v-text-field>
-                    </div>
-                </template>
-                <template slot="filters" slot-scope="{ meta }">
-                    <div class="col-md-3 col-lg-3">
-                        <v-autocomplete :items="meta.servicios" outlined multiple chips dense hide-details clearable
-                            label="SERVICIOS" v-model="serviciosSelected">
+            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC INFORMATIZADAS"
+                @click:search="getData()" filter enableDownload>
+                <template #body.append>
+                    <v-col md="2">
+                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
+                            <template v-slot:activator>
+                                <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
+                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
+                                    @click:append="$refs.pacienteMenu.openEvent()" @click:clear="clearPaciente"
+                                    @keydown.enter="getData()"></v-text-field>
+                            </template>
+                        </SearchPacienteMenu>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-autocomplete dense hide-details v-model="form.medicoId" label="MEDICO" outlined :items="medicos"
+                            item-value="IdMedico" clearable @change="getData()" @keydown.enter="getData()">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-autocomplete dense hide-details v-model="form.especialidadId" label="ESPECIALIDAD" outlined
+                            :items="especialidades" clearable @change="getData()" @keydown.enter="getData()">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-autocomplete :items="servicios" outlined multiple chips dense hide-details clearable
+                            label="SERVICIOS" v-model="serviciosSelected" @change="getData()" @keydown.enter="getData()">
                             <template v-slot:selection="{ item, index }">
                                 <v-chip v-if="index === 0">
                                     <span>{{ item.text }}</span>
@@ -36,40 +40,53 @@
                                 </span>
                             </template>
                         </v-autocomplete>
-                    </div>
-                    <div class="col-md-3 col-lg-3">
-                        <v-autocomplete :items="meta.medicos" outlined dense hide-details clearable label="Medico"
-                            v-model="filters.medicoId">
-                        </v-autocomplete>
-                    </div>
-                    <div class="col-md-2 col-lg-2">
-                        <SearchNroDocumento ref="nroCuentaRef" @selected="handlePaciente" @click:clear="clearNroDoc"/>
-                    </div>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field hide-details dense outlined type="date" v-model="form.date_start"
+                            label="Fecha Inicio" @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field hide-details dense outlined type="time" v-model="form.time_start"
+                            label="Hora inicio" @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field hide-details dense outlined type="date" v-model="form.date_end"
+                            label="Fecha Fin" @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field hide-details dense outlined type="time" v-model="form.time_end"
+                            label="Hora fin" @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-spacer></v-spacer>
                 </template>
-                <template v-slot:downloads>
-                    <v-btn color="error" @click.prevent="clickDownload('pdf')" :loading="loading_submit"><v-icon left>
-                            mdi-file-document </v-icon>Exportar PDF</v-btn>
-                    <v-btn color="info" @click.prevent="clickDownload('pdf-admision')" :loading="loading_submit"><v-icon left>
-                            mdi-file-document </v-icon>Exportar PDF(ADMISIÓN)</v-btn>
-                    <v-btn color="success" @click.prevent="clickDownload('excel')" :loading="loading_submit"><v-icon left>
-                            mdi-microsoft-excel </v-icon>Exportar Excel</v-btn>
-                    <v-btn color="warning" @click.prevent="clickDownload('excel-tec-enfermeria')"
-                        :loading="loading_submit"><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel (TEC.
-                        ENFERMERIA)
-                    </v-btn>
-                    <v-btn color="primary" @click.prevent="clickDownload('excel-callcenter')"
-                        :loading="loading_submit"><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel (CALL
-                        CENTER)</v-btn>
-                    <v-btn color="primary" class="ml-2" title="Información respecto a formato CALL CENTER"
-                        @click.stop="dialogInformationCallCenter = true">
-                        <v-icon>mdi-information</v-icon>
-                    </v-btn>
+                <template #footer.append>
+                    <v-row class="mt-2" dense>
+                        <v-btn color="error" @click.prevent="clickDownload('pdf')" :loading="loading_submit"><v-icon left>
+                                mdi-file-document </v-icon>Exportar PDF</v-btn>
+                        <v-btn color="info" @click.prevent="clickDownload('pdf-admision')" :loading="loading_submit"><v-icon
+                                left>
+                                mdi-file-document </v-icon>Exportar PDF(ADMISIÓN)</v-btn>
+                        <v-btn color="success" @click.prevent="clickDownload('excel')" :loading="loading_submit"><v-icon
+                                left>
+                                mdi-microsoft-excel </v-icon>Exportar Excel</v-btn>
+                        <v-btn color="warning" @click.prevent="clickDownload('excel-tec-enfermeria')"
+                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel (TEC.
+                            ENFERMERIA)
+                        </v-btn>
+                        <v-btn color="primary" @click.prevent="clickDownload('excel-callcenter')"
+                            :loading="loading_submit"><v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel (CALL
+                            CENTER)</v-btn>
+                        <v-btn color="primary" class="ml-2" title="Información respecto a formato CALL CENTER"
+                            @click.stop="dialogInformationCallCenter = true">
+                            <v-icon>mdi-information</v-icon>
+                        </v-btn>
+                    </v-row>
                 </template>
-            </c-basic-filters>
+            </CDataFilter>
         </v-card-title>
         <v-card-text class="py-1">
-            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
-                ref="seleccionfiltersref">
+            <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="form.data()" :donwload.sync="donwload"
+                ref="dataTable">
                 <template slot="ApellidoPaterno" slot-scope="{ item }">
                     <div>
                         {{
@@ -105,6 +122,7 @@
 </template>
 
 <script>
+import { mapState } from "vuex";
 export default {
     name: "hcMovimientos",
     data: () => ({
@@ -115,8 +133,7 @@ export default {
         loading_submit: false,
         apiResource: "hc/solicitadas",
         headers: [],
-        filters: {
-            period: "between_dates",
+        form: new Form({
             date_start: Moment().format("YYYY-MM-DD"),
             date_end: Moment().format("YYYY-MM-DD"),
             time_start: null,
@@ -124,18 +141,28 @@ export default {
             serviciosId: null,
             medicoId: null,
             nro_documento: null,
-        },
+            hc: null,
+            idCuenta: null,
+            medicoId: null,
+            especialidadId: null,
+            servicioId: null,
+        }),
     }),
     computed: {
+        ...mapState({
+            medicos: state => state.repo.maestras.medicos,
+            especialidades: state => state.repo.maestras.especialidades,
+            servicios: state => state.repo.maestras.servicios,
+        }),
         serviciosSelected: {
             get() {
-                return JSON.parse(this.filters.serviciosId);
+                return JSON.parse(this.form.serviciosId);
             },
             set(val) {
                 if (val.length > 0) {
-                    this.filters.serviciosId = JSON.stringify(val);
+                    this.form.serviciosId = JSON.stringify(val);
                 } else {
-                    this.filters.serviciosId = null;
+                    this.form.serviciosId = null;
                 }
             },
         },
@@ -268,15 +295,21 @@ export default {
     methods: {
         clickDownload(type) {
             let query = QueryString.stringify({
-                ...this.filters,
+                ...this.form.data(),
             });
             window.open(`/${this.apiResource}/${type}/?${query}`, "_blank");
         },
-        handlePaciente(data){
-            this.filters.nro_documento = data.NroDocumento;
+        handlePaciente(data) {
+            this.form.hc = data.NroHistoriaClinica;
+            this.form.nro_documento = data.NroDocumento;
         },
-        clearNroDoc(){
-            this.filters.nro_documento = null;
+        clearNroDoc() {
+            this.form.nro_documento = null;
+        },
+        clearPaciente() {
+        },
+        getData() {
+            this.$refs.dataTable.getRecordsByFilter(true);
         },
     },
 };

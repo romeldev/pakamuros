@@ -34,8 +34,8 @@
         </legend>
         <template v-if="see_more">
             <v-row class="mt-2" dense>
-                <slot name="body.prepend">
-                </slot>
+                <!-- <slot name="body.prepend">
+                </slot> -->
                 <!-- <slot name="date-filter">
                     <v-col cols="12" sm="3">
                         <v-text-field label="Buscar" outlined dense hide-details="auto"></v-text-field>
@@ -43,18 +43,10 @@
                 </slot> -->
                 <slot name="body.append">
                 </slot>
-                <!-- <v-col cols="12" sm="auto" class="text-right">
-                    <v-btn color="primary" @click="$emit('click:search')" outlined><v-icon
-                            left>mdi-magnify</v-icon>Buscar</v-btn>
-                </v-col> -->
             </v-row>
-            <!-- <v-row class="mt-2" dense no-gutters justify="space-between">
-                <v-col cols="12" sm="auto" class="text-right">
-                    <v-btn color="primary" small @click="$emit('click:search')"><v-icon
-                            left>mdi-magnify</v-icon>Buscar</v-btn>
-                </v-col>
-            </v-row> -->
         </template>
+        <slot name="footer.append">
+        </slot>
     </fieldset>
 </template>
 
