@@ -80,9 +80,11 @@ class AtencionController extends Controller
             $query->where('IdMedicoIngreso', $IdMedico);
         }
 
+        $sort = $request->Orden? strtolower($request->Orden): 'desc';
+
         $data = $query
-        ->orderBy('FechaIngreso', 'desc')
-        ->orderBy('HoraIngreso', 'desc')
+        ->orderBy('FechaIngreso', $sort)
+        ->orderBy('HoraIngreso', $sort)
         ->paginate($request->itemsPerPage?? 10);
 
         return AtencionResource::collection($data);

@@ -13,7 +13,7 @@
         <v-card-text class="pa-0">
             <v-row class="pa-3 mb-3">
                 <!-- Fecha -->
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="3" md="2">
                     <v-text-field dense clearable outlined
                         type="date"
                         label="Fecha"
@@ -24,7 +24,17 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-
+                <!-- Orden -->
+                <v-col cols="12" sm="3" md="2">
+                    <v-select dense outlined
+                        :items="['ASC', 'DESC']"
+                        v-model="form.Orden"
+                        hide-details="auto"
+                        :error="form.errors.has('Orden')"
+                        :error-messages="form.errors.get('Orden')"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
                 <!-- IdServicio -->
                 <v-col cols="12" sm="6" md="4">
                     <v-autocomplete dense outlined clearable
@@ -161,6 +171,7 @@ export default {
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
                 IdServicio: null,
+                Orden: 'ASC'
             }),
 
             filtros: [
@@ -188,7 +199,7 @@ export default {
             ],
 
             items: [],
-            itemsPerPage: 10,
+            itemsPerPage: 25,
             pageCount: 0,
             page: 1,
 
@@ -200,12 +211,13 @@ export default {
 
     computed: {
         ...mapState({
-            servicios: state => state.repo.maestras.servicios,
+            servicios: state => state.repo.maestras.servicios.sort((a, b) => a.text.localeCompare(b.text)),
         }),
 
         serviciosCE() {
             return this.servicios.filter(servicio => servicio.IdTipoServicio == 1)
-        }
+        },
+
     },
 
     mounted() {
@@ -266,6 +278,7 @@ export default {
 
         loadFiltro(){
             if(this.$route.query.Fecha) this.form.Fecha = this.$route.query.Fecha
+            if(this.$route.query.Orden) this.form.Orden = this.$route.query.Orden
             if(this.$route.query.IdServicio) this.form.IdServicio = parseInt(this.$route.query.IdServicio)
             if(this.$route.query.BuscarPor) this.form.BuscarPor = this.$route.query.BuscarPor
             if(this.$route.query.BuscarTexto) this.form.BuscarTexto = this.$route.query.BuscarTexto
@@ -280,6 +293,7 @@ export default {
             const newQuery = {}
 
             if(this.form.Fecha) newQuery.Fecha = this.form.Fecha
+            if(this.form.Orden) newQuery.Orden = this.form.Orden
             if(this.form.IdServicio) newQuery.IdServicio = this.form.IdServicio+''
             if(this.form.BuscarPor) newQuery.BuscarPor = this.form.BuscarPor
             if(this.form.BuscarTexto) newQuery.BuscarTexto = this.form.BuscarTexto
