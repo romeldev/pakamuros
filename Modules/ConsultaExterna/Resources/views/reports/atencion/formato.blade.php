@@ -105,7 +105,7 @@
         </table>
         <strong>Examen General:</strong><br>
         <div class="pl-2">
-            <span>{{ $atencionCE->CitaExamenClinicoJson->General }}</span><br>
+            <span>{{ optional($atencionCE->CitaExamenClinicoJson)->General }}</span><br>
         </div>
         <strong>Examen Regional:</strong><br>
         <div class="pl-2">
