@@ -41,6 +41,9 @@ export default {
 
         historial: [],
         historialLoaded: false,
+
+
+        canNavCe: true,
     },
 
     getters: {
@@ -48,6 +51,11 @@ export default {
     },
 
     mutations: {
+
+        SET_CAN_NAV_CE: (state, value) => {
+            state.canNavCe = value
+        },
+
         SET_ID_ATENCION: (state, value) => {
             state.IdAtencion = value
         },
@@ -161,6 +169,8 @@ export default {
 
             state.historial = []
             state.historialLoaded = false
+
+            canNavCe = true
         },
     },
 

@@ -48,7 +48,6 @@ class BuscarV2Controller extends Controller
         return DiagnosticosResource::collection($data);
     }
 
-
     public function medicos(Request $request) {
         $validator = Validator::make($request->all(), [
             'SearchBy' => 'required',
