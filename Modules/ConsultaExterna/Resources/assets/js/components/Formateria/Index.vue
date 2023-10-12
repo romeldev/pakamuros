@@ -145,6 +145,7 @@ export default {
                     name: `Hoja de atención`,
                     url: `/externa/atenciones/${this.atencion.IdAtencion}/hoja-atencion`,
                     format: 'OFICIO',
+                    copies: 1,
                 })
             }
 
@@ -173,6 +174,7 @@ export default {
                         name: `Receta ${x.IdReceta}`,
                         url: `/common/receta-farms/${x.IdReceta}/prescripcion`,
                         format: 'OFICIO',
+                        copies: 2,
                     }
                 })
 
@@ -194,6 +196,7 @@ export default {
                         name: `Solicitud ${x.IdReceta}`,
                         url: `/common/receta-servs/${x.IdReceta}/ticket`,
                         format: 'TICKET',
+                        copies: 1,
                     }
                 })
 
@@ -215,6 +218,7 @@ export default {
                         name: `Solicitud ${x.IdSolicitudProc}`,
                         url: `/common/solicitudes-procedimientos/${x.IdSolicitudProc}/ticket`,
                         format: 'TICKET',
+                        copies: 1,
                     }
                 })
 
@@ -236,6 +240,7 @@ export default {
                         name: `Orden ${x.IdOrdenTerapia}`,
                         url: `/rehabilitacion/ordenes-terapias/${x.IdOrdenTerapia}/hoja-medico`,
                         format: 'OFICIO',
+                        copies: 1,
                     }
                 })
 
@@ -257,6 +262,7 @@ export default {
                         name: `Solicitud ${x.IdInterconsulta}`,
                         url: `/common/solicitudes-procedimientos/${x.IdInterconsulta}/ticket`,
                         format: 'TICKET',
+                        copies: 1,
                     }
                 })
 

@@ -34,13 +34,10 @@
                             v-model="form.IdCuenta"
                             hide-details="auto"
                             class="custom-text-field"
-                        >
-                            <template #append>
-                                <v-btn icon @click="getData()">
-                                    <v-icon>mdi-magnify</v-icon>
-                                </v-btn>
-                            </template>
-                        </v-text-field>
+                            append-outer-icon="mdi-magnify"
+                            @click:append-outer="getData()"
+                            @keyup.enter="getData()"
+                        ></v-text-field>
                     </v-col>
                 </v-row>
                 <v-data-table dense
@@ -127,7 +124,7 @@ export default {
 
     computed: {
         ...mapState({
-            servicios: state => state.repo.maestras.servicios,
+            servicios: state => state.repo.maestras.servicios.sort((a, b) => a.text.localeCompare(b.text)),
         }),
 
         serviciosPorTipo() {

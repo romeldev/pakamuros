@@ -23,10 +23,11 @@ class PrinterController extends Controller
         if($tickets->count()){
             $printer = Impresora::find($request->IdPrinterTicket);
             foreach ($tickets as $ticket) {
+                $copies = 'copies='.($ticket['copies']?? 1);
                 $files[] = [
                     'url' => $ticket['url'],
                     'printer_name' => $printer->Conexion,
-                    'print_settings' =>  ['check-printer','scale=shrink'],
+                    'print_settings' =>  ['check-printer','scale=shrink' , $copies],
                 ];
             }
         }
@@ -34,10 +35,11 @@ class PrinterController extends Controller
         if($oficios->count()){
             $printer = Impresora::find($request->IdPrinterOficio);
             foreach ($oficios as $oficio) {
+                $copies = 'copies='.($oficio['copies']?? 1);
                 $files[] = [
                     'url' => $oficio['url'],
                     'printer_name' => $printer->Conexion,
-                    'print_settings' =>  ['check-printer','scale=shrink'],
+                    'print_settings' =>  ['check-printer','scale=shrink' , $copies],
                 ];
             }
         }
