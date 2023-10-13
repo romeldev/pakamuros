@@ -14,13 +14,19 @@
                     <!-- PrintName -->
                     <v-col cols="12" v-if="form.PrintName">
                         <v-text-field dense outlined label="Impresora" v-model="form.PrintName" hide-details="auto"
-                            :error="form.errors.has('PrintName')"
-                            :error-messages="form.errors.get('PrintName')"></v-text-field>
+                            :error="form.errors.has('PrintName')" :error-messages="form.errors.get('PrintName')">
+                            <template #append>
+                                <v-chip x-small :color="printer.Online ? 'success' : 'error'">
+                                    {{ printer.OnlineStatus }}
+                                </v-chip>
+                            </template>
+                        </v-text-field>
                     </v-col>
                     <!-- Url -->
                     <v-col cols="12">
                         <v-text-field dense outlined readonly label="Url" v-model="form.Url" hide-details="auto"
-                            :errors="form.errors.has('Url')" :error-messages="form.errors.get('Url')"></v-text-field>
+                            :errors="form.errors.has('Url')" :error-messages="form.errors.get('Url')">
+                        </v-text-field>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -61,6 +67,9 @@ export default {
             config: state => state.printserver.config,
             printers: state => state.printer.printers,
         }),
+        printer() {
+            return this.printers.find(p => p.Nombre === this.form.PrintName) ?? {}
+        }
     },
 
     watch: {
