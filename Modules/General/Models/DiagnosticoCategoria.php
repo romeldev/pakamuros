@@ -24,7 +24,7 @@ class DiagnosticoCapitulo extends ModelSIGH {
     {
         return $builder->OrderBy('Descripcion')->get()->transform(function ($item) {
             return [
-                'value' => $item->IdCapitulo,
+                'value' => $item->IdCategoria,
                 'text' => $item->Descripcion,
             ];
         });
