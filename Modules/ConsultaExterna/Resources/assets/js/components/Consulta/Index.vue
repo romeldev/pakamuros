@@ -13,9 +13,25 @@
             </v-col>
         </v-row>
         <v-divider class="ma-0"></v-divider>
+        <!-- <v-card-text>
+            <v-row>
+                <v-col cols="12" sm="6">
+                    <pre>{{ form.data() }}</pre>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <pre>{{ formData }}</pre>
+                </v-col>
+            </v-row>
+        </v-card-text> -->
         <v-card-actions>
+            <span v-if="dataChanged" class="orange--text font-weight-medium">Nuevos cambios en la información...</span>
             <v-spacer></v-spacer>
-            <v-btn class="primary" @click="onSave()" :loading="saving" :disabled="readonly">Guardar</v-btn>
+            <v-btn class="primary"
+                @click="onSave()"
+                :loading="saving"
+                :disabled="readonly"
+                :class="{ 'heartbeat-chip': dataChanged }"
+            >Guardar</v-btn>
         </v-card-actions>
     </v-card>
 </template>
@@ -60,23 +76,61 @@ export default {
                     Neurologico: null,
                     Locomotor: null,
                     Respiratorio: null,
+                    Abdomen: null,
                     Genitourinario: null,
                     Otros: null,
                 },
+            }),
 
-                diagnosticos: [],
-            })
+            formData: null,
+        }
+    },
+
+    computed: {
+        dataChanged() {
+            return JSON.stringify(this.form.data()) !== JSON.stringify(this.formData)
         }
     },
 
     watch: {
+        dataChanged: {
+            inmediate: true,
+            handler(value) {
+                this.$store.commit('externa/atencion/SET_CAN_NAV_CE', !value)
+            }
+        },
+
         consulta: {
             immediate: true,
             deep: true,
             handler(value) {
                 if(value){
-                    const data = JSON.parse(JSON.stringify(value))
-                    this.form.fill(data)
+                    this.formData = {
+                         Antecedentes: {
+                            Quirurgicos: value.Antecedentes?.Quirurgicos || '',
+                            Patologicos: value.Antecedentes?.Patologicos || '',
+                            Obstetricos: value.Antecedentes?.Obstetricos || '',
+                            Alergicos: value.Antecedentes?.Alergicos || '',
+                            Familiares: value.Antecedentes?.Familiares || '',
+                            Otros: value.Antecedentes?.Otros || '',
+                        },
+                        Anamnesis: {
+                            MotivoConsulta: value.Anamnesis?.MotivoConsulta || '',
+                            TiempoEnfermedad: value.Anamnesis?.TiempoEnfermedad || '',
+                            Relato: value.Anamnesis?.Relato || '',
+                        },
+                        EF: {
+                            General: value.EF?.General || '',
+                            Cardiovascular: value.EF?.Cardiovascular || '',
+                            Neurologico: value.EF?.Neurologico || '',
+                            Locomotor: value.EF?.Locomotor || '',
+                            Respiratorio: value.EF?.Respiratorio || '',
+                            Abdomen: value.EF?.Abdomen || '',
+                            Genitourinario: value.EF?.Genitourinario || '',
+                            Otros: value.EF?.Otros || '',
+                        },
+                    }
+                    this.form.fill( JSON.parse(JSON.stringify(this.formData)) )
                 }
             }
         }
@@ -102,11 +156,34 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+
     .col-border-top {
         border-top: 1px solid #e0e0e0;
     }
     .col-border-left {
         border-left: 1px solid #e0e0e0;
     }
+
+
+    
+    @keyframes heartbeat {
+        0% {
+            transform: scale(1);
+            /* background-color: red; */
+        }
+        50% {
+            transform: scale(1.2);
+            /* background-color: yellow; */
+        }
+        100% {
+            transform: scale(1);
+            /* background-color: blue; */
+        }
+    }
+
+    .heartbeat-chip {
+        animation: heartbeat 1s infinite;
+    }
+
 </style>

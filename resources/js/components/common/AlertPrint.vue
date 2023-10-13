@@ -14,13 +14,19 @@
                     <!-- PrintName -->
                     <v-col cols="12" v-if="form.PrintName">
                         <v-text-field dense outlined label="Impresora" v-model="form.PrintName" hide-details="auto"
-                            :error="form.errors.has('PrintName')"
-                            :error-messages="form.errors.get('PrintName')"></v-text-field>
+                            :error="form.errors.has('PrintName')" :error-messages="form.errors.get('PrintName')">
+                            <template #append>
+                                <v-chip x-small :color="printer.Online ? 'success' : 'error'">
+                                    {{ printer.OnlineStatus }}
+                                </v-chip>
+                            </template>
+                        </v-text-field>
                     </v-col>
                     <!-- Url -->
                     <v-col cols="12">
                         <v-text-field dense outlined readonly label="Url" v-model="form.Url" hide-details="auto"
-                            :errors="form.errors.has('Url')" :error-messages="form.errors.get('Url')"></v-text-field>
+                            :errors="form.errors.has('Url')" :error-messages="form.errors.get('Url')">
+                        </v-text-field>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -59,19 +65,21 @@ export default {
     computed: {
         ...mapState({
             config: state => state.printserver.config,
+            printers: state => state.printer.printers,
         }),
+        printer() {
+            return this.printers.find(p => p.Nombre === this.form.PrintName) ?? {}
+        }
     },
 
     watch: {
         'config.open'(open) {
             if (open) {
-                this.form.clear()
-                this.form.reset()
+                this.clear()
                 this.form.PrintName = this.config.printName
                 this.form.Url = this.config.url
             } else {
-                this.form.clear()
-                this.form.reset()
+                this.clear()
             }
         },
     },
@@ -81,12 +89,18 @@ export default {
             close: 'printserver/close',
         }),
 
+        clear() {
+            this.form.clear()
+            this.form.reset()
+        },
+
         async onPrint(directPrinting = false) {
+            let state = true;
 
             if (!directPrinting) {
                 window.open(this.form.Url, '_blank')
                 this.close()
-                return
+                return true;
             }
 
             try {
@@ -97,13 +111,39 @@ export default {
                     this.$toast('success', 'Ficha impresa!')
                     this.close()
                 } else {
+                    state = false;
                     this.$toast('error', 'No se pudo imprimir la ficha')
                 }
             } catch (error) {
                 this.$store.dispatch('SHOW_ERROR', error);
+                state = false;
                 //this.$toast('error', error.message)
             } finally {
                 this.loading = false
+            }
+            return state;
+        },
+
+        async directPrinting(data) {
+            try {
+                this.clear()
+                let itemPrinter = this.printers.find(p => p.Nombre === data.printName);
+                if (!itemPrinter?.Online) {
+                    this.$store.dispatch('printserver/open', data)
+                    return false;
+                }
+                this.form.PrintName = data.printName
+                this.form.Url = data.url
+                let res = await this.onPrint(true)
+                this.clear()
+                if (!res) {
+                    this.$store.dispatch('printserver/open', data)
+                }
+                return res
+            } catch (error) {
+                this.clear()
+                this.$store.dispatch('printserver/open', data)
+                return false
             }
         }
     }

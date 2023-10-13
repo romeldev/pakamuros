@@ -38,8 +38,8 @@ class BuscarV2Controller extends Controller
             ->when($request->IdDiagnostico, function($q) use($request) {
                 $q->where('IdDiagnostico', $request->IdDiagnostico);
             }, function($q) use($request) {
-                $q->where('CodigoCIE10', $request->search);
-                $q->orWhere('Descripcion', 'like', "{$request->search}%");
+                $q->where('CodigoCIE10', 'like', "{$request->search}%");
+                $q->orWhere('Descripcion', 'like', "%{$request->search}%");
             })
             ->orderBy('CodigoCIE10')
             ->orderBy('Descripcion')
@@ -47,7 +47,6 @@ class BuscarV2Controller extends Controller
 
         return DiagnosticosResource::collection($data);
     }
-
 
     public function medicos(Request $request) {
         $validator = Validator::make($request->all(), [

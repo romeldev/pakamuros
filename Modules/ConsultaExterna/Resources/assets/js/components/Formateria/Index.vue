@@ -221,7 +221,6 @@ export default {
                         copies: 1,
                     }
                 })
-
                 reports.push(report)
             }
 
@@ -260,7 +259,7 @@ export default {
                     return  {
                         id: index,
                         name: `Solicitud ${x.IdInterconsulta}`,
-                        url: `/common/solicitudes-procedimientos/${x.IdInterconsulta}/ticket`,
+                        url: `/common/interconsultas/${x.IdInterconsulta}/ticket`,
                         format: 'TICKET',
                         copies: 1,
                     }

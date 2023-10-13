@@ -21,6 +21,5 @@
     "CreateRehTiposTerapiasTable": true,
     "ArchivoClinico": true,
     "Facturacion": true,
-    "SISPRO": true,
-    "General": true
+    "SISPRO": true
 }

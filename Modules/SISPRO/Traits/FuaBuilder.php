@@ -2,6 +2,7 @@
 
 namespace Modules\SISPRO\Traits;
 
+use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
@@ -183,6 +184,39 @@ trait FuaBuilder
             ]);
             return $x;
         });
+
+        // Procedimientos ejecutados en la consulta
+        foreach($this->Atencion->Procedimientos as $procedimiento)
+        {
+            $precio = $procedimiento->Producto->Precios()->where('IdTipoFinanciamiento', TipoFinanciamiento::SIS)->first();
+
+            $responsable = $this->Atencion->MedicoIngreso->Empleado;
+            $IdTipoPersonal = $responsable->TipoEmpleado->TipoEmpleadoSIS;
+            $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
+
+
+            $x = new FuaProcedimiento([
+                'Codigo' => $procedimiento->Producto->Codigo,
+                'CantidadPrescrita' => $procedimiento->CantidadSolicitada,
+                'CantidadEjecutada' => $procedimiento->CantidadEjecutada,
+                'PrecioUnitario' => $precio? $precio->PrecioUnitario: 0,
+                'Descripcion' => trim($procedimiento->Producto->Nombre),
+
+                // 'NumeroDx' => null,
+                'CodigoDx' => $procedimiento->Diagnostico->CodigoSis,
+
+                'CodigoCPMS' => $procedimiento->Producto->Codigo,
+                'Resultado' => null,
+                'IdTipoDocProf' => $responsable->idTipoDocumento,
+                'NroDocProf' => trim($responsable->DNI),
+
+                'IdTipoPersonal' => $IdTipoPersonal,
+                'IdEspecialidad' => null
+            ]);
+
+            $fuaProcedimientos->push($x);
+        }
+
         // dd('fuaProcedimientos', $fuaProcedimientos->toArray());
         $this->setRelation('FuaProcedimientos', $fuaProcedimientos);
 

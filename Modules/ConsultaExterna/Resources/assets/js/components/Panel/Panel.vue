@@ -38,6 +38,7 @@
             <template v-for="(menu, key ) in menus">
                 <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
                     @click="navigateTo(menu.path)"
+                    :disabled="canNavCe===false"
                 >
                     <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
                     <v-icon>{{ menu.icon }}</v-icon>
@@ -115,6 +116,7 @@ export default {
 
     computed: {
         ...mapState({
+            canNavCe: (state) => state.externa.atencion.canNavCe,
             atencion: (state) => state.externa.atencion.atencion,
             paciente: (state) => state.externa.atencion.paciente,
         }),

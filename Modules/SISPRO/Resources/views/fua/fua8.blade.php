@@ -7,6 +7,10 @@
     $ResponsableEspecialidad = $responsable->Especialidad->Descripcion;
     $ResponsableRne = $responsable->Rne;
     $ResponsableEgresado = $responsable->EsEgresado? 'X': null;
+
+
+    // TODO: DATO ESTATICO
+    $ResponsableEspecialidad = '1';
 @endphp
 
 <table>
@@ -17,7 +21,7 @@
         <td colspan="1" width=""></td>
         <td colspan="1" width="5%"></td>
         <td colspan="1" width=""></td>
-        <td colspan="1" width=""></td>
+        <td colspan="1" width="5%"></td>
         <td colspan="1" width=""></td>
         <td colspan="1" width="5%"></td>
     </tr>

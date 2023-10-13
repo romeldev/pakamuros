@@ -12,7 +12,7 @@
                     </v-btn-toggle>
                 </div>
                 <div class="col-md-3">
-                    <v-btn v-if="printable" outlined color="primary" @click="print()">
+                    <v-btn v-if="printable" outlined color="primary" @click="print()" :loading="busy">
                         <v-icon>mdi-printer</v-icon>IMPRIMIR
                     </v-btn>
                 </div>
@@ -44,7 +44,7 @@ export default {
         url: { type: String, required: true },
     },
     data: () => ({
-        //url: null,
+        busy: false,
     }),
     computed: {
         ...mapState({
@@ -68,13 +68,25 @@ export default {
     methods: {
         ...mapMutations({
             setDefPrintFmt: "caja/config/SET_DEF_PRINT_FMT",
+            setPrintServerConfig: "printserver/SET_CONFIG",
             setPrinterConfig: "SET_CONFIG"
         }),
-        print() {
+        async print() {
             let printName = this.impresoraDefault;
             let url = this.url_formatted;
-            this.$store.dispatch('printserver/open', { url, printName })
-            this.$emit("printed");
+            let data = { url, printName };
+            this.busy = true;
+            try {
+                let res = await this.$refs.AlertPrint.directPrinting(data);
+                if (res) {
+                    this.$emit("printed");
+                }
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.busy = false;
+            }
+
         },
     },
 };
