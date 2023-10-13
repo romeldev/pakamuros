@@ -208,6 +208,8 @@ class FuaController extends Controller
             'EvolucionRecetasServ.Detalles.Item',
             'EvolucionRecetasServ.Detalles.Diagnostico',
             'EvolucionRecetasServ.PuntoCarga',
+
+            'Procedimientos.Producto'
         ])
         ->first();
 
