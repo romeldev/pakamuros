@@ -84,6 +84,7 @@ class SolicitadoController extends Controller
         $medicoId = $request['medicoId'];
         $date_start = $request['date_start'];
         $date_end = $request['date_end'];
+        $date_btw = isset($date_start) && isset($date_end);
         $time_start = $request['time_start'];
         $time_end = $request['time_end'];
         $columns = [
@@ -135,8 +136,13 @@ class SolicitadoController extends Controller
             ->leftJoin("TiposEdad as te", "at.IdTipoEdad", "=", "te.IdTipoEdad")
             ->leftJoin("AtencionesDatosAdicionales as at_da", "at.IdAtencion", "=", "at_da.idAtencion")
             ->leftJoin("Establecimientos as estb", "at_da.IdEstablecimientoOrigen", "=", "estb.IdEstablecimiento")
-            ->whereRaw("(CAST(c.Fecha as date) BETWEEN '$date_start' AND '$date_end')")
+            // ->whereRaw("(CAST(c.Fecha as date) BETWEEN '$date_start' AND '$date_end')")
             ->orderByRaw("c.Fecha,s.Nombre,c.HoraInicio");
+
+            // dd($date_btw, $date_start, $date_end);
+        isset($date_start) && !$date_btw && $query->whereRaw("(CAST(c.Fecha as date) >= '$date_end')");
+        isset($date_end) && !$date_btw && $query->whereRaw("(CAST(c.Fecha as date) <= '$date_end')");
+        $date_btw && $query->whereRaw("(CAST(c.Fecha as date) BETWEEN '$date_start' AND '$date_end')");
 
 
         if (needle($request)->type == 'pdf-admision') {
@@ -147,16 +153,13 @@ class SolicitadoController extends Controller
             });
         }
 
-        if ($serviciosId) {
-            $query->whereIn("c.IdServicio", $serviciosId);
-        }
+        isset($serviciosId) && $query->whereIn("c.IdServicio", $serviciosId);
         isset($medicoId) && $query->where("c.IdMedico",  $medicoId);
-        if ($time_start && $time_end) {
-            $query->whereRaw("(c.HoraInicio BETWEEN '$time_start' AND '$time_end')");
-        }
+        isset($time_start) && isset($time_end) && $query->whereRaw("(c.HoraInicio BETWEEN '$time_start' AND '$time_end')");
         isset($request['hc']) && $query->where("p.NroHistoriaClinica",  $request['hc']);
         isset($request['idCuenta']) && $query->where("at.IdCuentaAtencion",  $request['idCuenta']);
         isset($request['nro_documento']) && $query->where("p.NroDocumento",  $request['nro_documento']);
+        // dd($query->toSql());
 
         return $query;
     }

@@ -43,19 +43,19 @@
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field hide-details dense outlined type="date" v-model="form.date_start"
-                            label="Fecha Inicio" @change="getData()" @keydown.enter="getData()"></v-text-field>
+                            label="Fecha Inicio" @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field hide-details dense outlined type="time" v-model="form.time_start"
-                            label="Hora inicio" @change="getData()" @keydown.enter="getData()"></v-text-field>
+                            label="Hora inicio" @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field hide-details dense outlined type="date" v-model="form.date_end"
-                            label="Fecha Fin" @change="getData()" @keydown.enter="getData()"></v-text-field>
+                            label="Fecha Fin" @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field hide-details dense outlined type="time" v-model="form.time_end"
-                            label="Hora fin" @change="getData()" @keydown.enter="getData()"></v-text-field>
+                            label="Hora fin" @change="getData()" @keydown.enter="getData()" clearable></v-text-field>
                     </v-col>
                     <v-spacer></v-spacer>
                 </template>
