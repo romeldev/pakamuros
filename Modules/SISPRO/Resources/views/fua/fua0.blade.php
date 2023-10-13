@@ -1,5 +1,6 @@
 @php
     $tipoServicio = $fua->Atencion->IdTipoServicio==1?'CE': ($fua->Atencion->IdTipoServicio==2? 'EMER': ($fua->Atencion->IdTipoServicio==3? 'HOSP': null));
+    $CodigoIpress = $fua->IpressRenaes;
 @endphp
 
 <table>
@@ -27,7 +28,7 @@
     </tr>
     <tr>
         <!-- <td colspan="1" class="bbrl"></td> -->
-        <td colspan="1" class="bbr bl">{{ $fua->FuaDisa }}</td>
+        <td colspan="1" class="bbr bl">{{ $CodigoIpress }}</td>
         <td colspan="1" class="bbr">{{ $fua->Lote }}</td>
         <td colspan="1" class="bbr">{{ $fua->Correlativo }}</td>
         <!-- <td colspan="2" class="bbr"></td> -->

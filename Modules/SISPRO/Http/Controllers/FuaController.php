@@ -132,10 +132,9 @@ class FuaController extends Controller
         $pdf->setOption('margin-top', '5mm');
         $pdf->setOption('margin-left', '5mm');
         $pdf->setOption('margin-right', '5mm');
-        $pdf->setOption('margin-bottom', '30mm');
-
-        $pdf->setOption('footer-html', view('sispro::fua.footer')->render());
-
+        $pdf->setOption('margin-bottom', '0');
+        // $pdf->setOption('margin-bottom', '30mm');
+        // $pdf->setOption('footer-html', view('sispro::fua.footer')->render());
         $pdf->loadHTML($view);
         return $pdf->inline("FUA-{$fua->NroFua}.pdf");
     }

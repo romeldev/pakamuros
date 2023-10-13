@@ -61,14 +61,17 @@
         <tr>
             <td>
                 @include('sispro::fua.fua8')
+            </td>
+        </tr>
+        <tr>
+            <td>
+                @include('sispro::fua.footer')
                 <div style="page-break-after:always;"></div>
-
             </td>
         </tr>
 
         <tr>
             <td>
-
                 @include('sispro::fua.fua9')
             </td>
         </tr>
@@ -95,6 +98,11 @@
         <tr>
             <td>
                 @include('sispro::fua.fua14')
+            </td>
+        </tr>
+        <tr>
+            <td>
+                @include('sispro::fua.footer')
             </td>
         </tr>
     </table>
