@@ -59,6 +59,7 @@ export default {
     computed: {
         ...mapState({
             config: state => state.printserver.config,
+            printers: state => state.printer.printers,
         }),
     },
 
@@ -117,6 +118,11 @@ export default {
         async directPrinting(data) {
             try {
                 this.clear()
+                let itemPrinter = this.printers.find(p => p.Nombre === data.printName);
+                if (!itemPrinter?.Online) {
+                    this.$store.dispatch('printserver/open', data)
+                    return false;
+                }
                 this.form.PrintName = data.printName
                 this.form.Url = data.url
                 let res = await this.onPrint(true)
