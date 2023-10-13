@@ -24,7 +24,12 @@ class DiagnosticoRequest extends FormRequest
         $id = ($model = $this->route('diagnostico'))? $model->IdDiagnostico: 'NULL';
 
         $rules = [
-            'Nombre' => "required|unique:sigh.Diagnosticos,nombre,$id,IdDiagnostico",
+            'Descripcion' => "required|unique:sigh.Diagnosticos,Descripcion,$id,IdDiagnostico",
+            'IdCapitulo' => "required|integer",
+            'IdGrupo' => "required|integer",
+            'IdCategoria' => "required|integer",
+            'CodigoCIE10' => "required|unique:sigh.Diagnosticos,CodigoCIE10,$id,IdDiagnostico",
+            // 'FechaInicioVigencia' => "required|date|before_or_equal:now",
         ];
 
         return $rules;

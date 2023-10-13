@@ -32,11 +32,11 @@ class Diagnostico extends ModelSIGH {
         'codigoCIEsinPto',
         'FechaInicioVigencia',
         'EsActivo',
-        'CorreccionHis',
 
         // new
         'CodigoSis',
         'Validado',
+        'ValidadoEdad',
     ];
 
     protected $casts = [
@@ -46,8 +46,12 @@ class Diagnostico extends ModelSIGH {
         'IdTipoSexo' => 'integer',
         'FechaInicioVigencia' => 'datetime',
         'EsActivo' => 'boolean',
-        'CorreccionHis' => 'array',
         'Validado' => 'boolean',
+
+        'Gestacion' => 'boolean',
+        'Morbilidad' => 'boolean',
+        'Intrahospitalario' => 'boolean',
+        'Restriccion' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -123,5 +127,34 @@ class Diagnostico extends ModelSIGH {
         }
 
         return $errors;
+    }
+
+    public function saveData($request)
+    {
+        $this->CodigoCIE2004 = $request->CodigoCIE10;
+        $this->Descripcion = $request->Descripcion;
+        $this->IdCapitulo = $request->IdCapitulo;
+        $this->IdGrupo = $request->IdGrupo;
+        $this->IdCategoria = $request->IdCategoria;
+        $this->CodigoExportacion = $request->CodigoExportacion;
+        $this->CodigoCIE9 = $request->CodigoCIE9;
+        $this->CodigoCIE10 = $request->CodigoCIE10;
+        $this->Gestacion = $request->Gestacion;
+        $this->Morbilidad = $request->Morbilidad;
+        $this->Intrahospitalario = $request->Intrahospitalario;
+        $this->Restriccion = $request->Restriccion;
+        $this->EdadMaxDias = $request->EdadMaxDias;
+        $this->EdadMinDias = $request->EdadMinDias;
+        $this->IdTipoSexo = $request->IdTipoSexo;
+        $this->ClaseDxHIS = $request->ClaseDxHIS;
+        $this->DescripcionMINSA = $request->DescripcionMINSA;
+        $this->codigoCIEsinPto = $request->codigoCIEsinPto;
+        $this->FechaInicioVigencia = $request->FechaInicioVigencia;
+        $this->EsActivo = $request->EsActivo;
+        $this->CodigoSis = $request->CodigoSis;
+        $this->Validado = $request->Validado;
+        $this->save();
+        // dd('dx', $this->toArray());
+        return $this;
     }
 }

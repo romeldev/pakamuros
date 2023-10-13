@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\General\Http\Models;
+namespace Modules\General\Models;
 
 use App\Models\ModelSIGH;
 
@@ -27,5 +27,10 @@ class DiagnosticoCapitulo extends ModelSIGH {
                 'text' => $item->Descripcion,
             ];
         });
+    }
+
+    public function grupos()
+    {
+        return $this->hasMany(DiagnosticoGrupo::class, 'IdCapitulo');
     }
 }

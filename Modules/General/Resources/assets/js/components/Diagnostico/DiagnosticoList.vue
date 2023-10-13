@@ -3,16 +3,16 @@
         <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small color="primary" class="ml-3"
-                icon
+            <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
+                v-if="$canItem('Diagnosticos', 'Agregar')"
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
 
             <v-spacer></v-spacer>
             <v-text-field dense rounded outlined
-                placeholder="Buscar..."
+                placeholder="Buscar CIE10, descripcion"
                 v-model="form.BuscarTexto"
                 hide-details="auto"
                 @keyup.enter="getData()"
@@ -30,13 +30,12 @@
                 hide-default-footer
                 :loading="loading"
             >
-                <template v-slot:[`item.FechaSolicitud`]="{ item }" >
-                    {{ item.FechaSolicitud | moment('DD/MM/YYYY HH:mm A')}}
+                <template v-slot:[`item.FechaInicioVigencia`]="{ item }" >
+                    {{ item.FechaInicioVigencia? $moment(item.FechaInicioVigencia).format('DD/MM/YYYY'): null }}
                 </template>
-                <template v-slot:[`item.EstadoItem`]="{ item }" >
-                    <v-chip x-small dark outlined
-                        :color="item.EstadoItem.color"
-                    >{{item.EstadoItem.text}}</v-chip>
+                <template v-slot:[`item.EsActivo`]="{ item }" >
+                    <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
+                    <v-icon small color="error" v-else>mdi-check</v-icon>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
@@ -45,18 +44,19 @@
                             <v-btn icon small
                                 v-bind="attrs"
                                 v-on="on"
+                                v-if="$canItem('Diagnosticos', 'Consultar') || $canItem('Diagnosticos', 'Modificar') || $canItem('Diagnosticos', 'Eliminar')"
                             >
-                                    <v-icon small>mdi-cog</v-icon>
+                                <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list>
-                            <v-list-item @click="clickCrud('show', item, index )">
+                        <v-list class="py-0" dense>
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Diagnosticos', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Diagnosticos', 'Modificar')">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Diagnosticos', 'Eliminar')">
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -94,11 +94,12 @@ export default {
             loading: false,
 
             headers: [
-                { text: 'CIE10', value: 'CodigoCIE10' },
-                { text: 'DESCRIPCION', value: 'Descripcion' },
-                { text: 'HABILITADO', value: 'EspecialidadSolicitada' },
-                { text: 'F.VIGENCIA', value: 'MotivoInterconsulta' },
-                { text: '', value: 'actions', width: 100, align: 'center' },
+                { text: 'CIE10', value: 'CodigoCIE10', width: 80 },
+                { text: 'DESCRIPCIÓN', value: 'Descripcion' },
+                { text: 'HABILITADO', value: 'EsActivo', width: 120, align: 'center' },
+                { text: 'COD.SIS', value: 'CodigoSis', width: 80, align: 'center' },
+                { text: 'F.VIGENCIA', value: 'FechaInicioVigencia', width: 120, align: 'center' },
+                { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
 
@@ -159,22 +160,5 @@ export default {
 </script>
 
 <style scoped>
-    @keyframes heartbeat {
-        0% {
-            transform: scale(1);
-            /* background-color: red; */
-        }
-        50% {
-            transform: scale(1.1);
-            /* background-color: yellow; */
-        }
-        100% {
-            transform: scale(1);
-            /* background-color: blue; */
-        }
-    }
 
-    .heartbeat-chip {
-        animation: heartbeat 1s infinite;
-    }
 </style>

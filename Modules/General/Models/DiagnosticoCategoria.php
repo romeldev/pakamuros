@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\General\Http\Models;
+namespace Modules\General\Models;
 
 use App\Models\ModelSIGH;
 
-class DiagnosticoCapitulo extends ModelSIGH {
+class DiagnosticoCategoria extends ModelSIGH {
 
     protected $table = 'DiagnosticosCategorias';
 
@@ -17,7 +17,7 @@ class DiagnosticoCapitulo extends ModelSIGH {
     ];
 
     protected $casts = [
-
+        'IdGrupo' => 'integer'
     ];
 
     public function scopeDisplaySelect($builder)
@@ -26,7 +26,13 @@ class DiagnosticoCapitulo extends ModelSIGH {
             return [
                 'value' => $item->IdCategoria,
                 'text' => $item->Descripcion,
+                'IdGrupo' => $item->IdGrupo,
             ];
         });
+    }
+
+    public function grupo()
+    {
+        return $this->belongsTo(DiagnosticoGrupo::class, 'IdGrupo');
     }
 }

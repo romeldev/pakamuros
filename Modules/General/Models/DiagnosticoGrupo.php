@@ -1,8 +1,9 @@
 <?php
 
-namespace Modules\General\Http\Models;
+namespace Modules\General\Models;
 
 use App\Models\ModelSIGH;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class DiagnosticoGrupo extends ModelSIGH {
 
@@ -25,7 +26,18 @@ class DiagnosticoGrupo extends ModelSIGH {
             return [
                 'value' => $item->IdGrupo,
                 'text' => $item->Descripcion,
+                'IdCapitulo' => $item->IdCapitulo,
             ];
         });
+    }
+
+    public function capitulo()
+    {
+        return $this->belongsTo(DiagnosticoCapitulo::class, 'IdCapitulo');
+    }
+
+    public function categorias()
+    {
+        return $this->hasMany(DiagnosticoCategoria::class, 'IdGrupo');
     }
 }

@@ -52,28 +52,25 @@ use Modules\SIS\Models\FuaAtencion;
 use Modules\SISPRO\Models\Generador;
 use setasign\Fpdi\Tcpdf\Fpdi;
 use TCPDF;
+use Modules\General\Models\DiagnosticoCapitulo;
+use Modules\General\Models\DiagnosticoCategoria;
 
 class TestController extends Controller
 {
-
-
     public function index(Request $request){
-        // $data = Identidad::findReniec('47297684');
-        // $data = Identidad::findReniec('73613100');
-        $data = Identidad::findReniec('72918104');
+        // $capitulos = DiagnosticoCapitulo::with('grupos.categorias')->get();
+        // dd($capitulos->toArray());
 
-        dd($data);
+        // $categoria = DiagnosticoCategoria::with('grupo.capitulo')->first();
+        // dd($categoria->toArray());
     }
 
     public function testRecetaJasper(Request $request)
     {
-
         $receta = RecetaFarm::with([
             'Detalles.Item',
             'Detalles.Diagnostico',
         ])->find(86859);
-
-
 
         $input = "C:\Users\ADMINISTRADOR\Documents\ROMEL\IReport\RecetaFarm.jasper";
 

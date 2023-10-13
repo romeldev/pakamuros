@@ -3,7 +3,11 @@
 namespace Modules\General\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\SIGH\Models\Maestra\Sexo;
 use Illuminate\Http\Request;
+use Modules\General\Models\DiagnosticoCapitulo;
+use Modules\General\Models\DiagnosticoCategoria;
+use Modules\General\Models\DiagnosticoGrupo;
 
 class CommonController extends Controller
 {
@@ -19,9 +23,10 @@ class CommonController extends Controller
 
     private function getMetaDiagnosticoForm(Request $request)
     {
-        $data['capitulos'] = EmpleadoLugarTrabajo::buscarLugaresTrabajo($request->IdArea);
-        $data['grupos'] = EmpleadoLugarTrabajo::buscarLugaresTrabajo($request->IdArea);
-        $data['categorias'] = EmpleadoLugarTrabajo::buscarLugaresTrabajo($request->IdArea);
+        $data['sexos'] = Sexo::displaySelect();
+        $data['capitulos'] = DiagnosticoCapitulo::displaySelect();
+        $data['grupos'] = DiagnosticoGrupo::displaySelect();
+        $data['categorias'] = DiagnosticoCategoria::displaySelect();
         return response()->json($data);
     }
 }
