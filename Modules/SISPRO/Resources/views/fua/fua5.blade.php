@@ -97,6 +97,6 @@
         <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">IMC (Kg/M<sup>2</sup>)</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="2" class="bbr bold dark">PAT. O</td>
+        <td colspan="2" class="bbr">{{--*--}}</td>
     </tr>
 </table>

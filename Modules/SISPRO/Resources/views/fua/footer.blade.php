@@ -91,8 +91,8 @@
         <td colspan="1" class="br"></td>
     </tr>
     <tr class="bb">
-        <td colspan="1" class="bl"></td>
-        <td colspan="1" class="">DNI o CE DEL APODERADO</td>
+        <td colspan="1" class="bl">&nbsp</td>
+        <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
         <td colspan="1" class=""></td>
