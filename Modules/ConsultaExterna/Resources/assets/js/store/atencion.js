@@ -170,7 +170,7 @@ export default {
             state.historial = []
             state.historialLoaded = false
 
-            canNavCe = true
+            state.canNavCe = true
         },
     },
 
