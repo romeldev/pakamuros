@@ -205,10 +205,13 @@
                     </thead>
                     <tbody>
                         @foreach ($receta->Detalles as $key => $detalle)
+                        @php
+                            $dosis = $detalle->DosisUnitaria ?? $detalle->dosis->NumeroDosis
+                        @endphp
                             <tr>
                                 <td align="center" class="border-box">{{ $loop->iteration }}</td>
                                 <td align="left" class="border-box">{{ $detalle->item->Nombre }}</td>
-                                <td align="center" class="border-box">{{ $detalle->dosis->NumeroDosis }}</td>
+                                <td align="center" class="border-box">{{ $dosis }}</td>
                                 <td align="center" class="border-box">{{ optional($detalle->via)->Descripcion }}</td>
                                 <td align="center" class="border-box">{{ $detalle->frecuencia }}</td>
                                 <td align="center" class="border-box">{{ $detalle->DuracionTratamiento }}</td>
