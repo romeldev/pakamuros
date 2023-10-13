@@ -65,13 +65,11 @@ export default {
     watch: {
         'config.open'(open) {
             if (open) {
-                this.form.clear()
-                this.form.reset()
+                this.clear()
                 this.form.PrintName = this.config.printName
                 this.form.Url = this.config.url
             } else {
-                this.form.clear()
-                this.form.reset()
+                this.clear()
             }
         },
     },
@@ -81,12 +79,18 @@ export default {
             close: 'printserver/close',
         }),
 
+        clear() {
+            this.form.clear()
+            this.form.reset()
+        },
+
         async onPrint(directPrinting = false) {
+            let state = true;
 
             if (!directPrinting) {
                 window.open(this.form.Url, '_blank')
                 this.close()
-                return
+                return true;
             }
 
             try {
@@ -97,13 +101,34 @@ export default {
                     this.$toast('success', 'Ficha impresa!')
                     this.close()
                 } else {
+                    state = false;
                     this.$toast('error', 'No se pudo imprimir la ficha')
                 }
             } catch (error) {
                 this.$store.dispatch('SHOW_ERROR', error);
+                state = false;
                 //this.$toast('error', error.message)
             } finally {
                 this.loading = false
+            }
+            return state;
+        },
+
+        async directPrinting(data) {
+            try {
+                this.clear()
+                this.form.PrintName = data.printName
+                this.form.Url = data.url
+                let res = await this.onPrint(true)
+                this.clear()
+                if (!res) {
+                    this.$store.dispatch('printserver/open', data)
+                }
+                return res
+            } catch (error) {
+                this.clear()
+                this.$store.dispatch('printserver/open', data)
+                return false
             }
         }
     }
