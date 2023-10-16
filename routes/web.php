@@ -22,12 +22,6 @@ Route::get('/test', 'TestController@index');
 Route::view('fua', 'consultaexterna::fua');
 
 
-Route::get('/hola', function() {
-    return 'hola desde romel';
-});
-
-
-
 //Paginas
 //Route::get('resultados', 'Resultados\PageController@index')->middleware('guest');
 Route::get('/', 'HomeController@welcome')->middleware('guest');

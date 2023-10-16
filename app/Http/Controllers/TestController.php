@@ -58,11 +58,21 @@ class TestController extends Controller
 
 
     public function index(Request $request){
-        // $data = Identidad::findReniec('47297684');
-        // $data = Identidad::findReniec('73613100');
-        $data = Identidad::findReniec('72918104');
 
-        dd($data);
+        $IdServicio = 160;
+        $IdMedico = 140; // Empleado: 1963
+
+        $atenciones = Atencion::where('IdServicioIngreso', $IdServicio)
+            ->where('IdMedicoIngreso', $IdMedico)
+            ->whereDate('FechaIngreso', '19-09-2023')
+            ->with([
+                'Paciente.DistritoProcedencia.Provincia.Departamento',
+            ])
+            ->get();
+
+        // dd($atenciones->toArray());
+
+        return view('consultaexterna::reports.his.index', compact('atenciones'));
     }
 
     public function testRecetaJasper(Request $request)
