@@ -75,6 +75,24 @@ class TestController extends Controller
         return view('consultaexterna::reports.his.index', compact('atenciones'));
     }
 
+    public function index3(Request $request){
+
+        $IdServicio = 160;
+        $IdMedico = 140; // Empleado: 1963
+
+        $atenciones = Atencion::where('IdServicioIngreso', $IdServicio)
+            ->where('IdMedicoIngreso', $IdMedico)
+            ->whereDate('FechaIngreso', '19-09-2023')
+            ->with([
+                'Paciente.DistritoProcedencia.Provincia.Departamento',
+            ])
+            ->get();
+
+        // dd($atenciones->toArray());
+
+        return view('consultaexterna::reports.his.index', compact('atenciones'));
+    }
+
     public function testRecetaJasper(Request $request)
     {
 

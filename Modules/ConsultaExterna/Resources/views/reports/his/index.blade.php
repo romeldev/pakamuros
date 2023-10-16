@@ -12,18 +12,26 @@
         @foreach ($atenciones as $atencion)
 
             @php
+                $paciente = $atencion->Paciente;
+
                 $Dia = '5';
                 $puerpera = '';
-                $ApellidosNombres = $atencion->Paciente->ApellidosNombres;
-                $NroDocumento = $atencion->Paciente->NroDocumento;
-                $NroHistoria = $atencion->Paciente->NroHistoria;
-                $FechaNacimiento = $atencion->Paciente->FechaNacimiento->format('d/m/Y');
+                $ApellidosNombres = $paciente->ApellidosNombres;
+                $NroDocumento = $paciente->NroDocumento;
+                $NroHistoria = $paciente->NroHistoria;
+                $FechaNacimiento = $paciente->FechaNacimiento->format('d/m/Y');
 
-                $DistritoProcedencia = $atencion->Paciente->DistritoProcedencia->Nombre
-                    .' ('.$atencion->Paciente->DistritoProcedencia->Provincia->Nombre.')'
-                    .' ('.$atencion->Paciente->DistritoProcedencia->Provincia->Departamento->Nombre.')';
+                $DistritoProcedencia = $paciente->DistritoProcedencia->Nombre
+                    .' ('.$paciente->DistritoProcedencia->Provincia->Nombre.')'
+                    .' ('.$paciente->DistritoProcedencia->Provincia->Departamento->Nombre.')';
 
                 $CentroPoblado = '';
+
+                $Edad = $atencion->Edad;
+                $TipoEdad = $atencion->TipoEdad->Codigo;
+                $TipoSexo = $paciente->Sexo->IdTipoSexo;
+
+
             @endphp
 
             <tr>
@@ -44,9 +52,9 @@
                 <td rowspan="2">{{ $NroDocumento }}</td>
                 <td rowspan="3">03</td>
                 <td rowspan="3">{{ $DistritoProcedencia }}</td>
-                <td rowspan="6">05</td>
-                <td rowspan="2">06</td>
-                <td rowspan="3">07</td>
+                <td rowspan="6">{{ $Edad }}</td>
+                <td rowspan="2">{{ $TipoEdad=='A'? 'A': '' }}</td>
+                <td rowspan="3">{{ $TipoSexo==1? 'M': '' }}</td>
                 <td rowspan="2">08</td>
                 <td rowspan="2">09</td>
                 <td rowspan="2">10</td>
@@ -79,7 +87,7 @@
                 {{-- <td>03</td> --}}
                 {{-- <td>04</td> --}}
                 {{-- <td>05</td> --}}
-                <td rowspan="2">06</td>
+                <td rowspan="2">{{ $TipoEdad=='M'? 'M': '' }}</td>
                 {{-- <td>07</td> --}}
                 <td rowspan="2">08</td>
                 <td rowspan="2">09</td>
@@ -97,7 +105,7 @@
                 <td rowspan="3">{{ $CentroPoblado }}</td>
                 {{-- <td>05</td> --}}
                 {{-- <td>06</td> --}}
-                <td rowspan="3">07</td>
+                <td rowspan="3">{{ $TipoSexo==2? 'F': '' }}</td>
                 {{-- <td>08</td>
                 <td>09</td>
                 <td>10</td>
@@ -113,7 +121,7 @@
                 {{-- <td>03</td> --}}
                 {{-- <td>04</td> --}}
                 {{-- <td>05</td> --}}
-                <td rowspan="2">06</td>
+                <td rowspan="2">{{ $TipoEdad=='D'? 'D': '' }}</td>
                 {{-- <td>07</td> --}}
                 <td rowspan="2">08</td>
                 <td rowspan="2">09</td>
