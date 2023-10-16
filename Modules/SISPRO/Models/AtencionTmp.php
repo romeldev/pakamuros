@@ -305,6 +305,10 @@ class AtencionTmp extends Atencion {
             ]);
             return $x;
         });
+
+        // agregar procedimientos ejecutados en la consulta
+        dd($this->Procedimientos->toArray());
+
         $fua->setRelation('FuaProcedimientos', $fuaProcedimientos);
 
         $medicoResponsable = $this->medicoResponsable();

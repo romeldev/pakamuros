@@ -18,7 +18,13 @@ const mixin = {
             var success = false;
             for (var i = 0; i < permisos.length; i++) {
                 const permiso = permisos[i]
-                if (permiso.ClaveItem === clave && (accion && permiso[accion])) {
+                // console.log({
+                //     clave: clave,
+                //     accion: accion,
+                //     activado: permiso[accion]
+                // })
+
+                if (permiso.ClaveItem === clave && (accion && permiso[accion]==true)) {
                     success = true;
                     break;
                 }

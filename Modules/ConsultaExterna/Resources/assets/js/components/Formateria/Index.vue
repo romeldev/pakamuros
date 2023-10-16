@@ -7,6 +7,13 @@
                 <v-icon left small>mdi-printer</v-icon>
                 IMPRIMIR
             </v-btn>
+
+            <v-spacer></v-spacer>
+
+            <v-btn color="info" @click="openFua()" v-if="atencion.IdFua" rounded small>
+                <v-icon left>mdi-grid</v-icon>
+                FUA
+            </v-btn>
         </v-card-title>
         <v-card-text>
             <v-row>
@@ -221,7 +228,6 @@ export default {
                         copies: 1,
                     }
                 })
-
                 reports.push(report)
             }
 
@@ -260,7 +266,7 @@ export default {
                     return  {
                         id: index,
                         name: `Solicitud ${x.IdInterconsulta}`,
-                        url: `/common/solicitudes-procedimientos/${x.IdInterconsulta}/ticket`,
+                        url: `/common/interconsultas/${x.IdInterconsulta}/ticket`,
                         format: 'TICKET',
                         copies: 1,
                     }
@@ -278,6 +284,10 @@ export default {
     },
 
     methods: {
+        openFua() {
+            window.open(`/sis/fuas/${this.atencion.IdFua}/pdf`, '_blank')
+        },
+
         async onPrint() {
             if(this.validateForm()==false) return
             try {

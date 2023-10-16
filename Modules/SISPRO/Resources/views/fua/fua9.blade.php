@@ -1,3 +1,7 @@
+@php
+    $CodigoIpress = $fua->IpressRenaes;
+@endphp
+
 <table>
     <tr>
         <td colspan="1" width="50%"></td>
@@ -16,7 +20,7 @@
 
     <tr>
         <!-- <td colspan="1" class="bbrl"></td> -->
-        <td colspan="1" class="bbr">{{ $fua->FuaDisa }}</td>
+        <td colspan="1" class="bbr">{{ $CodigoIpress }}</td>
         <td colspan="1" class="bbr">{{ $fua->Lote }}</td>
         <td colspan="1" class="bbr">{{ $fua->Correlativo }}</td>
     </tr>

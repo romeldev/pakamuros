@@ -52,11 +52,11 @@ use Modules\SIS\Models\FuaAtencion;
 use Modules\SISPRO\Models\Generador;
 use setasign\Fpdi\Tcpdf\Fpdi;
 use TCPDF;
+use Modules\General\Models\DiagnosticoCapitulo;
+use Modules\General\Models\DiagnosticoCategoria;
 
 class TestController extends Controller
 {
-
-
     public function index(Request $request){
 
         $IdServicio = 160;
@@ -95,13 +95,10 @@ class TestController extends Controller
 
     public function testRecetaJasper(Request $request)
     {
-
         $receta = RecetaFarm::with([
             'Detalles.Item',
             'Detalles.Diagnostico',
         ])->find(86859);
-
-
 
         $input = "C:\Users\ADMINISTRADOR\Documents\ROMEL\IReport\RecetaFarm.jasper";
 

@@ -63,7 +63,7 @@
         <td colspan="4" class="bbrl bold dark" rowspan="2">REPORTE VINCULADO</td>
         <td colspan="4" class="bbr bold dark">CÓD.AUTORIZACIÓN</td>
         <td colspan="4" class="bbr bold dark">N° FUA A VINCULAR</td>
-        <td colspan="2" class="bbr" rowspan="2">DE CORTE ADMINISTRATIVO</td>
+        <td colspan="2" class="bbr bold dark" rowspan="2">DE CORTE ADMINISTRATIVO</td>
         <td colspan="1" class="bbr" rowspan="2">{{--*--}}</td>
         <td colspan="1" class="bbr" rowspan="2">{{--*--}}</td>
         <td colspan="2" class="bbr" rowspan="2">{{--*--}}</td>
