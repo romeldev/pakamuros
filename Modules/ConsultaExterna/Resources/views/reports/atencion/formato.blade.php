@@ -10,8 +10,8 @@
         $diagnosticos = $atencion->diagnosticos
             ->map(function ($item) {
                 return '(' . $item->Diagnostico->Codigo . '-' . $item->SubClasificacionDx->Codigo . ' -' . $item->Diagnostico->Descripcion . ')';
-            })
-            ->implode(', ');
+            });
+        $diagnosticos_chunk = array_chunk($diagnosticos->toArray(), 2);
     @endphp
     <h3 class="text-center">
         <strong>FORMATO DE CONSULTA EXTERNA</strong>
@@ -118,7 +118,17 @@
     </div><br>
     {{-- DIAGNOSTICOS --}}
     <strong>IV. DIAGNOSTICO</strong>
-    <div class="pl-5">{{ $diagnosticos }}</div><br>
+    <div class="pl-5">
+        <table>
+            @foreach ($diagnosticos_chunk as $key => $diagnosticos)
+                <tr>
+                    @foreach ($diagnosticos as $diagnostico)
+                        <td width="50%" style="vertical-align:top">{{ $diagnostico }}</td>
+                    @endforeach
+                </tr>
+            @endforeach
+        </table>
+    </div><br>
     {{-- PLAN DE TRABAJO --}}
     <strong>V. PLAN DE TRABAJO</strong>
     @php
@@ -197,9 +207,9 @@
                         <tr>
                             <th width="5%">#</th>
                             <th width="35%">MEDICAMENTO</th>
-                            <th width="15%">DOSIS</th>
-                            <th width="15%">VIA DE ADM.</th>
-                            <th width="15%">FRECUENCIA</th>
+                            <th width="10%">DOSIS</th>
+                            <th width="10%">VIA</th>
+                            <th width="25%">FRECUENCIA</th>
                             <th width="15%">N° DE DIAS</th>
                         </tr>
                     </thead>
