@@ -123,7 +123,7 @@
             @foreach ($diagnosticos_chunk as $key => $diagnosticos)
                 <tr>
                     @foreach ($diagnosticos as $diagnostico)
-                        <td width="50%" style="vertical-align:top">{{ $diagnostico }}</td>
+                        <td width="50%" valign="top">{{ $diagnostico }}</td>
                     @endforeach
                 </tr>
             @endforeach
