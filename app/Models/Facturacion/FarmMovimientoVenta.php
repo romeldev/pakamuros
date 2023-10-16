@@ -21,20 +21,20 @@ class FarmMovimientoVenta extends ModelSIGH
     protected $primaryKey   = "movNumero";
 
     protected $casts = [
-        "movNumero" => "integer",
-        "movTipo" => "string",
-        "idPreVenta" => "integer",
-        "idTipoFinanciamiento" => "integer",
-        "idPrescriptor" => "integer",
-        "idTipoReceta" => "integer",
-        "idDiagnostico" => "integer",
-        "idCuentaAtencion" => "integer",
-        "IdServicioPaciente" => "integer",
-        "idFuentesFinanciamiento" => "integer",
-        "idPaciente" => "integer",
-        "FechaHoraPrescribe" => "datetime",
-        "IdPaquete" => "integer",
-        "idReceta" => "integer",
+        "movNumero"                 => "integer",
+        "movTipo"                   => "string",
+        "idPreVenta"                => "integer",
+        "idTipoFinanciamiento"      => "integer",
+        "idPrescriptor"             => "integer",
+        "idTipoReceta"              => "integer",
+        "idDiagnostico"             => "integer",
+        "idCuentaAtencion"          => "integer",
+        "IdServicioPaciente"        => "integer",
+        "idFuenteFinanciamiento"    => "integer",
+        "idPaciente"                => "integer",
+        "FechaHoraPrescribe"        => "datetime",
+        "IdPaquete"                 => "integer",
+        "idReceta"                  => "integer",
     ];
 
 

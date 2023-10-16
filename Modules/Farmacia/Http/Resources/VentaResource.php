@@ -15,7 +15,11 @@ class VentaResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'MovNumero'             => $this->movNumero,
+            'MovTipo'               => $this->movTipo,
+            'IdTipoFinanciamiento'  => $this->idTipoFinanciamiento,
             'TipoFinanciamiento'    => $this->tipoFinanciamiento->Descripcion,
+            'IdFuenteFinanciamiento'=> $this->idFuenteFinanciamiento,
             'IdCuentaAtencion'      => $this->idCuentaAtencion,
             'movimiento'            => $this->movimiento,
             'IdPreVenta'            => $this->idPreVenta,

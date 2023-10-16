@@ -27,6 +27,7 @@ class VentaController extends Controller
         ])->OrderBy('movNumero', 'desc');
 
         isset($request->idCuenta) && $query->where('idCuentaAtencion', $request->idCuenta);
+        isset($request->idFuenteFinanciamiento) && $query->where('idFuenteFinanciamiento', $request->idFuenteFinanciamiento);
         isset($request->fechaInicio) && $query->whereHas('movimiento', function ($q) use ($request) {
             $q->whereDate('fechaCreacion', '>=', $request->fechaInicio);
         });
