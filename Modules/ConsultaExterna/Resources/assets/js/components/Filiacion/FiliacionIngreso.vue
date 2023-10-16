@@ -51,10 +51,9 @@
                         <td>
                             <ul style="padding-left: 0px; margin-bottom: 0; list-style-type: none;">
                                 <li v-for="(diagnostico, key) in diagnosticos" :key="key">
-                                    <b>{{diagnostico.Codigo}}:</b> {{diagnostico.Diagnostico}}
+                                    <b>{{diagnostico.Codigo}}:</b> {{diagnostico.Diagnostico}} - <i>({{ diagnostico.SubClasificacionDx }})</i>
                                 </li>
                             </ul>
-
                         </td>
                     </tr>
                 </tbody>
@@ -83,6 +82,8 @@ export default {
     mounted() {
         this.updateCountdown();
         this.timer = setInterval(this.updateCountdown, 1000);
+
+        console.log('dx', this.diagnosticos)
     },
 
     beforeDestroy() {
