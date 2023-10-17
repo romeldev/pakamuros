@@ -37,7 +37,7 @@
 import { mapState } from 'vuex';
 export default {
     props: {
-        readMode: { type: Boolean, default: false },
+        permissions: { type: String, default: false },
         loading: { type: Boolean, default: false },
         idPuntoCarga: { type: Number, default: null },
     },

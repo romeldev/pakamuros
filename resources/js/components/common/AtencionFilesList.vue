@@ -6,7 +6,7 @@
             <v-spacer></v-spacer>
             <!-- Evo: {{IdEvolucion}} -->
 
-            <v-btn x-small color="primary" rounded @click="$emit('click:crud', 'create')" v-if="!readMode">
+            <v-btn x-small color="primary" rounded @click="$emit('click:crud', 'create')" v-if="$can(permissions,'Agregar')">
                 <v-icon left>mdi-cloud-upload-outline</v-icon>
                 Nuevo
             </v-btn>
@@ -32,13 +32,13 @@
                         </template>
                         <v-list>
                             <slot name="actions" :item="item" :index="index">
-                                <v-list-item @click="show(item)">
+                                <v-list-item @click="show(item)" v-if="$can(permissions,'Consultar')">
                                     <v-list-item-title>
                                         <v-icon left>mdi-eye</v-icon>
                                         Ver
                                     </v-list-item-title>
                                 </v-list-item>
-                                <v-list-item @click="clickCrud('delete', item, index)" v-if="!readMode">
+                                <v-list-item @click="clickCrud('delete', item, index)" v-if="$can(permissions,'Eliminar')">
                                     <v-list-item-title class="error--text">
                                         <v-icon left color="error">mdi-delete</v-icon>
                                         Eliminar
@@ -58,7 +58,7 @@
 <script>
 export default {
     props: {
-        readMode: { type: Boolean, default: false },
+        permissions: { type: String, required: true },
         loading: { type: Boolean, default: false },
         items: { type: Array, default: () => [] },
         title: { type: String, required: true },
