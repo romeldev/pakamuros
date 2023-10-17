@@ -19,13 +19,13 @@ export default {
             icon: "img-pergamino",
             title: "Repositorio S/Cuenta",
             to: { name: "archivo.antiguas" },
-            clave: "MovimientoHistoria",
+            clave: "KA.RISC",
         },
         {
             icon: "img-tableta",
             title: "Repositorio Informatizado",
             to: { name: "archivo.informatizado" },
-            clave: "MovimientoHistoria",
+            clave: "KA.RI",
         },
     ],
 };

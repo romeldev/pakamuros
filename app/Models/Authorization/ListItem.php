@@ -2,38 +2,33 @@
 
 namespace App\Models\Authorization;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 
-class ListItem extends Model
+class ListItem extends ModelSIGH
 {
-    /**
-     * Indica si el modelo tiene marcas de tiempo.
-     *
-     * @var bool
-     */
-
-    public $timestamps = false;
-
-    /**
-     * Tabla asociada con el modelo.
-     *
-     * @var string
-     */
-
     protected $table = 'ListBarItems';
-
-    /**
-     * PrimaryKey asociada con la tabla.
-     *
-     * @var string
-     */
-
     protected $primaryKey = 'IdListItem';
+    protected $autoincrement = false;
 
-    /**
-     * Nombre de conexion del modelo.
-     *
-     * @var string
-     */
-    protected $connection = 'sqlsrv_sigh';
+    protected $fillable = [
+        'IdListItem',
+        'Texto',
+        'Clave',
+        'IdListGrupo',
+        'Indice',
+        'KeyIcon'
+    ];
+
+    public static function createRecord(array $data): Self
+    {
+        $record =  new Self();
+        $record->IdListItem = ((int)Self::max('IdListItem')) + 1;
+        $record->Texto = $data['Texto'];
+        $record->Clave = $data['Clave'];
+        $record->IdListGrupo = $data['IdListGrupo'];
+        $record->Indice = $data['Indice'];
+        $record->KeyIcon = $data['KeyIcon'];
+        $record->save();
+        return $record;
+    }
 }
