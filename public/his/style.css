@@ -1,0 +1,41 @@
+
+
+body {
+    /* background-color: white;
+    color: black; */
+    font-size: 6pt;
+    font-family: "Verdana"  ;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    /* border: 1px black solid; */
+}
+
+td {
+    padding: 2px;
+    text-align: center;
+}
+
+table, td, th {
+    border: 1px solid;
+}
+
+table, td.no-border {
+    border: none !important;
+}
+
+table, td.no-padding {
+    padding: 0px !important;
+}
+
+td.text-left {
+    text-align: left !important;
+}
+
+.dx-descrip {
+    display: inline-block !important;
+    max-height: 1em !important;
+    overflow: hidden !important;
+}

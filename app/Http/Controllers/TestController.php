@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Core\ImageTool;
 use App\Core\MediaTool;
 use App\Events\GenericEvent;
+use App\Exports\ExportExcel;
 use App\Models\TipoFinanciamiento;
 use App\Services\JReport;
 use App\SIGH\Models\Common\Atencion;
@@ -67,30 +68,29 @@ class TestController extends Controller
             ->whereDate('FechaIngreso', '19-09-2023')
             ->with([
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
+                'AtencionDiagnosticos.Diagnostico',
+                'AtencionDiagnosticos.SubClasificacionDx',
+                'RecetasDetallesServ.Item',
             ])
             ->get();
 
         // dd($atenciones->toArray());
 
-        return view('consultaexterna::reports.his.index', compact('atenciones'));
-    }
+        $view = view('consultaexterna::reports.his.index', compact('atenciones'));
 
-    public function index3(Request $request){
+        // return (new ExportExcel($view))->download('his.xlsx');
 
-        $IdServicio = 160;
-        $IdMedico = 140; // Empleado: 1963
+        return $view;
 
-        $atenciones = Atencion::where('IdServicioIngreso', $IdServicio)
-            ->where('IdMedicoIngreso', $IdMedico)
-            ->whereDate('FechaIngreso', '19-09-2023')
-            ->with([
-                'Paciente.DistritoProcedencia.Provincia.Departamento',
-            ])
-            ->get();
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '5mm');
+        $pdf->setOption('margin-left', '5mm');
+        $pdf->setOption('margin-right', '5mm');
+        // $pdf->setOption('margin-bottom', '5mm');
+        $pdf->loadHTML($view);
+        return $pdf->inline("HIS.pdf");
 
-        // dd($atenciones->toArray());
-
-        return view('consultaexterna::reports.his.index', compact('atenciones'));
+        // return (new ExportExcel($view))->download('his.xlsx');
     }
 
     public function testRecetaJasper(Request $request)

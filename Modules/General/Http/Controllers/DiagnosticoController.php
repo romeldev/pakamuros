@@ -56,7 +56,7 @@ class DiagnosticoController extends Controller
 
     public function show(Diagnostico $diagnostico)
     {
-        return new DiagnosticoShowResource($diagnostico);
+        return new DiagnosticoResource($diagnostico);
     }
 
     public function destroy(Diagnostico $diagnostico)
