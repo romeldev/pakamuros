@@ -22,7 +22,7 @@ class VentaController extends Controller
         $query = FarmMovimientoVenta::with([
             "preventa",
             "paciente",
-            "movimiento",
+            "movimiento.origen",
             "tipoFinanciamiento"
         ])->OrderBy('movNumero', 'desc');
 

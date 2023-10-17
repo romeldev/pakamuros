@@ -13,7 +13,7 @@
                                 <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
                                     append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
                                     @click:append="$refs.pacienteMenu.openEvent()" @click:clear="clearPaciente"
-                                    @change="getData()" @keydown.enter="getData()">
+                                    @keydown.enter="getData()">
                                 </v-text-field>
                             </template>
                         </SearchPacienteMenu>
@@ -47,12 +47,12 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch :filters="form">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch :filters="form">
                 <template #actions="{ item }">
-                    <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
-                    <v-btn fab x-small outlined color="success" title="Visualizar">
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)" />
+                    <!-- <v-btn fab x-small outlined color="success" title="Visualizar">
                         <v-icon x-small color="success"> mdi-eye </v-icon>
-                    </v-btn>
+                    </v-btn> -->
                 </template>
             </CDataTable>
         </v-card-text>
@@ -71,7 +71,7 @@ export default {
     },
     data: () => ({
         title: "FARMACIA-VENTAS",
-        icon: "gif-adn",
+        icon: "gif-jeringuilla",
         form: new Form({
             hc: null,
             almacenId: null,
@@ -92,7 +92,8 @@ export default {
             { text: 'HC', value: 'NroHistoriaClinica' },
             { text: 'IdPreVenta', value: 'IdPreVenta' },
             { text: 'Usuario', value: 'Usuario' },
-            { text: '', value: 'actions', sortable: false, "width": "5rem" },
+            { text: 'FarmaciaOrigen', value: 'FarmaciaOrigen' },
+            { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
     }),
     computed: {
@@ -100,6 +101,12 @@ export default {
             almacenes: state => state.farmacia.config.almacenes,
             financiamientos: state => state.farmacia.config.financiamientos,
         }),
+        headersComp() {
+            if (this.form.almacenId) {
+                return this.headers.filter(x => x.value != 'FarmaciaOrigen');
+            }
+            return this.headers;
+        }
     },
     created() {
         this.getMaestras();
