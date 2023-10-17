@@ -173,17 +173,39 @@ if (!function_exists('perdiodohelper')) {
 
 if (!function_exists('auditStore')) {
     /**
-     * @param string $accion REGISTRO, ACTUALIZO, ELIMINO
+     * @param string $accion REGISTRO, ACTUALIZO, ELIMINO, CONSULTO
      */
     function auditStore($tabla, $accion = 'REGISTRO', $id = null, $detalle = '', bool $showDetails = true, $userId = null)
     {
         if ($tabla instanceof Illuminate\Database\Eloquent\Model) {
             if ($id == null) {
-                $id = $tabla->id;
+                $keyName = $tabla->getKeyName();
+                $id = $tabla->$keyName;
             }
             $tabla = $tabla->getTable();
         }
         return Auditoria::Registrar($userId ?? auth()->user()->IdEmpleado, $tabla, $accion, $id, $detalle, $showDetails);
+    }
+}
+
+if (!function_exists('auditSIGH')) {
+    /**
+     * @param string $Accion A: AGREGAR, M: MODIFICAR, E: ELIMINAR, C: CONSULTAR
+     */
+    function auditSIGH($Tabla, $Accion = 'A', $IdRegistro = null, $Obs = null, $IdEmpleado = null, $NombrePc = null, $idListItem = null)
+    {
+        if ($Tabla instanceof Illuminate\Database\Eloquent\Model) {
+            if ($IdRegistro == null) {
+                $keyName = $Tabla->getKeyName();
+                $IdRegistro = $Tabla->$keyName;
+            }
+            $Tabla = $Tabla->getTable();
+            // dd(strpos($Tabla, 'SIGH'));
+            if (strpos($Tabla, 'SIGH') !== false) {
+                $Tabla = str_replace('SIGH.dbo.', '', $Tabla);
+            }
+        }
+        return CommonAuditoria::Registrar($Tabla, $IdRegistro,  $Accion, $Obs, $idListItem, $IdEmpleado ?? auth()->user()->IdEmpleado, $NombrePc);
     }
 }
 
