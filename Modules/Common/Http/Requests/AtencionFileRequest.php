@@ -26,7 +26,7 @@ class AtencionFileRequest extends FormRequest
             'IdCuenta'      => 'required|integer',
             'IdPuntoCarga'  => 'nullable|integer',
             'fileName'      => 'required|string',
-            'file'          => ['required', 'file', new AtencionFileRule($this->IdCuenta, $this->IdPuntoCarga)]
+            'file'          => ['required', 'file', new AtencionFileRule($this->IdCuenta, $this->IdPuntoCarga, $this->fileName)]
         ];
 
         return $rules;

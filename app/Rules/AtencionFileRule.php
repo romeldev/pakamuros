@@ -15,12 +15,14 @@ class AtencionFileRule implements Rule
 
     protected $IdCuenta;
     protected $IdPuntoCarga;
+    protected $FileName;
     protected $message;
 
-    public function __construct($IdCuenta, $IdPuntoCarga)
+    public function __construct($IdCuenta, $IdPuntoCarga, $FileName)
     {
         $this->IdCuenta = $IdCuenta;
         $this->IdPuntoCarga = $IdPuntoCarga;
+        $this->FileName = $FileName;
     }
 
     /**
@@ -35,7 +37,7 @@ class AtencionFileRule implements Rule
         // El archivo no existe en la base de datos
         $file = AtencionFile::where('IdCuenta', $this->IdCuenta)
             ->where('IdPuntoCarga', $this->IdPuntoCarga)
-            ->where('Nombre', $value->getClientOriginalName())
+            ->where('Nombre', $this->FileName)
             ->whereNull('deleted_at')
             ->first();
         if ($file) return false;
