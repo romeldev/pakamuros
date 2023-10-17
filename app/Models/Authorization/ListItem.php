@@ -22,7 +22,6 @@ class ListItem extends ModelSIGH
     public static function createRecord(array $data): Self
     {
         $record =  new Self();
-        $record->IdListItem = ((int)Self::max('IdListItem')) + 1;
         $record->Texto = $data['Texto'];
         $record->Clave = $data['Clave'];
         $record->IdListGrupo = $data['IdListGrupo'];
