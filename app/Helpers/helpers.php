@@ -200,7 +200,6 @@ if (!function_exists('auditSIGH')) {
                 $IdRegistro = $Tabla->$keyName;
             }
             $Tabla = $Tabla->getTable();
-            // dd(strpos($Tabla, 'SIGH'));
             if (strpos($Tabla, 'SIGH') !== false) {
                 $Tabla = str_replace('SIGH.dbo.', '', $Tabla);
             }
