@@ -41,7 +41,7 @@ class AtencionFile extends ModelBase
     public static function createAndSend(array $attributes = [])
     {
         $file = $attributes['file'];
-        $attributes['Nombre'] = $file->getClientOriginalName();
+        $attributes['Nombre'] = $attributes['fileName'] ?? $file->getClientOriginalName();
         $attributes['Extension'] = $file->getClientOriginalExtension();
         $attributes['uuid'] = UuidV6::uuid6()->toString();
         $attributes['BasePath'] = self::createFile($file, $attributes['uuid'], $attributes['IdCuenta']);

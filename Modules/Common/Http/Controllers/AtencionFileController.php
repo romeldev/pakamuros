@@ -23,7 +23,7 @@ class AtencionFileController extends Controller
     public function store(AtencionFileRequest $request)
     {
         $record = AtencionFile::createAndSend($request->all());
-        // $record = AtencionFile::first();
+        auditSIGH($record, 'A');
 
         return response()->json(new AtencionFileResource($record));
     }
@@ -35,6 +35,7 @@ class AtencionFileController extends Controller
         $path = $atencionFile->getFile($fullname);
         $content = file_get_contents($path);
         unlink($path);
+        auditSIGH($atencionFile, 'C');
         return new Response($content, 200, array(
             'Content-Type' => "application/$atencionFile->Extension",
             'Content-Disposition' => 'inline; filename="'.$atencionFile->Nombre.'"',

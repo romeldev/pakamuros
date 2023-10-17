@@ -21,11 +21,19 @@
                     </v-col>
                     <v-col cols="9">
                         <v-file-input v-model="form.file" label="ARCHIVO" outlined dense show-size accept="application/pdf"
-                            @change="handleFileUpload($event)" :error-messages="form.errors.get('file')">
+                            @change="handleFileUpload($event)" hide-details="auto"
+                            :error-messages="form.errors.get('file')">
                         </v-file-input>
                     </v-col>
+                    <v-col cols="12">
+                        <v-text-field v-model="form.fileName" dense hide-details="auto" :readonly="!form.file"
+                            label="NOMBRE DE ARCHIVO QUE SE MOSTRARA" outlined :error-messages="form.errors.get('fileName')"
+                            @change="changeFileName($event)">
+                        </v-text-field>
+                    </v-col>
                     <v-col cols="auto">
-                        <v-btn color="primary" @click="save()" :disabled="!form.file" :loading="this.form.busy">SUBIR</v-btn>
+                        <v-btn color="primary" @click="save()" :disabled="!form.file"
+                            :loading="this.form.busy">SUBIR</v-btn>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -37,7 +45,7 @@
 import { mapState } from 'vuex';
 export default {
     props: {
-        readMode: { type: Boolean, default: false },
+        permissions: { type: String, default: false },
         loading: { type: Boolean, default: false },
         idPuntoCarga: { type: Number, default: null },
     },
@@ -48,6 +56,7 @@ export default {
             IdCuenta: null,
             IdPuntoCarga: null,
             file: null,
+            fileName: null,
         }),
     }),
     computed: {
@@ -75,6 +84,7 @@ export default {
                 formData.append("file", this.form.file);
                 formData.append("IdCuenta", this.form.IdCuenta);
                 formData.append("IdPuntoCarga", this.form.IdPuntoCarga);
+                formData.append("fileName", this.form.fileName);
                 let { data } = await axios.post(this.api, formData, {
                     headers: {
                         "Content-Type": "multipart/form-data",
@@ -94,6 +104,19 @@ export default {
         },
         handleFileUpload(event) {
             this.form.file = event;
+            this.form.fileName = null;
+            if (event) {
+                this.form.fileName = event.name;
+            }
+        },
+        changeFileName(event) {
+            this.form.fileName = null;
+            if (event) {
+                let original = this.form.file.name;
+                let extension = original.split(".").pop();
+                event = event.replace(/[^a-zA-Z0-9]/g, "");
+                this.form.fileName = `${event}.${extension}`;
+            }
         },
     },
 }
