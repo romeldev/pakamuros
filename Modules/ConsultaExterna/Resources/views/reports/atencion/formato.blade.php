@@ -75,7 +75,7 @@
             <strong>Tiempo de enfermedad:</strong>
             <span>{{ $atencionCE->CitaMotivoJson->TiempoEnfermedad ?? null }}</span><br>
             <span><strong>Motivo de la consulta:</strong> {{ $atencionCE->CitaMotivoJson->MotivoConsulta }}</span><br>
-            <span><strong>Sintomas y signos principales:</strong></span><br>
+            <span><strong>Sintomas y signos principales:</strong> {{ optional($atencionCE->CitaMotivoJson)->Relato }}</span><br>
             <span><strong>Funciones fisiológicas:</strong></span><br>
         </div>
         <strong>ANTECEDENTES</strong>
