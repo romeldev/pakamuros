@@ -44,8 +44,9 @@ class Impresora extends ModelBase
     public static function printMany($files)
     {
         $client = new Client();
+        $userAgent = request()->header('X-User-Agent') ?? request()->header('User-Agent');
         $headers = [
-            'User-Agent' => request()->header('User-Agent'),
+            'User-Agent' => $userAgent,
             'Content-Type' => 'application/json'
         ];
 
