@@ -52,6 +52,7 @@ class WsReniecMQ
             'headers' => [
                 'content-type' => 'text/xml; charset=utf-8',
                 "SOAPAction" => $config['SOAPAction'],
+                'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent')
             ]
         ]);
 

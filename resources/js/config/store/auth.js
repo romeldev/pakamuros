@@ -19,6 +19,11 @@ export const auth = {
             let user = JSON.parse(state.user);
             return user.IdEmpleado;
         },
+        GET_USER_FULLNAME: (state) => {
+            if (state.user == null) return null;
+            let user = JSON.parse(state.user);
+            return `${user.Nombres} ${user.ApellidoPaterno} ${user.ApellidoMaterno}`;
+        },
         GET_ROLES: (state) => {
             return state.roles;
         },

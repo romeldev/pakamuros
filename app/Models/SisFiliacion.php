@@ -97,6 +97,7 @@ class SisFiliacion extends Model
             'headers' => [
                 'content-type' => 'text/xml; charset=utf-8',
                 "SOAPAction" => "http://www.sis.gob.pe/BuscarAseguradosDocIdent",
+                'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
             ]
         ]);
 
@@ -186,6 +187,7 @@ class SisFiliacion extends Model
                 'headers' => [
                     'content-type' => 'text/xml; charset=utf-8',
                     "SOAPAction" => "http://www.sis.gob.pe/BuscarAsegurados",
+                    'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
                 ]
             ]);
 
