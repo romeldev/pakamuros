@@ -9,40 +9,43 @@
 </head>
 <body>
     <table>
-        <tr>
-            <td>01</td>
-            <td width="10px">02</td>
-            <td width="20px">03</td>
-            <td>04</td>
-            <td>05</td>
-            <td width="10px">06</td>
-            <td width="20px">07</td>
-            <td width="100px">08</td>
-            <td width="25px">09</td>
-            <td width="25px">10</td>
-            <td width="25px">11</td>
-            <td width="15px">12</td>
-            <td width="15px">13</td>
-            <td>14</td>
-            <td width="30px">15</td>
-            <td>16</td>
-            <td>17</td>
-            <td>18</td>
-            <td width="100px">19</td>
-            <td width="20px">20</td>
-            <td width="40px">21</td>
-            <td>22</td>
-            <td>23</td>
-            <td>24</td>
-            <td>25</td>
-            <td>26</td>
-            <td>27</td>
-            <td width="30px">28</td>
-        </tr>
+        <thead>
+            <tr>
+                <td class="nb">&nbsp;</td>
+                <td class="nb" width="10px">&nbsp;</td>
+                <td class="nb" width="20px">&nbsp;</td>
+                <td class="nb">&nbsp;</td>
+                <td class="nb">&nbsp;</td>
+                <td class="nb" width="10px">&nbsp;</td>
+                <td class="nb" width="20px">&nbsp;</td>
+                <td class="nb" width="100px">&nbsp;</td>
+                <td class="nb" width="25px">&nbsp;</td>
+                <td class="nb" width="25px">&nbsp;</td>
+                <td class="nb" width="25px">&nbsp;</td>
+                <td class="nb" width="15px">&nbsp;</td>
+                <td class="nb" width="15px">&nbsp;</td>
+                <td class="nb">&nbsp;</td>
+                <td class="nb" width="30px">&nbsp;</td>
+                <td class="nb">&nbsp;</td>
+                <td class="nb">&nbsp;</td>
+                <td class="nb">&nbsp;</td>
+                <td class="nb" width="100px">&nbsp;</td>
+                <td class="nb" width="20px">&nbsp;</td>
+                <td class="nb" width="40px">&nbsp;</td>
+                <td class="nb">&nbsp;</td>
+                <td class="nb">&nbsp;</td>
+                <td class="nb">&nbsp;</td>
+                <td class="nb">&nbsp;</td>
+                <td class="nb">&nbsp;</td>
+                <td class="nb">&nbsp;</td>
+                <td class="nb" width="30px">&nbsp;</td>
+            </tr>
 
-        @include('consultaexterna::reports.his.his0')
-        @include('consultaexterna::reports.his.his1')
-        @include('consultaexterna::reports.his.his2')
+            @include('consultaexterna::reports.his.his0')
+            @include('consultaexterna::reports.his.his1')
+            @include('consultaexterna::reports.his.his2')
+        </thead>
+
         @include('consultaexterna::reports.his.his3')
     </table>
 </body>

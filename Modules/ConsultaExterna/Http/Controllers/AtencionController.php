@@ -3,8 +3,12 @@
 namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -211,5 +215,41 @@ class AtencionController extends Controller
         ->get();
 
         return AtencionHistorialResource::collection($atenciones);
+    }
+
+    public function reporteHis(Request $request)
+    {
+        $IdServicio = $request->IdServicio;
+        $IdMedico = $request->IdMedico; // Empleado: 1963
+
+        $fecha = Carbon::create($request->Fecha);
+
+        $params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
+
+        $servicio = Servicio::find($IdServicio);
+
+        $medico = Medico::find($IdMedico);
+        
+        $atenciones = Atencion::where('IdServicioIngreso', $IdServicio)
+            ->where('IdMedicoIngreso', $IdMedico)
+            ->whereDate('FechaIngreso', $fecha->format('d-m-Y'))
+            ->with([
+                'Paciente.DistritoProcedencia.Provincia.Departamento',
+                'AtencionDiagnosticos.Diagnostico',
+                'AtencionDiagnosticos.SubClasificacionDx',
+                'RecetasDetallesServ.Item',
+            ])
+            ->get();
+
+
+        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'fecha'));
+
+        if($request->format=='html') {
+            return $view;
+        }
+
+        $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
+        $pdf->loadHTML($view);
+        return $pdf->stream("HIS.pdf");
     }
 }

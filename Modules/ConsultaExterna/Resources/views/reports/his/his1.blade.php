@@ -1,13 +1,11 @@
 @php
-    $DescripcionEstablecimiento = $establecimiento->Codigo.' '.$establecimiento->Nombre;
+    $DescripcionEstablecimiento = $params->firstWhere('Codigo', 'CODIGO')->ValorTexto.' '.$params->firstWhere('Codigo', 'NOMBRE')->ValorTexto;
 
     $DescripcionServicio = "{$servicio->Codigo} = {$servicio->Nombre} ({$servicio->codigoServicioHIS})";
-
-
 @endphp
 
 <tr>
-    <td>01</td>
+    <td class="nb">{{-- 01 --}}</td>
     <td>2</td>
     <td>AÑO</td>
     <td>3</td>
@@ -38,7 +36,7 @@
 </tr>
 
 <tr>
-    <td>01</td>
+    <td class="nb">{{-- 01 --}}</td>
     <td colspan="2">{{ $fecha->format('Y') }}</td>
     {{-- <td>03</td> --}}
     <td colspan="2">{{ $fecha->format('m') }}</td>
@@ -69,5 +67,5 @@
 </tr>
 
 <tr>
-    <td colspan="28"></td>
+    <td colspan="28" class="nb"></td>
 </tr>

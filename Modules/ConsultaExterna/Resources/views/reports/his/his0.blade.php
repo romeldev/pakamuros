@@ -1,13 +1,17 @@
 <tr>
     <td class="nb" colspan="4"></td>
     <td class="nb"></td>
-    <td class="nb" colspan="16">HOSPITAL GENERAL</td>
+    <td class="nb" colspan="16">HOSPITAL GENERAL
+        {{ $params->firstWhere('Codigo', 'NOMBRE')->ValorTexto }} <br>
+        {{ $params->firstWhere('Codigo', 'DIRECCION')->ValorTexto }} <br>
+        TELEFONO: {{ $params->firstWhere('Codigo', 'TELEFONO')->ValorTexto }}
+    </td>
     <td class="nb" colspan="7"></td>
 </tr>
 <tr>
     <td class="nb text-right" colspan="4">LOTE</td>
     <td class="">cuadro</td>
-    <td class="nb" colspan="16" rowspan="6">*</td>
+    <td class="nb" colspan="16" rowspan="6"></td>
     <td class="nb" colspan="7"></td>
 </tr>
 <tr>
@@ -50,6 +54,6 @@
 <tr>
     <td class="nb" colspan="4"></td>
     <td class="nb"></td>
-    <td class="nb" colspan="16">&nbsp</td>
+    <td class="nb" colspan="16">&nbsp;</td>
     <td class="nb" colspan="7"></td>
 </tr>

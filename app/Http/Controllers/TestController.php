@@ -62,12 +62,18 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+
         $IdServicio = 160;
         $IdMedico = 140; // Empleado: 1963
         $fecha = Carbon::create('19-09-2023');
 
-        $param = Parametro::where('Tipo', 'DATOS_GENERALES')->where('Codigo', 'CODIGO')->first();
-        $establecimiento = Establecimiento::where('Codigo', $param->ValorTexto)->first();
+        $params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
+            // ->where('Codigo', 'CODIGO')
+            // ->first();
+
+
+
+        // $establecimiento = Establecimiento::where('Codigo', $param->ValorTexto)->first();
 
         $servicio = Servicio::find($IdServicio);
 
@@ -84,13 +90,21 @@ class TestController extends Controller
             ])
             ->get();
 
-        // dd($atenciones->toArray());
 
-        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'establecimiento', 'servicio', 'medico', 'fecha'));
+        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'fecha'));
 
-        // return (new ExportExcel($view))->download('his.xlsx');
+        if($request->format=='html') {
+            return $view;
+        }
 
-        return $view;
+        $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
+        $pdf->loadHTML($view);
+        return $pdf->stream("asdf.pdf");
+
+
+        // $pdf = \App::make('dompdf.wrapper');
+        // $pdf->loadHTML($view);
+        // return $pdf->stream();
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '5mm');

@@ -1,5 +1,5 @@
 <tr>
-    <td>01</td>
+    <td class="nb">{{-- 01 --}}</td>
     <td colspan="2">7</td>
     {{-- <td>03</td> --}}
     <td colspan="2">8</td>
@@ -30,7 +30,7 @@
 </tr>
 
 <tr>
-    <td>01</td>
+    <td class="nb">{{-- 01 --}}</td>
     <td colspan="2" rowspan="3">DIA</td>
     {{-- <td>03</td> --}}
     <td colspan="2">DNI</td>
@@ -60,7 +60,7 @@
     <td rowspan="3">CODIGO CIE/CPT</td>
 </tr>
 <tr>
-    <td>01</td>
+    <td class="nb">{{-- 01 --}}</td>
     {{-- <td colspan="2">7</td> --}}
     {{-- <td>03</td> --}}
     <td colspan="2">HISTORIA CLINICA</td>
@@ -90,7 +90,7 @@
     {{-- <td>22</td> --}}
 </tr>
 <tr>
-    <td>01</td>
+    <td class="nb">{{-- 01 --}}</td>
     {{-- <td colspan="2">7</td> --}}
     {{-- <td>03</td> --}}
     <td colspan="2">GESTANTE/PUERPERA</td>
@@ -121,5 +121,5 @@
 </tr>
 
 <tr>
-    <td colspan="28"></td>
+    <td colspan="28" class="nb"></td>
 </tr>

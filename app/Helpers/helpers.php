@@ -327,3 +327,10 @@ if (!function_exists('likeCondition')) {
         return preg_match($expresion_regular, $text);
     }
 }
+
+function strLimit($text, $limit=null, $completeWith='')
+{
+    if($limit){
+        return strlen($text) > $limit ? substr($text, 0, $limit) . $completeWith : $text;
+    }
+}

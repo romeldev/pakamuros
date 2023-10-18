@@ -3,7 +3,7 @@
 body {
     /* background-color: white;
     color: black; */
-    font-size: 6pt;
+    font-size: 4pt;
     font-family: "Verdana"  ;
 }
 
@@ -14,7 +14,7 @@ table {
 }
 
 td {
-    padding: 2px;
+    padding: 1px;
     text-align: center;
 }
 
@@ -54,3 +54,16 @@ td.text-right {
     text-orientation: mixed;
     white-space: nowrap; /* Esto evita que el texto se divida en múltiples líneas */
 }
+
+
+/* .tbl-unbreaker {
+    page-break-inside: avoid !important;
+}
+
+.tbl-breaker {
+    page-break-inside: auto !important;
+}
+
+.page-break {
+    page-break-before: always !important;
+} */
