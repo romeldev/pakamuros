@@ -118,7 +118,7 @@
                         :color="item.EstadoCuentaColor"
                     >{{item.EstadoCuenta}}</v-chip>
                 </template>
-                
+
                 <template v-slot:[`item.Estado`]="{ item }" >
                     <v-chip x-small dark
                         :color="item.EstadoColor"
@@ -191,17 +191,16 @@
                 @input="getData(false)"
             ></v-pagination>
         </v-card-actions>
-
-        <c-modal-report-view
-            ref="don_mdl_rep_vw"
-        ></c-modal-report-view>
+            <BrazaleteDoc ref="don_mdl_rep_vw" />
     </v-card>
 </template>
 
 <script>
 import {mapState} from 'vuex'
+import BrazaleteDoc from "@moduleHosp/components/admision/BrazaleteDoc";
 
 export default {
+    components: { BrazaleteDoc },
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
