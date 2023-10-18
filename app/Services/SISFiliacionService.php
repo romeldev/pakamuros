@@ -55,6 +55,7 @@ class SISFiliacionService {
             'headers' => [
                 'content-type' => 'text/xml; charset=utf-8',
                 "SOAPAction" => "http://sis.gob.pe/ConsultarAfiliadoFuaE",
+                'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
             ]
         ]);
 
@@ -127,6 +128,7 @@ class SISFiliacionService {
                 'headers' => [
                     'content-type' => 'text/xml; charset=utf-8',
                     "SOAPAction" => "http://sis.gob.pe/GetSession",
+                    'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent')
                 ]
             ]);
 
