@@ -67,6 +67,11 @@
                                     Farmacia
                                 </v-list-item-title>
                             </v-list-item>
+                            <v-list-item @click="onSyncFua(item.IdFua, 'procedimientos')">
+                                <v-list-item-title>
+                                    Procedimientos
+                                </v-list-item-title>
+                            </v-list-item>
                         </v-list>
                     </v-menu>
 
@@ -211,11 +216,23 @@ export default {
                 const params = { Context }
                 const {data} = await this.form.get(`${this.apiResource}/${IdFua}/sync`, {params})
 
-                if(data.success) {
-                    this.$toast('success', 'Medicamentos sincronizados correctamente')
-                } else {
-                    this.$toast('error', 'Error al sincronizar medicamentos')
+
+                if(Context=='farmacia'){
+                    if(data.success) {
+                        this.$toast('success', 'Medicamentos sincronizados correctamente')
+                    } else {
+                        this.$toast('error', 'Error al sincronizar medicamentos')
+                    }
                 }
+
+                if(Context=='procedimientos'){
+                    if(data.success) {
+                        this.$toast('success', 'Procedimientos sincronizados correctamente')
+                    } else {
+                        this.$toast('error', 'Error al sincronizar procedimientos')
+                    }
+                }
+
             } catch (error) {
                 console.log(error)
                 this.$toast('error', error.message)
