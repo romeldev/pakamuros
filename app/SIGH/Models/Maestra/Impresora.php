@@ -86,8 +86,9 @@ class Impresora extends ModelBase
         // dd('body', $body, env('PRINT_SERVER_URL'));
         $UserId = auth()->check() ? auth()->user()->IdEmpleado : 0;
         Auditoria::registrar($UserId, 'Impresora', 'Impresion', 0, $this->Nombre);
+        $userAgent = request()->header('X-User-Agent') ?? request()->header('User-Agent');
         $res = Http::withHeaders([
-            'User-Agent' => 'Romel',
+            'User-Agent' => $userAgent,
         ])
         ->post(config('printserver.url').'/print', $body);
 
