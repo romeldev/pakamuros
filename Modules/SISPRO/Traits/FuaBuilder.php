@@ -133,6 +133,7 @@ trait FuaBuilder
         // dd($fuaMedicamentos->toArray());
         $this->setRelation('FuaMedicamentos', $fuaMedicamentos);
 
+
         // Insumos
         $fuaInsumos = $this->calRecetaInsumos()->map(function($detalle){
             // $insumo = Insumo::firstWhere('Codigo', $detalle->Item->Codigo);
@@ -185,6 +186,8 @@ trait FuaBuilder
             return $x;
         });
 
+
+
         // Procedimientos ejecutados en la consulta
         foreach($this->Atencion->Procedimientos as $procedimiento)
         {
@@ -216,6 +219,8 @@ trait FuaBuilder
 
             $fuaProcedimientos->push($x);
         }
+
+
 
         // dd('fuaProcedimientos', $fuaProcedimientos->toArray());
         $this->setRelation('FuaProcedimientos', $fuaProcedimientos);

@@ -90,7 +90,7 @@ class TestController extends Controller
 
         // return (new ExportExcel($view))->download('his.xlsx');
 
-        // return $view;
+        return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '5mm');
