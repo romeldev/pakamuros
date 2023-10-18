@@ -22,7 +22,11 @@ table, td, th {
     border: 1px solid;
 }
 
-table, td.no-border {
+/* table, td.no-border {
+    border: none !important;
+} */
+
+table, td.nb {
     border: none !important;
 }
 
@@ -34,8 +38,19 @@ td.text-left {
     text-align: left !important;
 }
 
+td.text-right {
+    text-align: right !important;
+}
+
+
 .dx-descrip {
     display: inline-block !important;
     max-height: 1em !important;
     overflow: hidden !important;
+}
+
+.vertical-text {
+    writing-mode: vertical-lr; /* Cambiar a vertical-rl si necesitas la orientación en sentido contrario */
+    text-orientation: mixed;
+    white-space: nowrap; /* Esto evita que el texto se divida en múltiples líneas */
 }

@@ -1,3 +1,11 @@
+@php
+    $DescripcionEstablecimiento = $establecimiento->Codigo.' '.$establecimiento->Nombre;
+
+    $DescripcionServicio = "{$servicio->Codigo} = {$servicio->Nombre} ({$servicio->codigoServicioHIS})";
+
+
+@endphp
+
 <tr>
     <td>01</td>
     <td>2</td>
@@ -31,17 +39,17 @@
 
 <tr>
     <td>01</td>
-    <td colspan="2">2023</td>
+    <td colspan="2">{{ $fecha->format('Y') }}</td>
     {{-- <td>03</td> --}}
-    <td colspan="2">1</td>
+    <td colspan="2">{{ $fecha->format('m') }}</td>
     {{-- <td>05</td> --}}
-    <td colspan="6">04210 HOSPITAL GENERAL DE JAÉN</td>
+    <td colspan="6">{{ $DescripcionEstablecimiento }}</td>
     {{-- <td>07</td> --}}
     {{-- <td>08</td> --}}
     {{-- <td>09</td> --}}
     {{-- <td>10</td> --}}
     {{-- <td>11</td> --}}
-    <td colspan="8">000108 = CE CIRUGIA GENERAL 1 HGJ (3003001)</td>
+    <td colspan="8">{{ $DescripcionServicio }}</td>
     {{-- <td>13</td> --}}
     {{-- <td>14</td> --}}
     {{-- <td>15</td> --}}
@@ -50,8 +58,8 @@
     {{-- <td>18</td> --}}
     {{-- <td>19</td> --}}
     <td>DNI</td>
-    <td>44477551</td>
-    <td colspan="7">OLIVA RAMOS JOSE JAVIER</td>
+    <td>{{ $medico->Empleado->DNI }}</td>
+    <td colspan="7">{{ $medico->Empleado->ApellidosNombres }}</td>
     {{-- <td>23</td> --}}
     {{-- <td>24</td> --}}
     {{-- <td>25</td> --}}

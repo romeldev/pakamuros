@@ -25,12 +25,12 @@
         $Triaje = $atencion->AtencionCe;
 
 
-        $PC = '*PC';
-        $Pab = '*Pab';
-        $P_Pa = '*P_Pa';
+        $PC = '';
+        $Pab = '';
+        $P_Pa = '';
         $Peso = $Triaje->TriajePeso;
         $Talla = $Triaje->TriajeTalla;
-        $Hb = '*Hb';
+        $Hb = '';
 
 
         $CondicionS = $atencion->IdTipoCondicionAlServicio;

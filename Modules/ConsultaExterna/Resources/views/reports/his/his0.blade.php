@@ -1,55 +1,55 @@
 <tr>
-    <td colspan="4"></td>
-    <td></td>
-    <td colspan="16">HOSPITAL GENERAL</td>
-    <td colspan="7"></td>
+    <td class="nb" colspan="4"></td>
+    <td class="nb"></td>
+    <td class="nb" colspan="16">HOSPITAL GENERAL</td>
+    <td class="nb" colspan="7"></td>
 </tr>
 <tr>
-    <td colspan="4">LOTE</td>
-    <td>cuadro</td>
-    <td colspan="16">06</td>
-    <td colspan="7">22</td>
+    <td class="nb text-right" colspan="4">LOTE</td>
+    <td class="">cuadro</td>
+    <td class="nb" colspan="16" rowspan="6">*</td>
+    <td class="nb" colspan="7"></td>
 </tr>
 <tr>
-    <td colspan="4"></td>
-    <td></td>
-    <td colspan="16"></td>
-    <td colspan="7"></td>
+    <td class="nb" colspan="4"></td>
+    <td class="nb"></td>
+    {{-- <td class="nb" colspan="16"></td> --}}
+    <td class="nb" colspan="7"></td>
 </tr>
 <tr>
-    <td colspan="4">PAGINA</td>
-    <td>cuadro</td>
-    <td colspan="16">06</td>
-    <td colspan="7">22</td>
+    <td class="nb text-right" colspan="4">PAGINA</td>
+    <td class="">cuadro</td>
+    {{-- <td class="nb" colspan="16">06</td> --}}
+    <td class="" colspan="7">Firma y sello responsable HIS</td>
 </tr>
 <tr>
-    <td colspan="4"></td>
-    <td></td>
-    <td colspan="16"></td>
-    <td colspan="7"></td>
+    <td class="nb" colspan="4"></td>
+    <td class="nb"></td>
+    {{-- <td class="nb" colspan="16"></td> --}}
+    <td class="" colspan="7" rowspan="3"></td>
 </tr>
 <tr>
-    <td colspan="4">FECHA PROCES.</td>
-    <td>cuadro</td>
-    <td colspan="16">06</td>
-    <td colspan="7">22</td>
+    <td class="nb text-right" colspan="4">FECHA PROCES.</td>
+    <td class="">cuadro</td>
+    {{-- <td class="nb" colspan="16">06</td> --}}
+    {{-- <td class="nb" colspan="7">firma</td> --}}
 </tr>
 <tr>
-    <td colspan="4"></td>
-    <td></td>
-    <td colspan="16"></td>
-    <td colspan="7"></td>
+    <td class="nb" colspan="4"></td>
+    <td class="nb"></td>
+    {{-- <td class="nb" colspan="16"></td> --}}
+    {{-- <td class="nb" colspan="7"></td> --}}
 </tr>
 <tr>
-    <td colspan="4">DNI DIGITADOR</td>
-    <td></td>
-    <td colspan="16"></td>
-    <td colspan="1">1</td>
-    <td colspan="6">TURNO</td>
+    <td class="nb text-right" colspan="4">DNI DIGITADOR</td>
+    <td class=""></td>
+    <td class="nb" colspan="16">Registro Diario de Atención y Otras Actividades de Salud</td>
+    <td class="" colspan="1">1</td>
+    <td class="" colspan="6">TURNO</td>
 </tr>
 <tr>
-    <td colspan="4"></td>
-    <td></td>
-    <td colspan="16">&nbsp</td>
-    <td colspan="7"></td>
+    <td class="nb" colspan="4"></td>
+    <td class="nb"></td>
+    <td class="nb" colspan="16">&nbsp</td>
+    <td class="nb" colspan="7"></td>
 </tr>

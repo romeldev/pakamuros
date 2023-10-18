@@ -14,6 +14,7 @@ use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\RecetaDetalleFarm;
 use App\SIGH\Models\Common\RecetaDetalleServ;
 use App\SIGH\Models\Common\RecetaFarm;
@@ -35,6 +36,7 @@ use App\SIGH\Models\Facturacion\ServicioPago;
 use App\SIGH\Models\Laboratorio\ResultadoItem;
 use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\Especialidad;
+use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstadoCuenta;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\TipoServicio;
@@ -58,14 +60,22 @@ use Modules\General\Models\DiagnosticoCategoria;
 
 class TestController extends Controller
 {
-    public function index(Request $request){
-
+    public function index(Request $request)
+    {
         $IdServicio = 160;
         $IdMedico = 140; // Empleado: 1963
+        $fecha = Carbon::create('19-09-2023');
 
+        $param = Parametro::where('Tipo', 'DATOS_GENERALES')->where('Codigo', 'CODIGO')->first();
+        $establecimiento = Establecimiento::where('Codigo', $param->ValorTexto)->first();
+
+        $servicio = Servicio::find($IdServicio);
+
+        $medico = Medico::find($IdMedico);
+        
         $atenciones = Atencion::where('IdServicioIngreso', $IdServicio)
             ->where('IdMedicoIngreso', $IdMedico)
-            ->whereDate('FechaIngreso', '19-09-2023')
+            ->whereDate('FechaIngreso', $fecha->format('d-m-Y'))
             ->with([
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'AtencionDiagnosticos.Diagnostico',
@@ -76,11 +86,11 @@ class TestController extends Controller
 
         // dd($atenciones->toArray());
 
-        $view = view('consultaexterna::reports.his.index', compact('atenciones'));
+        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'establecimiento', 'servicio', 'medico', 'fecha'));
 
         // return (new ExportExcel($view))->download('his.xlsx');
 
-        return $view;
+        // return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '5mm');

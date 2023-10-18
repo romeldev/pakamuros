@@ -46,8 +46,8 @@
     <td>14</td> --}}
     <td colspan="2" rowspan="3">EVALUACION ANTROPOMETRICA HEMOGLOBINA</td>
     {{-- <td>16</td> --}}
-    <td rowspan="3">ESTABLEC.</td>
-    <td rowspan="3">SERVICIO</td>
+    <td rowspan="3" class="vertical-text">ESTABLEC.</td>
+    <td rowspan="3" class="vertical-text">SERVICIO</td>
     <td colspan="3" rowspan="3">DIAGNÓSTICO MOTIVO DE CONSULTA Y/O ACTIVIDAD DE SALUD</td>
     {{-- <td>20</td> --}}
     {{-- <td>21</td> --}}
