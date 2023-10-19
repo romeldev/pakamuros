@@ -10,8 +10,14 @@
                             outlined clearable dense hide-details="auto"></v-autocomplete>
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <SearchPaciente @selected="handlePaciente($event)" @cleared="clearCuenta"
-                            @input:changed="handlerChangeCuenta"></SearchPaciente>
+                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
+                            <template v-slot:activator>
+                                <v-text-field label="# HC" v-model="filters.hc" hide-details dense outlined clearable
+                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
+                                    @click:append="$refs.pacienteMenu.openEvent()"
+                                    @click:clear="clearPaciente"></v-text-field>
+                            </template>
+                        </SearchPacienteMenu>
                     </div>
                 </template>
             </CBasicFilters>
@@ -26,6 +32,7 @@
                             {{ row }}
                         </v-chip>
                     </template>
+                    <template v-else>{{ '' }}</template>
                 </template>
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
@@ -145,12 +152,11 @@ export default {
             this.$refs.frmRef.openForm(data);
         },
         handlePaciente(data) {
+            console.log(data);
+            console.log(data.NroHistoriaClinica);
             this.filters.hc = data.NroHistoriaClinica;
         },
-        handlerChangeCuenta(data) {
-            this.filters.hc = data.NroHistoriaClinica;
-        },
-        clearCuenta() {
+        clearPaciente() {
             this.filters.hc = null;
         },
     },
