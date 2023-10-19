@@ -329,6 +329,7 @@ class Paquete extends ModelSISPRO {
         try {
             $response = Http::withHeaders([
                 'content-type' => 'text/xml; charset=utf-8',
+                'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
             ])->withBody(
                 $body, 'text/xml'
             )->post($url);
@@ -380,6 +381,7 @@ class Paquete extends ModelSISPRO {
         try {
             $response = Http::withHeaders([
                 'content-type' => 'text/xml; charset=utf-8',
+                'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
             ])->withBody(
                 $body, 'text/xml'
             )->post($url);
