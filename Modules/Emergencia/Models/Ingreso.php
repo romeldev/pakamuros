@@ -43,6 +43,8 @@ class Ingreso extends ModelBase {
 
         'IdUsuario',
         'IdAtencion',
+        'FechaCreacion',
+        'FechaEdicion',
     ];
 
     protected  $appends  = [
@@ -57,7 +59,10 @@ class Ingreso extends ModelBase {
         'IdTipoEdad' => 'integer',
         'IdTipoSexo' => 'integer',
         'IdUsuario' => 'integer',
+        'IdAtencion' => 'integer',
         'FechaNacimiento' => 'datetime',
+        'FechaCreacion' => 'datetime',
+        'FechaEdicion' => 'datetime',
     ];
 
     public function getEdadDescripcionAttribute()
@@ -151,6 +156,7 @@ class Ingreso extends ModelBase {
 
     public function saveData($request)
     {
+        $this->FechaCreacion = $request->FechaCreacion;
         $this->IdServicioTriaje = $request->IdServicioTriaje;
         $this->IdOrigenAtencion = $request->IdOrigenAtencion;
         $this->IdSiaSis = $request->IdSiaSis;

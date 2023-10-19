@@ -31,6 +31,7 @@ class TriajeResource extends JsonResource
             'IdTipoGravedad' => $this->IdTipoGravedad,
             'IdCausaExternaMorbilidad' => $this->IdCausaExternaMorbilidad,
             'MotivoConsulta' => $this->MotivoConsulta,
+            'FechaIngreso' => $this->Ingreso->FechaIngreso,
             'diagnosticos' => $this->triajeDiagnosticos->map(function($item){
                 return [
                     'IdDiagnostico' => $item->IdDiagnostico,

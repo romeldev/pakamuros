@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Ticket;
+use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -25,6 +26,7 @@ class SignosVitalesController extends Controller
         try {
             $signosVitales = new SignosVitales();
             $signosVitales->saveData($request);
+            Auditoria::Agregar(auth()->id(), Auditoria::AGREGAR, $signosVitales->IdSigno, SignosVitales::tableName(), deviceName(), $signosVitales->toArray());
             // return new SignosVitalesResource($signosVitales);
             DB::commit();
             return new SignosVitalesResource($signosVitales);
@@ -39,6 +41,7 @@ class SignosVitalesController extends Controller
         DB::beginTransaction();
         try {
             $signosVitales->saveData($request);
+            Auditoria::Agregar(auth()->id(), Auditoria::MODIFICAR, $signosVitales->IdSigno, SignosVitales::tableName(), deviceName(), $signosVitales->toArray());
             // return new SignosVitalesResource($signosVitales);
             DB::commit();
             return new SignosVitalesResource($signosVitales);
@@ -58,6 +61,7 @@ class SignosVitalesController extends Controller
         DB::connection()->beginTransaction();
         try {
             $deleted = $signosVitales->deleteData();
+            Auditoria::Agregar(auth()->id(), Auditoria::ELIMINAR, $signosVitales->IdSigno, SignosVitales::tableName(), deviceName(), $signosVitales->toArray());
             // return response()->json([ 'deleted' => $deleted ]);
             DB::connection()->commit();
             return response()->json([ 'deleted' => $deleted ]);

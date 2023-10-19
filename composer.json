@@ -39,6 +39,7 @@
         "phpoffice/phpword": "^1.1",
         "phpseclib/phpseclib": "^3.0",
         "pusher/pusher-php-server": "^4.1",
+        "rap2hpoutre/laravel-log-viewer": "^2.3",
         "react/dns": "^1.4",
         "robgridley/zebra": "^2.0",
         "setasign/fpdi": "^2.4",
