@@ -104,7 +104,7 @@ class PrinterController extends Controller
 
     public function records()
     {
-        $records = Impresora::get();
+        $records = Impresora::OrderBy("Nombre")->get();
         $online_data = Impresora::fetch();
         $online_data = collect($online_data);
         foreach ($records as &$printer) {
