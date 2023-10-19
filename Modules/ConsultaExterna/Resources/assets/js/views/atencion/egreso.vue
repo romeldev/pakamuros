@@ -1,13 +1,5 @@
 <template>
     <v-row>
-        <!-- DestinoAtencion -->
-        <v-col cols="12" sm="6">
-            <DestinoAtencion
-                :readonly="readonly"
-                :Atencion="atencion"
-                :Egreso="atencion.Egreso"
-            />
-        </v-col>
         <!-- Interconsultas -->
         <v-col cols="12" sm="6">
             <Interconsultas
@@ -23,7 +15,14 @@
                 :diagnosticos="diagnosticos"
             />
         </v-col>
-
+        <!-- DestinoAtencion -->
+        <v-col cols="12" sm="6">
+            <DestinoAtencion
+                :readonly="readonly"
+                :Atencion="atencion"
+                :Egreso="atencion.Egreso"
+            />
+        </v-col>
     </v-row>
 </template>
 
