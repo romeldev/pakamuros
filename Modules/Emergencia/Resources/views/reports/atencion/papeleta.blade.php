@@ -9,6 +9,8 @@
 
 @php
     $paciente = $atencion->paciente;
+
+    $medico = $atencion->MedicoEgreso;
 @endphp
 
 <div class="row">
@@ -60,7 +62,11 @@
             </tr>
             <tr>
                 <th>Egreso por:</th>
-                <td>{{ $atencion->DestinoAtencion->Descripcion}}</td>
+                <td>{{ $atencion->DestinoAtencion->Descripcion }}</td>
+            </tr>
+            <tr>
+                <th>Tipo de alta:</th>
+                <td>{{ $atencion->TipoAlta->Descripcion }}</td>
             </tr>
             <tr>
                 <th>Asegurado:</th>
@@ -108,13 +114,66 @@
             <div class="col-xs-6">
                 <div class="text-center">
                     <b>_____________________________</b><br>
-                    <b>Firma y sello del médico</b><br>
+                    <b>Firma y Sello del Médico</b><br>
+                    <b>{{ $medico->Empleado->ApellidosNombres }}</b> <br>
+                    <b>CMP: {{ $medico->Colegiatura }}</b>
                 </div>
             </div>
             <div class="col-xs-6">
                 <div class="text-center">
                     <b>_____________________________</b><br>
-                    <b>Firma del tramitador</b><br>
+                    <b>Firma y Sello de Banco de Sangre</b><br>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12" style="margin-top: 100px">
+        <div class="row">
+            <div class="col-xs-6">
+                <div class="text-center">
+                    <b>_____________________________</b><br>
+                    <b>Firma y Sello de Farmacia</b><br>
+                </div>
+            </div>
+            <div class="col-xs-6">
+                <div class="text-center">
+                    <b>_____________________________</b><br>
+                    <b>Firma y Sello de Laboratorio</b><br>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12" style="margin-top: 100px">
+        <div class="row">
+            <div class="col-xs-6">
+                <div class="text-center">
+                    <b>_____________________________</b><br>
+                    <b>Firma y Sello de Imagenología</b><br>
+                </div>
+            </div>
+            <div class="col-xs-6">
+                <div class="text-center">
+                    <b>_____________________________</b><br>
+                    <b>Firma y/o Sello de Otros 1</b><br>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xs-12" style="margin-top: 100px">
+        <div class="row">
+            <div class="col-xs-6">
+                <div class="text-center">
+                    <b>_____________________________</b><br>
+                    <b>Firma y/o Sello de Otros 2</b><br>
+                </div>
+            </div>
+            <div class="col-xs-6">
+                <div class="text-center">
+                    <b>_____________________________</b><br>
+                    <b>Firma y/o Sello de Otros 3</b><br>
                 </div>
             </div>
         </div>

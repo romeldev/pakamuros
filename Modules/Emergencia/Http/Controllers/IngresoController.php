@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Services\Ticket;
+use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -69,6 +70,7 @@ class IngresoController extends Controller
         DB::beginTransaction();
         try {
             $ingreso = (new Ingreso())->saveData($request);
+            $x = Auditoria::Agregar(auth()->id(), Auditoria::AGREGAR, $ingreso->IdIngreso, Ingreso::tableName(), deviceName(), $ingreso->toArray());
             // return new IngresoResource($ingreso);
             DB::commit();
             return new IngresoResource($ingreso);
@@ -83,6 +85,7 @@ class IngresoController extends Controller
         DB::beginTransaction();
         try {
             $ingreso->saveData($request);
+            Auditoria::Agregar(auth()->id(), Auditoria::MODIFICAR, $ingreso->IdIngreso, Ingreso::tableName(), deviceName(), $ingreso->toArray());
             // return new IngresoResource($ingreso);
             DB::commit();
             return new IngresoResource($ingreso);
@@ -101,7 +104,9 @@ class IngresoController extends Controller
     {
         DB::connection()->beginTransaction();
         try {
+            $payload = Ingreso::find($ingreso->IdIngreso)->load(['signosVitales', 'triaje.triajeDiagnosticos'])->toArray();
             $deleted = $ingreso->deleteData();
+            Auditoria::Agregar(auth()->id(), Auditoria::ELIMINAR, $ingreso->IdIngreso, Ingreso::tableName(), deviceName(), $payload);
             // return response()->json([ 'deleted' => $deleted ]);
             DB::connection()->commit();
             return response()->json([ 'deleted' => $deleted ]);
