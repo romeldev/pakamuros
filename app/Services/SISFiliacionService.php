@@ -48,14 +48,15 @@ class SISFiliacionService {
 
         // dd($fetchService, $data);
 
-        $response = Http::post($fetchService, [
+        $response = Http::withHeaders([
+            'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
+        ])->post($fetchService, [
             'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
             'method' => 'POST',
             'body' => $xml,
             'headers' => [
                 'content-type' => 'text/xml; charset=utf-8',
                 "SOAPAction" => "http://sis.gob.pe/ConsultarAfiliadoFuaE",
-                'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
             ]
         ]);
 
