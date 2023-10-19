@@ -67,9 +67,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   methods: {
     generateReport: function generateReport() {
+      if (this.validaGeneraHis()) {}
       var params = ["IdMedico=".concat(this.form.IdMedico), "IdServicio=".concat(this.form.IdServicio), "BuscarPor=".concat(this.form.BuscarPor), "Fecha=".concat(this.form.Fecha), "Turno=".concat(this.form.Turno)].join('&');
       window.open("/externa/atenciones/reporte/his?".concat(params), '_blank');
     },
+    validaGeneraHis: function validaGeneraHis() {},
     onChangeBuscarPor: function onChangeBuscarPor() {
       if (this.form.BuscarPor == 'MesAtencion') {
         if (this.form.Fecha == null) {

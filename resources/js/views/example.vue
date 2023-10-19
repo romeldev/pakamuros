@@ -121,6 +121,11 @@ export default {
     methods: {
         generateReport() {
 
+
+            if(this.validaGeneraHis()) {
+
+            }
+
             const params = [
                 `IdMedico=${this.form.IdMedico}`,
                 `IdServicio=${this.form.IdServicio}`,
@@ -130,6 +135,10 @@ export default {
             ].join('&')
             
             window.open(`/externa/atenciones/reporte/his?${params}`, '_blank')
+        },
+
+        validaGeneraHis() {
+            
         },
 
         onChangeBuscarPor() {
