@@ -14,11 +14,20 @@ class OrdenMedicaResource extends JsonResource
      */
     public function toArray($request)
     {
-        $especialidades = [];
-        $this->solicitudesEspecialidades->each(function ($item) use (&$especialidades) {
-            $especialidades[] = optional($item->especialidad)->Nombre;
-        });
-        $especialidades = array_unique($especialidades);
+        $intenconsultas = [];
+        if ($this->atencionInterconsultas->count() > 0) {
+            $this->atencionInterconsultas->each(function ($item) use (&$intenconsultas) {
+                $intenconsultas[] = optional($item->especialidadSolicitada)->Nombre;
+            });
+            $intenconsultas = array_unique($intenconsultas);
+        } else {
+            //DEPRECATED
+            $this->solicitudesEspecialidades->each(function ($item) use (&$intenconsultas) {
+                $intenconsultas[] = optional($item->especialidad)->Nombre;
+            });
+            $intenconsultas = array_unique($intenconsultas);
+            //
+        }
         $recetas = $this->recetas->groupBy('puntoCarga.Descripcion');
         $recetasText = [];
         foreach ($recetas as $key => $value) {
@@ -39,9 +48,9 @@ class OrdenMedicaResource extends JsonResource
             "IdDestinoAtencion"         => $this->IdDestinoAtencion,
             "IdServicioIngreso"         => $this->IdServicioIngreso,
             "IdMedicoIngreso"           => $this->IdMedicoIngreso,
-            "MedicoIngreso"             => $this->medico->empleado->FullName,
-            "ServicioIngreso"           => optional($this->servicio)->Nombre,
-            "Interconsultas"            => $especialidades,
+            "MedicoIngreso"             => $this->medicoIngreso->empleado->FullName,
+            "ServicioIngreso"           => $this->servicioIngreso->Nombre ?? null,
+            "Interconsultas"            => $intenconsultas,
             "Recetas"                   => implode(', ', $recetasText),
         ];
     }

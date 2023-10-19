@@ -20,10 +20,12 @@
             <CSimpleDataTable :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
                 ref="dataRef">
                 <template slot="Interconsultas" slot-scope="{ item }">
-                    <v-chip v-for="(row, index) in item.Interconsultas" :key="index" color="primary" small label outlined
-                        class="ml-1 mt-1">
-                        {{ row }}
-                    </v-chip>
+                    <template v-if="item.Interconsultas.length > 0">
+                        <v-chip v-for="(row, index) in item.Interconsultas" :key="index" color="primary" small label
+                            outlined class="ml-1 mt-1">
+                            {{ row }}
+                        </v-chip>
+                    </template>
                 </template>
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
