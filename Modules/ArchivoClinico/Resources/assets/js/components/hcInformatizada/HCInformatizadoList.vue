@@ -71,12 +71,12 @@ export default {
         }),
         headers: [
             { text: '#HC', value: 'HC' },
+            { text: 'F.Ingreso', value: 'FechaIngreso' },
             { text: '#Cuenta', value: 'Cuenta' },
             { text: 'Paciente', value: 'Paciente' },
             { text: 'MedicoIngreso', value: 'MedicoIngreso' },
             { text: 'ServicioIngreso', value: 'ServicioIngreso' },
             { text: 'Especialidad', value: 'Especialidad' },
-            { text: 'F.Ingreso', value: 'FechaIngreso' },
             { text: '', value: 'actions', sortable: false, "width": "5rem" },
         ],
     }),
