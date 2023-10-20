@@ -1,34 +1,32 @@
 <template>
     <div>
-        <pre>{{printers}}</pre>
+        <DialogPrinter ref="DialogPrinter" multiple/>
     </div>
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import DialogPrinter from '@moduleCommon/components/Dialog/DialogPrinter.vue'
 export default {
+    components: {
+        DialogPrinter,
+    },
+
     data() {
         return {
-            isTaskRunning : false,
+            
         }
     },
 
-    computed: {
-        ...mapState({
-            printers: state => state.printer.printers,
-            connections: state => state.printer.connections,
-        }),
-    },
-
     mounted() {
-        // this.$store.dispatch('printer/fetchPrinters').finally(() => {
 
-        //     this.$store.dispatch('printer/fetchConnections')
-        //     setInterval(() => {
-        //         this.$store.dispatch('printer/fetchConnections')
-        //     }, 10*1000)
-        // })
-        
+        const items = [
+            {
+                source: 'url',
+                content: 'http://sgh.test/common/receta-servs/74246/ticket',
+                printer: null,
+            },
+        ]
+        this.$refs.DialogPrinter.open(items)
     },
 }
 </script>
