@@ -21,7 +21,6 @@ if (token) {
 
 if (store.getters["GET_USER"]){
     let userAgent = store.getters["GET_USER_ID"]+'|'+store.getters["GET_USER_FULLNAME"];
-    console.log(userAgent);
     window.axios.defaults.headers.common['X-User-Agent'] = userAgent;
 }
 

@@ -32,11 +32,11 @@
                         <tspan x="50" y="12" font-size="10" font-weight="bold">PARTICULAR:</tspan>
                         <tspan x="160" y="12" font-size="10" font-weight="bold">OTRO:</tspan>
                         @switch($atencion->idFuenteFinanciamiento)
-                            @case(1)
+                            @case(3)
                                 <tspan x="32" y="12" font-size="10" font-weight="bold">X</tspan>
                             @break
 
-                            @case(3)
+                            @case(1)
                                 <tspan x="131" y="12" font-size="10" font-weight="bold">X</tspan>
                             @break
 

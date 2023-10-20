@@ -28,6 +28,9 @@ class RepoInformatizadoController extends Controller
                 $query->where('IdEstado', '!=', 9);
             })
             ->join('Pacientes as PAC', 'Atenciones.IdPaciente', '=', 'PAC.IdPaciente')
+            ->orderBy('PAC.ApellidoPaterno', 'asc')
+            ->orderBy('PAC.ApellidoMaterno', 'asc')
+            ->orderBy('PAC.PrimerNombre', 'asc')
             ->orderBy('IdCuentaAtencion', 'desc');
 
         isset($request->hc) && $query->where('PAC.NroHistoriaClinica', $request->hc);

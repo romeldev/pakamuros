@@ -22,8 +22,7 @@
                     <v-col cols="12">
                         <fieldset>
                             <legend>
-                                <v-btn class="font-custom control-label" small text
-                                    @click="tieneReceta()">
+                                <v-btn class="font-custom control-label" small text @click="tieneReceta()">
                                     <v-icon>
                                         {{ form.tieneReceta ? 'mdi-checkbox-marked-outline' :
                                             'mdi-checkbox-blank-outline' }}
@@ -32,7 +31,7 @@
                                 </v-btn>
                             </legend>
                             <v-text-field v-model="form.IdReceta" dense hide-details="auto" label="N°RECETA" outlined
-                                :disabled="!form.tieneReceta" :error-messages="form.errors.get('IdReceta')">
+                                clearable :disabled="!form.tieneReceta" :error-messages="form.errors.get('IdReceta')">
                             </v-text-field>
                         </fieldset>
                     </v-col>
@@ -100,12 +99,12 @@ export default {
                 this.form.errors.clear();
                 this.form.busy = true;
                 let formData = new FormData();
-                formData.append("file", this.form.file);
-                formData.append("IdCuenta", this.form.IdCuenta);
-                formData.append("IdPuntoCarga", this.form.IdPuntoCarga);
-                formData.append("IdReceta", this.form.IdReceta);
-                formData.append("fileName", this.form.fileName);
-                formData.append("tieneReceta", this.form.tieneReceta);
+                let dataTemp = this.form.data();
+                for (let key of Object.keys(dataTemp)) {
+                    if (dataTemp[key] != null) {
+                        formData.append(key, dataTemp[key]);
+                    }
+                }
                 let { data } = await axios.post(this.api, formData, {
                     headers: {
                         "Content-Type": "multipart/form-data",
@@ -139,7 +138,7 @@ export default {
                 this.form.fileName = `${event}.${extension}`;
             }
         },
-        tieneReceta(){
+        tieneReceta() {
             this.form.tieneReceta = !this.form.tieneReceta;
             if (!this.form.tieneReceta) {
                 this.form.IdReceta = null;
