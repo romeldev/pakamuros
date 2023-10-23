@@ -22,9 +22,9 @@ class SISFiliacionService {
 
     public function consultaFiliacion(int $opcion, array $params)
     {
-        $USER = env('SIS_FILIACION_USER');
-        $PASS = env('SIS_FILIACION_PASS');
-        $DNI = env('SIS_FILIACION_DNI');
+        $USER = config('sis.user');
+        $PASS = config('sis.pass');
+        $DNI = config('sis.dni');
 
         $autorization = $this->getAutorization($USER, $PASS);
 
@@ -44,7 +44,7 @@ class SISFiliacionService {
 
         $xml = view('emergencia::NewSisFiliacion', compact('data'))->render();
 
-        $fetchService = config('app.fetch_bridge');
+        $fetchService = config('sis.bridge');
 
         // dd($fetchService, $data);
 
@@ -119,8 +119,7 @@ class SISFiliacionService {
         try {
             $xml = $this->buildCredenciales($usuario, $clave);
 
-            $fetchService = config('app.fetch_bridge');
-            // $fetchService = 'http://laravel.com';
+            $fetchService = config('sis.bridge');
 
             $response = Http::withHeaders([
                 'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),

@@ -86,6 +86,11 @@ export default [
                 name: "externa.atencion.printer",
                 component: require('@moduleCE/views/atencion/printer').default,
             },
+            {
+                path: "materno",
+                name: "externa.atencion.materno",
+                component: require('@moduleCE/views/atencion/materno').default,
+            },
         ],
     },
 ];
