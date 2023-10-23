@@ -348,3 +348,10 @@ if (!function_exists('likeCondition')) {
         return preg_match($expresion_regular, $text);
     }
 }
+
+if (!function_exists('getUserAgent')) {
+    function getUserAgent()
+    {
+        return request()->header('X-User-Agent') ?? (request()->header('x-user-agent') ?? request()->header('User-Agent'));
+    }
+}
