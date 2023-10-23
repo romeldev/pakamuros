@@ -48,7 +48,9 @@ class SISFiliacionService {
 
         // dd($fetchService, $data);
 
-        $response = Http::post($fetchService, [
+        $response = Http::withHeaders([
+            'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
+        ])->post($fetchService, [
             'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
             'method' => 'POST',
             'body' => $xml,
@@ -120,13 +122,16 @@ class SISFiliacionService {
             $fetchService = config('app.fetch_bridge');
             // $fetchService = 'http://laravel.com';
 
-            $response = Http::post($fetchService, [
+            $response = Http::withHeaders([
+                'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
+            ])->post($fetchService, [
                 'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
                 'method' => 'POST',
                 'body' => $xml,
                 'headers' => [
                     'content-type' => 'text/xml; charset=utf-8',
                     "SOAPAction" => "http://sis.gob.pe/GetSession",
+                    'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent')
                 ]
             ]);
 

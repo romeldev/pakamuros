@@ -149,7 +149,6 @@ class Empleado extends ModelSIGH
         return $this->hasMany(EmpleadoLugarTrabajo::class, 'idEmpleado', 'IdEmpleado');
     }
 
-
     public function saveData($request)
     {
         $isNew = $this->IdEmpleado == null;

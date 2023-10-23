@@ -1,5 +1,5 @@
 <template>
-    <AtencionFilesList :title="title" :icon="icon" :readMode="readMode" :loading="loading" :items="itemsComputed"
+    <AtencionFilesList :title="title" :icon="icon" :permissions="permissions" :loading="loading" :items="itemsComputed"
         :idCuenta="idCuenta" :idPuntoCarga="idPuntoCarga" @click:crud="$emit('click:crud', $event)" ref="list"
         @submited="getData()" />
 </template>
@@ -7,7 +7,7 @@
 <script>
 export default {
     props: {
-        readMode: { type: Boolean, default: false },
+        permissions: { type: String, required: true },
         loading: { type: Boolean, default: false },
         items: { type: Array, default: () => [] },
         idCuenta: { type: String / Number, required: true },

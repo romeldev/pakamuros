@@ -141,6 +141,7 @@ class CommonController extends Controller
 
             'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
         ]);
+        auditSIGH($atencion, 'C');
         return new AtencionShowResource($atencion);
     }
 }

@@ -247,6 +247,9 @@ class FuaController extends Controller
                 // $fua->syncProcedimientos();
                 $data = $fua->syncMedicamentosInsumos();
             }
+            if($request->Context=='procedimientos') {
+                $data = $fua->syncProcedimientos();
+            }
             // return response()->json(['success' => $data]);
             DB::connection('sispro')->commit();
             return response()->json(['success' => $data]);

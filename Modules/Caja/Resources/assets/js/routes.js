@@ -10,4 +10,9 @@ export default [
         name: "caja.comprobante.detalle",
         component: require('./views/RptComprobanteDetalleView').default,
     },
+    {
+        path: "/spa/caja/fact-control",
+        name: "caja.fact.control",
+        component: require('./views/FactControlView').default,
+    },
 ];

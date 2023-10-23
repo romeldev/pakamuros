@@ -33,8 +33,12 @@ class AdmisionController extends Controller
         ->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);
 
-        $query->when($request->Fecha, function($query) use($request){
+        $query->when($request->TipoFecha=='Ingreso' && $request->Fecha, function($query) use($request){
             return $query->whereDate('FechaIngreso', $request->Fecha);
+        });
+
+        $query->when($request->TipoFecha=='Egreso' && $request->Fecha, function($query) use($request){
+            return $query->whereDate('FechaEgreso', $request->Fecha);
         });
 
         $query->when($request->IdServicio, function($query) use($request){
@@ -65,6 +69,7 @@ class AdmisionController extends Controller
         });
 
         $data = $query->orderBy('FechaIngreso', 'desc')
+
         ->orderBy('HoraIngreso', 'desc')
         ->paginate($request->itemsPerPage?? 10);
 

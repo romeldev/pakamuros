@@ -18,7 +18,7 @@
         <v-card-text>
             <v-row>
                 <v-col cols="12" sm="6">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="printers"
                         label="Impresora de Oficio"
                         v-model="form.IdPrinterOficio"
@@ -38,10 +38,10 @@
                                 </v-chip>
                             </v-list-item-action>
                         </template>
-                    </v-select>
+                    </v-autocomplete>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="printers"
                         label="Impresora de Tiket"
                         v-model="form.IdPrinterTicket"
@@ -61,7 +61,7 @@
                                 </v-chip>
                             </v-list-item-action>
                         </template>
-                    </v-select>
+                    </v-autocomplete>
                 </v-col>
 
                 <v-col cols="12">
@@ -150,7 +150,7 @@ export default {
                 reports.push({
                     id: index,
                     name: `Hoja de atención`,
-                    url: `/externa/atenciones/${this.atencion.IdAtencion}/hoja-atencion`,
+                    url: `/externa/reportes/${this.atencion.IdAtencion}/formato`,
                     format: 'OFICIO',
                     copies: 1,
                 })

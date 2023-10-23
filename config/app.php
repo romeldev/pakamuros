@@ -183,6 +183,7 @@ return [
         App\Providers\RouteServiceProvider::class,
 
         Mccarlosen\LaravelMpdf\LaravelMpdfServiceProvider::class,
+        Rap2hpoutre\LaravelLogViewer\LaravelLogViewerServiceProvider::class,
     ],
 
     /*

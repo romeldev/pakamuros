@@ -36,6 +36,12 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
+                    <v-col cols="12" md="2">
+                        <v-select label="FINANCIAMIENTO" :items="financiamientos" v-model="form.idFuenteFinanciamiento"
+                            item-text="Descripcion" item-value="IdFuenteFinanciamiento" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-select>
+                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
@@ -71,6 +77,7 @@ export default {
             almacenId: null,
             idCuenta: null,
             docNumero: null,
+            idFuenteFinanciamiento: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
@@ -91,6 +98,7 @@ export default {
     computed: {
         ...mapState({
             almacenes: state => state.farmacia.config.almacenes,
+            financiamientos: state => state.farmacia.config.financiamientos,
         }),
     },
     created() {

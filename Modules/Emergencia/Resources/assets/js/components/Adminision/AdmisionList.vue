@@ -16,8 +16,19 @@
 
         <v-card-text class="pa-0">
             <v-row class="pa-3 mb-3">
+                <!-- TipoFecha -->
+                <v-col cols="12" sm="6" md="2">
+                    <v-select dense clearable
+                        :items="['Ingreso', 'Egreso']"
+                        label="Tipo Fecha"
+                        v-model="form.TipoFecha"
+                        hide-details="auto"
+                        :error="form.errors.has('TipoFecha')"
+                        :error-messages="form.errors.get('TipoFecha')"
+                    ></v-select>
+                </v-col>
                 <!-- Fecha -->
-                <v-col cols="12" sm="6" md="4">
+                <v-col cols="12" sm="6" md="2">
                     <v-text-field dense clearable
                         type="date"
                         label="Fecha"
@@ -83,7 +94,7 @@
 
                 <!-- IdServicio -->
                 <v-col cols="12" sm="6" md="4">
-                    <v-select dense
+                    <v-autocomplete dense
                         :items="serviciosEmergencia"
                         label="Servicio"
                         v-model="form.IdServicio"
@@ -91,7 +102,7 @@
                         :error="form.errors.has('IdServicio')"
                         :error-messages="form.errors.get('IdServicio')"
                         @change="getData()"
-                    ></v-select>
+                    ></v-autocomplete>
                 </v-col>
             </v-row>
 
@@ -118,7 +129,7 @@
                         :color="item.EstadoCuentaColor"
                     >{{item.EstadoCuenta}}</v-chip>
                 </template>
-                
+
                 <template v-slot:[`item.Estado`]="{ item }" >
                     <v-chip x-small dark
                         :color="item.EstadoColor"
@@ -191,17 +202,16 @@
                 @input="getData(false)"
             ></v-pagination>
         </v-card-actions>
-
-        <c-modal-report-view
-            ref="don_mdl_rep_vw"
-        ></c-modal-report-view>
+            <BrazaleteDoc ref="don_mdl_rep_vw" />
     </v-card>
 </template>
 
 <script>
 import {mapState} from 'vuex'
+import BrazaleteDoc from "@moduleHosp/components/admision/BrazaleteDoc";
 
 export default {
+    components: { BrazaleteDoc },
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
@@ -217,6 +227,8 @@ export default {
                 ApellidosNombres: null,
                 IdServicio: null,
                 page: 1,
+
+                TipoFecha: 'Ingreso',
             }),
 
             pageCount: 0,

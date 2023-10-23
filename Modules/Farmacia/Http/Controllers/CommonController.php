@@ -4,9 +4,9 @@ namespace Modules\Farmacia\Http\Controllers;
 
 use App\Models\Farmacia\FarmAlmacen;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 
 class CommonController extends Controller
 {

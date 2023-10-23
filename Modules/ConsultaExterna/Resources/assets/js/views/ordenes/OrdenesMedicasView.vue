@@ -10,8 +10,14 @@
                             outlined clearable dense hide-details="auto"></v-autocomplete>
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <SearchPaciente @selected="handlePaciente($event)" @cleared="clearCuenta"
-                            @input:changed="handlerChangeCuenta"></SearchPaciente>
+                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
+                            <template v-slot:activator>
+                                <v-text-field label="# HC" v-model="filters.hc" hide-details dense outlined clearable
+                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
+                                    @click:append="$refs.pacienteMenu.openEvent()"
+                                    @click:clear="clearPaciente"></v-text-field>
+                            </template>
+                        </SearchPacienteMenu>
                     </div>
                 </template>
             </CBasicFilters>
@@ -20,10 +26,13 @@
             <CSimpleDataTable :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
                 ref="dataRef">
                 <template slot="Interconsultas" slot-scope="{ item }">
-                    <v-chip v-for="(row, index) in item.Interconsultas" :key="index" color="primary" small label outlined
-                        class="ml-1 mt-1">
-                        {{ row }}
-                    </v-chip>
+                    <template v-if="item.Interconsultas.length > 0">
+                        <v-chip v-for="(row, index) in item.Interconsultas" :key="index" color="primary" small label
+                            outlined class="ml-1 mt-1">
+                            {{ row }}
+                        </v-chip>
+                    </template>
+                    <template v-else>{{ '' }}</template>
                 </template>
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
@@ -143,12 +152,11 @@ export default {
             this.$refs.frmRef.openForm(data);
         },
         handlePaciente(data) {
+            console.log(data);
+            console.log(data.NroHistoriaClinica);
             this.filters.hc = data.NroHistoriaClinica;
         },
-        handlerChangeCuenta(data) {
-            this.filters.hc = data.NroHistoriaClinica;
-        },
-        clearCuenta() {
+        clearPaciente() {
             this.filters.hc = null;
         },
     },

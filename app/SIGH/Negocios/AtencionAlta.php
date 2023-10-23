@@ -247,7 +247,7 @@ class AtencionAlta extends Atencion {
         // dd('cuenta', $this->cuenta->toArray());
     }
 
-    public function saveAtencionDatosAdicionales()
+    public function saveAtencionDatosAdicionales2()
     {
         $this->datosAdicionales->IdMedicoRespNacimiento = $this->request->IdMedicoRespNacimiento;
         $this->datosAdicionales->IdTipoReferenciaDestino = $this->request->IdTipoReferenciaDestino;

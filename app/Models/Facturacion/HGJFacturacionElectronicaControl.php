@@ -2,6 +2,7 @@
 
 namespace App\Models\Facturacion;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Caja\Models\CajaComprobantePago;
 
 class HGJFacturacionElectronicaControl extends Model
 {
@@ -49,5 +50,9 @@ class HGJFacturacionElectronicaControl extends Model
     public function getRespuestaAttribute($value)
     {
         return json_decode($value);
+    }
+
+    public function comprobante() {
+        return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago');
     }
 }

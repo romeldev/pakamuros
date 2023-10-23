@@ -1,121 +1,34 @@
 <template>
-    <v-card outlined width="500" class="mx-auto">
-        <v-card-title>
-            Imprime Formato HIS
-        </v-card-title>
-        <v-card-text>
-            <v-row>
-                <!-- IdMedico -->
-                <v-col cols="12">
-                    <v-autocomplete outlined dense
-                        :items="meta.medicos"
-                        v-model="form.IdMedico"
-                        label="Médico"
-                        hide-details="auto"
-                        :error="form.errors.has('IdMedico')"
-                        :error-messages="form.errors.get('IdMedico')"
-                        :loading="loadingMeta"
-                    ></v-autocomplete>
-                </v-col>
-                <!-- IdServicio -->
-                <v-col cols="12">
-                    <v-autocomplete outlined dense
-                        :items="meta.servicios"
-                        v-model="form.IdServicio"
-                        label="Servicio CE"
-                        hide-details="auto"
-                        :error="form.errors.has('IdServicio')"
-                        :error-messages="form.errors.get('IdServicio')"
-                        :loading="loadingMeta"
-                    ></v-autocomplete>
-                </v-col>
-                <!-- BuscarPor -->
-                <v-col cols="12">
-                    <v-select outlined dense
-                        :items="filtros"
-                        v-model="form.BuscarPor"
-                        label="Filtro Por"
-                        hide-details="auto"
-                        :error="form.errors.has('BuscarPor')"
-                        :error-messages="form.errors.get('BuscarPor')"
-                        @change="onChangeBuscarPor"
-                    ></v-select>
-                </v-col>
-                <!-- Fecha -->
-                <v-col cols="12">
-                    <v-text-field outlined dense
-                        :type=" form.BuscarPor=='MesAtencion'? 'month': 'date'"
-                        v-model="form.Fecha"
-                        label="Fecha"
-                        hide-details="auto"
-                        :error="form.errors.has('Fecha')"
-                        :error-messages="form.errors.get('Fecha')"
-                    ></v-text-field>
-                </v-col>
-                <!-- Turno -->
-                <v-col cols="12">
-                    <v-select outlined dense
-                        :items="turnos"
-                        v-model="form.Turno"
-                        label="Turno"
-                        hide-details="auto"
-                        :error="form.errors.has('Turno')"
-                        :error-messages="form.errors.get('Turno')"
-                    ></v-select>
-                </v-col>
-            </v-row>
-        </v-card-text>
-
-        <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn class="primary" @click="generateReport()">General</v-btn>
-        </v-card-actions>
-    </v-card>
+    <div>
+        <DialogPrinter ref="DialogPrinter" multiple/>
+    </div>
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import DialogPrinter from '@moduleCommon/components/Dialog/DialogPrinter.vue'
 export default {
+    components: {
+        DialogPrinter,
+    },
+
     data() {
         return {
-
-            filtros: [
-                { text: 'Fecha Atención', value: 'FechaAtencion' },
-                { text: 'Fecha Cita', value: 'FechaCita' },
-                { text: 'Mes de Atención', value: 'MesAtencion' },
-            ],
-
-            turnos: [
-                { text: 'Mañana', value: 'M' },
-                { text: 'Tarde', value: 'T' },
-            ],
-
-            form: new Form({
-                BuscarPor: null,
-                IdMedico: null,
-                IdServicio: null,
-                Fecha: null,
-                Turno: 'M',
-            }),
-
-            meta: {
-                servicios: [],
-                servicios: [],
-            },
-            loadingMeta: false,
-            loadedMeta: false,
+            
         }
     },
 
-    computed: {
-        ...mapState({
-            printers: state => state.printer.printers,
-            connections: state => state.printer.connections,
-        }),
-    },
-
     mounted() {
-        this.getMeta()
+
+        
+
+        const items = [
+            {
+                source: 'url',
+                content: 'http://sgh.test/common/receta-servs/74246/ticket',
+                printer: null,
+            },
+        ]
+        this.$refs.DialogPrinter.open(items)
     },
 
     methods: {

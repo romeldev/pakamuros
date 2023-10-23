@@ -1,5 +1,4 @@
 import BaseForm from 'vform'
-
 class Form extends BaseForm {
     constructor(data = {}) {
         super(data)

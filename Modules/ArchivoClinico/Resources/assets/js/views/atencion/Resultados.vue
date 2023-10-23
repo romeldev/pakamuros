@@ -3,7 +3,7 @@
         <template v-for="(row, index) in puntosCarga">
             <v-col cols="12" sm="6" :key="index">
                 <Resultados :atencion="atencion" :items="atencion.Files" :idPuntoCarga="row.id" :title="row.title"
-                    :icon="row.icon" />
+                    :icon="row.icon" :permissions="permissions"/>
             </v-col>
         </template>
     </v-row>
@@ -17,6 +17,7 @@ export default {
         Resultados
     },
     data: () => ({
+        permissions: "KA.RI",
         puntosCarga: [
             { id: 3, title: 'ANATOMIA PATOLOGICA', icon: "mdi-biohazard" },
             { id: 20, title: 'ECOGRAFÍA GENERAL', icon: "mdi-human-male-height" },
@@ -29,6 +30,9 @@ export default {
         ...mapState({
             atencion: (state) => state.archivo.atencion.atencion,
         }),
+        readMode(){
+            return this.$can('KA.RISC')
+        }
     },
 }
 </script>
