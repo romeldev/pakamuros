@@ -229,17 +229,24 @@ class AtencionController extends Controller
         $servicio = Servicio::find($IdServicio);
 
         $medico = Medico::find($IdMedico);
-        
-        $atenciones = Atencion::where('IdServicioIngreso', $IdServicio)
+
+        $query = Atencion::where('IdServicioIngreso', $IdServicio)
             ->where('IdMedicoIngreso', $IdMedico)
-            ->whereDate('FechaIngreso', $fecha->format('d-m-Y'))
+            // ->whereDate('FechaIngreso', $fecha->format('d-m-Y'))
             ->with([
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'AtencionDiagnosticos.Diagnostico',
                 'AtencionDiagnosticos.SubClasificacionDx',
                 'RecetasDetallesServ.Item',
             ])
-            ->get();
+            ;
+
+
+        if($request->BuscarPor=='FechaAtencion'){
+            $query->whereDate('FechaIngreso', $fecha->format('d-m-Y'));
+        }
+
+        $atenciones = $query->get();
 
 
         $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'fecha'));
