@@ -93,8 +93,6 @@ class Impresora extends ModelBase
         if ($res->ok() && $res->status() == 200) {
             $body = $res->json();
 
-            $body = $body['Result'];
-
             if ($body['success']) {
                 return true;
             }else{
