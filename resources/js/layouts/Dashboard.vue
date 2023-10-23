@@ -1,12 +1,8 @@
 <template>
-    <v-app dark >
+    <v-app dark>
 
-        <navegation-drawer-left
-            :drawer.sync="drawer"
-            :clipped.sync="clipped"
-            :miniVariant.sync="miniVariant"
-            :noAction.sync="noAction"
-        ></navegation-drawer-left>
+        <navegation-drawer-left :drawer.sync="drawer" :clipped.sync="clipped" :miniVariant.sync="miniVariant"
+            :noAction.sync="noAction"></navegation-drawer-left>
 
         <v-app-bar :clipped-left="clipped" fixed app>
             <v-app-bar-nav-icon @click.stop="drawer = !drawer" />
@@ -17,61 +13,48 @@
                 <v-menu bottom offset-y>
                     <template v-slot:activator="{ on, attrs }">
                         <v-btn class="ma-2" v-bind="attrs" v-on="on" text>
-                        <v-icon left dark
-                            >{{
-                            idUser == 4076
+                            <v-icon left dark>{{
+                                idUser == 4076
                                 ? "mdi-heart-circle-outline"
                                 : "mdi-account-circle-outline"
                             }}
-                        </v-icon>
-                        {{ title }}
-                        <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
+                            </v-icon>
+                            {{ title }}
+                            <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
                         </v-btn>
                     </template>
                     <v-list>
                         <v-list-item @click="showPassForm = true">
-                        <v-list-item-action>
-                            <v-icon light>mdi-shield-lock-outline</v-icon>
-                        </v-list-item-action>
-                        <v-list-item-title>Cambiar clave web</v-list-item-title>
+                            <v-list-item-action>
+                                <v-icon light>mdi-shield-lock-outline</v-icon>
+                            </v-list-item-action>
+                            <v-list-item-title>Cambiar clave web</v-list-item-title>
                         </v-list-item>
                         <v-list-item @click="$router.push({ name: 'home.logs' })">
-                        <v-list-item-action>
-                            <v-icon light>mdi-fingerprint</v-icon>
-                        </v-list-item-action>
-                        <v-list-item-title>Registro de actividades</v-list-item-title>
+                            <v-list-item-action>
+                                <v-icon light>mdi-fingerprint</v-icon>
+                            </v-list-item-action>
+                            <v-list-item-title>Registro de actividades</v-list-item-title>
                         </v-list-item>
                         <v-list-item @click="logout">
-                        <v-list-item-action>
-                            <v-icon light>mdi-power-standby</v-icon>
-                        </v-list-item-action>
-                        <v-list-item-title>Cerrar sesión</v-list-item-title>
+                            <v-list-item-action>
+                                <v-icon light>mdi-power-standby</v-icon>
+                            </v-list-item-action>
+                            <v-list-item-title>Cerrar sesión</v-list-item-title>
                         </v-list-item>
                     </v-list>
                 </v-menu>
                 <v-menu bottom offset-y :value="showReports">
                     <template v-slot:activator="{ on, attrs }">
-                        <v-btn
-                            class="ma-2"
-                            v-bind="attrs"
-                            v-on="on"
-                            @click="showReports = true"
-                            text
-                        >
+                        <v-btn class="ma-2" v-bind="attrs" v-on="on" @click="showReports = true" text>
                             <v-icon left dark>mdi-file-document</v-icon>
                             REPORTES
                             <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
                         </v-btn>
                     </template>
                     <v-list>
-                        <v-menu
-                            top
-                            offset-x
-                            v-for="(grupo, i) in ReportGroups"
-                            :key="i"
-                            v-if="$canReportGroup(grupo.clave)"
-                            open-on-hover
-                        >
+                        <v-menu top offset-x v-for="(grupo, i) in ReportGroups" :key="i" v-if="$canReportGroup(grupo.clave)"
+                            open-on-hover>
                             <template v-slot:activator="{ on, attrs }">
                                 <v-list-item v-bind="attrs" v-on="on">
                                     <v-list-item-title>
@@ -81,16 +64,8 @@
                                 </v-list-item>
                             </template>
                             <v-list dense>
-                                <v-list-item
-                                    v-for="(item, j) in grupo.items"
-                                    :key="j"
-                                    :to="item.to"
-                                    @click="showReports = false"
-                                    router
-                                    exact
-                                    v-if="canReportItem(item.clave)"
-                                    class="ml-3"
-                                >
+                                <v-list-item v-for="(item, j) in grupo.items" :key="j" :to="item.to"
+                                    @click="showReports = false" router exact v-if="canReportItem(item.clave)" class="ml-3">
                                     <v-list-item-action>
                                         <v-icon>{{ item.icon }}</v-icon>
                                     </v-list-item-action>
@@ -108,68 +83,45 @@
                 </v-menu>
             </v-toolbar-title>
             <v-spacer />
-            <v-chip
-                class="ma-2"
-                color="#3FB27F"
-                outlined
-                v-if="VueEnv === 'development' ? true : false"
-            >
+            <v-chip class="ma-2" color="#3FB27F" outlined v-if="VueEnv === 'development' ? true : false">
                 <v-icon left> mdi-vuejs</v-icon>
                 Dev
             </v-chip>
-            <v-chip
-                class="ma-2"
-                color="#FF2D20"
-                outlined
-                v-if="LaravelEnv === 'local' ? true : false"
-            >
+            <v-chip class="ma-2" color="#FF2D20" outlined v-if="LaravelEnv === 'local' ? true : false">
                 <v-icon left> mdi-laravel</v-icon>
                 Dev
             </v-chip>
 
 
-                <ConsultaFiliacionSis ref="ConsultaFiliacion" :show-open-btn="false" hide-button-accept />
-                <v-btn icon>
-                    <v-avatar color="#00609A" size="38" @click="$refs.ConsultaFiliacion.open()">
-                        <span class="white--text"> <b>SIS</b></span>
-                    </v-avatar>
-                </v-btn>
+            <ConsultaFiliacionSis ref="ConsultaFiliacion" :show-open-btn="false" hide-button-accept />
+            <v-btn icon>
+                <v-avatar color="#00609A" size="38" @click="$refs.ConsultaFiliacion.open()">
+                    <span class="white--text"> <b>SIS</b></span>
+                </v-avatar>
+            </v-btn>
 
             <notifications></notifications>
-            <v-btn
-                @click="update"
-                fab
-                dark
-                outlined
-                title="Actualizar"
-                small
-                color="primary"
-            >
+            <v-btn @click="update" fab dark outlined title="Actualizar" small color="primary">
                 <v-icon>mdi-refresh</v-icon>
             </v-btn>
 
-                <v-btn icon @click.stop="rightDrawer = !rightDrawer">
-                    <v-icon>mdi-cog</v-icon>
-                </v-btn>
+            <v-btn icon @click.stop="rightDrawer = !rightDrawer">
+                <v-icon>mdi-cog</v-icon>
+            </v-btn>
         </v-app-bar>
 
         <v-main>
             <div>
                 <transition mode="out-in">
-                <router-view />
+                    <router-view />
                 </transition>
             </div>
         </v-main>
 
-        <navegation-drawer-right id="custom-nav-right"
-            :right.sync="right"
-            :rightDrawer.sync="rightDrawer"
-        ></navegation-drawer-right>
+        <navegation-drawer-right id="custom-nav-right" :right.sync="right"
+            :rightDrawer.sync="rightDrawer"></navegation-drawer-right>
 
-        <password-form
-            :showDialog.sync="showPassForm"
-            :return.sync="returnPassForm"
-        ></password-form>
+        <password-form :showDialog.sync="showPassForm" :return.sync="returnPassForm"></password-form>
     </v-app>
 </template>
 
@@ -178,7 +130,7 @@ import passwordForm from "../components/DialogPassChange";
 import navegationDrawerLeft from "./NavegationDraweLeft.vue";
 import NavegationDrawerRight from "./NavegationDrawerRight.vue";
 import notifications from "./Notifications.vue";
-import {reportOptions} from '../config/reports';
+import { reportOptions } from '../config/reports';
 
 import { mapState } from 'vuex';
 
@@ -214,6 +166,10 @@ export default {
     mounted() {
         const userEx = this.$store.getters.GET_USER;
         this.title = `${userEx.Nombres} ${userEx.ApellidoPaterno} ${userEx.ApellidoMaterno}`;
+        //SET USER AGENT
+        let userAgent = this.$store.getters.GET_USER_ID + '|' + this.$store.getters.GET_USER_FULLNAME;
+        window.axios.defaults.headers.common['X-User-Agent'] = userAgent;
+        //SET USER AGENT
         this.idUser = userEx.IdEmpleado;
         this.title = this.title.toUpperCase();
         this.VueEnv = this.$store.getters.GET_ENV_VUE;
@@ -264,11 +220,11 @@ export default {
 
         update() {
             axios.get("/cache/clear")
-            .then((response) => {})
-            .finally(() => {
-                this.$router.replace({ query: null });
-                window.location.href = window.location.href;
-            });
+                .then((response) => { })
+                .finally(() => {
+                    this.$router.replace({ query: null });
+                    window.location.href = window.location.href;
+                });
         },
 
         logout() {
@@ -278,12 +234,12 @@ export default {
             window.axios.defaults.headers.common["X-CSRF-TOKEN"] = crsfToken;
 
             axios.post("/logout")
-            .then((response) => {
-                window.location.href = window.location.href;
-            })
-            .catch((error) => {
-                console.log(error.config);
-            });
+                .then((response) => {
+                    window.location.href = window.location.href;
+                })
+                .catch((error) => {
+                    console.log(error.config);
+                });
         },
     },
 };
@@ -291,10 +247,14 @@ export default {
 <style scoped>
 .v-enter-active,
 .v-leave-active {
-  transition: opacity 0.3s;
+    transition: opacity 0.3s;
 }
 
-.v-enter, .v-leave-to /* .fade-leave-active below version 2.1.8 */ {
-  opacity: 0;
+.v-enter,
+.v-leave-to
+
+/* .fade-leave-active below version 2.1.8 */
+    {
+    opacity: 0;
 }
 </style>
