@@ -176,6 +176,9 @@ class SisFiliacion extends Model
             "Correlativo"  => $correlativo,
             "CodTabla"     => $codTabla
         ];
+
+        // dd($parametros);
+        
         $xml = (new SOAPPost(null, null))->createXmlUnsigned('SISByFiliacion', $parametros);
 
         $fetchService = config('app.fetch_bridge');
