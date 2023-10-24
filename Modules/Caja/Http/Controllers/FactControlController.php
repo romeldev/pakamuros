@@ -20,6 +20,24 @@ class FactControlController extends Controller
         return view('caja::show');
     }
 
+    public function store()
+    {
+        $params = (object)['enviado'=> 0];
+        $query = $this->getData($params);
+        $data = $query->get();
+        $data->each(function($item){
+            if (isset($item->respuesta)){
+                $respuesta = json_decode($item->respuesta);
+                if (isset($respuesta->success) && $respuesta->success){
+                    $item->procesado = 1;
+                }
+                $item->enviado = 1;
+                $item->save();
+            }
+        });
+        return response()->json("ok");
+    }
+
     public function getData($request){
         $query = HGJFacturacionElectronicaControl::select([
             "id",

@@ -46,6 +46,6 @@ Route::prefix('caja')->group(function() {
         Route::post('store', 'DocumentController@store');
     });
 
-    Route::apiResource('fact-control', 'FactControlController')->only(['index', 'show']);
+    Route::apiResource('fact-control', 'FactControlController')->only(['index', 'show','store']);
 });
 

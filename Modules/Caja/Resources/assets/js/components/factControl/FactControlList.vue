@@ -2,7 +2,7 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter iconTag="gif-recibo" textTag="CONTROL DE FACTURACION"
-                @click:search="$refs.dataTable.getRecords()" filter>
+                @click:search="$refs.dataTable.getRecords()" filter crud>
                 <template #body.append>
                     <v-col cols="12" md="2">
                         <VCheckbox3 v-model="form.sync" valueTrue="1" valueFalse="0" label="SYNC" @change="$refs.dataTable.getRecords()"></VCheckbox3>
@@ -11,6 +11,15 @@
                         <VCheckbox3 v-model="form.procesado" valueTrue="1" valueFalse="0" label="PROCESADO" @change="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
                     <v-spacer></v-spacer>
+                </template>
+                <template #crud>
+                    <v-col cols="auto">
+                        <v-spacer></v-spacer>
+                        <v-btn color="success" small outlined @click="regenerate()" :loading="form.busy">
+                            <VueIcon icon="gif-bug" left></VueIcon>
+                            REGENERAR
+                        </v-btn>
+                    </v-col>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
@@ -72,6 +81,11 @@ export default {
         getData() {
             this.$refs.dataTable.getRecords();
         },
+        regenerate(){
+            this.form.post(this.apiUrl).then(() => {
+                this.$refs.dataTable.getRecords();
+            });
+        }
     },
 };
 </script>
