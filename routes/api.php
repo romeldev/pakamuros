@@ -17,9 +17,9 @@ DB::listen(function($e){
     echo($e->sql);
 });*/
 
-Route::post('/printserver/print','PrintServerController@print');
 
 Route::get('/consulta-reniec', 'CommonController@consultaReniecApiExt');
+Route::post('/printserver/print','PrintServerController@print');
 
 Route::middleware(['auth:sanctum'])->group(function () {
     Route::group(['namespace' => 'Laboratorio'], function () {
