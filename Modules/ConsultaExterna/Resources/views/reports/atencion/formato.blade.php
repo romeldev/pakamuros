@@ -163,11 +163,19 @@
             return $item->Detalles->count() > 0;
         });
         /*INTERCONSULTAS*/
-        $interconsulta = $atencion->solicitudesEspecialidades
+        // dd($atencion->atencionInterconsultas->toArray());
+        if ($atencion->atencionInterconsultas->count() > 0) {
+            $interconsulta = $atencion->atencionInterconsultas->map(function ($item) {
+                // dd($item->especialidadSolicitada->toArray());
+                return '(' . $item->interconsultaDiagnosticos->implode('diagnostico.CodigoCIE10', ', ') . ') ' . $item->especialidadSolicitada->Nombre;
+            })->implode(', ');
+        }else{
+            $interconsulta = $atencion->solicitudesEspecialidades
             ->map(function ($item) {
                 return '(' . $item->diagnostico->CodigoCIE10 . ') ' . $item->especialidad->Nombre;
             })
             ->implode(', ');
+        }
         /*REFERENCIA*/
         $referencia = $atencion->datosAdicionales->establecimientoDestino;
         $referencia = $referencia->Codigo ? "$referencia->Nombre" : '';

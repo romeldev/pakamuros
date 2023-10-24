@@ -2,36 +2,15 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC INFORMATIZADAS"
-                @click:search="$refs.dataTable.getRecords()">
+                @click:search="$refs.dataTable.getRecords()" filter>
                 <template #body.append>
-                    <v-col md="2">
-                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
-                            <template v-slot:activator>
-                                <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
-                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                                    @click:append="$refs.pacienteMenu.openEvent()" @click:clear="clearPaciente"
-                                    @keydown.enter="getData()"></v-text-field>
-                            </template>
-                        </SearchPacienteMenu>
+                    <v-col cols="12" md="2">
+                        <input type="checkbox" id="sync_check" v-model="form.sync" />
+                        <label for="sync_check"> <strong>SYNC</strong> </label>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
-                            @change="getData()" @keydown.enter="getData()"></v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.medicoId" label="MEDICO" outlined :items="medicos"
-                            item-value="IdMedico" clearable @change="getData()" @keydown.enter="getData()">
-                        </v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.especialidadId" label="ESPECIALIDAD" outlined
-                            :items="especialidades" clearable @change="getData()" @keydown.enter="getData()">
-                        </v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.servicioId" label="SERVICIO" outlined
-                            :items="servicios" clearable @change="getData()" @keydown.enter="getData()">
-                        </v-autocomplete>
+                        <input type="checkbox" id="procesado_check" v-model="form.procesado" />
+                        <label for="procesado_check"> <strong>PROCESADO</strong> </label>
                     </v-col>
                     <v-spacer></v-spacer>
                 </template>
@@ -43,7 +22,8 @@
                     <v-chip :color="item.enviado ? 'success' : 'error'" x-small>{{ item.enviado ? 'SI' : 'NO' }}</v-chip>
                 </template>
                 <template #procesado="{ item }">
-                    <v-chip :color="item.procesado ? 'success' : 'error'" x-small>{{ item.procesado ? 'SI' : 'NO' }}</v-chip>
+                    <v-chip :color="item.procesado ? 'success' : 'error'" x-small>{{ item.procesado ? 'SI' : 'NO'
+                    }}</v-chip>
                 </template>
             </CDataTable>
         </v-card-text>
@@ -62,11 +42,8 @@ export default {
     data: () => ({
         showModal: true,
         form: new Form({
-            hc: null,
-            idCuenta: null,
-            medicoId: null,
-            especialidadId: null,
-            servicioId: null,
+            sync: false,
+            procesado: false,
         }),
         headers: [
             { text: '#', value: 'id' },

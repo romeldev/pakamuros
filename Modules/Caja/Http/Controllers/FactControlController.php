@@ -37,6 +37,10 @@ class FactControlController extends Controller
             "comprobante"
         ])
         ->OrderBy('id','desc');
+        $sync = $request->sync ? 1 : 0;
+        $procesado = $request->procesado ? 1 : 0;
+        $query->where('enviado', $sync);
+        $query->where('procesado', $procesado);
         return $query;
     }
 
