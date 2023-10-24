@@ -353,14 +353,14 @@ if (!function_exists('getUserAgent')) {
     function getUserAgent()
     {
         if (auth()->check()) {
-            return auth()->user()->IdEmpleado . '|' . removerTildes( auth()->user()->FullName);
+            return auth()->user()->IdEmpleado . '|' . removeAccents( auth()->user()->FullName);
         }
         return request()->header('X-User-Agent') ?? (request()->header('x-user-agent') ?? request()->header('User-Agent'));
     }
 }
 
-if (!function_exists('removerTildes')) {
-    function removerTildes(String $string)
+if (!function_exists('removeAccents')) {
+    function removeAccents(String $string)
     {
         return iconv('UTF-8', 'ASCII//TRANSLIT', $string);
     }
