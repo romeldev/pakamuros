@@ -353,7 +353,7 @@ if (!function_exists('getUserAgent')) {
     function getUserAgent()
     {
         if (auth()->check()) {
-            return auth()->user()->IdEmpleado . '|x' . auth()->user()->FullName;
+            return auth()->user()->IdEmpleado . '|' . auth()->user()->FullName;
         }
         return request()->header('X-User-Agent') ?? (request()->header('x-user-agent') ?? request()->header('User-Agent'));
     }
