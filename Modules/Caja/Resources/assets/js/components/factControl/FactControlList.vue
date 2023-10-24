@@ -40,8 +40,8 @@ export default {
     data: () => ({
         showModal: true,
         form: new Form({
-            sync: null,
-            procesado: null,
+            sync: 0,
+            procesado: 0,
         }),
         headers: [
             { text: '#', value: 'id' },
