@@ -1,16 +1,14 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC INFORMATIZADAS"
+            <CDataFilter iconTag="gif-recibo" textTag="CONTROL DE FACTURACION"
                 @click:search="$refs.dataTable.getRecords()" filter>
                 <template #body.append>
                     <v-col cols="12" md="2">
-                        <input type="checkbox" id="sync_check" v-model="form.sync" />
-                        <label for="sync_check"> <strong>SYNC</strong> </label>
+                        <VCheckbox3 v-model="form.sync" valueTrue="1" valueFalse="0" label="SYNC" @change="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <input type="checkbox" id="procesado_check" v-model="form.procesado" />
-                        <label for="procesado_check"> <strong>PROCESADO</strong> </label>
+                        <VCheckbox3 v-model="form.procesado" valueTrue="1" valueFalse="0" label="PROCESADO" @change="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
                     <v-spacer></v-spacer>
                 </template>
@@ -42,8 +40,8 @@ export default {
     data: () => ({
         showModal: true,
         form: new Form({
-            sync: false,
-            procesado: false,
+            sync: null,
+            procesado: null,
         }),
         headers: [
             { text: '#', value: 'id' },
