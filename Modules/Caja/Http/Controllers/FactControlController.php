@@ -21,7 +21,22 @@ class FactControlController extends Controller
     }
 
     public function getData($request){
-        $query = HGJFacturacionElectronicaControl::OrderBy('id','desc');
+        $query = HGJFacturacionElectronicaControl::select([
+            "id",
+            "id_tipo_comprobante",
+            "idComprobantePago",
+            "tipo_operacion",
+            "fecha",
+            "enviado",
+            "procesado",
+            "origen",
+        ])
+        ->with([
+            "tipoOperacionModel",
+            "tipoComprobante",
+            "comprobante"
+        ])
+        ->OrderBy('id','desc');
         return $query;
     }
 
