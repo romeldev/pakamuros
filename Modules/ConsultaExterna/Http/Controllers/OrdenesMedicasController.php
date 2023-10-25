@@ -3,7 +3,7 @@
 namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\Exports\CommonExport;
-use App\Models\Atencion;
+use App\SIGH\Models\Common\Atencion;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -44,21 +44,34 @@ class OrdenesMedicasController extends Controller
         $periodo = perdiodohelper($request->all())->getPeriod('Y-m-d');
         $date_ini = $periodo->start;
         $date_end = $periodo->end;
-        $query = Atencion::with(['paciente', 'medico.empleado', 'servicio', 'solicitudesEspecialidades' => function ($query) {
-            $query->where('IdEstado', 1)->with('especialidad');
-        }, 'recetas' => function ($query) {
-            $query->with('puntoCarga', 'detalles');
-        }])
+        $query = Atencion::with([
+            'paciente',
+            'medicoIngreso.empleado',
+            'servicioIngreso',
+            'solicitudesEspecialidades' => function ($query) {
+                $query->where('IdEstado', 1)->with('especialidad');
+            },
+            'atencionInterconsultas' => function ($query) {
+                $query->where('Estado', 1)->with('especialidadSolicitada');
+            },
+            'recetas' => function ($query) {
+                $query->with('puntoCarga', 'detalles');
+            }
+        ])
             ->whereDate('FechaIngreso', '>=', $date_ini)
             ->whereDate('FechaIngreso', '<=', $date_end)
             ->where('IdTipoServicio', 1)
             ->where(function ($query) {
                 $query->whereHas('solicitudesEspecialidades', function ($query) {
                     $query->where('IdEstado', 1);
-                })->orWhereHas('recetas');
+                })
+                ->orwhereHas('atencionInterconsultas', function ($query) {
+                    $query->where('Estado', 1);
+                })
+                ->orWhereHas('recetas');
             })
             ->OrderByDesc('IdAtencion');
-        isset($request->user_medico_id) && $query->whereHas('medico', function ($query) use ($request) {
+        isset($request->user_medico_id) && $query->whereHas('medicoIngreso', function ($query) use ($request) {
             $query->where('IdEmpleado', $request->user_medico_id);
         });
 

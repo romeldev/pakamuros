@@ -155,10 +155,14 @@ export default {
             immediate: true,
             deep: true,
             handler(value) {
+
+                console.log('watch egreso', value)
                 if(value){
                     const data = JSON.parse(JSON.stringify(value))
                     if(data.FechaHoraEgreso){
                         data.FechaHoraEgreso = this.$moment(data.FechaHoraEgreso).format('YYYY-MM-DDTHH:mm')
+                    }else {
+                        data.FechaHoraEgreso = this.$moment().format('YYYY-MM-DDTHH:mm')
                     }
                     this.form.fill(data)
 

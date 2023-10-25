@@ -5,6 +5,7 @@ namespace Modules\Soporte\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Http\Request;
+use Modules\Soporte\Http\Requests\SendPrintRequest;
 
 class PrinterController extends Controller
 {
@@ -104,7 +105,7 @@ class PrinterController extends Controller
 
     public function records()
     {
-        $records = Impresora::get();
+        $records = Impresora::OrderBy("Nombre")->get();
         $online_data = Impresora::fetch();
         $online_data = collect($online_data);
         foreach ($records as &$printer) {
@@ -136,5 +137,18 @@ class PrinterController extends Controller
     public function destroy(Impresora $printer) {
         $printer->delete();
         return response()->json('Ok');
+    }
+
+    public function sendToPrint(SendPrintRequest $request)
+    {
+        $data = $request->all();
+        $responses = [];
+
+        foreach ($data['items'] as $item) {
+            $printer = Impresora::find($item['printer']);
+            $responses[] = $printer->send($item['content']);
+        }
+
+        return response()->json(['data' => $responses]);
     }
 }

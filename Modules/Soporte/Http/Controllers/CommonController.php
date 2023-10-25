@@ -39,7 +39,7 @@ class CommonController extends Controller
         $callValidate($atencion, "N° Cuenta no existe");
         $paciente = $atencion->paciente;
 
-        $special = in_array($paciente->IdDocIdentidad, [8, 9]);
+        $special = in_array($paciente->IdDocIdentidad, [8, 9, null]);
         $query = SisFiliacion::whereDate('Fnacimiento', $paciente->FechaNacimiento)
             ->whereEstado(true);
 

@@ -119,7 +119,7 @@
                 @endphp
 
                 <span class="text-bold">Motivo de consulta:</span><br>
-                {{ $citaMotivo['MotivoConsulta'] }}<br>
+                {{ $citaMotivo['MotivoConsulta'] ?? ''}}<br>
                 @if ( isset($citaMotivo['TiempoEnfermedad']) )
                     <span class="text-bold">Tiempo de enfermedad:</span> {{ $citaMotivo['TiempoEnfermedad'] }}<br>
                 @endif
@@ -135,7 +135,7 @@
                     @endforeach
                 </div>
                 <br>
-                
+
 
                 <span class="text-bold">Diagnósticos CIE-10:</span><br>
                 @foreach ($atencion->AtencionDiagnosticos as $atencionDiagnostico)

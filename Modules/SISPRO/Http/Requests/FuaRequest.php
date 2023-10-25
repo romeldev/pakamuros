@@ -145,8 +145,8 @@ class FuaRequest extends FormRequest
         // TODO: validar que la atencion tenga medicamentos o  procedimientos o ambos
         if(isset($this->Procedimientos[0])){
             $rules['Procedimientos'] = 'required|array|min:1';
-            $rules['Procedimientos.*.Codigo'] = 'required|exists:sispro.m_cpts,Codigo';
-            // $rules['Procedimientos.*.Codigo'] = 'required|exists:sispro.m_cpms,Codigo';
+            // $rules['Procedimientos.*.Codigo'] = 'required|exists:sispro.m_cpts,Codigo';
+            $rules['Procedimientos.*.Codigo'] = 'required|exists:sispro.m_cpms,Codigo';
             $rules['Procedimientos.*.CodigoDx'] = "required|in:{$codigosDx}";
             $rules['Procedimientos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
             $rules['Procedimientos.*.CantidadEjecutada'] = 'required|numeric|gte:0|lte:Procedimientos.*.CantidadPrescrita';

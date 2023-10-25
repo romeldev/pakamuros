@@ -121,6 +121,17 @@
                                     :error-messages="form.errors.get('Fc')"
                                 ></v-text-field>
                             </v-col>
+                            <!-- FechaCreacion -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense
+                                    type="datetime-local"
+                                    label="Fecha de Registro"
+                                    v-model="form.FechaCreacion"
+                                    hide-details="auto"
+                                    :error="form.errors.has('FechaCreacion')"
+                                    :error-messages="form.errors.get('FechaCreacion')"
+                                ></v-text-field>
+                            </v-col>
                         </v-row>
                     </v-col>
                 </v-row>
@@ -182,6 +193,7 @@ export default {
                 Fr: null,
                 PresionSistolica: null,
                 PresionDiastolica: null,
+                FechaCreacion: null,
             }),
 
             meta: {
@@ -300,9 +312,13 @@ export default {
                 this.loading = true
                 const {data} = await this.form.get(`/emergencia/signos-vitales/${item.IdSigno}`)
                 this.loading = false
-                this.form.fill(data.data)
+
+                const itemTmp = data.data
+                itemTmp.FechaCreacion = itemTmp.FechaCreacion? this.$moment(itemTmp.FechaCreacion).format('YYYY-MM-DD\THH:mm'): null
+                this.form.fill(itemTmp)
             }else {
                 this.form.IdIngreso = ingreso.IdIngreso
+                this.form.FechaCreacion = this.$moment().format('YYYY-MM-DD\THH:mm')
             }
         },
 

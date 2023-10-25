@@ -33,6 +33,16 @@
                             :items="servicios" clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="FECHA FINAL" type="date" v-model="form.fechaFin" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
@@ -52,6 +62,7 @@
 </template>
 
 <script>
+import moment from 'moment';
 import { mapState } from "vuex";
 export default {
     props: {
@@ -68,15 +79,17 @@ export default {
             medicoId: null,
             especialidadId: null,
             servicioId: null,
+            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
+            fechaFin: moment().format('YYYY-MM-DD'),
         }),
         headers: [
             { text: '#HC', value: 'HC' },
+            { text: 'F.Ingreso', value: 'FechaIngreso' },
             { text: '#Cuenta', value: 'Cuenta' },
             { text: 'Paciente', value: 'Paciente' },
             { text: 'MedicoIngreso', value: 'MedicoIngreso' },
             { text: 'ServicioIngreso', value: 'ServicioIngreso' },
             { text: 'Especialidad', value: 'Especialidad' },
-            { text: 'F.Ingreso', value: 'FechaIngreso' },
             { text: '', value: 'actions', sortable: false, "width": "5rem" },
         ],
     }),

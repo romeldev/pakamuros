@@ -56,6 +56,7 @@ class SignosVitales extends ModelBase {
 
     public function saveData($request)
     {
+        $this->FechaCreacion = $request->FechaCreacion;
         $this->IdIngreso = $request->IdIngreso;
         $this->Presion = $request->PresionSistolica.'/'.$request->PresionDiastolica;
         $this->Temp = $request->Temp;

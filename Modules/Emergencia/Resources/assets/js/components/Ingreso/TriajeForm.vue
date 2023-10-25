@@ -418,8 +418,18 @@ export default {
         async generateFicha(IdTriaje, format="pdf") {
             var baseUrl = window.location.origin;
             let url = `${baseUrl}/emergencia/triajes/${IdTriaje}/ficha?format=${format}`
-            // let printName = `emergencia.triaje`
-            let printName = `emergencia.triaje2`
+            let printName = null
+            
+            // TRIAJE ADULTO
+            if( this.ingreso.IdServicioTriaje === 1359 ) {
+                printName = `emergencia.triaje2`
+            }
+
+            // TRIAJE MADRE NIÑO
+            if( this.ingreso.IdServicioTriaje === 299 ) {
+                printName = `emer-pediatrica-ticket`
+            }
+
             this.$store.dispatch('printserver/open', {url, printName})
         },
 

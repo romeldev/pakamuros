@@ -123,6 +123,7 @@ trait FuaSync
 
     public function syncProcedimientos()
     {
+        // PROCEDIMIENTOS EJECUTADOS EN LA ATENCION
         $procedimientos = AtencionProcedimiento::with([
             'Producto',
             'Diagnostico',
@@ -156,6 +157,7 @@ trait FuaSync
             $items->push($fuaProcedimiento);
         }
 
+        // PRODUCTOS DE RECETA DE SERVICIOS
         $detalles = DB::connection('sigh')->select("
             select
             rtrim(Productos.Codigo) as Codigo,

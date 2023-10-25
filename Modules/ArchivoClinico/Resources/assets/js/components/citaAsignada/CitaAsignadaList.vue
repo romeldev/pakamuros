@@ -24,8 +24,14 @@
                 <template #body.append>
                     <v-row>
                         <div class="col-md-2 col-lg-2">
-                            <SearchPaciente @selected="handlePaciente($event)" @cleared="clearCuenta"
-                                @input:changed="handlerChangeCuenta"></SearchPaciente>
+                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
+                            <template v-slot:activator>
+                                <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
+                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
+                                    @click:append="$refs.pacienteMenu.openEvent()"
+                                    @click:clear="clearPaciente"></v-text-field>
+                            </template>
+                        </SearchPacienteMenu>
                         </div>
                         <div class="col-md-2 col-lg-2">
                             <v-select dense hide-details="auto" clearable label="Estado" v-model="form.estado_id" outlined
@@ -186,7 +192,7 @@ export default {
         handlerChangeCuenta(data) {
             this.form.hc = data.NroHistoriaClinica;
         },
-        clearCuenta() {
+        clearPaciente() {
             this.form.hc = null;
         },
         async getMetas() {

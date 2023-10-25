@@ -4,7 +4,7 @@ namespace Modules\Common\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class InterconsultaResource extends JsonResource
+class InterconsultaResResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

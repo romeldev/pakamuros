@@ -3,14 +3,13 @@
 @section('content')
     @php
         $datAdic = $atencion->paciente->DatosAdicionales;
-        $atencionCE = $atencion->atencionCe;
+        $consulta = $atencion->atencionCe;
         $callbackValStr = function ($item, $len = 80) {
             return strlen($item) > 0 ? $item : str_repeat('_ ', $len);
         };
-        $diagnosticos = $atencion->diagnosticos
-            ->map(function ($item) {
-                return '(' . $item->Diagnostico->Codigo . '-' . $item->SubClasificacionDx->Codigo . ' -' . $item->Diagnostico->Descripcion . ')';
-            });
+        $diagnosticos = $atencion->diagnosticos->map(function ($item) {
+            return '(' . $item->Diagnostico->Codigo . '-' . $item->SubClasificacionDx->Codigo . ' -' . $item->Diagnostico->Descripcion . ')';
+        });
         $diagnosticos_chunk = array_chunk($diagnosticos->toArray(), 2);
     @endphp
     <h3 class="text-center">
@@ -25,8 +24,7 @@
             <td width="20%"><strong>N°HC:</strong> {{ $atencion->NroHistoriaClinica }}</td>
             <td width="40%">
                 <svg viewBox="0 0 230 20" preserveAspectRatio="none">
-                    <rect id="check" x="25" y="1" width="20" height="15" stroke="black"
-                        fill="withe" />
+                    <rect id="check" x="25" y="1" width="20" height="15" stroke="black" fill="withe" />
                     <use xlink:href="#check" transform="translate(100 0)" />
                     <use xlink:href="#check" transform="translate(175 0)" />
                     <text>
@@ -34,11 +32,11 @@
                         <tspan x="50" y="12" font-size="10" font-weight="bold">PARTICULAR:</tspan>
                         <tspan x="160" y="12" font-size="10" font-weight="bold">OTRO:</tspan>
                         @switch($atencion->idFuenteFinanciamiento)
-                            @case(1)
+                            @case(3)
                                 <tspan x="32" y="12" font-size="10" font-weight="bold">X</tspan>
                             @break
 
-                            @case(3)
+                            @case(1)
                                 <tspan x="131" y="12" font-size="10" font-weight="bold">X</tspan>
                             @break
 
@@ -59,8 +57,8 @@
     <table>
         <tr>
             <td><strong>EDAD: </strong>{{ $atencion->EdadText }}</td>
-            <td class="pl-1"><strong>PESO: </strong>{{ $atencionCE->TriajePeso }}</td>
-            <td class="pl-1"><strong>TALLA: </strong>{{ $atencionCE->TriajeTalla }}</td>
+            <td class="pl-1"><strong>PESO: </strong>{{ $consulta->TriajePeso }}</td>
+            <td class="pl-1"><strong>TALLA: </strong>{{ $consulta->TriajeTalla }}</td>
             <td class="pl-1"><strong>ESPECIALIDAD: </strong>{{ $atencion->servicioIngreso->especialidad->Nombre }}</td>
             <td class="pl-1"><strong>N°REF: </strong>{{ $atencion->datosAdicionales->NroReferenciaOrigen }}</td>
             <td class="pl-1"><strong>EST.DE REF: </strong>{{ $atencion->datosAdicionales->establecimientoOrigen->Nombre }}
@@ -73,9 +71,11 @@
         <strong>ENFERMEDAD ACTUAL</strong>
         <div class="pl-4">
             <strong>Tiempo de enfermedad:</strong>
-            <span>{{ $atencionCE->CitaMotivoJson->TiempoEnfermedad ?? null }}</span><br>
-            <span><strong>Motivo de la consulta:</strong> {{ $atencionCE->CitaMotivoJson->MotivoConsulta }}</span><br>
-            <span><strong>Sintomas y signos principales:</strong></span><br>
+            <span>{{ $consulta->CitaMotivoJson->TiempoEnfermedad ?? null }}</span><br>
+            <span><strong>Motivo de la consulta:</strong>
+                {{ $consulta->CitaMotivoJson->MotivoConsulta ?? '' }}</span><br>
+            <span><strong>Sintomas y signos principales:</strong>
+                {{ optional($consulta->CitaMotivoJson)->Relato }}</span><br>
             <span><strong>Funciones fisiológicas:</strong></span><br>
         </div>
         <strong>ANTECEDENTES</strong>
@@ -96,22 +96,22 @@
     <div class="pl-5">
         <table width="100%">
             <tr class="border-none text-left">
-                <td width="40%"><strong>Funciones Vitales</strong> T°: {{ $atencionCE->TriajeTemperatura }}</td>
-                <td width="15%">P: {{ $atencionCE->TriajePulso }}</td>
-                <td width="15%">R: {{ $atencionCE->TriajeFrecRespiratoria }}</td>
-                <td width="20%">P/A: {{ $atencionCE->TriajePresion }}</td>
-                <td width="10%">SatO: {{ $atencionCE->TriajeSaturacion }}</td>
+                <td width="40%"><strong>Funciones Vitales</strong> T°: {{ $consulta->TriajeTemperatura }}</td>
+                <td width="15%">P: {{ $consulta->TriajePulso }}</td>
+                <td width="15%">R: {{ $consulta->TriajeFrecRespiratoria }}</td>
+                <td width="20%">P/A: {{ $consulta->TriajePresion }}</td>
+                <td width="10%">SatO: {{ $consulta->TriajeSaturacion }}</td>
             </tr>
         </table>
         <strong>Examen General:</strong><br>
         <div class="pl-2">
-            <span>{{ optional($atencionCE->CitaExamenClinicoJson)->General }}</span><br>
+            <span>{{ optional($consulta->CitaExamenClinicoJson)->General }}</span><br>
         </div>
         <strong>Examen Regional:</strong><br>
         <div class="pl-2">
-            @foreach (array_keys((array) $atencionCE->CitaExamenClinicoJson) as $key)
+            @foreach (array_keys((array) $consulta->CitaExamenClinicoJson) as $key)
                 @if ($key != 'General')
-                    <span> <strong>{{ $key }}:</strong> {{ $atencionCE->CitaExamenClinicoJson->$key }}</span><br>
+                    <span> <strong>{{ $key }}:</strong> {{ $consulta->CitaExamenClinicoJson->$key }}</span><br>
                 @endif
             @endforeach
         </div>
@@ -138,7 +138,7 @@
         $callback = function ($item) {
             $item->Detalles = $item->Detalles
                 ->map(function ($diag) {
-                    return '(' . $diag->item->Codigo . ' - ' . $diag->item->Nombre . ')';
+                    return implode('', ['(', $diag->item->Codigo, ' - ', $diag->item->Nombre, ')']);
                 })
                 ->implode(', ');
             return $item;
@@ -150,7 +150,6 @@
         /*OTRAS ORDENES*/
         $otrasSol = $solicitudes->whereNotIn('IdPuntoCarga', [2, 3, 4, 11, 20, 21, 22, 23]);
         $otrasSol = $otrasSol->map($callback);
-        // dd($otrasSol);
 
         /*RECETAS*/
         $recetas = $atencion->RecetasFarm;
@@ -164,15 +163,22 @@
             return $item->Detalles->count() > 0;
         });
         /*INTERCONSULTAS*/
-        $interconsulta = $atencion->solicitudesEspecialidades
+        // dd($atencion->atencionInterconsultas->toArray());
+        if ($atencion->atencionInterconsultas->count() > 0) {
+            $interconsulta = $atencion->atencionInterconsultas->map(function ($item) {
+                // dd($item->especialidadSolicitada->toArray());
+                return '(' . $item->interconsultaDiagnosticos->implode('diagnostico.CodigoCIE10', ', ') . ') ' . $item->especialidadSolicitada->Nombre;
+            })->implode(', ');
+        }else{
+            $interconsulta = $atencion->solicitudesEspecialidades
             ->map(function ($item) {
                 return '(' . $item->diagnostico->CodigoCIE10 . ') ' . $item->especialidad->Nombre;
             })
             ->implode(', ');
+        }
         /*REFERENCIA*/
         $referencia = $atencion->datosAdicionales->establecimientoDestino;
         $referencia = $referencia->Codigo ? "$referencia->Nombre" : '';
-        // dd($labSol);
     @endphp
     <div class="pl-4">
         <strong>EXAMENES DE AYUDA DIAGNOSTICA:</strong>
@@ -196,9 +202,11 @@
         @endforeach
         <br>
         <strong>INTERCONSULTA:</strong>
-        <span>{{ $callbackValStr($interconsulta) }}</span><br>
+        <span>{{ $interconsulta }}</span><br>
         <strong>REFERENCIA A OTRO ESTABLECIMIENTO:</strong>
-        <span>{{ $callbackValStr($referencia, 64) }}</span><br>
+        <span>{{ $referencia }}</span><br>
+        <strong>OBSERVACIONES:</strong>
+        <span>{{ $consulta->CitaObservaciones }}</span><br>
         @if ($recetas->count() > 0)
             <strong>TRATAMIENTO:</strong><br>
             @foreach ($recetas as $receta)
@@ -215,9 +223,9 @@
                     </thead>
                     <tbody>
                         @foreach ($receta->Detalles as $key => $detalle)
-                        @php
-                            $dosis = $detalle->DosisUnitaria ?? $detalle->dosis->NumeroDosis
-                        @endphp
+                            @php
+                                $dosis = $detalle->DosisUnitaria ?? $detalle->dosis->NumeroDosis;
+                            @endphp
                             <tr>
                                 <td align="center" class="border-box">{{ $loop->iteration }}</td>
                                 <td align="left" class="border-box">{{ $detalle->item->Nombre }}</td>
@@ -235,8 +243,8 @@
         <div class="col-12">
             <div class="col-9">
                 <strong>HOSPITALIZACIÓN(Especifique el servicio):</strong>
-                {{ str_repeat('_ ', 35) }}
-                @if ($atencion->IdDestinoAtencion == 11)
+                @if ($atencion->IdTipoAlta == 6)
+                    <span>{{ $atencion->servicioEgreso->Nombre ?? '' }}</span>
                 @endif
                 <br>
                 <div class="col-12">
@@ -247,8 +255,7 @@
                         <span>HORA:</span>
                     </div>
                 </div>
-                <span>CONTRAREFERENCIA AL ESTABLECIMIENTO DE ORIGEN</span>
-                {{ str_repeat('_ ', 90) }}
+                <span>CONTRAREFERENCIA AL ESTABLECIMIENTO DE ORIGEN:</span>
             </div>
             <div class="col-3">
                 @include('common::signature', ['mssg' => 'Firma y Sello del Médico Tratante'])

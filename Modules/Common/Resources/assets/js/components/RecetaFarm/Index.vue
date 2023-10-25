@@ -3,7 +3,7 @@
         <ResourceList ref="ResourceList"
             @click:crud="$refs.ResourceForm.openForm($event)"
             :readMode="readMode"
-
+            
             :atencion="atencion"
             :diagnosticos="diagnosticos"
             :IdServicio="IdServicio"
@@ -11,7 +11,6 @@
 
             :SecuenciaEstancia="SecuenciaEstancia"
             :IdEvolucion="IdEvolucion"
-
 
             :items="items"
             :loading="loading"

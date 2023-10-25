@@ -17,6 +17,9 @@
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
                     </template>
+                    <v-btn v-else color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR">
+                        <v-icon>mdi-magnify</v-icon>
+                    </v-btn>
                 </v-col>
                 <template v-if="crud">
                     <slot name="crud">

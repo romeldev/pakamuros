@@ -19,6 +19,7 @@ class AtencionFile extends ModelBase
     protected $fillable = [
         'IdCuenta',
         'IdPuntoCarga',
+        'IdReceta',
         'BasePath',
         'RelativePath',
         'Nombre',
@@ -28,7 +29,8 @@ class AtencionFile extends ModelBase
 
     protected $casts = [
         'IdCuenta' => 'integer',
-        'IdPuntoCarga' => 'integer'
+        'IdPuntoCarga' => 'integer',
+        'IdReceta' => 'integer',
     ];
 
     const BASE_PATH = "/HC_ELECTRONICA";

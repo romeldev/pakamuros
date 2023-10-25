@@ -1,5 +1,5 @@
 <template>
-    <PanelAtencion :atencion="atencion" :paciente="paciente" :menus="menus"></PanelAtencion>
+    <PanelAtencion @click:exit="$router.push({name: 'archivo.informatizado'})" :atencion="atencion" :paciente="paciente" :menus="menus"></PanelAtencion>
 </template>
 <script>
 import { mapState } from 'vuex'

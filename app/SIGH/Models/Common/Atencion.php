@@ -765,6 +765,9 @@ class Atencion extends ModelSIGH {
     {
         if($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
             // dd($this->ServicioIngreso->CodigoPrestacional->toArray());
+
+            // dd($this->ServicioIngreso->toArray());
+
             return $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion;
         }
 

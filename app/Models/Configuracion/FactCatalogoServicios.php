@@ -3,12 +3,11 @@
 namespace App\Models\Configuracion;
 
 use App\Models\Mantenimiento\FactCatalogoServiciosPtos;
+use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\PuntoCarga;
-use Illuminate\Database\Eloquent\Model;
 
-class FactCatalogoServicios extends Model
+class FactCatalogoServicios extends ModelSIGH
 {
-    protected $connection   = "sqlsrv_sigh";
     protected $table        = "FactCatalogoServicios";
     public $incrementing    = true;
     public $timestamps      = false;

@@ -3,8 +3,7 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Events\GenericEvent;
-use App\Services\Ticket;
-use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -13,14 +12,10 @@ use Modules\Emergencia\Http\Requests\TriajeRequest;
 use Modules\Emergencia\Http\Resources\TriajeAdmisionResource;
 use Modules\Emergencia\Http\Resources\TriajeResource;
 use Modules\Emergencia\Models\Triaje;
-use Mike42\Escpos\PrintConnectors\WindowsPrintConnector;
-use Mike42\Escpos\Printer;
 use Illuminate\Support\Facades\Validator;
-
 
 use Dompdf\Dompdf;
 use Dompdf\Options;
-use Mike42\Escpos\EscposImage;
 
 class TriajeController extends Controller
 {
@@ -35,8 +30,9 @@ class TriajeController extends Controller
         try {
             $triaje = new Triaje();
             $triaje->saveData($request);
-            GenericEvent::dispatch('auth', 'nuevo-triaje', $triaje);
+            Auditoria::Agregar(auth()->id(), Auditoria::AGREGAR, $triaje->IdTriaje, Triaje::tableName(), deviceName(), Triaje::find($triaje->IdTriaje)->load('triajeDiagnosticos')->toArray());
             // return new TriajeResource($triaje);
+            GenericEvent::dispatch('auth', 'nuevo-triaje', $triaje);
             DB::commit();
             return new TriajeResource($triaje);
         } catch (\Exception $e) {
@@ -50,6 +46,7 @@ class TriajeController extends Controller
         DB::beginTransaction();
         try {
             $triaje->saveData($request);
+            Auditoria::Agregar(auth()->id(), Auditoria::MODIFICAR, $triaje->IdTriaje, Triaje::tableName(), deviceName(), Triaje::find($triaje->IdTriaje)->load('triajeDiagnosticos')->toArray());
             // return new TriajeResource($triaje);
             DB::commit();
             return new TriajeResource($triaje);
@@ -69,6 +66,7 @@ class TriajeController extends Controller
         DB::connection()->beginTransaction();
         try {
             $deleted = $triaje->deleteData();
+            Auditoria::Agregar(auth()->id(), Auditoria::ELIMINAR, $triaje->IdTriaje, Triaje::tableName(), deviceName(), Triaje::find($triaje->IdTriaje)->load(['triajeDiagnosticos', 'ingreso.signosVitales'])->toArray());
             // return response()->json([ 'deleted' => $deleted ]);
             DB::connection()->commit();
             return response()->json([ 'deleted' => $deleted ]);

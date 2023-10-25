@@ -750,22 +750,32 @@ class BuscarController extends Controller
                 $filiacion = SisFiliacion::registraActualiza($data);
             }
         }else {
+
             $codigoTabla = explode('-', $request->Tabla)[1];
 
-            $res = ModelsSisFiliacion::buscarAsegurados(
-                $request->Disa,
-                $codigoTabla,
-                $request->TipoFormato,
-                $request->NroContrato,
-                null
-            );
+            $res = SISFiliacionService::consulta(2, [
+                'Disa' => $request->Disa,
+                'TipoFormato' => $request->TipoFormato,
+                'NroContrato' => $request->NroContrato,
+                'Correlativo' => $request->Correlativo
+            ]);
+
+            // $res = ModelsSisFiliacion::buscarAsegurados(
+            //     $request->Disa,
+            //     $codigoTabla,
+            //     $request->TipoFormato,
+            //     $request->NroContrato,
+            //     null
+            // );
+            // if($success) {
+            //     $filiacion = SisFiliacion::registraActualizaOld($data);
+            // }
 
             $success = $res['success']?? false;
             $data = $res['data']?? null;
             $error = $res['error']?? null;
-
-            if($success) {
-                $filiacion = SisFiliacion::registraActualizaOld($data);
+            if($success){
+                $filiacion = SisFiliacion::registraActualiza($data);
             }
         }
 

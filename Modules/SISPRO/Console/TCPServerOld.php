@@ -10,7 +10,7 @@ use Symfony\Component\Console\Input\InputArgument;
 use Aranyasen\HL7\Message; // If Message is used
 use Aranyasen\HL7\Messages\ACK; // If ACK is used
 
-class TCPServer extends Command
+class TCPServerOld extends Command
 {
     /**
      * The name and signature of the console command.

@@ -6,6 +6,9 @@
                     <v-col cols="12" class="d-flex">
 
                         <span class="d-flex">
+                            <v-btn icon @click="$emit('click:exit')" title="SALIR" small dark>
+                                <v-icon>mdi-arrow-left-bold-box-outline</v-icon>
+                            </v-btn>
                             <v-chip class="mr-3" color="white" label title="cuenta" small>
                                 <v-icon left>
                                     mdi-file-account
@@ -14,7 +17,7 @@
                             </v-chip>
                             <PanelInfoLine :atencion="atencion" :paciente="paciente" />
                         </span>
-<!--
+                        <!--
                         <span class="pt-1">
                             <b>{{ menu.text }}</b>
                         </span> -->

@@ -28,9 +28,10 @@ class RepoInformatizadoController extends Controller
                 $query->where('IdEstado', '!=', 9);
             })
             ->join('Pacientes as PAC', 'Atenciones.IdPaciente', '=', 'PAC.IdPaciente')
-            ->orderBy('PAC.ApellidoPaterno', 'asc')
-            ->orderBy('PAC.ApellidoMaterno', 'asc')
-            ->orderBy('PAC.PrimerNombre', 'asc')
+            // ->orderBy('PAC.ApellidoPaterno', 'asc')
+            // ->orderBy('PAC.ApellidoMaterno', 'asc')
+            // ->orderBy('PAC.PrimerNombre', 'asc')
+            ->orderBy('FechaIngreso', 'desc')
             ->orderBy('IdCuentaAtencion', 'desc');
 
         isset($request->hc) && $query->where('PAC.NroHistoriaClinica', $request->hc);
@@ -38,6 +39,8 @@ class RepoInformatizadoController extends Controller
         isset($request->medicoId) && $query->where('IdMedicoIngreso', $request->medicoId);
         isset($request->servicioId) && $query->where('IdServicioIngreso', $request->servicioId);
         isset($request->especialidadId) && $query->where('IdEspecialidadMedico', $request->especialidadId);
+        isset($request->fechaInicio) && $query->whereDate('FechaIngreso','>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('FechaIngreso','<=', $request->fechaFin);
 
         $records = $query->paginate();
         // return $records;

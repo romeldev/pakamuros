@@ -35,6 +35,7 @@ class CreateEmIngresosTable extends Migration
 
             $table->foreignId('IdAtencion')->nullable();
             $table->foreignId('IdUsuario')->nullable();
+            $table->datetime('FechaIngreso')->nullable();
             $table->datetime('FechaCreacion')->nullable();
             $table->datetime('FechaEdicion')->nullable();
         });
