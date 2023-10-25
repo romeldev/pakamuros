@@ -22,12 +22,10 @@ class FactControlController extends Controller
 
     public function store()
     {
-        $params = (object)['enviado'=> 0];
-        $query = $this->getData($params);
-        $data = $query->get();
+        $data = HGJFacturacionElectronicaControl::where('enviado', 0)->get();
         $data->each(function($item){
             if (isset($item->respuesta)){
-                $respuesta = json_decode($item->respuesta);
+                $respuesta = $item->respuesta;
                 if (isset($respuesta->success) && $respuesta->success){
                     $item->procesado = 1;
                 }
