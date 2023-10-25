@@ -28,16 +28,18 @@ class RepoInformatizadoController extends Controller
                 $query->where('IdEstado', '!=', 9);
             })
             ->join('Pacientes as PAC', 'Atenciones.IdPaciente', '=', 'PAC.IdPaciente')
-            ->orderBy('PAC.ApellidoPaterno', 'asc')
-            ->orderBy('PAC.ApellidoMaterno', 'asc')
-            ->orderBy('PAC.PrimerNombre', 'asc')
-            ->orderBy('IdCuentaAtencion', 'desc');
+            // ->orderBy('PAC.ApellidoPaterno', 'asc')
+            // ->orderBy('PAC.ApellidoMaterno', 'asc')
+            // ->orderBy('PAC.PrimerNombre', 'asc')
+            ->orderBy('FechaIngreso', 'desc');
 
         isset($request->hc) && $query->where('PAC.NroHistoriaClinica', $request->hc);
         isset($request->idCuenta) && $query->where('IdCuentaAtencion', $request->idCuenta);
         isset($request->medicoId) && $query->where('IdMedicoIngreso', $request->medicoId);
         isset($request->servicioId) && $query->where('IdServicioIngreso', $request->servicioId);
         isset($request->especialidadId) && $query->where('IdEspecialidadMedico', $request->especialidadId);
+        isset($request->fechaInicio) && $query->whereDate('FechaIngreso','>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('FechaIngreso','<=', $request->fechaFin);
 
         $records = $query->paginate();
         // return $records;
