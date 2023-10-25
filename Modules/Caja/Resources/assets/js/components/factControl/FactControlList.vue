@@ -1,14 +1,16 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter iconTag="gif-recibo" textTag="CONTROL DE FACTURACION"
-                @click:search="$refs.dataTable.getRecords()" filter crud>
+            <CDataFilter iconTag="gif-recibo" textTag="CONTROL DE FACTURACION" @click:search="$refs.dataTable.getRecords()"
+                filter crud>
                 <template #body.append>
                     <v-col cols="12" md="2">
-                        <VCheckbox3 v-model="form.sync" valueTrue="1" valueFalse="0" label="SYNC" @change="$refs.dataTable.getRecords()"></VCheckbox3>
+                        <VCheckbox3 v-model="form.sync" valueTrue="1" valueFalse="0" label="SYNC"
+                            @keydown.enter="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <VCheckbox3 v-model="form.procesado" valueTrue="1" valueFalse="0" label="PROCESADO" @change="$refs.dataTable.getRecords()"></VCheckbox3>
+                        <VCheckbox3 v-model="form.procesado" valueTrue="1" valueFalse="0" label="PROCESADO"
+                            @keydown.enter="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
                     <v-spacer></v-spacer>
                 </template>
@@ -81,7 +83,7 @@ export default {
         getData() {
             this.$refs.dataTable.getRecords();
         },
-        regenerate(){
+        regenerate() {
             this.form.post(this.apiUrl).then(() => {
                 this.$refs.dataTable.getRecords();
             });

@@ -47,7 +47,7 @@ export default {
                 if(val!==this.valueNull && val!==this.valueTrue && val!==this.valueFalse) {
                     this.status = this.valueNull
                     this.$emit('input', this.status)
-                    this.$emit('change', this.status)
+                    // this.$emit('change', this.status)
                 }
             },
         },
@@ -56,7 +56,7 @@ export default {
             immediate: true,
             handler: function (val) {
                 this.$emit('input', this.status)
-                this.$emit('change', this.status)
+                // this.$emit('change', this.status)
             },
         }
     },
