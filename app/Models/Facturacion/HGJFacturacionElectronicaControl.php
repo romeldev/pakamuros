@@ -8,7 +8,7 @@ use Modules\Caja\Models\TipoComprobante;
 
 class HGJFacturacionElectronicaControl extends Model
 {
-    protected $table        = "HGJ_FACTURACION_ELECTRONICA_CONTROL";
+    protected $table        = "SISJAEN.dbo.HGJ_FACTURACION_ELECTRONICA_CONTROL";
     protected $connection   = "sqlsrv";
     public $timestamps      = false;
     protected $primaryKey   = "id";

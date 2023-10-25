@@ -209,9 +209,15 @@ class CajaComprobantePago extends ModelSIGH
     {
         return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago')->where('tipo_operacion', 1);
     }
+
     public function facturacionElectronicaAnulada()
     {
         return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago')->where('tipo_operacion', 2);
+    }
+
+    public function facturacionElectronica()
+    {
+        return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago');
     }
 
     public function paciente()
