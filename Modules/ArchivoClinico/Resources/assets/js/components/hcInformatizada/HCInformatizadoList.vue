@@ -2,7 +2,7 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC INFORMATIZADAS"
-                @click:search="$refs.dataTable.getRecords()" filter>
+                @click:search="$refs.dataTable.getRecords()" @click:clean="clearFilter()" filter clearable>
                 <template #body.append>
                     <v-col md="2">
                         <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
@@ -48,7 +48,7 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch :filters="form">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch saveQuery :filters="form">
                 <template #actions="{ item }">
                     <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
                     <v-btn fab x-small outlined color="success" title="Visualizar"
@@ -100,8 +100,17 @@ export default {
             servicios: state => state.repo.maestras.servicios,
         }),
     },
+    created() {
+        let temp = this.loadQueryFilter(this.form);
+        this.form = temp
+    },
     methods: {
         clearPaciente() {
+            this.form.hc = null;
+        },
+        clearFilter() {
+            this.form.reset();
+            this.getData();
         },
         handlePaciente(data) {
             this.form.hc = data.NroHistoriaClinica;

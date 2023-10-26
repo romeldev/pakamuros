@@ -100,15 +100,28 @@ const mixin = {
         },
 
 
-        loadQueryFilter(filters, insertByMatch = true, callback) {
+        loadQueryFilter(filters, overwrite = false) {
             let query = {...this.$route.query}.formatQuery();
-            if (insertByMatch){
-                filters.fillMatch(query);
-            }else{
+            if (overwrite){
                 filters = {...filters, ...query};
+            }else{
+                console.log('filters', filters)
+                console.log('query', query)
+                filters.fillMatch(query);
             }
-            if (callback) callback();
+            return filters;
         },
+
+        saveQueryFilter(filters) {
+            let beforeQuery = {...this.$route.query}.toQuery();
+            let newQuery = filters.toQuery();
+            if (!beforeQuery.matchQuery(newQuery)) {
+                this.$router.replace({
+                    name: this.$route.name,
+                    query: newQuery.toObject()
+                })
+            }
+        }
     }
 }
 

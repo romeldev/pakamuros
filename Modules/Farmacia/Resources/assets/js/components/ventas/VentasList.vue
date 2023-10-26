@@ -1,7 +1,8 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" filter :crud="$can('Ventas','A')">
+            <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
+                clearable :crud="$can('Ventas', 'A')">
                 <template #body.append>
                     <v-col md="2">
                         <v-autocomplete label="FARMACIA" :items="almacenes" v-model="form.almacenId" hide-details dense
@@ -47,7 +48,7 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch :filters="form">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery :filters="form">
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" />
                     <!-- <v-btn fab x-small outlined color="success" title="Visualizar">
@@ -109,6 +110,8 @@ export default {
         }
     },
     created() {
+        let temp = this.loadQueryFilter(this.form);
+        this.form = temp
         this.getMaestras();
     },
     methods: {
@@ -117,6 +120,10 @@ export default {
         }),
         clearPaciente() {
             this.form.hc = null;
+        },
+        clearForm() {
+            this.form.reset();
+            this.getData();
         },
         handlePaciente(data) {
             this.form.hc = data.NroHistoriaClinica;

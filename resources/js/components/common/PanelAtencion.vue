@@ -7,7 +7,7 @@
 
                         <span class="d-flex">
                             <v-btn icon @click="$emit('click:exit')" title="SALIR" small dark>
-                                <v-icon>mdi-arrow-left-bold-box-outline</v-icon>
+                                <v-icon>mdi-arrow-left-bold</v-icon>
                             </v-btn>
                             <v-chip class="mr-3" color="white" label title="cuenta" small>
                                 <v-icon left>

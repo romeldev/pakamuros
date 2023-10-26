@@ -13,13 +13,15 @@
                             <strong> {{ see_more ? "- Ocultar" : "+ Ver filtros" }}
                             </strong>
                         </v-btn>
+                    </template>
+                    <template>
                         <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
+                        <v-btn v-if="clearable" color="error" @click="$emit('click:clean')" fab x-small title="LIMPIAR FILTROS" outlined>
+                            <v-icon>mdi-broom</v-icon>
+                        </v-btn>
                     </template>
-                    <v-btn v-else color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR">
-                        <v-icon>mdi-magnify</v-icon>
-                    </v-btn>
                 </v-col>
                 <template v-if="crud">
                     <slot name="crud">
@@ -69,6 +71,10 @@ export default {
             default: false,
         },
         crud: {
+            type: Boolean,
+            default: false,
+        },
+        clearable: {
             type: Boolean,
             default: false,
         },

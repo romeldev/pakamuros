@@ -30,6 +30,14 @@ class Form extends BaseForm {
         super.fill(that);
     }
 
+    fillMatch(value){
+        for(let key in this.data()){
+            if (value[key] != null) {
+                this[key] = value[key]
+            }
+        }
+    }
+
     fillInnerJoin(needle) {
         var that = Object.assign({}, this.data());
         var clone = Object.assign({}, needle);
