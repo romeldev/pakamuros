@@ -116,10 +116,11 @@ export default {
         }
     },
     created() {
+        this.pagination.per_page = this.per_page;
+        this.loadQueryFilter(this.pagination);
         if (this.autoSearch) {
             this.getRecords();
         }
-        this.pagination.per_page = this.per_page;
     },
     methods: {
         handlePageChange(page) {

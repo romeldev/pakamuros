@@ -97,7 +97,18 @@ const mixin = {
                     reject(error);
                 });
             });
-        }
+        },
+
+
+        loadQueryFilter(filters, insertByMatch = true, callback) {
+            let query = {...this.$route.query}.formatQuery();
+            if (insertByMatch){
+                filters.fillMatch(query);
+            }else{
+                filters = {...filters, ...query};
+            }
+            if (callback) callback();
+        },
     }
 }
 

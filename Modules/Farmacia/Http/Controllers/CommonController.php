@@ -30,6 +30,7 @@ class CommonController extends Controller
         $meta['financiamientos'] = FuenteFinanciamiento::get();
         $meta['prescriptores'] = [];
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
+        $meta['tiposVenta'] = [];
 
         return response()->json($meta, 200);
     }

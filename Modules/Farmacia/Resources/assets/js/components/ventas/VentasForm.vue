@@ -43,6 +43,11 @@
                         :error-messages="form.errors.get('documento')">
                     </v-autocomplete>
                 </v-col>
+                <v-col cols="3">
+                    <v-select label="TIPO RECETA" hide-details="auto" dense outlined :items="tiposRecetas"
+                        :error-messages="form.errors.get('documento')">
+                    </v-select>
+                </v-col>
                 <!-- <v-col cols="12">
                     <v-select :items="meta['digitos']" dense hide-details="auto" label="Digitos" v-model="form.digitos_id"
                         :error-messages="form.errors.get('digitos_id')" :clearable="!readonly" :readonly="readonly" outlined

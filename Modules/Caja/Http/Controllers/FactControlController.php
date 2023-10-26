@@ -2,6 +2,8 @@
 
 namespace Modules\Caja\Http\Controllers;
 
+use App\Jobs\NuevoComprobante;
+use App\Jobs\NuevoComprobanteFarmacia;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -31,6 +33,12 @@ class FactControlController extends Controller
                 }
                 $item->enviado = 1;
                 $item->save();
+            }else{
+                if ($item->respuesta == 'FARMACIA'){
+                    $job = new NuevoComprobanteFarmacia($item->idComprobantePago);
+                }else{
+                    $job = new NuevoComprobante($item->idComprobantePago);
+                }
             }
         });
         return response()->json("ok");
