@@ -99,8 +99,8 @@ export default {
     }),
     computed: {
         ...mapState({
-            almacenes: state => state.farmacia.config.almacenes,
-            financiamientos: state => state.farmacia.config.financiamientos,
+            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
+            financiamientos: state => state.farmacia.maestras.meta.financiamientos  || [],
         }),
         headersComp() {
             if (this.form.almacenId) {
@@ -116,7 +116,7 @@ export default {
     },
     methods: {
         ...mapActions({
-            getMaestras: "farmacia/config/FETCH_MAESTRAS",
+            getMaestras: "farmacia/maestras/FETCH_MAESTRAS",
         }),
         clearPaciente() {
             this.form.hc = null;
