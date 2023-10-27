@@ -2806,6 +2806,14 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "ID_EgresosConsultaExterna(Epicrisis)",
     color: ""
+  }, {
+    icon: "mdi-file-document",
+    title: "Imprime Formato HIS",
+    to: {
+      name: "externa.reportes.his"
+    },
+    clave: "ID_EgresosConsultaExterna(Epicrisis)",
+    color: ""
   }]
 });
 

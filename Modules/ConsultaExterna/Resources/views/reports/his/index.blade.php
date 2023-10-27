@@ -42,10 +42,14 @@
             </tr>
 
             @include('consultaexterna::reports.his.his0')
-            @include('consultaexterna::reports.his.his1')
-            @include('consultaexterna::reports.his.his2')
-        </thead>
+            <tr><td colspan="28" class="nb">&nbsp;</td></tr>
 
+            @include('consultaexterna::reports.his.his1')
+            <tr><td colspan="28" class="nb">&nbsp;</td></tr>
+
+            @include('consultaexterna::reports.his.his2')
+            <tr><td colspan="28" class="nb">&nbsp;</td></tr>
+        </thead>
         @include('consultaexterna::reports.his.his3')
     </table>
 </body>

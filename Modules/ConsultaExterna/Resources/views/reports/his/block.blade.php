@@ -75,10 +75,10 @@
     <td rowspan="6">{{ $_Edad }}</td>
     <td rowspan="2">{{ $_TipoEdad=='A'? 'A': '' }}</td>
     <td rowspan="3">{{ $_TipoSexo==1? 'M': '' }}</td>
-    <td colspan="2" rowspan="2">PC</td>
+    <td colspan="2" rowspan="2" class="dark">PC</td>
     {{-- <td>13</td> --}}
     <td rowspan="2">{{ $_PC }}</td>
-    <td rowspan="2">PESO</td>
+    <td rowspan="2" class="dark">PESO</td>
     <td rowspan="2">{{ $_Peso  }}</td>
     <td rowspan="2">{{ $_CondicionE==1? 'N': ''  }}</td>
     <td rowspan="2">{{ $_CondicionS==1? 'N': ''  }}</td>
@@ -95,7 +95,7 @@
     <td>{{ $detalle? $detalle->Lab1: '' }}</td>
     <td>{{ $detalle? $detalle->Lab2: '' }}</td>
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
-    <td>{{ $detalle? $detalle->Codigo: '' }}</td>
+    <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
 <tr>
     <?php $detalle = $_detalles->get(1); ?>
@@ -130,7 +130,7 @@
     <td>{{ $detalle? $detalle->Lab1: '' }}</td>
     <td>{{ $detalle? $detalle->Lab2: '' }}</td>
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
-    <td>{{ $detalle? $detalle->Codigo: '' }}</td>
+    <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
 <tr>
     <?php $detalle = $_detalles->get(2); ?>
@@ -145,10 +145,10 @@
     {{-- <td>{{ $_Edad }}</td> --}}
     <td rowspan="2">{{ $_TipoEdad=='M'? 'M': '' }}</td>
     {{-- <td>{{ $_TipoSexo==1? 'M': '' }}</td> --}}
-    <td colspan="2" rowspan="2">Pab</td>
+    <td colspan="2" rowspan="2" class="dark">Pab</td>
     {{-- <td>13</td> --}}
     <td rowspan="2">{{ $_Pab  }}</td>
-    <td rowspan="2">TALLA</td>
+    <td rowspan="2" class="dark">TALLA</td>
     <td rowspan="2">{{ $_Talla  }}</td>
     <td rowspan="2">{{ $_CondicionE==3? 'C': ''  }}</td>
     <td rowspan="2">{{ $_CondicionS==3? 'C': ''  }}</td>
@@ -165,7 +165,7 @@
     <td>{{ $detalle? $detalle->Lab1: '' }}</td>
     <td>{{ $detalle? $detalle->Lab2: '' }}</td>
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
-    <td>{{ $detalle? $detalle->Codigo: '' }}</td>
+    <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
 <tr>
     <?php $detalle = $_detalles->get(3); ?>
@@ -200,7 +200,7 @@
     <td>{{ $detalle? $detalle->Lab1: '' }}</td>
     <td>{{ $detalle? $detalle->Lab2: '' }}</td>
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
-    <td>{{ $detalle? $detalle->Codigo: '' }}</td>
+    <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
 <tr>
     <?php $detalle = $_detalles->get(4); ?>
@@ -215,10 +215,10 @@
     {{-- <td>{{ $_Edad }}</td> --}}
     <td rowspan="2">{{ $_TipoEdad=='D'? 'D': '' }}</td>
     {{-- <td>{{ $_TipoSexo==2? 'F': '' }}</td> --}}
-    <td colspan="2" rowspan="2">P_Pa</td>
+    <td colspan="2" rowspan="2" class="dark">P_Pa</td>
     {{-- <td>13</td> --}}
     <td rowspan="2">{{ $_P_Pa  }}</td>
-    <td rowspan="2">Hb</td>
+    <td rowspan="2" class="dark">Hb</td>
     <td rowspan="2">{{ $_Hb }}</td>
     <td rowspan="2">{{ $_CondicionE==2? 'R': '' }}</td>
     <td rowspan="2">{{ $_CondicionS==2? 'R': '' }}</td>
@@ -235,7 +235,7 @@
     <td>{{ $detalle? $detalle->Lab1: '' }}</td>
     <td>{{ $detalle? $detalle->Lab2: '' }}</td>
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
-    <td>{{ $detalle? $detalle->Codigo: '' }}</td>
+    <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
 <tr>
     <?php $detalle = $_detalles->get(5); ?>
@@ -270,7 +270,7 @@
     <td>{{ $detalle? $detalle->Lab1: '' }}</td>
     <td>{{ $detalle? $detalle->Lab2: '' }}</td>
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
-    <td>{{ $detalle? $detalle->Codigo: '' }}</td>
+    <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
 </tr>
 
 <tr>

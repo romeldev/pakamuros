@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -219,10 +220,15 @@ class AtencionController extends Controller
 
     public function reporteHis(Request $request)
     {
+        $incluyeCpt = false;
+        $turno = $request->Turno=='M'? 'MAÑANA': 'TARDE';
         $IdServicio = $request->IdServicio;
         $IdMedico = $request->IdMedico; // Empleado: 1963
 
-        $fecha = Carbon::create($request->Fecha);
+        $fechaInicio = Carbon::create($request->FechaInicio);
+        $fechaFin = Carbon::create($request->FechaFin);
+
+        // dd($fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i'));
 
         $params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
 
@@ -231,8 +237,10 @@ class AtencionController extends Controller
         $medico = Medico::find($IdMedico);
 
         $query = Atencion::where('IdServicioIngreso', $IdServicio)
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+            ->whereNotNull('FechaEgreso')
             ->where('IdMedicoIngreso', $IdMedico)
-            // ->whereDate('FechaIngreso', $fecha->format('d-m-Y'))
+            ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
             ->with([
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'AtencionDiagnosticos.Diagnostico',
@@ -241,15 +249,9 @@ class AtencionController extends Controller
             ])
             ;
 
-
-        if($request->BuscarPor=='FechaAtencion'){
-            $query->whereDate('FechaIngreso', $fecha->format('d-m-Y'));
-        }
-
         $atenciones = $query->get();
 
-
-        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'fecha'));
+        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt'));
 
         if($request->format=='html') {
             return $view;

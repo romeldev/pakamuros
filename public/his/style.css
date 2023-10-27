@@ -55,15 +55,10 @@ td.text-right {
     white-space: nowrap; /* Esto evita que el texto se divida en múltiples líneas */
 }
 
-
-/* .tbl-unbreaker {
-    page-break-inside: avoid !important;
+.dark {
+    background-color: #DDDDDD;
 }
 
-.tbl-breaker {
-    page-break-inside: auto !important;
+.bold {
+    font-weight: bold !important;
 }
-
-.page-break {
-    page-break-before: always !important;
-} */

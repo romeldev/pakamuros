@@ -7,7 +7,7 @@
     @php
         $paciente = $atencion->Paciente;
 
-        $Dia = $fecha->format('d');
+        $Dia = $atencion->FechaIngreso->format('d');
         $puerpera = '';
         $Gestante = '';
         $Financiamiento = $atencion->IdFormaPago;
@@ -67,37 +67,40 @@
             $counter++;
         }
 
-        foreach ($atencion->RecetasDetallesServ as $key => $detalleServ) {
-            $item = (object) [
-                'Orden' => $counter,
-                'Descripcion' => $detalleServ->Item->Nombre,
-                'TipoP' => '',
-                'TipoD' => '',
-                'TipoR' => '',
-                'Lab1' => '',
-                'Lab2' => '',
-                'Lab3' => '',
-                'Codigo' => $detalleServ->Item->Codigo,
-            ];
-            $detalles->push($item);
-            $counter++;
+        if($incluyeCpt) {
+            foreach ($atencion->RecetasDetallesServ as $key => $detalleServ) {
+                $item = (object) [
+                    'Orden' => $counter,
+                    'Descripcion' => $detalleServ->Item->Nombre,
+                    'TipoP' => '',
+                    'TipoD' => '',
+                    'TipoR' => '',
+                    'Lab1' => '',
+                    'Lab2' => '',
+                    'Lab3' => '',
+                    'Codigo' => $detalleServ->Item->Codigo,
+                ];
+                $detalles->push($item);
+                $counter++;
+            }
+    
+            foreach ($atencion->RecetasDetallesServ as $key => $detalleServ) {
+                $item = (object) [
+                    'Orden' => $counter,
+                    'Descripcion' => $detalleServ->Item->Nombre,
+                    'TipoP' => '',
+                    'TipoD' => '',
+                    'TipoR' => '',
+                    'Lab1' => '',
+                    'Lab2' => '',
+                    'Lab3' => '',
+                    'Codigo' => $detalleServ->Item->Codigo,
+                ];
+                $detalles->push($item);
+                $counter++;
+            }
         }
 
-        foreach ($atencion->RecetasDetallesServ as $key => $detalleServ) {
-            $item = (object) [
-                'Orden' => $counter,
-                'Descripcion' => $detalleServ->Item->Nombre,
-                'TipoP' => '',
-                'TipoD' => '',
-                'TipoR' => '',
-                'Lab1' => '',
-                'Lab2' => '',
-                'Lab3' => '',
-                'Codigo' => $detalleServ->Item->Codigo,
-            ];
-            $detalles->push($item);
-            $counter++;
-        }
 
         $descripLimit = 50;
 
