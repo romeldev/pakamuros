@@ -134,8 +134,12 @@ export default {
             if (event) {
                 let original = this.form.file.name;
                 let extension = original.split(".").pop();
-                event = event.replace(/[^a-zA-Z0-9]/g, "");
-                this.form.fileName = `${event}.${extension}`;
+                //check if event ends with extension
+                if (!event.endsWith(`.${extension}`)) {
+                    event = `${event}.${extension}`;
+                }
+                event = event.replace(/[^a-zA-Z0-9.]/g, "");
+                this.form.fileName = event;
             }
         },
         tieneReceta() {
