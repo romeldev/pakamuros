@@ -67,7 +67,11 @@ export default {
     data: () => ({
         loading: false,
         records: [],
-        pagination: { per_page: 15, current_page: 1 },
+        pagination: {
+            per_page: 15,
+            current_page: 1,
+            page: 1,
+        },
         pagesOpts: [
             { text: 6, value: 6 },
             { text: 9, value: 9 },
@@ -122,10 +126,9 @@ export default {
     },
     created() {
         this.pagination.per_page = this.per_page;
-        let temp = this.loadQueryFilter(this.pagination);
-        console.log(temp);
+        this.pagination = this.loadQueryFilter(this.pagination);
         if (this.autoSearch) {
-            this.getRecords();
+            this.getRecords(false);
         }
     },
     methods: {

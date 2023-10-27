@@ -201,7 +201,7 @@ Object.defineProperty(String.prototype, 'tryToNumber', {
     value: function () {
         let that = this;
         if (that == '') return '';
-        if(that == null || that == undefined) return null;
+        if (that == null || that == undefined) return null;
         number = Number(that);
         if (isNaN(number)) return this.toString();
         return number;
@@ -224,12 +224,15 @@ Object.defineProperty(String.prototype, 'tryToNumber', {
  */
 Object.defineProperty(Object.prototype, 'fillMatch', {
     value: function (value) {
-        // let that = this;
+        let that = { ...this };
         for (let key in this) {
-            if (value[key] != null) {
-                this[key] = value[key];
+            if (this.hasOwnProperty(key)
+                && value.hasOwnProperty(key)
+                && value[key] !== undefined
+                && value[key] !== null) {
+                that[key] = value[key];
             }
         }
-        return this;
+        return that;
     }
 })
