@@ -52,20 +52,20 @@
                             <v-icon right dark> mdi-arrow-down-drop-circle-outline </v-icon>
                         </v-btn>
                     </template>
-                    <v-list>
+                    <v-list class="py-0">
                         <v-menu top offset-x v-for="(grupo, i) in ReportGroups" :key="i" v-if="$canReportGroup(grupo.clave)"
                             open-on-hover>
                             <template v-slot:activator="{ on, attrs }">
-                                <v-list-item v-bind="attrs" v-on="on">
+                                <v-list-item v-bind="attrs" v-on="on" link>
                                     <v-list-item-title>
                                         <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>
                                         {{ grupo.title }}
                                     </v-list-item-title>
                                 </v-list-item>
                             </template>
-                            <v-list dense>
-                                <v-list-item v-for="(item, j) in grupo.items" :key="j" :to="item.to"
-                                    @click="showReports = false" router exact v-if="canReportItem(item.clave)" class="ml-3">
+                            <v-list dense class="py-0">
+                                <v-list-item v-for="(item, j) in grupo.items" :key="j" :to="item.to" link
+                                    @click="showReports = false" router exact v-if="canReportItem(item.clave)" >
                                     <v-list-item-action>
                                         <v-icon>{{ item.icon }}</v-icon>
                                     </v-list-item-action>

@@ -26,6 +26,7 @@ use App\Models\TipoSexo;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
 use App\SIGH\Models\Common\FarmAlmacen;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\DepartamentoHospital;
@@ -63,6 +64,9 @@ class CommonController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
+
+    
 
 
 
