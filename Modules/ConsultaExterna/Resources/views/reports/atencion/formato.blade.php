@@ -21,7 +21,7 @@
         <tr>
             <td width="20%"><strong>FECHA:</strong> {{ $atencion->FechaIngreso->format('d/m/Y') }}</td>
             <td width="20%"><strong>HORA ATENCION:</strong> {{ $atencion->HoraIngreso }}</td>
-            <td width="20%"><strong>N°HC:</strong> {{ $atencion->NroHistoriaClinica }}</td>
+            <td width="20%"><strong>N°HC:</strong> {{ $atencion->paciente->NroHistoriaClinica }}</td>
             <td width="40%">
                 <svg viewBox="0 0 230 20" preserveAspectRatio="none">
                     <rect id="check" x="25" y="1" width="20" height="15" stroke="black" fill="withe" />
