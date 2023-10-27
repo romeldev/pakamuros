@@ -69,4 +69,7 @@ Route::group(['prefix' => 'externa'], function () {
         ->parameters(['citas' => 'cita']);
 
     Route::get('citas/buscar/citas', 'CitaController@buscar');
+
+    Route::apiResource('atenciones-maternas', 'AtencionMaternaController')->only(['show', 'store', 'update', 'destroy'])
+        ->parameters(['atenciones-maternas' => 'atencionMaterna']);
 });
