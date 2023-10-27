@@ -17,11 +17,12 @@ DB::listen(function($e){
     echo($e->sql);
 });*/
 
-Route::post('/printserver/print','PrintServerController@print');
 
 Route::get('/consulta-reniec', 'CommonController@consultaReniecApiExt');
 
 Route::middleware(['auth:sanctum'])->group(function () {
+    Route::post('/printserver/print','PrintServerController@print');
+
     Route::group(['namespace' => 'Laboratorio'], function () {
         Route::group(['prefix' => 'laboratorio'], function () {
             Route::post('orden', 'OrdenLaboratorioController@index');

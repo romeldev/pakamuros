@@ -27,15 +27,15 @@ function failedJob($job, $exception)
     return DB::table('failed_jobs')->insert($data);
 }
 
-function watermark($input, $output, $watermark, $alpha=0.5, $possition='F')
+function watermark($input, $output, $watermark, $alpha = 0.5, $possition = 'F')
 {
     $bin = base_path('bin//helper//helper');
 
-    $comando = "{$bin} -a=watermark -i=$input -o=$output -w=".'"'.$watermark.'"'." --alpha=$alpha --possition=$possition";
+    $comando = "{$bin} -a=watermark -i=$input -o=$output -w=" . '"' . $watermark . '"' . " --alpha=$alpha --possition=$possition";
 
     exec($comando, $salida, $resultado);
 
-    $res = $resultado===0 && isset($salida[0])? json_decode($salida[0]): null;
+    $res = $resultado === 0 && isset($salida[0]) ? json_decode($salida[0]) : null;
 
     return $res;
 }
@@ -48,7 +48,7 @@ function zipped($input, $output, $password)
 
     exec($comando, $salida, $resultado);
 
-    $res = $resultado===0 && isset($salida[0])? json_decode($salida[0]): null;
+    $res = $resultado === 0 && isset($salida[0]) ? json_decode($salida[0]) : null;
 
     return $res;
 }
@@ -346,6 +346,23 @@ if (!function_exists('likeCondition')) {
         $patron = str_replace('%', '.*?', $condition);
         $expresion_regular = "/^$patron$/i";
         return preg_match($expresion_regular, $text);
+    }
+}
+
+if (!function_exists('getUserAgent')) {
+    function getUserAgent()
+    {
+        if (auth()->check()) {
+            return auth()->user()->IdEmpleado . '|' . removeAccents( auth()->user()->FullName);
+        }
+        return request()->header('X-User-Agent') ?? (request()->header('x-user-agent') ?? request()->header('User-Agent'));
+    }
+}
+
+if (!function_exists('removeAccents')) {
+    function removeAccents(String $string)
+    {
+        return iconv('UTF-8', 'ASCII//TRANSLIT', $string);
     }
 }
 

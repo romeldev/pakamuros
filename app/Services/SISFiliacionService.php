@@ -49,7 +49,7 @@ class SISFiliacionService {
         // dd($fetchService, $data);
 
         $response = Http::withHeaders([
-            'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
+            'User-Agent' => getUserAgent(),
         ])->post($fetchService, [
             'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
             'method' => 'POST',
@@ -122,7 +122,7 @@ class SISFiliacionService {
             $fetchService = config('sis.bridge');
 
             $response = Http::withHeaders([
-                'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
+                'User-Agent' => getUserAgent(),
             ])->post($fetchService, [
                 'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
                 'method' => 'POST',
@@ -130,7 +130,6 @@ class SISFiliacionService {
                 'headers' => [
                     'content-type' => 'text/xml; charset=utf-8',
                     "SOAPAction" => "http://sis.gob.pe/GetSession",
-                    'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent')
                 ]
             ]);
 

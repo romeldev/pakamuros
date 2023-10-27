@@ -91,15 +91,14 @@ class SisFiliacion extends Model
         $fetchService = config('app.fetch_bridge');
 
         $response = Http::withHeaders([
-            'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
+            'User-Agent' => getUserAgent(),
         ])->post($fetchService, [
             'url' => 'http://app.sis.gob.pe/edi/sisws.asmx',
             'method' => 'POST',
             'body' => $xml,
             'headers' => [
                 'content-type' => 'text/xml; charset=utf-8',
-                "SOAPAction" => "http://www.sis.gob.pe/BuscarAseguradosDocIdent",
-                'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
+                "SOAPAction" => "http://www.sis.gob.pe/BuscarAseguradosDocIdent"
             ]
         ]);
 
@@ -186,7 +185,7 @@ class SisFiliacion extends Model
 
         try {
             $response = Http::withHeaders([
-                'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
+                'User-Agent' => getUserAgent(),
             ])->post($fetchService, [
                 'url' => 'http://app.sis.gob.pe/edi/RecepcionTrama.asmx',
                 'method' => 'POST',
@@ -194,7 +193,6 @@ class SisFiliacion extends Model
                 'headers' => [
                     'content-type' => 'text/xml; charset=utf-8',
                     "SOAPAction" => "http://www.sis.gob.pe/BuscarAsegurados",
-                    'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent'),
                 ]
             ]);
 

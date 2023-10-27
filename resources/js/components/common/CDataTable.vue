@@ -11,8 +11,9 @@
             </v-data-table>
         </v-col>
         <v-col cols="2">
-            <v-select v-model="pagination.per_page" :items="pagesOpts"  class="rm-inputline" dense hide-details :disabled="loading"
-                style="width: 8rem !important" label="Items/Pagina" @change="handlePageSizeChange"></v-select>
+            <v-select v-model="pagination.per_page" :items="pagesOpts" class="rm-inputline" dense hide-details
+                :disabled="loading" style="width: 8rem !important" label="Items/Pagina"
+                @change="handlePageSizeChange"></v-select>
         </v-col>
         <v-col cols="10">
             <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="5"
@@ -58,11 +59,19 @@ export default {
             type: Number,
             default: 15,
         },
+        saveQuery: {
+            type: Boolean,
+            default: false,
+        }
     },
     data: () => ({
         loading: false,
         records: [],
-        pagination: { per_page: 15 },
+        pagination: {
+            per_page: 15,
+            current_page: 1,
+            page: 1,
+        },
         pagesOpts: [
             { text: 6, value: 6 },
             { text: 9, value: 9 },
@@ -116,32 +125,37 @@ export default {
         }
     },
     created() {
-        if (this.autoSearch) {
-            this.getRecords();
-        }
         this.pagination.per_page = this.per_page;
+        this.pagination = this.loadQueryFilter(this.pagination);
+        if (this.autoSearch) {
+            this.getRecords(false);
+        }
     },
     methods: {
         handlePageChange(page) {
             this.pagination.page = page;
             this.pagination.current_page = page;
-            this.getRecords();
+            this.getRecords(false);
         },
         handlePageSizeChange(size) {
             this.pagination.per_page = size;
             this.pagination.current_page = 1;
             this.getRecords();
         },
-        getRecords() {
+        getRecords(resetPage = true) {
+            if (resetPage) this.pagination.current_page = 1;
             this.loading = true;
             let apiResource = this.apiResource;
+            if (this.saveQuery) this.saveQueryFilter(this.filtersComp);
+            let params = this.filtersComp.depureEmpty();
             axios
                 .get(apiResource, {
-                    params: this.filtersComp,
+                    params: params,
                 })
                 .then(({ data }) => {
                     this.records = data.data;
                     if (data.hasOwnProperty('meta')) {
+                        delete data.meta.path;
                         this.pagination = data.meta;
                         this.pagination.per_page = parseInt(data.meta.per_page);
                     } else {
@@ -149,7 +163,7 @@ export default {
                             current_page: data.current_page,
                             from: data.from,
                             last_page: data.last_page,
-                            path: data.path,
+                            // path: data.path,
                             per_page: parseInt(data.per_page),
                             to: data.to,
                             total: data.total,
