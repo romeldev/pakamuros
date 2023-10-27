@@ -1,16 +1,233 @@
 <template>
-  <ReporteHis/>
+    <v-card width="500" class="mx-auto mt-5" outlined>
+      <v-card-title>
+        Imprime Formato HIS
+        <v-spacer></v-spacer>
+      </v-card-title>
+
+      <v-card-text>
+        <v-row class="mt-1">
+          <!-- IdMedico -->
+          <v-col cols="12">
+            <v-autocomplete
+              outlined
+              dense
+              :items="meta.medicos"
+              v-model="form.IdMedico"
+              label="Médico"
+              hide-details="auto"
+              :error="form.errors.has('IdMedico')"
+              :error-messages="form.errors.get('IdMedico')"
+              :loading="loadingMeta"
+            ></v-autocomplete>
+          </v-col>
+          <!-- IdServicio -->
+          <v-col cols="12">
+            <v-autocomplete
+              outlined
+              dense
+              :items="meta.servicios"
+              v-model="form.IdServicio"
+              label="Servicio CE"
+              hide-details="auto"
+              :error="form.errors.has('IdServicio')"
+              :error-messages="form.errors.get('IdServicio')"
+              :loading="loadingMeta"
+            ></v-autocomplete>
+          </v-col>
+          <!-- Turno -->
+          <v-col cols="12">
+            <v-select
+              outlined
+              dense
+              :items="turnos"
+              v-model="form.Turno"
+              label="Turno"
+              hide-details="auto"
+              :error="form.errors.has('Turno')"
+              :error-messages="form.errors.get('Turno')"
+              @change="changeTurno()"
+            ></v-select>
+          </v-col>
+          <!-- Fecha -->
+          <v-col cols="12" md="6">
+            <v-text-field
+              outlined
+              dense
+              type="datetime-local"
+              v-model="form.FechaInicio"
+              label="Fecha"
+              hide-details="auto"
+              :error="form.errors.has('FechaInicio')"
+              :error-messages="form.errors.get('FechaInicio')"
+            ></v-text-field>
+          </v-col>
+          <v-col cols="12" md="6">
+            <v-text-field
+              outlined
+              dense
+              type="datetime-local"
+              v-model="form.FechaFin"
+              label="Inicio"
+              hide-details="auto"
+              :error="form.errors.has('FechaFin')"
+              :error-messages="form.errors.get('FechaFin')"
+            ></v-text-field>
+          </v-col>
+        </v-row>
+      </v-card-text>
+    
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn class="primary" @click="generateReport()">GENERAR</v-btn>
+      </v-card-actions>
+    </v-card>
 </template>
 
 <script>
-import ReporteHis from './ReporteHis.vue';
+import { mapState } from "vuex";
 export default {
-  components: {
-    ReporteHis
-  }
-}
+  data() {
+    return {
+      filtros: [
+        { text: "Fecha Atención", value: "FechaAtencion" },
+        { text: "Fecha Cita", value: "FechaCita" },
+        { text: "Mes de Atención", value: "MesAtencion" },
+      ],
+
+      turnos: [
+        { text: "Mañana", value: "M" },
+        { text: "Tarde", value: "T" },
+      ],
+
+      form: new Form({
+        IdMedico: null,
+        IdServicio: null,
+        Turno: null,
+        FechaInicio: this.$moment().format("YYYY-MM-DD 07:30"),
+        FechaFin: this.$moment().format("YYYY-MM-DD 13:59"),
+      }),
+
+      meta: {
+        servicios: [],
+        servicios: [],
+      },
+      loadingMeta: false,
+      loadedMeta: false,
+    };
+  },
+
+  computed: {
+    ...mapState({
+      printers: (state) => state.printer.printers,
+      connections: (state) => state.printer.connections,
+    }),
+  },
+
+  mounted() {
+    this.getMeta();
+    this.autoSelectMedico();
+    this.autoSelectTurno();
+  },
+
+  methods: {
+    autoSelectMedico() {
+      const IdMedico = this.$user().medico?.IdMedico
+      if(IdMedico) {
+        this.form.IdMedico = IdMedico
+      }
+    },
+
+    autoSelectTurno() {
+      // establecer el turno en mañana o tarde dependiendo de la hora actual
+      const hora = this.$moment().format("HH:mm");
+      if (hora >= "07:30" && hora <= "13:59") {
+        this.form.Turno = "M";
+      } else {
+        this.form.Turno = "T";
+      }
+    },
+
+    changeTurno() {
+      if (this.form.Turno == "M") {
+        this.form.FechaInicio = this.$moment().format("YYYY-MM-DD 07:30");
+        this.form.FechaFin = this.$moment().format("YYYY-MM-DD 13:59");
+      } else {
+        this.form.FechaInicio = this.$moment().format("YYYY-MM-DD 14:00");
+        this.form.FechaFin = this.$moment().format("YYYY-MM-DD 23:59");
+      }
+    },
+
+    validateForm() {
+
+      console.log(this.form.data())
+      this.form.errors.clear();
+      if (this.form.IdMedico == null) {
+        this.form.errors.set("IdMedico", "Seleccione un médico");
+      }
+      if (this.form.IdServicio == null) {
+        this.form.errors.set("IdServicio", "Seleccione un servicio");
+      }
+      if (this.form.Turno == null) {
+        this.form.errors.set("Turno", "Seleccione un turno");
+      }
+      if (this.form.FechaInicio == null || this.form.FechaInicio == "") {
+        this.form.errors.set("FechaInicio", "Seleccione la fecha inicial");
+      }
+      if (this.form.FechaFin == null || this.form.FechaFin == "") {
+        this.form.errors.set("FechaFin", "Seleccione la fecha final");
+      }
+      return this.form.errors.any()==false;
+    },
+
+    generateReport() {
+      if(this.validateForm() == false) return;
+
+      const params = [
+        `IdMedico=${this.form.IdMedico}`,
+        `IdServicio=${this.form.IdServicio}`,
+        `Turno=${this.form.Turno}`,
+        `FechaFin=${this.form.FechaFin}`,
+        `FechaInicio=${this.form.FechaInicio}`,
+      ].join("&");
+
+      window.open(`/externa/atenciones/reporte/his?${params}`, "_blank");
+    },
+
+    onChangeBuscarPor() {
+      if (this.form.BuscarPor == "MesAtencion") {
+        if (this.form.Fecha == null) {
+          this.form.Fecha = this.$moment().format("YYYY-MM");
+        } else {
+          this.form.Fecha = this.$moment(this.form.Fecha).format("YYYY-MM");
+        }
+      } else {
+        if (this.form.Fecha == null) {
+          this.form.Fecha = this.$moment().format("YYYY-MM-DD");
+        } else {
+          this.form.Fecha = this.$moment(this.form.Fecha).format("YYYY-MM-DD");
+        }
+      }
+    },
+
+    async getMeta() {
+      try {
+        this.loadingMeta = true;
+        const params = {
+          service: "getMetaReporteHis",
+        };
+        const { data } = await this.form.get("/externa/common", { params });
+        this.meta = data;
+        this.loadedMeta = true;
+      } catch (error) {
+        this.$toast("error", error.message);
+      } finally {
+        this.loadingMeta = false;
+      }
+    },
+  },
+};
 </script>
 
 <style>
-
 </style>

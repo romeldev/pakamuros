@@ -19,7 +19,7 @@ export default {
             to: {
                 name: "externa.reportes.his",
             },
-            clave: "ID_EgresosConsultaExterna(Epicrisis)",
+            clave: "ID_ImprimeFormatoHIS",
             color: "",
         },
     ],

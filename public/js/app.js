@@ -18039,75 +18039,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue":
-/*!***********************************************************************************!*\
-  !*** ./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue ***!
-  \***********************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _ReporteHis_vue_vue_type_template_id_1708f500___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ReporteHis.vue?vue&type=template&id=1708f500& */ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue?vue&type=template&id=1708f500&");
-/* harmony import */ var _ReporteHis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ReporteHis.vue?vue&type=script&lang=js& */ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _ReporteHis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _ReporteHis_vue_vue_type_template_id_1708f500___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _ReporteHis_vue_vue_type_template_id_1708f500___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue?vue&type=script&lang=js&":
-/*!************************************************************************************************************!*\
-  !*** ./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue?vue&type=script&lang=js& ***!
-  \************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteHis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ReporteHis.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteHis_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue?vue&type=template&id=1708f500&":
-/*!******************************************************************************************************************!*\
-  !*** ./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue?vue&type=template&id=1708f500& ***!
-  \******************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteHis_vue_vue_type_template_id_1708f500___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ReporteHis.vue?vue&type=template&id=1708f500& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue?vue&type=template&id=1708f500&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteHis_vue_vue_type_template_id_1708f500___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ReporteHis_vue_vue_type_template_id_1708f500___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
 /***/ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue":
 /*!****************************************************************************!*\
   !*** ./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue ***!
@@ -61724,10 +61655,10 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue?vue&type=script&lang=js&":
-/*!********************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue?vue&type=script&lang=js& ***!
-  \********************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=script&lang=js&":
+/*!*************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -61775,8 +61706,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         servicios: []
       }, "servicios", []),
       loadingMeta: false,
-      loadedMeta: false,
-      dialog: true
+      loadedMeta: false
     };
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
@@ -61789,14 +61719,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   })),
   mounted: function mounted() {
     this.getMeta();
-    this.open();
+    this.autoSelectMedico();
+    this.autoSelectTurno();
   },
   methods: {
-    open: function open() {
-      this.dialog = true;
+    autoSelectMedico: function autoSelectMedico() {
+      var _this$$user$medico;
+      var IdMedico = (_this$$user$medico = this.$user().medico) === null || _this$$user$medico === void 0 ? void 0 : _this$$user$medico.IdMedico;
+      if (IdMedico) {
+        this.form.IdMedico = IdMedico;
+      }
     },
-    close: function close() {
-      this.dialog = false;
+    autoSelectTurno: function autoSelectTurno() {
+      // establecer el turno en mañana o tarde dependiendo de la hora actual
+      var hora = this.$moment().format("HH:mm");
+      if (hora >= "07:30" && hora <= "13:59") {
+        this.form.Turno = "M";
+      } else {
+        this.form.Turno = "T";
+      }
     },
     changeTurno: function changeTurno() {
       if (this.form.Turno == "M") {
@@ -61885,25 +61826,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee, null, [[0, 11, 14, 17]]);
       }))();
     }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=script&lang=js&":
-/*!*************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=script&lang=js& ***!
-  \*************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _ReporteHis_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ReporteHis.vue */ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue");
-
-/* harmony default export */ __webpack_exports__["default"] = ({
-  components: {
-    ReporteHis: _ReporteHis_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
   }
 });
 
@@ -138586,10 +138508,10 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue?vue&type=template&id=1708f500&":
-/*!******************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/ReporteHis.vue?vue&type=template&id=1708f500& ***!
-  \******************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a&":
+/*!***********************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a& ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -138600,30 +138522,13 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("v-dialog", {
+  return _c("v-card", {
+    staticClass: "mx-auto mt-5",
     attrs: {
-      scrollable: "",
       width: "500",
-      persistent: "",
-      fullscreen: _vm.$vuetify.breakpoint.smAndDown
-    },
-    model: {
-      value: _vm.dialog,
-      callback: function callback($$v) {
-        _vm.dialog = $$v;
-      },
-      expression: "dialog"
+      outlined: ""
     }
-  }, [_c("v-card", [_c("v-card-title", [_vm._v("\n      Imprime Formato HIS\n      "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      icon: ""
-    },
-    on: {
-      click: function click($event) {
-        return _vm.close();
-      }
-    }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+  }, [_c("v-card-title", [_vm._v("\n    Imprime Formato HIS\n    "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", {
     staticClass: "mt-1"
   }, [_c("v-col", {
     attrs: {
@@ -138746,29 +138651,7 @@ var render = function render() {
         return _vm.generateReport();
       }
     }
-  }, [_vm._v("GENERAR")])], 1)], 1)], 1);
-};
-var staticRenderFns = [];
-render._withStripped = true;
-
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a&":
-/*!***********************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue?vue&type=template&id=b891073a& ***!
-  \***********************************************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function render() {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("ReporteHis");
+  }, [_vm._v("GENERAR")])], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

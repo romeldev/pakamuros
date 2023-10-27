@@ -991,7 +991,9 @@ var render = function render() {
         }, [_vm._v(" mdi-arrow-down-drop-circle-outline ")])], 1)];
       }
     }])
-  }, [_vm._v(" "), _c("v-list", _vm._l(_vm.ReportGroups, function (grupo, i) {
+  }, [_vm._v(" "), _c("v-list", {
+    staticClass: "py-0"
+  }, _vm._l(_vm.ReportGroups, function (grupo, i) {
     return _vm.$canReportGroup(grupo.clave) ? _c("v-menu", {
       key: i,
       attrs: {
@@ -1004,7 +1006,11 @@ var render = function render() {
         fn: function fn(_ref3) {
           var on = _ref3.on,
             attrs = _ref3.attrs;
-          return [_c("v-list-item", _vm._g(_vm._b({}, "v-list-item", attrs, false), on), [_c("v-list-item-title", [_c("v-icon", {
+          return [_c("v-list-item", _vm._g(_vm._b({
+            attrs: {
+              link: ""
+            }
+          }, "v-list-item", attrs, false), on), [_c("v-list-item-title", [_c("v-icon", {
             attrs: {
               light: "",
               color: grupo.color
@@ -1013,15 +1019,16 @@ var render = function render() {
         }
       }], null, true)
     }, [_vm._v(" "), _c("v-list", {
+      staticClass: "py-0",
       attrs: {
         dense: ""
       }
     }, _vm._l(grupo.items, function (item, j) {
       return _vm.canReportItem(item.clave) ? _c("v-list-item", {
         key: j,
-        staticClass: "ml-3",
         attrs: {
           to: item.to,
+          link: "",
           router: "",
           exact: ""
         },
@@ -2812,7 +2819,7 @@ __webpack_require__.r(__webpack_exports__);
     to: {
       name: "externa.reportes.his"
     },
-    clave: "ID_EgresosConsultaExterna(Epicrisis)",
+    clave: "ID_ImprimeFormatoHIS",
     color: ""
   }]
 });
