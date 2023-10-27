@@ -48,7 +48,8 @@
             </td>
         </tr>
         <tr>
-            <td colspan="4"><strong>NOMBRE Y APELLIDOS DEL PACIENTE:</strong>
+            <td><strong>N°CUENTA:</strong> {{ $atencion->IdCuentaAtencion }}</td>
+            <td colspan="3"><strong>NOMBRE Y APELLIDOS DEL PACIENTE:</strong>
                 {{ $atencion->paciente->ApellidosNombres }}
             </td>
 
