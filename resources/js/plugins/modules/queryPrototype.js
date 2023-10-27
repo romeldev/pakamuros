@@ -236,3 +236,27 @@ Object.defineProperty(Object.prototype, 'fillMatch', {
         return that;
     }
 })
+
+/**
+ * Elimina las propiedades del objeto actual que son undefined, null o una cadena vacía.
+ * Si se pasa el modo estricto como true, también elimina las propiedades que son arrays vacíos.
+ *
+ * @param {boolean} strict - Indica si se debe eliminar también las propiedades que son arrays vacíos.
+ * @returns {Object} - Devuelve un nuevo objeto sin las propiedades vacías.
+ */
+Object.defineProperty(Object.prototype, 'depureEmpty', {
+    value: function (strict) {
+        let that = { ...this };
+        for (let key in this) {
+            if (!this.hasOwnProperty(key)) continue;
+            if (this[key] === undefined
+                || this[key] === null
+                || this[key] === ''
+                || (strict ? Array.isArray(this[key]) && this[key].length == 0 : false)
+            ) {
+                delete that[key];
+            }
+        }
+        return that;
+    }
+});

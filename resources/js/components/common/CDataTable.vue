@@ -147,9 +147,10 @@ export default {
             this.loading = true;
             let apiResource = this.apiResource;
             if (this.saveQuery) this.saveQueryFilter(this.filtersComp);
+            let params = this.filtersComp.depureEmpty();
             axios
                 .get(apiResource, {
-                    params: this.filtersComp,
+                    params: params,
                 })
                 .then(({ data }) => {
                     this.records = data.data;
