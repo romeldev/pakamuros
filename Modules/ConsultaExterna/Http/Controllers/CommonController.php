@@ -3,9 +3,12 @@
 namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\Models\Configuracion\SubclasificacionDiagnostico;
+use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use App\SIGH\Models\Maestra\Especialidad;
+use App\SIGH\Models\Maestra\TipoServicio;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -28,6 +31,7 @@ class CommonController extends Controller
         //dd($records->toArray());
     }
 
+
     public function index(Request $request)
     {
         $func = $request->service;
@@ -36,6 +40,37 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    private function getMetaReporteHis(Request $request)
+    {
+        $servicios = Servicio::where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
+        ->withoutAccents('Nombre')
+        ->orderBy('Servicios.Nombre')
+        ->get();
+
+        $empleados = Empleado::has('Medico')->where('esActivo', true)
+        ->orderBy('ApellidoPaterno')
+        ->orderBy('ApellidoMaterno')
+        ->orderBy('Nombres')
+        ->get();
+
+        $data['medicos'] = $empleados->map(function($empleado){
+            return [
+                'IdEmpleado' => $empleado->IdEmpleado,
+                'text' => $empleado->ApellidosNombres,
+                'value' => $empleado->Medico->IdMedico
+            ];
+        });
+
+        $data['servicios'] = $servicios->map(function($servicio){
+            return [
+                'value' => $servicio->IdServicio,
+                'text' => $servicio->Nombre,
+            ];
+        });
+
+        return response()->json($data);
     }
 
     public function getProgramaciones($request)

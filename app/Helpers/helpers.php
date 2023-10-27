@@ -365,3 +365,10 @@ if (!function_exists('removeAccents')) {
         return iconv('UTF-8', 'ASCII//TRANSLIT', $string);
     }
 }
+
+function strLimit($text, $limit=null, $completeWith='')
+{
+    if($limit){
+        return strlen($text) > $limit ? substr($text, 0, $limit) . $completeWith : $text;
+    }
+}
