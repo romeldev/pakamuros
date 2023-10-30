@@ -8,6 +8,7 @@ use Barryvdh\DomPDF\Facade as PDF;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\GestionCajaProductosView;
 use Mpdf\HTMLParserMode;
 use Mpdf\Mpdf;
@@ -211,15 +212,23 @@ class ReporteCajaController extends Controller
             "Turno" => $resultado[0]->DescripcionTurno,
         );
 
-        $productos = GestionCajaProductosView::
-        where('IdGestionCaja', $idCajaGestion)
+        $productos = GestionCajaProductosView::where('IdGestionCaja', $idCajaGestion)
+            ->with('comprobante.datoAdicional')
             ->where('IdEstadoComprobante', 4)
             ->groupBy('Codigo', 'NombreProducto', 'Cantidad', 'PrecioUnitario', 'TipoOrigen','Exoneraciones')
             ->select('Codigo', 'NombreProducto', DB::raw('sum(cantidad) as Cantidad'), 'PrecioUnitario', 'TipoOrigen','Exoneraciones')
             ->orderBy('TipoOrigen', 'desc')->get();
         $productosColeccion = $productos->groupBy('TipoOrigen');
 
+        //update razon social
         $collection = collect($resultado);
+        $resultado = $collection->map(function ($item, $key) {
+            $tempCoprob = CajaComprobantePago::find($item->IdComprobantePago);
+            if ($tempCoprob) {
+                $item->RazonSocial = $tempCoprob->RazonSocialFinal;
+            }
+            return $item;
+        });
         $collection = $collection->groupBy('tipo_origen')->transform(function ($item, $k) {
             return $item->groupBy('DescripcionTipo');
         });
