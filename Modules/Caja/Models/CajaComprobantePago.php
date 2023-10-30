@@ -120,6 +120,15 @@ class CajaComprobantePago extends ModelSIGH
         return $this->attributes["RUC"];
     }
 
+    public function getRazonSocialFinalAttribute($value)
+    {
+        $datoAdicional = $this->datoAdicional;
+        if ($datoAdicional) {
+            return $datoAdicional->razon_social_receptor;
+        }
+        return $this->attributes["RazonSocial"];
+    }
+
     public function getRUCAttribute($value)
     {
         return strlen(trim($value)) == 11 ? trim($value) : null;
