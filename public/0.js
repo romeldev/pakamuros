@@ -2087,6 +2087,13 @@ __webpack_require__.r(__webpack_exports__);
       name: "caja.comprobante.detalle"
     },
     clave: "GestionCaja"
+  }, {
+    icon: "gif-recibo",
+    title: "Fact control",
+    to: {
+      name: "caja.fact.control"
+    },
+    clave: "FactControl"
   }]
 });
 
@@ -2118,7 +2125,7 @@ __webpack_require__.r(__webpack_exports__);
     to: {
       name: "CQ.programacionSOP"
     },
-    clave: "PCM"
+    clave: "PCMX"
   }]
 });
 
