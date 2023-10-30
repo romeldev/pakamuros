@@ -223,8 +223,14 @@ class CommonController extends Controller
         ->orderBy('HoraIngreso', 'desc');
 
         isset($hideFutures) && $hideFutures && $query->whereDate('FechaIngreso', '<=', date('Y-m-d'));
+        isset($request->medicoId) && $query->where('IdMedicoIngreso', $request->medicoId);
+        isset($request->servicioId) && $query->where('IdServicioIngreso', $request->servicioId);
+        isset($request->IdCuentaAtencion) && $query->where('IdCuentaAtencion', $request->servicioId);
         isset($request->hc) && $query->whereHas('paciente', function ($q) use ($request) {
             $q->where('NroHistoriaClinica', $request->hc);
+        });
+        isset($request->doc) && $query->whereHas('paciente', function ($q) use ($request) {
+            $q->where('NroDocumento', $request->doc);
         });
 
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();

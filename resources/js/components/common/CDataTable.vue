@@ -170,6 +170,9 @@ export default {
                 })
                 .then(({ data }) => {
                     this.records = data.data;
+                    if (data?.data?.length > 0) {
+                        this.$emit('handleItem', data.data[0])
+                    }
                     if (data.hasOwnProperty('meta')) {
                         delete data.meta.path;
                         this.pagination = data.meta;

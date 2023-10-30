@@ -10,14 +10,8 @@
                             outlined clearable dense hide-details="auto"></v-autocomplete>
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
-                            <template v-slot:activator>
-                                <v-text-field label="# HC" v-model="filters.hc" hide-details dense outlined clearable
-                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                                    @click:append="$refs.pacienteMenu.openEvent()"
-                                    @click:clear="clearPaciente"></v-text-field>
-                            </template>
-                        </SearchPacienteMenu>
+                        <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
+                        </PacienteField>
                     </div>
                 </template>
             </CBasicFilters>

@@ -1,22 +1,30 @@
 <template>
-    <v-card elevation="0" :max-width="dialogWidth">
+    <v-card elevation="0" :max-width="maxWidth">
         <v-card-text>
             <v-row dense>
-                <v-col cols="11">
-                    <PacienteField v-model="form.hc" @keydown:enter="$refs.dataTable.getRecords()"
-                        @change="$refs.dataTable.getRecords()">
+                <v-col cols="6" md="3">
+                    <PacienteField v-model="form.hc" @keydown:enter="getRecords()" @change="getRecords()">
                     </PacienteField>
-                    <!-- <v-text-field label="# DOC." v-mask="'############'" v-model="form.documento" dense hide-details="auto"
-                        outlined @keydown.enter="$refs.dataTable.getRecords()" clearable>
-                    </v-text-field> -->
                 </v-col>
-                <v-col cols="1">
-                    <v-fab-transition>
-                        <v-btn color="error" fab small dark bottom right absolute tabindex="-1"
-                            style="margin-bottom: 30px; margin-right: -20px" @click="closeEvent()">
-                            <v-icon>mdi-close</v-icon>
-                        </v-btn>
-                    </v-fab-transition>
+                <v-col cols="6" md="3">
+                    <v-text-field label="#DOC" v-mask="'############'" hide-details="auto" dense outlined v-model="form.doc"
+                        @keydown.enter="getRecords()" @change="getRecords()">
+                    </v-text-field>
+                </v-col>
+                <v-col cols="6" md="3">
+                    <v-text-field label="#CUENTA" v-mask="'############'" hide-details="auto" dense outlined v-model="form.IdCuentaAtencion"
+                        @keydown.enter="getRecords()" @change="getRecords()">
+                    </v-text-field>
+                </v-col>
+                <v-col cols="6" md="3">
+                    <v-autocomplete :items="medicos" label="MEDICO" hide-details="auto" dense outlined
+                        v-model="form.medicoId" @change="getRecords()">
+                    </v-autocomplete>
+                </v-col>
+                <v-col cols="6" md="3">
+                    <v-autocomplete :items="servicios" label="SERVICIO" hide-details="auto" dense outlined
+                        v-model="form.servicioId" @change="getRecords()">
+                    </v-autocomplete>
                 </v-col>
                 <v-col cols="12">
                     <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="4"
@@ -41,15 +49,22 @@
                     </CDataTable>
                 </v-col>
             </v-row>
+            <v-fab-transition>
+                <v-btn color="error" fab small dark top right absolute tabindex="-1"
+                    style="margin-top: 20px; margin-right: -10px" @click="closeEvent()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-fab-transition>
         </v-card-text>
     </v-card>
 </template>
 
 <script>
+import { mapState } from 'vuex';
 export default {
     components: {},
     props: {
-        dialogWidth: { type: String, default: "40rem" },
+        maxWidth: { type: String, default: "100%" },
         apiUrl: { type: String, default: "/common" },
         returnObject: { type: Boolean, default: false },
     },
@@ -57,7 +72,12 @@ export default {
         loading: false,
         form: new Form({
             hc: null,
+            doc: null,
             service: "getAtencionesV2",
+            hideFutures: true,
+            medicoId: null,
+            servicioId: null,
+            IdCuentaAtencion: null,
         }),
         headers: [
             {
@@ -77,8 +97,11 @@ export default {
             { text: "", value: "actions", sortable: false, width: "2rem" },
         ],
     }),
-    mounted() {
-
+    computed: {
+        ...mapState({
+            "medicos": state => state.repo.maestras.medicos,
+            "servicios": state => state.repo.maestras.servicios,
+        })
     },
     methods: {
         closeEvent() {
@@ -97,6 +120,9 @@ export default {
                 this.$emit("selected", data.IdCuentaAtencion);
             }
             this.clear();
+        },
+        getRecords() {
+            this.$refs.dataTable.getRecords();
         },
     },
 };

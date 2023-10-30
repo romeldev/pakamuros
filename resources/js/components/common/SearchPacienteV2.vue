@@ -1,18 +1,10 @@
 <template>
-    <v-card elevation="0" :max-width="dialogWidth">
+    <v-card elevation="0" :max-width="maxWidth">
         <v-card-text>
             <v-row dense>
-                <v-col cols="11">
+                <v-col cols="12">
                     <v-text-field label="APELLIDOS Y NOMBRES" v-model="form.fullName" dense hide-details="auto" outlined
                         @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
-                </v-col>
-                <v-col cols="1">
-                    <v-fab-transition>
-                        <v-btn color="error" fab small dark bottom right absolute tabindex="-1"
-                            style="margin-bottom: 30px; margin-right: -20px" @click="closeEvent()">
-                            <v-icon>mdi-close</v-icon>
-                        </v-btn>
-                    </v-fab-transition>
                 </v-col>
                 <v-col cols="6" md="4">
                     <v-text-field label="# DOC." v-mask="'############'" v-model="form.documento" dense hide-details="auto"
@@ -27,7 +19,8 @@
                         outlined @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
                 </v-col>
                 <v-col cols="12">
-                    <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="6">
+                    <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="6"
+                        @handleItem="selected($event)">
                         <template #actions="{ item }">
                             <v-btn @click="selected(item)" x-small icon outlined color="primary">
                                 <v-icon>mdi-plus-circle-outline</v-icon>
@@ -36,6 +29,12 @@
                     </CDataTable>
                 </v-col>
             </v-row>
+            <v-fab-transition>
+                <v-btn color="error" fab small dark top right absolute tabindex="-1"
+                    style="margin-top: 20px; margin-right: -10px" @click="closeEvent()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-fab-transition>
         </v-card-text>
     </v-card>
 </template>
@@ -44,8 +43,9 @@
 export default {
     components: {},
     props: {
-        dialogWidth: { type: String, default: "40rem" },
+        maxWidth: { type: String, default: "100%" },
         apiUrl: { type: String, default: "/common" },
+        returnObject: { type: Boolean, default: false },
     },
     data: () => ({
         loading: false,
@@ -83,7 +83,11 @@ export default {
             this.$refs.dataTable.clear();
         },
         selected(data) {
-            this.$emit("selected", data);
+            if (this.returnObject) {
+                this.$emit("selected", data);
+            } else {
+                this.$emit("selected", data.NroHistoriaClinica);
+            }
             this.clear();
         },
     },

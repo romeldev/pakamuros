@@ -1,27 +1,29 @@
 <template>
-    <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
-        <template v-slot:activator>
-            <v-text-field label="# HC" v-mask="'############'" v-model="valueCmp" hide-details dense outlined
-                :clearable="clearable" append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                @keydown.enter="$emit('keydown:enter')" @click:append="$refs.pacienteMenu.openEvent()"
-                @click:clear="clearPaciente" @change="$emit('change')">
+    <v-menu bottom offset-y :close-on-content-click="false" :value="show" :close-on-click="false">
+        <template v-slot:activator="{}">
+            <v-text-field hide-details dense outlined label="#HC" v-mask="'############'" v-model="valueCmp"
+                :clearable="clearable" :readonly="readonly" append-icon="mdi-account-search-outline"
+                clear-icon="mdi-close-circle" @click:append="openEvent()" @change="$emit('change')"
+                @keydown.enter="$emit('keydown:enter')" @click:clear="$emit('click:clear')">
             </v-text-field>
         </template>
-    </SearchPacienteMenu>
+        <SearchPacienteV2 @click:close="closeEvent" @selected="handlePaciente" :returnObject="returnObject" />
+    </v-menu>
 </template>
 
 <script>
 export default {
     model: { prop: "value", event: "input" },
     props: {
-        value: {
-            type: [String, Number],
-        },
-        clearable: {
-            type: Boolean,
-            default: false,
-        },
+        value: { type: [String, Number, Object] },
+        clearable: { type: Boolean, default: false },
+        readonly: { type: Boolean, default: false },
+        enterEvent: { type: Function },
+        returnObject: { type: Boolean, default: false },
     },
+    data: () => ({
+        show: false,
+    }),
     computed: {
         valueCmp: {
             get: function () {
@@ -33,11 +35,17 @@ export default {
         },
     },
     methods: {
-        handlePaciente(paciente) {
-            this.valueCmp = paciente.NroHistoriaClinica;
+        openEvent() {
+            this.show = true;
         },
-        clearPaciente() {
-            this.valueCmp = null;
+        closeEvent() {
+            this.$emit("click:close");
+            this.show = false;
+        },
+        handlePaciente(data) {
+            this.valueCmp = data;
+            this.$emit('change')
+            this.show = false;
         },
     },
 }

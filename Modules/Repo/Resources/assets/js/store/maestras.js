@@ -32,6 +32,10 @@ export default {
                     text: `${medico.ApellidoPaterno} ${medico.ApellidoMaterno} ${medico.Nombres}`
                     // text: `${medico.ApellidoPaterno} ${medico.ApellidoMaterno} ${medico.Nombres} ${medico.Colegiatura? '('+medico.Colegiatura+')': ''}`
                 }
+            }).sort((a, b) => {
+                if (a.text < b.text) return -1
+                if (a.text > b.text) return 1
+                return 0
             })
 
             state.servicios = data.servicios.map(servicio => {
@@ -40,6 +44,10 @@ export default {
                     value: servicio.IdServicio,
                     text: servicio.Nombre
                 }
+            }).sort((a, b) => {
+                if (a.text < b.text) return -1
+                if (a.text > b.text) return 1
+                return 0
             })
 
             state.ordenesDx = data.ordenesDx.map(ordenDx => {
@@ -92,7 +100,7 @@ export default {
                 return {
                     ...item,
                     value: item.IdDestinoAtencion,
-                    text: item.Codigo+' - '+item.Descripcion,
+                    text: item.Codigo + ' - ' + item.Descripcion,
                 }
             })
 
@@ -100,14 +108,14 @@ export default {
                 return {
                     ...item,
                     value: item.IdOrigenAtencion,
-                    text: item.Codigo+' - '+item.Descripcion,
+                    text: item.Codigo + ' - ' + item.Descripcion,
                 }
             })
             state.tiposServicios = data.tiposServicios.map(item => {
                 return {
                     ...item,
                     value: item.IdTipoServicio,
-                    text: item.IdTipoServicio+' - '+item.Descripcion,
+                    text: item.IdTipoServicio + ' - ' + item.Descripcion,
                 }
             })
 
@@ -121,40 +129,40 @@ export default {
     },
 
     actions: {
-        getData({commit, state}) {
-            if(state.loadedData) return false
+        getData({ commit, state }) {
+            if (state.loadedData) return false
             return new Promise((resolve, reject) => {
                 axios.get('/repo/main/maestras')
-                .then( ({data}) => {
-                    commit('SET_DATA', data)
-                    resolve(data.data)
-                }, error => {
-                    console.error('getData', error.message)
-                    reject([])
-                })
+                    .then(({ data }) => {
+                        commit('SET_DATA', data)
+                        resolve(data.data)
+                    }, error => {
+                        console.error('getData', error.message)
+                        reject([])
+                    })
             })
         },
 
-        medicosPorTipoServicio({commit, state}, IdTipoServicio) {
-            const IdServiciosPorTipo = state.servicios.filter(servicio => servicio.IdTipoServicio==2).map(servicio => servicio.IdServicio)
+        medicosPorTipoServicio({ commit, state }, IdTipoServicio) {
+            const IdServiciosPorTipo = state.servicios.filter(servicio => servicio.IdTipoServicio == 2).map(servicio => servicio.IdServicio)
 
             return state.medicos.filter(medico => {
-                return medico.Servicios.some( IdServicio => IdServiciosPorTipo.includes(IdServicio))
+                return medico.Servicios.some(IdServicio => IdServiciosPorTipo.includes(IdServicio))
             })
         },
 
-        serviciosPorTipo({commit, state}, IdTipoServicio){
-            return state.servicios.filter(servicio => servicio.IdTipoServicio==IdTipoServicio)
+        serviciosPorTipo({ commit, state }, IdTipoServicio) {
+            return state.servicios.filter(servicio => servicio.IdTipoServicio == IdTipoServicio)
         },
 
 
-        medicosPorServicio({commit, state}, IdServicio) {
+        medicosPorServicio({ commit, state }, IdServicio) {
             return state.medicos.filter(medico => {
                 return medico.Servicios.includes(IdServicio)
             })
         },
 
-        medicosPorEspecialidad({commit, state}, IdEspecialidad) {
+        medicosPorEspecialidad({ commit, state }, IdEspecialidad) {
             return state.medicos
             return state.medicos.filter(medico => {
                 return medico.Especialidades.includes(IdEspecialidad)
