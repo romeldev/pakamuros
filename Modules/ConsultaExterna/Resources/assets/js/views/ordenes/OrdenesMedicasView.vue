@@ -10,7 +10,7 @@
                             outlined clearable dense hide-details="auto"></v-autocomplete>
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
+                        <PacienteField v-model="filters.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
                     </div>
                 </template>
@@ -138,6 +138,9 @@ export default {
         ];
     },
     methods: {
+        getData(){
+            this.$refs.dataRef.getRecordsByFilter(true);
+        },
         print(orden) {
             window.open(`/${this.apiResource}/print/${orden.id}`, "_blank");
         },
