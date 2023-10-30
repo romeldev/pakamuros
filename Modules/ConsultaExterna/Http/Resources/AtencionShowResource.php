@@ -31,6 +31,7 @@ class AtencionShowResource extends JsonResource
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
             'IdCuenta' => $this->IdCuenta,
+            'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdServicioIngreso' => $this->IdServicioIngreso,

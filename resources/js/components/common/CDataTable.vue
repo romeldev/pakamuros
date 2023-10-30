@@ -55,14 +55,18 @@ export default {
             type: Boolean / Array,
             default: null,
         },
-        per_page: {
+        perPage: {
             type: Number,
             default: 15,
         },
         saveQuery: {
             type: Boolean,
             default: false,
-        }
+        },
+        loadQuery: {
+            type: Boolean,
+            default: false,
+        },
     },
     data: () => ({
         loading: false,
@@ -125,13 +129,25 @@ export default {
         }
     },
     created() {
-        this.pagination.per_page = this.per_page;
-        this.pagination = this.loadQueryFilter(this.pagination);
+        this.pagination.per_page = this.perPage;
+        this.addPerPageOption(this.perPage);
+        if (this.loadQuery) {
+            this.pagination = this.loadQueryFilter(this.pagination);
+        }
+
         if (this.autoSearch) {
             this.getRecords(false);
         }
     },
     methods: {
+        addPerPageOption(option) {
+            //check if option already exists
+            let exists = this.pagesOpts.find((x) => x.value == option);
+            if (!exists) {
+                this.pagesOpts.push({ text: option, value: option });
+            }
+
+        },
         handlePageChange(page) {
             this.pagination.page = page;
             this.pagination.current_page = page;

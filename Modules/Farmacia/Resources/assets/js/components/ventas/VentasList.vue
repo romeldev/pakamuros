@@ -48,7 +48,7 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery :filters="form">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery loadQuery :filters="form">
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" />
                     <!-- <v-btn fab x-small outlined color="success" title="Visualizar">

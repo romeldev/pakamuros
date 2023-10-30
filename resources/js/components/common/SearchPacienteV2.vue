@@ -27,7 +27,7 @@
                         outlined @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
                 </v-col>
                 <v-col cols="12">
-                    <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :per_page="6">
+                    <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="6">
                         <template #actions="{ item }">
                             <v-btn @click="selected(item)" x-small icon outlined color="primary">
                                 <v-icon>mdi-plus-circle-outline</v-icon>
@@ -41,7 +41,6 @@
 </template>
 
 <script>
-import { mapActions } from "vuex";
 export default {
     components: {},
     props: {

@@ -44,9 +44,11 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="3">
-                    <SearchNroCuenta :error="form.errors.has('IdCuentaAtencion')" :errorMessages="form.errors.get('IdCuentaAtencion')"
+                    <!-- <PacienteField v-model="form.IdCuentaAtencion"></PacienteField> -->
+                    <AtencionField v-model="form.IdCuentaAtencion"></AtencionField>
+                    <!-- <SearchNroCuenta :error="form.errors.has('IdCuentaAtencion')" :errorMessages="form.errors.get('IdCuentaAtencion')"
                         ref="nroCuentaRef">
-                    </SearchNroCuenta>
+                    </SearchNroCuenta> -->
                 </v-col>
                 <!-- <v-col cols="12">
                     <v-select :items="meta['digitos']" dense hide-details="auto" label="Digitos" v-model="form.digitos_id"
