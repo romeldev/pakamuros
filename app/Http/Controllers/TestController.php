@@ -57,30 +57,21 @@ use setasign\Fpdi\Tcpdf\Fpdi;
 use TCPDF;
 use Modules\General\Models\DiagnosticoCapitulo;
 use Modules\General\Models\DiagnosticoCategoria;
+use PHPUnit\Framework\MockObject\Builder\Identity;
 
 class TestController extends Controller
 {
     public function index(Request $request){
 
-        $dsn = "TestFox"; // Reemplaza con el nombre de tu DSN ODBC
-        $user = ""; // Deja esto en blanco si no se requiere usuario
-        $password = ""; // Deja esto en blanco si no se requiere contraseña
+        $result = Identidad::search('72918104');
+        // $result = Identidad::search('27264421');
 
-        $conn = odbc_connect($dsn, $user, $password);
-
-        if ($conn) {
-            // Realiza tus consultas y operaciones aquí
-            $query = "SELECT * FROM catprec20230601";
-            $result = odbc_exec($conn, $query);
-            
-            while ($row = odbc_fetch_array($result)) {
-                print_r($row); // Imprime los resultados de la consulta
-            }
-
-            // Cierra la conexión cuando hayas terminado
-            odbc_close($conn);
-        } else {
-            die("No se pudo conectar a la base de datos.");
+        if($result['status']) {
+            $data = $result['data'];
+            $identidad = Identidad::updateOrCreate(['NroDocumento' => $data['NumeroDni']], $data);
+            dd($identidad->toArray());
+        }else {
+            dd('no encontrado');
         }
 
     }
