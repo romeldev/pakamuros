@@ -110,7 +110,7 @@ class FuaRequest extends FormRequest
 
         if( in_array($this->IdDestinoAsegurado, [3,4,5,6]) ){
             $rules['DestinoRefRenaes'] = 'required';
-            $rules['DestinoRefNumero'] = 'required|digits_between:1,20';
+            $rules['DestinoRefNumero'] = 'nullable|digits_between:0,20';
         }
 
         if(in_array($this->IdCondicionMaterna, [1, 2])){

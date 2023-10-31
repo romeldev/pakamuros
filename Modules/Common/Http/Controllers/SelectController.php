@@ -27,6 +27,9 @@ class SelectController extends Controller
                 ->when($request->IdEstablecimiento, function($q) use($request) {
                     $q->where('IdEstablecimiento', $request->IdEstablecimiento);
                 })
+                ->when($request->Codigo, function($q) use($request) {
+                    $q->where('Codigo', $request->Codigo);
+                })
                 ->paginate($request->itemsPerPage?? 10);
 
             return EstablecimientoResource::collection($data);
