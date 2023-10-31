@@ -9,15 +9,8 @@
                             outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
-                            <template v-slot:activator>
-                                <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
-                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                                    @click:append="$refs.pacienteMenu.openEvent()" @click:clear="clearPaciente"
-                                    @keydown.enter="getData()">
-                                </v-text-field>
-                            </template>
-                        </SearchPacienteMenu>
+                        <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
+                        </PacienteField>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
@@ -48,7 +41,7 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery :filters="form">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery loadQuery :filters="form">
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" />
                     <!-- <v-btn fab x-small outlined color="success" title="Visualizar">
@@ -99,8 +92,8 @@ export default {
     }),
     computed: {
         ...mapState({
-            almacenes: state => state.farmacia.config.almacenes,
-            financiamientos: state => state.farmacia.config.financiamientos,
+            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
+            financiamientos: state => state.farmacia.maestras.meta.financiamientos  || [],
         }),
         headersComp() {
             if (this.form.almacenId) {
@@ -116,7 +109,7 @@ export default {
     },
     methods: {
         ...mapActions({
-            getMaestras: "farmacia/config/FETCH_MAESTRAS",
+            getMaestras: "farmacia/maestras/FETCH_MAESTRAS",
         }),
         clearPaciente() {
             this.form.hc = null;

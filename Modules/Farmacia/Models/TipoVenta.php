@@ -2,10 +2,27 @@
 
 namespace Modules\Farmacia\Models;
 
-use Illuminate\Database\Eloquent\Model;
-
-class TipoReceta extends Model
+class TipoVenta
 {
-    protected $primaryKey   = "idTipoReceta";
-    protected $table = 'farmTipoReceta';
+    const PREVENTA = "P";
+    const VENTADIRECTA = "D";
+    const VENTASINPLAN = "N";
+
+    public STATIC function DisplaySelect() : array
+    {
+        return [
+            [
+                "value" => self::PREVENTA,
+                "text" => "PRE-VENTA (Pagantes)"
+            ],
+            [
+                "value" => self::VENTADIRECTA,
+                "text" => "VENTA (TIENE SEGURO)"
+            ],
+            [
+                "value" => self::VENTASINPLAN,
+                "text" => "VENTA (SIN FTE. FINANCIAMIENTO)"
+            ]
+        ];
+    }
 }

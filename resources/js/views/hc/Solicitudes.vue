@@ -5,14 +5,8 @@
                 @click:search="getData()" filter enableDownload>
                 <template #body.append>
                     <v-col md="2">
-                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
-                            <template v-slot:activator>
-                                <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
-                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                                    @click:append="$refs.pacienteMenu.openEvent()" @click:clear="clearPaciente"
-                                    @keydown.enter="getData()"></v-text-field>
-                            </template>
-                        </SearchPacienteMenu>
+                        <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
+                        </PacienteField>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
