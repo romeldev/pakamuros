@@ -3,10 +3,12 @@
 namespace App\Models\Facturacion;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Caja\Models\CajaComprobantePago;
+use Modules\Caja\Models\FactTipoOperacion;
+use Modules\Caja\Models\TipoComprobante;
 
 class HGJFacturacionElectronicaControl extends Model
 {
-    protected $table        = "HGJ_FACTURACION_ELECTRONICA_CONTROL";
+    protected $table        = "SISJAEN.dbo.HGJ_FACTURACION_ELECTRONICA_CONTROL";
     protected $connection   = "sqlsrv";
     public $timestamps      = false;
     protected $primaryKey   = "id";
@@ -54,5 +56,13 @@ class HGJFacturacionElectronicaControl extends Model
 
     public function comprobante() {
         return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago');
+    }
+
+    public function tipoOperacionModel() {
+        return $this->belongsTo(FactTipoOperacion::class, 'tipo_operacion');
+    }
+
+    public function tipoComprobante() {
+        return $this->belongsTo(TipoComprobante::class, 'id_tipo_comprobante');
     }
 }

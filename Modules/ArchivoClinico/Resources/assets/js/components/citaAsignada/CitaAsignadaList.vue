@@ -24,14 +24,8 @@
                 <template #body.append>
                     <v-row>
                         <div class="col-md-2 col-lg-2">
-                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
-                            <template v-slot:activator>
-                                <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
-                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                                    @click:append="$refs.pacienteMenu.openEvent()"
-                                    @click:clear="clearPaciente"></v-text-field>
-                            </template>
-                        </SearchPacienteMenu>
+                            <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
+                            </PacienteField>
                         </div>
                         <div class="col-md-2 col-lg-2">
                             <v-select dense hide-details="auto" clearable label="Estado" v-model="form.estado_id" outlined
@@ -251,8 +245,8 @@ export default {
             if (this.form.empleado_id && this.form.empleado_id !== citaAsignada.empleado_id) return;
             if (this.form.turno) {
                 let turno = this.meta['turnos'].find((item) => item.value === citaAsignada.turno);
-                var horaCitaFormulario = new Date('2023-06-15T' + turno['hora'] );
-                var horaCitaAsignada = new Date('2023-06-15T' + citaAsignada.hora_cita );
+                var horaCitaFormulario = new Date('2023-06-15T' + turno['hora']);
+                var horaCitaAsignada = new Date('2023-06-15T' + citaAsignada.hora_cita);
                 if (this.form.turno === 'M') {
                     if (horaCitaAsignada > horaCitaFormulario) return;
                 } else {

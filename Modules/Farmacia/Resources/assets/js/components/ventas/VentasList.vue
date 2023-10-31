@@ -1,22 +1,16 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" filter>
+            <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
+                clearable :crud="$can('Ventas', 'A')">
                 <template #body.append>
                     <v-col md="2">
                         <v-autocomplete label="FARMACIA" :items="almacenes" v-model="form.almacenId" hide-details dense
                             outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
-                            <template v-slot:activator>
-                                <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
-                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                                    @click:append="$refs.pacienteMenu.openEvent()" @click:clear="clearPaciente"
-                                    @change="getData()" @keydown.enter="getData()">
-                                </v-text-field>
-                            </template>
-                        </SearchPacienteMenu>
+                        <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
+                        </PacienteField>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
@@ -47,12 +41,12 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch :filters="form">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery loadQuery :filters="form">
                 <template #actions="{ item }">
-                    <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
-                    <v-btn fab x-small outlined color="success" title="Visualizar">
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)" />
+                    <!-- <v-btn fab x-small outlined color="success" title="Visualizar">
                         <v-icon x-small color="success"> mdi-eye </v-icon>
-                    </v-btn>
+                    </v-btn> -->
                 </template>
             </CDataTable>
         </v-card-text>
@@ -71,7 +65,7 @@ export default {
     },
     data: () => ({
         title: "FARMACIA-VENTAS",
-        icon: "gif-adn",
+        icon: "gif-jeringuilla",
         form: new Form({
             hc: null,
             almacenId: null,
@@ -92,24 +86,37 @@ export default {
             { text: 'HC', value: 'NroHistoriaClinica' },
             { text: 'IdPreVenta', value: 'IdPreVenta' },
             { text: 'Usuario', value: 'Usuario' },
-            { text: '', value: 'actions', sortable: false, "width": "5rem" },
+            { text: 'FarmaciaOrigen', value: 'FarmaciaOrigen' },
+            { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
     }),
     computed: {
         ...mapState({
-            almacenes: state => state.farmacia.config.almacenes,
-            financiamientos: state => state.farmacia.config.financiamientos,
+            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
+            financiamientos: state => state.farmacia.maestras.meta.financiamientos  || [],
         }),
+        headersComp() {
+            if (this.form.almacenId) {
+                return this.headers.filter(x => x.value != 'FarmaciaOrigen');
+            }
+            return this.headers;
+        }
     },
     created() {
+        let temp = this.loadQueryFilter(this.form);
+        this.form = temp
         this.getMaestras();
     },
     methods: {
         ...mapActions({
-            getMaestras: "farmacia/config/FETCH_MAESTRAS",
+            getMaestras: "farmacia/maestras/FETCH_MAESTRAS",
         }),
         clearPaciente() {
             this.form.hc = null;
+        },
+        clearForm() {
+            this.form.reset();
+            this.getData();
         },
         handlePaciente(data) {
             this.form.hc = data.NroHistoriaClinica;

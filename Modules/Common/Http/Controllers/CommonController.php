@@ -25,6 +25,7 @@ use App\Models\Paciente;
 use App\Models\TipoSexo;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
+use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\FarmAlmacen;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
@@ -51,6 +52,7 @@ use Modules\Common\Models\EmpleadoLugarTrabajo;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\Permiso;
 use Modules\Common\Models\Rol;
+use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
 {
@@ -63,6 +65,9 @@ class CommonController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
+
+
 
 
 
@@ -105,14 +110,14 @@ class CommonController extends Controller
                 'Modulo' => $item->Grupo->Texto,
             ];
         });
-        $meta['permisos'] = Permiso::all()->map(function($item) {
+        $meta['permisos'] = Permiso::all()->map(function ($item) {
             return [
                 'IdPermiso' => $item->IdPermiso,
                 'Descripcion' => $item->Descripcion,
                 'Modulo' => $item->Modulo,
             ];
         });
-        $meta['reportes'] = BarReporte::all()->map(function($item){
+        $meta['reportes'] = BarReporte::all()->map(function ($item) {
             return [
                 'IdReporte' => $item->idReporte,
                 'Descripcion' => $item->Reporte,
@@ -159,7 +164,7 @@ class CommonController extends Controller
         isset($request->documento) && $query->where('NroDocumento', $request->documento);
 
         $record = $query->first();
-        if (!$record){
+        if (!$record) {
             throw new \Exception("No se encontró el paciente", 1);
         }
         return response()->json(new PacienteResource($record));
@@ -175,6 +180,61 @@ class CommonController extends Controller
 
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
         return PacienteResource::collection($meta);
+    }
+
+    private function getAtencionesV2(Request $request)
+    {
+        $hideFutures = $request->hideFutures;
+        $query = AtencionCommon::with([
+            'Estancias',
+            'Estancias.Servicio',
+            'Estancias.Diagnostico',
+            'Estancias.MedicoRecibe.Empleado',
+            'Estancias.MedicoEnvia.Empleado',
+            'Estancias.Cama',
+            'Estancias.Cama.ServicioPropietario',
+            'Estancias.Cama.ServicioUbicacionActual',
+            'Estancias.Cama.TipoCama',
+            'Estancias.Cama.EstadoCama',
+
+            'AtencionDiagnosticos',
+            'AtencionDiagnosticos.Diagnostico',
+            'AtencionDiagnosticos.SubClasificacionDx',
+            'AtencionDiagnosticos.OrdenDx',
+
+            'RecetasFarm',
+            'RecetasFarm.Estado',
+            'RecetasFarm.PuntoCarga',
+            'RecetasFarm.Detalles.Item',
+
+            'RecetasServ',
+            'RecetasServ.Estado',
+            'RecetasServ.PuntoCarga',
+            'RecetasServ.Detalles.Item',
+
+            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+            'medicoIngreso.empleado',
+            'tipoServicio',
+            'servicioIngreso',
+            'datosAdicionales',
+        ])
+        ->orderBy('FechaIngreso', 'desc')
+        ->orderBy('HoraIngreso', 'desc');
+
+        isset($hideFutures) && $hideFutures && $query->whereDate('FechaIngreso', '<=', date('Y-m-d'));
+        isset($request->medicoId) && $query->where('IdMedicoIngreso', $request->medicoId);
+        isset($request->servicioId) && $query->where('IdServicioIngreso', $request->servicioId);
+        isset($request->IdCuentaAtencion) && $query->where('IdCuentaAtencion', $request->servicioId);
+        isset($request->hc) && $query->whereHas('paciente', function ($q) use ($request) {
+            $q->where('NroHistoriaClinica', $request->hc);
+        });
+        isset($request->doc) && $query->whereHas('paciente', function ($q) use ($request) {
+            $q->where('NroDocumento', $request->doc);
+        });
+
+        $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
+        return AtencionShowResource::collection($meta);
     }
 
     private function getPacientes(Request $request)
@@ -450,7 +510,8 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getFua(){
+    public function getFua()
+    {
         $pdf = snappy([
             "title" => "FICHA EVALUCIÓN ODONTOLÓGICA",
             "page-size" => "A4",
@@ -464,14 +525,15 @@ class CommonController extends Controller
         return $pdf->stream();
     }
 
-    private function getPacienteByDir(Request $request){
+    private function getPacienteByDir(Request $request)
+    {
         $param = $request->param;
         $query = Paciente::query();
         if (is_numeric($param)) {
             $query->whereHas('atenciones', function ($q) use ($param) {
                 $q->where('IdCuentaAtencion', $param);
             });
-        }else{
+        } else {
             $parts = explode(' ', $request->param);
             $hc = $parts[1];
             $query->where('NroHistoriaClinica', $hc);

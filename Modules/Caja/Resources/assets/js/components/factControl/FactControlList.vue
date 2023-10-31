@@ -1,50 +1,38 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC INFORMATIZADAS"
-                @click:search="$refs.dataTable.getRecords()" filter>
+            <CDataFilter iconTag="gif-recibo" textTag="CONTROL DE FACTURACION" @click:search="$refs.dataTable.getRecords()"
+                filter crud>
                 <template #body.append>
-                    <v-col md="2">
-                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
-                            <template v-slot:activator>
-                                <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
-                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                                    @click:append="$refs.pacienteMenu.openEvent()" @click:clear="clearPaciente"
-                                    @keydown.enter="getData()"></v-text-field>
-                            </template>
-                        </SearchPacienteMenu>
+                    <v-col cols="12" md="2">
+                        <VCheckbox3 v-model="form.sync" valueTrue="1" valueFalse="0" label="SYNC"
+                            @keydown.enter="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
-                            @change="getData()" @keydown.enter="getData()"></v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.medicoId" label="MEDICO" outlined :items="medicos"
-                            item-value="IdMedico" clearable @change="getData()" @keydown.enter="getData()">
-                        </v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.especialidadId" label="ESPECIALIDAD" outlined
-                            :items="especialidades" clearable @change="getData()" @keydown.enter="getData()">
-                        </v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.servicioId" label="SERVICIO" outlined
-                            :items="servicios" clearable @change="getData()" @keydown.enter="getData()">
-                        </v-autocomplete>
+                        <VCheckbox3 v-model="form.procesado" valueTrue="1" valueFalse="0" label="PROCESADO"
+                            @keydown.enter="$refs.dataTable.getRecords()"></VCheckbox3>
                     </v-col>
                     <v-spacer></v-spacer>
+                </template>
+                <template #crud>
+                    <v-col cols="auto">
+                        <v-spacer></v-spacer>
+                        <v-btn color="success" small outlined @click="regenerate()" :loading="form.busy">
+                            <VueIcon icon="gif-bug" left></VueIcon>
+                            REGENERAR
+                        </v-btn>
+                    </v-col>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch :filters="form">
-                <template #actions="{ item }">
-                    <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
-                    <!-- <v-btn fab x-small outlined color="success" title="Visualizar"
-                        :to="{ name: `archivo.informatizado.index`, params: { id: item.Cuenta } }">
-                        <v-icon x-small color="success"> mdi-eye </v-icon>
-                    </v-btn> -->
+                <template #enviado="{ item }">
+                    <v-chip :color="item.enviado ? 'success' : 'error'" x-small>{{ item.enviado ? 'SI' : 'NO' }}</v-chip>
+                </template>
+                <template #procesado="{ item }">
+                    <v-chip :color="item.procesado ? 'success' : 'error'" x-small>{{ item.procesado ? 'SI' : 'NO'
+                    }}</v-chip>
                 </template>
             </CDataTable>
         </v-card-text>
@@ -63,21 +51,18 @@ export default {
     data: () => ({
         showModal: true,
         form: new Form({
-            hc: null,
-            idCuenta: null,
-            medicoId: null,
-            especialidadId: null,
-            servicioId: null,
+            sync: 0,
+            procesado: 0,
         }),
         headers: [
             { text: '#', value: 'id' },
-            { text: 'Tipo', value: 'id_tipo_comprobante' },
-            { text: 'IdComprobante', value: 'idComprobantePago' },
-            { text: 'Operacion', value: 'tipo_operacion' },
+            { text: 'Tipo', value: 'tipoComprobante' },
+            { text: 'Documento', value: 'documento' },
+            { text: 'Operacion', value: 'tipoOperacionText' },
             { text: 'Sync', value: 'enviado' },
             { text: 'Procesado', value: 'procesado' },
             { text: 'Origen', value: 'origen' },
-            { text: 'Respuesta', value: 'respuesta' },
+            // { text: 'Respuesta', value: 'respuesta' },
             { text: 'Fecha', value: 'fecha' },
             { text: '', value: 'actions', sortable: false, "width": "5rem" },
         ],
@@ -98,6 +83,11 @@ export default {
         getData() {
             this.$refs.dataTable.getRecords();
         },
+        regenerate() {
+            this.form.post(this.apiUrl).then(() => {
+                this.$refs.dataTable.getRecords();
+            });
+        }
     },
 };
 </script>

@@ -13,7 +13,7 @@ export default {
             icon: "img-programacion",
             title: "Programación SOP",
             to: { name: "CQ.programacionSOP" },
-            clave: "PCM",
+            clave: "PCMX",
         },
     ],
 };

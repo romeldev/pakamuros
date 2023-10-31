@@ -97,9 +97,13 @@ trait FuaBuilder
         $this->FechaCorteAdmin = null;
         // Salida
         $this->IdDestinoAsegurado = $this->Atencion->calIdDestinoAsegurado();
-        $this->DestinoRefRenaes = null;
-        $this->DestinoRefNumero = null;
-
+        if(in_array($this->IdDestinoAsegurado, [3, 4, 5, 6])) {
+            $this->DestinoRefRenaes = $this->Atencion->DatosAdicionales->EstablecimientoDestino->Codigo;
+            $this->DestinoRefNumero = $this->Atencion->DatosAdicionales->NroReferenciaDestino;
+        }else {
+            $this->DestinoRefRenaes = null;
+            $this->DestinoRefNumero = null;
+        }
 
         // Diagnosticos
         $fuaDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){
@@ -132,6 +136,7 @@ trait FuaBuilder
         });
         // dd($fuaMedicamentos->toArray());
         $this->setRelation('FuaMedicamentos', $fuaMedicamentos);
+
 
         // Insumos
         $fuaInsumos = $this->calRecetaInsumos()->map(function($detalle){
@@ -185,6 +190,8 @@ trait FuaBuilder
             return $x;
         });
 
+
+
         // Procedimientos ejecutados en la consulta
         foreach($this->Atencion->Procedimientos as $procedimiento)
         {
@@ -216,6 +223,8 @@ trait FuaBuilder
 
             $fuaProcedimientos->push($x);
         }
+
+
 
         // dd('fuaProcedimientos', $fuaProcedimientos->toArray());
         $this->setRelation('FuaProcedimientos', $fuaProcedimientos);

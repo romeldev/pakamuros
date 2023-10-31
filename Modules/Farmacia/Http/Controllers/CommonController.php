@@ -7,6 +7,8 @@ use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\Farmacia\Models\TipoReceta;
+use Modules\Farmacia\Models\TipoVenta;
 
 class CommonController extends Controller
 {
@@ -25,10 +27,11 @@ class CommonController extends Controller
     public function getMaestras(Request $request)
     {
         $meta = [];
-        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1],['idTipoLocales', 'F']])->DisplaySelect();
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1],['idTipoLocales', 'F'],['idTipoSuministro', 1]])->DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::get();
         $meta['prescriptores'] = [];
-        $meta['tiposRecetas'] = [];
+        $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
+        $meta['tiposVenta'] =  TipoVenta::DisplaySelect();
 
         return response()->json($meta, 200);
     }

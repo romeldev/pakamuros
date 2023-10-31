@@ -21,7 +21,7 @@ export const printserver = {
     actions: {
         fetch( store, {url, method, data={}, params={}} ) {
             return new Promise((resolve, reject) => {
-                axios({ method, url, data, params})
+                window.axios({ method, url, data, params})
                 .then( ({data}) => {
                     resolve(data.data)
                     return data.data

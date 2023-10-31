@@ -11,18 +11,12 @@ window.axios.defaults.withCredentials = true;
 
 let token = document.head.querySelector('meta[name="csrf-token"]');
 if (token) {
-    axios.defaults.headers.common['X-CSRF-TOKEN'] = token.content;
+    window.axios.defaults.headers.common['X-CSRF-TOKEN'] = token.content;
     window.headers_token = {
         'X-CSRF-TOKEN': token.content,
     }
 } else {
     console.error('CSRF token not found: https://laravel.com/docs/csrf#csrf-x-csrf-token');
-}
-
-if (store.getters["GET_USER"]){
-    let userAgent = store.getters["GET_USER_ID"]+'|'+store.getters["GET_USER_FULLNAME"];
-    console.log(userAgent);
-    window.axios.defaults.headers.common['X-User-Agent'] = userAgent;
 }
 
 export default axios;

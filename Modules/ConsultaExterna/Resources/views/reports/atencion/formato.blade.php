@@ -21,7 +21,7 @@
         <tr>
             <td width="20%"><strong>FECHA:</strong> {{ $atencion->FechaIngreso->format('d/m/Y') }}</td>
             <td width="20%"><strong>HORA ATENCION:</strong> {{ $atencion->HoraIngreso }}</td>
-            <td width="20%"><strong>N°HC:</strong> {{ $atencion->NroHistoriaClinica }}</td>
+            <td width="20%"><strong>N°HC:</strong> {{ $atencion->paciente->NroHistoriaClinica }}</td>
             <td width="40%">
                 <svg viewBox="0 0 230 20" preserveAspectRatio="none">
                     <rect id="check" x="25" y="1" width="20" height="15" stroke="black" fill="withe" />
@@ -32,11 +32,11 @@
                         <tspan x="50" y="12" font-size="10" font-weight="bold">PARTICULAR:</tspan>
                         <tspan x="160" y="12" font-size="10" font-weight="bold">OTRO:</tspan>
                         @switch($atencion->idFuenteFinanciamiento)
-                            @case(1)
+                            @case(3)
                                 <tspan x="32" y="12" font-size="10" font-weight="bold">X</tspan>
                             @break
 
-                            @case(3)
+                            @case(1)
                                 <tspan x="131" y="12" font-size="10" font-weight="bold">X</tspan>
                             @break
 
@@ -48,7 +48,8 @@
             </td>
         </tr>
         <tr>
-            <td colspan="4"><strong>NOMBRE Y APELLIDOS DEL PACIENTE:</strong>
+            <td><strong>N°CUENTA:</strong> {{ $atencion->IdCuentaAtencion }}</td>
+            <td colspan="3"><strong>NOMBRE Y APELLIDOS DEL PACIENTE:</strong>
                 {{ $atencion->paciente->ApellidosNombres }}
             </td>
 
@@ -163,11 +164,19 @@
             return $item->Detalles->count() > 0;
         });
         /*INTERCONSULTAS*/
-        $interconsulta = $atencion->solicitudesEspecialidades
+        // dd($atencion->atencionInterconsultas->toArray());
+        if ($atencion->atencionInterconsultas->count() > 0) {
+            $interconsulta = $atencion->atencionInterconsultas->map(function ($item) {
+                // dd($item->especialidadSolicitada->toArray());
+                return '(' . $item->interconsultaDiagnosticos->implode('diagnostico.CodigoCIE10', ', ') . ') ' . $item->especialidadSolicitada->Nombre;
+            })->implode(', ');
+        }else{
+            $interconsulta = $atencion->solicitudesEspecialidades
             ->map(function ($item) {
                 return '(' . $item->diagnostico->CodigoCIE10 . ') ' . $item->especialidad->Nombre;
             })
             ->implode(', ');
+        }
         /*REFERENCIA*/
         $referencia = $atencion->datosAdicionales->establecimientoDestino;
         $referencia = $referencia->Codigo ? "$referencia->Nombre" : '';

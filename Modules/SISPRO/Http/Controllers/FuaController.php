@@ -242,9 +242,11 @@ class FuaController extends Controller
     {
         DB::connection('sispro')->beginTransaction();
         try {
+            if($request->Context=='diagnosticos') {
+                $data = $fua->syncDiagnosticos();
+            }
             if($request->Context=='farmacia') {
                 // $fua->syncDiagnosticos();
-                // $fua->syncProcedimientos();
                 $data = $fua->syncMedicamentosInsumos();
             }
             if($request->Context=='procedimientos') {

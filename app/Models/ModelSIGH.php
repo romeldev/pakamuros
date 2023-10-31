@@ -2,6 +2,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class ModelSIGH extends Model {
 
@@ -37,4 +38,15 @@ class ModelSIGH extends Model {
 
         return $query->selectRaw($sql);
     }
+
+    public function scopeWithoutAccentsColumn($query, $column)
+    {
+        return $query->selectRaw("$column COLLATE SQL_Latin1_General_CP1251_CS_AS as $column");
+    }
+
+    public function scopeWhereWithoutAccents($query, $column, $operator = null, $value = null, $boolean = 'and')
+    {
+        return $query->where(DB::raw("$column COLLATE SQL_Latin1_General_CP1251_CS_AS"), $operator, $value, $boolean);
+    }
+
 }

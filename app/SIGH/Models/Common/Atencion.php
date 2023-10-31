@@ -34,6 +34,7 @@ use Carbon\Carbon;
 use Modules\Common\Models\AtencionFile;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\SolicitudProcedimiento;
+use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
@@ -41,7 +42,8 @@ use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
 
-class Atencion extends ModelSIGH {
+class Atencion extends ModelSIGH
+{
 
     use \Awobaz\Compoships\Compoships;
 
@@ -51,9 +53,9 @@ class Atencion extends ModelSIGH {
 
     const TC_NUEVO = 1;
 
-	const TC_REINGRESANTE = 2;
+    const TC_REINGRESANTE = 2;
 
-	const TC_CONTINUADOR = 3;
+    const TC_CONTINUADOR = 3;
 
     protected $fillable = [
         'IdCuentaAtencion',
@@ -135,8 +137,7 @@ class Atencion extends ModelSIGH {
 
     public function getIdCondicionMaternaSisAttribute()
     {
-        switch($this->idCondicionMaterna)
-        {
+        switch ($this->idCondicionMaterna) {
             case 1: // Gestante
                 return 1;
             case 2: // Puerpera
@@ -153,13 +154,13 @@ class Atencion extends ModelSIGH {
         $IdTipoEdad = $this->IdTipoEdad;
         $Edad = $this->Edad;
 
-        if($IdTipoEdad == Edad::YEARS) {
+        if ($IdTipoEdad == Edad::YEARS) {
             return "$Edad años";
-        }else if($IdTipoEdad == Edad::MONTHS) {
+        } else if ($IdTipoEdad == Edad::MONTHS) {
             return "$Edad meses";
-        }else if($IdTipoEdad == Edad::DAYS) {
+        } else if ($IdTipoEdad == Edad::DAYS) {
             return "$Edad dias";
-        }else if($IdTipoEdad == Edad::HOURS) {
+        } else if ($IdTipoEdad == Edad::HOURS) {
             return "$Edad horas";
         }
         return null;
@@ -167,9 +168,9 @@ class Atencion extends ModelSIGH {
 
     public function getEdadAniosAttribute()
     {
-        if($this->IdTipoEdad == Edad::YEARS) {
+        if ($this->IdTipoEdad == Edad::YEARS) {
             return $this->Edad;
-        }else{
+        } else {
             return 0;
         }
     }
@@ -177,9 +178,9 @@ class Atencion extends ModelSIGH {
     public static function tiposCondicion()
     {
         return collect([
-            (object)[ 'value' => self::TC_NUEVO, 'text' => 'Nuevo', 'abrev' => 'N' ],
-            (object)[ 'value' => self::TC_REINGRESANTE, 'text' => 'Reingresante', 'abrev' => 'R' ],
-            (object)[ 'value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C' ],
+            (object)['value' => self::TC_NUEVO, 'text' => 'Nuevo', 'abrev' => 'N'],
+            (object)['value' => self::TC_REINGRESANTE, 'text' => 'Reingresante', 'abrev' => 'R'],
+            (object)['value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C'],
         ]);
     }
 
@@ -368,18 +369,18 @@ class Atencion extends ModelSIGH {
     public function recetaGrupos()
     {
         return $this->recetas()->with(['servicio', 'medico.empleado'])
-        ->groupBy('idMedicoReceta')
-        ->groupBy('idCuentaAtencion')
-        ->groupBy('idServicioReceta')
-        ->groupBy('FechaReceta')
-        ->select(
-            'idMedicoReceta',
-            'idCuentaAtencion',
-            'idServicioReceta',
-            'FechaReceta'
-        )
-        ->orderBy('FechaReceta', 'desc')
-        ->get();
+            ->groupBy('idMedicoReceta')
+            ->groupBy('idCuentaAtencion')
+            ->groupBy('idServicioReceta')
+            ->groupBy('FechaReceta')
+            ->select(
+                'idMedicoReceta',
+                'idCuentaAtencion',
+                'idServicioReceta',
+                'FechaReceta'
+            )
+            ->orderBy('FechaReceta', 'desc')
+            ->get();
     }
 
     public function tipoFinanciamiento()
@@ -453,7 +454,7 @@ class Atencion extends ModelSIGH {
     public function diagnosticosEgreso(): HasMany
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')
-            ->whereHas('subClasificacionDx', function($query){
+            ->whereHas('subClasificacionDx', function ($query) {
                 return $query->where('IdTipoServicio', 3);
             })
             ->whereIn('IdClasificacionDx', [3, 4, 5]);
@@ -462,8 +463,7 @@ class Atencion extends ModelSIGH {
     public function diagnosticosIngreso(): HasMany
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')
-            ->where('IdClasificacionDx', ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA)
-            ;
+            ->where('IdClasificacionDx', ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA);
     }
 
     //TODO: deprecated
@@ -508,14 +508,14 @@ class Atencion extends ModelSIGH {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
     }
 
-    public function calTiempoEstancia($format='hours')
+    public function calTiempoEstancia($format = 'hours')
     {
-        $horaFinal = $this->FechaHoraEgreso?? now();
+        $horaFinal = $this->FechaHoraEgreso ?? now();
         $horaInicial = $this->FechaHoraIngreso;
 
-        if($format=='hours'){
+        if ($format == 'hours') {
             return $horaFinal->diffInHours($horaInicial);
-        }else {
+        } else {
             dd('formato no soportado');
         }
     }
@@ -530,6 +530,11 @@ class Atencion extends ModelSIGH {
         return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
     }
 
+    public function atencionMaterna()
+    {
+        return $this->hasOne(AtencionMaterna::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
     public function evolucionActual()
     {
         return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
@@ -542,7 +547,7 @@ class Atencion extends ModelSIGH {
         return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
             ->orderBy('SecuenciaEstancia')
             // ->orderBy('IdEvolucion')
-            ;
+        ;
     }
 
     public function visitasEnfermeria(): HasMany
@@ -657,8 +662,7 @@ class Atencion extends ModelSIGH {
             'IdCuentaAtencion',   // Local key on the Atencion table
             'idReceta'   // Local key on the RecetaFarm table
         )
-        ->where('recetaCabecera.IdPuntoCarga', 5)
-        ;
+            ->where('recetaCabecera.IdPuntoCarga', 5);
     }
 
     public function recetasDetallesServ()
@@ -671,11 +675,10 @@ class Atencion extends ModelSIGH {
             'IdCuentaAtencion',   // Local key on the Atencion table
             'idReceta'   // Local key on the RecetaFarm table
         )
-        ->where('recetaCabecera.IdPuntoCarga', '<>', 5)
-        ;
+            ->where('recetaCabecera.IdPuntoCarga', '<>', 5);
     }
 
-    public function files() : HasMany
+    public function files(): HasMany
     {
         return $this->hasMany(AtencionFile::class, 'IdCuenta', 'IdCuentaAtencion');
     }
@@ -687,23 +690,23 @@ class Atencion extends ModelSIGH {
 
     public function financiamientoGeneraPago()
     {
-        return $this->tipoFinanciamiento->GeneraPago==1;
+        return $this->tipoFinanciamiento->GeneraPago == 1;
     }
 
     public function getFechaHoraIngresoAttribute()
     {
-        $fechaHora = Carbon::parse($this->FechaIngreso->format('d-m-Y').' '.$this->HoraIngreso);
+        $fechaHora = Carbon::parse($this->FechaIngreso->format('d-m-Y') . ' ' . $this->HoraIngreso);
         return $fechaHora;
     }
 
     public function getFechaHoraEgresoAttribute()
     {
-        if($this->FechaEgreso){
-            if($this->HoraEgreso){
-                $x = Carbon::parse($this->FechaEgreso->format('d-m-Y').' '.$this->HoraEgreso);
+        if ($this->FechaEgreso) {
+            if ($this->HoraEgreso) {
+                $x = Carbon::parse($this->FechaEgreso->format('d-m-Y') . ' ' . $this->HoraEgreso);
                 return $x;
                 // dd($this->FechaEgreso->format('d-m-Y').' '.$this->HoraEgreso, $x->format('d-m-Y H:i'));
-            }else{
+            } else {
                 return $this->FechaEgreso;
             }
         }
@@ -712,10 +715,10 @@ class Atencion extends ModelSIGH {
 
     public function getFechaHoraEgresoAdministrativoAttribute()
     {
-        if($this->FechaEgresoAdministrativo) {
-            if($this->HoraEgresoAdministrativo){
-                return Carbon::parse($this->FechaEgresoAdministrativo->format('d-m-Y').' '.$this->HoraEgresoAdministrativo);
-            }else{
+        if ($this->FechaEgresoAdministrativo) {
+            if ($this->HoraEgresoAdministrativo) {
+                return Carbon::parse($this->FechaEgresoAdministrativo->format('d-m-Y') . ' ' . $this->HoraEgresoAdministrativo);
+            } else {
                 return $this->FechaEgresoAdministrativo;
             }
         }
@@ -763,29 +766,32 @@ class Atencion extends ModelSIGH {
 
     public function calCodigoPrestacional()
     {
-        if($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
+        if ($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
             // dd($this->ServicioIngreso->CodigoPrestacional->toArray());
+
+            // dd($this->ServicioIngreso->toArray());
+
             return $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion;
         }
 
-        if($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
+        if ($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
             // calcular el servicio de mayor costo
             return '062';
             return null;
         }
 
-        if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION) {
+        if ($this->IdTipoServicio == TipoServicio::HOSPITALIZACION) {
             return null;
         }
     }
 
     public function calIdDestinoAsegurado()
     {
-        if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+        if ($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
             return $this->DestinoAtencion->id_destinoAseguradoSIS;
         }
 
-        if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
+        if ($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
             dd('calIdDestinoAsegurado - emergencia');
         }
     }
@@ -798,12 +804,12 @@ class Atencion extends ModelSIGH {
         $this->IdDestinoAtencion = $request->IdDestinoAtencion;
         $this->save();
 
-        if(in_array($this->DestinoAtencion->Codigo, ['C', 'R'])) {
+        if (in_array($this->DestinoAtencion->Codigo, ['C', 'R'])) {
             $this->DatosAdicionales->IdTipoReferenciaDestino = $request->IdTipoReferencia;
-            $this->DatosAdicionales->IdEstablecimientoDestino = $request->IdTipoReferencia == TipoReferencia::MINSA? $request->IdEstablecimiento: null;
-            $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = $request->IdTipoReferencia == TipoReferencia::NO_MINSA? $request->IdEstablecimiento: null;
+            $this->DatosAdicionales->IdEstablecimientoDestino = $request->IdTipoReferencia == TipoReferencia::MINSA ? $request->IdEstablecimiento : null;
+            $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = $request->IdTipoReferencia == TipoReferencia::NO_MINSA ? $request->IdEstablecimiento : null;
             $this->DatosAdicionales->NroReferenciaDestino = $request->NroReferencia;
-        }else {
+        } else {
             $this->DatosAdicionales->IdTipoReferenciaDestino = null;
             $this->DatosAdicionales->IdEstablecimientoDestino = null;
             $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
@@ -840,20 +846,20 @@ class Atencion extends ModelSIGH {
     public function saveConsulta($request)
     {
         // GUARDAR ANTECEDENTES
-        $this->Paciente->DatosAdicionales->antecedentes = $request['Antecedentes.Otros']?? null;
-        $this->Paciente->DatosAdicionales->antecedAlergico = $request['Antecedentes.Alergicos']?? null;
-        $this->Paciente->DatosAdicionales->antecedObstetrico = $request['Antecedentes.Obstetricos']?? null;
-        $this->Paciente->DatosAdicionales->antecedQuirurgico = $request['Antecedentes.Quirurgicos']?? null;
-        $this->Paciente->DatosAdicionales->antecedFamiliar = $request['Antecedentes.Familiares']?? null;
-        $this->Paciente->DatosAdicionales->antecedPatologico = $request['Antecedentes.Patologicos']?? null;
+        $this->Paciente->DatosAdicionales->antecedentes = $request['Antecedentes.Otros'] ?? null;
+        $this->Paciente->DatosAdicionales->antecedAlergico = $request['Antecedentes.Alergicos'] ?? null;
+        $this->Paciente->DatosAdicionales->antecedObstetrico = $request['Antecedentes.Obstetricos'] ?? null;
+        $this->Paciente->DatosAdicionales->antecedQuirurgico = $request['Antecedentes.Quirurgicos'] ?? null;
+        $this->Paciente->DatosAdicionales->antecedFamiliar = $request['Antecedentes.Familiares'] ?? null;
+        $this->Paciente->DatosAdicionales->antecedPatologico = $request['Antecedentes.Patologicos'] ?? null;
         $this->Paciente->DatosAdicionales->save();
         // dd('antecedentes', $this->Paciente->DatosAdicionales->toArray());
 
         // GUARDAR ANAMNESIS
         $data = null;
-        if(trim($request['Anamnesis.MotivoConsulta'])!='') $data['MotivoConsulta'] = $request['Anamnesis.MotivoConsulta'];
-        if(trim($request['Anamnesis.TiempoEnfermedad'])!='') $data['TiempoEnfermedad'] = $request['Anamnesis.TiempoEnfermedad'];
-        if(trim($request['Anamnesis.Relato'])!='') $data['Relato'] = $request['Anamnesis.Relato'];
+        if (trim($request['Anamnesis.MotivoConsulta']) != '') $data['MotivoConsulta'] = $request['Anamnesis.MotivoConsulta'];
+        if (trim($request['Anamnesis.TiempoEnfermedad']) != '') $data['TiempoEnfermedad'] = $request['Anamnesis.TiempoEnfermedad'];
+        if (trim($request['Anamnesis.Relato']) != '') $data['Relato'] = $request['Anamnesis.Relato'];
         $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
         $this->AtencionCe->CitaMotivo = json_encode($data);
         $this->AtencionCe->save();
@@ -861,14 +867,14 @@ class Atencion extends ModelSIGH {
 
         // GUARDAR EXAMEN FISICO
         $data = null;
-        if(trim($request['EF.General'])!='') $data['General'] = $request['EF.General'];
-        if(trim($request['EF.Cardiovascular'])!='') $data['Cardiovascular'] = $request['EF.Cardiovascular'];
-        if(trim($request['EF.Neurologico'])!='') $data['Neurologico'] = $request['EF.Neurologico'];
-        if(trim($request['EF.Locomotor'])!='') $data['Locomotor'] = $request['EF.Locomotor'];
-        if(trim($request['EF.Respiratorio'])!='') $data['Respiratorio'] = $request['EF.Respiratorio'];
-        if(trim($request['EF.Abdomen'])!='') $data['Abdomen'] = $request['EF.Abdomen'];
-        if(trim($request['EF.Genitourinario'])!='') $data['Genitourinario'] = $request['EF.Genitourinario'];
-        if(trim($request['EF.Otros'])!='') $data['Otros'] = $request['EF.Otros'];
+        if (trim($request['EF.General']) != '') $data['General'] = $request['EF.General'];
+        if (trim($request['EF.Cardiovascular']) != '') $data['Cardiovascular'] = $request['EF.Cardiovascular'];
+        if (trim($request['EF.Neurologico']) != '') $data['Neurologico'] = $request['EF.Neurologico'];
+        if (trim($request['EF.Locomotor']) != '') $data['Locomotor'] = $request['EF.Locomotor'];
+        if (trim($request['EF.Respiratorio']) != '') $data['Respiratorio'] = $request['EF.Respiratorio'];
+        if (trim($request['EF.Abdomen']) != '') $data['Abdomen'] = $request['EF.Abdomen'];
+        if (trim($request['EF.Genitourinario']) != '') $data['Genitourinario'] = $request['EF.Genitourinario'];
+        if (trim($request['EF.Otros']) != '') $data['Otros'] = $request['EF.Otros'];
 
         $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
         $this->AtencionCe->CitaExamenClinico = json_encode($data);
@@ -877,7 +883,7 @@ class Atencion extends ModelSIGH {
     }
 
 
-    public function calCondicionPaciente($FechaIngreso, $IdAtencion=null, $IdServicio, $IdPaciente)
+    public function calCondicionPaciente($FechaIngreso, $IdAtencion = null, $IdServicio, $IdPaciente)
     {
         return ReglasComunes::TiposCondicionPacienteCondicionAlEstablecimientoYservicio(
             $FechaIngreso,
@@ -916,21 +922,21 @@ class Atencion extends ModelSIGH {
         $IdOrigenAtencion,
         $IdServicioIngreso,
         $IdMedicoIngreso,
-        $IdCamaIngreso=null,
+        $IdCamaIngreso = null,
         $FechaIngreso,
         $HoraIngreso,
         $Edad,
         $IdTipoEdad,
         $IdFuenteFinanciamiento,
         $IdTipoFinanciamiento,
-        $IdSiaSis=null,
-        $IdTipoGravedad=null,
+        $IdSiaSis = null,
+        $IdTipoGravedad = null,
 
-        $IdTipoReferenciaOrigen=null,
-        $NroReferenciaOrigen=null,
-        $IdEstablecimientoOrigen=null,
-        $HoraInicioCita=null,
-        $HoraFinCita=null
+        $IdTipoReferenciaOrigen = null,
+        $NroReferenciaOrigen = null,
+        $IdEstablecimientoOrigen = null,
+        $HoraInicioCita = null,
+        $HoraFinCita = null
         // $IdDestinoAtencion=null,
         // $IdServicioEgreso=null,
         // $IdMedicoEgreso=null,
@@ -945,19 +951,18 @@ class Atencion extends ModelSIGH {
         // $FyHInicioI=null,
         // $FyHFinal=null,
         // $IdCondicionMaterna=null
-    )
-    {
+    ) {
         // CUENTA
         $this->saveCuentaAtencion($IdPaciente, $FechaIngreso, $HoraIngreso);
 
 
         // ATENCION
         $condicionPaciente = $this->calCondicionPaciente($FechaIngreso, $this->IdAtencion, $IdServicioIngreso, $IdPaciente);
-        $isNew = $this->IdAtencion==null;
+        $isNew = $this->IdAtencion == null;
         $IdTipoFinanciamientoOld = null;
-        if($isNew) {
-            if($isNew) $this->idEstadoAtencion = EstadoAtencion::REGISTRADO;
-        }else{
+        if ($isNew) {
+            if ($isNew) $this->idEstadoAtencion = EstadoAtencion::REGISTRADO;
+        } else {
             $IdTipoFinanciamientoOld = $this->IdFormaPago;
         }
 
@@ -974,8 +979,8 @@ class Atencion extends ModelSIGH {
         $this->idFuenteFinanciamiento = $IdFuenteFinanciamiento;
         $this->IdFormaPago = $IdTipoFinanciamiento;
         $this->IdTipoGravedad = $IdTipoGravedad;
-        $this->IdTipoCondicionAlServicio = $condicionPaciente['IdCondicionServicio']?? 1;
-        $this->IdTipoCondicionALEstab = $condicionPaciente['IdCondicionEstablecimiento']?? 1;
+        $this->IdTipoCondicionAlServicio = $condicionPaciente['IdCondicionServicio'] ?? 1;
+        $this->IdTipoCondicionALEstab = $condicionPaciente['IdCondicionEstablecimiento'] ?? 1;
         $this->IdEspecialidadMedico = $this->ServicioIngreso->IdEspecialidad;
         $this->idSunasaPacienteHistorico = $this->Paciente->Sunasa->idSunasaPacienteHistorico;
         // EGRESO
@@ -1025,7 +1030,7 @@ class Atencion extends ModelSIGH {
         $this->saveOrdenServicioPago($isNew, $IdTipoFinanciamientoOld);
 
         // GUARDAR AtencionCE
-        if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+        if ($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
             $this->saveAtencionCe();
         }
 
@@ -1034,7 +1039,7 @@ class Atencion extends ModelSIGH {
 
     public function saveCuentaAtencion($IdPaciente, $FechaApertura, $HoraIngreso)
     {
-        if($this->Cuenta->IdCuentaAtencion==null) {
+        if ($this->Cuenta->IdCuentaAtencion == null) {
             $this->Cuenta->FechaCreacion = now();
             $this->Cuenta->IdUsuarioCrea = auth()->id();
             $this->Cuenta->IdEstado = EstadoCuenta::ABIERTO;
@@ -1044,7 +1049,7 @@ class Atencion extends ModelSIGH {
             // $this->Cuenta->TotalPorPagar = null;
             // $this->Cuenta->FechaCierre = null;
             // $this->Cuenta->HoraCierre = null;
-        }else {
+        } else {
             $this->Cuenta->FechaModificacion = now();
             $this->Cuenta->IdUsuarioModifica = auth()->id();
         }
@@ -1067,7 +1072,7 @@ class Atencion extends ModelSIGH {
         return $this->Cuenta;
     }
 
-    public function saveAtencionDatosAdicionales($IdTipoReferenciaOrigen=null, $IdEstablecimientoOrigen=null, $NroReferenciaOrigen=null, $IdSiaSis=null)
+    public function saveAtencionDatosAdicionales($IdTipoReferenciaOrigen = null, $IdEstablecimientoOrigen = null, $NroReferenciaOrigen = null, $IdSiaSis = null)
     {
         $this->DatosAdicionales->DireccionDomicilio = $this->Paciente->DireccionDomicilio;
         $this->DatosAdicionales->NombreAcompaniante = null;
@@ -1076,8 +1081,8 @@ class Atencion extends ModelSIGH {
         $this->DatosAdicionales->FuaCodigoPrestacion = $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion;
         $this->DatosAdicionales->SisCodigo = $this->DatosAdicionales->SisFiliacion->Codigo;
         $this->DatosAdicionales->IdTipoReferenciaOrigen = $IdTipoReferenciaOrigen;
-        $this->DatosAdicionales->IdEstablecimientoOrigen = $IdTipoReferenciaOrigen==TipoReferencia::MINSA? $IdEstablecimientoOrigen : null;
-        $this->DatosAdicionales->IdEstablecimientoNoMinsaOrigen = $IdTipoReferenciaOrigen==TipoReferencia::NO_MINSA? $IdEstablecimientoOrigen : null;
+        $this->DatosAdicionales->IdEstablecimientoOrigen = $IdTipoReferenciaOrigen == TipoReferencia::MINSA ? $IdEstablecimientoOrigen : null;
+        $this->DatosAdicionales->IdEstablecimientoNoMinsaOrigen = $IdTipoReferenciaOrigen == TipoReferencia::NO_MINSA ? $IdEstablecimientoOrigen : null;
         $this->DatosAdicionales->HuboInfeccionIntraHospitalaria = null;
         $this->DatosAdicionales->NroReferenciaOrigen = $NroReferenciaOrigen;
         $this->DatosAdicionales->RecienNacido = null;
@@ -1110,9 +1115,9 @@ class Atencion extends ModelSIGH {
         return $this->DatosAdicionales;
     }
 
-    public function saveSolicitudHistoria($HoraInicioCita=null, $HoraFinCita=null)
+    public function saveSolicitudHistoria($HoraInicioCita = null, $HoraFinCita = null)
     {
-        if($this->HistoriaSolicitada->IdHistoriaSolicitada==null) {
+        if ($this->HistoriaSolicitada->IdHistoriaSolicitada == null) {
             $this->HistoriaSolicitada->FechaHoraReg = now();
         }
 
@@ -1126,14 +1131,14 @@ class Atencion extends ModelSIGH {
         $this->HistoriaSolicitada->IdEmpleadoSolicita = auth()->id();
 
         // TODO: evaluar texto adicion de "PACIENTE NUEVO" en la observacion
-        if($this->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
-            $this->HistoriaSolicitada->IdMotivo = 1;	// Atencion consultorios CE
+        if ($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
+            $this->HistoriaSolicitada->IdMotivo = 1;    // Atencion consultorios CE
             $this->HistoriaSolicitada->Observacion = "CITA CE: Ubicar historia clinica - Fecha: {$this->FechaIngreso->format('d/m/Y')} ({$HoraInicioCita} - {$HoraFinCita})";
-        }else if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
-            $this->HistoriaSolicitada->IdMotivo = 3;	// Atencion emergencia
+        } else if ($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
+            $this->HistoriaSolicitada->IdMotivo = 3;    // Atencion emergencia
             $this->HistoriaSolicitada->Observacion = "ADMISION EMERGENCIA:  Fecha Ingreso: {$this->FechaIngreso->format('d/m/Y')} ({$HoraInicioCita} - {$HoraFinCita})";
-        }else if($this->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
-            $this->HistoriaSolicitada->IdMotivo = 2;	// Atencion hospitalizacion
+        } else if ($this->IdTipoServicio == TipoServicio::HOSPITALIZACION) {
+            $this->HistoriaSolicitada->IdMotivo = 2;    // Atencion hospitalizacion
             $this->HistoriaSolicitada->Observacion = "ADMISION HOSP:  Fecha Ingreso: {$this->FechaIngreso->format('d/m/Y')}";
         }
 
@@ -1162,10 +1167,10 @@ class Atencion extends ModelSIGH {
         $puntoCarga = $this->calPuntoCargaAtencion();
 
         // TODO: crear FactOrdenServicio (punto de carga CE)
-         $ordenServicio = OrdenServicio::firstWhere([
+        $ordenServicio = OrdenServicio::firstWhere([
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'IdPuntoCarga' => $puntoCarga->IdPuntoCarga,
-        ])?? new OrdenServicio([
+        ]) ?? new OrdenServicio([
             'IdCuentaAtencion' => $this->IdCuentaAtencion,
             'IdPuntoCarga' => $puntoCarga->IdPuntoCarga,
             'FechaCreacion' => now(),
@@ -1197,7 +1202,7 @@ class Atencion extends ModelSIGH {
             'SubGrupoHIS' => 0,
         ]);
         // dd('servicioDespacho', $servicioDespacho->toArray());
-        if($isNew==false && $IdTipoFinanciamientoOld != $this->IdTipoFinanciamiento ){
+        if ($isNew == false && $IdTipoFinanciamientoOld != $this->IdTipoFinanciamiento) {
             dd('eliminar pagos anteriores por cambio de financiamiento');
             $this->deletePago($ordenServicio->IdOrden, $producto->IdProducto, $IdTipoFinanciamientoOld);
         }
@@ -1205,10 +1210,10 @@ class Atencion extends ModelSIGH {
         // TODO: si financiamiento genera pago (contado):
         // FactOrdenServicioPagos para la "orden de servicio"
         // FacturacionServicioPagos para la "orden de servicio pago" + el IdServicio de CE
-        if($this->financiamientoGeneraPago()){
+        if ($this->financiamientoGeneraPago()) {
             $ordenServicioPago = OrdenServicioPago::firstWhere([
                 'idOrden' => $ordenServicio->IdOrden
-            ])?? new OrdenServicioPago([
+            ]) ?? new OrdenServicioPago([
                 'idOrden' => $ordenServicio->IdOrden,
                 'FechaCreacion' => $ordenServicio->FechaCreacion,
                 'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
@@ -1231,11 +1236,11 @@ class Atencion extends ModelSIGH {
         }
         // TODO: si financiamiento NO genera pago (Sis,Soat,exoneracion, convenio)
         // FacturacionServicioFinanciamientos para la "orden de servicio" + el IdServicio de CE
-        else{
+        else {
             $servicioFinanciamiento = ServicioFinanciamiento::firstWhere([
                 'idOrden' => $servicioDespacho->idOrden,
                 'idProducto' => $servicioDespacho->IdProducto,
-            ])?? new ServicioFinanciamiento([
+            ]) ?? new ServicioFinanciamiento([
                 'idOrden' => $servicioDespacho->idOrden,
                 'idProducto' => $servicioDespacho->IdProducto,
                 'idEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
@@ -1251,7 +1256,6 @@ class Atencion extends ModelSIGH {
             $servicioFinanciamiento->save();
             // dd('servicioFinanciamiento', $servicioFinanciamiento->toArray());
         }
-
     }
 
     public function saveAtencionCe()
@@ -1265,18 +1269,18 @@ class Atencion extends ModelSIGH {
     public function deletePago($IdOrden, $IdProducto, $IdTipoFinanciamiento)
     {
         $ordenServicioPago = OrdenServicioPago::where('idOrden', $IdOrden)->first();
-        if($ordenServicioPago) {
+        if ($ordenServicioPago) {
             $servicioPago = ServicioPago::find([
                 $ordenServicioPago->idOrdenPago,
                 $IdProducto,
             ]);
 
-            if($servicioPago) $servicioPago->delete();
+            if ($servicioPago) $servicioPago->delete();
             $ordenServicioPago->delete();
         }
 
         $servicioFinanciamiento = ServicioFinanciamiento::find([$IdOrden, $IdProducto, $IdTipoFinanciamiento]);
-        if($servicioFinanciamiento) {
+        if ($servicioFinanciamiento) {
             $x = ServicioFinanciamiento::where([
                 'idOrden' => $IdOrden,
                 'idProducto' => $IdProducto,
@@ -1286,23 +1290,23 @@ class Atencion extends ModelSIGH {
         return true;
     }
 
-    public function calProductoAtencion() : ?CatalogoServicio
+    public function calProductoAtencion(): ?CatalogoServicio
     {
         $producto = null;
-        if($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA){
+        if ($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
             $producto =  $this->ServicioIngreso->Especialidad->EspecialidadCe->ProductoConsulta;
-        }else if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
-            $parametro = Parametro::firstWhere(['Tipo'=>'Facturacion', 'codigo'=> 'CONSULTA_EMERGENCIA']);
-            $producto = $parametro? CatalogoServicio::find($parametro->ValorInt): null;
-        }else {
+        } else if ($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
+            $parametro = Parametro::firstWhere(['Tipo' => 'Facturacion', 'codigo' => 'CONSULTA_EMERGENCIA']);
+            $producto = $parametro ? CatalogoServicio::find($parametro->ValorInt) : null;
+        } else {
             dd('calcular el servicio para otros tipos de servicio (emergencia, hospitalizacion)');
         }
 
-        if($producto) {
+        if ($producto) {
             $precio = $producto->precios()->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first();
-            if( $precio->PrecioUnitario == 0 && $precio->SeUsaSinPrecio == false){
+            if ($precio->PrecioUnitario == 0 && $precio->SeUsaSinPrecio == false) {
                 $codigoNombre = $producto->Codigo . " " . $producto->Nombre;
-                $errorMessage = "Tiene problemas con el ID SERVICIO: ".$codigoNombre." para el tipo de financiamiento: ".$this->IdTipoFinanciamiento.". Consulte al ADMINISTRADOR DEL SISTEMA.";
+                $errorMessage = "Tiene problemas con el ID SERVICIO: " . $codigoNombre . " para el tipo de financiamiento: " . $this->IdTipoFinanciamiento . ". Consulte al ADMINISTRADOR DEL SISTEMA.";
                 throw new \Exception($errorMessage);
             }
             $producto->Precio = $precio->PrecioUnitario;
@@ -1311,15 +1315,15 @@ class Atencion extends ModelSIGH {
         return $producto;
     }
 
-    public function calPuntoCargaAtencion() : ?PuntoCarga
+    public function calPuntoCargaAtencion(): ?PuntoCarga
     {
         $puntoCarga = null;
-        if($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA){
+        if ($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
             $puntoCarga =  PuntoCarga::find(PuntoCarga::ADMISION_CE);
-        }else if($this->IdTipoServicio == TipoServicio::HOSPITALIZACION){
+        } else if ($this->IdTipoServicio == TipoServicio::HOSPITALIZACION) {
             dd('calcular el punto de carga para la admision en hospitalizacion');
             // $puntoCarga =  PuntoCarga::find(PuntoCarga::ADMISION_HOSP);
-        }else if($this->IdTipoServicio == TipoServicio::EMERGENCIA){
+        } else if ($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
             $puntoCarga =  PuntoCarga::find(PuntoCarga::ADMISION_EMER);
         }
         return $puntoCarga;

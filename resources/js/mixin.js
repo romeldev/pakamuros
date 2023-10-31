@@ -8,7 +8,7 @@ const mixin = {
             //verficar si value es un numero entero
             if (Number.isInteger(value)) {
                 return this.$store.getters['GET_ROLES'].map(x => x.IdRol).includes(value)
-            }else {
+            } else {
                 return this.$store.getters['GET_ROLES'].map(x => x.Nombre).includes(value)
             }
         },
@@ -24,7 +24,7 @@ const mixin = {
                 //     activado: permiso[accion]
                 // })
 
-                if (permiso.ClaveItem === clave && (accion && permiso[accion]==true)) {
+                if (permiso.ClaveItem === clave && (accion && permiso[accion] == true)) {
                     success = true;
                     break;
                 }
@@ -37,7 +37,7 @@ const mixin = {
             let fechaLimite = this.$moment(value)
             let diff = fechaLimite.diff(fechaAnterior, 'minutes')
             // console.log('diff', diff)
-            return diff >=0
+            return diff >= 0
         },
 
 
@@ -49,8 +49,8 @@ const mixin = {
             console.log('hola ' + value)
         },
 
-        $datediff(fecha1, fecha2=null, format='days'){
-            if(fecha2==null){
+        $datediff(fecha1, fecha2 = null, format = 'days') {
+            if (fecha2 == null) {
                 fecha2 = this.$moment()
             }
             return this.$moment(fecha2).diff(fecha1, format)
@@ -58,35 +58,35 @@ const mixin = {
 
         $isIcon(value) {
             let parts = value.split('-');
-            if(parts.length && parts[0]=='mdi') {
+            if (parts.length && parts[0] == 'mdi') {
                 return true;
-            }else {
+            } else {
                 return false;
             }
         },
 
         $isImgIcon(value) {
             let parts = value.split('-');
-            if(parts.length && parts[0]=='img') {
+            if (parts.length && parts[0] == 'img') {
                 return true;
-            }else {
+            } else {
                 return false;
             }
         },
 
         $imgIcon(value) {
             let parts = value.split('-');
-            if(parts.length>1) parts.shift();
+            if (parts.length > 1) parts.shift();
             return `/img/icon/${parts.join('-')}.png`
         },
 
         $gifIcon(value) {
             let parts = value.split('-');
-            if(parts.length>1) parts.shift();
+            if (parts.length > 1) parts.shift();
             return `/img/icon/${parts.join('-')}.gif`
         },
 
-        async $play(value='default') {
+        async $play(value = 'default') {
             return new Promise((resolve, reject) => {
                 var audio = new Audio(`/media/sounds/${value}.mp3`)
 
@@ -97,6 +97,33 @@ const mixin = {
                     reject(error);
                 });
             });
+        },
+
+
+        loadQueryFilter(filters, overwrite = false) {
+            let query = { ...this.$route.query }.formatQuery();
+            if (overwrite) {
+                filters = { ...filters, ...query };
+            } else {
+                /**CHECK IF IS INSTANCE OF FORM */
+                if (filters.hasOwnProperty('originalData')) {
+                    filters.fillMatch(query);
+                } else {
+                    filters = filters.fillMatch(query);
+                }
+            }
+            return filters;
+        },
+
+        saveQueryFilter(filters) {
+            let beforeQuery = { ...this.$route.query }.toQuery();
+            let newQuery = filters.toQuery();
+            if (!beforeQuery.matchQuery(newQuery)) {
+                this.$router.replace({
+                    name: this.$route.name,
+                    query: newQuery.toObject()
+                })
+            }
         }
     }
 }

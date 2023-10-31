@@ -70,12 +70,12 @@ class CatalogoServicio extends ModelSIGH {
 
     public function getNombreAttribute()
     {
-        return trim($this->attributes['Nombre']);
+        return trim($this->attributes['Nombre']?? "");
     }
 
     public function getNombreMINSAAttribute()
     {
-        return trim($this->attributes['NombreMINSA']);
+        return trim($this->attributes['NombreMINSA']?? "");
     }
 
     public function scopeCatalogo($query, $IdPuntoCarga, $IdFuenteFiananciamiento=0)

@@ -62,6 +62,11 @@
                             </v-btn>
                         </template>
                         <v-list dense class="py-0">
+                            <v-list-item @click="onSyncFua(item.IdFua, 'diagnosticos')">
+                                <v-list-item-title>
+                                    Diágnosticos
+                                </v-list-item-title>
+                            </v-list-item>
                             <v-list-item @click="onSyncFua(item.IdFua, 'farmacia')">
                                 <v-list-item-title>
                                     Farmacia
@@ -116,6 +121,24 @@
             </v-data-table>
         </v-card-text>
 
+        <v-card-actions>
+            <div style="width: 120px;">
+                <v-select dense outlined
+                    v-model="itemsPerPage"
+                    :items="[10, 25, 50, 100]"
+                    label="Item por pagina"
+                    hide-details="auto"
+                    @change="getData()"
+                ></v-select>
+            </div>
+            <v-pagination class="mx-auto"
+                v-model="page"
+                :length="pageCount"
+                total-visible="7"
+                @input="getData(false)"
+            ></v-pagination>
+        </v-card-actions>
+
         <IframeVideo ref="IframeVideo" />
     </v-card>
 </template>
@@ -158,6 +181,10 @@ export default {
             items: [],
 
             synchronizing: [],
+
+            itemsPerPage: 10,
+            pageCount: 0,
+            page: 1,
         }
     },
 
@@ -195,12 +222,18 @@ export default {
             }
         },
 
-        async getData() {
+        async getData(resetPage=true) {
+            if(resetPage) this.page = 1
             try {
                 this.loading = true
-                const params = {...this.form.data()}
+                const params = {
+                    ...this.form.data(),
+                    itemsPerPage: this.itemsPerPage,
+                    page: this.page,
+                }
                 const {data} = await this.form.get(`${this.apiResource}`, {params})
                 this.items = data.data
+                this.pageCount = data.data.length==0? 0: data.meta.last_page
                 this.loading = true
             } catch (error) {
                 console.log(error)
@@ -230,6 +263,14 @@ export default {
                         this.$toast('success', 'Procedimientos sincronizados correctamente')
                     } else {
                         this.$toast('error', 'Error al sincronizar procedimientos')
+                    }
+                }
+
+                if(Context=='diagnosticos'){
+                    if(data.success) {
+                        this.$toast('success', 'Diagnósticos sincronizados correctamente')
+                    } else {
+                        this.$toast('error', 'Error al sincronizar diagnósticos')
                     }
                 }
 

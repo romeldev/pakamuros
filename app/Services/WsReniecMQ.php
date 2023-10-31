@@ -45,14 +45,15 @@ class WsReniecMQ
 
         $xml = view($config['template'], compact('dni', 'credenciales'))->render();
         $fetchService = config('app.fetch_bridge');
-        $response = Http::post($fetchService, [
+        $response = Http::withHeaders([
+            'User-Agent' => getUserAgent(),
+        ])->post($fetchService, [
             'url' => $servicio,
             'method' => 'POST',
             'body' => $xml,
             'headers' => [
                 'content-type' => 'text/xml; charset=utf-8',
                 "SOAPAction" => $config['SOAPAction'],
-                'User-Agent' => request()->header('X-User-Agent') ?? request()->header('User-Agent')
             ]
         ]);
 

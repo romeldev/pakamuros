@@ -2,17 +2,11 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter iconTag="mdi-text-box-check-outline" textTag="REPOSITORIO HC INFORMATIZADAS"
-                @click:search="$refs.dataTable.getRecords()" filter>
+                @click:search="$refs.dataTable.getRecords()" @click:clean="clearFilter()" filter clearable>
                 <template #body.append>
                     <v-col md="2">
-                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
-                            <template v-slot:activator>
-                                <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
-                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                                    @click:append="$refs.pacienteMenu.openEvent()" @click:clear="clearPaciente"
-                                    @keydown.enter="getData()"></v-text-field>
-                            </template>
-                        </SearchPacienteMenu>
+                        <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
+                        </PacienteField>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
@@ -33,12 +27,22 @@
                             :items="servicios" clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="FECHA FINAL" type="date" v-model="form.fechaFin" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch :filters="form">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch saveQuery :filters="form">
                 <template #actions="{ item }">
                     <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
                     <v-btn fab x-small outlined color="success" title="Visualizar"
@@ -52,6 +56,7 @@
 </template>
 
 <script>
+import moment from 'moment';
 import { mapState } from "vuex";
 export default {
     props: {
@@ -68,15 +73,17 @@ export default {
             medicoId: null,
             especialidadId: null,
             servicioId: null,
+            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
+            fechaFin: moment().format('YYYY-MM-DD'),
         }),
         headers: [
             { text: '#HC', value: 'HC' },
+            { text: 'F.Ingreso', value: 'FechaIngreso' },
             { text: '#Cuenta', value: 'Cuenta' },
             { text: 'Paciente', value: 'Paciente' },
             { text: 'MedicoIngreso', value: 'MedicoIngreso' },
             { text: 'ServicioIngreso', value: 'ServicioIngreso' },
             { text: 'Especialidad', value: 'Especialidad' },
-            { text: 'F.Ingreso', value: 'FechaIngreso' },
             { text: '', value: 'actions', sortable: false, "width": "5rem" },
         ],
     }),
@@ -87,8 +94,17 @@ export default {
             servicios: state => state.repo.maestras.servicios,
         }),
     },
+    created() {
+        let temp = this.loadQueryFilter(this.form);
+        this.form = temp
+    },
     methods: {
         clearPaciente() {
+            this.form.hc = null;
+        },
+        clearFilter() {
+            this.form.reset();
+            this.getData();
         },
         handlePaciente(data) {
             this.form.hc = data.NroHistoriaClinica;

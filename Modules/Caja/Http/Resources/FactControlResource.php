@@ -17,9 +17,12 @@ class FactControlResource extends JsonResource
         return [
             'id'                    => $this->id,
             'id_tipo_comprobante'   => $this->id_tipo_comprobante,
+            'tipoComprobante'       => $this->tipoComprobante->Descripcion,
             'idComprobantePago'     => $this->idComprobantePago,
+            "documento"             => $this->comprobante->NroSerie. '-' .$this->comprobante->NroDocumento,
             'tipo_operacion'        => $this->tipo_operacion,
-            'fecha'                 => $this->fecha,
+            'tipoOperacionText'     => $this->tipoOperacionModel->descripcion,
+            'fecha'                 => $this->fecha->format('d-m-Y H:i:s'),
             'enviado'               => $this->enviado,
             'procesado'             => $this->procesado,
             'origen'                => $this->origen,
