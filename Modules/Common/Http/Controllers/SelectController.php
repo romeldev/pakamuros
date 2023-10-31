@@ -16,34 +16,34 @@ class SelectController extends Controller
 {
     public function establecimientos(Request $request)
     {
-        if($request->IdTipoReferencia==TipoReferencia::MINSA) {
+        if ($request->IdTipoReferencia == TipoReferencia::MINSA) {
             $data = Establecimiento::query()
                 ->with(['Distrito'])
-                ->when(ctype_digit($request->search), function ($query) use($request) {
+                ->when(ctype_digit($request->search), function ($query) use ($request) {
                     return $query->where('Codigo', $request->search);
-                }, function ($query) use($request) {
+                }, function ($query) use ($request) {
                     return $query->where('Nombre', 'like', "%{$request->search}%");
                 })
-                ->when($request->IdEstablecimiento, function($q) use($request) {
+                ->when($request->IdEstablecimiento, function ($q) use ($request) {
                     $q->where('IdEstablecimiento', $request->IdEstablecimiento);
                 })
-                ->paginate($request->itemsPerPage?? 10);
+                ->paginate($request->itemsPerPage ?? 10);
 
             return EstablecimientoResource::collection($data);
         }
 
-        if($request->IdTipoReferencia==TipoReferencia::NO_MINSA) {
+        if ($request->IdTipoReferencia == TipoReferencia::NO_MINSA) {
             $data = EstablecimientoNoMinsa::query()
                 ->with(['Distrito'])
-                ->when(ctype_digit($request->search), function ($query) use($request) {
+                ->when(ctype_digit($request->search), function ($query) use ($request) {
                     return $query->where('Codigo', $request->search);
-                }, function ($query) use($request) {
+                }, function ($query) use ($request) {
                     return $query->where('Nombre', 'like', "%{$request->search}%");
                 })
-                ->when($request->IdEstablecimiento, function($q) use($request) {
+                ->when($request->IdEstablecimiento, function ($q) use ($request) {
                     $q->where('IdEstablecimiento', $request->IdEstablecimiento);
                 })
-                ->paginate($request->itemsPerPage?? 10);
+                ->paginate($request->itemsPerPage ?? 10);
 
             return EstablecimientoNoMinsaResource::collection($data);
         }
@@ -54,7 +54,7 @@ class SelectController extends Controller
     public function procedimientos(Request $request)
     {
 
-        if($request->findId){
+        if ($request->findId) {
             $data = CatalogoServicio::find($request->findId);
             return new ProcedimientosResource($data);
         }
@@ -62,23 +62,25 @@ class SelectController extends Controller
 
         $data = CatalogoServicio::query()
             ->where('EsCPT', 1)
-            ->whereHas('Puntos', function($q) use($request) {
+            ->whereHas('Puntos', function ($q) use ($request) {
                 return $q->where('IdPuntoCarga', $request->IdPuntoCarga);
             })
-            ->whereHas('Precios', function($q) use($request) {
+            ->whereHas('Precios', function ($q) use ($request) {
                 return $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
-                    ->where(function($q) {
+                    ->where(function ($q) {
                         return $q->where('PrecioUnitario', '>', 0)
                             ->orWhere('SeUsaSinPrecio', 1);
                     });
             })
-            ->with(['Precios' => function($q) use($request) {
+            ->with(['Precios' => function ($q) use ($request) {
                 return $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
             }])
-            ->where('Nombre', 'like', "%{$request->search}%")
-            ->orWhere('Codigo', $request->search)
+            ->where(function ($q) use ($request) {
+                return $q->where('Nombre', 'like', "%{$request->search}%")
+                    ->orWhere('Codigo', $request->search);
+            })
             ->orderBy('Nombre')
-            ->paginate($request->itemsPerPage?? 10);
+            ->paginate($request->itemsPerPage ?? 10);
 
         return ProcedimientosResource::collection($data);
     }
