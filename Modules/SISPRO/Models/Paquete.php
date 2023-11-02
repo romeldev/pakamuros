@@ -374,10 +374,12 @@ class Paquete extends ModelSISPRO {
         //     throw new \Exception("Error: el paquete ya registro envio previamente", 1);
         // }
 
+        dd( config('sis.fua.canal') );
+
         $body = view('sispro::soap.registro_fua_batch', [
-            'canal' => env('SIS_CANAL'),
-            'usuario' => env('SIS_USUARIO'),
-            'autorizacion' => env('SIS_AUTORIZACION'),
+            'canal' => config('sis.fua.canal'),
+            'usuario' => config('sis.fua.canal'),
+            'autorizacion' => config('sis.fua.canal'),
             'nombreZip' => $this->Nombre,
             'dataZip' => $this->Contents,
         ])->render();

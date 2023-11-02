@@ -373,3 +373,9 @@ function strLimit($text, $limit=null, $completeWith='')
         return strlen($text) > $limit ? substr($text, 0, $limit) . $completeWith : $text;
     }
 }
+
+
+function Year($string)
+{
+    return Carbon\Carbon::parse($string)->format('Y');
+}
