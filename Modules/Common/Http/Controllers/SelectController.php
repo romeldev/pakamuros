@@ -76,9 +76,9 @@ class SelectController extends Controller
                 return $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
             }])
             ->where(function ($q) use ($request) {
-                return $q->where('Nombre', 'like', "%{$request->search}%");
+                return $q->where('Nombre', 'like', "%{$request->search}%")
+                ->orWhere('Codigo', $request->search);
             })
-            ->orWhere('Codigo', $request->search)
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 
