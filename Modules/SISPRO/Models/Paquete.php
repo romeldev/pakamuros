@@ -363,7 +363,7 @@ class Paquete extends ModelSISPRO {
 
     public function getContentsAttribute()
     {
-        $packPath = storage_path("app/fua/{$this->Nombre}");
+        $packPath = storage_path("app/paquetes/{$this->Nombre}");
         $fileContents = base64_encode(file_get_contents($packPath));
         return $fileContents;
     }
