@@ -266,28 +266,86 @@ class Paquete extends ModelSISPRO {
         //     $textResumen,
         // ]);
 
-        $tempDir = sys_get_temp_dir(); // Obtiene el directorio temporal del sistema
-        $prefix = 'resumen_'; // Prefijo para el nombre único de la carpeta
-        $tempFolder = tempnam($tempDir, $prefix); // Crea un archivo temporal con un nombre único
-        unlink($tempFolder); // Elimina el archivo temporal
-        mkdir($tempFolder); // Crea la carpeta con el nombre único
+        $paquetePath = storage_path('app/paquetes');
 
+        //ver si la carpeta no existe y crearla
+        if(!file_exists($paquetePath)){
+            mkdir($paquetePath);
+        }
 
-        file_put_contents($tempFolder.'\\'.'ATENCION.TXT', $textAtenciones);
-        file_put_contents($tempFolder.'\\'.'ATENCIONDIA.TXT', $textDiagnosticos);
-        file_put_contents($tempFolder.'\\'.'ATENCIONMED.TXT', $textMedicamentos);
-        file_put_contents($tempFolder.'\\'.'ATENCIONINS.TXT', $textInsumos);
-        file_put_contents($tempFolder.'\\'.'ATENCIONPRO.TXT', $textProcedimientos);
-        file_put_contents($tempFolder.'\\'.'ATENCIONRN.TXT', $textRns);
-        file_put_contents($tempFolder.'\\'.'ATENCIONSER.TXT', $textServicios);
-        file_put_contents($tempFolder.'\\'.'ATENCIONSMI.TXT', $textSmis);
-        file_put_contents($tempFolder.'\\'.'RESUMEN.TXT', $textResumen);
+        if(!file_exists($paquetePath.'/tmp')){
+            mkdir($paquetePath.'/tmp');
+        }
 
+        $tmpFolder = $this->createFuaTmpFolder([
+            'Atenciones' => $textAtenciones,
+            'Diagnosticos' => $textDiagnosticos,
+            'Medicamentos' => $textMedicamentos,
+            'Insumos' => $textInsumos,
+            'Procedimientos' => $textProcedimientos,
+            'Rns' => $textRns,
+            'Servicios' => $textServicios,
+            'Smis' => $textSmis,
+            'Resumen' => $textResumen,
+        ], $paquetePath);
 
         $password = env('SIS_ZIP_CRYPKEY', '123456');
         $output = $this->filepath;
-        $res = zipped($tempFolder, $output, $password);
-        return $res->success;
+        $res = zipped($tmpFolder, $output, $password);
+        $this->eliminarCarpeta($tmpFolder);
+        // dd($output, $res, $tmpFolder);
+
+        $res = (array) $res;
+        $succes = $res['success']?? false;
+
+        if($succes) {
+            return true;
+        }else {
+            throw new \Exception($res['message']?? 'Error (res=null) al generar el zip', 1);
+        }
+    }
+
+    public function createFuaTmpFolder($data, $paquetePath)
+    {
+        // generar un nombre de carpeta unico
+        $tempFolder = $paquetePath.'/tmp/'.uniqid();
+
+        // crear si la carpeta no existe y crearla
+        if(!file_exists($tempFolder)){
+            mkdir($tempFolder);
+        }
+
+        file_put_contents($tempFolder.'/'.'ATENCION.TXT', $data['Atenciones']);
+        file_put_contents($tempFolder.'/'.'ATENCIONDIA.TXT', $data['Diagnosticos']);
+        file_put_contents($tempFolder.'/'.'ATENCIONMED.TXT', $data['Medicamentos']);
+        file_put_contents($tempFolder.'/'.'ATENCIONINS.TXT', $data['Insumos']);
+        file_put_contents($tempFolder.'/'.'ATENCIONPRO.TXT', $data['Procedimientos']);
+        file_put_contents($tempFolder.'/'.'ATENCIONRN.TXT', $data['Rns']);
+        file_put_contents($tempFolder.'/'.'ATENCIONSER.TXT', $data['Servicios']);
+        file_put_contents($tempFolder.'/'.'ATENCIONSMI.TXT', $data['Smis']);
+        file_put_contents($tempFolder.'/'.'RESUMEN.TXT', $data['Resumen']);
+
+        return $tempFolder;
+    }
+
+    function eliminarCarpeta($carpeta) {
+        if (is_dir($carpeta)) {
+            $archivos = scandir($carpeta);
+            foreach ($archivos as $archivo) {
+                if ($archivo != "." && $archivo != "..") {
+                    $ruta = $carpeta . '/' . $archivo;
+                    if (is_dir($ruta)) {
+                        $this->eliminarCarpeta($ruta); // Recursivamente elimina subdirectorios
+                    } else {
+                        unlink($ruta); // Elimina archivos en la carpeta
+                    }
+                }
+            }
+            rmdir($carpeta); // Elimina la carpeta una vez que está vacía
+            // echo "Carpeta eliminada con éxito.";
+        } else {
+            // echo "La carpeta no existe.";
+        }
     }
 
     public function deleteZip()
@@ -300,7 +358,7 @@ class Paquete extends ModelSISPRO {
 
     public function getFilepathAttribute()
     {
-        return storage_path("app/fua/{$this->Nombre}");
+        return storage_path("app/paquetes/{$this->Nombre}");
     }
 
     public function getContentsAttribute()

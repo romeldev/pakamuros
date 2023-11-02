@@ -42,18 +42,17 @@ function watermark($input, $output, $watermark, $alpha = 0.5, $possition = 'F')
 
 function zipped($input, $output, $password)
 {
-    $bin = base_path('bin\\zipped\\zipped');
+    $bin = base_path('bin/helper/helper');
 
-    $comando = "{$bin} --dir=$input --filepath=$output --password=$password";
+    $comando = "{$bin} --action=zipped --input=$input --output=$output --password=$password";
 
     exec($comando, $salida, $resultado);
 
     $res = $resultado === 0 && isset($salida[0]) ? json_decode($salida[0]) : null;
 
-    dd($comando, $res);
-    
     return $res;
 }
+
 
 function imgB64($path)
 {
