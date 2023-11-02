@@ -72,9 +72,33 @@ class Identidad extends ModelBase {
     ];
 
 
-    public static function search($NroDocumento, $provider=self::SERVICE_RENIEC)
+    public static function search($NroDocumento): ?Identidad
     {
+        $identidad = Identidad::where('NroDocumento', $NroDocumento)->first();
 
+        // sincronizar data cada 1 hora basado en created_at
+        if($identidad){
+
+            if($identidad->updated_at->diffInHours(now())>1) {
+                $res = self::fetchDataRenic($NroDocumento);
+                if($res['status']){
+                    $identidad->update($res['data']);
+                }
+                return $identidad;
+            }else {
+                return $identidad;
+            }
+        }else if($identidad==null){
+            $res = self::fetchDataRenic($NroDocumento);
+            if($res['status']){
+                $identidad = Identidad::create($res['data']);
+                return $identidad;
+            }
+        }
+    }
+
+    public static function fetchDataRenic($NroDocumento)
+    {
         $client = new Client();
 
         $headers = [
@@ -142,7 +166,7 @@ class Identidad extends ModelBase {
     public static function mapData($data)
     {
         $props = [
-            'NumeroDni' => self::clearValue($data[2]),
+            'NroDocumento' => self::clearValue($data[2]),
             'DigitoVerificacion' => self::clearValue($data[3]),
             'ApellidoPaterno' => self::clearValue($data[4]),
             'ApellidoMaterno' => self::clearValue($data[5]),

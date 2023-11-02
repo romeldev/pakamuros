@@ -47,6 +47,7 @@ use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use App\SIGH\Models\Maestra\Etnia;
 use App\System;
+use App\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Modules\Common\Models\Identidad;
@@ -62,6 +63,10 @@ use PHPUnit\Framework\MockObject\Builder\Identity;
 class TestController extends Controller
 {
     public function index(Request $request){
+
+        $user = User::where('DNI', '72918104')->first();
+        $user->empleado->syncImage();
+        dd($user);
 
         $result = Identidad::search('72918104');
         // $result = Identidad::search('27264421');

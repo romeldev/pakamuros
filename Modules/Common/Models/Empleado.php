@@ -8,6 +8,8 @@ use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoEmpleado;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class Empleado extends ModelSIGH
 {
@@ -52,7 +54,7 @@ class Empleado extends ModelSIGH
         'session_id',
         'password',
         'key_fact',
-
+        'Image',
     ];
 
     protected $casts = [
@@ -147,6 +149,30 @@ class Empleado extends ModelSIGH
     public function lugaresTrabajo()
     {
         return $this->hasMany(EmpleadoLugarTrabajo::class, 'idEmpleado', 'IdEmpleado');
+    }
+
+    public function syncImage()
+    {
+
+        if(!$this->Image) return true;
+
+        $identidad = Identidad::search($this->NroDocumento);
+
+        if($identidad) {
+            $imageB64 = $identidad->Imagen;
+
+            if($imageB64) {
+                $contents = base64_decode($imageB64);
+                $name = Str::random(32).'.png';
+                $path = 'public/empleados/'.$name;
+                Storage::put($path, $contents);
+                $this->Image = $path;
+                $this->save();
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function saveData($request)
