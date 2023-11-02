@@ -53,7 +53,7 @@
             </v-card-text>
 
             <v-card-actions>
-                <span>*PUNTO CARGA: {{ IdPuntoCarga }}</span>
+                <span><sup>*PUNTO CARGA: {{ IdPuntoCarga }}</sup></span>
                 <v-spacer></v-spacer>
                 <v-btn color="primary" @click="onSubmit()" :loading="saving" v-if="action == 'create'">Agregar</v-btn>
 
