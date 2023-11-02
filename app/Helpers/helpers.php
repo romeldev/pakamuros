@@ -50,6 +50,8 @@ function zipped($input, $output, $password)
 
     $res = $resultado === 0 && isset($salida[0]) ? json_decode($salida[0]) : null;
 
+    dd($comando, $res);
+    
     return $res;
 }
 
