@@ -379,3 +379,12 @@ function Year($string)
 {
     return Carbon::parse($string)->format('Y');
 }
+
+function Len($string) {
+    return strlen($string);
+}
+
+function Asc($string)
+{
+    return ord($string);
+}

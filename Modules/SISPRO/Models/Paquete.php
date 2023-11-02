@@ -533,17 +533,13 @@ class Paquete extends ModelSISPRO {
     {
         $paqueteObservaciones = collect($this->Observaciones);
 
-
-        $fuasObservados = $paqueteObservaciones->groupBy('fua', true)->mapWithKeys(function($item){
-            return [$item['fua'] => $item];
-        });
-        dd($fuasObservados);
-
-        foreach($fuasObservados as $nroFua => $fuaObservaciones){
-
-
-            dd($fuaObservaciones);
-
+        $observaciones = [];
+        foreach($paqueteObservaciones as $paqueteObservacion){
+            $observaciones[$paqueteObservacion['fua']][] = $paqueteObservacion['mensaje'];
+        }
+        
+        foreach($observaciones as $nroFua => $observacion)
+        {
             $parts = explode('-', $nroFua);
             $ipress = substr($parts[0], -5);
             $lote = $parts[1];
@@ -557,37 +553,9 @@ class Paquete extends ModelSISPRO {
 
             if($fua){
                 $fua->IdEstado = EstadoFua::OBSERVADO;
-                $fua->EstadoObservaciones = $fuaObservaciones;
+                $fua->EstadoObservaciones = $observacion;
                 $fua->save();
             }
         }
-
-
-        // $fuasObservados = $paqueteObservaciones->groupBy('fua')->map(function($item, $key){
-        //     return $item->pluck('mensaje');
-        // });
-
-        // foreach($fuasObservados as $nroFua => $fuaObservaciones){
-
-
-        //     dd($fuaObservaciones);
-
-        //     $parts = explode('-', $nroFua);
-        //     $ipress = substr($parts[0], -5);
-        //     $lote = $parts[1];
-        //     $correlativo = $parts[2];
-
-        //     $fua = Fua::where([
-        //         'IpressRenaes' => $ipress,
-        //         'Lote' => $lote,
-        //         'Correlativo' => $correlativo
-        //     ])->first();
-
-        //     if($fua){
-        //         $fua->IdEstado = EstadoFua::OBSERVADO;
-        //         $fua->EstadoObservaciones = $fuaObservaciones;
-        //         $fua->save();
-        //     }
-        // }
     }
 }
