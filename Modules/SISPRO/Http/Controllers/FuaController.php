@@ -8,6 +8,8 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Modules\SISPRO\Http\Requests\BuscarFuaPendienteEnvioRequest;
+use Modules\SISPRO\Http\Requests\BuscarFuaPendienteRequest;
 use Modules\SISPRO\Http\Requests\FuaRequest;
 use Modules\SISPRO\Http\Resources\AtencionResource;
 use Modules\SISPRO\Http\Resources\BuscarAtencionResource;
@@ -217,20 +219,11 @@ class FuaController extends Controller
     }
 
 
-    public function listadoPendientesEnvio(Request $request)
+    public function listadoPendientesEnvio(BuscarFuaPendienteEnvioRequest $request)
     {
-
-        $anio = $request->Anio;
-        $mes = $request->Mes;
-
-        if($request->IdPeriodo && $periodo = Periodo::find($request->IdPeriodo)){
-            $anio = $periodo->Anio;
-            $mes = $periodo->Mes;
-        }
-
         $data = Fua::with(['Estado'])
-        ->where('Anio', $anio)
-        ->where('Mes', $mes)
+        ->whereDate('FechaAtencion', '>=' , $request->FechaInicio)
+        ->whereDate('FechaAtencion', '<=' , $request->FechaFin)
         ->where('IdEstado', EstadoFua::CERRADO)
         ->get();
 

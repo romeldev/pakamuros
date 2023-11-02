@@ -214,7 +214,7 @@ if (!function_exists('dbNow')) {
     {
         $conn = $conn ?? 'sqlsrv_sigh';
         $datetime = \DB::connection($conn)->select('select CURRENT_TIMESTAMP as datetime')[0]->datetime;
-        $now =  \Carbon\Carbon::parse($datetime);
+        $now =  Carbon::parse($datetime);
 
         if ($format) {
             return $now->format($format);
@@ -377,5 +377,5 @@ function strLimit($text, $limit=null, $completeWith='')
 
 function Year($string)
 {
-    return Carbon\Carbon::parse($string)->format('Y');
+    return Carbon::parse($string)->format('Y');
 }

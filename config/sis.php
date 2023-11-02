@@ -11,5 +11,6 @@ return [
         'usuario' => env('SIS_FUA_USUARIO'),
         'autorizacion' => env('SIS_FUA_AUTORIZACION'),
         'webservice' => env('SIS_FUA_WEBSERVICE'),
+        'password_zip' => env('SIS_FUA_PASSWORD_ZIP'),
     ]
 ];

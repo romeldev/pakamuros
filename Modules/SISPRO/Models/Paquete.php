@@ -220,7 +220,7 @@ class Paquete extends ModelSISPRO {
         ];
 
         foreach($fuas as $fua){
-            $tramas['Atenciones'][] = $fua->trama;
+            $tramas['Atenciones'][] = $fua->getTrama($this->Periodo->Anio, $this->Periodo->Mes);
 
             foreach($fua->FuaDiagnosticos as $fuaDiagnostico){
                 $tramas['Diagnosticos'][] = $fuaDiagnostico->trama;
@@ -289,7 +289,8 @@ class Paquete extends ModelSISPRO {
             'Resumen' => $textResumen,
         ], $paquetePath);
 
-        $password = env('SIS_ZIP_CRYPKEY', '123456');
+
+        $password = config('sis.fua.password_zip');
         $output = $this->filepath;
         $res = zipped($tmpFolder, $output, $password);
         $this->eliminarCarpeta($tmpFolder);
@@ -374,20 +375,20 @@ class Paquete extends ModelSISPRO {
         //     throw new \Exception("Error: el paquete ya registro envio previamente", 1);
         // }
 
-        dd( config('sis.fua.canal') );
-
         $body = view('sispro::soap.registro_fua_batch', [
             'canal' => config('sis.fua.canal'),
-            'usuario' => config('sis.fua.canal'),
-            'autorizacion' => config('sis.fua.canal'),
+            'usuario' => config('sis.fua.usuario'),
+            'autorizacion' => config('sis.fua.autorizacion'),
             'nombreZip' => $this->Nombre,
             'dataZip' => $this->Contents,
         ])->render();
 
-        $url = env('SIS_WEBSERVICE', 'http://pruebaws01.sis.gob.pe/cxf/esb/negocio/registroFuaBatch/v2/');
+        // dd($body);
+
+        $url = config('sis.fua.webservice');
 
         try {
-            $response = Http::withHeaders([
+            $response = Http::withoutVerifying()->withHeaders([
                 'content-type' => 'text/xml; charset=utf-8',
                 'User-Agent' => getUserAgent(),
             ])->withBody(
@@ -430,16 +431,16 @@ class Paquete extends ModelSISPRO {
     public function consultar()
     {
         $body = view('sispro::soap.consulta_paquete', [
-            'canal' => env('SIS_CANAL'),
-            'usuario' => env('SIS_USUARIO'),
-            'autorizacion' => env('SIS_AUTORIZACION'),
+            'canal' => config('sis.fua.canal'),
+            'usuario' => config('sis.fua.usuario'),
+            'autorizacion' => config('sis.fua.autorizacion'),
             'nombrePaquete' => explode('.', $this->Nombre)[0],
         ])->render();
 
-        $url = env('SIS_WEBSERVICE', 'http://pruebaws01.sis.gob.pe/cxf/esb/negocio/registroFuaBatch/v2/');
+        $url = config('sis.fua.webservice');
 
         try {
-            $response = Http::withHeaders([
+            $response = Http::withoutVerifying()->withHeaders([
                 'content-type' => 'text/xml; charset=utf-8',
                 'User-Agent' => getUserAgent(),
             ])->withBody(
@@ -452,6 +453,7 @@ class Paquete extends ModelSISPRO {
                 $xmlObject = simplexml_load_string($xmlResponse);
                 $json = json_encode($xmlObject);
                 $response = json_decode($json, true);
+
                 $data = $response['Body']['consultarPaqueteResponse']?? null;
 
                 $this->guardarRespuestaConsulta($data);
@@ -479,7 +481,6 @@ class Paquete extends ModelSISPRO {
     public function guardarRespuestaConsulta($data)
     {
         $pasoId = $data['pasoDescripcion']? explode('.', $data['pasoDescripcion'])[0]?? null: null;
-
         $this->PasoId = $pasoId;
         $this->PasoDescripcion = $data['pasoDescripcion']?? null;
         $this->PasoEstado = $data['pasoEstado']?? null;
@@ -532,11 +533,17 @@ class Paquete extends ModelSISPRO {
     {
         $paqueteObservaciones = collect($this->Observaciones);
 
-        $fuasObservados = $paqueteObservaciones->groupBy('fua')->map(function($item, $key){
-            return $item->pluck('mensaje');
+
+        $fuasObservados = $paqueteObservaciones->groupBy('fua', true)->mapWithKeys(function($item){
+            return [$item['fua'] => $item];
         });
+        dd($fuasObservados);
 
         foreach($fuasObservados as $nroFua => $fuaObservaciones){
+
+
+            dd($fuaObservaciones);
+
             $parts = explode('-', $nroFua);
             $ipress = substr($parts[0], -5);
             $lote = $parts[1];
@@ -554,5 +561,33 @@ class Paquete extends ModelSISPRO {
                 $fua->save();
             }
         }
+
+
+        // $fuasObservados = $paqueteObservaciones->groupBy('fua')->map(function($item, $key){
+        //     return $item->pluck('mensaje');
+        // });
+
+        // foreach($fuasObservados as $nroFua => $fuaObservaciones){
+
+
+        //     dd($fuaObservaciones);
+
+        //     $parts = explode('-', $nroFua);
+        //     $ipress = substr($parts[0], -5);
+        //     $lote = $parts[1];
+        //     $correlativo = $parts[2];
+
+        //     $fua = Fua::where([
+        //         'IpressRenaes' => $ipress,
+        //         'Lote' => $lote,
+        //         'Correlativo' => $correlativo
+        //     ])->first();
+
+        //     if($fua){
+        //         $fua->IdEstado = EstadoFua::OBSERVADO;
+        //         $fua->EstadoObservaciones = $fuaObservaciones;
+        //         $fua->save();
+        //     }
+        // }
     }
 }
