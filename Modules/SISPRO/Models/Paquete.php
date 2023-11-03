@@ -533,6 +533,8 @@ class Paquete extends ModelSISPRO {
     {
         $paqueteObservaciones = collect($this->Observaciones);
 
+        dd($paqueteObservaciones);
+
         $observaciones = [];
         foreach($paqueteObservaciones as $paqueteObservacion){
             $observaciones[$paqueteObservacion['fua']][] = $paqueteObservacion['mensaje'];

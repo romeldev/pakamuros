@@ -1,12 +1,16 @@
 <template>
     <div>
-        <h1>Observados</h1>
+        <ObservadosFua class="ma-3" />
     </div>
 </template>
 
 <script>
-export default {
+import ObservadosFua from '../components/Observado/Index.vue'
 
+export default {
+    components: {
+        ObservadosFua
+    }
 }
 </script>
 
