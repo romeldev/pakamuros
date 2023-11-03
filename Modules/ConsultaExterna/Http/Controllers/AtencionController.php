@@ -92,8 +92,6 @@ class AtencionController extends Controller
         ->orderBy('HoraIngreso', $sort)
         ->paginate($request->itemsPerPage?? 10);
 
-        return $data;
-
         return AtencionResource::collection($data);
     }
 
