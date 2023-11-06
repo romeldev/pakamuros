@@ -1,0 +1,16 @@
+export default {
+    icon: "mdi-calendar-clock",    
+    title: "Programación",
+    items: [
+        {            
+            icon: "mdi-clipboard-check",
+            title: "Gestión de Turnos",           
+            to: { name: "prog.turnos" },           
+        },
+        {            
+            icon: "mdi-calendar-plus-outline",
+            title: "Calendarizar",           
+            to: { name: "prog.programacion" },           
+        },
+    ]
+}
