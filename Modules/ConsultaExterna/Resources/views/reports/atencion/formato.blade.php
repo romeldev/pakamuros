@@ -135,6 +135,10 @@
     @php
         /*ORDENES MEDICAS*/
         $solicitudes = $atencion->RecetasServ;
+        $procedimientos = $atencion->procedimientos->map(function ($item) {
+            $item->Detalles = implode('', ['(', $item->producto->Codigo, ' - ', $item->producto->Nombre, ')']);
+            return $item;
+        });
         $labSol = $solicitudes->whereIn('IdPuntoCarga', [2, 3, 11]);
         $callback = function ($item) {
             $item->Detalles = $item->Detalles
@@ -199,9 +203,11 @@
         </div>
         <strong>PROCEDIMIENTOS DE CONSULTA AMBULATORIA:</strong>
         @foreach ($otrasSol as $value)
-            <span>{{ $value->Detalles }}</span>
+            <span>{{ $value->Detalles }}</span> <br>
         @endforeach
-        <br>
+        @foreach ($procedimientos as $value)
+            <span>{{ $value->Detalles }}</span> <br>
+        @endforeach
         <strong>INTERCONSULTA:</strong>
         <span>{{ $interconsulta }}</span><br>
         <strong>REFERENCIA A OTRO ESTABLECIMIENTO:</strong>
