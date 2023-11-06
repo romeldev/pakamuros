@@ -516,6 +516,7 @@ class Paquete extends ModelSISPRO {
         $this->actualizaEstadoFuasObservados();
     }
 
+
     public function guardarRespuestaEnvio($data)
     {
         if($data['codigo']==0){
@@ -531,16 +532,15 @@ class Paquete extends ModelSISPRO {
     //actualiza el estado de observados despues de consultar el paquete
     public function actualizaEstadoFuasObservados()
     {
-        $paqueteObservaciones = collect($this->Observaciones);
+        $observacionesFua = [];
 
-        dd($paqueteObservaciones);
-
-        $observaciones = [];
-        foreach($paqueteObservaciones as $paqueteObservacion){
-            $observaciones[$paqueteObservacion['fua']][] = $paqueteObservacion['mensaje'];
+        foreach($this->Observaciones as $observacion){
+            $key = $observacion['fua']?? null;
+            if(!$key) continue;
+            $observacionesFua[$observacion['fua']][] = $observacion['mensaje'];
         }
-        
-        foreach($observaciones as $nroFua => $observacion)
+
+        foreach($observacionesFua as $nroFua => $observacionFua)
         {
             $parts = explode('-', $nroFua);
             $ipress = substr($parts[0], -5);
@@ -555,7 +555,7 @@ class Paquete extends ModelSISPRO {
 
             if($fua){
                 $fua->IdEstado = EstadoFua::OBSERVADO;
-                $fua->EstadoObservaciones = $observacion;
+                $fua->EstadoObservaciones = $observacionFua;
                 $fua->save();
             }
         }

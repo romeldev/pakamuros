@@ -19,6 +19,9 @@ class Servicio extends ModelSIGH {
     const TIPO_EMER_ADULTO = 1;
     const TIPO_EMER_MADRE_NINO = 2;
 
+    const ESTADO_HABILITADO = 1;
+    const ESTADO_DESACTIVADO = 0;
+
     protected $fillable = [
         'Nombre',
         'IdEspecialidad',

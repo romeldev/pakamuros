@@ -47,14 +47,14 @@
             <td colspan="1" class="bbrl">{{ $item1? $item1->Codigo: null }}</td>
             <td colspan="1" class="bbr text-left">{{ $item1? $item1->Producto->Nombre: null }}</td>
             <td colspan="1" class="bbr">{{ $item1? $item1->CantidadPrescrita: null }}</td>
-            <td colspan="1" class="bbr">{{ $item1? $item1->CantidadEjecutada: null }}</td>
+            <td colspan="1" class="bbr">{{ $item1? ($item1->CantidadEjecutada>0? $item1->CantidadEjecutada: null): null }}</td>
             <td colspan="1" class="bbr">{{ $item1? $item1->NumeroDx: null }}</td>
             <td colspan="1" class="bbr">{{ $item1? $item1->Resultado: null }}</td>
 
             <td colspan="1" class="bbr">{{ $item2? $item2->Codigo: null }}</td>
             <td colspan="1" class="bbr text-left">{{ $item2? $item2->Producto->Nombre: null }}</td>
             <td colspan="1" class="bbr">{{ $item2? $item2->CantidadPrescrita: null }}</td>
-            <td colspan="1" class="bbr">{{ $item2? $item2->CantidadEjecutada: null }}</td>
+            <td colspan="1" class="bbr">{{ $item2? ($item2->CantidadEjecutada>0? $item1->CantidadEjecutada: null): null }}</td>
             <td colspan="1" class="bbr">{{ $item2? $item2->NumeroDx: null }}</td>
             <td colspan="1" class="bbr">{{ $item2? $item2->Resultado: null }}</td>
         </tr>
