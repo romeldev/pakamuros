@@ -99,11 +99,11 @@ class FuaRequest extends FormRequest
             $rules['CodigoPrestacion'] = 'required';
             $rules['IdDestinoAsegurado'] = 'required';
 
-            $rules['IdEmpleado'] = 'required';
-            $rules['IdTipoDocumento'] = 'required';
-            $rules['NumeroDocumento'] = 'required';
-            $rules['IdTipoPersonal'] = 'required';
-            $rules['EsEgresado'] = 'required';
+            $rules['Responsable.IdEmpleado'] = 'required';
+            $rules['Responsable.IdTipoDocumento'] = 'required';
+            $rules['Responsable.NumeroDocumento'] = 'required';
+            $rules['Responsable.IdTipoPersonal'] = 'required';
+            $rules['Responsable.EsEgresado'] = 'required';
 
             $rules['Diagnosticos'] = 'required|array|min:1';
             $rules['Diagnosticos.*.CodigoDx'] = 'required|exists:sispro.m_diagnosticos,Codigo';
