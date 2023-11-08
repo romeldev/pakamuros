@@ -168,7 +168,7 @@
 
                     <div class="row">
                         <div class="col-xs-6">
-                            <img src="/img/logo/logo.png" alt="logo" height="50px">
+                            <img src="{{ url('/img/logo/logo.png') }}" alt="logo" height="50px">
                         </div>
                         <div class="col-xs-6 text-right">
                             <span class="receta-codigo">N° {{ $receta->idReceta }}</span>
