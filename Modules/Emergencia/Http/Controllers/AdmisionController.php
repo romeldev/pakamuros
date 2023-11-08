@@ -6,6 +6,7 @@ use App\Events\GenericEvent;
 use App\Services\Jasper;
 use App\Services\Procedure;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Negocios\AtencionAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -29,41 +30,35 @@ class AdmisionController extends Controller
             'Cuenta.Estado',
             'Cuenta.UsuarioCrea',
             'Estado',
+            'Fua',
         ])
-        ->where('IdTipoServicio', [2, 4]) //emergencia
-        ->where('EsPacienteExterno', '<>', 1);
-
-        $query->when($request->TipoFecha=='Ingreso' && $request->Fecha, function($query) use($request){
+        ->where('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS]) //emergencia
+        ->where('EsPacienteExterno', '<>', 1)
+        ->when($request->TipoFecha=='Ingreso' && $request->Fecha, function($query) use($request){
             return $query->whereDate('FechaIngreso', $request->Fecha);
-        });
-
-        $query->when($request->TipoFecha=='Egreso' && $request->Fecha, function($query) use($request){
+        })
+        ->when($request->TipoFecha=='Egreso' && $request->Fecha, function($query) use($request){
             return $query->whereDate('FechaEgreso', $request->Fecha);
-        });
-
-        $query->when($request->IdServicio, function($query) use($request){
+        })
+        ->when($request->IdServicio, function($query) use($request){
             return $query->where('IdServicioEgreso', $request->IdServicio);
-        });
-
-        $query->when($request->NroCuenta, function($query) use($request){
-            return $query->where('IdCuentaAtencion', $request->NroCuenta);
-        });
-
-        $query->when($request->NroDocumento, function($query) use($request){
-            return $query->whereHas('Paciente', function($query) use($request){
-                return $query->where('NroDocumento', $request->NroDocumento);
+        })
+        ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query){
+            return $query->where('IdCuentaAtencion', request()->BuscarTexto);
+        })
+        ->when($request->BuscarPor=='NroDocumento' && $request->BuscarTexto, function($query){
+            return $query->whereHas('Paciente', function($query){
+                return $query->where('NroDocumento', request()->BuscarTexto);
             });
-        });
-
-        $query->when($request->NroHistoriaClinica, function($query) use($request){
-            return $query->whereHas('Paciente', function($query) use($request){
-                return $query->where('NroHistoriaClinica', $request->NroHistoriaClinica);
+        })
+        ->when($request->BuscarPor=='NroHistoria' && $request->BuscarTexto, function($query){
+            return $query->whereHas('Paciente', function($query){
+                return $query->where('NroHistoriaClinica', request()->BuscarTexto);
             });
-        });
-
-        $query->when($request->ApellidosNombres, function($query) use($request){
-            return $query->whereHas('Paciente', function($query) use($request){
-                $ApellidosNombres = str_replace(" ", "", $request->ApellidosNombres);
+        })
+        ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function($query){
+            return $query->whereHas('Paciente', function($query){
+                $ApellidosNombres = str_replace(" ", "", request()->BuscarTexto);
                 return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
             });
         });

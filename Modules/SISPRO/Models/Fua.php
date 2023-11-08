@@ -470,7 +470,9 @@ class Fua extends ModelSISPRO {
 
         $this->saveAdicional($request);
 
-        $this->saveFuaResponsable($request->Responsable);
+        if($request->Responsable['IdEmpleado']!=null){
+            $this->saveFuaResponsable($request->Responsable);
+        }
 
         $this->saveFuaDiagnosticos($request->Diagnosticos);
         $this->saveFuaMedicamentos($request->Medicamentos);

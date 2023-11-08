@@ -19,6 +19,7 @@ use Modules\SISPRO\Http\Resources\FuaShowResource;
 use Modules\SISPRO\Models\AtencionTmp;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
+use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use Modules\SISPRO\Models\Periodo;
 
 class FuaController extends Controller
@@ -35,6 +36,7 @@ class FuaController extends Controller
         ->with(['Digitador', 'Servicio', 'Estado', 'Atenciones'])
         // ->whereIn('IdEstado', [EstadoFua::ABIERTO, EstadoFua::CERRADO] )
         ->where('IdEstado', $request->Estado )
+        ->where('IdTipoAtencion', TipoAtencion::AMBULATORIA) // TODO: solo consulta externa de momento
 
         ->when($request->FechaInicio, function($query){
             $query->whereDate('FechaAtencion', '>=', request()->FechaInicio);
@@ -42,33 +44,26 @@ class FuaController extends Controller
         ->when($request->FechaFin, function($query){
             $query->whereDate('FechaAtencion', '<=', request()->FechaFin);
         })
-
-
         ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query){
             $query->whereHas('Atenciones', function($query){
                 $query->where('IdCuentaAtencion', request()->BuscarTexto);
             });
         })
-
         ->when($request->BuscarPor=='NroDocumento' && $request->BuscarTexto, function($query){
             $query->where('NumeroDocumento', request()->BuscarTexto);
         })
-
         ->when($request->BuscarPor=='Correlativo' && $request->BuscarTexto, function($query){
             $query->where('Correlativo', request()->BuscarTexto);
         })
-
         ->when($request->BuscarPor=='Asegurado' && $request->BuscarTexto, function($query){
             $ApellidosNombres = str_replace(" ", "", request()->BuscarTexto);
             return $query->whereRaw("CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre) like '%$ApellidosNombres%'");
         })
-
         ->when($request->BuscarPor=='NroHistoria' && $request->BuscarTexto, function($query){
             $query->whereHas('Atenciones.Paciente', function($query){
                 $query->where('NroHistoriaClinica', request()->BuscarTexto);
             });
         })
-
         ->orderBy('FechaAtencion', 'desc')
         ->paginate($request->itemsPerPage?? 10)
         ;

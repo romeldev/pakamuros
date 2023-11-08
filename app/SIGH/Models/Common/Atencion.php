@@ -128,6 +128,7 @@ class Atencion extends ModelSIGH
         'idSunasaPacienteHistorico' => 'integer',
         'idCondicionMaterna' => 'integer',
         'IdFua' => 'integer',
+        // 'EsPacienteExterno' => 'boolean',
     ];
 
     protected $appends = [
@@ -776,7 +777,6 @@ class Atencion extends ModelSIGH
 
         if ($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
             // calcular el servicio de mayor costo
-            return '062';
             return null;
         }
 
@@ -792,6 +792,7 @@ class Atencion extends ModelSIGH
         }
 
         if ($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
+            return null;
             dd('calIdDestinoAsegurado - emergencia');
         }
     }

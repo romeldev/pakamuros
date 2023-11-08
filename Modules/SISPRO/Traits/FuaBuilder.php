@@ -57,6 +57,7 @@ trait FuaBuilder
         $this->CodigoOfertaFlexible = null;
         $this->IdLugarAtencion = 1; // INTRAMURAL
         $this->IdTipoAtencion = $this->calIdTipoAtencion();
+
         $this->OrigenRefRenaes = $this->Atencion->DatosAdicionales->EstablecimientoOrigen->Codigo;
         $this->OrigenRefNumero = $this->Atencion->DatosAdicionales->NroReferenciaOrigen;
 
@@ -83,7 +84,7 @@ trait FuaBuilder
         $this->IdSiasis = $this->Atencion->DatosAdicionales->sisFiliacion->idSiasis;
         // Datos de la atencion
         $this->FechaAtencion = $this->Atencion->FechaHoraIngreso->format('Y-m-d\TH:i');
-        $this->CodigoUps = $this->Atencion->ServicioIngreso->codigoServicioRenaes;
+        $this->CodigoUps = $this->calCodigoUps();
         $this->CodigoAutorizacion = null;
         $this->NroFuaVincular = null;
         // Concepto Prestacional
@@ -91,6 +92,7 @@ trait FuaBuilder
         $this->CpAutorizacion = null;
         $this->CpMonto = null;
         $this->CodigoPrestacion = $this->Atencion->calCodigoPrestacional();
+        
         // Hospitalizacion
         $this->FechaIngresoHos = null;
         $this->FechaAltaHos = null;
@@ -141,7 +143,6 @@ trait FuaBuilder
         // Insumos
         $fuaInsumos = $this->calRecetaInsumos()->map(function($detalle){
             // $insumo = Insumo::firstWhere('Codigo', $detalle->Item->Codigo);
-
             $x = new FuaInsumo([
                 'Codigo' => $detalle->Item->Codigo,
                 // 'Codigo' => $insumo? $insumo->Codigo : null,
@@ -155,8 +156,6 @@ trait FuaBuilder
         });
         // dd('fuaInsumos', $fuaInsumos->toArray());
         $this->setRelation('FuaInsumos', $fuaInsumos);
-
-
 
         // Procedimientos
         $fuaProcedimientos = $this->calRecetaDetallesServ()->map(function($detalle){
@@ -189,7 +188,6 @@ trait FuaBuilder
             ]);
             return $x;
         });
-
 
 
         // Procedimientos ejecutados en la consulta
@@ -229,8 +227,8 @@ trait FuaBuilder
         // dd('fuaProcedimientos', $fuaProcedimientos->toArray());
         $this->setRelation('FuaProcedimientos', $fuaProcedimientos);
 
-         // Smis
-         $fuaSmis = $this->calSmis()->map(function($detalle){
+        // Smis
+        $fuaSmis = $this->calSmis()->map(function($detalle){
             $x = new FuaSmi([
                 'Codigo' => $detalle['Codigo'],
                 'Resultado' => $detalle['Resultado'],
@@ -242,6 +240,7 @@ trait FuaBuilder
 
         // RESPONSABLE
         $medicoResponsable = $this->calMedicoResponsable();
+
         $fuaResponsable = new FuaResponsable();
         if($medicoResponsable){
             $empleado = $medicoResponsable->Empleado;
@@ -265,6 +264,21 @@ trait FuaBuilder
         return $this;
     }
 
+    public function calCodigoUps()
+    {
+        if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
+            $this->Atencion->ServicioIngreso->codigoServicioRenaes;
+        }
+
+        if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            return null;
+        }
+
+        if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
+            dd('calCodigoUps hosp');
+        }
+    }
+
     public function calDiagnosticos()
     {
         if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
@@ -274,6 +288,7 @@ trait FuaBuilder
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            return collect([]);
             dd('calDiagnosticos emer');
             $evolucionDiagnosticos = $this->EvolucionDiagnosticos;
             // Agrupar por el atributo CodigoDX
@@ -296,6 +311,7 @@ trait FuaBuilder
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            return collect([]);
             dd('calRecetaMedicamentos emer');
             $detalles = $this->Atencion->EvolucionRecetasFarm->flatMap(function ($evolucionRecetaFarm) {
                 return $evolucionRecetaFarm->Detalles;
@@ -318,6 +334,7 @@ trait FuaBuilder
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            return collect([]);
             dd('calRecetaInsumos emer');
             $detalles = $this->EvolucionRecetasFarm->flatMap(function ($evolucionRecetaFarm) {
                 return $evolucionRecetaFarm->Detalles;
@@ -340,6 +357,7 @@ trait FuaBuilder
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            return collect([]);
             dd('calRecetaDetallesServ emer');
             $detalles = $this->EvolucionRecetasServ->flatMap(function ($evolucionRecetaServ) {
                 return $evolucionRecetaServ->Detalles;
@@ -383,6 +401,7 @@ trait FuaBuilder
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            return collect([]);
             dd('calSmis - emer');
         }
 
@@ -398,6 +417,7 @@ trait FuaBuilder
         }
 
         if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            return null;
             dd('calIdResponsable - emer');
         }
 
