@@ -36,7 +36,7 @@ class FuaController extends Controller
         ->with(['Digitador', 'Servicio', 'Estado', 'Atenciones'])
         // ->whereIn('IdEstado', [EstadoFua::ABIERTO, EstadoFua::CERRADO] )
         ->where('IdEstado', $request->Estado )
-        ->where('IdTipoAtencion', TipoAtencion::AMBULATORIA, TipoAtencion::REFERENCIA) // TODO: solo consulta externa de momento
+        ->whereIn('IdTipoAtencion', [TipoAtencion::AMBULATORIA, TipoAtencion::REFERENCIA]) // TODO: solo consulta externa de momento
 
         ->when($request->FechaInicio, function($query){
             $query->whereDate('FechaAtencion', '>=', request()->FechaInicio);
