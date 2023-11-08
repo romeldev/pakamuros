@@ -15,17 +15,21 @@ Route::group(['prefix' => 'soporte'], function () {
         Route::post('update', 'SolicitudController@update');
     });
 
+    Route::resource('printers', PrinterController::class)->only([
+        'index', 'store', 'update', 'destroy'
+    ]);
     Route::group(['prefix' => 'printers'], function () {
 
         Route::post('print', 'PrinterController@print');
         Route::get('printers', 'PrinterController@printers');
         Route::get('connections', 'PrinterController@connections');
 
-        Route::get('records', 'PrinterController@records');
         Route::get('form', 'PrinterController@form');
-        Route::post('', 'PrinterController@store');
-        Route::post('{printer}', 'PrinterController@update');
-        Route::delete('{printer}', 'PrinterController@destroy');
+
+        // Route::get('records', 'PrinterController@records');
+        // Route::post('', 'PrinterController@store');
+        // Route::put('{printer}', 'PrinterController@update');
+        // Route::delete('{printer}', 'PrinterController@destroy');
 
 
         Route::post('send/print', 'PrinterController@sendToPrint');

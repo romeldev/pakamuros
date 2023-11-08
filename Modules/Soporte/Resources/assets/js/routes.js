@@ -20,7 +20,7 @@ export default [
     {
         path: "/spa/soporte/impresoras",
         name: "soporte.impresoras",
-        component: require('./views/impresoras/Index.vue').default,
+        component: require('./views/impresoras/PrinterView.vue').default,
     },
     {
         path: "/spa/soporte/sis_atencion_fix",
