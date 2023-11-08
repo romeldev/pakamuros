@@ -267,7 +267,7 @@ trait FuaBuilder
     public function calCodigoUps()
     {
         if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
-            $this->Atencion->ServicioIngreso->codigoServicioRenaes;
+            return $this->Atencion->ServicioIngreso->codigoServicioRenaes;
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
