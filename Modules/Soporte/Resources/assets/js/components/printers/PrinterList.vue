@@ -85,7 +85,7 @@ export default {
             if (event == 'delete') {
                 this.deleteItem(item);
             }else{
-                this.$emit(event, item);
+                this.$emit('click:crud',event, item);
             }
         },
     },
