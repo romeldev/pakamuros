@@ -19,7 +19,7 @@
 </div>
 
 {{-- Items --}}
-<table border="1" width="100%">
+<table border="1" width="100%" style="">
     <thead>
         <tr>
             <th>N°</th>
@@ -32,11 +32,16 @@
         </tr>
     </thead>
     <tbody>
+
+        @php
+            
+            $num = 1;
+        @endphp
         @foreach ($receta->Detalles as $key => $detalle)
 
             @for ($i = 0; $i < 30; $i++)
                 <tr class="text-center">
-                    <td>{{ $key+1 }}</td>
+                    <td>{{ $num }}</td>
                     <td>{{$detalle->Diagnostico->Codigo }}</td>
                     <td>{{ $detalle->Item->Codigo }}</td>
                     <td class="text-left">{{ $detalle->Item->Denominacion }}</td>
@@ -44,6 +49,10 @@
                     <td>{{ $detalle->Item->FormaFarmaceutica }}</td>
                     <td>{{ $detalle->CantidadPedida }}</td>
                 </tr>
+
+                @php
+                    $num++;
+                @endphp
             @endfor
         @endforeach
     </tbody>
@@ -84,6 +93,22 @@
 </div>
 
 <style>
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    th, td {
+        border: 1px solid black;
+        padding: 4px;
+        text-align: left;
+        page-break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+    
     .container-acompaniante {
         display: block;
     }

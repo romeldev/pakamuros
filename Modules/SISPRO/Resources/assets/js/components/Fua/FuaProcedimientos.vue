@@ -96,8 +96,8 @@ export default {
 
             headers: [
                 // { text: 'TIPO', value: 'Tipo' },
-                { text: 'CODIGO', value: 'Codigo' },
-                { text: 'CPMS', value: 'CodigoCPMS' },
+                { text: 'CODIGO', value: 'Codigo', align: 'center', width: 100 },
+                { text: 'CPMS', value: 'CodigoCPMS', align: 'center', width: 100 },
                 { text: 'DESCRIPCION', value: 'Descripcion' },
                 { text: 'IND', value: 'CantidadPrescrita' },
                 { text: 'EJE', value: 'CantidadEjecutada', align: 'center', width: 80 },

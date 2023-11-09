@@ -86,7 +86,7 @@ export default {
             title: 'INSUMOS',
 
             headers: [
-                { text: 'CODIGO', value: 'Codigo', width: 100 },
+                { text: 'CODIGO', value: 'Codigo', align: 'center', width: 100 },
                 { text: 'DESCRIPCION', value: 'Descripcion' },
                 { text: 'PRES', value: 'CantidadPrescrita', align: 'center', width: 100 },
                 { text: 'ENTR', value: 'CantidadEntregada', align: 'center', width: 100 },
