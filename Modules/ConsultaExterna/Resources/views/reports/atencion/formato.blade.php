@@ -8,7 +8,7 @@
             return strlen($item) > 0 ? $item : str_repeat('_ ', $len);
         };
         $diagnosticos = $atencion->diagnosticos->map(function ($item) {
-            return '(' . $item->Diagnostico->Codigo . '-' . $item->SubClasificacionDx->Codigo . ' -' . $item->Diagnostico->Descripcion . ')';
+            return implode('', ['(', $item->Diagnostico->Codigo, '-', $item->SubClasificacionDx->Codigo, ' -', $item->Diagnostico->Descripcion, ')']);
         });
         $diagnosticos_chunk = array_chunk($diagnosticos->toArray(), 2);
     @endphp
@@ -62,7 +62,8 @@
             <td class="pl-1"><strong>TALLA: </strong>{{ $consulta->TriajeTalla }}</td>
             <td class="pl-1"><strong>ESPECIALIDAD: </strong>{{ $atencion->servicioIngreso->especialidad->Nombre }}</td>
             <td class="pl-1"><strong>N°REF: </strong>{{ $atencion->datosAdicionales->NroReferenciaOrigen }}</td>
-            <td class="pl-1"><strong>EST.DE REF: </strong>{{ $atencion->datosAdicionales->establecimientoOrigen->Nombre }}
+            <td class="pl-1"><strong>EST.DE REF:
+                </strong>{{ $atencion->datosAdicionales->establecimientoOrigen->Nombre }}
             </td>
         </tr>
     </table>
@@ -72,11 +73,11 @@
         <strong>ENFERMEDAD ACTUAL</strong>
         <div class="pl-4">
             <strong>Tiempo de enfermedad:</strong>
-            <span>{{ $consulta->CitaMotivoJson->TiempoEnfermedad ?? null }}</span><br>
+            <span>{!! nl2br(e($consulta->CitaMotivoJson->TiempoEnfermedad ?? '')) !!}</span><br>
             <span><strong>Motivo de la consulta:</strong>
-                {{ $consulta->CitaMotivoJson->MotivoConsulta ?? '' }}</span><br>
+                {!! nl2br(e($consulta->CitaMotivoJson->MotivoConsulta ?? '' )) !!}</span><br>
             <span><strong>Sintomas y signos principales:</strong>
-                {{ optional($consulta->CitaMotivoJson)->Relato }}</span><br>
+                {!! nl2br(e(optional($consulta->CitaMotivoJson)->Relato)) !!}</span><br>
             <span><strong>Funciones fisiológicas:</strong></span><br>
         </div>
         <strong>ANTECEDENTES</strong>
@@ -170,16 +171,17 @@
         /*INTERCONSULTAS*/
         // dd($atencion->atencionInterconsultas->toArray());
         if ($atencion->atencionInterconsultas->count() > 0) {
-            $interconsulta = $atencion->atencionInterconsultas->map(function ($item) {
-                // dd($item->especialidadSolicitada->toArray());
-                return '(' . $item->interconsultaDiagnosticos->implode('diagnostico.CodigoCIE10', ', ') . ') ' . $item->especialidadSolicitada->Nombre;
-            })->implode(', ');
-        }else{
+            $interconsulta = $atencion->atencionInterconsultas
+                ->map(function ($item) {
+                    return '(' . $item->interconsultaDiagnosticos->implode('diagnostico.CodigoCIE10', ', ') . ') ' . $item->especialidadSolicitada->Nombre;
+                })
+                ->implode(', ');
+        } else {
             $interconsulta = $atencion->solicitudesEspecialidades
-            ->map(function ($item) {
-                return '(' . $item->diagnostico->CodigoCIE10 . ') ' . $item->especialidad->Nombre;
-            })
-            ->implode(', ');
+                ->map(function ($item) {
+                    return '(' . $item->diagnostico->CodigoCIE10 . ') ' . $item->especialidad->Nombre;
+                })
+                ->implode(', ');
         }
         /*REFERENCIA*/
         $referencia = $atencion->datosAdicionales->establecimientoDestino;
@@ -265,7 +267,7 @@
                 <span>CONTRAREFERENCIA AL ESTABLECIMIENTO DE ORIGEN:</span>
             </div>
             <div class="col-3">
-                @include('common::signature', ['mssg' => 'Firma y Sello del Médico Tratante'])
+                @include('common::signature', ['mssg' => $atencion->medicoIngreso->empleado->ApellidosNombres, 'document' => $atencion->medicoIngreso->empleado->DNI])
             </div>
         </div>
     </div>
