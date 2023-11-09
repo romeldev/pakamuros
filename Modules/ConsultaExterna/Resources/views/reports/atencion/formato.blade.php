@@ -73,11 +73,11 @@
         <strong>ENFERMEDAD ACTUAL</strong>
         <div class="pl-4">
             <strong>Tiempo de enfermedad:</strong>
-            <span>{{ $consulta->CitaMotivoJson->TiempoEnfermedad ?? null }}</span><br>
+            <span>{!! nl2br($consulta->CitaMotivoJson->TiempoEnfermedad ?? '') !!}</span><br>
             <span><strong>Motivo de la consulta:</strong>
-                {{ $consulta->CitaMotivoJson->MotivoConsulta ?? '' }}</span><br>
+                {!! nl2br($consulta->CitaMotivoJson->MotivoConsulta ?? '' ) !!}</span><br>
             <span><strong>Sintomas y signos principales:</strong>
-                {{ optional($consulta->CitaMotivoJson)->Relato }}</span><br>
+                {!! nl2br(optional($consulta->CitaMotivoJson)->Relato) !!}</span><br>
             <span><strong>Funciones fisiológicas:</strong></span><br>
         </div>
         <strong>ANTECEDENTES</strong>
