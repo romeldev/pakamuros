@@ -74,7 +74,16 @@
                         :open-all="true"
                         open-on-click
                         return-object
-                    ></v-treeview>
+                    >
+                        <template v-slot:prepend="{ item }">
+                            <v-icon v-if="item.error" color="error" :title="item.error">
+                                mdi-alert-octagram
+                            </v-icon>
+                            <v-icon v-if="item.success" color="success">
+                                mdi-check
+                            </v-icon>
+                        </template>
+                    </v-treeview>
 
                     <ErrorMessage
                         v-if="form.errors.has('Reportes')"
@@ -107,6 +116,7 @@ export default {
         return {
             selectionType: 'leaf',
             selection: [],
+            printResults: [],
 
             form: new Form({
                 IdPrinterOficio: null,
@@ -273,6 +283,7 @@ export default {
                 })
 
                 reports.push(report)
+                reports = this.loadPrintErrors(reports)
             }
 
             return [{
@@ -292,7 +303,9 @@ export default {
             if(this.validateForm()==false) return
             try {
                 this.printing = true
-                const data = await this.form.post('/soporte/printers/print')
+                this.printResults = []
+                const {data} = await this.form.post('/soporte/printers/print')
+                this.printResults = data.data
 
             } catch (error) {
                 console.error(error.message)
@@ -300,6 +313,23 @@ export default {
             } finally {
                 this.printing = false
             }
+        },
+
+        loadPrintErrors(reports) {
+            if (this.form.Reportes.length==0) return reports;
+            return reports.map(item => {
+                if(item.children && Array.isArray(item.children)) {
+                    item.children = this.loadPrintErrors(item.children)
+                }else{
+                    let host = window.location.origin;
+                    let res = this.printResults.find(x => x.file===`${host}${item.url}`);
+                    if(res) {
+                        item.success = res.success
+                        item.error = res.error
+                    }
+                }
+                return item
+            });
         },
 
         validateForm() {
