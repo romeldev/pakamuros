@@ -42,11 +42,11 @@
         </v-card-subtitle>
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery loadQuery :filters="form">
+                <template #FechaCreacion="{ item }">
+                    {{ $moment( item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
+                </template>
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" />
-                    <!-- <v-btn fab x-small outlined color="success" title="Visualizar">
-                        <v-icon x-small color="success"> mdi-eye </v-icon>
-                    </v-btn> -->
                 </template>
             </CDataTable>
         </v-card-text>

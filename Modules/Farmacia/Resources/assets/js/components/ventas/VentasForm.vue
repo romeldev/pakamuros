@@ -19,7 +19,7 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="3">
-                    <v-text-field label="F.REGISTRO" type="datetime" hide-details="auto" dense outlined
+                    <v-text-field label="F.REGISTRO" type="datetime-local" hide-details="auto" dense outlined
                         v-model="form.FechaCreacion" :error-messages="form.errors.get('FechaCreacion')">
                     </v-text-field>
                 </v-col>
