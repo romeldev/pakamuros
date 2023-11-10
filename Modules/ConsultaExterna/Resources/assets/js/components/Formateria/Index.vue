@@ -316,7 +316,7 @@ export default {
         },
 
         loadPrintErrors(reports) {
-            if (this.form.Reportes.length==0) return reports;
+            if (this.printResults.length==0) return reports;
             return reports.map(item => {
                 if(item.children && Array.isArray(item.children)) {
                     item.children = this.loadPrintErrors(item.children)
