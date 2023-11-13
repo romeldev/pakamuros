@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\Farmacia\Models\TipoReceta;
+use Modules\Farmacia\Models\TipoVenta;
 
 class CommonController extends Controller
 {
@@ -30,7 +31,7 @@ class CommonController extends Controller
         $meta['financiamientos'] = FuenteFinanciamiento::get();
         $meta['prescriptores'] = [];
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
-        $meta['tiposVenta'] = [];
+        $meta['tiposVenta'] =  TipoVenta::DisplaySelect();
 
         return response()->json($meta, 200);
     }

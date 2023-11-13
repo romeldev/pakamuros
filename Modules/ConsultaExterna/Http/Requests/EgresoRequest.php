@@ -39,7 +39,7 @@ class EgresoRequest extends FormRequest
                 if($destinoAtencion->Codigo == 'C' || $destinoAtencion->Codigo == 'R') {
                     $rules['IdTipoReferencia'] = 'required|integer';
                     $rules['IdEstablecimiento'] = 'required|integer';
-                    $rules['NroReferencia'] = 'required|digits:8';
+                    $rules['NroReferencia'] = 'nullable|digits_between:0,8';
                     // $rules['Observaciones'] = 'nullable';
                 }
             }

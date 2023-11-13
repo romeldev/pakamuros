@@ -4,49 +4,51 @@
         <template v-slot:body>
             <v-row dense>
                 <v-col cols="3">
-                    <v-text-field label="DOCUMENTO" hide-details="auto" dense outlined
-                        :error-messages="form.errors.get('documento')">
+                    <v-text-field label="DOCUMENTO" hide-details="auto" dense outlined v-model="form.DocumentoNumero"
+                        :error-messages="form.errors.get('DocumentoNumero')">
                     </v-text-field>
                 </v-col>
                 <v-col cols="3">
-                    <v-text-field hide-details="auto" dense outlined
-                        :error-messages="form.errors.get('documento')">
+                    <v-text-field label="TIPO DOC" hide-details="auto" dense outlined readonly v-model="form.DocumentoTipo"
+                        :error-messages="form.errors.get('DocumentoTipo')">
                     </v-text-field>
                 </v-col>
                 <v-col cols="3">
-                    <v-text-field label="N°PREVENTA" hide-details="auto" dense outlined
-                        :error-messages="form.errors.get('documento')">
-                    </v-text-field>
-                </v-col>
-                <v-col cols="2">
-                    <v-text-field label="F.REGISTRO" type="date" hide-details="auto" dense outlined
-                        :error-messages="form.errors.get('documento')">
-                    </v-text-field>
-                </v-col>
-                <v-col cols="1">
-                    <v-text-field type="time" hide-details="auto" dense outlined
-                        :error-messages="form.errors.get('documento')">
-                    </v-text-field>
-                </v-col>
-                <v-col cols="6">
-                    <v-autocomplete label="FARMACIA" hide-details="auto" dense outlined :items="almacenes"
-                        :error-messages="form.errors.get('documento')">
-                    </v-autocomplete>
-                </v-col>
-                <v-col cols="3">
-                    <v-text-field label="ESTADO" hide-details="auto" dense outlined
-                        :error-messages="form.errors.get('documento')">
+                    <v-text-field label="N°PREVENTA" hide-details="auto" dense outlined v-model="form.IdPreVenta"
+                        :error-messages="form.errors.get('IdPreVenta')">
                     </v-text-field>
                 </v-col>
                 <v-col cols="3">
-                    <v-autocomplete label="TIPO RECETA" hide-details="auto" dense outlined :items="tiposRecetas"
-                        :error-messages="form.errors.get('documento')">
-                    </v-autocomplete>
+                    <v-text-field label="F.REGISTRO" type="datetime" hide-details="auto" dense outlined
+                        v-model="form.FechaCreacion" :error-messages="form.errors.get('FechaCreacion')">
+                    </v-text-field>
                 </v-col>
                 <v-col cols="3">
-                    <v-select label="TIPO RECETA" hide-details="auto" dense outlined :items="tiposRecetas"
-                        :error-messages="form.errors.get('documento')">
+                    <v-select label="TIPO VENTA" hide-details="auto" dense outlined v-model="form.TipoVenta"
+                        :items="tiposVenta" :error-messages="form.errors.get('TipoVenta')">
                     </v-select>
+                </v-col>
+                <v-col cols="3">
+                    <v-autocomplete label="FARMACIA" hide-details="auto" dense outlined v-model="form.IdAlmacenOrigen"
+                        :items="almacenes" :error-messages="form.errors.get('IdAlmacenOrigen')">
+                    </v-autocomplete>
+                </v-col>
+                <v-col cols="3">
+                    <v-text-field label="ESTADO" hide-details="auto" dense outlined v-model="form.Estado"
+                        :error-messages="form.errors.get('Estado')">
+                    </v-text-field>
+                </v-col>
+                <v-col cols="3">
+                    <v-autocomplete label="TIPO RECETA" hide-details="auto" dense outlined v-model="form.IdTipoReceta"
+                        :items="tiposRecetas" :error-messages="form.errors.get('IdTipoReceta')">
+                    </v-autocomplete>
+                </v-col>
+                <v-col cols="3">
+                    <!-- <PacienteField v-model="form.IdCuentaAtencion"></PacienteField> -->
+                    <AtencionField v-model="form.IdCuentaAtencion"></AtencionField>
+                    <!-- <SearchNroCuenta :error="form.errors.has('IdCuentaAtencion')" :errorMessages="form.errors.get('IdCuentaAtencion')"
+                        ref="nroCuentaRef">
+                    </SearchNroCuenta> -->
                 </v-col>
                 <!-- <v-col cols="12">
                     <v-select :items="meta['digitos']" dense hide-details="auto" label="Digitos" v-model="form.digitos_id"
@@ -96,6 +98,27 @@ export default {
         srv_id: null,
         meta: [],
         form: new Form({
+            MovNumero: null,
+            MovTipo: null,
+            TipoVenta: null,
+            IdPreVenta: null,
+            IdTipoFinanciamiento: null,
+            IdPrescriptor: null,
+            IdTipoReceta: null,
+            IdDiagnostico: null,
+            IdCuentaAtencion: null,
+            IdServicioPaciente: null,
+            IdFuenteFinanciamiento: null,
+            IdPaciente: null,
+            FechaHoraPrescribe: null,
+            IdPaquete: null,
+            IdReceta: null,
+            /*FarmMovimiento*/
+            DocumentoNumero: null,
+            DocumentoTipo: null,
+            FechaCreacion: null,
+            IdAlmacenOrigen: null,
+            Estado: null,
 
         }),
         respHeaders: [
@@ -106,8 +129,9 @@ export default {
     computed: {
         ...mapState({
             medicos: state => state.repo.maestras.medicos,
-            almacenes: state => state.farmacia.config.almacenes,
-            tiposRecetas: state => state.farmacia.config.tiposRecetas,
+            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
+            tiposRecetas: state => state.farmacia.maestras.meta.tiposRecetas || [],
+            tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
         }),
     },
     mounted() {

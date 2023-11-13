@@ -38,7 +38,7 @@ class AltaRequest extends FormRequest
         if( in_array($this->IdDestinoAtencion, [24, 77, 78, 79])){
             $rules['IdTipoReferenciaDestino'] = 'required';
             $rules['IdEstablecimientoDestino'] = 'required';
-            $rules['NroReferenciaDestino'] = 'required';
+            // $rules['NroReferenciaDestino'] = 'required';
         }
 
         return $rules;

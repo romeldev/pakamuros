@@ -98,11 +98,13 @@ class RecetaFarmController extends Controller
         return TicketGenerator::make($view, 80, 90);
     }
 
-    public function prescripcion(RecetaFarm $recetaFarm)
+    public function prescripcion(Request $request, RecetaFarm $recetaFarm)
     {
         $receta = $recetaFarm;
-        $view = view('common::reports.receta.medicamentos', compact('receta'));
-        // return $view;
+        $view = view('common::reports.receta.medicamentos', compact('receta'))->render();
+        if($request->format=='html'){
+            return $view;
+        }
 
         $pdf = \SnappyPDF::loadHTML($view);
 
@@ -111,65 +113,34 @@ class RecetaFarmController extends Controller
             'margin-left' => 5,
             'margin-right' => 5,
         ]);
-        // $pdf = \App::make('snappy.pdf.wrapper');
-        // $pdf->loadHTML($view);
         return $pdf->inline();
-
     }
 
-    public function prescripcionOld2(RecetaFarm $recetaFarm)
+    public function prescripcion2(Request $request, RecetaFarm $recetaFarm)
     {
         $receta = $recetaFarm;
-        $view = view('emergencia::reports.recetaFarm.index', compact('receta'))->render();
-        return $view;
+        $view = view('common::reports.prescripcion.index', compact('receta'))->render();
 
-        $pdf = \SnappyPDF::loadHTML($view);
+        if($request->format=='html'){
+            return $view;
+        }
 
-        $pdf->setOptions([
-            'margin-top' => 5,
-            'margin-left' => 5,
-            'margin-right' => 5,
-        ]);
-        // $pdf = \App::make('snappy.pdf.wrapper');
-        // $pdf->loadHTML($view);
+        $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
+        $pdf->loadHTML($view);
+        return $pdf->stream("RECETA.pdf");
+
+        // $pdf = \SnappyPDF::loadHTML($view);
+        // $pdf->setOptions([
+        //     'margin-top' => 5,
+        //     'margin-left' => 5,
+        //     'margin-right' => 5,
+        //     'margin-bottom' => 10,
+        //     'footer-html' => '<span></span>',
+        //     'footer-line' => false,
+        // ]);
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->loadHTML($view);
         return $pdf->inline();
-
     }
-
-    public function prescripcionOld(RecetaFarm $recetaFarm)
-    {
-        $subReportDir =  base_path("resources\\jasper\\receta\\");
-        $subReportDir = str_replace("\\", "/", $subReportDir);
-
-        $jasper = new Jasper();
-        try
-        {
-            $params = [
-                'SUBREPORT_DIR' => $subReportDir,
-                // 'SUBREPORT_DIR' => "C:/laragon/www/sgh/resources/jasper/receta/",
-                'ID_RECETA' => $recetaFarm->idReceta,
-                // 'ID_RECETA' => '972',
-            ];
-
-            $input = base_path("resources\\jasper\\receta\\receta.jasper");
-
-            $options = [
-                'format' => ['pdf'],
-                'locale' => 'en',
-                'params' => $params,
-                'db_connection' => Jasper::conn('sigh'),
-            ];
-
-            $file = $jasper->generate($input, $options);
-
-            $prettyName =  "RecetaMedicamentos_".date("d.m.Y_H:i:s").".pdf";
-
-            return $jasper->response($file, $prettyName);
-        }
-        catch (\Exception $e){
-            // throw new \Exception("Ha ocurrido un error: ".$e->getMessage());
-            throw new \Exception("Ha ocurrido un error: ".$jasper->output());
-        }
-    }
-
 }

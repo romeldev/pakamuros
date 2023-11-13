@@ -19,4 +19,9 @@ class GestionCajaProductosView extends Model
         "SubTotal",
         "TipoOrigen"
     ];
+
+    public function comprobante()
+    {
+        return $this->belongsTo(CajaComprobantePago::class, 'IdComprobantePago', 'IdComprobantePago');
+    }
 }

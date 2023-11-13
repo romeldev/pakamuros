@@ -65,7 +65,7 @@ class CreateFuasTable extends Migration
 
             // Datos de la atencion
             $table->datetime('FechaAtencion');
-            $table->string('CodigoUps');
+            $table->string('CodigoUps')->nullable();
             $table->string('CodigoAutorizacion')->nullable();
             $table->string('NroFuaVincular')->nullable();
 

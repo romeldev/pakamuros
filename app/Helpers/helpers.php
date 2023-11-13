@@ -42,9 +42,9 @@ function watermark($input, $output, $watermark, $alpha = 0.5, $possition = 'F')
 
 function zipped($input, $output, $password)
 {
-    $bin = base_path('bin\\zipped\\zipped');
+    $bin = base_path('bin/helper/helper');
 
-    $comando = "{$bin} --dir=$input --filepath=$output --password=$password";
+    $comando = "{$bin} --action=zipped --input=$input --output=$output --password=$password";
 
     exec($comando, $salida, $resultado);
 
@@ -52,6 +52,7 @@ function zipped($input, $output, $password)
 
     return $res;
 }
+
 
 function imgB64($path)
 {
@@ -213,7 +214,7 @@ if (!function_exists('dbNow')) {
     {
         $conn = $conn ?? 'sqlsrv_sigh';
         $datetime = \DB::connection($conn)->select('select CURRENT_TIMESTAMP as datetime')[0]->datetime;
-        $now =  \Carbon\Carbon::parse($datetime);
+        $now =  Carbon::parse($datetime);
 
         if ($format) {
             return $now->format($format);
@@ -371,4 +372,19 @@ function strLimit($text, $limit=null, $completeWith='')
     if($limit){
         return strlen($text) > $limit ? substr($text, 0, $limit) . $completeWith : $text;
     }
+}
+
+
+function Year($string)
+{
+    return Carbon::parse($string)->format('Y');
+}
+
+function Len($string) {
+    return strlen($string);
+}
+
+function Asc($string)
+{
+    return ord($string);
 }

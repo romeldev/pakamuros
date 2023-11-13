@@ -27,9 +27,10 @@ class CatalogoServicio extends ModelSIGH {
         'NombreMINSA',
         'idEstado',
         'codigoSIS',
-        'LabResultadoAutomatico',
-        'idProveedor',
-        'equipoCodigo',
+        'NoCubreSIS',
+
+        // (new)
+        'CodigoCpt',
     ];
 
     protected $casts = [
@@ -41,7 +42,8 @@ class CatalogoServicio extends ModelSIGH {
         'IdCentroCosto' => 'integer',
         'idOpcs' => 'integer',
         'idEstado' => 'integer',
-        'idProveedor' => 'integer',
+        'CodMINSAnoActualiza' => 'boolean',
+        'NoCubreSIS' => 'boolean',
     ];
 
     public $appends = [

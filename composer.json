@@ -69,7 +69,6 @@
         "files": [
             "app/Helpers/helpers.php",
             "app/Services/Enumerados.php",
-            "app/Helpers/VBNativeFunctions.php",
             "app/Helpers/PDFHelper.php",
             "app/Helpers/AtencionesHelper.php"
         ],

@@ -23,6 +23,7 @@ class TipoServicio extends ModelSIGH {
     const CONSULTA_EXTERNA = 1;
     const EMERGENCIA = 2;
     const HOSPITALIZACION = 3;
+    const EMERGENCIA_OBS = 4;
 
     public function scopeDisplaySelect($builder)
     {

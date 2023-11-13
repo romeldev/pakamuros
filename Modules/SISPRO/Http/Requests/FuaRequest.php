@@ -60,13 +60,13 @@ class FuaRequest extends FormRequest
             // Datos de la atencion
             'IdAtencion' => "required|integer|unique:sispro.fuas,IdAtencion,$id,IdFua",
             'FechaAtencion' => 'required|date',
-            'CodigoUps' => 'required',
+            // 'CodigoUps' => 'required',
             'CodigoAutorizacion' => 'nullable',
             'NroFuaVincular' => 'nullable',
 
             // Concepto Prestacional
             'IdModalidadAtencion' => 'required',
-            'CodigoPrestacion' => 'required',
+            // 'CodigoPrestacion' => 'required',
 
             // Hospitalizacion
             'FechaIngresoHos' => 'nullable|date',
@@ -74,25 +74,43 @@ class FuaRequest extends FormRequest
             // 'FechaCorteAdmin' => 'nullable|date',
 
             // Salida
-            'IdDestinoAsegurado' => 'required',
+            // 'IdDestinoAsegurado' => 'required',
 
             // Diagnosticos
-            'Diagnosticos' => 'required|array|min:1',
-            'Diagnosticos.*.CodigoDx' => 'required|exists:sispro.m_diagnosticos,Codigo',
-            'Diagnosticos.*.TipoDPR' => 'required',
-            'Diagnosticos.*.TipoIE' => 'required',
+            // 'Diagnosticos' => 'required|array|min:1',
+            // 'Diagnosticos.*.CodigoDx' => 'required|exists:sispro.m_diagnosticos,Codigo',
+            // 'Diagnosticos.*.TipoDPR' => 'required',
+            // 'Diagnosticos.*.TipoIE' => 'required',
 
             //Responsable
-            'Responsable.IdEmpleado' => 'required',
-            'Responsable.IdTipoDocumento' => 'required',
-            'Responsable.NumeroDocumento' => 'required',
-            'Responsable.IdTipoPersonal' => 'required',
+            // 'Responsable.IdEmpleado' => 'required',
+            // 'Responsable.IdTipoDocumento' => 'required',
+            // 'Responsable.NumeroDocumento' => 'required',
+            // 'Responsable.IdTipoPersonal' => 'required',
             // 'Responsable.IdEspecialidad' => 'required',
-            'Responsable.EsEgresado' => 'required',
+            // 'Responsable.EsEgresado' => 'required',
             // 'Responsable.Colegiatura' => 'required',
             // 'Responsable.Rne' => 'required',
 
         ];
+
+        if($this->IdTipoAtencion==TipoAtencion::AMBULATORIA){
+            $rules['CodigoUps'] = 'required';
+
+            $rules['CodigoPrestacion'] = 'required';
+            $rules['IdDestinoAsegurado'] = 'required';
+
+            $rules['Responsable.IdEmpleado'] = 'required';
+            $rules['Responsable.IdTipoDocumento'] = 'required';
+            $rules['Responsable.NumeroDocumento'] = 'required';
+            $rules['Responsable.IdTipoPersonal'] = 'required';
+            $rules['Responsable.EsEgresado'] = 'required';
+
+            $rules['Diagnosticos'] = 'required|array|min:1';
+            $rules['Diagnosticos.*.CodigoDx'] = 'required|exists:sispro.m_diagnosticos,Codigo';
+            $rules['Diagnosticos.*.TipoDPR'] = 'required';
+            $rules['Diagnosticos.*.TipoIE'] = 'required';
+        }
 
 
         if( $this->PersonalAtiende == OrigenPersonal::ORFERTA_FLEXIBLE){
@@ -111,7 +129,7 @@ class FuaRequest extends FormRequest
 
         if( in_array($this->IdDestinoAsegurado, [3,4,5,6]) ){
             $rules['DestinoRefRenaes'] = 'required';
-            $rules['DestinoRefNumero'] = 'required|digits_between:1,20';
+            $rules['DestinoRefNumero'] = 'nullable|digits_between:0,20';
         }
 
         if(in_array($this->IdCondicionMaterna, [1, 2])){
@@ -146,8 +164,8 @@ class FuaRequest extends FormRequest
         // TODO: validar que la atencion tenga medicamentos o  procedimientos o ambos
         if(isset($this->Procedimientos[0])){
             $rules['Procedimientos'] = 'required|array|min:1';
-            // $rules['Procedimientos.*.Codigo'] = 'required|exists:sispro.m_cpts,Codigo';
-            $rules['Procedimientos.*.Codigo'] = 'required|exists:sispro.m_cpms,Codigo';
+            $rules['Procedimientos.*.Codigo'] = 'required|exists:sispro.m_cpts,Codigo';
+            $rules['Procedimientos.*.CodigoCPMS'] = 'required|exists:sispro.m_cpms,Codigo';
             $rules['Procedimientos.*.CodigoDx'] = "required|in:{$codigosDx}";
             $rules['Procedimientos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
             $rules['Procedimientos.*.CantidadEjecutada'] = 'required|numeric|gte:0|lte:Procedimientos.*.CantidadPrescrita';
@@ -162,8 +180,10 @@ class FuaRequest extends FormRequest
             $rules['SeccionIE'] = 'required';
         }
 
-        if(count($this->Medicamentos)==0 && count($this->Insumos)==0 && count($this->Procedimientos)==0 ){
-            $rules['NoTieneConsumos'] = 'required';
+        if($this->IdTipoAtencion==TipoAtencion::AMBULATORIA){
+            if(count($this->Medicamentos)==0 && count($this->Insumos)==0 && count($this->Procedimientos)==0 ){
+                $rules['NoTieneConsumos'] = 'required';
+            }
         }
 
 

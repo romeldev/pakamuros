@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\SIGH\Models\Common\Parametro;
 use Illuminate\Database\Eloquent\Model;
 
 class System extends Model
@@ -16,6 +17,8 @@ class System extends Model
             'AppEnv' => config('app.env'),
             'Author' => 'developer',
             'PrinterPulling' => config('printserver.polling'),
+
+            'EmerImprimeFua' => Parametro::where('codigo', 'EMER_IMPRIME_FUA')->first()->ValorTexto==='S',
         ];
     }
 }

@@ -815,7 +815,6 @@ class Atencion extends ModelSIGH
 
         if ($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
             // calcular el servicio de mayor costo
-            return '062';
             return null;
         }
 
@@ -831,6 +830,7 @@ class Atencion extends ModelSIGH
         }
 
         if ($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
+            return null;
             dd('calIdDestinoAsegurado - emergencia');
         }
     }

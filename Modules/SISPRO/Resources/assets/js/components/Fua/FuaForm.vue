@@ -123,7 +123,7 @@
 
                         <v-tabs-items v-model="tab">
                             <v-tab-item>
-                                <FuaCabecera
+                                <FuaCabecera ref="FuaCabecera"
                                     :form="form"
                                     :meta="meta"
                                 />

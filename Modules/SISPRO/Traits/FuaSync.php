@@ -20,6 +20,7 @@ trait FuaSync
 {
     public function syncDiagnosticos()
     {
+
         //diagnosticos usandos en recetas (farm, serv) apoyo dx y procedimientos
         $atencionDiagnosticos = AtencionDiagnostico::with('Diagnostico')->whereIn('IdAtencion', $this->Atenciones->pluck('IdAtencion'))->get();
 
@@ -44,7 +45,13 @@ trait FuaSync
 
             $seUsaEnRecetasFarm = $recetaDetallesFarm->where('idDiagnostico', $atencionDiagnostico->IdDiagnostico)->count()>0;
 
-            $seUsaEnRecetasServ = $recetaDetallesServ->where('Detalles.idDiagnostico', $atencionDiagnostico->IdDiagnostico)->count()>0;
+            $seUsaEnRecetasServ = $recetaDetallesServ->where('idDiagnostico', $atencionDiagnostico->IdDiagnostico)->count()>0;
+
+            // dd([
+            //     'seUsaEnProcedimientos' => $seUsaEnProcedimientos,
+            //     'seUsaEnRecetasFarm' => $seUsaEnRecetasFarm,
+            //     'seUsaEnRecetasServ' => $seUsaEnRecetasServ,
+            // ]);
 
             if($seUsaEnProcedimientos || $seUsaEnRecetasFarm || $seUsaEnRecetasServ) {
                 $counterDx++;
@@ -57,6 +64,8 @@ trait FuaSync
                 $items->push($x);
             }
         }
+
+        // dd($items->toArray());
 
         $this->FuaDiagnosticos()->delete();
         $this->FuaDiagnosticos()->saveMany($items);
