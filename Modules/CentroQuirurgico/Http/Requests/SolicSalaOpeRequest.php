@@ -50,6 +50,12 @@ class SolicSalaOpeRequest extends FormRequest
             $attr["intervenciones.$key.tipo"] = "tipo";
         }
 
+        $tratamientos_alt = (array)$this->request->get('tratamientos_alt');
+        foreach ($tratamientos_alt as $key => $value) {
+            $attr["tratamientos_alt.$key.CodigoCIE10"] = "CIE10";
+            $attr["tratamientos_alt.$key.tipo"] = "tipo";
+        }
+
         return $attr;
     }
 
