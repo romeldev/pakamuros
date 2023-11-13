@@ -2,7 +2,7 @@
     <v-card elevation="0">
         <v-card-title>
             <c-basic-filters :form.sync="filters" :resource="apiResource" :pdf="false" :excel="false" create
-                @clicked="$refs.seleccionfiltersref.getRecordsByFilter()" @crudClicked="$refs.frmRef.openForm($event)">
+                @clicked="getData()" @crudClicked="$emit('click:crud', {})">
                 <template v-slot:title> SOLICITUD SALA DE OPERACION </template>
                 <template slot="filters">
                     <div class="col-md-4 col-lg-2">
@@ -25,7 +25,8 @@
         <v-card-text>
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" ref="seleccionfiltersref">
                 <template slot="tipoSolicitud" slot-scope="{ item }">
-                    <v-chip :color="item.es_emergencia === null ? 'warning' : (item.es_emergencia ? 'error' : 'success')" text x-small>
+                    <v-chip :color="item.es_emergencia === null ? 'warning' : (item.es_emergencia ? 'error' : 'success')"
+                        text x-small>
                         {{ item.tipoSolicitud }}
                     </v-chip>
                 </template>
@@ -43,7 +44,7 @@
                         </template>
                         <v-list dense>
                             <v-list-item v-if="barItem('SalaOp', 'Modificar')"
-                                @click="$refs.frmRef.openForm({ action: 'edit', item: item })">
+                                @click="$emit('click:crud', { action: 'edit', item: item })">
                                 <v-list-item-title class="primary--text">
                                     <v-icon left x-small color="primary"> mdi-pencil </v-icon>
                                     EDITAR
@@ -62,7 +63,7 @@
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item v-if="barItem('SalaOp', 'Eliminar')"
-                                @click="$refs.frmRef.openForm({ action: 'delete', item: item })">
+                                @click="$emit('click:crud', { action: 'delete', item: item })">
                                 <v-list-item-title class="error--text">
                                     <v-icon left x-small color="error"> mdi-trash-can-outline </v-icon>
                                     ELIMINAR
@@ -74,18 +75,12 @@
             </c-simple-data-table>
         </v-card-text>
         <CModalPaciente ref="mdlPacienteRef" @selected="handlePaciente"></CModalPaciente>
-        <SolicitudSalaOperacionForm :apiResource="apiResource" @submited="$refs.seleccionfiltersref.getRecordsByFilter()"
-            ref="frmRef"></SolicitudSalaOperacionForm>
     </v-card>
 </template>
 
 <script>
-import SolicitudSalaOperacionForm from "./SolicitudSalaOperacionForm.vue";
 import { mapState, mapGetters } from "vuex";
 export default {
-    components: {
-        SolicitudSalaOperacionForm,
-    },
     data: () => ({
         apiResource: "cqx/sop/solicitud",
         headers: [],
@@ -101,7 +96,7 @@ export default {
         },
         paciente: {},
     }),
-    computed:{
+    computed: {
         ...mapState({
             medicos: (state) => state.repo.maestras.medicos,
             servicios: (state) => state.repo.maestras.servicios,
@@ -115,64 +110,21 @@ export default {
             this.filters.user_id = this.userId;
         }
         this.headers = [
-            {
-                text: "N° Cuenta",
-                align: "start",
-                sortable: false,
-                value: "IdCuentaAtencion",
-            },
-            {
-                text: "Paciente",
-                align: "start",
-                sortable: false,
-                value: "paciente_text",
-            },
-            {
-                text: "Serv.Origen",
-                align: "start",
-                sortable: false,
-                value: "servicio_text",
-            },
-            {
-                text: "Tipo",
-                align: "start",
-                sortable: false,
-                value: "tipoSolicitud",
-            },
-            {
-                text: "Cirujano",
-                align: "start",
-                sortable: false,
-                value: "especialista_text",
-            },
-            {
-                text: "F.Cirugía",
-                align: "start",
-                sortable: false,
-                value: "fecha_estimada_qx",
-            },
-            {
-                text: "Reg.",
-                align: "start",
-                sortable: false,
-                value: "created_at",
-            },
-            {
-                text: "Estado",
-                align: "start",
-                sortable: false,
-                value: "estado",
-            },
-            {
-                text: "",
-                align: "start",
-                sortable: false,
-                value: "actions",
-                width: "5",
-            },
+            { text: "N° Cuenta", value: "IdCuentaAtencion", },
+            { text: "Paciente", value: "paciente_text", },
+            { text: "Serv.Origen", value: "servicio_text", },
+            { text: "Tipo", value: "tipoSolicitud", },
+            { text: "Cirujano", value: "especialista_text", },
+            { text: "F.Cirugía", value: "fecha_estimada_qx", },
+            { text: "Reg.", value: "created_at", },
+            // { text: "Estado", value: "estado", },
+            { text: "", value: "actions", width: "5", },
         ];
     },
     methods: {
+        getData() {
+            this.$refs.seleccionfiltersref.getRecordsByFilter();
+        },
         print(item, type) {
             window.open(`/${this.apiResource}/print/${item.id}?tipo=${type}`, "_blank");
         },

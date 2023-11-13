@@ -2,7 +2,7 @@ export default [
     {
         path: "/spa/cq/solicitud-sop",
         name: "CQ.solicitudSOP",
-        component: require('./views/solicitudSalaOpe/SolicitudSalaOperacionView').default,
+        component: require('./views/SSOPView').default,
     },
     {
         path: "/spa/cq/programacion-sop/:id?",

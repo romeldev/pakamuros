@@ -77,16 +77,16 @@
         <c-modal-paciente ref="don_mdl_don" @selected="cargarPaciente($event)"></c-modal-paciente>
         <SolicitudHospForm :apiResource="apiResource" @submited="$refs.seleccionfiltersref.getRecordsByFilter()"
             ref="frmRef"></SolicitudHospForm>
-        <SolicitudSalaOperacionForm ref="frmSalaOpeRef"></SolicitudSalaOperacionForm>
+        <SSOPForm ref="frmSalaOpeRef"></SSOPForm>
     </v-card>
 </template>
 
 <script>
 import SolicitudHospForm from "./SolicitudHospForm.vue";
-import SolicitudSalaOperacionForm from "@moduleCommon/components/SolicitudSalaOperacion/SolicitudSalaOperacionForm.vue"
+import SSOPForm from "@moduleCQX/components/SSOP/SSOPForm.vue"
 import { mapState, mapGetters } from "vuex";
 export default {
-    components: { SolicitudHospForm, SolicitudSalaOperacionForm },
+    components: { SolicitudHospForm, SSOPForm },
     data: () => ({
         donwload: false,
         apiResource: "hospitalizacion/solicitud",

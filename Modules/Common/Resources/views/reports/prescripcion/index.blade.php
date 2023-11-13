@@ -73,11 +73,21 @@
         $diagnosticos = $receta->Detalles->pluck('Diagnostico')->unique('Codigo')->values();
     @endphp
 
-    <div class="container">
+    {{-- <div class="container">
         <div class="receta">
             @include('common::reports.prescripcion.medicamentos')
         </div>
         <div class="indicaciones">
+            @include('common::reports.prescripcion.indicaciones')
+        </div>
+    </div> --}}
+
+
+    <div>
+        <div style="width: 70%; background: red; display: inline-block; vertical-align: top;">
+            @include('common::reports.prescripcion.medicamentos')
+        </div>
+        <div style="width: 28%; background: blue; display: inline-block; vertical-align: top;">
             @include('common::reports.prescripcion.indicaciones')
         </div>
     </div>

@@ -170,7 +170,7 @@ trait FuaBuilder
             $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
 
             $x = new FuaProcedimiento([
-                'Codigo' => $detalle->Item->Codigo,
+                'Codigo' => $detalle->Item->CodigoCpt,
                 'CantidadPrescrita' => $detalle->CantidadPedida,
                 'CantidadEjecutada' => $detalle->CantidadDespachada?? 0,
                 'PrecioUnitario' => $detalle->Precio,
@@ -178,7 +178,7 @@ trait FuaBuilder
                 'Tipo' => $detalle->Receta->PuntoCarga->Descripcion,
                 'CodigoDx' => $detalle->Diagnostico->CodigoSis,
 
-                'CodigoCPMS' => $detalle->Item->Codigo,
+                'CodigoCPMS' => $detalle->Item->Codigo, //Cpms
                 'Resultado' => null,
                 'IdTipoDocProf' => $responsable->idTipoDocumento,
                 'NroDocProf' => trim($responsable->DNI),
@@ -201,7 +201,7 @@ trait FuaBuilder
 
 
             $x = new FuaProcedimiento([
-                'Codigo' => $procedimiento->Producto->Codigo,
+                'Codigo' => $procedimiento->Producto->CodigoCpt,
                 'CantidadPrescrita' => $procedimiento->CantidadSolicitada,
                 'CantidadEjecutada' => $procedimiento->CantidadEjecutada,
                 'PrecioUnitario' => $precio? $precio->PrecioUnitario: 0,
@@ -210,7 +210,7 @@ trait FuaBuilder
                 // 'NumeroDx' => null,
                 'CodigoDx' => $procedimiento->Diagnostico->CodigoSis,
 
-                'CodigoCPMS' => $procedimiento->Producto->Codigo,
+                'CodigoCPMS' => $procedimiento->Producto->Codigo, //CPMS
                 'Resultado' => null,
                 'IdTipoDocProf' => $responsable->idTipoDocumento,
                 'NroDocProf' => trim($responsable->DNI),

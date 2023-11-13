@@ -119,26 +119,28 @@ class RecetaFarmController extends Controller
     public function prescripcion2(Request $request, RecetaFarm $recetaFarm)
     {
         $receta = $recetaFarm;
-        // $view = view('common::reports.prescripcion.index', compact('receta'))->render();
-        $view = view('common::reports.receta.medicamentos', compact('receta'))->render();
+        $view = view('common::reports.prescripcion.index', compact('receta'))->render();
 
         if($request->format=='html'){
             return $view;
         }
 
-        // $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
-        // $pdf->loadHTML($view);
-        // return $pdf->stream("RECETA.pdf");
+        $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
+        $pdf->loadHTML($view);
+        return $pdf->stream("RECETA.pdf");
 
-        $pdf = \SnappyPDF::loadHTML($view);
+        // $pdf = \SnappyPDF::loadHTML($view);
+        // $pdf->setOptions([
+        //     'margin-top' => 5,
+        //     'margin-left' => 5,
+        //     'margin-right' => 5,
+        //     'margin-bottom' => 10,
+        //     'footer-html' => '<span></span>',
+        //     'footer-line' => false,
+        // ]);
 
-        $pdf->setOptions([
-            'margin-top' => 5,
-            'margin-left' => 5,
-            'margin-right' => 5,
-        ]);
-        // $pdf = \App::make('snappy.pdf.wrapper');
-        // $pdf->loadHTML($view);
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->loadHTML($view);
         return $pdf->inline();
     }
 }
