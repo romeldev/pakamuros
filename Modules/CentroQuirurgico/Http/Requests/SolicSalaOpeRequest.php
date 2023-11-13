@@ -32,8 +32,10 @@ class SolicSalaOpeRequest extends FormRequest
             "observacion"       => "nullable",
             "diagnosticos"      => "required|array|min:1",
             "intervenciones"    => "required|array|min:1",
-            "intervenciones.*.CodigoCIE10" => "required",
-            "intervenciones.*.tipo"        => "required",
+            "intervenciones.*.CodigoCIE10"      => "required",
+            "intervenciones.*.tipo"             => "required",
+            "tratamientos_alt.*.CodigoCIE10"    => "required",
+            "tratamientos_alt.*.tipo"           => "required",
         ];
     }
 
