@@ -124,6 +124,8 @@
                         @click="goToConsulta(item)"
                         :loading="itemPlaying===item.IdAtencion"
                         :disabled="itemPlaying!==null"
+
+                        v-if="item.IdEstado!==0"
                     >
                         <!-- Atencion -->
                         <v-icon>mdi-arrow-right-drop-circle</v-icon>
