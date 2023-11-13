@@ -44,6 +44,9 @@ export default {
 
 
         canNavCe: true,
+
+        periodoGestante: { entrevista: {}, controles: [] },
+        periodoGestanteLoaded: false,
     },
 
     getters: {
@@ -103,6 +106,8 @@ export default {
         SET_CONSULTA: (state, value) => {
             state.consulta = value
             state.consultaLoaded = true
+
+            state.paciente.EsGestante = value.PacienteEsGestante
         },
 
         SET_ORDENES_TERAPIAS: (state, value) => {
@@ -133,6 +138,18 @@ export default {
         SET_HISTORIAL: (state, value) => {
             state.historial = value
             state.historialLoaded = true
+        },
+
+        SET_PERIODO_GESTANTE: (state, value) => {
+            state.periodoGestante = value
+            state.periodoGestanteLoaded = true
+        },
+
+        SET_UPDATE_CONTROL: (state, value) => {
+            const index = state.periodoGestante.Controles.findIndex( c => c.IdControl === value.IdControl )
+            if(index !== -1) {
+                state.periodoGestante.Controles.splice(index, 1, value)
+            }
         },
 
         RESET_STATE: (state) => {
@@ -171,6 +188,9 @@ export default {
             state.historialLoaded = false
 
             state.canNavCe = true
+
+            state.periodoGestante = { entrevista: {}, controles: [] }
+            state.periodoGestanteLoaded = false
         },
     },
 
@@ -274,6 +294,19 @@ export default {
             })
         },
 
+        fetchPeriodoGestante({ state, commit }) {
+            return new Promise((resolve, reject) => {
+                axios.get(`/externa/atenciones/${state.IdAtencion}/periodo-gestante`)
+                .then( ({data}) => {
+                    commit('SET_PERIODO_GESTANTE', data.data)
+                    resolve(data.data)
+                }, error => {
+                    console.error('fetchPeriodoGestante', error.message)
+                    reject(null)
+                })
+            })
+        },
+
 
         // GET DE DATOS
 
@@ -325,12 +358,19 @@ export default {
             }
         },
 
-
         getHistorial({dispatch, state}) {
             if(state.historialLoaded) {
                 return state.historial
             }else {
                 return dispatch('fetchHistorial')
+            }
+        },
+
+        getPeriodoGestante({dispatch, state}) {
+            if(state.periodoGestanteLoaded) {
+                return state.periodoGestante
+            }else {
+                return dispatch('fetchPeriodoGestante')
             }
         },
     },

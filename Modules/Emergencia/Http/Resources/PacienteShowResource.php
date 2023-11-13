@@ -102,6 +102,7 @@ class PacienteShowResource extends JsonResource
 
             'TieneAlergias' => $this->TieneAlergias,
             'Alergias' => $this->Alergias,
+            'EsGestante' => $this->EsGestante?? false,
         ];
     }
 }

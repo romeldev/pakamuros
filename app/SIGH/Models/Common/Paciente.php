@@ -16,6 +16,7 @@ use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Procedencia;
 use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
+use Modules\ConsultaExterna\Models\GestantePeriodo;
 
 class Paciente extends ModelSIGH {
 
@@ -83,6 +84,7 @@ class Paciente extends ModelSIGH {
         // (new)
         'TieneAlergias',
         'Alergias',
+        'EsGestante',
     ];
 
     protected $casts = [
@@ -115,6 +117,7 @@ class Paciente extends ModelSIGH {
 
         'madreTipoDocumento' => 'integer',
         'padreTipoDocumento' => 'integer',
+        'EsGestante' => 'boolean',
     ];
 
     public function getNombreMadreAttribute()
@@ -252,6 +255,11 @@ class Paciente extends ModelSIGH {
             $this->IdTipoSexo,
             $this->FechaNacimiento
         );
+    }
+
+    public function periodoGestanteActual()
+    {
+        return $this->hasOne(GestantePeriodo::class, 'IdPaciente', 'IdPaciente')->where('FechaCierre', null);
     }
 
     public function atenciones()
@@ -451,4 +459,5 @@ class Paciente extends ModelSIGH {
             'NombreEdad' => "Horas"
         ];
     }
+
 }

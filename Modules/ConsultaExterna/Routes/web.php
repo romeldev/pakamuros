@@ -51,6 +51,7 @@ Route::group(['prefix' => 'externa'], function () {
     Route::get('reportes/{atencion}/{formato}', 'ReportesController@index');
     Route::get('atenciones/{atencion}/historial', 'AtencionController@historial');
     Route::get('atenciones/reporte/his', 'AtencionController@reporteHis');
+    Route::get('atenciones/{atencion}/periodo-gestante', 'AtencionController@getPeriodoGestante');
 
     Route::put('atenciones/{atencion}/egreso', 'AtencionController@saveEgreso');
     Route::delete('atenciones/{atencion}/egreso', 'AtencionController@deleteEgreso');
@@ -72,4 +73,12 @@ Route::group(['prefix' => 'externa'], function () {
 
     Route::apiResource('atenciones-maternas', 'AtencionMaternaController')->only(['show', 'store', 'update', 'destroy'])
         ->parameters(['atenciones-maternas' => 'atencionMaterna']);
+
+
+    Route::apiResource('atenciones-maternas', 'AtencionMaternaController')->only(['show', 'store', 'update', 'destroy'])
+        ->parameters(['atenciones-maternas' => 'atencionMaterna']);
+
+    Route::apiResource('gestante-controles', 'GestanteControlController')->only(['update'])
+        ->parameters(['gestante-controles' => 'gestanteControl']);
+
 });

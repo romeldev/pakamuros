@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
+use Modules\Programas\Models\ProCatalogoProcedimiento;
 
 class CatalogoServicio extends ModelSIGH {
 
@@ -51,6 +52,11 @@ class CatalogoServicio extends ModelSIGH {
     public function getCodigoNombreAttribute()
     {
         return $this->attributes['Codigo'] . ' - ' . $this->attributes['Nombre'];
+    }
+
+    public function proCatalogoProcedimientos()
+    {
+        return $this->hasMany(ProCatalogoProcedimiento::class, 'IdProducto', 'IdProducto');
     }
 
     public function financiamientos()

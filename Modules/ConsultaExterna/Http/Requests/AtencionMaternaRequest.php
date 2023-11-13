@@ -24,7 +24,8 @@ class AtencionMaternaRequest extends FormRequest
         $rules = [
             'IdAtencion' => 'required|integer',
             'FppCalculo' => 'required|in:eco,fum',
-            'Fum' => 'nullable|date',
+            'Fur' => 'nullable|date',
+            'FechaParto' => 'required|date',
             'PesoPreGestacional' => 'required|numeric|gt:0',
 
             'NroPartos' => 'nullable|integer',

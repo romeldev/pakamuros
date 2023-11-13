@@ -51,6 +51,8 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Modules\Common\Models\Identidad;
 use Modules\Common\Models\Rol;
+use Modules\ConsultaExterna\Models\GestanteControl;
+use Modules\ConsultaExterna\Models\GestantePeriodo;
 use Modules\SIS\Models\FuaAtencion;
 use Modules\SISPRO\Models\Generador;
 use setasign\Fpdi\Tcpdf\Fpdi;
@@ -62,27 +64,41 @@ class TestController extends Controller
 {
     public function index(Request $request){
 
-        $dsn = "TestFox"; // Reemplaza con el nombre de tu DSN ODBC
-        $user = ""; // Deja esto en blanco si no se requiere usuario
-        $password = ""; // Deja esto en blanco si no se requiere contraseña
+        $this->generaControlesGestantesFake(81130);
 
-        $conn = odbc_connect($dsn, $user, $password);
+    }
 
-        if ($conn) {
-            // Realiza tus consultas y operaciones aquí
-            $query = "SELECT * FROM catprec20230601";
-            $result = odbc_exec($conn, $query);
-            
-            while ($row = odbc_fetch_array($result)) {
-                print_r($row); // Imprime los resultados de la consulta
-            }
+    public function generaControlesGestantesFake($IdPaciente)
+    {
+        $IdServicio = 74; //CE OBSTETRICO 1 - GESTANTES HGJ
+        $atenciones = Atencion::where('IdServicioIngreso',$IdServicio)
+            ->orderBy('FechaIngreso', 'asc')
+            ->where('IdPaciente', $IdPaciente)
+            ->get();
 
-            // Cierra la conexión cuando hayas terminado
-            odbc_close($conn);
-        } else {
-            die("No se pudo conectar a la base de datos.");
-        }
+        $primeraAtencion = $atenciones->first();
+        // crear periodo
+        $periodo = GestantePeriodo::updateOrCreate([
+            'IdAtencionApertura' => $primeraAtencion->IdAtencion,
+        ], [
+            'FechaApertura' => $primeraAtencion->FechaIngreso,
+            'IdAtencionApertura' => $primeraAtencion->IdAtencion,
+            'IdPaciente' => $primeraAtencion->IdAtencion,
+        ]);
 
+
+        $periodo->controles()->delete();
+
+        $controles = $atenciones->map(function($atencion){
+            $body = [
+                'IdAtencion' => $atencion->IdAtencion,
+                'FechaHoraControl' => $atencion->FechaHoraIngreso,
+            ];
+            return new GestanteControl($body);
+        });
+
+        $periodo->controles()->saveMany($controles);
+        dd('atencion de controles gestantes generados!');
     }
 
     public function testRecetaJasper(Request $request)

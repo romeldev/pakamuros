@@ -87,9 +87,14 @@ export default [
                 component: require('@moduleCE/views/atencion/printer').default,
             },
             {
-                path: "materno",
-                name: "externa.atencion.materno",
-                component: require('@moduleCE/views/atencion/materno').default,
+                path: "gestante",
+                name: "externa.atencion.gestante",
+                component: require('@moduleCE/views/atencion/gestante').default,
+            },
+            {
+                path: "actividades-preventivas",
+                name: "externa.atencion.actividades-preventivas",
+                component: require('@moduleCE/views/atencion/actividades-preventivas').default,
             },
         ],
     },

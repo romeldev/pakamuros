@@ -27,6 +27,8 @@ use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Modules\Programas\Models\ProCatalogoDiagnostico;
+use Modules\Programas\Models\Programa;
 use Modules\SIS\Models\InstitucionEducativa;
 use Modules\SISPRO\Models\Maestra\Iiee;
 
@@ -34,12 +36,20 @@ class BuscarV2Controller extends Controller
 {
     public function diagnosticos(Request $request)
     {
+        // $IdPrograma = Programa::MATERNO;
+        $IdPrograma = $request->IdPrograma;
+
         $data = Diagnostico::query()
             ->when($request->IdDiagnostico, function($q) use($request) {
                 $q->where('IdDiagnostico', $request->IdDiagnostico);
             }, function($q) use($request) {
                 $q->where('CodigoCIE10', 'like', "{$request->search}%");
                 $q->orWhere('Descripcion', 'like', "%{$request->search}%");
+            })
+            ->when($IdPrograma, function($q) use($IdPrograma){
+                $q->whereHas('proCatalogoDiagnosticos', function($q) use($IdPrograma) {
+                    $q->where('IdPrograma', $IdPrograma);
+                });
             })
             ->orderBy('CodigoCIE10')
             ->orderBy('Descripcion')
@@ -94,6 +104,9 @@ class BuscarV2Controller extends Controller
 
         $IdFarmacia = $request->IdFarmacia;
 
+        // $IdPrograma = Programa::MATERNO;
+        $IdPrograma = $request->IdPrograma;
+
         $IdFarmacias = [6, 8, 116, 155, 211];
 
         // 6	FARMACIA 1 PRINCIPAL-SISMED	F	01	1	04210F01	6	23:59	T
@@ -118,6 +131,11 @@ class BuscarV2Controller extends Controller
                 ])
                 ->whereIn('idAlmacen', $IdFarmacias)
                 ;
+            });
+        })
+        ->when($IdPrograma, function($q) use($IdPrograma) {
+            return $q->whereHas('ProCatalogoTratamiento', function($q) use($IdPrograma) {
+                return $q->where('IdPrograma', $IdPrograma);
             });
         })
         ->with(['Saldos' => function($query) use($IdFarmacia, $IdFarmacias) {
@@ -227,6 +245,9 @@ class BuscarV2Controller extends Controller
 
         $IdPuntoCarga = $request->IdPuntoCarga;
 
+        $IdPrograma = Programa::MATERNO;
+        // $IdPrograma = $request->IdPrograma;
+
         $data = CatalogoServicio::query()
         ->whereHas('puntos', function($query) use($IdPuntoCarga) {
             return $query->where('idPuntoCarga', $IdPuntoCarga);
@@ -236,6 +257,11 @@ class BuscarV2Controller extends Controller
                 return $q->where('Nombre', 'like', "%{$search}%")
                     ->orWhere('Codigo', 'like', "{$search}%")
                     ;
+            });
+        })
+        ->when($IdPrograma, function($q) use($IdPrograma) {
+            return $q->whereHas('ProCatalogoProcedimientos', function($q) use($IdPrograma) {
+                return $q->where('IdPrograma', $IdPrograma);
             });
         })
         ->whereHas('Precios', function($query) use($request) {

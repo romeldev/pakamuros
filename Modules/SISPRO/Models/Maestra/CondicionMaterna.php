@@ -10,6 +10,10 @@ class CondicionMaterna extends ModelSISPRO
 
     protected $primaryKey =  'IdCondicionMaterna';
 
+    const GESTANTE = 1;
+
+    const PUERPERA = 2;
+
     protected $fillable = [
         'Descripcion'
     ];

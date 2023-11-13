@@ -15,6 +15,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Empleado;
 use Modules\Common\Models\Rol;
+use Modules\ConsultaExterna\Http\Requests\ConsultaRequest;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
@@ -22,6 +23,8 @@ use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+use Modules\ConsultaExterna\Http\Resources\GestantePeriodoResource;
+use Modules\ConsultaExterna\Models\GestantePeriodo;
 
 class AtencionController extends Controller
 {
@@ -186,7 +189,7 @@ class AtencionController extends Controller
         }
     }
 
-    public function saveConsulta(Request $request, Atencion $atencion)
+    public function saveConsulta(ConsultaRequest $request, Atencion $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
@@ -261,4 +264,11 @@ class AtencionController extends Controller
         $pdf->loadHTML($view);
         return $pdf->stream("HIS.pdf");
     }
+
+
+    public function getPeriodoGestante(Atencion $atencion)
+    {
+        return new GestantePeriodoResource($atencion->gestantePeriodo);
+    }
+
 }

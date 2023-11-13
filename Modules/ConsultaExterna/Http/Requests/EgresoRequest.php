@@ -4,6 +4,7 @@ namespace Modules\ConsultaExterna\Http\Requests;
 
 use App\SIGH\Models\Maestra\DestinoAtencion;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class EgresoRequest extends FormRequest
 {
@@ -30,6 +31,7 @@ class EgresoRequest extends FormRequest
             // 'FechaHoraEgreso' => 'required|date|after:'. $atencion->FechaHoraIngreso->format('Y-m-d H:i'),
             'FechaHoraEgreso' => 'required|date',
             'IdDestinoAtencion' => 'required|integer',
+            'IdCondicionMaterna' => 'nullable|integer',
         ];
 
         if($this->IdDestinoAtencion) {
@@ -41,9 +43,18 @@ class EgresoRequest extends FormRequest
                     // $rules['Observaciones'] = 'nullable';
                 }
             }
-
-
         }
+
+
+        if($this->atencion->AtencionDiagnosticos->count()==0) {
+            $rules['Atencion_Diagnosticos'] = ['required'];
+        }
+
+        // if($this->atencion->GestantePeriodo->Entrevista->Fpp==null) {
+        //     $rules['Atencion_FechaParto'] = ['required'];
+        // }
+
+        
 
         return $rules;
     }
@@ -57,6 +68,8 @@ class EgresoRequest extends FormRequest
                 if($this->atencion->AtencionDiagnosticos->count()==0) {
                     $validator->errors()->add('Diagnosticos', 'La atencion no tiene diagnósticos');
                 }
+
+                // Cuando la atencion "EsMaterna" validar que tenga 
 
                 // validar que la atencion tenga algun tipo de recurso consumido (medicamentos, apoyo_dx, solicitudes_procedimientos, solicitudes)
 

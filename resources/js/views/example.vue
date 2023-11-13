@@ -1,91 +1,74 @@
 <template>
-    <div>
-        <DialogPrinter ref="DialogPrinter" multiple/>
-    </div>
+    <v-row>
+        <v-col cols="12" sm="6">
+            <GraficoAlturaUterina :dataset="auDataset"></GraficoAlturaUterina>
+        </v-col>
+        <v-col cols="12" sm="6">
+            <GraficoIncrementoPeso :dataset="ipDataset"></GraficoIncrementoPeso>
+        </v-col>
+    </v-row>
 </template>
 
 <script>
-import DialogPrinter from '@moduleCommon/components/Dialog/DialogPrinter.vue'
+import GraficoAlturaUterina from '../../../Modules/ConsultaExterna/Resources/assets/js/components/Anamnesis/Gestante/GraficoAlturaUterina.vue';
+import GraficoIncrementoPeso from '../../../Modules/ConsultaExterna/Resources/assets/js/components/Anamnesis/Gestante/GraficoIncrementoPeso.vue';
 export default {
     components: {
-        DialogPrinter,
+        GraficoAlturaUterina,
+        GraficoIncrementoPeso,
     },
 
     data() {
         return {
-            
+            auDataset: {
+                lineTension: 0,
+                radius: 3,
+                label: 'ALTURA',
+                data: [
+                    '9.5',
+                    '10',
+                    '14',
+                    null,
+                    null,
+                    null,
+                    '16',
+                    '16',
+                    '16.5',
+                ],
+                fill: false,
+                borderColor: '#E35968',
+                backgroundColor: 'rgba(51, 215, 255, 0.2)',
+                pointBackgroundColor: '#E35968',
+                borderWidth: 1,
+                spanGaps: true,
+            },
+
+            ipDataset: {
+                lineTension: 0,
+                radius: 3,
+                label: 'PESO',
+                data: [
+                    '3',
+                    '2',
+                    '2',
+                    '2',
+                    '1',
+                    '1',
+                    '1.5',
+                    '2.5',
+                    '3',
+                    '3.5',
+                    '4',
+                ],
+                fill: false,
+                borderColor: '#E35968',
+                backgroundColor: 'rgba(51, 215, 255, 0.2)',
+                pointBackgroundColor: '#E35968',
+                borderWidth: 1,
+                spanGaps: true,
+            },
         }
     },
-
-    mounted() {
-
-        
-
-        const items = [
-            {
-                source: 'url',
-                content: 'http://sgh.test/common/receta-servs/74246/ticket',
-                printer: null,
-            },
-        ]
-        this.$refs.DialogPrinter.open(items)
-    },
-
-    methods: {
-        generateReport() {
-
-
-            if(this.validaGeneraHis()) {
-
-            }
-
-            const params = [
-                `IdMedico=${this.form.IdMedico}`,
-                `IdServicio=${this.form.IdServicio}`,
-                `BuscarPor=${this.form.BuscarPor}`,
-                `Fecha=${this.form.Fecha}`,
-                `Turno=${this.form.Turno}`,
-            ].join('&')
-            
-            window.open(`/externa/atenciones/reporte/his?${params}`, '_blank')
-        },
-
-        validaGeneraHis() {
-            
-        },
-
-        onChangeBuscarPor() {
-            if(this.form.BuscarPor=='MesAtencion') {
-                if(this.form.Fecha==null) {
-                    this.form.Fecha = this.$moment().format('YYYY-MM')
-                }else {
-                    this.form.Fecha = this.$moment(this.form.Fecha).format('YYYY-MM')
-                }
-            }else {
-                if(this.form.Fecha==null) {
-                    this.form.Fecha = this.$moment().format('YYYY-MM-DD')
-                }else {
-                    this.form.Fecha = this.$moment(this.form.Fecha).format('YYYY-MM-DD')
-                }
-            }
-        },
-
-        async getMeta() {
-            try {
-                this.loadingMeta = true
-                const params = {
-                    service: 'getMetaReporteHis',
-                }
-                const {data} = await this.form.get('/externa/common', {params})
-                this.meta = data
-                this.loadedMeta = true
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingMeta = false
-            }
-        },
-    }
 }
 </script>
 

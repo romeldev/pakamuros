@@ -26,6 +26,7 @@ class PaqueteController extends Controller
 
     public function store(PaqueteRequest $request)
     {
+        dd('aki');
         DB::connection('sispro')->beginTransaction();
         try {
             $paquete = (new Paquete())->saveData($request);

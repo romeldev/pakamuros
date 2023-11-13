@@ -3,6 +3,7 @@
 namespace Modules\SISPRO\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\SISPRO\Models\Maestra\OrigenPersonal;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
 
@@ -163,6 +164,14 @@ class FuaRequest extends FormRequest
 
         if(count($this->Medicamentos)==0 && count($this->Insumos)==0 && count($this->Procedimientos)==0 ){
             $rules['NoTieneConsumos'] = 'required';
+        }
+
+
+        //actividades preventivas
+        if($this->IdCondicionMaterna== CondicionMaterna::GESTANTE){
+            $rules['Smis.Actividad_300'] = 'required';
+            $rules['Smis.Actividad_005'] = 'required';
+            $rules['Smis.Actividad_010'] = 'required';
         }
 
         return $rules;

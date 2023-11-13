@@ -8,7 +8,8 @@ use App\SIGH\Models\Common\Paciente;
 
 class AtencionCe extends ModelEXT {
 
-    protected $table = 'atencionesCe';
+    protected $table = 'SIGH_EXTERNA.dbo.atencionesCe';
+
 
     protected $primaryKey = 'idAtencion';
 

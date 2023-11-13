@@ -14,14 +14,16 @@ class CreateGestanteControlesTable extends Migration
     public function up()
     {
         Schema::create('gestante_controles', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('IdPeriodo')->nullable()->constrained('gestante_periodos');
+            $table->id('IdControl');
+            $table->foreignId('IdPeriodo')->constrained('gestante_periodos', 'IdPeriodo')->onUpdate('cascade')->onDelete('cascade');
+            $table->foreignId('IdAtencion')->nullable();
             $table->datetime('FechaHoraControl');
             $table->string('EdadGestacional')->nullable();
             $table->string('PesoMadre')->nullable();
             $table->string('Temperatura')->nullable();
             $table->string('PresionArterial')->nullable();
             $table->string('PulsoMaterno')->nullable();
+            $table->string('AlturaUterina')->nullable();
             $table->string('Situacion')->nullable();
             $table->string('Prestacion')->nullable();
             $table->string('Posicion')->nullable();
@@ -43,8 +45,6 @@ class CreateGestanteControlesTable extends Migration
             $table->string('VisitaDomiciliaria')->nullable();
             $table->string('PlanParto')->nullable();
             $table->string('Acompaniante')->nullable();
-            $table->foreignId('IdEstablecimiento')->nullable();
-            $table->foreignId('IdResponsable')->nullable();
             $table->text('Observaciones')->nullable();
         });
     }

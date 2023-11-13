@@ -9,9 +9,7 @@
         <v-card-text>
             <v-row class="pt-5">
                 <v-col cols="12" sm="6" md="4">
-                    <v-checkbox
-                    dense
-                    outlined
+                    <v-checkbox dense outlined
                     label="Tiene Ecografía"
                     v-model="form.TieneEcografia"
                     hide-details="auto"
@@ -22,9 +20,7 @@
                     ></v-checkbox>
                 </v-col>
                 <v-col cols="12" sm="6" md="4">
-                    <v-text-field
-                    dense
-                    outlined
+                    <v-text-field dense outlined
                     type="date"
                     label="Eco. Fecha"
                     v-model="form.FechaEcografica"
@@ -36,9 +32,7 @@
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6" md="2">
-                    <v-select
-                    dense
-                    outlined
+                    <v-select dense outlined
                     :items="Array.from({ length: 42 }, (_, index) => index + 1)"
                     label="Eco. Sem"
                     v-model="form.EcoCantSemanas"
@@ -49,9 +43,7 @@
                     ></v-select>
                 </v-col>
                 <v-col cols="12" sm="6" md="2">
-                    <v-select
-                    dense
-                    outlined
+                    <v-select dense outlined
                     :items="Array.from({ length: 6 }, (_, index) => index)"
                     label="Eco. Dias"
                     v-model="form.EcoCantDias"
@@ -63,22 +55,18 @@
                 </v-col>
 
                 <v-col cols="12" sm="6" md="4">
-                    <v-text-field
-                    dense
-                    outlined
+                    <v-text-field dense outlined
                     type="date"
-                    label="FUM"
-                    v-model="form.Fum"
+                    label="FUR"
+                    v-model="form.Fur"
                     hide-details="auto"
-                    :error="form.errors.has('Fum')"
-                    :error-messages="form.errors.get('Fum')"
+                    :error="form.errors.has('Fur')"
+                    :error-messages="form.errors.get('Fur')"
                     :readonly="readonly"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6" md="4">
-                    <v-select
-                    dense
-                    outlined
+                    <v-select dense outlined
                     :items="tiposCalculoFpp"
                     label="Calculo FPP"
                     v-model="form.FppCalculo"
@@ -89,24 +77,19 @@
                     ></v-select>
                 </v-col>
                 <v-col cols="12" sm="6" md="4">
-                    <v-text-field
-                    dense
-                    outlined
+                    <v-text-field dense outlined
                     type="date"
-                    label="FPP"
-                    :value="_fpp"
+                    label="Fecha Parto"
+                    :value="FechaParto"
                     hide-details="auto"
-                    :error="form.errors.has('Fpp')"
-                    :error-messages="form.errors.get('Fpp')"
+                    :error="form.errors.has('FechaParto')"
+                    :error-messages="form.errors.get('FechaParto')"
                     :readonly="readonly"
-                    disabled
                     ></v-text-field>
                 </v-col>
 
                 <v-col cols="12" sm="6" md="4">
-                    <v-checkbox
-                    dense
-                    outlined
+                    <v-checkbox dense outlined
                     label="Embarazo Gemelar"
                     v-model="form.EmbarazoGemelar"
                     hide-details="auto"
@@ -117,9 +100,7 @@
                     ></v-checkbox>
                 </v-col>
                 <v-col cols="12" sm="6" md="4">
-                    <v-text-field
-                    dense
-                    outlined
+                    <v-text-field dense outlined
                     label="N° Gemelar"
                     v-model="form.EmbarazoGemelarCant"
                     hide-details="auto"
@@ -130,9 +111,7 @@
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6" md="4">
-                    <v-text-field
-                    dense
-                    outlined
+                    <v-text-field dense outlined
                     label="Peso Preg."
                     v-model="form.PesoPreGestacional"
                     hide-details="auto"
@@ -144,9 +123,7 @@
                 </v-col>
 
                 <v-col cols="12" sm="6" md="3">
-                    <v-text-field
-                    dense
-                    outlined
+                    <v-text-field dense outlined
                     label="N° Partos"
                     v-model="form.NroPartos"
                     hide-details="auto"
@@ -156,9 +133,7 @@
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6" md="3">
-                    <v-text-field
-                    dense
-                    outlined
+                    <v-text-field dense outlined
                     label="N° Partos Pretermino"
                     v-model="form.NroPartosPretermino"
                     hide-details="auto"
@@ -168,9 +143,7 @@
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6" md="3">
-                    <v-text-field
-                    dense
-                    outlined
+                    <v-text-field dense outlined
                     label="N° Aborto"
                     v-model="form.NroAborto"
                     hide-details="auto"
@@ -180,9 +153,7 @@
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6" md="3">
-                    <v-text-field
-                    dense
-                    outlined
+                    <v-text-field dense outlined
                     label="N° Hijos Vivos"
                     v-model="form.NroHijosVivos"
                     hide-details="auto"
@@ -196,13 +167,15 @@
     </v-card>
   </template>
   
-  <script>
-  export default {
+<script>
+import { mapState } from 'vuex'
+
+export default {
     props: {
-      IdAtencion: {
-        type: Number,
-        default: null,
-      },
+        IdAtencion: {
+            type: Number,
+            default: null,
+        },
     },
   
     data() {
@@ -210,19 +183,19 @@
             icon: "mdi-file-document-edit-outline",
             title: "PRIMERA ENTREVISTA",
             apiResource: "/externa/atenciones-maternas",
+            saving: false,
     
             form: new Form({
-                IdAtencionMaterna: null,
-                IdAtencion: null,
-                TieneEcografia: false,
+                IdEntrevista: null,
+                IdPeriodo: null,
+                TieneEcografia: null,
                 EcoCantSemanas: null,
                 EcoCantDias: null,
                 FechaEcografica: null,
-                Fum: null,
-                Fpp: null,
-                FppCalculo: null,
-        
-                EmbarazoGemelar: false,
+                Fur: null,
+                FechaParto: null,
+                FppTipoCalculo: null,
+                EsEmbarazoGemelar: null,
                 EmbarazoGemelarCant: null,
                 PesoPreGestacional: null,
                 NroPartos: null,
@@ -232,10 +205,24 @@
             }),
     
             tiposCalculoFpp: [
-                { value: "fur", text: "Por FUM" },
+                { value: "fur", text: "Por FUR" },
                 { value: "eco", text: "Por ECO" },
             ],
         };
+    },
+
+    watch: {
+        entrevista: {
+            immediate: true,
+            deep: true,
+            handler(value) {
+                if(value){
+                    const data = JSON.parse(JSON.stringify(value))
+                    this.form.fill(data)
+                    console.log(this.form.data())
+                }
+            }
+        }
     },
   
     computed: {
@@ -244,8 +231,8 @@
         },
     
         _fpp() {
-            if (this.form.FppCalculo == "fum" && this.form.Fum) {
-                const fum = this.$moment(this.form.Fum);
+            if (this.form.FppCalculo == "fum" && this.form.Fur) {
+                const fum = this.$moment(this.form.Fur);
                 return fum.add(280, "days").format("YYYY-MM-DD");
             } else if (this.form.FppCalculo == "eco" && this.form.EcoCantSemanas && this.form.EcoCantDias) {
                 return FechaEcografica.add(this.form.EcoCantSemanas, "weeks")
@@ -253,6 +240,10 @@
                 .format("YYYY-MM-DD");
             }
         },
+
+        ...mapState({
+            entrevista: (state) => state.externa.atencion.periodoGestante.Entrevista,
+        }),
     },
 
     methods: {

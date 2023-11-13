@@ -19,6 +19,7 @@ class CreateGestantePeriodosTable extends Migration
             $table->datetime('FechaCierre')->nullable();
             $table->foreignId('IdAtencionApertura');
             $table->foreignId('IdAtencionCierre')->nullable();
+            $table->foreignId('IdPaciente')->nullable();
         });
     }
 

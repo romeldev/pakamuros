@@ -115,7 +115,7 @@
                             dark
                         >
                             <v-tab>CABECERA</v-tab>
-                            <!-- <v-tab>HOJA REF/CONT</v-tab> -->
+                            <v-tab>HOJA REF/CONT</v-tab>
                             <v-tab>DIAGNÓSTICOS</v-tab>
                             <v-tab>FARMACIA</v-tab>
                             <v-tab>PROCEDIMIENTOS</v-tab>
@@ -128,7 +128,7 @@
                                     :meta="meta"
                                 />
                             </v-tab-item>
-                            <!-- <v-tab-item>
+                            <v-tab-item>
                                 <v-row class="ma-1">
                                     <v-col cols="12">
                                         <FuaServiciosPreventivos :form="form" />
@@ -137,7 +137,7 @@
                                         <FuaVacunas :form="form" />
                                     </v-col>
                                 </v-row>
-                            </v-tab-item> -->
+                            </v-tab-item>
                             <v-tab-item>
                                 <FuaDiagnosticos
                                     :items="form.Diagnosticos"

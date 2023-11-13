@@ -19,6 +19,10 @@
                         <td>{{ paciente.NroDocumento }}</td>
                     </tr>
                     <tr>
+                        <th width="100">Historia</th>
+                        <td>{{ paciente.NroHistoriaClinica }}</td>
+                    </tr>
+                    <tr>
                         <th>FechaNacimiento</th>
                         <td>{{ paciente.FechaNacimiento |moment('DD/MM/YYYY') }}</td>
                     </tr>
@@ -28,7 +32,10 @@
                     </tr>
                     <tr>
                         <th>Sexo</th>
-                        <td>{{ paciente.Sexo }}</td>
+                        <td>
+                            {{ paciente.Sexo }}
+                            <v-chip x-small color="pink lighten-2" dark>Gestante</v-chip>
+                        </td>
                     </tr>
                 </tbody>
             </template>

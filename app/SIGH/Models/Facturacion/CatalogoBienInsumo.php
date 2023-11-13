@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Farmacia\Saldo;
+use Modules\Programas\Models\ProCatalogoTratamiento;
 
 class CatalogoBienInsumo extends ModelSIGH
 {
@@ -82,6 +83,11 @@ class CatalogoBienInsumo extends ModelSIGH
     public function getCodigoAttribute()
     {
         return trim($this->attributes['Codigo']);
+    }
+
+    public function proCatalogoTratamiento()
+    {
+        return $this->hasMany(ProCatalogoTratamiento::class, 'IdProducto', 'IdProducto');
     }
 
     public function precios()

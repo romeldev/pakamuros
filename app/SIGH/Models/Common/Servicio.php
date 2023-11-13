@@ -69,6 +69,7 @@ class Servicio extends ModelSIGH {
 
         'EsTriaje' => 'boolean',
         'TipoEmergencia' => 'integer',
+        'UsaModuloMaterno' => 'boolean',
     ];
 
     public static function serviciosQueSonPuntosCarga($IdTipoServicio)

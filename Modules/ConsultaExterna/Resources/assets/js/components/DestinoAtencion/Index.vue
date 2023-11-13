@@ -78,6 +78,20 @@
                     ></v-textarea>
                 </v-col>
             </v-row>
+
+            <v-alert class="mt-3"
+                border="left"
+                color="error"
+                dark
+                dismissible
+                v-if="Object.keys(erroresAtencion).length"
+            >
+                <ul style="margin: 0">
+                    <li v-for="(key, i) in Object.keys(erroresAtencion)" :key="i">
+                        {{  erroresAtencion[key] }}
+                    </li>
+                </ul>
+            </v-alert>
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
@@ -193,6 +207,16 @@ export default {
         enableReferencia() {
             const destino = this.destinosAtencionPorTipoServicio.find(x => x.IdDestinoAtencion == this.form.IdDestinoAtencion) || {}
             return destino.Codigo == 'R' || destino.Codigo == 'C'
+        },
+
+        erroresAtencion() {
+            let errors = {} 
+            for( let key of Object.keys(this.form.errors.all())){
+                if(key.includes('Atencion_')){
+                    errors[key] = this.form.errors.get(key)
+                }
+            }
+            return errors;
         }
     },
 
@@ -229,7 +253,7 @@ export default {
                     }
                 }
             } catch (error) {
-                if(error.response?.status != 422){
+                if(error.response?.status !== 422){
                     console.error(error.message)
                     this.$toast('error', 'Ocurrió un error al guardar datos del egreso')
                 }

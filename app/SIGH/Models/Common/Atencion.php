@@ -36,11 +36,14 @@ use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\SolicitudProcedimiento;
 use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
+use Modules\ConsultaExterna\Models\GestanteControl;
+use Modules\ConsultaExterna\Models\GestantePeriodo;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class Atencion extends ModelSIGH
 {
@@ -93,7 +96,9 @@ class Atencion extends ModelSIGH
         'idCondicionMaterna',
 
         // (new)
-        'IdFua',
+        'IdPeriodoGestante',
+        'FechaProbableParto',
+        'FechaParto',
     ];
 
     protected $casts = [
@@ -124,11 +129,18 @@ class Atencion extends ModelSIGH
         'IdFormaPago' => 'integer',
         'idFuenteFinanciamiento' => 'integer',
         'idEstadoAtencion' => 'integer',
-
         'idSunasaPacienteHistorico' => 'integer',
+
         'idCondicionMaterna' => 'integer',
+
+        // new
         'IdFua' => 'integer',
+        'IdPeriodoGestante' => 'integer',
+
+        'FechaProbableParto' => 'datetime',
+        'FechaParto' => 'datetime',
     ];
+
 
     protected $appends = [
         'IdTipoFinanciamiento',
@@ -241,10 +253,27 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(Fua::class, 'IdFua', 'IdFua')->withDefault();
     }
 
-    // public function fua()
+    public function gestanteControl()
+    {
+        return $this->hasOne(GestanteControl::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    // public function gestantePeriodo()
     // {
-    //     return $this->hasOne(Fua::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    //     return $this->hasOneThrough(
+    //         GestantePeriodo::class,
+    //         GestanteControl::class,
+    //         'IdAtencion',
+    //         'IdPeriodo',
+    //         'IdAtencion',
+    //         'IdPeriodo'
+    //     )->withDefault();
     // }
+
+    public function gestantePeriodo(): BelongsTo
+    {
+        return $this->belongsTo(GestantePeriodo::class, 'IdPeriodoGestante', 'IdPeriodo');
+    }
 
     public function fua()
     {
@@ -565,6 +594,16 @@ class Atencion extends ModelSIGH
         return $this->hasOne(Alta::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    public function gestantePeriodoApertura()
+    {
+        return $this->hasOne(GestantePeriodo::class, 'IdAtencionApertura', 'IdAtencion');
+    }
+
+    public function gestantePeriodoCierre()
+    {
+        return $this->hasOne(GestantePeriodo::class, 'IdAtencionCierre', 'IdAtencion');
+    }
+
     public function evolucionDiagnosticos()
     {
         return $this->hasManyThrough(
@@ -880,8 +919,40 @@ class Atencion extends ModelSIGH
         $this->AtencionCe->CitaExamenClinico = json_encode($data);
         $this->AtencionCe->save();
         // dd('examen fisico', $this->AtencionCe->CitaExamenClinico);
+
+        $this->saveCondicionGestante($request);
     }
 
+    public function saveCondicionGestante($request)
+    {
+        $this->idCondicionMaterna = $request->IdCondicionMaterna;
+        $this->FechaProbableParto = $request->IdCondicionMaterna==CondicionMaterna::GESTANTE? $request->FechaProbableParto: null;
+        $this->FechaParto = $request->IdCondicionMaterna==CondicionMaterna::PUERPERA? $request->FechaParto: null;
+        $this->save();
+
+        // Gestinar el perdiodo gestacional 
+        if($request->IdCondicionMaterna) {
+            $periodo = GestantePeriodo::where('IdPaciente', $this->IdPaciente)->whereNull('FechaCierre')->first();
+            if($periodo==null) {
+                $periodo = GestantePeriodo::create([
+                    'FechaApertura' => now(),
+                    'IdAtencionApertura' => $this->IdAtencion,
+                    'IdPaciente' => $this->IdPaciente,
+                ]);
+            }
+            if($periodo->IdAtencionCierre==null){
+                $this->Paciente->update(['EsGestante' => true]);
+            }
+        }else {
+            if($this->GestantePeriodoApertura){ // si la atencion genero el periodo elimina todo el control y dependencias
+                $this->GestantePeriodoApertura->delete(); //eliminar GestanteControl y GestanteEntrevista con DB
+                $this->Paciente->update(['EsGestante' => false]);
+            }
+        }
+
+        $this->IdPeriodoGestante = $request->IdCondicionMaterna==CondicionMaterna::GESTANTE? $periodo->IdPeriodo: null;
+        $this->save();
+    }
 
     public function calCondicionPaciente($FechaIngreso, $IdAtencion = null, $IdServicio, $IdPaciente)
     {

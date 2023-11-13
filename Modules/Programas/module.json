@@ -1,0 +1,13 @@
+{
+    "name": "Programas",
+    "alias": "programas",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Programas\\Providers\\ProgramasServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

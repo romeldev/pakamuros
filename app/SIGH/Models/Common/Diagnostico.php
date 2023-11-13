@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\Edad;
+use Modules\Programas\Models\ProCatalogoDiagnostico;
 
 class Diagnostico extends ModelSIGH {
 
@@ -64,6 +65,11 @@ class Diagnostico extends ModelSIGH {
                 'text2'  => $item->CodigoCIE10.' - '.$item->Descripcion,
             ];
         });
+    }
+
+    public function proCatalogoDiagnosticos()
+    {
+        return $this->hasMany(ProCatalogoDiagnostico::class, 'IdDiagnostico', 'IdDiagnostico');
     }
 
     public function getCodigoNombreAttribute()

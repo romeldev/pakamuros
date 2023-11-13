@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateGestanteEntrevistaTable extends Migration
+class CreateGestanteEntrevistasTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,9 @@ class CreateGestanteEntrevistaTable extends Migration
      */
     public function up()
     {
-        Schema::create('gestante_entrevista', function (Blueprint $table) {
+        Schema::create('gestante_entrevistas', function (Blueprint $table) {
             $table->id('IdEntrevista');
-            $table->foreignId('IdPeriodo')->nullable()->constrained('gestante_periodos');
+            $table->foreignId('IdPeriodo')->constrained('gestante_periodos', 'IdPeriodo')->onUpdate('cascade')->onDelete('cascade');
             $table->boolean('TieneEcografia')->default(false);
             $table->integer('EcoCantSemanas')->nullable();
             $table->integer('EcoCantDias')->nullable();
@@ -40,6 +40,6 @@ class CreateGestanteEntrevistaTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('gestante_entrevista');
+        Schema::dropIfExists('gestante_entrevistas');
     }
 }

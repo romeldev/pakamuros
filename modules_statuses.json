@@ -22,5 +22,6 @@
     "ArchivoClinico": true,
     "Facturacion": true,
     "General": true,
-    "SISPRO": true
+    "SISPRO": true,
+    "Programas": true
 }

@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Paciente;
 
 class GestantePeriodo extends ModelBase
 {
@@ -17,6 +18,7 @@ class GestantePeriodo extends ModelBase
         'FechaCierre',
         'IdAtencionApertura',
         'IdAtencionCierre',
+        'IdPaciente',
     ];
 
     protected $casts = [
@@ -24,7 +26,13 @@ class GestantePeriodo extends ModelBase
         'FechaCierre' => 'datetime',
         'IdAtencionApertura' => 'integer',
         'IdAtencionCierre' => 'integer',
+        'IdPaciente' => 'integer',
     ];
+
+    public function paciente()
+    {
+        return $this->belongsTo(Paciente::class, 'IdPaciente');
+    }
 
     public function entrevista()
     {

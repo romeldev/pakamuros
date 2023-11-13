@@ -35,7 +35,7 @@
             v-model="btnNav"
             color="primary"
         >
-            <template v-for="(menu, key ) in menus">
+            <template v-for="(menu, key ) in _menus">
                 <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
                     @click="navigateTo(menu.path)"
                     :disabled="canNavCe===false"
@@ -87,6 +87,7 @@ export default {
             menus: [
                 { text: 'Filiacíon', path: 'externa.atencion.filiacion', icon: 'mdi-card-account-details-outline' },
                 { text: 'Consulta', path: 'externa.atencion.consulta', icon: 'mdi-clipboard-text-outline' },
+                // { text: 'Gestante', path: 'externa.atencion.gestante', icon: 'mdi-human-pregnant' },
                 { text: 'Diagnósticos', path: 'externa.atencion.diagnosticos', icon: 'mdi-loupe' },
                 { text: 'Procedimientos', path: 'externa.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
                 { text: 'Ordenes/Solicitudes', path: 'externa.atencion.ordenes', icon: 'mdi-file-sign' },
@@ -119,8 +120,20 @@ export default {
             canNavCe: (state) => state.externa.atencion.canNavCe,
             atencion: (state) => state.externa.atencion.atencion,
             paciente: (state) => state.externa.atencion.paciente,
+            servicios: (state) => state.repo.maestras.servicios,
         }),
 
+        _menus() {
+            // si el servicio usa el modulo materno
+            const servicioIngreso = this.servicios.find((servicio) => servicio.IdServicio === this.atencion.IdServicioIngreso)
+            if(servicioIngreso.UsaModuloMaterno){
+                let newMenus = JSON.parse(JSON.stringify(this.menus))
+                newMenus.splice(2, 0, { text: 'Gestante', path: 'externa.atencion.gestante', icon: 'mdi-human-pregnant' })
+                return newMenus
+            }else{
+                return this.menus
+            }
+        },  
 
         apellidosNombres() {
             let text = this.paciente.ApellidoPaterno
