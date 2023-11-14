@@ -18,7 +18,7 @@ class CatalogoServicioResource extends JsonResource
         return [
             'IdProducto' => $this->IdProducto,
             'Codigo' => $this->Codigo,
-            'Nombre' => $this->Nombre,
+            'Nombre' => $this->Nombre2,
             'Precio' => $precio? $precio->PrecioUnitario : 0,
             'Precios' => $this->Precios,
         ];
