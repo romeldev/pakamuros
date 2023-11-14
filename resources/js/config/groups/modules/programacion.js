@@ -1,5 +1,6 @@
 export default {
-    icon: "mdi-calendar-clock",    
+    icon: "mdi-calendar-clock", 
+    clave: "KP",   
     title: "Programación",
     items: [
         {            
