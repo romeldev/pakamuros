@@ -26,9 +26,10 @@ class CatalogoServicio extends ModelSIGH {
         'NombreMINSA',
         'idEstado',
         'codigoSIS',
-        'LabResultadoAutomatico',
-        'idProveedor',
-        'equipoCodigo',
+        'NoCubreSIS',
+
+        // (new)
+        'CodigoCpt',
     ];
 
     protected $casts = [
@@ -40,7 +41,8 @@ class CatalogoServicio extends ModelSIGH {
         'IdCentroCosto' => 'integer',
         'idOpcs' => 'integer',
         'idEstado' => 'integer',
-        'idProveedor' => 'integer',
+        'CodMINSAnoActualiza' => 'boolean',
+        'NoCubreSIS' => 'boolean',
     ];
 
     public $appends = [
@@ -70,12 +72,12 @@ class CatalogoServicio extends ModelSIGH {
 
     public function getNombreAttribute()
     {
-        return trim($this->attributes['Nombre']);
+        return trim($this->attributes['Nombre']?? "");
     }
 
     public function getNombreMINSAAttribute()
     {
-        return trim($this->attributes['NombreMINSA']);
+        return trim($this->attributes['NombreMINSA']?? "");
     }
 
     public function scopeCatalogo($query, $IdPuntoCarga, $IdFuenteFiananciamiento=0)

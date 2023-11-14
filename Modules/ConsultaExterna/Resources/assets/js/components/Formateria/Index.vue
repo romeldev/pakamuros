@@ -7,11 +7,18 @@
                 <v-icon left small>mdi-printer</v-icon>
                 IMPRIMIR
             </v-btn>
+
+            <v-spacer></v-spacer>
+
+            <v-btn color="info" @click="openFua()" v-if="atencion.IdFua" rounded small>
+                <v-icon left>mdi-grid</v-icon>
+                FUA
+            </v-btn>
         </v-card-title>
         <v-card-text>
             <v-row>
                 <v-col cols="12" sm="6">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="printers"
                         label="Impresora de Oficio"
                         v-model="form.IdPrinterOficio"
@@ -31,10 +38,10 @@
                                 </v-chip>
                             </v-list-item-action>
                         </template>
-                    </v-select>
+                    </v-autocomplete>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-select dense outlined
+                    <v-autocomplete dense outlined
                         :items="printers"
                         label="Impresora de Tiket"
                         v-model="form.IdPrinterTicket"
@@ -54,7 +61,7 @@
                                 </v-chip>
                             </v-list-item-action>
                         </template>
-                    </v-select>
+                    </v-autocomplete>
                 </v-col>
 
                 <v-col cols="12">
@@ -67,7 +74,16 @@
                         :open-all="true"
                         open-on-click
                         return-object
-                    ></v-treeview>
+                    >
+                        <template v-slot:prepend="{ item }">
+                            <v-icon v-if="item.error" color="error" :title="item.error">
+                                mdi-alert-octagram
+                            </v-icon>
+                            <v-icon v-if="item.success" color="success">
+                                mdi-check
+                            </v-icon>
+                        </template>
+                    </v-treeview>
 
                     <ErrorMessage
                         v-if="form.errors.has('Reportes')"
@@ -100,6 +116,7 @@ export default {
         return {
             selectionType: 'leaf',
             selection: [],
+            printResults: [],
 
             form: new Form({
                 IdPrinterOficio: null,
@@ -143,8 +160,9 @@ export default {
                 reports.push({
                     id: index,
                     name: `Hoja de atención`,
-                    url: `/externa/atenciones/${this.atencion.IdAtencion}/hoja-atencion`,
+                    url: `/externa/reportes/${this.atencion.IdAtencion}/formato`,
                     format: 'OFICIO',
+                    copies: 1,
                 })
             }
 
@@ -173,6 +191,7 @@ export default {
                         name: `Receta ${x.IdReceta}`,
                         url: `/common/receta-farms/${x.IdReceta}/prescripcion`,
                         format: 'OFICIO',
+                        copies: 2,
                     }
                 })
 
@@ -194,6 +213,7 @@ export default {
                         name: `Solicitud ${x.IdReceta}`,
                         url: `/common/receta-servs/${x.IdReceta}/ticket`,
                         format: 'TICKET',
+                        copies: 1,
                     }
                 })
 
@@ -215,9 +235,9 @@ export default {
                         name: `Solicitud ${x.IdSolicitudProc}`,
                         url: `/common/solicitudes-procedimientos/${x.IdSolicitudProc}/ticket`,
                         format: 'TICKET',
+                        copies: 1,
                     }
                 })
-
                 reports.push(report)
             }
 
@@ -236,6 +256,7 @@ export default {
                         name: `Orden ${x.IdOrdenTerapia}`,
                         url: `/rehabilitacion/ordenes-terapias/${x.IdOrdenTerapia}/hoja-medico`,
                         format: 'OFICIO',
+                        copies: 1,
                     }
                 })
 
@@ -255,12 +276,14 @@ export default {
                     return  {
                         id: index,
                         name: `Solicitud ${x.IdInterconsulta}`,
-                        url: `/common/solicitudes-procedimientos/${x.IdInterconsulta}/ticket`,
+                        url: `/common/interconsultas/${x.IdInterconsulta}/ticket`,
                         format: 'TICKET',
+                        copies: 1,
                     }
                 })
 
                 reports.push(report)
+                reports = this.loadPrintErrors(reports)
             }
 
             return [{
@@ -272,11 +295,17 @@ export default {
     },
 
     methods: {
+        openFua() {
+            window.open(`/sis/fuas/${this.atencion.IdFua}/pdf`, '_blank')
+        },
+
         async onPrint() {
             if(this.validateForm()==false) return
             try {
                 this.printing = true
-                const data = await this.form.post('/soporte/printers/print')
+                this.printResults = []
+                const {data} = await this.form.post('/soporte/printers/print')
+                this.printResults = data.data
 
             } catch (error) {
                 console.error(error.message)
@@ -284,6 +313,23 @@ export default {
             } finally {
                 this.printing = false
             }
+        },
+
+        loadPrintErrors(reports) {
+            if (this.printResults.length==0) return reports;
+            return reports.map(item => {
+                if(item.children && Array.isArray(item.children)) {
+                    item.children = this.loadPrintErrors(item.children)
+                }else{
+                    let host = window.location.origin;
+                    let res = this.printResults.find(x => x.file===`${host}${item.url}`);
+                    if(res) {
+                        item.success = res.success
+                        item.error = res.error
+                    }
+                }
+                return item
+            });
         },
 
         validateForm() {

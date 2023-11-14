@@ -4,7 +4,7 @@
             <v-row dense no-gutters justify="space-between">
                 <v-col cols="auto">
                     <v-chip small label outlined>
-                        <v-icon left>{{ iconTag }}</v-icon>
+                        <VueIcon :icon="iconTag" />
                         {{ textTag }}
                     </v-chip>
                     <template v-if="filter">
@@ -12,6 +12,14 @@
                             small text @click="clickSeeMore">
                             <strong> {{ see_more ? "- Ocultar" : "+ Ver filtros" }}
                             </strong>
+                        </v-btn>
+                    </template>
+                    <template>
+                        <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR">
+                            <v-icon>mdi-magnify</v-icon>
+                        </v-btn>
+                        <v-btn v-if="clearable" color="error" @click="$emit('click:clean')" fab x-small title="LIMPIAR FILTROS" outlined>
+                            <v-icon>mdi-broom</v-icon>
                         </v-btn>
                     </template>
                 </v-col>
@@ -31,8 +39,8 @@
         </legend>
         <template v-if="see_more">
             <v-row class="mt-2" dense>
-                <slot name="body.prepend">
-                </slot>
+                <!-- <slot name="body.prepend">
+                </slot> -->
                 <!-- <slot name="date-filter">
                     <v-col cols="12" sm="3">
                         <v-text-field label="Buscar" outlined dense hide-details="auto"></v-text-field>
@@ -40,18 +48,10 @@
                 </slot> -->
                 <slot name="body.append">
                 </slot>
-                <v-col cols="12" sm="auto" class="text-right">
-                    <v-btn color="primary" @click="$emit('click:search')"><v-icon
-                            left>mdi-magnify</v-icon>Buscar</v-btn>
-                </v-col>
             </v-row>
-            <!-- <v-row class="mt-2" dense no-gutters justify="space-between">
-                <v-col cols="12" sm="auto" class="text-right">
-                    <v-btn color="primary" small @click="$emit('click:search')"><v-icon
-                            left>mdi-magnify</v-icon>Buscar</v-btn>
-                </v-col>
-            </v-row> -->
         </template>
+        <slot name="footer.append">
+        </slot>
     </fieldset>
 </template>
 
@@ -71,6 +71,10 @@ export default {
             default: false,
         },
         crud: {
+            type: Boolean,
+            default: false,
+        },
+        clearable: {
             type: Boolean,
             default: false,
         },

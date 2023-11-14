@@ -1,0 +1,49 @@
+<?php
+
+namespace Modules\Farmacia\Http\Controllers;
+
+use App\Models\Facturacion\FarmMovimientoVenta;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\Farmacia\Http\Resources\VentaResource;
+
+class VentaController extends Controller
+{
+    public function index(Request $request)
+    {
+        $query = $this->getData($request);
+        return VentaResource::collection($query->paginate($request->per_page));
+    }
+
+
+    private function getData($request): \Illuminate\Database\Eloquent\Builder
+    {
+        ini_set('memory_limit', '-1');
+        $query = FarmMovimientoVenta::with([
+            "preventa",
+            "paciente",
+            "movimiento.origen",
+            "tipoFinanciamiento"
+        ])->OrderBy('movNumero', 'desc');
+
+        isset($request->idCuenta) && $query->where('idCuentaAtencion', $request->idCuenta);
+        isset($request->idFuenteFinanciamiento) && $query->where('idFuenteFinanciamiento', $request->idFuenteFinanciamiento);
+        isset($request->fechaInicio) && $query->whereHas('movimiento', function ($q) use ($request) {
+            $q->whereDate('fechaCreacion', '>=', $request->fechaInicio);
+        });
+        isset($request->fechaFin) && $query->whereHas('movimiento', function ($q) use ($request) {
+            $q->whereDate('fechaCreacion', '<=', $request->fechaFin);
+        });
+        isset($request->hc) && $query->whereHas('paciente', function ($q) use ($request) {
+            $q->where('NroHistoriaClinica', $request->hc);
+        });
+        isset($request->almacenId) && $query->whereHas('movimiento', function ($q) use ($request) {
+            $q->where('idAlmacenOrigen', $request->almacenId)->orWhere('idAlmacenDestino', $request->almacenId);
+        });
+        isset($request->docNumero) && $query->whereHas('movimiento', function ($q) use ($request) {
+            $q->where('DocumentoNumero', $request->docNumero);
+        });
+
+        return $query;
+    }
+}

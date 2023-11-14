@@ -120,6 +120,15 @@ class CajaComprobantePago extends ModelSIGH
         return $this->attributes["RUC"];
     }
 
+    public function getRazonSocialFinalAttribute($value)
+    {
+        $datoAdicional = $this->datoAdicional;
+        if ($datoAdicional) {
+            return $datoAdicional->razon_social_receptor;
+        }
+        return $this->attributes["RazonSocial"];
+    }
+
     public function getRUCAttribute($value)
     {
         return strlen(trim($value)) == 11 ? trim($value) : null;
@@ -209,9 +218,15 @@ class CajaComprobantePago extends ModelSIGH
     {
         return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago')->where('tipo_operacion', 1);
     }
+
     public function facturacionElectronicaAnulada()
     {
         return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago')->where('tipo_operacion', 2);
+    }
+
+    public function facturacionElectronica()
+    {
+        return $this->hasOne(HGJFacturacionElectronicaControl::class, 'IdComprobantePago', 'IdComprobantePago');
     }
 
     public function paciente()

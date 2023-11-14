@@ -5,8 +5,10 @@ namespace App\Models\Facturacion;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Farmacia\FarmTipoConcepto;
 use App\Models\ModelSIGH;
+use App\User;
 use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
+use Modules\Farmacia\Models\EstadoMovimiento;
 
 class FarmMovimiento extends ModelSIGH
 {
@@ -37,6 +39,7 @@ class FarmMovimiento extends ModelSIGH
 
     protected $casts = [
         "fechaCreacion" => "datetime",
+        "Total" => "float",
     ];
 
     public static function movimientoVentas($mov_numero)
@@ -73,5 +76,14 @@ class FarmMovimiento extends ModelSIGH
     public function destino()
     {
         return $this->belongsTo(FarmAlmacen::class, 'idAlmacenDestino', 'idAlmacen');
+    }
+
+    public function estado(){
+        return $this->belongsTo(EstadoMovimiento::class, 'idEstadoMovimiento', 'idEstadoMovimiento');
+    }
+
+    public function empleado()
+    {
+        return $this->belongsTo(User::class, 'idUsuario', 'IdEmpleado');
     }
 }

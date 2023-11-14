@@ -5,14 +5,8 @@
                 @click:search="$refs.dataTable.getRecords()" filter>
                 <template #body.append>
                     <v-col md="2">
-                        <SearchPacienteMenu @selected="handlePaciente($event)" ref="pacienteMenu">
-                            <template v-slot:activator>
-                                <v-text-field label="# HC" v-model="form.hc" hide-details dense outlined clearable
-                                    append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
-                                    @click:append="$refs.pacienteMenu.openEvent()"
-                                    @click:clear="clearPaciente"></v-text-field>
-                            </template>
-                        </SearchPacienteMenu>
+                        <PacienteField v-model="form.hc" @keydown:enter="getRecords()" @change="getRecords()" clearable>
+                        </PacienteField>
                     </v-col>
                     <v-spacer></v-spacer>
                 </template>

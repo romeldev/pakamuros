@@ -8,7 +8,9 @@ use App\Models\Paciente;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
+use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\Caja\Models\FarmPreVenta;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 
 class FarmMovimientoVenta extends ModelSIGH
 {
@@ -16,23 +18,23 @@ class FarmMovimientoVenta extends ModelSIGH
     protected $table        = "farmMovimientoVentas";
     public $incrementing    = false;
     public $timestamps      = false;
-    protected $primaryKey   = "MovNumero";
+    protected $primaryKey   = "movNumero";
 
     protected $casts = [
-        "MovNumero" => "integer",
-        "MovTipo" => "string",
-        "idPreVenta" => "integer",
-        "idTipoFinanciamiento" => "integer",
-        "idPrescriptor" => "integer",
-        "idTipoReceta" => "integer",
-        "idDiagnostico" => "integer",
-        "idCuentaAtencion" => "integer",
-        "IdServicioPaciente" => "integer",
-        "idFuentesFinanciamiento" => "integer",
-        "idPaciente" => "integer",
-        "FechaHoraPrescribe" => "datetime",
-        "IdPaquete" => "integer",
-        "idReceta" => "integer",
+        "movNumero"                 => "integer",
+        "movTipo"                   => "string",
+        "idPreVenta"                => "integer",
+        "idTipoFinanciamiento"      => "integer",
+        "idPrescriptor"             => "integer",
+        "idTipoReceta"              => "integer",
+        "idDiagnostico"             => "integer",
+        "idCuentaAtencion"          => "integer",
+        "IdServicioPaciente"        => "integer",
+        "idFuenteFinanciamiento"    => "integer",
+        "idPaciente"                => "integer",
+        "FechaHoraPrescribe"        => "datetime",
+        "IdPaquete"                 => "integer",
+        "idReceta"                  => "integer",
     ];
 
 
@@ -44,5 +46,14 @@ class FarmMovimientoVenta extends ModelSIGH
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'idPaciente', 'IdPaciente');
+    }
+
+    public function movimiento(): BelongsTo
+    {
+        return $this->belongsTo(FarmMovimiento::class, ['movNumero', 'movTipo'], ['MovNumero', 'MovTipo']);
+    }
+
+    public function tipoFinanciamiento(){
+        return $this->belongsTo(TipoFinanciamiento::class, 'idTipoFinanciamiento', 'IdTipoFinanciamiento');
     }
 }

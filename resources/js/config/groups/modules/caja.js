@@ -27,5 +27,11 @@ export default {
             to: { name: "caja.comprobante.detalle" },
             clave: "GestionCaja",
         },
+        {
+            icon: "gif-recibo",
+            title: "Fact control",
+            to: { name: "caja.fact.control" },
+            clave: "FactControl",
+        },
     ],
 };

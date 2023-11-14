@@ -5,6 +5,7 @@ namespace Modules\Soporte\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Http\Request;
+use Modules\Soporte\Http\Requests\SendPrintRequest;
 
 class PrinterController extends Controller
 {
@@ -23,10 +24,11 @@ class PrinterController extends Controller
         if($tickets->count()){
             $printer = Impresora::find($request->IdPrinterTicket);
             foreach ($tickets as $ticket) {
+                $copies = 'copies='.($ticket['copies']?? 1);
                 $files[] = [
                     'url' => $ticket['url'],
                     'printer_name' => $printer->Conexion,
-                    'print_settings' =>  ['check-printer','scale=shrink'],
+                    'print_settings' =>  ['check-printer','scale=shrink' , $copies],
                 ];
             }
         }
@@ -34,10 +36,11 @@ class PrinterController extends Controller
         if($oficios->count()){
             $printer = Impresora::find($request->IdPrinterOficio);
             foreach ($oficios as $oficio) {
+                $copies = 'copies='.($oficio['copies']?? 1);
                 $files[] = [
                     'url' => $oficio['url'],
                     'printer_name' => $printer->Conexion,
-                    'print_settings' =>  ['check-printer','scale=shrink'],
+                    'print_settings' =>  ['check-printer','scale=shrink' , $copies],
                 ];
             }
         }
@@ -100,9 +103,12 @@ class PrinterController extends Controller
         return response()->json($data);
     }
 
-    public function records()
+    public function index(Request $request)
     {
-        $records = Impresora::get();
+        $query = Impresora::OrderBy("Nombre");
+        isset($request->nombre) && $query->where('Nombre', 'like', "%$request->nombre%");
+        isset($request->conexion) && $query->where('Conexion', 'like', "%$request->conexion%");
+        $records = $query->get();
         $online_data = Impresora::fetch();
         $online_data = collect($online_data);
         foreach ($records as &$printer) {
@@ -114,7 +120,9 @@ class PrinterController extends Controller
                 $printer->online_status = $printer_online['status_text'];
             }
         }
-        return response()->json($records);
+        isset($request->status) && $records = $records->where('online', $request->status == 1);
+        $paginated = paginate($records, $request->per_page?? 10, $request->page?? 1);
+        return response()->json($paginated);
     }
 
     public function store(Request $request)
@@ -134,5 +142,18 @@ class PrinterController extends Controller
     public function destroy(Impresora $printer) {
         $printer->delete();
         return response()->json('Ok');
+    }
+
+    public function sendToPrint(SendPrintRequest $request)
+    {
+        $data = $request->all();
+        $responses = [];
+
+        foreach ($data['items'] as $item) {
+            $printer = Impresora::find($item['printer']);
+            $responses[] = $printer->send($item['content']);
+        }
+
+        return response()->json(['data' => $responses]);
     }
 }

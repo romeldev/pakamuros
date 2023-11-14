@@ -54,7 +54,8 @@ class CommonController extends Controller
 
     private function buscarCatalogoServicios(Request $request)
     {
-        $query = FactCatalogoServicios::select("IdProducto", "Codigo", "Nombre", "NoCubreSIS")
+        $query = FactCatalogoServicios::select("IdProducto", "Codigo", "NoCubreSIS")
+            ->withoutAccentsColumn("Nombre")
             ->where('idEstado', '<>', 0);
         if (isset($request->ptsCarga)) {
             $pto_carga = explode(',', $request->ptsCarga);
@@ -65,7 +66,7 @@ class CommonController extends Controller
         if (isset($request->searchBy) && strtolower($request->searchBy) == 'codigo') {
             $query->where('Codigo', 'like', '%' . $request->searchText . '%');
         } else {
-            $query->where('Nombre', 'like', '%' . $request->searchText . '%');
+            $query->whereWithoutAccents('Nombre', 'like', '%' . strtoupper($request->searchText) . '%');
         }
         $servicios = $query->orderBy('Nombre', 'ASC')->get();
         return response()->json($servicios);

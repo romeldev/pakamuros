@@ -1,4 +1,17 @@
 @php
+    $triaje = $fua->Atencion->AtencionCe;
+
+    $presion = $triaje->TriajePresion;
+    $peso = $triaje->TriajePeso;
+    $talla = $triaje->TriajeTalla;
+    $imc = $triaje->Imc;
+
+    // dd([
+    //     'presion' => $presion,
+    //     'peso' => $peso,
+    //     'talla' => $talla,
+    //     'imc' => $imc,
+    // ]);
 
 @endphp
 <table>
@@ -23,11 +36,11 @@
     </tr>
     <tr>
         <td colspan="3" class="bbrl bold dark">PESO (Kg)</td>
-        <td colspan="3" class="bbr">52</td>
+        <td colspan="3" class="bbr">{{ $peso }}</td>
         <td colspan="2" class="bbr bold dark">TALLA (cm)</td>
-        <td colspan="2" class="bbr">155</td>
+        <td colspan="2" class="bbr">{{ $talla }}</td>
         <td colspan="2" class="bbr bold dark">P.A.(mmHg)</td>
-        <td colspan="2" class="bbr">_90/53_</td>
+        <td colspan="2" class="bbr">{{ $presion }}</td>
     </tr>
     <tr>
         <td colspan="2" class="bbrl bold dark">DE LA GESTANTE</td>
@@ -96,7 +109,7 @@
         <td colspan="2" class="bbr bold dark">N° FAMILIARES DE GEST / PUERP. CASA MAT.</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">IMC (Kg/M<sup>2</sup>)</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="2" class="bbr bold dark">PAT. O</td>
+        <td colspan="1" class="bbr wx">{{ $imc }}</td>
+        <td colspan="2" class="bbr">{{--*--}}</td>
     </tr>
 </table>

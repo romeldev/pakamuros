@@ -45,14 +45,10 @@ class FuaProcedimiento extends ModelSISPRO {
         return $this->belongsTo(Diagnostico::class, 'CodigoDx', 'Codigo')->withDefault();
     }
 
-    // public function producto()
-    // {
-    //     return $this->belongsTo(CatalogoServicio::class, 'Codigo', 'codigoSIS')->withDefault();
-    // }
-
     public function producto()
     {
-        return $this->belongsTo(CatalogoServicio::class, 'Codigo', 'codigoSIS')->withDefault();
+        return $this->belongsTo(CatalogoServicio::class, 'Codigo', 'CodigoCpt')->withDefault();
+        // return $this->belongsTo(CatalogoServicio::class, 'CodigoCPMS', 'Codigo')->withDefault();
     }
 
     public function getTramaAttribute()

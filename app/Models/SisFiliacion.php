@@ -90,13 +90,15 @@ class SisFiliacion extends Model
         //dd($headers);
         $fetchService = config('app.fetch_bridge');
 
-        $response = Http::post($fetchService, [
+        $response = Http::withHeaders([
+            'User-Agent' => getUserAgent(),
+        ])->post($fetchService, [
             'url' => 'http://app.sis.gob.pe/edi/sisws.asmx',
             'method' => 'POST',
             'body' => $xml,
             'headers' => [
                 'content-type' => 'text/xml; charset=utf-8',
-                "SOAPAction" => "http://www.sis.gob.pe/BuscarAseguradosDocIdent",
+                "SOAPAction" => "http://www.sis.gob.pe/BuscarAseguradosDocIdent"
             ]
         ]);
 
@@ -173,13 +175,18 @@ class SisFiliacion extends Model
             "Correlativo"  => $correlativo,
             "CodTabla"     => $codTabla
         ];
+
+        // dd($parametros);
+        
         $xml = (new SOAPPost(null, null))->createXmlUnsigned('SISByFiliacion', $parametros);
 
         $fetchService = config('app.fetch_bridge');
         // $fetchService = 'https://google.com';
 
         try {
-            $response = Http::post($fetchService, [
+            $response = Http::withHeaders([
+                'User-Agent' => getUserAgent(),
+            ])->post($fetchService, [
                 'url' => 'http://app.sis.gob.pe/edi/RecepcionTrama.asmx',
                 'method' => 'POST',
                 'body' => $xml,

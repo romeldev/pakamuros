@@ -179,11 +179,12 @@ class DocumentController extends Controller
                 $farmPreventa->save();
                 //farmMovimientoVentasAgregar
                 $farMovVta = new FarmMovimientoVenta();
-                $farMovVta->MovNumero   = $numDoc;
+                $farMovVta->movNumero   = $numDoc;
                 $farMovVta->movTipo     = 'S';
                 $farMovVta->tipoVenta   = 'P';
                 $farMovVta->idPreVenta  = $idPreventa;
-                $farMovVta->idTipoFinanciamiento = 1;
+                $farMovVta->idTipoFinanciamiento    = 1;
+                $farMovVta->idFuenteFinanciamiento  = 1;
                 $farMovVta->idPrescriptor        = $farmPreventa->idPrescriptor;
                 $farMovVta->idTipoReceta         = $farmPreventa->idTipoReceta;
                 $farMovVta->idDiagnostico        = $farmPreventa->idDiagnostico;

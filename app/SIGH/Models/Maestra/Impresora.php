@@ -45,7 +45,7 @@ class Impresora extends ModelBase
     {
         $client = new Client();
         $headers = [
-            'User-Agent' => request()->header('User-Agent'),
+            'User-Agent' => getUserAgent(),
             'Content-Type' => 'application/json'
         ];
 
@@ -86,14 +86,12 @@ class Impresora extends ModelBase
         $UserId = auth()->check() ? auth()->user()->IdEmpleado : 0;
         Auditoria::registrar($UserId, 'Impresora', 'Impresion', 0, $this->Nombre);
         $res = Http::withHeaders([
-            'User-Agent' => 'Romel',
+            'User-Agent' => getUserAgent(),
         ])
         ->post(config('printserver.url').'/print', $body);
 
         if ($res->ok() && $res->status() == 200) {
             $body = $res->json();
-
-            $body = $body['Result'];
 
             if ($body['success']) {
                 return true;

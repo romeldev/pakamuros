@@ -2,7 +2,7 @@
     <v-card flat>
         <v-card-subtitle class="externa white--text" dark>
             <v-row no-gutters>
-                <v-col cols="12">
+                <v-col cols="12" class="d-flex">
                     <v-btn icon small class="mr-2" dark title="Volver" @click="$router.go(-1)">
                         <v-icon>mdi-arrow-left-bold</v-icon>
                     </v-btn>
@@ -26,6 +26,13 @@
 
                     <span>({{atencion.ServicioIngreso }})</span>
 
+                    <v-spacer></v-spacer>
+
+                    <Historial ref="Historial" />
+                    <v-btn rounded small @click="$refs.Historial.open()" depressed>
+                        <v-icon left>mdi-history</v-icon>
+                        Historial
+                    </v-btn>
                 </v-col>
             </v-row>
         </v-card-subtitle>
@@ -38,6 +45,7 @@
             <template v-for="(menu, key ) in menus">
                 <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
                     @click="navigateTo(menu.path)"
+                    :disabled="canNavCe===false"
                 >
                     <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
                     <v-icon>{{ menu.icon }}</v-icon>
@@ -64,6 +72,7 @@
         <v-card-text class="pt-3 px-3">
             <router-view />
         </v-card-text>
+
     </v-card>
 </template>
 
@@ -71,11 +80,13 @@
 import { mapState } from 'vuex'
 import InfoLine from './InfoLine.vue'
 import TriajeCe from './TriajeCe.vue'
+import Historial from './../Consulta/Historial.vue'
 
 export default {
     components: {
         InfoLine,
         TriajeCe,
+        Historial,
     },
     data() {
         return {
@@ -90,7 +101,7 @@ export default {
                 { text: 'Procedimientos', path: 'externa.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
                 { text: 'Ordenes/Solicitudes', path: 'externa.atencion.ordenes', icon: 'mdi-file-sign' },
                 { text: 'Egreso', path: 'externa.atencion.egreso', icon: 'mdi-door-open' },
-                { text: 'Historial', path: 'externa.atencion.historial', icon: 'mdi-history' },
+                // { text: 'Historial', path: 'externa.atencion.historial', icon: 'mdi-history' },
                 { text: 'Impresión', path: 'externa.atencion.printer', icon: 'mdi-printer' },
             ],
         }
@@ -115,6 +126,7 @@ export default {
 
     computed: {
         ...mapState({
+            canNavCe: (state) => state.externa.atencion.canNavCe,
             atencion: (state) => state.externa.atencion.atencion,
             paciente: (state) => state.externa.atencion.paciente,
         }),

@@ -23,12 +23,6 @@ class ReportesController extends Controller
     public function formato($atencion)
     {
         $mpdf = mpdfclass(["margin_top" => 22]);
-        // $atencion = Atencion::with([
-        //     'atencionCe',
-        //     'servicioIngreso.especialidad',
-        //     'datosAdicionales',
-        // ])->orderBy('IdAtencion', 'desc')->where('IdAtencion', 562800)->first();
-        // return view('consultaexterna::reports.atencion.formato', compact('atencion'));
         $img_1 = 'img/logo/hospi.png';
         $mpdf->loadHeaderView('pdf.common.header_landscape_v2', compact('img_1'));
         $mpdf->loadView('consultaexterna::reports.atencion.formato', compact('atencion'));

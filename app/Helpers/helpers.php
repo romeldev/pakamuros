@@ -27,31 +27,32 @@ function failedJob($job, $exception)
     return DB::table('failed_jobs')->insert($data);
 }
 
-function watermark($input, $output, $watermark, $alpha=0.5)
+function watermark($input, $output, $watermark, $alpha = 0.5, $possition = 'F')
 {
     $bin = base_path('bin//helper//helper');
 
-    $comando = "{$bin} -a=watermark -i=$input -o=$output -w=".'"'.$watermark.'"'." --alpha=$alpha --possition=F";
+    $comando = "{$bin} -a=watermark -i=$input -o=$output -w=" . '"' . $watermark . '"' . " --alpha=$alpha --possition=$possition";
 
     exec($comando, $salida, $resultado);
 
-    $res = $resultado===0 && isset($salida[0])? json_decode($salida[0]): null;
+    $res = $resultado === 0 && isset($salida[0]) ? json_decode($salida[0]) : null;
 
     return $res;
 }
 
 function zipped($input, $output, $password)
 {
-    $bin = base_path('bin\\zipped\\zipped');
+    $bin = base_path('bin/helper/helper');
 
-    $comando = "{$bin} --dir=$input --filepath=$output --password=$password";
+    $comando = "{$bin} --action=zipped --input=$input --output=$output --password=$password";
 
     exec($comando, $salida, $resultado);
 
-    $res = $resultado===0 && isset($salida[0])? json_decode($salida[0]): null;
+    $res = $resultado === 0 && isset($salida[0]) ? json_decode($salida[0]) : null;
 
     return $res;
 }
+
 
 function imgB64($path)
 {
@@ -173,17 +174,38 @@ if (!function_exists('perdiodohelper')) {
 
 if (!function_exists('auditStore')) {
     /**
-     * @param string $accion REGISTRO, ACTUALIZO, ELIMINO
+     * @param string $accion REGISTRO, ACTUALIZO, ELIMINO, CONSULTO
      */
     function auditStore($tabla, $accion = 'REGISTRO', $id = null, $detalle = '', bool $showDetails = true, $userId = null)
     {
         if ($tabla instanceof Illuminate\Database\Eloquent\Model) {
             if ($id == null) {
-                $id = $tabla->id;
+                $keyName = $tabla->getKeyName();
+                $id = $tabla->$keyName;
             }
             $tabla = $tabla->getTable();
         }
         return Auditoria::Registrar($userId ?? auth()->user()->IdEmpleado, $tabla, $accion, $id, $detalle, $showDetails);
+    }
+}
+
+if (!function_exists('auditSIGH')) {
+    /**
+     * @param string $Accion A: AGREGAR, M: MODIFICAR, E: ELIMINAR, C: CONSULTAR
+     */
+    function auditSIGH($Tabla, $Accion = 'A', $IdRegistro = null, $Obs = null, $IdEmpleado = null, $NombrePc = null, $idListItem = null)
+    {
+        if ($Tabla instanceof Illuminate\Database\Eloquent\Model) {
+            if ($IdRegistro == null) {
+                $keyName = $Tabla->getKeyName();
+                $IdRegistro = $Tabla->$keyName;
+            }
+            $Tabla = $Tabla->getTable();
+            if (strpos($Tabla, 'SIGH') !== false) {
+                $Tabla = str_replace('SIGH.dbo.', '', $Tabla);
+            }
+        }
+        return CommonAuditoria::Registrar($Tabla, $IdRegistro,  $Accion, $Obs, $idListItem, $IdEmpleado ?? auth()->user()->IdEmpleado, $NombrePc);
     }
 }
 
@@ -192,7 +214,7 @@ if (!function_exists('dbNow')) {
     {
         $conn = $conn ?? 'sqlsrv_sigh';
         $datetime = \DB::connection($conn)->select('select CURRENT_TIMESTAMP as datetime')[0]->datetime;
-        $now =  \Carbon\Carbon::parse($datetime);
+        $now =  Carbon::parse($datetime);
 
         if ($format) {
             return $now->format($format);
@@ -326,4 +348,43 @@ if (!function_exists('likeCondition')) {
         $expresion_regular = "/^$patron$/i";
         return preg_match($expresion_regular, $text);
     }
+}
+
+if (!function_exists('getUserAgent')) {
+    function getUserAgent()
+    {
+        if (auth()->check()) {
+            return auth()->user()->IdEmpleado . '|' . removeAccents( auth()->user()->FullName);
+        }
+        return request()->header('X-User-Agent') ?? (request()->header('x-user-agent') ?? request()->header('User-Agent'));
+    }
+}
+
+if (!function_exists('removeAccents')) {
+    function removeAccents(String $string)
+    {
+        return iconv('UTF-8', 'ASCII//TRANSLIT', $string);
+    }
+}
+
+function strLimit($text, $limit=null, $completeWith='')
+{
+    if($limit){
+        return strlen($text) > $limit ? substr($text, 0, $limit) . $completeWith : $text;
+    }
+}
+
+
+function Year($string)
+{
+    return Carbon::parse($string)->format('Y');
+}
+
+function Len($string) {
+    return strlen($string);
+}
+
+function Asc($string)
+{
+    return ord($string);
 }

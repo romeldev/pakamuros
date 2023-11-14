@@ -18,6 +18,7 @@ class CreateAtencionFilesTable extends Migration
             $table->uuid('uuid');
             $table->unsignedBigInteger('IdCuenta');
             $table->unsignedBigInteger('IdPuntoCarga');
+            $table->unsignedBigInteger('IdReceta')->nullable();
             $table->string('BasePath');
             $table->string('Nombre');
             $table->string('Extension');

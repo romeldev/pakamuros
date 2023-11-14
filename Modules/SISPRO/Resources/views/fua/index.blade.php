@@ -61,42 +61,61 @@
         <tr>
             <td>
                 @include('sispro::fua.fua8')
+            </td>
+        </tr>
+        <tr>
+            <td>
+                @include('sispro::fua.footer')
                 <div style="page-break-after:always;"></div>
-
             </td>
         </tr>
 
         <tr>
             <td>
-
                 @include('sispro::fua.fua9')
             </td>
         </tr>
-        <tr>
-            <td>
-                @include('sispro::fua.fua10')
-            </td>
-        </tr>
-        <tr>
-            <td>
-                @include('sispro::fua.fua11')
-            </td>
-        </tr>
-        <tr>
-            <td>
-                @include('sispro::fua.fua12')
-            </td>
-        </tr>
-        <tr>
-            <td>
-                @include('sispro::fua.fua13')
-            </td>
-        </tr>
-        <tr>
-            <td>
-                @include('sispro::fua.fua14')
-            </td>
-        </tr>
+
+
+        @if ($fua->IdTipoAtencion === 3)
+            <tr>
+                <td>
+                    <img src="{{url('/img/fua-reverso-emer.jpg')}}" alt="" width="940px" height="1200px">
+                    @include('sispro::fua.footer')
+                </td>
+            </tr>
+        @else
+            <tr>
+                <td>
+                    @include('sispro::fua.fua10')
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @include('sispro::fua.fua11')
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @include('sispro::fua.fua12')
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @include('sispro::fua.fua13')
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @include('sispro::fua.fua14')
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @include('sispro::fua.footer')
+                </td>
+            </tr>
+        @endif
     </table>
 </body>
 </html>

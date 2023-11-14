@@ -1,5 +1,4 @@
 import BaseForm from 'vform'
-
 class Form extends BaseForm {
     constructor(data = {}) {
         super(data)
@@ -29,6 +28,14 @@ class Form extends BaseForm {
         var clone = Object.assign({}, needle);
         that.inner_assign(clone);
         super.fill(that);
+    }
+
+    fillMatch(value){
+        for(let key in this.data()){
+            if (value[key] != null) {
+                this[key] = value[key]
+            }
+        }
     }
 
     fillInnerJoin(needle) {

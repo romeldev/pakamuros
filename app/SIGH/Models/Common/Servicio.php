@@ -16,6 +16,12 @@ class Servicio extends ModelSIGH {
 
     protected $primaryKey = 'IdServicio';
 
+    const TIPO_EMER_ADULTO = 1;
+    const TIPO_EMER_MADRE_NINO = 2;
+
+    const ESTADO_HABILITADO = 1;
+    const ESTADO_DESACTIVADO = 0;
+
     protected $fillable = [
         'Nombre',
         'IdEspecialidad',
@@ -52,6 +58,7 @@ class Servicio extends ModelSIGH {
 
         // (new)
         'NoUsaMensajeTexto',
+        'TipoEmergencia',
     ];
 
     protected $casts = [
@@ -64,6 +71,7 @@ class Servicio extends ModelSIGH {
         'Triaje' => 'boolean',
 
         'EsTriaje' => 'boolean',
+        'TipoEmergencia' => 'integer',
     ];
 
     public static function serviciosQueSonPuntosCarga($IdTipoServicio)

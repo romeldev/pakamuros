@@ -3,11 +3,18 @@
 namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Common\Models\Empleado;
+use Modules\Common\Models\Rol;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
@@ -20,6 +27,9 @@ class AtencionController extends Controller
 {
     public function index(Request $request)
     {
+        $empleado = Empleado::find(auth()->id());
+        $IdMedico = $empleado->Medico->IdMedico?? 0;
+
         $query = Atencion::with([
             'FuenteFinanciamiento',
             'ServicioIngreso',
@@ -65,12 +75,28 @@ class AtencionController extends Controller
             });
         });
 
+        if(!$this->esAuditoreCe()) {
+            $query->where('IdMedicoIngreso', $IdMedico);
+        }
+
+        $sort = $request->Orden? strtolower($request->Orden): 'desc';
+
         $data = $query
-        ->orderBy('FechaIngreso', 'asc')
-        ->orderBy('HoraIngreso', 'asc')
+        ->orderBy('FechaIngreso', $sort)
+        ->orderBy('HoraIngreso', $sort)
         ->paginate($request->itemsPerPage?? 10);
 
         return AtencionResource::collection($data);
+    }
+
+    public function esAuditoreCe()
+    {
+        $rol = Empleado::find(auth()->id())->roles()->where('Roles.IdRol', 1158)->first();
+        $ce = $rol? $rol->BarItems()
+            ->where('Clave', 'AtencionesCE')
+            ->wherePivot('Consultar', 1)
+            ->first(): null;
+        return $ce? true: false;
     }
 
     public function show(Atencion $atencion)
@@ -194,5 +220,49 @@ class AtencionController extends Controller
         ->get();
 
         return AtencionHistorialResource::collection($atenciones);
+    }
+
+    public function reporteHis(Request $request)
+    {
+        $incluyeCpt = false;
+        $turno = $request->Turno=='M'? 'MAÑANA': 'TARDE';
+        $IdServicio = $request->IdServicio;
+        $IdMedico = $request->IdMedico; // Empleado: 1963
+
+        $fechaInicio = Carbon::create($request->FechaInicio);
+        $fechaFin = Carbon::create($request->FechaFin);
+
+        // dd($fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i'));
+
+        $params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
+
+        $servicio = Servicio::find($IdServicio);
+
+        $medico = Medico::find($IdMedico);
+
+        $query = Atencion::where('IdServicioIngreso', $IdServicio)
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+            ->whereNotNull('FechaEgreso')
+            ->where('IdMedicoIngreso', $IdMedico)
+            ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
+            ->with([
+                'Paciente.DistritoProcedencia.Provincia.Departamento',
+                'AtencionDiagnosticos.Diagnostico',
+                'AtencionDiagnosticos.SubClasificacionDx',
+                'RecetasDetallesServ.Item',
+            ])
+            ;
+
+        $atenciones = $query->get();
+
+        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt'));
+
+        if($request->format=='html') {
+            return $view;
+        }
+
+        $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
+        $pdf->loadHTML($view);
+        return $pdf->stream("HIS.pdf");
     }
 }

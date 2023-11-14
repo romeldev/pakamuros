@@ -32,5 +32,6 @@
     ],
     "cSpell.words": [
         "Interconsulta"
-    ]
+    ],
+    "nuxt.isNuxtApp": false
 }

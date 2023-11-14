@@ -25,10 +25,11 @@ class EmpleadoShowResource extends JsonResource
             'IdTipoEmpleado' => $this->IdTipoEmpleado,
             'IdCondicionTrabajo' => $this->IdCondicionTrabajo,
             'IdTipoDestacado' => $this->idTipoDestacado,
+            'EsActivo' => $this->esActivo,
 
             'FechaNacimiento' => $this->FechaNacimiento,
-            'Correo' => $this->correo,
-            'Telefono' => $this->telefono,
+            'Correo' => $this->correo=='0' ? null : $this->correo,
+            'Telefono' => $this->telefono=='0'? null : $this->telefono,
             'Usuario' => $this->Usuario,
             'Password' => null,
 

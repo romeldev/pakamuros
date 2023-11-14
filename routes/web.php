@@ -17,15 +17,11 @@ DB::listen(function($e){
     echo($e->sql);
 });*/
 
+Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index'])->middleware('watch.logs');
+
 Route::get('/test', 'TestController@index');
 
 Route::view('fua', 'consultaexterna::fua');
-
-
-Route::get('/hola', function() {
-    return 'hola desde romel';
-});
-
 
 
 //Paginas

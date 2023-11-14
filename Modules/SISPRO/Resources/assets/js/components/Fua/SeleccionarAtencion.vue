@@ -34,13 +34,10 @@
                             v-model="form.IdCuenta"
                             hide-details="auto"
                             class="custom-text-field"
-                        >
-                            <template #append>
-                                <v-btn icon @click="getData()">
-                                    <v-icon>mdi-magnify</v-icon>
-                                </v-btn>
-                            </template>
-                        </v-text-field>
+                            append-outer-icon="mdi-magnify"
+                            @click:append-outer="getData()"
+                            @keyup.enter="getData()"
+                        ></v-text-field>
                     </v-col>
                 </v-row>
                 <v-data-table dense
@@ -111,6 +108,8 @@ export default {
 
             items: [],
 
+            
+
             headers: [
                 { text: '', value: 'actions', width: '50', align: 'center'  },
                 { text: 'F.Atencion', value: 'FechaAtencion', width: '100' },
@@ -127,7 +126,7 @@ export default {
 
     computed: {
         ...mapState({
-            servicios: state => state.repo.maestras.servicios,
+            servicios: state => state.repo.maestras.servicios.sort((a, b) => a.text.localeCompare(b.text)),
         }),
 
         serviciosPorTipo() {
@@ -141,9 +140,9 @@ export default {
             // this.form.reset()
             this.dialog = true
             // this.form.FechaAtencion = this.$moment().format('YYYY-MM-DD')
-            this.form.FechaAtencion = '2023-08-03'
-            this.form.IdServicio = 160 // CE CIRUGIA GENERAL 1 HGJ
-            this.getData()
+            // this.form.FechaAtencion = '2023-08-03'
+            // this.form.IdServicio = 160 // CE CIRUGIA GENERAL 1 HGJ
+            // this.getData()
         },
 
         close(){

@@ -25,24 +25,28 @@ class Auditoria extends ModelSIGH {
         'idListItem',
         'nombrePc',
         'observaciones',
+        'Payload',
     ];
 
     protected $casts = [
-        'FechaHora' => 'datetime'
+        'FechaHora' => 'datetime',
+        'Payload' => 'array',
     ];
 
-    public static function Agregar($IdEmpleado, $Accion, $IdRegistro, $Tabla): ?Auditoria
+    public static function Agregar($IdEmpleado, $Accion, $IdRegistro, $Tabla, $NamePc=null, $Payload=null): ?Auditoria
     {
         return Auditoria::create([
             'IdEmpleado' => $IdEmpleado,
             'Accion' => $Accion,
             'IdRegistro' => $IdRegistro,
             'Tabla' => $Tabla,
+            'nombrePc' => $NamePc,
+            'Payload' => $Payload,
             'FechaHora' => now()
         ]);
     }
 
-    public static function AgregarV($IdEmpleado, $Accion, $IdRegistro, $Tabla, $idListItem, $nombrePc, $observaciones): Auditoria
+    public static function AgregarV($IdEmpleado, $Accion, $IdRegistro, $Tabla, $idListItem=null, $nombrePc=null, $observaciones=null): Auditoria
     {
         return Auditoria::create([
             'IdEmpleado' => $IdEmpleado,

@@ -8,6 +8,8 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Modules\SISPRO\Http\Requests\BuscarFuaPendienteEnvioRequest;
+use Modules\SISPRO\Http\Requests\BuscarFuaPendienteRequest;
 use Modules\SISPRO\Http\Requests\FuaRequest;
 use Modules\SISPRO\Http\Resources\AtencionResource;
 use Modules\SISPRO\Http\Resources\BuscarAtencionResource;
@@ -17,6 +19,7 @@ use Modules\SISPRO\Http\Resources\FuaShowResource;
 use Modules\SISPRO\Models\AtencionTmp;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
+use Modules\SISPRO\Models\Maestra\TipoAtencion;
 use Modules\SISPRO\Models\Periodo;
 
 class FuaController extends Controller
@@ -28,12 +31,37 @@ class FuaController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
+
         $data = Fua::query()
         ->with(['Digitador', 'Servicio', 'Estado', 'Atenciones'])
-        ->whereIn('IdEstado', [EstadoFua::ABIERTO, EstadoFua::CERRADO] )
-        ->when($request->IdCuenta, function($query, $IdCuenta){
-            $query->whereHas('Atenciones', function($query) use($IdCuenta){
-                $query->where('IdCuentaAtencion', $IdCuenta);
+        // ->whereIn('IdEstado', [EstadoFua::ABIERTO, EstadoFua::CERRADO] )
+        ->where('IdEstado', $request->Estado )
+        ->whereIn('IdTipoAtencion', [TipoAtencion::AMBULATORIA, TipoAtencion::REFERENCIA]) // TODO: solo consulta externa de momento
+
+        ->when($request->FechaInicio, function($query){
+            $query->whereDate('FechaAtencion', '>=', request()->FechaInicio);
+        })
+        ->when($request->FechaFin, function($query){
+            $query->whereDate('FechaAtencion', '<=', request()->FechaFin);
+        })
+        ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query){
+            $query->whereHas('Atenciones', function($query){
+                $query->where('IdCuentaAtencion', request()->BuscarTexto);
+            });
+        })
+        ->when($request->BuscarPor=='NroDocumento' && $request->BuscarTexto, function($query){
+            $query->where('NumeroDocumento', request()->BuscarTexto);
+        })
+        ->when($request->BuscarPor=='Correlativo' && $request->BuscarTexto, function($query){
+            $query->where('Correlativo', request()->BuscarTexto);
+        })
+        ->when($request->BuscarPor=='Asegurado' && $request->BuscarTexto, function($query){
+            $ApellidosNombres = str_replace(" ", "", request()->BuscarTexto);
+            return $query->whereRaw("CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre) like '%$ApellidosNombres%'");
+        })
+        ->when($request->BuscarPor=='NroHistoria' && $request->BuscarTexto, function($query){
+            $query->whereHas('Atenciones.Paciente', function($query){
+                $query->where('NroHistoriaClinica', request()->BuscarTexto);
             });
         })
         ->orderBy('FechaAtencion', 'desc')
@@ -132,10 +160,9 @@ class FuaController extends Controller
         $pdf->setOption('margin-top', '5mm');
         $pdf->setOption('margin-left', '5mm');
         $pdf->setOption('margin-right', '5mm');
-        $pdf->setOption('margin-bottom', '30mm');
-
-        $pdf->setOption('footer-html', view('sispro::fua.footer')->render());
-
+        $pdf->setOption('margin-bottom', '0');
+        // $pdf->setOption('margin-bottom', '30mm');
+        // $pdf->setOption('footer-html', view('sispro::fua.footer')->render());
         $pdf->loadHTML($view);
         return $pdf->inline("FUA-{$fua->NroFua}.pdf");
     }
@@ -208,6 +235,8 @@ class FuaController extends Controller
             'EvolucionRecetasServ.Detalles.Item',
             'EvolucionRecetasServ.Detalles.Diagnostico',
             'EvolucionRecetasServ.PuntoCarga',
+
+            'Procedimientos.Producto'
         ])
         ->first();
 
@@ -216,20 +245,11 @@ class FuaController extends Controller
     }
 
 
-    public function listadoPendientesEnvio(Request $request)
+    public function listadoPendientesEnvio(BuscarFuaPendienteEnvioRequest $request)
     {
-
-        $anio = $request->Anio;
-        $mes = $request->Mes;
-
-        if($request->IdPeriodo && $periodo = Periodo::find($request->IdPeriodo)){
-            $anio = $periodo->Anio;
-            $mes = $periodo->Mes;
-        }
-
         $data = Fua::with(['Estado'])
-        ->where('Anio', $anio)
-        ->where('Mes', $mes)
+        ->whereDate('FechaAtencion', '>=' , $request->FechaInicio)
+        ->whereDate('FechaAtencion', '<=' , $request->FechaFin)
         ->where('IdEstado', EstadoFua::CERRADO)
         ->get();
 
@@ -241,10 +261,15 @@ class FuaController extends Controller
     {
         DB::connection('sispro')->beginTransaction();
         try {
+            if($request->Context=='diagnosticos') {
+                $data = $fua->syncDiagnosticos();
+            }
             if($request->Context=='farmacia') {
                 // $fua->syncDiagnosticos();
-                // $fua->syncProcedimientos();
                 $data = $fua->syncMedicamentosInsumos();
+            }
+            if($request->Context=='procedimientos') {
+                $data = $fua->syncProcedimientos();
             }
             // return response()->json(['success' => $data]);
             DB::connection('sispro')->commit();

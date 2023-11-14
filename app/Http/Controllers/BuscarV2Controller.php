@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Resources\Buscar\CatalogoServicioResource;
 use App\Http\Resources\Buscar\CatalogoMedicamentoResource;
 use App\Http\Resources\Buscar\CatalogoPaqueteMedicamentoResource;
-use App\Http\Resources\Buscar\CatalogoPaqueteResource;
 use App\Http\Resources\Buscar\CatalogoPaqueteServicioResource;
 use App\Http\Resources\Buscar\DiagnosticosResource;
 use App\Http\Resources\Buscar\EmpleadoMedicoResource;
@@ -13,19 +12,15 @@ use App\Http\Resources\Buscar\EstablecimientoNoMinsaRequest;
 use App\Http\Resources\Buscar\EstablecimientoRequest;
 use App\Http\Resources\Buscar\IEOldResource;
 use App\Http\Resources\Buscar\IEResource;
-use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Empleado;
-use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteServ;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
-use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Modules\SIS\Models\InstitucionEducativa;
 use Modules\SISPRO\Models\Maestra\Iiee;
@@ -38,8 +33,8 @@ class BuscarV2Controller extends Controller
             ->when($request->IdDiagnostico, function($q) use($request) {
                 $q->where('IdDiagnostico', $request->IdDiagnostico);
             }, function($q) use($request) {
-                $q->where('CodigoCIE10', $request->search);
-                $q->orWhere('Descripcion', 'like', "{$request->search}%");
+                $q->where('CodigoCIE10', 'like', "{$request->search}%");
+                $q->orWhere('Descripcion', 'like', "%{$request->search}%");
             })
             ->orderBy('CodigoCIE10')
             ->orderBy('Descripcion')
@@ -47,7 +42,6 @@ class BuscarV2Controller extends Controller
 
         return DiagnosticosResource::collection($data);
     }
-
 
     public function medicos(Request $request) {
         $validator = Validator::make($request->all(), [
@@ -96,6 +90,7 @@ class BuscarV2Controller extends Controller
         $IdFarmacia = $request->IdFarmacia;
 
         $IdFarmacias = [6, 8, 116, 155, 211];
+
 
         // 6	FARMACIA 1 PRINCIPAL-SISMED	F	01	1	04210F01	6	23:59	T
         // 8	FARMACIA 3 HOSPITALIZADOS-SISMED	F	01	1	04210F05	6	23:59	T
@@ -228,13 +223,16 @@ class BuscarV2Controller extends Controller
 
         $IdPuntoCarga = $request->IdPuntoCarga;
 
+
         $data = CatalogoServicio::query()
         ->whereHas('puntos', function($query) use($IdPuntoCarga) {
             return $query->where('idPuntoCarga', $IdPuntoCarga);
         })
         ->when($request->search, function($query, $search) {
-            return $query->where(function($q) use($search){
-                return $q->where('Nombre', 'like', "%{$search}%")
+            return $query->where(function($query) use($search){
+                // return $q->where('Nombre', 'like', "%{$search}%")
+                $search = strtoupper($search);
+                return $query->whereWithoutAccents('Nombre', 'like', "%{$search}%")
                     ->orWhere('Codigo', 'like', "{$search}%")
                     ;
             });
@@ -250,6 +248,7 @@ class BuscarV2Controller extends Controller
                 ;
         }])
         ->orderBy('Nombre')
+        ->withoutAccents2('Nombre as Nombre2')
         ->paginate($request->itemsPerPage?? 10);
 
         return CatalogoServicioResource::collection($data);

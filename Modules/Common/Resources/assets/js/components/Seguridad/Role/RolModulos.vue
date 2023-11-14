@@ -7,8 +7,6 @@
                         class="custom-autocomplete"
                         ref="autocomplete"
                         :items="items"
-                        item-value="IdListItem"
-                        item-text="Descripcion"
                         label="Buscar"
                         v-model="formItem.Item"
                         hide-details="auto"
@@ -123,6 +121,15 @@ export default {
 
     computed: {
         items() {
+
+            return this.catalogo.map(item => {
+                return {
+                    ...item,
+                    value: item.IdListItem,
+                    text: `${item.Modulo} - ${item.Descripcion}`,
+                }
+            })
+
             const uniqueGroupNames = new Set()
             this.catalogo.forEach(item => uniqueGroupNames.add(item.Modulo))
             const modulos = Array.from(uniqueGroupNames);

@@ -12,11 +12,10 @@
                 :key="i"
                 :value="false"
                 :no-action="noAction"
-                v-if="grupo.items.length > 0"
+                v-if="grupo.items.length > 0 && barGroup(grupo.clave)"
             >
                 <template  #prependIcon>
-                    <v-icon v-if="$isIcon(grupo.icon)">{{grupo.icon}}</v-icon>
-                    <img v-else :src="$imgIcon(grupo.icon)" width="24" height="24" />
+                        <VueIcon :icon="grupo.icon"></VueIcon>
                 </template>
                 <template v-slot:activator>
                     <v-list-item-content>
@@ -37,9 +36,7 @@
                     class="ml-3"
                 >
                     <v-list-item-action>
-                        <v-icon v-if="$isIcon(item.icon)">{{item.icon}}</v-icon>
-                        <img v-else :src="$imgIcon(item.icon)" width="24" height="24" />
-                        <!-- <v-icon>{{ item.icon }}</v-icon> -->
+                        <VueIcon :icon="item.icon"></VueIcon>
                     </v-list-item-action>
                     <v-list-item-content>
                         <v-list-item-title>

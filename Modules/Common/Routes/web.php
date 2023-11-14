@@ -25,6 +25,7 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/receta-farms', 'RecetaFarmController');
     Route::get('/receta-farms/{recetaFarm}/ticket', 'RecetaFarmController@ticket');
     Route::get('/receta-farms/{recetaFarm}/prescripcion', 'RecetaFarmController@prescripcion');
+    Route::get('/receta-farms/{recetaFarm}/prescripcion2', 'RecetaFarmController@prescripcion2');
 
 
     // INTERCONSULTAS
@@ -52,7 +53,7 @@ Route::prefix('common')->group(function() {
 
         Route::apiResource('roles', 'RolController')->parameters(['roles' => 'rol']);
         Route::apiResource('empleados', 'EmpleadoController')->parameters(['empleados' => 'empleado']);
-        Route::get('empleados/reporte/pdf', 'EmpleadoController@reportePdf');
+        Route::get('empleados/reporte/general', 'EmpleadoController@reporteGeneral');
 
     });
 

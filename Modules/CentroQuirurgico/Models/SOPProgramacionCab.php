@@ -6,7 +6,7 @@ use App\Models\ModelBase;
 
 class SOPProgramacionCab extends ModelBase
 {
-    protected $table = 'cqx_sop_programaciones_cab';
+    protected $table = 'SISJAEN.dbo.cqx_sop_programaciones_cab';
 
     protected $fillable = [
         "fecha",

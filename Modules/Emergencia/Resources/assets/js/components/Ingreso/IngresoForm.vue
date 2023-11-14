@@ -200,6 +200,18 @@
                                         ></v-text-field>
                                     </v-col>
 
+                                    <!-- FechaCreacion -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense
+                                            type="datetime-local"
+                                            label="Fecha ingreso"
+                                            v-model="form.FechaCreacion"
+                                            hide-details="auto"
+                                            :error="form.errors.has('FechaCreacion')"
+                                            :error-messages="form.errors.get('FechaCreacion')"
+                                        ></v-text-field>
+                                    </v-col>
+
                                     <!-- FiliacionSIS -->
                                     <v-col cols="12">
                                         <v-alert
@@ -317,6 +329,7 @@ export default {
                 IdTipoEdad: 1,
                 IdTipoSexo: null,
                 Edad: null,
+                FechaCreacion: null,
 
                 FechaNacimiento: null,
                 Telefono: null,
@@ -402,15 +415,13 @@ export default {
             if(!this.loadedMeta) await this.getMeta()
 
             if(action!='create'){
-                // this.loading = true
-                // const {data} = await this.form.get(`/emergencia/ingresos/${item.IdIngreso}`)
-                // this.loading = false
-                // this.form.fill(data.data)
                 const itemTmp = JSON.parse(JSON.stringify(item))
+                itemTmp.FechaCreacion = itemTmp.FechaCreacion? this.$moment(itemTmp.FechaCreacion).format('YYYY-MM-DD\THH:mm'): null
                 this.form.fill(itemTmp)
                 this.form.FechaNacimiento = this.$moment(itemTmp.FechaNacimiento).format('YYYY-MM-DD')
             }else {
                 this.form.IdServicioTriaje = localStorage.getItem('IdServicioTriaje')? parseInt(localStorage.getItem('IdServicioTriaje')) : null
+                this.form.FechaCreacion = this.$moment().format('YYYY-MM-DD\THH:mm')
             }
         },
 

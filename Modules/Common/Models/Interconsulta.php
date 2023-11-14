@@ -14,7 +14,7 @@ use Modules\Common\Events\HandleInterconsulta;
 
 class Interconsulta extends ModelBase {
 
-    protected $table = "interconsultas";
+    protected $table = "SISJAEN.dbo.interconsultas";
 
     protected $primaryKey = 'IdInterconsulta';
 

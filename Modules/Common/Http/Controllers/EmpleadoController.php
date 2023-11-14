@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\Exports\ExportExcel;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -72,11 +73,11 @@ class EmpleadoController extends Controller
         return new EmpleadoShowResource($empleado);
     }
 
-    public function destroy(Empleado $empleado)
+    public function destroy(Request $request, Empleado $empleado)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $deleted = $empleado->deleteData();
+            $deleted = $empleado->deleteData($request);
             // return response()->json(['deleted' => $deleted]);
             DB::connection('sigh')->commit();
             return response()->json(['deleted' => $deleted]);
@@ -86,30 +87,44 @@ class EmpleadoController extends Controller
         }
     }
 
-    public function reportePdf(Request $request)
+    public function reporteGeneral(Request $request)
     {
+        $empleados = Empleado::with([
+            'TipoDocumento',
+            'CondicionEmpleado',
+            'TipoEmpleado',
+            'Medico',
+        ])
+        ->orderBy('ApellidoPaterno')
+        ->orderBy('ApellidoMaterno')
+        ->orderBy('Nombres')
+        ->get();
+
+        $view =  view('common::reports.excel.empleados', compact('empleados'));
+        // return $view;
+
+        $title = 'Empleados '. now()->format('d-m-Y His').'.xlsx';
+
+        return (new ExportExcel($view) )->download($title);
+
+
         // $input = "C:\Users\ADMINISTRADOR\Documents\ROMEL\IReport\Empleados.jasper";
         // $output =  "C:\Users\ADMINISTRADOR\Documents\ROMEL\IReport\Empleados";
         $input =  base_path('Modules\Common\Resources\views\reports\jasper\Empleados.jasper');
         // $output =  base_path('Modules\Common\Resources\views\reports\jasper\Empleados');
-
         $params = [
             'LOGO_HOSPITAL' => public_path('img/logo/logo.png'),
         ];
-
         $options = [
             'format' => ['pdf'],
             'locale' => 'en',
             'params' => $params,
             'db_connection' => JReport::conn('sigh'),
         ];
-        // dd($options);
         $report = new JReport();
         $report->setInput($input);
-        // $report->setOutput($output);
         $report->setOptions($options);
         $file = $report->make();
-
         return JReport::response($file.'.pdf', 'Empleados', true);
     }
 }

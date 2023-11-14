@@ -344,15 +344,17 @@ class AtencionController extends Controller
         return $pdf->inline();
     }
 
-    public function papeleta(Atencion $atencion)
+    public function papeleta(Request $request, Atencion $atencion)
     {
-        $viewHeader = view('emergencia::reports.common.header')->render();
         $view = view('emergencia::reports.atencion.papeleta', compact('atencion'))->render();
-        // return $view;
+
+        if($request->format=='html'){
+            return $view;
+        }
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('header-html', $viewHeader);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
     }
