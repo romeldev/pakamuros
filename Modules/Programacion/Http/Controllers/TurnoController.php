@@ -2,14 +2,14 @@
 
 namespace Modules\Programacion\Http\Controllers;
 
-use App\SIGH\Models\Common\Auditoria;
-use App\SIGH\Models\ConsultaExterna\Turno;
+
+
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Programacion\Http\Resources\TurnoResource;
-use Modules\Programacion\Models\Turno as ModelsTurno;
+use Modules\Programacion\Models\Turno ;
 
 class TurnoController extends Controller
 {
@@ -27,15 +27,15 @@ class TurnoController extends Controller
      */
     public function store(Request $request)
     {
-        DB::connection('sigh')->beginTransaction();
+        DB::connection('sis_rrhh')->beginTransaction();
         try{
-            $turno= (new ModelsTurno())->saveData($request);
+            $turno= (new Turno())->saveData($request);
             //return new TurnoResource($turno);
             // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
-            DB::connection('sigh')->commit();
+            DB::connection('sis_rrhh')->commit();
             return new TurnoResource($turno);
         }catch(\Exception $e){
-            DB::connection('sigh')->rollBack();
+            DB::connection('sis_rrhh')->rollBack();
             return response()->json($e->getMessage(),500);
         }
 
@@ -57,17 +57,17 @@ class TurnoController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(Request $request, ModelsTurno $turno)
+    public function update(Request $request, Turno $turno)
     {
-        DB::connection('sigh')->beginTransaction();
+        DB::connection('sis_rrhh')->beginTransaction();
         try{
             $turno->saveData($request);
            // return new TurnoResource($turno);
             // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
-            DB::connection('sigh')->commit();
+            DB::connection('sis_rrhh')->commit();
             return new TurnoResource($turno);
         }catch(\Exception $e){
-            DB::connection('sigh')->rollBack();
+            DB::connection('sis_rrhh')->rollBack();
             return response()->json($e->getMessage(),500);
         }
     }
@@ -77,24 +77,24 @@ class TurnoController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy(ModelsTurno $turno)
+    public function destroy(Turno $turno)
     {
-        DB::connection('sigh')->beginTransaction();
+        DB::connection('sis_rrhh')->beginTransaction();
         try {
             $deleted = $turno->deleteData();
             //auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
             // return response()->json([ 'deleted' => $deleted ]);
-            DB::connection('sigh')->commit();
+            DB::connection('sis_rrhh')->commit();
             return response()->json([ 'deleted' => $deleted ]);
         } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
+            DB::connection('sis_rrhh')->rollBack();
 
             return response()->json($e->getMessage(), 500);
         }
     }
 
     private function getData($request) {
-        $query = Turno::query()->where('Pakamuros','1') ;
+        $query = Turno::query()->where('Estado','1') ;
         return $query;
     }
 }

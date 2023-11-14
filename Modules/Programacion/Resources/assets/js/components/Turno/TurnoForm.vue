@@ -3,7 +3,7 @@
     v-model="dialog"
     width="700"
     scrollable
-    persistent
+    persistent    
     :fullscreen="$vuetify.breakpoint.smAndDown"
   >
     <v-card :loading="loading">
@@ -18,6 +18,21 @@
       </v-card-title>
       <v-card-text>
         <br />
+        <v-row>
+          <v-col class="d-flex" cols="12" md="12">        
+            <v-select     
+              :loading="loadingMeta"         
+              :items="meta.tipoHorarioOptions"
+              label="Tipo Horario"
+              hide-details="auto"
+              v-model="form.IdTipoHorario"
+              dense
+              outlined  
+              @change="mostrarHorasReceso()"              
+            >
+            </v-select>
+          </v-col>
+        </v-row>
         <v-row>
           <v-col class="d-flex" cols="12" md="12">
             <v-select     
@@ -87,13 +102,42 @@
               :error-messages="form.errors.get('HoraFin')"
             ></v-text-field>
           </v-col>
-        </v-row>
+        </v-row>        
+        <v-row v-if="mostrarHorasBreak">
+        <!-- Hora Inicio Break -->
+          <v-col cols="12" md="6">
+            <v-text-field
+              dense
+              outlined
+              type="time"
+              :label="'Hora Inicio Receso'"
+              v-model="form.InicioBreak"
+              hide-details="auto"
+              :error="form.errors.has('InicioBreak')"
+              :error-messages="form.errors.get('InicioBreak')"
+            ></v-text-field>
+          </v-col>
+          <!-- Hora Fin Break-->
+          <v-col cols="12" md="6">
+            <v-text-field
+              dense
+              outlined
+              type="time"
+              :label="'Hora Fin Receso'"
+              v-model="form.FinBreak"
+              hide-details="auto"
+              :error="form.errors.has('FinBreak')"
+              :error-messages="form.errors.get('FinBreak')"
+            ></v-text-field>
+          </v-col>
+        </v-row>       
+        <!--Tipo Turno -->
         <v-row>
           <v-col class="d-flex" cols="12" md="12">
             <v-select
               :loading="loadingMeta"
               :items="meta.tipoTurnosOptions"
-              v-model="form.IdTipoTurnoRef"
+              v-model="form.IdTipoTurno"
               hide-details="auto"
               label="Tipo Turno"
               dense
@@ -161,10 +205,12 @@ export default {
         Descripcion: null,
         HoraInicio: null,
         HoraFin: null,
-        IdTipoServicio: null,
-        IdTipoEspecialidad: null,
-        IdTipoTurnoRef: null,
-        Pakamuros:1        
+        InicioBreak:null,
+        FinBreak:null,
+        IdTipoServicio: null,        
+        IdTipoTurno: null,
+        IdTipoHorario: null,
+        Estado:1        
       }),
       meta: {
         TipoTurno: [],
@@ -173,6 +219,7 @@ export default {
       loadingMeta: false,
       loadedMeta: false,
       action: null,
+      mostrarHorasBreak:false,
     };
   },
 
@@ -182,13 +229,14 @@ export default {
       this.form.reset();
       this.dialog = true;
       this.action = action;
-
+      
        if(!this.loadedMeta) this.getMeta()
             if(action!='create'){
-                try{
+                try{                    
                     this.loading=true;
                     const itemTemp=  JSON.parse(JSON.stringify(item));
                     this.form.fill(itemTemp);
+                    this.mostrarHorasReceso();
                     //console.log(this.form);
                 }catch(error){
                     this.toast('error', 'No se pudo recuperar la informacion de turnos.')
@@ -204,6 +252,7 @@ export default {
       this.action = null;
       this.item = null;
       this.dialog = false;
+      this.mostrarHorasBreak=false;
     },   
 
     async onSubmit() {
@@ -264,11 +313,17 @@ export default {
             this.item = null
             this.index = null
             this.dialog = false
+            this.mostrarHorasBreak=false
             //this.paciente = {}
             //this.atencion = {}
         },
+    mostrarHorasReceso(){  
 
-
+      if(this.form.IdTipoHorario===2)
+          this.mostrarHorasBreak=true
+      else
+        this.mostrarHorasBreak=false
+    },
     async getMeta() {
       try {
         this.loadingMeta = true;

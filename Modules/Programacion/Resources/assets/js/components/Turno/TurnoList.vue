@@ -144,7 +144,7 @@ export default {
             
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdTurno==item.IdTurno)
-                this.items.splice(index, 1, item)
+                this.items.splice(index, 1, item)                                
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdTuno==item.IdTurno)
                 this.items.splice(index, 1)

@@ -14,20 +14,24 @@ class TurnoResource extends JsonResource
      */
     public function toArray($request)
     {
+
+        // dd($this->HoraInicio);
         //return parent::toArray($request);
         return [
             'IdTurno'=> $this->IdTurno,
             'Codigo'=> $this->Codigo,
             'Descripcion'=> $this->Descripcion,
-            'HoraInicio'=>  $this->HoraInicio,
-            'HoraFin'=>  $this->HoraFin,
+            'HoraInicio'=>  $this->HoraInicio->format('H:i'),
+            'HoraFin'=>  $this->HoraFin->format('H:i'),
+            'InicioBreak'=>  $this->InicioBreak !== null ? $this->InicioBreak->format('H:i') : null,
+            'FinBreak'=> $this->FinBreak !== null ? $this->FinBreak->format('H:i') : null,
+            'Estado'=> $this->Estado,
             'IdTipoServicio'=>  $this->IdTipoServicio,
-            'IdEspecialidad'=>  $this->IdEspecialidad,
-            'IdTipoTurnoRef'=>  $this->IdTipoTurnoRef,
-            'Pakamuros'=> $this->Pakamuros,
+            'IdTipoTurno'=>$this->IdTipoTurno,            
+            'IdTipoHorario'=>  $this->IdTipoHorario,            
             //relaciones
             'NombreServicio'=> $this->TipoServicio->Descripcion,   
-           // 'TipoTurno'=> $this->TipoTurno->Turno,        
+            //'TipoTurno'=> $this->TipoTurno->Turno,        
 
         ];
     }

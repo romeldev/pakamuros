@@ -1,8 +1,8 @@
 <template>
   <div>
     <v-tabs fixed-tabs background-color="success" dark v-model="tab">
-      <v-tab>REGISTROS DE SISTEMA SGH</v-tab>
-      <v-tab>REGISTROS DE SISTEMA SISGALENPLUS</v-tab>
+      <v-tab>REGISTROS DE SISTEMA PAKAMUROS - WEB</v-tab>
+      <v-tab>REGISTROS DE SISTEMA PAKAMUROS - ESCRITORIO</v-tab>
     </v-tabs>
     <v-tabs-items v-model="tab">
       <v-tab-item>

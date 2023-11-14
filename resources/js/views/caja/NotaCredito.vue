@@ -5,7 +5,7 @@
             <div class="col-12">
                 <div class="alert alert-info">
                     Tiene que tener una caja aperturada para poder registrar una nota de crédito. <br>
-                    Por favor, aperture una caja con su usuario en el sistema SISGALENPLUS y vuelva a cargar esta opción.
+                    Por favor, aperture una caja con su usuario en el sistema SIHCE y vuelva a cargar esta opción.
                 </div>
             </div>
         </div>

@@ -2,12 +2,13 @@
 
 namespace Modules\Programacion\Http\Controllers;
 
-use App\SIGH\Models\Maestra\TipoTurno;
+
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Programacion\Http\Resources\TipoTurnoResource;
-use Modules\Repo\Models\Repo;
+use Modules\Programacion\Models\TipoTurno;
+
 
 class TipoTurnoController extends Controller
 {
@@ -17,7 +18,7 @@ class TipoTurnoController extends Controller
      */
     public function index(Request $request)
     {
-       $query = TipoTurno::query();
+        $query = TipoTurno::query();
        $records=$query->get();
        return TipoTurnoResource::collection($records);
     }

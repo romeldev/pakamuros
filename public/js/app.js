@@ -77084,10 +77084,12 @@ import InfoAtencion from './InfoAtencion.vue'*/
         Descripcion: null,
         HoraInicio: null,
         HoraFin: null,
+        InicioBreak: null,
+        FinBreak: null,
         IdTipoServicio: null,
-        IdTipoEspecialidad: null,
-        IdTipoTurnoRef: null,
-        Pakamuros: 1
+        IdTipoTurno: null,
+        IdTipoHorario: null,
+        Estado: 1
       }),
       meta: {
         TipoTurno: [],
@@ -77095,7 +77097,8 @@ import InfoAtencion from './InfoAtencion.vue'*/
       },
       loadingMeta: false,
       loadedMeta: false,
-      action: null
+      action: null,
+      mostrarHorasBreak: false
     };
   },
   methods: {
@@ -77117,6 +77120,7 @@ import InfoAtencion from './InfoAtencion.vue'*/
                   _this.loading = true;
                   itemTemp = JSON.parse(JSON.stringify(item));
                   _this.form.fill(itemTemp);
+                  _this.mostrarHorasReceso();
                   //console.log(this.form);
                 } catch (error) {
                   _this.toast('error', 'No se pudo recuperar la informacion de turnos.');
@@ -77137,6 +77141,7 @@ import InfoAtencion from './InfoAtencion.vue'*/
       this.action = null;
       this.item = null;
       this.dialog = false;
+      this.mostrarHorasBreak = false;
     },
     onSubmit: function onSubmit() {
       var _this2 = this;
@@ -77206,8 +77211,12 @@ import InfoAtencion from './InfoAtencion.vue'*/
       this.item = null;
       this.index = null;
       this.dialog = false;
+      this.mostrarHorasBreak = false;
       //this.paciente = {}
       //this.atencion = {}
+    },
+    mostrarHorasReceso: function mostrarHorasReceso() {
+      if (this.form.IdTipoHorario === 2) this.mostrarHorasBreak = true;else this.mostrarHorasBreak = false;
     },
     getMeta: function getMeta() {
       var _this3 = this;
@@ -155596,6 +155605,33 @@ var render = function render() {
   }, [_c("v-select", {
     attrs: {
       loading: _vm.loadingMeta,
+      items: _vm.meta.tipoHorarioOptions,
+      label: "Tipo Horario",
+      "hide-details": "auto",
+      dense: "",
+      outlined: ""
+    },
+    on: {
+      change: function change($event) {
+        return _vm.mostrarHorasReceso();
+      }
+    },
+    model: {
+      value: _vm.form.IdTipoHorario,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdTipoHorario", $$v);
+      },
+      expression: "form.IdTipoHorario"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    staticClass: "d-flex",
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      loading: _vm.loadingMeta,
       items: _vm.meta.tipoServicioOptions,
       label: "Tipo Servicio",
       "hide-details": "auto",
@@ -155697,7 +155733,51 @@ var render = function render() {
       },
       expression: "form.HoraFin"
     }
-  })], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+  })], 1)], 1), _vm._v(" "), _vm.mostrarHorasBreak ? _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "time",
+      label: "Hora Inicio Receso",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("InicioBreak"),
+      "error-messages": _vm.form.errors.get("InicioBreak")
+    },
+    model: {
+      value: _vm.form.InicioBreak,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "InicioBreak", $$v);
+      },
+      expression: "form.InicioBreak"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "time",
+      label: "Hora Fin Receso",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("FinBreak"),
+      "error-messages": _vm.form.errors.get("FinBreak")
+    },
+    model: {
+      value: _vm.form.FinBreak,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "FinBreak", $$v);
+      },
+      expression: "form.FinBreak"
+    }
+  })], 1)], 1) : _vm._e(), _vm._v(" "), _c("v-row", [_c("v-col", {
     staticClass: "d-flex",
     attrs: {
       cols: "12",
@@ -155713,11 +155793,11 @@ var render = function render() {
       outlined: ""
     },
     model: {
-      value: _vm.form.IdTipoTurnoRef,
+      value: _vm.form.IdTipoTurno,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdTipoTurnoRef", $$v);
+        _vm.$set(_vm.form, "IdTipoTurno", $$v);
       },
-      expression: "form.IdTipoTurnoRef"
+      expression: "form.IdTipoTurno"
     }
   })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
     attrs: {
@@ -173535,7 +173615,7 @@ var staticRenderFns = [function () {
     staticClass: "col-12"
   }, [_c("div", {
     staticClass: "alert alert-info"
-  }, [_vm._v("\n                Tiene que tener una caja aperturada para poder registrar una nota de crédito. "), _c("br"), _vm._v("\n                Por favor, aperture una caja con su usuario en el sistema SISGALENPLUS y vuelva a cargar esta opción.\n            ")])]);
+  }, [_vm._v("\n                Tiene que tener una caja aperturada para poder registrar una nota de crédito. "), _c("br"), _vm._v("\n                Por favor, aperture una caja con su usuario en el sistema SIHCE y vuelva a cargar esta opción.\n            ")])]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -175012,7 +175092,7 @@ var render = function render() {
       },
       expression: "tab"
     }
-  }, [_c("v-tab", [_vm._v("REGISTROS DE SISTEMA SGH")]), _vm._v(" "), _c("v-tab", [_vm._v("REGISTROS DE SISTEMA SISGALENPLUS")])], 1), _vm._v(" "), _c("v-tabs-items", {
+  }, [_c("v-tab", [_vm._v("REGISTROS DE SISTEMA PAKAMUROS - WEB")]), _vm._v(" "), _c("v-tab", [_vm._v("REGISTROS DE SISTEMA PAKAMUROS - ESCRITORIO")])], 1), _vm._v(" "), _c("v-tabs-items", {
     model: {
       value: _vm.tab,
       callback: function callback($$v) {
