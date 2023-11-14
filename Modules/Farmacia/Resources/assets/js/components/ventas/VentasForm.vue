@@ -9,9 +9,9 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="3">
-                    <v-text-field label="TIPO DOC" hide-details="auto" dense outlined readonly v-model="form.DocumentoTipo"
+                    <v-select label="TIPO DOC" hide-details="auto" dense outlined readonly v-model="form.DocumentoIdtipo" :items="tiposDocumento"
                         :error-messages="form.errors.get('DocumentoTipo')">
-                    </v-text-field>
+                    </v-select>
                 </v-col>
                 <v-col cols="3">
                     <v-text-field label="N°PREVENTA" hide-details="auto" dense outlined v-model="form.IdPreVenta"
@@ -115,7 +115,7 @@ export default {
             IdReceta: null,
             /*FarmMovimiento*/
             DocumentoNumero: null,
-            DocumentoTipo: null,
+            DocumentoIdtipo: null,
             FechaCreacion: null,
             IdAlmacenOrigen: null,
             Estado: null,
@@ -132,6 +132,7 @@ export default {
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
             tiposRecetas: state => state.farmacia.maestras.meta.tiposRecetas || [],
             tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
+            tiposDocumento: state => state.farmacia.maestras.meta.tiposDocumento || [],
         }),
     },
     mounted() {

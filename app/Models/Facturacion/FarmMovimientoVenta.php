@@ -2,15 +2,12 @@
 
 namespace App\Models\Facturacion;
 
-use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
-use Modules\Caja\Models\FarmPreVenta;
 use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\Farmacia\Models\FarmPreVenta;
 
 class FarmMovimientoVenta extends ModelSIGH
 {

@@ -5,14 +5,14 @@ namespace Modules\Farmacia\Http\Controllers;
 use App\Models\Facturacion\FarmMovimientoVenta;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Farmacia\Http\Resources\VentaResource;
+use Modules\Farmacia\Http\Resources\VentaListResource;
 
 class VentaController extends Controller
 {
     public function index(Request $request)
     {
         $query = $this->getData($request);
-        return VentaResource::collection($query->paginate($request->per_page));
+        return VentaListResource::collection($query->paginate($request->per_page));
     }
 
 

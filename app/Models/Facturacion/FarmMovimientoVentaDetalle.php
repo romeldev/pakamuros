@@ -3,9 +3,7 @@
 namespace App\Models\Facturacion;
 
 use App\Models\ModelSIGH;
-use App\Models\Paciente;
 use Awobaz\Compoships\Compoships;
-use Modules\Caja\Models\FarmPreVenta;
 
 class FarmMovimientoVentaDetalle extends ModelSIGH
 {

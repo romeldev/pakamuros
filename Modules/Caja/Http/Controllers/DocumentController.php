@@ -29,7 +29,7 @@ use Modules\Caja\Models\FactOrdenBien;
 use Modules\Caja\Models\FactOrdenServicio;
 use Modules\Caja\Models\FactOrdenServicioPago;
 use Modules\Caja\Models\FactServicioPago;
-use Modules\Caja\Models\FarmPreVenta;
+use Modules\Farmacia\Models\FarmPreVenta;
 use Modules\Farmacia\Models\Saldo;
 use Modules\Farmacia\Models\SaldoDetallado;
 use Modules\Farmacia\Models\TipoDocumento;

@@ -36,17 +36,26 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
+                    <v-col cols="12" md="2">
+                        <v-checkbox v-model="form.preventa" label="PreVenta" class="fix-check-lbl"
+                            @change="getData()"></v-checkbox>
+                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery loadQuery :filters="form">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery loadQuery
+                :filters="form">
                 <template #FechaCreacion="{ item }">
-                    {{ $moment( item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
+                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
+                </template>
+                <template #Estado="{ item }">
+                    <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial @click="$emit('click:crud', $event, item)" />
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit"
+                        :hiddeDelete="!item.CanDelete" :permissions="permissions"/>
                 </template>
             </CDataTable>
         </v-card-text>
@@ -57,17 +66,13 @@
 import moment from 'moment';
 import { mapState, mapActions } from "vuex";
 export default {
-    props: {
-        apiUrl: {
-            type: String,
-            default: "/farmacia/venta",
-        },
-    },
     data: () => ({
         title: "FARMACIA-VENTAS",
         icon: "gif-jeringuilla",
+        permissions: "Ventas",
         form: new Form({
             hc: null,
+            preventa: false,
             almacenId: null,
             idCuenta: null,
             docNumero: null,
@@ -93,14 +98,25 @@ export default {
     computed: {
         ...mapState({
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
-            financiamientos: state => state.farmacia.maestras.meta.financiamientos  || [],
+            financiamientos: state => state.farmacia.maestras.meta.financiamientos || [],
         }),
         headersComp() {
+            let headers = this.headers;
             if (this.form.almacenId) {
-                return this.headers.filter(x => x.value != 'FarmaciaOrigen');
+                headers = headers.filter(x => x.value != 'FarmaciaOrigen');
             }
-            return this.headers;
-        }
+            if (this.form.idFuenteFinanciamiento) {
+                headers = headers.filter(x => x.value != 'TipoFinanciamiento');
+            }
+            if (this.form.preventa) {
+                headers = headers.filter(x => x.value != 'DocumentoNumero');
+                headers.unshift({ text: 'N°PreVenta', value: 'PreventaNumero' });
+            }
+            return headers;
+        },
+        apiUrl() {
+            return this.form.preventa ? '/farmacia/preventa' : '/farmacia/venta';
+        },
     },
     created() {
         let temp = this.loadQueryFilter(this.form);
@@ -122,8 +138,15 @@ export default {
             this.form.hc = data.NroHistoriaClinica;
         },
         getData() {
-            this.$refs.dataTable.getRecords()
-        }
+            this.$nextTick(() => {
+                this.$refs.dataTable.getRecords()
+            });
+        },
     },
 };
 </script>
+<style scoped>
+.fix-check-lbl>>>label {
+    margin-bottom: 0px !important;
+}
+</style>

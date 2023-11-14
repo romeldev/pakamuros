@@ -8,7 +8,9 @@ use App\Models\ModelSIGH;
 use App\User;
 use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Modules\Farmacia\Models\EstadoMovimiento;
+use Modules\Farmacia\Models\TipoDocumento;
 
 class FarmMovimiento extends ModelSIGH
 {
@@ -38,6 +40,14 @@ class FarmMovimiento extends ModelSIGH
     ];
 
     protected $casts = [
+        "idAlmacenOrigen" => "integer",
+        "idTipoConcepto" => "integer",
+        "idAlmacenDestino" => "integer",
+        "DocumentoIdtipo" => "integer",
+        "idMotivoAnulacion" => "integer",
+        "idUsuarioAnulacion" => "integer",
+        "idUsuario" => "integer",
+        "idEstadoMovimiento" => "integer",
         "fechaCreacion" => "datetime",
         "Total" => "float",
     ];
@@ -85,5 +95,10 @@ class FarmMovimiento extends ModelSIGH
     public function empleado()
     {
         return $this->belongsTo(User::class, 'idUsuario', 'IdEmpleado');
+    }
+
+    public function tipoDocumento() : BelongsTo
+    {
+        return $this->belongsTo(TipoDocumento::class, 'DocumentoIdtipo', 'idTipoDocumento');
     }
 }
