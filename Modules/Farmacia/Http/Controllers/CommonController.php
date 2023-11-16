@@ -7,6 +7,7 @@ use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\Farmacia\Models\TipoDocumento;
 use Modules\Farmacia\Models\TipoReceta;
 use Modules\Farmacia\Models\TipoVenta;
 
@@ -32,6 +33,7 @@ class CommonController extends Controller
         $meta['prescriptores'] = [];
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
         $meta['tiposVenta'] =  TipoVenta::DisplaySelect();
+        $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
 
         return response()->json($meta, 200);
     }

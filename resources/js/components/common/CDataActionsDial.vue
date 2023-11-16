@@ -12,13 +12,13 @@
         </template>
         <slot name="body">
             <slot name="body.append"></slot>
-            <v-btn @click="$emit('click', 'read')" :disabled="hiddeWatch" fab x-small color="primary">
+            <v-btn @click="$emit('click', 'read')" :disabled="hiddeWatch && can('C')" fab x-small color="primary">
                 <v-icon>mdi-eye</v-icon>
             </v-btn>
-            <v-btn @click="$emit('click', 'edit')" :disabled="hiddeEdit" fab x-small color="success">
+            <v-btn @click="$emit('click', 'edit')" :disabled="hiddeEdit && can('M')" fab x-small color="success">
                 <v-icon>mdi-pencil</v-icon>
             </v-btn>
-            <v-btn @click="$emit('click', 'delete')" :disabled="hiddeDelete" fab x-small color="error">
+            <v-btn @click="$emit('click', 'delete')" :disabled="hiddeDelete && can('E')" fab x-small color="error">
                 <v-icon>mdi-delete</v-icon>
             </v-btn>
             <slot name="body.preprend"></slot>
@@ -61,24 +61,29 @@ export default {
         fab: false,
     }),
     computed: {
-        hiddeWatchComp() {
-            if (this.permissions) {
-                return !this.$can(this.permissions, "Consultar") && this.hiddeWatch;
-            }
-            return this.hiddeWatch;
-        },
-        hiddeEditComp() {
-            if (this.permissions) {
-                return !this.$can(this.permissions, "Modificar") && this.hiddeEdit;
-            }
-            return this.hiddeEdit;
-        },
-        hiddeDeleteComp() {
-            if (this.permissions) {
-                return !this.$can(this.permissions, "Eliminar") && this.hiddeDelete;
-            }
-            return this.hiddeDelete;
-        },
+        // hiddeWatchComp() {
+        //     if (this.permissions) {
+        //         return !this.$can(this.permissions, "Consultar") && this.hiddeWatch;
+        //     }
+        //     return this.hiddeWatch;
+        // },
+        // hiddeEditComp() {
+        //     if (this.permissions) {
+        //         return !this.$can(this.permissions, "Modificar") && this.hiddeEdit;
+        //     }
+        //     return this.hiddeEdit;
+        // },
+        // hiddeDeleteComp() {
+        //     if (this.permissions) {
+        //         return !this.$can(this.permissions, "Eliminar") && this.hiddeDelete;
+        //     }
+        //     return this.hiddeDelete;
+        // },
+    },
+    methods: {
+        can(action) {
+            return this.permissions ? this.$can(this.permissions, action) : true;
+        }
     },
 }
 </script>

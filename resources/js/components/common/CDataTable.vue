@@ -80,6 +80,8 @@ export default {
             { text: 6, value: 6 },
             { text: 9, value: 9 },
             { text: 15, value: 15 },
+            { text: 50, value: 50 },
+            { text: 100, value: 100 },
             // { text: 'Todos', value: -1 },
         ]
     }),
