@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Facturacion;
+namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
 use Awobaz\Compoships\Compoships;

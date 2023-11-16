@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Facturacion;
+namespace Modules\Farmacia\Models;
 
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Farmacia\FarmTipoConcepto;

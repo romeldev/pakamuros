@@ -5,10 +5,10 @@
         <template v-for="head in respHeaders" v-slot:[`item.${head.value}`]="{ item, index }">
             <slot :name="head.value" :item="item" :index="index">
                 <template v-if="head.value != 'actions'">
-                    {{  item[head.value] }}
+                    {{ item[head.value] }}
                 </template>
                 <template v-else>
-                    <v-btn icon @click="removeItem(item.idx_xyz)" small>
+                    <v-btn icon @click="removeItem(item.idx_xyz)" small :disabled="readonly">
                         <v-icon color="error">mdi-minus-circle-outline</v-icon>
                     </v-btn>
                 </template>
@@ -27,8 +27,9 @@ export default {
         itemKey: { type: String, default: "id" },
         singleSelect: { type: Boolean, default: false },
         selected: { type: Array, default: () => Array() },
+        readonly: { type: Boolean, default: false },
     },
-    computed:{
+    computed: {
         selectedComp: {
             get() {
                 return this.selected;

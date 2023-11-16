@@ -2,10 +2,11 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
-use App\Models\Facturacion\FarmMovimientoVenta;
+use Modules\Farmacia\Models\FarmMovimientoVenta;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Farmacia\Http\Resources\VentaListResource;
+use Modules\Farmacia\Http\Resources\VentaResource;
 
 class VentaController extends Controller
 {
@@ -13,6 +14,22 @@ class VentaController extends Controller
     {
         $query = $this->getData($request);
         return VentaListResource::collection($query->paginate($request->per_page));
+    }
+
+    public function show($ids)
+    {
+        if (!is_array($ids)) {
+            $ids = explode('-', $ids);
+        }
+        $movimiento = FarmMovimientoVenta::find($ids)
+            ->load([
+                "preventa",
+                "paciente",
+                "movimiento.origen",
+                "tipoFinanciamiento"
+            ]);
+
+        return response()->json(new VentaResource($movimiento));
     }
 
 

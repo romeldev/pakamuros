@@ -5,6 +5,7 @@ namespace Modules\Farmacia\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Farmacia\Http\Resources\PreventaListResource;
+use Modules\Farmacia\Http\Resources\PreventaResource;
 use Modules\Farmacia\Models\FarmPreVenta;
 
 class PreventaController extends Controller
@@ -13,6 +14,27 @@ class PreventaController extends Controller
     {
         $query = $this->getData($request);
         return PreventaListResource::collection($query->paginate($request->per_page));
+    }
+
+    public function show(FarmPreVenta $preventa)
+    {
+        $idAlmacen = $preventa->idAlmacen;
+        $preventa->load([
+            "almacen",
+            "paciente",
+            "vendedor",
+            "estado",
+            "atencion",
+            "movimientoVenta",
+            "tipoFinanciamiento",
+            "detalles.bien" => function ($q) use ($idAlmacen) {
+                $q->with(['saldos' => function ($q) use ($idAlmacen) {
+                    $q->where('cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+                }]);
+            },
+        ]);
+
+        return response()->json(new PreventaResource($preventa));
     }
 
 
@@ -25,7 +47,7 @@ class PreventaController extends Controller
             "vendedor",
             "estado",
             "tipoFinanciamiento"
-        ])->OrderBy('FechaCreacion', 'desc');
+        ])->OrderBy('idPreventa', 'desc');
 
         isset($request->idCuenta) && $query->where('idCuentaAtencion', $request->idCuenta);
         isset($request->idFuenteFinanciamiento) && $query->where('idFuenteFinanciamiento', $request->idFuenteFinanciamiento);

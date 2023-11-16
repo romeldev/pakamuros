@@ -168,6 +168,7 @@ export default {
         IdTipoFinanciamiento: { type: Number },
         IdFarmacia: { type: Number },
         title: { type: String, default: 'Producto' },
+        hideStockZero: { type: Boolean, default: false },
     },
 
     data: () => ({
@@ -301,6 +302,7 @@ export default {
                     page: this.page,
                     IdPuntoCarga: this.IdPuntoCarga,
                     IdTipoFinanciamiento: this.IdTipoFinanciamiento,
+                    hideStockZero: this.hideStockZero,
                     IdFarmacia: this.IdFarmacia,
                 }
 

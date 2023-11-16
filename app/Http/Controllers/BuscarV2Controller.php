@@ -93,6 +93,7 @@ class BuscarV2Controller extends Controller
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $IdFarmacia = $request->IdFarmacia;
+        $SaldoComparador = $request->hideStockZero === 'true' ? '>' : '>=';
 
         $IdFarmacias = [6, 8, 116, 155, 211];
 
@@ -110,8 +111,8 @@ class BuscarV2Controller extends Controller
                 return $query->where('Nombre', 'like', "%{$search}%");
             }
         })
-        ->whereHas('Saldos', function($query) use($IdFarmacia, $IdFarmacias) {
-            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia, $IdFarmacias) {
+        ->whereHas('Saldos', function($query) use($IdFarmacia, $IdFarmacias, $SaldoComparador) {
+            return $query->where('cantidad', $SaldoComparador, 0)->whereHas('almacen', function($query) use($IdFarmacia, $IdFarmacias) {
                 return $query->where([
                     'idTipoLocales' => 'F',
                     // 'idAlmacen' => $IdFarmacia,
@@ -120,8 +121,8 @@ class BuscarV2Controller extends Controller
                 ;
             });
         })
-        ->with(['Saldos' => function($query) use($IdFarmacia, $IdFarmacias) {
-            return $query->where('cantidad', '>=', 0)->whereHas('almacen', function($query) use($IdFarmacia, $IdFarmacias) {
+        ->with(['Saldos' => function($query) use($IdFarmacia, $IdFarmacias, $SaldoComparador) {
+            return $query->where('cantidad', $SaldoComparador, 0)->whereHas('almacen', function($query) use($IdFarmacia, $IdFarmacias) {
                 return $query->where([
                     'idTipoLocales' => 'F',
                     // 'idAlmacen' => $IdFarmacia,

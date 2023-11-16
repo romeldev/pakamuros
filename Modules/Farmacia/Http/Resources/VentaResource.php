@@ -15,8 +15,10 @@ class VentaResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'TipoVenta'             => $this->tipoVenta,
             'MovNumero'             => $this->movNumero,
             'MovTipo'               => $this->movTipo,
+            'IdPrescriptor'         => $this->idPrescriptor,
             'IdTipoFinanciamiento'  => $this->idTipoFinanciamiento,
             'TipoFinanciamiento'    => $this->tipoFinanciamiento->Descripcion,
             'IdFuenteFinanciamiento'=> $this->idFuenteFinanciamiento,
@@ -24,8 +26,8 @@ class VentaResource extends JsonResource
             'IdPreVenta'            => $this->idPreVenta,
             'IdCuentaAtencion'      => $this->idCuentaAtencion,
             'IdTipoReceta'          => $this->idTipoReceta,
-            'Paciente'              => $this->paciente->FullName ?? '',
-            'NroHistoriaClinica'    => $this->paciente->NroHistoriaClinica ?? '',
+            'Paciente'              => $this->paciente->FullName ?? null,
+            'NroHistoriaClinica'    => $this->paciente->NroHistoriaClinica ?? null,
             'Movimiento'            => $this->movimiento,
             'FechaCreacion'         => $this->movimiento->fechaCreacion->format('Y-m-d H:i'),
             'DocumentoNumero'       => $this->movimiento->DocumentoNumero,
@@ -38,7 +40,7 @@ class VentaResource extends JsonResource
             'Total'                 => $this->movimiento->Total,
             'IdAlmacenOrigen'       => $this->movimiento->idAlmacenOrigen,
             'FarmaciaOrigen'        => $this->movimiento->origen->descripcion,
-            'detalles'              => $this->movimiento->detalles,
+            'detalles'              => $this->detalles,
             'EsPreventa'            => false,
         ];
     }

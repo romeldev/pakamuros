@@ -11,6 +11,7 @@ use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\User;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class FarmPreVenta extends ModelSIGH
 {
@@ -73,7 +74,7 @@ class FarmPreVenta extends ModelSIGH
         return $this->belongsTo(FarmTipoReceta::class, 'idTipoReceta', 'IdTipoReceta');
     }
 
-    public function cuentaAtencion() : BelongsTo
+    public function atencion() : BelongsTo
     {
         return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
@@ -96,5 +97,10 @@ class FarmPreVenta extends ModelSIGH
     public function estado() : BelongsTo
     {
         return $this->belongsTo(EstadoPreventa::class, 'idEstadoPreventa', 'idEstadoPreventa');
+    }
+
+    public function movimientoVenta() : HasOne
+    {
+        return $this->hasOne(FarmMovimientoVenta::class, 'idPreVenta', 'idPreventa');
     }
 }
