@@ -2,7 +2,7 @@
     <v-menu bottom offset-y :close-on-content-click="false" :value="show" :close-on-click="false">
         <template v-slot:activator="{ }">
             <v-text-field hide-details dense outlined label="N°CUENTA" v-mask="'############'" v-model="valueCmp"
-                :clearable="clearable" :readonly="readonly" append-icon="mdi-account-search-outline"
+                :clearable="clearable" :readonly="readonly" :disabled="disabled" append-icon="mdi-account-search-outline"
                 clear-icon="mdi-close-circle" @click:append="openEvent()" @change="$emit('change')"
                 @keydown.enter="$emit('keydown:enter')" @click:clear="$emit('click:clear')">
             </v-text-field>
@@ -19,6 +19,7 @@ export default {
         value: { type: [String, Number] },
         clearable: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },
+        disabled: { type: Boolean, default: false },
         enterEvent: { type: Function },
     },
     data: () => ({

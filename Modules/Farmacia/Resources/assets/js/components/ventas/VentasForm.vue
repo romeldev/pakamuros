@@ -4,29 +4,32 @@
         <template v-slot:body>
             <v-row dense>
                 <v-col cols="3">
-                    <v-text-field label="DOCUMENTO" hide-details="auto" dense outlined v-model="form.DocumentoNumero"
-                        :loading="form.busy" :error-messages="form.errors.get('DocumentoNumero')">
+                    <v-text-field label="DOCUMENTO" hide-details="auto" dense outlined disabled
+                        v-model="form.DocumentoNumero" :loading="form.busy"
+                        :error-messages="form.errors.get('DocumentoNumero')">
                     </v-text-field>
                 </v-col>
                 <v-col cols="3">
-                    <v-select label="TIPO DOC" hide-details="auto" dense outlined readonly v-model="form.DocumentoIdtipo"
-                        :items="tiposDocumento" :loading="form.busy" :error-messages="form.errors.get('DocumentoTipo')">
+                    <v-select label="TIPO DOC" hide-details="auto" dense outlined readonly disabled
+                        v-model="form.DocumentoIdtipo" :items="tiposDocumento" :loading="form.busy"
+                        :error-messages="form.errors.get('DocumentoTipo')">
                     </v-select>
                 </v-col>
                 <v-col cols="3">
-                    <v-text-field label="N°PREVENTA" hide-details="auto" dense outlined v-model="form.IdPreVenta"
+                    <v-text-field label="N°PREVENTA" hide-details="auto" dense outlined disabled v-model="form.IdPreVenta"
                         :loading="form.busy" :error-messages="form.errors.get('IdPreVenta')">
                     </v-text-field>
                 </v-col>
                 <v-col cols="3">
                     <v-text-field label="F.REGISTRO" type="datetime-local" hide-details="auto" dense outlined readonly
-                        v-model="form.FechaCreacion" :loading="form.busy"
+                        disabled v-model="form.FechaCreacion" :loading="form.busy"
                         :error-messages="form.errors.get('FechaCreacion')">
                     </v-text-field>
                 </v-col>
                 <v-col cols="3">
                     <v-select label="TIPO VENTA" hide-details="auto" dense outlined v-model="form.TipoVenta"
-                        :items="tiposVenta" :loading="form.busy" :error-messages="form.errors.get('TipoVenta')">
+                        :items="tiposVenta" :loading="form.busy" :error-messages="form.errors.get('TipoVenta')"
+                        @change="changeTipoVenta">
                     </v-select>
                 </v-col>
                 <v-col cols="3">
@@ -35,7 +38,7 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="3">
-                    <v-text-field label="ESTADO" hide-details="auto" dense outlined v-model="form.Estado"
+                    <v-text-field label="ESTADO" hide-details="auto" dense outlined disabled v-model="form.Estado"
                         :loading="form.busy" :error-messages="form.errors.get('Estado')">
                     </v-text-field>
                 </v-col>
@@ -45,7 +48,8 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="3">
-                    <AtencionField v-model="form.IdCuentaAtencion" @handleItem="handleAtencion"></AtencionField>
+                    <AtencionField v-model="form.IdCuentaAtencion" @handleItem="handleAtencion"
+                        :disabled="disabled.IdCuentaAtencion"></AtencionField>
                 </v-col>
                 <v-col cols="3">
                     <v-text-field hide-details="auto" dense outlined readonly v-model="form.AtencionText"
@@ -72,32 +76,30 @@
                 </v-col>
                 <v-col cols="3">
                     <v-autocomplete label="PRODUCTO/PLAN" hide-details="auto" dense outlined
-                        v-model="form.IdTipoFinanciamiento" :items="planes" :loading="form.busy"
+                        :disabled="disabled.IdTipoFinanciamiento" v-model="form.IdTipoFinanciamiento"
+                        :items="_tiposFinanciamiento" :loading="form.busy"
                         :error-messages="form.errors.get('IdTipoFinanciamiento')">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="3">
                 </v-col>
                 <v-col cols="3">
-                    <v-text-field label="N°HC" hide-details="auto" dense outlined readonly v-model="form.NroHistoriaClinica"
-                        :loading="form.busy" :error-messages="form.errors.get('NroHistoriaClinica')">
+                    <v-text-field label="N°HC" hide-details="auto" dense outlined readonly disabled
+                        v-model="form.NroHistoriaClinica" :loading="form.busy"
+                        :error-messages="form.errors.get('NroHistoriaClinica')">
                     </v-text-field>
                 </v-col>
                 <v-col cols="3">
-                    <v-text-field label="PACIENTE" hide-details="auto" dense outlined readonly v-model="form.Paciente"
-                        :loading="form.busy" :error-messages="form.errors.get('Paciente')">
+                    <v-text-field label="PACIENTE" hide-details="auto" dense outlined readonly disabled
+                        v-model="form.Paciente" :loading="form.busy" :error-messages="form.errors.get('Paciente')">
                     </v-text-field>
                 </v-col>
-                <v-col cols="3">
-                    <v-text-field label="IAFA" hide-details="auto" dense outlined readonly v-model="form.IAFA"
-                        :loading="form.busy" :error-messages="form.errors.get('IAFA')">
-                    </v-text-field>
-                </v-col>
-                <v-col cols="3">
-                    <v-text-field label="IAFA" hide-details="auto" dense outlined readonly v-model="form.IAFA"
-                        :loading="form.busy" :error-messages="form.errors.get('IAFA')">
-                        <template #append>
-                            <v-btn color="primary" @click="openForm('create', form)">NUEVO</v-btn>
+                <v-col cols="4">
+                    <v-text-field hide-details="auto" dense outlined readonly v-model="form.IAFA" :loading="form.busy"
+                        :error-messages="form.errors.get('IAFA')" class="pt-0-fix">
+                        <template #prepend>
+                            <v-checkbox v-model="form.IAFANoCubre" hide-details dense label="IAFA NO CUBRE"
+                                class="fix-check-lbl" :disabled="disabled.IAFANoCubre" @change="changeIAFA"></v-checkbox>
                         </template>
                     </v-text-field>
                 </v-col>
@@ -140,7 +142,7 @@ export default {
         form: new Form({
             MovNumero: null,
             MovTipo: null,
-            TipoVenta: null,
+            TipoVenta: 'D',
             IdPreVenta: null,
             IdTipoFinanciamiento: null,
             IdPrescriptor: null,
@@ -157,6 +159,7 @@ export default {
             FechaHoraPrescribe: null,
             IdPaquete: null,
             IdReceta: null,
+            IAFANoCubre: false,
             /*FarmMovimiento*/
             DocumentoNumero: null,
             DocumentoIdtipo: null,
@@ -185,11 +188,25 @@ export default {
             tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
             tiposDocumento: state => state.farmacia.maestras.meta.tiposDocumento || [],
             prescriptores: state => state.repo.maestras.medicos || [],
-            planes: state => state.repo.maestras.tiposFinanciamiento || [],
+            tiposFinanciamiento: state => state.repo.maestras.tiposFinanciamiento || [],
         }),
         readonly() {
             return this.action == 'read';
         },
+        _tiposFinanciamiento() {
+            if (!this.form.TipoVenta) return [];
+            if (this.form.TipoVenta == 'P') return this.tiposFinanciamiento.filter(x => x.tipoVenta === this.form.TipoVenta);
+            if (this.form.TipoVenta == 'D') return this.tiposFinanciamiento.filter(x => x.esFuenteFinanciamiento);
+            return this.tiposFinanciamiento.filter(x => [6, 9, 10].includes(x.IdTipoFinanciamiento));
+        },
+        disabled() {
+            return {
+                IdTipoFinanciamiento: this.form.TipoVenta === 'D',
+                Observaciones: false,
+                IdCuentaAtencion: this.form.TipoVenta === 'N',
+                IAFANoCubre: this.form.TipoVenta !== 'D',
+            }
+        }
     },
     mounted() {
         // this.getResources();
@@ -267,6 +284,28 @@ export default {
         changeCantidad(item) {
             item.Total = (item.Cantidad * item.Precio).toFixed(2);
         },
+        changeIAFA(value) {
+            if (value) {
+                this.form.IAFA = 0;
+            }
+            else {
+                this.form.IAFA = null;
+            }
+        },
+        changeTipoVenta(value) {
+            console.log(value);
+            switch (value) {
+                case 'P':
+
+                    break;
+                case 'D':
+
+                    break;
+
+                default:
+                    break;
+            }
+        },
     },
 }
 </script>
@@ -278,5 +317,13 @@ export default {
 
 .rm-inputline>>>.v-input__slot::after {
     content: none !important;
+}
+
+.pt-0-fix>>>.v-input__prepend-outer {
+    margin-top: 0px !important;
+}
+
+.fix-check-lbl>>>label {
+    margin-bottom: 20px !important;
 }
 </style>
