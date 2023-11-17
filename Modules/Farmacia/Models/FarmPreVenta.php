@@ -8,6 +8,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\User;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

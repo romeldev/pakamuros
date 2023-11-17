@@ -96,6 +96,9 @@
                 <v-col cols="3">
                     <v-text-field label="IAFA" hide-details="auto" dense outlined readonly v-model="form.IAFA"
                         :loading="form.busy" :error-messages="form.errors.get('IAFA')">
+                        <template #append>
+                            <v-btn color="primary" @click="openForm('create', form)">NUEVO</v-btn>
+                        </template>
                     </v-text-field>
                 </v-col>
                 <v-col cols="3">
