@@ -1,7 +1,7 @@
 <template>
     <v-speed-dial v-model="fab" :transition="transition" :direction="direction">
         <template v-slot:activator>
-            <v-btn v-model="fab" color="primary" fab x-small text :disabled="disabled">
+            <v-btn v-model="fab" color="primary" fab x-small text :disabled="disabled" title="ACCIONES">
                 <v-icon v-if="fab">
                     mdi-close
                 </v-icon>
