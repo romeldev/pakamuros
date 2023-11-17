@@ -114,10 +114,7 @@ class PrinterController extends Controller
         foreach ($records as &$printer) {
             $printer->online = false;
             $printer->online_status = 'offline';
-            //where name is equal to conexion name, between in uppercases
-            $printer_online = $online_data->first(function ($item) use ($printer) {
-                return strcasecmp($item['name'], strtoupper($printer->Conexion)) === 0;
-            });
+            $printer_online = $online_data->where('name', $printer->Conexion)->first();
             if ($printer_online) {
                 $printer->online = $printer_online['status'] == 0;
                 $printer->online_status = $printer_online['status_text'];
