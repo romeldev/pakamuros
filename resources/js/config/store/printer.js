@@ -23,7 +23,7 @@ export default {
             state.connections = value
 
             state.printers.forEach(printer => {
-                const connection = state.connections.find(connection => connection.name === printer.Conexion)
+                const connection = state.connections.find(connection => connection.name.toUpperCase() === printer.Conexion.toUpperCase())
                 if (connection) {
                     printer.Online = connection.status==0
                     printer.OnlineStatus = connection.status_text
