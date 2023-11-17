@@ -32,6 +32,9 @@
                         <template #FechaHoraIngreso="{ item }">
                             {{ $moment(item.FechaHoraIngreso).format('DD/MM/YYYY HH:mm') }}
                         </template>
+                        <template #EstadoCuenta="{ item }">
+                            <v-chip :color="item.EstadoCuentaColor" label outlined small>{{ item.EstadoCuenta }}</v-chip>
+                        </template>
                         <template #Paciente="{ item }">
                             {{ item.Paciente?.ApellidosNombres }}
                         </template>

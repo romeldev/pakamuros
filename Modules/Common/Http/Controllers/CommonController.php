@@ -186,6 +186,7 @@ class CommonController extends Controller
     {
         $hideFutures = $request->hideFutures;
         $query = AtencionCommon::with([
+            'cuenta',
             'Estancias',
             'Estancias.Servicio',
             'Estancias.Diagnostico',

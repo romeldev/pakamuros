@@ -47,23 +47,22 @@
                         :items="tiposRecetas" :loading="form.busy" :error-messages="form.errors.get('IdTipoReceta')">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="2">
                     <AtencionField v-model="form.IdCuentaAtencion" @handleItem="handleAtencion"
                         :disabled="disabled.IdCuentaAtencion"></AtencionField>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="7">
                     <v-text-field hide-details="auto" dense outlined readonly v-model="form.AtencionText"
-                        :loading="form.busy" :error-messages="form.errors.get('AtencionText')">
+                        :background-color="form.EstadoCuentaColor" :loading="form.busy"
+                        :error-messages="form.errors.get('AtencionText')">
                     </v-text-field>
-                </v-col>
-                <v-col cols="3">
                 </v-col>
                 <v-col cols="3">
                     <v-text-field label="N°RECETA" hide-details="auto" dense outlined readonly v-model="form.IdReceta"
                         :loading="form.busy" :error-messages="form.errors.get('IdReceta')">
                     </v-text-field>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="2">
                     <v-autocomplete label="PRESCRIPTOR" hide-details="auto" dense outlined v-model="form.IdPrescriptor"
                         :items="prescriptores" :loading="form.busy" :error-messages="form.errors.get('IdPrescriptor')">
                     </v-autocomplete>
@@ -81,9 +80,9 @@
                         :error-messages="form.errors.get('IdTipoFinanciamiento')">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="4">
                 </v-col>
-                <v-col cols="3">
+                <v-col cols="2">
                     <v-text-field label="N°HC" hide-details="auto" dense outlined readonly disabled
                         v-model="form.NroHistoriaClinica" :loading="form.busy"
                         :error-messages="form.errors.get('NroHistoriaClinica')">
@@ -113,7 +112,7 @@
                         @click:select="handleSelectPack" /> -->
                 </v-col>
                 <v-col cols="12">
-                    <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders" :readonly="readonly">
+                    <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders" :readonly="readonly" :perPage="-1">
                         <template #nro="{ index }">
                             {{ index + 1 }}
                         </template>
@@ -150,7 +149,7 @@ export default {
             IdDiagnostico: null,
             IdCuentaAtencion: null,
             AtencionText: null,
-            AtencionText: null,
+            EstadoCuentaColor: null,
             IdServicioPaciente: null,
             IdFuenteFinanciamiento: null,
             IdPaciente: null,
@@ -279,7 +278,14 @@ export default {
 
         },
         handleAtencion(item) {
-
+            this.form.IdCuentaAtencion = item.IdCuentaAtencion;
+            this.form.EstadoCuentaColor = item.EstadoCuentaColor;
+            let atencionText = `F.ING:${this.$moment(item.FechaHoraIngreso, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY")}`;
+            atencionText += ` (${item.TipoServicioAbreviatura}) (ESTADO:${item.EstadoCuenta})`;
+            atencionText += ` (${item.ServicioIngreso})`
+            this.form.AtencionText = atencionText;
+            this.form.NroHistoriaClinica = item.Paciente.NroHistoriaClinica;
+            this.form.Paciente = item.Paciente.ApellidosNombres;
         },
         changeCantidad(item) {
             item.Total = (item.Cantidad * item.Precio).toFixed(2);

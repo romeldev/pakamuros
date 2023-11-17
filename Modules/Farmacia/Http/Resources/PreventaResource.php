@@ -27,6 +27,7 @@ class PreventaResource extends JsonResource
             'IdPreVenta'            => $this->idPreventa,
             'IdCuentaAtencion'      => $this->idCuentaAtencion,
             'AtencionText'          => $this->atencionText(),
+            'EstadoCuentaColor'     => $this->atencion->cuenta->estado->Color ?? null,
             'FuenteFinanciamiento'  => $this->atencion->fuenteFinanciamiento->Descripcion ?? null,
             'IdTipoReceta'          => $this->idTipoReceta,
             'IdEstadoPreventa'      => $this->idEstadoPreventa,
@@ -64,9 +65,11 @@ class PreventaResource extends JsonResource
             $this->atencion->FechaIngreso->format('d-m-Y'),
             " (",
             $this->atencion->tipoServicio->Abreviatura,
+            ") (Estado:",
+            $this->atencion->cuenta->estado->Descripcion,
             ") (",
-            $this->atencion->cuentaAtencion->estado->Descripcion,
-            ")",
+            $this->atencion->servicioIngreso->Nombre,
+            ")"
         ]);
     }
 }
