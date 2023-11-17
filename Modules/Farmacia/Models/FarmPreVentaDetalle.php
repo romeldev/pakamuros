@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Caja\Models;
+namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;

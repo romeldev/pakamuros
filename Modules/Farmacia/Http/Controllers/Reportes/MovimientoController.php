@@ -6,7 +6,6 @@ use App\Exports\CommonExport;
 use App\Http\Controllers\Controller;
 use App\Models\Auditoria;
 use App\Http\Resources\Farm\MovResource;
-use App\Models\Facturacion\FarmMovimientoDetalle;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Servicio;
 use App\User;

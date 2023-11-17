@@ -1,13 +1,13 @@
 <template>
     <v-menu bottom offset-y :close-on-content-click="false" :value="show" :close-on-click="false">
         <template v-slot:activator="{ }">
-            <v-text-field hide-details dense outlined label="#CUENTA" v-mask="'############'" v-model="valueCmp"
+            <v-text-field hide-details dense outlined label="N°CUENTA" v-mask="'############'" v-model="valueCmp"
                 :clearable="clearable" :readonly="readonly" append-icon="mdi-account-search-outline"
                 clear-icon="mdi-close-circle" @click:append="openEvent()" @change="$emit('change')"
                 @keydown.enter="$emit('keydown:enter')" @click:clear="$emit('click:clear')">
             </v-text-field>
         </template>
-        <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem">
+        <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem" returnObject>
         </SearchAtencionV2>
     </v-menu>
 </template>
@@ -43,7 +43,8 @@ export default {
             this.show = false;
         },
         handleItem(data) {
-            this.valueCmp = data;
+            this.valueCmp = data.IdCuentaAtencion;
+            this.$emit('handleItem', data)
             this.$emit('change')
             this.show = false;
         },

@@ -1,0 +1,71 @@
+<?php
+
+namespace Modules\Farmacia\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class PreventaResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'TipoVenta'             => 'P',
+            'PreventaNumero'        => $this->idPreventa.'F',
+            'MovNumero'             => $this->movNumero,
+            'MovTipo'               => $this->movTipo,
+            'IdPrescriptor'         => $this->idPrescriptor,
+            'IdTipoFinanciamiento'  => $this->idTipoFinanciamiento,
+            'TipoFinanciamiento'    => $this->tipoFinanciamiento->Descripcion ?? null,
+            'IdFuenteFinanciamiento'=> $this->idFuenteFinanciamiento,
+            'IdCuentaAtencion'      => $this->idCuentaAtencion,
+            'IdPreVenta'            => $this->idPreventa,
+            'IdCuentaAtencion'      => $this->idCuentaAtencion,
+            'AtencionText'          => $this->atencionText(),
+            'IdTipoReceta'          => $this->idTipoReceta,
+            'IdEstadoPreventa'      => $this->idEstadoPreventa,
+            'EstadoColor'           => $this->idEstadoPreventa === 0 ? 'error' : ($this->idEstadoPreventa === 2 ? 'success' : 'warning'),
+            'FechaCreacion'         => $this->FechaCreacion->format('Y-m-d') . ' ' . $this->HoraCreacion,
+            'FechaHoraPrescribe'    => $this->FechaHoraPrescribe->format('Y-m-d H:i'),
+            'Total'                 => $this->Total,
+            'IdAlmacenOrigen'       => $this->idAlmacen,
+            'Paciente'              => $this->paciente->ApellidosNombres ?? null,
+            'NroHistoriaClinica'    => $this->paciente->NroHistoriaClinica ?? null,
+            'Estado'                => $this->estado->Estado,
+            'FarmaciaOrigen'        => $this->almacen->descripcion,
+            'Usuario'               => $this->vendedor->FullName,
+            'DocumentoNumero'       => $this->movimientoVenta->movimiento->DocumentoNumero ?? null,
+            'DocumentoIdtipo'       => $this->movimientoVenta->movimiento->DocumentoIdtipo ?? null,
+            'Detalles'              => PreventaDetalleResource::collection($this->detalles),
+            'EsPreventa'            => true,
+            'CanEdit'               => $this->canEdit(),
+            'CanDelete'             => $this->canDelete(),
+        ];
+    }
+
+    private function canEdit(){
+        return $this->idEstadoPreventa === 1;
+    }
+
+    private function canDelete(){
+        return $this->idEstadoPreventa === 1;
+    }
+
+    private function atencionText(){
+        if (!$this->atencion) return null;
+        return implode("",[
+            'F.ING:',
+            $this->atencion->FechaIngreso->format('d-m-Y'),
+            " (",
+            $this->atencion->tipoServicio->Abreviatura,
+            ") (",
+            $this->atencion->cuentaAtencion->estado->Descripcion,
+            ")",
+        ]);
+    }
+}

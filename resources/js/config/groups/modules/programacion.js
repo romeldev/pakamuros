@@ -13,5 +13,11 @@ export default {
             title: "Calendarizar",           
             to: { name: "prog.programacion" },           
         },
+        {            
+            icon: "mdi-calendar",
+            title: "Periodos",           
+            to: { name: "prog.periodos" },           
+        },
+        
     ]
 }

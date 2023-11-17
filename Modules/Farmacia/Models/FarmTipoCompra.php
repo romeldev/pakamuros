@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Models\Facturacion;
+namespace Modules\Farmacia\Models;
 
-use App\Models\Paciente;
 use Illuminate\Database\Eloquent\Model;
 use Awobaz\Compoships\Compoships;
 

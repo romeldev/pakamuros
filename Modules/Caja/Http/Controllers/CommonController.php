@@ -29,7 +29,7 @@ use Modules\Caja\Models\FactIdenDoc;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Caja\Models\FactOrdenServicio;
 use Modules\Caja\Models\FactOrdenServicioPago;
-use Modules\Caja\Models\FarmPreVenta;
+use Modules\Farmacia\Models\FarmPreVenta;
 use Modules\Caja\Models\Person;
 
 class CommonController extends Controller

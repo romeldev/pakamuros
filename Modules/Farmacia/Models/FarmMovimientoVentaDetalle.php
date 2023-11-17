@@ -1,11 +1,9 @@
 <?php
 
-namespace App\Models\Facturacion;
+namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
-use App\Models\Paciente;
 use Awobaz\Compoships\Compoships;
-use Modules\Caja\Models\FarmPreVenta;
 
 class FarmMovimientoVentaDetalle extends ModelSIGH
 {

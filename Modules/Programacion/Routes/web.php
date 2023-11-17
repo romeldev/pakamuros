@@ -17,6 +17,7 @@ Route::prefix('programacion')->group(function() {
     Route::get('/', 'ProgramacionController@index');
 
     Route::apiResource('turnos','TurnoController');
+    Route::apiResource('periodos','PeriodoProgramacionController');
   
     Route::get('/common', 'CommonController@index');
 });
