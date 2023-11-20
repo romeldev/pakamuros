@@ -62,7 +62,7 @@
                         :loading="form.busy" :error-messages="form.errors.get('IdReceta')">
                     </v-text-field>
                 </v-col>
-                <v-col cols="2">
+                <v-col cols="3">
                     <v-autocomplete label="PRESCRIPTOR" hide-details="auto" dense outlined v-model="form.IdPrescriptor"
                         :items="prescriptores" :loading="form.busy" :error-messages="form.errors.get('IdPrescriptor')">
                     </v-autocomplete>
@@ -80,7 +80,7 @@
                         :error-messages="form.errors.get('IdTipoFinanciamiento')">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="4">
+                <v-col cols="3">
                 </v-col>
                 <v-col cols="2">
                     <v-text-field label="N°HC" hide-details="auto" dense outlined readonly disabled
@@ -94,7 +94,7 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="4">
-                    <v-text-field hide-details="auto" dense outlined readonly v-model="form.IAFA" :loading="form.busy"
+                    <v-text-field hide-details="auto" dense outlined readonly v-model="IAFAMsg" :loading="form.busy"
                         :error-messages="form.errors.get('IAFA')" class="pt-0-fix">
                         <template #prepend>
                             <v-checkbox v-model="form.IAFANoCubre" hide-details dense label="IAFA NO CUBRE"
@@ -144,6 +144,8 @@ export default {
             TipoVenta: 'D',
             IdPreVenta: null,
             IdTipoFinanciamiento: null,
+            IdFuenteFinanciamiento: null,
+            FuenteFinanciamiento: null,
             IdPrescriptor: null,
             IdTipoReceta: null,
             IdDiagnostico: null,
@@ -151,7 +153,6 @@ export default {
             AtencionText: null,
             EstadoCuentaColor: null,
             IdServicioPaciente: null,
-            IdFuenteFinanciamiento: null,
             IdPaciente: null,
             NroHistoriaClinica: null,
             Paciente: null,
@@ -188,9 +189,13 @@ export default {
             tiposDocumento: state => state.farmacia.maestras.meta.tiposDocumento || [],
             prescriptores: state => state.repo.maestras.medicos || [],
             tiposFinanciamiento: state => state.repo.maestras.tiposFinanciamiento || [],
+            fuentesFinanciamiento: state => state.repo.maestras.fuentesFinanciamiento || [],
         }),
         readonly() {
-            return this.action == 'read';
+            return this.action === 'read';
+        },
+        isCreate() {
+            return this.action === 'create';
         },
         _tiposFinanciamiento() {
             if (!this.form.TipoVenta) return [];
@@ -198,11 +203,15 @@ export default {
             if (this.form.TipoVenta == 'D') return this.tiposFinanciamiento.filter(x => x.esFuenteFinanciamiento);
             return this.tiposFinanciamiento.filter(x => [6, 9, 10].includes(x.IdTipoFinanciamiento));
         },
+        IAFAMsg(){
+            if(!this.form.FuenteFinanciamiento) return '';
+            return 'IAFA ACT.: ' + this.form.FuenteFinanciamiento
+        },
         disabled() {
             return {
                 IdTipoFinanciamiento: this.form.TipoVenta === 'D',
                 Observaciones: false,
-                IdCuentaAtencion: this.form.TipoVenta === 'N',
+                IdCuentaAtencion: this.form.TipoVenta === 'N' || (!this.isCreate && this.IdCuentaAtencion),
                 IAFANoCubre: this.form.TipoVenta !== 'D',
             }
         }

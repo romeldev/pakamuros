@@ -5,6 +5,7 @@ namespace Modules\Farmacia\Models;
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Awobaz\Compoships\Compoships;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
@@ -59,6 +60,10 @@ class FarmMovimientoVenta extends ModelSIGH
 
     public function tipoFinanciamiento(){
         return $this->belongsTo(TipoFinanciamiento::class, 'idTipoFinanciamiento', 'IdTipoFinanciamiento');
+    }
+
+    public function fuenteFinanciamiento(){
+        return $this->belongsTo(FuenteFinanciamiento::class, 'idFuenteFinanciamiento', 'IdTipoFinanciamiento');
     }
 
     public function atencion() : BelongsTo
