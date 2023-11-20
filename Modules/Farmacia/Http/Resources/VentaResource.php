@@ -23,6 +23,8 @@ class VentaResource extends JsonResource
             'TipoFinanciamiento'    => $this->tipoFinanciamiento->Descripcion,
             'IdFuenteFinanciamiento'=> $this->idFuenteFinanciamiento,
             'IdCuentaAtencion'      => $this->idCuentaAtencion,
+            'AtencionText'          => $this->atencionText(),
+            'EstadoCuentaColor'     => $this->atencion->cuenta->estado->Color ?? null,
             'IdPreVenta'            => $this->idPreVenta,
             'IdCuentaAtencion'      => $this->idCuentaAtencion,
             'IdTipoReceta'          => $this->idTipoReceta,
@@ -30,6 +32,7 @@ class VentaResource extends JsonResource
             'NroHistoriaClinica'    => $this->paciente->NroHistoriaClinica ?? null,
             'Movimiento'            => $this->movimiento,
             'FechaCreacion'         => $this->movimiento->fechaCreacion->format('Y-m-d H:i'),
+            'FechaHoraPrescribe'    => $this->FechaHoraPrescribe->format('Y-m-d H:i'),
             'DocumentoNumero'       => $this->movimiento->DocumentoNumero,
             'DocumentoIdtipo'       => $this->movimiento->DocumentoIdtipo,
             'DocumentoTipo'         => $this->movimiento->tipoDocumento,
@@ -40,8 +43,23 @@ class VentaResource extends JsonResource
             'Total'                 => $this->movimiento->Total,
             'IdAlmacenOrigen'       => $this->movimiento->idAlmacenOrigen,
             'FarmaciaOrigen'        => $this->movimiento->origen->descripcion,
-            'detalles'              => $this->detalles,
+            'Detalles'              => VentaDetalleResource::collection($this->detalles),
             'EsPreventa'            => false,
         ];
+    }
+
+    private function atencionText(){
+        if (!$this->atencion) return null;
+        return implode("",[
+            'F.ING:',
+            $this->atencion->FechaIngreso->format('d-m-Y'),
+            " (",
+            $this->atencion->tipoServicio->Abreviatura,
+            ") (Estado:",
+            $this->atencion->cuenta->estado->Descripcion,
+            ") (",
+            $this->atencion->servicioIngreso->Nombre,
+            ")"
+        ]);
     }
 }

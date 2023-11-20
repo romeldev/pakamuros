@@ -29,7 +29,7 @@ class CommonController extends Controller
     {
         $meta = [];
         $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1],['idTipoLocales', 'F'],['idTipoSuministro', 1]])->DisplaySelect();
-        $meta['financiamientos'] = FuenteFinanciamiento::get();
+        $meta['financiamientos'] = FuenteFinanciamiento::orderBy('Descripcion')->get();
         $meta['prescriptores'] = [];
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
         $meta['tiposVenta'] =  TipoVenta::DisplaySelect();

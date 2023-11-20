@@ -26,10 +26,10 @@
               outlined
               type="month"
               :label="'Periodo'"
-              v-model="form.Periodo"
+              v-model="form.AnioMes"
               hide-details="auto"
-              :error="form.errors.has('Periodo')"
-              :error-messages="form.errors.get('Periodo')"            
+              :error="form.errors.has('AnioMes')"
+              :error-messages="form.errors.get('AnioMes')"            
             ></v-text-field>
           </v-col>
         </v-row>
@@ -66,6 +66,7 @@
 </template>
 
 <script>
+import { months } from 'moment';
 export default {
   data() {
     return {
@@ -77,10 +78,7 @@ export default {
       loadingForm: false,
       form: new Form({
         IdPeriodoProgramacion: null,
-        Periodo: null,
-        Mes: null,
-        FechaInicio: null,
-        FechaFin: null,
+        AnioMes: null,
         Abierto: 1,
       }),
       action: null,
@@ -97,7 +95,7 @@ export default {
       if (action != "create") {
         this.form.fill(item);
       } else {
-        this.form.Periodo = this.$moment().format("YYYY-MM");
+        this.form.AnioMes = this.$moment().format("YYYY-MM");       
       }
     },
 
@@ -109,7 +107,8 @@ export default {
       this.dialog = false;
     },
 
-    async onSubmit() {
+    async onSubmit() {   
+
       try {
         this.saving = true;
         this.form.clear();

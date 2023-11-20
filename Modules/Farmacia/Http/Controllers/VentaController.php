@@ -23,9 +23,11 @@ class VentaController extends Controller
         }
         $movimiento = FarmMovimientoVenta::find($ids)
             ->load([
+                "atencion",
+                "detalles",
+                "movimiento.origen",
                 "preventa",
                 "paciente",
-                "movimiento.origen",
                 "tipoFinanciamiento"
             ]);
 

@@ -5,8 +5,10 @@ namespace Modules\Programacion\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Programacion\Http\Resources\UpsResource;
+use Modules\Programacion\Models\Ups;
 
-class ProgramacionController extends Controller
+class UpsController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -14,7 +16,9 @@ class ProgramacionController extends Controller
      */
     public function index()
     {
-        return view('programacion::index');
+        $query = Ups::query();
+        $records=$query->get();
+        return UpsResource::collection($records);
     }
 
     /**

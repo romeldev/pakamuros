@@ -50,7 +50,7 @@ class Repo extends ModelBase {
         // $data['diagnosticos'] = RepoDiagnosticoResource::collection($diagnosticos);
 
 
-        $data['tiposFinanciamiento'] = TipoFinanciamiento::all();
+        $data['tiposFinanciamiento'] = TipoFinanciamiento::orderBy('Descripcion')->get();
         $data['fuentesFinanciamiento'] = FuenteFinanciamiento::with('tarifas')->get();
 
 

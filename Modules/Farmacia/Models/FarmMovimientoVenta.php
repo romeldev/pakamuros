@@ -4,6 +4,7 @@ namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
+use App\SIGH\Models\Common\Atencion;
 use Awobaz\Compoships\Compoships;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
@@ -53,10 +54,15 @@ class FarmMovimientoVenta extends ModelSIGH
 
     public function detalles(): HasMany
     {
-        return $this->hasMany(FarmMovimientoVentaDetalle::class, ['movNumero', 'movTipo'], ['MovNumero', 'MovTipo']);
+        return $this->hasMany(FarmMovimientoVentaDetalle::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo']);
     }
 
     public function tipoFinanciamiento(){
         return $this->belongsTo(TipoFinanciamiento::class, 'idTipoFinanciamiento', 'IdTipoFinanciamiento');
+    }
+
+    public function atencion() : BelongsTo
+    {
+        return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 }

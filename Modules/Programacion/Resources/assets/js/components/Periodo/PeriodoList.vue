@@ -24,6 +24,17 @@
         :items-per-page="itemsPerPage"
         mobile-breakpoint="0"
       >
+       <template v-slot:[`item.FechaInicio`]="{item}">
+          <template v-if="item.FechaInicio">
+              {{$moment(item.FechaInicio).format('DD/MM/YYYY')}}
+          </template>  
+       </template> 
+       <template v-slot:[`item.FechaCierre`]="{item}">
+          <template v-if="item.FechaCierre">
+              {{$moment(item.FechaCierre).format('DD/MM/YYYY')}}
+          </template>  
+       </template> 
+       
        <template v-slot:[`item.actions`]="{ item }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -141,10 +152,10 @@ export default {
     updateItem({action, item}){
             
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdTurno==item.IdTurno)
+                const index = this.items.findIndex(x => x.IdPeriodoProgramacion==item.IdPeriodoProgramacion)
                 this.items.splice(index, 1, item)                                
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdTuno==item.IdTurno)
+                const index = this.items.findIndex(x => x.IdPeriodoProgramacion==item.IdPeriodoProgramacion)
                 this.items.splice(index, 1)
             }else{
                 this.getData()

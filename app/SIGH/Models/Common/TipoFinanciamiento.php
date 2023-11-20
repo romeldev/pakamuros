@@ -28,7 +28,16 @@ class TipoFinanciamiento extends ModelSIGH {
     ];
 
     protected $casts = [
-        'esFuenteFinanciamiento' => 'boolean',
+        'esOficina'                 => 'boolean',
+        'esSalida'                  => 'boolean',
+        'SeIngresPrecios'           => 'boolean',
+        'EsFarmacia'                => 'boolean',
+        'idCajaTiposComprobante'    => 'integer',
+        'SeImprimeComprobante'      => 'boolean',
+        'esFuenteFinanciamiento'    => 'boolean',
+        'GeneraPago'                => 'integer',
+        'idTipoConcepto'            => 'integer',
+        'activo'                    => 'boolean',
     ];
 
     public function getGeneraReciboPagoAttribute()

@@ -19,8 +19,8 @@ class TipoTurnoController extends Controller
     public function index(Request $request)
     {
         $query = TipoTurno::query();
-       $records=$query->get();
-       return TipoTurnoResource::collection($records);
+        $records=$query->get();
+        return TipoTurnoResource::collection($records);
     }
 
     /**

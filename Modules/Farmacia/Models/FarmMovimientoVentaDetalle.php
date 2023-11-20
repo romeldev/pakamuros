@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Awobaz\Compoships\Compoships;
 
 class FarmMovimientoVentaDetalle extends ModelSIGH
@@ -21,4 +22,8 @@ class FarmMovimientoVentaDetalle extends ModelSIGH
         'precio',
         'total'
     ];
+
+    public function bien(){
+        return $this->belongsTo(CatalogoBienInsumo::class, 'idProducto', 'IdProducto');
+    }
 }

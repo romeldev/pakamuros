@@ -5,6 +5,7 @@ namespace Modules\Programacion\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Programacion\Http\Resources\PeriodoProgramacionResource;
 use Modules\Programacion\Models\PeriodoProgramacion;
 
@@ -37,7 +38,18 @@ class PeriodoProgramacionController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        
+        DB::connection('sis_rrhh')->beginTransaction();
+        try{
+            $periodo =(new PeriodoProgramacion())->saveData($request);
+            //return new TurnoResource($turno);
+            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+            DB::connection('sis_rrhh')->commit();
+            return new PeriodoProgramacionResource($periodo);
+        }catch(\Exception $e){
+            DB::connection('sis_rrhh')->rollBack();
+            return response()->json($e->getMessage(),500);
+        }
     }
 
     /**
@@ -66,9 +78,19 @@ class PeriodoProgramacionController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, PeriodoProgramacion $periodo)
     {
-        //
+        DB::connection('sis_rrhh')->beginTransaction();
+        try{
+            $periodo->saveData($request);
+           // return new TurnoResource($turno);
+            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+            DB::connection('sis_rrhh')->commit();
+            return new PeriodoProgramacionResource($periodo);
+        }catch(\Exception $e){
+            DB::connection('sis_rrhh')->rollBack();
+            return response()->json($e->getMessage(),500);
+        }
     }
 
     /**
@@ -76,8 +98,19 @@ class PeriodoProgramacionController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy($id)
+    public function destroy(PeriodoProgramacion $periodo)
     {
-        //
+        DB::connection('sis_rrhh')->beginTransaction();
+        try {
+            $deleted = $periodo->deleteData();
+            //auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
+            // return response()->json([ 'deleted' => $deleted ]);
+            DB::connection('sis_rrhh')->commit();
+            return response()->json([ 'deleted' => $deleted ]);
+        } catch (\Exception $e) {
+            DB::connection('sis_rrhh')->rollBack();
+
+            return response()->json($e->getMessage(), 500);
+        }
     }
 }

@@ -20,7 +20,9 @@ class PeriodoProgramacionResource extends JsonResource
             'Mes'=> $this->Mes,
             'FechaInicio'=>  $this->FechaInicio,
             'FechaCierre'=>  $this->FechaCierre,
-            'Abierto'=>  $this->Abierto,              
+            'Abierto'=>  $this->Abierto,    
+            
+            'AnioMes'=>$this->AnioMes,
         ];
     }
 }

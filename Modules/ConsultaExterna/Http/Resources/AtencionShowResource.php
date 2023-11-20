@@ -81,6 +81,7 @@ class AtencionShowResource extends JsonResource
 
             // RELACIONES
             'TipoServicio' => $this->TipoServicio->Descripcion,
+            'TipoServicioAbreviatura' => $this->TipoServicio->Abreviatura,
             'Origen' => $this->origen->Descripcion,
             'ServicioIngreso' => $this->ServicioIngreso->Nombre,
             'MedicoIngreso' => needle($this->medicoIngreso->empleado)->ApellidosNombres,

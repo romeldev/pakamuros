@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::prefix('programacion')->group(function() {
-    Route::get('/', 'ProgramacionController@index');
+    Route::get('/', 'ProgramacionAsistencialController@index');
 
     Route::apiResource('turnos','TurnoController');
     Route::apiResource('periodos','PeriodoProgramacionController');

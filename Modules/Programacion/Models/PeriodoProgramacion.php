@@ -15,7 +15,7 @@ class PeriodoProgramacion extends ModelSISRRHH
         'Mes',
         'FechaInicio',
         'FechaCierre',
-        'Abierto'
+        'Abierto',
     ];
     protected $casts = [
         'IdPeriodoProgramacion' => 'integer',
@@ -23,15 +23,22 @@ class PeriodoProgramacion extends ModelSISRRHH
         'FechaCierre' => 'datetime',
     ];
 
-    public function saveData($request){        
-        $this->Periodo=$request->Periodo;
-        $this->Mes=$request->Mes;
-        $this->FechaInicio=$request->FechaInicio;
+    public function saveData($request){   
+        if($this->IdPeriodoProgramacion==null){
+            $this->FechaInicio=now();
+        }
+        
+        $this->Periodo=explode('-', $request->AnioMes)[0];
+        $this->Mes=explode('-', $request->AnioMes)[1];        
         $this->FechaCierre=$request->FechaCierre;
         $this->Abierto=$request->Abierto;                     
         $this->save();   
         return $this;
     } 
+    public function getAnioMesAttribute()
+    {
+        return $this->Periodo.'-'.$this->Mes;
+    }
     public function deleteData(){
         return $this->delete();
     }  
