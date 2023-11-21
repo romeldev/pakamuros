@@ -131,6 +131,7 @@ export default {
         }
     },
     created() {
+
         if (this.perPage) {
             this.pagination.per_page = this.perPage;
         }
