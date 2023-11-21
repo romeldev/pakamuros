@@ -57,8 +57,7 @@
                             {{ item.Atencion?.Paciente }}
                         </template>
                         <template #IdMedico="{ item }">
-                            <v-select class="rm-inputline" v-model="item.IdMedico" dense hide-details readonly type="number"
-                                :items="medicos"></v-select>
+                            {{ searchMedico(item.IdMedico) }}
                         </template>
                         <template #actions="{ item }">
                             <v-btn @click="selected(item)" x-small icon outlined color="primary">
@@ -123,6 +122,9 @@ export default {
         closeEvent() {
             this.clear();
             this.$emit("click:close");
+        },
+        searchMedico(IdMedico) {
+            return this.medicos.find(x => x.IdMedico == IdMedico)?.text || "";
         },
         clear() {
             this.form.reset();
