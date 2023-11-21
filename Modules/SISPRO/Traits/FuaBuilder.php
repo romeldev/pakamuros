@@ -13,6 +13,7 @@ use Modules\SISPRO\Models\FuaMedicamento;
 use Modules\SISPRO\Models\FuaProcedimiento;
 use Modules\SISPRO\Models\FuaResponsable;
 use Modules\SISPRO\Models\FuaSmi;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\SISPRO\Models\Maestra\Cpms;
 use Modules\SISPRO\Models\Maestra\Cpt;
 use Modules\SISPRO\Models\Maestra\Diagnostico;
@@ -75,7 +76,7 @@ trait FuaBuilder
         $this->IdEdad = $this->Atencion->IdTipoEdad;
         $this->Edad = $this->Atencion->Edad;
         $this->IdCondicionMaterna = $this->Atencion->IdCondicionMaternaSis;
-        $this->FechaParto = null;
+        $this->FechaParto = $this->Atencion->idCondicionMaterna==CondicionMaterna::GESTANTE? $this->Atencion->GestantePeriodo->Fpp->format('Y-m-d'): null;
         $this->FechaNacimiento = $this->Atencion->Paciente->FechaNacimiento->format('Y-m-d');
         $this->FechaFallecimiento = null;
         $this->AfiliacionDisa = $this->Atencion->DatosAdicionales->sisFiliacion->AfiliacionDisa;
@@ -394,6 +395,24 @@ trait FuaBuilder
                 $data[] = [
                     'Codigo' => '301',
                     'Resultado' => $this->Atencion->TriajeCe->TriajePresion
+                ];
+            }
+
+
+            //DATOS DEL CONTROL GESTANTE
+            if( $this->Atencion->GestanteControl->IdControl){
+                $control = $this->Atencion->GestanteControl;
+                $data[] = [
+                    'Codigo' => '300', //CPN N°
+                    'Resultado' => strval(3)
+                ];
+                $data[] = [
+                    'Codigo' => '005', // EDAD GEST
+                    'Resultado' => strval($control->EgSem)
+                ];
+                $data[] = [
+                    'Codigo' => '010', // ALTURA UTERINA
+                    'Resultado' => strval($control->AlturaUterina)
                 ];
             }
 

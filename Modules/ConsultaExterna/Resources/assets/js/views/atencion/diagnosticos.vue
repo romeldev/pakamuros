@@ -5,13 +5,14 @@
             :IdAtencion="atencion.IdAtencion"
             :IdClasificacionDx="1"
             :items="diagnosticos"
+            :IdPrograma="IdPrograma"
         />
     </div>
 </template>
 
 <script>
 
-import { mapState } from 'vuex'
+import { mapState, mapGetters } from 'vuex'
 import Diagnosticos from '../../components/Diagnostico2/Index.vue'
 
 export default {
@@ -23,6 +24,11 @@ export default {
         ...mapState({
             atencion: (state) => state.externa.atencion.atencion,
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
+            diagnosticos: (state) => state.externa.atencion.diagnosticos,
+        }),
+
+        ...mapGetters({
+            IdPrograma: 'externa/atencion/IdPrograma',
         }),
 
         readonly() {

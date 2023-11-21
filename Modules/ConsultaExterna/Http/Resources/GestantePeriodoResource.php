@@ -22,9 +22,22 @@ class GestantePeriodoResource extends JsonResource
             'IdAtencionApertura' => $this->IdAtencionApertura,
             'IdAtencionCierre' => $this->IdAtencionCierre,
             'IdPaciente' => $this->IdPaciente,
-
-            'Entrevista' => new GestanteEntrevistaResource($this->Entrevista),
-            'Controles' => GestanteControlResource::collection($this->Controles->sortByDesc('FechaHoraControl')),
+ 
+            // entrevista
+            'Fur' => $this->Fur,
+            'FechaEcografia' => $this->FechaEcografia,
+            'CalculoEg' => $this->CalculoEg,
+            'EgSem' => $this->EgSem,
+            'EgDia' => $this->EgDia,
+            'CalculoFpp' => $this->CalculoFpp,
+            'Fpp' => $this->Fpp,
+            'EsEmbarazoGemelar' => $this->EsEmbarazoGemelar,
+            'EmbarazoGemelarCant' => $this->EmbarazoGemelarCant,
+            'PesoPreGestacional' => $this->PesoPreGestacional,
+            'NroPartos' => $this->NroPartos,
+            'NroPartosPretermino' => $this->NroPartosPretermino,
+            'NroAbortos' => $this->NroAbortos,
+            'NroHijosVivos' => $this->NroHijosVivos,
         ];
     }
 }

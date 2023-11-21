@@ -5,6 +5,7 @@
             :IdAtencion="IdAtencion"
             :IdClasificacionDx="IdClasificacionDx"
             :SubClasificacionesDx="SubClasificacionesDx"
+            :IdPrograma="IdPrograma"
         />
         <ResourceList ref="resourceList"
             :readonly="readonly"
@@ -29,6 +30,7 @@ export default {
         IdAtencion: { type: Number },
         IdClasificacionDx: { type: Number },
         items: { type: Array, default: () => [] },
+        IdPrograma: { type: Number },
     },
 
     components: {

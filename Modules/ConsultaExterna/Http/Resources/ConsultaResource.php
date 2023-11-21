@@ -47,8 +47,9 @@ class ConsultaResource extends JsonResource
 
             'IdPeriodoGestante' => $this->IdPeriodoGestante,
             'IdCondicionMaterna' => $this->idCondicionMaterna,
-            'FechaProbableParto' => $this->FechaProbableParto? $this->FechaProbableParto->format('Y-m-d') : null,
-            'FechaParto' => $this->FechaParto? $this->FechaParto->format('Y-m-d') : null,
+
+            'IdControlGestante' => $this->GestanteControl->IdControl,
+            'EsControlGestante' => $this->GestanteControl->IdControl? true: false,
         ];
     }
 

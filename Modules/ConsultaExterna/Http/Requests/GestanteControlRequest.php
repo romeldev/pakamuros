@@ -21,18 +21,23 @@ class GestanteControlRequest extends FormRequest
      */
     public function rules()
     {
+        $id = ($model = $this->route('gestanteControl'))? $model->IdControl: 'NULL';
+
         $rules = [
-            'IdControl' => 'required|integer',
+            'IdPeriodo' => 'required|integer',
             'IdAtencion' => 'required|integer',
+            'Numero' => "required|integer|unique:gestante_controles,Numero,{$id},IdControl,IdPeriodo,{$this->IdPeriodo}",
             'FechaHoraControl' => 'required|date',
-            'EdadGestacional' => 'required|digits_between:1,42',
+            'EgSem' => 'required|integer|digits_between:1,42',
+            // 'EgDia' => 'nullable|digits_between:0,7',
             'PesoMadre' => 'required|numeric|gt:0',
             'Temperatura' => 'required|numeric|gt:0',
             'PresionArterial' => 'required|string',
             'PulsoMaterno' => 'required|integer|gt:0',
-            'AlturaUterina' => 'required|numeric|gt:0',
+            'AlturaUterina' => 'nullable|numeric|gt:0',
 
             'FechaCita' => 'nullable|date',
+            'AlturaUterina' => 'nullable|numeric|gt:0',
         ];
 
         return $rules;

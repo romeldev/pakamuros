@@ -30,13 +30,12 @@ class ConsultaRequest extends FormRequest
             'IdCondicionMaterna' => 'nullable|integer',
         ];
 
-        if($this->IdCondicionMaterna==CondicionMaterna::GESTANTE) {
-            $rules['FechaProbableParto'] = 'required|date';
-        }
-
-        if($this->IdCondicionMaterna==CondicionMaterna::PUERPERA) {
-            $rules['FechaProbable'] = 'required|date';
-        }
+        // if($this->IdCondicionMaterna==CondicionMaterna::GESTANTE) {
+        //     $rules['FechaProbableParto'] = 'required|date';
+        // }
+        // if($this->IdCondicionMaterna==CondicionMaterna::PUERPERA) {
+        //     $rules['FechaProbable'] = 'required|date';
+        // }
         
 
         return $rules;

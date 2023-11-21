@@ -15,10 +15,12 @@ class CreateGestanteControlesTable extends Migration
     {
         Schema::create('gestante_controles', function (Blueprint $table) {
             $table->id('IdControl');
+            $table->integer('Numero');
             $table->foreignId('IdPeriodo')->constrained('gestante_periodos', 'IdPeriodo')->onUpdate('cascade')->onDelete('cascade');
             $table->foreignId('IdAtencion')->nullable();
             $table->datetime('FechaHoraControl');
-            $table->string('EdadGestacional')->nullable();
+            $table->integer('EgSem')->nullable();
+            $table->integer('EgDia')->nullable();
             $table->string('PesoMadre')->nullable();
             $table->string('Temperatura')->nullable();
             $table->string('PresionArterial')->nullable();

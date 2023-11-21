@@ -4,7 +4,7 @@ namespace Modules\ConsultaExterna\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class AtencionMaternaRequest extends FormRequest
+class GestantePeriodoRequest extends FormRequest
 {
     /**
      * Determina si el usuario tiene autorización
@@ -22,10 +22,16 @@ class AtencionMaternaRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'IdAtencion' => 'required|integer',
-            'FppCalculo' => 'required|in:eco,fum',
-            'Fur' => 'nullable|date',
-            'FechaParto' => 'required|date',
+            // 'IdAtencion' => 'required|integer',
+            
+            'CalculoEg' => 'required',
+            'CalculoFpp' => 'required',
+
+            'EgSem' => 'required|integer|gte:0',
+            'EgDia' => 'required|integer|gte:0',
+
+            'Fpp' => 'required|date',
+
             'PesoPreGestacional' => 'required|numeric|gt:0',
 
             'NroPartos' => 'nullable|integer',
@@ -34,10 +40,13 @@ class AtencionMaternaRequest extends FormRequest
             'NroHijosVivos' => 'nullable|integer',
         ];
 
-        if ($this->TieneEcografia) {
-            $rules['FechaEcografica'] = 'required|date';
-            $rules['EcoCantSemanas'] = 'required|integer';
-            $rules['EcoCantDias'] = 'required|integer';
+
+        if(!$this->Fur) {
+            $rules['FechaEcografia'] = 'required|date';
+        }
+
+        if(!$this->FechaEcografia) {
+            $rules['Fur'] = 'required|date';
         }
 
         if ($this->EmbarazoGemelar) {

@@ -20,6 +20,22 @@ class CreateGestantePeriodosTable extends Migration
             $table->foreignId('IdAtencionApertura');
             $table->foreignId('IdAtencionCierre')->nullable();
             $table->foreignId('IdPaciente')->nullable();
+
+            // entrevista
+            $table->datetime('Fur')->nullable();
+            $table->datetime('FechaEcografia')->nullable();
+            $table->string('CalculoEg')->nullable();
+            $table->integer('EgSem')->nullable();
+            $table->integer('EgDia')->nullable();
+            $table->string('CalculoFpp')->nullable();
+            $table->datetime('Fpp')->nullable();
+            $table->boolean('EsEmbarazoGemelar')->default(false);
+            $table->integer('EmbarazoGemelarCant')->nullable();
+            $table->string('PesoPreGestacional')->nullable();
+            $table->integer('NroPartos')->nullable();
+            $table->integer('NroPartosPretermino')->nullable();
+            $table->integer('NroAbortos')->nullable();
+            $table->integer('NroHijosVivos')->nullable();
         });
     }
 

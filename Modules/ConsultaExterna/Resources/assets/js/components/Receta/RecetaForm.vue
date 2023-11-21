@@ -14,6 +14,7 @@
                     title="Farmacia"
                     v-if="readonly==false"
                     ref="BuscadorServMed"
+                    :IdPrograma="IdPrograma"
                 />
 
                 <SelectorPaqueteFarmacia class="ml-3"
@@ -309,6 +310,7 @@ export default {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdFarmacia: { type: Number },
+        IdPrograma: { type: Number },
     },
 
     components: {

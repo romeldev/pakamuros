@@ -6,6 +6,8 @@
             <v-icon v-if="status==this.valueNull">mdi-checkbox-blank-outline</v-icon>
             {{label}}
             <!-- {{label}} {{ status}} -->
+
+            va: {{ value }}
         </label>
     </div>
 </template>
@@ -44,6 +46,7 @@ export default {
         value: {
             immediate: true,
             handler: function (val) {
+                console.log('watch value', val)
                 if(val!==this.valueNull && val!==this.valueTrue && val!==this.valueFalse) {
                     this.status = this.valueNull
                     this.$emit('input', this.status)

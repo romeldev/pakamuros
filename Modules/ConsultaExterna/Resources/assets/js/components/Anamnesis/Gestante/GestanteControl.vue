@@ -1,27 +1,57 @@
 <template>
-
-    <v-row>
+    <v-row no-gutters>
         <v-col cols="12" sm="3" md="2">
-            <v-tabs vertical v-model="tab">
-                <v-tab v-for="(item, key) in controles" :key="key">
-                    <v-icon left>mdi-calendar</v-icon>
-                    {{ $moment(item.FechaHoraControl).format('DD/MM/YYYY hh:mm') }}
-                </v-tab>
-            </v-tabs>
+            <v-list dense class="py-0">
+                <v-list-item-group
+                    v-model="tab"
+                    active-class="border-item-group-materno"
+                    color="cyan"
+                    :mandatory="tabMandatory"
+                >
+                    <v-list-item
+                        v-for="(control, i) in controles"
+                        :key="`menu-${i}`"
+                    >
+                        <v-list-item-content>
+                            <v-list-item-title>
+                                Control #{{ control.Numero }}
+
+                                <v-chip x-small outlined
+                                    color="error"
+                                    class="ml-3"
+                                    v-if="control.IdControl == consulta.IdControlGestante"
+                                >actual</v-chip>
+
+                            </v-list-item-title>
+                            <v-list-item-subtitle>{{ $moment(control.FechaHoraControl).format('DD/MM/YYYY') }}</v-list-item-subtitle>
+                        </v-list-item-content>
+                    </v-list-item>
+                </v-list-item-group>
+            </v-list>
         </v-col>
         <v-col cols="12" sm="9" md="10">
-            <v-card outlined>
+            <v-card outlined tile>
                 <v-card-subtitle class="d-flex py-2">
                     <v-icon left>{{ icon }}</v-icon>
                     <b class="mt-1">{{ title }}</b>
                     <LeyendaControl />
-
                     <v-spacer></v-spacer>
-                    <v-btn class="primary" small @click="onSubmit()"> Guardar </v-btn>
+                    <!-- <v-btn class="primary" small @click="onSubmit()"> Guardar </v-btn> -->
                 </v-card-subtitle>
                 <v-card-text>
                     <!-- bloque 1 -->
                     <v-row>
+                        <!-- Numero -->
+                        <v-col cols="12" sm="6" md="3">
+                            <v-text-field dense outlined
+                                label="N° CPN"
+                                v-model="form.Numero"
+                                hide-details="auto"
+                                :error="form.errors.has('Numero')"
+                                :error-messages="form.errors.get('Numero')"
+                                :readonly="readonly"
+                            ></v-text-field>
+                        </v-col>
                         <!-- FechaHoraControl -->
                         <v-col cols="12" sm="6" md="3">
                             <v-text-field dense outlined
@@ -34,17 +64,27 @@
                                 :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-                        <!-- EdadGestacional -->
+                        <!-- EgSem -->
                         <v-col cols="12" sm="6" md="3">
-                            <v-select dense outlined
-                                :items="Array.from({ length: 42 }, (_, index) => index + 1)"
-                                label="Edad Gestacional"
-                                v-model="form.EdadGestacional"
+                            <v-text-field dense outlined
+                                label="EG (sem.)"
+                                v-model="form.EgSem"
                                 hide-details="auto"
-                                :error="form.errors.has('EdadGestacional')"
-                                :error-messages="form.errors.get('EdadGestacional')"
+                                :error="form.errors.has('EgSem')"
+                                :error-messages="form.errors.get('EgSem')"
                                 :readonly="readonly"
-                            ></v-select>
+                            ></v-text-field>
+                        </v-col>
+                        <!-- EgSem -->
+                        <v-col cols="12" sm="6" md="3">
+                            <v-text-field dense outlined
+                                label="EG (dias)"
+                                v-model="form.EgDia"
+                                hide-details="auto"
+                                :error="form.errors.has('EgDia')"
+                                :error-messages="form.errors.get('EgDia')"
+                                :readonly="readonly"
+                            ></v-text-field>
                         </v-col>
                     </v-row>
                     <!-- bloque 2 -->
@@ -384,6 +424,13 @@ export default {
     components: {
         LeyendaControl
     },
+
+    props: {
+        menuTab: {
+            type: undefined,
+        }
+    },
+
     data() {
         return {
             tab: null,
@@ -395,8 +442,10 @@ export default {
                 IdControl: null,
                 IdPeriodo: null,
                 IdAtencion: null,
+                Numero: null,
                 FechaHoraControl: null,
-                EdadGestacional: null,
+                EgSem: null,
+                EgDia: null,
 
                 PesoMadre: null,
                 Temperatura: null,
@@ -434,32 +483,46 @@ export default {
             }),
 
 
+            tabMandatory: true,
         }
     },
 
+    mounted() {
+        this.selectInitControl()
+    },
+
     watch: {
-        tabControl: {
+        tab: {
             immediate: true,
             deep: true,
             handler(value) {
-                if(value){
-                    const data = JSON.parse(JSON.stringify(value))
+                if(value!==null && value!==undefined){
+                    const data = JSON.parse(JSON.stringify(this.controles[value]))
                     data.FechaHoraControl = data.FechaHoraControl? this.$moment(data.FechaHoraControl).format('YYYY-MM-DD\THH:mm'): null
                     data.FechaCita = data.FechaCita? this.$moment(data.FechaCita).format('YYYY-MM-DD'): null
                     this.form.fill(data)
+                }else{
+                    this.form.reset()
+                    this.form.clear()
                 }
+            }
+        },
+
+        controlesLoaded: {
+            inmediate: true,
+            handler(value) {
+                this.selectInitControl()
             }
         }
     },
 
     computed: {
         ...mapState({
-            periodo: state => state.externa.atencion.periodoGestante,
+            periodo: state => state.externa.atencion.gestantePeriodo,
+            controles: state => state.externa.atencion.gestanteControles,
+            controlesLoaded: state => state.externa.atencion.gestanteControlesLoaded,
+            consulta: state => state.externa.atencion.consulta,
         }),
-
-        controles() {
-            return this.periodo.Controles || [];
-        },
 
         tabControl() {
             return this.controles[this.tab] || null
@@ -467,10 +530,17 @@ export default {
 
         readonly(){
             return false
-        },  
+        },
     },
 
     methods: {
+        selectInitControl() {
+            if(this.controlesLoaded===true) {
+                const index = this.controles.findIndex(control => control.IdControl == this.consulta.IdControlGestante)
+                this.tab = index >= 0? index: null
+            }
+        },
+
         async onSubmit() {
             try {
                 this.saving = true
@@ -489,5 +559,7 @@ export default {
 </script>
 
 <style>
-
+    .border-item-group-materno {
+        border: 2px dashed orange;
+    }
 </style>

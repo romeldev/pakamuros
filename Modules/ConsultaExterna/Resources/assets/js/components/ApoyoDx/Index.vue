@@ -20,6 +20,7 @@
             @submited="$refs.ResourceList.updateItem($event)"
             :atencion="atencion"
             :diagnosticos="diagnosticos"
+            :IdPrograma="IdPrograma"
         />
     </div>
 </template>
@@ -42,6 +43,7 @@ export default {
 
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
+        IdPrograma: { type: Number },
     },
 
     components: {

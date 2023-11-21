@@ -30,10 +30,10 @@
                         <v-col cols="12" sm="4">
                             <v-text-field dense outlined
                                 label="P.A(mmHg)"
-                                v-model="form.Smis.Actividad_901301"
+                                v-model="form.Smis.Actividad_301"
                                 hide-details="auto"
-                                :error="form.errors.has('Smis.Actividad_901301')"
-                                :error-messages="form.errors.get('Smis.Actividad_901301')"
+                                :error="form.errors.has('Smis.Actividad_301')"
+                                :error-messages="form.errors.get('Smis.Actividad_301')"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -51,7 +51,7 @@
                         </v-col>
                         <v-col cols="12" sm="4">
                             <v-text-field dense outlined
-                                label="Edad Gest(Sem)"
+                                label="EG (Sem.)"
                                 v-model="form.Smis.Actividad_005"
                                 hide-details="auto"
                                 :error="form.errors.has('Smis.Actividad_005')"
@@ -69,10 +69,10 @@
                         </v-col>
 
                         <v-col cols="12" sm="6">
-                            <v-checkbox3
+                            <v-checkbox2
                                 label="Parto Vertical"
                                 v-model="form.Smis.Actividad_408"
-                            ></v-checkbox3>
+                            ></v-checkbox2>
                         </v-col>
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
@@ -97,13 +97,10 @@
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <v-text-field dense outlined
+                            <v-checkbox2 true-value="1" false-value="0"
                                 label="Corte Tardio Cordón (2-3 min)"
                                 v-model="form.Smis.Actividad_409"
-                                hide-details="auto"
-                                :error="form.errors.has('Smis.Actividad_409')"
-                                :error-messages="form.errors.get('Smis.Actividad_409')"
-                            ></v-text-field>
+                            ></v-checkbox2>
                         </v-col>
 
                         <v-col cols="12" sm="6">
@@ -148,62 +145,68 @@
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <v-checkbox3
+                            <v-checkbox2 true-value="1" false-value="0"
                                 label="RN Prematuro"
                                 v-model="form.Smis.Actividad_019"
-                            ></v-checkbox3>
+                            ></v-checkbox2>
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <v-checkbox3
+                            <v-checkbox2 true-value="1" false-value="0"
                                 label="EEDP/TEPSI"
                                 v-model="form.Smis.Actividad_312"
-                            ></v-checkbox3>
+                            ></v-checkbox2>
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <v-checkbox3
+                            <v-checkbox2 true-value="1" false-value="0"
                                 label="Bajo peso al nacer"
                                 v-model="form.Smis.Actividad_020"
-                            ></v-checkbox3>
+                            ></v-checkbox2>
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <v-checkbox3
+                            <v-checkbox2 true-value="1" false-value="0"
                                 label="Consej. Nutricional"
                                 v-model="form.Smis.Actividad_307"
-                            ></v-checkbox3>
+                            ></v-checkbox2>
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <v-checkbox3
+                            <v-checkbox2 true-value="1" false-value="0"
                                 label="Secuela al nacer"
                                 v-model="form.Smis.Actividad_021"
-                            ></v-checkbox3>
+                            ></v-checkbox2>
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <v-checkbox3
+                            <v-checkbox2 true-value="1" false-value="0"
                                 label="Consej. Integral"
                                 v-model="form.Smis.Actividad_013"
-                            ></v-checkbox3>
+                            ></v-checkbox2>
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <v-checkbox3
+                            <v-text-field dense outlined
                                 label="N° Fam.Gest/Puerp"
                                 v-model="form.Smis.Actividad_404"
-                            ></v-checkbox3>
+                                hide-details="auto"
+                                :error="form.errors.has('Smis.Actividad_404')"
+                                :error-messages="form.errors.get('Smis.Actividad_404')"
+                            ></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <v-checkbox3
+                            <v-text-field dense outlined
                                 label="IMC(Kg/m2)"
                                 v-model="form.Smis.Actividad_014"
-                            ></v-checkbox3>
+                                hide-details="auto"
+                                :error="form.errors.has('Smis.Actividad_014')"
+                                :error-messages="form.errors.get('Smis.Actividad_014')"
+                            ></v-text-field>
                         </v-col>
                     </v-row>
 
                     <b class="d-flex my-2">Jove y adulto</b>
                     <v-row>
                         <v-col cols="12">
-                            <v-checkbox3
+                            <v-checkbox2 true-value="1" false-value="0"
                                 label="Evaluacion integral"
                                 v-model="form.Smis.Actividad_401"
-                            ></v-checkbox3>
+                            ></v-checkbox2>
                         </v-col>
                     </v-row>
 

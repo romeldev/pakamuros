@@ -31,7 +31,7 @@
                                 ></v-select>
                             </v-col>
 
-                            <v-col cols="12" sm="4">
+                            <!-- <v-col cols="12" sm="4">
                                 <v-text-field dense outlined v-if="form.IdCondicionMaterna === 1"
                                     type="date"
                                     label="Fecha probable de parto"
@@ -48,53 +48,17 @@
                                     :error="form.errors.has('FechaParto')"
                                     :error-messages="form.errors.get('FechaParto')"
                                 ></v-text-field>
-                            </v-col>
+                            </v-col> -->
 
-                            <!-- <v-col cols="12" sm="4">
-                                <v-checkbox dense class="mx-3"
-                                    label="Paciente Gestante"
-                                    v-model="PacienteEsGestante"
-                                    hide-details="auto"
-                                    :error="form.errors.has('PacienteEsGestante')"
-                                    :error-messages="form.errors.get('PacienteEsGestante')"
-                                    disabled
-                                ></v-checkbox>
-                            </v-col>
                             <v-col cols="12" sm="4">
-                                <v-checkbox dense class="mx-3"
-                                    :label="`Control Gestante ${form.IdControlGestante? 'ID: '+form.IdControlGestante: ''}`"
+                                <v-checkbox dense outlined
+                                    :label="`Control Gestante (ID: ${form.IdControlGestante||''})`"
                                     v-model="form.EsControlGestante"
                                     hide-details="auto"
                                     :error="form.errors.has('EsControlGestante')"
                                     :error-messages="form.errors.get('EsControlGestante')"
-                                    :readonly="readonly"
                                 ></v-checkbox>
                             </v-col>
-                            <v-col cols="12" sm="4">
-                                <v-text-field dense outlined
-                                    label="IdPeriodoGestante"
-                                    v-model="form.IdPeriodoGestante"
-                                    hide-details="auto"
-                                    :error="form.errors.has('IdPeriodoGestante')"
-                                    :error-messages="form.errors.get('IdPeriodoGestante')"
-                                    :readonly="readonly"
-                                >
-                                    <template #append-outer>
-                                        <v-icon small @click="onDeletePeriodoMaterno()">mdi-delete</v-icon>
-                                    </template>
-                                </v-text-field>
-                            </v-col> -->
-
-                            <!-- <pre>
-                                {{
-                                    {
-                                        PacienteEsGestante: PacienteEsGestante,
-                                        IdPeriodoGestante: form.IdPeriodoGestante,
-                                        IdControlGestante: form.IdControlGestante,
-                                        EsControlGestante: form.EsControlGestante,
-                                    }
-                                }}
-                            </pre> -->
                         </v-row>
                     </v-card-text>
                 </v-card>
@@ -173,8 +137,11 @@ export default {
                 
                 IdPeriodoGestante: null,
                 IdCondicionMaterna: null, // 0: No gestante, 1: Gestante, 2: Puerpera
-                FechaProbableParto: null,
-                FechaParto: null,
+                // FechaProbableParto: null,
+                // FechaParto: null,
+
+                EsControlGestante: null,
+                IdControlGestante: null,
             }),
 
             formData: null,
@@ -245,8 +212,12 @@ export default {
 
                         IdPeriodoGestante: value.IdPeriodoGestante,
                         IdCondicionMaterna: value.IdCondicionMaterna,
-                        FechaProbableParto: value.FechaProbableParto,
-                        FechaParto: value.FechaParto,
+                        // FechaProbableParto: value.FechaProbableParto,
+                        // FechaParto: value.FechaParto,
+
+
+                        EsControlGestante: value.EsControlGestante,
+                        IdControlGestante: value.IdControlGestante,
                     }
                     this.form.fill( JSON.parse(JSON.stringify(this.formData)) )
                 }

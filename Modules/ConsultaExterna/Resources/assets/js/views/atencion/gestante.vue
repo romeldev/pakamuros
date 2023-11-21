@@ -11,7 +11,7 @@
                 General
             </v-tab>
 
-            <v-tab href="#tab-control">
+            <v-tab href="#tab-control" v-if="consulta.EsControlGestante">
                 Control
             </v-tab>
         </v-tabs>
@@ -20,7 +20,7 @@
             <v-tab-item value="tab-general">
                 <v-row class="mt-1">
                     <v-col cols="12" md="6">
-                        <GestanteEntrevista />
+                        <GestantePeriodo />
                     </v-col>
                     <v-col cols="12" md="6">
                         <v-row>
@@ -35,8 +35,8 @@
                     
                 </v-row>
             </v-tab-item>
-            <v-tab-item value="tab-control">
-                <GestanteControl />
+            <v-tab-item value="tab-control" v-if="consulta.EsControlGestante">
+                <GestanteControl :menuTab="tab" />
             </v-tab-item>
         </v-tabs-items>
     </v-card>
@@ -45,7 +45,7 @@
 
 <script>
 import GestanteControl from '../../components/Anamnesis/Gestante/GestanteControl.vue'
-import GestanteEntrevista from '../../components/Anamnesis/Gestante/GestanteEntrevista.vue'
+import GestantePeriodo from '../../components/Anamnesis/Gestante/GestantePeriodo.vue'
 import GraficoAlturaUterina from '../../components/Anamnesis/Gestante/GraficoAlturaUterina.vue'
 import GraficoIncrementoPeso from '../../components/Anamnesis/Gestante/GraficoIncrementoPeso.vue'
 
@@ -54,7 +54,7 @@ import { mapState } from 'vuex';
 export default {
     components: {
         GestanteControl,
-        GestanteEntrevista,
+        GestantePeriodo,
         GraficoAlturaUterina,
         GraficoIncrementoPeso,
     },
@@ -67,7 +67,7 @@ export default {
     },
 
     async mounted() {
-        await this.$store.dispatch('externa/atencion/getPeriodoGestante')
+        await this.$store.dispatch('externa/atencion/getGestantePeriodo')
     },
 
     computed: {
@@ -76,7 +76,7 @@ export default {
 
             for (let i = 0; i < this.semanas.length; i++) {
                 let semana = this.semanas[i];
-                let control = this.controles.find(c => c.EdadGestacional === semana);
+                let control = this.controles.find(c => c.EgSem === semana);
                 let altura = control ? control.AlturaUterina : null;
                 data.push(altura);
             }
@@ -102,7 +102,7 @@ export default {
 
             for (let i = 0; i < this.semanas.length; i++) {
                 let semana = this.semanas[i];
-                let control = this.controles.find(c => c.EdadGestacional === semana);
+                let control = this.controles.find(c => c.EgSem === semana);
                 let peso = control ? (control.PesoMadre ||null) : null;
                 pesos.push(peso);
             }
@@ -139,12 +139,10 @@ export default {
         },
 
         ...mapState({
-            periodo: state => state.externa.atencion.periodoGestante,
+            periodo: state => state.externa.atencion.gestantePeriodo,
+            controles: state => state.externa.atencion.gestanteControles || [],
+            consulta: state => state.externa.atencion.consulta,
         }),
-
-        controles() {
-            return this.periodo.Controles || [];
-        },
     },
 }
 </script>

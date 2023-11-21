@@ -155,24 +155,8 @@ class FuaShowResource extends JsonResource
             ],
 
 
-            'Smis' => $this->FuaSmis,
+            // 'Smis' => $this->FuaSmis,
+            'Smis' => $this->FuaSmisForm,
         ];
-    }
-
-    public function buidlSmiVariables($items)
-    {
-        $variables = [];
-        foreach($items as $item){
-            if($item->Codigo=='901' || $item->Codigo=='301'){
-                $item901 = $items->firstWhere('Codigo', '901');
-                $item301 = $items->firstWhere('Codigo', '301');
-                $variables['Actividad_901301'] = $item901->Resultado.'/'.$item301->Resultado;
-
-            }else{
-                $variables['Actividad_'.$item->Codigo] = $item->Resultado;
-            }
-        }
-
-        return $variables;
     }
 }

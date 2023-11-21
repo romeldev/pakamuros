@@ -11,6 +11,7 @@
                     :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                     @click:row="handleBuscar"
                     v-if="readonly==false"
+                    :IdPrograma="IdPrograma"
                 />
 
                 <SelectorPaqueteFarmacia class="ml-3"
@@ -153,6 +154,7 @@ export default {
     props: {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
+        IdPrograma: { type: Number },
     },
 
     components: {

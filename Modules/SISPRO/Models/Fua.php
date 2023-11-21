@@ -158,6 +158,18 @@ class Fua extends ModelSISPRO {
         'IdDigitador' => 'integer',
     ];
 
+    public function getFuaSmisFormAttribute()
+    {
+        $data = [];
+
+        foreach($this->FuaSmis as $key => $smi)
+        {
+            $data['Actividad_'.$smi->Codigo] = $smi->Resultado;
+        }
+
+        return (object) $data;
+    }
+
     public function getPeriodoAttribute()
     {
         return $this->Anio . $this->Mes;
@@ -510,6 +522,23 @@ class Fua extends ModelSISPRO {
     }
 
     public function saveFuaSmis($data)
+    {
+        $detalles = collect([]);
+
+        foreach($data as $key => $value)
+        {
+            if(trim($value)==="") continue;
+            $detalles->push(new FuaSmi([
+                'Codigo' => explode('_', $key)[1]?? null,
+                'Resultado' => $value,
+            ]));
+        }
+
+        $this->FuaSmis()->delete();
+        $this->FuaSmis()->saveMany($detalles);
+    }
+
+    public function saveFuaSmisOld($data)
     {
         $detalles = collect($data)->map(function($row){
             return new FuaSmi($row);

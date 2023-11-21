@@ -2,12 +2,14 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Common\Http\Resources\Select\DiagnosticoResource;
 use Modules\Common\Http\Resources\Select\EstablecimientoNoMinsaResource;
 use Modules\Common\Http\Resources\Select\EstablecimientoResource;
 use Modules\Common\Http\Resources\Select\ProcedimientosResource;
@@ -83,5 +85,19 @@ class SelectController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
 
         return ProcedimientosResource::collection($data);
+    }
+
+
+    public function diagnosticos(Request $request)
+    {
+        $data = Diagnostico::query()
+            ->when($request->firstBy && $request->firstText, function($q) use($request) {
+                return $q->where('CodigoCIE10', $request->firstText);
+            }, function($q) use ($request) {
+                return $q->where('Descripcion', 'like', "%{$request->search}%");
+            })
+            ->paginate(10);
+
+        return DiagnosticoResource::collection($data);
     }
 }

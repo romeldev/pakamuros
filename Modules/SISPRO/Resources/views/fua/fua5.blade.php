@@ -1,17 +1,25 @@
 @php
     $triaje = $fua->Atencion->AtencionCe;
 
-    $presion = $triaje->TriajePresion;
-    $peso = $triaje->TriajePeso;
-    $talla = $triaje->TriajeTalla;
-    $imc = $triaje->Imc;
+    $smis = $fua->FuaSmis;
 
-    // dd([
-    //     'presion' => $presion,
-    //     'peso' => $peso,
-    //     'talla' => $talla,
-    //     'imc' => $imc,
-    // ]);
+    $smiVal = function($codigo) use ($smis) {
+        $smi = $smis->firstWhere('Codigo', $codigo);
+        return $smi ? $smi->Resultado : '';
+    };
+
+
+    $peso = $smiVal('003');
+    $talla = $smiVal('004');
+    $presion = $smiVal('301');
+    $imc = null;
+    if($peso && $talla) {
+        $imc = number_format($peso / (($talla / 100) ** 2), 2);
+    }
+
+    $nroCpn = $smiVal('300');
+    $edadGest = $smiVal('005');
+    $alturaUterina = $smiVal('010');
 
 @endphp
 <table>
@@ -50,7 +58,7 @@
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark">CPN (N°)</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
+        <td colspan="1" class="bbr wx">{{ $nroCpn}}</td>
         <td colspan="4" class="bbr bold dark">EDAD GEST RN (SEM)</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="2" class="bbr bold dark">CRED N°</td>
@@ -63,7 +71,7 @@
 
     <tr>
         <td colspan="1" class="bbrl bold dark">EDAD GEST</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
+        <td colspan="1" class="bbr wx">{{ $edadGest }}</td>
         <td colspan="1" class="bbr" rowspan="2">APGAR</td>
         <td colspan="1" class="bbr bold dark" rowspan="2">1°</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{--*--}}</td>
@@ -77,7 +85,7 @@
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark">ALTURA UTERINA</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
+        <td colspan="1" class="bbr wx">{{ $alturaUterina }}</td>
         <!-- <td colspan="1" class="bbr">APGAR</td>
         <td colspan="1" class="bbr">1°</td>
         <td colspan="1" class="bbr">{{--*--}}</td>

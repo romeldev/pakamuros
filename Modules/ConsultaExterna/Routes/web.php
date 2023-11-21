@@ -81,4 +81,8 @@ Route::group(['prefix' => 'externa'], function () {
     Route::apiResource('gestante-controles', 'GestanteControlController')->only(['update'])
         ->parameters(['gestante-controles' => 'gestanteControl']);
 
+
+    Route::apiResource('gestante-periodos', 'GestantePeriodoController')->only(['update', 'show'])
+        ->parameters(['gestante-periodos' => 'gestantePeriodo']);
+
 });

@@ -168,6 +168,7 @@ export default {
         IdTipoFinanciamiento: { type: Number },
         IdFarmacia: { type: Number },
         title: { type: String, default: 'Producto' },
+        IdPrograma: { type: Number },
     },
 
     data: () => ({
@@ -302,6 +303,7 @@ export default {
                     IdPuntoCarga: this.IdPuntoCarga,
                     IdTipoFinanciamiento: this.IdTipoFinanciamiento,
                     IdFarmacia: this.IdFarmacia,
+                    IdPrograma: this.IdPrograma,
                 }
 
                 const {data} = await this.form.get(url, {params})

@@ -59,6 +59,7 @@ use setasign\Fpdi\Tcpdf\Fpdi;
 use TCPDF;
 use Modules\General\Models\DiagnosticoCapitulo;
 use Modules\General\Models\DiagnosticoCategoria;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class TestController extends Controller
 {
@@ -74,31 +75,86 @@ class TestController extends Controller
         $atenciones = Atencion::where('IdServicioIngreso',$IdServicio)
             ->orderBy('FechaIngreso', 'asc')
             ->where('IdPaciente', $IdPaciente)
+            ->limit(9)
             ->get();
 
-        $primeraAtencion = $atenciones->first();
-        // crear periodo
-        $periodo = GestantePeriodo::updateOrCreate([
-            'IdAtencionApertura' => $primeraAtencion->IdAtencion,
-        ], [
-            'FechaApertura' => $primeraAtencion->FechaIngreso,
-            'IdAtencionApertura' => $primeraAtencion->IdAtencion,
-            'IdPaciente' => $primeraAtencion->IdAtencion,
-        ]);
+        $periodo = GestantePeriodo::where('IdPaciente', $IdPaciente)->first();
+
+        $pesoInicio = $periodo->PesoPreGestacional;
 
 
-        $periodo->controles()->delete();
+        // Eliminiar controles si ya existen
+        $controles = GestanteControl::whereHas('Atencion', function($query) use($IdPaciente){
+            $query->where('IdPaciente', $IdPaciente);
+        })->get();
+        foreach($controles as $control){
+            $control->Atencion->update([
+                'idCondicionMaterna' => null,
+                'IdPeriodoGestante' => null,
+            ]);
+            $control->delete();
+        }
 
-        $controles = $atenciones->map(function($atencion){
-            $body = [
+        $semanaInicio = null;
+
+        // Crear controles
+        $controles = collect([]);
+        foreach($atenciones as $key => $atencion)
+        {
+            $eg = $periodo->calEdadGestacional($atencion->FechaIngreso);
+            $egSem = $eg['semanas']?? null;
+            $egDia = $eg['dias']?? null;
+
+            if($egSem > 9) {
+                $incremento = $this->fnIncrementoPeso($egSem);
+                $peso = $pesoInicio + $incremento;
+            }else {
+                $peso = $pesoInicio;
+            }
+         
+            $peso = number_format($peso, 2, '.', '');
+
+
+            $alturaUterina = $egSem>=20? number_format($this->fnAlturaUterina($egSem), 1, '.', ''): null;
+
+            $control = GestanteControl::create([
+                'Numero' => $key+1,
+                'IdPeriodo' => $periodo->IdPeriodo,
                 'IdAtencion' => $atencion->IdAtencion,
                 'FechaHoraControl' => $atencion->FechaHoraIngreso,
-            ];
-            return new GestanteControl($body);
-        });
+                'EgSem' => $egSem,
+                'EgDia' => $egDia,
+                'PesoMadre' => $peso,
+                'Temperatura' => '37',
+                'PresionArterial' => '120/80',
+                'PulsoMaterno' => '80',
+                'AlturaUterina' => $alturaUterina
+            ]);
 
-        $periodo->controles()->saveMany($controles);
-        dd('atencion de controles gestantes generados!');
+            $control->Atencion->update([
+                'idCondicionMaterna' => CondicionMaterna::GESTANTE,
+                'IdPeriodoGestante' => $periodo->IdPeriodo,
+            ]);
+
+            $controles->push($control);
+        }
+
+        dd('Controles gestantes generados!');
+    }
+
+    public function fnAlturaUterina($x)
+    {
+        // y = 0.0005x3 - 0.048x2 + 2.3601x - 13.734
+        $y = (0.0005 * pow($x, 3)) - (0.048 * pow($x, 2)) + (2.3601 * $x) - 13.734;
+        return $y;
+    }
+
+
+    public function fnIncrementoPeso($x)
+    {
+        // y = -0.0004x3 + 0.0204x2 + 0.1434x - 2.0081
+        $y = (-0.0004 * pow($x, 3)) + (0.0204 * pow($x, 2)) + (0.1434 * $x) - 2.0081;
+        return $y;
     }
 
     public function testRecetaJasper(Request $request)

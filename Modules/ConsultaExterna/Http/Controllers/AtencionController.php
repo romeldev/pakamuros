@@ -23,8 +23,6 @@ use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
-use Modules\ConsultaExterna\Http\Resources\GestantePeriodoResource;
-use Modules\ConsultaExterna\Models\GestantePeriodo;
 
 class AtencionController extends Controller
 {
@@ -266,9 +264,6 @@ class AtencionController extends Controller
     }
 
 
-    public function getPeriodoGestante(Atencion $atencion)
-    {
-        return new GestantePeriodoResource($atencion->gestantePeriodo);
-    }
+    
 
 }

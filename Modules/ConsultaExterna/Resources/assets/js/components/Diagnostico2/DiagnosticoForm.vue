@@ -21,6 +21,7 @@
                             :error-messages="form.errors.get('IdDiagnostico')"
                             ref="SelectDx"
                             :readonly="readonly"
+                            :IdPrograma="IdPrograma"
                         />
                     </v-col>
 
@@ -84,6 +85,7 @@ export default {
         IdAtencion: { type: Number },
         IdClasificacionDx: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
+        IdPrograma: { type: Number },
     },
 
     components: {

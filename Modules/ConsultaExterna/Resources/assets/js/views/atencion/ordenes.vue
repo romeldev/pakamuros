@@ -10,6 +10,7 @@
                 :IdServicio="atencion.IdServicioIngreso"
                 :items="recetasFarm"
                 :IdFarmacia="8"
+                :IdPrograma="IdPrograma"
             />
         </v-col>
         <!-- ApoyoDx -->
@@ -21,6 +22,7 @@
                 :IdMedico="atencion.IdMedicoIngreso"
                 :IdServicio="atencion.IdServicioIngreso"
                 :items="recetasServ"
+                :IdPrograma="IdPrograma"
             />
         </v-col>
         <!-- SolicitudesProcedimientos -->
@@ -51,7 +53,7 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState, mapGetters } from 'vuex'
 import Recetas from '../../components/Receta/Index.vue'
 import ApoyoDx from '../../components/ApoyoDx/Index.vue'
 import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimiento/Index.vue'
@@ -79,6 +81,10 @@ export default {
             recetasServ: (state) => state.externa.atencion.recetasServ,
             solicitudesProcedimientos: (state) => state.externa.atencion.solicitudesProcedimientos,
             ordenesTerapias: (state) => state.externa.atencion.ordenesTerapias,
+        }),
+
+        ...mapGetters({
+            IdPrograma: 'externa/atencion/IdPrograma',
         }),
 
         readonly() {

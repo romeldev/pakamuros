@@ -47,10 +47,20 @@ export default {
 
         periodoGestante: { entrevista: {}, controles: [] },
         periodoGestanteLoaded: false,
+
+        gestantePeriodo: null,
+        gestantePeriodoLoaded: false,
+
+        gestanteControles: null,
+        gestanteControlesLoaded: false,
     },
 
     getters: {
         // GET_DEMO: (state) => state.someValue,
+
+        IdPrograma: (state) => {
+            return state.consulta.EsControlGestante===true? 1: null
+        },
     },
 
     mutations: {
@@ -145,10 +155,20 @@ export default {
             state.periodoGestanteLoaded = true
         },
 
+        SET_GESTANTE_PERIODO: (state, value) => {
+            state.gestantePeriodo = value
+            state.gestantePeriodoLoaded = true
+        },
+
+        SET_GESTANTE_CONTROLES: (state, value) => {
+            state.gestanteControles = value
+            state.gestanteControlesLoaded = true
+        },
+
         SET_UPDATE_CONTROL: (state, value) => {
-            const index = state.periodoGestante.Controles.findIndex( c => c.IdControl === value.IdControl )
+            const index = state.gestanteControles.findIndex( c => c.IdControl === value.IdControl )
             if(index !== -1) {
-                state.periodoGestante.Controles.splice(index, 1, value)
+                state.gestanteControles.splice(index, 1, value)
             }
         },
 
@@ -191,6 +211,13 @@ export default {
 
             state.periodoGestante = { entrevista: {}, controles: [] }
             state.periodoGestanteLoaded = false
+
+
+            state.gestantePeriodo = null
+            state.gestantePeriodoLoaded = false
+
+            state.gestanteControles = []
+            state.gestanteControlesLoaded = false
         },
     },
 
@@ -294,14 +321,24 @@ export default {
             })
         },
 
-        fetchPeriodoGestante({ state, commit }) {
+        fetchGestantePeriodo({ state, commit }) {
             return new Promise((resolve, reject) => {
-                axios.get(`/externa/atenciones/${state.IdAtencion}/periodo-gestante`)
+
+                if(!state.consulta.IdPeriodoGestante){
+                    reject(null)
+                    return
+                }
+
+                axios.get(`/externa/gestante-periodos/${state.consulta.IdPeriodoGestante}`)
                 .then( ({data}) => {
-                    commit('SET_PERIODO_GESTANTE', data.data)
+                    const controles = data.data.Controles
+                    const periodo = data.data
+                    delete periodo.Controles
+                    commit('SET_GESTANTE_PERIODO', periodo)
+                    commit('SET_GESTANTE_CONTROLES', controles)
                     resolve(data.data)
                 }, error => {
-                    console.error('fetchPeriodoGestante', error.message)
+                    console.error('fetchGestantePeriodo', error.message)
                     reject(null)
                 })
             })
@@ -366,11 +403,11 @@ export default {
             }
         },
 
-        getPeriodoGestante({dispatch, state}) {
-            if(state.periodoGestanteLoaded) {
-                return state.periodoGestante
+        getGestantePeriodo({dispatch, state}) {
+            if(state.gestantePeriodoLoaded) {
+                return state.gestantePeriodo
             }else {
-                return dispatch('fetchPeriodoGestante')
+                return dispatch('fetchGestantePeriodo')
             }
         },
     },

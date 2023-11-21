@@ -245,8 +245,8 @@ class BuscarV2Controller extends Controller
 
         $IdPuntoCarga = $request->IdPuntoCarga;
 
-        $IdPrograma = Programa::MATERNO;
-        // $IdPrograma = $request->IdPrograma;
+        // $IdPrograma = Programa::MATERNO;
+        $IdPrograma = $request->IdPrograma;
 
         $data = CatalogoServicio::query()
         ->whereHas('puntos', function($query) use($IdPuntoCarga) {

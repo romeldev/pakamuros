@@ -109,7 +109,7 @@ export default {
     },
 
     mounted() {
-        const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
+        const menuIndex = this._menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
     },
 

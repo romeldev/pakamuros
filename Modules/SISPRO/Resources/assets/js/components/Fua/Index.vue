@@ -25,7 +25,10 @@ export default {
     },
 
     mounted() {
-        // this.$refs.SeleccionarAtencion.open()
+
+        // this.$nextTick(() => {
+        //     this.$refs.ResourceForm.open({action: 'create'})
+        // })
     },
 
     methods: {

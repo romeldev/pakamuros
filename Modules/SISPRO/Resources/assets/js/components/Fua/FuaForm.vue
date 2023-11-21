@@ -114,11 +114,25 @@
                             background-color="primary"
                             dark
                         >
-                            <v-tab>CABECERA</v-tab>
-                            <v-tab>HOJA REF/CONT</v-tab>
-                            <v-tab>DIAGNÓSTICOS</v-tab>
-                            <v-tab>FARMACIA</v-tab>
-                            <v-tab>PROCEDIMIENTOS</v-tab>
+                            <v-tab>
+                                CABECERA
+                            </v-tab>
+                            <v-tab>
+                                A.PREVENTIVAS
+                                <v-icon color="yellow" v-if="hasErrorSmis">mdi-alert-circle</v-icon>
+                            </v-tab>
+                            <v-tab>
+                                DIAGNÓSTICOS
+                                <v-icon color="yellow" v-if="hasErrorDiagnosticos">mdi-alert-circle</v-icon>
+                            </v-tab>
+                            <v-tab>
+                                FARMACIA
+                                <v-icon color="yellow" v-if="hasErrorMedicamentos || hasErrorInsumos">mdi-alert-circle</v-icon>
+                            </v-tab>
+                            <v-tab>
+                                PROCEDIMIENTOS
+                                <v-icon color="yellow" v-if="hasErrorProcedimientos">mdi-alert-circle</v-icon>
+                            </v-tab>
                         </v-tabs>
 
                         <v-tabs-items v-model="tab">
@@ -333,7 +347,9 @@ export default {
                     ApellidosNombres: null,
                 },
 
-                Smis: {}
+                Smis: {
+                    
+                },
             }),
 
             meta: {
@@ -370,6 +386,35 @@ export default {
                 return 'AUTO'
             }
         },
+        hasErrorSmis() {
+            return Object.keys(this.form.errors.all()).some(key => {
+                return key.includes('Smis')
+            })
+        },
+
+        hasErrorDiagnosticos() {
+            return Object.keys(this.form.errors.all()).some(key => {
+                return key.includes('Diagnosticos')
+            })
+        },
+
+        hasErrorProcedimientos() {
+            return Object.keys(this.form.errors.all()).some(key => {
+                return key.includes('Procedimientos')
+            })
+        },
+
+        hasErrorMedicamentos() {
+            return Object.keys(this.form.errors.all()).some(key => {
+                return key.includes('Medicamentos')
+            })
+        },
+
+        hasErrorInsumos() {
+            return Object.keys(this.form.errors.all()).some(key => {
+                return key.includes('Insumos')
+            })
+        }
     },
 
     methods: {
@@ -389,7 +434,9 @@ export default {
             if(!this.loadedMeta) this.getMeta()
 
             if(action=='create'){
-                this.buildItem(item.IdAtencion)
+                if(item) {
+                    this.buildItem(item.IdAtencion)
+                }
             }else {
                 this.getItem(item.IdFua)
             }

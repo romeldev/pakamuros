@@ -50,11 +50,29 @@ class EgresoRequest extends FormRequest
             $rules['Atencion_Diagnosticos'] = ['required'];
         }
 
-        // if($this->atencion->GestantePeriodo->Entrevista->Fpp==null) {
-        //     $rules['Atencion_FechaParto'] = ['required'];
-        // }
+        // // if($this->atencion->GestantePeriodo->Entrevista->Fpp==null) {
+        // //     $rules['Atencion_FechaParto'] = ['required'];
+        // // }
 
-        
+        if($this->atencion->idCondicionMaterna == CondicionMaterna::GESTANTE) {
+            if($this->atencion->GestantePeriodo->EgSem==null) {
+                $rules['Atencion_Edad_Gestacional'] = ['required'];
+            }
+
+            if($this->atencion->GestantePeriodo->Fpp==null) {
+                $rules['Atencion_Fecha_Problable_Parto'] = ['required'];
+            }
+        }
+
+        if($this->atencion->GestanteControl->IdControl) {
+            if($this->atencion->GestanteControl->Numero==null) {
+                $rules['Atencion_N°_CPN'] = ['required'];
+            }
+
+            if($this->atencion->GestanteControl->AlturaUterina==null) {
+                $rules['Atencion_Altura_Uterina'] = ['required'];
+            }
+        }
 
         return $rules;
     }

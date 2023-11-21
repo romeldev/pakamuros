@@ -7,66 +7,58 @@
 
             <v-row>
                 <!-- one -->
-                <!-- ok -->
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="BCG"
-                        v-model="form.Actividad_102"
+                        v-model="form.Smis.Actividad_102"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_102')"
-                        :error-messages="form.errors.get('Actividad_102')"
+                        :error="form.errors.has('Smis.Actividad_102')"
+                        :error-messages="form.errors.get('Smis.Actividad_102')"
                     ></v-text-field>
-
                 </v-col>
-                <!-- ok -->
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="DTP"
-                        v-model="form.Actividad_117"
+                        v-model="form.Smis.Actividad_117"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_117')"
-                        :error-messages="form.errors.get('Actividad_117')"
+                        :error="form.errors.has('Smis.Actividad_117')"
+                        :error-messages="form.errors.get('Smis.Actividad_117')"
                     ></v-text-field>
                 </v-col>
-                <!-- ok -->
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="APO"
-                        v-model="form.Actividad_113"
+                        v-model="form.Smis.Actividad_113"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_113')"
-                        :error-messages="form.errors.get('Actividad_113')"
+                        :error="form.errors.has('Smis.Actividad_113')"
+                        :error-messages="form.errors.get('Smis.Actividad_113')"
                     ></v-text-field>
                 </v-col>
-
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="ASA"
-                        v-model="form.Actividad_ASA"
+                        v-model="form.Smis.Actividad_314"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_ASA')"
-                        :error-messages="form.errors.get('Actividad_ASA')"
+                        :error="form.errors.has('Smis.Actividad_314')"
+                        :error-messages="form.errors.get('Smis.Actividad_314')"
                     ></v-text-field>
                 </v-col>
-
-                <!-- ok -->
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="SPR"
-                        v-model="form.Actividad_125"
+                        v-model="form.Smis.Actividad_125"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_125')"
-                        :error-messages="form.errors.get('Actividad_125')"
+                        :error="form.errors.has('Smis.Actividad_125')"
+                        :error-messages="form.errors.get('Smis.Actividad_125')"
                     ></v-text-field>
                 </v-col>
-                <!-- ok -->
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="SR"
-                        v-model="form.Actividad_317"
+                        v-model="form.Smis.Actividad_317"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_317')"
-                        :error-messages="form.errors.get('Actividad_317')"
+                        :error="form.errors.has('Smis.Actividad_317')"
+                        :error-messages="form.errors.get('Smis.Actividad_317')"
                     ></v-text-field>
                 </v-col>
 
@@ -74,64 +66,64 @@
                  <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="HVB"
-                        v-model="form.Actividad_104"
+                        v-model="form.Smis.Actividad_315"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_104')"
-                        :error-messages="form.errors.get('Actividad_104')"
+                        :error="form.errors.has('Smis.Actividad_315')"
+                        :error-messages="form.errors.get('Smis.Actividad_315')"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="INFLUENZA"
-                        v-model="form.Actividad_318"
+                        v-model="form.Smis.Actividad_318"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_318')"
-                        :error-messages="form.errors.get('Actividad_318')"
+                        :error="form.errors.has('Smis.Actividad_318')"
+                        :error-messages="form.errors.get('Smis.Actividad_318')"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="PAROTID"
-                        v-model="form.Actividad_121"
+                        v-model="form.Smis.Actividad_121"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_121')"
-                        :error-messages="form.errors.get('Actividad_121')"
+                        :error="form.errors.has('Smis.Actividad_121')"
+                        :error-messages="form.errors.get('Smis.Actividad_121')"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="RUBEOLA"
-                        v-model="form.Actividad_122"
+                        v-model="form.Smis.Actividad_122"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_122')"
-                        :error-messages="form.errors.get('Actividad_122')"
+                        :error="form.errors.has('Smis.Actividad_122')"
+                        :error-messages="form.errors.get('Smis.Actividad_122')"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="ROTAVIRUS"
-                        v-model="form.Actividad_127"
+                        v-model="form.Smis.Actividad_127"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_127')"
-                        :error-messages="form.errors.get('Actividad_127')"
+                        :error="form.errors.has('Smis.Actividad_127')"
+                        :error-messages="form.errors.get('Smis.Actividad_127')"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="DT ADULTO"
-                        v-model="form.Actividad_007"
+                        v-model="form.Smis.Actividad_007"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_007')"
-                        :error-messages="form.errors.get('Actividad_007')"
+                        :error="form.errors.has('Smis.Actividad_007')"
+                        :error-messages="form.errors.get('Smis.Actividad_007')"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="IPV"
-                        v-model="form.Actividad_316"
+                        v-model="form.Smis.Actividad_316"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_316')"
-                        :error-messages="form.errors.get('Actividad_316')"
+                        :error="form.errors.has('Smis.Actividad_316')"
+                        :error-messages="form.errors.get('Smis.Actividad_316')"
                     ></v-text-field>
                 </v-col>
 
@@ -139,55 +131,59 @@
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="PENTAVAL"
-                        v-model="form.Actividad_124"
+                        v-model="form.Smis.Actividad_124"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_124')"
-                        :error-messages="form.errors.get('Actividad_124')"
+                        :error="form.errors.has('Smis.Actividad_124')"
+                        :error-messages="form.errors.get('Smis.Actividad_124')"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="ANTIAMARILICA"
-                        v-model="form.Actividad_211"
+                        v-model="form.Smis.Actividad_211"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_211')"
-                        :error-messages="form.errors.get('Actividad_211')"
+                        :error="form.errors.has('Smis.Actividad_211')"
+                        :error-messages="form.errors.get('Smis.Actividad_211')"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="ANTINEUMOC"
-                        v-model="form.Actividad_126"
+                        v-model="form.Smis.Actividad_126"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_126')"
-                        :error-messages="form.errors.get('Actividad_126')"
+                        :error="form.errors.has('Smis.Actividad_126')"
+                        :error-messages="form.errors.get('Smis.Actividad_126')"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="ANTITETANICA"
-                        v-model="form.Actividad_208"
+                        v-model="form.Smis.Actividad_208"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_208')"
-                        :error-messages="form.errors.get('Actividad_208')"
+                        :error="form.errors.has('Smis.Actividad_208')"
+                        :error-messages="form.errors.get('Smis.Actividad_208')"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
-                    <v-text-field dense outlined
+                    <!-- <v-text-field dense outlined
                         label="COMPLETAS/EDAD"
-                        v-model="form.VacunaCompletasEdad"
+                        v-model="form.Smis.Actividad_410"
                         hide-details="auto"
-                        :error="form.errors.has('VacunaCompletasEdad')"
-                        :error-messages="form.errors.get('VacunaCompletasEdad')"
-                    ></v-text-field>
+                        :error="form.errors.has('Smis.Actividad_410')"
+                        :error-messages="form.errors.get('Smis.Actividad_410')"
+                    ></v-text-field> -->
+                    <v-checkbox2 true-value="SI" false-value="NO"
+                        label="COMPLETAS/EDAD"
+                        v-model="form.Smis.Actividad_410"
+                    ></v-checkbox2>
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="VPH"
-                        v-model="form.Actividad_319"
+                        v-model="form.Smis.Actividad_319"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_319')"
-                        :error-messages="form.errors.get('Actividad_319')"
+                        :error="form.errors.has('Smis.Actividad_319')"
+                        :error-messages="form.errors.get('Smis.Actividad_319')"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
@@ -195,17 +191,19 @@
                         label="OTRA VACUNA"
                         v-model="form.VacunaOtraVacuna"
                         hide-details="auto"
-                        :error="form.errors.has('VacunaOtraVacuna')"
-                        :error-messages="form.errors.get('VacunaOtraVacuna')"
+                        :error="form.errors.has('Smis.VacunaOtraVacuna')"
+                        :error-messages="form.errors.get('Smis.VacunaOtraVacuna')"
+                        disabled
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         label="GRUPO RIESGO HVB"
-                        v-model="form.Actividad_406"
+                        v-model="form.Smis.Actividad_406"
                         hide-details="auto"
-                        :error="form.errors.has('Actividad_406')"
-                        :error-messages="form.errors.get('Actividad_406')"
+                        :error="form.errors.has('Smis.Actividad_406')"
+                        :error-messages="form.errors.get('Smis.Actividad_406')"
+                        disabled
                     ></v-text-field>
                 </v-col>
 

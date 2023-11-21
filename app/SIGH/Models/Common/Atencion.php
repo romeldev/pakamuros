@@ -134,11 +134,7 @@ class Atencion extends ModelSIGH
         'idCondicionMaterna' => 'integer',
 
         // new
-        'IdFua' => 'integer',
         'IdPeriodoGestante' => 'integer',
-
-        'FechaProbableParto' => 'datetime',
-        'FechaParto' => 'datetime',
     ];
 
 
@@ -246,11 +242,6 @@ class Atencion extends ModelSIGH
     public function setIdCuentaAttribute($value)
     {
         $this->attributes['IdCuentaAtencion'] = $value;
-    }
-
-    public function fuaAtencion()
-    {
-        return $this->belongsTo(Fua::class, 'IdFua', 'IdFua')->withDefault();
     }
 
     public function gestanteControl()
@@ -921,13 +912,14 @@ class Atencion extends ModelSIGH
         // dd('examen fisico', $this->AtencionCe->CitaExamenClinico);
 
         $this->saveCondicionGestante($request);
+        $this->saveEsControlGestante($request);
     }
 
     public function saveCondicionGestante($request)
     {
         $this->idCondicionMaterna = $request->IdCondicionMaterna;
-        $this->FechaProbableParto = $request->IdCondicionMaterna==CondicionMaterna::GESTANTE? $request->FechaProbableParto: null;
-        $this->FechaParto = $request->IdCondicionMaterna==CondicionMaterna::PUERPERA? $request->FechaParto: null;
+        // $this->FechaProbableParto = $request->IdCondicionMaterna==CondicionMaterna::GESTANTE? $request->FechaProbableParto: null;
+        // $this->FechaParto = $request->IdCondicionMaterna==CondicionMaterna::PUERPERA? $request->FechaParto: null;
         $this->save();
 
         // Gestinar el perdiodo gestacional 
@@ -935,7 +927,7 @@ class Atencion extends ModelSIGH
             $periodo = GestantePeriodo::where('IdPaciente', $this->IdPaciente)->whereNull('FechaCierre')->first();
             if($periodo==null) {
                 $periodo = GestantePeriodo::create([
-                    'FechaApertura' => now(),
+                    'FechaApertura' => $this->FechaHoraIngreso, //TODO: evaluar si cambiar a fecha automatica del sistema now()
                     'IdAtencionApertura' => $this->IdAtencion,
                     'IdPaciente' => $this->IdPaciente,
                 ]);
@@ -952,6 +944,32 @@ class Atencion extends ModelSIGH
 
         $this->IdPeriodoGestante = $request->IdCondicionMaterna==CondicionMaterna::GESTANTE? $periodo->IdPeriodo: null;
         $this->save();
+    }
+
+    public function saveEsControlGestante($request)
+    {
+        if($request->EsControlGestante) {
+            // TODO: Evaluar si se puede calcular la edad gestacional basado en el control anterior
+
+            //obtener el numero de control
+            $ultimoControl = $this->GestantePeriodo->Controles()
+                ->where('IdControl', '<>', $this->GestanteControl->IdControl)
+                ->orderBy('Numero', 'desc')
+                ->first();
+
+            $this->GestanteControl->Numero = $ultimoControl? $ultimoControl->Numero+1: 1;
+            $this->GestanteControl->IdPeriodo = $this->IdPeriodoGestante;
+            $this->GestanteControl->FechaHoraControl = now();
+            $this->GestanteControl->EgSem = null;
+            $this->GestanteControl->EgDia = null;
+            $this->GestanteControl->PesoMadre = $this->AtencionCe->TriajePeso;
+            $this->GestanteControl->Temperatura = $this->AtencionCe->TriajeTemperatura;
+            $this->GestanteControl->PresionArterial = $this->AtencionCe->TriajePresion;
+            $this->GestanteControl->PulsoMaterno = $this->AtencionCe->TriajePulso;
+            $this->GestanteControl->save();
+        }else{
+            $this->GestanteControl()->delete();
+        }
     }
 
     public function calCondicionPaciente($FechaIngreso, $IdAtencion = null, $IdServicio, $IdPaciente)

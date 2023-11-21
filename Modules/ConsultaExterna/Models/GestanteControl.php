@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Atencion;
 
 class GestanteControl extends ModelBase
 {
@@ -13,10 +14,12 @@ class GestanteControl extends ModelBase
     public $timestamps = false;
 
     protected $fillable = [
+        'Numero',
         'IdPeriodo',
         'IdAtencion',
         'FechaHoraControl',
-        'EdadGestacional',
+        'EgSem',
+        'EgDia',
         'PesoMadre',
         'Temperatura',
         'PresionArterial',
@@ -47,11 +50,21 @@ class GestanteControl extends ModelBase
     ];
 
     protected $casts = [
+        'IdPeriodo' => 'integer',
+        'IdAtencion' => 'integer',
+        'Numero' => 'integer',
+        'EgSem' => 'integer',
+        'EgDia' => 'integer',
         'FechaHoraControl' => 'datetime',
         'FechaCita' => 'datetime',
         'IdEstablecimiento' => 'integer',
         'EdadGestacional' => 'integer',
     ];
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion');
+    }
 
     public function periodo()
     {
@@ -64,9 +77,11 @@ class GestanteControl extends ModelBase
             $this->IdAtencion = $request->IdAtencion;
         }
 
+        $this->Numero = $request->Numero;
         $this->IdPeriodo = $request->IdPeriodo;
         $this->FechaHoraControl = $request->FechaHoraControl;
-        $this->EdadGestacional = $request->EdadGestacional;
+        $this->EgSem = $request->EgSem;
+        $this->EgDia = $request->EgDia;
         $this->PesoMadre = $request->PesoMadre;
         $this->Temperatura = $request->Temperatura;
         $this->PresionArterial = $request->PresionArterial;
