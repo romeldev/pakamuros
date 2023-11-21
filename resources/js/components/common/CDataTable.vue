@@ -226,8 +226,8 @@ export default {
                     this.loading = false;
                 })
         },
-        dblclick(row) {
-            this.$emit('dblclick:row', row);
+        dblclick(target, { item }) {
+            this.$emit('dblclick:row', item);
         },
         clear() {
             this.records = [];

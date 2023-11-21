@@ -28,7 +28,7 @@
                 </v-col>
                 <v-col cols="12">
                     <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="4"
-                        @click:row="selected($event)">
+                        @dblclick:row="selected($event)">
                         <template #FechaHoraIngreso="{ item }">
                             {{ $moment(item.FechaHoraIngreso).format('DD/MM/YYYY HH:mm') }}
                         </template>

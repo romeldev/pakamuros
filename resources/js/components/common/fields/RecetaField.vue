@@ -7,7 +7,7 @@
                 @change="$emit('change')" @keydown.enter="$emit('keydown:enter')" @click:clear="$emit('click:clear')">
             </v-text-field>
         </template>
-        <SearchRecetaFarm @click:close="closeEvent" @selected="handleItem" returnObject>
+        <SearchRecetaFarm @click:close="closeEvent" @selected="handleItem" returnObject :onlyVigente="onlyVigente">
         </SearchRecetaFarm>
     </v-menu>
 </template>
@@ -20,6 +20,7 @@ export default {
         clearable: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },
         disabled: { type: Boolean, default: false },
+        onlyVigente: { type: Boolean, default: false },
         loading: { type: Boolean, default: false },
         enterEvent: { type: Function },
     },
@@ -54,12 +55,17 @@ export default {
             if (this.valueCmp) {
                 let { data } = await axios.get('/common', {
                     params: {
-                        service: 'getAtencionesV2',
-                        IdCuentaAtencion: this.valueCmp,
+                        service: 'getRecetaFarm',
+                        IdReceta: this.valueCmp,
                     }
                 });
                 if (data.data.length > 0) {
-                    this.handleItem(data.data[0])
+                    let item = data.data[0]
+                    if (this.onlyVigente && !item.Vigente) {
+                        this.$toast2('warning', 'La receta no se encuentra vigente')
+                        return
+                    }
+                    this.handleItem(item)
                 }
             }
         }

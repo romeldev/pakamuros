@@ -21,6 +21,8 @@ class RecetaFarmGlobResource extends JsonResource
             'IdMedico' => $this->idMedicoReceta,
             'IdPuntoCarga' => $this->IdPuntoCarga,
             'Fecha' => $this->FechaReceta,
+            'FechaVigencia' => $this->fechaVigencia,
+            'Vigente' => $this->Vigente,
             'IdEstado' => $this->idEstado,
             'IdAtencion' => $this->IdAtencion,
             'SecuenciaEstancia' => $this->SecuenciaEstancia,
@@ -30,6 +32,7 @@ class RecetaFarmGlobResource extends JsonResource
             'Estado' => $this->Estado->Estado,
             'EstadoColor' => $this->Estado->Color,
             'PuntoCarga' => $this->PuntoCarga->Descripcion,
+            'Servicio' => $this->Servicio->Nombre,
             'Atencion' => [
                 'IdPaciente' => $this->Atencion->IdPaciente,
                 'Paciente' => $this->Atencion->paciente->ApellidosNombres,

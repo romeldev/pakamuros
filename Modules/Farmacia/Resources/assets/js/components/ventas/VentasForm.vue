@@ -1,7 +1,17 @@
 <template>
     <CDataForm dialogWidth="40rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit" fullscreen>
-        <template #title.body>
+        <template #title.prepend>
+            <span class="headline">
+                <v-icon left> {{ icon }} </v-icon> {{ title }}
+            </span>
+            <div style="width: 20rem;">
+                <RecetaField ref="recetaFieldRef" onlyVigente v-model="form.IdReceta" @handleItem="handleReceta"
+                    :disabled="disabled.IdReceta" :loading="form.busy" @keydown:enter="$refs.recetaFieldRef.search()">
+                </RecetaField>
+            </div>
+        </template>
+        <!-- <template #title.body>
             <div style="width: 30rem;">
                 <v-tabs centered v-model="tab" color="primary" dense>
                     <v-tab href="#tab-1" dense>
@@ -15,7 +25,7 @@
                 </v-tabs>
 
             </div>
-        </template>
+        </template> -->
         <template v-slot:body>
             <v-tabs-items v-model="tab">
                 <v-tab-item value="tab-1">
@@ -80,10 +90,6 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
-                            <RecetaField ref="recetaFieldRef" v-model="form.IdReceta" @handleItem="handleReceta"
-                                :disabled="disabled.IdReceta" :loading="form.busy"
-                                @keydown:enter="$refs.atencionFieldRef.search()">
-                            </RecetaField>
                         </v-col>
                         <v-col cols="3">
                             <v-autocomplete label="PRESCRIPTOR" hide-details="auto" dense outlined
@@ -128,6 +134,10 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
+                            <v-btn color="primary" outlined @click="changeTab()">
+                                DATOS ADICIONALES
+                                <v-icon right>{{ tab == 'tab-1' ? 'mdi-arrow-right-bold' : 'mdi-arrow-left-bold' }}</v-icon>
+                            </v-btn>
                         </v-col>
                         <v-col cols="2" class="text-left">
                             <BuscadorServMed :TienePaquetes="true" :IdFarmacia="form.IdAlmacenOrigen" :IdPuntoCarga="5"
@@ -164,8 +174,8 @@ import { mapActions, mapState } from "vuex";
 export default {
     data: () => ({
         tab: 'tab-1',
-        title: "VENTAS",
-        dialog: false,
+        title: "FORMULARIO VENTAS",
+        dialog: true,
         action: "create",
         apiUrl: "/farmacia/venta",
         srv_id: null,
@@ -229,6 +239,9 @@ export default {
         isCreate() {
             return this.action === 'create';
         },
+        icon() {
+            return this.action === 'create' ? 'mdi-file-plus' : 'mdi-pencil';
+        },
         showFarmBtn() {
             return this.readonly == false && this.form.IdAlmacenOrigen !== null && this.form.IdTipoFinanciamiento !== null;
         },
@@ -280,6 +293,7 @@ export default {
         closeForm() {
             this.clearForm();
             this.dialog = false;
+            this.tab = 'tab-1';
         },
         async submit() {
             try {
@@ -335,10 +349,13 @@ export default {
             this.form.AtencionText = atencionText;
         },
         handleReceta(item) {
-
+            console.log(item);
         },
         changeCantidad(item) {
             item.Total = (item.Cantidad * item.Precio).toFixed(2);
+        },
+        changeTab() {
+            this.tab = this.tab === 'tab-1' ? 'tab-2' : 'tab-1';
         },
         changeIAFA(value) {
             if (value) {

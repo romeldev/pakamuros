@@ -13,22 +13,42 @@
                 </v-col>
                 <v-col cols="6" md="3">
                     <v-autocomplete :items="medicos" label="MEDICO" hide-details="auto" dense outlined
-                        v-model="form.medicoId" @change="getRecords()">
+                        v-model="form.IdMedico" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="6" md="3">
                     <v-autocomplete :items="servicios" label="SERVICIO" hide-details="auto" dense outlined
-                        v-model="form.servicioId" @change="getRecords()">
+                        v-model="form.IdServicio" @change="getRecords()">
                     </v-autocomplete>
+                </v-col>
+                <v-col cols="6" md="3">
+                    <v-text-field label="FECHA INICIAL" type="date" v-model="form.FechaInicio" hide-details dense outlined
+                        clearable @change="getRecords()" @keydown.enter="getRecords()">
+                    </v-text-field>
+                </v-col>
+                <v-col cols="6" md="3">
+                    <v-text-field label="FECHA FINAL" type="date" v-model="form.FechaFin" hide-details dense outlined
+                        clearable @change="getRecords()" @keydown.enter="getRecords()">
+                    </v-text-field>
+                </v-col>
+                <v-col cols="6" md="3">
+                    <v-checkbox v-model="form.Vigente" label="Vigente" class="fix-check-lbl"
+                        @change="getRecords()"></v-checkbox>
                 </v-col>
                 <v-col cols="12">
                     <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="4"
-                        @click:row="selected($event)">
+                        @dblclick:row="selected($event)">
                         <template #Fecha="{ item }">
                             {{ $moment(item.Fecha).format('DD/MM/YYYY HH:mm') }}
                         </template>
                         <template #Estado="{ item }">
-                            <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
+                            <v-chip :color="item.EstadoColor" label outlined small>
+                                <v-icon left :color="item.Vigente ? 'success' : 'error'"
+                                    :title="item.Vigente ? 'Vigente' : 'Vencido'">
+                                    {{ item.Vigente ? 'mdi-check-circle' : 'mdi-alert-octagram' }}
+                                </v-icon>
+                                {{ item.Estado }}
+                            </v-chip>
                         </template>
                         <template #FuenteFinanciamiento="{ item }">
                             {{ item.Atencion?.FuenteFinanciamiento }}
@@ -37,8 +57,8 @@
                             {{ item.Atencion?.Paciente }}
                         </template>
                         <template #IdMedico="{ item }">
-                            <v-select class="rm-inputline" v-model="item.IdMedico" dense
-                                hide-details readonly type="number" :items="medicos"></v-select>
+                            <v-select class="rm-inputline" v-model="item.IdMedico" dense hide-details readonly type="number"
+                                :items="medicos"></v-select>
                         </template>
                         <template #actions="{ item }">
                             <v-btn @click="selected(item)" x-small icon outlined color="primary">
@@ -60,38 +80,37 @@
 
 <script>
 import { mapState } from 'vuex';
+import moment from 'moment';
 export default {
     components: {},
     props: {
         maxWidth: { type: String, default: "70rem" },
         apiUrl: { type: String, default: "/common" },
         returnObject: { type: Boolean, default: false },
+        onlyVigente: { type: Boolean, default: false },
     },
     data: () => ({
         loading: false,
         form: new Form({
             hc: null,
-            doc: null,
             service: "getRecetaFarm",
-            hideFutures: true,
-            medicoId: null,
-            servicioId: null,
+            IdMedico: null,
+            IdServicio: null,
             IdCuentaAtencion: null,
+            FechaInicio: moment().startOf("month").format("YYYY-MM-DD"),
+            FechaFin: moment().format("YYYY-MM-DD"),
+            Vigente: null,
         }),
         headers: [
-            {
-                text: "#Cuenta",
-                align: "start",
-                sortable: false,
-                value: "IdCuenta",
-            },
-            { text: "F.Ingreso", value: "Fecha" },
+            { text: "#Receta", value: "IdReceta" },
+            { text: "#Cuenta", value: "IdCuenta" },
+            { text: "F.Emisión", value: "Fecha" },
             { text: "F.F", value: "FuenteFinanciamiento" },
-            { text: "Estado", value: "Estado" },
-            { text: "Servicio", value: "IdServicio" },
-            { text: "Medico", value: "IdMedico" },
             { text: "Paciente", value: "Paciente" },
-            { text: "", value: "actions", sortable: false, width: "2rem" },
+            { text: "Medico", value: "IdMedico" },
+            { text: "Servicio", value: "Servicio" },
+            { text: "Estado", value: "Estado" },
+            // { text: "", value: "actions", sortable: false, width: "2rem" },
         ],
     }),
     computed: {
@@ -111,6 +130,10 @@ export default {
             this.$refs.dataTable.clear();
         },
         selected(data) {
+            if (this.onlyVigente && !data.Vigente) {
+                this.$toast2('warning', 'La receta seleccionada no esta vigente')
+                return;
+            }
             if (this.returnObject) {
                 this.$emit("selected", data);
             } else {
@@ -133,5 +156,9 @@ export default {
 
 .rm-inputline>>>.v-input__slot::after {
     content: none !important;
+}
+
+.fix-check-lbl>>>label {
+    margin-bottom: 0px !important;
 }
 </style>
