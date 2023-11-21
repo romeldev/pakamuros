@@ -175,7 +175,7 @@ export default {
     data: () => ({
         tab: 'tab-1',
         title: "FORMULARIO VENTAS",
-        dialog: true,
+        dialog: false,
         action: "create",
         apiUrl: "/farmacia/venta",
         srv_id: null,
