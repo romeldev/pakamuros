@@ -1,7 +1,7 @@
 <template>
     <CDataForm dialogWidth="50rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
-        <template #title>
+        <template #title.prepend>
             <span class="headline"> PROGRAMACIÓN SOP </span>
             <v-text-field placeholder="N° Solicitud SOP" outlined dense hide-details="auto" v-model="form.solicitud_id"
                 :error-messages="form.errors.get('solicitud_id')" :clearable="!readonly" :readonly="readonly" shaped

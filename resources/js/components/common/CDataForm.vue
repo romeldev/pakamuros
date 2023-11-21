@@ -2,13 +2,15 @@
     <v-dialog v-model="dialog" scrollable persistent :max-width="dialogWidth" :fullscreen="fullscreen">
         <v-card :loading="loading">
             <v-card-title class="pb-0">
-                <slot name="title">
+                <slot name="title.prepend">
                     <span class="headline">
                         <v-icon left> {{ icon }} </v-icon> {{ title }}
                     </span>
                 </slot>
-                <slot name="titleappend"></slot>
                 <v-spacer></v-spacer>
+                <slot name="title.body"></slot>
+                <v-spacer></v-spacer>
+                <slot name="title.append"></slot>
                 <v-btn elevation="0" x-small @click="$emit('click:close')" :disabled="saving" color="error" title="Cerrar"
                     fab absolute right>
                     <v-icon color="white">mdi-close</v-icon>

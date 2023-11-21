@@ -27,6 +27,7 @@ use App\Services\Procedure;
 use App\Services\ProcedureSIS;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\FarmAlmacen;
+use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\DepartamentoHospital;
@@ -46,6 +47,7 @@ use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoDestacado;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
 use Modules\Common\Models\BarReporte;
 use Modules\Common\Models\EmpleadoLugarTrabajo;
@@ -544,5 +546,15 @@ class CommonController extends Controller
             throw new \Exception("No se encontró el paciente", 1);
         }
         return response()->json(new PacienteResource($paciente));
+    }
+
+    private function getRecetaFarm(Request $request)
+    {
+        $query = RecetaFarm::orderBy('FechaReceta','desc');
+        isset($request->IdCuentaAtencion) && $query->where('idCuentaAtencion', $request->IdCuentaAtencion);
+        isset($request->IdPuntoCarga) && $query->where('IdPuntoCarga', 5);
+        isset($request->IdMedicoReceta) && $query->where('idMedicoReceta', $request->IdMedicoReceta);
+        $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
+        return RecetaFarmGlobResource::collection($meta);
     }
 }

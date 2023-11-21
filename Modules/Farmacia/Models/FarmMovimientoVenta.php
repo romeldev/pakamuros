@@ -63,7 +63,7 @@ class FarmMovimientoVenta extends ModelSIGH
     }
 
     public function fuenteFinanciamiento(){
-        return $this->belongsTo(FuenteFinanciamiento::class, 'idFuenteFinanciamiento', 'IdTipoFinanciamiento');
+        return $this->belongsTo(FuenteFinanciamiento::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
     }
 
     public function atencion() : BelongsTo

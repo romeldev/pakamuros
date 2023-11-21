@@ -2,9 +2,9 @@
     <v-menu bottom offset-y :close-on-content-click="false" :value="show" :close-on-click="false">
         <template v-slot:activator="{ }">
             <v-text-field hide-details dense outlined label="N°CUENTA" v-mask="'############'" v-model="valueCmp"
-                :clearable="clearable" :readonly="readonly" :disabled="disabled" append-icon="mdi-account-search-outline"
-                clear-icon="mdi-close-circle" @click:append="openEvent()" @change="$emit('change')"
-                @keydown.enter="$emit('keydown:enter')" @click:clear="$emit('click:clear')">
+                :clearable="clearable" :readonly="readonly" :disabled="disabled" :loading="loading"
+                append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle" @click:append="openEvent()"
+                @change="$emit('change')" @keydown.enter="$emit('keydown:enter')" @click:clear="$emit('click:clear')">
             </v-text-field>
         </template>
         <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem" returnObject>
@@ -20,6 +20,7 @@ export default {
         clearable: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },
         disabled: { type: Boolean, default: false },
+        loading: { type: Boolean, default: false },
         enterEvent: { type: Function },
     },
     data: () => ({
@@ -49,6 +50,19 @@ export default {
             this.$emit('change')
             this.show = false;
         },
+        async search() {
+            if (this.valueCmp) {
+                let { data } = await axios.get('/common', {
+                    params: {
+                        service: 'getAtencionesV2',
+                        IdCuentaAtencion: this.valueCmp,
+                    }
+                });
+                if (data.data.length > 0) {
+                    this.handleItem(data.data[0])
+                }
+            }
+        }
     },
 }
 </script>

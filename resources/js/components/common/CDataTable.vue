@@ -172,7 +172,7 @@ export default {
                 })
                 .then(({ data }) => {
                     this.records = data.data;
-                    if (data?.data?.length > 0) {
+                    if (data?.data?.length === 1) {
                         this.$emit('handleItem', data.data[0])
                     }
                     if (data.hasOwnProperty('meta')) {

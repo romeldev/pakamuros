@@ -21,14 +21,19 @@ class VentaController extends Controller
         if (!is_array($ids)) {
             $ids = explode('-', $ids);
         }
-        $movimiento = FarmMovimientoVenta::find($ids)
-            ->load([
+        $movimiento = FarmMovimientoVenta::find($ids);
+        $idAlmacen = $movimiento->movimiento->idAlmacenOrigen;
+        $movimiento->load([
                 "atencion",
-                "detalles",
                 "movimiento.origen",
                 "preventa",
                 "paciente",
-                "tipoFinanciamiento"
+                "tipoFinanciamiento",
+                "detalles.bien" => function ($q) use ($idAlmacen) {
+                    $q->with(['saldos' => function ($q) use ($idAlmacen) {
+                        $q->where('cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+                    }]);
+                },
             ]);
 
         return response()->json(new VentaResource($movimiento));

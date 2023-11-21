@@ -68,6 +68,6 @@ class VentaResource extends JsonResource
     verifca si el despacho tuvo otro PRODUCTO/PLAN hubo RECALCULO
     */
     private function recalculo(){
-        $this->idFuenteFinanciamiento === $this->atencion->idFuenteFinanciamiento ?? null;
+        return $this->idFuenteFinanciamiento === optional($this->atencion)->idFuenteFinanciamiento;
     }
 }
