@@ -131,7 +131,9 @@ export default {
         }
     },
     created() {
-        this.pagination.per_page = this.perPage;
+        if (this.perPage) {
+            this.pagination.per_page = this.perPage;
+        }
         this.addPerPageOption(this.perPage);
         if (this.loadQuery) {
             this.pagination = this.loadQueryFilter(this.pagination);
@@ -229,6 +231,9 @@ export default {
         clear() {
             this.records = [];
             this.pagination = { per_page: 15 };
+            if (this.perPage) {
+                this.pagination.per_page = this.perPage;
+            }
         },
     },
 
