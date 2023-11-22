@@ -17,7 +17,7 @@ class ProgramacionAsistencial extends ModelSISRRHH
         'IdMedico',
         'IdTurno',
         'IdPeriodoProgramacion',
-        'IdEstadosRegistroProgramacion',
+        'IdEstadoRegistroProgramacion',
     ];
     protected $casts = [
         'IdProgramacionAsistencial' => 'integer',
@@ -25,7 +25,7 @@ class ProgramacionAsistencial extends ModelSISRRHH
         'IdMedico' => 'integer',
         'IdTurno'=>'integer',       
         'IdPeriodoProgramacion'=>'integer', 
-        'IdEstadosRegistroProgramacion'=>'integer',       
+        'IdEstadoRegistroProgramacion'=>'integer',       
         'Fecha'=>'datetime',
         'HoraInicio'=>'datetime',
         'HoraFin'=>'datetime',
@@ -33,6 +33,7 @@ class ProgramacionAsistencial extends ModelSISRRHH
     ];
 
     public function Consultorio(){
+        //return $this->belongsTo(Consultorio::class,'IdConsultorio')->withDefault();
         return $this->belongsTo(Consultorio::class,'IdConsultorio');
     }
 
@@ -51,6 +52,24 @@ class ProgramacionAsistencial extends ModelSISRRHH
     public function EstadosRegistroProgramacion(){
         return $this->belongsTo(EstadosRegistroProgramacion::class,'IdEstadosRegistroProgramacion');
     }
+
+    public function saveData($request){        
+        $this->Fecha=$request->Fecha;
+        $this->HoraInicio=$request->HoraInicio;
+        $this->HoraFin=$request->HoraFin;
+        $this->FechaRegistro=now();
+        $this->TiempoPromedioAtencion=$request->TiempoPromedioAtencion;
+        $this->IdConsultorio=$request->IdConsultorio;        
+        $this->IdMedico=$request->IdMedico;
+        $this->IdTurno=$request->IdTurno;
+        $this->IdPeriodoProgramacion=$request->IdPeriodoProgramacion;
+        $this->IdEstadoRegistroProgramacion=$request->IdEstadoRegistroProgramacion;                
+        $this->save();   
+        return $this;
+    } 
+    public function deleteData(){
+        return $this->delete();
+    }  
 
    
 }

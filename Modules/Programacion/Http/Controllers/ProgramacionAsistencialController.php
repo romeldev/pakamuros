@@ -5,6 +5,7 @@ namespace Modules\Programacion\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Programacion\Http\Resources\ProgramacionAsistencialResource;
 use Modules\Programacion\Models\ProgramacionAsistencial;
 
@@ -16,8 +17,16 @@ class ProgramacionAsistencialController extends Controller
      */
     public function index()
     {
-        $query = ProgramacionAsistencial::query();
+        $query = ProgramacionAsistencial::query()
+            ->with(['Consultorio.Servicio'])            
+            ->with(['Consultorio.Servicio.Ups.UpsPlantilla'])
+            ->with(['Consultorio.Servicio.Ups'])
+            ->with(['Consultorio.Servicio.Ups.Departamento']);
+
         $records=$query->get();
+
+        //dd($records->toArray());
+
         return ProgramacionAsistencialResource::collection($records);
     }
 
@@ -37,7 +46,19 @@ class ProgramacionAsistencialController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        
+        DB::connection('sis_rrhh')->beginTransaction();
+        try{
+            $turno= (new  ProgramacionAsistencial())->saveData($request);
+            //return new TurnoResource($turno);
+            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+            DB::connection('sis_rrhh')->commit();
+            return new ProgramacionAsistencialResource($turno);
+        }catch(\Exception $e){
+            DB::connection('sis_rrhh')->rollBack();
+            return response()->json($e->getMessage(),500);
+        }
+
     }
 
     /**

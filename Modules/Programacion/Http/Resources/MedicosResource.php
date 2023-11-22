@@ -14,6 +14,16 @@ class MedicosResource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            'IdMedico'=> $this->IdMedico,
+            'Colegiatura'=> $this->Colegiatura,
+            'LoteHIS'=> $this->LoteHIS,
+            'rne'=> $this->rne,
+            'egresado'=> $this->egresado,
+            'idColegioHIS'=> $this->idColegioHIS,
+            'IdEmpleado'=> $this->IdEmpleado,
+            //relaciones
+            'DatosMedico'=> $this->Empleados->ApellidosNombres, 
+        ];
     }
 }

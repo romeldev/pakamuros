@@ -14,6 +14,12 @@ class UpsResource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            'IdUps'=> $this->IdUps,
+            'IdUpsPlantilla'=> $this->IdUpsPlantilla,
+            'IdDepartamento'=> $this->IdDepartamento,
+            //relaciones
+            'NombreUps'=> $this->UpsPlantilla->Denominacion, 
+        ];
     }
 }

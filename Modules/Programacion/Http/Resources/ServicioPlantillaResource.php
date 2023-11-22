@@ -14,6 +14,10 @@ class ServicioPlantillaResource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            'IdServicioPlantilla'=> $this->IdServicioPlantilla,
+            'Denominacion'=> $this->Denominacion,
+            'CodigoSuSalud'=> $this->CodigoSuSalud,
+        ];
     }
 }

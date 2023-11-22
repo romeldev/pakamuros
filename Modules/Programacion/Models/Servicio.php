@@ -21,6 +21,16 @@ class Servicio extends ModelSISRRHH
         'IdUps'=>'integer',       
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdServicio,
+                'text'  => $item->Denominacion
+            ];
+        });
+    }
+
     public function TipoServicio(){
         return $this->belongsTo(TipoServicio::class,'IdTipoServicio');
     }

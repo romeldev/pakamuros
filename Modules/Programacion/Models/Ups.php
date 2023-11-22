@@ -11,21 +11,40 @@ class Ups extends ModelSISRRHH
     protected $fillable = [
         'IdUpsPlantilla',
         'IdDepartamento',
-        'Estado'
+        'Estado',
+        
+
     ];
 
     protected $casts = [
         'IdUps' => 'integer',
         'IdUpsPlantilla' => 'integer',
-        'IdDepartamento' => 'integer',        
+        'IdDepartamento' => 'integer',   
+
+
     ];
     
-    public function Departameto(){
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdUps,
+                'text'  => $item->NombreUps,
+            ];
+        });
+    }
+
+    public function Departamento(){
         return $this->belongsTo(Departamento::class,'IdDepartamento');
     }
 
     public function UpsPlantilla(){
         return $this->belongsTo(UpsPlantilla::class,'IdUpsPlantilla');
+    }
+
+    public function getNombreUpsAttribute()
+    {
+        return $this->UpsPlantilla->Denominacion;
     }
 
 

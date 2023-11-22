@@ -14,6 +14,10 @@ class ConsultorioResource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            'IdConsultorio'=>$this->IdConsultorio,
+            'Denominacion'=>$this->Denominacion,
+            'idServicio'=>$this->idServicio,
+        ];
     }
 }

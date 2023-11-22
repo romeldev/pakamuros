@@ -10,12 +10,12 @@ class Consultorio extends ModelSISRRHH
     protected $primaryKey = 'IdConsultorio';
     protected $fillable = [
         'Denominacion',
-        'idServicio'
+        'IdServicio'
     ];
 
     protected $casts = [
         'IdConsultorio' => 'integer',
-        'idServicio' => 'integer',        
+        'IdServicio' => 'integer',        
     ];
 
     public function scopeDisplaySelect($builder)
@@ -29,7 +29,7 @@ class Consultorio extends ModelSISRRHH
     } 
 
     public function Servicio(){
-        return $this->belongsTo(Servicio::class,'idServicio');
+        return $this->belongsTo(Servicio::class,'IdServicio');
     }
 
 

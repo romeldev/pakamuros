@@ -230,6 +230,7 @@ export default {
       this.dialog = true;
       this.action = action;
       
+      
        if(!this.loadedMeta) this.getMeta()
             if(action!='create'){
                 try{                    

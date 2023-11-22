@@ -16,7 +16,7 @@
 
 <script>
 import ResourceList from './../../components/Programacion/ProgramacionList.vue'
-import ResourceForm from './../../components/Programacion/ProgramacionForm.vue'
+import ResourceForm from '../../components/Programacion/VisorForm.vue'
 
 export default {
     components:{

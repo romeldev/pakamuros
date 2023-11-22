@@ -16,7 +16,7 @@ class ProgramacionAsistencialResource extends JsonResource
     {
         return [
             'IdProgramacionAsistencial'=> $this->IdProgramacionAsistencial,
-            'Fecha'=> $this->Fecha,
+            'Fecha'=> $this->Fecha->format('Y-m-d'),
             'HoraInicio'=> $this->HoraInicio->format('H:i'),
             'HoraFin'=>  $this->HoraFin->format('H:i'),
             'FechaRegistro'=>  $this->FechaRegistro,
@@ -25,12 +25,15 @@ class ProgramacionAsistencialResource extends JsonResource
             'IdMedico'=> $this->IdMedico,
             'IdTurno'=>  $this->IdTurno,
             'IdPeriodoProgramacion'=>$this->IdPeriodoProgramacion,            
-            'IdEstadosRegistroProgramacion'=>  $this->IdEstadosRegistroProgramacion,            
+            'IdEstadoRegistroProgramacion'=>  $this->IdEstadoRegistroProgramacion,            
             //relaciones
             'NombreConsultorio'=> $this->Consultorio->Denominacion,
-            'NombreServicio'=> $this->Consultorio->Servicio->Denominacion,
+            'NombreServicio'=> $this->Consultorio->Servicio->Denominacion,   
+            'IdServicio'=> $this->Consultorio->Servicio->IdServicio,    
             'NombreUps'=> $this->Consultorio->Servicio->Ups->UpsPlantilla->Denominacion,
+            'IdUps'=> $this->Consultorio->Servicio->Ups->IdUps,
             'NombreDepartamento'=> $this->Consultorio->Servicio->Ups->Departamento->Denominacion,
+            'IdDepartamento'=> $this->Consultorio->Servicio->Ups->Departamento->IdDepartamento,
             'Periodo'=> $this->PeriodoProgramacion->AnioMes,
 
         ];

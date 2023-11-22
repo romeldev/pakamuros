@@ -23,6 +23,18 @@ class PeriodoProgramacion extends ModelSISRRHH
         'FechaCierre' => 'datetime',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdPeriodoProgramacion,
+                'text'  => $item->AnioMes,
+            ];
+        });
+    }
+
+
+
     public function saveData($request){   
         if($this->IdPeriodoProgramacion==null){
             $this->FechaInicio=now();

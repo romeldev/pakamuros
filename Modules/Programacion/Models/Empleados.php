@@ -53,6 +53,11 @@ class Empleados extends ModelSISRRHH
             ];
         });
     }
+    public function getApellidosNombresAttribute()
+    {
+        return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->Nombres]));
+    }
+
     
         
 }

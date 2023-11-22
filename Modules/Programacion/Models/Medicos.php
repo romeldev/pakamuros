@@ -23,8 +23,22 @@ class Medicos extends ModelSISRRHH
         'egresado' => 'boolean',
     ];
 
-    public function empleado()
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdMedico,
+                'text'  => $item->DatosMedico,
+            ];
+        });
+    }
+
+    public function empleados()
     {
         return $this->belongsTo(Empleados::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
+    }
+    public function getDatosMedicoAttribute()
+    {
+        return $this->Empleados->ApellidosNombres;
     }
 }

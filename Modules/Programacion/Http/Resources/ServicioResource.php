@@ -16,6 +16,7 @@ class ServicioResource extends JsonResource
     {
         return [
             'IdServicio'=> $this->IdServicio,
+            'Denominacion'=> $this->Denominacion,
             'IdTipoServicio'=> $this->IdTipoServicio,
             'IdServicioPlantilla'=> $this->IdServicioPlantilla,
             'IdUps'=>  $this->IdUps,
