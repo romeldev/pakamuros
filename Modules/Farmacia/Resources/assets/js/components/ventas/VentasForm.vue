@@ -6,8 +6,9 @@
                 <v-icon left> {{ icon }} </v-icon> {{ title }}
             </span>
             <div style="width: 20rem;">
-                <RecetaField ref="recetaFieldRef" onlyVigente v-model="form.IdReceta" @handleItem="handleReceta"
-                    :disabled="disabled.IdReceta" :loading="form.busy" @keydown:enter="$refs.recetaFieldRef.search()">
+                <RecetaField ref="recetaFieldRef" clearable :onlyVigente="false" v-model="form.IdReceta"
+                    :disabled="disabled.IdReceta" :loading="form.busy" @handleItem="handleReceta"
+                    @keydown:enter="$refs.recetaFieldRef.search()" @click:clear="clearReceta()">
                 </RecetaField>
             </div>
         </template>
@@ -55,16 +56,17 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
+                            <v-autocomplete label="FARMACIA" hide-details="auto" dense outlined
+                                :background-color="form.IdAlmacenOrigen ? 'blue lighten-5' : 'error lighten-4'"
+                                v-model="form.IdAlmacenOrigen" :items="almacenes" :loading="form.busy"
+                                :error-messages="form.errors.get('IdAlmacenOrigen')" @change="updateFarmDefault($event)">
+                            </v-autocomplete>
+                        </v-col>
+                        <v-col cols="3">
                             <v-select label="TIPO VENTA" hide-details="auto" dense outlined v-model="form.TipoVenta"
                                 :items="tiposVenta" :loading="form.busy" :error-messages="form.errors.get('TipoVenta')"
                                 @change="changeTipoVenta">
                             </v-select>
-                        </v-col>
-                        <v-col cols="3">
-                            <v-autocomplete label="FARMACIA" hide-details="auto" dense outlined
-                                v-model="form.IdAlmacenOrigen" :items="almacenes" :loading="form.busy"
-                                :error-messages="form.errors.get('IdAlmacenOrigen')">
-                            </v-autocomplete>
                         </v-col>
                         <v-col cols="3">
                             <v-text-field label="ESTADO" hide-details="auto" dense outlined disabled v-model="form.Estado"
@@ -78,8 +80,8 @@
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="2">
-                            <AtencionField ref="atencionFieldRef" v-model="form.IdCuentaAtencion"
-                                @handleItem="handleAtencion" :disabled="disabled.IdCuentaAtencion" :loading="form.busy"
+                            <AtencionField ref="atencionFieldRef" v-model="form.IdCuenta" @handleItem="handleAtencion"
+                                :disabled="disabled.IdCuenta" :loading="form.busy"
                                 @keydown:enter="$refs.atencionFieldRef.search()">
                             </AtencionField>
                         </v-col>
@@ -191,7 +193,7 @@ export default {
             IdPrescriptor: null,
             IdTipoReceta: null,
             IdDiagnostico: null,
-            IdCuentaAtencion: null,
+            IdCuenta: null,
             AtencionText: null,
             EstadoCuentaColor: null,
             IdServicioPaciente: null,
@@ -225,6 +227,7 @@ export default {
     computed: {
         ...mapState({
             medicos: state => state.repo.maestras.medicos,
+            idFarmVentaDefault: state => state.farmacia.maestras.IdFarmVenta,
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
             tiposRecetas: state => state.farmacia.maestras.meta.tiposRecetas || [],
             tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
@@ -259,13 +262,13 @@ export default {
             return {
                 IdTipoFinanciamiento: this.form.TipoVenta === 'D',
                 Observaciones: false,
-                IdCuentaAtencion: this.form.TipoVenta === 'N' || !this.isCreate,
+                IdCuenta: this.form.TipoVenta === 'N' || !this.isCreate || this.form.IdPreVenta !== null,
                 IAFANoCubre: this.form.TipoVenta !== 'D',
+                IdReceta: this.form.TipoVenta !== 'D' || this.form.IdAlmacenOrigen === null,
             }
         }
     },
     mounted() {
-        // this.getResources();
     },
     methods: {
         ...mapActions({
@@ -276,8 +279,16 @@ export default {
             this.form.clear();
             this.form.errors.clear();
         },
+        updateFarmDefault(value) {
+            this.clearForm();
+            if (value) {
+                this.$store.commit("farmacia/maestras/SET_ID_FARM_VENTA", value);
+            }
+            this.form.IdAlmacenOrigen = value;
+        },
         openForm(action = 'create', data) {
             console.log(action, data);
+            this.form.IdAlmacenOrigen = this.idFarmVentaDefault;
             this.action = action;
             this.dialog = true;
             if (data) {
@@ -336,7 +347,7 @@ export default {
 
         },
         handleAtencion(item) {
-            this.form.IdCuentaAtencion = item.IdCuentaAtencion;
+            this.form.IdCuenta = item.IdCuentaAtencion;
             this.form.EstadoCuentaColor = item.EstadoCuentaColor;
             this.form.NroHistoriaClinica = item.Paciente.NroHistoriaClinica;
             this.form.Paciente = item.Paciente.ApellidosNombres;
@@ -349,7 +360,26 @@ export default {
             this.form.AtencionText = atencionText;
         },
         handleReceta(item) {
-            console.log(item);
+            this.form.IdCuenta = item.IdCuenta;
+            this.form.FechaHoraPrescribe = this.$moment(item.Fecha, "YYYY-MM-DD HH:mm").format("YYYY-MM-DDTHH:mm");
+            this.form.IdTipoReceta = 1;
+            this.form.IdPrescriptor = item.IdMedico;
+            this.form.Detalles = [];
+            item.Detalles.forEach(x => {
+                let saldo = x.SaldosFarm.find(x => x.idAlmacen == this.form.IdAlmacenOrigen)?.cantidad || 0;
+                saldo = Number(saldo).toFixed(2);
+                this.form.Detalles.push({
+                    IdProducto: x.IdItem,
+                    Codigo: x.Codigo,
+                    Nombre: x.Nombre,
+                    Cantidad: x.Cantidad,
+                    Precio: x.Precio,
+                    Total: x.Total,
+                    SaldoFarm: saldo,
+                    ...x.Producto
+                });
+            });
+            this.$nextTick(() => this.$refs.atencionFieldRef.search());
         },
         changeCantidad(item) {
             item.Total = (item.Cantidad * item.Precio).toFixed(2);
@@ -378,6 +408,9 @@ export default {
                 default:
                     break;
             }
+        },
+        clearReceta() {
+            this.clearForm();
         },
     },
 }

@@ -554,7 +554,7 @@ class CommonController extends Controller
             'Estado',
             'PuntoCarga',
             'Servicio',
-            'Detalles.Item',
+            'Detalles.Item.SaldosFarm',
             'Atencion' => function ($query) {
                 $query->with([
                     'paciente',
@@ -564,7 +564,7 @@ class CommonController extends Controller
             },
         ])->orderBy('FechaReceta', 'desc');
         isset($request->IdReceta) && $query->where('idReceta', $request->IdReceta);
-        isset($request->IdCuentaAtencion) && $query->where('idCuentaAtencion', $request->IdCuentaAtencion);
+        isset($request->IdCuenta) && $query->where('idCuentaAtencion', $request->IdCuenta);
         isset($request->IdPuntoCarga) && $query->where('IdPuntoCarga', 5);
         isset($request->IdMedico) && $query->where('idMedicoReceta', $request->IdMedico);
         isset($request->FechaInicio) && $query->whereDate('FechaReceta', '>=', $request->FechaInicio);

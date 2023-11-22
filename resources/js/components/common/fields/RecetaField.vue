@@ -46,7 +46,7 @@ export default {
             this.show = false;
         },
         handleItem(data) {
-            this.valueCmp = data.IdCuentaAtencion;
+            this.valueCmp = data.IdReceta;
             this.$emit('handleItem', data)
             this.$emit('change')
             this.show = false;

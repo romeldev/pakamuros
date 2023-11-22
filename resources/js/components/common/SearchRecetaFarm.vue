@@ -8,7 +8,7 @@
                 </v-col>
                 <v-col cols="6" md="3">
                     <v-text-field label="#CUENTA" v-mask="'############'" hide-details="auto" dense outlined
-                        v-model="form.IdCuentaAtencion" @keydown.enter="getRecords()" @change="getRecords()">
+                        v-model="form.IdCuenta" @keydown.enter="getRecords()" @change="getRecords()">
                     </v-text-field>
                 </v-col>
                 <v-col cols="6" md="3">
@@ -95,7 +95,7 @@ export default {
             service: "getRecetaFarm",
             IdMedico: null,
             IdServicio: null,
-            IdCuentaAtencion: null,
+            IdCuenta: null,
             FechaInicio: moment().startOf("month").format("YYYY-MM-DD"),
             FechaFin: moment().format("YYYY-MM-DD"),
             Vigente: null,
@@ -139,7 +139,7 @@ export default {
             if (this.returnObject) {
                 this.$emit("selected", data);
             } else {
-                this.$emit("selected", data.IdCuentaAtencion);
+                this.$emit("selected", data.IdReceta);
             }
             this.clear();
         },
