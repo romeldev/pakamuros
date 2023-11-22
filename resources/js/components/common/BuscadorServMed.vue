@@ -6,7 +6,6 @@
             :close-on-press-espace="true"
             :nudge-width="200"
             offset-y
-
             max-width="420"
         >
             <template v-slot:activator="{ on, attrs }">

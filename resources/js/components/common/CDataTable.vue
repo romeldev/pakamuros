@@ -131,7 +131,10 @@ export default {
         }
     },
     created() {
-        this.pagination.per_page = this.perPage;
+
+        if (this.perPage) {
+            this.pagination.per_page = this.perPage;
+        }
         this.addPerPageOption(this.perPage);
         if (this.loadQuery) {
             this.pagination = this.loadQueryFilter(this.pagination);
@@ -172,7 +175,7 @@ export default {
                 })
                 .then(({ data }) => {
                     this.records = data.data;
-                    if (data?.data?.length > 0) {
+                    if (data?.data?.length === 1) {
                         this.$emit('handleItem', data.data[0])
                     }
                     if (data.hasOwnProperty('meta')) {
@@ -223,12 +226,15 @@ export default {
                     this.loading = false;
                 })
         },
-        dblclick(row) {
-            this.$emit('dblclick:row', row);
+        dblclick(target, { item }) {
+            this.$emit('dblclick:row', item);
         },
         clear() {
             this.records = [];
             this.pagination = { per_page: 15 };
+            if (this.perPage) {
+                this.pagination.per_page = this.perPage;
+            }
         },
     },
 

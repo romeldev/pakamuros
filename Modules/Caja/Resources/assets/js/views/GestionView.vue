@@ -64,7 +64,7 @@
             </CBasicFilters>
         </v-card-title>
         <v-card-text class="py-1">
-            <c-simple-data-table @dblclick:row="openDoc" :apiResource="apiResource" :filters="filters"
+            <CSimpleDataTable @dblclick:row="openDoc" :apiResource="apiResource" :filters="filters"
                 :donwload.sync="donwload" height="75vh" :headers="headers" ref="dataRef">
                 <template slot="estadoComprobante_text" slot-scope="{ item }">
                     <v-chip :color="estadoColor(item)" x-small>{{
@@ -92,7 +92,7 @@
                         </v-list>
                     </v-menu>
                 </template>
-            </c-simple-data-table>
+            </CSimpleDataTable>
         </v-card-text>
         <CModalPaciente ref="pacRef" @selected="loadData"></CModalPaciente>
         <DocumentDialog ref="docRef"></DocumentDialog>

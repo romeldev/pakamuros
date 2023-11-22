@@ -22,11 +22,12 @@ class VentaResource extends JsonResource
             'IdTipoFinanciamiento'  => $this->idTipoFinanciamiento,
             'TipoFinanciamiento'    => $this->tipoFinanciamiento->Descripcion,
             'IdFuenteFinanciamiento'=> $this->idFuenteFinanciamiento,
+            'FuenteFinanciamiento'  => $this->fuenteFinanciamiento->Descripcion,
+            'Recalculo'             => $this->recalculo(),
             'IdCuentaAtencion'      => $this->idCuentaAtencion,
             'AtencionText'          => $this->atencionText(),
             'EstadoCuentaColor'     => $this->atencion->cuenta->estado->Color ?? null,
             'IdPreVenta'            => $this->idPreVenta,
-            'IdCuentaAtencion'      => $this->idCuentaAtencion,
             'IdTipoReceta'          => $this->idTipoReceta,
             'Paciente'              => $this->paciente->FullName ?? null,
             'NroHistoriaClinica'    => $this->paciente->NroHistoriaClinica ?? null,
@@ -61,5 +62,12 @@ class VentaResource extends JsonResource
             $this->atencion->servicioIngreso->Nombre,
             ")"
         ]);
+    }
+
+    /*
+    verifca si el despacho tuvo otro PRODUCTO/PLAN hubo RECALCULO
+    */
+    private function recalculo(){
+        return $this->idFuenteFinanciamiento === optional($this->atencion)->idFuenteFinanciamiento;
     }
 }

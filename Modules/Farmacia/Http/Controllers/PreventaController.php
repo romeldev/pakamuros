@@ -50,7 +50,7 @@ class PreventaController extends Controller
         ])->OrderBy('idPreventa', 'desc');
 
         isset($request->idCuenta) && $query->where('idCuentaAtencion', $request->idCuenta);
-        isset($request->idFuenteFinanciamiento) && $query->where('idFuenteFinanciamiento', $request->idFuenteFinanciamiento);
+        // isset($request->idFuenteFinanciamiento) && $query->where('idFuenteFinanciamiento', $request->idFuenteFinanciamiento);
         isset($request->fechaInicio) && $query->whereDate('FechaCreacion', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('FechaCreacion', '<=', $request->fechaFin);
         isset($request->hc) && $query->whereHas('paciente', function ($q) use ($request) {

@@ -27,6 +27,7 @@ use App\Services\Procedure;
 use App\Services\ProcedureSIS;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\FarmAlmacen;
+use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\DepartamentoHospital;
@@ -46,6 +47,7 @@ use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoDestacado;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
 use Modules\Common\Models\BarReporte;
 use Modules\Common\Models\EmpleadoLugarTrabajo;
@@ -220,8 +222,8 @@ class CommonController extends Controller
             'servicioIngreso',
             'datosAdicionales',
         ])
-        ->orderBy('FechaIngreso', 'desc')
-        ->orderBy('HoraIngreso', 'desc');
+            ->orderBy('FechaIngreso', 'desc')
+            ->orderBy('HoraIngreso', 'desc');
 
         isset($hideFutures) && $hideFutures && $query->whereDate('FechaIngreso', '<=', date('Y-m-d'));
         isset($request->medicoId) && $query->where('IdMedicoIngreso', $request->medicoId);
@@ -544,5 +546,36 @@ class CommonController extends Controller
             throw new \Exception("No se encontró el paciente", 1);
         }
         return response()->json(new PacienteResource($paciente));
+    }
+
+    private function getRecetaFarm(Request $request)
+    {
+        $query = RecetaFarm::with([
+            'Estado',
+            'PuntoCarga',
+            'Servicio',
+            'Detalles.Item',
+            'Atencion' => function ($query) {
+                $query->with([
+                    'paciente',
+                    'tipoFinanciamiento',
+                    'fuenteFinanciamiento',
+                ]);
+            },
+        ])->orderBy('FechaReceta', 'desc');
+        isset($request->IdReceta) && $query->where('idReceta', $request->IdReceta);
+        isset($request->IdCuentaAtencion) && $query->where('idCuentaAtencion', $request->IdCuentaAtencion);
+        isset($request->IdPuntoCarga) && $query->where('IdPuntoCarga', 5);
+        isset($request->IdMedico) && $query->where('idMedicoReceta', $request->IdMedico);
+        isset($request->FechaInicio) && $query->whereDate('FechaReceta', '>=', $request->FechaInicio);
+        isset($request->FechaFin) && $query->whereDate('FechaReceta', '<=', $request->FechaFin);
+        $request->Vigente === 'true' && $query->whereDate('fechaVigencia', '>=', now()->format('Y-m-d'));
+        isset($request->hc) && $query->whereHas('Atencion', function ($q) use ($request) {
+            $q->whereHas('paciente', function ($q) use ($request) {
+                $q->where('NroHistoriaClinica', $request->hc);
+            });
+        });
+        $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
+        return RecetaFarmGlobResource::collection($meta);
     }
 }
