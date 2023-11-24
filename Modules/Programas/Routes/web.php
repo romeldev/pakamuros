@@ -12,5 +12,16 @@
 */
 
 Route::prefix('programas')->group(function() {
-    Route::get('/', 'ProgramasController@index');
+    Route::get('common', 'CommonController@index');
+
+
+    Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])
+        ->parameters(['atenciones' => 'atencion']);
+
+    Route::put('controles-gestantes/{atencion}/filiacion', 'ControlGestanteController@updateFiliacionAntecedentes');
+    Route::put('controles-gestantes/{atencion}/basales', 'ControlGestanteController@updateDatosBasales');
+    Route::put('controles-gestantes/{atencion}/control', 'ControlGestanteController@updateControlPrenatal');
+
+
+
 });

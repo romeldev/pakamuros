@@ -18,6 +18,17 @@ class Provincia extends ModelSIGH {
         'IdReniec',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdProvincia,
+                'text'  => $item->Nombre,
+                'IdDepartamento' => $item->IdDepartamento,
+            ];
+        });
+    }
+
     public function departamento(): BelongsTo
     {
         return $this->belongsTo(Departamento::class, 'IdDepartamento', 'IdDepartamento')->withDefault();

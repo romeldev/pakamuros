@@ -1,21 +1,24 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <b>{{  title }}</b>
+            <b>{{ title }}</b>
+
+            <div style="width: 150px" class="ml-5">
+                <input type="number"
+                    placeholder="N° Dosis Previa"
+                    v-model="form[formProp].NroDosisPrevia"
+                    :class="{
+                        'input-cell': true,
+                        'input-invalid': form.errors.has(`${formProp}.NroDosisPrevia`)
+                    }"
+                    :title="form.errors.get(`${formProp}.NroDosisPrevia`) || '' "
+                >
+            </div>
+
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
-            <v-row no-gutters>
-                <v-col cols="12">
-                    <v-text-field dense outlined
-                        type="number"
-                        v-model="form[formProp].NroDosisPrevia"
-                        label="N° Dosis Previa"
-                        hide-details="auto"
-                        :error="form.errors.has(`${formProp}.NroDosisPrevia`)"
-                        :error-messages="form.errors.get(`${formProp}.NroDosisPrevia`)"
-                    ></v-text-field>
-                </v-col>
+            <v-row>
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
                         type="number"
@@ -87,6 +90,23 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+    .input-cell {
+        width: 100% !important;
+        outline: 0 !important;
 
+        text-align-last:center !important;
+    }
+
+    .input-cell:focus {
+        border: solid;
+        border-width: 1px !important;
+        border-color: #2B81D6 !important
+    }
+
+    .input-invalid {
+        border: solid;
+        border-width: 1px !important;
+        border-color: red !important
+    }
 </style>

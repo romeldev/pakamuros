@@ -6,7 +6,7 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row>
-                <v-col cols="12">
+                <v-col cols="12" sm="6" md="4">
                     <v-select dense outlined
                         :items="examenOpciones"
                         v-model="form[formProp].Clinico"
@@ -16,7 +16,7 @@
                         :error-messages="form.errors.get(`${formProp}.Clinico`)"
                     ></v-select>
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" sm="6" md="4">
                     <v-select dense outlined
                         :items="examenOpciones"
                         v-model="form[formProp].Mamas"
@@ -26,7 +26,7 @@
                         :error-messages="form.errors.get(`${formProp}.Mamas`)"
                     ></v-select>
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" sm="6" md="4">
                     <v-select dense outlined
                         :items="examenOpciones"
                         v-model="form[formProp].CuelloUterino"
@@ -36,7 +36,7 @@
                         :error-messages="form.errors.get(`${formProp}.CuelloUterino`)"
                     ></v-select>
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" sm="6" md="4">
                     <v-select dense outlined
                         :items="examenOpciones"
                         v-model="form[formProp].Pelvis"
@@ -46,7 +46,7 @@
                         :error-messages="form.errors.get(`${formProp}.Pelvis`)"
                     ></v-select>
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" sm="6" md="4">
                     <v-select dense outlined
                         :items="examenOpciones"
                         v-model="form[formProp].Odonto"

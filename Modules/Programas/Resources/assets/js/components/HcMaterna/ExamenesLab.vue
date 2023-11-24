@@ -12,8 +12,6 @@
                 disable-filtering
                 disable-pagination
                 hide-default-footer
-                height="520px"
-                fixed-header
             >
                 <template v-slot:[`item.Resultado`]="{ item, index }" >
                     <input

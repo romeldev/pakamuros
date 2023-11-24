@@ -16,6 +16,16 @@ class Departamento extends ModelSIGH {
         'idReniec',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdDepartamento,
+                'text'  => $item->Nombre,
+            ];
+        });
+    }
+
     public function provincias(): HasMany
     {
         return $this->hasMany(Provincia::class, 'IdDepartamento', 'IdDepartamento');

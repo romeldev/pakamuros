@@ -49,6 +49,9 @@ Route::prefix('common')->group(function() {
     Route::get('/select/procedimientos', 'SelectController@procedimientos');
     Route::get('/select/diagnosticos', 'SelectController@diagnosticos');
 
+    Route::get('/search/diagnosticos', 'SearchController@diagnosticos');
+    Route::get('/search/distritos', 'SearchController@distritos');
+
 
     Route::prefix('seguridad')->group(function() {
 

@@ -80,9 +80,9 @@
         <v-col cols="12" sm="4">
             <v-row>
                 <v-col cols="12">
-                    <ViolenciaGenero
+                    <VioGen
                         :form="form"
-                        formProp="ViolenciaGenero"
+                        formProp="VioGen"
                     />
                 </v-col>
                 <v-col cols="12">
@@ -107,8 +107,8 @@
 
 import AntecedentesObstetricos from './AntecedentesObstetricos.vue';
 import GestacionAnterior from './GestacionAnterior.vue';
-import AtecedentesFamiliares from './AtecedentesFamiliares.vue';
-import AtecedentesPersonales from './AtecedentesPersonales.vue';
+import AntecedentesFamiliares from './AntecedentesFamiliares.vue';
+import AntecedentesPersonales from './AntecedentesPersonales.vue';
 import VacunasPrevias from './VacunasPrevias.vue';
 import PesoTalla from './PesoTalla.vue';
 import Antitetanica from './Antitetanica.vue';
@@ -117,7 +117,7 @@ import FumaDrogas from './FumaDrogas.vue';
 import Fum from './Fum.vue';
 import Hosp from './Hosp.vue';
 import Emer from './Emer.vue';
-import ViolenciaGenero from './ViolenciaGenero.vue';
+import VioGen from './VioGen.vue';
 import ExamenFisico from './ExamenFisico.vue';
 import ExamenesLab from './ExamenesLab.vue';
 
@@ -125,8 +125,8 @@ export default {
     components: {
         AntecedentesObstetricos,
         GestacionAnterior,
-        AtecedentesFamiliares,
-        AtecedentesPersonales,
+        AntecedentesFamiliares,
+        AntecedentesPersonales,
         VacunasPrevias,
         PesoTalla,
         Antitetanica,
@@ -135,7 +135,7 @@ export default {
         Fum,
         Hosp,
         Emer,
-        ViolenciaGenero,
+        VioGen,
         ExamenFisico,
         ExamenesLab,
     },
@@ -260,7 +260,7 @@ export default {
                     DxDescripcion: null,
                 },
 
-                ViolenciaGenero: {
+                VioGen: {
                     Fecha: null,
                     FichaTamizaje: false,
                     Violencia: false,

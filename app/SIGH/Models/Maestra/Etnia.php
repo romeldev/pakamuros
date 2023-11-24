@@ -29,6 +29,11 @@ class Etnia extends ModelSIGH {
         return trim($this->attributes['etnias']);
     }
 
+    public function getDescripcionAttribute()
+    {
+        return $this->attributes['etnias']===null? null: trim($this->attributes['etnias']);
+    }
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

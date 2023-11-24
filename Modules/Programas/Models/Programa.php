@@ -2,18 +2,20 @@
 
 namespace Modules\Programas\Models;
 
-use App\Models\ModelSIGH;
+use App\Models\ModelBase;
 
-class Programa extends ModelSIGH {
+class Programa extends ModelBase {
 
-    protected $table = 'Programas';
+    protected $table = 'pro_programas';
 
     protected $primaryKey = 'IdPrograma';
+
+    public $timestamps = false;
 
     const MATERNO = 1;
 
     protected $fillable = [
-        'Descripcion',
+        'Nombre',
     ];
 
     protected $casts = [

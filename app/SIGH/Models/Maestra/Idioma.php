@@ -19,6 +19,11 @@ class Idioma extends ModelSIGH {
         'IdIdioma' => 'integer'
     ];
 
+    public function getDescripcionAttribute()
+    {
+        return $this->attributes['Lengua']===null? null: trim($this->attributes['Lengua']);
+    }
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

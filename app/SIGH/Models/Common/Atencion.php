@@ -40,6 +40,7 @@ use Modules\ConsultaExterna\Models\GestanteControl;
 use Modules\ConsultaExterna\Models\GestantePeriodo;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Programas\Models\Control;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
@@ -242,6 +243,11 @@ class Atencion extends ModelSIGH
     public function setIdCuentaAttribute($value)
     {
         $this->attributes['IdCuentaAtencion'] = $value;
+    }
+
+    public function controlPrograma()
+    {
+        return $this->hasOne(Control::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function gestanteControl()

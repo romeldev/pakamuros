@@ -1821,6 +1821,7 @@ var map = {
 	"./interconsulta.js": "./resources/js/config/groups/modules/interconsulta.js",
 	"./inventario.js": "./resources/js/config/groups/modules/inventario.js",
 	"./oxigeno.js": "./resources/js/config/groups/modules/oxigeno.js",
+	"./programas.js": "./resources/js/config/groups/modules/programas.js",
 	"./rehabilitacion.js": "./resources/js/config/groups/modules/rehabilitacion.js",
 	"./sis.js": "./resources/js/config/groups/modules/sis.js",
 	"./soporte.js": "./resources/js/config/groups/modules/soporte.js",
@@ -2540,6 +2541,38 @@ __webpack_require__.r(__webpack_exports__);
       name: "reportes"
     },
     clave: "OXRE"
+  }]
+});
+
+/***/ }),
+
+/***/ "./resources/js/config/groups/modules/programas.js":
+/*!*********************************************************!*\
+  !*** ./resources/js/config/groups/modules/programas.js ***!
+  \*********************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  icon: "img-doctor-paciente",
+  clave: "KX",
+  title: "Programas",
+  items: [{
+    icon: "mdi-folder-open",
+    title: "Gestante",
+    to: {
+      name: "programas.gestante.atenciones"
+    },
+    clave: "AtencionesCE"
+  }, {
+    icon: "mdi-folder-open",
+    title: "Niño Sano",
+    to: {
+      name: "programas.nino.atenciones"
+    },
+    clave: "AtencionesCE"
   }]
 });
 

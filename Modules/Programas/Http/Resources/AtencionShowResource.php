@@ -1,0 +1,111 @@
+<?php
+
+namespace Modules\Programas\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Common\Http\Resources\AtencionFileResource;
+use Modules\Common\Http\Resources\InterconsultaOldShowResource;
+use Modules\Common\Http\Resources\InterconsultaShowResource;
+
+use Modules\Common\Http\Resources\RecetaFarmResource;
+use Modules\Common\Http\Resources\RecetaServResource;
+use Modules\Common\Http\Resources\SolicitudProcedimientoResource;
+use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
+
+class AtencionShowResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'IdAtencion' => $this->IdAtencion,
+            'IdPaciente' => $this->IdPaciente,
+            'IdCuenta' => $this->IdCuenta,
+            'IdTipoServicio' => $this->IdTipoServicio,
+            'IdOrigenAtencion' => $this->IdOrigenAtencion,
+            'IdServicioIngreso' => $this->IdServicioIngreso,
+            'IdPuntoCargaSI' => $this->ServicioIngreso->PuntoCarga->IdPuntoCarga,
+            'FechaHoraIngreso' => $this->FechaHoraIngreso,
+            'IdMedicoIngreso' => $this->IdMedicoIngreso,
+            'Edad' => $this->Edad,
+            'IdTipoEdad' => $this->IdTipoEdad,
+            'IdCamaIngreso' => $this->IdCamaIngreso,
+            'IdTipoGravedad' => $this->IdTipoGravedad,
+            'RecienNacido' => $this->DatosAdicionales->RecienNacido,
+            'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
+            'EdadText' => $this->EdadText,
+
+            // FINANCIAMIENTO
+            'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+            'IdTipoFinanciamiento' => $this->idTipoFinanciamiento,
+            'CodigoPrestacion' => $this->DatosAdicionales->FuaCodigoPrestacion,
+            'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
+
+            // REFERENCIA
+            'IdTipoReferenciaOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen,
+            'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
+            'IdEstablecimientoOrigen' => $this->DatosAdicionales->IdEstablecimientoOrigen,
+
+            // RELACIONES
+            'TipoServicio' => $this->TipoServicio->Descripcion,
+            'Origen' => $this->origen->Descripcion,
+            'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+            'MedicoIngreso' => needle($this->medicoIngreso->empleado)->ApellidosNombres,
+            'Gravedad' => $this->gravedad->Descripcion,
+            'EstablecimientoOrigen' => $this->DatosAdicionales->EstablecimientoOrigen->Nombre,
+            'FuenteFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,
+            'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
+            'TipoReferenciaOrigen' => $this->DatosAdicionales->TipoReferenciaOrigen->Descripcion,
+            'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+
+            'IdEspecialidadIngreso' => $this->ServicioIngreso->IdEspecialidad,
+
+            'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
+            'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
+
+            'Paciente' => new PacienteShowResource($this->Paciente),
+
+            // 'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
+
+            // 'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),
+
+            // 'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
+
+            // 'Interconsultas' => InterconsultaShowResource::collection($this->AtencionInterconsultas),
+            // 'InterconsultasOld' => InterconsultaOldShowResource::collection($this->solicitudesEspecialidades),
+            // 'Files'             => AtencionFileResource::collection($this->files),
+
+            // 'Egreso' => new EgresoResource($this),
+            // 'SolicitudesProcedimientos' => SolicitudProcedimientoResource::collection($this->SolicitudesProcedimientos),
+
+            // 'Triaje' => new TriajeCeResource($this->atencionCe),
+
+            // 'OrdenesTerapias' => OrdenTerapiaResource::collection($this->OrdenesTerapias),
+
+            // 'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
+
+            // 'Consulta' => new ConsultaResource($this),
+
+            // 'IdFua' => $this->Fua->IdFua?? null,
+
+            'ControlGestante' => new ControlGestanteResource($this->ControlPrograma->ControlGestante),
+        ];
+    }
+
+    public function calHistoriaMaterna()
+    {
+        if($this->ControlPrograma->IdControl===null){
+            $this->ControlPrograma->calControlGestante();
+
+            
+        }else {
+            dd('retornar datos guardados');
+        }
+        dd($this->ControlPrograma->ControlGestante->toArray(['IdControl', 'Filiacion']));
+    }
+}

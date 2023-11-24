@@ -7,7 +7,7 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row>
-                <v-col cols="12" sm="4">
+                <v-col cols="12" md="6" lg="4">
                     <v-text-field dense outlined
                         type="date"
                         v-model="form[formProp].Fecha"
@@ -17,7 +17,7 @@
                         :error-messages="form.errors.get(`${formProp}.Fecha`)"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="4">
+                <v-col cols="12" md="6" lg="4">
                     <v-checkbox dense outlined
                         v-model="form[formProp].PartoIntergenAdecuado"
                         label="Parto Intergen.Adecuado"
@@ -26,7 +26,7 @@
                         :error-messages="form.errors.get(`${formProp}.PartoIntergenAdecuado`)"
                     ></v-checkbox>
                 </v-col>
-                <v-col cols="12" sm="4">
+                <v-col cols="12" md="6" lg="4">
                     <v-select dense outlined
                         :items="lactanciaMaternaOpciones"
                         v-model="form[formProp].LactanciaMaterna"
@@ -37,7 +37,7 @@
                     ></v-select>
                 </v-col>
 
-                <v-col cols="12" sm="4">
+                <v-col cols="12" md="6" lg="4">
                     <v-select dense outlined
                         :items="terminacionOpciones"
                         v-model="form[formProp].Terminacion"
@@ -47,7 +47,7 @@
                         :error-messages="form.errors.get(`${formProp}.Terminacion`)"
                     ></v-select>
                 </v-col>
-                <v-col cols="12" sm="4">
+                <v-col cols="12" md="6" lg="4">
                     <v-select dense outlined
                         :items="tipoAbortoOpciones"
                         v-model="form[formProp].TipoAborto"
@@ -57,7 +57,7 @@
                         :error-messages="form.errors.get(`${formProp}.TipoAborto`)"
                     ></v-select>
                 </v-col>
-                <v-col cols="12" sm="4">
+                <v-col cols="12" md="6" lg="4">
                     <v-select dense outlined
                         :items="lugarPartoOpciones"
                         v-model="form[formProp].LugarParto"

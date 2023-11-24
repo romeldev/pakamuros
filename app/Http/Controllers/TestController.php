@@ -14,6 +14,7 @@ use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Evolucion;
 use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\RecetaDetalleFarm;
 use App\SIGH\Models\Common\RecetaDetalleServ;
@@ -59,14 +60,33 @@ use setasign\Fpdi\Tcpdf\Fpdi;
 use TCPDF;
 use Modules\General\Models\DiagnosticoCapitulo;
 use Modules\General\Models\DiagnosticoCategoria;
+use Modules\Programas\Models\ProTest;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class TestController extends Controller
 {
     public function index(Request $request){
 
-        $this->generaControlesGestantesFake(81130);
+        // $this->generaControlesGestantesFake(81130);
+        $IdsTipoDocumento = [9, 3, 7, 1 , 0, 4, 5, 2, 1, 8];
 
+        foreach($IdsTipoDocumento as $IdTipoDocumento)
+        {
+            $paciente = Paciente::with('DocIdentidad')
+                ->whereNotNull('NroDocumento')
+                ->where('IdDocIdentidad', $IdTipoDocumento)
+                ->first();
+
+            $data = [
+                'Apellidos' => $paciente->ApellidoPaterno,
+                'Nombres' => $paciente->PrimerNombre,
+                'NroDocumento' => $paciente->NroDocumento,
+                'TipoDocumento' => $paciente->DocIdentidad->toArray(),
+            ];
+
+            ProTest::create($data);
+        }
+        dd('ok');
     }
 
     public function generaControlesGestantesFake($IdPaciente)

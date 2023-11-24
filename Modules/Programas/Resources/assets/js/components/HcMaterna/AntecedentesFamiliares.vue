@@ -30,7 +30,7 @@
                         <v-col cols="12">
                             <v-checkbox dense outlined
                                 v-model="form[formProp].EnfHipertensEmb"
-                                label="Enf.Hipertens.Emb"
+                                label="Enf.Hipert.Emb"
                                 hide-details="auto"
                                 :error="form.errors.has(`${formProp}.EnfHipertensEmb`)"
                                 :error-messages="form.errors.get(`${formProp}.EnfHipertensEmb`)"
@@ -89,7 +89,7 @@
                         <v-col cols="12">
                             <v-checkbox dense outlined
                                 v-model="form[formProp].HipertensionArterial"
-                                label="Hipertens.Arterial"
+                                label="Hipert.Arterial"
                                 hide-details="auto"
                                 :error="form.errors.has(`${formProp}.HipertensionArterial`)"
                                 :error-messages="form.errors.get(`${formProp}.HipertensionArterial`)"

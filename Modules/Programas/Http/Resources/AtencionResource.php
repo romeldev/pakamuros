@@ -1,0 +1,56 @@
+<?php
+
+namespace Modules\Programas\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class AtencionResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'IdAtencion' => $this->IdAtencion,
+            'IdCuentaAtencion' => $this->IdCuentaAtencion,
+            'IdTipoServicio' => $this->IdTipoServicio,
+            'IdPaciente' => $this->IdPaciente,
+            'Paciente' => $this->Paciente->ApellidosNombres,
+            'NroHistoriaClinica' => $this->Paciente->NroHistoriaClinica,
+            'NroDocumento' => $this->Paciente->NroDocumento,
+            'FechaNacimiento' => $this->Paciente->FechaNacimiento,
+            'FechaIngreso' => $this->FechaIngreso,
+            'FechaEgreso' => $this->FechaEgreso,
+            'TieneAlta' => $this->TieneAlta,
+
+            'TipoNumeracion' => $this->Paciente->TipoNumeracion->Descripcion,
+            'Plan' => $this->FuenteFinanciamiento->Descripcion,
+
+            'IdEstado' => $this->IdEstadoAtencion,
+            'Estado' => $this->Estado->Descripcion,
+            'EstadoColor' => $this->Estado->Color,
+
+            // CALCULADOS
+            'FechaHoraIngreso' => $this->FechaHoraIngreso,
+
+            // RELACIONES
+            'IdServicioIngreso' => $this->IdServicioIngreso,
+            'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+
+            'IdEstadoCuenta' => $this->Cuenta->IdEstado,
+            'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
+            'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
+
+            'IdUsuarioCrea' => $this->Cuenta->IdUsuarioCrea,
+            'IdUsuarioModifica' => $this->Cuenta->IdUsuarioModifica,
+
+            'FechaTriaje' => $this->AtencionCe->TriajeFecha,
+            'IdMedicoIngreso' => $this->IdMedicoIngreso,
+            'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
+        ];
+    }
+}
