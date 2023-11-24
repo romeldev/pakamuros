@@ -79,16 +79,21 @@ export default {
       title: "Gestión de la Programación",
       loading: false,
       form: new Form({
+        IdPeriodoProgramacion:null,
+        IdDepartamento:null,        
+        IdUps:null,
         IdServicio: null,
+        IdTipoServicio:null,
         BuscarPor: "Servicio",
         BuscarTexto: null,
       }),
 
       headers: [
-        { text: "Periodo", value: "Periodo" },
-        { text: "Departamento", value: "NombreDepartamento" },
-        { text: "Ups", value: "NombreUps" },
-        { text: "Servicio", value: "NombreServicio" },
+        { text: "Periodo", value: "PeriodoProgramacion" },
+        { text: "Departamento", value: "DenominacionDepartamento" },
+        { text: "Ups", value: "DenominacionUpsPlantilla" },
+        { text: "Servicio", value: "DenominacionServicio" },
+        { text: "Programaciones", value: "Programaciones" },
         { text: "Operaciones", value: "actions", width: 100, align: "center" },
       ],
 
@@ -98,9 +103,9 @@ export default {
       itemsPerPage: 10,
       pageOptions: [10, 25, 50, 100],
       filtros: [
-        { text: "Departamento", value: "NombreDepartamento" },
-        { text: "Ups", value: "NombreUps" },
-        { text: "Servicio", value: "NombreServicio" },
+        { text: "Departamento", value: "DenominacionDepartamento" },
+        { text: "Ups", value: "DenominacionUpsPlantilla" },
+        { text: "Servicio", value: "DenominacionServicio" },
       ],
     };
   },
@@ -120,11 +125,13 @@ export default {
           page: this.page,
           itemsPerPage: this.itemsPerPage,
         };
-        const { data } = await this.form.get("/programacion/calendarizacion", {
+        const { data } = await this.form.get("/programacion/programacionServicio", {
           params,
-        });
+        });       
         this.items = data.data;
         this.totalItems = data.meta.total;
+       
+
         this.pageCount = data.meta.last_page;
       } catch (error) {
         this.$toast("error", error.message);

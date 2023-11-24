@@ -15,17 +15,46 @@ class ProgramacionAsistencialController extends Controller
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
-        $query = ProgramacionAsistencial::query()
-            ->with(['Consultorio.Servicio'])            
-            ->with(['Consultorio.Servicio.Ups.UpsPlantilla'])
-            ->with(['Consultorio.Servicio.Ups'])
-            ->with(['Consultorio.Servicio.Ups.Departamento']);
+        /*$query = ProgramacionAsistencial::query()
+             ->with([
+                 'Consultorio.Servicio',
+                 'Consultorio.Servicio.Ups.UpsPlantilla',
+                 'Consultorio.Servicio.Ups',
+                 'Consultorio.Servicio.Ups.Departamento'
+            ]);
 
+            if ($request->has('IdPeriodo')) {
+                $query->where('IdPeriodo', $request->IdPeriodo);
+            }
+
+            if ($request->has('Consultorio.Servicio.IdServicio')) {
+                $query->where('Consultorio.Servicio.IdServicio', $request->IdServicio);
+            }   */
+            $query = ProgramacionAsistencial::query()
+            ->join('Consultorio', 'Consultorio.IdConsultorio', '=', 'ProgramacionAsistencial.IdConsultorio')
+            ->join('Servicio', 'Servicio.IdServicio', '=', 'Consultorio.IdServicio')
+            ->join('Ups', 'Ups.IdUps', '=', 'Servicio.IdUps')
+            ->join('UpsPlantilla', 'UpsPlantilla.IdUpsPlantilla', '=', 'Ups.IdUpsPlantilla')
+            ->join('Departamento', 'Departamento.IdDepartamento', '=', 'Ups.IdDepartamento')
+            ->with([
+                'Consultorio.Servicio',
+                'Consultorio.Servicio.Ups.UpsPlantilla',
+                'Consultorio.Servicio.Ups',
+                'Consultorio.Servicio.Ups.Departamento'
+            ]);
+    
+        if ($request->has('IdPeriodo')) {
+            $query->where('ProgramacionAsistencial.IdPeriodo', $request->IdPeriodo);
+        }
+    
+        if ($request->has('IdServicio')) {
+            $query->where('Servicio.IdServicio', $request->IdServicio);
+        }
         $records=$query->get();
 
-        //dd($records->toArray());
+
 
         return ProgramacionAsistencialResource::collection($records);
     }

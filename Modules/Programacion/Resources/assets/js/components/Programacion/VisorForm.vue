@@ -1,10 +1,10 @@
 <template>
   <v-dialog
     v-model="dialog"
-    width="900"
+    width="1080"
     scrollable
     persistent
-    :fullscreen="true"
+    :fullscreen="$vuetify.breakpoint.smAndDown"
   >
     <v-card :loading="loading">
       <v-card-title>
@@ -15,99 +15,108 @@
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
-      <v-card-text>
-        <br />
-        <v-row>
-          <v-col class="d-flex" cols="12" md="12">
-            <v-select
-              :loading="loadingMeta"
-              :items="meta.periodoOptions"
-              label="Periodo Programación"
-              hide-details="auto"
-              v-model="form.IdPeriodoProgramacion"
-              dense
-              outlined
-            >
-            </v-select>
-          </v-col>
-        </v-row>
-        <v-row>
-          <v-col class="d-flex" cols="4" md="4">
-            <v-select
-              :loading="loadingMeta"
-              :items="meta.departamentoOptions"
-              label="Departamento"
-              hide-details="auto"
-              v-model="form.IdDepartamento"
-              dense
-              outlined
-            >
-            </v-select>
-          </v-col>
-
-          <v-col class="d-flex" cols="4" md="4">
-            <v-select
-              :loading="loadingMeta"
-              :items="meta.upsOptions"
-              label="Ups"
-              hide-details="auto"
-              v-model="form.IdUps"
-              dense
-              outlined
-            >
-            </v-select>
-          </v-col>
-
-          <v-col class="d-flex" cols="4" md="4">
-            <v-select
-              :loading="loadingMeta"
-              :items="meta.servicioOptions"
-              label="Servicio"
-              hide-details="auto"
-              v-model="form.IdServicio"
-              dense
-              outlined
-            >
-            </v-select>
-          </v-col>
-        </v-row>
-        <v-row>
-          <v-col>
-            <v-sheet height="600">
-              <v-toolbar flat>
-                <v-btn
+      <v-card-text class="pt-3">
+        <v-row>          
+          <v-col class="flex" md="3">
+            <v-row>
+              <v-col >
+                <v-select
+                  :loading="loadingMeta"
+                  :items="meta.periodoOptions"
+                  label="Periodo Programación"
+                  hide-details="auto"
+                  v-model="form.IdPeriodoProgramacion"
+                  dense
                   outlined
-                  class="mr-4"
-                  color="grey darken-2"
-                  @click="setToday"
                 >
-                  Hoy
-                </v-btn>
-                <v-btn fab text small color="grey darken-2" @click="prev">
-                  <v-icon small> mdi-chevron-left </v-icon>
-                </v-btn>
-                <v-btn fab text small color="grey darken-2" @click="next">
-                  <v-icon small> mdi-chevron-right </v-icon>
-                </v-btn>
-                <v-toolbar-title v-if="$refs.calendar">
-                  {{ $refs.calendar.title }}
-                </v-toolbar-title>
-                <v-spacer></v-spacer>
-              </v-toolbar>
+                </v-select>
+              </v-col>
+            </v-row>
+            <v-row>
+              <v-col >
+                <v-select
+                  :loading="loadingMeta"
+                  :items="meta.departamentoOptions"
+                  label="Departamento"
+                  hide-details="auto"
+                  v-model="form.IdDepartamento"
+                  dense
+                  outlined
+                >
+                </v-select>
+              </v-col>
+            </v-row>
+            <v-row>
+              <v-col >
+                <v-select
+                  :loading="loadingMeta"
+                  :items="meta.upsOptions"
+                  label="Ups"
+                  hide-details="auto"
+                  v-model="form.IdUps"
+                  dense
+                  outlined
+                >
+                </v-select>
+              </v-col>
+            </v-row>
+            <v-row>
+              <v-col >
+                <v-select
+                  :loading="loadingMeta"
+                  :items="meta.servicioOptions"
+                  label="Servicio"
+                  hide-details="auto"
+                  v-model="form.IdServicio"
+                  dense
+                  outlined
+                >
+                </v-select>
+              </v-col>
+            </v-row>
+          </v-col>
+          <v-col class="flex" md="9">
+            <v-row>
+              <v-col >
+                <v-sheet height="900">
+                  <v-toolbar flat>
+                    <v-btn
+                      outlined
+                      class="mr-4"
+                      color="grey darken-2"
+                      @click="setToday"
+                    >
+                      Hoy
+                    </v-btn>
+                    <v-btn fab text small color="grey darken-2" @click="prev">
+                      <v-icon small> mdi-chevron-left </v-icon>
+                    </v-btn>
+                    <v-btn fab text small color="grey darken-2" @click="next">
+                      <v-icon small> mdi-chevron-right </v-icon>
+                    </v-btn>
+                    <v-toolbar-title v-if="$refs.calendar">
+                      {{ $refs.calendar.title }}
+                    </v-toolbar-title>
+                    <v-spacer></v-spacer>
+                  </v-toolbar>
 
-              <v-calendar
-                ref="calendar"
-                :now="today"
-                v-model="today"
-                :events="events"
-                :weekdays="weekday"
-                color="primary"
-                type="week"
-                event-overlap-mode="stack"
-                event-overlap-threshold="5"
-                @click:date="OnClickDate"
-              ></v-calendar>
-            </v-sheet>
+                  <v-calendar
+                    class="mi-calendario"
+                    ref="calendar"
+                    :now="today"
+                    v-model="today"
+                    :events="events"
+                    :weekdays="weekday"
+                    color="primary"
+                    type="week"
+                    event-overlap-mode="stack"
+                    event-overlap-threshold="5"
+                    @click:date="OnClickDate"
+                    @contextmenu:event="ClickDerecho"
+                  ></v-calendar>
+                </v-sheet>
+              </v-col>
+            </v-row>
           </v-col>
         </v-row>
       </v-card-text>
@@ -189,7 +198,7 @@ export default {
       this.form.reset();
       this.dialog = true;
       this.action = action;
-
+      this.events = [];
       if (!this.loadedMeta) this.getMeta();
       if (action != "create") {
         try {
@@ -202,26 +211,7 @@ export default {
           this.loading = false;
         }
       }
-      this.MuestraHoras();
-    },
-    MuestraHoras() {   
-      if (this.form.Fecha != null && this.form.HoraInicio != null) {
-        const fechaInicio = this.formatearFecha(
-          this.convertirHoraAFecha(this.form.Fecha, this.form.HoraInicio)
-        );
-        const fechaFin = this.formatearFecha(
-          this.convertirHoraAFecha(this.form.Fecha, this.form.HoraFin)
-        );
-        this.events.push({
-          name: "Verona Carlos",
-          start: fechaInicio,
-          end: fechaFin,
-          color: "blue",
-          timed: true,
-          category: "Cardio",
-          overlapsNoon: true,
-        });
-      }
+      this.getData();
     },
     convertirHoraAFecha(fechaString, horaString) {
       const [anio, mes, dia] = fechaString.split("-");
@@ -236,6 +226,9 @@ export default {
       const minutos = ("0" + fecha.getMinutes()).slice(-2);
 
       return `${año}-${mes}-${dia} ${horas}:${minutos}`;
+    },
+    ClickDerecho(e) {
+      console.log("evento", e);
     },
 
     OnClickDate(e) {
@@ -259,6 +252,7 @@ export default {
       this.action = null;
       this.item = null;
       this.dialog = false;
+      this.events = [];
     },
 
     async onSubmit() {
@@ -336,9 +330,91 @@ export default {
         this.loadingMeta = false;
       }
     },
+    async getData() {
+      try {
+        const params = { ...this.form };
+        const { data } = await this.form.get("/programacion/calendarizacion", {
+          params,
+        });
+        this.cargaEventos(data.data);
+      } catch (error) {
+        this.$toast("error", error.message);
+      }
+    },
+    cargaEventos(data) {
+      for (let i = 0; i < data.length; i++) {
+        if (
+          data[i].Fecha != null &&
+          data[i].HoraInicio != null &&
+          data[i].HoraFin != null
+        ) {
+          const fechaInicio = this.formatearFecha(
+            this.convertirHoraAFecha(data[i].Fecha, data[i].HoraInicio)
+          );
+          const fechaFin = this.formatearFecha(
+            this.convertirHoraAFecha(data[i].Fecha, data[i].HoraFin)
+          );
+          
+          this.events.push({
+            name: data[i].NombreServicio,
+            start: fechaInicio,
+            end: fechaFin,
+            color: "blue",
+            timed: true,
+            category: "Cardio",
+            overlapsNoon: true,
+            IdProgramacionAsistencial: data[i].IdProgramacionAsistencial,
+            Fecha: data[i].Fecha,
+            HoraInicio: data[i].HoraInicio,
+            HoraFin: data[i].HoraFin,
+            TiempoPromedioAtencion: data[i].TiempoPromedioAtencion,
+            IdConsultorio: data[i].IdConsultorio,
+            IdMedico: data[i].IdMedico,
+            IdTurno: data[i].IdTurno,
+            IdPeriodoProgramacion: data[i].IdPeriodoProgramacion,
+            IdEstadoRegistroProgramacion: data[i].IdEstadoRegistroProgramacion,
+          });
+        }
+      }
+    },
+    MuestraHoras() {
+      if (this.form.Fecha != null && this.form.HoraInicio != null) {
+        const fechaInicio = this.formatearFecha(
+          this.convertirHoraAFecha(this.form.Fecha, this.form.HoraInicio)
+        );
+        const fechaFin = this.formatearFecha(
+          this.convertirHoraAFecha(this.form.Fecha, this.form.HoraFin)
+        );
+        this.events.push({
+          name: "Verona Carlos",
+          start: fechaInicio,
+          end: fechaFin,
+          color: "blue",
+          timed: true,
+          category: "Cardio",
+          overlapsNoon: true,
+        });
+      }
+    },
   },
 };
 </script>
 
-<style>
+<style scoped >
+.mi-calendario >>> .v-calendar-daily__day-interval {
+  height: 48px !important;
+}
+.mi-calendario >>> .v-calendar-daily__intervals-body {
+  width: 60px !important;
+}
+.mi-calendario
+  >>> .v-calendar-daily__intervals-body
+  .v-calendar-daily__interval {
+  height: 48px !important;
+}
+.mi-calendario
+  >>> .v-calendar-daily__intervals-body
+  .v-calendar-daily__interval-text {
+  color: darkslategray;
+}
 </style>

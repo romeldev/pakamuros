@@ -17,6 +17,7 @@ Route::prefix('programacion')->group(function() {
     Route::get('/', 'ProgramacionAsistencialController@index');
 
     Route::apiResource('calendarizacion','ProgramacionAsistencialController');
+    Route::apiResource('programacionServicio','VwProgramacionServiciosController');
     Route::apiResource('turnos','TurnoController');
     Route::apiResource('periodos','PeriodoProgramacionController');
     Route::apiResource('servicios','ServicioController');
