@@ -570,6 +570,9 @@ class CommonController extends Controller
         isset($request->FechaInicio) && $query->whereDate('FechaReceta', '>=', $request->FechaInicio);
         isset($request->FechaFin) && $query->whereDate('FechaReceta', '<=', $request->FechaFin);
         $request->Vigente === 'true' && $query->whereDate('fechaVigencia', '>=', now()->format('Y-m-d'));
+        isset($request->IdFTipoF) && $query->whereHas('Atencion', function ($q) use ($request) {
+            $q->where('IdFormaPago', $request->IdFTipoF);
+        });
         isset($request->hc) && $query->whereHas('Atencion', function ($q) use ($request) {
             $q->whereHas('paciente', function ($q) use ($request) {
                 $q->where('NroHistoriaClinica', $request->hc);

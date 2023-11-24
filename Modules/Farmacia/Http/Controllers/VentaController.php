@@ -5,6 +5,7 @@ namespace Modules\Farmacia\Http\Controllers;
 use Modules\Farmacia\Models\FarmMovimientoVenta;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Farmacia\Http\Requests\VentaRequest;
 use Modules\Farmacia\Http\Resources\VentaListResource;
 use Modules\Farmacia\Http\Resources\VentaResource;
 
@@ -37,6 +38,12 @@ class VentaController extends Controller
             ]);
 
         return response()->json(new VentaResource($movimiento));
+    }
+
+    public function store(VentaRequest $request)
+    {
+        $tipoVenta = $request->TipoVenta;
+        dd($request->all());
     }
 
 

@@ -26,6 +26,7 @@ class VentaResource extends JsonResource
             'Recalculo'             => $this->recalculo(),
             'IdCuenta'              => $this->idCuentaAtencion,
             'AtencionText'          => $this->atencionText(),
+            'FuaCodigoPrestacion'   => $this->atencion->datosAdicionales->FuaCodigoPrestacion ?? null,
             'EstadoCuentaColor'     => $this->atencion->cuenta->estado->Color ?? null,
             'IdPreVenta'            => $this->idPreVenta,
             'IdTipoReceta'          => $this->idTipoReceta,

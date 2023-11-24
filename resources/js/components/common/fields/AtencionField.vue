@@ -1,10 +1,11 @@
 <template>
     <v-menu bottom offset-y :close-on-content-click="false" :value="show" :close-on-click="false">
         <template v-slot:activator="{ }">
-            <v-text-field hide-details dense outlined label="N°CUENTA" v-mask="'############'" v-model="valueCmp"
+            <v-text-field hide-details="auto" dense outlined label="N°CUENTA" v-mask="'############'" v-model="valueCmp"
                 :clearable="clearable" :readonly="readonly" :disabled="disabled" :loading="loading"
-                append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle" @click:append="openEvent()"
-                @change="$emit('change')" @keydown.enter="$emit('keydown:enter')" @click:clear="$emit('click:clear')">
+                :error-messages="errorMessages" append-icon="mdi-account-search-outline" clear-icon="mdi-close-circle"
+                @click:append="openEvent()" @change="$emit('change')" @keydown.enter="$emit('keydown:enter')"
+                @click:clear="$emit('click:clear')">
             </v-text-field>
         </template>
         <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem" returnObject>
@@ -21,6 +22,8 @@ export default {
         readonly: { type: Boolean, default: false },
         disabled: { type: Boolean, default: false },
         loading: { type: Boolean, default: false },
+        error: { type: Boolean, default: false },
+        errorMessages: { type: Array / String, default: () => Array() },
         enterEvent: { type: Function },
     },
     data: () => ({

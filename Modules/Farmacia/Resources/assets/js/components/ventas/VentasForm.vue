@@ -7,6 +7,7 @@
             </span>
             <div style="width: 20rem;">
                 <RecetaField ref="recetaFieldRef" clearable :onlyVigente="false" v-model="form.IdReceta"
+                    :background-color="form.IdAlmacenOrigen ? 'blue lighten-5' : null" :readonly="readonly"
                     :disabled="disabled.IdReceta" :loading="form.busy" @handleItem="handleReceta"
                     @keydown:enter="$refs.recetaFieldRef.search()" @click:clear="clearReceta()">
                 </RecetaField>
@@ -40,7 +41,7 @@
                         <v-col cols="3">
                             <v-select label="TIPO DOC" hide-details="auto" dense outlined readonly disabled
                                 v-model="form.DocumentoIdtipo" :items="tiposDocumento" :loading="form.busy"
-                                :error-messages="form.errors.get('DocumentoTipo')">
+                                :error-messages="form.errors.get('DocumentoIdtipo')">
                             </v-select>
                         </v-col>
                         <v-col cols="3">
@@ -64,6 +65,7 @@
                         </v-col>
                         <v-col cols="3">
                             <v-select label="TIPO VENTA" hide-details="auto" dense outlined v-model="form.TipoVenta"
+                                :background-color="form.TipoVenta === 'D' ? 'blue lighten-5' : 'warning lighten-5'"
                                 :items="tiposVenta" :loading="form.busy" :error-messages="form.errors.get('TipoVenta')"
                                 @change="changeTipoVenta">
                             </v-select>
@@ -80,9 +82,10 @@
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="2">
-                            <AtencionField ref="atencionFieldRef" v-model="form.IdCuenta" @handleItem="handleAtencion"
-                                :disabled="disabled.IdCuenta" :loading="form.busy"
-                                @keydown:enter="$refs.atencionFieldRef.search()">
+                            <AtencionField ref="atencionFieldRef" clearable v-model="form.IdCuenta"
+                                @handleItem="handleAtencion" :disabled="disabled.IdCuenta" :loading="form.busy"
+                                :error="!isNull(atencionErrorMessages)" :errorMessages="atencionErrorMessages"
+                                @keydown:enter="$refs.atencionFieldRef.search()" @click:clear="clearAtencion()">
                             </AtencionField>
                         </v-col>
                         <v-col cols="7">
@@ -136,9 +139,11 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
-                            <v-btn color="primary" outlined @click="changeTab()">
+                            <v-btn color="primary" outlined @click="changeTab()" disabled>
                                 DATOS ADICIONALES
-                                <v-icon right>{{ tab == 'tab-1' ? 'mdi-arrow-right-bold' : 'mdi-arrow-left-bold' }}</v-icon>
+                                <v-icon right>
+                                    {{ tab == 'tab-1' ? 'mdi-arrow-right-bold' : 'mdi-arrow-left-bold' }}
+                                </v-icon>
                             </v-btn>
                         </v-col>
                         <v-col cols="2" class="text-left">
@@ -195,6 +200,7 @@ export default {
             IdDiagnostico: null,
             IdCuenta: null,
             AtencionText: null,
+            FuaCodigoPrestacion: null,
             EstadoCuentaColor: null,
             IdServicioPaciente: null,
             IdPaciente: null,
@@ -210,6 +216,7 @@ export default {
             FechaCreacion: null,
             IdAlmacenOrigen: null,
             Estado: null,
+            EsPreventa: null,
             /*DETALLES*/
             Detalles: [],
         }),
@@ -226,13 +233,14 @@ export default {
     }),
     computed: {
         ...mapState({
-            medicos: state => state.repo.maestras.medicos,
+            config: state => state.farmacia.maestras.meta.config || [],
             idFarmVentaDefault: state => state.farmacia.maestras.IdFarmVenta,
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
             tiposRecetas: state => state.farmacia.maestras.meta.tiposRecetas || [],
             tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
             tiposDocumento: state => state.farmacia.maestras.meta.tiposDocumento || [],
             prescriptores: state => state.repo.maestras.medicos || [],
+            // medicos: state => state.repo.maestras.medicos,
             tiposFinanciamiento: state => state.repo.maestras.tiposFinanciamiento || [],
             fuentesFinanciamiento: state => state.repo.maestras.fuentesFinanciamiento || [],
         }),
@@ -246,7 +254,7 @@ export default {
             return this.action === 'create' ? 'mdi-file-plus' : 'mdi-pencil';
         },
         showFarmBtn() {
-            return this.readonly == false && this.form.IdAlmacenOrigen !== null && this.form.IdTipoFinanciamiento !== null;
+            return this.readonly == false && !this.isNull(this.form.IdAlmacenOrigen) && !this.isNull(this.form.IdTipoFinanciamiento) && this.isNull(this.form.IdTipoReceta);
         },
         _tiposFinanciamiento() {
             if (!this.form.TipoVenta) return [];
@@ -262,11 +270,19 @@ export default {
             return {
                 IdTipoFinanciamiento: this.form.TipoVenta === 'D',
                 Observaciones: false,
-                IdCuenta: this.form.TipoVenta === 'N' || !this.isCreate || this.form.IdPreVenta !== null,
+                IdCuenta: this.form.TipoVenta === 'N' || !this.isCreate || !this.isNull(this.form.IdPreVenta),
                 IAFANoCubre: this.form.TipoVenta !== 'D',
-                IdReceta: this.form.TipoVenta !== 'D' || this.form.IdAlmacenOrigen === null,
+                IdReceta: (this.form.TipoVenta !== 'D' && this.isNull(this.form.IdCuenta)) || this.isNull(this.form.IdAlmacenOrigen) || !this.isCreate,
             }
-        }
+        },
+        atencionErrorMessages() {
+            let err1 = this.form.errors.get('IdCuenta');
+            let err2 = this.form.errors.get('FuaCodigoPrestacion');
+            // if (!this.isNull(err1) && !this.isNull(err2)) {
+            //     return err1.concat(err2);
+            // }
+            return err1 || err2 || null;
+        },
     },
     mounted() {
     },
@@ -278,6 +294,7 @@ export default {
             this.form.reset();
             this.form.clear();
             this.form.errors.clear();
+            this.form.IdAlmacenOrigen = this.idFarmVentaDefault;
         },
         updateFarmDefault(value) {
             this.clearForm();
@@ -287,7 +304,6 @@ export default {
             this.form.IdAlmacenOrigen = value;
         },
         openForm(action = 'create', data) {
-            console.log(action, data);
             this.form.IdAlmacenOrigen = this.idFarmVentaDefault;
             this.action = action;
             this.dialog = true;
@@ -347,19 +363,58 @@ export default {
 
         },
         handleAtencion(item) {
+            if (item.IdEstado !== 1) {
+                this.$toast2('warning', 'La cuenta no se encuentra ABIERTA')
+                return
+            }
+            //VERIFICA SI GENERA RECIBO PAGO
+            this.form.TipoVenta = this.tiposFinanciamiento.find(x => x.IdTipoFinanciamiento == item.IdFormaPago)?.GeneraPago === 1 ? 'P' : 'D';
+            if (!this.tieneCodigoPrestacionSIS(item)) return this.clearForm();
             this.form.IdCuenta = item.IdCuentaAtencion;
             this.form.EstadoCuentaColor = item.EstadoCuentaColor;
             this.form.NroHistoriaClinica = item.Paciente.NroHistoriaClinica;
             this.form.Paciente = item.Paciente.ApellidosNombres;
             this.form.IdFuenteFinanciamiento = item.IdFuenteFinanciamiento;
-            this.form.IdTipoFinanciamiento = item.IdTipoFinanciamiento;
+            this.form.IdTipoFinanciamiento = this.form.TipoVenta === 'D' ? item.IdTipoFinanciamiento : 1;
             this.form.FuenteFinanciamiento = item.FuenteFinanciamiento;
+
             let atencionText = `F.ING:${this.$moment(item.FechaHoraIngreso, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY")}`;
             atencionText += ` (${item.TipoServicioAbreviatura}) (ESTADO:${item.EstadoCuenta})`;
             atencionText += ` (${item.ServicioIngreso})`
             this.form.AtencionText = atencionText;
         },
+        tieneCodigoPrestacionSIS(atencion) {
+            let IdSiaSis = atencion.IdSiaSis;
+            if (!(atencion.IdCuentaAtencion > 0 & this.config['302'] === 'S' && atencion.IdFuenteFinanciamiento === 3)) return true;
+            let CodigoPrestacion = atencion.CodigoPrestacion || atencion.CodigoPrestacionServicio;
+            let UsaFUA = atencion.UsaFUA;
+            let TieneDatosAdicionales = atencion.TieneDatosAdicionales;
+            let IdTipoServicio = atencion.IdTipoServicio;
+            let UsaGalenHos = atencion.UsaGalenHos;
+            let state = false;
+            if (IdSiaSis === 0) state = true;
+            if (this.isNotNull(CodigoPrestacion) && CodigoPrestacion.length > 0) state = true;
+            if ([1, 2, 3].includes(IdTipoServicio) & (this.isNull(UsaFUA) || UsaFUA === false)) state = true;
+            if (!TieneDatosAdicionales) state = true;
+            if (!state) {
+                let msg = new String();
+                if (IdTipoServicio === 3 & !UsaGalenHos) msg = "El médico de admisión debe asignale el 'Código de Prestación' opción SIGH: Admisión de Emergencia";
+                if (IdTipoServicio === 2 & !UsaGalenHos) msg = "El médico de admisión debe asignale el 'Código de Prestación' opción SIGH: Admisión de Hospitalización";
+                if (IdTipoServicio === 1 & !UsaGalenHos) msg = "El médico de admisión debe asignale el 'Código de Prestación' opción SIGH: Registro de Atenciones";
+                if (msg.length > 0) {
+                    msg = "La cuenta no tiene 'Código de Prestación SIS' (Formato FUA del SIS) " + msg;
+                    this.$toast2('warning', msg);
+                } else {
+                    state = true;
+                }
+            }
+            return state;
+        },
         handleReceta(item) {
+            if (item.IdEstado !== 1) {
+                this.$toast2('warning', `La receta tiene estado ${item.Estado}`)
+                return
+            }
             this.form.IdCuenta = item.IdCuenta;
             this.form.FechaHoraPrescribe = this.$moment(item.Fecha, "YYYY-MM-DD HH:mm").format("YYYY-MM-DDTHH:mm");
             this.form.IdTipoReceta = 1;
@@ -396,7 +451,6 @@ export default {
             }
         },
         changeTipoVenta(value) {
-            console.log(value);
             switch (value) {
                 case 'P':
 
@@ -412,6 +466,20 @@ export default {
         clearReceta() {
             this.clearForm();
         },
+        clearAtencion() {
+            this.clearForm();
+            // this.form.IdCuenta = null;
+            // this.form.EstadoCuentaColor = null;
+            // this.form.NroHistoriaClinica = null;
+            // this.form.Paciente = null;
+            // this.form.IdFuenteFinanciamiento = null;
+            // this.form.IdTipoFinanciamiento = null;
+            // this.form.FuenteFinanciamiento = null;
+            // this.form.AtencionText = null;
+            // this.form.IdPrescriptor = null;
+            // this.form.FechaHoraPrescribe = null;
+            // this.form.Detalles = [];
+        }
     },
 }
 </script>

@@ -35,6 +35,7 @@ class AtencionShowResource extends JsonResource
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdServicioIngreso' => $this->IdServicioIngreso,
+            'IdEstado' => $this->idEstadoAtencion,
             'IdPuntoCargaSI' => $this->ServicioIngreso->PuntoCarga->IdPuntoCarga,
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
@@ -62,6 +63,11 @@ class AtencionShowResource extends JsonResource
             // Control
             'IdEspecialidad' => $this->IdEspecialidadMedico,
             'EsObservacionEmergencia' => $this->ServicioIngreso->EsObservacionEmergencia,
+            'UsaFUA' => $this->ServicioIngreso->UsaFUA,
+            'UsaGalenHos' => $this->ServicioIngreso->UsaGalenHos,
+            'TieneDatosAdicionales' => $this->DatosAdicionales->idAtencion != null,
+            'CodigoPrestacionSISFUA' => $this->SisFua->FuaCodigoPrestacion,
+            'CodigoPrestacionServicio' => $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion,
 
             // Causas externas de morvilidad
             'IdCausaExternaMorbilidad' => $this->AtencionEmergencia->IdCausaExternaMorbilidad,

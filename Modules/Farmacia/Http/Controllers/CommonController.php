@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Controllers;
 
 use App\Models\Farmacia\FarmAlmacen;
+use App\Models\Parametros;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -34,6 +35,9 @@ class CommonController extends Controller
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
         $meta['tiposVenta'] =  TipoVenta::DisplaySelect();
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
+        $meta['config'] = [
+            '302' => Parametros::where('idParametro', 302)->first()->ValorTexto ?? null,
+        ];
 
         return response()->json($meta, 200);
     }
