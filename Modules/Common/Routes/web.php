@@ -52,6 +52,7 @@ Route::prefix('common')->group(function() {
 
         Route::apiResource('roles', 'RolController')->parameters(['roles' => 'rol']);
         Route::apiResource('empleados', 'EmpleadoController')->parameters(['empleados' => 'empleado']);
+        Route::post('empleados/buscar/datos', 'EmpleadoController@buscarDatos');
         Route::get('empleados/reporte/general', 'EmpleadoController@reporteGeneral');
 
     });

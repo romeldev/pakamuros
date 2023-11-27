@@ -11,6 +11,9 @@ use Modules\Common\Http\Resources\Seguridad\EmpleadoResource;
 use Modules\Common\Http\Resources\Seguridad\EmpleadoShowResource;
 use Modules\Common\Models\Empleado;
 use App\Services\JReport;
+use App\Services\Reniec;
+use App\SIGH\Models\Maestra\DocIdentidad;
+use Carbon\Carbon;
 
 class EmpleadoController extends Controller
 {
@@ -126,5 +129,34 @@ class EmpleadoController extends Controller
         $report->setOptions($options);
         $file = $report->make();
         return JReport::response($file.'.pdf', 'Empleados', true);
+    }
+
+    public function buscarDatos(Request $request)
+    {
+        if($request->IdTipoDocumento == DocIdentidad::DNI){
+            $res = Reniec::search($request->NroDocumento);
+            
+            if($res['status']==true){
+                $data = $res['data'];
+                $fechaNacimiento = $data['FechaNaci']? Carbon::createFromFormat('d/m/Y', $data['FechaNaci'])->format('Y-m-d') : null;
+                return response()->json(['data' => [
+                    'status' => true,
+                    'data' => [
+                        'NroDocumento' => $data['NroDocumento'],
+                        'ApellidoMaterno' => $data['ApellidoMaterno'],
+                        'ApellidoPaterno' => $data['ApellidoPaterno'],
+                        'Nombres' => $data['Nombres'],
+                        'FechaNacimiento' => $fechaNacimiento,
+                        'Imagen' => $data['Imagen'],
+                    ]
+                ]]);
+
+            }else {
+                return response()->json(['data' => [
+                    'status' => false,
+                    'message' => $res['message'],
+                ]]);
+            }
+        }
     }
 }

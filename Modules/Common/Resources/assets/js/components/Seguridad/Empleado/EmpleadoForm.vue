@@ -11,73 +11,93 @@
             </v-card-title>
             <v-card-text>
                 <v-row class="mt-1">
-                    <!-- IdTipoDocumento -->
-                    <v-col cols="12" sm="6">
-                        <v-select dense outlined
-                            :items="meta.tiposDocumentos"
-                            label="Tipo documento"
-                            v-model="form.IdTipoDocumento"
-                            hide-details="auto"
-                            :error="form.errors.has('IdTipoDocumento')"
-                            :error-messages="form.errors.get('IdTipoDocumento')"
-                            :readonly="readonly"
-                        ></v-select>
+
+                    <v-col cols="12">
+                        <v-row>
+                            <v-col cols="12" md="9" lg="10">
+                                <v-row>
+                                    <!-- IdTipoDocumento -->
+                                    <v-col cols="12" sm="6">
+                                        <v-select dense outlined
+                                            :items="meta.tiposDocumentos"
+                                            label="Tipo documento"
+                                            v-model="form.IdTipoDocumento"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdTipoDocumento')"
+                                            :error-messages="form.errors.get('IdTipoDocumento')"
+                                            :readonly="readonly"
+                                        ></v-select>
+                                    </v-col>
+                                    <!-- NroDocumento -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense outlined
+                                            label="N° Documento"
+                                            v-model="form.NroDocumento"
+                                            hide-details="auto"
+                                            :error="form.errors.has('NroDocumento')"
+                                            :error-messages="form.errors.get('NroDocumento')"
+                                            :readonly="readonly"
+                                        >
+                                            <template #append>
+                                                <v-icon @click="searchByDoc()">mdi-magnify</v-icon>
+                                            </template>
+                                        </v-text-field>
+                                    </v-col>
+                                    <!-- CodigoPlanilla -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense outlined
+                                            label="CodigoPlanilla"
+                                            v-model="form.CodigoPlanilla"
+                                            hide-details="auto"
+                                            :error="form.errors.has('CodigoPlanilla')"
+                                            :error-messages="form.errors.get('CodigoPlanilla')"
+                                            :readonly="readonly"
+                                        ></v-text-field>
+                                    </v-col>
+                                    <!-- Nombres -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense outlined
+                                            label="Nombres"
+                                            v-model="form.Nombres"
+                                            hide-details="auto"
+                                            :error="form.errors.has('Nombres')"
+                                            :error-messages="form.errors.get('Nombres')"
+                                            :readonly="readonly"
+                                        ></v-text-field>
+                                    </v-col>
+                                    <!-- ApellidoPaterno -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense outlined
+                                            label="Apellido paterno"
+                                            v-model="form.ApellidoPaterno"
+                                            hide-details="auto"
+                                            :error="form.errors.has('ApellidoPaterno')"
+                                            :error-messages="form.errors.get('ApellidoPaterno')"
+                                            :readonly="readonly"
+                                        ></v-text-field>
+                                    </v-col>
+                                    <!-- ApellidoMaterno -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense outlined
+                                            label="Apellido materno"
+                                            v-model="form.ApellidoMaterno"
+                                            hide-details="auto"
+                                            :error="form.errors.has('ApellidoMaterno')"
+                                            :error-messages="form.errors.get('ApellidoMaterno')"
+                                            :readonly="readonly"
+                                        ></v-text-field>
+                                    </v-col>
+                                </v-row>
+                            </v-col>
+                            <v-col cols="12" md="3" lg="2">
+                                <v-card outlined height="166px">
+                                    foto de perfil
+                                </v-card>
+                            </v-col>
+                        </v-row>
                     </v-col>
-                    <!-- NroDocumento -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense outlined
-                            label="N° Documento"
-                            v-model="form.NroDocumento"
-                            hide-details="auto"
-                            :error="form.errors.has('NroDocumento')"
-                            :error-messages="form.errors.get('NroDocumento')"
-                            :readonly="readonly"
-                        ></v-text-field>
-                    </v-col>
-                    <!-- CodigoPlanilla -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense outlined
-                            label="CodigoPlanilla"
-                            v-model="form.CodigoPlanilla"
-                            hide-details="auto"
-                            :error="form.errors.has('CodigoPlanilla')"
-                            :error-messages="form.errors.get('CodigoPlanilla')"
-                            :readonly="readonly"
-                        ></v-text-field>
-                    </v-col>
-                     <!-- Nombres -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense outlined
-                            label="Nombres"
-                            v-model="form.Nombres"
-                            hide-details="auto"
-                            :error="form.errors.has('Nombres')"
-                            :error-messages="form.errors.get('Nombres')"
-                            :readonly="readonly"
-                        ></v-text-field>
-                    </v-col>
-                    <!-- ApellidoPaterno -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense outlined
-                            label="Apellido paterno"
-                            v-model="form.ApellidoPaterno"
-                            hide-details="auto"
-                            :error="form.errors.has('ApellidoPaterno')"
-                            :error-messages="form.errors.get('ApellidoPaterno')"
-                            :readonly="readonly"
-                        ></v-text-field>
-                    </v-col>
-                    <!-- ApellidoMaterno -->
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense outlined
-                            label="Apellido materno"
-                            v-model="form.ApellidoMaterno"
-                            hide-details="auto"
-                            :error="form.errors.has('ApellidoMaterno')"
-                            :error-messages="form.errors.get('ApellidoMaterno')"
-                            :readonly="readonly"
-                        ></v-text-field>
-                    </v-col>
+
+                    
 
                     <!-- Telefono -->
                     <v-col cols="12" sm="6">
@@ -432,6 +452,33 @@ export default {
     },
 
     methods: {
+
+        async searchByDoc() {
+            try {
+                this.searching = true
+                const params = {
+                    IdTipoDocumento: this.form.IdTipoDocumento,
+                    NroDocumento: this.form.NroDocumento,
+                }
+                const {data} = await axios.post(`${this.apiResource}/buscar/datos`, params)
+
+                if(data.data.status===true){
+                    this.form.Nombres = data.data.data.Nombres
+                    this.form.ApellidoPaterno = data.data.data.ApellidoPaterno
+                    this.form.ApellidoMaterno = data.data.data.ApellidoMaterno
+                    this.form.FechaNacimiento = data.data.data.FechaNacimiento
+
+                    //TODO: crear imagen
+                }else {
+                    this.$toast('error', data.data.message)
+                }
+            } catch (error) {
+                this.$toast('error', 'Ocurio un erro al buscar datos')
+            } finally {
+                this.searching = true
+            }
+        },
+
         open({action='create', item=null}){
             this.form.clear()
             this.form.reset()
