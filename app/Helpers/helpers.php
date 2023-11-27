@@ -149,14 +149,14 @@ if (!function_exists('dateFormat')) {
     }
 }
 
-if (!function_exists('moneyFormat')) {
-    function moneyFormat($precio)
-    {
-        $precio = (float) $precio;
-        // return  $precio ? number_format($precio, 2) : $precio;
-        return  $precio ? round($precio, 2) : $precio;
-    }
-}
+// if (!function_exists('moneyFormat')) {
+//     function moneyFormat($precio)
+//     {
+//         $precio = (float) $precio;
+//         // return  $precio ? number_format($precio, 2) : $precio;
+//         return  $precio ? round($precio, 2) : $precio;
+//     }
+// }
 
 if (!function_exists('cajaDocNumeroFormat')) {
     function cajaDocNumeroFormat($numero)

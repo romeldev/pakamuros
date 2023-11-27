@@ -18,11 +18,11 @@ class SrvOrdenPagoResource extends JsonResource
             'IdOrdenPago'          => $this->idOrdenPago,
             'IdComprobantePago'    => $this->idComprobantePago,
             'IdOrden'              => $this->idOrden,
-            'ImporteExonerado'     => moneyFormat($this->ImporteExonerado),
+            'ImporteExonerado'     => formatMoney($this->ImporteExonerado),
             'FechaCreacion'        => dateFormat($this->FechaCreacion, 'Y-m-d H:i:s'),
             'IdUsuario'            => $this->IdUsuario,
             'IdEstadoFacturacion'  => $this->IdEstadoFacturacion,
-            'Total'                => moneyFormat($this->TotalPagar),
+            'Total'                => formatMoney($this->TotalPagar),
             'IdUsuarioExonera'     => $this->idUsuarioExonera,
             'detalles'             => SrvOrdenPagoDetalleResource::collection($this->pagos),
         ];

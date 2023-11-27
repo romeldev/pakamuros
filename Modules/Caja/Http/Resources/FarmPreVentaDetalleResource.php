@@ -21,8 +21,8 @@ class FarmPreVentaDetalleResource extends JsonResource
             'Item'          => $this->item,
             'Cantidad'      => $this->Cantidad,
             'Precio'        => $this->Precio,
-            'PrecioUnitario'  => moneyFormat($this->Precio),
-            'Total'           => moneyFormat($this->Importe),
+            'PrecioUnitario'  => formatMoney($this->Precio),
+            'Total'           => formatMoney($this->Importe),
             'Importe' => $this->Importe,
             //BIEN
             'Codigo' => $bien->Codigo,
