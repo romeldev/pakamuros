@@ -49,7 +49,9 @@ class VentaController extends Controller
         $tipoVenta = $request->TipoVenta;
         DB::connection('sigh')->beginTransaction();
         try {
-            $preventa = FarmPreVenta::storePreVenta($request);
+            if ($tipoVenta === 'P') {
+                $preventa = FarmPreVenta::storePreVenta($request);
+            }
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
