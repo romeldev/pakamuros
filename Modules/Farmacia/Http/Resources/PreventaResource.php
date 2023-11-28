@@ -36,7 +36,7 @@ class PreventaResource extends JsonResource
             'FechaCreacion'         => $this->FechaCreacion->format('Y-m-d') . ' ' . $this->HoraCreacion,
             'FechaHoraPrescribe'    => $this->FechaHoraPrescribe->format('Y-m-d H:i'),
             'Total'                 => $this->Total,
-            'IdAlmacenOrigen'       => $this->idAlmacen,
+            'IdAlmacen'             => $this->idAlmacen,
             'Paciente'              => $this->paciente->ApellidosNombres ?? null,
             'NroHistoriaClinica'    => $this->paciente->NroHistoriaClinica ?? null,
             'Estado'                => $this->estado->Estado,

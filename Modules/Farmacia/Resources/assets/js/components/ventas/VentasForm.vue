@@ -7,7 +7,7 @@
             </span>
             <div style="width: 20rem;">
                 <RecetaField ref="recetaFieldRef" clearable :onlyVigente="false" v-model="form.IdReceta"
-                    :background-color="form.IdAlmacenOrigen ? 'blue lighten-5' : null" :readonly="readonly"
+                    :background-color="form.IdAlmacen ? 'blue lighten-5' : null" :readonly="readonly"
                     :disabled="disabled.IdReceta" :loading="form.busy" @handleItem="handleReceta"
                     @keydown:enter="$refs.recetaFieldRef.search()" @click:clear="clearReceta()">
                 </RecetaField>
@@ -58,9 +58,9 @@
                         </v-col>
                         <v-col cols="3">
                             <v-autocomplete label="FARMACIA" hide-details="auto" dense outlined
-                                :background-color="form.IdAlmacenOrigen ? 'blue lighten-5' : 'error lighten-4'"
-                                v-model="form.IdAlmacenOrigen" :items="almacenes" :loading="form.busy"
-                                :error-messages="form.errors.get('IdAlmacenOrigen')" @change="updateFarmDefault($event)">
+                                :background-color="form.IdAlmacen ? 'blue lighten-5' : 'error lighten-4'"
+                                v-model="form.IdAlmacen" :items="almacenes" :loading="form.busy"
+                                :error-messages="form.errors.get('IdAlmacen')" @change="updateFarmDefault($event)">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="3">
@@ -147,12 +147,12 @@
                             </v-btn>
                         </v-col>
                         <v-col cols="2" class="text-left">
-                            <BuscadorServMed :TienePaquetes="true" :IdFarmacia="form.IdAlmacenOrigen" :IdPuntoCarga="5"
+                            <BuscadorServMed :TienePaquetes="true" :IdFarmacia="form.IdAlmacen" :IdPuntoCarga="5"
                                 :IdTipoFinanciamiento="form.IdTipoFinanciamiento" @click:row="handleBuscar" title="Farmacia"
                                 v-if="showFarmBtn" ref="BuscadorServMed" hideStockZero />
 
                             <!-- <SelectorPaqueteFarmacia class="ml-3" ref="SelectorPaqueteFarmacia" :IdPuntoCarga="5"
-                                :IdFarmacia="form.IdAlmacenOrigen" :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
+                                :IdFarmacia="form.IdAlmacen" :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
                                 @click:select="handleSelectPack" /> -->
                         </v-col>
                         <v-col cols="12">
@@ -214,7 +214,7 @@ export default {
             DocumentoNumero: null,
             DocumentoIdtipo: null,
             FechaCreacion: null,
-            IdAlmacenOrigen: null,
+            IdAlmacen: null,
             Estado: null,
             EsPreventa: null,
             /*DETALLES*/
@@ -254,7 +254,7 @@ export default {
             return this.action === 'create' ? 'mdi-file-plus' : 'mdi-pencil';
         },
         showFarmBtn() {
-            return this.readonly == false && !this.isNull(this.form.IdAlmacenOrigen) && !this.isNull(this.form.IdTipoFinanciamiento) && this.isNull(this.form.IdTipoReceta);
+            return this.readonly == false && this.isNotNull(this.form.IdAlmacen) && this.isNotNull(this.form.IdTipoFinanciamiento) && this.isNull(this.form.IdTipoReceta);
         },
         _tiposFinanciamiento() {
             if (!this.form.TipoVenta) return [];
@@ -272,7 +272,7 @@ export default {
                 Observaciones: false,
                 IdCuenta: this.form.TipoVenta === 'N' || !this.isCreate || !this.isNull(this.form.IdPreVenta),
                 IAFANoCubre: this.form.TipoVenta !== 'D',
-                IdReceta: (this.form.TipoVenta !== 'D' && this.isNull(this.form.IdCuenta)) || this.isNull(this.form.IdAlmacenOrigen) || !this.isCreate,
+                IdReceta: (this.form.TipoVenta !== 'D' && this.isNull(this.form.IdCuenta)) || this.isNull(this.form.IdAlmacen) || !this.isCreate,
             }
         },
         atencionErrorMessages() {
@@ -294,17 +294,17 @@ export default {
             this.form.reset();
             this.form.clear();
             this.form.errors.clear();
-            this.form.IdAlmacenOrigen = this.idFarmVentaDefault;
+            this.form.IdAlmacen = this.idFarmVentaDefault;
         },
         updateFarmDefault(value) {
             this.clearForm();
             if (value) {
                 this.$store.commit("farmacia/maestras/SET_ID_FARM_VENTA", value);
             }
-            this.form.IdAlmacenOrigen = value;
+            this.form.IdAlmacen = value;
         },
         openForm(action = 'create', data) {
-            this.form.IdAlmacenOrigen = this.idFarmVentaDefault;
+            this.form.IdAlmacen = this.idFarmVentaDefault;
             this.action = action;
             this.dialog = true;
             if (data) {
@@ -356,13 +356,14 @@ export default {
             this.form.Detalles.push({
                 Cantidad: 0,
                 Total: 0,
-                ...item
+                ...item,
             });
         },
         handleSelectPack(item) {
 
         },
         handleAtencion(item) {
+            this.form.IdCuenta = null;
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', 'La cuenta no se encuentra ABIERTA')
                 return
@@ -373,14 +374,17 @@ export default {
             this.form.IdCuenta = item.IdCuentaAtencion;
             this.form.EstadoCuentaColor = item.EstadoCuentaColor;
             this.form.NroHistoriaClinica = item.Paciente.NroHistoriaClinica;
+            this.form.IdPaciente = item.Paciente.IdPaciente;
             this.form.Paciente = item.Paciente.ApellidosNombres;
             this.form.IdFuenteFinanciamiento = item.IdFuenteFinanciamiento;
             this.form.IdTipoFinanciamiento = this.form.TipoVenta === 'D' ? item.IdTipoFinanciamiento : 1;
             this.form.FuenteFinanciamiento = item.FuenteFinanciamiento;
+            this.form.IdDiagnostico = item.Diagnosticos[0]?.IdDiagnostico;
+            this.form.IdServicioPaciente = item.DatosActuales.IdServicio;
 
             let atencionText = `F.ING:${this.$moment(item.FechaHoraIngreso, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY")}`;
-            atencionText += ` (${item.TipoServicioAbreviatura}) (ESTADO:${item.EstadoCuenta})`;
-            atencionText += ` (${item.ServicioIngreso})`
+            atencionText += ` (${item.DatosActuales.TipoServicioAbreviatura}) (ESTADO:${item.EstadoCuenta})`;
+            atencionText += ` (${item.DatosActuales.Servicio})`
             this.form.AtencionText = atencionText;
         },
         tieneCodigoPrestacionSIS(atencion) {
@@ -411,24 +415,29 @@ export default {
             return state;
         },
         handleReceta(item) {
+            this.clearForm();
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', `La receta tiene estado ${item.Estado}`)
                 return
             }
+            this.form.IdReceta = item.IdReceta;
             this.form.IdCuenta = item.IdCuenta;
+            this.form.IdPaciente = item.Atencion?.IdPaciente;
+            this.form.IdServicioPaciente = item.IdServicio;
             this.form.FechaHoraPrescribe = this.$moment(item.Fecha, "YYYY-MM-DD HH:mm").format("YYYY-MM-DDTHH:mm");
             this.form.IdTipoReceta = 1;
             this.form.IdPrescriptor = item.IdMedico;
             this.form.Detalles = [];
             item.Detalles.forEach(x => {
-                let saldo = x.SaldosFarm.find(x => x.idAlmacen == this.form.IdAlmacenOrigen)?.cantidad || 0;
+                let saldo = x.SaldosFarm.find(x => x.idAlmacen == this.form.IdAlmacen)?.cantidad || 0;
                 saldo = Number(saldo).toFixed(2);
+                let precio = Number(x.Precio).toFixed(2);
                 this.form.Detalles.push({
                     IdProducto: x.IdItem,
                     Codigo: x.Codigo,
                     Nombre: x.Nombre,
                     Cantidad: x.Cantidad,
-                    Precio: x.Precio,
+                    Precio: precio,
                     Total: x.Total,
                     SaldoFarm: saldo,
                     ...x.Producto
@@ -451,9 +460,12 @@ export default {
             }
         },
         changeTipoVenta(value) {
+            this.form.IdPreVenta = null;
+            this.form.IdTipoFinanciamiento = null;
+            this.form.IdFuenteFinanciamiento = null;
             switch (value) {
                 case 'P':
-
+                    this.form.IdTipoFinanciamiento = 1;
                     break;
                 case 'D':
 

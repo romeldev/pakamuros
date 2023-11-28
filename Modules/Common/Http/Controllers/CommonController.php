@@ -47,6 +47,7 @@ use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoDestacado;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
 use Modules\Common\Models\BarReporte;
@@ -54,7 +55,6 @@ use Modules\Common\Models\EmpleadoLugarTrabajo;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\Permiso;
 use Modules\Common\Models\Rol;
-use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
 {

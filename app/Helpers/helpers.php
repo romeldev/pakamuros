@@ -186,7 +186,7 @@ if (!function_exists('auditStore')) {
             }
             $tabla = $tabla->getTable();
         }
-        return Auditoria::Registrar($userId ?? auth()->user()->IdEmpleado, $tabla, $accion, $id, $detalle, $showDetails);
+        return Auditoria::Registrar($userId ?? auth()->id(), $tabla, $accion, $id, $detalle, $showDetails);
     }
 }
 
@@ -206,7 +206,7 @@ if (!function_exists('auditSIGH')) {
                 $Tabla = str_replace('SIGH.dbo.', '', $Tabla);
             }
         }
-        return CommonAuditoria::Registrar($Tabla, $IdRegistro,  $Accion, $Obs, $idListItem, $IdEmpleado ?? auth()->user()->IdEmpleado, $NombrePc);
+        return CommonAuditoria::Registrar($Tabla, $IdRegistro,  $Accion, $Obs, $idListItem, $IdEmpleado ?? auth()->id(), $NombrePc);
     }
 }
 
@@ -355,7 +355,7 @@ if (!function_exists('getUserAgent')) {
     function getUserAgent()
     {
         if (auth()->check()) {
-            return auth()->user()->IdEmpleado . '|' . removeAccents( auth()->user()->FullName);
+            return auth()->id() . '|' . removeAccents( auth()->user()->FullName);
         }
         return request()->header('X-User-Agent') ?? (request()->header('x-user-agent') ?? request()->header('User-Agent'));
     }

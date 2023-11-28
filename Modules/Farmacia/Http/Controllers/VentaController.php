@@ -5,9 +5,11 @@ namespace Modules\Farmacia\Http\Controllers;
 use Modules\Farmacia\Models\FarmMovimientoVenta;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Requests\VentaRequest;
 use Modules\Farmacia\Http\Resources\VentaListResource;
 use Modules\Farmacia\Http\Resources\VentaResource;
+use Modules\Farmacia\Models\SaldoDetallado;
 
 class VentaController extends Controller
 {
@@ -25,17 +27,17 @@ class VentaController extends Controller
         $movimiento = FarmMovimientoVenta::find($ids);
         $idAlmacen = $movimiento->movimiento->idAlmacenOrigen;
         $movimiento->load([
-                "atencion",
-                "movimiento.origen",
-                "preventa",
-                "paciente",
-                "tipoFinanciamiento",
-                "detalles.bien" => function ($q) use ($idAlmacen) {
-                    $q->with(['saldos' => function ($q) use ($idAlmacen) {
-                        $q->where('cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
-                    }]);
-                },
-            ]);
+            "atencion",
+            "movimiento.origen",
+            "preventa",
+            "paciente",
+            "tipoFinanciamiento",
+            "detalles.bien" => function ($q) use ($idAlmacen) {
+                $q->with(['saldos' => function ($q) use ($idAlmacen) {
+                    $q->where('cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+                }]);
+            },
+        ]);
 
         return response()->json(new VentaResource($movimiento));
     }
@@ -43,6 +45,25 @@ class VentaController extends Controller
     public function store(VentaRequest $request)
     {
         $tipoVenta = $request->TipoVenta;
+        $detalles = $request->Detalles;
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $prodIds = array_column($detalles, 'IdProducto');
+            $allSaldos = SaldoDetallado::whereProductoIn($prodIds)->whereAlmacen($request->IdAlmacenOrigen)
+                ->WhereHasSaldo()->lockForUpdate()->get();
+            foreach ($detalles as &$detalle) {
+                //find saldos
+                $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
+                $detalle['Saldos'] = $saldos;
+            }
+            DB::connection('sigh')->commit();
+        } catch (\Throwable $th) {
+            //throw $th;
+            DB::connection('sigh')->rollBack();
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+
+
         dd($request->all());
     }
 

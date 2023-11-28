@@ -13,6 +13,7 @@ class VentaRequest extends FormRequest
      */
     public function rules()
     {
+        $IsVenta = $this->TipoVenta === 'D';
         return [
             'DocumentoNumero'         => 'nullable',
             'DocumentoIdtipo'         => 'nullable',
@@ -20,28 +21,28 @@ class VentaRequest extends FormRequest
             'Estado'                  => 'nullable',
             'FechaCreacion'           => 'nullable',
             'FuaCodigoPrestacion'     => 'nullable',
-            'MovNumero'               => 'required',
-            'MovTipo'                 => 'required',
+            'IdPreVenta'              => 'nullable',
+            'IdPaquete'               => 'nullable',
+            'IdReceta'                => 'nullable',
+            'MovNumero'               => 'nullable',
+            'MovTipo'                 => 'nullable',
             'TipoVenta'               => 'required',
-            'IdPreVenta'              => 'required',
             'IdTipoFinanciamiento'    => 'required',
-            'IdFuenteFinanciamiento'  => 'required',
-            'FuenteFinanciamiento'    => 'required',
+            'IdFuenteFinanciamiento'  => 'nullable',
+            'FuenteFinanciamiento'    => 'nullable',
             'IdPrescriptor'           => 'required',
             'IdTipoReceta'            => 'required',
-            'IdDiagnostico'           => 'required',
-            'IdCuenta'                => 'required',
-            'AtencionText'            => 'required',
-            'EstadoCuentaColor'       => 'required',
-            'IdServicioPaciente'      => 'required',
-            'IdPaciente'              => 'required',
-            'NroHistoriaClinica'      => 'required',
-            'Paciente'                => 'required',
+            'IdDiagnostico'           => 'nullable',
+            'IdCuenta'                => $IsVenta ? 'required' : 'nullable',
+            'IdPaciente'              => $IsVenta ? 'required' : 'nullable',
+            'IdServicioPaciente'      => $IsVenta ? 'required' : 'nullable',
+            'AtencionText'            => $IsVenta ? 'required' : 'nullable',
+            'EstadoCuentaColor'       => $IsVenta ? 'required' : 'nullable',
+            'NroHistoriaClinica'      => $IsVenta ? 'required' : 'nullable',
+            'Paciente'                => $IsVenta ? 'required' : 'nullable',
             'FechaHoraPrescribe'      => 'required',
-            'IdPaquete'               => 'required',
-            'IdReceta'                => 'required',
             'IAFANoCubre'             => 'required',
-            'IdAlmacenOrigen'         => 'required',
+            'IdAlmacen'         => 'required',
             'Detalles'                => 'required'
         ];
     }

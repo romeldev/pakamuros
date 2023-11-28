@@ -8,9 +8,9 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\TipoFinanciamiento;
-use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\User;
 use Awobaz\Compoships\Compoships;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
@@ -103,5 +103,26 @@ class FarmPreVenta extends ModelSIGH
     public function movimientoVenta() : HasOne
     {
         return $this->hasOne(FarmMovimientoVenta::class, 'idPreVenta', 'idPreventa');
+    }
+
+    public function savePreVenta()
+    {
+        $this->idAlmacen = $this->request->IdAlmacen;
+        $this->idVendedor = $this->request->IdVendedor;
+        $this->idPaciente = $this->request->IdPaciente;
+        $this->idTipoFinanciamiento = $this->request->IdTipoFinanciamiento;
+        $this->Total = $this->request->Total;
+        $this->idDiagnostico = $this->request->IdDiagnostico;
+        $this->idTipoReceta = $this->request->IdTipoReceta;
+        $this->idCuentaAtencion = $this->request->IdCuenta;
+        $this->idPrescriptor = $this->request->IdPrescriptor;
+        $this->idUsuario = $this->request->user()->IdEmpleado;
+        $this->idEstadoPreventa = 1;
+        $this->FechaHoraPrescribe = Carbon::now();
+        $this->FechaCreacion = Carbon::now();
+        $this->HoraCreacion = Carbon::now()->format('H:i');
+
+        $this->save();
+        auditSIGH($this);
     }
 }

@@ -15,6 +15,7 @@ use Modules\Common\Http\Resources\SolicitudProcedimientoResource;
 use Modules\Common\Models\AtencionFile;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
+use Modules\Emergencia\Http\Resources\EstanciaResource;
 use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
 
 class AtencionShowResource extends JsonResource
@@ -130,6 +131,9 @@ class AtencionShowResource extends JsonResource
             'Consulta' => new ConsultaResource($this),
 
             'IdFua' => $this->Fua->IdFua?? null,
+
+            //ESTANCIA ACTUAL
+            'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
         ];
     }
 }
