@@ -2,9 +2,10 @@
 
 namespace Modules\Farmacia\Http\Requests;
 
+use App\Rules\StockSuficienteRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class VentaRequest extends FormRequest
+class VentaStoreRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.
@@ -40,10 +41,11 @@ class VentaRequest extends FormRequest
             'EstadoCuentaColor'       => $IsVenta ? 'required' : 'nullable',
             'NroHistoriaClinica'      => $IsVenta ? 'required' : 'nullable',
             'Paciente'                => $IsVenta ? 'required' : 'nullable',
-            'FechaHoraPrescribe'      => 'required',
+            'FechaHoraPrescribe'      => 'required|date|before_or_equal:now',
             'IAFANoCubre'             => 'required',
-            'IdAlmacen'         => 'required',
-            'Detalles'                => 'required'
+            'IdAlmacen'               => 'required',
+            'Detalles'                => 'required|array|min:1',
+            'Detalles.*.Cantidad'     => ['gt:0', 'required', 'numeric', new StockSuficienteRule($this->Detalles, $this->IdAlmacen)],
         ];
     }
 
@@ -59,15 +61,18 @@ class VentaRequest extends FormRequest
 
     public function attributes()
     {
-        return [
-            // 'FuaCodigoPrestacion'     => 'FuaCodigoPrestacion',
-        ];
+        $attr = [];
+        foreach ($this->Detalles as $key => $detalle) {
+            $attr["Detalles.{$key}.Cantidad"] = "";
+        }
+        return $attr;
     }
 
     public function messages()
     {
         return [
             'FuaCodigoPrestacion.required' => 'No tiene FuaCodigoPrestacion',
+            'FechaHoraPrescribe.before_or_equal' => 'La fecha de prescripción no puede ser mayor a la fecha actual',
         ];
     }
 }

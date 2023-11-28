@@ -49,55 +49,16 @@
 <script>
 export default {
     props: {
-        icon: {
-            type: String,
-            default: null,
-        },
-
-        title: {
-            type: String,
-            default: "List",
-        },
-
-        resource: {
-            type: String,
-            default: "foo",
-        },
-
-        loading: {
-            type: Boolean,
-            default: false,
-        },
-
-        saving: {
-            type: Boolean,
-            default: false,
-        },
-
-        dialog: {
-            type: Boolean,
-            default: true,
-        },
-
-        dialogWidth: {
-            type: String,
-            default: "500",
-        },
-
-        action: {
-            type: String,
-            default: null,
-        },
-
-        fullscreen: {
-            type: Boolean,
-            default: false,
-        },
-
-        showReqMssg: {
-            type: Boolean,
-            default: true,
-        },
+        icon: { type: String, default: null, },
+        title: { type: String, default: "List", },
+        resource: { type: String, default: "foo", },
+        loading: { type: Boolean, default: false, },
+        saving: { type: Boolean, default: false, },
+        dialog: { type: Boolean, default: true, },
+        dialogWidth: { type: String, default: "500", },
+        action: { type: String, default: null, },
+        fullscreen: { type: Boolean, default: false, },
+        showReqMssg: { type: Boolean, default: true, },
     },
 };
 </script>

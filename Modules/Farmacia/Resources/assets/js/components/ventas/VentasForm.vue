@@ -162,10 +162,10 @@
                                     {{ index + 1 }}
                                 </template>
                                 <template #Cantidad="{ item, index }">
-                                    <v-text-field hide-details dense v-model="item.Cantidad" :readonly="readonly"
+                                    <v-text-field hide-details="auto" dense v-model="item.Cantidad" :readonly="readonly"
                                         append-icon="" background-color="blue lighten-5" class="rm-inputline"
                                         @keyup="changeCantidad(item)"
-                                        :error-messages="form.errors.get('Detalles.' + index + '.Cantidad')"></v-text-field>
+                                        :error-messages="form.errors.get(`Detalles.${index}.Cantidad`)"></v-text-field>
                                 </template>
                             </CSlimDataTable>
                         </v-col>
@@ -254,7 +254,7 @@ export default {
             return this.action === 'create' ? 'mdi-file-plus' : 'mdi-pencil';
         },
         showFarmBtn() {
-            return this.readonly == false && this.isNotNull(this.form.IdAlmacen) && this.isNotNull(this.form.IdTipoFinanciamiento) && this.isNull(this.form.IdTipoReceta);
+            return !this.readonly && this.isNotNull(this.form.IdAlmacen) && this.isNotNull(this.form.IdTipoFinanciamiento) && this.isNull(this.form.IdReceta);
         },
         _tiposFinanciamiento() {
             if (!this.form.TipoVenta) return [];

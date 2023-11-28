@@ -6,9 +6,11 @@ use Modules\Farmacia\Models\FarmMovimientoVenta;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Farmacia\Http\Requests\VentaRequest;
+use Modules\Caja\Models\FactOrdenBien;
+use Modules\Farmacia\Http\Requests\VentaStoreRequest;
 use Modules\Farmacia\Http\Resources\VentaListResource;
 use Modules\Farmacia\Http\Resources\VentaResource;
+use Modules\Farmacia\Models\FarmPreVenta;
 use Modules\Farmacia\Models\SaldoDetallado;
 
 class VentaController extends Controller
@@ -42,29 +44,18 @@ class VentaController extends Controller
         return response()->json(new VentaResource($movimiento));
     }
 
-    public function store(VentaRequest $request)
+    public function store(VentaStoreRequest $request)
     {
         $tipoVenta = $request->TipoVenta;
-        $detalles = $request->Detalles;
         DB::connection('sigh')->beginTransaction();
         try {
-            $prodIds = array_column($detalles, 'IdProducto');
-            $allSaldos = SaldoDetallado::whereProductoIn($prodIds)->whereAlmacen($request->IdAlmacenOrigen)
-                ->WhereHasSaldo()->lockForUpdate()->get();
-            foreach ($detalles as &$detalle) {
-                //find saldos
-                $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
-                $detalle['Saldos'] = $saldos;
-            }
+            $preventa = FarmPreVenta::storePreVenta($request);
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
-            //throw $th;
             DB::connection('sigh')->rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
-
-
-        dd($request->all());
+        return response()->json('Ok', 201);
     }
 
 

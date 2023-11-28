@@ -23,6 +23,15 @@ class FarmMovimientoVentaDetalle extends ModelSIGH
         'total'
     ];
 
+    protected $casts = [
+        'MovNumero' => 'integer',
+        'MovTipo' => 'string',
+        'idProducto' => 'integer',
+        'cantidad' => 'integer',
+        'precio' => 'float',
+        'total' => 'float',
+    ];
+
     public function bien(){
         return $this->belongsTo(CatalogoBienInsumo::class, 'idProducto', 'IdProducto');
     }
