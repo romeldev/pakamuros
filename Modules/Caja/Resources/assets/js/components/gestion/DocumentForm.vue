@@ -196,12 +196,12 @@
                 </v-row>
                 <v-row justify="end">
                     <v-col cols="4" md="1">
-                        <v-text-field class="rm-inputline" v-model="form.SubTotal" label="SubTotal" min="0" dense hide-details type="number"
-                            readonly></v-text-field>
+                        <v-text-field class="rm-inputline" v-model="form.SubTotal" label="SubTotal" min="0" dense
+                            hide-details type="number" readonly></v-text-field>
                     </v-col>
                     <v-col cols="4" md="1">
-                        <v-text-field class="rm-inputline" v-model="igv" label="IGV" min="0" dense hide-details type="number"
-                            readonly></v-text-field>
+                        <v-text-field class="rm-inputline" v-model="igv" label="IGV" min="0" dense hide-details
+                            type="number" readonly></v-text-field>
                     </v-col>
                 </v-row>
                 <v-row>
@@ -210,8 +210,8 @@
                             background-color="blue lighten-5" type="number"></v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
-                        <v-text-field class="rm-inputline" v-model="form.PagoCuenta" label="Pago a cuenta" dense hide-details readonly
-                            type="number"></v-text-field>
+                        <v-text-field class="rm-inputline" v-model="form.PagoCuenta" label="Pago a cuenta" dense
+                            hide-details readonly type="number"></v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
                         <v-text-field class="rm-inputline" v-model="total" label="Total" dense hide-details readonly
@@ -643,9 +643,15 @@ export default {
             });
         },
         async verificarSerieDocumento() {
+            let params = {
+                serie: this.comprobante.NroSerie,
+                numero: this.comprobante.NroDocumento,
+                IdCaja: this.idCaja,
+                IdTipoComprobante: this.comprobante.IdTipoComprobante,
+            }
             let values = {
                 service: "verificarComprobante",
-                params: { serie: this.comprobante.NroSerie, numero: this.comprobante.NroDocumento },
+                params: params,
             };
             let { data } = await this.fetchCajaCommon(values);
             if (data.hasOwnProperty("NroSerie")) {
@@ -653,7 +659,7 @@ export default {
                     title: `ELCOMPROBANTE ${data.NroSerie}-${data.NroDocumento}, YA FUE EMITIDO ANTERIORMENTE`,
                     message: "Desea continuar con el siguiente número?",
                     callback: () => {
-                        this.incrementarCorrelativo(data.NroSerie).then(() => {
+                        this.incrementarCorrelativo(params).then(() => {
                             this.verificarSerieDocumento();
                         })
                     },

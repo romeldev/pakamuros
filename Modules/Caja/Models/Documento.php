@@ -3,14 +3,17 @@
 namespace Modules\Caja\Models;
 
 use App\Models\ModelSIGH;
+use App\Traits\HasCompositePrimaryKey;
 use Illuminate\Support\Facades\DB;
 
 class Documento extends ModelSIGH
 {
+    use HasCompositePrimaryKey;
+
     protected $connection   = "sqlsrv_sigh";
     protected $table        = "CajaNroDocumento";
     public $incrementing    = false;
-    protected $primaryKey   = null;
+    protected $primaryKey   = ['IdCaja', 'IdTipoComprobante'];
 
 
     protected $casts = [
@@ -27,12 +30,12 @@ class Documento extends ModelSIGH
             ->pluck('NroSerie');
     }
 
-    public function scopeWhereCaja($query, $idCaja)
+    public function scopeWhereCaja($query, $idCaja): \Illuminate\Database\Eloquent\Builder
     {
         return $query->where('IdCaja', $idCaja);
     }
 
-    public function scopeWhereTipoComprobante($query, $idTipoComprobante)
+    public function scopeWhereTipo($query, $idTipoComprobante): \Illuminate\Database\Eloquent\Builder
     {
         return $query->where('IdTipoComprobante', $idTipoComprobante);
     }
@@ -55,6 +58,13 @@ class Documento extends ModelSIGH
     public function tipoComprobante()
     {
         return $this->belongsTo(TipoComprobante::class, 'IdTipoComprobante');
+    }
+
+    public function incrementarNroDocumento()
+    {
+        $nroDoc = $this->NroDocumento + 1;
+        $this->NroDocumento = cajaDocNumeroFormat($nroDoc);
+        $this->save();
     }
 
     public static function incrementCorrelativo($idCaja, $idTipoComprobante, $nroSerie, $numero)

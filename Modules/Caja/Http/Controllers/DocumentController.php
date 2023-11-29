@@ -118,14 +118,15 @@ class DocumentController extends Controller
         $idEmpleado = auth()->user()->IdEmpleado;
         $idPreventa = $request->IdPreventa;
         $detalles = $request->detalles;
-        $request->merge([
-            'IdCajero' => $idEmpleado,
-            'NroDocumento' => cajaDocNumeroFormat($nrocomprobante),
-            'FechaCobranza' => $currentDate,
-            'IdTipoOrden' => $request->IdTipoOrden ?? 1,
-        ]);
         DB::connection('sigh')->beginTransaction();
         try {
+            $request->merge([
+                'IdCajero' => $idEmpleado,
+                'NroDocumento' => cajaDocNumeroFormat($nrocomprobante),
+                'FechaCobranza' => $currentDate,
+                'IdTipoOrden' => $request->IdTipoOrden ?? 1,
+            ]);
+            $documentoLocked = Documento::WhereCaja($request->idCaja)->WhereTipo($request->IdTipoComprobante)->lockForUpdate()->first();
             //CajaComprobantesPagoAgregar
             $comprobante = new CajaComprobantePago($request->all());
             $comprobante->save();
@@ -167,7 +168,7 @@ class DocumentController extends Controller
                 /* DETALLES */
                 $prod_ids = array_column($detalles, 'IdProducto');
                 $all_saldos = SaldoDetallado::whereProductoIn($prod_ids)->whereAlmacen($request->idFarmacia)
-                        ->WhereHasSaldo()->lockForUpdate()->get();
+                    ->WhereHasSaldo()->lockForUpdate()->get();
                 foreach ($detalles as &$detalle) {
                     //find saldos
                     $saldos = $all_saldos->where('idProducto', $detalle['IdProducto']);
@@ -290,9 +291,10 @@ class DocumentController extends Controller
                 $job = new NuevoComprobante($comprobante->IdComprobantePago);
                 dispatch($job);
             }
-            $nrocomprobante++;
-            $newNroCompro = cajaDocNumeroFormat($nrocomprobante);
-            Documento::incrementCorrelativo($request->idCaja, $request->IdTipoComprobante, $serie, $newNroCompro);
+            $documentoLocked->incrementarNroDocumento();
+            // $nrocomprobante++;
+            // $newNroCompro = cajaDocNumeroFormat($nrocomprobante);
+            // Documento::incrementCorrelativo($request->idCaja, $request->IdTipoComprobante, $serie, $newNroCompro);
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
