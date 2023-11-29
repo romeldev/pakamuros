@@ -133,9 +133,9 @@ class FarmPreVenta extends ModelSIGH
     {
         $preVenta = new FarmPreVenta();
         $preVenta->savePreVenta($request);
-        $preVenta->saveDetalles($request->Detalles);
+        $preVenta->storeDetalles($request->Detalles);
         $orden = $preVenta->saveFactOrdenBien($request);
-        $orden->saveDetalles($request->Detalles);
+        $orden->storeDetalles($request->Detalles);
         return $preVenta;
     }
 
@@ -147,7 +147,7 @@ class FarmPreVenta extends ModelSIGH
         $this->idUsuario = auth()->id();
         $this->idEstadoPreventa = 1;
         $this->FechaHoraPrescribe = $FechaHoraPrescribe->format('Y-m-d H:i:s');
-        if ($request->idPreventa) {
+        if ($this->idPreventa) {
             $this->idUsuarioModifica = auth()->id();
             $this->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
         } else {
@@ -184,7 +184,7 @@ class FarmPreVenta extends ModelSIGH
         $this->factOrdenBien->Descripcion = $request->Descripcion;
         $this->factOrdenBien->Paquete = $request->Paquete;
         $this->factOrdenBien->DNI = $request->DNI;
-        if ($this->factOrdenBien->idOrden) {
+        if (isset($this->factOrdenBien->idOrden)) {
             //EDIT ACTIONS
         } else {
             $this->factOrdenBien->FechaCreacion = date('Y-m-d');
@@ -193,7 +193,7 @@ class FarmPreVenta extends ModelSIGH
         return $this->factOrdenBien;
     }
 
-    public function saveDetalles($detalles)
+    public function storeDetalles($detalles)
     {
         $many = [];
         foreach ($detalles as $key => $detalle) {

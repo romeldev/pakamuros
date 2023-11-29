@@ -10,6 +10,7 @@ use Modules\Caja\Models\FactOrdenBien;
 use Modules\Farmacia\Http\Requests\VentaStoreRequest;
 use Modules\Farmacia\Http\Resources\VentaListResource;
 use Modules\Farmacia\Http\Resources\VentaResource;
+use Modules\Farmacia\Models\FarmMovimiento;
 use Modules\Farmacia\Models\FarmPreVenta;
 use Modules\Farmacia\Models\SaldoDetallado;
 
@@ -49,8 +50,17 @@ class VentaController extends Controller
         $tipoVenta = $request->TipoVenta;
         DB::connection('sigh')->beginTransaction();
         try {
-            if ($tipoVenta === 'P') {
-                $preventa = FarmPreVenta::storePreVenta($request);
+            switch ($tipoVenta) {
+                case 'P':
+                    $preventa = FarmPreVenta::storePreVenta($request);
+                    break;
+                case 'D':
+                    $mov = FarmMovimiento::storeVentaDirecta($request);
+                    break;
+
+                default:
+                    throw new \Exception("Tipo de venta no soportado", 1);
+                    break;
             }
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
