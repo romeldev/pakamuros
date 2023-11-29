@@ -60,12 +60,6 @@ class Documento extends ModelSIGH
         return $this->belongsTo(TipoComprobante::class, 'IdTipoComprobante');
     }
 
-    public function incrementarNroDocumento()
-    {
-        $nroDoc = $this->NroDocumento + 1;
-        $this->NroDocumento = cajaDocNumeroFormat($nroDoc);
-        $this->save();
-    }
 
     public function actualizarNroDocumento(int $nroDoc)
     {
@@ -73,6 +67,14 @@ class Documento extends ModelSIGH
         $this->save();
     }
 
+    public function incrementarNroDocumento()
+    {
+        $nroDoc = $this->NroDocumento + 1;
+        $this->NroDocumento = cajaDocNumeroFormat($nroDoc);
+        $this->save();
+    }
+
+    //unused for can't implement lockForUpdate() in sqlsrv
     public static function incrementCorrelativo($idCaja, $idTipoComprobante, $nroSerie, $numero)
     {
         DB::connection('sigh')->table('CajaNroDocumento')

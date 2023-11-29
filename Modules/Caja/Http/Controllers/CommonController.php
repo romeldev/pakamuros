@@ -108,7 +108,12 @@ class CommonController extends Controller
     {
         $serie = $request->serie;
         $numero = $request->numero;
-        $comprobante = CajaComprobantePago::whereSerie($serie)->WhereNroDocumento($numero)->first();
+        $IdCaja = $request->IdCaja;
+        $IdTipoComprobante = $request->IdTipoComprobante;
+        $query = CajaComprobantePago::whereSerie($serie)->WhereNroDocumento($numero);
+        isset($IdCaja) && $query->where('idCaja', $IdCaja);
+        isset($IdTipoComprobante) && $query->where('IdTipoComprobante', $IdTipoComprobante);
+        $comprobante = $query->first();
         return response()->json($comprobante);
     }
 
