@@ -233,7 +233,7 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn color="primary" @click="save()" :loading="form.busy"> GUARDAR</v-btn>
+                <v-btn color="primary" @click="save ()" :loading="form.busy"> GUARDAR</v-btn>
             </v-card-actions>
         </v-card>
         <ModalOrdenesPendientes ref="mdlOrdenPendRef" @click:row="handleOrdenPendiente"></ModalOrdenesPendientes>
@@ -664,6 +664,7 @@ export default {
                         })
                     },
                 });
+                return false;
             } else {
                 return true;
             }
@@ -806,11 +807,12 @@ export default {
             //let index = this.form.detalles.indexOf(item);
             item.Total = item.Cantidad * item.PrecioUnitario;
         },
-        save() {
+        async save() {
             if (this.form.detalles.length == 0) {
                 return this.$store.dispatch("SHOW_ERROR", "No hay ningun servicio/producto agregado");
             }
-            this.verificarSerieDocumento();
+            let disponible = await this.verificarSerieDocumento();
+            if (!disponible) return;
             this.form.NroSerie = this.comprobante.NroSerie;
             this.form.NroComprobante = this.comprobante.NroDocumento;
             this.form.IdGestionCaja = this.idGestionCaja;

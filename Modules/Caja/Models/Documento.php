@@ -67,6 +67,12 @@ class Documento extends ModelSIGH
         $this->save();
     }
 
+    public function actualizarNroDocumento(int $nroDoc)
+    {
+        $this->NroDocumento = cajaDocNumeroFormat($nroDoc);
+        $this->save();
+    }
+
     public static function incrementCorrelativo($idCaja, $idTipoComprobante, $nroSerie, $numero)
     {
         DB::connection('sigh')->table('CajaNroDocumento')

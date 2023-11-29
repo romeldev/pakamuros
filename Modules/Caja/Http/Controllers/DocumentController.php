@@ -291,7 +291,8 @@ class DocumentController extends Controller
                 $job = new NuevoComprobante($comprobante->IdComprobantePago);
                 dispatch($job);
             }
-            $documentoLocked->incrementarNroDocumento();
+            $nrocomprobante++;
+            $documentoLocked->actualizarNroDocumento($nrocomprobante);
             // $nrocomprobante++;
             // $newNroCompro = cajaDocNumeroFormat($nrocomprobante);
             // Documento::incrementCorrelativo($request->idCaja, $request->IdTipoComprobante, $serie, $newNroCompro);
