@@ -55,6 +55,7 @@ class VentaController extends Controller
                     $preventa = FarmPreVenta::storePreVenta($request);
                     break;
                 case 'D':
+                    throw new \Exception("Tipo de venta no soportado", 1);
                     $mov = FarmMovimiento::storeVentaDirecta($request);
                     break;
 
