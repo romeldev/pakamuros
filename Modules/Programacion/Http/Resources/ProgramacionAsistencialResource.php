@@ -35,6 +35,7 @@ class ProgramacionAsistencialResource extends JsonResource
             'NombreDepartamento'=> $this->Consultorio->Servicio->Ups->Departamento->Denominacion,
             'IdDepartamento'=> $this->Consultorio->Servicio->Ups->Departamento->IdDepartamento,
             'Periodo'=> $this->PeriodoProgramacion->AnioMes,
+            'NombreMedico'=>$this->Medicos->DatosMedico,
 
         ];
     }

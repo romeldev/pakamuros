@@ -23,7 +23,8 @@ class Consultorio extends ModelSISRRHH
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdConsultorio,
-                'text'  => $item->Denominacion
+                'text'  => $item->Denominacion,
+                'IdServicio'  => $item->IdServicio,
             ];
         });
     } 

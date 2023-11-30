@@ -26,7 +26,10 @@ class Servicio extends ModelSISRRHH
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdServicio,
-                'text'  => $item->Denominacion
+                'text'  => $item->Denominacion,
+                'IdUps'  => $item->IdUps,
+                'IdTipoServicio'  => $item->IdTipoServicio
+                
             ];
         });
     }

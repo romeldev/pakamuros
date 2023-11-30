@@ -35,12 +35,10 @@
           <v-col class="d-flex" cols="6" md="6">
             <v-select
               :loading="loading"
-              :items="turnos"
+              :items="_turnoOptions"
               label="Turnos"
               hide-details="auto"
-              v-model="form.IdTurno"
-              item-value="IdTurno"
-              item-text="Descripcion"
+              v-model="form.IdTurno"            
               dense
               outlined
               @change="AsignaHoras()"
@@ -50,7 +48,7 @@
           <v-col class="d-flex" cols="6" md="6">
             <v-select
               :loading="loadingMeta"
-              :items="meta.consultorioOptions"
+              :items="_consultorioOptions"
               label="Consultorio"
               hide-details="auto"
               v-model="form.IdConsultorio"
@@ -155,10 +153,12 @@ export default {
         IdUps: null,
         IdDepartamento: null,
         IdPeriodo: null,
+        IdTipoServicio:null,
       }),
       meta: {
-        Medicos: [],
-        Consultorio: [],
+        medicoOptions: [],
+        consultorioOptions: [],
+        turnoOptions:[],
       },
       loadingMeta: false,
       loadedMeta: false,
@@ -171,6 +171,14 @@ export default {
       dates: [],
       menu: true,
     };
+  },
+  computed:{
+     _turnoOptions(){
+        return this.meta.turnoOptions.filter(x=>x.IdTipoServicio==this.form.IdTipoServicio);
+     },
+     _consultorioOptions(){
+        return this.meta.consultorioOptions.filter(x=> x.IdServicio==this.form.IdServicio);
+     }
   },
 
   methods: {
@@ -185,8 +193,8 @@ export default {
       this.form.fill(itemTemp);
       this.form.IdEstadoRegistroProgramacion=3;
       this.form.TiempoPromedioAtencion=15;
-
-      
+      this.dates[0]=this.form.Fecha;      
+      console.log(this.form);
      /*if (action != "create") {
         const itemTemp = JSON.parse(JSON.stringify(item));
         this.form.fill(itemTemp);
@@ -288,7 +296,7 @@ export default {
     async getMeta() {
       try {
         this.loadingMeta = true;
-        const params = { service: "getMetaSelectForm" };
+        const params = { service: "getMetaSelectProgramacionForm" };
         const { data } = await this.form.get(this.apiCommon, {
           params,
         });

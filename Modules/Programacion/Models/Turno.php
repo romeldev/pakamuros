@@ -32,6 +32,19 @@ class Turno extends ModelSISRRHH
         'FinBreak'=>'datetime',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdTurno,
+                'text'  => $item->Descripcion,
+                'IdTipoServicio' => $item->IdTipoServicio,
+                'HoraInicio' => $item->HoraInicio,
+                'HoraFin' => $item->HoraFin,
+            ];
+        });
+    }
+
     public function TipoServicio(){
         return $this->belongsTo(TipoServicio::class,'IdTipoServicio');
     }

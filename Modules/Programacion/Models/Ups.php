@@ -30,6 +30,7 @@ class Ups extends ModelSISRRHH
             return [
                 'value' => $item->IdUps,
                 'text'  => $item->NombreUps,
+                'IdDepartamento' => $item->IdDepartamento,
             ];
         });
     }
