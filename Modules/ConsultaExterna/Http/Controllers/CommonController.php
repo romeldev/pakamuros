@@ -8,6 +8,9 @@ use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use App\SIGH\Models\Maestra\Especialidad;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use App\SIGH\Models\Maestra\OrigenAtencion;
+use App\SIGH\Models\Maestra\TipoReferencia;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\User;
 use Carbon\Carbon;
@@ -40,6 +43,54 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+
+    private function getMetaAdmisionForm($request)
+    {
+        $IdsTiposServicios = [1, 5];
+
+        $data['tiposServicios'] = TipoServicio::whereIn('IdTipoServicio', $IdsTiposServicios)
+            ->orderBy('Descripcion')
+            ->displaySelect();
+
+        $data['origenesAtencion'] = OrigenAtencion::whereIn('IdTipoServicio', $IdsTiposServicios)
+            ->orderBy('Descripcion')
+            ->displaySelect();
+
+        $data['especialidades'] = Especialidad::whereHas('Servicios', function ($query) use ($IdsTiposServicios) {
+                $query->whereIn('IdTipoServicio', $IdsTiposServicios);
+            })
+            ->orderBy('Nombre')
+            ->displaySelect();
+
+        $data['servicios'] = Servicio::whereIn('IdTipoServicio', $IdsTiposServicios)
+            ->orderBy('Nombre')
+            ->displaySelect();
+
+        $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)
+            ->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')
+            ->with('tarifas.tipoFinanciamiento')
+            ->displaySelect();
+
+        $data['tiposReferencia'] = TipoReferencia::query()
+            ->orderBy('Descripcion')
+            ->displaySelect();
+
+        $data['medicos'] = Empleado::whereHas('medico')
+            ->orderBy('ApellidoMaterno')
+            ->orderBy('ApellidoPaterno')
+            ->orderBy('Nombres')
+            ->get()
+            ->map(function ($empleado) {
+                return [
+                    'text' => $empleado->ApellidosNombres,
+                    'value' => $empleado->medico->IdMedico
+                ];
+            });
+
+        
+        return response()->json(['data' => $data]);
     }
 
     private function getMetaReporteHis(Request $request)

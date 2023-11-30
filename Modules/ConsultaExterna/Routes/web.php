@@ -72,4 +72,8 @@ Route::group(['prefix' => 'externa'], function () {
 
     Route::apiResource('atenciones-maternas', 'AtencionMaternaController')->only(['show', 'store', 'update', 'destroy'])
         ->parameters(['atenciones-maternas' => 'atencionMaterna']);
+
+
+    Route::apiResource('programaciones-medicas', 'ProgramacionMedicaController')->only(['show'])
+        ->parameters(['programaciones-medicas' => 'programacionMedica']);
 });
