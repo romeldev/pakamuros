@@ -14,8 +14,7 @@ class CreateProControlesGestantesTable extends Migration
     public function up()
     {
         Schema::create('pro_controles_gestantes', function (Blueprint $table) {
-            $table->bigInteger('IdControl');
-            // $table->foreignId('IdControl')->constrained('pro_controles', 'IdControl');
+            $table->foreignId('IdControl')->constrained('pro_controles', 'IdControl');
             $table->integer('NroControl')->nullable();
             $table->json('ControlPrenatal')->nullable();
             $table->json('Filiacion')->nullable();
@@ -34,10 +33,9 @@ class CreateProControlesGestantesTable extends Migration
             $table->json('VioGen')->nullable();
             $table->json('ExamenFisico')->nullable();
             $table->json('ExamenesLab')->nullable();
-
+            $table->integer('Progreso')->nullable();
 
             $table->primary('IdControl');
-            $table->foreign('IdControl')->references('IdControl')->on('pro_controles')->onUpdate('cascade')->onDelete('cascade');
         });
     }
 

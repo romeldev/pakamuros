@@ -1,3 +1,5 @@
+
+
 export default {
     namespaced: true,
 
@@ -38,14 +40,16 @@ export default {
 
         canNavCe: true,
 
-        periodoGestante: { entrevista: {}, controles: [] },
-        periodoGestanteLoaded: false,
+        periodoMaterno: null,
+        periodosMaternoLoaded: false,
 
-        gestantePeriodo: null,
-        gestantePeriodoLoaded: false,
+        historiaMaterna: null,
+        historiaMaternaLoaded: false,
 
         gestanteControles: null,
         gestanteControlesLoaded: false,
+
+        
     },
 
     getters: {
@@ -54,6 +58,17 @@ export default {
         IdPrograma: (state) => {
             return state.consulta.EsControlGestante===true? 1: null
         },
+
+        canEdit: (state, getters, rootState, rootGetters) => {
+            // #entrar al store de auth.js
+            const user = rootGetters.GET_USER
+
+            const IdMedicoUsuario = user.medico?.IdMedico || null
+
+            const IdMedicoIngreso = state.atencion.IdMedicoIngreso || null
+
+            return state.periodoMaterno!==null && IdMedicoIngreso===IdMedicoUsuario 
+        }
     },
 
     mutations: {
@@ -74,6 +89,11 @@ export default {
         SET_PACIENTE: (state, value) => {
             state.paciente = value
             state.pacienteLoaded = true
+        },
+
+        SET_PERIODO_MATERNO: (state, value) => {
+            state.periodoMaterno = value
+            state.periodosMaternoLoaded = true
         },
 
         SET_CONTROL_GESTANTE: (state, value) => {
@@ -149,9 +169,9 @@ export default {
             state.periodoGestanteLoaded = true
         },
 
-        SET_GESTANTE_PERIODO: (state, value) => {
-            state.gestantePeriodo = value
-            state.gestantePeriodoLoaded = true
+        SET_HISTORIA_MATERNA: (state, value) => {
+            state.historiaMaterna = value
+            state.historiaMaternaLoaded = true
         },
 
         SET_GESTANTE_CONTROLES: (state, value) => {
@@ -165,6 +185,8 @@ export default {
                 state.gestanteControles.splice(index, 1, value)
             }
         },
+
+
 
         RESET_STATE: (state) => {
             state.IdAtencion = null
@@ -204,12 +226,8 @@ export default {
 
             state.canNavCe = true
 
-            state.periodoGestante = { entrevista: {}, controles: [] }
-            state.periodoGestanteLoaded = false
-
-
-            state.gestantePeriodo = null
-            state.gestantePeriodoLoaded = false
+            state.historiaMaterna = null
+            state.historiaMaternaLoaded = false
 
             state.gestanteControles = []
             state.gestanteControlesLoaded = false
@@ -245,14 +263,19 @@ export default {
 
                     const paciente = atencion.Paciente
                     const controlGestante = atencion.ControlGestante
+                    const periodoMaterno = atencion.PeriodoMaterno
+                    const historiaMaterna = atencion.HistoriaMaterna
 
                     delete atencion.Paciente
                     delete atencion.ControlGestante
+                    delete atencion.PeriodosMaterno
+                    delete atencion.HistoriaMaterna
 
                     commit('SET_ATENCION', atencion)
                     commit('SET_PACIENTE', paciente)
                     commit('SET_CONTROL_GESTANTE', controlGestante)
-                    
+                    commit('SET_PERIODO_MATERNO', periodoMaterno)
+                    commit('SET_HISTORIA_MATERNA', historiaMaterna)
                     resolve(res.data.data)
                 }, error => {
                     console.error('fetchAtencion', error.message)

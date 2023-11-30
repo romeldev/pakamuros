@@ -16,7 +16,8 @@ use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Procedencia;
 use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
-use Modules\ConsultaExterna\Models\GestantePeriodo;
+use Modules\Programas\Models\Periodo;
+use Modules\Programas\Models\Programa;
 
 class Paciente extends ModelSIGH {
 
@@ -257,9 +258,11 @@ class Paciente extends ModelSIGH {
         );
     }
 
-    public function periodoGestanteActual()
+    public function periodoMaterno()
     {
-        return $this->hasOne(GestantePeriodo::class, 'IdPaciente', 'IdPaciente')->where('FechaCierre', null);
+        return $this->hasOne(Periodo::class, 'IdPaciente', 'IdPaciente')
+            ->where('IdPrograma', Programa::MATERNO)
+            ->whereNull('FechaCierre');
     }
 
     public function atenciones()

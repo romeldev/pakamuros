@@ -10,6 +10,8 @@ use Modules\Common\Http\Resources\InterconsultaShowResource;
 use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Common\Http\Resources\RecetaServResource;
 use Modules\Common\Http\Resources\SolicitudProcedimientoResource;
+use Modules\Programas\Models\ControlGestante;
+use Modules\Programas\Models\HistoriaMaterna;
 use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
 
 class AtencionShowResource extends JsonResource
@@ -93,19 +95,20 @@ class AtencionShowResource extends JsonResource
 
             // 'IdFua' => $this->Fua->IdFua?? null,
 
-            'ControlGestante' => new ControlGestanteResource($this->ControlPrograma->ControlGestante),
+            'PeriodoMaterno' => new PeriodoResource($this->Paciente->PeriodoMaterno),
+            'HistoriaMaterna' => new HistoriaMaternaResource($this->Paciente->PeriodoMaterno->HistoriaMaterna?? null),
+            // 'ControlGestante' => new ControlGestanteResource($this->calControlGestante())
         ];
     }
 
-    public function calHistoriaMaterna()
+    public function calControlGestante()
     {
-        if($this->ControlPrograma->IdControl===null){
-            $this->ControlPrograma->calControlGestante();
+        $controlGestante = $this->ControlPrograma->ControlGestante;
 
-            
-        }else {
-            dd('retornar datos guardados');
+        if($this->ControlPrograma->IdControl===null){
+            $this->ControlPrograma->ControlGestante->calData($this->IdAtencion);
         }
-        dd($this->ControlPrograma->ControlGestante->toArray(['IdControl', 'Filiacion']));
+
+        return $controlGestante;
     }
 }

@@ -33,6 +33,7 @@ class ControlGestante extends ModelBase {
         'VioGen',
         'ExamenFisico',
         'ExamenesLab',
+        'Progreso'
     ];
 
     protected $casts = [
@@ -54,7 +55,9 @@ class ControlGestante extends ModelBase {
         'VioGen' => 'array',
         'ExamenFisico' => 'array',
         'ExamenesLab' => 'array',
+        'Progreso' => 'integer',
     ];
+
 
     public $structs = [
         'Filiacion' => [
@@ -153,7 +156,7 @@ class ControlGestante extends ModelBase {
             'HepatitisB',
             'PapilomaVirus',
         ],
-        
+
         'PesoTalla' => [
             'Peso',
             'Talla',
@@ -252,34 +255,7 @@ class ControlGestante extends ModelBase {
         return $this->belongsTo(Control::class, 'IdControl', 'IdControl');
     }
 
-    public function saveFiliacionAntecedentes($request)
-    {
-        $this->Filiacion = $request->Filiacion;
-        $this->AntecedentesObstetricos = $request->AntecedentesObstetricos;
-        $this->GestacionAnterior = $request->GestacionAnterior;
-        $this->AntecedentesFamiliares = $request->AntecedentesFamiliares;
-        $this->AntecedentesPersonales = $request->AntecedentesPersonales;
-        $this->VacunasPrevias = $request->VacunasPrevias;
-        $this->save();
-        // dd('filiacionAntecedentes', $this->toArray());
-        return $this;
-    }
-
-    public function saveDatosBasales($request)
-    {
-        $this->PesoTalla = $request->PesoTalla;
-        $this->Antitetanica = $request->Antitetanica;
-        $this->TipoSangre = $request->TipoSangre;
-        $this->FumaDrogas = $request->FumaDrogas;
-        $this->Fum = $request->Fum;
-        $this->Hosp = $request->Hosp;
-        $this->Emer = $request->Emer;
-        $this->VioGen = $request->VioGen;
-        $this->ExamenFisico = $request->ExamenFisico;
-        $this->save();
-        // dd('datosBasales', $this->toArray());
-        return $this;
-    }
+    
 
     public function saveControlPrenatal($request)
     {
@@ -534,51 +510,60 @@ class ControlGestante extends ModelBase {
         return $result;
     }
 
-    public function calData(Atencion $atencion)
+    public function calData($IdAtencion)
     {
-
-        // Si es el primer control obtener los datos de la atencion y si no obtener datos del control gestante anterior
+        $atencion = Atencion::find($IdAtencion);
         $paciente = $atencion->Paciente;
 
-        $edad = $paciente->FechaNacimiento? $atencion->FechaIngreso->diffInYears($paciente->FechaNacimiento): null;
+        //buscar si hay un control materno anterior en el mismo programa
 
-        $codigoAsegurado = $atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado;
+        $controlMaternoAnterior = ControlGestante::whereHas('Control.Periodo', function($query) use($paciente) {
+            $query->where('IdPrograma', Programa::MATERNO)
+                ->where('IdPaciente', $paciente->IdPaciente);
+        })
+        ->where('IdControl', '<>', $this->IdControl)
+        ->orderBy('IdControl', 'desc')
+        ->first();
 
-        $filiacion = [
-            'IdEstablecimientoOrigen' => $atencion->DatosAdicionales->IdEstablecimientoOrigen,
-            'IdTipoDocumento' => $paciente->IdDocIdentidad,
-            'NroDocumento' => $paciente->NroDocumento,
-            'Direccion' => $paciente->DireccionDomicilio,
-            'CodSect' => null,
-            'IdLocalidad' => $paciente->IdCentroPobladoDomicilio,
-            'IdDistrito' => $paciente->IdDistritoDomicilio,
-            'Correo' => null,
-            'Telefono' => $paciente->Telefono,
-            'CodigoAFiliacionSis' => $codigoAsegurado,
-            'IdTipoOcupacion' => $paciente->IdTipoOcupacion,
-            'Edad' => $edad,
-            'IdGradoInstruccion' => $paciente->IdGradoInstruccion,
-            'AniosAprobados' => null,
-            'IdEstadoCivil' => $paciente->IdEstadoCivil,
-            'PadreRn' => null,
-            'Autor' => 'Romel',
-        ];
-        $this->Filiacion = $filiacion;
+        if($controlMaternoAnterior){
+            dd('hay un control materno anterior', $controlMaternoAnterior->toArray());
 
-        $antecedentesFamiliares = [
-            'Otros' => $paciente->DatosAdicionales->antecedFamiliar,
-        ];
-        $this->AntecedentesFamiliares = $antecedentesFamiliares;
+            // TODO: la edad, establecimiento y codigo de asegurado se toman de los datos de la atencion
+        }else {
+            $edad = $paciente->FechaNacimiento? $atencion->FechaIngreso->diffInYears($paciente->FechaNacimiento): null;
 
-        $AntecedentesObstetricos = [
-            'Otros' => $paciente->DatosAdicionales->antecedObstetrico,
-        ];
-        $this->AntecedentesObstetricos = $AntecedentesObstetricos;
+            $codigoAsegurado = $atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado;
 
-        dd($this);
+            $filiacion = [
+                'IdEstablecimientoOrigen' => $atencion->DatosAdicionales->IdEstablecimientoOrigen,
+                'IdTipoDocumento' => $paciente->IdDocIdentidad,
+                'NroDocumento' => $paciente->NroDocumento,
+                'Direccion' => $paciente->DireccionDomicilio,
+                'CodSect' => null,
+                'IdLocalidad' => $paciente->IdCentroPobladoDomicilio,
+                'IdDistrito' => $paciente->IdDistritoDomicilio,
+                'Correo' => null,
+                'Telefono' => $paciente->Telefono,
+                'CodigoAFiliacionSis' => $codigoAsegurado,
+                'IdTipoOcupacion' => $paciente->IdTipoOcupacion,
+                'Edad' => $edad,
+                'IdGradoInstruccion' => $paciente->IdGradoInstruccion,
+                'AniosAprobados' => null,
+                'IdEstadoCivil' => $paciente->IdEstadoCivil,
+                'PadreRn' => null,
+                'Autor' => 'Romel',
+            ];
+            $this->Filiacion = $filiacion;
+
+            $antecedentesFamiliares = [
+                'Otros' => $paciente->DatosAdicionales->antecedFamiliar,
+            ];
+            $this->AntecedentesFamiliares = $antecedentesFamiliares;
+
+            $AntecedentesObstetricos = [
+                'Otros' => $paciente->DatosAdicionales->antecedObstetrico,
+            ];
+            $this->AntecedentesObstetricos = $AntecedentesObstetricos;
+        }
     }
-
-
-
-    
 }

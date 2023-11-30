@@ -84,7 +84,8 @@
 
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn class="primary" @click="onSave" :loading="saving">Guardar</v-btn>
+            <v-btn class="success" @click="onSave" :loading="saving" v-if="form.Progreso > 1">Actualizar</v-btn>
+            <v-btn class="primary" @click="onSave" :loading="saving" v-else>Siguiente</v-btn>
         </v-card-actions>
     </v-card>
 </template>
@@ -120,6 +121,9 @@ export default {
     data() {
         return {
             form: new Form({
+                IdHistoria: null,
+                IdPeriodo: null,
+                Progreso: null,
                 PesoTalla: {
                     Peso: null,
                     Talla: null,
@@ -216,26 +220,46 @@ export default {
     computed: {
         ...mapState({
             atencion: state => state.programas.atencion.atencion,
-            controlGestante: state => state.programas.atencion.controlGestante,
+            historiaMaterna: state => state.programas.atencion.historiaMaterna,
         }),
     },
 
     watch: {
-        controlGestante: {
+        historiaMaterna: {
             deep: true,
             immediate: true,
             handler: function (value) {
                 if(value) {
-                    this.form.PesoTalla = value.PesoTalla
-                    this.form.Antitetanica = value.Antitetanica
-                    this.form.TipoSangre = value.TipoSangre
-                    this.form.FumaDrogas = value.FumaDrogas
-                    this.form.Fum = value.Fum
-                    this.form.Hosp = value.Hosp
-                    this.form.Emer = value.Emer
-                    this.form.VioGen = value.VioGen
-                    this.form.ExamenFisico = value.ExamenFisico
-                    this.form.ExamenesLab = value.ExamenesLab || []
+                    console.log('watch historia materna', value)
+                    const struct = this.form.originalData
+                    const structData = {}
+                    // fill form with value based on struct
+                    Object.keys(struct).forEach(key => {
+                        const isObject = struct[key]!=null && Object.keys(struct[key]).length > 0
+                        if(isObject===false) {
+                            structData[key] = value[key] || struct[key]
+                        }else {
+                            let structDataItem = null
+
+                            if(key === 'ExamenesLab') {
+                                structDataItem = []
+                                structData[key] = value[key] || struct[key]
+                                return
+                            }else {
+                                structDataItem = {}
+                                Object.keys(struct[key]).forEach(subKey => {
+                                    let valueK = value[key]? (value[key][subKey] || nullvalue) : struct[key][subKey]
+                                    structDataItem[subKey] = valueK
+                                })
+                            }
+
+                            structData[key] = structDataItem
+                        }
+                    })
+
+                    console.log('structData', structData)
+
+                    // this.form.fill(structData)
                 }
             },
         },
@@ -245,9 +269,18 @@ export default {
     methods: {
         async onSave() {
             try {
+                const progreso = this.form.Progreso
                 this.saving = true
-                const {data} = await this.form.put(`/programas/controles-gestantes/${this.atencion.IdAtencion}/basales`)
-                
+                const {data} = await this.form.put(`/programas/historias-maternas/${this.form.IdHistoria}/filiacion`)
+                this.$store.commit('programas/atencion/SET_HISTORIA_MATERNA', data.data)
+                if(progreso === 1){
+                    this.$router.replace({
+                        name: 'programas.gestante.atencion.control',
+                        params: {
+                            id: this.atencion.IdAtencion,
+                        },
+                    })
+                }
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al guardar los datos basales')

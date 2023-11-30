@@ -36,13 +36,14 @@ class JReport
 
     public function make()
     {
-        $this->output = base_path('storage\app\jasper\\').uniqid('jasper_');
+        $this->output = $this->output? $this->output: base_path('storage\app\jasper\\').uniqid('jasper_');
         try {
             $x = $this->jasper->process(
                 $this->input,
                 $this->output,
                 $this->options
             )
+            // ->output();
             ->execute();
             return $this->output;
         } catch (\Exception $e) {
@@ -58,7 +59,7 @@ class JReport
 
     public static function response($file, $prettyName, $deleteFileAfterSend=true)
     {
-
+        return response()->file($file);
         return response()->file($file, ['Content-Disposition' => 'inline; filename="'.$prettyName.'"'])->deleteFileAfterSend($deleteFileAfterSend);
     }
 

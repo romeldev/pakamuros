@@ -27,6 +27,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has(`${formProp}.IdTipoDocumento`)"
                                 :error-messages="form.errors.get(`${formProp}.IdTipoDocumento`)"
+                                disabled
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="6">
@@ -37,15 +38,26 @@
                                 hide-details="auto"
                                 :error="form.errors.has(`${formProp}.NroDocumento`)"
                                 :error-messages="form.errors.get(`${formProp}.NroDocumento`)"
+                                disabled
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
                             <v-text-field dense outlined
-                                v-model="form[formProp].Direcion"
+                                v-model="form[formProp].Direccion"
                                 label="Direccion"
                                 hide-details="auto"
-                                :error="form.errors.has(`${formProp}.Direcion`)"
-                                :error-messages="form.errors.get(`${formProp}.Direcion`)"
+                                :error="form.errors.has(`${formProp}.direccion`)"
+                                :error-messages="form.errors.get(`${formProp}.Direccion`)"
+                            ></v-text-field>
+                        </v-col>
+                        <v-col cols="12">
+                            <v-text-field dense outlined
+                                v-model="form[formProp].Distrito"
+                                :label="`Distrito ${form[formProp].IdDistrito||''}`"
+                                hide-details="auto"
+                                :error="form.errors.has(`${formProp}.IdDistrito`)"
+                                :error-messages="form.errors.get(`${formProp}.IdDistrito`)"
+                                readonly
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
@@ -55,15 +67,6 @@
                                 hide-details="auto"
                                 :error="form.errors.has(`${formProp}.IdLocalidad`)"
                                 :error-messages="form.errors.get(`${formProp}.IdLocalidad`)"
-                            ></v-text-field>
-                        </v-col>
-                        <v-col cols="12">
-                            <v-text-field dense outlined
-                                v-model="form[formProp].IdDistrito"
-                                label="Distrito"
-                                hide-details="auto"
-                                :error="form.errors.has(`${formProp}.IdDistrito`)"
-                                :error-messages="form.errors.get(`${formProp}.IdDistrito`)"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="6">
@@ -92,11 +95,12 @@
                     <v-row>
                         <v-col cols="12">
                             <v-text-field dense outlined
-                                v-model="form[formProp].CodigoAFiliacionSis"
-                                label="Codigo AFiliacion SIS"
+                                v-model="form[formProp].CodigoAfiliacionSis"
+                                label="Codigo Afiliación SIS"
                                 hide-details="auto"
-                                :error="form.errors.has(`${formProp}.CodigoAFiliacionSis`)"
-                                :error-messages="form.errors.get(`${formProp}.CodigoAFiliacionSis`)"
+                                :error="form.errors.has(`${formProp}.CodigoAfiliacionSis`)"
+                                :error-messages="form.errors.get(`${formProp}.CodigoAfiliacionSis`)"
+                                disabled
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="8">

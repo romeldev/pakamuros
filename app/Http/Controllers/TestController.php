@@ -61,32 +61,60 @@ use TCPDF;
 use Modules\General\Models\DiagnosticoCapitulo;
 use Modules\General\Models\DiagnosticoCategoria;
 use Modules\Programas\Models\ProTest;
+use Modules\Programas\Models\TmpData;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
+use Illuminate\Support\Facades\File;
 
 class TestController extends Controller
 {
-    public function index(Request $request){
+    public function index(Request $request)
+    {
+        return $this->jasperCartilla();
+    }
 
-        // $this->generaControlesGestantesFake(81130);
-        $IdsTipoDocumento = [9, 3, 7, 1 , 0, 4, 5, 2, 1, 8];
 
-        foreach($IdsTipoDocumento as $IdTipoDocumento)
-        {
-            $paciente = Paciente::with('DocIdentidad')
-                ->whereNotNull('NroDocumento')
-                ->where('IdDocIdentidad', $IdTipoDocumento)
-                ->first();
+    public function jasperCartilla()
+    {
+        $paciente = Paciente::where('NroDocumento', '72918104')->first();
+        $PacienteJson = $paciente->toJson();
+        // $PacienteJson = addslashes($PacienteJson);
+        // echo $PacienteJson;
+        // return;
 
-            $data = [
-                'Apellidos' => $paciente->ApellidoPaterno,
-                'Nombres' => $paciente->PrimerNombre,
-                'NroDocumento' => $paciente->NroDocumento,
-                'TipoDocumento' => $paciente->DocIdentidad->toArray(),
-            ];
+        $data = [
+            'ApellidoPaterno' => 'Diaz',
+            'ApellidoMaterno' => 'Ramos',
+            'PrimerNombre' => 'Romel Hammerlin',
+            'FechaNacimiento' => '1995-08-15',
+            'Habilitado' => true,
+            'Administrador' => false,
+            'Antecedentes' => null,
+            'Observacion' => 'Este "texto" incluye comillas(") dobles',
+        ];
 
-            ProTest::create($data);
-        }
-        dd('ok');
+        echo addslashes(json_encode($data));
+        return;
+
+        
+
+        $input = "C:\\Users\\romel\\OneDrive\\Documentos\\IReport\\ReporteJson.jasper";
+
+        $params = [
+            'PacienteJson' => $PacienteJson,
+        ];
+
+        $options = [
+            'format' => ['pdf'],
+            'locale' => 'en',
+            'params' => $params,
+            'db_connection' => JReport::conn('sigh'),
+        ];
+
+        $report = new JReport();
+        $report->setInput($input);
+        $report->setOptions($options);
+        $file = $report->make();
+        return JReport::response($file.'.pdf', 'ReporteJson.pdf', false);
     }
 
     public function generaControlesGestantesFake($IdPaciente)

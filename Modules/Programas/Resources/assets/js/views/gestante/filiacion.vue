@@ -50,7 +50,8 @@
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn class="primary" @click="onSave" :loading="saving">Guardar</v-btn>
+            <v-btn class="success" @click="onSave" :loading="saving" v-if="form.Progreso!==null && form.Progreso > 0">Actualizar</v-btn>
+            <v-btn class="primary" @click="onSave" :loading="saving" v-else>Siguiente</v-btn>
         </v-card-actions>
     </v-card>
 </template>
@@ -79,23 +80,27 @@ export default {
     data() {
         return {
             form: new Form({
+                IdHistoria: null,
+                IdPeriodo: null,
+                Progreso: null,
                 Filiacion: {
                     IdTipoDocumento: null,
                     NroDocumento: null,
                     Direccion: null,
-                    Localidad: null,
+                    IdDistrito: null,
+                    IdLocalidad: null,
                     CodSect: null,
-                    Departamento: null,
-                    Provincia: null,
-                    Distrito: null,
                     Telefono: null,
                     Correo: null,
 
                     CodigoAfiliacionSis: null,
-                    Ocupacion: null,
+                    IdTipoOcupacion: null,
                     Edad: null,
-                    Estudios: null,
-                    EstadoCivil: null,
+                    IdGradoInstruccion: null,
+                    IdEstadoCivil: null,
+
+                    //temp:
+                    Distrito: null,
                 },
                 AntecedentesObstetricos: {
                     Gestas: null,
@@ -194,23 +199,34 @@ export default {
     computed: {
         ...mapState({
             atencion: state => state.programas.atencion.atencion,
-            controlGestante: state => state.programas.atencion.controlGestante,
+            historiaMaterna: state => state.programas.atencion.historiaMaterna,
         }),
     },
 
     watch: {
-        controlGestante: {
+        historiaMaterna: {
             deep: true,
             immediate: true,
             handler: function (value) {
-                console.log('watch controlGestante', value)
                 if(value) {
-                    this.form.Filiacion = value.Filiacion
-                    this.form.AntecedentesObstetricos = value.AntecedentesObstetricos
-                    this.form.GestacionAnterior = value.GestacionAnterior
-                    this.form.AntecedentesFamiliares = value.AntecedentesFamiliares
-                    this.form.AntecedentesPersonales = value.AntecedentesPersonales
-                    this.form.VacunasPrevias = value.VacunasPrevias
+                    const struct = this.form.originalData
+                    const structData = {}
+                    // fill form with value based on struct
+                    Object.keys(struct).forEach(key => {
+                        const hasKeys = struct[key]!=null && Object.keys(struct[key]).length > 0
+                        if(hasKeys===false) {
+                            structData[key] = value[key] || struct[key]
+                        }else {
+                            let structDataItem = {}
+                            Object.keys(struct[key]).forEach(subKey => {
+                                let valueK = value[key]? (value[key][subKey] || null) : struct[key][subKey]
+                                structDataItem[subKey] = valueK
+                            })
+                            structData[key] = structDataItem
+                        }
+                    })
+
+                    this.form.fill(structData)
                 }
             },
         },
@@ -235,8 +251,19 @@ export default {
         async onSave() {
             try {
                 this.saving = true
-                const {data} = await this.form.put(`/programas/controles-gestantes/${this.atencion.IdAtencion}/filiacion`)
-                
+
+                const progreso = this.form.Progreso
+                const {data} = await this.form.put(`/programas/historias-maternas/${this.form.IdHistoria}/filiacion`)
+                this.$store.commit('programas/atencion/SET_HISTORIA_MATERNA', data.data)
+
+                if(progreso === 0){
+                    this.$router.replace({
+                        name: 'programas.gestante.atencion.basales',
+                        params: {
+                            id: this.atencion.IdAtencion,
+                        },
+                    })
+                }
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al guardar los datos de filiación')

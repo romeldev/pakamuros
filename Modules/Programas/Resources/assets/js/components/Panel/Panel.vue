@@ -49,7 +49,7 @@
             <template v-for="(menu, key ) in menus">
                 <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
                     @click="navigateTo(menu.path)"
-                    :disabled="canNavCe===false"
+                    :disabled="canEdit===false"
                 >
                     <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.text }}</span>
                     <v-icon>{{ menu.icon }}</v-icon>
@@ -74,19 +74,41 @@
         </v-bottom-navigation>
 
         <v-card-text class="pt-3 px-3">
+            <v-alert v-if="periodoMaterno===null"
+                outlined
+                type="warning"
+                border="left"
+            >
+                No existe un periodo materno disponible. Para inciar los controles debe aperturar uno.
+                <v-btn class="warning ml-3" rounded x-small @click="openNuevoPeriodo">
+                    <v-icon left>mdi-plus</v-icon> Nuevo
+                </v-btn>
+            </v-alert>
+
+            <v-alert v-else
+                outlined
+                type="info"
+                border="left"
+            >
+                Periodo (apertura): {{  periodoMaterno.FechaApertura | moment('DD/MM/YYYY HH:mm') }}
+            </v-alert>
             <router-view />
         </v-card-text>
 
+        <PeriodoForm ref="PeriodoForm" @submited="handlePeriodoForm" />
     </v-card>
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState, mapGetters } from 'vuex'
+
+import PeriodoForm from '../Periodo/PeriodoForm.vue'
 // import Historial from './../Consulta/Historial.vue'
 
 export default {
     components: {
         // Historial,
+        PeriodoForm,
     },
     data() {
         return {
@@ -107,11 +129,57 @@ export default {
     },
 
     mounted() {
-        const menuIndex = this.menus.findIndex(menu => menu.path === this.$router.currentRoute.name)
-        this.btnNav = menuIndex || 0
+        this.selectMenuRoute()
+
+        if(this.periodoMaterno===null) {
+            this.$nextTick(() => {
+                this.openNuevoPeriodo()
+            })
+        }
+    },
+
+    watch: {
+        group () {
+            this.drawer = false
+        },
+
+        '$route.name': {
+            deep: true,
+            immediate: true,
+            handler(val) {
+                this.selectMenuRoute()
+            }
+        }
     },
 
     methods: {
+
+        selectMenuRoute() {
+            const menuIndex = this.menus.findIndex(menu => menu.path === this.$router.currentRoute.name)
+            this.btnNav = menuIndex || 0
+        },
+
+        openNuevoPeriodo() {
+            const item = {
+                IdPeriodo: null,
+                IdPrograma: 1, // Materno
+                FechaApertura: this.$moment().format('YYYY-MM-DD HH:mm'),
+                FechaCierre: null,
+                IdAtencionApertura: this.atencion.IdAtencion,
+                IdAtencionCierre: null,
+                IdPaciente: this.paciente.IdPaciente,
+            }
+            this.$refs.PeriodoForm.open({action: 'create', item})
+        },
+
+        handlePeriodoForm({action, item}) {
+            // console.log('handlePeriodoForm', action, item)
+            const historiaMaterna = item.HistoriaMaterna
+            delete item.HistoriaMaterna
+            this.$store.commit('programas/atencion/SET_PERIODO_MATERNO', item)
+            this.$store.commit('programas/atencion/SET_HISTORIA_MATERNA', historiaMaterna)
+        },
+
         navigateTo(path) {
             // Obtén la ruta actual
             const currentRoute = this.$router.currentRoute
@@ -125,10 +193,15 @@ export default {
 
     computed: {
         ...mapState({
+            periodoMaterno: (state) => state.programas.atencion.periodoMaterno,
             canNavCe: (state) => state.programas.atencion.canNavCe,
             atencion: (state) => state.programas.atencion.atencion,
             paciente: (state) => state.programas.atencion.paciente,
             servicios: (state) => state.repo.maestras.servicios,
+        }),
+
+        ...mapGetters({
+            canEdit: 'programas/atencion/canEdit',
         }),
 
         apellidosNombres() {
@@ -143,11 +216,6 @@ export default {
                 text += ` ${this.paciente.SegundoNombre}`
             }
             return text
-        },
-    },
-    watch: {
-        group () {
-            this.drawer = false
         },
     },
 }
