@@ -21,6 +21,24 @@ class FarmMovimientoVenta extends ModelSIGH
     public $timestamps      = false;
     protected $primaryKey   = ["movNumero", "movTipo"];
 
+    protected $fillable = [
+        "movNumero",
+        "movTipo",
+        "tipoVenta",
+        "idPreVenta",
+        "idTipoFinanciamiento",
+        "idPrescriptor",
+        "idTipoReceta",
+        "idDiagnostico",
+        "idCuentaAtencion",
+        "IdServicioPaciente",
+        "idFuenteFinanciamiento",
+        "idPaciente",
+        "FechaHoraPrescribe",
+        "IdPaquete",
+        "idReceta",
+    ];
+
     protected $casts = [
         "movNumero"                 => "integer",
         "movTipo"                   => "string",
@@ -58,16 +76,44 @@ class FarmMovimientoVenta extends ModelSIGH
         return $this->hasMany(FarmMovimientoVentaDetalle::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo']);
     }
 
-    public function tipoFinanciamiento(){
+    public function tipoFinanciamiento()
+    {
         return $this->belongsTo(TipoFinanciamiento::class, 'idTipoFinanciamiento', 'IdTipoFinanciamiento');
     }
 
-    public function fuenteFinanciamiento(){
+    public function fuenteFinanciamiento()
+    {
         return $this->belongsTo(FuenteFinanciamiento::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
     }
 
-    public function atencion() : BelongsTo
+    public function atencion(): BelongsTo
     {
         return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function saveMovimiento($request)
+    {
+        $this->tipoVenta = $request->TipoVenta;
+        $this->idPreVenta = $request->IdPreVenta;
+        $this->idTipoFinanciamiento = $request->IdTipoFinanciamiento;
+        $this->idPrescriptor = $request->IdPrescriptor;
+        $this->idTipoReceta = $request->IdTipoReceta;
+        $this->idDiagnostico = $request->IdDiagnostico;
+        $this->idCuentaAtencion = $request->IdCuentaAtencion;
+        $this->IdServicioPaciente = $request->IdServicioPaciente;
+        $this->idFuenteFinanciamiento = $request->IdFuenteFinanciamiento;
+        $this->idPaciente = $request->IdPaciente;
+        $this->FechaHoraPrescribe = $request->FechaHoraPrescribe;
+        $this->IdPaquete = $request->IdPaquete;
+        $this->idReceta = $request->IdReceta;
+
+        if (isset($this->movNumero) && isset($this->movTipo)) {
+            //EDIT ACTIONS
+
+        } else {
+            $this->movNumero = $request->movNumero;
+            $this->movTipo = $request->movTipo;
+        }
+        $this->save();
     }
 }

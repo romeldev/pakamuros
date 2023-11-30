@@ -332,7 +332,7 @@ export default {
                 this.closeForm();
             }
             catch (error) {
-                this.$toast('error', error);
+                this.$toast2('error', error);
             }
         },
         async getResources() {

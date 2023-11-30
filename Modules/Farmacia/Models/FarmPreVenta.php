@@ -147,7 +147,7 @@ class FarmPreVenta extends ModelSIGH
         $this->idUsuario = auth()->id();
         $this->idEstadoPreventa = 1;
         $this->FechaHoraPrescribe = $FechaHoraPrescribe->format('Y-m-d H:i:s');
-        if ($this->idPreventa) {
+        if (isset($this->idPreventa)) {
             $this->idUsuarioModifica = auth()->id();
             $this->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
         } else {

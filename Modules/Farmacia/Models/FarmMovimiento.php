@@ -5,11 +5,14 @@ namespace Modules\Farmacia\Models;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Farmacia\FarmTipoConcepto;
 use App\Models\ModelSIGH;
+use App\Models\Parametros;
+use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\User;
 use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Modules\Caja\Models\Documento;
 use Modules\Farmacia\Models\EstadoMovimiento;
 use Modules\Farmacia\Models\TipoDocumento;
 
@@ -104,16 +107,36 @@ class FarmMovimiento extends ModelSIGH
         return $this->belongsTo(TipoDocumento::class, 'DocumentoIdtipo', 'idTipoDocumento');
     }
 
-    public static function storeVentaDirecta($requet): FarmMovimiento
+    public static function storeVentaDirecta($request): FarmMovimiento
     {
-        $correlativo = TipoDocumento::devuelveYActualizaCorrelativo(2);
+        $request->IdTipoConcepto = TipoFinanciamiento::find($request->IdTipoFinanciamiento)->idTipoConcepto;
+        $request->IdAlmacenOrigen = $request->IdAlmacen;
+        $request->IdAlmacenDestino = 0;
+        $request->MovNumero = TipoDocumento::devuelveYActualizaCorrelativo(2);
+        $request->MovTipo = 'S';
+        $request->Total = $request->Detalles->sum('Total');
+
+        $params = Parametros::whereIn('IdParametro', [225, 226, 227])->get();
+        $IdCaja = $params->where('IdParametro', 225)->first()->ValorTexto;
+        $IdTipoComprobante = $params->where('IdParametro', 226)->first()->ValorTexto;
+        $request->DocumentoIdtipo = $params->where('IdParametro', 227)->first()->ValorTexto;
+
+        $documentoLocked = Documento::WhereCaja($IdCaja)->WhereTipo($IdTipoComprobante)->lockForUpdate()->first();
+        $newNroDocumento = $documentoLocked->NroDocumento + 1;
+        $documentoLocked->actualizarNroDocumento($newNroDocumento);
+        $request->NroSerie = $documentoLocked->NroSerie;
+        $request->NroDocumento = cajaDocNumeroFormat($newNroDocumento);
+
+
+        dd($documentoLocked->toArray(), $IdCaja, $IdTipoComprobante);
         $farmMov = new FarmMovimiento();
-        $farmMov->saveVentaDirecta($requet);
+        $farmMov->saveVentaDirecta($request);
         return $farmMov;
     }
 
     public function saveVentaDirecta($request)
     {
+        $action = 'A';
         $this->idAlmacenOrigen = $request->IdAlmacenOrigen;
         $this->idAlmacenDestino = $request->IdAlmacenDestino;
         $this->idTipoConcepto = $request->IdTipoConcepto;
@@ -121,12 +144,13 @@ class FarmMovimiento extends ModelSIGH
         $this->DocumentoNumero = $request->DocumentoNumero;
         $this->Observaciones = $request->Observaciones;
         $this->Total = $request->Total;
-        $this->idMotivoAnulacion = $request->IdMotivoAnulacion;
-        $this->fechaAnulacion = $request->FechaAnulacion;
-        $this->idUsuarioAnulacion = $request->IdUsuarioAnulacion;
         if (isset($this->MovNumero) && isset($this->MovTipo)) {
             //EDIT ACTIONS
             $this->idEstadoMovimiento = $request->IdEstadoMovimiento;
+            $this->idMotivoAnulacion = $request->IdMotivoAnulacion;
+            $this->fechaAnulacion = $request->FechaAnulacion;
+            $this->idUsuarioAnulacion = $request->IdUsuarioAnulacion;
+            $action = 'M';
         } else {
             $this->MovNumero = $request->MovNumero;
             $this->MovTipo = $request->MovTipo;
@@ -135,6 +159,7 @@ class FarmMovimiento extends ModelSIGH
             $this->idEstadoMovimiento = 1;
         }
         $this->save();
+        auditSIGH("FarmMovimiento/S/$this->MovNumero", $action, 0);
         return $this;
     }
 }
