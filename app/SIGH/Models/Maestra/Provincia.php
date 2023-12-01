@@ -12,11 +12,25 @@ class Provincia extends ModelSIGH {
     protected $primaryKey = 'IdProvincia';
 
     protected $fillable = [
-        'IdProvincia',
         'Nombre',
         'IdDepartamento',
         'IdReniec',
     ];
+
+    protected $casts = [
+        'IdDepartamento' => 'integer',
+    ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdProvincia,
+                'text'  => $item->Nombre,
+                'IdDepartamento'  => $item->IdDepartamento,
+            ];
+        });
+    }
 
     public function departamento(): BelongsTo
     {

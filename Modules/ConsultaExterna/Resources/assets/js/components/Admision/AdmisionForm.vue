@@ -10,21 +10,46 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="close()">
+                <v-btn icon @click="close()" tabindex="-1">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
+                    <!-- PACIENTE -->
                     <v-col cols="12">
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
                                 <b>PACIENTE</b>
 
                                 <v-spacer></v-spacer>
-                                <v-btn small icon>
-                                    <v-icon>mdi-magnify</v-icon>
-                                </v-btn>
+
+
+                                <div v-if="action==='create'">
+                                    <v-btn small icon @click="$refs.PacienteForm.openForm({ action: 'edit', item: form.Paciente })"
+                                        v-if="form.Paciente.IdPaciente"
+                                        class="mr-2"
+                                        title="Editar Paciente"
+                                        tabindex="-1"
+                                    >
+                                        <v-icon>mdi-pencil-outline</v-icon>
+                                    </v-btn>
+                                    <v-btn small icon @click="removePaciente()"
+                                        v-if="form.Paciente.IdPaciente"
+                                        class="mr-2"
+                                        title="Quitar paciente"
+                                        tabindex="-1"
+                                    >
+                                        <v-icon>mdi-eraser</v-icon>
+                                    </v-btn>
+                                    <v-btn small icon
+                                        @click="$refs.BuscarPaciente.open()"
+                                        title="Buscar paciente"
+                                    >
+                                        <v-icon>mdi-magnify</v-icon>
+                                    </v-btn>
+                                </div>
+
                             </v-card-subtitle>
                             <v-divider class="my-0"></v-divider>
                             <v-card-text>
@@ -55,7 +80,7 @@
                             </v-card-text>
                         </v-card>
                     </v-col>
-
+                    <!-- CITA -->
                     <v-col cols="12" sm="6">
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
@@ -162,6 +187,7 @@
                                     <!-- IdTipoConsulta -->
                                     <v-col cols="12">
                                         <v-select dense outlined
+                                            :items="_tiposConsulta"
                                             label="Tipo de consulta"
                                             v-model="form.IdTipoConsulta"
                                             hide-details="auto"
@@ -169,12 +195,35 @@
                                             :error-messages="form.errors.get('IdTipoConsulta')"
                                         ></v-select>
                                     </v-col>
+                                    <!-- Edad -->
+                                    <v-col cols="12" sm="6">
+                                        <v-text-field dense outlined
+                                            label="Edad"
+                                            v-model="form.Edad"
+                                            hide-details="auto"
+                                            :error="form.errors.has('Edad')"
+                                            :error-messages="form.errors.get('Edad')"
+                                        ></v-text-field>
+                                    </v-col>
+                                    <!-- IdTipoEdad -->
+                                    <v-col cols="12" sm="6">
+                                        <v-select dense outlined
+                                            :items="meta.tiposEdad"
+                                            label="Tipo de edad"
+                                            v-model="form.IdTipoEdad"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdTipoEdad')"
+                                            :error-messages="form.errors.get('IdTipoEdad')"
+                                        ></v-select>
+                                    </v-col>
                                 </v-row>
                             </v-card-text>
                         </v-card>
                     </v-col>
+                    <!-- FINANCIAMIENTO y REFERENCIA -->
                     <v-col cols="12" sm="6">
                         <v-row>
+                            <!-- FINANCIAMIENTO -->
                             <v-col cols="12">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
@@ -257,6 +306,7 @@
                                     </v-card-text>
                                 </v-card>
                             </v-col>
+                            <!-- REFERENCIA -->
                             <v-col cols="12">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
@@ -285,9 +335,8 @@
                                             <!-- IdEstablecimientoOrigen -->
                                             <v-col cols="12">
                                                 <v-text-field dense outlined
-                                                    :items="meta.tiposServicios"
                                                     label="Establecimiento"
-                                                    v-model="form.IdEstablecimientoOrigen"
+                                                    v-model="form.EstablecimientoOrigen"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdEstablecimientoOrigen')"
                                                     :error-messages="form.errors.get('IdEstablecimientoOrigen')"
@@ -299,7 +348,6 @@
                                             <!-- NroReferenciaOrigen -->
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
-                                                    :items="meta.tiposServicios"
                                                     label="Numero"
                                                     v-model="form.NroReferenciaOrigen"
                                                     hide-details="auto"
@@ -351,11 +399,30 @@
                 </v-btn>
             </v-card-actions>
         </v-card>
+
+        <PacienteForm ref="PacienteForm"
+            @onSelect="setPaciente($event)"
+        />
+
+        <BuscarPaciente ref="BuscarPaciente"
+            @click:select="setPaciente($event)"
+            @click:new="$refs.PacienteForm.openForm({action: 'create'})"
+        />
+
+        <BuscarEstablecimiento ref="BuscarEstablecimiento"
+            @click:select="setEstablecimiento($event)"
+        />
     </v-dialog>
 </template>
 
 <script>
+import PacienteForm from '@moduleEmer/components/Paciente/PacienteForm.vue'
+import BuscarPaciente from './BuscarPaciente.vue'
 export default {
+    components: {
+        BuscarPaciente,
+        PacienteForm,
+    },
     data() {
         return {
             icon: 'mdi-folder-account',
@@ -373,7 +440,7 @@ export default {
                 IdMedicoIngreso: null,
                 FechaIngreso: null,
                 HoraIngreso: null,
-                HoraEgresa: null,
+                HoraEgreso: null,
                 IdTipoEdad: null,
                 Edad: null,
 
@@ -414,6 +481,7 @@ export default {
                 fuentesFinanciamiento: [],
                 tiposFinanciamiento: [],
                 tiposReferencia: [],
+                tiposEdad: [],
             },
             loadingMeta: false,
             loadedMeta: false,
@@ -428,12 +496,48 @@ export default {
     computed: {
         _tiposFinanciamiento() {
             return this.meta.fuentesFinanciamiento.find(item => item.value==this.form.IdFuenteFinanciamiento)?.tarifas || []
+        },
+
+        _tiposConsulta() {
+            return this.meta.especialidades.find(item => item.value==this.form.IdEspecialidad)?.productos || []
         }
     },
 
     methods: {
-        openSearchEstablecimiento() {
 
+        openSearchEstablecimiento() {
+            const noMinsa = this.form.IdTipoReferenciaOrigen!=1
+            this.$refs.BuscarEstablecimiento.openForm(noMinsa)
+        },
+
+        setEstablecimiento({item}) {
+            this.form.IdEstablecimientoOrigen = item.IdEstablecimiento
+            this.form.EstablecimientoOrigen = `${item.Codigo} - ${item.Nombre}`
+        },
+
+        removePaciente() {
+            this.form.Paciente.IdPaciente = null
+            this.form.Paciente.NroDocumento = null
+            this.form.Paciente.ApellidosNombres = null
+            this.form.Paciente.FechaNacimiento = null
+
+            this.form.IdTipoEdad = null
+            this.form.Edad = null
+
+            this.form.IdSiaSis = null
+            this.form.CodigoAfiliacionSis = null
+        },
+
+        setPaciente(data) {
+            this.form.Paciente.IdPaciente = data.IdPaciente
+            this.form.Paciente.NroDocumento = data.NroDocumento
+            this.form.Paciente.ApellidosNombres = data.ApellidosNombres
+            this.form.Paciente.FechaNacimiento = data.FechaNacimiento
+
+            this.form.IdTipoEdad = data.IdTipoEdad
+            this.form.Edad = data.Edad
+
+            // TODO: consultar si tiene sis
         },
 
         async open({action, item=null}) {
@@ -443,16 +547,8 @@ export default {
             this.action = action
 
             if(!this.loadedMeta) this.getMeta()
-
-            // if(action!=='create'){
-            //     const itemTmp = JSON.parse(JSON.stringify(item));
-            //     itemTmp.FechaInicioVigencia = item.FechaInicioVigencia? this.$moment(itemTmp.FechaInicioVigencia).format('YYYY-MM-DD'): null
-            //     this.form.fill(itemTmp)
-            // }
-
-            if(action=='create') {
+            if(action==='create') {
                 const programacion = await this.getProgramacion(item.IdProgramacion)
-
                 this.form.IdProgramacion = programacion.IdProgramacion
                 this.form.IdTipoServicio = programacion.IdTipoServicio
                 this.form.IdEspecialidad = programacion.IdEspecialidad
@@ -461,8 +557,8 @@ export default {
                 this.form.FechaIngreso =  this.$moment(programacion.Fecha).format('YYYY-MM-DD')
                 this.form.HoraIngreso = item.HoraIngreso
                 this.form.HoraFin = item.HoraEgreso
-
-                console.log('form', this.form.data())
+            }else {
+                console.warn('TODO: editar admisión')
             }
         },
 
@@ -494,10 +590,9 @@ export default {
                 const {data} = await this.form.get('/externa/common', {params})
                 this.meta = data.data
                 this.loadedMeta = true
-
-                console.log('meta', this.meta)
             } catch (error) {
-                this.$toast('error', error.message)
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al obtener los metadatos')
             } finally {
                 this.loadingMeta = false
             }

@@ -52,49 +52,40 @@
                             </v-col>
                             <!-- IdDepartamento -->
                             <v-col cols="4">
-                                <v-autocomplete dense outlined
-                                    :items="departamentos"
-                                    item-value="IdDepartamento"
-                                    item-text="Nombre"
+                                <v-autocomplete dense outlined clearable
+                                    :items="meta.departamentos"
                                     label="Departamento"
                                     v-model="form.IdDepartamento"
                                     hide-details="auto"
                                     :error="form.errors.has('IdDepartamento')"
                                     :error-message="form.errors.get('IdDepartamento')"
-                                    @change="getProvincias()"
-                                    :loading="loadingDepartamentos"
+                                    @change="changeDepartamento()"
+                                    :loading="loadingMeta"
                                 ></v-autocomplete>
                             </v-col>
 
                             <!-- IdProvincia -->
                             <v-col cols="4">
-                                <v-autocomplete dense outlined
-                                    :items="provincias"
-                                    item-value="IdProvincia"
-                                    item-text="Nombre"
+                                <v-autocomplete dense outlined clearable
+                                    :items="_provincias"
                                     label="Provincia"
                                     v-model="form.IdProvincia"
                                     hide-details="auto"
                                     :error="form.errors.has('IdProvincia')"
                                     :error-message="form.errors.get('IdProvincia')"
-                                    :disabled="bloqueoTipoServicio"
-                                    @change="getDistritos()"
-                                    :loading="loadingProvincias"
+                                    @change="changeProvincia()"
                                 ></v-autocomplete>
                             </v-col>
 
                             <!-- IdDistrito -->
                             <v-col cols="4">
-                                <v-autocomplete dense outlined
+                                <v-autocomplete dense outlined clearable
                                     :items="distritos"
-                                    item-value="IdDistrito"
-                                    item-text="Nombre"
                                     label="Distrito"
                                     v-model="form.IdDistrito"
                                     hide-details="auto"
                                     :error="form.errors.has('IdDistrito')"
                                     :error-message="form.errors.get('IdDistrito')"
-                                    :disabled="bloqueoTipoServicio"
                                     :loading="loadingDistritos"
                                 ></v-autocomplete>
                             </v-col>
@@ -126,6 +117,14 @@
 
 <script>
 export default {
+
+    props: {
+        closeAfterSelect: {
+            type: Boolean,
+            default: true,
+        },
+    },
+
     data() {
         return {
             icon: 'mdi-build',
@@ -139,7 +138,7 @@ export default {
                 IdDistrito: null,
                 IdProvincia: null,
                 IdDepartamento: null, //6: Cajamarca
-                NoMinsa: 0
+                NoMinsa: false,
             }),
 
             headers: [
@@ -151,68 +150,60 @@ export default {
                 { value: 'Departamento', text: 'Departamento' },
             ],
 
-            idTipoServicio: null,
-            bloqueoTipoServicio: false,
-
             items: [],
 
-            idTipoServicio: null,
-            servicioTipos: [],
-            servicioTipos: [],
-
-            departamentos: [],
-            provincias: [],
-            distritos: [],
-
-            loadingDepartamentos: false,
-            loadingProvincias: false,
-            loadingDistritos: false,
-            loadedDistritos: false,
-
+       
             options: {
                 page: 1,
                 itemsPerPage: 10,
             },
             totalItems: 0,
 
-            loadItemsAtFirstTime: false,
+            meta: {
+                departamentos: [],
+                provincias: [],
+            },
+            loadingMeta: false,
+            loadedMeta: false,
 
+            distritos: [],
+            loadingDistritos: false,
         }
     },
 
-    watch: {
-        options: {
-            deep: true,
-            handler () {
-                if(!this.loadItemsAtFirstTime){
-                    this.loadItemsAtFirstTime = true
-                }else{
-                    this.getData()
-                }
-            },
+    computed: {
+        _provincias() {
+            return this.meta.provincias.filter(x => x.IdDepartamento == this.form.IdDepartamento) || []
         },
-    },
-
-    mounted() {
-
     },
 
     methods: {
-        selectItem(item) {
-            this.$emit('click:select', {item})
+
+        changeDepartamento() {
+            this.form.IdProvincia = null
+            this.form.IdDistrito = null
+            this.distritos = []
         },
 
-        async openForm(NoMinsa=0) {
+        changeProvincia() {
+            this.form.IdDistrito = null
+            this.distritos = []
+            if(this.form.IdProvincia) this.getDistritos()
+        },
+
+        selectItem(item) {
+            this.$emit('click:select', {item})
+            if(this.closeAfterSelect) this.closeForm()
+        },
+
+        async openForm(NoMinsa=false) {
             this.dialog = true
             this.form.NoMinsa = NoMinsa
 
-            if( !this.loadedDepartamentos) this.getDepartamentos()
-            // if(this.form.IdDepartamento) this.getProvincias()
-            // if(this.form.IdDistrito) this.getDistritos()
+            if(!this.loadedMeta) this.getMeta()
         },
 
         closeForm() {
-            this.idTipoServicio = null
             this.clearForm();
             this.form.clear()
             this.form.reset()
@@ -224,6 +215,7 @@ export default {
             this.form.reset()
             this.items = []
             this.options.page = 1
+            this.distritos = []
         },
 
         async getData() {
@@ -235,7 +227,7 @@ export default {
                     page: this.options.page,
                     itemsPerPage: this.options.itemsPerPage,
                 }
-                const {data} = await this.form.get('/buscar/establecimientos', {params})
+                const {data} = await this.form.get('/common/search/establecimientos', {params})
                 this.items = data.data
                 this.totalItems = data.meta.total
             } catch (error) {
@@ -245,46 +237,35 @@ export default {
             }
         },
 
-        async getDepartamentos() {
+        async getMeta() {
             try {
-                this.loadingDepartamentos = true
-                this.departamentos = await this.$store.dispatch('repo/ubigeo/departamentos')
-                this.loadedDepartamentos = true
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaSearchEstablecimiento'
+                }
+                const {data} = await this.form.get('/common', {params})
+                this.meta = data.data
+                this.loadedMeta = true
             } catch (error) {
-                this.$toast('error', error.message)
+                console.error(error.message)
+                this.$toast('error', 'Ocurrio un error al cargar los metadatos')
             } finally {
-                this.loadingDepartamentos = false
-            }
-        },
-
-        async getProvincias() {
-            this.form.IdProvincia = null
-            this.form.IdDistrito = null
-            this.provincias = []
-            this.distritos = []
-
-            try {
-                this.loadingProvincias = true
-                this.provincias = await this.$store.dispatch('repo/ubigeo/provincias', {
-                    IdDepartamento: this.form.IdDepartamento
-                })
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingProvincias = false
+                this.loadingMeta = false
             }
         },
 
         async getDistritos() {
-            this.form.IdDistrito = null
-            this.distritos = []
             try {
                 this.loadingDistritos = true
-                this.distritos = await this.$store.dispatch('repo/ubigeo/distritos', {
+                const params = {
+                    service: 'getMetaSearchEstablecimientoDistritos',
                     IdProvincia: this.form.IdProvincia
-                })
+                }
+                const {data} = await this.form.get('/common', {params})
+                this.distritos = data.data.Distritos
             } catch (error) {
-                this.$toast('error', error.message)
+                console.error(error.message)
+                this.$toast('error', 'Ocurrio un error al obtener los distritos')
             } finally {
                 this.loadingDistritos = false
             }

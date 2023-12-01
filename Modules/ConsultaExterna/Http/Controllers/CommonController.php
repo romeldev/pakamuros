@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
+use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\OrigenAtencion;
@@ -58,11 +59,7 @@ class CommonController extends Controller
             ->orderBy('Descripcion')
             ->displaySelect();
 
-        $data['especialidades'] = Especialidad::whereHas('Servicios', function ($query) use ($IdsTiposServicios) {
-                $query->whereIn('IdTipoServicio', $IdsTiposServicios);
-            })
-            ->orderBy('Nombre')
-            ->displaySelect();
+        
 
         $data['servicios'] = Servicio::whereIn('IdTipoServicio', $IdsTiposServicios)
             ->orderBy('Nombre')
@@ -89,6 +86,39 @@ class CommonController extends Controller
                 ];
             });
 
+        $data['tiposEdad'] = Edad::query()
+            ->orderBy('Descripcion')
+            ->displaySelect();
+
+
+        $data['especialidades'] = Especialidad::whereHas('Servicios', function ($query) use ($IdsTiposServicios) {
+                $query->whereIn('IdTipoServicio', $IdsTiposServicios);
+            })
+            ->with(['EspecialidadCe.ProductoConsulta', 'EspecialidadCe.ProductoInterconsulta'])
+            ->orderBy('Nombre')
+            ->get()
+            ->map(function ($especialidad) {
+                $productos = [];
+
+                if($especialidad->EspecialidadCe->IdProductoConsulta) {
+                    $productos[] = [
+                        'value' => $especialidad->EspecialidadCe->ProductoConsulta->IdProducto,
+                        'text' => $especialidad->EspecialidadCe->ProductoConsulta->Codigo.' - '.$especialidad->EspecialidadCe->ProductoConsulta->Nombre,
+                    ];
+                }
+                if($especialidad->EspecialidadCe->IdProductoInterconsulta) {
+                    $productos[] = [
+                        'value' => $especialidad->EspecialidadCe->ProductoInterconsulta->IdProducto,
+                        'text' => $especialidad->EspecialidadCe->ProductoInterconsulta->Codigo.' - '.$especialidad->EspecialidadCe->ProductoInterconsulta->Nombre,
+                    ];
+                }
+
+                return [
+                    'text' => $especialidad->Nombre,
+                    'value' => $especialidad->IdEspecialidad,
+                    'productos' => $productos,
+                ];
+            }); 
         
         return response()->json(['data' => $data]);
     }
