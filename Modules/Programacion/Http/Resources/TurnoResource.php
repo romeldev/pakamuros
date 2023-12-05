@@ -21,13 +21,17 @@ class TurnoResource extends JsonResource
             'IdTurno'=> $this->IdTurno,
             'Codigo'=> $this->Codigo,
             'Descripcion'=> $this->Descripcion,
-            'HoraInicio'=>  $this->HoraInicio->format('H:i'),
-            'HoraFin'=>  $this->HoraFin->format('H:i'),
+
+           /* 'HoraInicio'=>  $this->HoraInicio->format('H:i'),
+            'HoraFin'=>  $this->HoraFin->format('H:i'),*/
+            'HoraInicio'=>  $this->HoraInicio,
+            'HoraFin'=>  $this->HoraFin,
+
             'InicioBreak'=>  $this->InicioBreak !== null ? $this->InicioBreak->format('H:i') : null,
             'FinBreak'=> $this->FinBreak !== null ? $this->FinBreak->format('H:i') : null,
             'Estado'=> $this->Estado,
             'IdTipoServicio'=>  $this->IdTipoServicio,
-            'IdTipoTurno'=>$this->IdTipoTurno,            
+            'IdTipoTurnoRef'=>$this->IdTipoTurnoRef,            
             'IdTipoHorario'=>  $this->IdTipoHorario,            
             //relaciones
             'NombreServicio'=> $this->TipoServicio->Descripcion,   

@@ -1,12 +1,12 @@
 <?php
 
 namespace Modules\Programacion\Models;
-use App\Models\ModelSISRRHH;
+use App\Models\ModelSIGH;
 
-class ProgramacionAsistencial extends ModelSISRRHH
+class ProgramacionMedica extends ModelSIGH
 {
-    protected $table = 'ProgramacionAsistencial'; 
-    protected $primaryKey = 'IdProgramacionAsistencial';
+    protected $table = 'ProgramacionMedica'; 
+    protected $primaryKey = 'IdProgramacion';
     protected $fillable = [
         'Fecha',
         'HoraInicio',

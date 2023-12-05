@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\Programacion\Models;
-use App\Models\ModelSISRRHH;
+namespace Modules\Common\Models;
+use App\Models\ModelSIGH;
 
 
 
-class TipoHorario extends ModelSISRRHH
+class TipoHorario extends ModelSIGH
 {
     protected $table = 'TipoHorario'; 
     protected $primaryKey = 'IdTipoHorario';
@@ -13,6 +13,11 @@ class TipoHorario extends ModelSISRRHH
         'Codigo',
         'Horario'
     ];
+
+    protected $casts = [
+        'IdTipoHorario' => 'integer',        
+    ];
+    
 
     public function scopeDisplaySelect($builder)
     {

@@ -5,10 +5,10 @@ namespace Modules\Programacion\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Programacion\Http\Resources\UpsPlantillaResource;
-use Modules\Programacion\Models\UpsPlantilla;
+use Modules\Common\Models\UpsDepartamentoHospital;
+use Modules\Programacion\Http\Resources\UpsDepartamentoHospitalResource;
 
-class UpsPlantillaController extends Controller
+class UpsDepartamentoHospitalController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -16,9 +16,9 @@ class UpsPlantillaController extends Controller
      */
     public function index()
     {
-        $query = UpsPlantilla::query();
+        $query = UpsDepartamentoHospital::query();
         $records=$query->get();
-        return UpsPlantillaResource::collection($records);
+        return UpsDepartamentoHospitalResource::collection($records);
     }
 
     /**

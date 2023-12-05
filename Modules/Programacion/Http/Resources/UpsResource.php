@@ -16,10 +16,8 @@ class UpsResource extends JsonResource
     {
         return [
             'IdUps'=> $this->IdUps,
-            'IdUpsPlantilla'=> $this->IdUpsPlantilla,
-            'IdDepartamento'=> $this->IdDepartamento,
-            //relaciones
-            'NombreUps'=> $this->UpsPlantilla->Denominacion, 
+            'Denominacion'=> $this->Denominacion,
+            'CodigoSuSalud'=> $this->CodigoSuSalud,
         ];
     }
 }

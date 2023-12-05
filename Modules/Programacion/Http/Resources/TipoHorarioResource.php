@@ -1,7 +1,6 @@
 <?php
 
 namespace Modules\Programacion\Http\Resources;
-
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class TipoHorarioResource extends JsonResource

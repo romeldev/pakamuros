@@ -2,13 +2,11 @@
 
 namespace Modules\Programacion\Http\Controllers;
 
-
+use App\SIGH\Models\Maestra\TipoTurno;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Programacion\Http\Resources\TipoTurnoResource;
-use Modules\Programacion\Models\TipoTurno;
-
 
 class TipoTurnoController extends Controller
 {

@@ -6,10 +6,10 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Programacion\Http\Resources\ProgramacionAsistencialResource;
-use Modules\Programacion\Models\ProgramacionAsistencial;
+use Modules\Programacion\Http\Resources\ProgramacionMedicaResource;
+use Modules\Programacion\Models\ProgramacionMedica;
 
-class ProgramacionAsistencialController extends Controller
+class ProgramacionMedicaController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -32,7 +32,10 @@ class ProgramacionAsistencialController extends Controller
             if ($request->has('Consultorio.Servicio.IdServicio')) {
                 $query->where('Consultorio.Servicio.IdServicio', $request->IdServicio);
             }   */
-            $query = ProgramacionAsistencial::query()
+
+///  FALTA MODIFICAR LA LOGICA EN EL CAMBIO DE BASE DE DATOS
+
+            $query = ProgramacionMedica::query()
             ->join('Consultorio', 'Consultorio.IdConsultorio', '=', 'ProgramacionAsistencial.IdConsultorio')
             ->join('Servicio', 'Servicio.IdServicio', '=', 'Consultorio.IdServicio')
             ->join('Ups', 'Ups.IdUps', '=', 'Servicio.IdUps')
@@ -44,6 +47,9 @@ class ProgramacionAsistencialController extends Controller
                 'Consultorio.Servicio.Ups',
                 'Consultorio.Servicio.Ups.Departamento'
             ]);
+
+
+
     
         if ($request->has('IdPeriodo')) {
             $query->where('ProgramacionAsistencial.IdPeriodo', $request->IdPeriodo);
@@ -56,7 +62,7 @@ class ProgramacionAsistencialController extends Controller
 
 
 
-        return ProgramacionAsistencialResource::collection($records);
+        return ProgramacionMedicaResource::collection($records);
     }
 
     /**
@@ -78,11 +84,11 @@ class ProgramacionAsistencialController extends Controller
         
         DB::connection('sis_rrhh')->beginTransaction();
         try{
-            $turno= (new  ProgramacionAsistencial())->saveData($request);
+            $turno= (new  ProgramacionMedica())->saveData($request);
             //return new TurnoResource($turno);
             // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
             DB::connection('sis_rrhh')->commit();
-            return new ProgramacionAsistencialResource($turno);
+            return new ProgramacionMedicaResource($turno);
         }catch(\Exception $e){
             DB::connection('sis_rrhh')->rollBack();
             return response()->json($e->getMessage(),500);

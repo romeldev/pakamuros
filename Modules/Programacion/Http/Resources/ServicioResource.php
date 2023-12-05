@@ -15,15 +15,18 @@ class ServicioResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdServicio'=> $this->IdServicio,
-            'Denominacion'=> $this->Denominacion,
+            'IdEspecialidad'=> $this->IdEspecialidad,
+            'Nombre'=> $this->Nombre,
+            'IdDepartamento'=> $this->IdDepartamento,
             'IdTipoServicio'=> $this->IdTipoServicio,
-            'IdServicioPlantilla'=> $this->IdServicioPlantilla,
+            'IdServicioCatalogo'=> $this->IdServicioCatalogo,
             'IdUps'=>  $this->IdUps,
+            'TiempoPromedioAtencion'=>  $this->TiempoPromedioAtencion,
+            'MedicoNoMedico'=>  $this->MedicoNoMedico,
             //relaciones
             'NombreTipoServicio'=> $this->TipoServicio->Descripcion,   
-            'NombreServicio'=> $this->ServicioPlantilla->Denominacion,
-            'NombreUps'=> $this->Ups->UpsPlantilla->Denominacion,
+            'NombreServicio'=> $this->ServicioCatalogo->Denominacion,
+            'NombreUps'=> $this->UpsDepartamentoHospital->Ups->Denominacion,
 
         ];
     }

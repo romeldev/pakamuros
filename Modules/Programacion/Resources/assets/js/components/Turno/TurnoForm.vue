@@ -137,7 +137,7 @@
             <v-select
               :loading="loadingMeta"
               :items="meta.tipoTurnosOptions"
-              v-model="form.IdTipoTurno"
+              v-model="form.IdTipoTurnoRef"
               hide-details="auto"
               label="Tipo Turno"
               dense
@@ -208,7 +208,7 @@ export default {
         InicioBreak:null,
         FinBreak:null,
         IdTipoServicio: null,        
-        IdTipoTurno: null,
+        IdTipoTurnoRef: null,
         IdTipoHorario: null,
         Estado:1        
       }),
@@ -320,7 +320,7 @@ export default {
         },
     mostrarHorasReceso(){  
 
-      if(this.form.IdTipoHorario===2)
+      if(this.form.IdTipoHorario===1)
           this.mostrarHorasBreak=true
       else
         this.mostrarHorasBreak=false

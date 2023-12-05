@@ -5,10 +5,10 @@ namespace Modules\Programacion\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Programacion\Http\Resources\EmpleadosResource;
-use Modules\Programacion\Models\Empleados;
+use Modules\Common\Models\DepartamentoHospital;
+use Modules\Programacion\Http\Resources\DepartamentoHospitalResource;
 
-class EmpleadosController extends Controller
+class DepartamentoHospitalController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -16,9 +16,9 @@ class EmpleadosController extends Controller
      */
     public function index()
     {
-        $query = Empleados::query();
+        $query = DepartamentoHospital::query();
         $records=$query->get();
-        return EmpleadosResource::collection($records);
+        return DepartamentoHospitalResource::collection($records);
     }
 
     /**

@@ -5,8 +5,8 @@ namespace Modules\Programacion\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Programacion\Http\Resources\ServicioPlantillaResource;
-use Modules\Programacion\Models\Servicio;
+use Modules\Common\Models\Servicio;
+use Modules\Programacion\Http\Resources\ServicioResource;
 
 class ServicioController extends Controller
 {
@@ -18,7 +18,7 @@ class ServicioController extends Controller
     {
         $query = Servicio::query();
         $records=$query->get();
-        return ServicioPlantillaResource::collection($records);
+        return ServicioResource::collection($records);
     }
 
     /**

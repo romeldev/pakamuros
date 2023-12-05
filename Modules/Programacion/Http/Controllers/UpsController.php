@@ -5,10 +5,11 @@ namespace Modules\Programacion\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Programacion\Http\Resources\UpsResource;
-use Modules\Programacion\Models\Ups;
 
-class UpsController extends Controller
+use Modules\Common\Models\Ups;
+use Modules\Programacion\Http\Resources\UpsResource;
+
+class UpsPlantillaController extends Controller
 {
     /**
      * Display a listing of the resource.

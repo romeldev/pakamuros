@@ -1,15 +1,16 @@
 <?php
 
-namespace Modules\Programacion\Models;
-use App\Models\ModelSISRRHH;
+namespace Modules\Common\Models;
+ 
+use App\Models\ModelSIGH;
 
 
-class Departamento extends ModelSISRRHH
+class DepartamentoHospital extends ModelSIGH
 {
-    protected $table = 'Departamento'; 
+    protected $table = 'DepartamentosHospital'; 
     protected $primaryKey = 'IdDepartamento';
     protected $fillable = [
-        'Denominacion'        
+        'Nombre'        
     ];
     
     public function scopeDisplaySelect($builder)
@@ -17,7 +18,7 @@ class Departamento extends ModelSISRRHH
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdDepartamento,
-                'text'  => $item->Denominacion
+                'text'  => $item->Nombre
             ];
         });
     }

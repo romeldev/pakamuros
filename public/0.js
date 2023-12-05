@@ -2339,6 +2339,13 @@ __webpack_require__.r(__webpack_exports__);
       name: "general.diagnosticos"
     },
     clave: "Diagnosticos"
+  }, {
+    icon: "mdi-loupe",
+    title: "Ups Hospital",
+    to: {
+      name: "general.upsdepartamento"
+    },
+    clave: "Especialidades"
   }]
 });
 

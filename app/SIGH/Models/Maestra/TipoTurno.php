@@ -5,8 +5,7 @@ namespace App\SIGH\Models\Maestra;
 use App\Models\ModelSIGH;
 
 class TipoTurno extends ModelSIGH {
-    protected $table = 'RefConTurnosUPS';
-    
+    protected $table = 'RefConTurnosUPS';    
     protected $primaryKey = 'IdTurno';
     
     protected $fillable = [
@@ -28,4 +27,12 @@ class TipoTurno extends ModelSIGH {
             ];
         });
     }
+
+    public function getIdTipoTurnoAttribute()
+    {
+        return $this->IdTurno;
+    }
+
+
+
 }

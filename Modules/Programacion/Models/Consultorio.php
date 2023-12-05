@@ -1,36 +1,77 @@
 <?php
 
 namespace Modules\Programacion\Models;
-use App\Models\ModelSISRRHH;
+use App\Models\ModelSIGH;
 
 
-class Consultorio extends ModelSISRRHH
+class Consultorio extends ModelSIGH
 {
-    protected $table = 'Consultorio'; 
-    protected $primaryKey = 'IdConsultorio';
+    protected $table = 'Servicios'; 
+    protected $primaryKey = 'IdServicio';
     protected $fillable = [
-        'Denominacion',
-        'IdServicio'
+        'Nombre',
+        'IdEspecialidad',
+        'IdTipoServicio',
+        'Codigo',
+        'SVG',
+        'IdProducto',
+        'soloTipoSexo',
+        'maximaEdad',
+        'codigoServicioSEM',
+        'ubicacionSEM',
+        'codigoServicioHIS',
+        'CostoCeroCE',
+        'MinimaEdad',
+        'idEstado',
+        'Triaje',
+        'EsObservacionEmergencia',
+        'UsaModuloNinoSano',
+        'UsaModuloMaterno',
+        'UsaGalenHos',
+        'TipoEdad',
+        'UsaFUA',
+        'codigoServicioSuSalud',
+        'codigoServicioFUA',
+        'FuaTipoAnexo2015',
+        'codigoServicioRenaes',
+        'usaNacimiento',
+        'MaxCuposCitasHoySIS',
+        'MaxCuposCitasAdelandatasSIS',
+        'MaxCuposCitasAdelantadas',
+        'MaxCuposAdicionales',
+        'emergenciaCorrelativo',
+        'NoUsaMensajeTexto',     
+        'NoUsaMensajeTexto',
+        'TipoEmergencia',
+        'TiempoPromedioAtencion'
     ];
 
     protected $casts = [
-        'IdConsultorio' => 'integer',
-        'IdServicio' => 'integer',        
+        'IdEspecialidad' => 'integer',
+        'IdTipoServicio' => 'integer',
+        'IdProducto' => 'integer',
+        'idEstado' => 'integer',
+        'EsObservacionEmergencia' => 'boolean',
+        'UsaFUA' => 'boolean',
+        'Triaje' => 'boolean',
+
+        'EsTriaje' => 'boolean',
+        'TipoEmergencia' => 'integer',     
     ];
 
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->IdConsultorio,
-                'text'  => $item->Denominacion,
-                'IdServicio'  => $item->IdServicio,
+                'value' => $item->IdServicio,
+                'text'  => $item->Nombre,
+                'IdEspecialidad'  => $item->IdEspecialidad,
             ];
         });
     } 
 
-    public function Servicio(){
-        return $this->belongsTo(Servicio::class,'IdServicio');
+    public function Especialidad(){
+        return $this->belongsTo(Especialidad::class,'IdEspecialidad');
     }
 
 

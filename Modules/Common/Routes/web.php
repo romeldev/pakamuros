@@ -11,6 +11,8 @@
 |
 */
 
+
+
 Route::prefix('common')->group(function() {
     Route::get('/', 'CommonController@index');
 

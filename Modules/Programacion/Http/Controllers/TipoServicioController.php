@@ -2,12 +2,11 @@
 
 namespace Modules\Programacion\Http\Controllers;
 
-use Modules\Programacion\Models\TipoServicio;
+use App\Models\TipoServicio;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Programacion\Http\Resources\TipoServicioResource;
-
 
 class TipoServicioController extends Controller
 {

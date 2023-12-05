@@ -4,7 +4,7 @@ namespace Modules\Programacion\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class ProgramacionAsistencialResource extends JsonResource
+class ProgramacionMedicaResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

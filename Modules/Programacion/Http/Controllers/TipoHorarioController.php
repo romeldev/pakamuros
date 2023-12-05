@@ -1,12 +1,12 @@
 <?php
-
 namespace Modules\Programacion\Http\Controllers;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+
+use Modules\Common\Models\TipoHorario;
 use Modules\Programacion\Http\Resources\TipoHorarioResource;
-use Modules\Programacion\Models\TipoHorario;
 
 class TipoHorarioController extends Controller
 {

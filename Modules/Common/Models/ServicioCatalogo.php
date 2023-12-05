@@ -1,14 +1,14 @@
 <?php
 
-namespace Modules\Programacion\Models;
+namespace Modules\Common\Models;
 
-use App\Models\ModelSISRRHH;
+use App\Models\ModelSIGH;
 
 
-class UpsPlantilla extends ModelSISRRHH
+class ServicioCatalogo extends ModelSIGH
 {
-    protected $table = 'UpsPlantilla'; 
-    protected $primaryKey = 'IdUpsPlantilla';
+    protected $table = 'ServicioCatalogo'; 
+    protected $primaryKey = 'IdServicioCatalogo';
     protected $fillable = [
         'Denominacion',
         'CodigoSuSalud'
@@ -18,10 +18,9 @@ class UpsPlantilla extends ModelSISRRHH
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->IdUpsPlantilla,
+                'value' => $item->IdServicioCatalogo,
                 'text'  => $item->Denominacion
             ];
         });
-    }    
- 
+    }   
 }

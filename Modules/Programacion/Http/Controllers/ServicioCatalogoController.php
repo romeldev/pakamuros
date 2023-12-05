@@ -5,10 +5,10 @@ namespace Modules\Programacion\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Programacion\Http\Resources\DepartamentoResource;
-use Modules\Programacion\Models\Departamento;
+use Modules\Common\Models\ServicioCatalogo;
+use Modules\Programacion\Http\Resources\ServicioCatalogoResource;
 
-class DepartamentoController extends Controller
+class ServicioCatalogoController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -16,9 +16,9 @@ class DepartamentoController extends Controller
      */
     public function index()
     {
-        $query = Departamento::query();
+        $query = ServicioCatalogo::query();
         $records=$query->get();
-        return DepartamentoResource::collection($records);
+        return ServicioCatalogoResource::collection($records);
     }
 
     /**
