@@ -202,6 +202,7 @@ export default {
         },
 
         updateItem({action, item}){
+            /*
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
                 this.items.splice(index, 1, item)
@@ -210,7 +211,7 @@ export default {
                 this.items.splice(index, 1)
             }else{
                 this.getData()
-            }
+            }*/
         },
     }
 }

@@ -9,5 +9,11 @@ export default {
             to: { name: "general.diagnosticos" },
             clave: "Diagnosticos",
         },
+        {
+            icon: "mdi-loupe",
+            title: "Ups Hospital",
+            to: { name: "general.upsdepartamento" },
+            clave: "Especialidades",
+        },
     ],
 };
