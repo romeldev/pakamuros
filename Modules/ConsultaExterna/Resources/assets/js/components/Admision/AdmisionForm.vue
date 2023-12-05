@@ -160,15 +160,15 @@
                                             disabled
                                         ></v-text-field>
                                     </v-col>
-                                    <!-- HoraIngreso -->
+                                    <!-- HoraInicio -->
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
                                             type="time"
                                             label="Hora Inicio"
-                                            v-model="form.HoraIngreso"
+                                            v-model="form.HoraInicio"
                                             hide-details="auto"
-                                            :error="form.errors.has('HoraIngreso')"
-                                            :error-messages="form.errors.get('HoraIngreso')"
+                                            :error="form.errors.has('HoraInicio')"
+                                            :error-messages="form.errors.get('HoraInicio')"
                                             disabled
                                         ></v-text-field>
                                     </v-col>
@@ -184,15 +184,15 @@
                                             disabled
                                         ></v-text-field>
                                     </v-col>
-                                    <!-- IdTipoConsulta -->
+                                    <!-- IdProductoCita -->
                                     <v-col cols="12">
                                         <v-select dense outlined
                                             :items="_tiposConsulta"
                                             label="Tipo de consulta"
-                                            v-model="form.IdTipoConsulta"
+                                            v-model="form.IdProductoCita"
                                             hide-details="auto"
-                                            :error="form.errors.has('IdTipoConsulta')"
-                                            :error-messages="form.errors.get('IdTipoConsulta')"
+                                            :error="form.errors.has('IdProductoCita')"
+                                            :error-messages="form.errors.get('IdProductoCita')"
                                         ></v-select>
                                     </v-col>
                                     <!-- Edad -->
@@ -228,6 +228,14 @@
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>FINANCIAMIENTO</b>
+                                        
+                                        <v-spacer></v-spacer>
+                                        <ConsultaFiliacionSis
+                                            ref="ConsultaFiliacion"
+                                            @click:accept="handleConsultaFiliacion"
+                                            show-open-btn
+                                        />
+
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
@@ -243,8 +251,8 @@
                                                     :error-messages="form.errors.get('IdFuenteFinanciamiento')"
                                                     @change="() => {
                                                         form.IdTipoFinanciamiento = null
-                                                        form.IdSiaSis = null
-                                                        form.CodigoAfiliacionSis = null
+                                                        form.Filiacion.IdSiaSis = null
+                                                        form.Filiacion.CodigoAsegurado = null
                                                     }"
                                                 ></v-select>
                                             </v-col>
@@ -259,14 +267,14 @@
                                                     :error-messages="form.errors.get('IdTipoFinanciamiento')"
                                                 ></v-select>
                                             </v-col>
-                                            <!-- IdSiaSis -->
+                                            <!-- Filiacion.IdSiaSis -->
                                             <v-col cols="12">
                                                 <v-text-field dense outlined
-                                                    label="ID-COD SIS"
-                                                    v-model="form.IdSiaSis"
+                                                    :label="`Afiliacion ${form.Filiacion.IdSiaSis|| ''}`"
+                                                    v-model="form.Filiacion.CodigoAsegurado"
                                                     hide-details="auto"
-                                                    :error="form.errors.has('IdSiaSis')"
-                                                    :error-messages="form.errors.get('IdSiaSis')"
+                                                    :error="form.errors.has('Filiacion.IdSiaSis')"
+                                                    :error-messages="form.errors.get('Filiacion.IdSiaSis')"
                                                     disabled
                                                 ></v-text-field>
                                             </v-col>
@@ -358,6 +366,7 @@
                                             <!-- FechaReferencia -->
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
+                                                    type="date"
                                                     label="Fecha"
                                                     v-model="form.FechaReferencia"
                                                     hide-details="auto"
@@ -439,8 +448,8 @@ export default {
                 IdServicioIngreso: null,
                 IdMedicoIngreso: null,
                 FechaIngreso: null,
-                HoraIngreso: null,
-                HoraEgreso: null,
+                HoraInicio: null,
+                HoraFin: null,
                 IdTipoEdad: null,
                 Edad: null,
 
@@ -449,8 +458,6 @@ export default {
                 IdTipoFinanciamiento: null,
                 IdCuenta: null,
                 IdOrdenPago: null,
-                IdSiaSis: null,
-                CodigoAfiliacionSis: null,
 
                 // Referencia (datos adicionales):
                 IdTipoReferenciaOrigen: null,
@@ -468,7 +475,19 @@ export default {
                     FechaNacimiento: null,
                 },
 
+                Filiacion: {
+                    IdSiaSis: null,
+                    CodigoAsegurado: null,
+                },
+
                 EstablecimientoOrigen: null,
+
+                EsCitaAdicional: null,
+                IdEstadoCuenta: null,
+                IdEstadoAtencion: null,
+                IdEstadoCita: null,
+                IdProductoCita: null,
+                IdCita: null,
             }),
 
             action: null,
@@ -487,6 +506,7 @@ export default {
             loadedMeta: false,
 
             loadingProgramacion: false,
+            searchingFiliacion: false,
         }
     },
 
@@ -524,11 +544,12 @@ export default {
             this.form.IdTipoEdad = null
             this.form.Edad = null
 
-            this.form.IdSiaSis = null
-            this.form.CodigoAfiliacionSis = null
+            this.form.Filiacion.IdSiaSis = null
+            this.form.Filiacion.CodigoAsegurado = null
         },
 
         setPaciente(data) {
+            const beforeIdPaciente = this.form.Paciente.IdPaciente
             this.form.Paciente.IdPaciente = data.IdPaciente
             this.form.Paciente.NroDocumento = data.NroDocumento
             this.form.Paciente.ApellidosNombres = data.ApellidosNombres
@@ -538,6 +559,11 @@ export default {
             this.form.Edad = data.Edad
 
             // TODO: consultar si tiene sis
+
+            if(beforeIdPaciente!=data.IdPaciente){
+                this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
+            }
+
         },
 
         async open({action, item=null}) {
@@ -555,10 +581,18 @@ export default {
                 this.form.IdServicioIngreso = programacion.IdServicio
                 this.form.IdMedicoIngreso = programacion.IdMedico
                 this.form.FechaIngreso =  this.$moment(programacion.Fecha).format('YYYY-MM-DD')
-                this.form.HoraIngreso = item.HoraIngreso
-                this.form.HoraFin = item.HoraEgreso
+                this.form.HoraInicio = item.HoraInicio
+                this.form.HoraFin = item.HoraFin
+                this.form.EsCitaAdicional = false
+                this.form.IdOrigenAtencion = 10 // CE - Domicilio
+                this.form.IdEstadoCuenta = 1 // ABIERTO
+                this.form.IdEstadoAtencion = 1 // REGISTRADO
+                this.form.IdEstadoCita = 1 // SEPARADA
             }else {
-                console.warn('TODO: editar admisión')
+                const admision = await this.getAdmision(item.IdAtencion)
+                admision.FechaIngreso = admision.FechaIngreso? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD'): null
+                admision.FechaReferencia = admision.FechaReferencia? this.$moment(admision.FechaReferencia).format('YYYY-MM-DD'): null
+                this.form.fill(admision)
             }
         },
 
@@ -578,6 +612,39 @@ export default {
                 this.$toast('error', 'Ocurrió un error al obtener la programación')
             } finally {
                 this.loadingProgramacion = false
+            }
+        },
+
+        async getAdmision(id) {
+            try {
+                this.loading = true
+                const {data} = await this.form.get(`${this.apiResource}/${id}`)
+                return data.data
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al obtener los datos de la admisión')
+            } finally {
+                this.loading = false
+            }
+        },
+
+        async consultaFiliacionSis(IdPaciente){
+            this.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorIdPaciente'
+            this.$refs.ConsultaFiliacion.form.IdPaciente = IdPaciente
+            const data = await this.$refs.ConsultaFiliacion.getData()
+            this.$refs.ConsultaFiliacion.clickAccept();
+            this.$refs.ConsultaFiliacion.closeForm()
+        },
+
+        handleConsultaFiliacion({filiacion}) {
+
+            if(filiacion!==null) {
+                this.$refs.ConsultaFiliacion.closeForm()
+                this.form.Filiacion.IdSiaSis = filiacion.idSiasis
+                this.form.Filiacion.CodigoAsegurado = filiacion.CodigoAsegurado
+                // configurar financiamiento en sis
+                this.form.IdFuenteFinanciamiento = 3
+                this.form.IdTipoFinanciamiento = 2
             }
         },
 
@@ -604,7 +671,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdDiagnostico}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdAtencion}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){

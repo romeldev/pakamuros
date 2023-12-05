@@ -422,8 +422,11 @@ export default {
                 }else{
                     this.$toast('warning', data.error)
                 }
+
+                return data.status? data.filiacion: null
             } catch (error) {
                 this.$toast('error', error.message)
+                return null
             } finally {
                 this.loading = false
             }

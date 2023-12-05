@@ -49,7 +49,10 @@ class SearchController extends Controller
 
     public function establecimientos(Request $request)
     {
-        if ($request->NoMinsa==false) {
+
+        $esMinsa = $request->NoMinsa==='false' || $request->NoMinsa=='0';
+
+        if ($esMinsa) {
             $data = Establecimiento::query()
                 ->with(['Distrito.Provincia.Departamento'])
                 ->when($request->IdDepartamento, function($q) use ($request) {

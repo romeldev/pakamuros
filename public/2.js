@@ -193,8 +193,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdServicioIngreso: null,
         IdMedicoIngreso: null,
         FechaIngreso: null,
-        HoraIngreso: null,
-        HoraEgreso: null,
+        HoraInicio: null,
+        HoraFin: null,
         IdTipoEdad: null,
         Edad: null,
         // Financiamiento:
@@ -202,8 +202,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdTipoFinanciamiento: null,
         IdCuenta: null,
         IdOrdenPago: null,
-        IdSiaSis: null,
-        CodigoAfiliacionSis: null,
         // Referencia (datos adicionales):
         IdTipoReferenciaOrigen: null,
         IdEstablecimientoOrigen: null,
@@ -218,7 +216,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           ApellidosNombres: null,
           FechaNacimiento: null
         },
-        EstablecimientoOrigen: null
+        Filiacion: {
+          IdSiaSis: null,
+          CodigoAsegurado: null
+        },
+        EstablecimientoOrigen: null,
+        EsCitaAdicional: null,
+        IdEstadoCuenta: null,
+        IdEstadoAtencion: null,
+        IdEstadoCita: null,
+        IdProductoCita: null,
+        IdCita: null
       }),
       action: null,
       meta: {
@@ -233,7 +241,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       },
       loadingMeta: false,
       loadedMeta: false,
-      loadingProgramacion: false
+      loadingProgramacion: false,
+      searchingFiliacion: false
     };
   },
   mounted: function mounted() {},
@@ -270,10 +279,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.form.Paciente.FechaNacimiento = null;
       this.form.IdTipoEdad = null;
       this.form.Edad = null;
-      this.form.IdSiaSis = null;
-      this.form.CodigoAfiliacionSis = null;
+      this.form.Filiacion.IdSiaSis = null;
+      this.form.Filiacion.CodigoAsegurado = null;
     },
     setPaciente: function setPaciente(data) {
+      var beforeIdPaciente = this.form.Paciente.IdPaciente;
       this.form.Paciente.IdPaciente = data.IdPaciente;
       this.form.Paciente.NroDocumento = data.NroDocumento;
       this.form.Paciente.ApellidosNombres = data.ApellidosNombres;
@@ -282,11 +292,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.form.Edad = data.Edad;
 
       // TODO: consultar si tiene sis
+
+      if (beforeIdPaciente != data.IdPaciente) {
+        this.consultaFiliacionSis(this.form.Paciente.IdPaciente);
+      }
     },
     open: function open(_ref2) {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var action, _ref2$item, item, programacion;
+        var action, _ref2$item, item, programacion, admision;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -297,7 +311,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this3.action = action;
               if (!_this3.loadedMeta) _this3.getMeta();
               if (!(action === 'create')) {
-                _context.next = 20;
+                _context.next = 25;
                 break;
               }
               _context.next = 9;
@@ -310,13 +324,24 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this3.form.IdServicioIngreso = programacion.IdServicio;
               _this3.form.IdMedicoIngreso = programacion.IdMedico;
               _this3.form.FechaIngreso = _this3.$moment(programacion.Fecha).format('YYYY-MM-DD');
-              _this3.form.HoraIngreso = item.HoraIngreso;
-              _this3.form.HoraFin = item.HoraEgreso;
-              _context.next = 21;
+              _this3.form.HoraInicio = item.HoraInicio;
+              _this3.form.HoraFin = item.HoraFin;
+              _this3.form.EsCitaAdicional = false;
+              _this3.form.IdOrigenAtencion = 10; // CE - Domicilio
+              _this3.form.IdEstadoCuenta = 1; // ABIERTO
+              _this3.form.IdEstadoAtencion = 1; // REGISTRADO
+              _this3.form.IdEstadoCita = 1; // SEPARADA
+              _context.next = 31;
               break;
-            case 20:
-              console.warn('TODO: editar admisión');
-            case 21:
+            case 25:
+              _context.next = 27;
+              return _this3.getAdmision(item.IdAtencion);
+            case 27:
+              admision = _context.sent;
+              admision.FechaIngreso = admision.FechaIngreso ? _this3.$moment(admision.FechaIngreso).format('YYYY-MM-DD') : null;
+              admision.FechaReferencia = admision.FechaReferencia ? _this3.$moment(admision.FechaReferencia).format('YYYY-MM-DD') : null;
+              _this3.form.fill(admision);
+            case 31:
             case "end":
               return _context.stop();
           }
@@ -359,101 +384,165 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee2, null, [[0, 9, 13, 16]]);
       }))();
     },
-    getMeta: function getMeta() {
+    getAdmision: function getAdmision(id) {
       var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var params, _yield$_this5$form$ge, data;
+        var _yield$_this5$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
               _context3.prev = 0;
-              _this5.loadingMeta = true;
-              params = {
-                service: 'getMetaAdmisionForm'
-              };
-              _context3.next = 5;
-              return _this5.form.get('/externa/common', {
-                params: params
-              });
-            case 5:
+              _this5.loading = true;
+              _context3.next = 4;
+              return _this5.form.get("".concat(_this5.apiResource, "/").concat(id));
+            case 4:
               _yield$_this5$form$ge = _context3.sent;
               data = _yield$_this5$form$ge.data;
-              _this5.meta = data.data;
-              _this5.loadedMeta = true;
-              _context3.next = 15;
-              break;
-            case 11:
-              _context3.prev = 11;
+              return _context3.abrupt("return", data.data);
+            case 9:
+              _context3.prev = 9;
               _context3.t0 = _context3["catch"](0);
               console.error(_context3.t0.message);
-              _this5.$toast('error', 'Ocurrió un error al obtener los metadatos');
-            case 15:
-              _context3.prev = 15;
-              _this5.loadingMeta = false;
-              return _context3.finish(15);
-            case 18:
+              _this5.$toast('error', 'Ocurrió un error al obtener los datos de la admisión');
+            case 13:
+              _context3.prev = 13;
+              _this5.loading = false;
+              return _context3.finish(13);
+            case 16:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 11, 15, 18]]);
+        }, _callee3, null, [[0, 9, 13, 16]]);
       }))();
     },
-    onSubmit: function onSubmit() {
+    consultaFiliacionSis: function consultaFiliacionSis(IdPaciente) {
       var _this6 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var method, url, _yield$_this6$form$su, data;
+        var data;
         return _regeneratorRuntime().wrap(function _callee4$(_context4) {
           while (1) switch (_context4.prev = _context4.next) {
             case 0:
-              _context4.prev = 0;
-              _this6.saving = true;
-              _this6.form.clear();
-              method = _this6.action == 'edit' ? 'PUT' : _this6.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this6.apiResource) : "".concat(_this6.apiResource, "/").concat(_this6.form.IdDiagnostico);
-              _context4.next = 7;
-              return _this6.form.submit(method, url);
+              _this6.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorIdPaciente';
+              _this6.$refs.ConsultaFiliacion.form.IdPaciente = IdPaciente;
+              _context4.next = 4;
+              return _this6.$refs.ConsultaFiliacion.getData();
+            case 4:
+              data = _context4.sent;
+              _this6.$refs.ConsultaFiliacion.clickAccept();
+              _this6.$refs.ConsultaFiliacion.closeForm();
             case 7:
-              _yield$_this6$form$su = _context4.sent;
-              data = _yield$_this6$form$su.data;
-              // return
-              if (_this6.action == 'create') {
-                _this6.$toast('success', 'Diagnóstico registrada!');
-                _this6.$emit('submited', {
-                  action: _this6.action,
-                  item: data.data,
-                  index: _this6.itemIndex
-                });
-              } else if (_this6.action == 'edit') {
-                _this6.$toast('success', 'Diagnóstico actualizada!');
-                _this6.$emit('submited', {
-                  action: _this6.action,
-                  item: data.data,
-                  index: _this6.itemIndex
-                });
-              } else if (_this6.action == 'delete') {
-                _this6.$toast('info', 'Diagnóstico eliminada!');
-                _this6.$emit('submited', {
-                  action: _this6.action,
-                  item: _this6.form.data(),
-                  index: _this6.itemIndex
-                });
-              }
-              _this6.close();
-              _context4.next = 16;
-              break;
-            case 13:
-              _context4.prev = 13;
-              _context4.t0 = _context4["catch"](0);
-              _this6.$toast('error', _context4.t0.message);
-            case 16:
-              _context4.prev = 16;
-              _this6.saving = false;
-              return _context4.finish(16);
-            case 19:
             case "end":
               return _context4.stop();
           }
-        }, _callee4, null, [[0, 13, 16, 19]]);
+        }, _callee4);
+      }))();
+    },
+    handleConsultaFiliacion: function handleConsultaFiliacion(_ref3) {
+      var filiacion = _ref3.filiacion;
+      if (filiacion !== null) {
+        this.$refs.ConsultaFiliacion.closeForm();
+        this.form.Filiacion.IdSiaSis = filiacion.idSiasis;
+        this.form.Filiacion.CodigoAsegurado = filiacion.CodigoAsegurado;
+        // configurar financiamiento en sis
+        this.form.IdFuenteFinanciamiento = 3;
+        this.form.IdTipoFinanciamiento = 2;
+      }
+    },
+    getMeta: function getMeta() {
+      var _this7 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+        var params, _yield$_this7$form$ge, data;
+        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
+          while (1) switch (_context5.prev = _context5.next) {
+            case 0:
+              _context5.prev = 0;
+              _this7.loadingMeta = true;
+              params = {
+                service: 'getMetaAdmisionForm'
+              };
+              _context5.next = 5;
+              return _this7.form.get('/externa/common', {
+                params: params
+              });
+            case 5:
+              _yield$_this7$form$ge = _context5.sent;
+              data = _yield$_this7$form$ge.data;
+              _this7.meta = data.data;
+              _this7.loadedMeta = true;
+              _context5.next = 15;
+              break;
+            case 11:
+              _context5.prev = 11;
+              _context5.t0 = _context5["catch"](0);
+              console.error(_context5.t0.message);
+              _this7.$toast('error', 'Ocurrió un error al obtener los metadatos');
+            case 15:
+              _context5.prev = 15;
+              _this7.loadingMeta = false;
+              return _context5.finish(15);
+            case 18:
+            case "end":
+              return _context5.stop();
+          }
+        }, _callee5, null, [[0, 11, 15, 18]]);
+      }))();
+    },
+    onSubmit: function onSubmit() {
+      var _this8 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
+        var method, url, _yield$_this8$form$su, data;
+        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
+          while (1) switch (_context6.prev = _context6.next) {
+            case 0:
+              _context6.prev = 0;
+              _this8.saving = true;
+              _this8.form.clear();
+              method = _this8.action == 'edit' ? 'PUT' : _this8.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this8.apiResource) : "".concat(_this8.apiResource, "/").concat(_this8.form.IdAtencion);
+              _context6.next = 7;
+              return _this8.form.submit(method, url);
+            case 7:
+              _yield$_this8$form$su = _context6.sent;
+              data = _yield$_this8$form$su.data;
+              // return
+              if (_this8.action == 'create') {
+                _this8.$toast('success', 'Diagnóstico registrada!');
+                _this8.$emit('submited', {
+                  action: _this8.action,
+                  item: data.data,
+                  index: _this8.itemIndex
+                });
+              } else if (_this8.action == 'edit') {
+                _this8.$toast('success', 'Diagnóstico actualizada!');
+                _this8.$emit('submited', {
+                  action: _this8.action,
+                  item: data.data,
+                  index: _this8.itemIndex
+                });
+              } else if (_this8.action == 'delete') {
+                _this8.$toast('info', 'Diagnóstico eliminada!');
+                _this8.$emit('submited', {
+                  action: _this8.action,
+                  item: _this8.form.data(),
+                  index: _this8.itemIndex
+                });
+              }
+              _this8.close();
+              _context6.next = 16;
+              break;
+            case 13:
+              _context6.prev = 13;
+              _context6.t0 = _context6["catch"](0);
+              _this8.$toast('error', _context6.t0.message);
+            case 16:
+              _context6.prev = 16;
+              _this8.saving = false;
+              return _context6.finish(16);
+            case 19:
+            case "end":
+              return _context6.stop();
+          }
+        }, _callee6, null, [[0, 13, 16, 19]]);
       }))();
     }
   }
@@ -621,13 +710,17 @@ __webpack_require__.r(__webpack_exports__);
   },
   methods: {
     onSearch: function onSearch() {
+      // const item = {
+      //     IdProgramacion: this.form.IdProgramacion,
+      //     HoraInicio: '08:00',
+      //     HoraFin: '08:15',
+      // }
+      // this.$refs.AdmisionForm.open({action: 'create', item })
       var item = {
-        IdProgramacion: this.form.IdProgramacion,
-        HoraIngreso: '08:00',
-        HoraEgreso: '08:15'
+        IdAtencion: 589917
       };
       this.$refs.AdmisionForm.open({
-        action: 'create',
+        action: 'edit',
         item: item
       });
     }
@@ -936,16 +1029,16 @@ var render = function render() {
       type: "time",
       label: "Hora Inicio",
       "hide-details": "auto",
-      error: _vm.form.errors.has("HoraIngreso"),
-      "error-messages": _vm.form.errors.get("HoraIngreso"),
+      error: _vm.form.errors.has("HoraInicio"),
+      "error-messages": _vm.form.errors.get("HoraInicio"),
       disabled: ""
     },
     model: {
-      value: _vm.form.HoraIngreso,
+      value: _vm.form.HoraInicio,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "HoraIngreso", $$v);
+        _vm.$set(_vm.form, "HoraInicio", $$v);
       },
-      expression: "form.HoraIngreso"
+      expression: "form.HoraInicio"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -981,15 +1074,15 @@ var render = function render() {
       items: _vm._tiposConsulta,
       label: "Tipo de consulta",
       "hide-details": "auto",
-      error: _vm.form.errors.has("IdTipoConsulta"),
-      "error-messages": _vm.form.errors.get("IdTipoConsulta")
+      error: _vm.form.errors.has("IdProductoCita"),
+      "error-messages": _vm.form.errors.get("IdProductoCita")
     },
     model: {
-      value: _vm.form.IdTipoConsulta,
+      value: _vm.form.IdProductoCita,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdTipoConsulta", $$v);
+        _vm.$set(_vm.form, "IdProductoCita", $$v);
       },
-      expression: "form.IdTipoConsulta"
+      expression: "form.IdProductoCita"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -1049,7 +1142,15 @@ var render = function render() {
     }
   }, [_c("v-card-subtitle", {
     staticClass: "d-flex py-2"
-  }, [_c("b", [_vm._v("FINANCIAMIENTO")])]), _vm._v(" "), _c("v-divider", {
+  }, [_c("b", [_vm._v("FINANCIAMIENTO")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("ConsultaFiliacionSis", {
+    ref: "ConsultaFiliacion",
+    attrs: {
+      "show-open-btn": ""
+    },
+    on: {
+      "click:accept": _vm.handleConsultaFiliacion
+    }
+  })], 1), _vm._v(" "), _c("v-divider", {
     staticClass: "my-0"
   }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
@@ -1068,8 +1169,8 @@ var render = function render() {
     on: {
       change: function change() {
         _vm.form.IdTipoFinanciamiento = null;
-        _vm.form.IdSiaSis = null;
-        _vm.form.CodigoAfiliacionSis = null;
+        _vm.form.Filiacion.IdSiaSis = null;
+        _vm.form.Filiacion.CodigoAsegurado = null;
       }
     },
     model: {
@@ -1108,18 +1209,18 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "ID-COD SIS",
+      label: "Afiliacion ".concat(_vm.form.Filiacion.IdSiaSis || ""),
       "hide-details": "auto",
-      error: _vm.form.errors.has("IdSiaSis"),
-      "error-messages": _vm.form.errors.get("IdSiaSis"),
+      error: _vm.form.errors.has("Filiacion.IdSiaSis"),
+      "error-messages": _vm.form.errors.get("Filiacion.IdSiaSis"),
       disabled: ""
     },
     model: {
-      value: _vm.form.IdSiaSis,
+      value: _vm.form.Filiacion.CodigoAsegurado,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdSiaSis", $$v);
+        _vm.$set(_vm.form.Filiacion, "CodigoAsegurado", $$v);
       },
-      expression: "form.IdSiaSis"
+      expression: "form.Filiacion.CodigoAsegurado"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -1284,6 +1385,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
+      type: "date",
       label: "Fecha",
       "hide-details": "auto",
       error: _vm.form.errors.has("FechaReferencia"),

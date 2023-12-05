@@ -93314,21 +93314,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               } else {
                 _this2.$toast('warning', data.error);
               }
-              _context2.next = 18;
-              break;
-            case 15:
-              _context2.prev = 15;
+              return _context2.abrupt("return", data.status ? data.filiacion : null);
+            case 16:
+              _context2.prev = 16;
               _context2.t0 = _context2["catch"](0);
               _this2.$toast('error', _context2.t0.message);
-            case 18:
-              _context2.prev = 18;
+              return _context2.abrupt("return", null);
+            case 20:
+              _context2.prev = 20;
               _this2.loading = false;
-              return _context2.finish(18);
-            case 21:
+              return _context2.finish(20);
+            case 23:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[0, 15, 18, 21]]);
+        }, _callee2, null, [[0, 16, 20, 23]]);
       }))();
     }
   }

@@ -15,7 +15,7 @@ class AdmisionController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $admision = (new Admision())->saveAdmision($request);
-            return new AdmisionResource($admision);
+            // return new AdmisionResource($admision);
             DB::connection('sigh')->commit();
             return new AdmisionResource($admision);
         } catch (\Exception $e) {

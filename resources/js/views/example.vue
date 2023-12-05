@@ -43,12 +43,17 @@ export default {
 
     methods: {
         onSearch() {
+            // const item = {
+            //     IdProgramacion: this.form.IdProgramacion,
+            //     HoraInicio: '08:00',
+            //     HoraFin: '08:15',
+            // }
+            // this.$refs.AdmisionForm.open({action: 'create', item })
             const item = {
-                IdProgramacion: this.form.IdProgramacion,
-                HoraIngreso: '08:00',
-                HoraEgreso: '08:15',
+                IdAtencion: 589917,
             }
-            this.$refs.AdmisionForm.open({action: 'create', item })
+            
+            this.$refs.AdmisionForm.open({action: 'edit', item })
         }
     }
 }
