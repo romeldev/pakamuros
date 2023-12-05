@@ -1,19 +1,23 @@
 <template>
     <v-dialog v-model="dialog" scrollable persistent :max-width="dialogWidth" :fullscreen="fullscreen">
         <v-card :loading="loading">
-            <v-card-title class="pb-0">
-                <slot name="title">
-                    <span class="headline">
-                        <v-icon left> {{ icon }} </v-icon> {{ title }}
-                    </span>
-                </slot>
-                <slot name="titleappend"></slot>
-                <v-spacer></v-spacer>
-                <v-btn elevation="0" x-small @click="$emit('click:close')" :disabled="saving" color="error" title="Cerrar"
-                    fab absolute right>
-                    <v-icon color="white">mdi-close</v-icon>
-                </v-btn>
-            </v-card-title>
+            <slot name="title">
+                <v-card-title class="pb-0">
+                    <slot name="title.prepend">
+                        <span class="headline">
+                            <v-icon left> {{ icon }} </v-icon> {{ title }}
+                        </span>
+                    </slot>
+                    <v-spacer></v-spacer>
+                    <slot name="title.body"></slot>
+                    <v-spacer></v-spacer>
+                    <slot name="title.append"></slot>
+                    <v-btn elevation="0" x-small @click="$emit('click:close')" :disabled="saving" color="error"
+                        title="Cerrar" fab absolute right>
+                        <v-icon color="white">mdi-close</v-icon>
+                    </v-btn>
+                </v-card-title>
+            </slot>
             <hr class="my-0" />
             <v-card-text class="pt-5">
                 <div class="row">
@@ -45,55 +49,16 @@
 <script>
 export default {
     props: {
-        icon: {
-            type: String,
-            default: null,
-        },
-
-        title: {
-            type: String,
-            default: "List",
-        },
-
-        resource: {
-            type: String,
-            default: "foo",
-        },
-
-        loading: {
-            type: Boolean,
-            default: false,
-        },
-
-        saving: {
-            type: Boolean,
-            default: false,
-        },
-
-        dialog: {
-            type: Boolean,
-            default: true,
-        },
-
-        dialogWidth: {
-            type: String,
-            default: "500",
-        },
-
-        action: {
-            type: String,
-            default: null,
-        },
-
-        fullscreen: {
-            type: Boolean,
-            default: false,
-        },
-
-        showReqMssg: {
-            type: Boolean,
-            default: true,
-        },
+        icon: { type: String, default: null, },
+        title: { type: String, default: "List", },
+        resource: { type: String, default: "foo", },
+        loading: { type: Boolean, default: false, },
+        saving: { type: Boolean, default: false, },
+        dialog: { type: Boolean, default: true, },
+        dialogWidth: { type: String, default: "500", },
+        action: { type: String, default: null, },
+        fullscreen: { type: Boolean, default: false, },
+        showReqMssg: { type: Boolean, default: true, },
     },
 };
 </script>

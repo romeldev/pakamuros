@@ -42,7 +42,6 @@
                             hide-details="auto"
                             :error="form.errors.has('IdPeriodo')"
                             :error-messages="form.errors.get('IdPeriodo')"
-                            @change="getFuas()"
                             :loading="loadingMeta"
                         >
                             <template v-slot:selection="{item}">
@@ -73,6 +72,31 @@
                             </template>
                         </v-select>
                     </v-col>
+
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            type="date"
+                            label="Desde"
+                            v-model="filtro.FechaInicio"
+                            hide-details="auto"
+                            :error="filtro.errors.has('FechaInicio')"
+                            :error-messages="filtro.errors.get('FechaInicio')"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            type="date"
+                            label="Hasta"
+                            v-model="filtro.FechaFin"
+                            hide-details="auto"
+                            :error="filtro.errors.has('FechaFin')"
+                            :error-messages="filtro.errors.get('FechaFin')"
+
+                            append-outer-icon="mdi-magnify"
+                            @click:append-outer="getFuas()"
+                        ></v-text-field>
+                    </v-col>
+
                     <v-col cols="12">
                         <v-card outlined>
                             <v-data-table dense
@@ -153,6 +177,11 @@ export default {
                 Fuas: [],
             }),
 
+            filtro: new Form({
+                FechaInicio: this.$moment().format('YYYY-MM-DD'),
+                FechaFin: this.$moment().format('YYYY-MM-DD'),
+            }),
+
             meta: {
                 periodos: [],
             },
@@ -200,6 +229,9 @@ export default {
 
     methods: {
         async open({action, item}){
+            this.filtro.clear()
+            this.filtro.reset()
+
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -243,13 +275,16 @@ export default {
             try {
                 this.loadingFuas = true
                 const params = {
-                    IdPeriodo: this.form.IdPeriodo,
+                    FechaInicio: this.filtro.FechaInicio,
+                    FechaFin: this.filtro.FechaFin,
                 }
-                const {data} = await axios.get(`/sis/fuas/listado/pendientes-envio`, {params})
+                const {data} = await this.filtro.get(`/sis/fuas/listado/pendientes-envio`, {params})
                 this.fuas = data.data
             } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Error al consultar fuas pendientes de envio')
+                if(error.response?.status !== 422){
+                    console.error(error.message)
+                    this.$toast('error', 'Error al consultar fuas pendientes de envio')
+                }
             } finally {
                 this.loadingFuas = false
             }

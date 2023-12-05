@@ -49,7 +49,7 @@
                         </v-card>
                     </v-col>
 
-                    <v-col cols="12">
+                    <!-- <v-col cols="12">
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
                                 OBSERVACIONES
@@ -65,7 +65,7 @@
                             >
                             </v-data-table>
                         </v-card>
-                    </v-col>
+                    </v-col> -->
 
                     <v-col cols="12">
                         <v-card outlined>
@@ -74,8 +74,6 @@
                                 :items="form.Fuas"
                                 disable-sort
                                 disable-filtering
-                                disable-pagination
-                                hide-default-footer
                             >
                                 <template v-slot:[`item.FechaAtencion`]="{ item }" >
                                     {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
@@ -89,6 +87,27 @@
                             </v-data-table>
                         </v-card>
                     </v-col>
+
+                    <v-col cols="12">
+                        <v-card outlined>
+                            <v-card-subtitle class="d-flex py-2">
+                                OBSERVACIONES
+                                <v-icon color="warning" class="ml-3" small v-if="form.Observaciones">mdi-alert-circle-outline</v-icon>
+                                <v-spacer></v-spacer>
+                                <div v-if="form.Observaciones">
+                                    <v-icon v-if="!toggleObservaciones" @click="toggleObservaciones=!toggleObservaciones">mdi-menu-down</v-icon>
+                                    <v-icon v-else @click="toggleObservaciones=!toggleObservaciones">mdi-menu-up</v-icon>
+                                </div>
+                            </v-card-subtitle>
+                            <v-divider class="ma-0" />
+                            <v-card-text class="pa-0" v-if="toggleObservaciones">
+                                <pre class="mb-0">
+                                    {{ form.Observaciones }}
+                                </pre>
+                            </v-card-text>
+                        </v-card>
+                    </v-col>
+
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -102,6 +121,7 @@
 export default {
     data() {
         return {
+            toggleObservaciones: false,
             tab: 0,
             icon: 'mdi-package',
             title: 'INFORMACION DEL PAQUETE',
@@ -128,7 +148,7 @@ export default {
                 FechaConsulta: null,
                 RespuestaEnvio: null,
                 RespuestaConsulta: null,
-                Observaciones: [],
+                Observaciones: null,
                 Fuas: [],
             }),
 
@@ -167,6 +187,7 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
+            this.toggleObservaciones = false
         },
 
         async getMeta() {

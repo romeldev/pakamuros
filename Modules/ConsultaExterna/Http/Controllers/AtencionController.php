@@ -27,13 +27,8 @@ class AtencionController extends Controller
 {
     public function index(Request $request)
     {
-
         $empleado = Empleado::find(auth()->id());
-
-        $isAdmin = $empleado->roles()->where('Roles.IdRol', Rol::ADMIN)->count();
-
         $IdMedico = $empleado->Medico->IdMedico?? 0;
-
 
         $query = Atencion::with([
             'FuenteFinanciamiento',
@@ -80,8 +75,7 @@ class AtencionController extends Controller
             });
         });
 
-
-        if(!$isAdmin) {
+        if(!$this->esAuditoreCe()) {
             $query->where('IdMedicoIngreso', $IdMedico);
         }
 
@@ -93,6 +87,16 @@ class AtencionController extends Controller
         ->paginate($request->itemsPerPage?? 10);
 
         return AtencionResource::collection($data);
+    }
+
+    public function esAuditoreCe()
+    {
+        $rol = Empleado::find(auth()->id())->roles()->where('Roles.IdRol', 1158)->first();
+        $ce = $rol? $rol->BarItems()
+            ->where('Clave', 'AtencionesCE')
+            ->wherePivot('Consultar', 1)
+            ->first(): null;
+        return $ce? true: false;
     }
 
     public function show(Atencion $atencion)

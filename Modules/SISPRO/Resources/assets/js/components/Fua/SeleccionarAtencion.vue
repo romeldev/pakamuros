@@ -108,6 +108,8 @@ export default {
 
             items: [],
 
+            
+
             headers: [
                 { text: '', value: 'actions', width: '50', align: 'center'  },
                 { text: 'F.Atencion', value: 'FechaAtencion', width: '100' },
@@ -138,9 +140,9 @@ export default {
             // this.form.reset()
             this.dialog = true
             // this.form.FechaAtencion = this.$moment().format('YYYY-MM-DD')
-            this.form.FechaAtencion = '2023-08-03'
-            this.form.IdServicio = 160 // CE CIRUGIA GENERAL 1 HGJ
-            this.getData()
+            // this.form.FechaAtencion = '2023-08-03'
+            // this.form.IdServicio = 160 // CE CIRUGIA GENERAL 1 HGJ
+            // this.getData()
         },
 
         close(){

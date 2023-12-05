@@ -197,11 +197,15 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Triaje</v-list-item-title>
                             </v-list-item> -->
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="registraPreAdmision && item.IdAtencion==null">
+                            <v-list-item @click="clickCrud('delete', item, index )"
+                                v-if="registraPreAdmision && item.IdAtencion==null"
+                                :disabled="item.IdUsuario!==$user().IdEmpleado"
+                            >
                                 <v-list-item-icon>
-                                    <v-icon color="error">mdi-delete</v-icon>
+                                    <v-icon>mdi-delete</v-icon>
                                 </v-list-item-icon>
-                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                                <v-list-item-title
+                                >Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>

@@ -54,6 +54,9 @@ class RecetaDetalle extends ModelSIGH {
         'idDiagnostico' => 'integer',
         // (new)
         'IdFrecuencia' => 'integer',
+        'CantidadPedida' => 'integer',
+        'Precio' => 'float',
+        'Total' => 'float',
     ];
 
     public function getIdEstadoAttribute()

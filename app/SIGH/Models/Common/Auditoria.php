@@ -70,7 +70,7 @@ class Auditoria extends ModelSIGH {
             'observaciones' => $Observaciones,
             'idListItem' => $IdListItem,
             'IdEmpleado' => $IdEmpleado?? auth()->id(),
-            'nombrePc' => $NombrePc?? deviceName(),
+            'nombrePc' => $NombrePc?? 'WEB' ?? deviceName(),
         ]);
     }
 }

@@ -6,7 +6,6 @@
             :close-on-press-espace="true"
             :nudge-width="200"
             offset-y
-
             max-width="420"
         >
             <template v-slot:activator="{ on, attrs }">
@@ -168,6 +167,7 @@ export default {
         IdTipoFinanciamiento: { type: Number },
         IdFarmacia: { type: Number },
         title: { type: String, default: 'Producto' },
+        hideStockZero: { type: Boolean, default: false },
     },
 
     data: () => ({
@@ -301,6 +301,7 @@ export default {
                     page: this.page,
                     IdPuntoCarga: this.IdPuntoCarga,
                     IdTipoFinanciamiento: this.IdTipoFinanciamiento,
+                    hideStockZero: this.hideStockZero,
                     IdFarmacia: this.IdFarmacia,
                 }
 

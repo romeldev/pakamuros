@@ -28,8 +28,8 @@ class EmpleadoShowResource extends JsonResource
             'EsActivo' => $this->esActivo,
 
             'FechaNacimiento' => $this->FechaNacimiento,
-            'Correo' => $this->correo,
-            'Telefono' => $this->telefono,
+            'Correo' => $this->correo=='0' ? null : $this->correo,
+            'Telefono' => $this->telefono=='0'? null : $this->telefono,
             'Usuario' => $this->Usuario,
             'Password' => null,
 

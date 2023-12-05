@@ -2,17 +2,73 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
-use App\Models\Facturacion\FarmMovimientoVenta;
+use Modules\Farmacia\Models\FarmMovimientoVenta;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\Caja\Models\FactOrdenBien;
+use Modules\Farmacia\Http\Requests\VentaStoreRequest;
+use Modules\Farmacia\Http\Resources\VentaListResource;
 use Modules\Farmacia\Http\Resources\VentaResource;
+use Modules\Farmacia\Models\FarmMovimiento;
+use Modules\Farmacia\Models\FarmPreVenta;
+use Modules\Farmacia\Models\SaldoDetallado;
 
 class VentaController extends Controller
 {
     public function index(Request $request)
     {
         $query = $this->getData($request);
-        return VentaResource::collection($query->paginate($request->per_page));
+        return VentaListResource::collection($query->paginate($request->per_page));
+    }
+
+    public function show($ids)
+    {
+        if (!is_array($ids)) {
+            $ids = explode('-', $ids);
+        }
+        $movimiento = FarmMovimientoVenta::find($ids);
+        $idAlmacen = $movimiento->movimiento->idAlmacenOrigen;
+        $movimiento->load([
+            "atencion",
+            "movimiento.origen",
+            "preventa",
+            "paciente",
+            "tipoFinanciamiento",
+            "detalles.bien" => function ($q) use ($idAlmacen) {
+                $q->with(['saldos' => function ($q) use ($idAlmacen) {
+                    $q->where('cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+                }]);
+            },
+        ]);
+
+        return response()->json(new VentaResource($movimiento));
+    }
+
+    public function store(VentaStoreRequest $request)
+    {
+        $tipoVenta = $request->TipoVenta;
+        DB::connection('sigh')->beginTransaction();
+        try {
+            switch ($tipoVenta) {
+                case 'P':
+                    $preventa = FarmPreVenta::storePreVenta($request);
+                    break;
+                case 'D':
+                    throw new \Exception("Tipo de venta no soportado", 1);
+                    $mov = FarmMovimiento::storeVentaDirecta($request);
+                    break;
+
+                default:
+                    throw new \Exception("Tipo de venta no soportado", 1);
+                    break;
+            }
+            DB::connection('sigh')->commit();
+        } catch (\Throwable $th) {
+            DB::connection('sigh')->rollBack();
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+        return response()->json('Ok', 201);
     }
 
 

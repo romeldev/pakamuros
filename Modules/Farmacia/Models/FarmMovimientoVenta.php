@@ -1,24 +1,25 @@
 <?php
 
-namespace App\Models\Facturacion;
+namespace Modules\Farmacia\Models;
 
-use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Awobaz\Compoships\Compoships;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
-use Modules\Caja\Models\FarmPreVenta;
+use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\Farmacia\Models\FarmPreVenta;
+use App\Traits\HasCompositePrimaryKey;
 
 class FarmMovimientoVenta extends ModelSIGH
 {
-    use Compoships;
+    use HasCompositePrimaryKey, Compoships;
     protected $table        = "farmMovimientoVentas";
     public $incrementing    = false;
     public $timestamps      = false;
-    protected $primaryKey   = "movNumero";
+    protected $primaryKey   = ["movNumero", "movTipo"];
 
     protected $casts = [
         "movNumero"                 => "integer",
@@ -37,10 +38,9 @@ class FarmMovimientoVenta extends ModelSIGH
         "idReceta"                  => "integer",
     ];
 
-
     public function preventa()
     {
-        return $this->belongsTo(FarmPreVenta::class, 'idPreVenta', 'idPreVenta');
+        return $this->belongsTo(FarmPreVenta::class, 'idPreVenta', 'idPreventa');
     }
 
     public function paciente()
@@ -53,7 +53,21 @@ class FarmMovimientoVenta extends ModelSIGH
         return $this->belongsTo(FarmMovimiento::class, ['movNumero', 'movTipo'], ['MovNumero', 'MovTipo']);
     }
 
+    public function detalles(): HasMany
+    {
+        return $this->hasMany(FarmMovimientoVentaDetalle::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo']);
+    }
+
     public function tipoFinanciamiento(){
         return $this->belongsTo(TipoFinanciamiento::class, 'idTipoFinanciamiento', 'IdTipoFinanciamiento');
+    }
+
+    public function fuenteFinanciamiento(){
+        return $this->belongsTo(FuenteFinanciamiento::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
+    }
+
+    public function atencion() : BelongsTo
+    {
+        return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 }

@@ -42,9 +42,9 @@ function watermark($input, $output, $watermark, $alpha = 0.5, $possition = 'F')
 
 function zipped($input, $output, $password)
 {
-    $bin = base_path('bin\\zipped\\zipped');
+    $bin = base_path('bin/helper/helper');
 
-    $comando = "{$bin} --dir=$input --filepath=$output --password=$password";
+    $comando = "{$bin} --action=zipped --input=$input --output=$output --password=$password";
 
     exec($comando, $salida, $resultado);
 
@@ -52,6 +52,7 @@ function zipped($input, $output, $password)
 
     return $res;
 }
+
 
 function imgB64($path)
 {
@@ -148,13 +149,14 @@ if (!function_exists('dateFormat')) {
     }
 }
 
-if (!function_exists('moneyFormat')) {
-    function moneyFormat($precio)
-    {
-        $precio = (float) $precio;
-        return  $precio ? number_format($precio, 2) : $precio;
-    }
-}
+// if (!function_exists('moneyFormat')) {
+//     function moneyFormat($precio)
+//     {
+//         $precio = (float) $precio;
+//         // return  $precio ? number_format($precio, 2) : $precio;
+//         return  $precio ? round($precio, 2) : $precio;
+//     }
+// }
 
 if (!function_exists('cajaDocNumeroFormat')) {
     function cajaDocNumeroFormat($numero)
@@ -184,7 +186,7 @@ if (!function_exists('auditStore')) {
             }
             $tabla = $tabla->getTable();
         }
-        return Auditoria::Registrar($userId ?? auth()->user()->IdEmpleado, $tabla, $accion, $id, $detalle, $showDetails);
+        return Auditoria::Registrar($userId ?? auth()->id(), $tabla, $accion, $id, $detalle, $showDetails);
     }
 }
 
@@ -204,7 +206,7 @@ if (!function_exists('auditSIGH')) {
                 $Tabla = str_replace('SIGH.dbo.', '', $Tabla);
             }
         }
-        return CommonAuditoria::Registrar($Tabla, $IdRegistro,  $Accion, $Obs, $idListItem, $IdEmpleado ?? auth()->user()->IdEmpleado, $NombrePc);
+        return CommonAuditoria::Registrar($Tabla, $IdRegistro,  $Accion, $Obs, $idListItem, $IdEmpleado ?? auth()->id(), $NombrePc);
     }
 }
 
@@ -213,7 +215,7 @@ if (!function_exists('dbNow')) {
     {
         $conn = $conn ?? 'sqlsrv_sigh';
         $datetime = \DB::connection($conn)->select('select CURRENT_TIMESTAMP as datetime')[0]->datetime;
-        $now =  \Carbon\Carbon::parse($datetime);
+        $now =  Carbon::parse($datetime);
 
         if ($format) {
             return $now->format($format);
@@ -353,7 +355,7 @@ if (!function_exists('getUserAgent')) {
     function getUserAgent()
     {
         if (auth()->check()) {
-            return auth()->user()->IdEmpleado . '|' . removeAccents( auth()->user()->FullName);
+            return auth()->id() . '|' . removeAccents( auth()->user()->FullName);
         }
         return request()->header('X-User-Agent') ?? (request()->header('x-user-agent') ?? request()->header('User-Agent'));
     }
@@ -371,4 +373,19 @@ function strLimit($text, $limit=null, $completeWith='')
     if($limit){
         return strlen($text) > $limit ? substr($text, 0, $limit) . $completeWith : $text;
     }
+}
+
+
+function Year($string)
+{
+    return Carbon::parse($string)->format('Y');
+}
+
+function Len($string) {
+    return strlen($string);
+}
+
+function Asc($string)
+{
+    return ord($string);
 }

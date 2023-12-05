@@ -24,6 +24,7 @@ class CatalogoBienInsumoHosp extends ModelSIGH {
         'IdTipoFinanciamiento' => 'integer',
         'IdProducto' => 'integer',
         'Activo' => 'boolean',
+        'PrecioUnitario' => 'float',
     ];
 
     public function tipoFinanciamiento()

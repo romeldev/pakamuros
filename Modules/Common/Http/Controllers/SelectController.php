@@ -77,7 +77,7 @@ class SelectController extends Controller
             }])
             ->where(function ($q) use ($request) {
                 return $q->where('Nombre', 'like', "%{$request->search}%")
-                    ->orWhere('Codigo', $request->search);
+                ->orWhere('Codigo', $request->search);
             })
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);

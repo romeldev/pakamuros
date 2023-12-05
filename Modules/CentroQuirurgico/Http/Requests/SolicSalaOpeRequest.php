@@ -32,8 +32,10 @@ class SolicSalaOpeRequest extends FormRequest
             "observacion"       => "nullable",
             "diagnosticos"      => "required|array|min:1",
             "intervenciones"    => "required|array|min:1",
-            "intervenciones.*.CodigoCIE10" => "required",
-            "intervenciones.*.tipo"        => "required",
+            "intervenciones.*.CodigoCIE10"      => "required",
+            "intervenciones.*.tipo"             => "required",
+            "tratamientos_alt.*.CodigoCIE10"    => "required",
+            "tratamientos_alt.*.tipo"           => "required",
         ];
     }
 
@@ -46,6 +48,12 @@ class SolicSalaOpeRequest extends FormRequest
         foreach ($intervenciones as $key => $value) {
             $attr["intervenciones.$key.CodigoCIE10"] = "CIE10";
             $attr["intervenciones.$key.tipo"] = "tipo";
+        }
+
+        $tratamientos_alt = (array)$this->request->get('tratamientos_alt');
+        foreach ($tratamientos_alt as $key => $value) {
+            $attr["tratamientos_alt.$key.CodigoCIE10"] = "CIE10";
+            $attr["tratamientos_alt.$key.tipo"] = "tipo";
         }
 
         return $attr;

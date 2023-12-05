@@ -55,6 +55,6 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
     });
 
-    Route::apiResource('venta', 'VentaController')->only(['index', 'show']);
-
+    Route::apiResource('venta', 'VentaController')->only(['index', 'show','store']);
+    Route::apiResource('preventa', 'PreventaController')->only(['index', 'show'])->parameters(['preventa' => 'preventa']);
 });

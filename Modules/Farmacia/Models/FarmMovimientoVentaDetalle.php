@@ -1,11 +1,10 @@
 <?php
 
-namespace App\Models\Facturacion;
+namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
-use App\Models\Paciente;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Awobaz\Compoships\Compoships;
-use Modules\Caja\Models\FarmPreVenta;
 
 class FarmMovimientoVentaDetalle extends ModelSIGH
 {
@@ -23,4 +22,17 @@ class FarmMovimientoVentaDetalle extends ModelSIGH
         'precio',
         'total'
     ];
+
+    protected $casts = [
+        'MovNumero' => 'integer',
+        'MovTipo' => 'string',
+        'idProducto' => 'integer',
+        'cantidad' => 'integer',
+        'precio' => 'float',
+        'total' => 'float',
+    ];
+
+    public function bien(){
+        return $this->belongsTo(CatalogoBienInsumo::class, 'idProducto', 'IdProducto');
+    }
 }

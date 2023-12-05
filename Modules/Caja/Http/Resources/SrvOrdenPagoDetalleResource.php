@@ -19,9 +19,9 @@ class SrvOrdenPagoDetalleResource extends JsonResource
             'IdOrdenPago'     => $this->idOrdenPago,
             'IdProducto'      => $this->idProducto,
             'Cantidad'        => $this->Cantidad,
-            'PrecioUnitario'  => moneyFormat($this->Precio),
-            'Precio'          => moneyFormat($this->Precio),
-            'Total'           => moneyFormat($this->Total),
+            'PrecioUnitario'  => formatMoney($this->Precio),
+            'Precio'          => formatMoney($this->Precio),
+            'Total'           => formatMoney($this->Total),
             //BIEN
             'Codigo'          => $servicio->Codigo,
             'Nombre'          => $servicio->Nombre,

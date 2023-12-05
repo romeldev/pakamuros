@@ -20,7 +20,7 @@
                 </v-col>
                 <v-col cols="12">
                     <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="6"
-                        @handleItem="selected($event)">
+                        @handleItem="selected($event)" @dblclick:row="selected($event)">
                         <template #actions="{ item }">
                             <v-btn @click="selected(item)" x-small icon outlined color="primary">
                                 <v-icon>mdi-plus-circle-outline</v-icon>

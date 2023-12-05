@@ -3,31 +3,84 @@
         <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-
-            <v-btn small color="primary" rounded @click="clickCrud()" class="ml-3">
-                <v-icon left>mdi-plus</v-icon>
-                Nuevo
-            </v-btn>
-
             <v-btn icon color="error" @click="showTutoFarmacia()" class="ml-3">
                 <v-icon>mdi-youtube</v-icon>
             </v-btn>
 
-
-
             <v-spacer></v-spacer>
-
-            <div width="300px">
-                <v-text-field rounded outlined dense
-                    placeholder="Buscar cuenta"
-                    v-model="form.IdCuenta"
-                    hide-details="auto"
-                    @keyup.enter="getData()"
-                ></v-text-field>
-            </div>
+            <v-btn small color="primary" rounded @click="clickCrud()" class="ml-3">
+                <v-icon left>mdi-plus</v-icon>
+                Nuevo
+            </v-btn>
         </v-card-title>
 
         <v-card-text class="px-0 py-0">
+            <v-row class="px-3">
+                <!-- Desde -->
+                <v-col cols="12" sm="6" md="2">
+                    <v-text-field dense outlined clearable
+                        type="date"
+                        label="Desde"
+                        v-model="form.FechaInicio"
+                        hide-details="auto"
+                        :error="form.errors.has('FechaInicio')"
+                        :error-messages="form.errors.get('FechaInicio')"
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <!-- IdServicio -->
+                <v-col cols="12" sm="6" md="2">
+                    <v-text-field dense outlined clearable
+                        type="date"
+                        label="Hasta"
+                        v-model="form.FechaFin"
+                        hide-details="auto"
+                        :error="form.errors.has('FechaFin')"
+                        :error-messages="form.errors.get('FechaFin')"
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+
+                <!-- Estado -->
+                <v-col cols="12" sm="6" md="2">
+                    <v-select dense outlined
+                        :items="fuaEstados"
+                        label="Estado"
+                        v-model="form.Estado"
+                        hide-details="auto"
+                        :error="form.errors.has('Estado')"
+                        :error-messages="form.errors.get('Estado')"
+                        @keyup.enter="getData()"
+                    ></v-select>
+                </v-col>
+
+                <v-col cols="12" sm="6" md="6">
+                    <v-text-field dense outlined
+                        type="search"
+                        placeholder="Buscar filtro"
+                        v-model="form.BuscarTexto"
+                        hide-details="auto"
+                        :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')"
+                        @keyup.enter="getData()"
+                        class="input-prepend"
+                    >
+                        <template #prepend>
+                            <div style="width: 150px;">
+                                <v-select dense outlined
+                                    :items="filtros"
+                                    placeholder="Filtro"
+                                    v-model="form.BuscarPor"
+                                    hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')"
+                                    :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"
+                                ></v-select>
+                            </div>
+                        </template>
+                    </v-text-field>
+                </v-col>
+            </v-row>
             <v-data-table dense
                 :headers="headers"
                 :items="items"
@@ -160,6 +213,11 @@ export default {
 
             form: new Form({
                 IdCuenta: null,
+                BuscarTexto: null,
+                BuscarPor: 'NroCuenta',
+                FechaInicio: this.$moment().format('YYYY-MM-DD'),
+                FechaFin: this.$moment().format('YYYY-MM-DD'),
+                Estado: 2,
             }),
 
             headers: [
@@ -185,6 +243,22 @@ export default {
             itemsPerPage: 10,
             pageCount: 0,
             page: 1,
+
+            filtros: [
+                { text: 'Cuenta', value: 'NroCuenta' },
+                { text: 'Documento', value: 'NroDocumento' },
+                { text: 'Historia', value: 'NroHistoria' },
+                { text: 'Asegurado', value: 'Asegurado' },
+                { text: 'Correlativo', value: 'Correlativo' },
+            ],
+
+            fuaEstados: [
+                { text: 'ABIERTO', value: 1 },
+                { text: 'CERRADO', value: 2 },
+                { text: 'EMPAQUETADO', value: 3 },
+                { text: 'ENVIADO', value: 4 },
+                { text: 'OBSERVADO', value: 5 },
+            ],
         }
     },
 
@@ -290,6 +364,8 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 </style>

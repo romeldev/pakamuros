@@ -1,0 +1,210 @@
+<?php
+
+namespace Modules\Farmacia\Models;
+
+use App\Models\Farmacia\FarmAlmacen;
+use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\User;
+use Awobaz\Compoships\Compoships;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Modules\Caja\Models\FactOrdenBien;
+
+class FarmPreVenta extends ModelSIGH
+{
+    use Compoships;
+    protected $table        = "farmPreVenta";
+    public $timestamps      = false;
+    protected $primaryKey   = "idPreventa";
+
+    protected $fillable = [
+        'idAlmacen',
+        'idVendedor',
+        'idPaciente',
+        'idTipoFinanciamiento',
+        'Total',
+        'idDiagnostico',
+        'idTipoReceta',
+        'idCuentaAtencion',
+        'idPrescriptor',
+        'idUsuario',
+        'idUsuarioModifica',
+        'idEstadoPreventa',
+        'FechaHoraPrescribe',
+        'FechaCreacion',
+        'FechaModificacion',
+        'HoraCreacion',
+    ];
+
+    protected $casts = [
+        'idPreventa' => 'integer',
+        'idAlmacen' => 'integer',
+        'idVendedor' => 'integer',
+        'idPaciente' => 'integer',
+        'idTipoFinanciamiento' => 'integer',
+        'Total' => 'float',
+        'idDiagnostico' => 'integer',
+        'idTipoReceta' => 'integer',
+        'idCuentaAtencion' => 'integer',
+        'idPrescriptor' => 'integer',
+        'idUsuario' => 'integer',
+        'idUsuarioModifica' => 'integer',
+        'idEstadoPreventa' => 'integer',
+        'FechaHoraPrescribe' => 'datetime',
+        'FechaCreacion' => 'date',
+    ];
+
+    public function detalles()
+    {
+        return $this->hasMany(FarmPreVentaDetalle::class, 'idPreventa', 'idPreventa');
+    }
+
+    public function almacen(): BelongsTo
+    {
+        return $this->belongsTo(FarmAlmacen::class, 'idAlmacen', 'idAlmacen');
+    }
+
+    public function vendedor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'idVendedor', 'IdEmpleado');
+    }
+
+    public function paciente(): BelongsTo
+    {
+        return $this->belongsTo(Paciente::class, 'idPaciente', 'IdPaciente');
+    }
+
+    public function tipoFinanciamiento(): BelongsTo
+    {
+        return $this->belongsTo(TipoFinanciamiento::class, 'idTipoFinanciamiento', 'IdTipoFinanciamiento');
+    }
+
+    public function diagnostico(): BelongsTo
+    {
+        return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico');
+    }
+
+    public function tipoReceta(): BelongsTo
+    {
+        return $this->belongsTo(FarmTipoReceta::class, 'idTipoReceta', 'IdTipoReceta');
+    }
+
+    public function atencion(): BelongsTo
+    {
+        return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function prescriptor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'idPrescriptor', 'IdEmpleado');
+    }
+
+    public function usuario(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'idUsuario', 'IdEmpleado');
+    }
+
+    public function usuarioModifica(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'idUsuarioModifica', 'IdEmpleado');
+    }
+
+    public function estado(): BelongsTo
+    {
+        return $this->belongsTo(EstadoPreventa::class, 'idEstadoPreventa', 'idEstadoPreventa');
+    }
+
+    public function movimientoVenta(): HasOne
+    {
+        return $this->hasOne(FarmMovimientoVenta::class, 'idPreVenta', 'idPreventa');
+    }
+
+    public function factOrdenBien(): HasOne
+    {
+        return $this->hasOne(FactOrdenBien::class, 'idPreventa', 'idPreventa')->withDefault();
+    }
+
+    public static function storePreVenta($request)
+    {
+        $preVenta = new FarmPreVenta();
+        $preVenta->savePreVenta($request);
+        $preVenta->storeDetalles($request->Detalles);
+        $orden = $preVenta->saveFactOrdenBien($request);
+        $orden->storeDetalles($request->Detalles);
+        return $preVenta;
+    }
+
+    public function savePreVenta($request): FarmPreVenta
+    {
+        $FechaHoraPrescribe = Carbon::parse($request->FechaHoraPrescribe);
+        $this->Total = collect($request->Detalles)->sum('Total');
+        $this->idDiagnostico = $request->IdDiagnostico;
+        $this->idUsuario = auth()->id();
+        $this->idEstadoPreventa = 1;
+        $this->FechaHoraPrescribe = $FechaHoraPrescribe->format('Y-m-d H:i:s');
+        if ($this->idPreventa) {
+            $this->idUsuarioModifica = auth()->id();
+            $this->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
+        } else {
+            $this->idAlmacen = $request->IdAlmacen;
+            $this->idPaciente = $request->IdPaciente;
+            $this->idTipoFinanciamiento = $request->IdTipoFinanciamiento;
+            $this->idTipoReceta = $request->IdTipoReceta;
+            $this->idCuentaAtencion = $request->IdCuenta;
+            $this->idPrescriptor = $request->IdPrescriptor;
+            $this->idVendedor = auth()->id();
+            $this->FechaCreacion = Carbon::now()->format('Y-m-d');
+            $this->HoraCreacion = Carbon::now()->format('H:i');
+        }
+        $action = isset($this->idPreventa) ? 'M' : 'A';
+
+        $this->save();
+        auditSIGH($this, $action);
+        return $this;
+    }
+
+    public function saveFactOrdenBien($request): FactOrdenBien
+    {
+        $this->factOrdenBien->idPuntoCarga = FactOrdenBien::PTO_CARGA_FARM;
+        $this->factOrdenBien->IdPaciente = $this->idPaciente;
+        $this->factOrdenBien->idCuentaAtencion = $this->idCuentaAtencion;
+        $this->factOrdenBien->idPreventa = $this->idPreventa;
+        $this->factOrdenBien->idUsuario = auth()->id();
+        $this->factOrdenBien->MovNumero = $request->MovNumero;
+        $this->factOrdenBien->ImporteExonerado = $request->ImporteExonerado ?? 0;
+        if ($this->factOrdenBien->ImporteExonerado > 0) {
+            $this->factOrdenBien->idUsuarioExonera = auth()->id();
+        }
+        $this->factOrdenBien->idEstadoFacturacion = FactOrdenBien::ESTADO_ATENDIDO;
+        $this->factOrdenBien->Descripcion = $request->Descripcion;
+        $this->factOrdenBien->Paquete = $request->Paquete;
+        $this->factOrdenBien->DNI = $request->DNI;
+        if (isset($this->factOrdenBien->idOrden)) {
+            //EDIT ACTIONS
+        } else {
+            $this->factOrdenBien->FechaCreacion = date('Y-m-d');
+        }
+        $this->factOrdenBien->save();
+        return $this->factOrdenBien;
+    }
+
+    public function storeDetalles($detalles)
+    {
+        $many = [];
+        foreach ($detalles as $key => $detalle) {
+            $many[] = new FarmPreVentaDetalle([
+                'idProducto' => $detalle['IdProducto'],
+                'Cantidad' => $detalle['Cantidad'],
+                'item' => $key,
+                'Precio' => $detalle['Precio'],
+                'Importe' => $detalle['Total'],
+            ]);
+        }
+        $this->detalles()->saveMany($many);
+    }
+}

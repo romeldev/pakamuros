@@ -247,11 +247,11 @@
                 <v-card-subtitle>
                     <b>Afiliación del seguro</b>
                 </v-card-subtitle>
-                <v-card-text>
+                <!-- <v-card-text>
                     <v-row>
-                        asdf
+                        contenido...
                     </v-row>
-                </v-card-text>
+                </v-card-text> -->
             </v-card>
         </v-col>
 

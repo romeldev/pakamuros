@@ -26,6 +26,7 @@ use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\TipoAlta;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Models\SIS\SISFuaAtencion;
 use App\SIGH\Negocios\ReglasComunes;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
@@ -128,6 +129,7 @@ class Atencion extends ModelSIGH
         'idSunasaPacienteHistorico' => 'integer',
         'idCondicionMaterna' => 'integer',
         'IdFua' => 'integer',
+        // 'EsPacienteExterno' => 'boolean',
     ];
 
     protected $appends = [
@@ -497,6 +499,11 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(Servicio::class, 'IdServicioEgreso', 'IdServicio')->withDefault();
     }
 
+    public function sisFua()
+    {
+        return $this->belongsTo(SISFuaAtencion::class, 'idCuentaAtencion', 'IdCuentaAtencion')->withDefault();
+    }
+
     // Interconsultas
     public function solicitudesEspecialidades(): HasMany
     {
@@ -776,7 +783,6 @@ class Atencion extends ModelSIGH
 
         if ($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
             // calcular el servicio de mayor costo
-            return '062';
             return null;
         }
 
@@ -792,6 +798,7 @@ class Atencion extends ModelSIGH
         }
 
         if ($this->IdTipoServicio == TipoServicio::EMERGENCIA) {
+            return null;
             dd('calIdDestinoAsegurado - emergencia');
         }
     }

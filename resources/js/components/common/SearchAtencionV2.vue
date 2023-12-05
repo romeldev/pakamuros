@@ -28,9 +28,12 @@
                 </v-col>
                 <v-col cols="12">
                     <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="4"
-                        @click:row="selected($event)">
+                        @dblclick:row="selected($event)">
                         <template #FechaHoraIngreso="{ item }">
                             {{ $moment(item.FechaHoraIngreso).format('DD/MM/YYYY HH:mm') }}
+                        </template>
+                        <template #EstadoCuenta="{ item }">
+                            <v-chip :color="item.EstadoCuentaColor" label outlined small>{{ item.EstadoCuenta }}</v-chip>
                         </template>
                         <template #Paciente="{ item }">
                             {{ item.Paciente?.ApellidosNombres }}

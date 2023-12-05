@@ -13,6 +13,11 @@ class RecetaFarm extends Receta {
         });
     }
 
+    public function getVigenteAttribute()
+    {
+        return $this->fechaVigencia->format('Y-m-d') >= now()->format('Y-m-d');
+    }
+
     public function detalles()
     {
         return $this->hasMany(RecetaDetalleFarm::class, 'idReceta', 'idReceta');
@@ -77,7 +82,7 @@ class RecetaFarm extends Receta {
                     'IdViaAdministracion' => $row['IdVia'],
                     'idDiagnostico' => $row['IdDiagnostico'],
                     'observaciones' => $row['Observaciones'],
-                    
+
                     // new
                     'IdFrecuencia' => $row['IdFrecuencia'],
                     'DosisUnitaria' => $tipoProducto==0? $row['DosisUnitaria']: null,

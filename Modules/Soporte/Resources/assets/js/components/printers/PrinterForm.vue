@@ -36,15 +36,11 @@
 
 <script>
 export default {
-    props: {
-        api: {
-            type: String,
-            required: true
-        }
-    },
     data: () => ({
+        api: "/soporte/printers",
         showModal: false,
         printers: [],
+        action: 'create',
         form: new Form({
             id: null,
             Nombre: null,
@@ -52,8 +48,9 @@ export default {
         }),
     }),
     methods: {
-        open(item) {
+        openForm(action = 'create', item) {
             this.getCrud();
+            this.action = action;
             this.showModal = true;
             if (item) {
                 this.form.fill(item)
@@ -77,12 +74,9 @@ export default {
         },
         save() {
             let url = this.api;
-            if (this.form.id) {
-                url = `${this.api}/${this.form.id}`;
-            }
-            this.form.post(url)
+            this.form.req(url, this.action)
                 .then(({ data }) => {
-                    this.$emit('event:saved', data);
+                    this.$emit('event:success', data);
                     this.$store.dispatch('notification/SHOW_SUCCESS', 'Registro guardado correctamente');
                     this.close();
                 })

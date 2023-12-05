@@ -103,21 +103,28 @@ class PrinterController extends Controller
         return response()->json($data);
     }
 
-    public function records()
+    public function index(Request $request)
     {
-        $records = Impresora::OrderBy("Nombre")->get();
+        $query = Impresora::OrderBy("Nombre");
+        isset($request->nombre) && $query->where('Nombre', 'like', "%$request->nombre%");
+        isset($request->conexion) && $query->where('Conexion', 'like', "%$request->conexion%");
+        $records = $query->get();
         $online_data = Impresora::fetch();
         $online_data = collect($online_data);
         foreach ($records as &$printer) {
             $printer->online = false;
             $printer->online_status = 'offline';
-            $printer_online = $online_data->where('name', $printer->Conexion)->first();
+            $printer_online = $online_data->first(function ($item) use ($printer) {
+                return strcasecmp($item['name'], strtoupper($printer->Conexion)) === 0;
+            });
             if ($printer_online) {
                 $printer->online = $printer_online['status'] == 0;
                 $printer->online_status = $printer_online['status_text'];
             }
         }
-        return response()->json($records);
+        isset($request->status) && $records = $records->where('online', $request->status == 1);
+        $paginated = paginate($records, $request->per_page?? 10, $request->page?? 1);
+        return response()->json($paginated);
     }
 
     public function store(Request $request)
