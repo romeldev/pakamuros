@@ -10,5 +10,10 @@ export default [
         name: "common.seguridad.roles",
         component: require('./views/seguridad/roles.vue').default,
         props: { clave: "Roles" },
+    },    
+    {
+        path: "/spa/common/ups",
+        name: "common.ups",
+        component: require('./views/ups.vue').default,
     },
 ];

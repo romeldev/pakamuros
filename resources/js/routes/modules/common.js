@@ -1,5 +1,5 @@
 
-import routesList from '@moduleCommon/routes';
-export default [
-    ...routesList
+ import routesList from '@moduleCommon/routes';
+ export default [
+     ...routesList
 ];

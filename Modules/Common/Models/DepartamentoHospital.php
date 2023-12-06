@@ -10,7 +10,7 @@ class DepartamentoHospital extends ModelSIGH
     protected $table = 'DepartamentosHospital'; 
     protected $primaryKey = 'IdDepartamento';
     protected $fillable = [
-        'Nombre'        
+        'Nombre',       
     ];
     
     public function scopeDisplaySelect($builder)
@@ -18,7 +18,7 @@ class DepartamentoHospital extends ModelSIGH
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdDepartamento,
-                'text'  => $item->Nombre
+                'text'  => $item->Nombre,
             ];
         });
     }

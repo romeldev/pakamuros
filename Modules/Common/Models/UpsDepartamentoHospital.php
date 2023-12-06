@@ -24,15 +24,15 @@ class UpsDepartamentoHospital extends ModelSIGH
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->IdUps,
+                'value' => $item->IdUpsDepartamentosHospital,
                 'text'  => $item->NombreUps,
-                'IdDepartamento' => $item->IdDepartamento,
+                'IdDepartamentosHospital' => $item->IdDepartamentosHospital,
             ];
         });
     }
 
-    public function DepartamentosHospital(){
-        return $this->belongsTo(DepartamentosHospital::class,'IdDepartamento');
+    public function DepartamentoHospital(){
+        return $this->belongsTo(DepartamentoHospital::class,'IdDepartamentosHospital')->withDefault();
     }
 
     public function Ups(){
@@ -43,6 +43,20 @@ class UpsDepartamentoHospital extends ModelSIGH
     {
         return $this->Ups->Denominacion;
     }
+
+    public function saveData($request){                  
+             
+        $this->IdUps=$request->IdUps;
+        $this->IdDepartamentosHospital=$request->IdDepartamentosHospital;                     
+        $this->Estado=$request->Estado;                     
+        $this->save();   
+        return $this;
+    } 
+
+    public function deleteData(){
+        return $this->delete();
+    }  
+    
 
 
 }
