@@ -66,7 +66,4 @@ Route::prefix('common')->group(function() {
     //  FILE ATENCION
     Route::apiResource('/atencion-file', 'AtencionFileController')->only(['index','store', 'show', 'destroy']);
 
-
-
-
 });

@@ -16,7 +16,8 @@ class CreateHl7InterfaceTable extends Migration
     {
         Schema::create('hl7_interface', function (Blueprint $table) {
             $table->id();
-            $table->string('device');
+            $table->string('address');
+            $table->string('app');
             $table->string('facility');
             $table->text('message');
             $table->boolean('processed')->default(false);
