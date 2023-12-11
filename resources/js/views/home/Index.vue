@@ -1,16 +1,16 @@
 <template>
   <div>
     <v-tabs fixed-tabs background-color="success" dark v-model="tab">
-      <v-tab>REGISTROS DE SISTEMA SGH</v-tab>
-      <v-tab>REGISTROS DE SISTEMA SISGALENPLUS</v-tab>
+      <v-tab>PAKAMUROS SOFT | HGJ</v-tab>
+      <!-- <v-tab>REGISTROS DE SISTEMA SISGALENPLUS</v-tab> -->
     </v-tabs>
     <v-tabs-items v-model="tab">
       <v-tab-item>
           <log-sgh></log-sgh>
       </v-tab-item>
-      <v-tab-item>
+      <!-- <v-tab-item>
           <log-sgp></log-sgp>
-      </v-tab-item>
+      </v-tab-item> -->
     </v-tabs-items>
   </div>
 </template>
