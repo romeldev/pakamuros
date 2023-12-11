@@ -32,6 +32,7 @@ import system from './system';
 const dataState = new createPersistedState({
     paths: ['auth.user', 'auth.cargos', 'auth.items', 'auth.groups', 'auth.reportPermissions',
         'lab.paciente', 'lab.pruebaOrden', 'config.env', 'log.logs','caja.config.defaultPrinter',
+        'farmacia.maestras.IdFarmVenta'
     ],
     storage: {
         getItem: (key) => ls.get(key),

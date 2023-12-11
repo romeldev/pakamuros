@@ -8,10 +8,17 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 class FarmPreVentaDetalle extends ModelSIGH {
 
     protected $table = 'farmPreVentaDetalle';
-
     protected $primaryKey = 'idPreventa';
-
     public $incrementing = false;
+
+    protected $fillable = [
+        'idPreventa',  //PK
+        'idProducto',   //PK
+        'item',
+        'Cantidad',
+        'Precio',
+        'Importe',
+    ];
 
     protected $casts = [
         'idPreventa' => 'integer',

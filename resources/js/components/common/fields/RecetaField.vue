@@ -1,10 +1,11 @@
 <template>
     <v-menu bottom offset-y :close-on-content-click="false" :value="show" :close-on-click="false">
         <template v-slot:activator="{ }">
-            <v-text-field hide-details dense outlined label="N°RECETA" v-mask="'############'" v-model="valueCmp"
-                :loading="loading" :clearable="clearable" :readonly="readonly" :disabled="disabled"
-                append-icon="mdi-file-search-outline" clear-icon="mdi-close-circle" @click:append="openEvent()"
-                @change="$emit('change')" @keydown.enter="$emit('keydown:enter')" @click:clear="$emit('click:clear')">
+            <v-text-field hide-details dense outlined label="N°RECETA" v-mask="'############'"
+                append-icon="mdi-file-search-outline" clear-icon="mdi-close-circle" v-model="valueCmp" :loading="loading"
+                :background-color="backgroundColor" :clearable="clearable" :readonly="readonly" :disabled="disabled"
+                @click:append="openEvent()" @change="$emit('change')" @keydown.enter="$emit('keydown:enter')"
+                @click:clear="$emit('click:clear')">
             </v-text-field>
         </template>
         <SearchRecetaFarm @click:close="closeEvent" @selected="handleItem" returnObject :onlyVigente="onlyVigente">
@@ -23,6 +24,7 @@ export default {
         onlyVigente: { type: Boolean, default: false },
         loading: { type: Boolean, default: false },
         enterEvent: { type: Function },
+        backgroundColor: { type: String, default: null },
     },
     data: () => ({
         show: false,
@@ -46,7 +48,7 @@ export default {
             this.show = false;
         },
         handleItem(data) {
-            this.valueCmp = data.IdCuentaAtencion;
+            this.valueCmp = data.IdReceta;
             this.$emit('handleItem', data)
             this.$emit('change')
             this.show = false;
@@ -62,7 +64,7 @@ export default {
                 if (data.data.length > 0) {
                     let item = data.data[0]
                     if (this.onlyVigente && !item.Vigente) {
-                        this.$toast2('warning', 'La receta no se encuentra vigente')
+                        this.$toast2('warning', `Esta receta tiene fecha de vigencia ${this.$moment(item.FechaVigencia, 'YYYY-MM-DD HH:mm').format('DD-MM-YYYY')}`)
                         return
                     }
                     this.handleItem(item)

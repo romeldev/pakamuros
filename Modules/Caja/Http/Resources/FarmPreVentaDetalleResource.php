@@ -16,13 +16,13 @@ class FarmPreVentaDetalleResource extends JsonResource
     {
         $bien = needle($this->bien);
         return [
-            'IdPreventa' => $this->idPreventa,
-            'IdProducto' => $this->idProducto,
-            'Item' => $this->item,
-            'Cantidad' => $this->Cantidad,
-            'Precio' => $this->Precio,
-            'PrecioUnitario'  => moneyFormat($this->Precio),
-            'Total'           => moneyFormat($this->Importe),
+            'IdPreventa'    => $this->idPreventa,
+            'IdProducto'    => $this->idProducto,
+            'Item'          => $this->item,
+            'Cantidad'      => $this->Cantidad,
+            'Precio'        => $this->Precio,
+            'PrecioUnitario'  => formatMoney($this->Precio),
+            'Total'           => formatMoney($this->Importe),
             'Importe' => $this->Importe,
             //BIEN
             'Codigo' => $bien->Codigo,

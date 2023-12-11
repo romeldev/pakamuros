@@ -15,6 +15,7 @@ use Modules\Common\Http\Resources\SolicitudProcedimientoResource;
 use Modules\Common\Models\AtencionFile;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
+use Modules\Emergencia\Http\Resources\EstanciaResource;
 use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
 
 class AtencionShowResource extends JsonResource
@@ -35,6 +36,7 @@ class AtencionShowResource extends JsonResource
             'IdTipoServicio' => $this->IdTipoServicio,
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdServicioIngreso' => $this->IdServicioIngreso,
+            'IdEstado' => $this->idEstadoAtencion,
             'IdPuntoCargaSI' => $this->ServicioIngreso->PuntoCarga->IdPuntoCarga,
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
@@ -50,7 +52,7 @@ class AtencionShowResource extends JsonResource
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
             'IdTipoFinanciamiento' => $this->idTipoFinanciamiento,
             'IdFormaPago' => $this->IdFormaPago,
-            'CodigoPrestacion' => $this->DatosAdicionales->FuaCodigoPrestacion,
+            'CodigoPrestacion' => $this->DatosAdicionales->FuaCodigoPrestacion ?? null,
             'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
             'CodigoEstablAdscripcion' => null,
 
@@ -62,6 +64,11 @@ class AtencionShowResource extends JsonResource
             // Control
             'IdEspecialidad' => $this->IdEspecialidadMedico,
             'EsObservacionEmergencia' => $this->ServicioIngreso->EsObservacionEmergencia,
+            'UsaFUA' => $this->ServicioIngreso->UsaFUA,
+            'UsaGalenHos' => $this->ServicioIngreso->UsaGalenHos,
+            'TieneDatosAdicionales' => $this->DatosAdicionales->idAtencion != null,
+            'CodigoPrestacionSISFUA' => $this->SisFua->FuaCodigoPrestacion ?? null,
+            'CodigoPrestacionServicio' => $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion ?? null,
 
             // Causas externas de morvilidad
             'IdCausaExternaMorbilidad' => $this->AtencionEmergencia->IdCausaExternaMorbilidad,
@@ -124,6 +131,9 @@ class AtencionShowResource extends JsonResource
             'Consulta' => new ConsultaResource($this),
 
             'IdFua' => $this->Fua->IdFua?? null,
+
+            //ESTANCIA ACTUAL
+            'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
         ];
     }
 }

@@ -1,12 +1,10 @@
 export default {
     install(Vue, options) {
         Vue.prototype.isNull = function (value) {
-            // return value == null;
-            if(value==0 || value){
-                return false
-            }else {
-                return true
-            }
+            return value === null || value === undefined;
+        }
+        Vue.prototype.isNotNull = function (value) {
+            return value !== null && value !== undefined;
         }
         Vue.prototype.needle = function (value) {
             if (!value) return new Object();

@@ -1,0 +1,36 @@
+<?php
+
+namespace Modules\Caja\Models;
+
+use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
+
+class FactBienPago extends ModelSIGH {
+
+    protected $table = 'FacturacionBienesPagos';
+
+    protected $primaryKey = null;
+
+    public $incrementing = false;
+
+    protected $fillable = [
+        'IdOrden',  //PK
+        'IdProducto',   //PK
+        'CantidadPagar',
+        'PrecioVenta',
+        'TotalPagar',
+    ];
+
+    protected $casts = [
+        'IdOrden' => 'integer',
+        'IdProducto' => 'integer',
+        'CantidadPagar' => 'integer',
+        'PrecioVenta' => 'float',
+        'TotalPagar' => 'float',
+    ];
+
+    public function servicio(){
+        return $this->belongsTo(CatalogoServicio::class, 'idProducto', 'IdProducto');
+    }
+
+}

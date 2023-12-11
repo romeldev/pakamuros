@@ -71,9 +71,9 @@ export default {
         CLEAR_APERTURA({ commit }) {
             commit("CLEAR_GESTION");
         },
-        INCREMENTAR_CORRELATIVO({state}, serie){
-            let documento = state.documentos.find(x => x.NroSerie == serie);
-            if(documento){
+        INCREMENTAR_CORRELATIVO({ state }, { IdCaja, IdTipoComprobante }) {
+            let documento = state.documentos.find(x => x.IdCaja == IdCaja && x.IdTipoComprobante == IdTipoComprobante);
+            if (documento) {
                 documento.NroDocumento++;
             }
         }

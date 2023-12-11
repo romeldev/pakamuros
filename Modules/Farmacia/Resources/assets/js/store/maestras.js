@@ -3,10 +3,14 @@ export default {
     namespaced: true,
     state: () => ({
         meta: new Object(),
+        IdFarmVenta: null,
     }),
     mutations: {
         SET_MAESTRAS(state, value) {
             state.meta = value;
+        },
+        SET_ID_FARM_VENTA(state, value) {
+            state.IdFarmVenta = value;
         },
         RESET(state) {
             state.meta = new Object();

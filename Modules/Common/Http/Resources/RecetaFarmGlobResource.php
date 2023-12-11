@@ -47,6 +47,7 @@ class RecetaFarmGlobResource extends JsonResource
                     'IdItem' => $detalle->idItem,
                     'Cantidad' => $detalle->CantidadPedida,
                     'Precio' => $detalle->Precio,
+                    'Total' => $detalle->Total,
                     'IdEstadoDetalle' => $detalle->idEstadoDetalle,
                     'IdFrecuencia' => $detalle->IdFrecuencia,
                     'Observaciones' => $detalle->observaciones,
@@ -57,7 +58,10 @@ class RecetaFarmGlobResource extends JsonResource
                     'Hay' => (bool) $detalle->SaldoEnRegistroReceta,
 
                     //RELACIONES
-                    'Nombre' => $detalle->Item->CodigoNombre,
+                    'CodigoNombre' => $detalle->Item->CodigoNombre,
+                    'Nombre' => $detalle->Item->Nombre,
+                    'Codigo' => $detalle->Item->Codigo,
+                    'SaldosFarm' => $detalle->Item->saldosFarm,
                     // 'CodigoDiagnostico' => $detalle->diagnostico->Codigo,
                     // 'Diagnostico' => $detalle->diagnostico->Descripcion,
 

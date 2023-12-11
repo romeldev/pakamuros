@@ -26,6 +26,7 @@ use App\SIGH\Models\Maestra\OrigenAtencion;
 use App\SIGH\Models\Maestra\TipoAlta;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Models\SIS\SISFuaAtencion;
 use App\SIGH\Negocios\ReglasComunes;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
@@ -496,6 +497,11 @@ class Atencion extends ModelSIGH
     public function servicioEgreso()
     {
         return $this->belongsTo(Servicio::class, 'IdServicioEgreso', 'IdServicio')->withDefault();
+    }
+
+    public function sisFua()
+    {
+        return $this->belongsTo(SISFuaAtencion::class, 'idCuentaAtencion', 'IdCuentaAtencion')->withDefault();
     }
 
     // Interconsultas

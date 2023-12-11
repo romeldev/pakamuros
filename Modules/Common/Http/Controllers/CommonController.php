@@ -47,6 +47,7 @@ use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoDestacado;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
 use Modules\Common\Models\BarReporte;
@@ -56,7 +57,7 @@ use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\Permiso;
 use Modules\Common\Models\Rol;
 use Modules\Common\Models\Ups;
-use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
+// use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
 {
@@ -562,7 +563,7 @@ class CommonController extends Controller
             'Estado',
             'PuntoCarga',
             'Servicio',
-            'Detalles.Item',
+            'Detalles.Item.SaldosFarm',
             'Atencion' => function ($query) {
                 $query->with([
                     'paciente',
@@ -572,12 +573,15 @@ class CommonController extends Controller
             },
         ])->orderBy('FechaReceta', 'desc');
         isset($request->IdReceta) && $query->where('idReceta', $request->IdReceta);
-        isset($request->IdCuentaAtencion) && $query->where('idCuentaAtencion', $request->IdCuentaAtencion);
+        isset($request->IdCuenta) && $query->where('idCuentaAtencion', $request->IdCuenta);
         isset($request->IdPuntoCarga) && $query->where('IdPuntoCarga', 5);
         isset($request->IdMedico) && $query->where('idMedicoReceta', $request->IdMedico);
         isset($request->FechaInicio) && $query->whereDate('FechaReceta', '>=', $request->FechaInicio);
         isset($request->FechaFin) && $query->whereDate('FechaReceta', '<=', $request->FechaFin);
         $request->Vigente === 'true' && $query->whereDate('fechaVigencia', '>=', now()->format('Y-m-d'));
+        isset($request->IdFTipoF) && $query->whereHas('Atencion', function ($q) use ($request) {
+            $q->where('IdFormaPago', $request->IdFTipoF);
+        });
         isset($request->hc) && $query->whereHas('Atencion', function ($q) use ($request) {
             $q->whereHas('paciente', function ($q) use ($request) {
                 $q->where('NroHistoriaClinica', $request->hc);

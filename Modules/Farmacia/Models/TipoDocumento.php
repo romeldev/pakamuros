@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
+use Illuminate\Support\Facades\DB;
 
 class TipoDocumento extends ModelSIGH
 {
@@ -30,13 +31,13 @@ class TipoDocumento extends ModelSIGH
         });
     }
 
-    public static function devuelveYActualizaCorrelativo($idTipoDocumento)
+    public static function devuelveYActualizaCorrelativo($id)
     {
-        $tipoDocumento = TipoDocumento::find($idTipoDocumento);
+        $tipoDocumento = TipoDocumento::lockForUpdate()->find($id);
         $tipoDocumento->Correlativo++;
         $tipoDocumento->save();
         $correlativo = $tipoDocumento->Correlativo;
-        if ($idTipoDocumento == 1 || $idTipoDocumento == 2) {
+        if ($id == 1 || $id == 2) {
             $year = date('Y');
             $year = substr($year, -2);
             return $year . str_pad($correlativo, 7, "0", STR_PAD_LEFT);

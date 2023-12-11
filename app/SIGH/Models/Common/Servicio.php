@@ -68,6 +68,7 @@ class Servicio extends ModelSIGH {
         'idEstado' => 'integer',
         'EsObservacionEmergencia' => 'boolean',
         'UsaFUA' => 'boolean',
+        'UsaGalenHos' => 'boolean',
         'Triaje' => 'boolean',
 
         'EsTriaje' => 'boolean',

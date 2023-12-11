@@ -44,12 +44,17 @@ class CatalogoBienInsumo extends ModelSIGH
     ];
 
     protected $casts = [
-        'IdGrupoFarmacologico',
-        'IdSubGrupoFarmacologico',
-        'IdPartida',
-        'IdCentroCosto',
-        'idTipoSalidaBienInsumo',
-        'IdPaisOrigen',
+        'IdGrupoFarmacologico'      => 'integer',
+        'IdSubGrupoFarmacologico'   => 'integer',
+        'IdPartida'                 => 'integer',
+        'IdCentroCosto'             => 'integer',
+        'idTipoSalidaBienInsumo'    => 'integer',
+        'IdPaisOrigen'              => 'integer',
+        'StockMinimo'               => 'float',
+        'PrecioCompra'              => 'float',
+        'PrecioDistribucion'        => 'float',
+        'PrecioDonacion'            => 'float',
+        'PrecioUltCompra'           => 'float',
     ];
 
     public $appends = [

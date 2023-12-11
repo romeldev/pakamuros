@@ -7,17 +7,17 @@
                     </PacienteField>
                 </v-col>
                 <v-col cols="6" md="3">
-                    <v-text-field label="#CUENTA" v-mask="'############'" hide-details="auto" dense outlined
-                        v-model="form.IdCuentaAtencion" @keydown.enter="getRecords()" @change="getRecords()">
+                    <v-text-field label="#CUENTA" v-mask="'############'" hide-details="auto" dense outlined clearable
+                        v-model="form.IdCuenta" @keydown.enter="getRecords()" @change="getRecords()">
                     </v-text-field>
                 </v-col>
                 <v-col cols="6" md="3">
-                    <v-autocomplete :items="medicos" label="MEDICO" hide-details="auto" dense outlined
+                    <v-autocomplete :items="medicos" label="MEDICO" hide-details="auto" dense outlined clearable
                         v-model="form.IdMedico" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="6" md="3">
-                    <v-autocomplete :items="servicios" label="SERVICIO" hide-details="auto" dense outlined
+                    <v-autocomplete :items="servicios" label="SERVICIO" hide-details="auto" dense outlined clearable
                         v-model="form.IdServicio" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
@@ -34,6 +34,11 @@
                 <v-col cols="6" md="3">
                     <v-checkbox v-model="form.Vigente" label="Vigente" class="fix-check-lbl"
                         @change="getRecords()"></v-checkbox>
+                </v-col>
+                <v-col cols="6" md="3">
+                    <v-autocomplete :items="tiposFinanciamiento" label="Tipo Financ." hide-details="auto" dense outlined clearable
+                        v-model="form.IdFTipoF" @change="getRecords()">
+                    </v-autocomplete>
                 </v-col>
                 <v-col cols="12">
                     <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="4"
@@ -95,7 +100,8 @@ export default {
             service: "getRecetaFarm",
             IdMedico: null,
             IdServicio: null,
-            IdCuentaAtencion: null,
+            IdCuenta: null,
+            IdFTipoF: null,
             FechaInicio: moment().startOf("month").format("YYYY-MM-DD"),
             FechaFin: moment().format("YYYY-MM-DD"),
             Vigente: null,
@@ -116,6 +122,7 @@ export default {
         ...mapState({
             "medicos": state => state.repo.maestras.medicos,
             "servicios": state => state.repo.maestras.servicios,
+            "tiposFinanciamiento": state => state.repo.maestras.tiposFinanciamiento,
         })
     },
     methods: {
@@ -133,13 +140,13 @@ export default {
         },
         selected(data) {
             if (this.onlyVigente && !data.Vigente) {
-                this.$toast2('warning', 'La receta seleccionada no esta vigente')
-                return;
+                this.$toast2('warning', `Esta receta tiene fecha de vigencia ${this.$moment(data.FechaVigencia, 'YYYY-MM-DD HH:mm').format('DD-MM-YYYY')}`)
+                return
             }
             if (this.returnObject) {
                 this.$emit("selected", data);
             } else {
-                this.$emit("selected", data.IdCuentaAtencion);
+                this.$emit("selected", data.IdReceta);
             }
             this.clear();
         },

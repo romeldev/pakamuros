@@ -85,7 +85,7 @@ export default {
             { text: 'N°', value: 'DocumentoNumero' },
             { text: 'Estado', value: 'Estado' },
             { text: 'Producto/Plan', value: 'TipoFinanciamiento' },
-            { text: 'N°Cuenta', value: 'IdCuentaAtencion' },
+            { text: 'N°Cuenta', value: 'IdCuenta' },
             { text: 'Total', value: 'Total' },
             { text: 'Paciente', value: 'Paciente' },
             { text: 'HC', value: 'NroHistoriaClinica' },
