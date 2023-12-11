@@ -35,7 +35,7 @@ export default {
             return _return;
         }
 
-        Vue.prototype.barGroup = function (value) {
+        Vue.prototype.barGroup = function (value) {                     
             const roles = store.getters.GET_GROUPS;
             var _return = false;
             if (!Array.isArray(roles)) {

@@ -4,5 +4,5 @@ export default [
         name: "general.diagnosticos",
         component: require('./views/diagnosticos.vue').default,
         // props: { clave: "Empleado" },
-    },
+    }
 ];

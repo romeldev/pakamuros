@@ -3,7 +3,7 @@
 namespace Modules\Laboratorio\Console;
 
 use Illuminate\Console\Command;
-use Modules\Laboratorio\Models\Hl7Interface;
+use Modules\Common\Models\Hl7Interface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Input\InputArgument;
 

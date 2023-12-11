@@ -54,10 +54,13 @@ use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
 use Modules\Common\Models\BarReporte;
+use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\EmpleadoLugarTrabajo;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\Permiso;
 use Modules\Common\Models\Rol;
+use Modules\Common\Models\Ups;
+// use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
 {
@@ -83,6 +86,15 @@ class CommonController extends Controller
         $data['Distritos'] = MaestraDistrito::where('IdProvincia', $request->IdProvincia)->orderBy('Nombre')->displaySelect();
         return response()->json(['data' => $data]);
     }
+
+
+    private function getMetaUpsForm($request){
+        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
+        $meta['upsOptions']=Ups::displaySelect();
+
+        return response()->json($meta);
+    }
+
 
     private function buscarSubAreasTrabajo(Request $request)
     {
