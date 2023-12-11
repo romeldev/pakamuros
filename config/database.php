@@ -209,6 +209,19 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
         ],
+
+        'sis_rrhh' => [
+            'driver' => 'sqlsrv',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_HOST_SIS_RRHH', 'localhost'),
+            'port' => env('DB_PORT_SIS_RRHH', '1433'),
+            'database' => env('DB_DATABASE_SIS_RRHH', 'forge'),
+            'username' => env('DB_USERNAME_SIS_RRHH', 'forge'),
+            'password' => env('DB_PASSWORD_SISR_RHH', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+        ],
     ],
 
     /*

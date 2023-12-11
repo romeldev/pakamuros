@@ -11,6 +11,8 @@
 |
 */
 
+
+
 Route::prefix('common')->group(function() {
     Route::get('/', 'CommonController@index');
 
@@ -66,5 +68,10 @@ Route::prefix('common')->group(function() {
 
     //  FILE ATENCION
     Route::apiResource('/atencion-file', 'AtencionFileController')->only(['index','store', 'show', 'destroy']);
+
+    // UPS
+    Route::apiResource('/ups','UpsDepartamentoHospitalController');
+
+
 
 });
