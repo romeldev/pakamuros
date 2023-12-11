@@ -3,54 +3,30 @@
         <v-col cols="12" sm="3">
             <v-row>
                 <v-col cols="12">
-                    <v-text-field outlined dense
-                        type="month"
-                        label="Periodo"
-                        v-model="form.Periodo"
-                        hide-details="auto"
-                        :error="form.errors.has('Periodo')"
-                        :error-message="form.errors.get('Periodo')"
-                        :loading="loadingProgramaciones"
-                        @change="changePeriodo()"
-                    ></v-text-field>
+                    <v-text-field outlined dense type="month" label="Periodo" v-model="form.Periodo" hide-details="auto"
+                        :error="form.errors.has('Periodo')" :error-message="form.errors.get('Periodo')"
+                        :loading="loadingProgramaciones"></v-text-field>
                 </v-col>
                 <v-col cols="12">
-                    <v-autocomplete outlined dense
-                        :items="especialidades"
-                        item-value="IdEspecialidad"
-                        item-text="Nombre"
-                        label="Especialidad"
-                        v-model="form.IdEspecialidad"
-                        hide-details="auto"
+                    <v-autocomplete outlined dense :items="especialidades" item-value="IdEspecialidad" item-text="Nombre"
+                        label="Especialidad" v-model="form.IdEspecialidad" hide-details="auto"
                         :error="form.errors.has('IdEspecialidad')"
-                        :error-message="form.errors.get('IdEspecialidad')"
-                    ></v-autocomplete>
+                        :error-message="form.errors.get('IdEspecialidad')"></v-autocomplete>
                 </v-col>
                 <v-col cols="12">
-                    <v-autocomplete outlined dense
-                        :items="medicosPorEspecialidad"
-                        item-value="IdMedico"
-                        item-text="ApellidosNombres"
-                        label="Medico"
-                        v-model="form.IdMedico"
-                        hide-details="auto"
-                        :error="form.errors.has('IdMedico')"
-                        :error-message="form.errors.get('IdMedico')"
-                    ></v-autocomplete>
+                    <v-autocomplete outlined dense :items="medicosPorEspecialidad" item-value="IdMedico"
+                        item-text="ApellidosNombres" label="Medico" v-model="form.IdMedico" hide-details="auto" clearable
+                        :error="form.errors.has('IdMedico')" :error-message="form.errors.get('IdMedico')"></v-autocomplete>
                 </v-col>
             </v-row>
         </v-col>
         <v-col cols="12" sm="3">
-           <CitaCupos ref="CitaCupos" :programacion="programacion" />
+            <CitaCupos ref="CitaCupos" :programacion="programacion" />
         </v-col>
         <v-col cols="12" sm="6">
-            <CitaCalendario
-                :periodo="form.Periodo"
-                :fechasProgramadas="fechasProgramadas"
-                @click="handleClickCalendar"
-            />
+            <CitaCalendario :periodo="form.Periodo" :fechasProgramadas="fechasProgramadas" v-model="form.Fecha"
+                @change="handleClickCalendar()" />
         </v-col>
-
     </v-row>
 </template>
 
@@ -72,8 +48,9 @@ export default {
                 IdMedico: null,
 
                 //iniciar con el peridodo actual usandu $moent
-                // Periodo: this.$moment().format('YYYY-MM')
-                Periodo: '2023-08'
+                Periodo: this.$moment().format('YYYY-MM'),
+                Fecha: null,
+                // Periodo: '2023-08'
             }),
 
             programaciones: [],
@@ -114,21 +91,46 @@ export default {
         // })
     },
 
+    watch: {
+        'form.Periodo': {
+            handler: function (val, oldVal) {
+                if (this.isNotNull(val)) {
+                    this.changePeriodo()
+                }
+            },
+            deep: true
+        },
+        'form.IdEspecialidad': {
+            handler: function (val, oldVal) {
+                if (this.isNotNull(val)) {
+                    this.getProgramacion()
+                }
+            },
+            deep: true
+        },
+    },
+
     mounted() {
-        this.getProgramacion()
+        this.getMetaCita()
     },
 
     computed: {
         medicosPorEspecialidad() {
-            let programacionesTmp = this.programaciones.filter(x => x.IdEspecialidad == this.form.IdEspecialidad)
-            let ids = programacionesTmp.map(x => x.IdMedico)
-            let idsUnicos = [...new Set(ids)];
-            let medicosFiltrados = this.medicos.filter(medico => idsUnicos.includes(medico.IdMedico));
+            // let programacionesTmp = this.programaciones.filter(x => x.IdEspecialidad == this.form.IdEspecialidad)
+            // let ids = programacionesTmp.map(x => x.IdMedico)
+            // let idsUnicos = [...new Set(ids)];
+            // let medicosFiltrados = this.medicos.filter(medico => idsUnicos.includes(medico.IdMedico));
+            let medicosFiltrados = this.medicos.filter(medico => medico.IdEspecialidades.includes(this.form.IdEspecialidad));
+            if (this.programaciones.length > 0) {
+                let ids = this.programaciones.map(x => x.IdMedico)
+                let idsUnicos = [...new Set(ids)];
+                medicosFiltrados = medicosFiltrados.filter(medico => idsUnicos.includes(medico.IdMedico));
+            }
             return medicosFiltrados
         },
 
         programacionesFiltradas() {
-            return this.programaciones.filter(x => (x.IdEspecialidad == this.form.IdEspecialidad && x.IdMedico == this.form.IdMedico) )
+            return this.programaciones.filter((x) => (x.IdEspecialidad == this.form.IdEspecialidad && (this.form.IdMedico !== null ? x.IdMedico == this.form.IdMedico : true)))
         },
 
         fechasProgramadas() {
@@ -137,11 +139,9 @@ export default {
     },
 
     methods: {
-        handleClickCalendar(dia) {
-            // console.log('obtener programacion por fecha', dia)
-            this.programacion = this.programaciones.find( x => (x.IdEspecialidad == this.form.IdEspecialidad && x.IdMedico == this.form.IdMedico && x.Fecha==dia.fecha) ) || null
-
-            // this.$refs.CitaCupos.generateCupos(this.programacion)
+        handleClickCalendar() {
+            this.programacion = this.programaciones.find(x => (x.IdEspecialidad == this.form.IdEspecialidad && x.IdMedico == this.form.IdMedico && x.Fecha == this.form.Fecha)) || null
+            if (!this.programacion) return
             this.$refs.CitaCupos.getCitas(this.programacion.IdProgramacion)
         },
 
@@ -154,7 +154,25 @@ export default {
             this.form.IdEspecialidad = null
             this.form.IdMedico = null
             this.programacion = null
-            this.getProgramacion()
+            this.getMetaCita()
+        },
+
+        async getMetaCita() {
+            try {
+                this.loadingProgramaciones = true
+                const params = {
+                    service: 'getMetaCita',
+                    periodo: this.form.Periodo,
+                }
+                const { data } = await this.form.get('/externa/common', { params })
+                this.medicos = data.data.medicos
+                this.especialidades = data.data.especialidades
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'No se pudo cargar meta de citas')
+            } finally {
+                this.loadingProgramaciones = false
+            }
         },
 
         async getProgramacion() {
@@ -162,11 +180,10 @@ export default {
                 this.loadingProgramaciones = true
                 const params = {
                     service: 'getProgramaciones',
+                    IdEspecialidad: this.form.IdEspecialidad,
                     periodo: this.form.Periodo,
                 }
-                const {data} = await this.form.get('/externa/common', {params})
-                this.medicos = data.data.medicos
-                this.especialidades = data.data.especialidades
+                const { data } = await this.form.get('/externa/common', { params })
                 this.programaciones = data.data.programaciones.map(item => {
                     item.Fecha = this.$moment(item.Fecha).format('YYYY-MM-DD')
                     return item
@@ -186,7 +203,7 @@ export default {
                     service: 'getMedicosProg',
                     periodo: this.form.Periodo,
                 }
-                const {data} = await this.form.get('/externa/common', {params})
+                const { data } = await this.form.get('/externa/common', { params })
                 this.especialidades = data.data
             } catch (error) {
                 console.error(error.message)
@@ -199,6 +216,4 @@ export default {
 }
 </script>
 
-<style>
-
-</style>
+<style></style>

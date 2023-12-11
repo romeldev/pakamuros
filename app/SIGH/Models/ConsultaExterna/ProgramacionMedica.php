@@ -76,5 +76,17 @@ class ProgramacionMedica extends ModelSIGH {
     {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
     }
-    
+
+    //get all programaciones through servicio and limit for Fecha
+    public function programacionServicio(){
+        return $this->hasManyThrough(
+            ProgramacionMedica::class,
+            Servicio::class,
+            'IdServicio',
+            'IdServicio',
+            'IdServicio',
+            'IdServicio')
+            ->whereDate('Fecha', '=', $this->Fecha->format('Y-m-d'));
+    }
+
 }
