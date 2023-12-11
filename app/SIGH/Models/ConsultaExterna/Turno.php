@@ -38,6 +38,16 @@ class Turno extends ModelSIGH {
         'FinBreak'=> 'datetime',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdTurno,
+                'text'  => $item->Descripcion,
+            ];
+        });
+    } 
+
     public function TipoServicio(){
         return $this->belongsTo(TipoServicio::class,'IdTipoServicio');
     }

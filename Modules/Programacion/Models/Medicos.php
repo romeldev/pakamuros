@@ -2,7 +2,7 @@
 
 namespace Modules\Programacion\Models;
 use App\Models\ModelSISRRHH;
-
+use Modules\Common\Models\Empleado;
 
 class Medicos extends ModelSISRRHH
 {
@@ -35,7 +35,7 @@ class Medicos extends ModelSISRRHH
 
     public function empleados()
     {
-        return $this->belongsTo(Empleados::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
+        return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
     }
     public function getDatosMedicoAttribute()
     {

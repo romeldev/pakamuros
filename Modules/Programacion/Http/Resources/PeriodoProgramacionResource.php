@@ -16,7 +16,7 @@ class PeriodoProgramacionResource extends JsonResource
     {
         return [
             'IdPeriodoProgramacion'=> $this->IdPeriodoProgramacion,
-            'Periodo'=> $this->Periodo,
+            'Anio'=> $this->Anio,
             'Mes'=> $this->Mes,
             'FechaInicio'=>  $this->FechaInicio,
             'FechaCierre'=>  $this->FechaCierre,

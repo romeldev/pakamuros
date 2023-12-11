@@ -1,10 +1,10 @@
 <?php
 
 namespace Modules\Programacion\Models;
-use App\Models\ModelSISRRHH;
+use App\Models\ModelSIGH;
 
 
-class VwProgramacionServicios extends ModelSISRRHH
+class VwProgramacionServicios extends ModelSIGH
 {
  
     protected $table = 'VwProgramacionServicios'; 
@@ -17,15 +17,14 @@ class VwProgramacionServicios extends ModelSISRRHH
         'PeriodoProgramacion',
         'IdDepartamento',
         'DenominacionDepartamento',
-        'IdUps',
-        'IdUpsPlantilla',
-        'DenominacionUpsPlantilla',
-        'CodigoSuSalusUpsPlantilla',
-        'IdServicio',
+        'IdUps',        
+        'DenominacionUps',
+        'CodigoSuSalusUps',
+        'IdEspecialidad',
         'DenominacionServicio',
-        'IdServicioPlantilla',
-        'DenominacionServicioPlantilla',
-        'CodigoSuSaludServicioPlantilla',
+        'IdServicioCatalogo',
+        'DenominacionServicioCatalogo',
+        'CodigoSuSaludServicioCatalogo',
         'IdTipoServicio',
         'DescripcionTipoServicio',
         'Programaciones',
@@ -33,10 +32,9 @@ class VwProgramacionServicios extends ModelSISRRHH
     protected $casts = [
         'IdPeriodoProgramacion' => 'integer',
         'IdDepartamento' => 'integer',
-        'IdUps' => 'integer',
-        'IdUpsPlantilla' => 'integer',
-        'IdServicio' => 'integer',
-        'IdServicioPlantilla' => 'integer',
+        'IdUps' => 'integer',        
+        'IdEspecialidad' => 'integer',
+        'IdServicioCatalogo' => 'integer',
         'IdTipoServicio' => 'integer',
         
     ];

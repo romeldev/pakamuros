@@ -25,7 +25,7 @@
                   hide-details="auto" v-model="form.IdDepartamento" :disabled="habilitaSelectores" dense outlined
                   @change="()=>{
                     form.IdUps=null;
-                    form.IdServicio=null;
+                    form.IdEspecialidad=null;
                   }"
                 >
                 </v-select>
@@ -36,7 +36,7 @@
                 <v-select :loading="loadingMeta" :items="_upsOptions" label="Ups" hide-details="auto"
                   v-model="form.IdUps" :disabled="habilitaSelectores" dense outlined
                   @change="()=>{                    
-                    form.IdServicio=null;
+                    form.IdEspecialidad=null;
                   }">
                 </v-select>
               </v-col>
@@ -44,7 +44,7 @@
             <v-row>
               <v-col>
                 <v-select  :loading="loadingMeta" :items="_servicioOptions"  label="Servicio" hide-details="auto"
-                  v-model="form.IdServicio" :disabled="habilitaSelectores" dense outlined 
+                  v-model="form.IdEspecialidad" :disabled="habilitaSelectores" dense outlined 
                   @change="seleccionaTipoServicio()"                 
                   >
                 </v-select>
@@ -72,7 +72,9 @@
                   </v-toolbar>
                   <v-calendar class="mi-calendario" ref="calendar" :now="today" v-model="today" :events="events"
                     :weekdays="weekday" color="primary" type="week" event-overlap-mode="stack" event-overlap-threshold="5"
-                    @click:date="OnClickDate" @click:event="OnEvent">                   
+                    
+                    
+                    >                   
                   </v-calendar>
                 </v-sheet>
               </v-col>
@@ -93,22 +95,6 @@
 
     <ProgramacionForm ref="ProgramacionForm" />
 
-    <!-- <v-menu v-model="menu.show" :position-x="menu.x" :position-y="menu.y" absolute offset-y transition="slide-x-transition">
-      <v-list >     
-      
-        <v-list-item link dense v-if="action == 'edit'" :loading="saving"
-          :disabled="loadingForm">
-          <v-list-item-title @click="editarEvento" >editar
-            </v-list-item-title>
-        </v-list-item>
-        <v-list-item link dense v-if="action == 'delete'" :loading="saving"
-          :disabled="loadingForm">
-          <v-list-item-title  class="error--text" @click="eliminarEvento" >eliminar
-            </v-list-item-title>
-        </v-list-item>
-      </v-list>
-    </v-menu> -->
-
   </v-dialog>
 </template>
 
@@ -128,19 +114,19 @@ export default {
       loading: false,
       loadingForm: false,
       form: new Form({
-        IdProgramacionAsistencial: null,
+        IdProgramacion: null,
         Fecha: null,
         HoraInicio: null,
         HoraFin: null,
 
         TiempoPromedioAtencion: null,
-        IdConsultorio: null,
+        IdServicio: null,
         IdMedico: null,  
         IdTurno:null,     
         IdPeriodoProgramacion: null, 
-        IdEstadoRegistroProgramacion: null,
+        
 
-        IdServicio: null,        
+        IdEspecialidad: null,        
         IdUps: null,
         IdDepartamento: null,
         IdTipoServicio:null,
@@ -193,7 +179,9 @@ export default {
           this.habilitaSelectores=true;
           this.loading = true;
           const itemTemp = JSON.parse(JSON.stringify(item));
-          this.form.fill(itemTemp);         
+          console.log(itemTemp);
+          this.form.fill(itemTemp);  
+          console.log('form',this.form);       
         } catch (error) {
           this.toast("error", "No se pudo recuperar la informacion de turnos.");
         } finally {
@@ -355,20 +343,18 @@ export default {
             timed: true,
             category: data[i].NombreServicio,
             overlapsNoon: true,
-            IdProgramacionAsistencial: data[i].IdProgramacionAsistencial,
+            IdProgramacion: data[i].IdProgramacion,
             Fecha: data[i].Fecha,
             HoraInicio: data[i].HoraInicio,
             HoraFin: data[i].HoraFin,
             TiempoPromedioAtencion: data[i].TiempoPromedioAtencion,
-            IdConsultorio: data[i].IdConsultorio,
+            IdServicio: data[i].IdServicio,
             IdMedico: data[i].IdMedico,
             IdTurno: data[i].IdTurno,
-            IdPeriodoProgramacion: data[i].IdPeriodoProgramacion,
-            IdEstadoRegistroProgramacion: data[i].IdEstadoRegistroProgramacion,
-            IdDepartamento:data[i].IdDepartamento,
+            IdPeriodoProgramacion: data[i].IdPeriodoProgramacion,            
             IdTurno:data[i].IdTurno,
             IdUps:data[i].IdUps,
-            IdServicio:data[i].IdServicio,
+            IdEspecialidad:data[i].IdEspecialidad,
             IdTipoServicio:this.form.IdTipoServicio,
           });
         
@@ -397,7 +383,7 @@ export default {
     },
     seleccionaTipoServicio(){      
        for(let i=0; i< this.meta.servicioOptions.length;i++){
-        if(this.meta.servicioOptions[i].value==this.form.IdServicio){
+        if(this.meta.servicioOptions[i].value==this.form.IdEspecialidad){
           this.form.IdTipoServicio=this.meta.servicioOptions[i].IdTipoServicio;          
         }            
        }

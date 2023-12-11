@@ -51,7 +51,7 @@
               :items="_consultorioOptions"
               label="Consultorio"
               hide-details="auto"
-              v-model="form.IdConsultorio"
+              v-model="form.IdServicio"
               dense
               outlined
             >
@@ -139,16 +139,16 @@ export default {
       loading: false,
       loadingForm: false,
       form: new Form({
-        IdProgramacionAsistencial: null,
+        IdProgramacion: null,
         Fecha: null,
         HoraInicio: null,
         HoraFin: null,     
         TiempoPromedioAtencion: null,
-        IdConsultorio: null,
+        IdServicio: null,
         IdMedico: null,       
         IdPeriodoProgramacion: null,       
         IdEstadoRegistroProgramacion: null,
-        IdServicio:null,
+        IdEspecialidad:null,
         IdTurno:null,
         IdUps: null,
         IdDepartamento: null,
@@ -177,7 +177,7 @@ export default {
         return this.meta.turnoOptions.filter(x=>x.IdTipoServicio==this.form.IdTipoServicio);
      },
      _consultorioOptions(){
-        return this.meta.consultorioOptions.filter(x=> x.IdServicio==this.form.IdServicio);
+        return this.meta.consultorioOptions.filter(x=> x.IdEspecialidad==this.form.IdEspecialidad);
      }
   },
 
@@ -231,7 +231,7 @@ export default {
         const url =
           method == "POST"
             ? `/programacion/calendarizacion`
-            : `/programacion/calendarizacion/${this.form.IdProgramacionAsistencial}`;
+            : `/programacion/calendarizacion/${this.form.IdProgramacion}`;
         const { data } = await this.form.submit(method, url);
 
         // return

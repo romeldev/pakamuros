@@ -35,18 +35,18 @@ class ProgramacionMedicaController extends Controller
 
 ///  FALTA MODIFICAR LA LOGICA EN EL CAMBIO DE BASE DE DATOS
 
-            $query = ProgramacionMedica::query()
-            ->join('Consultorio', 'Consultorio.IdConsultorio', '=', 'ProgramacionAsistencial.IdConsultorio')
-            ->join('Servicio', 'Servicio.IdServicio', '=', 'Consultorio.IdServicio')
-            ->join('Ups', 'Ups.IdUps', '=', 'Servicio.IdUps')
-            ->join('UpsPlantilla', 'UpsPlantilla.IdUpsPlantilla', '=', 'Ups.IdUpsPlantilla')
-            ->join('Departamento', 'Departamento.IdDepartamento', '=', 'Ups.IdDepartamento')
+                   
+             $query = ProgramacionMedica::query()
+            ->join('Servicios', 'Servicios.IdServicio', '=', 'ProgramacionMedica.IdServicio')
+            ->join('Especialidades', 'Especialidades.IdEspecialidad', '=', 'Servicios.IdEspecialidad')
+            ->join('Ups', 'Ups.IdUps', '=', 'Especialidades.IdUps')           
+            ->join('DepartamentosHospital', 'DepartamentosHospital.IdDepartamento', '=', 'Especialidades.IdDepartamento')
             ->with([
-                'Consultorio.Servicio',
-                'Consultorio.Servicio.Ups.UpsPlantilla',
-                'Consultorio.Servicio.Ups',
-                'Consultorio.Servicio.Ups.Departamento'
+                'Servicios.Especialidades',               
+                'Servicios.Especialidades.Ups',
+                'Servicios.Especialidades.DepartamentosHospital'
             ]);
+             
 
 
 
@@ -55,8 +55,8 @@ class ProgramacionMedicaController extends Controller
             $query->where('ProgramacionAsistencial.IdPeriodo', $request->IdPeriodo);
         }
     
-        if ($request->has('IdServicio')) {
-            $query->where('Servicio.IdServicio', $request->IdServicio);
+        if ($request->has('IdEspecialidad')) {
+            $query->where('Especialidades.IdEspecialidad', $request->IdEspecialidad);
         }
         $records=$query->get();
 

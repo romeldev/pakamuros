@@ -104,7 +104,7 @@ export default {
       pageOptions: [10, 25, 50, 100],
       filtros: [
         { text: "Departamento", value: "DenominacionDepartamento" },
-        { text: "Ups", value: "DenominacionUpsPlantilla" },
+        { text: "Ups", value: "DenominacionUps" },
         { text: "Servicio", value: "DenominacionServicio" },
       ],
     };
@@ -144,10 +144,10 @@ export default {
     },
     updateItem({ action, item }) {
       if (action == "edit") {
-        const index = this.items.findIndex((x) => x.IdTurno == item.IdTurno);
+        const index = this.items.findIndex((x) => x.IdPeriodoProgramacion == item.IdPeriodoProgramacion);
         this.items.splice(index, 1, item);
       } else if (action == "delete") {
-        const index = this.items.findIndex((x) => x.IdTuno == item.IdTurno);
+        const index = this.items.findIndex((x) => x.IdPeriodoProgramacion == item.IdPeriodoProgramacion);
         this.items.splice(index, 1);
       } else {
         this.getData();

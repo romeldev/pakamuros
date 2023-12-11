@@ -2,7 +2,7 @@
 
 namespace Modules\Programacion\Models;
 use App\Models\ModelSIGH;
-
+use Modules\Common\Models\Servicio;
 
 class Consultorio extends ModelSIGH
 {
@@ -70,8 +70,8 @@ class Consultorio extends ModelSIGH
         });
     } 
 
-    public function Especialidad(){
-        return $this->belongsTo(Especialidad::class,'IdEspecialidad');
+    public function Especialidades(){
+        return $this->belongsTo(Servicio::class,'IdEspecialidad');
     }
 
 

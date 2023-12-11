@@ -39,15 +39,15 @@ class PeriodoProgramacionController extends Controller
     public function store(Request $request)
     {
         
-        DB::connection('sis_rrhh')->beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try{
             $periodo =(new PeriodoProgramacion())->saveData($request);
             //return new TurnoResource($turno);
             // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
-            DB::connection('sis_rrhh')->commit();
+            DB::connection('sigh')->commit();
             return new PeriodoProgramacionResource($periodo);
         }catch(\Exception $e){
-            DB::connection('sis_rrhh')->rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(),500);
         }
     }
