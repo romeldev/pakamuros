@@ -35,26 +35,26 @@ class ProgramacionMedicaController extends Controller
 
 ///  FALTA MODIFICAR LA LOGICA EN EL CAMBIO DE BASE DE DATOS
 
-                   
+
              $query = ProgramacionMedica::query()
             ->join('Servicios', 'Servicios.IdServicio', '=', 'ProgramacionMedica.IdServicio')
             ->join('Especialidades', 'Especialidades.IdEspecialidad', '=', 'Servicios.IdEspecialidad')
-            ->join('Ups', 'Ups.IdUps', '=', 'Especialidades.IdUps')           
+            ->join('Ups', 'Ups.IdUps', '=', 'Especialidades.IdUps')
             ->join('DepartamentosHospital', 'DepartamentosHospital.IdDepartamento', '=', 'Especialidades.IdDepartamento')
             ->with([
-                'Servicios.Especialidades',               
+                'Servicios.Especialidades',
                 'Servicios.Especialidades.Ups',
                 'Servicios.Especialidades.DepartamentosHospital'
             ]);
-             
 
 
 
-    
+
+
         if ($request->has('IdPeriodo')) {
             $query->where('ProgramacionAsistencial.IdPeriodo', $request->IdPeriodo);
         }
-    
+
         if ($request->has('IdEspecialidad')) {
             $query->where('Especialidades.IdEspecialidad', $request->IdEspecialidad);
         }
@@ -81,12 +81,12 @@ class ProgramacionMedicaController extends Controller
      */
     public function store(Request $request)
     {
-        
+
         DB::connection('sis_rrhh')->beginTransaction();
         try{
             $turno= (new  ProgramacionMedica())->saveData($request);
             //return new TurnoResource($turno);
-            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");
             DB::connection('sis_rrhh')->commit();
             return new ProgramacionMedicaResource($turno);
         }catch(\Exception $e){

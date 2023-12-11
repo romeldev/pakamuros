@@ -19,7 +19,7 @@ export default {
             icon: "mdi-tooth-outline",
             title: "Odontología",
             to: {name: "ce.odonto"},
-            clave: "Odontologia",
+            clave: "AtencionesCE",
         },
         {
             icon: "mdi-heart-pulse",
