@@ -23,5 +23,6 @@
     "Facturacion": true,
     "General": true,
     "SISPRO": true,
-    "Programacion":true
+    "Programacion": true,
+    "Maestro": true
 }

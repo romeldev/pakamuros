@@ -15,5 +15,11 @@ export default {
             to: { name: "general.upsdepartamento" },
             clave: "Especialidades",
         },
+        {
+            icon: "mdi-loupe",
+            title: "Consultorios",
+            to: { name: "common.consultorios" },
+            clave: "Servicios",
+        },
     ],
 };

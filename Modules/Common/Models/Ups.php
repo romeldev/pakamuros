@@ -7,8 +7,10 @@ use App\Models\ModelSIGH;
 
 class Ups extends ModelSIGH
 {
-    protected $table = 'Ups'; 
+    protected $table = 'Ups';
+    
     protected $primaryKey = 'IdUps';
+
     protected $fillable = [
         'Denominacion',
         'CodigoSuSalud'

@@ -2346,6 +2346,13 @@ __webpack_require__.r(__webpack_exports__);
       name: "general.upsdepartamento"
     },
     clave: "Especialidades"
+  }, {
+    icon: "mdi-loupe",
+    title: "Consultorios",
+    to: {
+      name: "common.consultorios"
+    },
+    clave: "Servicios"
   }]
 });
 

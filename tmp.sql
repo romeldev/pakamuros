@@ -1,1 +1,22 @@
-C:\laragon\www\sgh-tmp\bin\helper\helper --action=zipped --input="C:\Users\romel\AppData\Local\Temp\paquetes\resA7A5.tmp" --output="C:\laragon\www\sgh-tmp\storage\app/fua/0000421020231000003.zip" --password=123456
+Almacen
+ArchivoClinico
+BancoSangre
+Caja
+CentroQuirurgico
+Common
+ConsultaExterna
+Emergencia
+Enfermeria
+Facturacion
+Farmacia
+General
+Hospitalizacion
+Imagenologia
+Laboratorio
+Oxigeno
+Programacion
+Rehabilitacion
+Repo
+SIS
+SISPRO
+Soporte

@@ -43,18 +43,26 @@ use Modules\BancoSangre\Models\TiposDonante;
 
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
+use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoDestacado;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
 use Modules\Common\Models\BarReporte;
+use Modules\Common\Models\DepartamentoHospital as DepartamentoHostalMaestro;
 use Modules\Common\Models\EmpleadoLugarTrabajo;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\Permiso;
 use Modules\Common\Models\Rol;
+use Modules\Common\Models\Servicio;
+use Modules\Maestro\Models\TipoEdad;
+use Modules\Maestro\Models\TipoServicio as TipoServicioMaestro;
+use Modules\Maestro\Models\TipoSexo as TipoSexoMaestro;
+use Modules\Maestro\Models\UpsRenaes;
 
 class CommonController extends Controller
 {
@@ -80,6 +88,18 @@ class CommonController extends Controller
 
 
         return response()->json($data);
+    }
+
+    private function getMetaConsultorioForm(Request $request)
+    {
+        $meta['tiposServicio'] = TipoServicioMaestro::orderBy('Descripcion')->displaySelect();
+        $meta['departamentos'] = DepartamentoHostalMaestro::orderBy('Nombre')->displaySelect();
+        $meta['servicios'] = Servicio::orderBy('Nombre')->displaySelect();
+        $meta['tiposSexo'] = TipoSexoMaestro::orderBy('Descripcion')->displaySelect();
+        $meta['tiposEdad'] = TipoEdad::orderBy('Descripcion')->displaySelect();
+        $meta['ups'] = UpsRenaes::orderBy('Descripcion')->displaySelect();
+
+        return response()->json($meta);
     }
 
     private function getMetaEmpleadoForm(Request $request)

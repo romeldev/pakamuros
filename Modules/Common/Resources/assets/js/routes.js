@@ -11,4 +11,10 @@ export default [
         component: require('./views/seguridad/roles.vue').default,
         props: { clave: "Roles" },
     },
+    {
+        path: "/spa/common/consultorios",
+        name: "common.consultorios",
+        component: require('./views/consultorios.vue').default,
+        props: { clave: "Consultorios" },
+    },
 ];

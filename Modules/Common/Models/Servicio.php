@@ -7,8 +7,10 @@ use App\Models\ModelSIGH;
 /*El servio es un alias vinculado a la tabla especialidades */
 class Servicio  extends ModelSIGH
 {
-    protected $table = 'Especialidades'; 
-    protected $primaryKey = 'IdEspecialidad';
+    protected $table = 'VServicios';
+
+    protected $primaryKey = 'IdServicio';
+    
     protected $fillable = [
         'Nombre',
         'IdDepartamento',
@@ -30,11 +32,10 @@ class Servicio  extends ModelSIGH
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->IdEspecialidad,
+                'value' => $item->IdServicio,
                 'text'  => $item->Nombre,
                 'IdUps'  => $item->IdUps,
                 'IdTipoServicio'  => $item->IdTipoServicio
-                
             ];
         });
     }
@@ -43,7 +44,7 @@ class Servicio  extends ModelSIGH
         return $this->belongsTo(TiposServicio::class,'IdTipoServicio');
     }
   
-  public function DepartamentosHospital(){
+    public function DepartamentosHospital(){
         return $this->belongsTo(DepartamentosHospital::class,'IdDepartamento');
     }
 

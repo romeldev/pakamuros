@@ -72,4 +72,6 @@ Route::prefix('common')->group(function() {
 
 
 
+    Route::apiResource('/consultorios', 'ConsultorioController')->only(['index','store', 'show', 'destroy'])
+        ->parameters(['consultorios' => 'consultorio']);
 });
