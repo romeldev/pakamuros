@@ -12,6 +12,7 @@ use App\Services\WsReniecMQ;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
+use App\User;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Modules\Caja\Http\Resources\CatalogoServiciosHosResources;
@@ -79,6 +80,9 @@ class CommonController extends Controller
 
         $data['tipos_documento'] = FactIdenDoc::DisplaySelect();
         $data['igv'] = Parametros::find(221)->ValorFloat;
+        $data['serv_social'] = User::whereHas('lugaresTrabajoPivot', function ($q) {
+            $q->where('idLaboraArea', 4)->where('idLaboraSubArea', 9);
+        })->DisplaySelect();
 
         //$data['tipos_doc'] = TipoComprobante::DisplaySelect();
 
