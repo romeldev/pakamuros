@@ -215,7 +215,7 @@
                 <v-row>
                     <v-col cols="4" md="2">
                         <v-text-field v-model="form.Exoneraciones" label="Exonerados" min="0" dense hide-details
-                            background-color="blue lighten-5" type="number"></v-text-field>
+                            background-color="blue lighten-5" type="number" @input="changeExoneracion"></v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
                         <v-text-field class="rm-inputline" v-model="form.PagoCuenta" label="Pago a cuenta" dense
@@ -867,6 +867,11 @@ export default {
                 this.loadingFiliacion = false
             }
         },
+        changeExoneracion(value) {
+            if (!(value > 0)) {
+                this.form.IdUsuarioExonera = null;
+            }
+        }
     },
 };
 </script>
