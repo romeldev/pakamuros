@@ -100,7 +100,7 @@ export default {
     data() {
         return {
             icon: 'mdi-calendar',
-            title: 'Cupos',
+            title: 'CITAS',
 
             loadingItems: false,
             citas: [],
@@ -159,27 +159,11 @@ export default {
 
                 const { data } = await axios.get('/externa/citas/buscar/citas', { params })
                 this.$emit('input', data.data)
-                // this.citas = data.data
-                // this.ubicarCitasEnCupos()
+                // 1. Genera los cupos en base al horario de la programacion
+                this.items = this.generarCupos(this.programacion)
 
-                // si el servicio es para procedimientos no se genera cupos
-                if (this.citasTipoProcedimiento) {
-                    this.items = data.data
-                } else {
-                    // 1. Genera los cupos en base al horario de la programacion
-                    this.items = this.generarCupos(this.programacion)
-
-                    // 2. Ubicar las citas en los cupos
-                    this.ubicarCitasEnCupos(data.data)
-                    // const citas = data.data.filter(cita => cita.EsCitaAdicional===false)
-                    // this.ubicarCitasEnCupos(citas)
-
-                    // // 3. Agregar citas que son adicionales
-                    // const citasAdicionales = data.data.filter(cita => cita.EsCitaAdicional===true)
-                    // if(citasAdicionales.length){
-                    //     this.items = this.items.concat(citasAdicionales)
-                    // }
-                }
+                // 2. Ubicar las citas en los cupos
+                this.ubicarCitasEnCupos(data.data)
             } catch (error) {
                 this.$toast('error', 'Erro al consultar las citas del dia seleccionado')
                 this.$emit('input', [])
@@ -187,6 +171,43 @@ export default {
                 this.loadingItems = false
             }
         },
+        // async getCitas(IdProgramacion) {
+        //     try {
+        //         this.loadingItems = true
+        //         const params = {
+        //             IdProgramacion: IdProgramacion,
+        //         }
+
+        //         const { data } = await axios.get('/externa/citas/buscar/citas', { params })
+        //         this.$emit('input', data.data)
+        //         // this.citas = data.data
+        //         // this.ubicarCitasEnCupos()
+
+        //         // si el servicio es para procedimientos no se genera cupos
+        //         if (this.citasTipoProcedimiento) {
+        //             this.items = data.data
+        //         } else {
+        //             // 1. Genera los cupos en base al horario de la programacion
+        //             this.items = this.generarCupos(this.programacion)
+
+        //             // 2. Ubicar las citas en los cupos
+        //             this.ubicarCitasEnCupos(data.data)
+        //             // const citas = data.data.filter(cita => cita.EsCitaAdicional===false)
+        //             // this.ubicarCitasEnCupos(citas)
+
+        //             // // 3. Agregar citas que son adicionales
+        //             // const citasAdicionales = data.data.filter(cita => cita.EsCitaAdicional===true)
+        //             // if(citasAdicionales.length){
+        //             //     this.items = this.items.concat(citasAdicionales)
+        //             // }
+        //         }
+        //     } catch (error) {
+        //         this.$toast('error', 'Erro al consultar las citas del dia seleccionado')
+        //         this.$emit('input', [])
+        //     } finally {
+        //         this.loadingItems = false
+        //     }
+        // },
 
         generarCupos(programacion) {
             if (programacion == null || programacion.length == 0) {
@@ -196,7 +217,7 @@ export default {
             let fechaInicio = this.$moment(`${programacion.Fecha} ${programacion.HoraInicio}`)
             let fechaFin = this.$moment(`${programacion.Fecha} ${programacion.HoraFin}`)
             let items = []
-            // console.log(programacion, fechaInicio, fechaFin)
+            let duracion = parseInt(programacion.TiempoPromedioAtencion)
 
             while (fechaInicio.isBefore(fechaFin)) {
                 items.push({
@@ -204,7 +225,7 @@ export default {
                     IdProgramacion: programacion.IdProgramacion,
                     Fecha: fechaInicio.format('YYYY-MM-DD'),
                     HoraInicio: fechaInicio.format('HH:mm'),
-                    HoraFin: fechaInicio.add(15, 'minutes').format('HH:mm'),
+                    HoraFin: fechaInicio.add(duracion, 'minutes').format('HH:mm'),
 
                     IdMedico: programacion.IdMedico,
                     IdServicio: programacion.IdServicio,

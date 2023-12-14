@@ -21,33 +21,12 @@
             </v-row>
         </v-col>
         <v-col cols="12" sm="3">
-            <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas"/>
+            <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" />
         </v-col>
         <v-col cols="12" sm="6">
             <CitaCalendario :periodo="form.Periodo" :fechasProgramadas="fechasProgramadas" v-model="form.Fecha"
                 @change="handleCita()" />
-            <table width="100%">
-                <tr>
-                    <th>HI</th>
-                    <th>HF</th>
-                    <th>PACIENTE</th>
-                    <th>HC</th>
-                    <th>N°CUENTA</th>
-                    <th>FF</th>
-                    <th>F.SOLICITUD</th>
-                    <th>USUARIO</th>
-                </tr>
-                <tr v-for="cita in citas" :key="cita.IdCita">
-                    <td>{{ cita.HoraInicio }}</td>
-                    <td>{{ cita.HoraFin }}</td>
-                    <td>{{ cita.ApellidosNombres }}</td>
-                    <td>{{ cita.NroHistoria }}</td>
-                    <td>{{ cita.IdCuenta }}</td>
-                    <td>{{ cita.TipoFinanciamiento }}</td>
-                    <td>{{  $moment(cita.FechaSolicitud).format('YYYY-MM-DD') + ' '+ cita.HoraSolicitud }}</td>
-                    <td>{{ cita.UsuarioCrea }}</td>
-                </tr>
-            </table>
+            <CitaList :citas="citas" />
         </v-col>
     </v-row>
 </template>
@@ -55,11 +34,13 @@
 <script>
 import CitaCalendario from '../components/Cita/CitaCalendario.vue'
 import CitaCupos from '../components/Cita/CitaCupos.vue'
+import CitaList from '../components/Cita/CitaList.vue'
 
 export default {
     components: {
         CitaCalendario,
         CitaCupos,
+        CitaList
     },
 
 
