@@ -38,7 +38,7 @@ class BuscarCitaResource extends JsonResource
 
             'NroHistoria' => $this->Paciente->NroHistoria,
             'ApellidosNombres' => $this->Paciente->ApellidosNombres,
-            'UsuarioCrea' => $this->Atencion->Cuenta->UsuarioCrea->Usuario,
+            'UsuarioCrea' => $this->Atencion->Cuenta->UsuarioCrea->Abreviatura,
         ];
     }
 }
