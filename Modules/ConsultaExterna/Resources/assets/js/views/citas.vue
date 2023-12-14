@@ -21,11 +21,33 @@
             </v-row>
         </v-col>
         <v-col cols="12" sm="3">
-            <CitaCupos ref="CitaCupos" :programacion="programacion" />
+            <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas"/>
         </v-col>
         <v-col cols="12" sm="6">
             <CitaCalendario :periodo="form.Periodo" :fechasProgramadas="fechasProgramadas" v-model="form.Fecha"
-                @change="handleClickCalendar()" />
+                @change="handleCita()" />
+            <table width="100%">
+                <tr>
+                    <th>HI</th>
+                    <th>HF</th>
+                    <th>PACIENTE</th>
+                    <th>HC</th>
+                    <th>N°CUENTA</th>
+                    <th>FF</th>
+                    <th>F.SOLICITUD</th>
+                    <th>USUARIO</th>
+                </tr>
+                <tr v-for="cita in citas" :key="cita.IdCita">
+                    <td>{{ cita.HoraInicio }}</td>
+                    <td>{{ cita.HoraFin }}</td>
+                    <td>{{ cita.ApellidosNombres }}</td>
+                    <td>{{ cita.NroHistoria }}</td>
+                    <td>{{ cita.IdCuenta }}</td>
+                    <td>{{ cita.TipoFinanciamiento }}</td>
+                    <td>{{  $moment(cita.FechaSolicitud).format('YYYY-MM-DD') + ' '+ cita.HoraSolicitud }}</td>
+                    <td>{{ cita.UsuarioCrea }}</td>
+                </tr>
+            </table>
         </v-col>
     </v-row>
 </template>
@@ -62,6 +84,7 @@ export default {
             loadingEspecialidades: false,
 
             programacion: null,
+            citas: []
         }
     },
 
@@ -108,6 +131,14 @@ export default {
             },
             deep: true
         },
+        'form.IdMedico': {
+            handler: function (val, oldVal) {
+                if (this.isNotNull(val)) {
+                    this.handleCita()
+                }
+            },
+            deep: true
+        },
     },
 
     mounted() {
@@ -125,6 +156,13 @@ export default {
                 let ids = this.programaciones.map(x => x.IdMedico)
                 let idsUnicos = [...new Set(ids)];
                 medicosFiltrados = medicosFiltrados.filter(medico => idsUnicos.includes(medico.IdMedico));
+                //filter by Fecha
+                if (this.form.Fecha) {
+                    let idsFecha = this.programaciones.filter(x => x.Fecha == this.form.Fecha);
+                    idsFecha = idsFecha.map(x => x.IdMedico);
+                    idsFecha = [...new Set(idsFecha)];
+                    medicosFiltrados = medicosFiltrados.filter(medico => idsFecha.includes(medico.IdMedico));
+                }
             }
             return medicosFiltrados
         },
@@ -139,7 +177,8 @@ export default {
     },
 
     methods: {
-        handleClickCalendar() {
+        handleCita() {
+            this.$refs.CitaCupos.clear()
             this.programacion = this.programaciones.find(x => (x.IdEspecialidad == this.form.IdEspecialidad && x.IdMedico == this.form.IdMedico && x.Fecha == this.form.Fecha)) || null
             if (!this.programacion) return
             this.$refs.CitaCupos.getCitas(this.programacion.IdProgramacion)
@@ -165,7 +204,7 @@ export default {
                     periodo: this.form.Periodo,
                 }
                 const { data } = await this.form.get('/externa/common', { params })
-                this.medicos = data.data.medicos
+                this.medicos = data.data.medicos.sort((a, b) => a.ApellidosNombres.localeCompare(b.ApellidosNombres))
                 this.especialidades = data.data.especialidades
             } catch (error) {
                 console.error(error.message)
@@ -178,6 +217,7 @@ export default {
         async getProgramacion() {
             try {
                 this.loadingProgramaciones = true
+                this.form.IdMedico = null
                 const params = {
                     service: 'getProgramaciones',
                     IdEspecialidad: this.form.IdEspecialidad,

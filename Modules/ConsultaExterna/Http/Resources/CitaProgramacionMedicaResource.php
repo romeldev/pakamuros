@@ -32,7 +32,7 @@ class CitaProgramacionMedicaResource extends JsonResource
             'TiempoPromedioAtencion' => $this->TiempoPromedioAtencion,
             'HoraFinProgramacion' => $this->HoraFinProgramacion,
             'IdPeriodoProgramacion' => $this->IdPeriodoProgramacion,
-            'Test' => $this->programacionServicio
+            // 'Test' => $this->programacionServicio
         ];
     }
 }

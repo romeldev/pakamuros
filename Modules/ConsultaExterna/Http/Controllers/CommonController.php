@@ -163,9 +163,13 @@ class CommonController extends Controller
             ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
             ->get();
 
-        $data['especialidades'] = Especialidad::whereIn('IdEspecialidad', $programaciones->pluck('IdEspecialidad')->unique())->get(['IdEspecialidad', 'Nombre']);
+        $data['especialidades'] = Especialidad::whereIn('IdEspecialidad', $programaciones->pluck('IdEspecialidad')->unique())
+        ->orderBy('Nombre', 'ASC')
+        ->get(['IdEspecialidad', 'Nombre']);
 
-        $data['medicos'] = Medico::whereIn('IdMedico', $programaciones->pluck('IdMedico')->unique())->with('Empleado')->get()->transform(function($medico){
+        $data['medicos'] = Medico::whereIn('IdMedico', $programaciones->pluck('IdMedico')->unique())->with('Empleado')
+        ->get()
+        ->transform(function($medico){
             return [
                 'IdMedico' => $medico->IdMedico,
                 'IdEmpleado' => $medico->IdEmpleado,
