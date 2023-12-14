@@ -7,12 +7,17 @@ use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
+use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Especialidad;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use App\SIGH\Models\Maestra\OrigenAtencion;
+use App\SIGH\Models\Maestra\TipoReferencia;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\ConsultaExterna\Http\Resources\CitaProgramacionMedicaResource;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
 use Modules\ConsultaExterna\Models\Odonto\EtapaVida;
 use Modules\ConsultaExterna\Models\Odonto\NivelConsAzucar;
@@ -40,6 +45,83 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+
+    private function getMetaAdmisionForm($request)
+    {
+        $IdsTiposServicios = [1, 5];
+
+        $data['tiposServicios'] = TipoServicio::whereIn('IdTipoServicio', $IdsTiposServicios)
+            ->orderBy('Descripcion')
+            ->displaySelect();
+
+        $data['origenesAtencion'] = OrigenAtencion::whereIn('IdTipoServicio', $IdsTiposServicios)
+            ->orderBy('Descripcion')
+            ->displaySelect();
+
+
+
+        $data['servicios'] = Servicio::whereIn('IdTipoServicio', $IdsTiposServicios)
+            ->orderBy('Nombre')
+            ->displaySelect();
+
+        $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)
+            ->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')
+            ->with('tarifas.tipoFinanciamiento')
+            ->displaySelect();
+
+        $data['tiposReferencia'] = TipoReferencia::query()
+            ->orderBy('Descripcion')
+            ->displaySelect();
+
+        $data['medicos'] = Empleado::whereHas('medico')
+            ->orderBy('ApellidoMaterno')
+            ->orderBy('ApellidoPaterno')
+            ->orderBy('Nombres')
+            ->get()
+            ->map(function ($empleado) {
+                return [
+                    'text' => $empleado->ApellidosNombres,
+                    'value' => $empleado->medico->IdMedico
+                ];
+            });
+
+        $data['tiposEdad'] = Edad::query()
+            ->orderBy('Descripcion')
+            ->displaySelect();
+
+
+        $data['especialidades'] = Especialidad::whereHas('Servicios', function ($query) use ($IdsTiposServicios) {
+                $query->whereIn('IdTipoServicio', $IdsTiposServicios);
+            })
+            ->with(['EspecialidadCe.ProductoConsulta', 'EspecialidadCe.ProductoInterconsulta'])
+            ->orderBy('Nombre')
+            ->get()
+            ->map(function ($especialidad) {
+                $productos = [];
+
+                if($especialidad->EspecialidadCe->IdProductoConsulta) {
+                    $productos[] = [
+                        'value' => $especialidad->EspecialidadCe->ProductoConsulta->IdProducto,
+                        'text' => $especialidad->EspecialidadCe->ProductoConsulta->Codigo.' - '.$especialidad->EspecialidadCe->ProductoConsulta->Nombre,
+                    ];
+                }
+                if($especialidad->EspecialidadCe->IdProductoInterconsulta) {
+                    $productos[] = [
+                        'value' => $especialidad->EspecialidadCe->ProductoInterconsulta->IdProducto,
+                        'text' => $especialidad->EspecialidadCe->ProductoInterconsulta->Codigo.' - '.$especialidad->EspecialidadCe->ProductoInterconsulta->Nombre,
+                    ];
+                }
+
+                return [
+                    'text' => $especialidad->Nombre,
+                    'value' => $especialidad->IdEspecialidad,
+                    'productos' => $productos,
+                ];
+            });
+
+        return response()->json(['data' => $data]);
     }
 
     private function getMetaReporteHis(Request $request)
@@ -73,29 +155,49 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getProgramaciones($request)
+    public function getMetaCita($request)
     {
-        // $data = Especialidad::whereHas('Programaciones', function($query) use($request) {
-        //     $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
-        //     ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
-        // })->get(['IdEspecialidad', 'Nombre']);
 
         $programaciones = ProgramacionMedica::query()
             ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
             ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
             ->get();
 
-        $data['programaciones'] = $programaciones;
+        $data['especialidades'] = Especialidad::whereIn('IdEspecialidad', $programaciones->pluck('IdEspecialidad')->unique())
+        ->orderBy('Nombre', 'ASC')
+        ->get(['IdEspecialidad', 'Nombre']);
 
-        $data['especialidades'] = Especialidad::whereIn('IdEspecialidad', $programaciones->pluck('IdEspecialidad')->unique())->get(['IdEspecialidad', 'Nombre']);
-
-        $data['medicos'] = Medico::whereIn('IdMedico', $programaciones->pluck('IdMedico')->unique())->with('Empleado')->get()->transform(function($medico){
+        $data['medicos'] = Medico::whereIn('IdMedico', $programaciones->pluck('IdMedico')->unique())->with('Empleado')
+        ->get()
+        ->transform(function($medico){
             return [
                 'IdMedico' => $medico->IdMedico,
                 'IdEmpleado' => $medico->IdEmpleado,
                 'ApellidosNombres' => $medico->Empleado->ApellidosNombres,
+                // 'IdServicios' => $medico->servicios->pluck('IdServicio')->unique(),
+                'IdEspecialidades' => $medico->especialidades->pluck('IdEspecialidad')->unique(),
             ];
         });
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function getProgramaciones($request)
+    {
+        // $data = Especialidad::whereHas('Programaciones', function($query) use($request) {
+        //     $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
+        //     ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
+        // })->get(['IdEspecialidad', 'Nombre']);
+        //mmemory limit
+        ini_set('memory_limit', '-1');
+
+        $programaciones = ProgramacionMedica::query()
+            ->where('IdEspecialidad', $request->IdEspecialidad)
+            ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
+            ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
+            ->get();
+
+        $data['programaciones'] = CitaProgramacionMedicaResource::collection($programaciones);
 
         return response()->json(['data' => $data]);
     }

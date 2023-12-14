@@ -1,0 +1,13 @@
+{
+    "name": "Programacion",
+    "alias": "programacion",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Programacion\\Providers\\ProgramacionServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

@@ -10,6 +10,7 @@ class EstadoFacturacion extends ModelSIGH {
 
     protected $primaryKey = 'IdEstadoFacturacion';
 
+    const ATENDIDO = 1;
 
     protected $fillable = [
         'Descripcion'

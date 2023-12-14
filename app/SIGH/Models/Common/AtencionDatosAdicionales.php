@@ -64,6 +64,11 @@ class AtencionDatosAdicionales extends ModelSIGH {
         return $this->belongsTo(Establecimiento::class, 'IdEstablecimientoOrigen', 'IdEstablecimiento')->withDefault();
     }
 
+    public function establecimientoNoMinsaOrigen()
+    {
+        return $this->belongsTo(Establecimiento::class, 'IdEstablecimientoNoMinsaOrigen', 'IdEstablecimiento')->withDefault();
+    }
+
     public function establecimientoDestino()
     {
         return $this->belongsTo(Establecimiento::class, 'IdEstablecimientoDestino', 'IdEstablecimiento')->withDefault();

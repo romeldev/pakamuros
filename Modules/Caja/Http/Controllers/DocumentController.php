@@ -253,7 +253,7 @@ class DocumentController extends Controller
                 $ordenSrvPago->IdUsuario = $idEmpleado;
                 $ordenSrvPago->IdEstadoFacturacion = 4;
                 $ordenSrvPago->ImporteExonerado = 0;
-                $ordenSrvPago->idUsuarioExonera = 0;
+                $ordenSrvPago->idUsuarioExonera = $request->IdUsuarioExonera || 0;
                 $ordenSrvPago->save();
                 //(SGH)UPDATE CAJACOMPROBANTEPAGO
                 $comprobante->IdOrdenPago = $ordenSrvPago->idOrdenPago;

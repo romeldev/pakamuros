@@ -1,0 +1,70 @@
+<?php
+
+namespace Modules\ConsultaExterna\Http\Resources;
+
+use App\SIGH\Models\Maestra\TipoReferencia;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class AdmisionResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'IdAtencion' => $this->IdAtencion,
+            'IdTipoServicio' => $this->IdTipoServicio,
+            'IdOrigenAtencion' => $this->IdOrigenAtencion,
+            'IdEspecialidad' => $this->IdEspecialidadMedico,
+            'IdServicioIngreso' => $this->IdServicioIngreso,
+            'IdMedicoIngreso' => $this->IdMedicoIngreso,
+            'FechaIngreso' => $this->FechaIngreso,
+            'HoraInicio' => $this->Cita->HoraInicio,
+            'HoraFin' => $this->Cita->HoraFin,
+            'IdTipoEdad' => $this->IdTipoEdad,
+            'Edad' => $this->Edad,
+
+            // Financiamiento:
+            'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+            'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+            'IdCuenta' => $this->IdCuentaAtencion,
+            'IdOrdenPago' => $this->OrdenServicioAdmisionCe->IdOrden,
+
+            // Referencia (datos adicionales):
+            'IdTipoReferenciaOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen,
+            'IdEstablecimientoOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen==TipoReferencia::MINSA? $this->DatosAdicionales->IdEstablecimientoOrigen: $this->DatosAdicionales->IdEstablecimientoNoMinsaOrigen,
+            'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
+            'FechaReferencia' => $this->Cita->FechaReferencia,
+            'NroExpediente' => $this->DatosAdicionales->NroExpediente,
+
+            'IdProgramacion' => $this->Cita->IdProgramacion,
+
+            'Paciente' => [
+                'IdPaciente' => $this->Paciente->IdPaciente,
+                'NroDocumento' => $this->Paciente->NroDocumento,
+                'ApellidosNombres' => $this->Paciente->ApellidosNombres,
+                'FechaNacimiento' => $this->Paciente->FechaNacimiento,
+            ],
+
+            'Filiacion' => [
+                'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
+                'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+            ],
+
+            'EstablecimientoOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen==TipoReferencia::MINSA
+                ? $this->DatosAdicionales->EstablecimientoOrigen->Nombre
+                : $this->DatosAdicionales->EstablecimientoNoMinsaOrigen->Nombre,
+
+            'EsCitaAdicional' => $this->Cita->EsCitaAdicional,
+            'IdEstadoCuenta' => $this->Cuenta->IdEstado,
+            'IdEstadoAtencion' => $this->idEstadoAtencion,
+            'IdEstadoCita' => $this->Cita->IdEstadoCita,
+            'IdProductoCita' => $this->Cita->IdProducto,
+            'IdCita' => $this->Cita->IdCita,
+        ];
+    }
+}

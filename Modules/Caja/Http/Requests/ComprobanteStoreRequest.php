@@ -36,6 +36,7 @@ class  ComprobanteStoreRequest extends FormRequest
         }else{
             $ruleDocRecep = $callValDoc($this->get('fact_doc_id_receptor'));
         }
+        $reqServSocialId = $this->get('TipoOperacionId') == 1 && $this->get('Exoneraciones') > 0 ? "required" : "nullable";
 
         return [
             "NroSerie"              => "required",
@@ -65,6 +66,7 @@ class  ComprobanteStoreRequest extends FormRequest
             "idFormaPago"           => "required",
             "idFarmacia"            => "nullable",
             "Exoneraciones"         => "required",
+            "IdUsuarioExonera"      => $reqServSocialId,
             "Adelantos"             => "required",
             "idTipoFinanciamiento"  => "required",
             "detalles"              => "array",
@@ -95,6 +97,7 @@ class  ComprobanteStoreRequest extends FormRequest
             'turno_id'          => 'Turno',
             'RUC'               => 'N°Documento',
             'nro_doc_receptor'  => 'N°Documento',
+            'IdUsuarioExonera'  => 'Serv.Social',
         ];
         for ($i = 0; $i <= 11; $i++) {
             $attr['detalles.' . $i . '.Total'] = '';

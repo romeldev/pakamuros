@@ -4,12 +4,15 @@ namespace Modules\Facturacion\Models;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Diagnostico;
+use App\Traits\HasCompositePrimaryKey;
 
 class ServicioDespacho extends ModelSIGH {
 
+    use HasCompositePrimaryKey;
+    
     protected $table = 'FacturacionServicioDespacho';
 
-    protected $primaryKey = null;
+    protected $primaryKey = ['idOrden', 'IdProducto'];
 
     public $incrementing = false;
 
@@ -45,4 +48,7 @@ class ServicioDespacho extends ModelSIGH {
     {
         return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico')->withDefault();
     }
+
+
+    
 }

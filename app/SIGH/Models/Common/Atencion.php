@@ -295,7 +295,7 @@ class Atencion extends ModelSIGH
 
     public function cita()
     {
-        return $this->hasOne(Cita::class, 'IdAtencion', 'IdAtencion');
+        return $this->hasOne(Cita::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function atencionCe()

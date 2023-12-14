@@ -1,90 +1,60 @@
 <template>
-    <div>
-        <DialogPrinter ref="DialogPrinter" multiple/>
-    </div>
+    <v-card width="300" class="mx-auto mt-5" outlined>
+        <v-card-text>
+            <v-text-field dense outlined
+                label="IdProgramacion"
+                v-model="form.IdProgramacion"
+                hide-details="auto"
+                :error="form.errors.has('IdProgramacion')"
+                :error-messages="form.errors.get('IdProgramacion')"
+                append-icon="mdi-magnify"
+                @click:append="onSearch()"
+            ></v-text-field>
+
+        </v-card-text>
+
+
+        <AdmisionForm ref="AdmisionForm" />
+    </v-card>
 </template>
 
 <script>
-import DialogPrinter from '@moduleCommon/components/Dialog/DialogPrinter.vue'
+
+import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
+
 export default {
     components: {
-        DialogPrinter,
+        AdmisionForm
     },
 
     data() {
         return {
-            
+            form: new Form({
+                IdProgramacion: '31653',
+            })
         }
     },
 
     mounted() {
-
-        
-
-        const items = [
-            {
-                source: 'url',
-                content: 'http://sgh.test/common/receta-servs/74246/ticket',
-                printer: null,
-            },
-        ]
-        this.$refs.DialogPrinter.open(items)
+        this.$nextTick(() => {
+            this.onSearch()
+        })
     },
 
     methods: {
-        generateReport() {
-
-
-            if(this.validaGeneraHis()) {
-
+        onSearch() {
+            // const item = {
+            //     IdProgramacion: this.form.IdProgramacion,
+            //     HoraInicio: '08:00',
+            //     HoraFin: '08:15',
+            // }
+            // this.$refs.AdmisionForm.open({action: 'create', item })
+            const item = {
+                IdAtencion: 589917,
             }
-
-            const params = [
-                `IdMedico=${this.form.IdMedico}`,
-                `IdServicio=${this.form.IdServicio}`,
-                `BuscarPor=${this.form.BuscarPor}`,
-                `Fecha=${this.form.Fecha}`,
-                `Turno=${this.form.Turno}`,
-            ].join('&')
             
-            window.open(`/externa/atenciones/reporte/his?${params}`, '_blank')
-        },
-
-        validaGeneraHis() {
-            
-        },
-
-        onChangeBuscarPor() {
-            if(this.form.BuscarPor=='MesAtencion') {
-                if(this.form.Fecha==null) {
-                    this.form.Fecha = this.$moment().format('YYYY-MM')
-                }else {
-                    this.form.Fecha = this.$moment(this.form.Fecha).format('YYYY-MM')
-                }
-            }else {
-                if(this.form.Fecha==null) {
-                    this.form.Fecha = this.$moment().format('YYYY-MM-DD')
-                }else {
-                    this.form.Fecha = this.$moment(this.form.Fecha).format('YYYY-MM-DD')
-                }
-            }
-        },
-
-        async getMeta() {
-            try {
-                this.loadingMeta = true
-                const params = {
-                    service: 'getMetaReporteHis',
-                }
-                const {data} = await this.form.get('/externa/common', {params})
-                this.meta = data
-                this.loadedMeta = true
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingMeta = false
-            }
-        },
+            this.$refs.AdmisionForm.open({action: 'edit', item })
+        }
     }
 }
 </script>
