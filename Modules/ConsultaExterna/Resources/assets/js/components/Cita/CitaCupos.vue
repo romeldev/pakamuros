@@ -18,8 +18,11 @@
                         <v-col cols="12">
                             <v-menu offset-y>
                                 <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon class="ma-0" v-bind="attrs" v-on="on" color="primary" small>
-                                        <v-icon small>mdi-clock-time-three-outline</v-icon>
+                                    <v-btn small text class="ma-0 font-weight-medium font-custom control-label"
+                                        v-bind="attrs" v-on="on">
+                                        <div>{{ key + 1 }}</div>
+                                        <v-icon small color="primary">mdi-clock-time-three-outline</v-icon>
+                                        {{ `${item.HoraInicio} - ${item.HoraFin}` }}
                                     </v-btn>
                                 </template>
                                 <v-list dense class="py-0">
@@ -45,8 +48,6 @@
                                     </v-list-item>
                                 </v-list>
                             </v-menu>
-
-                            <span class="font-weight-medium">{{ `${item.HoraInicio} - ${item.HoraFin}` }}</span>
                         </v-col>
                         <v-col cols="12">
                             <span v-if="item.IdCita">
