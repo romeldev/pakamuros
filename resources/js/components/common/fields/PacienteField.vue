@@ -27,6 +27,8 @@ export default {
     },
     data: () => ({
         show: false,
+        searching: false,
+        searched: false,
     }),
     computed: {
         valueCmp: {
@@ -37,6 +39,13 @@ export default {
                 this.$emit("input", newValue);
             },
         },
+    },
+    watch: {
+        valueCmp(val, oldVal) {
+            if (val != oldVal) {
+                this.searched = false;
+            }
+        }
     },
     methods: {
         openEvent() {
@@ -49,19 +58,31 @@ export default {
         handleItem(data) {
             this.valueCmp = data.NroHistoriaClinica;
             this.$emit('handleItem', data)
-            this.$emit('change')
+            // this.$emit('change')
             this.show = false;
         },
         async search() {
+            if (this.searching || this.searched) return;
             if (this.valueCmp) {
-                let { data } = await axios.get('/common', {
-                    params: {
-                        service: 'getPacientesV2',
-                        hc: this.valueCmp,
+                this.searching = true;
+                try {
+                    let { data } = await axios.get('/common', {
+                        params: {
+                            service: 'getPacientesV2',
+                            hc: this.valueCmp,
+                        }
+                    });
+                    this.searched = true;
+                    if (data.data.length > 0) {
+                        this.handleItem(data.data[0])
+                    } else {
+                        this.$toast2('warning', 'Paciente no encontrado')
                     }
-                });
-                if (data.data.length > 0) {
-                    this.handleItem(data.data[0])
+                } catch (error) {
+                    console.error(error)
+                    this.$toast2('error', 'Error al buscar paciente')
+                } finally {
+                    this.searching = false;
                 }
             }
         }

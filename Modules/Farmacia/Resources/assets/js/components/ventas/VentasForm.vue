@@ -9,7 +9,7 @@
                 <RecetaField ref="recetaFieldRef" clearable :onlyVigente="false" v-model="form.IdReceta"
                     :background-color="form.IdAlmacen ? 'blue lighten-5' : null" :readonly="readonly"
                     :disabled="disabled.IdReceta" :loading="form.busy" @handleItem="handleReceta"
-                    @keydown:enter="$refs.recetaFieldRef.search()" @click:clear="clearReceta()">
+                    @keydown:enter="searchReceta()" @change="searchReceta()" @click:clear="clearReceta()">
                 </RecetaField>
             </div>
         </template>
@@ -85,7 +85,7 @@
                             <AtencionField ref="atencionFieldRef" clearable v-model="form.IdCuenta"
                                 apiUrl="/farmacia/common" @handleItem="handleAtencion" :disabled="disabled.IdCuenta"
                                 :loading="form.busy" :error="!isNull(atencionErrorMessages)"
-                                :errorMessages="atencionErrorMessages" @keydown:enter="searchCuenta()"
+                                :errorMessages="atencionErrorMessages" @keydown:enter="searchCuenta()" @change="searchCuenta()"
                                 @click:clear="clearCuenta()">
                             </AtencionField>
                         </v-col>
@@ -121,7 +121,7 @@
                         <v-col cols="2">
                             <PacienteField clearable returnObject ref="pacienteFieldRef" v-model="form.NroHistoriaClinica"
                                 :disabled="disabled.IdPaciente" :loading="form.busy" @keydown:enter="searchPaciente()"
-                                @handleItem="handlePaciente" @click:clear="clearPaciente()">
+                                @change="searchPaciente()" @handleItem="handlePaciente" @click:clear="clearPaciente()">
                             </PacienteField>
                         </v-col>
                         <v-col cols="3">
@@ -163,11 +163,16 @@
                                 <template #nro="{ index }">
                                     {{ index + 1 }}
                                 </template>
-                                <template #Cantidad="{ item, index }">
+                                <template #Nombre="{ item, index }">
+                                    <v-text-field dense hide-details="auto" class="rm-inputline" readonly
+                                        :error-messages="form.errors.get(`Detalles.${index}.Cantidad`)"
+                                        v-model="item.Nombre">
+                                    </v-text-field>
+                                </template>
+                                <template #Cantidad="{ item }">
                                     <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
                                         append-icon="" background-color="blue lighten-5" v-model="item.Cantidad"
-                                        @keyup="changeCantidad(item)" :readonly="readonly || disabled.Detalles"
-                                        :error-messages="form.errors.get(`Detalles.${index}.Cantidad`)">
+                                        @keyup="changeCantidad(item)" :readonly="readonly || disabled.Detalles">
                                     </v-text-field>
                                 </template>
                             </CSlimDataTable>
@@ -368,7 +373,7 @@ export default {
 
         },
         handleAtencion(item) {
-            this.form.IdCuenta = null;
+            // this.form.IdCuenta = null;
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', 'La cuenta no se encuentra ABIERTA')
                 return
@@ -377,7 +382,9 @@ export default {
             // this.form.TipoVenta = this.tiposFinanciamiento.find(x => x.IdTipoFinanciamiento == item.IdFormaPago)?.GeneraPago === 1 ? 'P' : 'D';
             this.form.TipoVenta = item.TipoVenta;
             if (!this.tieneCodigoPrestacionSIS(item)) return this.clearForm();
-            console.log(item.IdMedicoIngreso);
+            if (this.form.IdCuenta != item.IdCuentaAtencion) {
+                this.form.IdCuenta = item.IdCuentaAtencion;
+            }
             this.form.IdPrescriptor = item.IdMedicoIngreso;
             this.form.IdCuenta = item.IdCuentaAtencion;
             this.form.EstadoCuentaColor = item.EstadoCuentaColor;
@@ -429,12 +436,15 @@ export default {
             return state;
         },
         handleReceta(item) {
-            this.clearForm();
+            this.clearReceta();
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', `La receta tiene estado ${item.Estado}`)
                 return
             }
-            this.form.IdReceta = item.IdReceta;
+            console.log(item);
+            if (this.form.IdReceta != item.IdReceta) {
+                this.form.IdReceta = item.IdReceta;
+            }
             this.form.IdCuenta = item.IdCuenta;
             this.form.IdPaciente = item.Atencion?.IdPaciente;
             this.form.IdServicioPaciente = item.IdServicio;
@@ -493,7 +503,7 @@ export default {
         },
         clearReceta() {
             // this.clearForm();
-            this.form.IdReceta = null;
+            // this.form.IdReceta = null;
             this.form.IdCuenta = null;
             this.form.IdPaciente = null;
             this.form.IdServicioPaciente = null;
@@ -526,13 +536,20 @@ export default {
             this.form.IdPaciente = null;
             this.form.Paciente = null;
         },
-        searchCuenta() {
+        async searchCuenta() {
+            if (this.isNull(this.form.IdCuenta)) return;
             this.clearCuenta();
-            this.$refs.atencionFieldRef.search()
+            await this.$refs.atencionFieldRef.search()
         },
-        searchPaciente() {
+        async searchPaciente() {
+            if (this.isNull(this.form.NroHistoriaClinica)) return;
             this.clearPaciente();
-            this.$refs.pacienteFieldRef.search()
+            await this.$refs.pacienteFieldRef.search()
+        },
+        async searchReceta() {
+            if (this.isNull(this.form.IdReceta)) return;
+            this.clearReceta();
+            await this.$refs.recetaFieldRef.search()
         },
     },
 }

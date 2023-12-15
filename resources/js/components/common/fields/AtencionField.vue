@@ -29,6 +29,8 @@ export default {
     },
     data: () => ({
         show: false,
+        searching: false,
+        searched: false,
     }),
     computed: {
         valueCmp: {
@@ -39,6 +41,13 @@ export default {
                 this.$emit("input", newValue);
             },
         },
+    },
+    watch: {
+        valueCmp(val, oldVal) {
+            if (val != oldVal) {
+                this.searched = false;
+            }
+        }
     },
     methods: {
         openEvent() {
@@ -51,19 +60,31 @@ export default {
         handleItem(data) {
             this.valueCmp = data.IdCuentaAtencion;
             this.$emit('handleItem', data)
-            this.$emit('change')
+            // this.$emit('change')
             this.show = false;
         },
         async search() {
+            if (this.searched || this.searched) return;
             if (this.valueCmp) {
-                let { data } = await axios.get(this.apiUrl, {
-                    params: {
-                        service: 'getAtencionesV2',
-                        IdCuentaAtencion: this.valueCmp,
+                this.searching = true;
+                try {
+                    let { data } = await axios.get(this.apiUrl, {
+                        params: {
+                            service: 'getAtencionesV2',
+                            IdCuentaAtencion: this.valueCmp,
+                        }
+                    });
+                    this.searched = true;
+                    if (data.data.length > 0) {
+                        this.handleItem(data.data[0])
+                    } else {
+                        this.$toast2('warning', 'Atención no encontrada')
                     }
-                });
-                if (data.data.length > 0) {
-                    this.handleItem(data.data[0])
+                } catch (error) {
+                    console.error(error)
+                    this.$toast2('error', 'Error al buscar atención')
+                } finally {
+                    this.searching = false;
                 }
             }
         }
