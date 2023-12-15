@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
+use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use Modules\Facturacion\Models\EstadoFacturacion;
 use Modules\Facturacion\Models\OrdenServicio;
 use Modules\Facturacion\Models\OrdenServicioPago;
@@ -30,10 +31,55 @@ class Admision extends Atencion
             ]);
     }
 
+    public function deleteAdmision()
+    {
+        $ordenesServicio = OrdenServicio::where('IdCuentaAtencion', $this->IdCuentaAtencion)->get();
+
+        $serviciosFinanciadosDelete = null;
+        $serviciosPagoDelete = null;
+        $ordenesServicioPagoDelete = null;
+
+        // FINANCIADO
+        $serviciosFinanciadosDelete = ServicioFinanciamiento::whereIn('idOrden', $ordenesServicio->pluck('IdOrden'))->delete();
+
+        // CONTADO
+        $ordenServicioPago = OrdenServicioPago::whereIn('idOrden', $ordenesServicio->pluck('IdOrden'))->get();
+        if($ordenServicioPago->count()){
+            $serviciosPagoDelete = ServicioPago::whereIn('idOrdenPago', $ordenServicioPago->pluck('idOrdenPago'))->delete();
+            $ordenesServicioPagoDelete = OrdenServicioPago::whereIn('idOrdenPago', $ordenServicioPago->pluck('idOrdenPago'))->delete();
+        }
+
+        $serviciosDespachoDelete = ServicioDespacho::whereIn('idOrden', $ordenesServicio->pluck('IdOrden'))->delete();
+
+        $ordenesServicioDelete = OrdenServicio::whereIn('IdOrden', $ordenesServicio->pluck('IdOrden'))->delete();
+
+        $solicitudHistoriaDelete = SolicitudHistoria::where('IdAtencion', $this->IdAtencion)->delete();
+
+        $cuentaDelete = $this->Cuenta->delete();
+        $atencionDatosAdicionalesDelete = $this->DatosAdicionales->delete();
+        $atencionCeDelete = $this->AtencionCe->delete();
+        $citaDelete = $this->Cita->delete();
+
+        $atencionDelete = $this->delete();
+
+        // dd(compact([
+        //     'serviciosDespachoDelete',
+        //     'serviciosFinanciadosDelete',
+        //     'ordenesServicioPagoDelete',
+        //     'serviciosPagoDelete',
+        //     'ordenesServicioDelete',
+        //     'cuentaDelete',
+        //     'atencionDatosAdicionalesDelete',
+        //     'atencionCeDelete',
+        //     'solicitudHistoriaDelete',
+        //     'citaDelete',
+        //     'atencionDelete',
+        // ]));
+        return true;
+    }
+
     public function saveAdmision($request)
     {
-
-
         // 1. GUARDAR CUENTA
         $this->Cuenta->IdPaciente = $request->Paciente['IdPaciente'];
         $this->Cuenta->FechaApertura = $request->FechaIngreso;
@@ -102,8 +148,25 @@ class Admision extends Atencion
         $this->Cita->HoraSolicitud = now()->format('H:i');
         $this->Cita->EsCitaAdicional = $request->EsCitaAdicional?? false;
         $this->Cita->FechaReferencia = $request->FechaReferencia? Carbon::create($request->FechaReferencia)->format('d/m/Y'): null;
+        $this->Cita->EsCitaAdicional = $request->EsCitaAdicional?? false;
         $this->Cita->save();
         // dd('cita', $this->Cita->toArray());
+
+        // 5. GUARDAR SOLICITUD DE HISTORIA
+        if ($this->SolicitudHistoria->IdHistoriaSolicitada == null) {
+            $this->SolicitudHistoria->FechaHoraReg = now();
+            $this->SolicitudHistoria->FechaSolicitud = now()->format('Y-m-d');
+            $this->SolicitudHistoria->HoraSolicitud = now()->format('H:i');
+        }
+        $this->SolicitudHistoria->IdPaciente = $this->IdPaciente;
+        $this->SolicitudHistoria->FechaRequerida = $this->FechaIngreso->format('d-m-Y');
+        $this->SolicitudHistoria->HoraRequerida = $this->HoraIngreso;
+        $this->SolicitudHistoria->IdServicio = $this->IdServicioIngreso;
+        $this->SolicitudHistoria->IdEmpleadoSolicita = auth()->id();
+        $this->SolicitudHistoria->IdMotivo = 1;    // Atencion consultorios CE
+        $this->SolicitudHistoria->Observacion = "CITA CE: Ubicar historia clinica - Fecha: {$this->FechaIngreso->format('d/m/Y')} ({$this->Cita->HoraInicio} - {$this->Cita->HoraFin})";
+        $this->SolicitudHistoria->save();
+        // dd('SolicitudHistoria', $this->SolicitudHistoria->toArray());
 
         // 4. GUARDAR FACTURACION
         $this->saveFacturacion();
@@ -115,6 +178,7 @@ class Admision extends Atencion
     {
         // 4.1 GUARDAR ORDEN DE FACTURACION DE ADMISION DE CE
         $ordenServicio = $this->OrdenServicioAdmisionCe;
+        
         if($ordenServicio->IdOrden===null) {
             $ordenServicio->IdUsuario = auth()->id();
             $ordenServicio->IdUsuarioDespacho = auth()->id();
@@ -129,7 +193,25 @@ class Admision extends Atencion
         $ordenServicio->save();
         // dd('orderServicio', $ordenServicio->toArray());
 
-        // 4.2. GUARDAR SERVICIO DESPACHO
+        // // 4.2. GUARDAR SERVICIO DESPACHO
+        // $servicioDespacho = ServicioDespacho::find([$ordenServicio->IdOrden, $this->Cita->IdProducto])?? new ServicioDespacho([
+        //     'idOrden' => $ordenServicio->IdOrden,
+        //     'IdProducto' => $this->Cita->IdProducto,
+        // ]);
+
+        // $servicioDespacho->Cantidad = $Cantidad;
+        // $servicioDespacho->Precio = $precio->PrecioUnitario;
+        // $servicioDespacho->Total = $precio->PrecioUnitario * $Cantidad;
+        // $servicioDespacho->idReceta = null;
+        // $servicioDespacho->labConfHIS = '';
+        // $servicioDespacho->GrupoHIS = 0;
+        // $servicioDespacho->SubGrupoHIS = 0;
+        // $servicioDespacho->save();
+
+        // dd('servicioDespacho', $servicioDespacho->toArray());
+
+
+
         $servicioDespachoPaciente = null;
         $servicioDespacho = self::registrarDespacho($ordenServicio->IdOrden, $this->Cita->IdProducto);
         // dd('servicioDespacho', $servicioDespacho->toArray());

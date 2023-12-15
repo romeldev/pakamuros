@@ -4,12 +4,15 @@ namespace Modules\ConsultaExterna\Http\Requests;
 
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Maestra\OrigenAtencion;
+use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\ConsultaExterna\Models\Cita;
 use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\Facturacion\Models\TipoFinanciamiento as ModelsTipoFinanciamiento;
 
 class AdmisionRequest extends FormRequest
 {
+    public $admision;
     /**
      * Determina si el usuario tiene autorización
      * @return bool
@@ -25,6 +28,8 @@ class AdmisionRequest extends FormRequest
      */
     public function rules()
     {
+        $this->admision = $this->route('admision');
+
         $rules = [
             'IdProgramacion' => 'required',
             'IdTipoServicio' => 'required',
@@ -70,6 +75,18 @@ class AdmisionRequest extends FormRequest
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
 
+                // validar si se puede modificar debido al estado de facturacion
+                if( !$this->validarActualizarFacturacion($validator) ) return;
+
+                // validar el numero maximo de citas del paciente en el mes segun financiamiento
+                if( !$this->validarMaxCitasEnMes($validator) ) return;
+
+                // validar que el paciente no tenga mas de una cita en el dia para el mismo servicio
+                if( !$this->validarCitaUnicaEnElDia($validator) ) return;
+
+                // validar que la hora de inicio y fin no se crucen
+                if( !$this->validarHoraInicioFin($validator) ) return;
+
                 // Validar precio para el producto de admision
                 $producto = CatalogoServicio::find($this->IdProductoCita);
                 $tipoFinanciamiento = ModelsTipoFinanciamiento::find($this->IdTipoFinanciamiento);
@@ -81,5 +98,84 @@ class AdmisionRequest extends FormRequest
                 }
             });
         }
+    }
+
+    public function validarActualizarFacturacion($validator)
+    {
+        if($this->admision && $this->admision->Cuenta->IdEstado==1) {
+            $message = "La cuenta ya no esta aperturada";
+            $validator->errors()->add('IdCuenta', $message);
+        }
+
+        return true;
+    }
+
+    public function validarMaxCitasEnMes($validator)
+    {
+        if($this->IdTipoFinanciamiento == TipoFinanciamiento::SIS){
+            $fechaInicio = Carbon::parse($this->FechaIngreso);
+            $citas = Cita::whereYear('Fecha', '=', $fechaInicio->format('Y'))
+                ->whereMonth('Fecha', '=', $fechaInicio->format('m'))
+                ->where('IdServicio', $this->IdServicioIngreso)
+                ->where('IdPaciente', $this->Paciente['IdPaciente'])
+                ->when($this->admision && $this->admision->Cita->IdCita, function($query, $value) {
+                    return $query->where('IdCita', '<>', $value);
+                })
+                ->get();
+
+            if($citas->count()>5) {
+                $message = "El paciente ya tiene 5 citas en el mes";
+                $validator->errors()->add('Paciente.IdPaciente', $message);
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public function validarCitaUnicaEnElDia($validator)
+    {
+        $fechaIngreso = Carbon::parse($this->FechaIngreso);
+        $citas = Cita::whereDate('Fecha', $fechaIngreso->format('Y-m-d'))
+            ->where('IdServicio', $this->IdServicioIngreso)
+            ->where('IdPaciente', $this->Paciente['IdPaciente'])
+            ->when($this->admision && $this->admision->Cita->IdCita, function($query, $value) {
+                return $query->where('IdCita', '<>', $value);
+            })
+            ->get();
+
+        if($citas->count()>0) {
+            $message = "El paciente ya tiene una cita para el servicio en la fecha {$fechaIngreso->format('d/m/Y')}";
+            $validator->errors()->add('Paciente.IdPaciente', $message);
+            return false;
+        }
+        return true;
+    }
+
+    public function validarHoraInicioFin($validator)
+    {
+        $citas = Cita::whereDate('Fecha', $this->FechaIngreso)
+            ->where('IdServicio', $this->IdServicioIngreso)
+            ->where('IdMedico', $this->IdMedicoIngreso)
+            ->when($this->admision && $this->admision->Cita->IdCita, function($query, $value) {
+                return $query->where('IdCita', '<>', $value);
+            })
+            ->get();
+
+        $fechaInicio = Carbon::parse($this->FechaIngreso.' '.$this->HoraInicio);
+        $fechaFin = Carbon::parse($this->FechaIngreso.' '.$this->HoraFin);
+
+        $citasCruce = $citas->filter(function($cita) use ($fechaInicio, $fechaFin) {
+            $fechaInicioCita = $cita->FechaInicio;
+            $fechaFinCita = $cita->FechaFin;
+            return $fechaInicio->between($fechaInicioCita, $fechaFinCita->addMinutes(-1)) || $fechaFin->between($fechaInicioCita->addMinutes(1), $fechaFinCita);
+        });
+
+        if($citasCruce->count()>0) {
+            $nroCitas = $citasCruce->count();
+            $message = "La hora de inicio y/o fin se cruza con ({$nroCitas}) citas";
+            $validator->errors()->add('FechaIngreso', $message);
+            return false;
+        }
+        return true;
     }
 }
