@@ -57,8 +57,6 @@ class VentaStoreRequest extends FormRequest
 
         foreach ($this->Detalles as $key => $detalle) {
             $rules["Detalles.{$key}.IdProducto"] = 'required';
-            $rules["Detalles.{$key}.PrecioUnitario"] = 'required';
-            $rules["Detalles.{$key}.PrecioTotal"] = 'required';
             $rules["Detalles.{$key}.Cantidad"] = ['gt:0', 'required', 'numeric', new StockSuficienteRule($detalle['IdProducto'], $this->IdAlmacen)];
         }
 

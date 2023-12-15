@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Modules\Caja\Models\Documento;
 use Modules\Farmacia\Models\EstadoMovimiento;
 use Modules\Farmacia\Models\TipoDocumento;
+use Modules\Farmacia\Rules\ConsistenciaSISRule;
 
 class FarmMovimiento extends ModelSIGH
 {
@@ -109,6 +110,9 @@ class FarmMovimiento extends ModelSIGH
 
     public static function storeVentaDirecta($request): FarmMovimiento
     {
+        //validate IdCuenta
+        $validation = (new ConsistenciaSISRule($request->IdCuenta))->passes("ConsistenciaSIS",$request->IdCuenta);
+        DD($validation);
         $request->IdTipoConcepto = TipoFinanciamiento::find($request->IdTipoFinanciamiento)->idTipoConcepto;
         $request->IdAlmacenOrigen = $request->IdAlmacen;
         $request->IdAlmacenDestino = 0;

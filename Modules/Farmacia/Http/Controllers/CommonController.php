@@ -30,7 +30,7 @@ class CommonController extends Controller
     public function getMaestras(Request $request)
     {
         $meta = [];
-        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1],['idTipoLocales', 'F'],['idTipoSuministro', 1]])->DisplaySelect();
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'F'], ['idTipoSuministro', 1]])->DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::orderBy('Descripcion')->get();
         $meta['prescriptores'] = [];
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
@@ -43,7 +43,7 @@ class CommonController extends Controller
         return response()->json($meta, 200);
     }
 
-    private function getAtencionesV2(Request $request)
+    public function getAtencionesV2(Request $request)
     {
         $hideFutures = $request->hideFutures;
         $query = Atencion::with([
