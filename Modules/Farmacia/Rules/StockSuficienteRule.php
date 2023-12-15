@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Rules;
+namespace Modules\Farmacia\Rules;
 
 use Illuminate\Contracts\Validation\Rule;
 use Modules\Farmacia\Models\SaldoDetallado;
 
 class StockSuficienteRule implements Rule
 {
-    protected $VentaDetalles;
+    protected $IdProducto;
     protected $IdAlmacen;
     protected $message;
     /**
@@ -15,9 +15,9 @@ class StockSuficienteRule implements Rule
      *
      * @return void
      */
-    public function __construct(array $VentaDetalles, $IdAlmacen)
+    public function __construct(int $IdProducto,int $IdAlmacen)
     {
-        $this->VentaDetalles = $VentaDetalles;
+        $this->IdProducto = $IdProducto;
         $this->IdAlmacen = $IdAlmacen;
     }
 
@@ -30,17 +30,12 @@ class StockSuficienteRule implements Rule
      */
     public function passes($attribute, $value)
     {
-        $prodIds = array_column($this->VentaDetalles, 'IdProducto');
-        $allSaldos = SaldoDetallado::whereProductoIn($prodIds)->whereAlmacen($this->IdAlmacen)
-                ->WhereHasSaldo()->get();
-        foreach ($this->VentaDetalles as $detalle) {
-            //find saldos
-            $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
-            $saldos = $saldos->sum('Cantidad');
-            if ($saldos < $detalle['Cantidad']) {
-                $this->message = "Stock insuficiente, cant. actual: $saldos";
-                return false;
-            }
+        $allSaldos = SaldoDetallado::WhereProducto($this->IdProducto)->whereAlmacen($this->IdAlmacen)
+            ->WhereHasSaldo()->get();
+        $saldos = $allSaldos->sum('Cantidad');
+        if ($saldos < $value) {
+            $this->message = "Stock insuficiente, cant. actual: $saldos";
+            return false;
         }
         return true;
     }

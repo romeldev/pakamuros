@@ -83,9 +83,10 @@
                         </v-col>
                         <v-col cols="2">
                             <AtencionField ref="atencionFieldRef" clearable v-model="form.IdCuenta"
-                                @handleItem="handleAtencion" :disabled="disabled.IdCuenta" :loading="form.busy"
-                                :error="!isNull(atencionErrorMessages)" :errorMessages="atencionErrorMessages"
-                                @keydown:enter="$refs.atencionFieldRef.search()" @click:clear="clearAtencion()">
+                                apiUrl="/farmacia/common" @handleItem="handleAtencion" :disabled="disabled.IdCuenta"
+                                :loading="form.busy" :error="!isNull(atencionErrorMessages)"
+                                :errorMessages="atencionErrorMessages" @keydown:enter="searchCuenta()"
+                                @click:clear="clearCuenta()">
                             </AtencionField>
                         </v-col>
                         <v-col cols="7">
@@ -118,14 +119,15 @@
                         <v-col cols="3">
                         </v-col>
                         <v-col cols="2">
-                            <v-text-field label="N°HC" hide-details="auto" dense outlined readonly disabled
-                                v-model="form.NroHistoriaClinica" :loading="form.busy"
-                                :error-messages="form.errors.get('NroHistoriaClinica')">
-                            </v-text-field>
+                            <PacienteField clearable returnObject ref="pacienteFieldRef" v-model="form.NroHistoriaClinica"
+                                :disabled="disabled.IdPaciente" :loading="form.busy" @keydown:enter="searchPaciente()"
+                                @handleItem="handlePaciente" @click:clear="clearPaciente()">
+                            </PacienteField>
                         </v-col>
                         <v-col cols="3">
                             <v-text-field label="PACIENTE" hide-details="auto" dense outlined readonly disabled
-                                v-model="form.Paciente" :loading="form.busy" :error-messages="form.errors.get('Paciente')">
+                                v-model="form.Paciente" :loading="form.busy"
+                                :error-messages="form.errors.get('IdPaciente')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="4">
@@ -156,16 +158,17 @@
                                 @click:select="handleSelectPack" /> -->
                         </v-col>
                         <v-col cols="12">
-                            <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders" :readonly="readonly"
-                                :perPage="-1">
+                            <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
+                                :readonly="readonly || disabled.Detalles" :perPage="-1">
                                 <template #nro="{ index }">
                                     {{ index + 1 }}
                                 </template>
                                 <template #Cantidad="{ item, index }">
-                                    <v-text-field hide-details="auto" dense v-model="item.Cantidad" :readonly="readonly"
-                                        append-icon="" background-color="blue lighten-5" class="rm-inputline"
-                                        @keyup="changeCantidad(item)"
-                                        :error-messages="form.errors.get(`Detalles.${index}.Cantidad`)"></v-text-field>
+                                    <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
+                                        append-icon="" background-color="blue lighten-5" v-model="item.Cantidad"
+                                        @keyup="changeCantidad(item)" :readonly="readonly || disabled.Detalles"
+                                        :error-messages="form.errors.get(`Detalles.${index}.Cantidad`)">
+                                    </v-text-field>
                                 </template>
                             </CSlimDataTable>
                         </v-col>
@@ -273,6 +276,8 @@ export default {
                 IdCuenta: this.form.TipoVenta === 'N' || !this.isCreate || !this.isNull(this.form.IdPreVenta),
                 IAFANoCubre: this.form.TipoVenta !== 'D',
                 IdReceta: (this.form.TipoVenta !== 'D' && this.isNull(this.form.IdCuenta)) || this.isNull(this.form.IdAlmacen) || !this.isCreate,
+                IdPaciente: !this.isCreate || !(this.form.TipoVenta === 'N' && [6, 10].includes(this.form.IdTipoFinanciamiento)),
+                Detalles: !this.isCreate || this.isNotNull(this.form.IdReceta),
             }
         },
         atencionErrorMessages() {
@@ -369,8 +374,11 @@ export default {
                 return
             }
             //VERIFICA SI GENERA RECIBO PAGO
-            this.form.TipoVenta = this.tiposFinanciamiento.find(x => x.IdTipoFinanciamiento == item.IdFormaPago)?.GeneraPago === 1 ? 'P' : 'D';
+            // this.form.TipoVenta = this.tiposFinanciamiento.find(x => x.IdTipoFinanciamiento == item.IdFormaPago)?.GeneraPago === 1 ? 'P' : 'D';
+            this.form.TipoVenta = item.TipoVenta;
             if (!this.tieneCodigoPrestacionSIS(item)) return this.clearForm();
+            console.log(item.IdMedicoIngreso);
+            this.form.IdPrescriptor = item.IdMedicoIngreso;
             this.form.IdCuenta = item.IdCuentaAtencion;
             this.form.EstadoCuentaColor = item.EstadoCuentaColor;
             this.form.NroHistoriaClinica = item.Paciente.NroHistoriaClinica;
@@ -386,6 +394,12 @@ export default {
             atencionText += ` (${item.DatosActuales.TipoServicioAbreviatura}) (ESTADO:${item.EstadoCuenta})`;
             atencionText += ` (${item.DatosActuales.Servicio})`
             this.form.AtencionText = atencionText;
+        },
+        handlePaciente(item) {
+            console.log(item);
+            this.form.IdPaciente = item.IdPaciente;
+            this.form.NroHistoriaClinica = item.NroHistoriaClinica;
+            this.form.Paciente = item.ApellidosNombres;
         },
         tieneCodigoPrestacionSIS(atencion) {
             let IdSiaSis = atencion.IdSiaSis;
@@ -468,30 +482,58 @@ export default {
                     this.form.IdTipoFinanciamiento = 1;
                     break;
                 case 'D':
-
+                    this.clearCuenta();
                     break;
 
                 default:
+                    this.clearCuenta();
+                    this.form.IdCuenta = null;
                     break;
             }
         },
         clearReceta() {
-            this.clearForm();
+            // this.clearForm();
+            this.form.IdReceta = null;
+            this.form.IdCuenta = null;
+            this.form.IdPaciente = null;
+            this.form.IdServicioPaciente = null;
+            this.form.FechaHoraPrescribe = null;
+            this.form.IdTipoReceta = null;
+            this.form.IdPrescriptor = null;
+            this.form.Detalles = [];
+            this.clearCuenta();
         },
-        clearAtencion() {
-            this.clearForm();
+        clearCuenta() {
+            // this.clearForm();
             // this.form.IdCuenta = null;
-            // this.form.EstadoCuentaColor = null;
-            // this.form.NroHistoriaClinica = null;
-            // this.form.Paciente = null;
-            // this.form.IdFuenteFinanciamiento = null;
-            // this.form.IdTipoFinanciamiento = null;
-            // this.form.FuenteFinanciamiento = null;
-            // this.form.AtencionText = null;
-            // this.form.IdPrescriptor = null;
-            // this.form.FechaHoraPrescribe = null;
-            // this.form.Detalles = [];
-        }
+            this.form.IdPrescriptor = null;
+            this.form.EstadoCuentaColor = null;
+            this.form.NroHistoriaClinica = null;
+            this.form.IdPaciente = null;
+            this.form.Paciente = null;
+            this.form.IdFuenteFinanciamiento = null;
+            this.form.IdTipoFinanciamiento = null;
+            this.form.FuenteFinanciamiento = null;
+            this.form.IdDiagnostico = null;
+            this.form.IdServicioPaciente = null;
+            this.form.AtencionText = null;
+
+            this.form.Detalles = [];
+        },
+
+        clearPaciente() {
+            this.form.NroHistoriaClinica = null;
+            this.form.IdPaciente = null;
+            this.form.Paciente = null;
+        },
+        searchCuenta() {
+            this.clearCuenta();
+            this.$refs.atencionFieldRef.search()
+        },
+        searchPaciente() {
+            this.clearPaciente();
+            this.$refs.pacienteFieldRef.search()
+        },
     },
 }
 </script>

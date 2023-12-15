@@ -8,7 +8,7 @@
                 @click:clear="$emit('click:clear')">
             </v-text-field>
         </template>
-        <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem" returnObject>
+        <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem" :apiUrl="apiUrl" returnObject>
         </SearchAtencionV2>
     </v-menu>
 </template>
@@ -25,6 +25,7 @@ export default {
         error: { type: Boolean, default: false },
         errorMessages: { type: Array / String, default: () => Array() },
         enterEvent: { type: Function },
+        apiUrl: { type: String, default: "/common" },
     },
     data: () => ({
         show: false,
@@ -55,7 +56,7 @@ export default {
         },
         async search() {
             if (this.valueCmp) {
-                let { data } = await axios.get('/common', {
+                let { data } = await axios.get(this.apiUrl, {
                     params: {
                         service: 'getAtencionesV2',
                         IdCuentaAtencion: this.valueCmp,
