@@ -13,6 +13,11 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::middleware('auth:api')->get('/common', function (Request $request) {
-    return $request->user();
+// Route::middleware('auth:api')->get('/common', function (Request $request) {
+//     return $request->user();
+// });
+
+Route::prefix('common')->group(function () {
+    Route::post('/hl7', 'HL7Controller@store');
+    Route::post('/hl7/test', 'HL7Controller@test');
 });

@@ -17,6 +17,7 @@ use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\ConsultaExterna\Http\Resources\CitaProgramacionMedicaResource;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
 use Modules\ConsultaExterna\Models\Odonto\EtapaVida;
 use Modules\ConsultaExterna\Models\Odonto\NivelConsAzucar;
@@ -59,7 +60,7 @@ class CommonController extends Controller
             ->orderBy('Descripcion')
             ->displaySelect();
 
-        
+
 
         $data['servicios'] = Servicio::whereIn('IdTipoServicio', $IdsTiposServicios)
             ->orderBy('Nombre')
@@ -118,8 +119,8 @@ class CommonController extends Controller
                     'value' => $especialidad->IdEspecialidad,
                     'productos' => $productos,
                 ];
-            }); 
-        
+            });
+
         return response()->json(['data' => $data]);
     }
 
@@ -154,29 +155,49 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getProgramaciones($request)
+    public function getMetaCita($request)
     {
-        // $data = Especialidad::whereHas('Programaciones', function($query) use($request) {
-        //     $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
-        //     ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
-        // })->get(['IdEspecialidad', 'Nombre']);
 
         $programaciones = ProgramacionMedica::query()
             ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
             ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
             ->get();
 
-        $data['programaciones'] = $programaciones;
+        $data['especialidades'] = Especialidad::whereIn('IdEspecialidad', $programaciones->pluck('IdEspecialidad')->unique())
+        ->orderBy('Nombre', 'ASC')
+        ->get(['IdEspecialidad', 'Nombre']);
 
-        $data['especialidades'] = Especialidad::whereIn('IdEspecialidad', $programaciones->pluck('IdEspecialidad')->unique())->get(['IdEspecialidad', 'Nombre']);
-
-        $data['medicos'] = Medico::whereIn('IdMedico', $programaciones->pluck('IdMedico')->unique())->with('Empleado')->get()->transform(function($medico){
+        $data['medicos'] = Medico::whereIn('IdMedico', $programaciones->pluck('IdMedico')->unique())->with('Empleado')
+        ->get()
+        ->transform(function($medico){
             return [
                 'IdMedico' => $medico->IdMedico,
                 'IdEmpleado' => $medico->IdEmpleado,
                 'ApellidosNombres' => $medico->Empleado->ApellidosNombres,
+                // 'IdServicios' => $medico->servicios->pluck('IdServicio')->unique(),
+                'IdEspecialidades' => $medico->especialidades->pluck('IdEspecialidad')->unique(),
             ];
         });
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function getProgramaciones($request)
+    {
+        // $data = Especialidad::whereHas('Programaciones', function($query) use($request) {
+        //     $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
+        //     ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
+        // })->get(['IdEspecialidad', 'Nombre']);
+        //mmemory limit
+        ini_set('memory_limit', '-1');
+
+        $programaciones = ProgramacionMedica::query()
+            ->where('IdEspecialidad', $request->IdEspecialidad)
+            ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
+            ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
+            ->get();
+
+        $data['programaciones'] = CitaProgramacionMedicaResource::collection($programaciones);
 
         return response()->json(['data' => $data]);
     }

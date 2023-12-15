@@ -5,6 +5,12 @@ export default {
     items: [
         {
             icon: "mdi-clipboard-account-outline",
+            title: "Citas",
+            to: {name: "externa.citas"},
+            clave: "AdmisionCE",
+        },
+        {
+            icon: "mdi-clipboard-account-outline",
             title: "Atenciones",
             to: {name: "externa.atenciones"},
             clave: "AtencionesCE",
@@ -13,7 +19,7 @@ export default {
             icon: "mdi-tooth-outline",
             title: "Odontología",
             to: {name: "ce.odonto"},
-            clave: "Odontologia",
+            clave: "AtencionesCE",
         },
         {
             icon: "mdi-heart-pulse",

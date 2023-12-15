@@ -15,10 +15,12 @@
                 </thead>
                 <tbody>
                     <tr v-for="semana in calendar" :key="semana.numero">
-                        <td v-for="dia in semana.dias" :key="`${semana.numero}-${dia.numero}`" height="48" class="text-center">
+                        <td v-for="dia in semana.dias" :key="`${semana.numero}-${dia.numero}`" height="48"
+                            class="text-center">
 
-                            <v-card tile v-if="dia.fecha!=null" height="100%" @click="onClick(dia)">
-                                {{  dia.fecha.split('-')[2] }}
+                            <v-card tile v-if="dia.fecha != null" height="100%" @click="onClick(dia)"
+                                :color="value == dia.fecha ? 'primary lighten-3' : null">
+                                <strong>{{ dia.fecha.split('-')[2] }}</strong>
                                 <br>
                                 <v-icon color="blue" v-if="dia.programacion">
                                     mdi-clock-time-four-outline
@@ -46,10 +48,12 @@ export default {
             type: Array,
             default: () => []
         },
+        value: { type: String }
     },
 
     data() {
         return {
+            selected: null,
             calendar: []
         }
     },
@@ -78,12 +82,16 @@ export default {
     methods: {
 
         calendarItem(semana, dia) {
-            return this.calendar.find(x => x.dia==dia && x.semana==semana)
+            return this.calendar.find(x => x.dia == dia && x.semana == semana)
         },
 
         onClick(data) {
-            console.log(data)
-            this.$emit('click', data)
+            if (data.fecha === this.value) {
+                this.$emit('input', null)
+            } else {
+                this.$emit('input', data.fecha)
+            }
+            this.$emit('change', data)
         },
 
         getNumeroDia(value) {
@@ -94,7 +102,7 @@ export default {
             // 4: Jueves
             // 5: Viernes
             // 6: Sabado
-            if(value==0) return 7
+            if (value == 0) return 7
             return value
         },
 
@@ -124,16 +132,16 @@ export default {
 
             this.calendar.forEach(semana => {
                 semana.dias.forEach(dia => {
-                    if(semana.numero==1 && dia.numero<diaInicial) {
+                    if (semana.numero == 1 && dia.numero < diaInicial) {
                         dia.fecha = null
                         dia.eventos = []
                         return
-                    }else {
-                        if(dayCounter>momentPeriodo.daysInMonth()) {
+                    } else {
+                        if (dayCounter > momentPeriodo.daysInMonth()) {
                             dia.fecha = null
                             dia.eventos = []
                             return
-                        }else {
+                        } else {
                             dia.fecha = this.$moment(`${this.periodo}-${dayCounter}`, 'YYYY-MM-DD').format('YYYY-MM-DD')
                             dayCounter++
                         }
@@ -147,6 +155,4 @@ export default {
 }
 </script>
 
-<style>
-
-</style>
+<style></style>
