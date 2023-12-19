@@ -432,6 +432,11 @@ class Atencion extends ModelSIGH
         return $this->hasOne(SolicitudHistoria::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    public function solicitudesHistoria()
+    {
+        return $this->hasMany(SolicitudHistoria::class, 'IdAtencion', 'IdAtencion');
+    }
+
     public function atencionEmergencia(): HasOne
     {
         return $this->hasOne(AtencionEmergencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -480,7 +485,7 @@ class Atencion extends ModelSIGH
         return $this->hasOne(FactOrdenServicio::class, ['IdPaciente', 'IdCuentaAtencion'], ['IdPaciente', 'IdCuentaAtencion']);
     }
 
-    public function ordenesServicios()
+    public function ordenesServicio()
     {
         return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }

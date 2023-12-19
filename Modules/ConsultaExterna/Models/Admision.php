@@ -8,6 +8,7 @@ use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
+use Modules\Facturacion\Models\CatalogoServicioHosp;
 use Modules\Facturacion\Models\EstadoFacturacion;
 use Modules\Facturacion\Models\OrdenServicio;
 use Modules\Facturacion\Models\OrdenServicioPago;
@@ -18,9 +19,11 @@ use Modules\Facturacion\Models\ServicioPago;
 
 class Admision extends Atencion
 {
-    protected $beforeIdProductoCita = null;
-
     protected $beforeIdTipoFinanciamiento = null;
+
+    // protected $beforeIdProductoConsulta = null;
+
+    protected $createAction = false;
 
     public function ordenServicioAdmisionCe()
     {
@@ -31,56 +34,92 @@ class Admision extends Atencion
             ]);
     }
 
+
+    public function ordenesServicio()
+    {
+        return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    
+
     public function deleteAdmision()
     {
-        $ordenesServicio = OrdenServicio::where('IdCuentaAtencion', $this->IdCuentaAtencion)->get();
+        $generaPago = $this->TipoFinanciamiento->GeneraPago == 1;
 
-        $serviciosFinanciadosDelete = null;
-        $serviciosPagoDelete = null;
-        $ordenesServicioPagoDelete = null;
+        $ordenServicio = $this->ordenServicioAdmisionCe;
 
-        // FINANCIADO
-        $serviciosFinanciadosDelete = ServicioFinanciamiento::whereIn('idOrden', $ordenesServicio->pluck('IdOrden'))->delete();
+        if($generaPago){
+            // 1. eliminar despachos
+            $x = $ordenServicio->serviciosDespacho()->delete();
 
-        // CONTADO
-        $ordenServicioPago = OrdenServicioPago::whereIn('idOrden', $ordenesServicio->pluck('IdOrden'))->get();
-        if($ordenServicioPago->count()){
-            $serviciosPagoDelete = ServicioPago::whereIn('idOrdenPago', $ordenServicioPago->pluck('idOrdenPago'))->delete();
-            $ordenesServicioPagoDelete = OrdenServicioPago::whereIn('idOrdenPago', $ordenServicioPago->pluck('idOrdenPago'))->delete();
+            // 1.2. eliminar ordenes servicio pago
+            foreach($ordenServicio->ordenesServicioPago as $ordenServicioPago)
+            {
+                $ordenServicioPago->serviciosPago()->delete();
+                $ordenServicioPago->delete();
+            }
+        }else {
+            // 1.  eliminar despachos
+            foreach($ordenServicio->serviciosDespacho as $servicioDespacho)
+            {
+                $servicioDespacho->serviciosFinanciamiento()->delete();
+                $servicioDespacho->delete();
+            }
         }
 
-        $serviciosDespachoDelete = ServicioDespacho::whereIn('idOrden', $ordenesServicio->pluck('IdOrden'))->delete();
+        // 3. elimina la orden de servicio
+        $x = $this->ordenesServicio()->delete();
 
-        $ordenesServicioDelete = OrdenServicio::whereIn('IdOrden', $ordenesServicio->pluck('IdOrden'))->delete();
+        // 4. elmina la cuenta
+        $this->cuenta()->delete();
 
-        $solicitudHistoriaDelete = SolicitudHistoria::where('IdAtencion', $this->IdAtencion)->delete();
+        // 5. elimina atencion datos adicionales
+        $this->datosAdicionales()->delete();
 
-        $cuentaDelete = $this->Cuenta->delete();
-        $atencionDatosAdicionalesDelete = $this->DatosAdicionales->delete();
-        $atencionCeDelete = $this->AtencionCe->delete();
-        $citaDelete = $this->Cita->delete();
+        // 6. eliminar atencion ce
+        $this->atencionCe()->delete();
 
-        $atencionDelete = $this->delete();
+        // 7. eliminar solicitud de historia
+        $this->solicitudesHistoria()->delete();
 
-        // dd(compact([
-        //     'serviciosDespachoDelete',
-        //     'serviciosFinanciadosDelete',
-        //     'ordenesServicioPagoDelete',
-        //     'serviciosPagoDelete',
-        //     'ordenesServicioDelete',
-        //     'cuentaDelete',
-        //     'atencionDatosAdicionalesDelete',
-        //     'atencionCeDelete',
-        //     'solicitudHistoriaDelete',
-        //     'citaDelete',
-        //     'atencionDelete',
-        // ]));
+        // 8. eliminar citas
+        $this->cita()->delete();
+
+        // 9. eliminar atencion
+        $this->delete();
+
         return true;
     }
 
     public function saveAdmision($request)
     {
-        // 1. GUARDAR CUENTA
+        $this->createAction = $this->IdAtencion===null;
+        $this->beforeIdTipoFinanciamiento = $this->IdTipoFinanciamiento;
+
+        // 1. guardar cuenta
+        $this->saveCuenta($request);
+        
+        // 2. guardar atencion
+        $this->saveAtencion($request);
+
+        // 3 Datos adicionales
+        $this->saveDatosAdicionales($request);
+
+        // 4. guardar cita
+        $this->saveCita($request);
+
+        // 5. guardar solicitud historia
+        $this->saveSolicitudHistoria2($request);
+
+        // 4. guardar facturacion
+        $this->saveOrdenServicio();
+        
+        return $this;
+    }
+
+
+    public function saveCuenta($request)
+    {
         $this->Cuenta->IdPaciente = $request->Paciente['IdPaciente'];
         $this->Cuenta->FechaApertura = $request->FechaIngreso;
         $this->Cuenta->HoraApertura = $request->HoraInicio;
@@ -93,11 +132,11 @@ class Admision extends Atencion
             $this->Cuenta->FechaModificacion = now();
         }
         $this->Cuenta->save();
-        // dd('cuenta', $this->Cuenta->toArray());
+        // dd('cuenta', $this->toArray());
+    }
 
-        // 2. GUARDAR ATENCION
-        $this->beforeIdTipoFinanciamiento = $this->IdTipoFinanciamiento;
-
+    public function saveAtencion($request)
+    {
         $this->IdCuentaAtencion = $this->Cuenta->IdCuentaAtencion;
         $this->IdPaciente = $request->Paciente['IdPaciente'];
         $this->Edad = $request->Edad;
@@ -116,8 +155,10 @@ class Admision extends Atencion
         $this->idEstadoAtencion = $request->IdEstadoAtencion;
         $this->save();
         // dd('atencion', $this->toArray());
+    }
 
-        // 2.1 Datos adicionales
+    public function saveDatosAdicionales($request)
+    {
         $this->DatosAdicionales->IdTipoReferenciaOrigen = $request->IdTipoReferenciaOrigen;
         if($request->IdTipoReferenciaOrigen) {
             $this->DatosAdicionales->IdEstablecimientoOrigen = $request->IdTipoReferenciaOrigen==TipoReferencia::MINSA? $request->IdEstablecimientoOrigen: null;
@@ -128,11 +169,11 @@ class Admision extends Atencion
         $this->DatosAdicionales->IdSiaSis = $request['Filiacion.IdSiaSis']?? null;
         $this->DatosAdicionales->SisCodigo = $this->DatosAdicionales->SisFiliacion->Codigo;
         $this->DatosAdicionales->save();
-        // dd('datosAdicionales', $this->DatosAdicionales->toArray());
+        // dd('DatosAdicionales', $this->DatosAdicionales->toArray());
+    }
 
-        // 3. GUARDAR CITA
-        $this->beforeIdProductoCita = $this->Cita->IdProducto; // handle later
-
+    public function saveCita($request)
+    {
         $this->Cita->Fecha = $request->FechaIngreso;
         $this->Cita->HoraInicio = $request->HoraInicio;
         $this->Cita->HoraFin = $request->HoraFin;
@@ -151,8 +192,10 @@ class Admision extends Atencion
         $this->Cita->EsCitaAdicional = $request->EsCitaAdicional?? false;
         $this->Cita->save();
         // dd('cita', $this->Cita->toArray());
+    }
 
-        // 5. GUARDAR SOLICITUD DE HISTORIA
+    public function saveSolicitudHistoria2($request)
+    {
         if ($this->SolicitudHistoria->IdHistoriaSolicitada == null) {
             $this->SolicitudHistoria->FechaHoraReg = now();
             $this->SolicitudHistoria->FechaSolicitud = now()->format('Y-m-d');
@@ -166,19 +209,38 @@ class Admision extends Atencion
         $this->SolicitudHistoria->IdMotivo = 1;    // Atencion consultorios CE
         $this->SolicitudHistoria->Observacion = "CITA CE: Ubicar historia clinica - Fecha: {$this->FechaIngreso->format('d/m/Y')} ({$this->Cita->HoraInicio} - {$this->Cita->HoraFin})";
         $this->SolicitudHistoria->save();
-        // dd('SolicitudHistoria', $this->SolicitudHistoria->toArray());
-
-        // 4. GUARDAR FACTURACION
-        $this->saveFacturacion();
-        
-        return $this;
+        // dd('solicitudHistoria', $this->SolicitudHistoria->toArray());
     }
 
-    public function saveFacturacion()
+    public function saveOrdenServicio()
     {
-        // 4.1 GUARDAR ORDEN DE FACTURACION DE ADMISION DE CE
+        $generaPago = $this->TipoFinanciamiento->GeneraPago == 1;
+
+        $esPacienteNuevo = Atencion::where('IdPaciente', $this->IdPaciente)->where('IdEstadoAtencion', '<>', 0)->where('IdAtencion', '<>', $this->IdAtencion)->count()===0;
+        // TODO: simular que siempre es un paciente nuevo
+        $esPacienteNuevo = true;
+
+        $IdProductoConsulta = $this->Cita->IdProducto;
+        $PrecioConsulta = CatalogoServicioHosp::where('IdProducto', $IdProductoConsulta)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
+        $productos[] = [
+            'IdProducto' => $IdProductoConsulta,
+            'Precio' => $PrecioConsulta,
+            'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+            'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+        ];
+
+        if($esPacienteNuevo) {
+            $IdProductoFolder = Parametro::find(17)->ValorInt; // Producto apertura de historia
+            $PrecioFolder = CatalogoServicioHosp::where('IdProducto', $IdProductoFolder)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
+            $productos[] = [
+                'IdProducto' => $IdProductoFolder,
+                'Precio' => $PrecioFolder,
+                'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+                'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+            ];
+        }
+
         $ordenServicio = $this->OrdenServicioAdmisionCe;
-        
         if($ordenServicio->IdOrden===null) {
             $ordenServicio->IdUsuario = auth()->id();
             $ordenServicio->IdUsuarioDespacho = auth()->id();
@@ -191,155 +253,122 @@ class Admision extends Atencion
         $ordenServicio->idTipoFinanciamiento = $this->IdTipoFinanciamiento;
         $ordenServicio->idFuenteFinanciamiento = $this->idFuenteFinanciamiento;
         $ordenServicio->save();
-        // dd('orderServicio', $ordenServicio->toArray());
 
-        // // 4.2. GUARDAR SERVICIO DESPACHO
-        // $servicioDespacho = ServicioDespacho::find([$ordenServicio->IdOrden, $this->Cita->IdProducto])?? new ServicioDespacho([
-        //     'idOrden' => $ordenServicio->IdOrden,
-        //     'IdProducto' => $this->Cita->IdProducto,
-        // ]);
-
-        // $servicioDespacho->Cantidad = $Cantidad;
-        // $servicioDespacho->Precio = $precio->PrecioUnitario;
-        // $servicioDespacho->Total = $precio->PrecioUnitario * $Cantidad;
-        // $servicioDespacho->idReceta = null;
-        // $servicioDespacho->labConfHIS = '';
-        // $servicioDespacho->GrupoHIS = 0;
-        // $servicioDespacho->SubGrupoHIS = 0;
-        // $servicioDespacho->save();
-
-        // dd('servicioDespacho', $servicioDespacho->toArray());
-
-
-
-        $servicioDespachoPaciente = null;
-        $servicioDespacho = self::registrarDespacho($ordenServicio->IdOrden, $this->Cita->IdProducto);
-        // dd('servicioDespacho', $servicioDespacho->toArray());
-
-        $esPacienteNuevo = Atencion::where('IdPaciente', $this->IdPaciente)->where('IdEstadoAtencion', '<>', 0)->where('IdAtencion', '<>', $this->IdAtencion)->count()!==0;
-
-        if($esPacienteNuevo) {
-            $servicioDespachoPaciente = self::registrarDespacho($ordenServicio->IdOrden, Parametro::find(17)->ValorInt);
-            // dd('servicioDespachoPaciente', $servicioDespachoPaciente->toArray());
-        }
-
-        // dd($servicioDespacho->toArray(), $servicioDespachoPaciente? $servicioDespachoPaciente->toArray(): null);
 
         if($this->beforeIdTipoFinanciamiento!==null && $this->beforeIdTipoFinanciamiento!==$this->IdTipoFinanciamiento) {
-            
-            $d1 = ServicioPago::whereHas('OrdenServicioPago', function($query) use($ordenServicio) {
-                $query->where('idOrden', $ordenServicio->IdOrden);
-            })->delete();
-            $d2 = OrdenServicioPago::where('idOrden', $ordenServicio->IdOrden)->delete();
-            $d3 = ServicioFinanciamiento::where('idOrden', $ordenServicio->IdOrden)->delete();
-            // dd('cambio el financiamiento', $d1, $d2, $d3);
+            dd('ha cambiado de financiamiento');
         }
 
+        if($generaPago) {
+            // Se crea un solo despacho para todos los productos
+            $servicioDespacho = ServicioDespacho::firstWhere([
+                'idOrden' => $ordenServicio->IdOrden,
+                'IdProducto' => $IdProductoConsulta,
+            ])?? ServicioDespacho::create([
+                'idOrden' => $ordenServicio->IdOrden,
+                'IdProducto' => $IdProductoConsulta,
+                'Cantidad' => 1,
+                'Precio' => $PrecioConsulta,
+                'Total' => $PrecioConsulta,
+            ]);
 
-        $generaPago = $this->TipoFinanciamiento->GeneraPago == 1;
-        if($generaPago===true) {
-            $servicioPago = self::registrarPago($ordenServicio->IdOrden, $this->Cita->IdProducto);
-            if($esPacienteNuevo) {
-                $servicioPagoPaciente = self::registrarPago($ordenServicio->IdOrden, Parametro::find(17)->ValorInt);
+            // Cabecera de la orden de pago
+            $ordenPago = OrdenServicioPago::firstWhere([
+                'idOrden' => $ordenServicio->IdOrden,
+            ])?? OrdenServicioPago::create([
+                'idOrden' => $ordenServicio->IdOrden,
+                'FechaCreacion' => now(),
+                'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,   //'Registrado
+                'IdUsuario' => auth()->id(),
+                'ImporteExonerado' => 0,
+            ]);
+
+            foreach($productos as $key => $producto)
+            {
+                ServicioPago::firstWhere([
+                    'idOrdenPago' => $ordenPago->idOrdenPago,
+                    'idProducto' => $producto['IdProducto'],
+                ])?? ServicioPago::create([
+                    'idOrdenPago' => $ordenPago->idOrdenPago,
+                    'idProducto' => $producto['IdProducto'],
+                    'Cantidad' => 1,
+                    'Precio' => $producto['Precio'],
+                    'Total' => $producto['Precio'],
+                ]);
             }
-            // dd('pagos contado:', $servicioPago->toArray(), $servicioPagoPaciente? $servicioPagoPaciente->toArray(): null);
+            // dd('ordenPago', $ordenPago->serviciosPago->toArray());
         }else {
-            $servicioFinanciamiento = self::registrarFinanciamiento($ordenServicio->IdOrden, $this->Cita->IdProducto);
-            if($esPacienteNuevo) {
-                $servicioFinanciamientoPaciente = self::registrarFinanciamiento($ordenServicio->IdOrden, Parametro::find(17)->ValorInt);
-                // dd('servicioDespachoPaciente', $servicioDespachoPaciente->toArray());
+            // se crean despachos por cada producto
+            foreach($productos as $key => $producto)
+            {
+                $despacho = ServicioDespacho::updateOrCreate([
+                    'idOrden' => $ordenServicio->IdOrden,
+                    'IdProducto' => $producto['IdProducto'],
+                ], [
+                    'Cantidad' => 1,
+                    'Precio' => $producto['Precio'],
+                    'Total' => $producto['Precio'],
+                ]);
+
+                ServicioFinanciamiento::firstWhere([
+                    'idOrden' => $despacho->idOrden,
+                    'idProducto' => $despacho->IdProducto,
+                    'IdTipoFinanciamiento' => $producto['IdTipoFinanciamiento'],
+                ])?? ServicioFinanciamiento::create([
+                    'idOrden' => $despacho->idOrden,
+                    'idProducto' => $despacho->IdProducto,
+                    'IdTipoFinanciamiento' => $producto['IdTipoFinanciamiento'],
+                    'idFuenteFinanciamiento' => $producto['IdFuenteFinanciamiento'],
+                    'CantidadFinanciada' => $despacho->Cantidad,
+                    'PrecioFinanciado' => $despacho->Precio,
+                    'TotalFinanciado' => $despacho->Total,
+                    'FechaAutoriza' => now(),
+                    'IdUsuarioAutoriza' => auth()->id(),
+                    'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
+                ]);
             }
-            // dd('pagos financiados', $servicioFinanciamiento->toArray(), $servicioFinanciamientoPaciente? $servicioFinanciamientoPaciente->toArray(): null);
+        }
+
+        // $admision = $this->load([
+        //     'cuenta',
+        //     'datosAdicionales',
+        //     'cita',
+        //     'solicitudHistoria',
+        //     'ordenesServicio.serviciosDespacho.serviciosFinanciamiento',
+        //     'ordenesServicio.ordenesServicioPago.serviciosPago',
+        // ]);
+        // dd('admision', $admision->toArray());
+    }
+
+    public function saveDespachoFinanciado($IdOrden, $productos)
+    {
+        foreach($productos as $key => $producto)
+        {
+            $despacho = ServicioDespacho::updateOrCreate([
+                'idOrden' => $IdOrden,
+                'IdProducto' => $producto['IdProducto'],
+            ], [
+                'Cantidad' => 1,
+                'Precio' => $producto['Precio'],
+                'Total' => $producto['Precio'],
+            ]);
+
+            $financiamiento = ServicioFinanciamiento::firstWhere([
+                'idOrden' => $despacho->idOrden,
+                'idProducto' => $despacho->IdProducto,
+                'IdTipoFinanciamiento' => $producto['IdTipoFinanciamiento'],
+            ])?? ServicioFinanciamiento::create([
+                'idOrden' => $despacho->idOrden,
+                'idProducto' => $despacho->IdProducto,
+                'IdTipoFinanciamiento' => $producto['IdTipoFinanciamiento'],
+                'idFuenteFinanciamiento' => $producto['IdFuenteFinanciamiento'],
+                'CantidadFinanciada' => $despacho->Cantidad,
+                'PrecioFinanciado' => $despacho->Precio,
+                'TotalFinanciado' => $despacho->Total,
+                'FechaAutoriza' => now(),
+                'IdUsuarioAutoriza' => auth()->id(),
+                'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
+            ]);
         }
     }
-
-    public static function registrarPago($IdOrden, $IdProducto, $Cantidad=1): ServicioPago
-    {
-        $orden = OrdenServicio::find($IdOrden);
-
-        $producto = CatalogoServicio::find($IdProducto);
-
-        $precio = $producto->Precios()->where('IdTipoFinanciamiento', $orden->idTipoFinanciamiento)->first();
-
-        $ordenServicioPago = OrdenServicioPago::firstWhere([
-            'idOrden' => $orden->IdOrden
-        ])?? new OrdenServicioPago([
-            'idOrden' => $orden->IdOrden,
-            'FechaCreacion' => $orden->FechaCreacion,
-        ]);
-
-        $ordenServicioPago->IdEstadoFacturacion = EstadoFacturacion::ATENDIDO;   //'Registrado
-        $ordenServicioPago->IdUsuario = auth()->id();
-        $ordenServicioPago->ImporteExonerado = 0;
-        $ordenServicioPago->save();
-        // dd('ordenServicioPago', $ordenServicioPago->toArray());
-
-        // '***********Contado ***********
-        $servicioPago = ServicioPago::updateOrCreate([
-            'idOrdenPago' => $ordenServicioPago->idOrdenPago,
-            'idProducto' => $producto->IdProducto,
-        ], [
-            'Cantidad' => $Cantidad,
-            'Precio' => $precio->PrecioUnitario,
-            'Total' => $precio->PrecioUnitario * $Cantidad,
-        ]);
-
-        return $servicioPago;
-    }
-
-    public static function registrarFinanciamiento($IdOrden, $IdProducto, $Cantidad=1) :ServicioFinanciamiento
-    {
-        $orden = OrdenServicio::find($IdOrden);
-
-        $producto = CatalogoServicio::find($IdProducto);
-
-        $precio = $producto->Precios()->where('IdTipoFinanciamiento', $orden->idTipoFinanciamiento)->first();
-
-        $servicioFinanciamiento = ServicioFinanciamiento::firstWhere([
-            'idOrden' => $orden->IdOrden,
-            'idProducto' => $producto->IdProducto,
-        ])?? new ServicioFinanciamiento([
-            'idOrden' => $orden->IdOrden,
-            'idProducto' => $producto->IdProducto,
-        ]);
-
-        $servicioFinanciamiento->idFuenteFinanciamiento = $orden->idFuenteFinanciamiento;
-        $servicioFinanciamiento->IdTipoFinanciamiento = $orden->idTipoFinanciamiento;
-        $servicioFinanciamiento->CantidadFinanciada = $Cantidad;
-        $servicioFinanciamiento->FechaAutoriza = now();
-        $servicioFinanciamiento->IdUsuarioAutoriza = auth()->id();
-        $servicioFinanciamiento->PrecioFinanciado = $precio->PrecioUnitario;
-        $servicioFinanciamiento->TotalFinanciado = $precio->PrecioUnitario * $Cantidad;
-        $servicioFinanciamiento->idEstadoFacturacion = EstadoFacturacion::ATENDIDO;
-        $servicioFinanciamiento->save();
-
-        return $servicioFinanciamiento;
-    }
-
-    public static function registrarDespacho($IdOrden, $IdProducto, $Cantidad=1) :ServicioDespacho
-    {
-        $orden = OrdenServicio::find($IdOrden);
-
-        $producto = CatalogoServicio::find($IdProducto);
-        
-        $precio = $producto->Precios()->where('IdTipoFinanciamiento', $orden->idTipoFinanciamiento)->first();
-
-        // $despacho = ServicioDespacho::find(['idOrden' => $IdOrden, 'IdProducto' => $IdProducto]);
-        $despacho = ServicioDespacho::find([$IdOrden, $IdProducto])?? new ServicioDespacho([
-            'idOrden' => $orden->IdOrden,
-            'IdProducto' => $producto->IdProducto,
-        ]);
-
-        $despacho->Cantidad = $Cantidad;
-        $despacho->Precio = $precio->PrecioUnitario;
-        $despacho->Total = $precio->PrecioUnitario * $Cantidad;
-        $despacho->idReceta = null;
-        $despacho->labConfHIS = '';
-        $despacho->GrupoHIS = 0;
-        $despacho->SubGrupoHIS = 0;
-        $despacho->save();
-
-        return $despacho;
-    }
-
 }

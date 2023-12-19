@@ -5,10 +5,11 @@ namespace Modules\Facturacion\Models;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Diagnostico;
 use App\Traits\HasCompositePrimaryKey;
+use Awobaz\Compoships\Compoships;
 
 class ServicioDespacho extends ModelSIGH {
 
-    use HasCompositePrimaryKey;
+    use HasCompositePrimaryKey, Compoships;
     
     protected $table = 'FacturacionServicioDespacho';
 
@@ -49,6 +50,13 @@ class ServicioDespacho extends ModelSIGH {
         return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico')->withDefault();
     }
 
+    public function serviciosFinanciamiento()
+    {
+        return $this->hasMany(ServicioFinanciamiento::class, ['idOrden', 'idProducto'], ['idOrden', 'IdProducto']);
+    }
 
-    
+    public function ordenesServicioPago()
+    {
+        return $this->hasMany(OrdenServicioPago::class, 'idOrden', 'idOrden');
+    }
 }

@@ -51,6 +51,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Modules\Common\Models\Identidad;
 use Modules\Common\Models\Rol;
+use Modules\ConsultaExterna\Models\Admision;
 use Modules\SIS\Models\FuaAtencion;
 use Modules\SISPRO\Models\Generador;
 use setasign\Fpdi\Tcpdf\Fpdi;
@@ -60,29 +61,13 @@ use Modules\General\Models\DiagnosticoCategoria;
 
 class TestController extends Controller
 {
-    public function index(Request $request){
-
-        $dsn = "TestFox"; // Reemplaza con el nombre de tu DSN ODBC
-        $user = ""; // Deja esto en blanco si no se requiere usuario
-        $password = ""; // Deja esto en blanco si no se requiere contraseña
-
-        $conn = odbc_connect($dsn, $user, $password);
-
-        if ($conn) {
-            // Realiza tus consultas y operaciones aquí
-            $query = "SELECT * FROM catprec20230601";
-            $result = odbc_exec($conn, $query);
-            
-            while ($row = odbc_fetch_array($result)) {
-                print_r($row); // Imprime los resultados de la consulta
-            }
-
-            // Cierra la conexión cuando hayas terminado
-            odbc_close($conn);
-        } else {
-            die("No se pudo conectar a la base de datos.");
-        }
-
+    public function index(Request $request)
+    {
+        // $admisionCe = Admision::find(641091); // particular
+        $admisionCe = Admision::find(641119); // sis
+        $deleted = $admisionCe->deleteAdmision();
+        dd('deleted', $deleted);
+        dd($admisionCe->toArray());
     }
 
     public function testRecetaJasper(Request $request)
