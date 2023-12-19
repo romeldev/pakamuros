@@ -6,10 +6,10 @@
                 <v-icon left> {{ icon }} </v-icon> {{ title }}
             </span>
             <div style="width: 20rem;">
-                <RecetaField ref="recetaFieldRef" clearable :onlyVigente="false" v-model="form.IdReceta"
+                <RecetaField ref="recetaFieldRef" clearable disabledSearched :onlyVigente="false" v-model="form.IdReceta"
                     :background-color="form.IdAlmacen ? 'blue lighten-5' : null" :readonly="readonly"
                     :disabled="disabled.IdReceta" :loading="form.busy" @handleItem="handleReceta"
-                    @keydown:enter="searchReceta()" @change="searchReceta()" @click:clear="clearReceta()">
+                    @keydown:enter="searchReceta('enter')" @click:clear="clearReceta()">
                 </RecetaField>
             </div>
         </template>
@@ -82,11 +82,11 @@
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="2">
-                            <AtencionField ref="atencionFieldRef" clearable v-model="form.IdCuenta"
+                            <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.IdCuenta"
                                 apiUrl="/farmacia/common" @handleItem="handleAtencion" :disabled="disabled.IdCuenta"
                                 :loading="form.busy" :error="!isNull(atencionErrorMessages)"
-                                :errorMessages="atencionErrorMessages" @keydown:enter="searchCuenta()" @change="searchCuenta()"
-                                @click:clear="clearCuenta()">
+                                :errorMessages="atencionErrorMessages" @keydown:enter="searchCuenta()"
+                                @change="searchCuenta()" @click:clear="clearCuenta()">
                             </AtencionField>
                         </v-col>
                         <v-col cols="7">
@@ -278,7 +278,7 @@ export default {
             return {
                 IdTipoFinanciamiento: this.form.TipoVenta === 'D',
                 Observaciones: false,
-                IdCuenta: this.form.TipoVenta === 'N' || !this.isCreate || !this.isNull(this.form.IdPreVenta),
+                IdCuenta: this.form.TipoVenta === 'N' || !this.isCreate || !this.isNull(this.form.IdPreVenta) || this.isNotNull(this.form.IdReceta),
                 IAFANoCubre: this.form.TipoVenta !== 'D',
                 IdReceta: (this.form.TipoVenta !== 'D' && this.isNull(this.form.IdCuenta)) || this.isNull(this.form.IdAlmacen) || !this.isCreate,
                 IdPaciente: !this.isCreate || !(this.form.TipoVenta === 'N' && [6, 10].includes(this.form.IdTipoFinanciamiento)),
@@ -376,6 +376,7 @@ export default {
             // this.form.IdCuenta = null;
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', 'La cuenta no se encuentra ABIERTA')
+                this.form.IdCuenta = null;
                 return
             }
             //VERIFICA SI GENERA RECIBO PAGO
@@ -439,6 +440,7 @@ export default {
             this.clearReceta();
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', `La receta tiene estado ${item.Estado}`)
+                this.form.IdReceta = null;
                 return
             }
             console.log(item);
@@ -467,6 +469,8 @@ export default {
                     ...x.Producto
                 });
             });
+            // ATENCION
+
             this.$nextTick(() => this.$refs.atencionFieldRef.search());
         },
         changeCantidad(item) {
@@ -537,17 +541,18 @@ export default {
             this.form.Paciente = null;
         },
         async searchCuenta() {
-            if (this.isNull(this.form.IdCuenta)) return;
+            if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;
             this.clearCuenta();
             await this.$refs.atencionFieldRef.search()
         },
         async searchPaciente() {
-            if (this.isNull(this.form.NroHistoriaClinica)) return;
+            if (this.isNull(this.form.NroHistoriaClinica) || this.$refs.pacienteFieldRef.searched) return;
             this.clearPaciente();
             await this.$refs.pacienteFieldRef.search()
         },
-        async searchReceta() {
-            if (this.isNull(this.form.IdReceta)) return;
+        async searchReceta(event) {
+            console.log(this.$refs.recetaFieldRef.searched, event);
+            if (this.isNull(this.form.IdReceta) || this.$refs.recetaFieldRef.searched) return;
             this.clearReceta();
             await this.$refs.recetaFieldRef.search()
         },
