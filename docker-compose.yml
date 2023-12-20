@@ -36,6 +36,7 @@ services:
             - ./:/var/www/html/pakamuros
             - ./docker/supervisor/websockets.conf:/etc/supervisor/conf.d/websockets.conf
             - ./docker/supervisor/queue.conf:/etc/supervisor/conf.d/queue.conf
+            - ./docker/supervisor/watchprinters.conf:/etc/supervisor/conf.d/watchprinters.conf
             - ./docker/supervisor/supervisor:/etc/cron.d/supervisor
         command: bash -c "chmod 644 /etc/cron.d/supervisor && /etc/init.d/cron restart && service supervisor start && supervisorctl reread && supervisorctl update && supervisorctl start all && tail -f /dev/null"
         ports:
