@@ -404,7 +404,6 @@ export default {
             this.form.AtencionText = atencionText;
         },
         handlePaciente(item) {
-            console.log(item);
             this.form.IdPaciente = item.IdPaciente;
             this.form.NroHistoriaClinica = item.NroHistoriaClinica;
             this.form.Paciente = item.ApellidosNombres;
@@ -443,7 +442,6 @@ export default {
                 this.form.IdReceta = null;
                 return
             }
-            console.log(item);
             if (this.form.IdReceta != item.IdReceta) {
                 this.form.IdReceta = item.IdReceta;
             }
@@ -551,7 +549,6 @@ export default {
             await this.$refs.pacienteFieldRef.search()
         },
         async searchReceta(event) {
-            console.log(this.$refs.recetaFieldRef.searched, event);
             if (this.isNull(this.form.IdReceta) || this.$refs.recetaFieldRef.searched) return;
             this.clearReceta();
             await this.$refs.recetaFieldRef.search()

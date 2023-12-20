@@ -14,6 +14,7 @@ class ConsistenciaSISRule implements Rule
     protected $message;
     protected $IdCuenta;
     protected $IdFuenteFinanciamiento;
+    protected $CodigoPrestacion;
     protected $Params302;
     protected $Params326;
     /**
@@ -21,11 +22,12 @@ class ConsistenciaSISRule implements Rule
      *
      * @return void
      */
-    public function __construct($IdCuenta, $IdFuenteFinanciamiento, $Params302, $Params326)
+    public function __construct($IdCuenta, $IdFuenteFinanciamiento, $CodigoPrestacion, $Params302, $Params326)
     {
         // $atencion = $this->getAtencionByIdCuenta($IdCuenta);
         $this->IdCuenta = $IdCuenta;
         $this->IdFuenteFinanciamiento = $IdFuenteFinanciamiento;
+        $this->CodigoPrestacion = $CodigoPrestacion;
         $this->Params302 = $Params302;
         $this->Params326 = $Params326;
     }
@@ -40,6 +42,10 @@ class ConsistenciaSISRule implements Rule
     public function passes($attribute, $value): bool
     {
         if (!($this->IdCuenta > 0 && $this->Params302 === 'S' && $this->IdFuenteFinanciamiento === 3)) return true;
+        if ($this->CodigoPrestacion === null || $this->CodigoPrestacion == ''){
+
+        }
+
 
 
         //
