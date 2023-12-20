@@ -9,6 +9,8 @@ services:
             - ./:/var/www/html/pakamuros
             - ./docker/apache-conf/pakamuros.conf:/etc/apache2/sites-available/000-default.conf
         build: .
+        command: bash -c "composer install && cp ./bin/sqljdbc41.jar ./vendor/geekcom/phpjasper/bin/jasperstarter/jdbc/ &&
+                          service apache2 start && tail -f /dev/null"
         stdin_open: true
         tty: true
         ports:
