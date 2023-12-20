@@ -41,6 +41,8 @@ services:
         command: bash -c "chmod 644 /etc/cron.d/supervisor && /etc/init.d/cron restart && service supervisor start && supervisorctl reread && supervisorctl update && supervisorctl start all && tail -f /dev/null"
         ports:
             - "6001:6001"
+        networks:
+            - dockernet
         restart: always
 
 networks:
