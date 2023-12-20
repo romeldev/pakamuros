@@ -20,6 +20,27 @@ services:
         networks:
             - dockernet
 
+    scheduling:
+        image: rash07/scheduling
+        working_dir: /var/www/html/pakamuros
+        volumes:
+            # - ./docker:/var/www/html/pakamuros
+            - ./docker/supervisor/root:/var/spool/cron/crontabs/root
+            - ./cron-config.txt:/var/www/html/pakamuros/cron-config.txt
+        restart: always
+
+    supervisor:
+        image: rash07/php7.4-supervisor
+        working_dir: /var/www/html/pakamuros
+        volumes:
+            - ./:/var/www/html/pakamuros
+            - ./docker/websockets.conf:/etc/supervisor/conf.d/websockets.conf
+            - ./docker/supervisor/supervisor:/etc/cron.d/supervisor
+        command: bash -c "chmod 644 /etc/cron.d/supervisor && /etc/init.d/cron restart && service supervisor start && supervisorctl reread && supervisorctl update && supervisorctl start all && tail -f /dev/null"
+        ports:
+            - "6001:6001"
+        restart: always
+
 networks:
     dockernet:
         driver: bridge
