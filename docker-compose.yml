@@ -10,7 +10,7 @@ services:
             - ./docker/apache-conf/pakamuros.conf:/etc/apache2/sites-available/000-default.conf
         build: .
         command: bash -c "composer install && cp ./bin/sqljdbc41.jar ./vendor/geekcom/phpjasper/bin/jasperstarter/jdbc/ && chmod -R 777 ./vendor && chmod -R +x ./bin &&
-                          chmod -R 777 /var/www/html/pakamuros/storage && service apache2 start && tail -f /dev/null"
+                          chmod -R 777 /var/www/html/pakamuros/storage && php artisan storage:link service apache2 start && tail -f /dev/null"
         stdin_open: true
         tty: true
         ports:
