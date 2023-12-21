@@ -2,7 +2,7 @@ version: '3.8'
 services:
 
     web:
-        container_name: dev.web.sigh
+        container_name: pakamuros.web
         restart: on-failure
         working_dir: /var/www/html/pakamuros
         volumes:
@@ -21,6 +21,7 @@ services:
             - dockernet
 
     scheduling:
+        container_name: pakamuros.scheduling
         image: rash07/scheduling
         working_dir: /var/www/html/pakamuros
         volumes:
@@ -30,6 +31,7 @@ services:
         restart: always
 
     supervisor:
+        container_name: pakamuros.supervisor
         image: rash07/php7.4-supervisor
         working_dir: /var/www/html/pakamuros
         volumes:
