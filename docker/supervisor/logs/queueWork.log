@@ -74,3 +74,9 @@ Undefined offset: 0
 [2023-12-21 16:04:34][1345021] Processing: App\Jobs\NuevoComprobante
 Undefined offset: 0
 [2023-12-21 16:04:34][1345021] Processed:  App\Jobs\NuevoComprobante
+[2023-12-21 16:07:35][1345027] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2023-12-21 16:07:35][1345027] Processed:  App\Jobs\NuevoComprobante
+[2023-12-21 16:07:35][1345028] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2023-12-21 16:07:35][1345028] Processed:  App\Jobs\NuevoComprobante
