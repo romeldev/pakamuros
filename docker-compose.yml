@@ -28,24 +28,37 @@ services:
             # - ./docker:/var/www/html/pakamuros
             - ./docker/supervisor/root:/var/spool/cron/crontabs/root
             - ./cron-config.txt:/var/www/html/pakamuros/cron-config.txt
+        depends_on:
+            - web
         restart: always
 
     supervisor:
         container_name: pakamuros.supervisor
-        image: rash07/php7.4-supervisor
+        # image: rash07/php7.4-supervisor
+        build: ./docker/supervisor
         working_dir: /var/www/html/pakamuros
         volumes:
             - ./:/var/www/html/pakamuros
             - ./docker/supervisor/websockets.conf:/etc/supervisor/conf.d/websockets.conf
-            - ./docker/supervisor/queue.conf:/etc/supervisor/conf.d/queue.conf
+            - ./docker/supervisor/queuework.conf:/etc/supervisor/conf.d/queuework.conf
             - ./docker/supervisor/watchprinters.conf:/etc/supervisor/conf.d/watchprinters.conf
             - ./docker/supervisor/supervisor:/etc/cron.d/supervisor
-        command: bash -c "chmod 644 /etc/cron.d/supervisor && /etc/init.d/cron restart && service supervisor start && supervisorctl reread && supervisorctl update && supervisorctl start all && tail -f /dev/null"
+        # command: bash -c "chmod 644 /etc/cron.d/supervisor &&
+        #          /etc/init.d/cron restart &&
+        #          service supervisor start &&
+        #          supervisorctl stop all &&
+        #          supervisorctl reread &&
+        #          supervisorctl update &&
+        #          supervisorctl start all &&
+        #          tail -f /dev/null"
         ports:
             - "6001:6001"
+        depends_on:
+            - web
         networks:
             - dockernet
         restart: always
+
 
 networks:
     dockernet:
