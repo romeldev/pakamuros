@@ -1,5 +1,10 @@
 export default [
     {
+        path: "/spa/archivo/pacientes",
+        name: "archivo.pacientes",
+        component: require('@moduleArchivo/views/pacientes').default,
+    },
+    {
         path: "/spa/archivo/archivero",
         name: "archivo.archivero",
         component: require('@moduleArchivo/views/ArchiveroView').default,

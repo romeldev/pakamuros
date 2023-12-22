@@ -25,6 +25,8 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use App\SIGH\Models\ConsultaExterna\TriajeCe;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Facturacion\OrdenServicio;
@@ -62,26 +64,11 @@ class TestController extends Controller
 {
     public function index(Request $request){
 
-        $dsn = "TestFox"; // Reemplaza con el nombre de tu DSN ODBC
-        $user = ""; // Deja esto en blanco si no se requiere usuario
-        $password = ""; // Deja esto en blanco si no se requiere contraseña
+        $producto = CatalogoBienInsumo::where('Codigo', '34998')->with('Precios')->first();
 
-        $conn = odbc_connect($dsn, $user, $password);
+        $precios = CatalogoBienInsumoHosp::where('IdProducto', $producto->IdProducto)->get();
 
-        if ($conn) {
-            // Realiza tus consultas y operaciones aquí
-            $query = "SELECT * FROM catprec20230601";
-            $result = odbc_exec($conn, $query);
-            
-            while ($row = odbc_fetch_array($result)) {
-                print_r($row); // Imprime los resultados de la consulta
-            }
-
-            // Cierra la conexión cuando hayas terminado
-            odbc_close($conn);
-        } else {
-            die("No se pudo conectar a la base de datos.");
-        }
+        dd($producto->toArray(), $precios->toArray());
 
     }
 

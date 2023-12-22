@@ -20,7 +20,8 @@ class DocIdentidad extends ModelSIGH {
     ];
 
     protected $casts = [
-        'IdDocIdentidad' => 'integer'
+        'IdDocIdentidad' => 'integer',
+        'CodigoSIS' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)

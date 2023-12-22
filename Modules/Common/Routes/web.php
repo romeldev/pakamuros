@@ -58,12 +58,16 @@ Route::prefix('common')->group(function() {
     });
 
     Route::prefix('catalogo')->group(function() {
-
         Route::get('paquetes', 'CatalogoController@catalogoPaquetes');
-
     });
 
     //  FILE ATENCION
     Route::apiResource('/atencion-file', 'AtencionFileController')->only(['index','store', 'show', 'destroy']);
+
+    Route::apiResource('catalogo-bienes-insumos', 'CatalogoBienInsumoController')
+        ->parameters(['catalogo-bienes-insumos' => 'catalogoBienInsumo']);
+
+    // Route::apiResource('catalogo-servicios', 'CatalogoServicioController')
+    //     ->parameters(['catalogo-servicios' => 'catalogoServicio']);
 
 });
