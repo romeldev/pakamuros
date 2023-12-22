@@ -61,19 +61,19 @@
                             <v-btn icon small
                                 v-bind="attrs"
                                 v-on="on"
-                                v-if="$canItem('Diagnosticos', 'Consultar') || $canItem('Diagnosticos', 'Modificar') || $canItem('Diagnosticos', 'Eliminar')"
+                                v-if="$canItem('CatalogoBienes', 'Consultar') || $canItem('CatalogoBienes', 'Modificar') || $canItem('CatalogoBienes', 'Eliminar')"
                             >
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
                         <v-list class="py-0" dense>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Diagnosticos', 'Consultar')">
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoBienes', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Diagnosticos', 'Modificar')">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoBienes', 'Modificar')">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Diagnosticos', 'Eliminar')">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoBienes', 'Eliminar')">
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -113,8 +113,6 @@ export default {
             headers: [
                 { text: 'Codigo', value: 'Codigo' },
                 { text: 'Nombre', value: 'Nombre' },
-                { text: 'Precio Unitario (S/.)', value: 'PrecioUnitario' },
-                { text: 'Activo', value: 'Activo' },
                 { text: 'T.Producto', value: 'TipoProductoDescripcion' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
@@ -164,10 +162,10 @@ export default {
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(item => item.IdInterconsulta == item.IdInterconsulta)
+                const foundIndex = this.items.findIndex(item => item.IdProducto == item.IdProducto)
                 this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(item => item.IdInterconsulta == item.IdInterconsulta)
+                const foundIndex = this.items.findIndex(item => item.IdProducto == item.IdProducto)
                 this.items.splice(foundIndex, 1, item)
             }
         },
