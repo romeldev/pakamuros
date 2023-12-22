@@ -55,6 +55,7 @@ class CatalogoBienInsumo extends ModelSIGH
         'PrecioDistribucion'        => 'float',
         'PrecioDonacion'            => 'float',
         'PrecioUltCompra'           => 'float',
+        'Petitorio'           => 'boolean',
     ];
 
     public $appends = [
@@ -63,6 +64,17 @@ class CatalogoBienInsumo extends ModelSIGH
         'Concentracion',
         'Presentacion',
     ];
+
+    public function getTipoProductoDescripcionAttribute()
+    {
+        if($this->TipoProducto == self::TIPO_MEDICAMENTO){
+            return 'MEDICAMENTO';
+        }else if($this->TipoProducto == self::TIPO_INSUMO){
+            return 'INSUMO';
+        }else{
+            return 'DESCONOCIDO';
+        }
+    }
 
     public function getCodigoNombreAttribute()
     {

@@ -4,8 +4,8 @@ export default [
         name: "orden_medica",
         component: require('./views/orden_medica/Index').default,
     },
-
-    {   // PACIENTES
+    // PACIENTES
+    {
         path: "/spa/emergencia/pacientes",
         name: "emer.pacientes",
         component: require('@moduleEmer/views/pacientes').default,

@@ -61,9 +61,7 @@ Route::prefix('common')->group(function() {
     });
 
     Route::prefix('catalogo')->group(function() {
-
         Route::get('paquetes', 'CatalogoController@catalogoPaquetes');
-
     });
 
     //  FILE ATENCION
@@ -73,5 +71,10 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/ups','UpsDepartamentoHospitalController');
 
 
+    Route::apiResource('catalogo-bienes-insumos', 'CatalogoBienInsumoController')
+        ->parameters(['catalogo-bienes-insumos' => 'catalogoBienInsumo']);
+
+    // Route::apiResource('catalogo-servicios', 'CatalogoServicioController')
+    //     ->parameters(['catalogo-servicios' => 'catalogoServicio']);
 
 });

@@ -47170,6 +47170,7 @@ button.toast-close-button {
 }
 
 var map = {
+<<<<<<< HEAD
 	"./01consultaExterna.js": "./resources/js/config/groups/modules/01consultaExterna.js",
 	"./02emergencia.js": "./resources/js/config/groups/modules/02emergencia.js",
 	"./03hospitalizacion.js": "./resources/js/config/groups/modules/03hospitalizacion.js",
@@ -47191,6 +47192,28 @@ var map = {
 	"./soporte.js": "./resources/js/config/groups/modules/soporte.js",
 	"./supervisor.js": "./resources/js/config/groups/modules/supervisor.js",
 	"./z_almacen.js": "./resources/js/config/groups/modules/z_almacen.js",
+=======
+	"./1laboratorio.js": "./resources/js/config/groups/modules/1laboratorio.js",
+	"./almacen.js": "./resources/js/config/groups/modules/almacen.js",
+	"./archivoClinico.js": "./resources/js/config/groups/modules/archivoClinico.js",
+	"./bancoSangre.js": "./resources/js/config/groups/modules/bancoSangre.js",
+	"./caja.js": "./resources/js/config/groups/modules/caja.js",
+	"./centroQuirurgico.js": "./resources/js/config/groups/modules/centroQuirurgico.js",
+	"./common.js": "./resources/js/config/groups/modules/common.js",
+	"./consultaExterna.js": "./resources/js/config/groups/modules/consultaExterna.js",
+	"./emergencia.js": "./resources/js/config/groups/modules/emergencia.js",
+	"./enfermeria.js": "./resources/js/config/groups/modules/enfermeria.js",
+	"./farmacia.js": "./resources/js/config/groups/modules/farmacia.js",
+	"./general.js": "./resources/js/config/groups/modules/general.js",
+	"./hospitalizacion.js": "./resources/js/config/groups/modules/hospitalizacion.js",
+	"./interconsulta.js": "./resources/js/config/groups/modules/interconsulta.js",
+	"./inventario.js": "./resources/js/config/groups/modules/inventario.js",
+	"./oxigeno.js": "./resources/js/config/groups/modules/oxigeno.js",
+	"./rehabilitacion.js": "./resources/js/config/groups/modules/rehabilitacion.js",
+	"./sis.js": "./resources/js/config/groups/modules/sis.js",
+	"./soporte.js": "./resources/js/config/groups/modules/soporte.js",
+	"./supervisor.js": "./resources/js/config/groups/modules/supervisor.js",
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 	"./z_configuracion.js": "./resources/js/config/groups/modules/z_configuracion.js"
 };
 

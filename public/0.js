@@ -1804,6 +1804,7 @@ var groupsLeft = dataset;
 /***/ (function(module, exports, __webpack_require__) {
 
 var map = {
+<<<<<<< HEAD
 	"./01consultaExterna.js": "./resources/js/config/groups/modules/01consultaExterna.js",
 	"./02emergencia.js": "./resources/js/config/groups/modules/02emergencia.js",
 	"./03hospitalizacion.js": "./resources/js/config/groups/modules/03hospitalizacion.js",
@@ -1825,6 +1826,28 @@ var map = {
 	"./soporte.js": "./resources/js/config/groups/modules/soporte.js",
 	"./supervisor.js": "./resources/js/config/groups/modules/supervisor.js",
 	"./z_almacen.js": "./resources/js/config/groups/modules/z_almacen.js",
+=======
+	"./1laboratorio.js": "./resources/js/config/groups/modules/1laboratorio.js",
+	"./almacen.js": "./resources/js/config/groups/modules/almacen.js",
+	"./archivoClinico.js": "./resources/js/config/groups/modules/archivoClinico.js",
+	"./bancoSangre.js": "./resources/js/config/groups/modules/bancoSangre.js",
+	"./caja.js": "./resources/js/config/groups/modules/caja.js",
+	"./centroQuirurgico.js": "./resources/js/config/groups/modules/centroQuirurgico.js",
+	"./common.js": "./resources/js/config/groups/modules/common.js",
+	"./consultaExterna.js": "./resources/js/config/groups/modules/consultaExterna.js",
+	"./emergencia.js": "./resources/js/config/groups/modules/emergencia.js",
+	"./enfermeria.js": "./resources/js/config/groups/modules/enfermeria.js",
+	"./farmacia.js": "./resources/js/config/groups/modules/farmacia.js",
+	"./general.js": "./resources/js/config/groups/modules/general.js",
+	"./hospitalizacion.js": "./resources/js/config/groups/modules/hospitalizacion.js",
+	"./interconsulta.js": "./resources/js/config/groups/modules/interconsulta.js",
+	"./inventario.js": "./resources/js/config/groups/modules/inventario.js",
+	"./oxigeno.js": "./resources/js/config/groups/modules/oxigeno.js",
+	"./rehabilitacion.js": "./resources/js/config/groups/modules/rehabilitacion.js",
+	"./sis.js": "./resources/js/config/groups/modules/sis.js",
+	"./soporte.js": "./resources/js/config/groups/modules/soporte.js",
+	"./supervisor.js": "./resources/js/config/groups/modules/supervisor.js",
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 	"./z_configuracion.js": "./resources/js/config/groups/modules/z_configuracion.js"
 };
 
@@ -1850,16 +1873,24 @@ webpackContext.id = "./resources/js/config/groups/modules sync recursive \\.js$/
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./resources/js/config/groups/modules/01consultaExterna.js":
 /*!*****************************************************************!*\
   !*** ./resources/js/config/groups/modules/01consultaExterna.js ***!
   \*****************************************************************/
+=======
+/***/ "./resources/js/config/groups/modules/1laboratorio.js":
+/*!************************************************************!*\
+  !*** ./resources/js/config/groups/modules/1laboratorio.js ***!
+  \************************************************************/
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
+<<<<<<< HEAD
   icon: "img-doctor-paciente",
   clave: "KX",
   title: "Consulta Externa",
@@ -1891,21 +1922,75 @@ __webpack_require__.r(__webpack_exports__);
       name: "ce.triajes"
     },
     clave: "AtencionesTriaje"
+=======
+  icon: "mdi-flask",
+  clave: "LA",
+  title: "Laboratorio",
+  items: [{
+    icon: "mdi-clipboard-edit-outline",
+    title: "Ordenes",
+    to: {
+      name: "laboratorio.orden.index"
+    },
+    clave: "OrdenesPatologia"
+  },
+  /* {
+      icon: "mdi-xamarin-outline",
+      title: "Anatomía Patológica",
+      to: { name: "anatomiaPatologica.orden.index" },
+      clave: "OrdenesPatologia",
+  }, 
+  {
+      icon: "mdi-clipboard-edit-outline",
+      title: "Reportes",
+      to: { name: "laboratorio.orden.reportes" },
+      clave: "specialItem",
+  }, */
+  {
+    icon: "mdi-account-outline",
+    title: "Personal",
+    to: {
+      name: "personal-index"
+    },
+    clave: "restringido"
+  }, {
+    icon: "mdi-notebook-outline",
+    title: "Plantillas",
+    to: {
+      name: "examen-plantillas"
+    },
+    clave: "LabPlantillas"
+  }, {
+    icon: "mdi-test-tube",
+    title: "Pruebas",
+    to: {
+      name: "items-plantilla"
+    },
+    clave: "LabPlantillas"
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
   }]
 });
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./resources/js/config/groups/modules/02emergencia.js":
 /*!************************************************************!*\
   !*** ./resources/js/config/groups/modules/02emergencia.js ***!
   \************************************************************/
+=======
+/***/ "./resources/js/config/groups/modules/almacen.js":
+/*!*******************************************************!*\
+  !*** ./resources/js/config/groups/modules/almacen.js ***!
+  \*******************************************************/
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
+<<<<<<< HEAD
   // icon: "mdi-ambulance",
   icon: "img-ambulancia",
   clave: "KE",
@@ -1996,21 +2081,76 @@ __webpack_require__.r(__webpack_exports__);
       name: "hospitalizacion.camas"
     },
     clave: "CamasHospitalizacion"
+=======
+  icon: "mdi-floor-plan",
+  clave: "ALM",
+  title: "Almacén",
+  items: [{
+    icon: "mdi-warehouse",
+    title: "Almacenes",
+    to: {
+      name: "alm.almacen"
+    },
+    clave: "ALMALM"
+  }, {
+    icon: "mdi-clipboard-edit-outline",
+    title: "Inventario",
+    to: {
+      name: "alm.inventario"
+    },
+    clave: "ALMINV"
+  }, {
+    icon: "mdi-home-import-outline",
+    title: "Ingresos",
+    to: {
+      name: "alm.ingresos"
+    },
+    clave: "ALMING"
+  }, {
+    icon: "mdi-file-document-outline",
+    title: "Solicitudes",
+    to: {
+      name: "alm.solicitudes"
+    },
+    clave: "ALMSOL"
+  }, {
+    icon: "mdi-swap-horizontal",
+    title: "Movimientos",
+    to: {
+      name: "alm.movimientos"
+    },
+    clave: "ALMMOV"
+  }, {
+    icon: "mdi-merge",
+    title: "Saldos",
+    to: {
+      name: "alm.saldos"
+    },
+    clave: "ALMSAL"
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
   }]
 });
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./resources/js/config/groups/modules/04centroQuirurgico.js":
 /*!******************************************************************!*\
   !*** ./resources/js/config/groups/modules/04centroQuirurgico.js ***!
   \******************************************************************/
+=======
+/***/ "./resources/js/config/groups/modules/archivoClinico.js":
+/*!**************************************************************!*\
+  !*** ./resources/js/config/groups/modules/archivoClinico.js ***!
+  \**************************************************************/
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
+<<<<<<< HEAD
   icon: "img-cirugia",
   clave: "CQ",
   title: "Centro Quirúrgico",
@@ -2112,15 +2252,62 @@ __webpack_require__.r(__webpack_exports__);
       name: "farmacia.ventas"
     },
     clave: "Ventas"
+=======
+  icon: "img-archivador",
+  clave: "KA",
+  title: "Archivo Clínico",
+  items: [{
+    icon: "img-folder-paciente",
+    title: "Pacientes",
+    to: {
+      name: "archivo.pacientes"
+    },
+    clave: "PacienteCE"
+  }, {
+    icon: "mdi-text-box-check-outline",
+    title: "Asignación de HC",
+    to: {
+      name: "archivo.archivero"
+    },
+    clave: "Archivero"
+  }, {
+    icon: "mdi-text-box-check-outline",
+    title: "Citas Asignadas",
+    to: {
+      name: "archivo.cita-asignada"
+    },
+    clave: "MovimientoHistoria"
+  }, {
+    icon: "img-pergamino",
+    title: "Repositorio S/Cuenta",
+    to: {
+      name: "archivo.antiguas"
+    },
+    clave: "KA.RISC"
+  }, {
+    icon: "img-tableta",
+    title: "Repositorio Informatizado",
+    to: {
+      name: "archivo.informatizado"
+    },
+    clave: "KA.RI"
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
   }]
 });
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./resources/js/config/groups/modules/07bancoSangre.js":
 /*!*************************************************************!*\
   !*** ./resources/js/config/groups/modules/07bancoSangre.js ***!
   \*************************************************************/
+=======
+/***/ "./resources/js/config/groups/modules/bancoSangre.js":
+/*!***********************************************************!*\
+  !*** ./resources/js/config/groups/modules/bancoSangre.js ***!
+  \***********************************************************/
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -2149,10 +2336,17 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./resources/js/config/groups/modules/07caja.js":
 /*!******************************************************!*\
   !*** ./resources/js/config/groups/modules/07caja.js ***!
   \******************************************************/
+=======
+/***/ "./resources/js/config/groups/modules/caja.js":
+/*!****************************************************!*\
+  !*** ./resources/js/config/groups/modules/caja.js ***!
+  \****************************************************/
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -2202,16 +2396,24 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./resources/js/config/groups/modules/07enfermeria.js":
 /*!************************************************************!*\
   !*** ./resources/js/config/groups/modules/07enfermeria.js ***!
   \************************************************************/
+=======
+/***/ "./resources/js/config/groups/modules/centroQuirurgico.js":
+/*!****************************************************************!*\
+  !*** ./resources/js/config/groups/modules/centroQuirurgico.js ***!
+  \****************************************************************/
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
+<<<<<<< HEAD
   icon: "img-nurse",
   clave: "EN",
   title: "Enfermería",
@@ -2229,21 +2431,48 @@ __webpack_require__.r(__webpack_exports__);
       name: "enfermeria.atenciones"
     },
     clave: "GestionCama"
+=======
+  icon: "img-cirugia",
+  clave: "CQ",
+  title: "Centro Quirúrgico",
+  items: [{
+    icon: "img-sala-de-operaciones",
+    title: "Solicitud SOP",
+    to: {
+      name: "CQ.solicitudSOP"
+    },
+    clave: "SalaOp"
+  }, {
+    icon: "img-programacion",
+    title: "Programación SOP",
+    to: {
+      name: "CQ.programacionSOP"
+    },
+    clave: "PCMX"
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
   }]
 });
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./resources/js/config/groups/modules/08rehabilitacion.js":
 /*!****************************************************************!*\
   !*** ./resources/js/config/groups/modules/08rehabilitacion.js ***!
   \****************************************************************/
+=======
+/***/ "./resources/js/config/groups/modules/common.js":
+/*!******************************************************!*\
+  !*** ./resources/js/config/groups/modules/common.js ***!
+  \******************************************************/
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
+<<<<<<< HEAD
   icon: "img-rehabilitacion",
   clave: "RE",
   title: "Rehabilitación",
@@ -2254,21 +2483,48 @@ __webpack_require__.r(__webpack_exports__);
       name: "rehabilitacion.ordenes-terapias"
     },
     clave: "OrdenTerapia"
+=======
+  icon: "mdi-shield-lock",
+  clave: "SG",
+  title: "Seguridad",
+  items: [{
+    icon: "mdi-account-group",
+    title: "Empleados",
+    to: {
+      name: "common.seguridad.empleados"
+    },
+    clave: "Empleado"
+  }, {
+    icon: "mdi-tag-multiple",
+    title: "Roles",
+    to: {
+      name: "common.seguridad.roles"
+    },
+    clave: "Roles"
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
   }]
 });
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./resources/js/config/groups/modules/09programacion.js":
 /*!**************************************************************!*\
   !*** ./resources/js/config/groups/modules/09programacion.js ***!
   \**************************************************************/
+=======
+/***/ "./resources/js/config/groups/modules/consultaExterna.js":
+/*!***************************************************************!*\
+  !*** ./resources/js/config/groups/modules/consultaExterna.js ***!
+  \***************************************************************/
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
+<<<<<<< HEAD
   icon: "mdi-calendar-clock",
   clave: "KP",
   title: "Programación",
@@ -2290,21 +2546,55 @@ __webpack_require__.r(__webpack_exports__);
     to: {
       name: "prog.periodos"
     }
+=======
+  icon: "img-doctor-paciente",
+  clave: "KX",
+  title: "Consulta Externa",
+  items: [{
+    icon: "mdi-clipboard-account-outline",
+    title: "Atenciones",
+    to: {
+      name: "externa.atenciones"
+    },
+    clave: "AtencionesCE"
+  }, {
+    icon: "mdi-tooth-outline",
+    title: "Odontología",
+    to: {
+      name: "ce.odonto"
+    },
+    clave: "Odontologia"
+  }, {
+    icon: "mdi-heart-pulse",
+    title: "Triajes",
+    to: {
+      name: "ce.triajes"
+    },
+    clave: "AtencionesTriaje"
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
   }]
 });
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./resources/js/config/groups/modules/10archivoClinico.js":
 /*!****************************************************************!*\
   !*** ./resources/js/config/groups/modules/10archivoClinico.js ***!
   \****************************************************************/
+=======
+/***/ "./resources/js/config/groups/modules/emergencia.js":
+/*!**********************************************************!*\
+  !*** ./resources/js/config/groups/modules/emergencia.js ***!
+  \**********************************************************/
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
+<<<<<<< HEAD
   icon: "img-archivador",
   clave: "KA",
   title: "Archivo Clínico",
@@ -2336,21 +2626,107 @@ __webpack_require__.r(__webpack_exports__);
       name: "archivo.informatizado"
     },
     clave: "KA.RI"
-  }]
+=======
+  // icon: "mdi-ambulance",
+  icon: "img-ambulancia",
+  clave: "KE",
+  title: "Emergencia",
+  items: [{
+    // icon: "mdi-stethoscope",
+    icon: "img-hospital-ingreso",
+    title: "Ingresos",
+    // title: "Ingreso Triaje",
+    to: {
+      name: "emer.ingresos"
+    },
+    clave: "IngresoTriajeE"
+  }, {
+    // icon: "mdi-file-document-outline",
+    icon: "img-recepcion",
+    title: "Admisión",
+    to: {
+      name: "emer.admisiones"
+    },
+    clave: "AdmisionConsultorioEmerg"
+  }, {
+    // icon: "mdi-clipboard-file-outline ",
+    icon: "img-registro-medico",
+    title: "Atenciones",
+    to: {
+      name: "emer.atenciones"
+    },
+    clave: "AtencionesE"
+  }, {
+    // icon: "mdi-folder-account-outline",
+    icon: "img-folder-paciente",
+    title: "Pacientes",
+    to: {
+      name: "emer.pacientes"
+    },
+    clave: "PacienteEmerg"
+  }
+  // {
+  //     icon: "mdi-file-document-outline",
+  //     title: "Órdenes médicas",
+  //     to: { name: "orden_medica" },
+  //     clave: "RecetasE",
+  // },
+  ]
 });
 
 /***/ }),
 
-/***/ "./resources/js/config/groups/modules/10interconsulta.js":
-/*!***************************************************************!*\
-  !*** ./resources/js/config/groups/modules/10interconsulta.js ***!
-  \***************************************************************/
+/***/ "./resources/js/config/groups/modules/enfermeria.js":
+/*!**********************************************************!*\
+  !*** ./resources/js/config/groups/modules/enfermeria.js ***!
+  \**********************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
+  icon: "img-nurse",
+  clave: "EN",
+  title: "Enfermería",
+  items: [{
+    icon: "mdi-bed",
+    title: "Recepcion Camas",
+    to: {
+      name: "enfermeria.camas"
+    },
+    clave: "GestionCama"
+  }, {
+    icon: "mdi-clipboard-account-outline",
+    title: "Atenciones",
+    to: {
+      name: "enfermeria.atenciones"
+    },
+    clave: "GestionCama"
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
+  }]
+});
+
+/***/ }),
+
+<<<<<<< HEAD
+/***/ "./resources/js/config/groups/modules/10interconsulta.js":
+/*!***************************************************************!*\
+  !*** ./resources/js/config/groups/modules/10interconsulta.js ***!
+  \***************************************************************/
+=======
+/***/ "./resources/js/config/groups/modules/farmacia.js":
+/*!********************************************************!*\
+  !*** ./resources/js/config/groups/modules/farmacia.js ***!
+  \********************************************************/
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+<<<<<<< HEAD
   icon: "mdi-handshake",
   clave: "IN",
   title: "Interconsulta",
@@ -2361,21 +2737,41 @@ __webpack_require__.r(__webpack_exports__);
       name: "interconsultas"
     },
     clave: "Empleado"
+=======
+  icon: "img-farmacia",
+  clave: "SG",
+  title: "Farmacia",
+  items: [{
+    icon: "img-ventas",
+    title: "Ventas",
+    to: {
+      name: "farmacia.ventas"
+    },
+    clave: "Ventas"
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
   }]
 });
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./resources/js/config/groups/modules/11sis.js":
 /*!*****************************************************!*\
   !*** ./resources/js/config/groups/modules/11sis.js ***!
   \*****************************************************/
+=======
+/***/ "./resources/js/config/groups/modules/general.js":
+/*!*******************************************************!*\
+  !*** ./resources/js/config/groups/modules/general.js ***!
+  \*******************************************************/
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
+<<<<<<< HEAD
   icon: "mdi-alpha-s-circle",
   clave: "SI",
   title: "SIS",
@@ -2414,21 +2810,50 @@ __webpack_require__.r(__webpack_exports__);
       name: "sis.periodos"
     },
     clave: "SisPeriodos"
+=======
+  icon: "img-config",
+  clave: "KG",
+  title: "General",
+  items: [{
+    icon: "mdi-loupe",
+    title: "Diagnosticos",
+    to: {
+      name: "general.diagnosticos"
+    },
+    clave: "Diagnosticos"
+  },
+  // Fact - Config
+  {
+    icon: "mdi-table",
+    title: "Bienes e Insumos",
+    to: {
+      name: "general.bienes-insumos"
+    },
+    clave: "CatalogoBienes"
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
   }]
 });
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./resources/js/config/groups/modules/12general.js":
 /*!*********************************************************!*\
   !*** ./resources/js/config/groups/modules/12general.js ***!
   \*********************************************************/
+=======
+/***/ "./resources/js/config/groups/modules/hospitalizacion.js":
+/*!***************************************************************!*\
+  !*** ./resources/js/config/groups/modules/hospitalizacion.js ***!
+  \***************************************************************/
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
+<<<<<<< HEAD
   icon: "img-config",
   clave: "KG",
   title: "General",
@@ -2446,21 +2871,62 @@ __webpack_require__.r(__webpack_exports__);
       name: "common.ups"
     },
     clave: "Especialidades"
+=======
+  icon: "mdi-hospital-box",
+  clave: "KH",
+  title: "Hospitalización",
+  items: [{
+    icon: "img-solicitud-hosp",
+    title: "Solicitudes Hosp.",
+    to: {
+      name: "hospitalizacion.orden"
+    },
+    clave: "KH.OH"
+  }, {
+    icon: "mdi-file-document-outline",
+    title: "Admisión",
+    to: {
+      name: "hospitalizacion.admision"
+    },
+    clave: "AdmisionHospitalizacion"
+  }, {
+    icon: "mdi-doctor",
+    title: "Enfermería",
+    to: {
+      name: "hospitalizacion.enfermeria"
+    },
+    clave: "EnfermeriaHospitalizacion"
+  }, {
+    icon: "mdi-bed",
+    title: "Camas",
+    to: {
+      name: "hospitalizacion.camas"
+    },
+    clave: "CamasHospitalizacion"
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
   }]
 });
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./resources/js/config/groups/modules/common.js":
 /*!******************************************************!*\
   !*** ./resources/js/config/groups/modules/common.js ***!
   \******************************************************/
+=======
+/***/ "./resources/js/config/groups/modules/interconsulta.js":
+/*!*************************************************************!*\
+  !*** ./resources/js/config/groups/modules/interconsulta.js ***!
+  \*************************************************************/
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
+<<<<<<< HEAD
   icon: "mdi-shield-lock",
   clave: "SG",
   title: "Seguridad",
@@ -2478,6 +2944,18 @@ __webpack_require__.r(__webpack_exports__);
       name: "common.seguridad.roles"
     },
     clave: "Roles"
+=======
+  icon: "mdi-handshake",
+  clave: "IN",
+  title: "Interconsulta",
+  items: [{
+    icon: "mdi-folder-arrow-left-outline",
+    title: "Solicitudes",
+    to: {
+      name: "interconsultas"
+    },
+    clave: "Empleado"
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
   }]
 });
 
@@ -2589,6 +3067,87 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+<<<<<<< HEAD
+=======
+/***/ "./resources/js/config/groups/modules/rehabilitacion.js":
+/*!**************************************************************!*\
+  !*** ./resources/js/config/groups/modules/rehabilitacion.js ***!
+  \**************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  icon: "img-rehabilitacion",
+  clave: "RE",
+  title: "Rehabilitación",
+  items: [{
+    icon: "mdi-file",
+    title: "Ordenes Terapia",
+    to: {
+      name: "rehabilitacion.ordenes-terapias"
+    },
+    clave: "OrdenTerapia"
+  }]
+});
+
+/***/ }),
+
+/***/ "./resources/js/config/groups/modules/sis.js":
+/*!***************************************************!*\
+  !*** ./resources/js/config/groups/modules/sis.js ***!
+  \***************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  icon: "mdi-alpha-s-circle",
+  clave: "SI",
+  title: "SIS",
+  items: [{
+    icon: "mdi-file-document-edit-outline",
+    title: "Registro",
+    to: {
+      name: "sis.fua.registros"
+    },
+    clave: "SisRegistro"
+  }, {
+    icon: "mdi-package",
+    title: "Paquetes",
+    to: {
+      name: "sis.fua.paquetes"
+    },
+    clave: "SisPaquetes"
+  }, {
+    icon: "mdi-file-check-outline",
+    title: "Fuas Enviados",
+    to: {
+      name: "sis.fua.enviados"
+    },
+    clave: "SisEnviados"
+  }, {
+    icon: "mdi-file-cancel-outline",
+    title: "Fuas Observados",
+    to: {
+      name: "sis.fua.observados"
+    },
+    clave: "SisObservados"
+  }, {
+    icon: "mdi-calendar",
+    title: "Periodos",
+    to: {
+      name: "sis.periodos"
+    },
+    clave: "SisPeriodos"
+  }]
+});
+
+/***/ }),
+
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /***/ "./resources/js/config/groups/modules/soporte.js":
 /*!*******************************************************!*\
   !*** ./resources/js/config/groups/modules/soporte.js ***!
@@ -2671,6 +3230,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+<<<<<<< HEAD
 /***/ "./resources/js/config/groups/modules/z_almacen.js":
 /*!*********************************************************!*\
   !*** ./resources/js/config/groups/modules/z_almacen.js ***!
@@ -2731,6 +3291,8 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+=======
+>>>>>>> 91c77c0d5cc4eaf566f7d8fdcf7f1277f4616d6c
 /***/ "./resources/js/config/groups/modules/z_configuracion.js":
 /*!***************************************************************!*\
   !*** ./resources/js/config/groups/modules/z_configuracion.js ***!

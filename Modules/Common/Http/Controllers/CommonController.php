@@ -45,11 +45,13 @@ use Modules\BancoSangre\Models\TiposDonante;
 
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\Provincia as MaestraProvincia;
+use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoDestacado;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use App\SIGH\Models\Maestra\TipoProductoSismed;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
@@ -61,6 +63,11 @@ use Modules\Common\Models\Permiso;
 use Modules\Common\Models\Rol;
 use Modules\Common\Models\Ups;
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
+use Modules\Facturacion\Models\CentroCosto;
+use Modules\Facturacion\Models\InsumoGrupoFarmacologico;
+use Modules\Facturacion\Models\InsumoSubGrupoFarmacologico;
+use Modules\Facturacion\Models\PartidaPresupuestal;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 
 class CommonController extends Controller
 {
@@ -95,6 +102,18 @@ class CommonController extends Controller
         return response()->json($meta);
     }
 
+    private function getMetaBienInsumoForm(Request $request)
+    {
+        $data['paises'] = Pais::orderBy('Nombre')->displaySelect();
+        $data['tiposProductoSismed'] = TipoProductoSismed::orderBy('Descripcion')->displaySelect();
+        $data['grupos'] = InsumoGrupoFarmacologico::orderBy('Descripcion')->displaySelect();
+        $data['subGrupos'] = InsumoSubGrupoFarmacologico::orderBy('Descripcion')->displaySelect();
+
+        $data['centrosCosto'] = CentroCosto::orderBy('Descripcion')->displaySelect();
+        $data['partidas'] = PartidaPresupuestal::orderBy('Descripcion')->displaySelect();
+        $data['tiposFinanciamiento'] = TipoFinanciamiento::where('activo', 1)->where('esFuenteFinanciamiento', 1)->orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
 
     private function buscarSubAreasTrabajo(Request $request)
     {
@@ -487,17 +506,20 @@ class CommonController extends Controller
 
     public function getMetaConsultaFiliacionSis(Request $request)
     {
-        $data['documentos'] = TipoDocumento::whereIn('ide_IdTipoDocumento', [1, 3])->orderBy('ide_IdTipoDocumento')->displaySelect();
-        $data['formatos'] = ProcedureSIS::TipoFormatoSIS()->map(function ($item, $index) {
+        $data['documentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->get()->map(function($item) {
             return [
-                'value' => $index . '-' . $item->lot_IdTablaSiasis,
-                'text' => $item->lot_IdTablaSiasis . ' = ' . $item->tfrm_Descripcion . ' (' . $item->tfrm_Descripcion . ')'
+                'value' => $item->CodigoSIS,
+                'text' => $item->Descripcion
             ];
         });
-        // $data['formatos'] = TipoFormato::where([
-        //     'tfrm_Atencion' => 'S',
-        //     'tfrm_IdEstado' => 0
-        // ])->displaySelect();
+
+        // $data['formatos'] = ProcedureSIS::TipoFormatoSIS()->map(function($item, $index) {
+        //     return [
+        //         'value' => $index.'-'.$item->lot_IdTablaSiasis,
+        //         'text' => $item->lot_IdTablaSiasis.' = '.$item->tfrm_Descripcion.' ('.$item->tfrm_Descripcion.')'
+        //     ];
+        // });
+        $data['formatos'] = [];
         return response()->json(['data' => $data]);
     }
 
