@@ -21,8 +21,18 @@ class CatalogoBienInsumoRequest extends FormRequest
      */
     public function rules()
     {
+        $id = ($model = $this->route('catalogoBienInsumo'))? $model->IdProducto: 'NULL';
+
         $rules = [
-            'Codigo'      => 'required',
+            'Codigo' => 'required|unique:sigh.FactCatalogoBienesInsumos,Codigo,'.$id.',IdProducto',
+            'Nombre' => 'required',
+            'Denominacion' => 'required',
+            'IdGrupoFarmacologico' => 'required|integer',
+            'TipoProductoSismed' => 'required',
+            'TipoProducto' => 'required|integer',
+            'IdSubGrupoFarmacologico' => 'required|integer',
+            'IdGrupoFarmacologico' => 'required|integer',
+            'IdTipoSalidaBienInsumo' => 'required|integer',
         ];
 
         return $rules;

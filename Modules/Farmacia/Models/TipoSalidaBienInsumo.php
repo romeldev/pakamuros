@@ -11,6 +11,15 @@ class TipoSalidaBienInsumo extends Model
     protected $table = 'farmTipoSalidaBienInsumo';
     public $incrementing = false;
 
+
+    protected $fillable = [
+        "tipo",
+    ];
+
+    protected $casts = [
+        "idTipoSalidaBienInsumo" => "integer",
+    ];
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->orderBy('tipo')->get()->transform(function ($item) {

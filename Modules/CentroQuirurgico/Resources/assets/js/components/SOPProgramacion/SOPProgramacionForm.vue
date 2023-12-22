@@ -79,6 +79,7 @@
                                     <v-col cols="6">
                                         <BuscadorCatalogoServicio @selected="handleProducto"
                                             placeholder="Intervención Quirurgica"
+                                            :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
                                             ptsCarga="7,8,10,506,507,553,555,556,570,622">
                                         </BuscadorCatalogoServicio>
                                     </v-col>
@@ -107,6 +108,7 @@
                                 <v-col cols="12">
                                     <BuscadorCatalogoServicio @selected="handleTratamientoAlt"
                                         placeholder="Tratamiento Quirúrgico alternativo"
+                                        :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
                                         ptsCarga="7,8,10,506,507,553,555,556,570,622">
                                     </BuscadorCatalogoServicio>
                                 </v-col>
@@ -160,6 +162,7 @@ export default {
             turno_id: null,
             orden: null,
             paciente_id: null,
+            IdTipoFinanciamiento: null,
             paciente_text: null,
             hc: null,
             atencion_id: null,

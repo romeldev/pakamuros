@@ -61,7 +61,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- Presentacion -->
-                            <v-col cols="12" sm="6">
+                            <v-col cols="12">
                                 <v-text-field dense outlined
                                     label="Presentación"
                                     v-model="form.Presentacion"
@@ -81,7 +81,7 @@
                                 ></v-text-field>
                             </v-col>
                             <!-- FormaFarmaceutica -->
-                            <v-col cols="12">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     label="Forma Farmaceutica"
                                     v-model="form.FormaFarmaceutica"
@@ -146,11 +146,34 @@
                             <v-col cols="12" sm="6">
                                 <v-select dense outlined
                                     :items="meta.tiposProductoSismed"
-                                    label="T.Producto sismed"
+                                    label="Tipo (SISMED)"
                                     v-model="form.TipoProductoSismed"
                                     hide-details="auto"
                                     :error="form.errors.has('PetitTipoProductoSismedorio')"
                                     :error-messages="form.errors.get('TipoProductoSismed')"
+                                ></v-select>
+                            </v-col>
+        
+                            <!-- TipoProducto -->
+                            <v-col cols="12" sm="6">
+                                <v-select dense outlined
+                                    :items="meta.tiposProducto"
+                                    label="Tipo Producto"
+                                    v-model="form.TipoProducto"
+                                    hide-details="auto"
+                                    :error="form.errors.has('TipoProducto')"
+                                    :error-messages="form.errors.get('TipoProducto')"
+                                ></v-select>
+                            </v-col>
+                            <!-- IdTipoSalidaBienInsumo -->
+                            <v-col cols="12" sm="6">
+                                <v-select dense outlined
+                                    :items="meta.tiposSalida"
+                                    label="Tipo Salida"
+                                    v-model="form.IdTipoSalidaBienInsumo"
+                                    hide-details="auto"
+                                    :error="form.errors.has('IdTipoSalidaBienInsumo')"
+                                    :error-messages="form.errors.get('IdTipoSalidaBienInsumo')"
                                 ></v-select>
                             </v-col>
         
@@ -296,7 +319,7 @@
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Remover
+                    Eliminar
                 </v-btn>
             </v-card-actions>
         </v-card>
@@ -307,9 +330,9 @@
 export default {
     data() {
         return {
-            icon: 'mdi-loupe',
+            icon: 'mdi-table',
             title: 'BIEN | INSUMO',
-            apiResource: '/general/diagnosticos',
+            apiResource: '/common/catalogo-bienes-insumos',
             dialog: false,
             saving: false,
             loading: false,
@@ -340,7 +363,7 @@ export default {
                 IdPaisOrigen: null,
                 Petitorio: true,
                 TipoProductoSismed: null,
-                EsPaquete: null,
+                EsPaquete: false,
 
                 Precios: [],
             }),
@@ -352,6 +375,8 @@ export default {
                 grupos: [],
                 subGrupos: [],
                 tiposProductoSismed: [],
+                tiposProducto: [],
+                tiposSalida: [],
                 partidas: [],
                 centrosCosto: [],
                 tiposFinanciamiento: [],
@@ -435,7 +460,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdDiagnostico}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdProducto}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){

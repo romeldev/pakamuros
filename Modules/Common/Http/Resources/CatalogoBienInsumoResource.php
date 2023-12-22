@@ -41,7 +41,6 @@ class CatalogoBienInsumoResource extends JsonResource
             'Petitorio' => $this->Petitorio,
             'TipoProductoSismed' => $this->TipoProductoSismed,
             'EsPaquete' => $this->esPaquete,
-
             'TipoProductoDescripcion' => $this->TipoProductoDescripcion,
 
             'Precios' => $this->Precios,

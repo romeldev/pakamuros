@@ -87,6 +87,7 @@
                                             <v-col cols="6">
                                                 <BuscadorCatalogoServicio @selected="handleProducto"
                                                     placeholder="Intervención Quirurgica"
+                                                    :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
                                                     ptsCarga="7,8,10,506,507,553,555,556,570,622">
                                                 </BuscadorCatalogoServicio>
                                             </v-col>
@@ -116,6 +117,7 @@
                                         <v-col cols="6">
                                             <BuscadorCatalogoServicio @selected="handleTratamientoAlt"
                                                 placeholder="Tratamiento Quirúrgico alternativo"
+                                                :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
                                                 ptsCarga="7,8,10,506,507,553,555,556,570,622">
                                             </BuscadorCatalogoServicio>
                                         </v-col>
@@ -323,6 +325,7 @@ export default {
             hemoglobina: null,
             grupo_sanguineo: null,
             factor_rh: null,
+            IdTipoFinanciamiento: null,
 
             diagnosticos: [],
             comorbilidades: [],
@@ -502,6 +505,7 @@ export default {
             this.form.edad_text = this.paciente.Edad + " " + this.paciente.TipoEdad;
             this.form.paciente_id = data.paciente.IdPaciente;
             this.form.IdSiaSis = data.atencion.IdSiaSis;
+            this.form.IdTipoFinanciamiento = data.atencion.IdTipoFinanciamiento;
             this.$refs.historialSSOP.fetchHistorico(data.atencion.IdAtencion)
             this.$refs.nroCuentaRef.nroCuenta = nroCuenta;
             if (data.atencion.seguroSis != null) {
