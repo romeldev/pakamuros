@@ -19,7 +19,7 @@
       <v-card-text class="pt-3">
         <v-row>
           <v-col class="d-flex" cols="12" md="12">
-            <v-select
+            <v-autocomplete
               :loading="loadingMeta"
               :items="meta.medicoOptions"
               label="Profesional de la Salud"
@@ -28,12 +28,12 @@
               dense
               outlined
             >
-            </v-select>
+            </v-autocomplete>
           </v-col>
         </v-row>
         <v-row>
           <v-col class="d-flex" cols="6" md="6">
-            <v-select
+            <v-autocomplete
               :loading="loading"
               :items="_turnoOptions"
               label="Turnos"
@@ -43,7 +43,7 @@
               outlined
               @change="AsignaHoras()"
             >
-            </v-select>
+            </v-autocomplete>
           </v-col>
           <v-col class="d-flex" cols="6" md="6">
             <v-select
@@ -140,19 +140,26 @@ export default {
       loadingForm: false,
       form: new Form({
         IdProgramacion: null,
+        IdMedico: null,
+        IdDepartamento: null,     
         Fecha: null,
         HoraInicio: null,
-        HoraFin: null,     
-        TiempoPromedioAtencion: null,
-        IdServicio: null,
-        IdMedico: null,       
-        IdPeriodoProgramacion: null,       
-        IdEstadoRegistroProgramacion: null,
-        IdEspecialidad:null,
+        HoraFin: null,    
+        IdTipoProgramacion:1, 
+        IdPeriodoProgramacion: null,
+        Descripcion:null,
         IdTurno:null,
+        IdEspecialidad:null,
+        FechaReg:null,        
+        TiempoPromedioAtencion: null,
+        IdServicio: null,        
+        HoraFinProgramacion:null,
+
+
+
+        
+        IdEstadoRegistroProgramacion: null,                
         IdUps: null,
-        IdDepartamento: null,
-        IdPeriodo: null,
         IdTipoServicio:null,
       }),
       meta: {
@@ -173,11 +180,11 @@ export default {
     };
   },
   computed:{
-     _turnoOptions(){
-        return this.meta.turnoOptions.filter(x=>x.IdTipoServicio==this.form.IdTipoServicio);
+     _turnoOptions(){     
+          return this.meta.turnoOptions;
      },
      _consultorioOptions(){
-        return this.meta.consultorioOptions.filter(x=> x.IdEspecialidad==this.form.IdEspecialidad);
+        return this.meta.consultorioOptions.filter(x=> x.IdEspecialidad==this.form.IdEspecialidad); 
      }
   },
 
@@ -191,10 +198,9 @@ export default {
       if (!this.loadedMeta) this.getMeta();
       const itemTemp = JSON.parse(JSON.stringify(item));
       this.form.fill(itemTemp);
-      this.form.IdEstadoRegistroProgramacion=3;
-      this.form.TiempoPromedioAtencion=15;
+   
       this.dates[0]=this.form.Fecha;      
-      console.log(this.form);
+
      /*if (action != "create") {
         const itemTemp = JSON.parse(JSON.stringify(item));
         this.form.fill(itemTemp);
@@ -202,7 +208,7 @@ export default {
          const itemTemp = JSON.parse(JSON.stringify(item));
         this.form.fill(itemTemp);
       }*/
-     
+
       this.getDataTurnos();
       this.getDataServicios();
 
@@ -217,7 +223,9 @@ export default {
     },
 
     async onSubmit() {
-      this.form.Fecha=this.dates[0]
+      this.form.Fecha=this.dates[0];
+      this.form.HoraFinProgramacion=this.form.HoraFin;
+      this.form.IdTipoProgramacion=1;
       try {
         this.saving = true;
         this.form.clear();
@@ -230,8 +238,8 @@ export default {
             : "POST";
         const url =
           method == "POST"
-            ? `/programacion/calendarizacion`
-            : `/programacion/calendarizacion/${this.form.IdProgramacion}`;
+            ? `/programacion/programacionMedica`
+            : `/programacion/programacionMedica/${this.form.IdProgramacion}`;
         const { data } = await this.form.submit(method, url);
 
         // return
@@ -291,6 +299,7 @@ export default {
       this.item = null;
       this.index = null;
       this.dialog = false;
+      
     },
 
     async getMeta() {

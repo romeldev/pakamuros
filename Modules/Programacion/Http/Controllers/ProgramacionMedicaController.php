@@ -17,26 +17,7 @@ class ProgramacionMedicaController extends Controller
      */
     public function index(Request $request)
     {
-        /*$query = ProgramacionAsistencial::query()
-             ->with([
-                 'Consultorio.Servicio',
-                 'Consultorio.Servicio.Ups.UpsPlantilla',
-                 'Consultorio.Servicio.Ups',
-                 'Consultorio.Servicio.Ups.Departamento'
-            ]);
-
-            if ($request->has('IdPeriodo')) {
-                $query->where('IdPeriodo', $request->IdPeriodo);
-            }
-
-            if ($request->has('Consultorio.Servicio.IdServicio')) {
-                $query->where('Consultorio.Servicio.IdServicio', $request->IdServicio);
-            }   */
-
-///  FALTA MODIFICAR LA LOGICA EN EL CAMBIO DE BASE DE DATOS
-
-
-             $query = ProgramacionMedica::query()
+            $query = ProgramacionMedica::query()
             ->join('Servicios', 'Servicios.IdServicio', '=', 'ProgramacionMedica.IdServicio')
             ->join('Especialidades', 'Especialidades.IdEspecialidad', '=', 'Servicios.IdEspecialidad')
             ->join('Ups', 'Ups.IdUps', '=', 'Especialidades.IdUps')
@@ -44,13 +25,9 @@ class ProgramacionMedicaController extends Controller
             ->with([
                 'Servicios.Especialidades',
                 'Servicios.Especialidades.Ups',
-                'Servicios.Especialidades.DepartamentosHospital'
+                'Servicios.Especialidades.DepartamentoHospital'
             ]);
-
-
-
-
-
+            
         if ($request->has('IdPeriodo')) {
             $query->where('ProgramacionAsistencial.IdPeriodo', $request->IdPeriodo);
         }
@@ -60,7 +37,7 @@ class ProgramacionMedicaController extends Controller
         }
         $records=$query->get();
 
-
+       
 
         return ProgramacionMedicaResource::collection($records);
     }
@@ -79,18 +56,20 @@ class ProgramacionMedicaController extends Controller
      * @param Request $request
      * @return Renderable
      */
+    
+
     public function store(Request $request)
     {
 
-        DB::connection('sis_rrhh')->beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try{
             $turno= (new  ProgramacionMedica())->saveData($request);
             //return new TurnoResource($turno);
             // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");
-            DB::connection('sis_rrhh')->commit();
+            DB::connection('sigh')->commit();
             return new ProgramacionMedicaResource($turno);
         }catch(\Exception $e){
-            DB::connection('sis_rrhh')->rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(),500);
         }
 
@@ -122,9 +101,19 @@ class ProgramacionMedicaController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, ProgramacionMedica $programacionMedica)
     {
-        //
+        DB::connection('sigh')->beginTransaction();
+        try{
+            $programacionMedica->saveData($request);
+           // return new TurnoResource($turno);
+            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+            DB::connection('sigh')->commit();
+            return new ProgramacionMedicaResource($programacionMedica);
+        }catch(\Exception $e){
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(),500);
+        }
     }
 
     /**
@@ -132,8 +121,19 @@ class ProgramacionMedicaController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy($id)
+    public function destroy(ProgramacionMedica $programacionMedica)
     {
-        //
+        DB::connection('sigh')->beginTransaction();
+        try {
+
+            $deleted = $programacionMedica->deleteData();
+            //auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
+            // return response()->json([ 'deleted' => $deleted ]);
+            DB::connection('sigh')->commit();
+            return response()->json([ 'deleted' => $deleted ]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 }

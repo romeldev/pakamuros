@@ -16,4 +16,9 @@ export default [
         name: "common.ups",
         component: require('./views/ups.vue').default,
     },
+    {
+        path: "/spa/common/servicio",
+        name: "common.servicio",
+        component: require('./views/servicio.vue').default,
+    },
 ];

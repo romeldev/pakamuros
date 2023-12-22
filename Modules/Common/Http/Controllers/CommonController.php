@@ -50,6 +50,7 @@ use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoDestacado;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
@@ -59,7 +60,12 @@ use Modules\Common\Models\EmpleadoLugarTrabajo;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\Permiso;
 use Modules\Common\Models\Rol;
+use Modules\Common\Models\Servicio;
+use Modules\Common\Models\ServicioCatalogo;
 use Modules\Common\Models\Ups;
+use Modules\Common\Models\UpsDepartamentoHospital;
+use Modules\Facturacion\Models\CatalogoServicio;
+
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
@@ -91,7 +97,25 @@ class CommonController extends Controller
     private function getMetaUpsForm($request){
         $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
         $meta['upsOptions']=Ups::displaySelect();
+        
 
+
+        return response()->json($meta);
+    }
+
+    private function getMetaServicioForm($request){    
+        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();    
+        $meta['upsDepartamentoOptions']=UpsDepartamentoHospital::displaySelect();        
+        $meta['servicioCatalogoOptions']=ServicioCatalogo::displaySelect();
+        $meta['tipoServicioOptions']=TipoServicio::displaySelect();
+        $meta['servicioMedicoOptions']=[['value'=>0,'text'=>'No Medico'],['value'=>1,'text'=>'Medico'] ];
+        $meta['catalogoServicioOptions']=CatalogoServicio::displaySelect();
+
+        return response()->json($meta);
+    }  
+  
+    private function getMetaFiltroServicioForm($request){            
+        $meta['tipoServicioOptions']=TipoServicio::displaySelect();
         return response()->json($meta);
     }
 

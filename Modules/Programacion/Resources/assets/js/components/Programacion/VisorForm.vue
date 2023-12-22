@@ -15,38 +15,33 @@
             <v-row>
               <v-col>
                 <v-select :loading="loadingMeta" :items="meta.periodoOptions" label="Periodo Programación"
-                  hide-details="auto" v-model="form.IdPeriodoProgramacion" :disabled="habilitaSelectores" dense outlined >
+                  hide-details="auto" v-model="form.IdPeriodoProgramacion" :disabled="habilitaSelectores" dense outlined>
                 </v-select>
               </v-col>
             </v-row>
             <v-row>
               <v-col>
                 <v-select :loading="loadingMeta" :items="meta.departamentoOptions" label="Departamento"
-                  hide-details="auto" v-model="form.IdDepartamento" :disabled="habilitaSelectores" dense outlined
-                  @change="()=>{
-                    form.IdUps=null;
-                    form.IdEspecialidad=null;
-                  }"
-                >
-                </v-select>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col>
-                <v-select :loading="loadingMeta" :items="_upsOptions" label="Ups" hide-details="auto"
-                  v-model="form.IdUps" :disabled="habilitaSelectores" dense outlined
-                  @change="()=>{                    
-                    form.IdEspecialidad=null;
+                  hide-details="auto" v-model="form.IdDepartamento" :disabled="habilitaSelectores" dense outlined @change="() => {
+                    form.IdUps = null;
+                    form.IdEspecialidad = null;
                   }">
                 </v-select>
               </v-col>
             </v-row>
             <v-row>
               <v-col>
-                <v-select  :loading="loadingMeta" :items="_servicioOptions"  label="Servicio" hide-details="auto"
-                  v-model="form.IdEspecialidad" :disabled="habilitaSelectores" dense outlined 
-                  @change="seleccionaTipoServicio()"                 
-                  >
+                <v-select :loading="loadingMeta" :items="_upsDepartamentoHospitalOptions" label="Ups" hide-details="auto"
+                  v-model="form.IdUps" :disabled="habilitaSelectores" dense outlined @change="() => {
+                    form.IdEspecialidad = null;
+                  }">
+                </v-select>
+              </v-col>
+            </v-row>
+            <v-row>
+              <v-col>
+                <v-select :loading="loadingMeta" :items="_servicioOptions" label="Servicio" hide-details="auto"
+                  v-model="form.IdEspecialidad" :disabled="habilitaSelectores" dense outlined @change="getData()">
                 </v-select>
               </v-col>
             </v-row>
@@ -72,9 +67,7 @@
                   </v-toolbar>
                   <v-calendar class="mi-calendario" ref="calendar" :now="today" v-model="today" :events="events"
                     :weekdays="weekday" color="primary" type="week" event-overlap-mode="stack" event-overlap-threshold="5"
-                    
-                    
-                    >                   
+                    @click:date="OnClickDate" @click:event="OnEvent">
                   </v-calendar>
                 </v-sheet>
               </v-col>
@@ -83,20 +76,36 @@
         </v-row>
       </v-card-text>
       <v-card-actions>
-        <v-spacer></v-spacer>
+
+        <!--
+       <v-spacer></v-spacer>
         <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
           :disabled="loadingForm">Guardar</v-btn>
         <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'" :loading="saving"
           :disabled="loadingForm">Actualizar</v-btn>
         <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
-          :disabled="loadingForm">Eliminar</v-btn>
+          :disabled="loadingForm">Eliminar</v-btn> 
+        -->
+
       </v-card-actions>
     </v-card>
 
-    <ProgramacionForm ref="ProgramacionForm" />
+
+
+    <ProgramacionForm ref="ProgramacionForm" @submited="handleProgramacionForm" />
+
+    <!-- <v-alert
+      color="orange"
+      dismissible
+      prominent
+      shaped
+      type="warning"
+    >ee</v-alert>  -->
 
   </v-dialog>
 </template>
+
+
 
 <script>
 import ProgramacionForm from "./ProgramacionForm.vue";
@@ -121,28 +130,30 @@ export default {
 
         TiempoPromedioAtencion: null,
         IdServicio: null,
-        IdMedico: null,  
-        IdTurno:null,     
-        IdPeriodoProgramacion: null, 
-        
+        IdMedico: null,
+        IdTurno: null,
+        IdPeriodoProgramacion: null,
 
-        IdEspecialidad: null,        
+
+        IdEspecialidad: null,
         IdUps: null,
         IdDepartamento: null,
-        IdTipoServicio:null,
+        IdTipoServicio: null,
+        Cita: [],
 
       }),
       meta: {
         servicioOptions: [],
-        upsOptions: [],
+        upsDepartamentoHospitalOptions: [],
         departamentoOptions: [],
         periodoOptions: [],
       },
 
       loadingMeta: false,
       loadedMeta: false,
-      habilitaSelectores:false,
+      habilitaSelectores: false,
       action: null,
+      items: [],
       events: [],
       weekday: [0, 1, 2, 3, 4, 5, 6],
       today: null,
@@ -152,69 +163,124 @@ export default {
         y: null,
       },
       coloresGenerados: [],
-      color:'#FFFFFF'
+      color: '#FFFFFF'
     };
   },
-  computed:{
-      _upsOptions(){
-        return this.meta.upsOptions.filter(x=>x.IdDepartamento==this.form.IdDepartamento);
-      },
-      _servicioOptions(){        
-        return this.meta.servicioOptions.filter(x=>x.IdUps==this.form.IdUps);
-      }
-  },  
+  computed: {
+    _upsDepartamentoHospitalOptions() {
+      return this.meta.upsDepartamentoHospitalOptions.filter(x => x.IdDepartamentosHospital == this.form.IdDepartamento);
+    },
+    _servicioOptions() {
+      return this.meta.servicioOptions.filter(x => x.IdUps == this.form.IdUps && x.IdDepartamento == this.form.IdDepartamento);
+    },
+  },
 
   methods: {
+
+    handleProgramacionForm({ action, item }) {
+      if (action == 'create') {
+        this.items.push(item);
+      }
+      if (action == 'edit') {
+        const index = this.items.findIndex(x => x.IdProgramacion == item.IdProgramacion);
+        this.items.splice(index, 1, item);
+      }
+      if (action == 'delete') {
+        const index = this.items.findIndex(x => x.IdProgramacion == item.IdProgramacion);
+        this.items.splice(index, 1);
+      }
+
+      this.cargaEventos()
+    },
+
     async open({ action = "create", item = null }) {
       this.form.clear();
       this.form.reset();
       this.dialog = true;
       this.action = action;
-      this.habilitaSelectores=false;
+      this.habilitaSelectores = false;
       this.events = [];
       if (!this.loadedMeta) this.getMeta();
-      //this.getMeta();
       if (action != "create") {
         try {
-          this.habilitaSelectores=true;
+          this.habilitaSelectores = true;
           this.loading = true;
           const itemTemp = JSON.parse(JSON.stringify(item));
-          console.log(itemTemp);
-          this.form.fill(itemTemp);  
-          console.log('form',this.form);       
+          this.form.fill(itemTemp);
         } catch (error) {
           this.toast("error", "No se pudo recuperar la informacion de turnos.");
         } finally {
           this.loading = false;
-
         }
       }
       this.getData();
-    },  
+    },
 
-    OnEvent(e) {      
-      /*this.menu.show = true;
-      this.menu.x = e.nativeEvent.pageX;
-      this.menu.y = e.nativeEvent.pageY;  */
-
-      const eventTmp = JSON.parse(JSON.stringify(e.event));
-      this.form.fill(eventTmp);
-      if (this.action!='create'){
-        this.$refs.ProgramacionForm.open({
-        action: this.action,
-        item: { ...this.form },
-      });
+    OnEvent(e) {   
+      if (this.action != 'create') {
+        if (e.event.Cita.length == 0) {
+          const eventTmp = JSON.parse(JSON.stringify(e.event));
+          this.form.fill(eventTmp);
+          if (this.action != 'create') {
+            this.$refs.ProgramacionForm.open({
+              action: this.action,
+              item: { ...this.form },
+            });
+          }
+        }else{
+          this.$store.dispatch("SWAL_MESSAGE", {
+            title: "PROGRAMACIÓN",
+            message: "Ya hay citas otorgadas a esta programación",
+            icon: "warning",
+          });
+        }
       }
-    },   
-    OnClickDate(e) {    
-      if(this.action=='create'){
-        this.form.Fecha=e.date;    
-      this.$refs.ProgramacionForm.open({
-        action: "create",
-        item: { ...this.form },
-      });
-      } 
-      
+
+    },
+    //Método para registrar nuevas programaciones
+    OnClickDate(e) {
+      if (this.form.IdPeriodoProgramacion == null) {
+        this.$store.dispatch("SWAL_MESSAGE", {
+          title: "PROGRAMACIÓN",
+          message: "Elija un periodo primero",
+          icon: "warning",
+        });
+      } else {
+        if (this.form.IdDepartamento == null) {
+          this.$store.dispatch("SWAL_MESSAGE", {
+            title: "PROGRAMACIÓN",
+            message: "Elija un Departamento",
+            icon: "warning",
+          });
+        } else {
+          if (this.form.IdUps == null) {
+            this.$store.dispatch("SWAL_MESSAGE", {
+              title: "PROGRAMACIÓN",
+              message: "Seleccione una UPS",
+              icon: "warning",
+            });
+          } else {
+            if (this.form.IdEspecialidad == null) {
+              this.$store.dispatch("SWAL_MESSAGE", {
+                title: "PROGRAMACIÓN",
+                message: "Seleccione un Servicio",
+                icon: "warning",
+              });
+
+            } else {
+              if (this.action == 'create') {
+                this.form.Fecha = e.date;
+                this.$refs.ProgramacionForm.open({
+                  action: "create",
+                  item: { ...this.form },
+                });
+              }
+            }
+          }
+        }
+      }
+
+
     },
     prev() {
       this.$refs.calendar.prev();
@@ -232,57 +298,11 @@ export default {
       this.item = null;
       this.dialog = false;
       this.events = [];
-    },
-
-    async onSubmit() {
-      try {
-        this.saving = true;
-        this.form.clear();
-
-        const method =
-          this.action == "edit"
-            ? "PUT"
-            : this.action == "delete"
-              ? "DELETE"
-              : "POST";
-        const url =
-          method == "POST"
-            ? `/programacion/turnos`
-            : `/programacion/turnos/${this.form.IdTurno}`;
-        const { data } = await this.form.submit(method, url);
-
-        // return
-
-        if (this.action == "create") {
-          this.$toast("success", "Turno Registrado!");
-          this.$emit("submited", {
-            action: this.action,
-            item: data.data,
-            index: this.index,
-          });
-        } else if (this.action == "edit") {
-          this.$toast("success", "Turno Actualizado!");
-          this.$emit("submited", {
-            action: this.action,
-            item: data.data,
-            index: this.index,
-          });
-        } else if (this.action == "delete") {
-          this.$toast("info", "Turno Eliminado!");
-          this.$emit("submited", {
-            action: this.action,
-            item: this.form.data(),
-            index: this.index,
-          });
-        }
-        this.closeForm();
-      } catch (error) {
-        if (error.response && error.response.status != 422) {
-          this.$toast("error", error.message);
-        }
-      } finally {
-        this.saving = false;
-      }
+      this.$emit("submited", {
+        action: this.action,
+        item: [],
+        index: this.index,
+      });
     },
 
     closeForm() {
@@ -301,40 +321,46 @@ export default {
         const { data } = await this.form.get("/programacion/common", {
           params,
         });
-        this.meta = data;        
+        this.meta = data;
         this.loadedMeta = true;
       } catch (error) {
         this.$toast("error", error.message);
       } finally {
         this.loadingMeta = false;
-      }     
-    
+      }
+
     },
     async getData() {
       try {
         const params = { ...this.form };
-        const { data } = await this.form.get("/programacion/calendarizacion", {
-          params,
-        });
-        this.cargaEventos(data.data);
+        if (this.form.IdPeriodoProgramacion) {
+          const { data } = await this.form.get("/programacion/programacionMedica", {
+            params,
+          });
+          this.items = data.data;
+          this.cargaEventos();
+        }
+
       } catch (error) {
         this.$toast("error", error.message);
       }
     },
-    cargaEventos(data) {
+    cargaEventos() {
+      this.events = [];
+      const data = this.items.filter(x => x.IdPeriodoProgramacion == this.form.IdPeriodoProgramacion && x.IdUps == this.form.IdUps && x.IdEspecialidad == this.form.IdEspecialidad);
       for (let i = 0; i < data.length; i++) {
         if (
           data[i].Fecha != null &&
           data[i].HoraInicio != null &&
           data[i].HoraFin != null
         ) {
-          let  fechaInicio = this.$moment(data[i].Fecha + ' ' + data[i].HoraInicio)
+          let fechaInicio = this.$moment(data[i].Fecha + ' ' + data[i].HoraInicio)
           let fechaFin = this.$moment(data[i].Fecha + ' ' + data[i].HoraFin)
-          if(data[i].HoraInicio>data[i].HoraFin){
+          if (data[i].HoraInicio > data[i].HoraFin) {
             fechaFin.add(1, 'days');
-          }          
-          this.generarColor(); 
-                  
+          }
+          this.generarColor();
+
           this.events.push({
             name: data[i].NombreMedico,
             start: fechaInicio.format('YYYY-MM-DD HH:mm'),
@@ -349,18 +375,20 @@ export default {
             HoraFin: data[i].HoraFin,
             TiempoPromedioAtencion: data[i].TiempoPromedioAtencion,
             IdServicio: data[i].IdServicio,
+
             IdMedico: data[i].IdMedico,
             IdTurno: data[i].IdTurno,
-            IdPeriodoProgramacion: data[i].IdPeriodoProgramacion,            
-            IdTurno:data[i].IdTurno,
-            IdUps:data[i].IdUps,
-            IdEspecialidad:data[i].IdEspecialidad,
-            IdTipoServicio:this.form.IdTipoServicio,
+            IdPeriodoProgramacion: data[i].IdPeriodoProgramacion,
+            IdTurno: data[i].IdTurno,
+            IdUps: data[i].IdUps,
+            IdDepartamento: data[i].IdDepartamento,
+            IdEspecialidad: this.form.IdEspecialidad,
+            IdTipoServicio: this.form.IdTipoServicio,
+            Cita: data[i].Cita,
           });
-        
         }
       }
-    },   
+    },
     generarColor() {
       // Generar un nuevo color aleatorio
       let nuevoColor = this.obtenerColorAleatorio();
@@ -371,7 +399,7 @@ export default {
       }
 
       // Almacenar el nuevo color en el array
-      this.coloresGenerados.push(nuevoColor);     
+      this.coloresGenerados.push(nuevoColor);
 
       // Actualizar el color en la interfaz de usuario
       this.color = nuevoColor;
@@ -381,14 +409,18 @@ export default {
       const color = '#' + Math.floor(Math.random() * 16777215).toString(16);
       return color;
     },
-    seleccionaTipoServicio(){      
+    seleccionaTipoServicio() {
+      /* this.getData();
+
        for(let i=0; i< this.meta.servicioOptions.length;i++){
         if(this.meta.servicioOptions[i].value==this.form.IdEspecialidad){
-          this.form.IdTipoServicio=this.meta.servicioOptions[i].IdTipoServicio;          
+          this.form.IdTipoServicio=this.meta.servicioOptions[i].IdTipoServicio2;          
         }            
-       }
+      }
+      */
+
     },
-    
+
   },
 };
 </script>

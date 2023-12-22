@@ -15,5 +15,11 @@ export default {
             to: { name: "common.ups" },
             clave: "Especialidades",
         },
+        {
+            icon: "mdi-store-cog-outline",
+            title: "Servicios Hospital",
+            to: { name: "common.servicio" },
+            clave: "Especialidades",
+        },
     ],
 };

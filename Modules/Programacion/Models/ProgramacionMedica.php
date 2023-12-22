@@ -2,6 +2,7 @@
 
 namespace Modules\Programacion\Models;
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Cita;
 use App\SIGH\Models\ConsultaExterna\Turno;
 use Modules\Common\Models\Servicio;
 use Modules\Common\Models\Ups;
@@ -35,9 +36,7 @@ class ProgramacionMedica extends ModelSIGH
         'IdMedico' => 'integer',
         'IdTurno'=>'integer',       
         'IdPeriodoProgramacion'=>'integer',         
-        'Fecha'=>'datetime',
-        'HoraInicio'=>'datetime',
-        'HoraFin'=>'datetime',
+        'Fecha'=>'datetime',    
         'FechaReg'=>'datetime',  
     ];
 
@@ -46,8 +45,8 @@ class ProgramacionMedica extends ModelSIGH
         return $this->belongsTo(Consultorio::class,'IdServicio')->withDefault();
     }
 
-    public function Medicos(){
-        return $this->belongsTo(Medicos::class,'IdMedico');
+    public function Medico(){
+        return $this->belongsTo(Medico::class,'IdMedico')->withDefault();
     }
 
     public function Turno(){
@@ -67,22 +66,34 @@ class ProgramacionMedica extends ModelSIGH
         return $this->belongsTo(Ups::class,'IdUps')->withDefault();
     }
 
+    public function Cita(){
+        return $this->hasMany(Cita::class,'IdProgramacion');
+    }
+
     
-    public function saveData($request){        
-        $this->Fecha=$request->Fecha;
-        $this->HoraInicio=$request->HoraInicio;
-        $this->HoraFin=$request->HoraFin;
-        $this->FechaRegistro=now();
-        $this->TiempoPromedioAtencion=$request->TiempoPromedioAtencion;
-        $this->IdConsultorio=$request->IdConsultorio;        
+    public function saveData($request){  
+
         $this->IdMedico=$request->IdMedico;
+        $this->IdDepartamento=$request->IdDepartamento;
+        $this->Fecha=$request->Fecha;        
+        $this->HoraInicio=$request->HoraInicio;
+        $this->HoraFin=$request->HoraFin;        
+        $this->IdTipoProgramacion=$request->IdTipoProgramacion;
+        $this->Descripcion=$request->Descripcion;
         $this->IdTurno=$request->IdTurno;
+        $this->IdEspecialidad=$request->IdEspecialidad;
+        $this->Color=$request->Color;
+        $this->IdServicio=$request->IdServicio;  
+        $this->IdTipoServicio=$request->IdTipoServicio;
+        $this->FechaReg=now();        
+        $this->TiempoPromedioAtencion=$request->TiempoPromedioAtencion;
+        $this->HoraFinProgramacion=$request->HoraFinProgramacion;  
         $this->IdPeriodoProgramacion=$request->IdPeriodoProgramacion;
-        $this->IdEstadoRegistroProgramacion=$request->IdEstadoRegistroProgramacion;                
+        
         $this->save();   
         return $this;
     } 
-    public function deleteData(){
+    public function deleteData(){        
         return $this->delete();
     }  
 

@@ -70,7 +70,15 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/atencion-file', 'AtencionFileController')->only(['index','store', 'show', 'destroy']);
 
     // UPS
-    Route::apiResource('/ups','UpsDepartamentoHospitalController');
+    Route::apiResource('/ups','UpsDepartamentoHospitalController')
+    ->parameters(['ups' => 'UpsDepartamentoHospital']);
+
+    Route::apiResource('/departamento','DepartamentoHospitalController')
+    ->parameters(['departamento' => 'UpsDepartamentoHospital']);
+
+    Route::apiResource('/servicio','ServicioController');
+    Route::apiResource('/servcicioCE','EspecialidadCEController');
+    Route::apiResource('/catalogoServicio','CatalogoServicioController');
 
 
 

@@ -23,7 +23,7 @@ class MedicosResource extends JsonResource
             'idColegioHIS'=> $this->idColegioHIS,
             'IdEmpleado'=> $this->IdEmpleado,
             //relaciones
-            'DatosMedico'=> $this->Empleados->ApellidosNombres, 
+            'DatoMedico'=> $this->Empleado->ApellidosNombres, 
         ];
     }
 }
