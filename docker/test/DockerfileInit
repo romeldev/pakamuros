@@ -1,0 +1,58 @@
+FROM        edyan/php:7.4
+
+ARG         ACCEPT_EULA=Y
+ARG         DEBIAN_FRONTEND=noninteractive
+
+RUN         apt-get update -qq && \
+            apt-get install -qq -y curl gnupg && \
+            echo "deb [arch=amd64] https://packages.microsoft.com/ubuntu/20.04/prod focal main" > /etc/apt/sources.list.d/mssql.list && \
+            curl -sS https://packages.microsoft.com/keys/microsoft.asc | apt-key add - && \
+            apt-get update -qq && \
+            apt-get install -qq -y -o Dpkg::Options::="--force-confold" \
+                # To keep
+                mssql-tools unixodbc php7.4-sybase \
+                # remove later
+                unixodbc-dev php-pear php7.4-dev \
+                gcc g++ build-essential && \
+            # sqlsrv from PECL
+            pecl channel-update pecl.php.net && \
+            # Compile
+            pecl -q install sqlsrv-5.10.1 pdo_sqlsrv-5.10.1 && \
+            # Activate
+            echo "extension=pdo_sqlsrv.so" > /etc/php/current/mods-available/pdo_sqlsrv.ini && \
+            echo "extension=sqlsrv.so" > /etc/php/current/mods-available/sqlsrv.ini && \
+            phpenmod pdo_sqlsrv sqlsrv && \
+            # Remove useless packages / files
+            pear clear-cache && \
+            apt-get purge -qq --autoremove -y curl gnupg unixodbc-dev php-pear php7.4-dev gcc g++ build-essential && \
+            # Clean
+            apt-get autoremove -qq -y && \
+            apt-get autoclean -qq && \
+            apt-get clean -qq && \
+            # Empty some directories from all files and hidden files
+            rm -rf /build /tmp/* /usr/share/php/docs /usr/share/php/tests && \
+            find /root /var/lib/apt/lists /usr/share/man /usr/share/doc /var/cache /var/log -type f -delete
+
+# Install Composer
+RUN php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" \
+    && php composer-setup.php \
+    && php -r "unlink('composer-setup.php');" \
+    && mv composer.phar /usr/local/bin/composer
+
+# Instalar Apache y PHP
+RUN apt-get update -qq && \
+    apt-get install -qq -y apache2 && \
+    apt-get install -qq -y libapache2-mod-php7.4
+
+# Configurar Apache para que use PHP
+RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf
+RUN a2enmod php7.4
+
+# Copiar los archivos de configuración de Apache
+COPY apache-config.conf /etc/apache2/sites-available/000-default.conf
+
+#INICIAR APACHE
+RUN service apache2 start
+RUN apachectl start
+
+WORKDIR /var/www/html

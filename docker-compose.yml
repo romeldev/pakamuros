@@ -1,0 +1,54 @@
+version: '3.8'
+services:
+
+    web:
+        container_name: pakamuros.web
+        restart: on-failure
+        working_dir: /var/www/html/pakamuros
+        volumes:
+            - ./:/var/www/html/pakamuros
+            - ./docker/apache-conf/pakamuros.conf:/etc/apache2/sites-available/000-default.conf
+        build: .
+        stdin_open: true
+        tty: true
+        ports:
+            - "8000:80"
+            - "80:80"
+        privileged: true
+        networks:
+            - dockernet
+
+    scheduling:
+        container_name: pakamuros.scheduling
+        image: rash07/scheduling
+        working_dir: /var/www/html/pakamuros
+        volumes:
+            - ./docker/supervisor/root:/var/spool/cron/crontabs/root
+            - ./cron-config.txt:/var/www/html/pakamuros/cron-config.txt
+        depends_on:
+            - web
+        restart: always
+
+    supervisor:
+        container_name: pakamuros.supervisor
+        build: ./docker/supervisor
+        working_dir: /var/www/html/pakamuros
+        volumes:
+            - ./:/var/www/html/pakamuros
+            - ./docker/supervisor/websockets.conf:/etc/supervisor/conf.d/websockets.conf
+            - ./docker/supervisor/queuework.conf:/etc/supervisor/conf.d/queuework.conf
+            - ./docker/supervisor/watchprinters.conf:/etc/supervisor/conf.d/watchprinters.conf
+            - ./docker/supervisor/supervisor:/etc/cron.d/supervisor
+        ports:
+            - "6001:6001"
+        depends_on:
+            - web
+        networks:
+            - dockernet
+        restart: always
+
+
+networks:
+    dockernet:
+        driver: bridge
+        name: dockernet
