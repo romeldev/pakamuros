@@ -79750,9 +79750,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      icon: 'mdi-loupe',
+      icon: 'mdi-table',
       title: 'BIEN | INSUMO',
-      apiResource: '/general/diagnosticos',
+      apiResource: '/common/catalogo-bienes-insumos',
       dialog: false,
       saving: false,
       loading: false,
@@ -79782,7 +79782,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdPaisOrigen: null,
         Petitorio: true,
         TipoProductoSismed: null,
-        EsPaquete: null,
+        EsPaquete: false,
         Precios: []
       }),
       action: null,
@@ -79791,6 +79791,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         grupos: [],
         subGrupos: [],
         tiposProductoSismed: [],
+        tiposProducto: [],
+        tiposSalida: [],
         partidas: [],
         centrosCosto: [],
         tiposFinanciamiento: []
@@ -79921,7 +79923,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this4.saving = true;
               _this4.form.clear();
               method = _this4.action == 'edit' ? 'PUT' : _this4.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this4.apiResource) : "".concat(_this4.apiResource, "/").concat(_this4.form.IdDiagnostico);
+              url = method == 'POST' ? "".concat(_this4.apiResource) : "".concat(_this4.apiResource, "/").concat(_this4.form.IdProducto);
               _context3.next = 7;
               return _this4.form.submit(method, url);
             case 7:
@@ -80005,12 +80007,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: 'Nombre',
         value: 'Nombre'
       }, {
-        text: 'Precio Unitario (S/.)',
-        value: 'PrecioUnitario'
-      }, {
-        text: 'Activo',
-        value: 'Activo'
-      }, {
         text: 'T.Producto',
         value: 'TipoProductoDescripcion'
       }, {
@@ -80090,12 +80086,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.items.unshift(item);
       } else if (action == 'delete') {
         var foundIndex = this.items.findIndex(function (item) {
-          return item.IdInterconsulta == item.IdInterconsulta;
+          return item.IdProducto == item.IdProducto;
         });
         this.items.splice(foundIndex, 1);
       } else if (action == 'edit') {
         var _foundIndex = this.items.findIndex(function (item) {
-          return item.IdInterconsulta == item.IdInterconsulta;
+          return item.IdProducto == item.IdProducto;
         });
         this.items.splice(_foundIndex, 1, item);
       }
@@ -163425,8 +163421,7 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "6"
+      cols: "12"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -163467,7 +163462,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "12"
+      cols: "12",
+      sm: "6"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -163602,7 +163598,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       items: _vm.meta.tiposProductoSismed,
-      label: "T.Producto sismed",
+      label: "Tipo (SISMED)",
       "hide-details": "auto",
       error: _vm.form.errors.has("PetitTipoProductoSismedorio"),
       "error-messages": _vm.form.errors.get("TipoProductoSismed")
@@ -163613,6 +163609,50 @@ var render = function render() {
         _vm.$set(_vm.form, "TipoProductoSismed", $$v);
       },
       expression: "form.TipoProductoSismed"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      items: _vm.meta.tiposProducto,
+      label: "Tipo Producto",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("TipoProducto"),
+      "error-messages": _vm.form.errors.get("TipoProducto")
+    },
+    model: {
+      value: _vm.form.TipoProducto,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "TipoProducto", $$v);
+      },
+      expression: "form.TipoProducto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      items: _vm.meta.tiposSalida,
+      label: "Tipo Salida",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdTipoSalidaBienInsumo"),
+      "error-messages": _vm.form.errors.get("IdTipoSalidaBienInsumo")
+    },
+    model: {
+      value: _vm.form.IdTipoSalidaBienInsumo,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdTipoSalidaBienInsumo", $$v);
+      },
+      expression: "form.IdTipoSalidaBienInsumo"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -163867,7 +163907,7 @@ var render = function render() {
         return _vm.onSubmit();
       }
     }
-  }, [_vm._v("\n                Remover\n            ")]) : _vm._e()], 1)], 1)], 1);
+  }, [_vm._v("\n                Eliminar\n            ")]) : _vm._e()], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -164030,7 +164070,7 @@ var render = function render() {
             fn: function fn(_ref4) {
               var on = _ref4.on,
                 attrs = _ref4.attrs;
-              return [_vm.$canItem("Diagnosticos", "Consultar") || _vm.$canItem("Diagnosticos", "Modificar") || _vm.$canItem("Diagnosticos", "Eliminar") ? _c("v-btn", _vm._g(_vm._b({
+              return [_vm.$canItem("CatalogoBienes", "Consultar") || _vm.$canItem("CatalogoBienes", "Modificar") || _vm.$canItem("CatalogoBienes", "Eliminar") ? _c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",
                   small: ""
@@ -164047,19 +164087,19 @@ var render = function render() {
           attrs: {
             dense: ""
           }
-        }, [_vm.$canItem("Diagnosticos", "Consultar") ? _c("v-list-item", {
+        }, [_vm.$canItem("CatalogoBienes", "Consultar") ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("show", item, index);
             }
           }
-        }, [_c("v-list-item-title", [_vm._v("Ver")])], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("Diagnosticos", "Modificar") ? _c("v-list-item", {
+        }, [_c("v-list-item-title", [_vm._v("Ver")])], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("CatalogoBienes", "Modificar") ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("edit", item, index);
             }
           }
-        }, [_c("v-list-item-title", [_vm._v("Editar")])], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("Diagnosticos", "Eliminar") ? _c("v-list-item", {
+        }, [_c("v-list-item-title", [_vm._v("Editar")])], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("CatalogoBienes", "Eliminar") ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("delete", item, index);
@@ -445090,8 +445130,8 @@ __webpack_require__.r(__webpack_exports__);
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\laragon\www\sgh\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\laragon\www\sgh\resources\sass\app.scss */"./resources/sass/app.scss");
+__webpack_require__(/*! C:\laragon\www\pakamuros\resources\js\app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! C:\laragon\www\pakamuros\resources\sass\app.scss */"./resources/sass/app.scss");
 
 
 /***/ })

@@ -15,7 +15,7 @@ class CatalogoBienInsumoController extends Controller
     public function index(Request $request)
     {
         $data = CatalogoBienInsumo::query()
-            ->withCount(['Precios'])
+            ->with(['Precios'])
             ->when($request->Codigo, function($q, $value){
                 $q->where("Codigo", "like", "%{$value}%");
             })
@@ -33,7 +33,6 @@ class CatalogoBienInsumoController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $catalogoBienInsumo = (new CatalogoBienInsumo())->saveData($request);
-            $catalogoBienInsumo->loadCount(['BarItems', 'Permisos', 'Reportes']);
             // return new CatalogoBienInsumoResource($catalogoBienInsumo);
             DB::connection('sigh')->commit();
             return new CatalogoBienInsumoResource($catalogoBienInsumo);
@@ -48,7 +47,6 @@ class CatalogoBienInsumoController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $catalogoBienInsumo->saveData($request);
-            $catalogoBienInsumo->loadCount(['BarItems', 'Permisos', 'Reportes']);
             // return new CatalogoBienInsumoResource($catalogoBienInsumo);
             DB::connection('sigh')->commit();
             return new CatalogoBienInsumoResource($catalogoBienInsumo);
@@ -60,12 +58,7 @@ class CatalogoBienInsumoController extends Controller
 
     public function show(CatalogoBienInsumo $catalogoBienInsumo)
     {
-        $catalogoBienInsumo->load([
-            'BarItems.Grupo',
-            'Reportes',
-            'Permisos',
-        ]);
-        return new CatalogoBienInsumoShowResource($catalogoBienInsumo);
+        return new CatalogoBienInsumoResource($catalogoBienInsumo);
     }
 
     public function destroy(CatalogoBienInsumo $catalogoBienInsumo)
@@ -73,7 +66,7 @@ class CatalogoBienInsumoController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $catalogoBienInsumo->deleteData();
-            // return response()->json(['deleted' => $deleted]);
+            return response()->json(['deleted' => $deleted]);
             DB::connection('sigh')->commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {

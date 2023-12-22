@@ -28,6 +28,7 @@ use App\Services\ProcedureSIS;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\FarmAlmacen;
 use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\DepartamentoHospital;
@@ -62,6 +63,7 @@ use Modules\Facturacion\Models\InsumoGrupoFarmacologico;
 use Modules\Facturacion\Models\InsumoSubGrupoFarmacologico;
 use Modules\Facturacion\Models\PartidaPresupuestal;
 use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 
 class CommonController extends Controller
 {
@@ -79,8 +81,11 @@ class CommonController extends Controller
     {
         $data['paises'] = Pais::orderBy('Nombre')->displaySelect();
         $data['tiposProductoSismed'] = TipoProductoSismed::orderBy('Descripcion')->displaySelect();
+        $data['tiposProducto'] = CatalogoBienInsumo::tiposProducto();
         $data['grupos'] = InsumoGrupoFarmacologico::orderBy('Descripcion')->displaySelect();
         $data['subGrupos'] = InsumoSubGrupoFarmacologico::orderBy('Descripcion')->displaySelect();
+        $data['tiposSalida'] = TipoSalidaBienInsumo::displaySelect();
+
 
         $data['centrosCosto'] = CentroCosto::orderBy('Descripcion')->displaySelect();
         $data['partidas'] = PartidaPresupuestal::orderBy('Descripcion')->displaySelect();
@@ -91,9 +96,6 @@ class CommonController extends Controller
     private function buscarSubAreasTrabajo(Request $request)
     {
         $data['subAreas'] = EmpleadoLugarTrabajo::buscarLugaresTrabajo($request->IdArea);
-
-
-
         return response()->json($data);
     }
 
