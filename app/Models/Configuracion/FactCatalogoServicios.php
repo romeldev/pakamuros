@@ -52,6 +52,11 @@ class FactCatalogoServicios extends ModelSIGH
         return $this->hasMany(FactCatalogoServiciosPtos::class, 'idProducto');
     }
 
+    public function FactCatalogoServiciosHosp()
+    {
+        return $this->hasMany(FactCatalogoServiciosHosp::class, 'IdProducto');
+    }
+
     public function puntosCarga()
     {
         //create puntosCarga relationship
