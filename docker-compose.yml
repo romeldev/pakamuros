@@ -9,8 +9,6 @@ services:
             - ./:/var/www/html/pakamuros
             - ./docker/apache-conf/pakamuros.conf:/etc/apache2/sites-available/000-default.conf
         build: .
-        command: bash -c "composer install && cp ./bin/sqljdbc41.jar ./vendor/geekcom/phpjasper/bin/jasperstarter/jdbc/ && chmod -R 777 ./vendor && chmod -R +x ./bin &&
-                          chmod -R 777 /var/www/html/pakamuros/storage && php artisan storage:link && service apache2 start && tail -f /dev/null"
         stdin_open: true
         tty: true
         ports:
@@ -25,7 +23,6 @@ services:
         image: rash07/scheduling
         working_dir: /var/www/html/pakamuros
         volumes:
-            # - ./docker:/var/www/html/pakamuros
             - ./docker/supervisor/root:/var/spool/cron/crontabs/root
             - ./cron-config.txt:/var/www/html/pakamuros/cron-config.txt
         depends_on:
@@ -34,7 +31,6 @@ services:
 
     supervisor:
         container_name: pakamuros.supervisor
-        # image: rash07/php7.4-supervisor
         build: ./docker/supervisor
         working_dir: /var/www/html/pakamuros
         volumes:
@@ -43,14 +39,6 @@ services:
             - ./docker/supervisor/queuework.conf:/etc/supervisor/conf.d/queuework.conf
             - ./docker/supervisor/watchprinters.conf:/etc/supervisor/conf.d/watchprinters.conf
             - ./docker/supervisor/supervisor:/etc/cron.d/supervisor
-        # command: bash -c "chmod 644 /etc/cron.d/supervisor &&
-        #          /etc/init.d/cron restart &&
-        #          service supervisor start &&
-        #          supervisorctl stop all &&
-        #          supervisorctl reread &&
-        #          supervisorctl update &&
-        #          supervisorctl start all &&
-        #          tail -f /dev/null"
         ports:
             - "6001:6001"
         depends_on:

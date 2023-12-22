@@ -69,3 +69,11 @@ RUN service apache2 restart
 RUN mkdir /var/www/html/pakamuros
 WORKDIR /var/www/html/pakamuros
 
+CMD bash -c "composer install && \
+            cp ./bin/sqljdbc41.jar ./vendor/geekcom/phpjasper/bin/jasperstarter/jdbc/ && \
+            chmod -R 777 ./vendor && chmod -R +x ./bin && \
+            chmod -R 777 /var/www/html/pakamuros/storage && \
+            php artisan storage:link && \
+            service apache2 start && \
+            tail -f /dev/null"
+
