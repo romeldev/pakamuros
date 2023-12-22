@@ -5,6 +5,7 @@
             :IdAtencion="atencion.IdAtencion"
             :IdClasificacionDx="1"
             :items="diagnosticos"
+            :IdFuenteFinanciamiento="atencion.IdFuenteFinanciamiento"
         />
     </div>
 </template>
