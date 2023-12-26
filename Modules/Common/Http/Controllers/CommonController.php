@@ -27,6 +27,7 @@ use App\Services\Procedure;
 use App\Services\ProcedureSIS;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\FarmAlmacen;
+use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\PuntoCarga;
@@ -57,6 +58,7 @@ use Modules\Common\Models\BarItem;
 use Modules\Common\Models\BarReporte;
 use Modules\Common\Models\EmpleadoLugarTrabajo;
 use Modules\Common\Models\Interconsulta;
+use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Common\Models\Permiso;
 use Modules\Common\Models\Rol;
 use Modules\Facturacion\Models\CatalogoServicioGrupo;
@@ -80,6 +82,29 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    private function getMetaCatalogoBienList(Request $request)
+    {
+        $data['tiposFinanciamiento'] = TipoFinanciamiento::orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaCatalogoServicioList(Request $request)
+    {
+        $data['tiposFinanciamiento'] = TipoFinanciamiento::orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaParametroForm(Request $request)
+    {
+        $data['grupos'] = ModelsParametro::select('Grupo')->distinct()->get()->map(function ($item) {
+            return [
+                'value' => $item->Grupo,
+                'text' => $item->Grupo,
+            ];
+        });
+        return response()->json(['data' => $data]);
     }
 
     private function getMetaBienInsumoForm(Request $request)

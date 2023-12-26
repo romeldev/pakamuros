@@ -70,4 +70,7 @@ Route::prefix('common')->group(function() {
     Route::apiResource('catalogo-servicios', 'CatalogoServicioController')
         ->parameters(['catalogo-servicios' => 'catalogoServicio']);
 
+    Route::apiResource('parametros', 'ParametroController')
+        ->parameters(['parametros' => 'parametro']);
+
 });

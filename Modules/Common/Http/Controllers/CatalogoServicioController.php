@@ -21,6 +21,11 @@ class CatalogoServicioController extends Controller
             ->when($request->Descripcion, function($q, $value){
                 $q->where("Nombre", "like", "%{$value}%");
             })
+            ->when($request->IdTipoFinanciamiento, function($q, $value){
+                $q->whereHas('Precios', function($q) use ($value){
+                    $q->where('IdTipoFinanciamiento', $value);
+                });
+            })
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage?? 10);
 

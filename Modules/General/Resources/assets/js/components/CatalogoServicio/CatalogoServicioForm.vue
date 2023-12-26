@@ -99,6 +99,11 @@
                                     :error="form.errors.has('IdServicioGrupo')"
                                     :error-messages="form.errors.get('IdServicioGrupo')"
                                     :readonly="readonly"
+                                    @change="() => {
+                                        form.IdServicioSubGrupo = null
+                                        form.IdServicioSeccion = null
+                                        form.IdServicioSubSeccion = null
+                                    }"
                                 ></v-autocomplete>
                             </v-col>
                             <!-- IdServicioSubGrupo -->
@@ -111,6 +116,10 @@
                                     :error="form.errors.has('IdServicioSubGrupo')"
                                     :error-messages="form.errors.get('IdServicioSubGrupo')"
                                     :readonly="readonly"
+                                    @change="() => {
+                                        form.IdServicioSeccion = null
+                                        form.IdServicioSubSeccion = null
+                                    }"
                                 ></v-autocomplete>
                             </v-col>
                             <!-- IdServicioSeccion -->
@@ -123,6 +132,9 @@
                                     :error="form.errors.has('IdServicioSeccion')"
                                     :error-messages="form.errors.get('IdServicioSeccion')"
                                     :readonly="readonly"
+                                    @change="() => {
+                                        form.IdServicioSubSeccion = null
+                                    }"
                                 ></v-autocomplete>
                             </v-col>
                             <!-- IdServicioSubSeccion -->
