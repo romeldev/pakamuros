@@ -7,29 +7,28 @@ use App\SIGH\Models\Common\Atencion;
 use Illuminate\Contracts\Validation\Rule;
 use Modules\Farmacia\Http\Controllers\CommonController;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
+use Modules\SIS\Models\ARC12;
+use Modules\SIS\Models\MServicio;
 use PhpParser\Builder\Param;
 
 class ConsistenciaSISRule implements Rule
 {
     protected $message;
-    protected $IdCuenta;
-    protected $IdFuenteFinanciamiento;
-    protected $CodigoPrestacion;
+    protected $Cuenta;
     protected $Params302;
     protected $Params326;
+    protected $Detalles;
     /**
      * Create a new rule instance.
      *
      * @return void
      */
-    public function __construct($IdCuenta, $IdFuenteFinanciamiento, $CodigoPrestacion, $Params302, $Params326)
+    public function __construct($IdCuenta, $Params302, $Params326, $Detalles)
     {
-        // $atencion = $this->getAtencionByIdCuenta($IdCuenta);
-        $this->IdCuenta = $IdCuenta;
-        $this->IdFuenteFinanciamiento = $IdFuenteFinanciamiento;
-        $this->CodigoPrestacion = $CodigoPrestacion;
+        $this->Cuenta = $this->getAtencionByIdCuenta($IdCuenta);
         $this->Params302 = $Params302;
         $this->Params326 = $Params326;
+        $this->Detalles = $Detalles;
     }
 
     /**
@@ -41,8 +40,10 @@ class ConsistenciaSISRule implements Rule
      */
     public function passes($attribute, $value): bool
     {
-        if (!($this->IdCuenta > 0 && $this->Params302 === 'S' && $this->IdFuenteFinanciamiento === 3)) return true;
-        if ($this->CodigoPrestacion === null || $this->CodigoPrestacion == ''){
+        if (!($this->Cuenta->IdCuenta > 0 && $this->Params302 === 'S' && $this->Cuenta->idFuenteFinanciamiento === 3)) return true;
+        $CodigoPrestacion = $this->Cuenta->DatosAdicionales->FuaCodigoPrestacion ?? $this->Cuenta->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion ?? null;
+        if ($CodigoPrestacion && $CodigoPrestacion !== ''){
+            // $rc12 = ARC12::SISFiltro()->where('rc12_IdServicio', $CodigoPrestacion)->first();
 
         }
 
@@ -50,6 +51,10 @@ class ConsistenciaSISRule implements Rule
 
         //
         return true;
+    }
+
+    public function ReglasSoloFarmacia($oRsFarmacia, $IdCuenta, $CodigoPrestacion, $FechaIngreso, $TipoServicio, $mo_lnIdTablaLISTBARITEMS, $mi_opcion, $lcDxPrincipal){
+
     }
 
     /**
@@ -64,47 +69,42 @@ class ConsistenciaSISRule implements Rule
 
 
 
-    private function getAtencionByIdCuenta($IdCuenta)
+    private function getAtencionByIdCuenta($IdCuenta): Atencion
     {
         $atencion = Atencion::where('IdCuentaAtencion', $IdCuenta)
             ->with([
-                'cuenta',
-                'Estancias',
-                'Estancias.Servicio',
-                'Estancias.Diagnostico',
-                'Estancias.MedicoRecibe.Empleado',
-                'Estancias.MedicoEnvia.Empleado',
-                'Estancias.Cama',
-                'Estancias.Cama.ServicioPropietario',
-                'Estancias.Cama.ServicioUbicacionActual',
-                'Estancias.Cama.TipoCama',
-                'Estancias.Cama.EstadoCama',
-
-                'AtencionDiagnosticos',
-                'AtencionDiagnosticos.Diagnostico',
-                'AtencionDiagnosticos.SubClasificacionDx',
-                'AtencionDiagnosticos.OrdenDx',
-
-                'RecetasFarm',
-                'RecetasFarm.Estado',
-                'RecetasFarm.PuntoCarga',
-                'RecetasFarm.Detalles.Item',
-
-                'RecetasServ',
-                'RecetasServ.Estado',
-                'RecetasServ.PuntoCarga',
-                'RecetasServ.Detalles.Item',
-
-                'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
-
-                'medicoIngreso.empleado',
-                'tipoServicio',
-                'servicioIngreso',
-                'datosAdicionales',
+                'DatosAdicionales',
+                'ServicioIngreso.CodigoPrestacional',
             ])
             ->orderBy('FechaIngreso', 'desc')
-            ->orderBy('HoraIngreso', 'desc');
+            ->orderBy('HoraIngreso', 'desc')
+            ->first();
 
-        return new AtencionShowResource($atencion);
+        if (!$atencion) throw new \Exception("No se encontró la atención con IdCuentaAtencion: {$IdCuenta}");
+
+        return $atencion;
     }
 }
+
+
+// Enum sghOpcionGalenHos{
+//      case sghRegistroCitaCE;  //102
+//      case sghRegistroAtencionCE;  //103
+//      case sghEstadoDeCuenta;  //613
+//      case sghFormatoFUA;  //1345
+//      case sghAdmisionEmergencia;  //202
+//      case sghAdmisionHospitalizacion;  //302
+//      case sghVentasFarmacia;  //1307
+//      case sghConsumoEnServicio;  //601
+//      case sghLaboratorioAP;  //1321
+//      case sghLaboratorioPC;  //1312
+//      case sghLaboratorioBS;  //1322
+//      case sghImagenEcogO;  //1320
+//      case sghImagenEcogG;  //1317
+//      case sghImagenRayosX;  //1318
+//      case sghImagenTomografia;  //1319
+//      case sghPacienteExternoConSeguro;  //1339
+//      case sghGestionGaja;  //702
+
+//      public const sghRegistroCitaCE = 102;
+//     }

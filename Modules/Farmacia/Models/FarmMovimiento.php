@@ -111,8 +111,12 @@ class FarmMovimiento extends ModelSIGH
     public static function storeVentaDirecta($request): FarmMovimiento
     {
         //validate IdCuenta
-        $validation = (new ConsistenciaSISRule($request->IdCuenta))->passes("ConsistenciaSIS",$request->IdCuenta);
-        DD($validation);
+        $params = Parametros::whereIn('IdParametro', [302, 326])->get();
+        $param302 = $params->where('IdParametro', 302)->first()->ValorTexto;
+        $param326 = $params->where('IdParametro', 326)->first()->ValorTexto;
+        //pendiente de implementar
+        // $validation = (new ConsistenciaSISRule($request->IdCuenta,$param302, $param326, $request->Detalles))->passes("ConsistenciaSIS",$request->IdCuenta);
+        // DD($validation);
         $request->IdTipoConcepto = TipoFinanciamiento::find($request->IdTipoFinanciamiento)->idTipoConcepto;
         $request->IdAlmacenOrigen = $request->IdAlmacen;
         $request->IdAlmacenDestino = 0;
