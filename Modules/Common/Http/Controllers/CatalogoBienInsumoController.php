@@ -8,7 +8,6 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Http\Requests\CatalogoBienInsumoRequest;
 use Modules\Common\Http\Resources\CatalogoBienInsumoResource;
-use Modules\Common\Http\Resources\CatalogoBienInsumoShowResource;
 
 class CatalogoBienInsumoController extends Controller
 {

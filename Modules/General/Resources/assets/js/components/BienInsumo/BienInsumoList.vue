@@ -5,7 +5,7 @@
             <b class="mt-1">{{ title }}</b>
             <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
-                v-if="$canItem('Diagnosticos', 'Agregar')"
+                v-if="$canItem('CatalogoBienes', 'Agregar')"
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>

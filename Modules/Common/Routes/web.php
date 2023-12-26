@@ -67,7 +67,7 @@ Route::prefix('common')->group(function() {
     Route::apiResource('catalogo-bienes-insumos', 'CatalogoBienInsumoController')
         ->parameters(['catalogo-bienes-insumos' => 'catalogoBienInsumo']);
 
-    // Route::apiResource('catalogo-servicios', 'CatalogoServicioController')
-    //     ->parameters(['catalogo-servicios' => 'catalogoServicio']);
+    Route::apiResource('catalogo-servicios', 'CatalogoServicioController')
+        ->parameters(['catalogo-servicios' => 'catalogoServicio']);
 
 });

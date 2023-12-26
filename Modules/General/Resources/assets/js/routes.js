@@ -12,6 +12,13 @@ export default [
         path: "/spa/general/bienes-insumos",
         name: "general.bienes-insumos",
         component: require('./views/bienes-insumos.vue').default,
-        // props: { clave: "Empleado" },
+        props: { clave: "CatalogoBienes" },
+    },
+
+    {
+        path: "/spa/general/catalogo-servicios",
+        name: "general.catalogo-servicios",
+        component: require('./views/catalogo-servicios.vue').default,
+        props: { clave: "FacturacionCatalogoServicios" },
     },
 ];
