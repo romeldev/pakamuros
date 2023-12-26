@@ -223,7 +223,7 @@ export default {
 
         submited({ action, item }) {
             this.getCitas(item.IdProgramacion)
-            /*POR OPTIMIZAR*/
+            /*HGJ-PENDIENTE POR OPTIMIZAR*/
             // console.log({ action, item })
             // if (action == 'create') {
             //     this.citas.push(item)
