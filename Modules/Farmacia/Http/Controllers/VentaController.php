@@ -16,6 +16,11 @@ use Modules\Farmacia\Models\SaldoDetallado;
 
 class VentaController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('farm.input.request:venta,api', ['only' => ['store']]);
+    }
+
     public function index(Request $request)
     {
         $query = $this->getData($request);

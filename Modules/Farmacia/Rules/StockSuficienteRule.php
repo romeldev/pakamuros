@@ -9,16 +9,18 @@ class StockSuficienteRule implements Rule
 {
     protected $IdProducto;
     protected $IdAlmacen;
+    protected $Saldos;
     protected $message;
     /**
      * Create a new rule instance.
      *
      * @return void
      */
-    public function __construct(int $IdProducto,int $IdAlmacen)
+    public function __construct(int $IdProducto, int $IdAlmacen, \Illuminate\Database\Eloquent\Collection $Saldos = null)
     {
         $this->IdProducto = $IdProducto;
         $this->IdAlmacen = $IdAlmacen;
+        $this->Saldos = $Saldos;
     }
 
     /**
@@ -30,8 +32,11 @@ class StockSuficienteRule implements Rule
      */
     public function passes($attribute, $value)
     {
-        $allSaldos = SaldoDetallado::WhereProducto($this->IdProducto)->whereAlmacen($this->IdAlmacen)
-            ->WhereHasSaldo()->get();
+        $allSaldos = $this->Saldos;
+        if (!$this->Saldos) {
+            $allSaldos = SaldoDetallado::WhereProducto($this->IdProducto)->whereAlmacen($this->IdAlmacen)
+                ->WhereHasSaldo()->get();
+        }
         $saldos = $allSaldos->sum('Cantidad');
         if ($saldos < $value) {
             $this->message = "Stock insuficiente, cant. actual: $saldos";

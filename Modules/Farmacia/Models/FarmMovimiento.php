@@ -110,35 +110,40 @@ class FarmMovimiento extends ModelSIGH
 
     public static function storeVentaDirecta($request): FarmMovimiento
     {
+        //HGJ-PENDIENTE POR IMPLEMENTAR
         //validate IdCuenta
-        $params = Parametros::whereIn('IdParametro', [302, 326])->get();
-        $param302 = $params->where('IdParametro', 302)->first()->ValorTexto;
-        $param326 = $params->where('IdParametro', 326)->first()->ValorTexto;
-        //pendiente de implementar
+        // $params = Parametros::whereIn('IdParametro', [302, 326])->get();
+        // $param302 = $params->where('IdParametro', 302)->first()->ValorTexto;
+        // $param326 = $params->where('IdParametro', 326)->first()->ValorTexto;
         // $validation = (new ConsistenciaSISRule($request->IdCuenta,$param302, $param326, $request->Detalles))->passes("ConsistenciaSIS",$request->IdCuenta);
-        // DD($validation);
         $request->IdTipoConcepto = TipoFinanciamiento::find($request->IdTipoFinanciamiento)->idTipoConcepto;
         $request->IdAlmacenOrigen = $request->IdAlmacen;
         $request->IdAlmacenDestino = 0;
         $request->MovNumero = TipoDocumento::devuelveYActualizaCorrelativo(2);
         $request->MovTipo = 'S';
-        $request->Total = $request->Detalles->sum('Total');
+        $request->Total = collect($request->Detalles)->sum('Total');
 
-        $params = Parametros::whereIn('IdParametro', [225, 226, 227])->get();
+        $params = Parametros::whereIn('IdParametro', [225, 226, 227, 220])->get();
         $IdCaja = $params->where('IdParametro', 225)->first()->ValorTexto;
         $IdTipoComprobante = $params->where('IdParametro', 226)->first()->ValorTexto;
         $request->DocumentoIdtipo = $params->where('IdParametro', 227)->first()->ValorTexto;
+        $fDiasVta = $params->where('IdParametro', 220)->first()->ValorTexto;
 
         $documentoLocked = Documento::WhereCaja($IdCaja)->WhereTipo($IdTipoComprobante)->lockForUpdate()->first();
-        $newNroDocumento = $documentoLocked->NroDocumento + 1;
-        $documentoLocked->actualizarNroDocumento($newNroDocumento);
+        $documentoLocked->incrementarNroDocumento();
+        $request->NroDocumento = $documentoLocked->NroDocumentoFmt;
         $request->NroSerie = $documentoLocked->NroSerie;
-        $request->NroDocumento = cajaDocNumeroFormat($newNroDocumento);
 
-
-        dd($documentoLocked->toArray(), $IdCaja, $IdTipoComprobante);
         $farmMov = new FarmMovimiento();
         $farmMov->saveVentaDirecta($request);
+
+        $farmMovVta = new FarmMovimientoVenta();
+        $farmMovVta = $farmMovVta->saveMovimiento($request);
+
+        // GUARDAR DETALLES
+        $farmMov->storeDetailsFarm($request->Detalles);
+
+
         return $farmMov;
     }
 
@@ -169,5 +174,67 @@ class FarmMovimiento extends ModelSIGH
         $this->save();
         auditSIGH("FarmMovimiento/S/$this->MovNumero", $action, 0);
         return $this;
+    }
+
+    public function storeDetailsFarm(array $detalles)
+    {
+        $currentDate = Carbon::now()->format('d-m-Y H:i:s');
+        $itemNumber = 1;
+        foreach ($detalles as $detalle) {
+            //farmMovimientoDetalleAgregar
+            $saldos = $detalle['DBSaldos'];
+            $stockTotal = $saldos->sum('Cantidad');
+            if ($stockTotal < $detalle['Cantidad']) {
+                throw new \Exception("No hay suficiente stock del producto {$detalle['Codigo']}");
+            }
+            $cantOriginal = $detalle['Cantidad'];
+            foreach ($saldos as $saldo) {
+                $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
+                $farmMovDet = new FarmMovimientoDetalle();
+                $farmMovDet->MovNumero      = $this->MovNumero;
+                $farmMovDet->MovTipo        = 'S';
+                $farmMovDet->idProducto     = $detalle['IdProducto'];
+                $farmMovDet->Precio           = $detalle['Precio'];
+                $farmMovDet->Lote             = $saldo->Lote;
+                $farmMovDet->FechaVencimiento = $fechaVenc;
+                $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
+                $farmMovDet->Item            = $itemNumber;
+                $itemNumber++;
+                if ($saldo->Cantidad >= $detalle['Cantidad']) {
+                    //FarmActualizaSaldosPorProducto
+                    $saldo->Cantidad -= $detalle['Cantidad'];
+                    Saldo::actualizaSaldosPorProducto('S', $saldo->idAlmacen, $saldo->idProducto, $saldo->Lote, $fechaVenc, $detalle['Cantidad'], $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
+                    Saldo::actualizaSaldosMensual('S', $saldo->idAlmacen, $saldo->idProducto, $detalle['Cantidad'], $currentDate, $saldo->Lote, $fechaVenc, $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
+
+                    $farmMovDet->Cantidad         = (int)$detalle['Cantidad'];
+                    $farmMovDet->Total            = $detalle['Total'];
+                    $farmMovDet->save();
+                    break;
+                } else {
+                    //FarmActualizaSaldosPorProducto
+                    $cantidadActual = $saldo->Cantidad;
+                    $detalle['Cantidad'] -= $cantidadActual;
+                    $saldo->Cantidad = 0;
+
+                    Saldo::actualizaSaldosPorProducto('S', $saldo->idAlmacen, $saldo->idProducto, $saldo->Lote, $fechaVenc, $cantidadActual, $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
+                    Saldo::actualizaSaldosMensual('S', $saldo->idAlmacen, $saldo->idProducto, $cantidadActual, $currentDate, $saldo->Lote, $fechaVenc, $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
+
+                    //$saldo->save();
+
+                    $farmMovDet->Cantidad         = (int)$cantidadActual;
+                    $farmMovDet->Total            = $cantidadActual * $detalle['Precio'];
+                    $farmMovDet->save();
+                }
+            }
+            //farmMovimientoVentasDetalleAgregar
+            $farmMovVtaDet = new FarmMovimientoVentaDetalle();
+            $farmMovVtaDet->MovNumero = $this->MovNumero;
+            $farmMovVtaDet->MovTipo = 'S';
+            $farmMovVtaDet->idProducto = $detalle['IdProducto'];
+            $farmMovVtaDet->cantidad = $cantOriginal;
+            $farmMovVtaDet->precio = $detalle['Precio'];
+            $farmMovVtaDet->total = $detalle['Total'];
+            $farmMovVtaDet->save();
+        }
     }
 }

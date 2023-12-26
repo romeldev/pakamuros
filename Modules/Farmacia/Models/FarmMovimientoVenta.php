@@ -91,7 +91,7 @@ class FarmMovimientoVenta extends ModelSIGH
         return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
-    public function saveMovimiento($request)
+    public function saveMovimiento($request) : self
     {
         $this->tipoVenta = $request->TipoVenta;
         $this->idPreVenta = $request->IdPreVenta;
@@ -99,7 +99,7 @@ class FarmMovimientoVenta extends ModelSIGH
         $this->idPrescriptor = $request->IdPrescriptor;
         $this->idTipoReceta = $request->IdTipoReceta;
         $this->idDiagnostico = $request->IdDiagnostico;
-        $this->idCuentaAtencion = $request->IdCuentaAtencion;
+        $this->idCuentaAtencion = $request->IdCuenta;
         $this->IdServicioPaciente = $request->IdServicioPaciente;
         $this->idFuenteFinanciamiento = $request->IdFuenteFinanciamiento;
         $this->idPaciente = $request->IdPaciente;
@@ -111,9 +111,10 @@ class FarmMovimientoVenta extends ModelSIGH
             //EDIT ACTIONS
 
         } else {
-            $this->movNumero = $request->movNumero;
-            $this->movTipo = $request->movTipo;
+            $this->movNumero = $request->MovNumero;
+            $this->movTipo = $request->MovTipo;
         }
         $this->save();
+        return $this;
     }
 }

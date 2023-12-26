@@ -56,8 +56,9 @@ class VentaStoreRequest extends FormRequest
         ];
 
         foreach ($this->Detalles as $key => $detalle) {
+            $saldos = $detalle['DBSaldos']->where('idProducto', $detalle['IdProducto']);
             $rules["Detalles.{$key}.IdProducto"] = 'required';
-            $rules["Detalles.{$key}.Cantidad"] = ['gt:0', 'required', 'numeric', new StockSuficienteRule($detalle['IdProducto'], $this->IdAlmacen)];
+            $rules["Detalles.{$key}.Cantidad"] = ['gt:0', 'required', 'numeric', new StockSuficienteRule($detalle['IdProducto'], $this->IdAlmacen, $saldos)];
         }
 
         return $rules;
