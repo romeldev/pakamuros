@@ -32,6 +32,8 @@
                             :error="form.errors.has('NroDocumento')"
                             :error-messages="form.errors.get('NroDocumento')"
                             :readonly="readonly"
+                            @keyup.enter="consultaIdentidad()"
+                            :loading="loadingIdentidad"
                         ></v-text-field>
                     </v-col>
                     <!-- CodigoPlanilla -->
@@ -418,6 +420,8 @@ export default {
             },
             loadingMeta: false,
             loadedMeta: false,
+
+            loadingIdentidad: false,
         }
     },
 
@@ -432,6 +436,23 @@ export default {
     },
 
     methods: {
+        async consultaIdentidad() {
+            if(!this.form.IdTipoDocumento || !this.form.NroDocumento) return
+            try {
+                this.loadingIdentidad = true
+                const params = {
+                    IdTipoDocumento: this.form.IdTipoDocumento,
+                    NroDocumento: this.form.NroDocumento,
+                }
+                const {data} = await this.form.get('/common/seguridad/empleados/consulta/identidad', {params})
+
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingIdentidad = false
+            }
+        },
+
         open({action='create', item=null}){
             this.form.clear()
             this.form.reset()

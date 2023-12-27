@@ -27,6 +27,14 @@ class Parametro extends ModelSIGH {
         'ValorFloat' => 'float',
     ];
 
+    public static function findKey($key)
+    {
+        $parts = explode('.', $key);
+        $param = Parametro::where('Tipo', $parts[0])->where('Codigo', $parts[1])->first();
+        return $param? $param->ValorTexto: null;
+    }
+
+
 
     public function saveData($request)
     {

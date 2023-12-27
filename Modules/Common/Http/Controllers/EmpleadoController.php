@@ -11,6 +11,7 @@ use Modules\Common\Http\Resources\Seguridad\EmpleadoResource;
 use Modules\Common\Http\Resources\Seguridad\EmpleadoShowResource;
 use Modules\Common\Models\Empleado;
 use App\Services\JReport;
+use App\Services\Reniec;
 
 class EmpleadoController extends Controller
 {
@@ -85,6 +86,13 @@ class EmpleadoController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function consultaIdentidad(Request $request)
+    {
+        //consulta en reniec
+        $result = Reniec::consulta($request->NroDocumento);
+        return response()->json(['data' => $result]);
     }
 
     public function reporteGeneral(Request $request)
