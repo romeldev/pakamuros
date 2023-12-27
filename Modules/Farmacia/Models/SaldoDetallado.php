@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
+use App\Models\Parametros;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 
 class SaldoDetallado extends ModelSIGH
@@ -35,12 +36,12 @@ class SaldoDetallado extends ModelSIGH
         return $query->where("Lote", $lote);
     }
 
-    public function scopeWhereProductoIn($query,array $idsProducto)
+    public function scopeWhereProductoIn($query, array $idsProducto)
     {
         return $query->whereIn("idProducto", $idsProducto);
     }
 
-    public function scopeWhereProducto($query,int $idProducto)
+    public function scopeWhereProducto($query, int $idProducto)
     {
         return $query->where("idProducto", $idProducto);
     }
@@ -53,6 +54,23 @@ class SaldoDetallado extends ModelSIGH
     public function scopeWhereHasSaldo($query)
     {
         return $query->where("Cantidad", ">", 0);
+    }
+
+    /**
+     * DevuelveDetalleProductosConLotes
+     * @param  array  $idsProducto
+     * @param  int  $idAlmacen
+     * @param  int  $idTipoSalida (1 => Venta, 2 => Estrategico, 3 => Venta y Estrategico, 4 => donaciones)
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function scopeWhereFarmPuedeDispensar($query, array $idsProducto, int $idAlmacen, int $idTipoSalida)
+    {
+        $param347 = Parametros::where('IdParametro', 347)->first();
+        return $query->whereProductoIn($idsProducto)->whereAlmacen($idAlmacen)
+            ->whereHasSaldo()
+            ->when($param347->ValorTexto !== 'S', function ($query) use ($idTipoSalida) {
+                return $query->where("IdTipoSalidaBienInsumo", $idTipoSalida);
+            });
     }
 
     public function getLoteAttribute($value)

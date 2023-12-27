@@ -2,8 +2,9 @@
 
 namespace Modules\Farmacia\Http\Requests;
 
+use App\Models\Parametros;
 use Illuminate\Foundation\Http\FormRequest;
-use Modules\Farmacia\Rules\StockSuficienteRule;
+use Modules\Farmacia\Rules\StockPuedeDispensarRule;
 
 class VentaStoreRequest extends FormRequest
 {
@@ -16,6 +17,9 @@ class VentaStoreRequest extends FormRequest
     {
         $IsVentaD = $this->TipoVenta === 'D';
         $IsVentaN = $this->TipoVenta === 'N';
+        $IdTipoSalida = 1; //Venta
+        $param220 = $this->Parametros->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTA
+        $param347 = $this->Parametros->where('IdParametro', 347)->first()->ValorTexto; //VTAS.INTSAN
         $rules = [
             'DocumentoNumero'         => 'nullable',
             'DocumentoIdtipo'         => 'nullable',
@@ -52,13 +56,18 @@ class VentaStoreRequest extends FormRequest
             #P,D,N
             'IdAlmacen'               => 'required',
             'Detalles'                => 'required|array|min:1',
-            // 'Detalles.*.Cantidad'     => ['gt:0', 'required', 'numeric', new StockSuficienteRule($this->Detalles, $this->IdAlmacen)],
+            // 'Detalles.*.Cantidad'     => ['gt:0', 'required', 'numeric', new StockPuedeDispensarRule($this->Detalles, $this->IdAlmacen)],
         ];
 
         foreach ($this->Detalles as $key => $detalle) {
             $saldos = $detalle['DBSaldos']->where('idProducto', $detalle['IdProducto']);
             $rules["Detalles.{$key}.IdProducto"] = 'required';
-            $rules["Detalles.{$key}.Cantidad"] = ['gt:0', 'required', 'numeric', new StockSuficienteRule($detalle['IdProducto'], $this->IdAlmacen, $saldos)];
+            $rules["Detalles.{$key}.Cantidad"] = [
+                'gt:0',
+                'required',
+                'numeric',
+                new StockPuedeDispensarRule($detalle['IdProducto'], $this->IdAlmacen, $IdTipoSalida, $param347, $param220, $saldos)
+            ];
         }
 
         return $rules;

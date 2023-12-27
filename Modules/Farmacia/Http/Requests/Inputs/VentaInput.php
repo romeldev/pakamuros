@@ -2,6 +2,7 @@
 
 namespace Modules\Farmacia\Http\Requests\Inputs;
 
+use App\Models\Parametros;
 use Illuminate\Support\Str;
 use Modules\Farmacia\Models\SaldoDetallado;
 
@@ -11,14 +12,15 @@ class VentaInput
     {
         $detalles = $inputs['Detalles'];
         $prodIds = array_column($detalles, 'IdProducto');
-        $allSaldos = SaldoDetallado::whereProductoIn($prodIds)->whereAlmacen($inputs['IdAlmacen'])
-            ->WhereHasSaldo()->lockForUpdate()->get();
+        $idTipoSalida = 1; //Venta
+        $allSaldos = SaldoDetallado::WhereFarmPuedeDispensar($prodIds, $inputs['IdAlmacen'], $idTipoSalida)->lockForUpdate()->get();
         foreach ($detalles as &$detalle) {
             //find saldos
             $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
             $detalle['DBSaldos'] = $saldos;
         }
         $inputs['Detalles'] = $detalles;
+        $inputs['Parametros'] = Parametros::getValues([220, 225, 226, 227, 347]);
         return $inputs->all();
     }
 }

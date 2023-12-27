@@ -116,26 +116,33 @@ class FarmMovimiento extends ModelSIGH
         // $param302 = $params->where('IdParametro', 302)->first()->ValorTexto;
         // $param326 = $params->where('IdParametro', 326)->first()->ValorTexto;
         // $validation = (new ConsistenciaSISRule($request->IdCuenta,$param302, $param326, $request->Detalles))->passes("ConsistenciaSIS",$request->IdCuenta);
+
+        $params = $request->Parametros;
+
+        /*graba tabla correlativos farmTipoDocumentos*/
+        $request->MovNumero = TipoDocumento::devuelveYActualizaCorrelativo(2);
+
+        /*graba tabla correlativos CajaNroDocumento (Devuelve Ticket=serie+correlativo)*/
+        $IdCaja = $params->where('IdParametro', 225)->first()->ValorTexto;
+        $IdTipoComprobante = $params->where('IdParametro', 226)->first()->ValorTexto;
+        $documentoLocked = Documento::WhereCaja($IdCaja)->WhereTipo($IdTipoComprobante)->lockForUpdate()->first();
+        $documentoLocked->incrementarNroDocumento();
+        $request->NroDocumento = $documentoLocked->NroSerie . '-' . $documentoLocked->NroDocumentoFmt;
+
+        /*graba tabla Movimientos*/
+        $request->MovTipo = 'S';
+        $request->DocumentoIdtipo = $params->where('IdParametro', 227)->first()->ValorTexto;
         $request->IdTipoConcepto = TipoFinanciamiento::find($request->IdTipoFinanciamiento)->idTipoConcepto;
         $request->IdAlmacenOrigen = $request->IdAlmacen;
         $request->IdAlmacenDestino = 0;
-        $request->MovNumero = TipoDocumento::devuelveYActualizaCorrelativo(2);
-        $request->MovTipo = 'S';
         $request->Total = collect($request->Detalles)->sum('Total');
-
-        $params = Parametros::whereIn('IdParametro', [225, 226, 227, 220])->get();
-        $IdCaja = $params->where('IdParametro', 225)->first()->ValorTexto;
-        $IdTipoComprobante = $params->where('IdParametro', 226)->first()->ValorTexto;
-        $request->DocumentoIdtipo = $params->where('IdParametro', 227)->first()->ValorTexto;
-        $fDiasVta = $params->where('IdParametro', 220)->first()->ValorTexto;
-
-        $documentoLocked = Documento::WhereCaja($IdCaja)->WhereTipo($IdTipoComprobante)->lockForUpdate()->first();
-        $documentoLocked->incrementarNroDocumento();
-        $request->NroDocumento = $documentoLocked->NroDocumentoFmt;
-        $request->NroSerie = $documentoLocked->NroSerie;
-
         $farmMov = new FarmMovimiento();
         $farmMov->saveVentaDirecta($request);
+
+
+
+        $fDiasVta = $params->where('IdParametro', 220)->first()->ValorTexto;
+
 
         $farmMovVta = new FarmMovimientoVenta();
         $farmMovVta = $farmMovVta->saveMovimiento($request);
@@ -143,6 +150,7 @@ class FarmMovimiento extends ModelSIGH
         // GUARDAR DETALLES
         $farmMov->storeDetailsFarm($request->Detalles);
 
+        dd($farmMovVta);
 
         return $farmMov;
     }
