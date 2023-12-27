@@ -16,6 +16,8 @@ const mixin = {
         $canItem(clave, accion) {
             const permisos = this.$store.getters['GET_ITEMS']
             var success = false;
+
+
             for (var i = 0; i < permisos.length; i++) {
                 const permiso = permisos[i]
                 // console.log({

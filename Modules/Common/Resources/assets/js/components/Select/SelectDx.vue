@@ -47,6 +47,7 @@ export default {
         error: { type: Boolean },
         errorMessages: { type: Array },
         readonly: { type: Boolean },
+        IdFuenteFinanciamiento: { type: Number },
     },
 
     data() {
@@ -121,6 +122,7 @@ export default {
                 const params = {
                     search: this.search,
                     page: this.page,
+                    IdFuenteFinanciamiento: this.IdFuenteFinanciamiento,
                 }
                 const {data} = await axios.get(this.apiResource, {params})
                 this.items = data.data.map(item => ({

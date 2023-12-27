@@ -5,7 +5,7 @@
             <b class="mt-1">{{ title }}</b>
             <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
-                v-if="$canItem('Diagnosticos', 'Agregar')"
+                v-if="$canItem('CatalogoBienes', 'Agregar')"
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
@@ -16,6 +16,17 @@
         <v-card-text class="pa-0">
 
             <v-row class="pa-3">
+                <v-col cols="12" sm="4">
+                    <v-select dense outlined
+                        clearable
+                        :items="meta.tiposFinanciamiento"
+                        type="search"
+                        placeholder="Plan"
+                        v-model="form.IdTipoFinanciamiento"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-select>
+                </v-col>
                 <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         type="search"
@@ -121,13 +132,24 @@ export default {
             form: new Form({
                 Descripcion: null,
                 Codigo: null,
+                IdTipoFinanciamiento: null,
             }),
 
             items: [],
             itemsPerPage: 10,
             pageCount: 0,
             page: 1,
+
+            meta: {
+                tiposFinanciamiento: [],
+            },
+            loadedMeta: false,
+            loadingMeta: false,
         }
+    },
+
+    created() {
+        this.getMeta()
     },
 
     mounted() {
@@ -167,6 +189,23 @@ export default {
             } else if(action=='edit'){
                 const foundIndex = this.items.findIndex(item => item.IdProducto == item.IdProducto)
                 this.items.splice(foundIndex, 1, item)
+            }
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaCatalogoBienList',
+                }
+                const {data} = await this.form.get('/common', {params})
+                this.meta = data.data
+                this.loadedMeta = true
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los meta datos')
+            } finally {
+                this.loadingMeta = false
             }
         },
     }

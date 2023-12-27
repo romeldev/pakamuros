@@ -415,7 +415,7 @@ export default {
                     return {
                         IdTipoFinanciamiento: x.value,
                         TipoFinanciamiento: x.text,
-                        PrecioUnitario: precio?.PrecioUnitario || 0,
+                        PrecioUnitario: precio?.PrecioUnitario || '',
                     }
                 })
                 this.form.fill(itemTmp)
@@ -424,7 +424,7 @@ export default {
                     return {
                         IdTipoFinanciamiento: x.value,
                         TipoFinanciamiento: x.text,
-                        PrecioUnitario: null,
+                        PrecioUnitario: '',
                     }
                 })
                 this.form.Precios = precios
@@ -464,13 +464,13 @@ export default {
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Diagnóstico registrada!')
+                    this.$toast('success', 'Producto registrado!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Diagnóstico actualizada!')
+                    this.$toast('success', 'Producto actualizado!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Diagnóstico eliminada!')
+                    this.$toast('info', 'Producto eliminado!')
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
                 }
                 this.close()

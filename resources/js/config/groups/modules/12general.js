@@ -24,5 +24,19 @@ export default {
             to: { name: "general.bienes-insumos" },
             clave: "CatalogoBienes",
         },
+        {
+            icon: "mdi-table",
+            title: "Catalogo de Servicios",
+            to: { name: "general.catalogo-servicios" },
+            clave: "FacturacionCatalogoServicios",
+        },
+
+        // General
+        {
+            icon: "mdi-table",
+            title: "Parametros",
+            to: { name: "general.parametros" },
+            clave: "Parametros",
+        },
     ],
 };
