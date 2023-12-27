@@ -149,7 +149,7 @@ trait FuaSync
             $empleado = $procedimiento->Responsable;
 
             $fuaProcedimiento = new FuaProcedimiento([
-                'Codigo' => $procedimiento->Producto->Codigo,
+                'Codigo' => $procedimiento->Producto->CodigoCpt,
                 'CantidadPrescrita' => $procedimiento->CantidadSolicitada,
                 'CantidadEjecutada' => $procedimiento->CantidadEjecutada?? 0,
                 'PrecioUnitario' => 0,

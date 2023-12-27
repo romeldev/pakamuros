@@ -16,7 +16,6 @@
 Route::prefix('common')->group(function() {
     Route::get('/', 'CommonController@index');
 
-
     Route::post('/terminal', 'TerminalController@index');
 
     // RECETAS FARMACIA
@@ -57,6 +56,7 @@ Route::prefix('common')->group(function() {
         Route::apiResource('roles', 'RolController')->parameters(['roles' => 'rol']);
         Route::apiResource('empleados', 'EmpleadoController')->parameters(['empleados' => 'empleado']);
         Route::get('empleados/reporte/general', 'EmpleadoController@reporteGeneral');
+        Route::get('empleados/consulta/identidad', 'EmpleadoController@consultaIdentidad');
 
     });
 

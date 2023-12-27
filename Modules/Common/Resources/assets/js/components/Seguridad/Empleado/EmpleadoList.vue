@@ -17,6 +17,7 @@
                 rounded
                 @click="clickCrud()"
                 title="Nuevo empleado"
+                v-if="$canItem('Empleado', 'Agregar')"
             >
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
@@ -85,35 +86,31 @@
                             <v-btn icon small
                                 v-bind="attrs"
                                 v-on="on"
+                                v-if="$canItem('Empleado', 'Consultar') || $canItem('Empleado', 'Modificar') || $canItem('Empleado', 'Eliminar')"
                             >
                                  <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
                         <v-list class="py-0">
-                            <v-list-item @click="clickCrud('show', item)">
+                            <v-list-item @click="clickCrud('show', item)" v-if="$canItem('Empleado', 'Consultar')">
                                 <v-list-item-title>
                                     <v-icon left>mdi-eye</v-icon>
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item)">
+                            <v-list-item @click="clickCrud('edit', item)" v-if="$canItem('Empleado', 'Modificar')">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <!-- <v-list-item @click="clickCrud('delete', item)" v-if="item.IdRol!==1">
+                            <v-list-item @click="clickCrud('delete', item)" v-if="$canItem('Empleado', 'Eliminar') && item.IdRol!==1">
                                 <v-list-item-title>
-                                    <v-icon left>mdi-cancel</v-icon>
-                                    Suspender
+                                    <v-icon left>mdi-delete</v-icon>
+                                    Eliminar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item)" v-if="item.IdRol!==1">
-                                <v-list-item-title>
-                                    <v-icon left>mdi-cancel</v-icon>
-                                    Habilitar
-                                </v-list-item-title>
-                            </v-list-item> -->
+                   
                         </v-list>
                     </v-menu>
                 </template>

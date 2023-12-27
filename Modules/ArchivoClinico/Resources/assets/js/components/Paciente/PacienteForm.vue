@@ -2,7 +2,13 @@
     <v-dialog v-model="dialog" scrollable width="700" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
-                <v-icon left>{{icon}}</v-icon>
+                <v-avatar color="grey" class="mr-3">
+                    <v-icon dark>mdi-account</v-icon>
+                </v-avatar>
+                <!-- <v-avatar class="mr-3">
+                    <img src="https://cdn.vuetifyjs.com/images/john.jpg">
+                </v-avatar> -->
+                <!-- <v-icon left>{{icon}}</v-icon> -->
                 {{ title }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
