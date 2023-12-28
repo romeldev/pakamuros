@@ -191,7 +191,7 @@ export default {
 
         updateItem({action, item}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdRol==item.IdRol)
+                const index = this.items.findIndex(x => x.IdEmpleado==item.IdEmpleado)
                 this.items.splice(index, 1, item)
             }else{
                 this.getData()
