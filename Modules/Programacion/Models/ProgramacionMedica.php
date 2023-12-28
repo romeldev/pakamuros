@@ -72,7 +72,6 @@ class ProgramacionMedica extends ModelSIGH
 
     
     public function saveData($request){  
-
         $this->IdMedico=$request->IdMedico;
         $this->IdDepartamento=$request->IdDepartamento;
         $this->Fecha=$request->Fecha;        

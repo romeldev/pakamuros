@@ -154,9 +154,6 @@ export default {
         TiempoPromedioAtencion: null,
         IdServicio: null,        
         HoraFinProgramacion:null,
-
-
-
         
         IdEstadoRegistroProgramacion: null,                
         IdUps: null,
@@ -193,25 +190,13 @@ export default {
       this.form.clear();
       this.form.reset();
       this.dialog = true;
-      this.action = action; 
-      
+      this.action = action;       
       if (!this.loadedMeta) this.getMeta();
       const itemTemp = JSON.parse(JSON.stringify(item));
-      this.form.fill(itemTemp);
-   
-      this.dates[0]=this.form.Fecha;      
-
-     /*if (action != "create") {
-        const itemTemp = JSON.parse(JSON.stringify(item));
-        this.form.fill(itemTemp);
-      } else {
-         const itemTemp = JSON.parse(JSON.stringify(item));
-        this.form.fill(itemTemp);
-      }*/
-
+      this.form.fill(itemTemp);   
+      this.dates[0]=this.form.Fecha;  
       this.getDataTurnos();
       this.getDataServicios();
-
     },
 
     close() {
@@ -225,11 +210,11 @@ export default {
     async onSubmit() {
       this.form.Fecha=this.dates[0];
       this.form.HoraFinProgramacion=this.form.HoraFin;
-      this.form.IdTipoProgramacion=1;
+      this.form.IdTipoProgramacion=1;  
+      
       try {
         this.saving = true;
         this.form.clear();
-
         const method =
           this.action == "edit"
             ? "PUT"
@@ -280,7 +265,6 @@ export default {
       const turnoSeleccionado = this.turnos.find(
         (turno) => turno.IdTurno === this.form.IdTurno
       );
-
       // Asigna las propiedades HoraInicio y HoraFin
       if (turnoSeleccionado) {
         this.form.HoraInicio = turnoSeleccionado.HoraInicio;
@@ -291,6 +275,7 @@ export default {
         this.form.HoraFin = null;
       }
     },
+   
 
     closeForm() {
       this.form.clear();
