@@ -10,12 +10,6 @@ export default {
             clave: "Diagnosticos",
         },
 
-        {
-            icon: "mdi-shopping",
-            title: "Ups Hospital",
-            to: { name: "common.ups" },
-            clave: "Especialidades",
-        },
 
         // Fact - Config
         {
@@ -37,6 +31,13 @@ export default {
             title: "Parametros",
             to: { name: "general.parametros" },
             clave: "Parametros",
+        },
+
+        {
+            icon: "mdi-shopping",
+            title: "Ups Hospital",
+            to: { name: "common.ups" },
+            clave: "Especialidades",
         },
     ],
 };

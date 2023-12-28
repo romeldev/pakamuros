@@ -12,7 +12,7 @@
         <v-divider class="ma-0"></v-divider>
 
         <v-card-text class="pa-0 cupos-scroll">
-            <template v-for="(item, key) in items">
+            <template v-for="(item, key) in citasInCupos">
                 <v-card flat tile :key="`item-${key}`" :color="item.IdCita ? '#9C8DD1' : '#B2EDB2'">
                     <v-row no-gutters class="pa-1">
                         <v-col cols="12">
@@ -26,22 +26,26 @@
                                     </v-btn>
                                 </template>
                                 <v-list dense class="py-0">
-                                    <v-list-item @click="clickCrud('create', item)" v-if="item.IdCita == null">
+                                    <v-list-item @click="clickCrud('create', item)"
+                                        v-if="item.IdCita == null && $can('AdmisionCE', 'A')">
                                         <v-list-item-title>
                                             Nuevo
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('show', item)">
+                                    <v-list-item @click="clickCrud('show', item)"
+                                        v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')">
                                         <v-list-item-title>
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item)">
+                                    <v-list-item @click="clickCrud('edit', item)"
+                                        v-if="isNotNull(item.IdCita) && false && $can('AdmisionCE', 'M')">
                                         <v-list-item-title>
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item)">
+                                    <v-list-item @click="clickCrud('delete', item)"
+                                        v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E')">
                                         <v-list-item-title>
                                             Eliminar
                                         </v-list-item-title>
@@ -78,12 +82,14 @@
             </v-btn>
         </v-card-actions>
 
-        <CitaForm ref="CitaForm" />
+        <!-- <CitaForm ref="CitaForm" /> -->
+        <AdmisionForm ref="AdmisionForm" @submited="submited" />
     </v-card>
 </template>
 
 <script>
-import CitaForm from './CitaForm.vue'
+// import CitaForm from './CitaForm.vue'
+import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
 
 export default {
     props: {
@@ -91,7 +97,7 @@ export default {
     },
 
     components: {
-        CitaForm,
+        AdmisionForm,
     },
 
     props: {
@@ -104,10 +110,8 @@ export default {
             title: 'CITAS',
 
             loadingItems: false,
-            citas: [],
             cupos: [],
-
-            items: [],
+            citas: [],
         }
     },
 
@@ -117,13 +121,21 @@ export default {
         },
 
         showBtnAdicional() {
-            return this.items.length > 0 && !this.items.some(item => item.IdCita == null)
+            return this.cupos.length > 0 && !this.cupos.some(item => item.IdCita == null)
+        },
+
+        citasInCupos() {
+            if (this.citas?.length == 0) return this.cupos;
+            return this.cupos.map(item => {
+                const cita = this.citas.find(cita => cita.Fecha == item.Fecha && cita.HoraInicio == item.HoraInicio)
+                return cita ?? item
+            })
         }
     },
 
     methods: {
         clickCrud(action, item) {
-            this.$refs.CitaForm.open({ action, item })
+            this.$refs.AdmisionForm.open({ action: action, item: item })
         },
 
         openFormCita(cupo) {
@@ -160,55 +172,20 @@ export default {
 
                 const { data } = await axios.get('/externa/citas/buscar/citas', { params })
                 this.$emit('input', data.data)
+                this.citas = data.data
                 // 1. Genera los cupos en base al horario de la programacion
-                this.items = this.generarCupos(this.programacion)
+                this.cupos = this.generarCupos(this.programacion)
 
                 // 2. Ubicar las citas en los cupos
-                this.ubicarCitasEnCupos(data.data)
+                // this.ubicarCitasEnCupos(data.data)
             } catch (error) {
                 this.$toast('error', 'Erro al consultar las citas del dia seleccionado')
                 this.$emit('input', [])
+                this.citas = []
             } finally {
                 this.loadingItems = false
             }
         },
-        // async getCitas(IdProgramacion) {
-        //     try {
-        //         this.loadingItems = true
-        //         const params = {
-        //             IdProgramacion: IdProgramacion,
-        //         }
-
-        //         const { data } = await axios.get('/externa/citas/buscar/citas', { params })
-        //         this.$emit('input', data.data)
-        //         // this.citas = data.data
-        //         // this.ubicarCitasEnCupos()
-
-        //         // si el servicio es para procedimientos no se genera cupos
-        //         if (this.citasTipoProcedimiento) {
-        //             this.items = data.data
-        //         } else {
-        //             // 1. Genera los cupos en base al horario de la programacion
-        //             this.items = this.generarCupos(this.programacion)
-
-        //             // 2. Ubicar las citas en los cupos
-        //             this.ubicarCitasEnCupos(data.data)
-        //             // const citas = data.data.filter(cita => cita.EsCitaAdicional===false)
-        //             // this.ubicarCitasEnCupos(citas)
-
-        //             // // 3. Agregar citas que son adicionales
-        //             // const citasAdicionales = data.data.filter(cita => cita.EsCitaAdicional===true)
-        //             // if(citasAdicionales.length){
-        //             //     this.items = this.items.concat(citasAdicionales)
-        //             // }
-        //         }
-        //     } catch (error) {
-        //         this.$toast('error', 'Erro al consultar las citas del dia seleccionado')
-        //         this.$emit('input', [])
-        //     } finally {
-        //         this.loadingItems = false
-        //     }
-        // },
 
         generarCupos(programacion) {
             if (programacion == null || programacion.length == 0) {
@@ -236,17 +213,32 @@ export default {
             return items
         },
 
-        ubicarCitasEnCupos(citas) {
-            this.items = this.items.map(item => {
-                // const cita = citas.find(cita => cita.Fecha==item.Fecha && cita.HoraInicio==item.HoraInicio && cita.HoraFin==item.HoraFin)
-                const cita = citas.find(cita => cita.Fecha == item.Fecha && cita.HoraInicio == item.HoraInicio)
-                return cita ?? item
-            })
+        // ubicarCitasEnCupos(citas) {
+        //     this.cupos = this.cupos.map(item => {
+        //         // const cita = citas.find(cita => cita.Fecha==item.Fecha && cita.HoraInicio==item.HoraInicio && cita.HoraFin==item.HoraFin)
+        //         const cita = citas.find(cita => cita.Fecha == item.Fecha && cita.HoraInicio == item.HoraInicio)
+        //         return cita ?? item
+        //     })
+        // },
+
+        submited({ action, item }) {
+            this.getCitas(item.IdProgramacion)
+            /*HGJ-PENDIENTE POR OPTIMIZAR*/
+            // console.log({ action, item })
+            // if (action == 'create') {
+            //     this.citas.push(item)
+            // } else if (action == 'edit') {
+            //     const index = this.citas.findIndex(x => x.IdCita == item.IdCita)
+            //     this.citas.splice(index, 1, item)
+            // } else if (action == 'delete') {
+            //     const index = this.citas.findIndex(x => x.IdCita == item.IdCita)
+            //     this.citas.splice(index, 1)
+            // }
         },
 
         clear() {
             this.$emit('input', [])
-            this.items = []
+            this.cupos = []
             this.citas = []
         }
     }

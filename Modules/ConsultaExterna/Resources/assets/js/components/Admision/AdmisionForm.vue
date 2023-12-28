@@ -5,7 +5,7 @@
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
-        <v-card outlined>
+        <v-card outlined :loading="loading">
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
@@ -21,64 +21,38 @@
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
                                 <b>PACIENTE</b>
-
+                                <v-btn  x-small class="ml-3" color="blue" rounded outlined
+                                    @click="$refs.BuscarPaciente.open()"
+                                    v-if="!loading"
+                                >
+                                    <v-icon small left>mdi-magnify</v-icon>Buscar
+                                </v-btn>
                                 <v-spacer></v-spacer>
-
-
-                                <div v-if="action==='create'">
-                                    <v-btn small icon @click="$refs.PacienteForm.openForm({ action: 'edit', item: form.Paciente })"
-                                        v-if="form.Paciente.IdPaciente"
-                                        class="mr-2"
-                                        title="Editar Paciente"
-                                        tabindex="-1"
-                                    >
-                                        <v-icon>mdi-pencil-outline</v-icon>
-                                    </v-btn>
-                                    <v-btn small icon @click="removePaciente()"
-                                        v-if="form.Paciente.IdPaciente"
-                                        class="mr-2"
-                                        title="Quitar paciente"
-                                        tabindex="-1"
-                                    >
-                                        <v-icon>mdi-eraser</v-icon>
-                                    </v-btn>
-                                    <v-btn small icon
-                                        @click="$refs.BuscarPaciente.open()"
-                                        title="Buscar paciente"
-                                    >
-                                        <v-icon>mdi-magnify</v-icon>
-                                    </v-btn>
-                                </div>
-
                             </v-card-subtitle>
-                            <v-divider class="my-0"></v-divider>
-                            <v-card-text>
-                                <v-row>
-                                    <!-- Paciente.NroDocumento -->
-                                    <v-col cols="12" sm="4">
-                                        <v-text-field dense outlined
-                                            label="N° Documento"
-                                            v-model="form.Paciente.NroDocumento"
-                                            hide-details="auto"
-                                            :error="form.errors.has('Paciente.NroDocumento')"
-                                            :error-messages="form.errors.get('Paciente.NroDocumento')"
-                                            disabled
-                                        ></v-text-field>
-                                    </v-col>
-                                    <!-- Paciente.ApellidosNombres -->
-                                    <v-col cols="12" sm="8">
-                                        <v-text-field dense outlined
-                                            label="Paciente"
-                                            v-model="form.Paciente.ApellidosNombres"
-                                            hide-details="auto"
-                                            :error="form.errors.has('Paciente.ApellidosNombres')"
-                                            :error-messages="form.errors.get('Paciente.ApellidosNombres')"
-                                            disabled
-                                        ></v-text-field>
-                                    </v-col>
-                                </v-row>
+                            <v-card-text v-if="form.Paciente.IdPaciente">
+                                <v-icon v-if="form.Paciente.IdTipoSexo==1" color="blue darken-4">mdi-human-male</v-icon> 
+                                <v-icon v-if="form.Paciente.IdTipoSexo==2" color="pink darken-1">mdi-human-female</v-icon>
+                                <span>{{ form.Paciente.ApellidosNombres }}</span>
+                                <span> | Doc: {{ form.Paciente.NroDocumento }}</span>
+                                <span> | Historia: {{ form.Paciente.NroDocumento }}</span>
+
+
+                                <v-btn small icon class="ml-1" color="green"
+                                    @click="$refs.PacienteForm.openForm({ action: 'edit', item: form.Paciente })"
+                                    title="Editar paciente"
+                                >
+                                    <v-icon small>mdi-pencil</v-icon>
+                                </v-btn>
+                                <v-btn small icon class="ml-1" color="error"
+                                    @click="removePaciente()"
+                                    title="Quitar paciente"
+                                >
+                                    <v-icon small>mdi-delete</v-icon>
+                                </v-btn>
                             </v-card-text>
                         </v-card>
+
+                        <error-message class="ml-2" :message="this.form.errors.get('Paciente.IdPaciente')"></error-message>
                     </v-col>
                     <!-- CITA -->
                     <v-col cols="12" sm="6">
@@ -348,9 +322,10 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdEstablecimientoOrigen')"
                                                     :error-messages="form.errors.get('IdEstablecimientoOrigen')"
-                                                    readonly
                                                     :append-icon="form.IdTipoReferenciaOrigen? 'mdi-magnify': null"
                                                     @click:append="openSearchEstablecimiento()"
+                                                    readonly
+                                                    :disabled="!form.IdTipoReferenciaOrigen"
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- NroReferenciaOrigen -->
@@ -361,6 +336,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('NroReferenciaOrigen')"
                                                     :error-messages="form.errors.get('NroReferenciaOrigen')"
+                                                    :disabled="!form.IdTipoReferenciaOrigen"
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- FechaReferencia -->
@@ -372,6 +348,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('FechaReferencia')"
                                                     :error-messages="form.errors.get('FechaReferencia')"
+                                                    :disabled="!form.IdTipoReferenciaOrigen"
                                                 ></v-text-field>
                                             </v-col>
                                         </v-row>
@@ -380,31 +357,46 @@
                             </v-col>
                         </v-row>
                     </v-col>
+
+                    <v-col cols="12" class="py-0" v-if="_deleteErrors.length">
+                        <v-alert text color="warning" class="mb-0">
+                            <ul class="mb-0">
+                                <li v-for="error, key in _deleteErrors" :key="key">
+                                    {{ error }}
+                                </li>
+                            </ul>
+                        </v-alert>
+                    </v-col>
                 </v-row>
             </v-card-text>
 
             <v-card-actions>
+                <v-chip color="orange" text-color="white" v-if="form.EsCitaAdicional">
+                    <v-icon left small> mdi-star</v-icon>
+                    Es cita adicional
+                </v-chip>
+
                 <v-spacer />
-                <v-btn text color="primary"
+                <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
                     Agregar
                 </v-btn>
-                <v-btn text color="success"
+                <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
                     Modificar
                 </v-btn>
-                <v-btn text color="error"
+                <v-btn color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Remover
+                    Eliminar
                 </v-btn>
             </v-card-actions>
         </v-card>
@@ -427,10 +419,12 @@
 <script>
 import PacienteForm from '@moduleEmer/components/Paciente/PacienteForm.vue'
 import BuscarPaciente from './BuscarPaciente.vue'
+import ErrorMessage from '../../../../../../../resources/js/components/common/ErrorMessage.vue'
 export default {
     components: {
         BuscarPaciente,
         PacienteForm,
+        ErrorMessage,
     },
     data() {
         return {
@@ -439,6 +433,7 @@ export default {
             apiResource: '/externa/admisiones',
             dialog: false,
             saving: false,
+            loading: false,
 
             form: new Form({
                 IdAtencion: null,
@@ -473,6 +468,7 @@ export default {
                     NroDocumento: null,
                     ApellidosNombres: null,
                     FechaNacimiento: null,
+                    IdTipoSexo: null,
                 },
 
                 Filiacion: {
@@ -488,6 +484,7 @@ export default {
                 IdEstadoCita: null,
                 IdProductoCita: null,
                 IdCita: null,
+                EsCitaAdicional: false,
             }),
 
             action: null,
@@ -520,6 +517,19 @@ export default {
 
         _tiposConsulta() {
             return this.meta.especialidades.find(item => item.value==this.form.IdEspecialidad)?.productos || []
+        },
+
+        _deleteErrors() {
+            let errors = []
+
+            const keys = ['Atencion', 'Consumos', 'Triaje']
+
+            keys.forEach(key => {
+                if(this.form.errors.has(key)) {
+                    errors.push(this.form.errors.get(key))
+                }
+            })
+            return errors
         }
     },
 
@@ -554,6 +564,7 @@ export default {
             this.form.Paciente.NroDocumento = data.NroDocumento
             this.form.Paciente.ApellidosNombres = data.ApellidosNombres
             this.form.Paciente.FechaNacimiento = data.FechaNacimiento
+            this.form.Paciente.IdTipoSexo = data.IdTipoSexo
 
             this.form.IdTipoEdad = data.IdTipoEdad
             this.form.Edad = data.Edad
@@ -561,6 +572,10 @@ export default {
             // TODO: consultar si tiene sis
 
             if(beforeIdPaciente!=data.IdPaciente){
+                this.form.Filiacion.IdSiaSis = null
+                this.form.Filiacion.CodigoAsegurado = null
+                this.form.IdFuenteFinanciamiento = null
+                this.form.IdTipoFinanciamiento = null
                 this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
             }
 
@@ -588,6 +603,7 @@ export default {
                 this.form.IdEstadoCuenta = 1 // ABIERTO
                 this.form.IdEstadoAtencion = 1 // REGISTRADO
                 this.form.IdEstadoCita = 1 // SEPARADA
+                this.form.EsCitaAdicional  = item.EsCitaAdicional
             }else {
                 const admision = await this.getAdmision(item.IdAtencion)
                 admision.FechaIngreso = admision.FechaIngreso? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD'): null
@@ -675,13 +691,13 @@ export default {
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Diagnóstico registrada!')
+                    this.$toast('success', 'Cita registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Diagnóstico actualizada!')
+                    this.$toast('success', 'Cita actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Diagnóstico eliminada!')
+                    this.$toast('info', 'Cita eliminada!')
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
                 }
                 this.close()

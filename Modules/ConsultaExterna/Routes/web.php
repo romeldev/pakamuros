@@ -77,6 +77,6 @@ Route::group(['prefix' => 'externa'], function () {
     Route::apiResource('programaciones-medicas', 'ProgramacionMedicaController')->only(['show'])
         ->parameters(['programaciones-medicas' => 'programacionMedica']);
 
-    Route::apiResource('admisiones', 'AdmisionController')->only(['store', 'update', 'show'])
+    Route::apiResource('admisiones', 'AdmisionController')->only(['store', 'update', 'show', 'destroy'])
         ->parameters(['admisiones' => 'admision']);
 });

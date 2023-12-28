@@ -47,8 +47,8 @@ use Illuminate\Support\Facades\Validator;
 use Modules\BancoSangre\Models\TiposDonante;
 
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
-use App\SIGH\Models\Maestra\Provincia as MaestraProvincia;
 use App\SIGH\Models\Maestra\Pais;
+use App\SIGH\Models\Maestra\Provincia as MaestraProvincia;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoDestacado;
@@ -75,6 +75,8 @@ use Modules\Facturacion\Models\InsumoSubGrupoFarmacologico;
 use Modules\Facturacion\Models\PartidaPresupuestal;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
+use Modules\Common\Models\Ups;
+// use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
 {
@@ -91,6 +93,19 @@ class CommonController extends Controller
     private function getMetaCatalogoBienList(Request $request)
     {
         $data['tiposFinanciamiento'] = TipoFinanciamiento::orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaSearchEstablecimiento(Request $request)
+    {
+        $data['departamentos'] = Departamento::orderBy('Nombre')->displaySelect();
+        $data['provincias'] = MaestraProvincia::orderBy('Nombre')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaSearchEstablecimientoDistritos(Request $request)
+    {
+        $data['Distritos'] = MaestraDistrito::where('IdProvincia', $request->IdProvincia)->orderBy('Nombre')->displaySelect();
         return response()->json(['data' => $data]);
     }
 
@@ -140,6 +155,14 @@ class CommonController extends Controller
         $data['tiposFinanciamiento'] = TipoFinanciamiento::where('activo', 1)->where('esFuenteFinanciamiento', 1)->orderBy('Descripcion')->displaySelect();
         return response()->json(['data' => $data]);
     }
+
+    private function getMetaUpsForm($request){
+        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
+        $meta['upsOptions']=Ups::displaySelect();
+
+        return response()->json($meta);
+    }
+
 
     private function buscarSubAreasTrabajo(Request $request)
     {

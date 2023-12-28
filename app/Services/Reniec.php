@@ -49,14 +49,23 @@ class Reniec
             $xml = simplexml_load_string($xml);
             $data = (array) $xml->Body->obtenerDatosCompletosResponse->obtenerDatosCompletosResult->string;
 			$data = self::fill($data);
-            return [
-                'state' => $data['cod_error']==='0000',
-                'data' => $data,
-            ];
 
+			$success = $data['cod_error']==='0000';
+
+			if($success) {
+				return [
+					'success' => true,
+					'data' => $data,
+				];
+			}else {
+				return [
+					'success' => false,
+					'message' => "Error: {$data['cod_error']}",
+				];
+			}
         }else {
             return [
-                'state' => false,
+                'success' => false,
                 'message' => "Error estatus: {$code}",
             ];
         }
@@ -91,11 +100,11 @@ class Reniec
 			['id' => '5', 'name' => 'apellido_materno', 'descrip' => 'Apellido Materno'],
 			['id' => '6', 'name' => 'apellido_casada', 'descrip' => 'Apellido de Casada'],
 			['id' => '7', 'name' => 'nombres', 'descrip' => 'Nombres'],
-			['id' => '8', 'name' => 'cod_ubi_cont_domi', 'descrip' => 'Código de ubigeo continente domicilio'],
-			['id' => '9', 'name' => 'cod_ubi_pais_domi', 'descrip' => 'Código de ubigeo país domicilio'],
-			['id' => '10', 'name' => 'cod_ubi_depa_domi', 'descrip' => 'Código de ubigeo departamento domicilio'],
-			['id' => '11', 'name' => 'cod_ubi_prov_domi', 'descrip' => 'Código de ubigeo provincia domicilio'],
-			['id' => '12', 'name' => 'cod_ubi_dist_domi', 'descrip' => 'Código de ubigeo distrito domicilio'],
+			['id' => '8', 'name' => 'cod_cont_domi', 'descrip' => 'Código de ubigeo continente domicilio'],
+			['id' => '9', 'name' => 'cod_pais_domi', 'descrip' => 'Código de ubigeo país domicilio'],
+			['id' => '10', 'name' => 'cod_depa_domi', 'descrip' => 'Código de ubigeo departamento domicilio'],
+			['id' => '11', 'name' => 'cod_prov_domi', 'descrip' => 'Código de ubigeo provincia domicilio'],
+			['id' => '12', 'name' => 'cod_dist_domi', 'descrip' => 'Código de ubigeo distrito domicilio'],
 			['id' => '13', 'name' => 'dato13', 'descrip' => null],
 			['id' => '14', 'name' => 'cont_domi', 'descrip' => 'Continente domicilio'],
 			['id' => '15', 'name' => 'pais_domi', 'descrip' => 'País domicilio'],
@@ -108,9 +117,9 @@ class Reniec
 			['id' => '21', 'name' => 'dato21', 'descrip' => null],
 			['id' => '22', 'name' => 'dato22', 'descrip' => null],
 			
-			['id' => '23', 'name' => 'cod_ubi_depa_naci', 'descrip' => 'Código de ubigeo departamento de nacimiento'],
-			['id' => '24', 'name' => 'cod_ubi_prov_naci', 'descrip' => 'Código de ubigeo provincia de nacimiento'],
-			['id' => '25', 'name' => 'cod_ubi_dist_naci', 'descrip' => 'Código de ubigeo distrito de nacimiento'],
+			['id' => '23', 'name' => 'cod_depa_naci', 'descrip' => 'Código de ubigeo departamento de nacimiento'],
+			['id' => '24', 'name' => 'cod_prov_naci', 'descrip' => 'Código de ubigeo provincia de nacimiento'],
+			['id' => '25', 'name' => 'cod_dist_naci', 'descrip' => 'Código de ubigeo distrito de nacimiento'],
 
 			['id' => '26', 'name' => 'depa_naci', 'descrip' => 'Departamento de nacimiento'],
 			['id' => '27', 'name' => 'prov_naci', 'descrip' => 'Provincia de nacimiento'],

@@ -36,7 +36,8 @@ class EmpleadoShowResource extends JsonResource
             //relaciones
             'TipoDocumento' => $this->TipoDocumento->Descripcion,
             'CondicionTrabajo' => $this->CondicionEmpleado->Descripcion,
-
+            'Imagen' => $this->Imagen,
+            'Firma' => $this->Firma,
 
             'EsMedico' => $this->Medico->IdMedico != null,
 

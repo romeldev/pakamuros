@@ -67,10 +67,6 @@ Route::prefix('common')->group(function() {
     //  FILE ATENCION
     Route::apiResource('/atencion-file', 'AtencionFileController')->only(['index','store', 'show', 'destroy']);
 
-    // UPS
-    Route::apiResource('/ups','UpsDepartamentoHospitalController');
-
-
     Route::apiResource('catalogo-bienes-insumos', 'CatalogoBienInsumoController')
         ->parameters(['catalogo-bienes-insumos' => 'catalogoBienInsumo']);
 
@@ -79,5 +75,9 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('parametros', 'ParametroController')
         ->parameters(['parametros' => 'parametro']);
+    // UPS
+    Route::apiResource('/ups','UpsDepartamentoHospitalController');
+
+
 
 });
