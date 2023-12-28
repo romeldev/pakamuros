@@ -90,4 +90,23 @@ class Empleado extends ModelSIGH {
     {
         $this->attributes['DNI'] = $value;
     }
+
+    public function getAbreviaturaAttribute()
+    {
+        $codigo = "";
+
+        $codigo = $codigo . strtoupper(substr($this->ApellidoPaterno, 0, 1));
+        $codigo = $codigo . strtoupper(substr($this->ApellidoMaterno, 0, 1));
+        //NAMES
+        $names =  rtrim(ltrim($this->Nombres));
+        $nameArr = explode(" ", $names);
+        if (count($nameArr) > 1) {
+            $codigo = $codigo . strtoupper(substr($nameArr[0], 0, 1));
+            $codigo = $codigo . strtoupper(substr($nameArr[1], 0, 1));
+        } else {
+            $codigo = $codigo . strtoupper(substr($this->Nombres, 0, 1));
+        }
+
+        return $codigo;
+    }
 }

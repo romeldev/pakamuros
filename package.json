@@ -36,6 +36,7 @@
         "datatables.net-responsive-dt": "^2.4.1",
         "hashids": "^2.3.0",
         "moment": "^2.29.1",
+        "npm": "^10.2.4",
         "path": "^0.12.7",
         "query-string": "^7.0.1",
         "secure-ls": "^1.2.6",

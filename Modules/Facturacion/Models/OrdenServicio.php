@@ -73,6 +73,11 @@ class OrdenServicio extends ModelSIGH {
         return $this->hasMany(ServicioDespacho::class, 'idOrden', 'IdOrden');
     }
 
+    public function ordenesServicioPago()
+    {
+        return $this->hasMany(OrdenServicioPago::class, 'idOrden', 'IdOrden');
+    }
+
     public function serviciosFinanciamiento()
     {
         return $this->hasMany(ServicioFinanciamiento::class, ['idOrden', 'IdTipoFinanciamiento'], ['IdOrden', 'idTipoFinanciamiento']);

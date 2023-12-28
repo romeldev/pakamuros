@@ -11,6 +11,8 @@
 |
 */
 
+
+
 Route::prefix('common')->group(function() {
     Route::get('/', 'CommonController@index');
 
@@ -46,6 +48,7 @@ Route::prefix('common')->group(function() {
 
     Route::get('/select/establecimientos', 'SelectController@establecimientos');
     Route::get('/select/procedimientos', 'SelectController@procedimientos');
+    Route::get('/search/{func}', 'SearchController@index');
 
 
     Route::prefix('seguridad')->group(function() {
@@ -72,5 +75,9 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('parametros', 'ParametroController')
         ->parameters(['parametros' => 'parametro']);
+    // UPS
+    Route::apiResource('/ups','UpsDepartamentoHospitalController');
+
+
 
 });

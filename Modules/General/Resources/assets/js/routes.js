@@ -20,4 +20,6 @@ export default [
         name: "general.parametros",
         component: require('./views/parametros.vue').default,
     },
+        // props: { clave: "Empleado" },
+
 ];

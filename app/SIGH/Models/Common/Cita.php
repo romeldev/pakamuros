@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use Carbon\Carbon;
+use Modules\Facturacion\Models\CatalogoServicio;
 
 class Cita extends ModelSIGH {
 
@@ -61,6 +62,10 @@ class Cita extends ModelSIGH {
 
     public function paciente(){
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
+    }
+
+    public function producto(){
+        return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto');
     }
 
     public function getFechaReferenciaAttribute()

@@ -33,7 +33,9 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
+use App\SIGH\Models\Maestra\Departamento;
 use App\SIGH\Models\Maestra\DepartamentoHospital;
+use App\SIGH\Models\Maestra\Distrito as MaestraDistrito;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\HisColegio;
 use App\SIGH\Models\Maestra\RecetaDosis;
@@ -46,6 +48,7 @@ use Modules\BancoSangre\Models\TiposDonante;
 
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\Pais;
+use App\SIGH\Models\Maestra\Provincia as MaestraProvincia;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoDestacado;
@@ -56,6 +59,7 @@ use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
 use Modules\Common\Models\BarReporte;
+use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\EmpleadoLugarTrabajo;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\Parametro as ModelsParametro;
@@ -71,6 +75,8 @@ use Modules\Facturacion\Models\InsumoSubGrupoFarmacologico;
 use Modules\Facturacion\Models\PartidaPresupuestal;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
+use Modules\Common\Models\Ups;
+// use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
 {
@@ -87,6 +93,19 @@ class CommonController extends Controller
     private function getMetaCatalogoBienList(Request $request)
     {
         $data['tiposFinanciamiento'] = TipoFinanciamiento::orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaSearchEstablecimiento(Request $request)
+    {
+        $data['departamentos'] = Departamento::orderBy('Nombre')->displaySelect();
+        $data['provincias'] = MaestraProvincia::orderBy('Nombre')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaSearchEstablecimientoDistritos(Request $request)
+    {
+        $data['Distritos'] = MaestraDistrito::where('IdProvincia', $request->IdProvincia)->orderBy('Nombre')->displaySelect();
         return response()->json(['data' => $data]);
     }
 
@@ -136,6 +155,14 @@ class CommonController extends Controller
         $data['tiposFinanciamiento'] = TipoFinanciamiento::where('activo', 1)->where('esFuenteFinanciamiento', 1)->orderBy('Descripcion')->displaySelect();
         return response()->json(['data' => $data]);
     }
+
+    private function getMetaUpsForm($request){
+        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
+        $meta['upsOptions']=Ups::displaySelect();
+
+        return response()->json($meta);
+    }
+
 
     private function buscarSubAreasTrabajo(Request $request)
     {

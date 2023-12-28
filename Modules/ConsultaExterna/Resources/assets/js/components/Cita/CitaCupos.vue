@@ -1,76 +1,69 @@
 <template>
     <v-card outlined :loading="loadingItems">
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
+            <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
             <v-spacer></v-spacer>
 
-            <v-btn small color="primary" class="ml-3"
-                icon
-                @click="clickCrud('create', null)"
-            >
+            <!-- <v-btn small color="primary" class="ml-3" icon @click="clickCrud('create', null)">
                 <v-icon>mdi-plus</v-icon>
-            </v-btn>
+            </v-btn> -->
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
 
         <v-card-text class="pa-0 cupos-scroll">
-            <template v-for="(item, key) in items">
-                <v-card flat tile
-                    :key="`item-${key}`"
-                    :color="item.IdCita? '#9C8DD1': '#B2EDB2'"
-                >
+            <template v-for="(item, key) in citasInCupos">
+                <v-card flat tile :key="`item-${key}`" :color="item.IdCita ? '#9C8DD1' : '#B2EDB2'">
                     <v-row no-gutters class="pa-1">
                         <v-col cols="12">
                             <v-menu offset-y>
                                 <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon
-                                        class="ma-0"
-                                        v-bind="attrs"
-                                        v-on="on"
-                                        color="primary"
-                                        small
-                                    >
-                                        <v-icon small>mdi-clock-time-three-outline</v-icon>
+                                    <v-btn small text class="ma-0 font-weight-medium font-custom control-label"
+                                        v-bind="attrs" v-on="on">
+                                        <div>{{ key + 1 }}</div>
+                                        <v-icon small color="primary">mdi-clock-time-three-outline</v-icon>
+                                        {{ `${item.HoraInicio} - ${item.HoraFin}` }}
                                     </v-btn>
                                 </template>
                                 <v-list dense class="py-0">
-                                    <v-list-item @click="clickCrud('create', item)" v-if="item.IdCita==null">
+                                    <v-list-item @click="clickCrud('create', item)"
+                                        v-if="item.IdCita == null && $can('AdmisionCE', 'A')">
                                         <v-list-item-title>
                                             Nuevo
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('show', item)">
+                                    <v-list-item @click="clickCrud('show', item)"
+                                        v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')">
                                         <v-list-item-title>
                                             Ver
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item)">
+                                    <v-list-item @click="clickCrud('edit', item)"
+                                        v-if="isNotNull(item.IdCita) && false && $can('AdmisionCE', 'M')">
                                         <v-list-item-title>
                                             Editar
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item)">
+                                    <v-list-item @click="clickCrud('delete', item)"
+                                        v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E')">
                                         <v-list-item-title>
                                             Eliminar
                                         </v-list-item-title>
                                     </v-list-item>
                                 </v-list>
                             </v-menu>
-
-                            <span class="font-weight-medium">{{`${item.HoraInicio} - ${item.HoraFin}`}}</span>
                         </v-col>
                         <v-col cols="12">
                             <span v-if="item.IdCita">
-                                <span>{{item.ApellidosNombres}}</span>
+                                <span>{{ item.ApellidosNombres }}</span>
                             </span>
                             <span v-else>.</span>
                         </v-col>
                         <v-col cols="12">
                             <span v-if="item.IdCita">
-                                <span class="mr-3">H: {{item.NroHistoria}}</span>
-                                <span class="mr-3">C: {{item.IdCuenta}}</span>
-                                <span> {{item.TipoFinanciamiento}}</span>
+                                <span class="mr-3">H: {{ item.NroHistoria }}</span>
+                                <span class="mr-3">C: {{ item.IdCuenta }}</span>
+                                <span> {{ item.TipoFinanciamiento }}</span>
                             </span>
                             <span v-else>.</span>
                         </v-col>
@@ -80,44 +73,69 @@
             </template>
         </v-card-text>
 
-        <CitaForm ref="CitaForm" />
+        <v-card-actions v-if="showBtnAdicional">
+            <v-spacer></v-spacer>
+
+            <v-btn small outlined color="primary" @click="clickCrud('create', null)">
+                <v-icon left>mdi-plus</v-icon>
+                ADICIONAL
+            </v-btn>
+        </v-card-actions>
+
+        <!-- <CitaForm ref="CitaForm" /> -->
+        <AdmisionForm ref="AdmisionForm" @submited="submited" />
     </v-card>
 </template>
 
 <script>
-import CitaForm from './CitaForm.vue'
+// import CitaForm from './CitaForm.vue'
+import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
 
 export default {
+    props: {
+        value: { type: Array }
+    },
+
     components: {
-        CitaForm,
+        AdmisionForm,
     },
 
     props: {
-        programacion: { type: Object, default: () => null}
+        programacion: { type: Object, default: () => null }
     },
 
     data() {
         return {
             icon: 'mdi-calendar',
-            title: 'Cupos',
+            title: 'CITAS',
 
             loadingItems: false,
-            citas: [],
             cupos: [],
-
-            items: [],
+            citas: [],
         }
     },
 
     computed: {
         citasTipoProcedimiento() {
             return false
+        },
+
+        showBtnAdicional() {
+            return this.cupos.length > 0 && !this.cupos.some(item => item.IdCita == null)
+        },
+
+        citasInCupos() {
+            if (this.citas?.length == 0) return this.cupos;
+            return this.cupos.map(item => {
+                const cita = this.citas.find(cita => cita.Fecha == item.Fecha && cita.HoraInicio == item.HoraInicio)
+                return cita ?? item
+            })
         }
     },
 
     methods: {
         clickCrud(action, item) {
-            this.$refs.CitaForm.open({action, item})
+            this.$refs.AdmisionForm.open({ action: action, item: item })
         },
 
         openFormCita(cupo) {
@@ -127,7 +145,7 @@ export default {
                 programacion: this.programacion
             })
 
-            if(cupo.Cita==null) {
+            if (cupo.Cita == null) {
                 const cita = {
                     IdCita: null,
                     Fecha: cupo.Fecha,
@@ -139,9 +157,9 @@ export default {
                     IdServicio: this.programacion.IdServicio,
                     IdEspecialidad: this.programacion.IdEspecialidad,
                 }
-                this.$refs.CitaForm.open({action: 'create', item: cita })
-            }else {
-                this.$refs.CitaForm.open({action: 'update', item: cupo.Cita})
+                this.$refs.CitaForm.open({ action: 'create', item: cita })
+            } else {
+                this.$refs.CitaForm.open({ action: 'update', item: cupo.Cita })
             }
         },
 
@@ -152,50 +170,40 @@ export default {
                     IdProgramacion: IdProgramacion,
                 }
 
-                const {data} = await axios.get('/externa/citas/buscar/citas', {params})
-                // this.citas = data.data
-                // this.ubicarCitasEnCupos()
+                const { data } = await axios.get('/externa/citas/buscar/citas', { params })
+                this.$emit('input', data.data)
+                this.citas = data.data
+                // 1. Genera los cupos en base al horario de la programacion
+                this.cupos = this.generarCupos(this.programacion)
 
-                // si el servicio es para procedimientos no se genera cupos
-                if(this.citasTipoProcedimiento) {
-                    this.items = data.data
-                }else {
-                    // 1. Genera los cupos en base al horario de la programacion
-                    this.items = this.generarCupos(this.programacion)
-
-                    // 2. Ubicar las citas en los cupos
-                    const citas = data.data.filter(cita => cita.EsCitaAdicional===false)
-                    this.ubicarCitasEnCupos(citas)
-
-                    // 3. Agregar citas que son adicionales
-                    const citasAdicionales = data.data.filter(cita => cita.EsCitaAdicional===true)
-                    if(citasAdicionales.length){
-                        this.items = this.items.concat(citasAdicionales)
-                    }
-                }
+                // 2. Ubicar las citas en los cupos
+                // this.ubicarCitasEnCupos(data.data)
             } catch (error) {
                 this.$toast('error', 'Erro al consultar las citas del dia seleccionado')
+                this.$emit('input', [])
+                this.citas = []
             } finally {
                 this.loadingItems = false
             }
         },
 
         generarCupos(programacion) {
-            if(programacion==null || programacion.length==0) {
+            if (programacion == null || programacion.length == 0) {
                 return []
             }
 
             let fechaInicio = this.$moment(`${programacion.Fecha} ${programacion.HoraInicio}`)
             let fechaFin = this.$moment(`${programacion.Fecha} ${programacion.HoraFin}`)
             let items = []
+            let duracion = parseInt(programacion.TiempoPromedioAtencion)
 
-            while (fechaInicio.isSameOrBefore(fechaFin)) {
+            while (fechaInicio.isBefore(fechaFin)) {
                 items.push({
                     IdCita: null,
                     IdProgramacion: programacion.IdProgramacion,
                     Fecha: fechaInicio.format('YYYY-MM-DD'),
                     HoraInicio: fechaInicio.format('HH:mm'),
-                    HoraFin: fechaInicio.add(15, 'minutes').format('HH:mm'),
+                    HoraFin: fechaInicio.add(duracion, 'minutes').format('HH:mm'),
 
                     IdMedico: programacion.IdMedico,
                     IdServicio: programacion.IdServicio,
@@ -205,20 +213,41 @@ export default {
             return items
         },
 
-        ubicarCitasEnCupos(citas) {
-            this.items = this.items.map(item => {
-                // const cita = citas.find(cita => cita.Fecha==item.Fecha && cita.HoraInicio==item.HoraInicio && cita.HoraFin==item.HoraFin)
-                const cita = citas.find(cita => cita.Fecha==item.Fecha && cita.HoraInicio==item.HoraInicio)
-                return cita?? item
-            })
+        // ubicarCitasEnCupos(citas) {
+        //     this.cupos = this.cupos.map(item => {
+        //         // const cita = citas.find(cita => cita.Fecha==item.Fecha && cita.HoraInicio==item.HoraInicio && cita.HoraFin==item.HoraFin)
+        //         const cita = citas.find(cita => cita.Fecha == item.Fecha && cita.HoraInicio == item.HoraInicio)
+        //         return cita ?? item
+        //     })
+        // },
+
+        submited({ action, item }) {
+            this.getCitas(item.IdProgramacion)
+            /*HGJ-PENDIENTE POR OPTIMIZAR*/
+            // console.log({ action, item })
+            // if (action == 'create') {
+            //     this.citas.push(item)
+            // } else if (action == 'edit') {
+            //     const index = this.citas.findIndex(x => x.IdCita == item.IdCita)
+            //     this.citas.splice(index, 1, item)
+            // } else if (action == 'delete') {
+            //     const index = this.citas.findIndex(x => x.IdCita == item.IdCita)
+            //     this.citas.splice(index, 1)
+            // }
+        },
+
+        clear() {
+            this.$emit('input', [])
+            this.cupos = []
+            this.citas = []
         }
     }
 }
 </script>
 
 <style>
-    .cupos-scroll {
-        height: calc(100vh - 64px - 96px);
-        overflow-y: auto;
-    }
+.cupos-scroll {
+    height: calc(100vh - 64px - 96px - 32px);
+    overflow-y: auto;
+}
 </style>
