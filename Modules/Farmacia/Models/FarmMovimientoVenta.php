@@ -14,7 +14,7 @@ use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\Farmacia\Models\FarmPreVenta;
 use App\Traits\HasCompositePrimaryKey;
 use Carbon\Carbon;
-use Modules\Caja\Models\FacturacionBienFinanciamiento;
+use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 
 class FarmMovimientoVenta extends ModelSIGH
 {

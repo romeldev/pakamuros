@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Caja\Models;
+namespace Modules\Facturacion\Models;
 
 use App\Models\ModelSIGH;
 use App\Traits\HasCompositePrimaryKey;
@@ -22,6 +22,7 @@ class FacturacionBienFinanciamiento extends ModelSIGH {
         'idFuenteFinanciamiento',
         'CantidadFinanciada',
         'PrecioFinanciado',
+        'TotalFinanciado',
         'FechaAutoriza',
         'IdUsuarioAutoriza',
         'idEstadoFacturacion'

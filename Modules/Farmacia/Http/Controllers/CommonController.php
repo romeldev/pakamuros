@@ -11,6 +11,7 @@ use Modules\Farmacia\Models\TipoDocumento;
 use Modules\Farmacia\Models\TipoReceta;
 use Modules\Farmacia\Models\TipoVenta;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\RecetaEstado;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
@@ -36,6 +37,7 @@ class CommonController extends Controller
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
         $meta['tiposVenta'] =  TipoVenta::DisplaySelect();
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
+        $meta['recetaEstados'] = RecetaEstado::DisplaySelect();
         $meta['config'] = [
             '302' => Parametros::where('idParametro', 302)->first()->ValorTexto ?? null,
         ];

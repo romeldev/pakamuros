@@ -655,6 +655,7 @@ class CommonController extends Controller
             },
         ])->orderBy('FechaReceta', 'desc');
         isset($request->IdReceta) && $query->where('idReceta', $request->IdReceta);
+        isset($request->IdEstado) && $query->where('idEstado', $request->IdEstado);
         isset($request->IdCuenta) && $query->where('idCuentaAtencion', $request->IdCuenta);
         isset($request->IdPuntoCarga) && $query->where('IdPuntoCarga', 5);
         isset($request->IdMedico) && $query->where('idMedicoReceta', $request->IdMedico);

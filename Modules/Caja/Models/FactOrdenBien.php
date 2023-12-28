@@ -81,7 +81,7 @@ class FactOrdenBien extends ModelSIGH
         return $this->hasMany(FactBienPago::class, 'IdOrden', 'idOrden');
     }
 
-    public function saveDetalles($detalles)
+    public function storeDetalles($detalles)
     {
         $many = [];
         foreach ($detalles as $detalle) {

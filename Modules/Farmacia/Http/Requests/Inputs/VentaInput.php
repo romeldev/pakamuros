@@ -20,7 +20,7 @@ class VentaInput
             $detalle['DBSaldos'] = $saldos;
         }
         $inputs['Detalles'] = $detalles;
-        $inputs['Parametros'] = Parametros::getValues([220, 225, 226, 227, 347]);
+        $inputs['Parametros'] = Parametros::getValues([220, 225, 226, 227, 245, 347]);
         return $inputs->all();
     }
 }
