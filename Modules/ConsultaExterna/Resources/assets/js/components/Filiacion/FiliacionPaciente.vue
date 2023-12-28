@@ -15,8 +15,12 @@
                         <td>{{ paciente.ApellidosNombres }}</td>
                     </tr>
                     <tr>
-                        <th>{{ paciente.DocIdentidad }}</th>
-                        <td>{{ paciente.NroDocumento }}</td>
+                        <th>N° Historia</th>
+                        <td>{{ paciente.NumeroHistoria }}</td>
+                    </tr>
+                    <tr>
+                        <th>N° Archivo</th>
+                        <td>{{ paciente.NumeroArchivo }}</td>
                     </tr>
                     <tr>
                         <th>FechaNacimiento</th>

@@ -163,6 +163,12 @@ export default {
         }
     },
 
+    computed: {
+        readonly() {
+            return (this.action=='create' || this.action=='edit')? false: true
+        },
+    },
+
     methods: {
         async open({action, item=null}) {
             this.form.clear()

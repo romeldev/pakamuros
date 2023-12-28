@@ -50,6 +50,11 @@
                                             Eliminar
                                         </v-list-item-title>
                                     </v-list-item>
+                                    <v-list-item @click="goTicket(item)">
+                                        <v-list-item-title>
+                                            Ticket
+                                        </v-list-item-title>
+                                    </v-list-item>
                                 </v-list>
                             </v-menu>
                         </v-col>
@@ -134,6 +139,10 @@ export default {
     },
 
     methods: {
+        goTicket(item) {
+            window.open(`/externa/atenciones/${item.IdAtencion}/ticket`, '_blank')
+        },
+        
         clickCrud(action, item) {
             this.$refs.AdmisionForm.open({ action: action, item: item })
         },

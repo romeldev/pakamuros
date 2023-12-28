@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
+use App\Services\TicketGenerator;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
@@ -14,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Common\Models\Rol;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
@@ -264,5 +266,15 @@ class AtencionController extends Controller
         $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
         $pdf->loadHTML($view);
         return $pdf->stream("HIS.pdf");
+    }
+
+    public function ticket(Atencion $atencion)
+    {
+        $mensajeTriaje = ModelsParametro::findKey('TICKET.Pie_Ticket');
+
+        $view = view('consultaexterna::reports.atencion.ticket', compact('atencion', 'mensajeTriaje'))->render();
+        // return $view;
+
+        return TicketGenerator::make($view, 80, 90);
     }
 }
