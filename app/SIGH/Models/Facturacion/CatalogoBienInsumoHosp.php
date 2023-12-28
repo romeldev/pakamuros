@@ -27,6 +27,13 @@ class CatalogoBienInsumoHosp extends ModelSIGH {
         'PrecioUnitario' => 'float',
     ];
 
+    public function scopeWhereCodigoYTipoFinanciamiento($query, $codigo, $idTipoFinanciamiento)
+    {
+        return $query->whereHas('producto', function ($query) use ($codigo) {
+            $query->where('Codigo', $codigo);
+        })->where('IdTipoFinanciamiento', $idTipoFinanciamiento);
+    }
+
     public function tipoFinanciamiento()
     {
         return $this->belongsTo(TipoFinanciamiento::class, 'IdTipoFinanciamiento', 'IdTipoFinanciamiento');
