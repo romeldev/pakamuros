@@ -42,15 +42,15 @@ class BothInterconsultaResource extends JsonResource
         return $temp2;
     }
 
-    private function diagnosticos($interconsulta)
+    private function diagnosticos($interconsulta): array
     {
         $old = $interconsulta->IdSolicitudEspecialidad > 0;
-        return $old ? [
-            'IdDiagnostico' => $interconsulta->IdDiagnostico,
-            'CodigoDiagnostico' => $interconsulta->diagnostico->Codigo,
-            'Diagnostico' => $interconsulta->diagnostico->Descripcion,
-            'Tipo' => null
-        ] : $interconsulta->InterconsultaDiagnosticos->map(function ($interconsultaDiagnostico) {
+        return $old ? [(object)[
+            "IdDiagnostico" => $interconsulta->IdDiagnostico,
+            "CodigoDiagnostico" => $interconsulta->diagnostico->Codigo,
+            "Diagnostico" => $interconsulta->diagnostico->Descripcion,
+            "Tipo" => null
+        ]] : $interconsulta->InterconsultaDiagnosticos->map(function ($interconsultaDiagnostico) {
             return [
                 "IdDiagnostico" => $interconsultaDiagnostico->IdDiagnostico,
                 "CodigoDiagnostico" => $interconsultaDiagnostico->Diagnostico->Codigo,
