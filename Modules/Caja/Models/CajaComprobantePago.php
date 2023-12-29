@@ -122,7 +122,7 @@ class CajaComprobantePago extends ModelSIGH
 
     public function getComprobanteFMTAttribute($value)
     {
-        return $this->NroSerie . '-' . $this->NroDocumento;
+        return $this->NroSerie . '-' . cajaDocNumeroFormat($this->NroDocumento);
     }
 
     public function getRazonSocialFinalAttribute($value)
