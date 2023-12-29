@@ -15,6 +15,7 @@ class PreventaResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'Despachado'            => false,
             'TipoVenta'             => 'P',
             'PreventaNumero'        => $this->idPreventa.'F',
             'MovNumero'             => $this->movNumero,

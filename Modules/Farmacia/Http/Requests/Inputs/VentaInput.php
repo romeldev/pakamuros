@@ -10,17 +10,32 @@ class VentaInput
 {
     public static function set($inputs): array
     {
-        $detalles = $inputs['Detalles'];
-        $prodIds = array_column($detalles, 'IdProducto');
-        $idTipoSalida = 1; //Venta
-        $allSaldos = SaldoDetallado::WhereFarmPuedeDispensar($prodIds, $inputs['IdAlmacen'], $idTipoSalida)->lockForUpdate()->get();
-        foreach ($detalles as &$detalle) {
-            //find saldos
-            $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
-            $detalle['DBSaldos'] = $saldos;
+        $method = request()->method();
+        if ($method === 'POST') {
+            $detalles = $inputs['Detalles'];
+            $prodIds = array_column($detalles, 'IdProducto');
+            $idTipoSalida = 1; //Venta
+            $allSaldos = SaldoDetallado::WhereFarmPuedeDispensar($prodIds, $inputs['IdAlmacen'], $idTipoSalida)->lockForUpdate()->get();
+            foreach ($detalles as &$detalle) {
+                //find saldos
+                $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
+                $detalle['DBSaldos'] = $saldos;
+            }
+            $inputs['Detalles'] = $detalles;
         }
-        $inputs['Detalles'] = $detalles;
-        $inputs['Parametros'] = Parametros::getValues([220, 225, 226, 227, 245, 347]);
+        $inputs['Parametros'] = Parametros::getValues([
+            220,
+            225,
+            226,
+            227,
+            245,
+            247, //MAX_ITEM_TICKET (número maximo de lineas en un TICKET  (Algun tipo se Seguro en Farmacia))
+            249, //TIPO_VENTA (S<-- Habilita Tipo Venta: Exoneraciones, Defensa Nacional, credito personal)
+            302, //SIS_CONSULTA (S (Muestra y consulta AFILIADOS SIS por N° AFILIACION))
+            347, //
+            367, //IMP_VTA_USUARIO (Se Imprime la VENTA en FARMACIA, S= Formato Automatico, N=Formato Manuel)
+            370, // FARM_VENTA_TICKET (S = (Se imprime la venta en farmacia en formato Ticket), N = (Se imprime la venta en farmacia, formato Boleta))
+        ]);
         return $inputs->all();
     }
 }

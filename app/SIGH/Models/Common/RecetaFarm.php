@@ -155,4 +155,14 @@ class RecetaFarm extends Receta {
         $this->detallesItem()->saveMany($many);
         return $this;
     }
+
+    //ActualizaRecetaCabeceraYDetalle
+    public static function updateRecetaYDetalle($idReceta, $idComprobantePago = 0){
+        $receta = RecetaFarm::where('idReceta', $idReceta)->orWhere('idComprobantePago', $idComprobantePago)->first();
+        $receta->idEstado = Receta::ESTADO_REGISTRO;
+        $receta->save();
+        $receta->detallesItem()->delete();
+        $receta->detalles()->update(['CantidadDespachada' => 0]);
+        return $receta;
+    }
 }

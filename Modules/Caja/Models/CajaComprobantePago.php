@@ -120,6 +120,11 @@ class CajaComprobantePago extends ModelSIGH
         return $this->attributes["RUC"];
     }
 
+    public function getComprobanteFMTAttribute($value)
+    {
+        return $this->NroSerie . '-' . $this->NroDocumento;
+    }
+
     public function getRazonSocialFinalAttribute($value)
     {
         $datoAdicional = $this->datoAdicional;

@@ -13,6 +13,7 @@ use Awobaz\Compoships\Compoships;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\FactOrdenBien;
 
 class FarmPreVenta extends ModelSIGH
@@ -91,7 +92,7 @@ class FarmPreVenta extends ModelSIGH
 
     public function tipoReceta(): BelongsTo
     {
-        return $this->belongsTo(FarmTipoReceta::class, 'idTipoReceta', 'IdTipoReceta');
+        return $this->belongsTo(TipoReceta::class, 'idTipoReceta', 'IdTipoReceta');
     }
 
     public function atencion(): BelongsTo
@@ -127,6 +128,10 @@ class FarmPreVenta extends ModelSIGH
     public function factOrdenBien(): HasOne
     {
         return $this->hasOne(FactOrdenBien::class, 'idPreventa', 'idPreventa')->withDefault();
+    }
+
+    public function comprobantePago(){
+        return $this->hasOne(CajaComprobantePago::class, 'IdPreventa', 'idPreventa')->withDefault();
     }
 
     public static function storePreVenta($request)

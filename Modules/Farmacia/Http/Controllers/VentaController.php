@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\FactOrdenBien;
+use Modules\Farmacia\Http\Requests\VentaDeleteRequest;
 use Modules\Farmacia\Http\Requests\VentaStoreRequest;
 use Modules\Farmacia\Http\Resources\VentaListResource;
 use Modules\Farmacia\Http\Resources\VentaResource;
@@ -73,6 +74,26 @@ class VentaController extends Controller
             return response()->json(['message' => $th->getMessage()], 500);
         }
         return response()->json('Ok', 201);
+    }
+
+    public function destroy($id, VentaDeleteRequest $request)
+    {
+
+        $tipoVenta = $request->TipoVenta;
+        DB::connection('sigh')->beginTransaction();
+        try {
+            if ($request->Despachado) {
+                $mov = FarmMovimiento::anularNotaSalida($request);
+            } else {
+                throw new \Exception("No implementado", 1);
+                $preventa = FarmPreVenta::anularPreVenta($request);
+            }
+            DB::connection('sigh')->commit();
+        } catch (\Throwable $th) {
+            DB::connection('sigh')->rollBack();
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+        return response()->json('Ok', 200);
     }
 
 

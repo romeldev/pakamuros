@@ -2,7 +2,6 @@
 
 namespace Modules\Farmacia\Rules;
 
-use App\SIGH\Models\Maestra\Cargo;
 use Carbon\Carbon;
 use Illuminate\Contracts\Validation\Rule;
 use Modules\Farmacia\Models\SaldoDetallado;

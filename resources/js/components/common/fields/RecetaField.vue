@@ -1,8 +1,8 @@
 <template>
     <v-menu bottom offset-y :close-on-content-click="false" :value="show" :close-on-click="false">
         <template v-slot:activator="{ }">
-            <v-text-field hide-details dense outlined label="N°RECETA" v-mask="'############'" v-model="valueCmp"
-                :loading="loading" :background-color="backgroundColor" :readonly="readonly"
+            <v-text-field hide-details="auto" dense outlined label="N°RECETA" v-mask="'############'" v-model="valueCmp"
+                :loading="loading" :background-color="backgroundColor" :readonly="readonly" :error-messages="errorMessages"
                 :disabled="disabled || disabledSearchedCmp" @change="$emit('change')"
                 @keydown.enter="$emit('keydown:enter')">
                 <template v-slot:append>
@@ -35,6 +35,7 @@ export default {
         disabled: { type: Boolean, default: false },
         disabledSearched: { type: Boolean, default: false },
         onlyVigente: { type: Boolean, default: false },
+        errorMessages: { type: Array / String, default: () => Array() },
         loading: { type: Boolean, default: false },
         enterEvent: { type: Function },
         backgroundColor: { type: String, default: null },

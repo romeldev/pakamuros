@@ -2,8 +2,8 @@
 
 namespace Modules\Farmacia\Http\Requests;
 
-use App\Models\Parametros;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
 use Modules\Farmacia\Rules\StockPuedeDispensarRule;
 
 class VentaStoreRequest extends FormRequest
@@ -20,6 +20,7 @@ class VentaStoreRequest extends FormRequest
         $IdTipoSalida = 1; //Venta
         $param220 = $this->Parametros->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTA
         $param347 = $this->Parametros->where('IdParametro', 347)->first()->ValorTexto; //VTAS.INTSAN
+        $param247 = $this->Parametros->where('IdParametro', 247)->first()->ValorTexto; //MAX_ITEM_TICKET
         $rules = [
             'DocumentoNumero'         => 'nullable',
             'DocumentoIdtipo'         => 'nullable',
@@ -29,7 +30,7 @@ class VentaStoreRequest extends FormRequest
             'FuaCodigoPrestacion'     => 'nullable',
             'IdPreVenta'              => 'nullable',
             'IdPaquete'               => 'nullable',
-            'IdReceta'                => 'nullable',
+            'IdReceta'                => ['nullable', new RecetaFarmDespachoRule()],
             'MovNumero'               => 'nullable',
             'MovTipo'                 => 'nullable',
             'TipoVenta'               => 'required',
@@ -53,9 +54,10 @@ class VentaStoreRequest extends FormRequest
             'Paciente'                => $IsVentaD ? 'required' : 'nullable',
             'FechaHoraPrescribe'      => 'required|date|before_or_equal:now',
             'IAFANoCubre'             => 'required',
+            'Despachado'              => 'required',
             #P,D,N
             'IdAlmacen'               => 'required',
-            'Detalles'                => 'required|array|min:1',
+            'Detalles'                => 'required|array|min:1|max:' . $param247,
             // 'Detalles.*.Cantidad'     => ['gt:0', 'required', 'numeric', new StockPuedeDispensarRule($this->Detalles, $this->IdAlmacen)],
         ];
 

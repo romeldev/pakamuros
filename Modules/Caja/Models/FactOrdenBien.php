@@ -81,6 +81,11 @@ class FactOrdenBien extends ModelSIGH
         return $this->hasMany(FactBienPago::class, 'IdOrden', 'idOrden');
     }
 
+    public function comprobantePago()
+    {
+        return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago', 'IdComprobantePago')->withDefault();
+    }
+
     public function storeDetalles($detalles)
     {
         $many = [];

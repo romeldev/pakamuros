@@ -23,6 +23,7 @@ class VentaListResource extends JsonResource
             'IdCuenta'              => $this->idCuentaAtencion,
             'IdPreVenta'            => $this->idPreVenta,
             'IdTipoReceta'          => $this->idTipoReceta,
+            'IdPaciente'            => $this->idPaciente,
             'Paciente'              => $this->paciente->FullName ?? null,
             'NroHistoriaClinica'    => $this->paciente->NroHistoriaClinica ?? null,
             'Movimiento'            => $this->movimiento,

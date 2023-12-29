@@ -14,6 +14,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Modules\Caja\Models\Documento;
 use Modules\Caja\Models\FactOrdenBien;
+use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 use Modules\Farmacia\Models\EstadoMovimiento;
 use Modules\Farmacia\Models\TipoDocumento;
 
@@ -63,9 +64,15 @@ class FarmMovimiento extends ModelSIGH
             ->where('movNumero', $mov_numero)
             ->first();
     }
+
     public static function detallesMovimientoVentas($mov_numero)
     {
         return DB::connection("sqlsrv_sigh")->select("exec FarmMovimientoVentasDetalleSeleccionarPorMovNumero @MovNumero = '$mov_numero', @MovTipo = 'S';");
+    }
+
+    public function detalles()
+    {
+        return $this->hasMany(FarmMovimientoDetalle::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
     }
 
     public function venta()
@@ -186,13 +193,12 @@ class FarmMovimiento extends ModelSIGH
             $receta->saveDespacho($detalles, $request->DocumentoNumero);
         }
 
-        if ($request->IdCuenta > 0){
+        if ($request->IdCuenta > 0) {
             /*HGJ-PENDIENTE POR IMPLEMENTAR
             FacturacionCuentasAtencionPtosActualizar
             FuaActualizaDespachosEnFarmacia
             */
         }
-        // dd($farmMov->toArray(), $farmMovVta->toArray(), $ordenBien ?? null, $request->GeneraPago, $request->EsPlanAtencion);
 
         return $farmMov;
     }
@@ -226,6 +232,49 @@ class FarmMovimiento extends ModelSIGH
         return $this;
     }
 
+    public static function anularNotaSalida($request)
+    {
+        $mov = FarmMovimiento::where('MovNumero', $request->MovNumero)
+            ->where('MovTipo', $request->MovTipo)
+            ->first();
+        if (!$mov) {
+            throw new \Exception("No se encontró el movimiento {$request->MovNumero}");
+        }
+        if ($mov->idEstadoMovimiento == 0) {
+            throw new \Exception("El movimiento {$request->MovNumero} ya está anulado");
+        }
+        $date = Carbon::now();
+
+        $mov->fechaAnulacion = $date->format('Y-m-d H:i:s');
+        $mov->idUsuarioAnulacion = auth()->id();
+        $mov->idEstadoMovimiento = 0;
+        $mov->save();
+        auditSIGH("FarmMovimiento/S/$request->MovNumero", 'E', 0);
+
+        /** anula tabla FactOrdenesBienes  */
+        $ordenBien = FactOrdenBien::where('MovNumero', $request->MovNumero)
+            ->where('MovTipo', $request->MovTipo)
+            ->first();
+        if ($ordenBien && $ordenBien->idEstadoFacturacion == 1) {
+            $ordenBien->idEstadoFacturacion = 9; //Anulado
+            $ordenBien->save();
+        }
+
+        FacturacionBienFinanciamiento::where('MovNumero', $request->MovNumero)
+            ->where('MovTipo', $request->MovTipo)
+            ->update(['idEstadoFacturacion' => 9]);
+
+        /**  devuelve saldos de farmSaldo,farmSaldoDetalle  */
+        $mov->anularDetalle();
+
+        /**  Receta automatica debb-03/04/2012 */
+        if ($request->IdReceta > 0) {
+            RecetaFarm::updateRecetaYDetalle($request->IdReceta, 0);
+        }
+
+        return $mov;
+    }
+
     public function storeDetalles($detalles, int $param220)
     {
 
@@ -240,7 +289,6 @@ class FarmMovimiento extends ModelSIGH
             if ($stockTotal < $detalle['Cantidad']) {
                 throw new \Exception("No hay suficiente stock del producto {$detalle['Codigo']}");
             }
-            $cantOriginal = $detalle['Cantidad'];
             foreach ($saldos as $saldo) {
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
                 $farmMovDet = new FarmMovimientoDetalle();
@@ -317,6 +365,36 @@ class FarmMovimiento extends ModelSIGH
                     $farmMovDet->save();
                 }
             }
+        }
+    }
+
+    public function anularDetalle()
+    {
+        $detalles = $this->detalles;
+        $current = Carbon::now()->format('d-m-Y H:i:s');
+        foreach ($detalles as $detalle) {
+            $fechaVenc = $detalle->FechaVencimiento->format('d-m-Y H:i:s');
+            Saldo::actualizaSaldosPorProducto(
+                'E',
+                $this->idAlmacenOrigen,
+                $detalle->idProducto,
+                $detalle->Lote,
+                $fechaVenc,
+                $detalle->Cantidad,
+                $detalle->Precio,
+                $detalle->IdTipoSalidaBienInsumo
+            );
+            Saldo::actualizaSaldosMensual(
+                'E',
+                $this->idAlmacenOrigen,
+                $detalle->idProducto,
+                $detalle->Cantidad,
+                $current,
+                $detalle->Lote,
+                $fechaVenc,
+                $detalle->Precio,
+                $detalle->IdTipoSalidaBienInsumo
+            );
         }
     }
 }

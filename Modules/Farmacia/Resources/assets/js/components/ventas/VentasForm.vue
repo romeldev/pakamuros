@@ -8,8 +8,9 @@
             <div style="width: 20rem;">
                 <RecetaField ref="recetaFieldRef" clearable disabledSearched :onlyVigente="false" v-model="form.IdReceta"
                     :background-color="form.IdAlmacen ? 'blue lighten-5' : null" :readonly="readonly"
-                    :disabled="disabled.IdReceta" :loading="form.busy" @handleItem="handleReceta"
-                    @keydown:enter="searchReceta('enter')" @click:clear="clearReceta()">
+                    :disabled="disabled.IdReceta" :loading="form.busy"
+                    :errorMessages="form.errors.get('IdReceta')"
+                    @handleItem="handleReceta" @keydown:enter="searchReceta('enter')" @click:clear="clearReceta()">
                 </RecetaField>
             </div>
         </template>
@@ -120,8 +121,10 @@
                         </v-col>
                         <v-col cols="2">
                             <PacienteField clearable returnObject ref="pacienteFieldRef" v-model="form.NroHistoriaClinica"
-                                :disabled="disabled.IdPaciente" :loading="form.busy" @keydown:enter="searchPaciente()"
-                                @change="searchPaciente()" @handleItem="handlePaciente" @click:clear="clearPaciente()">
+                                :disabled="disabled.IdPaciente" :loading="form.busy"
+                                :errorMessages="form.errors.get('NroHistoriaClinica') || form.errors.get('IdPaciente')"
+                                @keydown:enter="searchPaciente()" @change="searchPaciente()" @handleItem="handlePaciente"
+                                @click:clear="clearPaciente()">
                             </PacienteField>
                         </v-col>
                         <v-col cols="3">
@@ -196,6 +199,7 @@ export default {
         srv_id: null,
         meta: [],
         form: new Form({
+            Despachado: false,
             MovNumero: null,
             MovTipo: null,
             TipoVenta: 'D',
@@ -319,6 +323,7 @@ export default {
             this.dialog = true;
             if (data) {
                 this.form.fillMatch(data);
+                console.log(data.EsPreventa, data);
                 if (data.EsPreventa) {
                     this.findPreventa(data.IdPreVenta);
                 }
@@ -336,8 +341,13 @@ export default {
             try {
                 if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
                     return;
-                let { data } = await this.form.req(this.apiUrl, this.action);
-                this.$emit("event:success", data);
+                if (this.action === 'create') {
+                    let { data } = await this.form.post(this.apiUrl);
+                    this.$emit("event:success", data);
+                } if (this.action === 'delete') {
+                    let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
+                    this.$emit("event:success", data);
+                }
                 this.$toast('success', "Operación realizada con éxito");
                 this.closeForm();
             }

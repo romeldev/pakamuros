@@ -30,7 +30,7 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" md="2" v-if="!form.preventa">
                         <v-select label="FINANCIAMIENTO" :items="financiamientos" v-model="form.idFuenteFinanciamiento"
                             item-text="Descripcion" item-value="IdFuenteFinanciamiento" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
@@ -54,7 +54,7 @@
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit"
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit || true"
                         :hiddeDelete="!item.CanDelete" :permissions="permissions"/>
                 </template>
             </CDataTable>
@@ -137,9 +137,9 @@ export default {
         handlePaciente(data) {
             this.form.hc = data.NroHistoriaClinica;
         },
-        getData() {
+        getData(reset = true) {
             this.$nextTick(() => {
-                this.$refs.dataTable.getRecords()
+                this.$refs.dataTable.getRecords(reset)
             });
         },
     },
