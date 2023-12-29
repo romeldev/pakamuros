@@ -84,6 +84,7 @@ export default {
             { text: 'MedicoIngreso', value: 'MedicoIngreso' },
             { text: 'ServicioIngreso', value: 'ServicioIngreso' },
             { text: 'Especialidad', value: 'Especialidad' },
+            { text: 'F.Egreso', value: 'FechaEgreso' },
             { text: '', value: 'actions', sortable: false, "width": "5rem" },
         ],
     }),
