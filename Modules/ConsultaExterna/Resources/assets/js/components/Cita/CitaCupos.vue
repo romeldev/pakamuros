@@ -50,7 +50,7 @@
                                             Eliminar
                                         </v-list-item-title>
                                     </v-list-item>
-                                    <v-list-item @click="goTicket(item)">
+                                    <v-list-item @click="goTicket(item)" v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')">
                                         <v-list-item-title>
                                             Ticket
                                         </v-list-item-title>

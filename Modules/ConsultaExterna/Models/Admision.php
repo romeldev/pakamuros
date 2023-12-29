@@ -82,6 +82,15 @@ class Admision extends Atencion
         // 7. eliminar solicitud de historia
         $this->solicitudesHistoria()->delete();
 
+        // 8.0. reducir horario de programacion si es adicional
+        if($this->Cita->EsCitaAdicional){
+            $programacion = $this->Cita->Programacion;
+            $programacion->HoraFin = $programacion->FechaFin
+                ->addMinutes(-$programacion->TiempoPromedioAtencion)
+                ->format('H:i');
+            $programacion->save();
+        }
+
         // 8. eliminar citas
         $this->cita()->delete();
 
@@ -113,9 +122,14 @@ class Admision extends Atencion
 
         // 4. guardar facturacion
         $this->saveOrdenServicio();
-        
+
+        // 5. guardar programacion
+        $this->saveProgramacion();
+
         return $this;
     }
+
+
 
 
     public function saveCuenta($request)
@@ -218,7 +232,7 @@ class Admision extends Atencion
 
         $esPacienteNuevo = Atencion::where('IdPaciente', $this->IdPaciente)->where('IdEstadoAtencion', '<>', 0)->where('IdAtencion', '<>', $this->IdAtencion)->count()===0;
         // TODO: simular que siempre es un paciente nuevo
-        $esPacienteNuevo = true;
+        // $esPacienteNuevo = true;
 
         $IdProductoConsulta = $this->Cita->IdProducto;
         $PrecioConsulta = CatalogoServicioHosp::where('IdProducto', $IdProductoConsulta)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
@@ -370,5 +384,17 @@ class Admision extends Atencion
                 'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
             ]);
         }
+    }
+
+    public function saveProgramacion()
+    {
+        if($this->Cita->EsCitaAdicional) {
+            $programacion = $this->Cita->Programacion;
+            $fechaFin = $programacion->FechaFin->addMinutes($programacion->TiempoPromedioAtencion);
+            $programacion->HoraFin = $fechaFin->format('H:i');
+            $programacion->save();
+            // dd('programacion', $programacion->toArray());
+        }
+        return $programacion;
     }
 }
