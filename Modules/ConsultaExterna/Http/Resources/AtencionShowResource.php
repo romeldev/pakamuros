@@ -108,7 +108,7 @@ class AtencionShowResource extends JsonResource
 
             'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
 
-            'Interconsultas' => InterconsultaShowResource::collection($this),
+            'Interconsultas' => InterconsultaShowResource::collection($this->AtencionInterconsultas),
             'InterconsultasOld' => InterconsultaOldShowResource::collection($this->solicitudesEspecialidades),
             'Files'             => AtencionFileResource::collection($this->files),
 
