@@ -24,6 +24,7 @@ use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+use Modules\Facturacion\Models\OrdenServicioPago;
 
 class AtencionController extends Controller
 {
@@ -272,7 +273,14 @@ class AtencionController extends Controller
     {
         $mensajeTriaje = ModelsParametro::findKey('TICKET.Pie_Ticket');
 
-        $view = view('consultaexterna::reports.atencion.ticket', compact('atencion', 'mensajeTriaje'))->render();
+
+        $ordenPago = null;
+        if($atencion->TipoFinanciamiento->GeneraPago==1){
+            $ordenServicioAdmision = $atencion->Cuenta->OrdenesServicio()->first();
+            $ordenPago = OrdenServicioPago::where('idOrden', $ordenServicioAdmision->IdOrden)->first();
+        }
+
+        $view = view('consultaexterna::reports.atencion.ticket', compact('atencion', 'mensajeTriaje', 'ordenPago'))->render();
         // return $view;
 
         return TicketGenerator::make($view, 80, 90);

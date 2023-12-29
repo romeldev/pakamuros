@@ -10,8 +10,10 @@
 <body>
     @php
         $cita = $atencion->Cita;
-        $usuarioCita = $atencion->Cuenta->UsuarioCrea;
         $cupo = str_pad($cita->Cupo, 2, '0', STR_PAD_LEFT);
+
+        $usuarioCita = $atencion->Cuenta->UsuarioCrea;
+        // dd($ordenPago);
     @endphp
 
     <div>
@@ -21,7 +23,13 @@
 
 
     <div class="text-center text-bold" style="font-size: 22px;">TICKET DE CITA</div>
-    <div class="text-bold" style="font-size: 22px;">Cupo: {{ $cupo }}</div>
+    <div class="text-bold" style="font-size: 20px;">
+        Cupo: {{ $cupo }}
+
+        @if ($ordenPago)
+            <span style="margin-left: 20px;">N° Ord.Pago: {{$ordenPago->idOrdenPago}}</span>
+        @endif
+    </div>
     <div class="text-bold" style="font-size: 22px;">Fecha: {{ $cita->FechaInicio->format('d/m/Y h:i A') }}</div>
     <div>Consultorio: {{ $atencion->ServicioIngreso->Nombre }}</div>
     <div>Médico: {{ $atencion->MedicoIngreso->Empleado->ApellidosNombres }}</div>
@@ -30,6 +38,7 @@
     <div>N° Historia: {{ $atencion->Paciente->NumeroHistoria }}</div>
     <div>N° Archivo: {{ $atencion->Paciente->NumeroArchivo }}</div>
     <div>N° Cuenta: {{ $atencion->IdCuenta }}</div>
+    <div>N° Orden Pago: {{ $atencion->IdCuenta }}</div>
     <div>Paciente: {{ $atencion->Paciente->ApellidosNombres }}</div>
     <div>Plan: {{ $atencion->TipoFinanciamiento->Descripcion }}</div>
     <div>Interconsulta: SI( ) <span style="margin-left: 100px;">NO ( )</span></div>
@@ -38,7 +47,10 @@
 
     <div>Usuario Cita: {{ $usuarioCita->Usuario }}</div>
     <div>Usuario Impresión: {{ auth()->user()->Usuario }}</div>
-    <div class="text-center text-bold" style="margin: 20px 0;">{{$mensajeTriaje}}</div>
+
+    @if ($atencion->ServicioIngreso->Triaje===true)
+        <div class="text-center text-bold" style="margin: 20px 0;">{{$mensajeTriaje}}</div>
+    @endif
     <div class="text-italic">Fecha Impresión: {{ now()->format('d/m/Y h:i A') }}</div>
 </body>
 </html>

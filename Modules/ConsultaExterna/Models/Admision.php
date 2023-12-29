@@ -40,8 +40,6 @@ class Admision extends Atencion
         return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }
 
-    
-
     public function deleteAdmision()
     {
         $generaPago = $this->TipoFinanciamiento->GeneraPago == 1;
@@ -234,6 +232,11 @@ class Admision extends Atencion
         // TODO: simular que siempre es un paciente nuevo
         // $esPacienteNuevo = true;
 
+        // dd([
+        //     'generaPago' => $generaPago,
+        //     'esPacienteNuevo' => $esPacienteNuevo,
+        // ]);
+
         $IdProductoConsulta = $this->Cita->IdProducto;
         $PrecioConsulta = CatalogoServicioHosp::where('IdProducto', $IdProductoConsulta)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
         $productos[] = [
@@ -268,12 +271,12 @@ class Admision extends Atencion
         $ordenServicio->idFuenteFinanciamiento = $this->idFuenteFinanciamiento;
         $ordenServicio->save();
 
-
         if($this->beforeIdTipoFinanciamiento!==null && $this->beforeIdTipoFinanciamiento!==$this->IdTipoFinanciamiento) {
             dd('ha cambiado de financiamiento');
         }
 
         if($generaPago) {
+
             // Se crea un solo despacho para todos los productos
             $servicioDespacho = ServicioDespacho::firstWhere([
                 'idOrden' => $ordenServicio->IdOrden,
@@ -285,6 +288,7 @@ class Admision extends Atencion
                 'Precio' => $PrecioConsulta,
                 'Total' => $PrecioConsulta,
             ]);
+
 
             // Cabecera de la orden de pago
             $ordenPago = OrdenServicioPago::firstWhere([
@@ -395,6 +399,5 @@ class Admision extends Atencion
             $programacion->save();
             // dd('programacion', $programacion->toArray());
         }
-        return $programacion;
     }
 }
