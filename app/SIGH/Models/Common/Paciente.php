@@ -117,6 +117,27 @@ class Paciente extends ModelSIGH {
         'padreTipoDocumento' => 'integer',
     ];
 
+
+    public function getNumeroHistoriaAttribute()
+    {
+        return $this->NroDocumento;
+    }
+
+    public function setNumeroHistoriaAttribute($value)
+    {
+        $this->attributes['NroDocumento'] = $value;
+    }
+
+    public function getNumeroArchivoAttribute()
+    {
+        return $this->NroHistoriaClinica;
+    }
+
+    public function setNumeroArchivoAttribute($value)
+    {
+        $this->attributes['NroHistoriaClinica'] = $value;
+    }
+
     public function getNombreMadreAttribute()
     {
         $nombre = trim(implode(" ", [

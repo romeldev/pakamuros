@@ -54,6 +54,8 @@ class AdmisionRequest extends FormRequest
             'IdEstadoAtencion' => 'required',
             'IdEstadoCita' => 'required',
             'IdProductoCita' => 'required',
+
+            'EsCitaAdicional' => 'nullable|boolean',
         ];
 
         if($this->IdTipoFinanciamiento== TipoFinanciamiento::SIS) {
