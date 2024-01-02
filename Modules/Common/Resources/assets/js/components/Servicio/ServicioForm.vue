@@ -1,0 +1,340 @@
+<template>
+    <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+        <v-card :loading="loading">
+            <v-card-title>
+                <v-icon left v-if="icon">{{ icon }}</v-icon>
+                {{ title }}
+
+                <v-spacer></v-spacer>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <v-col class="d-flex" cols="12" md="12">
+                        <v-autocomplete :loading="loadingMeta" :items="meta.tipoServicioOptions" label="Tipo de Servicio"
+                            hide-details="auto" v-model="form.IdTipoServicio2" dense outlined>
+                        </v-autocomplete>
+                    </v-col>
+                </v-row>
+                <v-row>
+                    <v-col class="d-flex" cols="6" md="6">
+                        <v-autocomplete :loading="loadingMeta" :items="meta.departamentosHospitalOptions"
+                            label="Departamento" hide-details="auto" v-model="form.IdDepartamento" dense outlined>
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col class="d-flex" cols="6" md="6">
+                        <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoOptions" label="Ups"
+                            hide-details="auto" v-model="form.IdUps" dense outlined>
+                        </v-autocomplete>
+                    </v-col>
+                </v-row>
+                <v-row>
+                    <v-col class="d-flex" cols="12" md="12">
+                        <v-autocomplete :loading="loadingMeta" :items="_servicioCatalogoOptions" label="Servicio"
+                            hide-details="auto" v-model="form.IdServicioCatalogo" dense outlined>
+                        </v-autocomplete>
+                    </v-col>
+                </v-row>
+
+                <v-row>
+                    <!-- Nombre de Servicio -->
+                    <v-col cols="12" md="12">
+
+                        <v-text-field dense outlined type="text" :label="'Nombre de Servicio'" v-model="form.Nombre"
+                            hide-details="auto" :error="form.errors.has('Nombre')"
+                            :error-messages="form.errors.get('Nombre')"></v-text-field>
+                    </v-col>
+                </v-row>
+
+
+                <v-row>
+                    <!-- Servicio Médico -->
+                    <v-col cols="6" md="6">
+                        <v-select :loading="loadingMeta" :items="meta.servicioMedicoOptions" label="Servicio Médico"
+                            hide-details="auto" v-model="form.MedicoNoMedico" dense outlined>
+                        </v-select>
+                    </v-col>
+                    <!-- Tiempo Promedio Atención -->
+                    <v-col cols="6" md="6">
+                        <v-text-field dense outlined type="text" :label="'Tiempo Promedio de Atención'"
+                            v-model="form.TiempoPromedioAtencion" hide-details="auto"
+                            :error="form.errors.has('TiempoPromedioAtencion')"
+                            :error-messages="form.errors.get('TiempoPromedioAtencion')"></v-text-field>
+                    </v-col>
+                </v-row>
+                <div v-if="form && form.EspecialidadCE">
+                    <v-row>
+                    <v-col cols="2" md="2">
+                        <v-text-field dense outlined type="text" :label="'Id'" v-model="form.EspecialidadCE.IdProductoConsulta"
+                            hide-details="auto" :error="form.errors.has('IdProductoConsulta')"
+                            :error-messages="form.errors.get('IdProductoConsulta')"></v-text-field>
+                    </v-col>
+                    <v-col cols="2" md="2">
+                        <v-text-field dense outlined type="text" :label="'Codigo'" v-model="form.EspecialidadCE.CodigoProductoConsulta"
+                            hide-details="auto" :error="form.errors.has('CodigoProductoConsulta')"
+                            :error-messages="form.errors.get('CodigoProductoConsulta')"></v-text-field>
+                    </v-col>
+                    <v-col cols="2" md="2">
+                        <v-btn color="primary"  @click="seleccionaProcedimiento">
+                            <v-icon>mdi-plus</v-icon>
+                           
+                        </v-btn>
+                    </v-col>
+                    <v-col cols="6" md="6">
+                        <v-text-field dense outlined type="text" :label="'Nombre'" v-model="form.EspecialidadCE.NombreProductoConsulta"
+                            hide-details="auto" :error="form.errors.has('NombreProductoConsulta')"
+                            :error-messages="form.errors.get('NombreProductoConsulta')"></v-text-field>
+                    </v-col>
+                </v-row>
+                <v-row>
+                    <v-col cols="2" md="2">
+                        <v-text-field dense outlined type="text" :label="'Id'" v-model="form.EspecialidadCE.IdProductoInterconsulta"
+                            hide-details="auto" :error="form.errors.has('IdProductoInterconsulta')"
+                            :error-messages="form.errors.get('IdProductoInterconsulta')"></v-text-field>
+                    </v-col>
+                    <v-col cols="2" md="2">
+                        <v-text-field dense outlined type="text" :label="'Codigo'" v-model="form.EspecialidadCE.CodigoProductoInterconsulta"
+                            hide-details="auto" :error="form.errors.has('CodigoProductoInterconsulta')"
+                            :error-messages="form.errors.get('CodigoProductoInterconsulta')"></v-text-field>
+                    </v-col>
+                    <v-col cols="2" md="2">
+                        <v-btn color="primary">
+                            <v-icon>mdi-plus</v-icon>
+                        </v-btn>
+                    </v-col>
+                    <v-col cols="6" md="6">
+                        <v-text-field dense outlined type="text" :label="'Nombre'" v-model="form.EspecialidadCE.NombreProductoInterconsulta"
+                            hide-details="auto" :error="form.errors.has('NombreProductoInterconsulta')"
+                            :error-messages="form.errors.get('NombreProductoInterconsulta')"></v-text-field>
+                    </v-col>
+                </v-row>
+                
+                </div>
+                
+
+
+
+            </v-card-text>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
+                    :disabled="loadingForm">Guardar</v-btn>
+                <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'" :loading="saving"
+                    :disabled="loadingForm">Actualizar</v-btn>
+                <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
+                    :disabled="loadingForm">Eliminar</v-btn>
+            </v-card-actions>
+        </v-card>
+        <ProductoForm ref="ProductoForm" />
+    </v-dialog>   
+    
+
+</template>  
+<script>
+import ProductoForm from './ProductoForm.vue';
+
+export default {
+    components:{
+        ProductoForm,
+    },
+   
+    data() {
+        return {
+            icon: "mdi-clipboard-check",
+            title: "Gestión - Servicios",
+            dialog: false,
+            saving: false,
+            loading: false,
+            loadingForm: false,
+            form: new Form({
+                IdEspecialidad: null,
+                Nombre: null,
+                IdDepartamento: null,
+                TiempoPromedioAtencion: null,
+                MedicoNoMedico: null,
+                IdServicioCatalogo: null,
+                IdUps: null,
+                IdTipoServicio2: null,
+                buscar:null,
+                //Tabla Especialidad CE
+                EspecialidadCE:{
+                    IdEspecialidad: null,
+                    IdEspecialidadCE: null,
+                    IdProductoConsulta: null,
+                    IdProductoInterconsulta: null,
+                    CodigoProductoConsulta: null,
+                    CodigoProductoInterconsulta: null,
+                    NombreProductoConsulta: null,
+                    NombreProductoInterconsulta: null,
+                },
+               
+
+            }),
+            meta: {
+                departamentosHospitalOptions: [],
+                upsDepartamentoOptions: [],
+                servicioCatalogoOptions: [],
+                tipoServicioOptions: [],
+                servicioMedicoOptions: [],
+            },
+
+            loadingMeta: false,
+            loadedMeta: false,
+            action: null,
+            seleccionar:false,
+        };
+    },
+
+    computed: {
+        _upsDepartamentoOptions() {
+            return this.meta.upsDepartamentoOptions.filter(x => x.IdDepartamentosHospital == this.form.IdDepartamento);
+        },
+        _servicioCatalogoOptions() {
+            if (this.form.IdUps) {
+                var ups = this.meta.upsDepartamentoOptions.filter(x => x.value == this.form.IdUps);
+                return this.meta.servicioCatalogoOptions.filter(x => x.CodigoSuSalud.substring(0, 2) == ups[0].CodigoSuSalud.substring(0, 2));
+            }
+
+        },
+    },
+
+    methods: {
+        async open({ action = "create", item = null }) {
+            this.form.clear();
+            this.form.reset();
+            this.dialog = true;
+            this.action = action;
+
+            if (!this.loadedMeta) this.getMeta()
+            if (action != 'create') {
+                try {
+                    this.loading = true;
+                    const itemTemp = JSON.parse(JSON.stringify(item));
+                    this.form.fill(itemTemp);
+                    this.getData();           
+                } catch (error) {
+                    this.toast('error', 'No se pudo recuperar la informacion de turnos.')
+                } finally {
+                    this.loading = false
+                }
+            }
+        },
+
+        seleccionaProcedimiento(){            
+            if (this.$refs.ProductoForm) {
+                this.$refs.ProductoForm.open({
+                    action:"select",
+                });
+                } else {
+                console.error("ProductoForm no está definido en $refs");
+                }
+                            
+        },
+
+        close() {
+            this.form.clear();
+            this.form.reset();
+            this.action = null;
+            this.item = null;
+            this.dialog = false;
+
+        },
+
+        async onSubmit() {
+            try {
+                this.saving = true;
+                this.form.clear();
+
+                const method =
+                    this.action == "edit"
+                        ? "PUT"
+                        : this.action == "delete"
+                            ? "DELETE"
+                            : "POST";
+                const url =
+                    method == "POST"
+                        ? `/common/servicio`
+                        : `/common/servicio/${this.form.IdEspecialidad}`;
+                const { data } = await this.form.submit(method, url);
+
+                // return
+
+                if (this.action == "create") {
+                    this.$toast("success", "Servicio Registrado!");
+                    this.$emit("submited", {
+                        action: this.action,
+                        item: data.data,
+                        index: this.index,
+                    });
+                } else if (this.action == "edit") {
+                    this.$toast("success", "Servicio Actualizado!");
+                    this.$emit("submited", {
+                        action: this.action,
+                        item: data.data,
+                        index: this.index,
+                    });
+                } else if (this.action == "delete") {
+                    this.$toast("info", "Servicio Eliminado!");
+                    this.$emit("submited", {
+                        action: this.action,
+                        item: this.form.data(),
+                        index: this.index,
+                    });
+                }
+                this.closeForm();
+            } catch (error) {
+                if (error.response && error.response.status != 422) {
+                    this.$toast("error", error.message);
+                }
+            } finally {
+                this.saving = false;
+            }
+        },
+
+        closeForm() {
+            this.form.clear()
+            this.form.reset()
+            this.action = null
+            this.item = null
+            this.index = null
+            this.dialog = false
+
+        },
+        async getMeta() {
+            try {
+                this.loadingMeta = true;
+                const params = { service: "getMetaServicioForm" };
+                const { data } = await this.form.get("/common", { params });
+                this.meta = data;
+                this.loadedMeta = true;
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loadingMeta = false;
+            }
+        },
+        async getData() {            
+            try {
+                this.loading = true;
+                const params = {
+                    ...this.form.data(),                  
+                };
+                const { data } = await this.form.get("/common/servcicioCE", {
+                    params,
+                });
+                this.form.EspecialidadCE = data.data[0];             
+
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loading = false;
+            }
+        },
+
+    },
+};
+</script>
+  
+<style></style>

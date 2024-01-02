@@ -11,6 +11,9 @@ use Modules\Common\Models\DepartamentoHospital;
 use Modules\Common\Models\Servicio;
 use Modules\Common\Models\TipoHorario;
 use Modules\Common\Models\Ups;
+use Modules\Common\Models\UpsDepartamentoHospital;
+use Modules\Programacion\Models\Consultorio;
+use Modules\Programacion\Models\Medico;
 use Modules\Programacion\Models\PeriodoProgramacion;
 
 
@@ -32,10 +35,10 @@ class CommonController extends Controller
         $data['tipoTurnosOptions'] = TipoTurno::displaySelect();
         $data['tipoServicioOptions'] = TipoServicio::displaySelect();
         $data['tipoHorarioOptions'] = TipoHorario::displaySelect();        
-        $data['servicioOptions'] = Servicio::displaySelect();
-        $data['upsOptions'] = Ups::displaySelect();
-        $data['departamentoOptions'] = DepartamentoHospital::displaySelect();
-        $data['periodoOptions'] = PeriodoProgramacion::displaySelect();
+        //$data['servicioOptions'] = Servicio::displaySelect();
+        //$data['upsOptions'] = Ups::displaySelect();
+        //$data['departamentoOptions'] = DepartamentoHospital::displaySelect();
+        //$data['periodoOptions'] = PeriodoProgramacion::displaySelect();
         //$data['medicoOptions'] = Medic::displaySelect();
         //$data['consultorioOptions'] = Consultorio::displaySelect();
         return response()->json($data);
@@ -44,7 +47,7 @@ class CommonController extends Controller
     public function getMetaSelectVisorForm($request)
     {
         $data['servicioOptions'] = Servicio::displaySelect();
-        $data['upsOptions'] = Ups::displaySelect();
+        $data['upsDepartamentoHospitalOptions'] = UpsDepartamentoHospital::displaySelect();
         $data['departamentoOptions'] = DepartamentoHospital::displaySelect();
         $data['periodoOptions'] = PeriodoProgramacion::displaySelect();        
         return response()->json($data);
@@ -53,8 +56,8 @@ class CommonController extends Controller
     public function getMetaSelectProgramacionForm($request)
     {
         $data['turnoOptions'] = Turno::displaySelect();
-        //$data['medicoOptions'] = Medicos::displaySelect();
-        //$data['consultorioOptions'] = Consultorio::displaySelect();     
+        $data['medicoOptions'] = Medico::displaySelect();
+        $data['consultorioOptions'] = Consultorio::displaySelect();     
         return response()->json($data);
     }
 

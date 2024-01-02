@@ -32,4 +32,8 @@ class ServicioPago extends ModelSIGH {
     {
         return $this->belongsTo(OrdenServicioPago::class, 'idOrdenPago', 'idOrdenPago');
     }
+
+    public function CatalogoServicio(){
+        return $this->belongsTo(CatalogoServicio::class, 'idProducto', 'IdProducto');
+    }
 }

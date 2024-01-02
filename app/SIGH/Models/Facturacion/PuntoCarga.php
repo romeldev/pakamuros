@@ -17,6 +17,7 @@ class PuntoCarga extends ModelSIGH {
     const SERVICIOS_HOSP_EMER = 8;
 
     protected $fillable = [
+        'IdPuntoCarga',
         'Descripcion',
         'TipoPunto',
         'IdUPS',
@@ -24,6 +25,7 @@ class PuntoCarga extends ModelSIGH {
     ];
 
     protected $casts = [
+        'IdPuntoCarga' => 'integer',
         'IdUPS' => 'integer',
         'idServicio' => 'integer',
     ];
@@ -48,7 +50,7 @@ class PuntoCarga extends ModelSIGH {
         ];
     }
 
-    public function scopeDisplaySelect($builder)
+   public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {
             return [
@@ -77,4 +79,13 @@ class PuntoCarga extends ModelSIGH {
     {
         return trim($this->attributes['Descripcion']);
     }
+    public function saveData($request){                  
+        $this->IdPuntoCarga = $request->IdPuntoCarga;   
+        $this->Descripcion=$request->Descripcion;
+        $this->TipoPunto=$request->TipoPunto;                     
+        $this->IdUPS=$request->IdUPS;
+        $this->idServicio = $request->idServicio;                  
+        $this->save();   
+        return $this;
+    } 
 }

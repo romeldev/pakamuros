@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\FactOrdenBien;
+use Modules\Farmacia\Http\Requests\VentaDeleteRequest;
 use Modules\Farmacia\Http\Requests\VentaStoreRequest;
 use Modules\Farmacia\Http\Resources\VentaListResource;
 use Modules\Farmacia\Http\Resources\VentaResource;
@@ -16,6 +17,11 @@ use Modules\Farmacia\Models\SaldoDetallado;
 
 class VentaController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('farm.input.request:venta,api', ['only' => ['store']]);
+    }
+
     public function index(Request $request)
     {
         $query = $this->getData($request);
@@ -50,18 +56,10 @@ class VentaController extends Controller
         $tipoVenta = $request->TipoVenta;
         DB::connection('sigh')->beginTransaction();
         try {
-            switch ($tipoVenta) {
-                case 'P':
-                    $preventa = FarmPreVenta::storePreVenta($request);
-                    break;
-                case 'D':
-                    throw new \Exception("Tipo de venta no soportado", 1);
-                    $mov = FarmMovimiento::storeVentaDirecta($request);
-                    break;
-
-                default:
-                    throw new \Exception("Tipo de venta no soportado", 1);
-                    break;
+            if ($tipoVenta === 'P'){
+                $preventa = FarmPreVenta::storePreVenta($request);
+            }else{
+                $mov = FarmMovimiento::storeVentaDirecta($request);
             }
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
@@ -69,6 +67,25 @@ class VentaController extends Controller
             return response()->json(['message' => $th->getMessage()], 500);
         }
         return response()->json('Ok', 201);
+    }
+
+    public function destroy($id, VentaDeleteRequest $request)
+    {
+
+        $tipoVenta = $request->TipoVenta;
+        DB::connection('sigh')->beginTransaction();
+        try {
+            if ($request->Despachado) {
+                $mov = FarmMovimiento::anularNotaSalida($request);
+            } else {
+                $preventa = FarmPreVenta::anularPreVenta($request);
+            }
+            DB::connection('sigh')->commit();
+        } catch (\Throwable $th) {
+            DB::connection('sigh')->rollBack();
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+        return response()->json('Ok', 200);
     }
 
 

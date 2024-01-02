@@ -58,13 +58,13 @@ export default {
             loading: false,
             form: new Form({
                 IdUpsDepartamentosHospital: null,                
-                BuscarPor: "NombreUps",
+                BuscarPor: "NombreDepartamento",
                 BuscarTexto: null,
             }),
 
             headers: [
                 { text: "Departamento", value: "NombreDepartamento" },
-                { text: "Ups", value: "NombreUps" },
+                { text: "Ups", value: "NombreUps" },                
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
 
@@ -75,7 +75,7 @@ export default {
             pageOptions: [10, 25, 50, 100],
             filtros: [
                 { text: "Departamento", value: "NombreDepartamento" },
-                { text: "Ups", value: "NombreUps" },
+                { text: "Ups", value: "NombreUps" },                 
             ],
         };
     },
@@ -100,7 +100,6 @@ export default {
         this.items = data.data;
         this.totalItems = data.meta.total;        
         this.pageCount = data.meta.last_page;
-        
       } catch (error) {
         this.$toast("error", error.message);
       } finally {

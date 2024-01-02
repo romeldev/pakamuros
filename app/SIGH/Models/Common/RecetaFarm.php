@@ -23,6 +23,11 @@ class RecetaFarm extends Receta {
         return $this->hasMany(RecetaDetalleFarm::class, 'idReceta', 'idReceta');
     }
 
+    public function detallesItem()
+    {
+        return $this->hasMany(RecetaDetalleItem::class, 'idReceta', 'idReceta');
+    }
+
     public function items()
     {
         return $this->belongsToMany(CatalogoBienInsumo::class, 'RecetaDetalle', 'idReceta', 'idItem', 'idReceta', 'IdProducto')
@@ -128,5 +133,36 @@ class RecetaFarm extends Receta {
     {
         $this->detalles()->delete();
         return $this->delete();
+    }
+
+    public function saveDespacho($detalles, $docDespacho)
+    {
+        $farmDetalles = $this->detalles;
+        $many = [];
+        foreach ($detalles as $detalle) {
+            $farmDetalle = $farmDetalles->where('idItem', $detalle['IdProducto'])->first();
+            if ($farmDetalle){
+                $farmDetalle->CantidadDespachada = $detalle['Cantidad'];
+                $farmDetalle->idEstadoDetalle = 2; //Atendido
+                $farmDetalle->save();
+                $many[] = new RecetaDetalleItem([
+                    'idItem' => $detalle['IdProducto'],
+                    'CantidadDespachada' => $detalle['Cantidad'],
+                    'DocumentoDespacho' => $docDespacho,
+                ]);
+            }
+        }
+        $this->detallesItem()->saveMany($many);
+        return $this;
+    }
+
+    //ActualizaRecetaCabeceraYDetalle
+    public static function updateRecetaYDetalle($idReceta, $idComprobantePago = 0){
+        $receta = RecetaFarm::where('idReceta', $idReceta)->orWhere('idComprobantePago', $idComprobantePago)->first();
+        $receta->idEstado = Receta::ESTADO_REGISTRO;
+        $receta->save();
+        $receta->detallesItem()->delete();
+        $receta->detalles()->update(['CantidadDespachada' => 0]);
+        return $receta;
     }
 }

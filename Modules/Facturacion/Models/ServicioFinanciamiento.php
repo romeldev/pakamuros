@@ -48,4 +48,9 @@ class ServicioFinanciamiento extends ModelSIGH {
     {
         return $this->belongsTo(CatalogoServicio::class, 'idProducto', 'IdProducto');
     }
+
+    public function OrdenServicio()
+    {
+        return $this->belongsTo(OrdenServicio::class, 'idOrden', 'IdOrden');
+    }
 }

@@ -15,7 +15,9 @@ class VentaResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'IdReceta'              => $this->idReceta,
             'TipoVenta'             => $this->tipoVenta,
+            'Despachado'            => true,
             'MovNumero'             => $this->movNumero,
             'MovTipo'               => $this->movTipo,
             'IdPrescriptor'         => $this->idPrescriptor,
@@ -30,6 +32,7 @@ class VentaResource extends JsonResource
             'EstadoCuentaColor'     => $this->atencion->cuenta->estado->Color ?? null,
             'IdPreVenta'            => $this->idPreVenta,
             'IdTipoReceta'          => $this->idTipoReceta,
+            'IdPaciente'            => $this->idPaciente,
             'Paciente'              => $this->paciente->FullName ?? null,
             'NroHistoriaClinica'    => $this->paciente->NroHistoriaClinica ?? null,
             'Movimiento'            => $this->movimiento,

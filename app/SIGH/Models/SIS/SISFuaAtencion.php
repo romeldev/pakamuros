@@ -138,4 +138,10 @@ class SISFuaAtencion extends ModelEXT {
     {
         return $this->hasMany(SisFuaAtencionSMI::class, 'idCuentaAtencion', 'idCuentaAtencion');
     }
+
+    public function actualizaDespachosEnFarmacia($idCuenta, $params302, $tipoSrv, $idFuenteFinan, $dxPrincipal = null){
+        $ins = SisFuaAtencionINS::where('idCuentaAtencion', $idCuenta)->get();
+        $med = SisFuaAtencionMED::where('idCuentaAtencion', $idCuenta)->get();
+        dd('HGJ-PENDIENTE DE TERMINAR');
+    }
 }

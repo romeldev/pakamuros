@@ -43,7 +43,8 @@ class Consultorio extends ModelSIGH
         'NoUsaMensajeTexto',     
         'NoUsaMensajeTexto',
         'TipoEmergencia',
-        'TiempoPromedioAtencion'
+        'TiempoPromedioAtencion',
+        'Color',
     ];
 
     protected $casts = [

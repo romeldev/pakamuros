@@ -17,8 +17,23 @@ class VwProgramacionServiciosController extends Controller
     public function index(Request $request)
     {
         $query = VwProgramacionServicios::query();
+        $query->orderBy('Anio','desc')->orderBy('mes','desc');
+/*
+        ->when($request->IdPeriodoProgramacion,function($query, $value){          
+            $query->where('IdPeriodoProgramacion',$value);
+        })
+        ->when($request->IdDepartamento,function($query, $value){          
+            $query->where('IdDepartamento',$value);
+        })
+        ->when($request->IdUps,function($query, $value){          
+            $query->where('IdUps',$value);
+        })
+        ->when($request->IdEspecialidad,function($query, $value){          
+            $query->where('IdEspecialidad',$value);
+        });*/
+
         $records=$query->paginate($request->itemsPerPage);
-        //$records=$query->get();
+        
         return VwProgramacionServiciosResource::collection($records);
     }
 
