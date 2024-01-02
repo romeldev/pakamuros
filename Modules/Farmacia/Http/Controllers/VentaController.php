@@ -19,7 +19,7 @@ class VentaController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('farm.input.request:venta,api', ['only' => ['store']]);
+        $this->middleware('farm.input.request:venta,api', ['only' => ['store','destroy']]);
     }
 
     public function index(Request $request)

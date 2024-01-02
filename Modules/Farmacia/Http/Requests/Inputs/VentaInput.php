@@ -11,11 +11,20 @@ class VentaInput
     public static function set($inputs): array
     {
         $method = request()->method();
+        $detalles = $inputs['Detalles'];
+        $prodIds = array_column($detalles, 'IdProducto');
+        $idTipoSalida = 1; //Venta
         if ($method === 'POST') {
-            $detalles = $inputs['Detalles'];
-            $prodIds = array_column($detalles, 'IdProducto');
-            $idTipoSalida = 1; //Venta
             $allSaldos = SaldoDetallado::WhereFarmPuedeDispensar($prodIds, $inputs['IdAlmacen'], $idTipoSalida)->lockForUpdate()->get();
+            foreach ($detalles as &$detalle) {
+                //find saldos
+                $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
+                $detalle['DBSaldos'] = $saldos;
+            }
+            $inputs['Detalles'] = $detalles;
+        }
+        if ($method === 'DELETE' && $inputs['Despachado']) {
+            $allSaldos = SaldoDetallado::whereProductoIn($prodIds)->whereAlmacen($inputs['IdAlmacen'])->lockForUpdate()->get();
             foreach ($detalles as &$detalle) {
                 //find saldos
                 $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
