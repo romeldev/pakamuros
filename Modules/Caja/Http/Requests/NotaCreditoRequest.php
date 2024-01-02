@@ -35,8 +35,10 @@ class NotaCreditoRequest extends FormRequest
     public function attributes()
     {
         return [
-            'caja_id' => 'Caja',
-            'turno_id' => 'Turno',
+            'IdGestionCaja' => 'Gestión de Caja',
+            'IdComprobantePago' => 'Comprobante de Pago',
+            'IdTipoNota' => 'Tipo de Nota',
+            'motivoNota' => 'Motivo de Nota',
         ];
     }
 }

@@ -2,11 +2,9 @@
 
 namespace Modules\Caja\Rules;
 
-use Carbon\Carbon;
 use Illuminate\Contracts\Validation\Rule;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Farmacia\Models\FarmMovimiento;
-use Modules\Farmacia\Models\SaldoDetallado;
 
 class NotaCreditoRule implements Rule
 {
@@ -30,8 +28,17 @@ class NotaCreditoRule implements Rule
     public function passes($attribute, $value)
     {
         if (!$value) return true;
-        $comprobante = CajaComprobantePago::find($value);
+        $comprobante = CajaComprobantePago::find(50340);
         $isPreventa = $comprobante->IdPreventa > 0;
+
+        // if ($comprobante->IdCuentaAtencion > 0) {
+        //     $atencion = Atencion::FindCuenta($comprobante->IdCuentaAtencion);
+        //     /*IdTipoServicio = (Consulta Externa) y IdEstado = 4 (Pagado) */
+        //     if ($atencion->IdTipoServicio == 1 && $atencion->cuenta->IdEstado == 4) {
+        //         return false;
+        //     }
+        // }
+
         if ($isPreventa) {
             $movIngreso = FarmMovimiento::where('idEstadoMovimiento', 1)
                 ->where('MovTipo', 'E')
@@ -52,9 +59,7 @@ class NotaCreditoRule implements Rule
             }
         }
 
-        if ($comprobante->IdCuentaAtencion > 0) {
-
-        }
+        return true;
     }
 
     /**
