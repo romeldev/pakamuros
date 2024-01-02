@@ -5,6 +5,7 @@ namespace Modules\Farmacia\Models;
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Awobaz\Compoships\Compoships;
@@ -97,6 +98,11 @@ class FarmMovimientoVenta extends ModelSIGH
     public function atencion(): BelongsTo
     {
         return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function receta(): BelongsTo
+    {
+        return $this->belongsTo(RecetaFarm::class, 'idReceta', 'IdReceta');
     }
 
     public function saveMovimiento($request): self

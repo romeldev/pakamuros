@@ -4,6 +4,7 @@ namespace Modules\Farmacia\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Farmacia\Http\Requests\VentaStoreRequest;
 use Modules\Farmacia\Http\Resources\PreventaListResource;
 use Modules\Farmacia\Http\Resources\PreventaResource;
 use Modules\Farmacia\Models\FarmPreVenta;
@@ -37,7 +38,6 @@ class PreventaController extends Controller
         return response()->json(new PreventaResource($preventa));
     }
 
-
     private function getData($request): \Illuminate\Database\Eloquent\Builder
     {
         ini_set('memory_limit', '-1');
@@ -47,7 +47,8 @@ class PreventaController extends Controller
             "vendedor",
             "estado",
             "tipoFinanciamiento"
-        ])->OrderBy('idPreventa', 'desc');
+        ])
+        ->OrderBy('idPreventa', 'desc');
 
         isset($request->idCuenta) && $query->where('idCuentaAtencion', $request->idCuenta);
         // isset($request->idFuenteFinanciamiento) && $query->where('idFuenteFinanciamiento', $request->idFuenteFinanciamiento);

@@ -21,6 +21,7 @@ class PreventaResource extends JsonResource
             'MovNumero'             => $this->movNumero,
             'MovTipo'               => $this->movTipo,
             'IdPrescriptor'         => $this->idPrescriptor,
+            'IdReceta'              => $this->receta->idReceta ?? null,
             'IdTipoFinanciamiento'  => $this->idTipoFinanciamiento,
             'IdDiagnostico'         => $this->idDiagnostico,
             'TipoFinanciamiento'    => $this->tipoFinanciamiento->Descripcion ?? null,

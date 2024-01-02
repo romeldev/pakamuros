@@ -17,6 +17,7 @@ class FactOrdenBien extends ModelSIGH
     const PTO_CARGA_FARM    = 5;
     const ESTADO_ATENDIDO  = 1;
     const ESTADO_PENDIENTE = 3;
+    const ESTADO_ANULADO   = 9;
 
     protected $fillable = [
         'idPuntoCarga',

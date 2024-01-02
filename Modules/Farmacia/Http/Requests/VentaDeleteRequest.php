@@ -17,6 +17,7 @@ class VentaDeleteRequest extends FormRequest
     {
         $IsVentaD = $this->TipoVenta === 'D';
         $IsVentaN = $this->TipoVenta === 'N';
+        $Despachado = $this->Despachado;
         $rules = [
             'DocumentoNumero'         => 'nullable',
             'DocumentoIdtipo'         => 'nullable',
@@ -24,7 +25,7 @@ class VentaDeleteRequest extends FormRequest
             'Estado'                  => 'nullable',
             'FechaCreacion'           => 'nullable',
             'FuaCodigoPrestacion'     => 'nullable',
-            'IdPreVenta'              => ['nullable', new PreventaFarmDespachoRule('R')],
+            'IdPreVenta'              => ['nullable', new PreventaFarmDespachoRule('R', $Despachado)],
             'IdPaquete'               => 'nullable',
             'IdReceta'                => ['nullable', new RecetaFarmDespachoRule('R')],
             'MovNumero'               => 'nullable',

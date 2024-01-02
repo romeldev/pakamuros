@@ -11,18 +11,18 @@ class PreventaFarmDespachoRule implements Rule
 {
     protected $message;
     protected $event;
-    protected $tipoVenta;
+    protected $despachado;
     /**
      * Create a new rule instance.
      * @param string $event 'D' => Despacho, 'R' => Revertir
-     * @param string $tipoVenta 'D' => Directo, 'P' => Preventa
+     * @param string $despachado true => Despachado, false => No despachado
      *
      * @return void
      */
-    public function __construct($event = 'D', $tipoVenta = 'D')
+    public function __construct($event = 'D', $despachado = false)
     {
         $this->event = $event;
-        $this->tipoVenta = $tipoVenta;
+        $this->despachado = $despachado;
     }
 
     /**
@@ -36,19 +36,10 @@ class PreventaFarmDespachoRule implements Rule
     {
         $preventa = FarmPreVenta::with('factOrdenBien.comprobantePago')->find($value);
         if (!$preventa) return true;
-        switch ($this->tipoVenta) {
-            case 'P':
-                return $this->passesPreventa($preventa);
-                break;
-
-            case 'D':
-                return $this->passesVenta($preventa);
-                break;
-
-            default:
-                $this->message = 'Tipo de venta no soportado';
-                return false;
-                break;
+        if ($this->despachado) {
+            return $this->passesVenta($preventa);
+        }else{
+            return $this->passesPreventa($preventa);
         }
 
         return true;

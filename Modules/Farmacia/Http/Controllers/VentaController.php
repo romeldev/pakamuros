@@ -56,17 +56,10 @@ class VentaController extends Controller
         $tipoVenta = $request->TipoVenta;
         DB::connection('sigh')->beginTransaction();
         try {
-            switch ($tipoVenta) {
-                case 'P':
-                    $preventa = FarmPreVenta::storePreVenta($request);
-                    break;
-                case 'D':
-                    $mov = FarmMovimiento::storeVentaDirecta($request);
-                    break;
-
-                default:
-                    throw new \Exception("Tipo de venta no soportado", 1);
-                    break;
+            if ($tipoVenta === 'P'){
+                $preventa = FarmPreVenta::storePreVenta($request);
+            }else{
+                $mov = FarmMovimiento::storeVentaDirecta($request);
             }
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
@@ -85,7 +78,6 @@ class VentaController extends Controller
             if ($request->Despachado) {
                 $mov = FarmMovimiento::anularNotaSalida($request);
             } else {
-                throw new \Exception("No implementado", 1);
                 $preventa = FarmPreVenta::anularPreVenta($request);
             }
             DB::connection('sigh')->commit();

@@ -7,6 +7,7 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\User;
 use Awobaz\Compoships\Compoships;
@@ -134,13 +135,28 @@ class FarmPreVenta extends ModelSIGH
         return $this->hasOne(CajaComprobantePago::class, 'IdPreventa', 'idPreventa')->withDefault();
     }
 
+    public function receta(){
+        return $this->hasOneThrough(RecetaFarm::class, FarmMovimientoVenta::class, 'idPreVenta', 'IdReceta', 'idPreventa', 'idReceta');
+    }
+
     public static function storePreVenta($request)
     {
+        $detalles = $request->Detalles;
+        /*graba tabla PreVentas*/
         $preVenta = new FarmPreVenta();
         $preVenta->savePreVenta($request);
-        $preVenta->storeDetalles($request->Detalles);
+        $preVenta->storeDetalles($detalles);
+
         $orden = $preVenta->saveFactOrdenBien($request);
-        $orden->storeDetalles($request->Detalles);
+        $orden->storeDetalles($detalles);
+
+        if ($request->IdReceta > 0) {
+            $receta = RecetaFarm::find($request->IdReceta);
+            $receta->idEstado = 2; //Atendido
+            $receta->save();
+            auditSIGH($receta, 'M', null, 'RecetaCabeceraModificar');
+            $receta->saveDespacho($detalles, $preVenta->idPreventa);
+        }
         return $preVenta;
     }
 
@@ -211,5 +227,26 @@ class FarmPreVenta extends ModelSIGH
             ]);
         }
         $this->detalles()->saveMany($many);
+    }
+
+    public static function anularPreVenta($request)
+    {
+        $preventa = Self::find($request->IdPreVenta);
+        if (!$preventa) throw new \Exception("Preventa no encontrada", 1);
+        $preventa->idEstadoPreventa = EstadoPreventa::ANULADO;
+        $preventa->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
+        $preventa->idUsuarioModifica = auth()->id();
+        $preventa->save();
+        auditSIGH($preventa, 'E');
+
+        $preventa->factOrdenBien->idEstadoFacturacion = FactOrdenBien::ESTADO_ANULADO;
+        $preventa->factOrdenBien->save();
+
+
+        /**  Receta automatica debb-03/04/2012 */
+        $idReceta = $preventa->movimientoVenta->idReceta ?? null;
+        if ($idReceta > 0) {
+            RecetaFarm::updateRecetaYDetalle($idReceta, 0);
+        }
     }
 }
