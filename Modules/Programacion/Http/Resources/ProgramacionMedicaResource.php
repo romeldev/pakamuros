@@ -44,6 +44,7 @@ class ProgramacionMedicaResource extends JsonResource
             'Periodo'=> $this->PeriodoProgramacion->AnioMes,
             'NombreMedico'=>$this->Medico->DatoMedico,
             'Cita'=>$this->Cita,
+            'Color'=>$this->Servicios->Color,
 
         ];
     }
