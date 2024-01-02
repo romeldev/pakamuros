@@ -211,8 +211,6 @@ export default {
 
       let fechaActual=this.$moment().format('YYYY-MM-DD');
       fechaActual=this.$moment(fechaActual,'YYYY-MM-DD');
-
-
       //console.log('fechas', this.dates.length);
       // for (let i = 0; i <  this.dates.length; i++){
         let fechaEvento=this.$moment(this.dates[0], 'YYYY-MM-DD');
