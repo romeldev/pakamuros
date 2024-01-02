@@ -415,11 +415,14 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ["drawer", "miniVariant", "clipped", "noAction"],
+<<<<<<< HEAD
   data: function data() {
     return {
       grupos: []
     };
   },
+=======
+>>>>>>> 827e13331272835a4e6e27ea33ab240c74ba6ea1
   computed: {
     drawerLeft: {
       get: function get() {
@@ -428,6 +431,7 @@ __webpack_require__.r(__webpack_exports__);
       set: function set(val) {
         this.$emit("update:drawer", val);
       }
+<<<<<<< HEAD
     }
   },
   created: function created() {
@@ -440,6 +444,20 @@ __webpack_require__.r(__webpack_exports__);
     });
   },
   methods: {}
+=======
+    },
+    _grupos: function _grupos() {
+      var _this = this;
+      console.log('groupsLeft', this.groupsLeft);
+      return (_config_groups__WEBPACK_IMPORTED_MODULE_0__["groupsLeft"] || []).map(function (grupo) {
+        grupo.items = grupo.items.filter(function (item) {
+          return _this.barItem(item.clave);
+        });
+        return grupo;
+      });
+    }
+  }
+>>>>>>> 827e13331272835a4e6e27ea33ab240c74ba6ea1
 });
 
 /***/ }),
@@ -1184,7 +1202,11 @@ var render = function render() {
       },
       expression: "drawerLeft"
     }
+<<<<<<< HEAD
   }, [_c("v-list", _vm._l(_vm.grupos, function (grupo, i) {
+=======
+  }, [_c("v-list", _vm._l(_vm._grupos, function (grupo, i) {
+>>>>>>> 827e13331272835a4e6e27ea33ab240c74ba6ea1
     return grupo.items.length > 0 && _vm.barGroup(grupo.clave) ? _c("v-list-group", {
       key: i,
       attrs: {
@@ -1877,6 +1899,7 @@ __webpack_require__.r(__webpack_exports__);
       name: "externa.atenciones"
     },
     clave: "AtencionesCE"
+<<<<<<< HEAD
   }, {
     icon: "mdi-tooth-outline",
     title: "Odontología",
@@ -1885,6 +1908,16 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "AtencionesCE"
   }, {
+=======
+  },
+  // {
+  //     icon: "mdi-tooth-outline",
+  //     title: "Odontología",
+  //     to: {name: "ce.odonto"},
+  //     clave: "AtencionesCE",
+  // },
+  {
+>>>>>>> 827e13331272835a4e6e27ea33ab240c74ba6ea1
     icon: "mdi-heart-pulse",
     title: "Triajes",
     to: {
@@ -2309,6 +2342,16 @@ __webpack_require__.r(__webpack_exports__);
   clave: "KA",
   title: "Archivo Clínico",
   items: [{
+<<<<<<< HEAD
+=======
+    icon: "img-folder-paciente",
+    title: "Pacientes",
+    to: {
+      name: "archivo.pacientes"
+    },
+    clave: "PacienteCE"
+  }, {
+>>>>>>> 827e13331272835a4e6e27ea33ab240c74ba6ea1
     icon: "mdi-text-box-check-outline",
     title: "Asignación de HC",
     to: {
@@ -2439,6 +2482,34 @@ __webpack_require__.r(__webpack_exports__);
       name: "general.diagnosticos"
     },
     clave: "Diagnosticos"
+<<<<<<< HEAD
+=======
+  },
+  // Fact - Config
+  {
+    icon: "mdi-table",
+    title: "Bienes e Insumos",
+    to: {
+      name: "general.bienes-insumos"
+    },
+    clave: "CatalogoBienes"
+  }, {
+    icon: "mdi-table",
+    title: "Catalogo de Servicios",
+    to: {
+      name: "general.catalogo-servicios"
+    },
+    clave: "FacturacionCatalogoServicios"
+  },
+  // General
+  {
+    icon: "mdi-table",
+    title: "Parametros",
+    to: {
+      name: "general.parametros"
+    },
+    clave: "Parametros"
+>>>>>>> 827e13331272835a4e6e27ea33ab240c74ba6ea1
   }, {
     icon: "mdi-shopping",
     title: "Ups Hospital",
@@ -2446,6 +2517,7 @@ __webpack_require__.r(__webpack_exports__);
       name: "common.ups"
     },
     clave: "Especialidades"
+<<<<<<< HEAD
   }, {
     icon: "mdi-store-cog-outline",
     title: "Servicios Hospital",
@@ -2453,6 +2525,8 @@ __webpack_require__.r(__webpack_exports__);
       name: "common.servicio"
     },
     clave: "Especialidades"
+=======
+>>>>>>> 827e13331272835a4e6e27ea33ab240c74ba6ea1
   }]
 });
 

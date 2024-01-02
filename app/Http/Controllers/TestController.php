@@ -1,28 +1,11 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Core\ImageTool;
-use App\Core\MediaTool;
-use App\Events\GenericEvent;
-use App\Exports\ExportExcel;
-use App\Models\TipoFinanciamiento;
-use App\Services\JReport;
-use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Diagnostico;
-use App\SIGH\Models\Common\DiagnosticoHis;
-use App\SIGH\Models\Common\Empleado;
-use App\SIGH\Models\Common\Estancia;
-use App\SIGH\Models\Common\Evolucion;
-use App\SIGH\Models\Common\Medico;
-use App\SIGH\Models\Common\Parametro;
-use App\SIGH\Models\Common\RecetaDetalleFarm;
-use App\SIGH\Models\Common\RecetaDetalleServ;
-use App\SIGH\Models\Common\RecetaFarm;
-use App\SIGH\Models\Common\RecetaServ;
-use App\SIGH\Models\Common\Servicio;
+use App\Services\Reniec;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Common\Models\Parametro;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
@@ -51,6 +34,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Modules\Common\Models\Identidad;
 use Modules\Common\Models\Rol;
+use Modules\ConsultaExterna\Models\Admision;
 use Modules\SIS\Models\FuaAtencion;
 use Modules\SISPRO\Models\Generador;
 use setasign\Fpdi\Tcpdf\Fpdi;
@@ -60,29 +44,13 @@ use Modules\General\Models\DiagnosticoCategoria;
 
 class TestController extends Controller
 {
-    public function index(Request $request){
-
-        $dsn = "TestFox"; // Reemplaza con el nombre de tu DSN ODBC
-        $user = ""; // Deja esto en blanco si no se requiere usuario
-        $password = ""; // Deja esto en blanco si no se requiere contraseña
-
-        $conn = odbc_connect($dsn, $user, $password);
-
-        if ($conn) {
-            // Realiza tus consultas y operaciones aquí
-            $query = "SELECT * FROM catprec20230601";
-            $result = odbc_exec($conn, $query);
-            
-            while ($row = odbc_fetch_array($result)) {
-                print_r($row); // Imprime los resultados de la consulta
-            }
-
-            // Cierra la conexión cuando hayas terminado
-            odbc_close($conn);
-        } else {
-            die("No se pudo conectar a la base de datos.");
-        }
-
+    public function index(Request $request)
+    {
+        // $admisionCe = Admision::find(641091); // particular
+        $admisionCe = Admision::find(641119); // sis
+        $deleted = $admisionCe->deleteAdmision();
+        dd('deleted', $deleted);
+        dd($admisionCe->toArray());
     }
 
     public function testRecetaJasper(Request $request)
@@ -659,16 +627,7 @@ class TestController extends Controller
 
     public function revertirAlta()
     {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            $atencion = Atencion::firstWhere('IdCuentaAtencion', 400060);
-            $x = $atencion->revertirAlta("Prueba desde web", auth()->id());
-            dd('reversion exitosa', $x);
-            DB::connection('sigh')->commit();
-            dd('reversion exitosa', $x);
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
+        $result = Reniec::consulta('72918104');
+        dd($result);
     }
 }

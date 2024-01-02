@@ -110,6 +110,7 @@ class FuaController extends Controller
             'FuaSmis',
         ]);
 
+        // dd($fua->FuaProcedimientos->toArray());
         return new FuaShowResource($fua);
     }
 

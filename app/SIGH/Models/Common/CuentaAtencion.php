@@ -4,7 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\EstadoCuenta;
-
+use Modules\Facturacion\Models\OrdenServicio;
 
 class CuentaAtencion extends ModelSIGH {
     protected $table = 'FacturacionCuentasAtencion';
@@ -69,5 +69,10 @@ class CuentaAtencion extends ModelSIGH {
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdCuentaAtencion', 'IdCuentaAtencion')->withDefault();
+    }
+
+    public function ordenesServicio()
+    {
+        return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }
 }

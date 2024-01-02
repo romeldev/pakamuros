@@ -30,4 +30,9 @@ class OrdenServicioPago extends ModelSIGH {
         'IdEstadoFacturacion' => 'integer',
         'idUsuarioExonera' => 'integer',
     ];
+
+    public function serviciosPago()
+    {
+        return $this->hasMany(ServicioPago::class, 'idOrdenPago', 'idOrdenPago');
+    }
 }

@@ -15,6 +15,8 @@ class AdmisionResource extends JsonResource
      */
     public function toArray($request)
     {
+        $orderServicio = $this->OrdenServicioAdmisionCe;
+
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdTipoServicio' => $this->IdTipoServicio,
@@ -48,6 +50,7 @@ class AdmisionResource extends JsonResource
                 'NroDocumento' => $this->Paciente->NroDocumento,
                 'ApellidosNombres' => $this->Paciente->ApellidosNombres,
                 'FechaNacimiento' => $this->Paciente->FechaNacimiento,
+                'IdTipoSexo' => $this->Paciente->IdTipoSexo,
             ],
 
             'Filiacion' => [

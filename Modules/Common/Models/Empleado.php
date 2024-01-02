@@ -53,6 +53,8 @@ class Empleado extends ModelSIGH
         'password',
         'key_fact',
 
+        'Imagen',
+        'Firma',
     ];
 
     protected $casts = [
@@ -167,6 +169,8 @@ class Empleado extends ModelSIGH
         $this->telefono = $request->Telefono;
         $this->Usuario = $request->Usuario;
         $this->esActivo = $request->EsActivo;
+        $this->Firma = $request->Firma;
+        $this->Imagen = $request->Imagen;
 
         // Configurar password
         if($isNew){

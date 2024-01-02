@@ -139,6 +139,9 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
+            this.items = []
+            this.page = 1
+            this.pageCount = 0
         },
 
         async getData(resetPage=true) {

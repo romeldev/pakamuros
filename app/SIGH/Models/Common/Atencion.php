@@ -32,6 +32,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
+use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use Modules\Common\Models\AtencionFile;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\SolicitudProcedimiento;
@@ -426,6 +427,16 @@ class Atencion extends ModelSIGH
         return $this->hasOne(HistoriaSolicitada::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    public function solicitudHistoria(): HasOne
+    {
+        return $this->hasOne(SolicitudHistoria::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function solicitudesHistoria()
+    {
+        return $this->hasMany(SolicitudHistoria::class, 'IdAtencion', 'IdAtencion');
+    }
+
     public function atencionEmergencia(): HasOne
     {
         return $this->hasOne(AtencionEmergencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -474,10 +485,16 @@ class Atencion extends ModelSIGH
         return $this->hasOne(FactOrdenServicio::class, ['IdPaciente', 'IdCuentaAtencion'], ['IdPaciente', 'IdCuentaAtencion']);
     }
 
+    public function ordenesServicio()
+    {
+        return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
+    }
+
     public function ordenesServicios()
     {
         return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }
+
 
     public function medicoIngreso()
     {

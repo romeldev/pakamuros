@@ -10,6 +10,8 @@ class FuenteFinanciamiento extends ModelSIGH {
 
     protected $primaryKey = 'IdFuenteFinanciamiento';
 
+    const SIS = 3;
+
     protected $fillable = [
         'Descripcion',
         'IdTipoFinanciamiento',

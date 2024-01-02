@@ -2,11 +2,12 @@
 
 namespace Modules\ArchivoClinico\Http\Controllers;
 
+
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
-use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\ArchivoClinico\Http\Resources\AtencionShowResource;
 use Modules\ArchivoClinico\Models\Archivero;
 use Modules\ArchivoClinico\Models\Colordigito;
 use Modules\ArchivoClinico\Models\EstadoBusquedaHC;
@@ -140,6 +141,7 @@ class CommonController extends Controller
             'RecetasServ.Detalles.Item',
 
             'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+            'atencionInterconsultas',
         ]);
         auditSIGH($atencion, 'C');
         return new AtencionShowResource($atencion);

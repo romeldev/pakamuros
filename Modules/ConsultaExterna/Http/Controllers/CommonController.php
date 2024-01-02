@@ -93,24 +93,24 @@ class CommonController extends Controller
 
 
         $data['especialidades'] = Especialidad::whereHas('Servicios', function ($query) use ($IdsTiposServicios) {
-                $query->whereIn('IdTipoServicio', $IdsTiposServicios);
-            })
+            $query->whereIn('IdTipoServicio', $IdsTiposServicios);
+        })
             ->with(['EspecialidadCe.ProductoConsulta', 'EspecialidadCe.ProductoInterconsulta'])
             ->orderBy('Nombre')
             ->get()
             ->map(function ($especialidad) {
                 $productos = [];
 
-                if($especialidad->EspecialidadCe->IdProductoConsulta) {
+                if ($especialidad->EspecialidadCe->IdProductoConsulta) {
                     $productos[] = [
                         'value' => $especialidad->EspecialidadCe->ProductoConsulta->IdProducto,
-                        'text' => $especialidad->EspecialidadCe->ProductoConsulta->Codigo.' - '.$especialidad->EspecialidadCe->ProductoConsulta->Nombre,
+                        'text' => $especialidad->EspecialidadCe->ProductoConsulta->Codigo . ' - ' . $especialidad->EspecialidadCe->ProductoConsulta->Nombre,
                     ];
                 }
-                if($especialidad->EspecialidadCe->IdProductoInterconsulta) {
+                if ($especialidad->EspecialidadCe->IdProductoInterconsulta) {
                     $productos[] = [
                         'value' => $especialidad->EspecialidadCe->ProductoInterconsulta->IdProducto,
-                        'text' => $especialidad->EspecialidadCe->ProductoInterconsulta->Codigo.' - '.$especialidad->EspecialidadCe->ProductoInterconsulta->Nombre,
+                        'text' => $especialidad->EspecialidadCe->ProductoInterconsulta->Codigo . ' - ' . $especialidad->EspecialidadCe->ProductoInterconsulta->Nombre,
                     ];
                 }
 
@@ -127,17 +127,17 @@ class CommonController extends Controller
     private function getMetaReporteHis(Request $request)
     {
         $servicios = Servicio::where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
-        ->withoutAccents('Nombre')
-        ->orderBy('Servicios.Nombre')
-        ->get();
+            ->withoutAccents('Nombre')
+            ->orderBy('Servicios.Nombre')
+            ->get();
 
         $empleados = Empleado::has('Medico')->where('esActivo', true)
-        ->orderBy('ApellidoPaterno')
-        ->orderBy('ApellidoMaterno')
-        ->orderBy('Nombres')
-        ->get();
+            ->orderBy('ApellidoPaterno')
+            ->orderBy('ApellidoMaterno')
+            ->orderBy('Nombres')
+            ->get();
 
-        $data['medicos'] = $empleados->map(function($empleado){
+        $data['medicos'] = $empleados->map(function ($empleado) {
             return [
                 'IdEmpleado' => $empleado->IdEmpleado,
                 'text' => $empleado->ApellidosNombres,
@@ -145,7 +145,7 @@ class CommonController extends Controller
             ];
         });
 
-        $data['servicios'] = $servicios->map(function($servicio){
+        $data['servicios'] = $servicios->map(function ($servicio) {
             return [
                 'value' => $servicio->IdServicio,
                 'text' => $servicio->Nombre,
@@ -163,32 +163,35 @@ class CommonController extends Controller
             ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
             ->get();
 
-        $data['especialidades'] = Especialidad::whereIn('IdEspecialidad', $programaciones->pluck('IdEspecialidad')->unique())->get(['IdEspecialidad', 'Nombre']);
+        $data['servicios'] = Servicio::whereIn('IdEspecialidad', $programaciones->pluck('IdEspecialidad')->unique())
+            ->orderBy('Nombre', 'ASC')
+            ->get(['IdServicio', 'IdEspecialidad', 'Nombre']);
 
-        $data['medicos'] = Medico::whereIn('IdMedico', $programaciones->pluck('IdMedico')->unique())->with('Empleado')->get()->transform(function($medico){
-            return [
-                'IdMedico' => $medico->IdMedico,
-                'IdEmpleado' => $medico->IdEmpleado,
-                'ApellidosNombres' => $medico->Empleado->ApellidosNombres,
-                // 'IdServicios' => $medico->servicios->pluck('IdServicio')->unique(),
-                'IdEspecialidades' => $medico->especialidades->pluck('IdEspecialidad')->unique(),
-            ];
-        });
+        // $data['especialidades'] = Especialidad::whereIn('IdEspecialidad', $programaciones->pluck('IdEspecialidad')->unique())
+        //     ->orderBy('Nombre', 'ASC')
+        //     ->get(['IdEspecialidad', 'Nombre']);
+
+        $data['medicos'] = Medico::whereIn('IdMedico', $programaciones->pluck('IdMedico')->unique())->with('Empleado')
+            ->get()
+            ->transform(function ($medico) {
+                return [
+                    'IdMedico' => $medico->IdMedico,
+                    'IdEmpleado' => $medico->IdEmpleado,
+                    'ApellidosNombres' => $medico->Empleado->ApellidosNombres,
+                    // 'IdServicios' => $medico->servicios->pluck('IdServicio')->unique(),
+                    'IdServicios' => $medico->servicios->pluck('IdServicio')->unique(),
+                ];
+            });
 
         return response()->json(['data' => $data]);
     }
 
     public function getProgramaciones($request)
     {
-        // $data = Especialidad::whereHas('Programaciones', function($query) use($request) {
-        //     $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
-        //     ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
-        // })->get(['IdEspecialidad', 'Nombre']);
-        //mmemory limit
         ini_set('memory_limit', '-1');
 
         $programaciones = ProgramacionMedica::query()
-            ->where('IdEspecialidad', $request->IdEspecialidad)
+            ->where('IdServicio', $request->IdServicio)
             ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
             ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
             ->get();

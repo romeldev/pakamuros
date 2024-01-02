@@ -8,7 +8,7 @@
     >
         <v-list>
             <v-list-group
-                v-for="(grupo, i) in grupos"
+                v-for="(grupo, i) in _grupos"
                 :key="i"
                 :value="false"
                 :no-action="noAction"
@@ -55,9 +55,7 @@
 import {groupsLeft} from '../config/groups';
 export default {
     props: ["drawer", "miniVariant", "clipped", "noAction"],
-    data: () => ({
-        grupos: [],
-    }),
+
     computed: {
         drawerLeft: {
             get() {
@@ -67,16 +65,15 @@ export default {
                 this.$emit("update:drawer", val);
             },
         },
-    },
-    created() {
-        this.grupos = groupsLeft.map(grupo => {
-            grupo.items = grupo.items.filter(item => this.barItem(item.clave))
-            return grupo;
-        });
-    },
 
-    methods: {
-    }
+        _grupos() {
+            console.log('groupsLeft', this.groupsLeft)
+            return (groupsLeft||[]).map(grupo => {
+                grupo.items = grupo.items.filter(item => this.barItem(item.clave))
+                return grupo;
+            })
+        }
+    },
 };
 </script>
 

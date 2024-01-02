@@ -30,6 +30,7 @@ export default {
         showBtnClose: { type: Boolean, default: false },
         placeholder: { type: String, default: 'Buscar intervención' },
         ptsCarga: { type: String },
+        IdTipoFinanciamiento: { type: Number/String, default: null },
     },
     data() {
         return {
@@ -83,6 +84,7 @@ export default {
                         searchText: this.search,
                         searchBy: this.form.BuscarPor,
                         ptsCarga: this.ptsCarga,
+                        IdTipoFinanciamiento: this.IdTipoFinanciamiento,
                     }
                 })
 

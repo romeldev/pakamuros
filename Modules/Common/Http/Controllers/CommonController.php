@@ -27,7 +27,10 @@ use App\Services\Procedure;
 use App\Services\ProcedureSIS;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\FarmAlmacen;
+use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\Departamento;
@@ -44,6 +47,7 @@ use Illuminate\Support\Facades\Validator;
 use Modules\BancoSangre\Models\TiposDonante;
 
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
+use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Provincia as MaestraProvincia;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\TipoCargo;
@@ -51,6 +55,7 @@ use App\SIGH\Models\Maestra\TipoDestacado;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
 use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Models\Maestra\TipoProductoSismed;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
@@ -58,10 +63,21 @@ use Modules\Common\Models\BarReporte;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\EmpleadoLugarTrabajo;
 use Modules\Common\Models\Interconsulta;
+use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Common\Models\Permiso;
 use Modules\Common\Models\Rol;
 use Modules\Common\Models\Servicio;
 use Modules\Common\Models\ServicioCatalogo;
+use Modules\Facturacion\Models\CatalogoServicioGrupo;
+use Modules\Facturacion\Models\CatalogoServicioSeccion;
+use Modules\Facturacion\Models\CatalogoServicioSubGrupo;
+use Modules\Facturacion\Models\CatalogoServicioSubSeccion;
+use Modules\Facturacion\Models\CentroCosto;
+use Modules\Facturacion\Models\InsumoGrupoFarmacologico;
+use Modules\Facturacion\Models\InsumoSubGrupoFarmacologico;
+use Modules\Facturacion\Models\PartidaPresupuestal;
+use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 use Modules\Common\Models\Ups;
 use Modules\Common\Models\UpsDepartamentoHospital;
 use Modules\Facturacion\Models\CatalogoServicio;
@@ -80,6 +96,12 @@ class CommonController extends Controller
         }
     }
 
+    private function getMetaCatalogoBienList(Request $request)
+    {
+        $data['tiposFinanciamiento'] = TipoFinanciamiento::orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
     private function getMetaSearchEstablecimiento(Request $request)
     {
         $data['departamentos'] = Departamento::orderBy('Nombre')->displaySelect();
@@ -93,6 +115,52 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
+    private function getMetaCatalogoServicioList(Request $request)
+    {
+        $data['tiposFinanciamiento'] = TipoFinanciamiento::orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaParametroForm(Request $request)
+    {
+        $data['grupos'] = ModelsParametro::select('Grupo')->distinct()->get()->map(function ($item) {
+            return [
+                'value' => $item->Grupo,
+                'text' => $item->Grupo,
+            ];
+        });
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaBienInsumoForm(Request $request)
+    {
+        $data['paises'] = Pais::orderBy('Nombre')->displaySelect();
+        $data['tiposProductoSismed'] = TipoProductoSismed::orderBy('Descripcion')->displaySelect();
+        $data['tiposProducto'] = CatalogoBienInsumo::tiposProducto();
+        $data['grupos'] = InsumoGrupoFarmacologico::orderBy('Descripcion')->displaySelect();
+        $data['subGrupos'] = InsumoSubGrupoFarmacologico::orderBy('Descripcion')->displaySelect();
+        $data['tiposSalida'] = TipoSalidaBienInsumo::displaySelect();
+
+
+        $data['centrosCosto'] = CentroCosto::orderBy('Descripcion')->displaySelect();
+        $data['partidas'] = PartidaPresupuestal::orderBy('Descripcion')->displaySelect();
+        $data['tiposFinanciamiento'] = TipoFinanciamiento::where('activo', 1)->where('esFuenteFinanciamiento', 1)->orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaCatalogoServicioForm(Request $request)
+    {
+        $data['grupos'] = CatalogoServicioGrupo::orderBy('Descripcion')->displaySelect();
+        $data['subGrupos'] = CatalogoServicioSubGrupo::orderBy('Descripcion')->displaySelect();
+        $data['secciones'] = CatalogoServicioSeccion::orderBy('Descripcion')->displaySelect();
+        $data['subSecciones'] = CatalogoServicioSubSeccion::orderBy('Descripcion')->displaySelect();
+        $data['puntosCarga'] = PuntoCarga::orderBy('Descripcion')->displaySelect();
+
+        $data['centrosCosto'] = CentroCosto::orderBy('Descripcion')->displaySelect();
+        $data['partidas'] = PartidaPresupuestal::orderBy('Descripcion')->displaySelect();
+        $data['tiposFinanciamiento'] = TipoFinanciamiento::where('activo', 1)->where('esFuenteFinanciamiento', 1)->orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
 
     private function getMetaUpsForm($request){
         $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
@@ -116,6 +184,12 @@ class CommonController extends Controller
   
     private function getMetaFiltroServicioForm($request){            
         $meta['tipoServicioOptions']=TipoServicio::displaySelect();
+        return response()->json($meta);
+    }
+    private function getMetaPuntoCargaForm($request){
+        $meta['servicioOptions']=Servicio::displaySelect();
+        $meta['upsOptions']=Ups::displaySelect();
+
         return response()->json($meta);
     }
 
@@ -511,17 +585,20 @@ class CommonController extends Controller
 
     public function getMetaConsultaFiliacionSis(Request $request)
     {
-        $data['documentos'] = TipoDocumento::whereIn('ide_IdTipoDocumento', [1, 3])->orderBy('ide_IdTipoDocumento')->displaySelect();
-        $data['formatos'] = ProcedureSIS::TipoFormatoSIS()->map(function ($item, $index) {
+        $data['documentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->get()->map(function($item) {
             return [
-                'value' => $index . '-' . $item->lot_IdTablaSiasis,
-                'text' => $item->lot_IdTablaSiasis . ' = ' . $item->tfrm_Descripcion . ' (' . $item->tfrm_Descripcion . ')'
+                'value' => $item->CodigoSIS,
+                'text' => $item->Descripcion
             ];
         });
-        // $data['formatos'] = TipoFormato::where([
-        //     'tfrm_Atencion' => 'S',
-        //     'tfrm_IdEstado' => 0
-        // ])->displaySelect();
+
+        // $data['formatos'] = ProcedureSIS::TipoFormatoSIS()->map(function($item, $index) {
+        //     return [
+        //         'value' => $index.'-'.$item->lot_IdTablaSiasis,
+        //         'text' => $item->lot_IdTablaSiasis.' = '.$item->tfrm_Descripcion.' ('.$item->tfrm_Descripcion.')'
+        //     ];
+        // });
+        $data['formatos'] = [];
         return response()->json(['data' => $data]);
     }
 

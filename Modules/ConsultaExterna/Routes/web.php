@@ -51,6 +51,8 @@ Route::group(['prefix' => 'externa'], function () {
     Route::get('reportes/{atencion}/{formato}', 'ReportesController@index');
     Route::get('atenciones/{atencion}/historial', 'AtencionController@historial');
     Route::get('atenciones/reporte/his', 'AtencionController@reporteHis');
+    Route::get('atenciones/{atencion}/ticket', 'AtencionController@ticket');
+
 
     Route::put('atenciones/{atencion}/egreso', 'AtencionController@saveEgreso');
     Route::delete('atenciones/{atencion}/egreso', 'AtencionController@deleteEgreso');
@@ -77,6 +79,6 @@ Route::group(['prefix' => 'externa'], function () {
     Route::apiResource('programaciones-medicas', 'ProgramacionMedicaController')->only(['show'])
         ->parameters(['programaciones-medicas' => 'programacionMedica']);
 
-    Route::apiResource('admisiones', 'AdmisionController')->only(['store', 'update', 'show'])
+    Route::apiResource('admisiones', 'AdmisionController')->only(['store', 'update', 'show', 'destroy'])
         ->parameters(['admisiones' => 'admision']);
 });

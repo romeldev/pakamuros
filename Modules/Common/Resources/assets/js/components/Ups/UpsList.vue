@@ -100,7 +100,6 @@ export default {
         this.items = data.data;
         this.totalItems = data.meta.total;        
         this.pageCount = data.meta.last_page;
-        
       } catch (error) {
         this.$toast("error", error.message);
       } finally {
