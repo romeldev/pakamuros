@@ -15,7 +15,8 @@ class OrdenMedicaResource extends JsonResource
     public function toArray($request)
     {
         $intenconsultas = (new BothInterconsultaResource($this))->resolve();
-        $intenconsultas = array_unique(array_column($intenconsultas, 'Especialidad'));
+
+        $intenconsultas = array_unique(array_column($intenconsultas, 'EspecialidadSolicitada'));
         $recetas = $this->recetas->groupBy('puntoCarga.Descripcion');
         $recetasText = [];
         foreach ($recetas as $key => $value) {

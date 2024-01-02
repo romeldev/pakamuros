@@ -16,4 +16,9 @@ export default [
         name: "common.ups",
         component: require('./views/ups.vue').default,
     },
+    {
+        path: "/spa/common/punto-carga",
+        name: "common.puntoCarga",
+        component: require('./views/PuntoCarga.vue').default,
+    },
 ];

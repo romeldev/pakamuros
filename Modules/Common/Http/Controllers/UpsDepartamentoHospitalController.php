@@ -16,7 +16,7 @@ class UpsDepartamentoHospitalController extends Controller
      * @return Renderable
      */
     public function index(Request $request)
-    {
+    {   
         $query = UpsDepartamentoHospital::query();
         $records=$query->paginate($request->itemsPerPage);
         return UpsDepartamentoHospitalResource::collection($records);
