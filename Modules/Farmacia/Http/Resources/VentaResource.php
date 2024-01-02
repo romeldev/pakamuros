@@ -24,7 +24,7 @@ class VentaResource extends JsonResource
             'IdTipoFinanciamiento'  => $this->idTipoFinanciamiento,
             'TipoFinanciamiento'    => $this->tipoFinanciamiento->Descripcion,
             'IdFuenteFinanciamiento'=> $this->idFuenteFinanciamiento,
-            'FuenteFinanciamiento'  => $this->fuenteFinanciamiento->Descripcion,
+            'FuenteFinanciamiento'  => $this->fuenteFinanciamiento->Descripcion ?? null,
             'Recalculo'             => $this->recalculo(),
             'IdCuenta'              => $this->idCuentaAtencion,
             'AtencionText'          => $this->atencionText(),
