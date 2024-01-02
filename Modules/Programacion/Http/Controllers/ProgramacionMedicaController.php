@@ -65,18 +65,22 @@ class ProgramacionMedicaController extends Controller
         try {
 
             // Validar que el servicio no esté ocupado en la fecha y hora proporcionadas
-            if  (!$this->validarDisponibilidad($request->Fecha, $request->HoraInicio, $request->HoraFin, $request->IdServicio))
+            if  (!$this->consultorioOcupado($request->Fecha, $request->HoraInicio, $request->HoraFin, $request->IdServicio))
                  {
-                    $programacion = (new  ProgramacionMedica())->saveData($request);
-                    //return new TurnoResource($turno);
-                    // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");
-                    DB::connection('sigh')->commit();
-                    return new ProgramacionMedicaResource($programacion);
+                    if(!$this->medicoOcupado($request->Fecha, $request->HoraInicio, $request->HoraFin, $request->IdMedico)){
+                        $programacion = (new  ProgramacionMedica())->saveData($request);
+                        //return new TurnoResource($turno);
+                        // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");
+                        DB::connection('sigh')->commit();
+                        return new ProgramacionMedicaResource($programacion);
+                    }
+                    else{
+                        return response()->json(['data' => 'Medico Ocupado']);
+                    }
+                    
                  }  else{
-                    return response()->json(['duplicado' => 'duplicado']);
+                    return response()->json(['data' => 'Consultorio Ocupado']);
                  }
-            
-
 
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
@@ -84,25 +88,7 @@ class ProgramacionMedicaController extends Controller
         }
     }
 
-    private function validarDisponibilidad($fecha, $horaInicio, $horaFin, $idServcio)
-    {
-        // Lógica de validación para verificar la disponibilidad en la base de datos
-        $encontrado =false;
-        $fechaFormateada = date('Y-m-d', strtotime($fecha));
-        $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?",[$fechaFormateada])
-            ->where('IdServicio', $idServcio)
-             ->where(function ($query) use ($horaInicio, $horaFin) {
-                 $query->whereBetween('HoraInicio', [$horaInicio, $horaFin])
-                     ->orWhereBetween('HoraFin', [$horaInicio, $horaFin]);
-             })
-            ->first();        
-           if ($programacionExistente) {
-            $encontrado =true;
-            //throw ValidationException::withMessages(['Fecha y hora ocupadas para este servicio.']);
-            
-        }
-        return $encontrado;
-    }
+    
 
     /**
      * Show the specified resource.
@@ -134,14 +120,23 @@ class ProgramacionMedicaController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            // Validar que el servicio no esté ocupado en la fecha y hora proporcionadas
-            $this->validarDisponibilidad($request->Fecha, $request->HoraInicio, $request->HoraFin, $request->IdServicio);
-            $programacionMedica->saveData($request);
 
-            // return new TurnoResource($turno);
-            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
-            DB::connection('sigh')->commit();
-            return new ProgramacionMedicaResource($programacionMedica);
+            if(!$this->consultorioOcupado($request->Fecha, $request->HoraInicio, $request->HoraFin, $request->IdServicio)){
+                if(!$this->medicoOcupado($request->Fecha, $request->HoraInicio, $request->HoraFin, $request->IdMedico)){
+                    $programacionMedica->saveData($request);
+                    // return new TurnoResource($turno);
+                    // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+                    DB::connection('sigh')->commit();
+                    return new ProgramacionMedicaResource($programacionMedica);
+                }else{
+                    return response()->json(['data' => 'Medico Ocupado']);
+                }
+
+            }else{
+                return response()->json(['data' => 'Consultorio Ocupado']);
+            }
+            // Validar que el servicio no esté ocupado en la fecha y hora proporcionadas            
+           
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -167,5 +162,51 @@ class ProgramacionMedicaController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    private function consultorioOcupado($fecha, $horaInicio, $horaFin, $idServcio)
+    {
+        // Lógica de validación para verificar la disponibilidad en la base de datos
+        $encontrado =false;
+        $fechaFormateada = date('Y-m-d', strtotime($fecha));
+        $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
+            ->where('IdServicio', $idServcio)
+            ->where(function ($query) use ($horaInicio, $horaFin) {
+                $query->whereBetween('HoraInicio', [
+                    date_format(now()->setTimeFromTimeString($horaInicio), 'H:i'),
+                    date_format(now()->setTimeFromTimeString($horaFin), 'H:i')
+                ])->orWhereBetween('HoraFin', [
+                    date_format(now()->setTimeFromTimeString($horaInicio), 'H:i'),
+                    date_format(now()->setTimeFromTimeString($horaFin), 'H:i')
+                ]);
+            })
+            ->first();        
+           if ($programacionExistente) {
+            $encontrado =true;
+        }
+        return $encontrado;
+    }
+
+    private function medicoOcupado($fecha, $horaInicio, $horaFin, $idMedico)
+    {
+        // Lógica de validación para verificar la disponibilidad en la base de datos
+        $encontrado =false;
+        $fechaFormateada = date('Y-m-d', strtotime($fecha));
+        $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
+            ->where('IdMedico', $idMedico)
+            ->where(function ($query) use ($horaInicio, $horaFin) {
+                $query->whereBetween('HoraInicio', [
+                    date_format(now()->setTimeFromTimeString($horaInicio), 'H:i'),
+                    date_format(now()->setTimeFromTimeString($horaFin), 'H:i')
+                ])->orWhereBetween('HoraFin', [
+                    date_format(now()->setTimeFromTimeString($horaInicio), 'H:i'),
+                    date_format(now()->setTimeFromTimeString($horaFin), 'H:i')
+                ]);
+            })
+            ->first();        
+           if ($programacionExistente) {
+            $encontrado =true;
+        }
+        return $encontrado;
     }
 }

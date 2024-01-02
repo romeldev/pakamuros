@@ -208,57 +208,79 @@ export default {
     },
 
     async onSubmit() {
-      this.form.Fecha=this.dates[0];
-      this.form.HoraFinProgramacion=this.form.HoraFin;
-      this.form.IdTipoProgramacion=1;  
-      
-      try {
-        this.saving = true;
-        this.form.clear();
-        const method =
-          this.action == "edit"
-            ? "PUT"
-            : this.action == "delete"
-            ? "DELETE"
-            : "POST";
-        const url =
-          method == "POST"
-            ? `/programacion/programacionMedica`
-            : `/programacion/programacionMedica/${this.form.IdProgramacion}`;
-        const { data } = await this.form.submit(method, url);
 
-        // return
+      let fechaActual=this.$moment().format('YYYY-MM-DD');
+      fechaActual=this.$moment(fechaActual,'YYYY-MM-DD');
 
-        if (this.action == "create") {          
-          this.$toast("success", "Programación Registrado!");
-          this.$emit("submited", {            
-            action: this.action,
-            item: data.data,
-            index: this.index,
-          });
-        } else if (this.action == "edit") {          
-          this.$toast("success", "Programación Actualizado!");
-          this.$emit("submited", {
-            action: this.action,
-            item: data.data,
-            index: this.index,
-          });
-        } else if (this.action == "delete") {
-          this.$toast("info", "Programación Eliminado!");
-          this.$emit("submited", {
-            action: this.action,
-            item: this.form.data(),
-            index: this.index,
-          });
-        }
-        this.closeForm();
-      } catch (error) {
-        if (error.response && error.response.status != 422) {
-          this.$toast("error", error.message);
-        }
-      } finally {
-        this.saving = false;
-      }
+
+      //console.log('fechas', this.dates.length);
+      // for (let i = 0; i <  this.dates.length; i++){
+        let fechaEvento=this.$moment(this.dates[0], 'YYYY-MM-DD');
+        if(fechaEvento.isSameOrAfter(fechaActual)){  
+          this.form.Fecha=this.dates[0];
+          this.form.HoraFinProgramacion=this.form.HoraFin;
+          this.form.IdTipoProgramacion=1;  
+          
+          try {
+
+
+            this.saving = true;
+            this.form.clear();
+            const method =
+              this.action == "edit"
+                ? "PUT"
+                : this.action == "delete"
+                ? "DELETE"
+                : "POST";
+            const url =
+              method == "POST"
+                ? `/programacion/programacionMedica`
+                : `/programacion/programacionMedica/${this.form.IdProgramacion}`;
+            const { data } = await this.form.submit(method, url);
+
+            // return
+
+            if (this.action == "create") {          
+              this.$toast("success", "Programación Registrado!");
+              this.$emit("submited", {            
+                action: this.action,
+                item: data.data,
+                index: this.index,
+              });
+            } else if (this.action == "edit") {          
+              this.$toast("success", "Programación Actualizado!");
+              this.$emit("submited", {
+                action: this.action,
+                item: data.data,
+                index: this.index,
+              });
+            } else if (this.action == "delete") {
+              this.$toast("info", "Programación Eliminado!");
+              this.$emit("submited", {
+                action: this.action,
+                item: this.form.data(),
+                index: this.index,
+              });
+            }
+
+
+            this.closeForm();
+          } catch (error) {
+            if (error.response && error.response.status != 422) {
+              this.$toast("error", error.message);
+            }
+          } finally {
+            this.saving = false;
+          }
+
+          }else{
+            this.$store.dispatch("SWAL_MESSAGE", {
+                title: "PROGRAMACIÓN",
+                message: "Ya no es posible realizar acciones con la fecha elegida",
+                icon: "warning",
+              });
+          }
+      //}
     },
     AsignaHoras() {
       // Busca el turno seleccionado

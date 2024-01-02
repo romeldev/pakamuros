@@ -109,6 +109,8 @@
 
 <script>
 import ProgramacionForm from "./ProgramacionForm.vue";
+
+
 export default {
   components: {
     ProgramacionForm,
@@ -140,6 +142,7 @@ export default {
         IdDepartamento: null,
         IdTipoServicio: null,
         Cita: [],
+        Color:null,
 
       }),
       meta: {
@@ -156,7 +159,7 @@ export default {
       items: [],
       events: [],
       weekday: [0, 1, 2, 3, 4, 5, 6],
-      today: null,
+      today: null,      
       menu: {
         show: false,
         x: null,
@@ -165,6 +168,9 @@ export default {
       coloresGenerados: [],
       color: '#FFFFFF'
     };
+  },
+  mounted(){
+    console.log(this.$moment().format('DD/MM/YYYY'));
   },
   computed: {
     _upsDepartamentoHospitalOptions() {
@@ -178,22 +184,40 @@ export default {
   methods: {
 
     handleProgramacionForm({ action, item }) {
-      if (action == 'create') {
-        this.items.push(item);
+      if(item!='Consultorio Ocupado'){
+          if(item!='Medico Ocupado'){
+            if (action == 'create') {
+          this.items.push(item);
+          }
+          if (action == 'edit') {
+            const index = this.items.findIndex(x => x.IdProgramacion == item.IdProgramacion);
+            this.items.splice(index, 1, item);
+          }
+          if (action == 'delete') {
+            const index = this.items.findIndex(x => x.IdProgramacion == item.IdProgramacion);
+            this.items.splice(index, 1);
+          }
+          this.cargaEventos();
+        }else{
+            this.$store.dispatch("SWAL_MESSAGE", {
+              title: "PROGRAMACIÓN",
+              message: "El medico esta programado en otro consultorio",
+              icon: "warning",
+            });
+        }
+      }else{
+        this.$store.dispatch("SWAL_MESSAGE", {
+              title: "PROGRAMACIÓN",
+              message: "El consultorio esta ocupado",
+              icon: "warning",
+            });
       }
-      if (action == 'edit') {
-        const index = this.items.findIndex(x => x.IdProgramacion == item.IdProgramacion);
-        this.items.splice(index, 1, item);
-      }
-      if (action == 'delete') {
-        const index = this.items.findIndex(x => x.IdProgramacion == item.IdProgramacion);
-        this.items.splice(index, 1);
-      }
-
-      this.cargaEventos()
+      
+    
     },
 
     async open({ action = "create", item = null }) {
+
       this.form.clear();
       this.form.reset();
       this.dialog = true;
@@ -216,9 +240,9 @@ export default {
       this.getData();
     },
 
-    OnEvent(e) {   
-      if (this.action != 'create') {
-        if (e.event.Cita.length == 0) {
+    OnEvent(e) {           
+      if (this.action != 'create') {        
+        if (e.event.Cita.length == 0 || this.action == 'show' ) {
           const eventTmp = JSON.parse(JSON.stringify(e.event));
           this.form.fill(eventTmp);
           if (this.action != 'create') {
@@ -228,6 +252,7 @@ export default {
             });
           }
         }else{
+          
           this.$store.dispatch("SWAL_MESSAGE", {
             title: "PROGRAMACIÓN",
             message: "Ya hay citas otorgadas a esta programación",
@@ -239,46 +264,60 @@ export default {
     },
     //Método para registrar nuevas programaciones
     OnClickDate(e) {
-      if (this.form.IdPeriodoProgramacion == null) {
-        this.$store.dispatch("SWAL_MESSAGE", {
-          title: "PROGRAMACIÓN",
-          message: "Elija un periodo primero",
-          icon: "warning",
-        });
-      } else {
-        if (this.form.IdDepartamento == null) {
+      let fechaActual=this.$moment().format('YYYY-MM-DD');
+      fechaActual=this.$moment(fechaActual,'YYYY-MM-DD');
+      let fechaEvento=this.$moment(e.date, 'YYYY-MM-DD');
+     
+      if(fechaEvento.isSameOrAfter(fechaActual)){
+        if (this.form.IdPeriodoProgramacion == null) {
           this.$store.dispatch("SWAL_MESSAGE", {
             title: "PROGRAMACIÓN",
-            message: "Elija un Departamento",
+            message: "Elija un periodo primero",
             icon: "warning",
           });
         } else {
-          if (this.form.IdUps == null) {
+          if (this.form.IdDepartamento == null) {
             this.$store.dispatch("SWAL_MESSAGE", {
               title: "PROGRAMACIÓN",
-              message: "Seleccione una UPS",
+              message: "Elija un Departamento",
               icon: "warning",
             });
           } else {
-            if (this.form.IdEspecialidad == null) {
+            if (this.form.IdUps == null) {
               this.$store.dispatch("SWAL_MESSAGE", {
                 title: "PROGRAMACIÓN",
-                message: "Seleccione un Servicio",
+                message: "Seleccione una UPS",
                 icon: "warning",
               });
-
             } else {
-              if (this.action == 'create') {
-                this.form.Fecha = e.date;
-                this.$refs.ProgramacionForm.open({
-                  action: "create",
-                  item: { ...this.form },
+              if (this.form.IdEspecialidad == null) {
+                this.$store.dispatch("SWAL_MESSAGE", {
+                  title: "PROGRAMACIÓN",
+                  message: "Seleccione un Servicio",
+                  icon: "warning",
                 });
+
+              } else {
+                if (this.action == 'create') {
+                  this.form.Fecha = e.date;
+                  this.$refs.ProgramacionForm.open({
+                    action: "create",
+                    item: { ...this.form },
+                  });
+                }
               }
             }
           }
         }
+      }else{
+        this.$store.dispatch("SWAL_MESSAGE", {
+            title: "PROGRAMACIÓN",
+            message: "Ya no es posible realizar programaciones con la fecha seleccionada",
+            icon: "warning",
+          });
       }
+    
+        
 
 
     },
@@ -348,6 +387,7 @@ export default {
     cargaEventos() {
       this.events = [];
       const data = this.items.filter(x => x.IdPeriodoProgramacion == this.form.IdPeriodoProgramacion && x.IdUps == this.form.IdUps && x.IdEspecialidad == this.form.IdEspecialidad);
+      //console.log(data[0]);
       for (let i = 0; i < data.length; i++) {
         if (
           data[i].Fecha != null &&
@@ -359,13 +399,14 @@ export default {
           if (data[i].HoraInicio > data[i].HoraFin) {
             fechaFin.add(1, 'days');
           }
-          this.generarColor();
+          //this.generarColor();
+
 
           this.events.push({
             name: data[i].NombreMedico,
             start: fechaInicio.format('YYYY-MM-DD HH:mm'),
             end: fechaFin.format('YYYY-MM-DD HH:mm'),
-            color: this.color,
+            color: data[i].Color,
             timed: true,
             category: data[i].NombreServicio,
             overlapsNoon: true,
@@ -397,12 +438,14 @@ export default {
       while (this.coloresGenerados.includes(nuevoColor)) {
         nuevoColor = this.obtenerColorAleatorio();
       }
+     
 
       // Almacenar el nuevo color en el array
       this.coloresGenerados.push(nuevoColor);
 
       // Actualizar el color en la interfaz de usuario
       this.color = nuevoColor;
+
     },
     obtenerColorAleatorio() {
       // Generar un color aleatorio hexadecimal
