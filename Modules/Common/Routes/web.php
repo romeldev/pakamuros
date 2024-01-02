@@ -76,6 +76,15 @@ Route::prefix('common')->group(function() {
     Route::apiResource('parametros', 'ParametroController')
         ->parameters(['parametros' => 'parametro']);
     // UPS
+    Route::apiResource('/ups','UpsDepartamentoHospitalController')
+    ->parameters(['ups' => 'UpsDepartamentoHospital']);
+
+    Route::apiResource('/departamento','DepartamentoHospitalController')
+    ->parameters(['departamento' => 'UpsDepartamentoHospital']);
+
+    Route::apiResource('/servicio','ServicioController');
+    Route::apiResource('/servcicioCE','EspecialidadCEController');
+    Route::apiResource('/catalogoServicio','CatalogoServicioController');
     Route::apiResource('/ups','UpsDepartamentoHospitalController');
     Route::apiResource('/punto-carga', 'PuntoCargaController');
 

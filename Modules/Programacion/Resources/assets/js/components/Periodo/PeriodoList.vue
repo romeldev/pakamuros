@@ -92,7 +92,7 @@ export default {
       title: "Gestión de Periodos",
       loading: false,
       form: new Form({
-        IdTurno: null,
+        IdPeriodoProgramacion: null,
         BuscarPor: "Descripcion",
         BuscarTexto: null,
       }),

@@ -25,7 +25,9 @@ class PeriodoProgramacion extends ModelSIGH
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->orderBy('Anio', 'desc')
+        ->orderBy('Mes', 'desc')        
+        ->get()->transform(function ($item) {
             return [
                 'value' => $item->IdPeriodoProgramacion,
                 'text'  => $item->AnioMes,

@@ -40,8 +40,7 @@
               </v-list-item>
               <v-list-item @click="clickCrud('delete', item)">
                 <v-list-item-title class="error--text"
-                  >Eliminar</v-list-item-title
-                >
+                  >Eliminar</v-list-item-title>
               </v-list-item>
             </v-list>
           </v-menu>
@@ -68,11 +67,15 @@
         @input="getData()"
       ></v-pagination>
     </v-card-actions>
+ 
   </v-card>
+  
 </template>
-
 <script>
+
+
 export default {
+
   data() {
     return {
       icon: "mdi-clipboard-check",
@@ -83,20 +86,18 @@ export default {
         IdDepartamento:null,        
         IdUps:null,
         IdServicio: null,
-        IdTipoServicio:null,
+        IdTipoServicio2:null,
         BuscarPor: "Servicio",
         BuscarTexto: null,
       }),
-
       headers: [
         { text: "Periodo", value: "PeriodoProgramacion" },
         { text: "Departamento", value: "DenominacionDepartamento" },
-        { text: "Ups", value: "DenominacionUpsPlantilla" },
+        { text: "Ups", value: "DenominacionUps" },
         { text: "Servicio", value: "DenominacionServicio" },
         { text: "Programaciones", value: "Programaciones" },
         { text: "Operaciones", value: "actions", width: 100, align: "center" },
       ],
-
       items: [],
       page: 1,
       pageCount: 0,
@@ -117,6 +118,7 @@ export default {
     clickCrud(action = "create", item = null) {
       this.$emit("click:crud", { action, item });
     },
+
     async getData() {
       try {
         this.loading = true;
@@ -129,8 +131,7 @@ export default {
           params,
         });       
         this.items = data.data;
-        this.totalItems = data.meta.total;
-       
+        this.totalItems = data.meta.total;       
 
         this.pageCount = data.meta.last_page;
       } catch (error) {
@@ -142,17 +143,19 @@ export default {
     test(item) {
       console.log(item);
     },
-    updateItem({ action, item }) {
-      if (action == "edit") {
-        const index = this.items.findIndex((x) => x.IdPeriodoProgramacion == item.IdPeriodoProgramacion);
-        this.items.splice(index, 1, item);
-      } else if (action == "delete") {
-        const index = this.items.findIndex((x) => x.IdPeriodoProgramacion == item.IdPeriodoProgramacion);
-        this.items.splice(index, 1);
-      } else {
-        this.getData();
-      }
+    updateItem({ action, item }) {     
+      // if (action == "edit") {
+      //   const index = this.items.findIndex((x) => x.IdPeriodoProgramacion == item.IdPeriodoProgramacion);
+      //   this.items.splice(index, 1, item);
+      // } else if (action == "delete") {
+      //   const index = this.items.findIndex((x) => x.IdPeriodoProgramacion == item.IdPeriodoProgramacion);
+      //   this.items.splice(index, 1);
+      // } else {
+      //   this.getData();
+      // }    
+      this.getData();
     },
+
   },
 };
 </script>

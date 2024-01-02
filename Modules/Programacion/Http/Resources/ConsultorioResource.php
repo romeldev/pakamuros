@@ -18,6 +18,7 @@ class ConsultorioResource extends JsonResource
             'IdConsultorio'=>$this->IdConsultorio,
             'Denominacion'=>$this->Denominacion,
             'idServicio'=>$this->idServicio,
+            'Color'=>$this->Color,
         ];
     }
 }
