@@ -76,32 +76,10 @@
         </v-row>
       </v-card-text>
       <v-card-actions>
-
-        <!--
-       <v-spacer></v-spacer>
-        <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
-          :disabled="loadingForm">Guardar</v-btn>
-        <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'" :loading="saving"
-          :disabled="loadingForm">Actualizar</v-btn>
-        <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
-          :disabled="loadingForm">Eliminar</v-btn> 
-        -->
-
       </v-card-actions>
     </v-card>
 
-
-
     <ProgramacionForm ref="ProgramacionForm" @submited="handleProgramacionForm" />
-
-    <!-- <v-alert
-      color="orange"
-      dismissible
-      prominent
-      shaped
-      type="warning"
-    >ee</v-alert>  -->
-
   </v-dialog>
 </template>
 
@@ -371,6 +349,7 @@ export default {
     },
     async getData() {
       try {
+        this.loading=true;
         const params = { ...this.form };
         if (this.form.IdPeriodoProgramacion) {
           const { data } = await this.form.get("/programacion/programacionMedica", {
@@ -382,6 +361,8 @@ export default {
 
       } catch (error) {
         this.$toast("error", error.message);
+      } finally {
+        this.loading=false;
       }
     },
     cargaEventos() {
@@ -430,40 +411,18 @@ export default {
         }
       }
     },
-    generarColor() {
-      // Generar un nuevo color aleatorio
+    generarColor() {     
       let nuevoColor = this.obtenerColorAleatorio();
-
-      // Asegurarse de que el nuevo color no esté en el array de colores generados
       while (this.coloresGenerados.includes(nuevoColor)) {
         nuevoColor = this.obtenerColorAleatorio();
       }
-     
-
-      // Almacenar el nuevo color en el array
       this.coloresGenerados.push(nuevoColor);
-
-      // Actualizar el color en la interfaz de usuario
       this.color = nuevoColor;
-
     },
-    obtenerColorAleatorio() {
-      // Generar un color aleatorio hexadecimal
+    obtenerColorAleatorio() {      
       const color = '#' + Math.floor(Math.random() * 16777215).toString(16);
       return color;
     },
-    seleccionaTipoServicio() {
-      /* this.getData();
-
-       for(let i=0; i< this.meta.servicioOptions.length;i++){
-        if(this.meta.servicioOptions[i].value==this.form.IdEspecialidad){
-          this.form.IdTipoServicio=this.meta.servicioOptions[i].IdTipoServicio2;          
-        }            
-      }
-      */
-
-    },
-
   },
 };
 </script>
