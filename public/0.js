@@ -1872,14 +1872,14 @@ __webpack_require__.r(__webpack_exports__);
       name: "externa.atenciones"
     },
     clave: "AtencionesCE"
-  }, {
-    icon: "mdi-tooth-outline",
-    title: "Odontología",
-    to: {
-      name: "ce.odonto"
-    },
-    clave: "AtencionesCE"
-  }, {
+  },
+  // {
+  //     icon: "mdi-tooth-outline",
+  //     title: "Odontología",
+  //     to: {name: "ce.odonto"},
+  //     clave: "AtencionesCE",
+  // },
+  {
     icon: "mdi-heart-pulse",
     title: "Triajes",
     to: {
@@ -2471,13 +2471,6 @@ __webpack_require__.r(__webpack_exports__);
     title: "Ups Hospital",
     to: {
       name: "common.ups"
-    },
-    clave: "Especialidades"
-  }, {
-    icon: "mdi-table",
-    title: "Punto Carga",
-    to: {
-      name: "common.puntoCarga"
     },
     clave: "Especialidades"
   }]

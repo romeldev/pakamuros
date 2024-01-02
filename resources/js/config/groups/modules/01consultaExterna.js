@@ -15,12 +15,12 @@ export default {
             to: {name: "externa.atenciones"},
             clave: "AtencionesCE",
         },
-        {
-            icon: "mdi-tooth-outline",
-            title: "Odontología",
-            to: {name: "ce.odonto"},
-            clave: "AtencionesCE",
-        },
+        // {
+        //     icon: "mdi-tooth-outline",
+        //     title: "Odontología",
+        //     to: {name: "ce.odonto"},
+        //     clave: "AtencionesCE",
+        // },
         {
             icon: "mdi-heart-pulse",
             title: "Triajes",

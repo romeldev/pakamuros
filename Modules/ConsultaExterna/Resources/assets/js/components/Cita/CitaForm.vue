@@ -561,6 +561,7 @@ export default {
                 this.form.IdMedico = item.IdMedico
                 this.form.IdEspecialidad = item.IdEspecialidad
                 this.form.IdServicio = item.IdServicio
+                this.form.EsCitaAdicional = item.EsCitaAdicional || false
 
                 //obtener el medico
                 this.form.Medico = this.medicos.find(x => x.IdMedico == item.IdMedico)?.text || null

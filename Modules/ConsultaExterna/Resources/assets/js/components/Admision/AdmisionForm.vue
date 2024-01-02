@@ -371,7 +371,10 @@
             </v-card-text>
 
             <v-card-actions>
-                <v-chip color="orange" text-color="white" v-if="form.EsCitaAdicional">
+                <v-chip color="orange"
+                    text-color="white"
+                    v-if="form.EsCitaAdicional"
+                >
                     <v-icon left small> mdi-star</v-icon>
                     Es cita adicional
                 </v-chip>
