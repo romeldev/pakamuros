@@ -3,6 +3,7 @@
 namespace Modules\Caja\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Caja\Rules\NotaCreditoRule;
 
 class NotaCreditoRequest extends FormRequest
 {
@@ -13,10 +14,11 @@ class NotaCreditoRequest extends FormRequest
      */
     public function rules()
     {
-        dd($this->all());
         return [
-            'caja_id' => 'required',
-            'turno_id' => 'required',
+            'IdGestionCaja' => 'required',
+            'IdComprobantePago' => ['required', new NotaCreditoRule()],
+            'IdTipoNota' => 'required',
+            'motivoNota' => 'required',
         ];
     }
 
