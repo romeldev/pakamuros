@@ -32,11 +32,16 @@ export default {
             to: { name: "general.parametros" },
             clave: "Parametros",
         },
-
-        {
+                {
             icon: "mdi-shopping",
             title: "Ups Hospital",
             to: { name: "common.ups" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-table",
+            title: "Punto Carga",
+            to: { name: "common.puntoCarga" },
             clave: "Especialidades",
         },
     ],

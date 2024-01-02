@@ -203,6 +203,7 @@ export default {
                 const {data} = await this.form.get('/common', {params})
                 this.meta = data.data
                 this.loadedMeta = true
+                console.log(data.data);
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los meta datos')

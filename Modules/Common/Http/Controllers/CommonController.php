@@ -22,6 +22,7 @@ use App\Models\Configuracion\FactCatalogoServicios;
 use App\Models\Diagnostico;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Paciente;
+use App\Models\Servicio;
 use App\Models\TipoSexo;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
@@ -158,6 +159,12 @@ class CommonController extends Controller
 
     private function getMetaUpsForm($request){
         $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
+        $meta['upsOptions']=Ups::displaySelect();
+
+        return response()->json($meta);
+    }
+    private function getMetaPuntoCargaForm($request){
+        $meta['servicioOptions']=Servicio::displaySelect();
         $meta['upsOptions']=Ups::displaySelect();
 
         return response()->json($meta);
