@@ -18,7 +18,7 @@ class ServicioResource extends JsonResource
             'IdEspecialidad'=> $this->IdEspecialidad,
             'Nombre'=> $this->Nombre,
             'IdDepartamento'=> $this->IdDepartamento,
-            'IdTipoServicio'=> $this->IdTipoServicio,
+            'IdTipoServicio2'=> $this->IdTipoServicio2,
             'IdServicioCatalogo'=> $this->IdServicioCatalogo,
             'IdUps'=>  $this->IdUps,
             'TiempoPromedioAtencion'=>  $this->TiempoPromedioAtencion,

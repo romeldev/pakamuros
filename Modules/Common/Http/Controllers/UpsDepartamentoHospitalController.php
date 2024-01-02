@@ -18,6 +18,7 @@ class UpsDepartamentoHospitalController extends Controller
     public function index(Request $request)
     {   
         $query = UpsDepartamentoHospital::query();
+        $query->orderBy('IdDepartamentosHospital');
         $records=$query->paginate($request->itemsPerPage);
         return UpsDepartamentoHospitalResource::collection($records);
     }
@@ -77,9 +78,19 @@ class UpsDepartamentoHospitalController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, UpsDepartamentoHospital $UpsDepartamentoHospital)
     {
-        //
+        DB::connection('sigh')->beginTransaction();
+        try{
+            $UpsDepartamentoHospital->saveData($request);
+           // return new TurnoResource($turno);
+            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+            DB::connection('sigh')->commit();
+            return new UpsDepartamentoHospitalResource($UpsDepartamentoHospital);
+        }catch(\Exception $e){
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(),500);
+        }
     }
 
     /**
@@ -87,8 +98,20 @@ class UpsDepartamentoHospitalController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy($id)
+    public function destroy(UpsDepartamentoHospital $UpsDepartamentoHospital)
     {
-        //
+        DB::connection('sigh')->beginTransaction();
+        try {            
+            $deleted = $UpsDepartamentoHospital->deleteData();
+            //auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
+            // return response()->json([ 'deleted' => $deleted ]);
+
+            DB::connection('sigh')->commit();
+            return response()->json([ 'deleted' => $deleted ]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+
+            return response()->json($e->getMessage(), 500);
+        }
     }
 }
