@@ -11,9 +11,29 @@
             Nuevo
           </v-btn>
         </v-col>
-      </v-row>
+      </v-row>      
     </v-card-title>
     <v-card-text class="px-0 py-0">
+      <v-divider></v-divider>
+      <v-row>
+        <v-col class="flex" md="3">
+          <v-select  label="Periodo" :items="meta.periodoOptions" v-model="form.IdPeriodoProgramacion"
+                        hide-details dense outlined clearable @change="getData()"></v-select>
+        </v-col>
+        <v-col class="flex" md="3">
+          <v-autocomplete label="Departamento" :items="meta.departamentoOptions" v-model="form.IdDepartamento"
+                        hide-details dense outlined clearable @change="getData()"></v-autocomplete>
+        </v-col>
+        <v-col class="flex" md="3">
+          <v-autocomplete label="Ups" :items="meta.upsDepartamentoHospitalOptions" v-model="form.IdUps"
+                        hide-details dense outlined clearable @change="getData()"></v-autocomplete>
+        </v-col>
+        <v-col class="flex" md="3">
+          <v-autocomplete label="Servicio" :items="meta.servicioOptions" v-model="form.IdEspecialidad"
+                        hide-details dense outlined clearable @change="getData()"></v-autocomplete>
+        </v-col>
+      </v-row>
+      <v-divider></v-divider>
       <v-data-table
         :headers="headers"
         :items="items"
@@ -85,11 +105,17 @@ export default {
         IdPeriodoProgramacion:null,
         IdDepartamento:null,        
         IdUps:null,
-        IdServicio: null,
+        IdEspecialidad: null,
         IdTipoServicio2:null,
         BuscarPor: "Servicio",
         BuscarTexto: null,
       }),
+      meta:{
+        departamentoOptions:[],
+        periodoOptions:[],
+        servicioOptions:[],
+        upsDepartamentoHospitalOptions:[],
+      },
       headers: [
         { text: "Periodo", value: "PeriodoProgramacion" },
         { text: "Departamento", value: "DenominacionDepartamento" },
@@ -98,6 +124,7 @@ export default {
         { text: "Programaciones", value: "Programaciones" },
         { text: "Operaciones", value: "actions", width: 100, align: "center" },
       ],
+      loadedMeta:false,
       items: [],
       page: 1,
       pageCount: 0,
@@ -112,6 +139,7 @@ export default {
   },
 
   mounted() {
+    if (!this.loadedMeta) this.getMeta();
     this.getData();
   },
   methods: {
@@ -131,8 +159,7 @@ export default {
           params,
         });       
         this.items = data.data;
-        this.totalItems = data.meta.total;       
-
+        this.totalItems = data.meta.total; 
         this.pageCount = data.meta.last_page;
       } catch (error) {
         this.$toast("error", error.message);
@@ -140,19 +167,26 @@ export default {
         this.loading = false;
       }
     },
+    async getMeta() {
+      try {
+        this.loadingMeta = true;
+        const params = { service: "getMetaSelectVisorForm" };
+        const { data } = await this.form.get("/programacion/common", {
+          params,
+        });
+        this.meta = data;
+        this.loadedMeta = true;
+      } catch (error) {
+        this.$toast("error", error.message);
+      } finally {
+        this.loadingMeta = false;
+      }
+
+    },
     test(item) {
       console.log(item);
     },
-    updateItem({ action, item }) {     
-      // if (action == "edit") {
-      //   const index = this.items.findIndex((x) => x.IdPeriodoProgramacion == item.IdPeriodoProgramacion);
-      //   this.items.splice(index, 1, item);
-      // } else if (action == "delete") {
-      //   const index = this.items.findIndex((x) => x.IdPeriodoProgramacion == item.IdPeriodoProgramacion);
-      //   this.items.splice(index, 1);
-      // } else {
-      //   this.getData();
-      // }    
+    updateItem({ action, item }) { 
       this.getData();
     },
 
