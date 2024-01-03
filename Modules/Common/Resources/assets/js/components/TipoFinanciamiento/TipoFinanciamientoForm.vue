@@ -224,7 +224,7 @@
 export default {
   data() {
     return {
-      apiResource: '/common/tipo-financiamiento',
+      apiResource: '/common/producto-plan',
       icon: "mdi-clipboard-check",
       title: "Registro - Producto / Plan",
       dialog: false,
@@ -255,10 +255,6 @@ export default {
       loadingMeta: false,
       loadedMeta: false,
       action: null,
-      /*rules: [
-        value => !!value || 'Required.',
-        value => (value && value.length >= 3) || 'Min 3 characters',
-      ],*/    
     };
   },
   computed: {
@@ -292,10 +288,7 @@ export default {
       }
     },
     usaVentas(){
-      console.log('clicked!!');
-      console.log('antes:'+this.tipoVenta);
       this.form.tipoVenta = this.form.esSalida  ??  false; 
-      console.log('despues:'+this.tipoVenta);
     },
     close() {
       this.form.clear();
@@ -312,12 +305,10 @@ export default {
     async onSubmit() {
       try {
         this.saving = true;
-        //this.form.clear();
-        console.log(this.form);
+        this.form.clear();
         const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
         const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdTipoFinanciamiento}`
         const {data} = await this.form.submit(method, url)
-        //console.log(data);
         if (this.action == "create") {
           this.$toast("success", "Punto de carga Registrado!");
           this.$emit("submited", {
@@ -326,15 +317,6 @@ export default {
             index: this.index,
           });
         } else if (this.action == "edit") {
-          /*if (data.data.IdTipoFinanciamiento) {
-            const ups = this.meta.upsOptions.find((element) => element.value == data.data.IdUPS);
-            data.data['NombreUps'] = ups.text;
-          }
-          if (data.data.idServicio) {
-            const servicio = this.meta.servicioOptions.find((element) => element.value ==  data.data.idServicio);
-            data.data['NombreServicio'] = servicio.text;
-          }*/
-          console.log(data);
           this.$toast("success", "Punto de carga Actualizado!");
           this.$emit("submited", {
             action: this.action,
@@ -374,7 +356,6 @@ export default {
         const { data } = await this.form.get("/common", { params });
         this.meta = data;
         this.loadedMeta = true;
-        console.log(data);
       } catch (error) {
         this.$toast("error", error.message);
       } finally {

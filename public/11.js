@@ -10,10 +10,13 @@
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _moduleCE_components_Admision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleCE/components/Admision/AdmisionForm.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionForm.vue");
+/* harmony import */ var _Modules_ConsultaExterna_Resources_assets_js_components_Admision_PrintTicket_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../Modules/ConsultaExterna/Resources/assets/js/components/Admision/PrintTicket.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Admision/PrintTicket.vue");
+
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    AdmisionForm: _moduleCE_components_Admision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+    AdmisionForm: _moduleCE_components_Admision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
+    PrintTicket: _Modules_ConsultaExterna_Resources_assets_js_components_Admision_PrintTicket_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   data: function data() {
     return {
@@ -25,7 +28,9 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     var _this = this;
     this.$nextTick(function () {
-      _this.onSearch();
+      // this.onSearch()
+
+      _this.$refs.PrintTicket.open(646631);
     });
   },
   methods: {
@@ -117,6 +122,8 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("AdmisionForm", {
     ref: "AdmisionForm"
+  }), _vm._v(" "), _c("PrintTicket", {
+    ref: "PrintTicket"
   })], 1);
 };
 var staticRenderFns = [];

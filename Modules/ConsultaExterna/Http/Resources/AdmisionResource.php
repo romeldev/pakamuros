@@ -56,6 +56,10 @@ class AdmisionResource extends JsonResource
             'Filiacion' => [
                 'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
                 'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+
+                'CodigoEstab' => $this->DatosAdicionales->SisFiliacion->CodigoEstablAdscripcion,
+                'UbicacionEstab' => $this->DatosAdicionales->SisFiliacion->Establecimiento->DescripcionUbigeo,
+                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->Establecimiento->Nombre,
             ],
 
             'EstablecimientoOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen==TipoReferencia::MINSA

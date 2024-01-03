@@ -426,7 +426,6 @@ __webpack_require__.r(__webpack_exports__);
     },
     _grupos: function _grupos() {
       var _this = this;
-      console.log('groupsLeft', this.groupsLeft);
       return (_config_groups__WEBPACK_IMPORTED_MODULE_0__["groupsLeft"] || []).map(function (grupo) {
         grupo.items = grupo.items.filter(function (item) {
           return _this.barItem(item.clave);
@@ -914,7 +913,7 @@ var render = function render() {
             left: "",
             dark: ""
           }
-        }, [_vm._v(_vm._s(_vm.idUser == 4076 ? "mdi-heart-circle-outline" : "mdi-account-circle-outline") + "\n                        ")]), _vm._v("\n                        " + _vm._s(_vm.title) + "\n                        "), _c("v-icon", {
+        }, [_vm._v("mdi-account-circle-outline\n                        ")]), _vm._v("\n                        " + _vm._s(_vm.title) + "\n                        "), _c("v-icon", {
           attrs: {
             right: "",
             dark: ""
@@ -2471,6 +2470,13 @@ __webpack_require__.r(__webpack_exports__);
     title: "Ups Hospital",
     to: {
       name: "common.ups"
+    },
+    clave: "Especialidades"
+  }, {
+    icon: "mdi-store-cog-outline",
+    title: "Servicios Hospital",
+    to: {
+      name: "common.servicio"
     },
     clave: "Especialidades"
   }, {

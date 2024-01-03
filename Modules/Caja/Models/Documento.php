@@ -40,6 +40,11 @@ class Documento extends ModelSIGH
         return $query->where('IdTipoComprobante', $idTipoComprobante);
     }
 
+    public function getNroDocumentoFmtAttribute()
+    {
+        return cajaDocNumeroFormat($this->NroDocumento);
+    }
+
     public function getNroDocumentoInicialAttribute($value)
     {
         return trim($value);

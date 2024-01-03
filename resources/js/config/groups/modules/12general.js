@@ -39,6 +39,12 @@ export default {
             clave: "Especialidades",
         },
         {
+            icon: "mdi-store-cog-outline",
+            title: "Servicios Hospital",
+            to: { name: "common.servicio" },
+            clave: "Especialidades",
+        },
+        {
             icon: "mdi-table",
             title: "Punto Carga",
             to: { name: "common.puntoCarga" },

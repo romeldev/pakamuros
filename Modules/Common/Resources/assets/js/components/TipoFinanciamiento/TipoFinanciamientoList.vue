@@ -125,10 +125,6 @@ export default {
             pageCount: 0,
             itemsPerPage: 10,
             pageOptions: [10, 25, 50, 100],
-            /*filtros: [
-                { text: "Departamento", value: "NombreDepartamento" },
-                { text: "Ups", value: "NombreUps" },
-            ],*/
         };
     },
     mounted() {
@@ -137,7 +133,6 @@ export default {
   },
   methods: {
     clickCrud(action='create', item=null) {
-            console.log('ccccc:::'+JSON.stringify(item));
             this.$emit('click:crud', {action, item})
         },
     async getData() {
@@ -148,7 +143,7 @@ export default {
           page: this.page,
           itemsPerPage: this.itemsPerPage,
         };
-        const { data } = await this.form.get("/common/tipo-financiamiento", {
+        const { data } = await this.form.get("/common/producto-plan", {
           params,
         });
         this.items = data.data;
@@ -166,7 +161,6 @@ export default {
     },
     updateItem({action, item}){
             if(action=='edit'){
-                console.log('idata::'+item);
                 const index = this.items.findIndex(x => x.IdTipoFinanciamiento==item.IdTipoFinanciamiento)
                 this.items.splice(index, 1, item)                                
             } else if(action=='delete'){

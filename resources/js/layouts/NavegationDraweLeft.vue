@@ -67,7 +67,6 @@ export default {
         },
 
         _grupos() {
-            console.log('groupsLeft', this.groupsLeft)
             return (groupsLeft||[]).map(grupo => {
                 grupo.items = grupo.items.filter(item => this.barItem(item.clave))
                 return grupo;

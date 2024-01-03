@@ -23,7 +23,6 @@ use App\Models\Diagnostico;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Farmacia\FarmTipoConcepto;
 use App\Models\Paciente;
-use App\Models\Servicio;
 use App\Models\TipoSexo;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
@@ -57,6 +56,7 @@ use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoDestacado;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
+use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Models\Maestra\TipoProductoSismed;
 use Modules\Caja\Models\TipoComprobante;
 use Modules\Common\Http\Resources\AtencionShowResource;
@@ -69,6 +69,8 @@ use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Common\Models\Permiso;
 use Modules\Common\Models\Rol;
+use Modules\Common\Models\Servicio;
+use Modules\Common\Models\ServicioCatalogo;
 use Modules\Facturacion\Models\CatalogoServicioGrupo;
 use Modules\Facturacion\Models\CatalogoServicioSeccion;
 use Modules\Facturacion\Models\CatalogoServicioSubGrupo;
@@ -80,6 +82,9 @@ use Modules\Facturacion\Models\PartidaPresupuestal;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 use Modules\Common\Models\Ups;
+use Modules\Common\Models\UpsDepartamentoHospital;
+use Modules\Facturacion\Models\CatalogoServicio;
+
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
@@ -163,7 +168,27 @@ class CommonController extends Controller
     private function getMetaUpsForm($request){
         $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
         $meta['upsOptions']=Ups::displaySelect();
+        
 
+
+        return response()->json($meta);
+    }
+
+    private function getMetaServicioForm($request){    
+        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();    
+        $meta['upsDepartamentoOptions']=UpsDepartamentoHospital::displaySelect();        
+        $meta['servicioCatalogoOptions']=ServicioCatalogo::displaySelect();
+        $meta['tipoServicioOptions']=TipoServicio::displaySelect();
+        $meta['servicioMedicoOptions']=[['value'=>0,'text'=>'No Medico'],['value'=>1,'text'=>'Medico'] ];
+        $meta['catalogoServicioOptions']=CatalogoServicio::displaySelect();
+
+        return response()->json($meta);
+    }  
+  
+    private function getMetaFiltroServicioForm($request){            
+        $meta['tipoServicioOptions']=TipoServicio::displaySelect();
+        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect(); 
+        $meta['servicioCatalogoOptions']=ServicioCatalogo::displaySelect();
         return response()->json($meta);
     }
     private function getMetaPuntoCargaForm($request){
@@ -680,6 +705,7 @@ class CommonController extends Controller
             },
         ])->orderBy('FechaReceta', 'desc');
         isset($request->IdReceta) && $query->where('idReceta', $request->IdReceta);
+        isset($request->IdEstado) && $query->where('idEstado', $request->IdEstado);
         isset($request->IdCuenta) && $query->where('idCuentaAtencion', $request->IdCuenta);
         isset($request->IdPuntoCarga) && $query->where('IdPuntoCarga', 5);
         isset($request->IdMedico) && $query->where('idMedicoReceta', $request->IdMedico);

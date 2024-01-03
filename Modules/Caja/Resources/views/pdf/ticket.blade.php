@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-@php($detalles = $document->getDetalles())
+@php($detalles = $document->Detalles)
 @php($resource = needle($document->toResource()))
 
 <body>

@@ -1,46 +1,16 @@
 <?php
 
-namespace App\Models\Mantenimiento;
+namespace Modules\SIS\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
 class ARC01 extends Model
 {
-    /**
-     * Indica si el modelo tiene marcas de tiempo.
-     *
-     * @var bool
-     */
-
     public $timestamps = false;
-
-    /**
-     * Tabla asociada con el modelo.
-     *
-     * @var string
-     */
-
     protected $table = 'a_rc01';
-
-    /**
-     * PrimaryKey asociada con la tabla.
-     *
-     * @var string
-     */
-
     protected $primaryKey = 'rc01_IdRegla';
-
-    /**
-     * Nombre de conexion del modelo.
-     *
-     * @var string
-     */
     protected $connection = 'sqlsrv_sigh_sis';
-     /**
-     * Atributos que son asignables en masa.
-     *
-     * @var array
-     */
+
     protected $fillable = [
         'rc01_IdRegla',
         'rc01_IdRM',
@@ -57,6 +27,6 @@ class ARC01 extends Model
 
     public function detallesReglasConvenio()
     {
-        return $this->belongsToMany('App\Models\Mantenimiento\ADetalleReglaConvenio','src_IdRegla','src_IdRCC','src_IdRCC','rcc_IdRCC');
+        return $this->belongsToMany(ADetalleReglaConvenio::class,'src_IdRegla','src_IdRCC','src_IdRCC','rcc_IdRCC');
     }
 }

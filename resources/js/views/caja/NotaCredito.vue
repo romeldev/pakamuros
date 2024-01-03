@@ -28,24 +28,14 @@
 
         <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina > 0">
             <div class="col-5">
-                <v-text-field
-                    type="text"
-                    v-model="serie"
-                    label="Ingrese serie:"
-                />
+                <v-text-field type="text" v-model="serie" label="Ingrese serie:" />
             </div>
             <div class="col-5">
-                <v-text-field
-                    type="number"
-                    v-model="correlativo"
-                    label="Ingrese correlativo:"
-                />
+                <v-text-field type="number" v-model="correlativo" label="Ingrese correlativo:" />
             </div>
             <div class="col-2">
-                <v-btn
-                    :loading="loadingBuscarComprobante === 1"
-                    title="Ver detalle"
-                    color="primary" block dark @click="buscarComprobante()">
+                <v-btn :loading="loadingBuscarComprobante === 1" title="Ver detalle" color="primary" block dark
+                    @click="buscarComprobante()">
                     <v-icon>mdi-layers-search-outline</v-icon>
                 </v-btn>
             </div>
@@ -73,7 +63,7 @@
                     <td>Imprimir formato 50mm</td>
                     <td>
                         <template v-if="comprobante.UrlEmisionFactControl">
-                          <a :href="`${comprobante.UrlEmisionFactControl}/ticket_50`" target="_blank">Click aquí</a>
+                            <a :href="`${comprobante.UrlEmisionFactControl}/ticket_50`" target="_blank">Click aquí</a>
                         </template>
                     </td>
                 </tr>
@@ -81,7 +71,7 @@
                     <td>Imprimir formato 80MM</td>
                     <td>
                         <template v-if="comprobante.UrlEmisionFactControl">
-                          <a :href="`${comprobante.UrlEmisionFactControl}/ticket`" target="_blank">Click aquí</a>
+                            <a :href="`${comprobante.UrlEmisionFactControl}/ticket`" target="_blank">Click aquí</a>
                         </template>
                     </td>
                 </tr>
@@ -89,7 +79,7 @@
                     <td>Imprimir formato A4</td>
                     <td>
                         <template v-if="comprobante.UrlEmisionFactControl">
-                          <a :href="`${comprobante.UrlEmisionFactControl}/a4`" target="_blank">Click aquí</a>
+                            <a :href="`${comprobante.UrlEmisionFactControl}/a4`" target="_blank">Click aquí</a>
                         </template>
                     </td>
                 </tr>
@@ -98,29 +88,18 @@
 
         <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina === 2">
             <div class="col-6">
-                <v-select
-                    label="Tipo de nota de crédito"
-                    v-model="opcionTipoNota"
-                    :items="opcionesTipoNota"
-                    item-value="id"
-                    item-text="nombre"
-                ></v-select>
+                <v-select label="Tipo de nota de crédito" v-model="opcionTipoNota" :items="opcionesTipoNota" item-value="id"
+                    item-text="nombre"></v-select>
             </div>
             <div class="col-6">
-                <v-text-field
-                    type="text"
-                    v-model="motivoNota"
-                    label="Indique motivo de nota de crédito:"
-                />
+                <v-text-field type="text" v-model="motivoNota" label="Indique motivo de nota de crédito:" />
             </div>
         </div>
 
         <div class="row mt-0 pt-0" v-if="mostrarFragmentoPagina === 2">
             <div class="col-4 offset-8">
-                <v-btn
-                    :loading="loadingRegistrarNota"
-                    title="Registrar nota de crédito"
-                    color="primary" block dark @click="registrarNotaCredito()">
+                <v-btn :loading="loadingRegistrarNota" title="Registrar nota de crédito" color="primary" block dark
+                    @click="registrarNotaCredito()">
                     Registrar nota de crédito
                 </v-btn>
             </div>
@@ -145,7 +124,7 @@
                     </tr>
                     <tr>
                         <td>Imprimir formato 50mm</td>
-                        <td><a :href="comprobante.NotaCreditoUrl+'/ticket_50'" target="_blank">Click aquí</a></td>
+                        <td><a :href="comprobante.NotaCreditoUrl + '/ticket_50'" target="_blank">Click aquí</a></td>
                     </tr>
                 </table>
             </div>
@@ -195,8 +174,8 @@ export default {
 
         cargarCampos() {
             this.opcionesTipoNota = [
-                {id: "06", nombre: "Devolución total"},
-                {id: "01", nombre: "Anulación de la operación"},
+                { id: "06", nombre: "Devolución total" },
+                { id: "01", nombre: "Anulación de la operación" },
             ];
         },
 
@@ -205,7 +184,7 @@ export default {
             axios.post(url, {
                 IdEmpleado: this.$store.getters.GET_USER_ID,
             })
-                .then(({data}) => {
+                .then(({ data }) => {
                     if (data.status === 200) {
                         this.gestionCaja = data.resultado;
                         this.mostrarFragmentoPagina = 1;
@@ -235,7 +214,7 @@ export default {
                 correlativo: this.correlativo,
                 IdEmpleado: this.$store.getters.GET_USER_ID,
             })
-                .then(({data}) => {
+                .then(({ data }) => {
                     if (data.status === 200) {
                         this.comprobante = data.resultado;
                         this.mostrarFragmentoPagina = 2;
@@ -255,24 +234,21 @@ export default {
         },
 
         registrarNotaCredito() {
-            if(this.opcionTipoNota == null)
-            {
+            if (this.opcionTipoNota == null) {
                 this.toastError("Debe seleccionar un tipo de nota de crédito.");
                 return;
             }
 
-            if(this.motivoNota.length <= 0)
-            {
+            if (this.motivoNota.length <= 0) {
                 this.toastError("Debe indicar un motivo para la emisión de la nota de crédito.");
                 return;
             }
 
 
             let confirmar = confirm("¿Está seguro de continuar? Esta operación no puede ser revertida.");
-            if(confirmar)
-            {
+            if (confirmar) {
                 this.loadingRegistrarNota = true;
-                let url = "/api/caja/registrar-notacredito";
+                let url = "/caja/document/registrar-notacredito";
                 axios.post(url, {
                     IdEmpleado: this.$store.getters.GET_USER_ID,
                     IdComprobantePago: this.comprobante.IdComprobantePago,
@@ -280,7 +256,7 @@ export default {
                     IdTipoNota: this.opcionTipoNota,
                     motivoNota: this.motivoNota
                 })
-                    .then(({data}) => {
+                    .then(({ data }) => {
                         if (data.status === 200) {
                             this.comprobante = data.resultado;
                             this.mostrarFragmentoPagina = 3;
@@ -289,13 +265,15 @@ export default {
                             this.toastError(data.message);
                         }
                     })
+                    .catch((error) => {
+                        this.$toast2('error', error);
+                    })
                     .finally(() => {
                         this.loadingBuscarComprobante = false;
                         this.loadingRegistrarNota = false;
                     });
             }
-            else
-            {
+            else {
                 this.loadingRegistrarNota = false;
             }
 

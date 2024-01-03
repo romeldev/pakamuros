@@ -18,8 +18,10 @@ class UpsDepartamentoHospitalResource extends JsonResource
             'IdUpsDepartamentosHospital'=> $this->IdUpsDepartamentosHospital,
             'IdUps'=> $this->IdUps,
             'IdDepartamentosHospital'=> $this->IdDepartamentosHospital,
+            'Estado'=>$this->Estado,
             //relaciones
             'NombreUps'=> $this->Ups->Denominacion, 
+            'CodigoUps'=> $this->Ups->CodigoSuSalud, 
             'NombreDepartamento'=> $this->DepartamentoHospital->Nombre,
         ];
     }

@@ -3,12 +3,12 @@
 namespace App\Http\Controllers\Mantenimiento;
 
 use App\Http\Controllers\Controller;
-use App\Models\Mantenimiento\ADetalleReglaConvenio;
-use App\Models\Mantenimiento\ARC01;
-use App\Models\Mantenimiento\MServicio;
-use App\Models\Mantenimiento\ServicioConvenio;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Modules\SIS\Models\ADetalleReglaConvenio;
+use Modules\SIS\Models\ARC01;
+use Modules\SIS\Models\MServicio;
+use Modules\SIS\Models\ServicioConvenio;
 
 class PrestacionSisController extends Controller
 {

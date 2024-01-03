@@ -97,6 +97,7 @@ class AtencionShowResource extends JsonResource
             'EstablecimientoOrigen' => $this->DatosAdicionales->EstablecimientoOrigen->Nombre,
             'FuenteFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,
             'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
+            'TipoVenta' =>  $this->tipoFinanciamiento->tipoVenta,
             'TipoReferenciaOrigen' => $this->DatosAdicionales->TipoReferenciaOrigen->Descripcion,
             'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
 
