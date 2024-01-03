@@ -211,17 +211,15 @@ export default {
 
       let fechaActual=this.$moment().format('YYYY-MM-DD');
       fechaActual=this.$moment(fechaActual,'YYYY-MM-DD');
-      //console.log('fechas', this.dates.length);
-      // for (let i = 0; i <  this.dates.length; i++){
+    
         let fechaEvento=this.$moment(this.dates[0], 'YYYY-MM-DD');
         if(fechaEvento.isSameOrAfter(fechaActual)){  
           this.form.Fecha=this.dates[0];
+          //this.form.Fecha=this.dates;
           this.form.HoraFinProgramacion=this.form.HoraFin;
           this.form.IdTipoProgramacion=1;  
           
           try {
-
-
             this.saving = true;
             this.form.clear();
             const method =
@@ -278,7 +276,7 @@ export default {
                 icon: "warning",
               });
           }
-      //}
+      
     },
     AsignaHoras() {
       // Busca el turno seleccionado

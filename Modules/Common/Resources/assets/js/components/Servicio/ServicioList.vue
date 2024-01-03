@@ -14,7 +14,15 @@
         </v-card-title>
         <v-card-text class="px-0 py-0">
             <v-row class="pt-3">
-                <v-col>
+                <v-col class="flex" md="3">
+                    <v-autocomplete label="Departamento" :items="meta.departamentosHospitalOptions" v-model="form.IdDepartamento"
+                        hide-details dense outlined clearable @change="getData()"></v-autocomplete>
+                </v-col>
+                <v-col class="flex" md="3">
+                    <v-autocomplete label="Catálogo Servicio" :items="meta.servicioCatalogoOptions" v-model="form.IdServicioCatalogo"
+                        hide-details dense outlined clearable @change="getData()"></v-autocomplete>
+                </v-col>
+                <v-col class="flex" md="3">
                     <v-autocomplete label="TipoServicio" :items="meta.tipoServicioOptions" v-model="form.IdTipoServicio2"
                         hide-details dense outlined clearable @change="getData()"></v-autocomplete>
                 </v-col>
@@ -67,12 +75,16 @@ export default {
             loading: false,
             form: new Form({
                 IdEspecialidad: null,
+                IdServicioCatalogo:null,
                 IdTipoServicio2: null,
+                IdDepartamento:null,
                 BuscarPor: "NombreServicio",
                 BuscarTexto: null,
             }),
             meta: {
                 tipoServicioOptions: [],
+                departamentosHospitalOptions:[],
+                servicioCatalogoOptions:[],
             },
             loadingMeta: false,
             loadedMeta: false,
