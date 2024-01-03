@@ -21,6 +21,12 @@ class ServicioController extends Controller
         
         ->when($request->IdTipoServicio2,function($query, $value){          
             $query->where('IdTipoServicio2',$value);
+        })
+        ->when($request->IdDepartamento,function($query, $value){          
+            $query->where('IdDepartamento',$value);
+        })
+        ->when($request->IdServicioCatalogo,function($query, $value){          
+            $query->where('IdServicioCatalogo',$value);
         });
         $query->orderBy('IdDepartamento')->orderBy('IdUps');
         $records = $query->paginate($request->itemsPerPage);      

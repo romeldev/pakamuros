@@ -184,6 +184,8 @@ class CommonController extends Controller
   
     private function getMetaFiltroServicioForm($request){            
         $meta['tipoServicioOptions']=TipoServicio::displaySelect();
+        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect(); 
+        $meta['servicioCatalogoOptions']=ServicioCatalogo::displaySelect();
         return response()->json($meta);
     }
     private function getMetaPuntoCargaForm($request){
