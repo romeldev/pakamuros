@@ -13,7 +13,6 @@
         $cupo = str_pad($cita->Cupo, 2, '0', STR_PAD_LEFT);
 
         $usuarioCita = $atencion->Cuenta->UsuarioCrea;
-        // dd($ordenPago);
     @endphp
 
     <div>
@@ -38,7 +37,9 @@
     <div>N° Historia: {{ $atencion->Paciente->NumeroHistoria }}</div>
     <div>N° Archivo: {{ $atencion->Paciente->NumeroArchivo }}</div>
     <div>N° Cuenta: {{ $atencion->IdCuenta }}</div>
-    <div>N° Orden Pago: {{ $atencion->IdCuenta }}</div>
+    @if ($ordenPago)
+        <div>N° Orden Pago: {{ $ordenPago->idOrdenPago }}</div>
+    @endif
     <div>Paciente: {{ $atencion->Paciente->ApellidosNombres }}</div>
     <div>Plan: {{ $atencion->TipoFinanciamiento->Descripcion }}</div>
     <div>Interconsulta: SI( ) <span style="margin-left: 100px;">NO ( )</span></div>
@@ -46,7 +47,7 @@
     <hr class="line">
 
     <div>Usuario Cita: {{ $usuarioCita->Usuario }}</div>
-    <div>Usuario Impresión: {{ auth()->user()->Usuario }}</div>
+    <div>Usuario Impresión: {{ $usuarioImprime }}</div>
 
     @if ($atencion->ServicioIngreso->Triaje===true)
         <div class="text-center text-bold" style="margin: 20px 0;">{{$mensajeTriaje}}</div>

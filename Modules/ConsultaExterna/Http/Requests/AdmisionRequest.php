@@ -3,9 +3,9 @@
 namespace Modules\ConsultaExterna\Http\Requests;
 
 use App\SIGH\Models\Common\TipoFinanciamiento;
-use App\SIGH\Models\Maestra\OrigenAtencion;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Common\Models\Parametro;
 use Modules\ConsultaExterna\Models\Cita;
 use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\Facturacion\Models\TipoFinanciamiento as ModelsTipoFinanciamiento;
@@ -69,6 +69,16 @@ class AdmisionRequest extends FormRequest
             $rules['FechaReferencia'] = 'nullable|date';
         }
 
+        if($this->IdTipoFinanciamiento==TipoFinanciamiento::SIS) {
+            $codigoEstab = Parametro::findKey('DATOS_GENERALES.CODIGO');
+            if($this->Filiacion['CodigoEstab']!=$codigoEstab){
+                $rules['IdTipoReferenciaOrigen'] = 'required';
+                $rules['IdEstablecimientoOrigen'] = 'required';
+                $rules['NroReferenciaOrigen'] = 'required';
+                $rules['FechaReferencia'] = 'nullable|date';
+            }
+        }
+
         return $rules;
     }
 
@@ -76,7 +86,6 @@ class AdmisionRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-
                 // validar si se puede modificar debido al estado de facturacion
                 if( !$this->validarActualizarFacturacion($validator) ) return;
 

@@ -34,8 +34,6 @@ class Parametro extends ModelSIGH {
         return $param? $param->ValorTexto: null;
     }
 
-
-
     public function saveData($request)
     {
         if($this->IdParametro==null) {

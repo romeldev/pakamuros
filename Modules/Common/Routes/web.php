@@ -79,5 +79,10 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/ups','UpsDepartamentoHospitalController');
 
 
+    Route::get('/sistema','SistemaController@show');
+    Route::put('/sistema/general','SistemaController@updateGeneral');
+
+
+
 
 });

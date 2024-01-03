@@ -15,16 +15,20 @@
 
 
         <AdmisionForm ref="AdmisionForm" />
+
+        <PrintTicket ref="PrintTicket" />
     </v-card>
 </template>
 
 <script>
 
 import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
+import PrintTicket from '../../../Modules/ConsultaExterna/Resources/assets/js/components/Admision/PrintTicket.vue'
 
 export default {
     components: {
-        AdmisionForm
+        AdmisionForm,
+        PrintTicket,
     },
 
     data() {
@@ -37,7 +41,9 @@ export default {
 
     mounted() {
         this.$nextTick(() => {
-            this.onSearch()
+            // this.onSearch()
+
+            this.$refs.PrintTicket.open(646631)
         })
     },
 
