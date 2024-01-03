@@ -1,24 +1,27 @@
 <?php
 
-namespace Modules\Programacion\Http\Controllers;
+namespace Modules\Common\Http\Controllers;
 
+use App\SIGH\Models\Maestra\EspecialidadCe;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Programacion\Http\Resources\MedicosResource;
-use Modules\Programacion\Models\Medicos;
+use Modules\Common\Http\Resources\EspecialidadCEResource;
 
-class MedicosController extends Controller
+class EspecialidadCEController extends Controller
 {
     /**
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
-        $query = Medicos::query();
-        $records=$query->get();
-        return MedicosResource::collection($records);
+        $query =  EspecialidadCe::query()
+        ->when($request->IdEspecialidad,function($query, $value){          
+            $query->where('IdEspecialidad',$value);
+        });       
+        $records = $query->paginate($request->itemsPerPage);      
+        return EspecialidadCEResource::collection($records);
     }
 
     /**
@@ -27,7 +30,7 @@ class MedicosController extends Controller
      */
     public function create()
     {
-        return view('programacion::create');
+        return view('common::create');
     }
 
     /**
@@ -37,7 +40,7 @@ class MedicosController extends Controller
      */
     public function store(Request $request)
     {
-        //
+      
     }
 
     /**
@@ -47,7 +50,7 @@ class MedicosController extends Controller
      */
     public function show($id)
     {
-        return view('programacion::show');
+        return view('common::show');
     }
 
     /**
@@ -57,7 +60,7 @@ class MedicosController extends Controller
      */
     public function edit($id)
     {
-        return view('programacion::edit');
+        return view('common::edit');
     }
 
     /**

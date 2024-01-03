@@ -67,5 +67,6 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'watch.logs' => WatchLogs::class,
+        'farm.input.request' => \Modules\Farmacia\Http\Middleware\InputRequest::class,
     ];
 }

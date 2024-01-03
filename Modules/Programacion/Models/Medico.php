@@ -1,10 +1,10 @@
 <?php
 
 namespace Modules\Programacion\Models;
-use App\Models\ModelSISRRHH;
+use App\Models\ModelSIGH;
 use Modules\Common\Models\Empleado;
 
-class Medicos extends ModelSISRRHH
+class Medico extends ModelSIGH
 {
     protected $table = 'Medicos';
     protected $primaryKey = 'IdMedico';
@@ -28,17 +28,17 @@ class Medicos extends ModelSISRRHH
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdMedico,
-                'text'  => $item->DatosMedico,
+                'text'  => $item->DatoMedico,
             ];
         });
     }
 
-    public function empleados()
+    public function empleado()
     {
         return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
     }
-    public function getDatosMedicoAttribute()
+    public function getDatoMedicoAttribute()
     {
-        return $this->Empleados->ApellidosNombres;
+        return $this->Empleado->ApellidosNombres;
     }
 }

@@ -13,18 +13,21 @@ class Servicio  extends ModelSIGH
     protected $fillable = [
         'Nombre',
         'IdDepartamento',
-        'IdTipoServicio',
-        'IdServicioCatalogo',
-        'IdUps',        
         'TiempoPromedioAtencion',
         'MedicoNoMedico',
+        'IdServicioCatalogo',
+        'IdUps',        
+        'IdTipoServicio2',
+        
     ];
     protected $casts = [
         'IdEspecialidad' => 'integer',
         'IdDepartamento'=>'integer',        
         'IdServicioCatalogo' => 'integer',
         'IdUps'=>'integer',   
-        'IdTipoServicio' => 'integer',   
+        'IdTipoServicio2' => 'integer',   
+        'MedicoNoMedico' => 'integer',
+        'TiempoPromedioAtencion' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -34,26 +37,44 @@ class Servicio  extends ModelSIGH
                 'value' => $item->IdEspecialidad,
                 'text'  => $item->Nombre,
                 'IdUps'  => $item->IdUps,
-                'IdTipoServicio'  => $item->IdTipoServicio
+                'IdTipoServicio2'  => $item->IdTipoServicio2,
+                'IdDepartamento'=>$item->IdDepartamento,
                 
             ];
         });
     }
 
-    public function TiposServicio(){
-        return $this->belongsTo(TipoServicio::class,'IdTipoServicio')->withDefault();
+    public function TipoServicio(){
+        return $this->belongsTo(TipoServicio::class,'IdTipoServicio2')->withDefault();
     }
   
-  public function DepartamentosHospital(){
-        return $this->belongsTo(DepartamentoHospital::class,'IdDepartamento');
+    public function DepartamentoHospital(){
+        return $this->belongsTo(DepartamentoHospital::class,'IdDepartamento')->withDefault();;
     }
 
     public function ServicioCatalogo(){
-        return $this->belongsTo(ServicioCatalogo::class,'IdServicioCatalogo');
+        return $this->belongsTo(ServicioCatalogo::class,'IdServicioCatalogo')->withDefault();
     }
 
     public function Ups(){
-        return $this->belongsTo(Ups::class,'IdUps');
+        return $this->belongsTo(Ups::class,'IdUps')->withDefault()->withDefault();;
     }
+
+    public function saveData($request){                  
+             
+        $this->Nombre=$request->Nombre;
+        $this->IdDepartamento=$request->IdDepartamento;                     
+        $this->TiempoPromedioAtencion=$request->TiempoPromedioAtencion;  
+        $this->MedicoNoMedico=$request->MedicoNoMedico;  
+        $this->IdServicioCatalogo=$request->IdServicioCatalogo;  
+        $this->IdUps=$request->IdUps;                     
+        $this->IdTipoServicio2=$request->IdTipoServicio2;                     
+        $this->save();   
+        return $this;
+    } 
+    
+    public function deleteData(){
+        return $this->delete();
+    } 
 
 }
