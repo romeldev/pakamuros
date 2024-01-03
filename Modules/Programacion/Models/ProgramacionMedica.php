@@ -72,9 +72,7 @@ class ProgramacionMedica extends ModelSIGH
 
     
     public function saveData($request){  
-
-        dd($request->Fecha);
-
+        
         $this->IdMedico=$request->IdMedico;
         $this->IdDepartamento=$request->IdDepartamento;
         $this->Fecha=$request->Fecha;        
