@@ -2473,6 +2473,20 @@ __webpack_require__.r(__webpack_exports__);
       name: "common.ups"
     },
     clave: "Especialidades"
+  }, {
+    icon: "mdi-table",
+    title: "Punto Carga",
+    to: {
+      name: "common.puntoCarga"
+    },
+    clave: "Especialidades"
+  }, {
+    icon: "mdi-table",
+    title: "Producto / Plan",
+    to: {
+      name: "common.tipoFinanciamiento"
+    },
+    clave: "Especialidades"
   }]
 });
 

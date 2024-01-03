@@ -1,14 +1,12 @@
 <template>
-    <div class="pt-3">
+    <div class="pa-3">
       <ResourceForm
               ref="ResourceForm"
-              :IdUpsDepartamentosHospital="IdUpsDepartamentosHospital"
               @submited="$refs.ResourceList.updateItem($event)"
           />
   
       <ResourceList
               ref="ResourceList"
-              :IdUpsDepartamentosHospital="IdUpsDepartamentosHospital"
               @click:crud="$refs.ResourceForm.open($event)"         
           />
     </div>
@@ -22,17 +20,6 @@
       components:{
           ResourceList,
           ResourceForm,
-      },
-  
-      methods:{
-        modal(data){
-          console.log('modal', data);
-        }
-      },
-      data() {
-          return {
-            IdUpsDepartamentosHospital: 0,
-          }
       },
   }
   </script>

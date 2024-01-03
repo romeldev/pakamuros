@@ -3,6 +3,7 @@
 namespace Modules\Common\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class PuntoCargaRequest extends FormRequest
 {
@@ -13,8 +14,10 @@ class PuntoCargaRequest extends FormRequest
      */
     public function rules()
     {   
+        //$puntoCargaId = $this->route('punto_carga');
+        $id  = ($model = $this->route('puntoCarga'))? $model->IdPuntoCarga: 'NULL';
         $rules = [
-            'IdPuntoCarga' => 'required|numeric|unique:sigh.FactPuntosCarga,IdPuntoCarga,'.$this->IdPuntoCarga.',IdPuntoCarga',
+            'IdPuntoCarga' => 'required|numeric|unique:sigh.FactPuntosCarga,IdPuntoCarga,' . $id.',IdPuntoCarga',
             'Descripcion'   => 'required',
             'TipoPunto'     => 'nullable|size:1'
         ];

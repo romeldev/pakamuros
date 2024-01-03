@@ -43,7 +43,7 @@
               hide-details="auto"
               dense
               outlined 
-              :readonly="readonly1"
+              :readonly="readonly"
             >
             </v-text-field>
           </v-col>
@@ -57,7 +57,7 @@
               outlined
               maxlength="1"
               v-model="form.TipoPunto"
-              :readonly="readonly1"
+              :readonly="readonly"
             >
             </v-text-field>
           </v-col>
@@ -71,21 +71,19 @@
               placeholder="Ups"
               v-model="form.IdUPS"
               hide-details
-              :readonly="readonly1"
+              :disabled="readonly"
             ></v-select>
           </v-col>
         </v-row>
         <v-row>
           <v-col class="d-flex" cols="12" md="12">
-            <v-autocomplete
-              class="pt-2"
+            <v-autocomplete dense outlined
+            hide-details="auto"
               label="Servicio"
-              dense
-              clearable
               :items="meta.servicioOptions"
               placeholder="Servicio"
               v-model="form.idServicio"
-              :readonly="readonly1"
+              :disabled="readonly"
             ></v-autocomplete>
           </v-col>
         </v-row>
@@ -157,7 +155,7 @@ export default {
     };
   },
   computed: {
-    readonly1(){
+    readonly(){
       if (this.action == "create") {
         return false;
       }else {

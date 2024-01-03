@@ -21,6 +21,7 @@ use App\Models\Auditoria;
 use App\Models\Configuracion\FactCatalogoServicios;
 use App\Models\Diagnostico;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
+use App\Models\Farmacia\FarmTipoConcepto;
 use App\Models\Paciente;
 use App\Models\Servicio;
 use App\Models\TipoSexo;
@@ -30,6 +31,7 @@ use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\FarmAlmacen;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Common\TipoFinanciamiento as CommonTipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
@@ -56,6 +58,7 @@ use App\SIGH\Models\Maestra\TipoDestacado;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
 use App\SIGH\Models\Maestra\TipoProductoSismed;
+use Modules\Caja\Models\TipoComprobante;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
@@ -166,6 +169,21 @@ class CommonController extends Controller
     private function getMetaPuntoCargaForm($request){
         $meta['servicioOptions']=Servicio::displaySelect();
         $meta['upsOptions']=Ups::displaySelect();
+
+        return response()->json($meta);
+    }
+    private function getMetaTipoFinanciamientoForm($request){
+        $meta['tipoVenta']      = CommonTipoFinanciamiento::TIPOVENTA;
+        $meta['generaPago']     = CommonTipoFinanciamiento::GENERAPAGO;
+        $meta['tipoConcepto']   = FarmTipoConcepto::displaySelect();
+        $meta['tipoComprobante']= TipoComprobante::whereIn('IdTipoComprobante',['2','4'])->displaySelect();
+        //$meta['tipoComprobante']= TipoComprobante::displaySelect();
+
+        return response()->json($meta);
+    }
+    private function getMetaTipoFinanciamientoList($request){
+        $meta['tipoVenta']      = CommonTipoFinanciamiento::TIPOVENTA;
+        $meta['generaPago']     = CommonTipoFinanciamiento::GENERAPAGO;
 
         return response()->json($meta);
     }

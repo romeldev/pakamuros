@@ -49,9 +49,10 @@ __webpack_require__.r(__webpack_exports__);
       this.$refs.AdmisionForm.open({
         action: 'create',
         item: {
-          IdProgramacion: 35631,
-          HoraInicio: '11:45',
-          HoraFin: '12:00'
+          IdProgramacion: 36688,
+          HoraInicio: '12:00',
+          HoraFin: '12:15',
+          EsCitaAdicional: true
         }
       });
 

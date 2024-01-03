@@ -10,6 +10,7 @@ class PuntoCarga extends ModelSIGH {
     protected $table = 'FactPuntosCarga';
 
     protected $primaryKey = 'IdPuntoCarga';
+    public $incrementing = false;
 
     const CONSUMO_EN_SERVICIO = 1;
     const ADMISION_CE = 6;
