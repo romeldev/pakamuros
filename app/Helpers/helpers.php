@@ -398,9 +398,29 @@ function logoApp()
     return $urlLogo;
 }
 
-function logoHospital()
+function logoHospital($type='value')
 {
-    $path = Modules\Common\Models\Parametro::findKey('IMAGEN.HOSPITAL');
-    $urlLogo = Storage::disk('public')->exists($path)? Storage::disk('public')->url($path): null;
-    return $urlLogo;
+    $value = Modules\Common\Models\Parametro::findKey('IMAGEN.HOSPITAL');
+
+    if($type == 'value'){
+        return $value;
+    }
+
+    if(Storage::disk('public')->exists($value)==false){
+        return null;
+    }
+
+    if($type == 'path'){
+        return Storage::disk('public')->path($value);
+    }
+
+    if($type == 'url'){
+        return Storage::disk('public')->url($value);
+    }
+
+    if($type == 'base64'){
+        $ext = explode('.', $value)[1];
+        $content64 = base64_encode(Storage::disk('public')->get($value));
+        return "data:image/{$ext};base64,{$content64}";
+    }
 }

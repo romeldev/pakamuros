@@ -61,4 +61,19 @@ class SistemaController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
+    public function updateConsultaSis(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveConsultaSis($request);
+            // return response()->json(['data' => $sistema->ConsultaSis]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->ConsultaSis]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
 }

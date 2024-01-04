@@ -3,8 +3,11 @@
         <v-col cols="12" sm="6">
             <General :data-form="form.General" @update="updateGeneral"/>
         </v-col>
-        <v-col cols="12" sm="6">
+        <v-col cols="12" sm="3">
             <Reniec :data-form="form.Reniec" @update="updateReniec"/>
+        </v-col>
+        <v-col cols="12" sm="3">
+            <ConsultaSis :data-form="form.ConsultaSis" @update="updateConsultaSis"/>
         </v-col>
         <v-col cols="12" sm="6">
             <Logos :data-form="form.Logos" @update="updateLogos"/>
@@ -15,6 +18,7 @@
 <script>
 import General from '../components/Sistema/General.vue'
 import Reniec from '../components/Sistema/Reniec.vue'
+import ConsultaSis from '../components/Sistema/ConsultaSis.vue'
 import Logos from '../components/Sistema/Logos.vue'
 
 export default {
@@ -22,6 +26,7 @@ export default {
         General,
         Reniec,
         Logos,
+        ConsultaSis,
     },
 
     data() {
@@ -30,6 +35,7 @@ export default {
                 General: {},
                 Reniec: {},
                 Logos: {},
+                ConsultaSis: {}
             })
         }
     },
@@ -49,6 +55,10 @@ export default {
 
         updateLogos(data) {
             this.form.Logos = data
+        },
+
+        updateConsultaSis(data) {
+            this.form.ConsultaSis = data
         },
 
         async getData() {

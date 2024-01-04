@@ -9,8 +9,7 @@
     $direccion =  $getValue('DIRECCION');
     $telefono =  $getValue('TELEFONO');
 
-    $logoHospital = logoHospital();
-
+    $logoHospital = logoHospital('base64');
     // dd([
     //     'nombre' => $nombre,
     //     'ruc' => $ruc,

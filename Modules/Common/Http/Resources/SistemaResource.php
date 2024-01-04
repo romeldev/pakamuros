@@ -18,6 +18,7 @@ class SistemaResource extends JsonResource
             'General' => $this->General,
             'Reniec' => $this->Reniec,
             'Logos' => $this->Logos,
+            'ConsultaSis' => $this->ConsultaSis,
         ];
     }
 }

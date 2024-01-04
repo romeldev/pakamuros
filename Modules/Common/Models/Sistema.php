@@ -89,6 +89,13 @@ class Sistema extends ModelSIGH {
         }
     }
 
+    public function saveConsultaSis($request)
+    {
+        $this->updateValue('CONSULTA_SIS.DNI', $request->Dni);
+        $this->updateValue('CONSULTA_SIS.USUARIO', $request->Usuario);
+        $this->updateValue('CONSULTA_SIS.CLAVE', $request->Clave);
+    }
+
     public function getLogosAttribute()
     {
         return (object)[
@@ -116,6 +123,15 @@ class Sistema extends ModelSIGH {
             'App' => $this->getValue('RENIEC.APP'),
             'Usuario' => $this->getValue('RENIEC.USUARIO'),
             'Clave' => $this->getValue('RENIEC.CLAVE'),
+        ];
+    }
+
+    public function getConsultaSisAttribute()
+    {
+        return (object)[
+            'Dni' => $this->getValue('CONSULTA_SIS.DNI'),
+            'Usuario' => $this->getValue('CONSULTA_SIS.USUARIO'),
+            'Clave' => $this->getValue('CONSULTA_SIS.CLAVE'),
         ];
     }
 
