@@ -19,6 +19,11 @@
                         </v-select>
                     </v-col>
                     <v-col cols="12" md="2">
+                        <v-select label="Estados" :items="estados" v-model="form.Estado" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-select>
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
@@ -161,9 +166,15 @@ export default {
         customViews: [],
         areas: [],
         meta: [],
+        estados: [
+            { text: "Ingresado", value: "Ingresado" },
+            { text: "Procesando", value: "Procesando" },
+            { text: "Completado", value: "Completado" },
+        ],
         form: new Form({
             hc: null,
             ApellidosNombres: null,
+            Estado: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),

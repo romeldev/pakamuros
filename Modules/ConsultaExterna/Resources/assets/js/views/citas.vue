@@ -31,8 +31,7 @@
             <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" />
         </v-col>
         <v-col cols="12" sm="6">
-            <CitaCalendario :periodo="form.Periodo" :fechasProgramadas="fechasProgramadas" v-model="form.Fecha"
-                @change="handleCita()" />
+            <CitaCalendario :periodo="form.Periodo" :fechasProgramadas="fechasProgramadas" v-model="form.Fecha"/>
             <CitaList :citas="citas" />
         </v-col>
     </v-row>
@@ -87,7 +86,7 @@ export default {
         },
         'form.IdMedico': {
             handler: function (val, oldVal) {
-                this.IdProgramacion = null;
+                this.form.IdProgramacion = null;
                 this.form.IdServicio = null
                 this.$refs.CitaCupos.clear()
                 if (this.isNotNull(val)) {
@@ -98,7 +97,7 @@ export default {
         },
         'form.IdServicio': {
             handler: function (val, oldVal) {
-                this.IdProgramacion = null;
+                this.form.IdProgramacion = null;
                 this.$refs.CitaCupos.clear()
                 if (this.isNotNull(val)) {
                     this.$refs.CitaCupos.clear()
@@ -107,14 +106,19 @@ export default {
             },
             deep: true
         },
+        'form.Fecha': {
+            handler: function (val, oldVal) {
+                this.programacion = null;
+                this.form.IdProgramacion = null
+                this.$refs.CitaCupos.clear()
+            },
+            deep: true
+        },
         'form.IdProgramacion': {
             handler: function (val, oldVal) {
                 this.programacion = null;
                 this.$refs.CitaCupos.clear()
-                if (this.isNotNull(val)) {
-                    this.programacion = this.programacionesFiltradas.find((x) => x.IdProgramacion === val)
-                    this.handleCita()
-                }
+                this.handleCita()
             },
             deep: true
         },
@@ -169,11 +173,11 @@ export default {
     methods: {
         handleCita() {
             this.$refs.CitaCupos.clear()
+            this.programacion = null
             if(!this.form.IdProgramacion)return;
+            this.programacion = this.programacionesFiltradas.find((x) => x.IdProgramacion === this.form.IdProgramacion)
             this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
         },
-
-
 
         changePeriodo() {
             this.programaciones = []
