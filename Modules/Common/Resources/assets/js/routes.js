@@ -26,4 +26,9 @@ export default [
         name: "common.puntoCarga",
         component: require('./views/PuntoCarga.vue').default,
     },
+    {
+        path: "/spa/common/producto-plan",
+        name: "common.productoPlan",
+        component: require('./views/TipoFinanciamiento.vue').default,
+    },
 ];

@@ -50,5 +50,11 @@ export default {
             to: { name: "common.puntoCarga" },
             clave: "Especialidades",
         },
+        {
+            icon: "mdi-table",
+            title: "Producto / Plan",
+            to: { name: "common.productoPlan" },
+            clave: "Especialidades",
+        },
     ],
 };
