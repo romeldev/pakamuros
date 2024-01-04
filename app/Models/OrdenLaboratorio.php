@@ -29,7 +29,7 @@ class OrdenLaboratorio extends Model
      * @var array
      */
     protected $fillable = [
-        'IdOrdenLaboratorio',
+        // 'IdOrdenLaboratorio',
         'TipoReferencia',
         'CodigoReferencia',
         'IdPaciente',

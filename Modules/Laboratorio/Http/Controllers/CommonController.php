@@ -17,6 +17,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
 use Modules\Laboratorio\Http\Resources\OrdenMedResources;
+use Modules\Laboratorio\Models\Area;
 
 class CommonController extends Controller
 {
@@ -93,5 +94,12 @@ class CommonController extends Controller
         }
         return response()->json(['message' => 'Orden no encontrada'], 404);
 
+    }
+
+    public function getMetaOrden($request){
+        $meta = [];
+        $meta['areas'] = Area::DisplaySelect();
+
+        return response()->json($meta);
     }
 }

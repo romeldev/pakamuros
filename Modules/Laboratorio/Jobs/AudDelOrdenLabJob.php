@@ -13,6 +13,8 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Modules\Laboratorio\Http\Resources\OrdenListResources;
+use Modules\Laboratorio\Models\Orden;
 
 class AudDelOrdenLabJob implements ShouldQueue
 {
@@ -41,6 +43,8 @@ class AudDelOrdenLabJob implements ShouldQueue
     public function handle()
     {
         $id = $this->orden_id;
+        $ordenTmp = Orden::find($id);
+        $ordenTmp = OrdenListResources::make($ordenTmp)->resolve();
         $sinAgrupar = Examen::where('IdOrdenLaboratorio', $id)->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
             $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
         }])->withCount('pruebas')
@@ -57,6 +61,6 @@ class AudDelOrdenLabJob implements ShouldQueue
         DB::delete("delete from Examenes WHERE child = 0 and IdOrdenLaboratorio = '$id'");
         DB::delete("delete from OrdenesLaboratorio WHERE IdOrdenLaboratorio = '$id'");
         Cache::forget('OL.ExamenesPorIdOL.' . $id);
-        event(new OrdenEvent($id, "Eliminar", $this->empleado_id, true, $this->orden_lab));
+        event(new OrdenEvent($id, "Eliminar", $this->empleado_id, true, $ordenTmp));
     }
 }

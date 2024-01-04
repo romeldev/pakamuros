@@ -60,3 +60,9 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
 
     });
 });
+
+
+
+Route::group(['prefix' => 'lab', 'middleware' => 'auth'], function () {
+    Route::apiResource('orden', 'OrdenController')->only(['index', 'show','store','destroy']);
+});

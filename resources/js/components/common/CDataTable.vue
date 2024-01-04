@@ -236,6 +236,9 @@ export default {
                 this.pagination.per_page = this.perPage;
             }
         },
+        replaceRecords(records){
+            this.records = records;
+        },
     },
 
 }
