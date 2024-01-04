@@ -2,8 +2,9 @@
 
 namespace Modules\Farmacia\Http\Requests;
 
-use App\Rules\StockSuficienteRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
+use Modules\Farmacia\Rules\StockPuedeDispensarRule;
 
 class VentaStoreRequest extends FormRequest
 {
@@ -14,8 +15,13 @@ class VentaStoreRequest extends FormRequest
      */
     public function rules()
     {
-        $IsVenta = $this->TipoVenta === 'D';
-        return [
+        $IsVentaD = $this->TipoVenta === 'D';
+        $IsVentaN = $this->TipoVenta === 'N';
+        $IdTipoSalida = 1; //Venta
+        $param220 = $this->Parametros->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTA
+        $param347 = $this->Parametros->where('IdParametro', 347)->first()->ValorTexto; //VTAS.INTSAN
+        $param247 = $this->Parametros->where('IdParametro', 247)->first()->ValorTexto; //MAX_ITEM_TICKET
+        $rules = [
             'DocumentoNumero'         => 'nullable',
             'DocumentoIdtipo'         => 'nullable',
             'EsPreventa'              => 'nullable',
@@ -24,29 +30,49 @@ class VentaStoreRequest extends FormRequest
             'FuaCodigoPrestacion'     => 'nullable',
             'IdPreVenta'              => 'nullable',
             'IdPaquete'               => 'nullable',
-            'IdReceta'                => 'nullable',
+            'IdReceta'                => ['nullable', new RecetaFarmDespachoRule()],
             'MovNumero'               => 'nullable',
             'MovTipo'                 => 'nullable',
             'TipoVenta'               => 'required',
+            #P,D,N
             'IdTipoFinanciamiento'    => 'required',
             'IdFuenteFinanciamiento'  => 'nullable',
             'FuenteFinanciamiento'    => 'nullable',
-            'IdPrescriptor'           => 'required',
+            #D
+            'IdPrescriptor'           => $IsVentaD ? 'required' : 'nullable',
+            #P,D,N
             'IdTipoReceta'            => 'required',
             'IdDiagnostico'           => 'nullable',
-            'IdCuenta'                => $IsVenta ? 'required' : 'nullable',
-            'IdPaciente'              => $IsVenta ? 'required' : 'nullable',
-            'IdServicioPaciente'      => $IsVenta ? 'required' : 'nullable',
-            'AtencionText'            => $IsVenta ? 'required' : 'nullable',
-            'EstadoCuentaColor'       => $IsVenta ? 'required' : 'nullable',
-            'NroHistoriaClinica'      => $IsVenta ? 'required' : 'nullable',
-            'Paciente'                => $IsVenta ? 'required' : 'nullable',
+            #D
+            'IdCuenta'                => $IsVentaD ? 'required' : 'nullable',
+            #D,N(TFINAN 6,10)
+            'IdPaciente'              => $IsVentaD || ($IsVentaN && in_array($this->IdTipoFinanciamiento, [6, 10])) ? 'required' : 'nullable',
+            'IdServicioPaciente'      => $IsVentaD ? 'required' : 'nullable',
+            'AtencionText'            => $IsVentaD ? 'required' : 'nullable',
+            'EstadoCuentaColor'       => $IsVentaD ? 'required' : 'nullable',
+            'NroHistoriaClinica'      => $IsVentaD ? 'required' : 'nullable',
+            'Paciente'                => $IsVentaD ? 'required' : 'nullable',
             'FechaHoraPrescribe'      => 'required|date|before_or_equal:now',
             'IAFANoCubre'             => 'required',
+            'Despachado'              => 'required',
+            #P,D,N
             'IdAlmacen'               => 'required',
-            'Detalles'                => 'required|array|min:1',
-            'Detalles.*.Cantidad'     => ['gt:0', 'required', 'numeric', new StockSuficienteRule($this->Detalles, $this->IdAlmacen)],
+            'Detalles'                => 'required|array|min:1|max:' . $param247,
+            // 'Detalles.*.Cantidad'     => ['gt:0', 'required', 'numeric', new StockPuedeDispensarRule($this->Detalles, $this->IdAlmacen)],
         ];
+
+        foreach ($this->Detalles as $key => $detalle) {
+            $saldos = $detalle['DBSaldos']->where('idProducto', $detalle['IdProducto']);
+            $rules["Detalles.{$key}.IdProducto"] = 'required';
+            $rules["Detalles.{$key}.Cantidad"] = [
+                'gt:0',
+                'required',
+                'numeric',
+                new StockPuedeDispensarRule($detalle['IdProducto'], $this->IdAlmacen, $IdTipoSalida, $param347, $param220, $saldos)
+            ];
+        }
+
+        return $rules;
     }
 
     /**
@@ -61,7 +87,9 @@ class VentaStoreRequest extends FormRequest
 
     public function attributes()
     {
-        $attr = [];
+        $attr = [
+            "IdPaciente" => "paciente",
+        ];
         foreach ($this->Detalles as $key => $detalle) {
             $attr["Detalles.{$key}.Cantidad"] = "";
         }

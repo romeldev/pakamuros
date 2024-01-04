@@ -9,10 +9,51 @@ export default {
             to: { name: "general.diagnosticos" },
             clave: "Diagnosticos",
         },
+
+
+        // Fact - Config
         {
+            icon: "mdi-table",
+            title: "Bienes e Insumos",
+            to: { name: "general.bienes-insumos" },
+            clave: "CatalogoBienes",
+        },
+        {
+            icon: "mdi-table",
+            title: "Catalogo de Servicios",
+            to: { name: "general.catalogo-servicios" },
+            clave: "FacturacionCatalogoServicios",
+        },
+
+        // General
+        {
+            icon: "mdi-table",
+            title: "Parametros",
+            to: { name: "general.parametros" },
+            clave: "Parametros",
+        },
+                {
             icon: "mdi-shopping",
             title: "Ups Hospital",
             to: { name: "common.ups" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-store-cog-outline",
+            title: "Servicios Hospital",
+            to: { name: "common.servicio" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-table",
+            title: "Punto Carga",
+            to: { name: "common.puntoCarga" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-table",
+            title: "Producto / Plan",
+            to: { name: "common.productoPlan" },
             clave: "Especialidades",
         },
     ],

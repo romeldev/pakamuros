@@ -22,6 +22,8 @@ use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Modules\Facturacion\Models\FuenteFinanciamiento;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\SIS\Models\InstitucionEducativa;
 use Modules\SISPRO\Models\Maestra\Iiee;
 
@@ -33,9 +35,17 @@ class BuscarV2Controller extends Controller
             ->when($request->IdDiagnostico, function($q) use($request) {
                 $q->where('IdDiagnostico', $request->IdDiagnostico);
             }, function($q) use($request) {
-                $q->where('CodigoCIE10', 'like', "{$request->search}%");
-                $q->orWhere('Descripcion', 'like', "%{$request->search}%");
+
+                $q->where(function($q) use($request) {
+                    $q->where('CodigoCIE10', 'like', "{$request->search}%");
+                    $q->orWhere('Descripcion', 'like', "%{$request->search}%");
+                });
+
             })
+            ->when($request->IdFuenteFinanciamiento == FuenteFinanciamiento::SIS, function($q){
+                $q->whereNotNull('CodigoSis');
+            })
+            ->where('EsActivo', true)
             ->orderBy('CodigoCIE10')
             ->orderBy('Descripcion')
             ->paginate($request->itemsPerPage?? 10);
@@ -111,7 +121,6 @@ class BuscarV2Controller extends Controller
             return $query->where('cantidad', $SaldoComparador, 0)->whereHas('almacen', function($query) use($IdFarmacia, $IdFarmacias) {
                 return $query->where([
                     'idTipoLocales' => 'F',
-                    // 'idAlmacen' => $IdFarmacia,
                 ])
                 ->whereIn('idAlmacen', $IdFarmacias)
                 ;

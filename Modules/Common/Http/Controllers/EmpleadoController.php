@@ -11,6 +11,10 @@ use Modules\Common\Http\Resources\Seguridad\EmpleadoResource;
 use Modules\Common\Http\Resources\Seguridad\EmpleadoShowResource;
 use Modules\Common\Models\Empleado;
 use App\Services\JReport;
+use App\Services\Reniec;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Validator;
+
 
 class EmpleadoController extends Controller
 {
@@ -84,6 +88,52 @@ class EmpleadoController extends Controller
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function consultaIdentidad(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'NroDocumento' => 'required|digits_between:8,12',
+            'IdTipoDocumento' => 'required|in:1,2',
+        ]);
+
+        if($validator->fails()) return response()->json($validator->errors(), 422);
+
+        if($request->IdTipoDocumento == 1) { //consulta reniec
+            $result = Reniec::consulta($request->NroDocumento);
+    
+            if($result['success'] == true){
+                $data = $result['data'];
+                $data = [
+                    'IdTipoDocumento' => (int) $request->IdTipoDocumento,
+                    'NroDocumento' => $data['numero_dni'],
+                    'ApellidoPaterno' => $data['apellido_paterno'],
+                    'ApellidoMaterno' => $data['apellido_materno'],
+                    'Nombres' => $data['nombres'],
+                    'Sexo' => $data['sexo'],
+                    'FechaNacimiento' => Carbon::createFromFormat('d/m/Y', $data['fecha_naci'])->format('Y-m-d'),
+                    'Imagen' => $data['imagen'],
+                    'Firma' => $data['firma'],
+                ];
+    
+                return response()->json([
+                    'success' => true,
+                    'data' => $data,
+                ]);
+            }else {
+                return response()->json([
+                    'success' => false,
+                    'message' => $result['message'],
+                ]);
+            }
+        }
+
+        if($request->IdTipoDocumento == 2) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Servicio de consulta no disponible',
+            ]);
         }
     }
 

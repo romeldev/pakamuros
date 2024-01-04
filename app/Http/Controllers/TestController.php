@@ -1,28 +1,11 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Core\ImageTool;
-use App\Core\MediaTool;
-use App\Events\GenericEvent;
-use App\Exports\ExportExcel;
-use App\Models\TipoFinanciamiento;
-use App\Services\JReport;
-use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Diagnostico;
-use App\SIGH\Models\Common\DiagnosticoHis;
-use App\SIGH\Models\Common\Empleado;
-use App\SIGH\Models\Common\Estancia;
-use App\SIGH\Models\Common\Evolucion;
-use App\SIGH\Models\Common\Medico;
-use App\SIGH\Models\Common\Parametro;
-use App\SIGH\Models\Common\RecetaDetalleFarm;
-use App\SIGH\Models\Common\RecetaDetalleServ;
-use App\SIGH\Models\Common\RecetaFarm;
-use App\SIGH\Models\Common\RecetaServ;
-use App\SIGH\Models\Common\Servicio;
+use App\Services\Reniec;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Common\Models\Parametro;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
@@ -92,9 +75,6 @@ class TestController extends Controller
             'Consultorio' => $receta->Atencion->ServicioIngreso->Nombre,
             'SisFiliacion' => $receta->Atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado,
             'NroFua' => "",
-
-
-            // 'LOGO_HOSPITAL' => public_path('img/pig.png'),
         ];
 
         // dd($params);
@@ -644,16 +624,7 @@ class TestController extends Controller
 
     public function revertirAlta()
     {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            $atencion = Atencion::firstWhere('IdCuentaAtencion', 400060);
-            $x = $atencion->revertirAlta("Prueba desde web", auth()->id());
-            dd('reversion exitosa', $x);
-            DB::connection('sigh')->commit();
-            dd('reversion exitosa', $x);
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
+        $result = Reniec::consulta('72918104');
+        dd($result);
     }
 }

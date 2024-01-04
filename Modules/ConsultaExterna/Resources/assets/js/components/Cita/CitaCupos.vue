@@ -85,14 +85,14 @@
             </v-btn>
         </v-card-actions>
 
-        <!-- <CitaForm ref="CitaForm" /> -->
         <AdmisionForm ref="AdmisionForm" @submited="submited" />
+        <PrintTicket ref="PrintTicket"/>
     </v-card>
 </template>
 
 <script>
-// import CitaForm from './CitaForm.vue'
 import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
+import PrintTicket from '@moduleCE/components/Admision/PrintTicket.vue'
 
 export default {
     props: {
@@ -101,6 +101,7 @@ export default {
 
     components: {
         AdmisionForm,
+        PrintTicket,
     },
 
     props: {
@@ -137,6 +138,10 @@ export default {
     },
 
     methods: {
+        goTicket(item) {
+            this.$refs.PrintTicket.open(item.IdAtencion)
+        },
+
         clickCrud(action, item) {
             this.$refs.AdmisionForm.open({ action: action, item: item })
         },

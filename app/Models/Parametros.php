@@ -14,4 +14,9 @@ class Parametros extends ModelSIGH
         'ValorFloat'   => 'float',
         'ValorInt'     => 'integer',
     ];
+
+    public function scopeGetValues($query, array $parametros)
+    {
+        return $query->whereIn('IdParametro', $parametros)->get();
+    }
 }

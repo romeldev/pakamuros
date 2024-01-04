@@ -32,6 +32,7 @@ class CitaProgramacionMedicaResource extends JsonResource
             'TiempoPromedioAtencion' => $this->TiempoPromedioAtencion,
             'HoraFinProgramacion' => $this->HoraFinProgramacion,
             'IdPeriodoProgramacion' => $this->IdPeriodoProgramacion,
+            'text' => $this->Fecha->format('d-m-Y')." ($this->HoraInicio  - $this->HoraFin) ". $this->Servicio->Nombre,
             // 'Test' => $this->programacionServicio
         ];
     }

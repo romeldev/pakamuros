@@ -5,6 +5,7 @@
             :IdAtencion="IdAtencion"
             :IdClasificacionDx="IdClasificacionDx"
             :SubClasificacionesDx="SubClasificacionesDx"
+            :IdFuenteFinanciamiento="IdFuenteFinanciamiento"
         />
         <ResourceList ref="resourceList"
             :readonly="readonly"
@@ -28,6 +29,7 @@ export default {
         readonly: { type: Boolean },
         IdAtencion: { type: Number },
         IdClasificacionDx: { type: Number },
+        IdFuenteFinanciamiento: { type: Number },
         items: { type: Array, default: () => [] },
     },
 

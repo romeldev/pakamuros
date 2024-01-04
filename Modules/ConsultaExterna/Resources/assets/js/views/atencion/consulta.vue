@@ -40,7 +40,7 @@ export default {
         }),
 
         readMode() {
-            return !(this.atencion.IdMedicoIngreso === this.$user().IdMedico && this.$canItem('AtencionCE', 'Modificar')===true)
+            return !(this.atencion.IdMedicoIngreso === this.$user().IdMedico && this.$canItem('AtencionesCE', 'Modificar')===true)
         },
     },
 }

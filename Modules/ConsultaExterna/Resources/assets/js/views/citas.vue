@@ -15,11 +15,11 @@
                 <v-col cols="12">
                     <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio" item-text="Nombre"
                         label="Consultorios" v-model="form.IdServicio" hide-details="auto"
-                        :error="form.errors.has('IdServicio')"
+                        :error="form.errors.has('IdServicio')" clearable
                         :error-message="form.errors.get('IdServicio')"></v-autocomplete>
                 </v-col>
                 <v-col cols="12">
-                    <v-autocomplete outlined dense :items="programacionesFiltradas" item-value="IdProgramacion" item-text="Nombre"
+                    <v-autocomplete outlined dense :items="programacionesFiltradas" item-value="IdProgramacion"
                         label="Programaciones" v-model="form.IdProgramacion" hide-details="auto"
                         :error="form.errors.has('IdProgramacion')"
                         :error-message="form.errors.get('IdProgramacion')">
@@ -87,9 +87,10 @@ export default {
         },
         'form.IdMedico': {
             handler: function (val, oldVal) {
+                this.IdProgramacion = null;
+                this.form.IdServicio = null
+                this.$refs.CitaCupos.clear()
                 if (this.isNotNull(val)) {
-                    this.form.IdServicio = null
-                    this.$refs.CitaCupos.clear()
                     this.getProgramacion()
                 }
             },
@@ -97,6 +98,7 @@ export default {
         },
         'form.IdServicio': {
             handler: function (val, oldVal) {
+                this.IdProgramacion = null;
                 if (this.isNotNull(val)) {
                     this.$refs.CitaCupos.clear()
                     // this.getCitas()
@@ -104,6 +106,21 @@ export default {
             },
             deep: true
         },
+        'form.IdProgramacion': {
+            handler: function (val, oldVal) {
+                this.programacion = null;
+                if (this.isNotNull(val)) {
+                    this.programacion = this.programacionesFiltradas.find((x) => x.IdProgramacion === val)
+                    this.handleCita()
+                }
+            },
+            deep: true
+        },
+        programacionesFiltradas(val){
+            if(val.length === 1){
+                this.form.IdProgramacion = val[0].IdProgramacion
+            }
+        }
     },
 
     mounted() {
@@ -120,7 +137,7 @@ export default {
             if(this.form.Fecha){
                     let idsFecha = this.programacionesComp.map(x => x.IdServicio);
                     idsFecha = [...new Set(idsFecha)];
-                    consultorios = comsultorios.filter(srv => idsFecha.includes(srv.IdServicio))
+                    consultorios = consultorios.filter(srv => idsFecha.includes(srv.IdServicio))
             }
             return consultorios;
         },
@@ -129,13 +146,17 @@ export default {
                     let idsFecha = this.programaciones.filter(x => x.Fecha == this.form.Fecha);
                     idsFecha = idsFecha.map(x => x.IdMedico);
                     idsFecha = [...new Set(idsFecha)];
-                    return medicosFiltrados.filter(medico => idsFecha.includes(medico.IdMedico));
+                    return this.medicos.filter(medico => idsFecha.includes(medico.IdMedico));
                 }
             return this.medicos
         },
 
         programacionesFiltradas() {
-            return this.programaciones.filter((x) => (x.IdServicio == this.form.IdServicio && (this.form.IdMedico !== null ? x.IdMedico == this.form.IdMedico : true)))
+            let temp = this.programaciones.filter((x) => (x.IdMedico == this.form.IdMedico && (this.form.IdServicio !== null ? x.IdServicio == this.form.IdServicio : true)));
+            if (this.form.Fecha) {
+                return temp.filter(x => x.Fecha == this.form.Fecha)
+            }
+            return temp;
         },
 
         fechasProgramadas() {
@@ -146,9 +167,8 @@ export default {
     methods: {
         handleCita() {
             this.$refs.CitaCupos.clear()
-            this.programacion = this.programaciones.find(x => (x.IdServicio == this.form.IdServicio && x.IdMedico == this.form.IdMedico && x.Fecha == this.form.Fecha)) || null
-            if (!this.programacion) return
-            this.$refs.CitaCupos.getCitas(this.programacion.IdProgramacion)
+            if(!this.form.IdProgramacion)return;
+            this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
         },
 
 

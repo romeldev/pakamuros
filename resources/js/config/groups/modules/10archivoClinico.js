@@ -4,6 +4,12 @@ export default {
     title: "Archivo Clínico",
     items: [
         {
+            icon: "img-folder-paciente",
+            title: "Pacientes",
+            to: { name: "archivo.pacientes" },
+            clave: "PacienteCE",
+        },
+        {
             icon: "mdi-text-box-check-outline",
             title: "Asignación de HC",
             to: { name: "archivo.archivero" },

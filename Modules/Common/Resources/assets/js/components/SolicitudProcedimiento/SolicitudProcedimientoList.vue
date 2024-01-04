@@ -83,7 +83,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file',
-            title: 'SOLICITUDES DE PROCEDIMIENTOS',
+            title: 'SOLICITUDES DE OTROS PROCEDIMIENTOS',
             loading: false,
             apiResource: '/common/solicitudes-procedimientos',
 

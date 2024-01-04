@@ -20,6 +20,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\SIGH\Models\Common\Receta;
 use Modules\Caja\Http\Requests\ComprobanteStoreRequest;
+use Modules\Caja\Http\Requests\NotaCreditoRequest;
 use Modules\Caja\Http\Resources\ComprobanteDocResource;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaDevoluciones;
@@ -36,7 +37,7 @@ use Modules\Farmacia\Models\TipoDocumento;
 
 class DocumentController extends Controller
 {
-    public function registrarNotaCredito(Request $request)
+    public function registrarNotaCredito(NotaCreditoRequest $request)
     {
 
         $idCajero           = auth()->user()->IdEmpleado;

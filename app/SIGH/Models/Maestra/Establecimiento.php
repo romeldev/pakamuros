@@ -46,4 +46,9 @@ class Establecimiento extends ModelSIGH {
     {
         return $this->Codigo . ' - ' . $this->Nombre;
     }
+
+    public function getDescripcionUbigeoAttribute()
+    {
+        return $this->Distrito->Nombre.' - '.$this->Distrito->Provincia->Nombre.' - '.$this->Distrito->Provincia->Departamento->Nombre;
+    }
 }

@@ -40,8 +40,6 @@ class Admision extends Atencion
         return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }
 
-    
-
     public function deleteAdmision()
     {
         $generaPago = $this->TipoFinanciamiento->GeneraPago == 1;
@@ -82,6 +80,15 @@ class Admision extends Atencion
         // 7. eliminar solicitud de historia
         $this->solicitudesHistoria()->delete();
 
+        // 8.0. reducir horario de programacion si es adicional
+        if($this->Cita->EsCitaAdicional){
+            $programacion = $this->Cita->Programacion;
+            $programacion->HoraFin = $programacion->FechaFin
+                ->addMinutes(-$programacion->TiempoPromedioAtencion)
+                ->format('H:i');
+            $programacion->save();
+        }
+
         // 8. eliminar citas
         $this->cita()->delete();
 
@@ -113,9 +120,14 @@ class Admision extends Atencion
 
         // 4. guardar facturacion
         $this->saveOrdenServicio();
-        
+
+        // 5. guardar programacion
+        $this->saveProgramacion();
+
         return $this;
     }
+
+
 
 
     public function saveCuenta($request)
@@ -218,7 +230,12 @@ class Admision extends Atencion
 
         $esPacienteNuevo = Atencion::where('IdPaciente', $this->IdPaciente)->where('IdEstadoAtencion', '<>', 0)->where('IdAtencion', '<>', $this->IdAtencion)->count()===0;
         // TODO: simular que siempre es un paciente nuevo
-        $esPacienteNuevo = true;
+        // $esPacienteNuevo = true;
+
+        // dd([
+        //     'generaPago' => $generaPago,
+        //     'esPacienteNuevo' => $esPacienteNuevo,
+        // ]);
 
         $IdProductoConsulta = $this->Cita->IdProducto;
         $PrecioConsulta = CatalogoServicioHosp::where('IdProducto', $IdProductoConsulta)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
@@ -254,12 +271,12 @@ class Admision extends Atencion
         $ordenServicio->idFuenteFinanciamiento = $this->idFuenteFinanciamiento;
         $ordenServicio->save();
 
-
         if($this->beforeIdTipoFinanciamiento!==null && $this->beforeIdTipoFinanciamiento!==$this->IdTipoFinanciamiento) {
             dd('ha cambiado de financiamiento');
         }
 
         if($generaPago) {
+
             // Se crea un solo despacho para todos los productos
             $servicioDespacho = ServicioDespacho::firstWhere([
                 'idOrden' => $ordenServicio->IdOrden,
@@ -271,6 +288,7 @@ class Admision extends Atencion
                 'Precio' => $PrecioConsulta,
                 'Total' => $PrecioConsulta,
             ]);
+
 
             // Cabecera de la orden de pago
             $ordenPago = OrdenServicioPago::firstWhere([
@@ -369,6 +387,17 @@ class Admision extends Atencion
                 'IdUsuarioAutoriza' => auth()->id(),
                 'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
             ]);
+        }
+    }
+
+    public function saveProgramacion()
+    {
+        if($this->Cita->EsCitaAdicional) {
+            $programacion = $this->Cita->Programacion;
+            $fechaFin = $programacion->FechaFin->addMinutes($programacion->TiempoPromedioAtencion);
+            $programacion->HoraFin = $fechaFin->format('H:i');
+            $programacion->save();
+            // dd('programacion', $programacion->toArray());
         }
     }
 }

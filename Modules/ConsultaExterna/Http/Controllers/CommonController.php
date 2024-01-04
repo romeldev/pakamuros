@@ -36,7 +36,6 @@ class CommonController extends Controller
         //dd($records->toArray());
     }
 
-
     public function index(Request $request)
     {
         $func = $request->service;
@@ -158,16 +157,23 @@ class CommonController extends Controller
     public function getMetaCita($request)
     {
 
-        $programaciones = ProgramacionMedica::query()
-            ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
-            ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
-            ->get();
+        // $programaciones = ProgramacionMedica::select('IdEspecialidad', 'IdMedico', 'IdServicio')
+        //     ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
+        //     ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
+        //     ->get();
 
-        $data['servicios'] = Servicio::whereIn('IdEspecialidad', $programaciones->pluck('IdEspecialidad')->unique())
+        $data['servicios'] = Servicio::whereHas('Programaciones', function ($query) use ($request) {
+            $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
+                ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
+        })
+            ->with(['Programaciones' => function ($query) use ($request) {
+                $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
+                    ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
+            }])
             ->orderBy('Nombre', 'ASC')
             ->get(['IdServicio', 'IdEspecialidad', 'Nombre'])
-            ->transform(function ($servicio) use ($programaciones) {
-                $temp = $programaciones->where('IdServicio', $servicio->IdServicio);
+            ->transform(function ($servicio) {
+                $temp = $servicio->Programaciones;
                 return [
                     'IdServicio' => $servicio->IdServicio,
                     'IdEspecialidad' => $servicio->IdEspecialidad,
@@ -176,7 +182,10 @@ class CommonController extends Controller
                 ];
             });
 
-        $data['medicos'] = Medico::whereIn('IdMedico', $programaciones->pluck('IdMedico')->unique())->with(['Empleado', 'Servicios'])
+        $data['medicos'] = Medico::whereHas('programacionesMedicas', function ($query) use ($request) {
+            $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
+                ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
+        })->with(['Empleado', 'Servicios'])
             ->get()
             ->transform(function ($medico) {
                 return [
@@ -196,6 +205,7 @@ class CommonController extends Controller
         ini_set('memory_limit', '-1');
 
         $programaciones = ProgramacionMedica::query()
+            ->with(['Servicio'])
             ->where('IdMedico', $request->IdMedico)
             ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
             ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)

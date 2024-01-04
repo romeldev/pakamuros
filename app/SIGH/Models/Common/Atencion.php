@@ -490,6 +490,12 @@ class Atencion extends ModelSIGH
         return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }
 
+    public function ordenesServicios()
+    {
+        return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+
     public function medicoIngreso()
     {
         return $this->belongsTo(Medico::class, 'IdMedicoIngreso', 'IdMedico')->withDefault();
@@ -786,9 +792,6 @@ class Atencion extends ModelSIGH
     {
         if ($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
             // dd($this->ServicioIngreso->CodigoPrestacional->toArray());
-
-            // dd($this->ServicioIngreso->toArray());
-
             return $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion;
         }
 

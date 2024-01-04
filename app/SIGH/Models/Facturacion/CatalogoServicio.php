@@ -3,12 +3,19 @@
 namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
+use Modules\Facturacion\Models\CatalogoServicioGrupo;
+use Modules\Facturacion\Models\CatalogoServicioSubGrupo;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 
 class CatalogoServicio extends ModelSIGH {
 
     protected $table = 'FactCatalogoServicios';
 
     protected $primaryKey = 'IdProducto';
+
+    const ES_INSUMO = 0;
+
+    const ES_CPT = 1;
 
     protected $fillable = [
         'Codigo',
@@ -43,6 +50,7 @@ class CatalogoServicio extends ModelSIGH {
         'idEstado' => 'integer',
         'CodMINSAnoActualiza' => 'boolean',
         'NoCubreSIS' => 'boolean',
+        'EsCPT' => 'integer',
     ];
 
     public $appends = [
@@ -53,6 +61,16 @@ class CatalogoServicio extends ModelSIGH {
     public function getCodigoNombreAttribute()
     {
         return $this->attributes['Codigo'] . ' - ' . $this->attributes['Nombre'];
+    }
+
+    public function grupo()
+    {
+        return $this->belongsTo(CatalogoServicioGrupo::class, 'IdServicioGrupo', 'IdServicioGrupo')->withDefault();
+    }
+
+    public function subGrupo()
+    {
+        return $this->belongsTo(CatalogoServicioSubGrupo::class, 'IdServicioSubGrupo', 'IdServicioSubGrupo')->withDefault();
     }
 
     public function financiamientos()
@@ -68,6 +86,27 @@ class CatalogoServicio extends ModelSIGH {
     public function puntos()
     {
         return $this->hasMany(CatalogoServicioPto::class, 'idProducto', 'IdProducto');
+    }
+
+    public function tiposFinanciamiento()
+    {
+        return $this->belongsToMany(TipoFinanciamiento::class, 'FactCatalogoServiciosHosp', 'IdProducto', 'IdTipoFinanciamiento')
+            // ->using(CatalogoBienInsumoHosp::class)
+            // ->withPivot([
+            //     'PrecioUnitario',
+            //     'Activo',
+            // ])
+            ;
+    }
+    // return $this->belongsToMany(PuntoCarga::class, 'FactCatalogoServiciosPtos', 'idProducto', 'IdPuntoCarga');
+    public function puntosCarga()
+    {
+        return $this->belongsToMany(
+            PuntoCarga::class,
+            'FactCatalogoServiciosPtos',
+            'idProducto', 'idPuntoCarga',
+            'IdProducto', 'IdPuntoCarga'
+        );
     }
 
     public function getNombreAttribute()
@@ -274,5 +313,78 @@ class CatalogoServicio extends ModelSIGH {
         $data = $query->orderBy('Nombre')->get();
 
         return $data;
+    }
+
+    public function saveData($request)
+    {
+        $this->Codigo = $request->Codigo;
+        $this->Nombre = $request->Nombre;
+        $this->IdServicioGrupo = $request->IdServicioGrupo;
+        $this->IdServicioSubGrupo = $request->IdServicioSubGrupo;
+        $this->IdServicioSeccion = $request->IdServicioSeccion;
+        $this->IdServicioSubSeccion = $request->IdServicioSubSeccion;
+        $this->IdPartida = $request->IdPartida;
+        $this->IdCentroCosto = $request->IdCentroCosto;
+        // $this->CodMINSA = $request->CodMinsa;
+        // $this->CodMINSAnoActualiza = $request->CodMinsaNoActualiza;
+        $this->EsCPT = $request->EsCpt;
+        // $this->idOpcs = $request->IdOpcs;
+        $this->NombreMINSA = $request->NombreMinsa;
+        $this->idEstado = $request->IdEstado;
+        $this->codigoSIS = $request->CodigoSis;
+        // $this->NoCubreSIS = $request->NoCubreSis;
+        // $this->CodigoCpt = $request->CodigoCpt;
+        $this->save();
+
+        $this->savePrecios($request->Precios);
+        
+        $this->savePuntos($request->Puntos);
+        // dd('catalogoServicio', $this->load(['Precios', 'Puntos'])->toArray());
+        return $this;
+    }
+
+
+    public function savePrecios($data)
+    {
+        $data = collect($data)->filter(function($row){
+            $precio = trim($row['PrecioUnitario']);
+            return $precio != '';
+        });
+
+        $data = $data->mapWithKeys(function($row){
+            return [
+                $row['IdTipoFinanciamiento'] => [
+                    'PrecioUnitario' => $row['PrecioUnitario'],
+                    'Activo' => true,
+                    'SeUsaSinPrecio' => $row['PrecioUnitario']==0
+                ]
+            ];
+        })->toArray();
+
+        $x = $this->tiposFinanciamiento()->sync($data);
+    }
+
+    public function savePuntos($data)
+    {
+        $data = collect($data);
+
+        $data = $data->mapWithKeys(function($row){
+
+            return [
+                $row['IdPuntoCarga'] => [
+                    'EsPreventa' => $row['EsPreVenta']?? false,
+                ]
+            ];
+        })->toArray();
+
+        $x = $this->puntosCarga()->sync($data);
+    }
+
+    public function deleteData()
+    {
+        $this->tiposFinanciamiento()->detach();
+        $this->puntosCarga()->detach();
+        $this->delete();
+        return true;
     }
 }

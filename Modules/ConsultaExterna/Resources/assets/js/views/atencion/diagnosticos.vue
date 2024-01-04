@@ -5,6 +5,7 @@
             :IdAtencion="atencion.IdAtencion"
             :IdClasificacionDx="1"
             :items="diagnosticos"
+            :IdFuenteFinanciamiento="atencion.IdFuenteFinanciamiento"
         />
     </div>
 </template>
@@ -26,7 +27,7 @@ export default {
         }),
 
         readonly() {
-            return !(this.atencion.IdMedicoIngreso === this.$user().IdMedico && this.$canItem('AtencionCE', 'Modificar')===true)
+            return !(this.atencion.IdMedicoIngreso === this.$user().IdMedico && this.$canItem('AtencionesCE', 'Modificar')===true)
         },
     },
 }

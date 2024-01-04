@@ -242,7 +242,7 @@
                                                 ></v-select>
                                             </v-col>
                                             <!-- Filiacion.IdSiaSis -->
-                                            <v-col cols="12">
+                                            <!-- <v-col cols="12">
                                                 <v-text-field dense outlined
                                                     :label="`Afiliacion ${form.Filiacion.IdSiaSis|| ''}`"
                                                     v-model="form.Filiacion.CodigoAsegurado"
@@ -251,7 +251,13 @@
                                                     :error-messages="form.errors.get('Filiacion.IdSiaSis')"
                                                     disabled
                                                 ></v-text-field>
+                                            </v-col> -->
+
+                                            
+                                            <v-col cols="12" v-if="form.IdFuenteFinanciamiento===3">
+                                                <InfoFiliacion :info="form.Filiacion" />
                                             </v-col>
+
                                             <!-- IdCuenta -->
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
@@ -371,7 +377,10 @@
             </v-card-text>
 
             <v-card-actions>
-                <v-chip color="orange" text-color="white" v-if="form.EsCitaAdicional">
+                <v-chip color="orange"
+                    text-color="white"
+                    v-if="form.EsCitaAdicional"
+                >
                     <v-icon left small> mdi-star</v-icon>
                     Es cita adicional
                 </v-chip>
@@ -410,6 +419,8 @@
             @click:new="$refs.PacienteForm.openForm({action: 'create'})"
         />
 
+        <PrintTicket ref="PrintTicket"/>
+
         <BuscarEstablecimiento ref="BuscarEstablecimiento"
             @click:select="setEstablecimiento($event)"
         />
@@ -417,14 +428,19 @@
 </template>
 
 <script>
+import { mapState } from 'vuex';
 import PacienteForm from '@moduleEmer/components/Paciente/PacienteForm.vue'
 import BuscarPaciente from './BuscarPaciente.vue'
 import ErrorMessage from '../../../../../../../resources/js/components/common/ErrorMessage.vue'
+import InfoFiliacion from './InfoFiliacion.vue'
+import PrintTicket from './PrintTicket.vue'
 export default {
     components: {
         BuscarPaciente,
         PacienteForm,
         ErrorMessage,
+        InfoFiliacion,
+        PrintTicket,
     },
     data() {
         return {
@@ -474,6 +490,9 @@ export default {
                 Filiacion: {
                     IdSiaSis: null,
                     CodigoAsegurado: null,
+                    CodigoEstab: null,
+                    UbicacionEstab: null,
+                    DescripcionEstab: null,
                 },
 
                 EstablecimientoOrigen: null,
@@ -511,6 +530,14 @@ export default {
     },
 
     computed: {
+        ...mapState({
+            config: state => state.system.config,
+        }),
+
+        _codigoEstab() {
+            return this.config.CodigoEstablecimiento
+        },
+
         _tiposFinanciamiento() {
             return this.meta.fuentesFinanciamiento.find(item => item.value==this.form.IdFuenteFinanciamiento)?.tarifas || []
         },
@@ -574,6 +601,10 @@ export default {
             if(beforeIdPaciente!=data.IdPaciente){
                 this.form.Filiacion.IdSiaSis = null
                 this.form.Filiacion.CodigoAsegurado = null
+                this.form.Filiacion.CodigoEstab = null
+                this.form.Filiacion.UbicacionEstab = null
+                this.form.Filiacion.DescripcionEstab = null
+
                 this.form.IdFuenteFinanciamiento = null
                 this.form.IdTipoFinanciamiento = null
                 this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
@@ -587,7 +618,7 @@ export default {
             this.dialog = true
             this.action = action
 
-            if(!this.loadedMeta) this.getMeta()
+            if(!this.loadedMeta) await this.getMeta()
             if(action==='create') {
                 const programacion = await this.getProgramacion(item.IdProgramacion)
                 this.form.IdProgramacion = programacion.IdProgramacion
@@ -604,6 +635,10 @@ export default {
                 this.form.IdEstadoAtencion = 1 // REGISTRADO
                 this.form.IdEstadoCita = 1 // SEPARADA
                 this.form.EsCitaAdicional  = item.EsCitaAdicional
+
+                if( this._tiposConsulta.length > 0) {
+                    this.form.IdProductoCita = this._tiposConsulta[0].value
+                }
             }else {
                 const admision = await this.getAdmision(item.IdAtencion)
                 admision.FechaIngreso = admision.FechaIngreso? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD'): null
@@ -658,9 +693,17 @@ export default {
                 this.$refs.ConsultaFiliacion.closeForm()
                 this.form.Filiacion.IdSiaSis = filiacion.idSiasis
                 this.form.Filiacion.CodigoAsegurado = filiacion.CodigoAsegurado
+                this.form.Filiacion.CodigoEstab = filiacion.CodigoEstablAdscripcion
+                this.form.Filiacion.UbicacionEstab = filiacion.DescEESSUbigeo
+                this.form.Filiacion.DescripcionEstab = filiacion.Establecimiento
+
                 // configurar financiamiento en sis
                 this.form.IdFuenteFinanciamiento = 3
                 this.form.IdTipoFinanciamiento = 2
+
+                if(this.form.Filiacion.CodigoEstab!==this._codigoEstab) {
+                    this.form.IdTipoReferenciaOrigen = 1
+                }
             }
         },
 
@@ -693,6 +736,7 @@ export default {
                 if( this.action== 'create'){
                     this.$toast('success', 'Cita registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                    this.$refs.PrintTicket.open(data.data.IdAtencion)
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Cita actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })

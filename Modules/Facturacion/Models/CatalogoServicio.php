@@ -275,4 +275,14 @@ class CatalogoServicio extends ModelSIGH {
 
         return $data;
     }
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdProducto,
+                'text'  => $item->Nombre,
+            ];
+        });
+    }
 }

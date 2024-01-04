@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers\Laboratorio;
 
-use App\Events\Laboratorio\OrdenEvent;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\LabResources\ExamGrupedResource;
 use App\Models\Auditoria;
 use App\Models\Examen;
-use App\Models\OrdenLaboratorio;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;

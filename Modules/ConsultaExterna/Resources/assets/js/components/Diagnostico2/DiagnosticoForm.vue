@@ -21,6 +21,7 @@
                             :error-messages="form.errors.get('IdDiagnostico')"
                             ref="SelectDx"
                             :readonly="readonly"
+                            :IdFuenteFinanciamiento="IdFuenteFinanciamiento"
                         />
                     </v-col>
 
@@ -83,6 +84,7 @@ export default {
     props: {
         IdAtencion: { type: Number },
         IdClasificacionDx: { type: Number },
+        IdFuenteFinanciamiento: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
     },
 

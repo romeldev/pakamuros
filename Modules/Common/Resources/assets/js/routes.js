@@ -16,4 +16,19 @@ export default [
         name: "common.ups",
         component: require('./views/ups.vue').default,
     },
+    {
+        path: "/spa/common/servicio",
+        name: "common.servicio",
+        component: require('./views/servicio.vue').default,
+    },
+    {    
+        path: "/spa/common/punto-carga",
+        name: "common.puntoCarga",
+        component: require('./views/PuntoCarga.vue').default,
+    },
+    {
+        path: "/spa/common/producto-plan",
+        name: "common.productoPlan",
+        component: require('./views/TipoFinanciamiento.vue').default,
+    },
 ];

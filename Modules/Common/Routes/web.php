@@ -16,7 +16,6 @@
 Route::prefix('common')->group(function() {
     Route::get('/', 'CommonController@index');
 
-
     Route::post('/terminal', 'TerminalController@index');
 
     // RECETAS FARMACIA
@@ -57,21 +56,44 @@ Route::prefix('common')->group(function() {
         Route::apiResource('roles', 'RolController')->parameters(['roles' => 'rol']);
         Route::apiResource('empleados', 'EmpleadoController')->parameters(['empleados' => 'empleado']);
         Route::get('empleados/reporte/general', 'EmpleadoController@reporteGeneral');
+        Route::get('empleados/consulta/identidad', 'EmpleadoController@consultaIdentidad');
 
     });
 
     Route::prefix('catalogo')->group(function() {
-
         Route::get('paquetes', 'CatalogoController@catalogoPaquetes');
-
     });
 
     //  FILE ATENCION
     Route::apiResource('/atencion-file', 'AtencionFileController')->only(['index','store', 'show', 'destroy']);
 
+    Route::apiResource('catalogo-bienes-insumos', 'CatalogoBienInsumoController')
+        ->parameters(['catalogo-bienes-insumos' => 'catalogoBienInsumo']);
+
+    Route::apiResource('catalogo-servicios', 'CatalogoServicioController')
+        ->parameters(['catalogo-servicios' => 'catalogoServicio']);
+
+    Route::apiResource('parametros', 'ParametroController')
+        ->parameters(['parametros' => 'parametro']);
     // UPS
+    Route::apiResource('/ups','UpsDepartamentoHospitalController')
+    ->parameters(['ups' => 'UpsDepartamentoHospital']);
+
+    Route::apiResource('/departamento','DepartamentoHospitalController')
+    ->parameters(['departamento' => 'UpsDepartamentoHospital']);
+
+    Route::apiResource('/servicio','ServicioController');
+    Route::apiResource('/servcicioCE','EspecialidadCEController');
+    Route::apiResource('/catalogoServicio','CatalogoServicioController');
     Route::apiResource('/ups','UpsDepartamentoHospitalController');
+    Route::apiResource('/punto-carga', 'PuntoCargaController')
+            ->parameters(['punto-carga' => 'puntoCarga']);
+    Route::apiResource('/producto-plan', 'TipoFinanciamientoController')
+            ->parameters(['producto-plan' => 'tipoFinanciamiento']);
 
 
-
+    Route::get('/sistema','SistemaController@show');
+    Route::put('/sistema/general','SistemaController@updateGeneral');
+    Route::put('/sistema/logos','SistemaController@updateLogos');
+    Route::put('/sistema/consulta-sis','SistemaController@updateConsultaSis');
 });

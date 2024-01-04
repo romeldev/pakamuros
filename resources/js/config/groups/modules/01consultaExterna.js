@@ -4,7 +4,7 @@ export default {
     title: "Consulta Externa",
     items: [
         {
-            icon: "mdi-clipboard-account-outline",
+            icon: "mdi-calendar",
             title: "Citas",
             to: {name: "externa.citas"},
             clave: "AdmisionCE",
@@ -15,12 +15,12 @@ export default {
             to: {name: "externa.atenciones"},
             clave: "AtencionesCE",
         },
-        {
-            icon: "mdi-tooth-outline",
-            title: "Odontología",
-            to: {name: "ce.odonto"},
-            clave: "AtencionesCE",
-        },
+        // {
+        //     icon: "mdi-tooth-outline",
+        //     title: "Odontología",
+        //     to: {name: "ce.odonto"},
+        //     clave: "AtencionesCE",
+        // },
         {
             icon: "mdi-heart-pulse",
             title: "Triajes",

@@ -19,7 +19,7 @@
       <v-card-text class="pt-3">        
         <v-row>
           <v-col class="d-flex" cols="12" md="12">        
-            <v-select     
+            <v-autocomplete   
               :loading="loadingMeta"         
               :items="meta.departamentosHospitalOptions"
               label="Departamento"
@@ -28,12 +28,12 @@
               dense
               outlined                
             >
-            </v-select>
+            </v-autocomplete>
           </v-col>
         </v-row>
         <v-row>
           <v-col class="d-flex" cols="12" md="12">        
-            <v-select     
+            <v-autocomplete     
               :loading="loadingMeta"         
               :items="meta.upsOptions"
               label="Ups"
@@ -42,7 +42,7 @@
               dense
               outlined                
             >
-            </v-select>
+            </v-autocomplete>
           </v-col>
         </v-row>
     
@@ -79,17 +79,9 @@
 </template>
 
 <script>
-/*
-import BuscarCuenta from './BuscarCuenta.vue'
-import InfoPaciente from './InfoPaciente.vue'
-import InfoAtencion from './InfoAtencion.vue'*/
+
 
 export default {
-  /*components: {
-        InfoPaciente,
-        BuscarCuenta,
-        InfoAtencion,
-    },*/
 
   data() {
     return {
@@ -100,6 +92,7 @@ export default {
       loading: false,
       loadingForm: false,     
       form: new Form({
+        IdUpsDepartamentosHospital:null,
         IdDepartamentosHospital: null,
         IdUps:null,
         Estado:1,    
@@ -127,9 +120,7 @@ export default {
                 try{                    
                     this.loading=true;
                     const itemTemp=  JSON.parse(JSON.stringify(item));
-                    this.form.fill(itemTemp);
-                    this.mostrarHorasReceso();
-                    //console.log(this.form);
+                    this.form.fill(itemTemp);                   
                 }catch(error){
                     this.toast('error', 'No se pudo recuperar la informacion de turnos.')
                 }finally{
@@ -161,7 +152,7 @@ export default {
         const url =
           method == "POST"
             ? `/common/ups`
-            : `/common/ups/${this.form.IdTurno}`;
+            : `/common/ups/${this.form.IdUpsDepartamentosHospital}`;
         const { data } = await this.form.submit(method, url);
 
         // return
@@ -203,11 +194,9 @@ export default {
             this.form.reset()
             this.action = null
             this.item = null
-            this.index = null
-            this.dialog = false
+            this.index = null            
+            this.dialog = false         
           
-            //this.paciente = {}
-            //this.atencion = {}
         },   
     async getMeta() {
       try {
