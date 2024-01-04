@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[12],{
 
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ModalAtencionesRed.vue?vue&type=script&lang=js&":
@@ -442,6 +441,3 @@ __webpack_require__.r(__webpack_exports__);
 /***/ })
 
 }]);
-=======
-(window.webpackJsonp=window.webpackJsonp||[]).push([[12],{mnRW:function(o,r,n){"use strict";n.r(r);var i=n("M2UX"),t=n("Yzh0"),e={components:{AdmisionForm:i.a,PrintTicket:t.a},data:function(){return{form:new Form({IdProgramacion:"31653"})}},mounted:function(){var o=this;this.$nextTick((function(){o.$refs.PrintTicket.open(646631)}))},methods:{onSearch:function(){this.$refs.AdmisionForm.open({action:"create",item:{IdProgramacion:36688,HoraInicio:"12:00",HoraFin:"12:15",EsCitaAdicional:!0}})}}},a=n("KHd+"),c=Object(a.a)(e,(function(){var o=this,r=o._self._c;return r("v-card",{staticClass:"mx-auto mt-5",attrs:{width:"300",outlined:""}},[r("v-card-text",[r("v-text-field",{attrs:{dense:"",outlined:"",label:"IdProgramacion","hide-details":"auto",error:o.form.errors.has("IdProgramacion"),"error-messages":o.form.errors.get("IdProgramacion"),"append-icon":"mdi-magnify"},on:{"click:append":function(r){return o.onSearch()}},model:{value:o.form.IdProgramacion,callback:function(r){o.$set(o.form,"IdProgramacion",r)},expression:"form.IdProgramacion"}})],1),o._v(" "),r("AdmisionForm",{ref:"AdmisionForm"}),o._v(" "),r("PrintTicket",{ref:"PrintTicket"})],1)}),[],!1,null,null,null);r.default=c.exports}}]);
->>>>>>> 2666f3e889c6a45c32de353bb69de01f4ae99c6a

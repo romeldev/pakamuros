@@ -2490,7 +2490,7 @@ __webpack_require__.r(__webpack_exports__);
     icon: "mdi-table",
     title: "Producto / Plan",
     to: {
-      name: "common.tipoFinanciamiento"
+      name: "common.productoPlan"
     },
     clave: "Especialidades"
   }]

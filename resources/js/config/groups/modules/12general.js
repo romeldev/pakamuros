@@ -53,7 +53,7 @@ export default {
         {
             icon: "mdi-table",
             title: "Producto / Plan",
-            to: { name: "common.tipoFinanciamiento" },
+            to: { name: "common.productoPlan" },
             clave: "Especialidades",
         },
     ],
