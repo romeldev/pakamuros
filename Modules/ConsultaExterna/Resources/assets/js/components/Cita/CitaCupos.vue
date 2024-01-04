@@ -13,63 +13,66 @@
 
         <v-card-text class="pa-0 cupos-scroll">
             <template v-for="(item, key) in citasInCupos">
-                <v-card flat tile :key="`item-${key}`" :color="item.IdCita ? '#9C8DD1' : '#B2EDB2'">
-                    <v-row no-gutters class="pa-1">
-                        <v-col cols="12">
-                            <v-menu offset-y>
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-btn small text class="ma-0 font-weight-medium font-custom control-label"
-                                        v-bind="attrs" v-on="on">
-                                        <div>{{ key + 1 }}</div>
-                                        <v-icon small color="primary">mdi-clock-time-three-outline</v-icon>
-                                        {{ `${item.HoraInicio} - ${item.HoraFin}` }}
-                                    </v-btn>
-                                </template>
-                                <v-list dense class="py-0">
-                                    <v-list-item @click="clickCrud('create', item)"
-                                        v-if="item.IdCita == null && $can('AdmisionCE', 'A')">
-                                        <v-list-item-title>
-                                            Nuevo
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('show', item)"
-                                        v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')">
-                                        <v-list-item-title>
-                                            Ver
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item)"
-                                        v-if="isNotNull(item.IdCita) && false && $can('AdmisionCE', 'M')">
-                                        <v-list-item-title>
-                                            Editar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item)"
-                                        v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E')">
-                                        <v-list-item-title>
-                                            Eliminar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                </v-list>
-                            </v-menu>
-                        </v-col>
-                        <v-col cols="12">
-                            <span v-if="item.IdCita">
-                                <span>{{ item.ApellidosNombres }}</span>
-                            </span>
-                            <span v-else>.</span>
-                        </v-col>
-                        <v-col cols="12">
-                            <span v-if="item.IdCita">
-                                <span class="mr-3">H: {{ item.NroHistoria }}</span>
-                                <span class="mr-3">C: {{ item.IdCuenta }}</span>
-                                <span> {{ item.TipoFinanciamiento }}</span>
-                            </span>
-                            <span v-else>.</span>
-                        </v-col>
-                    </v-row>
-                </v-card>
-                <v-divider class="ma-0" :key="`line-${key}`" color="#E0E0E0"></v-divider>
+                <v-menu offset-x max-width="15rem">
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-card flat tile :key="`item-${key}`" :color="item.IdCita ? '#9C8DD1' : '#B2EDB2'" v-bind="attrs"
+                            v-on="on">
+                            <v-row no-gutters class="pa-1">
+                                <v-col cols="12">
+                                    <template>
+                                        <v-btn small text class="ma-0 font-weight-medium font-custom control-label"
+                                            v-bind="attrs" v-on="on">
+                                            <div>{{ key + 1 }}</div>
+                                            <v-icon small color="primary">mdi-clock-time-three-outline</v-icon>
+                                            {{ `${item.HoraInicio} - ${item.HoraFin}` }}
+                                        </v-btn>
+                                    </template>
+                                </v-col>
+                                <v-col cols="12">
+                                    <span v-if="item.IdCita">
+                                        <span>{{ item.ApellidosNombres }}</span>
+                                    </span>
+                                    <span v-else>.</span>
+                                </v-col>
+                                <v-col cols="12">
+                                    <span v-if="item.IdCita">
+                                        <span class="mr-3">H: {{ item.NroHistoria }}</span>
+                                        <span class="mr-3">C: {{ item.IdCuenta }}</span>
+                                        <span> {{ item.TipoFinanciamiento }}</span>
+                                    </span>
+                                    <span v-else>.</span>
+                                </v-col>
+                            </v-row>
+                        </v-card>
+                        <v-divider class="ma-0" :key="`line-${key}`" color="#E0E0E0"></v-divider>
+                    </template>
+                    <v-list dense class="py-0">
+                        <v-list-item @click="clickCrud('create', item)"
+                            v-if="item.IdCita == null && $can('AdmisionCE', 'A')">
+                            <v-list-item-title>
+                                Nuevo
+                            </v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="clickCrud('show', item)"
+                            v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')">
+                            <v-list-item-title>
+                                Ver
+                            </v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="clickCrud('edit', item)"
+                            v-if="isNotNull(item.IdCita) && false && $can('AdmisionCE', 'M')">
+                            <v-list-item-title>
+                                Editar
+                            </v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="clickCrud('delete', item)"
+                            v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E')">
+                            <v-list-item-title>
+                                Eliminar
+                            </v-list-item-title>
+                        </v-list-item>
+                    </v-list>
+                </v-menu>
             </template>
         </v-card-text>
 
