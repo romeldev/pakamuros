@@ -99,6 +99,7 @@ export default {
         'form.IdServicio': {
             handler: function (val, oldVal) {
                 this.IdProgramacion = null;
+                this.$refs.CitaCupos.clear()
                 if (this.isNotNull(val)) {
                     this.$refs.CitaCupos.clear()
                     // this.getCitas()
@@ -109,6 +110,7 @@ export default {
         'form.IdProgramacion': {
             handler: function (val, oldVal) {
                 this.programacion = null;
+                this.$refs.CitaCupos.clear()
                 if (this.isNotNull(val)) {
                     this.programacion = this.programacionesFiltradas.find((x) => x.IdProgramacion === val)
                     this.handleCita()
