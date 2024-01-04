@@ -91,8 +91,5 @@ Route::prefix('common')->group(function() {
 
     Route::get('/sistema','SistemaController@show');
     Route::put('/sistema/general','SistemaController@updateGeneral');
-
-
-
-
+    Route::put('/sistema/logos','SistemaController@updateLogos');
 });

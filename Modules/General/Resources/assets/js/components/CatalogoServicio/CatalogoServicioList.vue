@@ -185,10 +185,10 @@ export default {
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(item => item.IdProducto == item.IdProducto)
+                const foundIndex = this.items.findIndex(x => x.IdProducto == item.IdProducto)
                 this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(item => item.IdProducto == item.IdProducto)
+                const foundIndex = this.items.findIndex(x => x.IdProducto == item.IdProducto)
                 this.items.splice(foundIndex, 1, item)
             }
         },

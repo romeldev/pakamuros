@@ -2,6 +2,7 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
+use Illuminate\Support\Facades\Storage;
 
 class Sistema extends ModelSIGH {
 
@@ -17,6 +18,7 @@ class Sistema extends ModelSIGH {
         $this->parametros = Parametro::all();
     }
 
+
     public function getValue($key)
     {
         $parts = explode('.', $key);
@@ -28,12 +30,17 @@ class Sistema extends ModelSIGH {
     public function updateValue($key, $value)
     {
         $parts = explode('.', $key);
-        $parametro = Parametro::updateOrCreate([
-            'Tipo' => $parts[0],
-            'Codigo' => $parts[1],
-        ], [
-            'ValorTexto' => $value,
-        ]);
+        $parametro = Parametro::where(['Tipo' => $parts[0], 'Codigo' => $parts[1]])->first();
+        if($parametro==null){
+            $parametro = new Parametro([
+                'IdParametro' => Parametro::orderBy('IdParametro', 'desc')->first()->IdParametro + 1,
+                'Tipo' => $parts[0],
+                'Codigo' => $parts[1],
+            ]);
+        }
+
+        $parametro->ValorTexto = $value;
+        $parametro->save();
 
         // encontrar el index del parametro en la coleccion
         $index = $this->parametros->search(function($item, $key) use ($parametro) {
@@ -66,6 +73,31 @@ class Sistema extends ModelSIGH {
         $this->updateValue('RENIEC.CLAVE', $request->Clave);
     }
 
+    public function saveLogos($request)
+    {
+        if($request->App) {
+            $pathApp = $this->saveImage($request->App, 'app');
+            $this->updateValue('IMAGEN.APP', $pathApp);
+        }
+        if($request->Hospital) {
+            $pathHospital = $this->saveImage($request->Hospital, 'hospital');
+            $this->updateValue('IMAGEN.HOSPITAL', $pathHospital);
+        }
+        if($request->Region) {
+            $pathRegion = $this->saveImage($request->Region, 'region');
+            $this->updateValue('IMAGEN.REGION', $pathRegion);
+        }
+    }
+
+    public function getLogosAttribute()
+    {
+        return (object)[
+            'App' => $this->getImageB64($this->getValue('IMAGEN.APP')),
+            'Hospital' => $this->getImageB64($this->getValue('IMAGEN.HOSPITAL')),
+            'Region' => $this->getImageB64($this->getValue('IMAGEN.REGION')),
+        ];
+    }
+
     public function getGeneralAttribute()
     {
         return (object)[
@@ -85,5 +117,33 @@ class Sistema extends ModelSIGH {
             'Usuario' => $this->getValue('RENIEC.USUARIO'),
             'Clave' => $this->getValue('RENIEC.CLAVE'),
         ];
+    }
+
+    public function getImageB64($path)
+    {
+        if( trim($path)!=="" && Storage::disk('public')->exists($path)){
+            $ext = explode('.', $path)[1];
+            $content64 = base64_encode(Storage::disk('public')->get($path));
+            return "data:image/{$ext};base64,{$content64}";
+        }else {
+            return null;
+        }
+    }
+
+    public function saveImage($base64Image, $name)
+    {
+        if(!$name) $name = 'image_' . time();
+
+        $ext = explode('/', mime_content_type($base64Image))[1];
+
+        $content64 = explode(',', $base64Image)[1];
+
+        $filename = "{$name}.{$ext}";
+
+        $path = "logo/{$filename}";
+
+        Storage::disk('public')->put($path, base64_decode($content64));
+
+        return $path;
     }
 }

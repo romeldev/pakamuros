@@ -75,9 +75,6 @@ class TestController extends Controller
             'Consultorio' => $receta->Atencion->ServicioIngreso->Nombre,
             'SisFiliacion' => $receta->Atencion->DatosAdicionales->SisFiliacion->CodigoAsegurado,
             'NroFua' => "",
-
-
-            // 'LOGO_HOSPITAL' => public_path('img/pig.png'),
         ];
 
         // dd($params);

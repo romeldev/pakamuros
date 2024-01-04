@@ -47,6 +47,10 @@ export default {
             this.form.Reniec = data
         },
 
+        updateLogos(data) {
+            this.form.Logos = data
+        },
+
         async getData() {
             try {
                 this.loading = true

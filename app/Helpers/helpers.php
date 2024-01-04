@@ -13,6 +13,7 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Jenssegers\Agent\Agent;
 
 function failedJob($job, $exception)
@@ -388,4 +389,18 @@ function Len($string) {
 function Asc($string)
 {
     return ord($string);
+}
+
+function logoApp()
+{
+    $pathLogoApp = Modules\Common\Models\Parametro::findKey('IMAGEN.APP');
+    $urlLogo = Storage::disk('public')->exists($pathLogoApp)? Storage::disk('public')->url($pathLogoApp): null;
+    return $urlLogo;
+}
+
+function logoHospital()
+{
+    $path = Modules\Common\Models\Parametro::findKey('IMAGEN.HOSPITAL');
+    $urlLogo = Storage::disk('public')->exists($path)? Storage::disk('public')->url($path): null;
+    return $urlLogo;
 }

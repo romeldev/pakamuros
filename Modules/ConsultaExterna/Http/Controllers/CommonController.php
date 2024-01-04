@@ -36,7 +36,6 @@ class CommonController extends Controller
         //dd($records->toArray());
     }
 
-
     public function index(Request $request)
     {
         $func = $request->service;

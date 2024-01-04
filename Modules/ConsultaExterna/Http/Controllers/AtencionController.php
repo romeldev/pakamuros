@@ -285,7 +285,10 @@ class AtencionController extends Controller
         }
 
         $view = view('consultaexterna::reports.atencion.ticket', compact('atencion', 'mensajeTriaje', 'ordenPago', 'usuarioImprime'))->render();
-        // return $view;
+
+        if($request->format=='html') {
+            return $view;
+        }
 
         return TicketGenerator::make($view, 80, 90);
     }

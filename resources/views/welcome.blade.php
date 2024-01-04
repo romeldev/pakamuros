@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
+@php
+    $logoApp = logoApp();
+
+@endphp
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    @if (config('app.env') === 'local')
-        <link rel="shortcut icon" href="/img/pig.png" />
-    @else
-        <link rel="shortcut icon" href="/img/hosp-svg.svg" />
-    @endif
 
     <title>{{ config('app.name', 'Laravel') }}</title>
+
+    @if ($logoApp)
+        <link rel="shortcut icon" href="{{$logoApp}}" />
+    @endif
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,600" rel="stylesheet">
@@ -129,7 +133,6 @@
                 </div>
             </div>
         </div>
-        {{-- <img class="pez_img" src="{{ asset('img/carachama.png') }}" alt="carachama"> --}}
 
     </div>
 </body>

@@ -121,7 +121,6 @@ class BuscarV2Controller extends Controller
             return $query->where('cantidad', $SaldoComparador, 0)->whereHas('almacen', function($query) use($IdFarmacia, $IdFarmacias) {
                 return $query->where([
                     'idTipoLocales' => 'F',
-                    // 'idAlmacen' => $IdFarmacia,
                 ])
                 ->whereIn('idAlmacen', $IdFarmacias)
                 ;

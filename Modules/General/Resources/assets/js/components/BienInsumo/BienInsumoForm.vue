@@ -209,7 +209,18 @@
                             <!-- Precios -->
                             <v-col cols="12">
                                 <v-card outlined>
-                                    <v-card-subtitle class="py-2">PRECIOS</v-card-subtitle>
+                                    <v-card-subtitle class="d-flex py-2">
+                                        PRECIOS
+
+                                        <v-spacer></v-spacer>
+                                        <input type="number"
+                                            placeholder="Precio"
+                                            class="input-cell"
+                                            @keyup.enter="setPrecioUnicio"
+                                            ref="inputPrecioUnico"
+                                            style="width: 90px !important; margin-right: 14px;"
+                                        >
+                                    </v-card-subtitle>
                                     <v-divider class="ma-0"></v-divider>
                                     <v-card-text class="pa-0">
                                         <v-data-table dense
@@ -399,6 +410,16 @@ export default {
     },
 
     methods: {
+        setPrecioUnicio(e) {
+            const value = e.target.value
+            if(value >= 0) {
+                this.form.Precios.forEach(x => {
+                    x.PrecioUnitario = value
+                })
+                this.$refs.inputPrecioUnico.value = ''
+            }
+        },
+        
         async open({action, item=null}) {
             this.form.clear()
             this.form.reset()
@@ -486,9 +507,9 @@ export default {
 
 <style scoped>
     .input-cell {
+        background-color: #E0E0E0 !important;
         width: 100% !important;
         outline: 0 !important;
-
         text-align-last:center !important;
     }
 
