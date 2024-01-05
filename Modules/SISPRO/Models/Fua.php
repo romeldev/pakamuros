@@ -324,6 +324,8 @@ class Fua extends ModelSISPRO {
 
     public function deleteData()
     {
+        $fuaTmp = FuaTmp::add($this->FuaDisa, $this->Lote, $this->Correlativo);
+
         $s = $this->fuaSmis()->delete();
         $p = $this->fuaProcedimientos()->delete();
         $i = $this->fuaInsumos()->delete();
@@ -341,7 +343,11 @@ class Fua extends ModelSISPRO {
 
     public function saveData($request)
     {
-        $fuaGenerator = FuaGenerator::next();
+        //verificar si hay un correlativo temporar para reusar
+        $fuaGenerator = FuaTmp::next();
+        if($fuaGenerator==null){
+            $fuaGenerator = FuaGenerator::next();
+        }
 
         if($this->IdFua==null) {
             $this->IdDigitador = auth()->id();
