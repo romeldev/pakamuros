@@ -8,7 +8,10 @@
             </v-btn>
 
             <v-spacer></v-spacer>
-            <v-btn small color="primary" rounded @click="clickCrud()" class="ml-3">
+            <v-btn small color="primary" rounded class="ml-3"
+                @click="clickCrud()"
+                v-if="$canItem('Fuas', 'Agregar')"
+            >
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn>
@@ -133,7 +136,7 @@
                         </v-list>
                     </v-menu>
 
-                    <v-menu offset-y>
+                    <v-menu offset-y v-if="$canItem('Fuas', 'Consultar') || $canItem('Fuas', 'Modificar') || $canItem('Fuas', 'Eliminar')">
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
                                 v-bind="attrs"
@@ -143,25 +146,25 @@
                             </v-btn>
                         </template>
                         <v-list dense class="py-0">
-                            <v-list-item @click="generaReporte(item)">
+                            <v-list-item @click="generaReporte(item)" v-if="$canItem('Fuas', 'Consultar')">
                                 <v-list-item-title>
                                     <v-icon left>mdi-file</v-icon>
                                     Reporte
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('show', item, index )">
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Fuas', 'Consultar')">
                                 <v-list-item-title>
                                     <v-icon left>mdi-eye</v-icon>
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Fuas', 'Modificar')">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Fuas', 'Eliminar')">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
