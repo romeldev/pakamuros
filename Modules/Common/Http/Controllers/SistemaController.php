@@ -33,7 +33,7 @@ class SistemaController extends Controller
         }
     }
 
-    public function updaterReniec(Request $request)
+    public function updateReniec(Request $request)
     {
         DB::connection('sigh')->beginTransaction();
         try {

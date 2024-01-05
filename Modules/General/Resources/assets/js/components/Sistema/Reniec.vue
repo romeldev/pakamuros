@@ -90,9 +90,9 @@ export default {
         async onSave() {
             try {
                 this.saving = true
-                const {data} = await this.form.put('/common/sistema/general')
+                const {data} = await this.form.put('/common/sistema/reniec')
                 this.$emit('update', data.data)
-                this.$toast('success', 'Datos generales guardados!')
+                this.$toast('success', 'Datos reniec guardados!')
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al guardar los datos')
