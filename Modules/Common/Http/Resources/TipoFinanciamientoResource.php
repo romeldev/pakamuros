@@ -2,8 +2,8 @@
 
 namespace Modules\Common\Http\Resources;
 
-use App\SIGH\Models\Common\TipoFinanciamiento;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 
 class TipoFinanciamientoResource extends JsonResource
 {

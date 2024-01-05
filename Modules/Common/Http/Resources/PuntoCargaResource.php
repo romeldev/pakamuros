@@ -20,8 +20,10 @@ class PuntoCargaResource extends JsonResource
             'TipoPunto'     => $this->TipoPunto,
             'IdUPS'         => $this->IdUPS,
             'idServicio'    => $this->idServicio,
-            'NombreServicio' => $this->NombreServicio,
-            'NombreUps'     => $this->NombreUps
+            'servicio'     => $this->servicioP,
+            'ups'           => $this->ups,
+            /*'NombreServicio' => $this->NombreServicio,
+            'NombreUps'     => $this->NombreUps*/
         ];
     }
 }

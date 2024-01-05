@@ -4,6 +4,8 @@ namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Servicio;
+use Modules\Common\Models\Ups;
+use Modules\Programacion\Models\Consultorio;
 
 class PuntoCarga extends ModelSIGH {
 
@@ -69,6 +71,12 @@ class PuntoCarga extends ModelSIGH {
     public function servicio()
     {
         return $this->belongsTo(Servicio::class, 'idServicio', 'IdServicio');
+    }
+    public function servicioP(){
+        return $this->belongsTo(Consultorio::class, 'idServicio','IdServicio');//->withDefault();
+    }
+    public function ups(){
+        return $this->belongsTo(Ups::class, 'IdUPS','IdUps');//->withDefault();
     }
 
     public function catalogoPaquetes()

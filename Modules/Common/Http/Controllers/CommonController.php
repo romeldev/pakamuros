@@ -22,7 +22,9 @@ use App\Models\Configuracion\FactCatalogoServicios;
 use App\Models\Diagnostico;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Farmacia\FarmTipoConcepto;
+use App\Models\FuenteFinanciamiento;
 use App\Models\Paciente;
+use App\Models\TipoFinanciamiento as ModelsTipoFinanciamiento;
 use App\Models\TipoSexo;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
@@ -30,15 +32,19 @@ use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\FarmAlmacen;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Common\Servicio as CommonServicio;
+use App\SIGH\Models\Common\TipoFinanciador;
 use App\SIGH\Models\Common\TipoFinanciamiento as CommonTipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\PuntoCarga;
+use App\SIGH\Models\Maestra\AreaTramitaSeguro;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\Departamento;
 use App\SIGH\Models\Maestra\DepartamentoHospital;
 use App\SIGH\Models\Maestra\Distrito as MaestraDistrito;
 use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento as MaestraFuenteFinanciamiento;
 use App\SIGH\Models\Maestra\HisColegio;
 use App\SIGH\Models\Maestra\RecetaDosis;
 use App\SIGH\Models\Maestra\RecetaVia;
@@ -84,6 +90,7 @@ use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 use Modules\Common\Models\Ups;
 use Modules\Common\Models\UpsDepartamentoHospital;
 use Modules\Facturacion\Models\CatalogoServicio;
+use Modules\Programacion\Models\Consultorio;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
@@ -192,14 +199,14 @@ class CommonController extends Controller
         return response()->json($meta);
     }
     private function getMetaPuntoCargaForm($request){
-        $meta['servicioOptions']=Servicio::displaySelect();
+        $meta['servicioOptions']=Consultorio::displaySelect();
         $meta['upsOptions']=Ups::displaySelect();
 
         return response()->json($meta);
     }
     private function getMetaTipoFinanciamientoForm($request){
-        $meta['tipoVenta']      = CommonTipoFinanciamiento::TIPOVENTA;
-        $meta['generaPago']     = CommonTipoFinanciamiento::GENERAPAGO;
+        $meta['tipoVenta']      = TipoFinanciamiento::TIPOVENTA;
+        $meta['generaPago']     = TipoFinanciamiento::GENERAPAGO;
         $meta['tipoConcepto']   = FarmTipoConcepto::displaySelect();
         $meta['tipoComprobante']= TipoComprobante::whereIn('IdTipoComprobante',['2','4'])->displaySelect();
         //$meta['tipoComprobante']= TipoComprobante::displaySelect();
@@ -207,11 +214,22 @@ class CommonController extends Controller
         return response()->json($meta);
     }
     private function getMetaTipoFinanciamientoList($request){
-        $meta['tipoVenta']      = CommonTipoFinanciamiento::TIPOVENTA;
-        $meta['generaPago']     = CommonTipoFinanciamiento::GENERAPAGO;
+        $meta['tipoVenta']      = TipoFinanciamiento::TIPOVENTA;
+        $meta['generaPago']     = TipoFinanciamiento::GENERAPAGO;
 
         return response()->json($meta);
     }
+    private function getMetaFuenteFinanciamientoForm($request){
+        $meta['tipoFinanciador']    = TipoFinanciador::displaySelect();
+        $meta['tipoConcepto']       = FarmTipoConcepto::displaySelect();
+        $meta['utilizadoEn']        = MaestraFuenteFinanciamiento::UTILIZADOEN;
+        $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();
+        //$meta['generaPago']         = CommonTipoFinanciamiento::GENERAPAGO;
+
+        return response()->json($meta);
+    }
+
 
 
     private function buscarSubAreasTrabajo(Request $request)

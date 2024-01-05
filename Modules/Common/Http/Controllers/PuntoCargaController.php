@@ -18,9 +18,7 @@ class PuntoCargaController extends Controller
      */
     public function index(Request $request)
     {   
-        $data  = PuntoCarga::leftJoin('Servicios as s', 'FactPuntosCarga.idServicio', '=', 's.IdServicio')
-                                ->leftJoin('Ups as u','FactPuntosCarga.IdUPS','=','u.IdUps')
-                                ->select('FactPuntosCarga.*', 's.Nombre as NombreServicio','u.Denominacion as NombreUps')
+        $data  = PuntoCarga::with(['servicioP:IdServicio,Nombre','ups:IdUps,Denominacion'])
                                 ->when($request->IdPuntoCarga, function($q, $value){
                                     $q->where("IdPuntoCarga", "like", "%{$value}%");
                                 })
@@ -28,10 +26,10 @@ class PuntoCargaController extends Controller
                                     $q->where("Descripcion", "like", "%{$value}%");
                                 })
                                 ->when($request->IdUPS, function($q, $value){
-                                    $q->where("FactPuntosCarga.IdUPS", "=", $value);
+                                    $q->where("IdUPS", "=", $value);
                                 })
                                 ->when($request->idServicio, function($q, $value){
-                                    $q->where("FactPuntosCarga.idServicio", "=", $value);
+                                    $q->where("IdServicio", "=", $value);
                                 })
                                 ->orderBy('IdPuntoCarga')
                                 ->paginate($request->itemsPerPage);

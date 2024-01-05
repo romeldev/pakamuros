@@ -2,8 +2,10 @@
 
 namespace App\SIGH\Models\Maestra;
 
+use App\Models\Farmacia\FarmTipoConcepto;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Tarifa;
+use App\SIGH\Models\Common\TipoFinanciador;
 
 class FuenteFinanciamiento extends ModelSIGH {
 
@@ -12,6 +14,11 @@ class FuenteFinanciamiento extends ModelSIGH {
     protected $primaryKey = 'IdFuenteFinanciamiento';
 
     const SIS = 3;
+    const UTILIZADOEN = [
+        ['value'    => 1,   'text'=>'CONSULTORIO EXTERNOS'],
+        ['value'    => 2,   'text'=> 'Hospitalización/Emergencia'],
+        ['value'    => 3,   'text'=> 'Ambos'],
+    ];
 
     protected $fillable = [
         'Descripcion',
@@ -50,5 +57,17 @@ class FuenteFinanciamiento extends ModelSIGH {
     public function tarifas()
     {
         return $this->hasMany(Tarifa::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
+    }
+
+    public function tipoFinanciador(){
+        return $this->belongsTo(TipoFinanciador::class, 'idTipoFinanciador','idTipoFinanciador');
+    }
+
+    public function tipoConceptoFarmacia(){
+        return $this->belongsTo(FarmTipoConcepto::class, 'idTipoConceptoFarmacia', 'idTipoConcepto');
+    }
+
+    public function areaTramitaSeguros(){
+        return $this->belongsTo(AreaTramitaSeguro::class, 'idAreaTramitaSeguros', 'idAreaTramitaSeguros'); //todas
     }
 }

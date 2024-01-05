@@ -31,4 +31,9 @@ export default [
         name: "common.productoPlan",
         component: require('./views/TipoFinanciamiento.vue').default,
     },
+    {
+        path: "/spa/common/fuente-financiamiento",
+        name: "common.fuenteFinanciamiento",
+        component: require('./views/FuenteFinanciamiento.vue').default,
+    },
 ];
