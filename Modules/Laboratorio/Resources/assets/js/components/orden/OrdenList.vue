@@ -2,7 +2,7 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
-                clearable :crud="$can('Ventas', 'A')" @click:create="$emit('click:crud')">
+                clearable :crud="$can('OrdenesPatologia', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="1">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
@@ -15,6 +15,11 @@
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-select label="AREA" :items="meta['areas']" v-model="form.IdArea" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-select>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-select label="Estados" :items="estados" v-model="form.Estado" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
@@ -161,9 +166,15 @@ export default {
         customViews: [],
         areas: [],
         meta: [],
+        estados: [
+            { text: "Ingresado", value: "Ingresado" },
+            { text: "Procesando", value: "Procesando" },
+            { text: "Completado", value: "Completado" },
+        ],
         form: new Form({
             hc: null,
             ApellidosNombres: null,
+            Estado: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
