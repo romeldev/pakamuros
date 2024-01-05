@@ -283,6 +283,11 @@ class CajaComprobantePago extends ModelSIGH
         return $this->belongsTo(FarmPreVenta::class, 'IdPreventa', 'IdPreventa');
     }
 
+    public function devoluciones()
+    {
+        return $this->hasMany(CajaDevoluciones::class, 'idComprobantePago', 'IdComprobantePago');
+    }
+
     public function getTicket($format = 80, $height = null)
     {
         /*boost the memory limit if it's low */
