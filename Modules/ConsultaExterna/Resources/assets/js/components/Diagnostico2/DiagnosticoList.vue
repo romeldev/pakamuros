@@ -1,74 +1,90 @@
 <template>
-    <v-card outlined>
-        <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{icon}}</v-icon>
-            <b class="mt-1">{{ title }}</b>
-            <v-btn small color="primary" class="ml-3"
-                icon
-                @click="clickCrud('create', null)"
-                v-if="!readonly"
-                title="Nuevo Diagnóstico"
-            >
-                <v-icon>mdi-plus</v-icon>
-            </v-btn>
-            <v-spacer></v-spacer>
-        </v-card-subtitle>
-        <v-divider class="ma-0"></v-divider>
-        <v-card-text class="px-0 py-0">
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                disable-sort
-                disable-filtering
-                disable-pagination
-                hide-default-footer
-                :loading="loading"
-            >
-                <template v-slot:[`item.Codigo`]="{ item }" >
-                    <v-chip x-small class="success" oulined>{{ item.Codigo }}</v-chip>
-                </template>
-                <template v-slot:[`item.IdSubClasificacionDx`]="{ item, index }" >
-                    <select
-                        v-model="item.IdSubClasificacionDx"
-                        :class="{
-                            'input-cell': true,
-                            'input-invalid': form.errors.has(`Detalles.${index}.IdSubClasificacionDx`)
-                        }"
-                        :title="form.errors.get(`Detalles.${index}.IdSubClasificacionDx`) || '' "
-                        :disabled="readonly || updating.includes(item.IdAtencionDiagnostico)"
-                        @change="changeSubClasificacionDx(item)"
-                    >
-                        <option
-                            v-for="(x, key) in SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)"
-                            :key="key"
-                            :value="x.value"
+    <div>
+        <v-card outlined>
+            <v-card-subtitle class="d-flex py-2">
+                <v-icon left>{{icon}}</v-icon>
+                <b class="mt-1">{{ title }}</b>
+                <v-btn small color="primary" class="ml-3"
+                    icon
+                    @click="clickCrud('create', null)"
+                    v-if="!readonly"
+                    title="Nuevo Diagnóstico"
+                >
+                    <v-icon>mdi-plus</v-icon>
+                </v-btn>
+                <v-spacer></v-spacer>
+            </v-card-subtitle>
+            <v-divider class="ma-0"></v-divider>
+            <v-card-text class="px-0 py-0">
+                <v-data-table dense
+                    :headers="headers"
+                    :items="items"
+                    disable-sort
+                    disable-filtering
+                    disable-pagination
+                    hide-default-footer
+                    :loading="loading"
+                >
+                    <template v-slot:[`item.Codigo`]="{ item }" >
+                        <v-chip x-small class="success" oulined>{{ item.Codigo }}</v-chip>
+                    </template>
+                    <template v-slot:[`item.CodigoSis`]="{ item }" >
+                        <v-chip x-small class="info" oulined>{{ item.CodigoSis }}</v-chip>
+                    </template>
+                    <template v-slot:[`item.IdSubClasificacionDx`]="{ item, index }" >
+                        <select
+                            v-model="item.IdSubClasificacionDx"
+                            :class="{
+                                'input-cell': true,
+                                'input-invalid': form.errors.has(`Detalles.${index}.IdSubClasificacionDx`)
+                            }"
+                            :title="form.errors.get(`Detalles.${index}.IdSubClasificacionDx`) || '' "
+                            :disabled="readonly || updating.includes(item.IdAtencionDiagnostico)"
+                            @change="changeSubClasificacionDx(item)"
                         >
-                            {{ x.text }}
-                        </option>
-                    </select>
-                    <v-progress-linear
-                        indeterminate
-                        color="yellow darken-2"
-                        v-if="updating.includes(item.IdAtencionDiagnostico)"
-                    ></v-progress-linear>
-                </template>
-                <template v-slot:[`item.actions`]="{ item }" >
-                    <!-- <v-btn icon small
-                        v-if="!readonly"
-                        @click="clickCrud('edit', item)"
-                    >
-                        <v-icon small>mdi-pencil</v-icon>
-                    </v-btn> -->
-                    <v-btn icon small
-                        v-if="!readonly"
-                        @click="clickCrud('delete', item)"
-                    >
-                        <v-icon small>mdi-delete</v-icon>
-                    </v-btn>
-                </template>
-            </v-data-table>
-        </v-card-text>
-    </v-card>
+                            <option
+                                v-for="(x, key) in SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)"
+                                :key="key"
+                                :value="x.value"
+                            >
+                                {{ x.text }}
+                            </option>
+                        </select>
+                        <v-progress-linear
+                            indeterminate
+                            color="yellow darken-2"
+                            v-if="updating.includes(item.IdAtencionDiagnostico)"
+                        ></v-progress-linear>
+                    </template>
+                    <template v-slot:[`item.actions`]="{ item }" >
+                        <!-- <v-btn icon small
+                            v-if="!readonly"
+                            @click="clickCrud('edit', item)"
+                        >
+                            <v-icon small>mdi-pencil</v-icon>
+                        </v-btn> -->
+                        <v-btn icon small
+                            v-if="!readonly"
+                            @click="clickCrud('delete', item)"
+                        >
+                            <v-icon small>mdi-delete</v-icon>
+                        </v-btn>
+                    </template>
+                </v-data-table>
+
+
+                
+            </v-card-text>
+
+            
+
+        </v-card>
+
+        <v-alert dense outlined type="error" class="mt-5" v-if="diagnosticosSisDuplicados.length">
+            Duplicidad de codigo SIS <strong>({{ diagnosticosSisDuplicados.map(x => x.CodigoSis).join(',')}})</strong>
+
+        </v-alert>
+    </div>
 </template>
 
 <script>
@@ -92,7 +108,8 @@ export default {
             }),
 
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
+                { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
+                { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
                 { text: 'Descripcion', value: 'Diagnostico' },
                 { text: 'Tipo', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
@@ -101,6 +118,23 @@ export default {
             deleting: -1,
 
             updating: [],
+        }
+    },
+
+    computed: {
+        diagnosticosSisDuplicados() {
+            // obtener los diagnosticos que se duplique por CodigoSis del listado de items
+            const duplicados = this.items.filter(x => x.CodigoSis!==null)
+                .filter((x, index, self) => self.findIndex(y => y.CodigoSis==x.CodigoSis) !== index)
+                .map(x => {
+                    return {
+                        CodigoSis: x.CodigoSis,
+                        Diagnostico: x.Diagnostico,
+                    }
+                })
+
+            // retornar solo registros unicos por CodigoSIS
+            return duplicados.filter((x, index, self) => self.findIndex(y => y.CodigoSis==x.CodigoSis) === index)
         }
     },
 

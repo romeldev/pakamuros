@@ -16,12 +16,13 @@
                     <!-- IdDiagnostico -->
                     <v-col cols="12">
                         <SelectDx
-                            v-model="form.IdDiagnostico"
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
                             ref="SelectDx"
                             :readonly="readonly"
                             :IdFuenteFinanciamiento="IdFuenteFinanciamiento"
+                            @change="changeDiagnostico"
+                            return-object
                         />
                     </v-col>
 
@@ -47,6 +48,15 @@
                                     v-html="error"
                                 ></li>
                             </ul>
+                        </v-alert>
+                    </v-col>
+
+                    <v-col cols="12" v-if="_diagnosticosRelacionados.length">
+                        <v-alert outlined type="warning" prominent border="left">
+
+                            Ya existe diagnosticos asociados ({{ _diagnosticosRelacionados.map(x => x.Codigo).join(',') }})  al diagnostico ingresado. Verifique y elija solo uno de los diagnósticos. <br>
+                            <span class="font-italic">Regla: Duplicidad de codigo SIS</span>
+                            <!-- {{  _diagnosticosRelacionados }} -->
                         </v-alert>
                     </v-col>
                 </v-row>
@@ -86,6 +96,7 @@ export default {
         IdClasificacionDx: { type: Number },
         IdFuenteFinanciamiento: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
+        items: { type: Array, default: () => [] },
     },
 
     components: {
@@ -113,7 +124,10 @@ export default {
                 GrupoHis: 0,
                 SubGrupoHis: 0,
                 IdOrdenDx: null, // siempre null
+                CodigoSis: null,
             }),
+
+            CodigoSis: null,
 
             action: 'create',
 
@@ -140,16 +154,35 @@ export default {
                 }
             }
             return messages
+        },
+
+        _diagnosticosRelacionados() {
+            const diagnosticos = this.items.filter(x => x.IdDiagnostico!=this.form.IdDiagnostico && x.CodigoSis && (x.CodigoSis == this.form.CodigoSis) )
+            return diagnosticos;
         }
     },
 
     methods: {
+
+        changeDiagnostico(data) {
+            if(data) {
+                this.form.IdDiagnostico = data.IdDiagnostico
+                this.form.CodigoSis = data.CodigoSis
+            }else {
+                this.form.IdDiagnostico = null
+                this.form.CodigoSis = null
+            }
+        },
 
         open({action='create', item=null}){
             this.form.clear()
             this.form.reset()
             this.action = action
             this.dialog = true
+
+            this.$nextTick(() => {
+                this.$refs.SelectDx.reset()
+            })
 
             if(action!='create'){
                 this.form.fill(item)

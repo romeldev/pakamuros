@@ -3,15 +3,20 @@
         <v-col cols="12" sm="6">
             <General :data-form="form.General" @update="updateGeneral"/>
         </v-col>
+        <v-col cols="12" sm="6">
+            <Logos :data-form="form.Logos" @update="updateLogos"/>
+        </v-col>
         <v-col cols="12" sm="3">
             <Reniec :data-form="form.Reniec" @update="updateReniec"/>
         </v-col>
         <v-col cols="12" sm="3">
             <ConsultaSis :data-form="form.ConsultaSis" @update="updateConsultaSis"/>
         </v-col>
+
         <v-col cols="12" sm="6">
-            <Logos :data-form="form.Logos" @update="updateLogos"/>
+            <Facturacion :data-form="form.Facturacion" @update="updateFacturacion"/>
         </v-col>
+        
     </v-row>
 </template>
 
@@ -20,6 +25,7 @@ import General from '../components/Sistema/General.vue'
 import Reniec from '../components/Sistema/Reniec.vue'
 import ConsultaSis from '../components/Sistema/ConsultaSis.vue'
 import Logos from '../components/Sistema/Logos.vue'
+import Facturacion from '../components/Sistema/Facturacion.vue'
 
 export default {
     components: {
@@ -27,6 +33,7 @@ export default {
         Reniec,
         Logos,
         ConsultaSis,
+        Facturacion,
     },
 
     data() {
@@ -35,7 +42,8 @@ export default {
                 General: {},
                 Reniec: {},
                 Logos: {},
-                ConsultaSis: {}
+                ConsultaSis: {},
+                Facturacion: {},
             })
         }
     },
@@ -59,6 +67,10 @@ export default {
 
         updateConsultaSis(data) {
             this.form.ConsultaSis = data
+        },
+
+        updateFacturacion(data) {
+            this.form.Facturacion = data
         },
 
         async getData() {

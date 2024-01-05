@@ -96,6 +96,12 @@ class Sistema extends ModelSIGH {
         $this->updateValue('CONSULTA_SIS.CLAVE', $request->Clave);
     }
 
+    public function saveFacturacion($request)
+    {
+        $this->updateValue('FACTURACION.URL', $request->Url);
+        $this->updateValue('FACTURACION.TOKEN', $request->Token);
+    }
+
     public function getLogosAttribute()
     {
         return (object)[
@@ -132,6 +138,14 @@ class Sistema extends ModelSIGH {
             'Dni' => $this->getValue('CONSULTA_SIS.DNI'),
             'Usuario' => $this->getValue('CONSULTA_SIS.USUARIO'),
             'Clave' => $this->getValue('CONSULTA_SIS.CLAVE'),
+        ];
+    }
+    
+    public function getFacturacionAttribute()
+    {
+        return (object)[
+            'Url' => $this->getValue('FACTURACION.URL'),
+            'Token' => $this->getValue('FACTURACION.TOKEN'),
         ];
     }
 
