@@ -15,7 +15,10 @@
         <v-col cols="12" sm="6">
             <Facturacion :data-form="form.Facturacion" @update="updateFacturacion"/>
         </v-col>
-        <v-col cols="12">
+        <v-col cols="12" sm="6">
+            <Fua :data-form="form.Fua" @update="updateFua"/>
+        </v-col>
+        <v-col cols="12" sm="6">
             <Parametros />
         </v-col>
     </v-row>
@@ -28,6 +31,7 @@ import ConsultaSis from '../components/Sistema/ConsultaSis.vue'
 import Logos from '../components/Sistema/Logos.vue'
 import Facturacion from '../components/Sistema/Facturacion.vue'
 import Parametros from '../components/Sistema/Parametros.vue'
+import Fua from '../components/Sistema/Fua.vue'
 
 export default {
     components: {
@@ -37,6 +41,7 @@ export default {
         ConsultaSis,
         Facturacion,
         Parametros,
+        Fua,
     },
 
     data() {
@@ -47,6 +52,7 @@ export default {
                 Logos: {},
                 ConsultaSis: {},
                 Facturacion: {},
+                Fua: {},
             })
         }
     },
@@ -74,6 +80,10 @@ export default {
 
         updateFacturacion(data) {
             this.form.Facturacion = data
+        },
+
+        updateFua(data) {
+            this.form.Fua = data
         },
 
         async getData() {

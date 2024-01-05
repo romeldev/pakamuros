@@ -93,6 +93,20 @@ class SistemaController extends Controller
         }
     }
 
+    public function updateFua(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveFua($request);
+            // return response()->json(['data' => $sistema->Fua]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->Fua]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
 
     public function parametros()
     {

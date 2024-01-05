@@ -103,6 +103,15 @@ class Sistema extends ModelSIGH {
         $this->updateValue('FACTURACION.TOKEN', $request->Token);
     }
 
+    public function saveFua($request)
+    {
+        $this->updateValue('FUA.WEBSERVICE', $request->Webservice);
+        $this->updateValue('FUA.CANAL', $request->Canal);
+        $this->updateValue('FUA.USUARIO', $request->Usuario);
+        $this->updateValue('FUA.AUTORIZACION', $request->Autorizacion);
+        $this->updateValue('FUA.PASSWORD_ZIP', $request->PasswordZip);
+    }
+
     public function getLogosAttribute()
     {
         return (object)[
@@ -147,6 +156,17 @@ class Sistema extends ModelSIGH {
         return (object)[
             'Url' => $this->getValue('FACTURACION.URL'),
             'Token' => $this->getValue('FACTURACION.TOKEN'),
+        ];
+    }
+
+    public function getFuaAttribute()
+    {
+        return (object)[
+            'Webservice' => $this->getValue('FUA.WEBSERVICE'),
+            'Canal' => $this->getValue('FUA.CANAL'),
+            'Usuario' => $this->getValue('FUA.USUARIO'),
+            'Autorizacion' => $this->getValue('FUA.AUTORIZACION'),
+            'PasswordZip' => $this->getValue('FUA.PASSWORD_ZIP'),
         ];
     }
 
