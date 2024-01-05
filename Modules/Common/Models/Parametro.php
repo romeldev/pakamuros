@@ -20,11 +20,13 @@ class Parametro extends ModelSIGH {
         'ValorFloat',
         'Descripcion',
         'Grupo',
+        'Manual',
     ];
 
     protected $casts  = [
         'ValorInt' => 'integer',
         'ValorFloat' => 'float',
+        'Manual' => 'boolean',
     ];
 
     public static function findKey($key)
@@ -32,6 +34,26 @@ class Parametro extends ModelSIGH {
         $parts = explode('.', $key);
         $param = Parametro::where('Tipo', $parts[0])->where('Codigo', $parts[1])->first();
         return $param? $param->ValorTexto: null;
+    }
+
+    public function getClaveAttribute()
+    {
+        return $this->Tipo . '.' . $this->Codigo;
+    }
+
+    public function setClaveAttribute($value)
+    {
+        dd('set', $value);
+    }
+
+    public function getValorAttribute()
+    {
+        return $this->ValorTexto;
+    }
+
+    public function setValorAttribute($value)
+    {
+        $this->attributes['ValorTexto'] = $value;
     }
 
     public function saveData($request)

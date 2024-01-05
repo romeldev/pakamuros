@@ -12,11 +12,12 @@
         <v-col cols="12" sm="3">
             <ConsultaSis :data-form="form.ConsultaSis" @update="updateConsultaSis"/>
         </v-col>
-
         <v-col cols="12" sm="6">
             <Facturacion :data-form="form.Facturacion" @update="updateFacturacion"/>
         </v-col>
-        
+        <v-col cols="12">
+            <Parametros />
+        </v-col>
     </v-row>
 </template>
 
@@ -26,6 +27,7 @@ import Reniec from '../components/Sistema/Reniec.vue'
 import ConsultaSis from '../components/Sistema/ConsultaSis.vue'
 import Logos from '../components/Sistema/Logos.vue'
 import Facturacion from '../components/Sistema/Facturacion.vue'
+import Parametros from '../components/Sistema/Parametros.vue'
 
 export default {
     components: {
@@ -34,6 +36,7 @@ export default {
         Logos,
         ConsultaSis,
         Facturacion,
+        Parametros,
     },
 
     data() {

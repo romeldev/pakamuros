@@ -26,6 +26,9 @@ class CatalogoBienInsumoController extends Controller
                     $q->where('IdTipoFinanciamiento', $value);
                 });
             })
+            ->when($request->TieneFinanciamiento==='1', function($q){
+                $q->has('Precios');
+            })
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage?? 10);
 

@@ -82,7 +82,6 @@
 
         <v-alert dense outlined type="error" class="mt-5" v-if="diagnosticosSisDuplicados.length">
             Duplicidad de codigo SIS <strong>({{ diagnosticosSisDuplicados.map(x => x.CodigoSis).join(',')}})</strong>
-
         </v-alert>
     </div>
 </template>

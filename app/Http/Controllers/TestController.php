@@ -46,11 +46,7 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // $admisionCe = Admision::find(641091); // particular
-        $admisionCe = Admision::find(641119); // sis
-        $deleted = $admisionCe->deleteAdmision();
-        dd('deleted', $deleted);
-        dd($admisionCe->toArray());
+        dd( param('RECETA.SIN_STOCK'));
     }
 
     public function testRecetaJasper(Request $request)

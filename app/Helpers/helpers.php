@@ -391,6 +391,11 @@ function Asc($string)
     return ord($string);
 }
 
+function param($key)
+{
+    return Modules\Common\Models\Parametro::findKey($key);
+}
+
 function logoApp()
 {
     $pathLogoApp = Modules\Common\Models\Parametro::findKey('IMAGEN.APP');

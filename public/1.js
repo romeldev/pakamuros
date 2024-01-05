@@ -4032,7 +4032,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../../node_
 
 
 // module
-exports.push([module.i, "\ntd[data-v-3ed126ac] {\n    color: black;\n    font-family: Helvetica, Arial, sans-serif;\n}\n.custom-switch[data-v-3ed126ac] .v-input--selection-controls__ripple {\n    margin: 0px !important;\n}\n.custom-switch[data-v-3ed126ac] .v-label {\n    margin: 0px !important;\n}\n", ""]);
+exports.push([module.i, "\ntd[data-v-3ed126ac] {\r\n    color: black;\r\n    font-family: Helvetica, Arial, sans-serif;\n}\n.custom-switch[data-v-3ed126ac] .v-input--selection-controls__ripple {\r\n    margin: 0px !important;\n}\n.custom-switch[data-v-3ed126ac] .v-label {\r\n    margin: 0px !important;\n}\r\n", ""]);
 
 // exports
 

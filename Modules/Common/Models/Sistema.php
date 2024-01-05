@@ -40,6 +40,7 @@ class Sistema extends ModelSIGH {
         }
 
         $parametro->ValorTexto = $value;
+        $parametro->Manual = false;
         $parametro->save();
 
         // encontrar el index del parametro en la coleccion

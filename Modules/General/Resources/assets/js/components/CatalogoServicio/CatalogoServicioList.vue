@@ -24,7 +24,7 @@
                         placeholder="Plan"
                         v-model="form.IdTipoFinanciamiento"
                         hide-details
-                        @keyup.enter="getData()"
+                        @change="getData()"
                     ></v-select>
                 </v-col>
                 <v-col cols="12" sm="4">
@@ -46,11 +46,21 @@
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="4">
+                    <v-checkbox dense
+                        label="Tiene Financiamiento"
+                        true-value="1"
+                        false-value="0"
+                        v-model="form.TieneFinanciamiento"
+                        hide-details
+                        @change="getData()"
+                    ></v-checkbox>
+                </v-col>
+                <v-col cols="12" sm="4">
                     <v-btn class="primary" @click="getData()">Buscar</v-btn>
                 </v-col>
             </v-row>
             <v-data-table dense
-                :headers="headers"
+                :headers="_headers"
                 :items="items"
                 disable-filtering
                 disable-pagination
@@ -58,8 +68,11 @@
                 hide-default-footer
                 :loading="loading"
             >
-                <template v-slot:[`item.FechaInicioVigencia`]="{ item }" >
-                    {{ item.FechaInicioVigencia? $moment(item.FechaInicioVigencia).format('DD/MM/YYYY'): null }}
+                <template v-slot:[`item.Financiamiento`]="{ item }" >
+                    {{ item.Precios.length? 'SI': 'NO' }}
+                </template>
+                <template v-slot:[`item.Precio`]="{ item }" >
+                    {{ item.Precios.find(x => x.IdTipoFinanciamiento==form.IdTipoFinanciamiento)?.PrecioUnitario || '' }}
                 </template>
                 <template v-slot:[`item.EsActivo`]="{ item }" >
                     <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
@@ -125,14 +138,16 @@ export default {
                 { text: 'Codigo', value: 'Codigo' },
                 { text: 'Nombre', value: 'Nombre' },
                 { text: 'Sub.Grupo', value: 'SubGrupo' },
+                { text: 'Financiamiento', value: 'Financiamiento', align: 'center' },
+                { text: 'Precio', value: 'Precio', align: 'right' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
-
 
             form: new Form({
                 Descripcion: null,
                 Codigo: null,
                 IdTipoFinanciamiento: null,
+                TieneFinanciamiento: null,
             }),
 
             items: [],
@@ -155,6 +170,16 @@ export default {
 
     mounted() {
         this.getData()
+    },
+
+    computed: {
+        _headers() {
+            if(this.form.IdTipoFinanciamiento){
+                return this.headers 
+            } else {
+                return this.headers.filter(x => x.value != 'Precio')
+            }
+        }
     },
 
     methods: {
