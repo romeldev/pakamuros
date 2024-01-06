@@ -109,18 +109,18 @@ class ProgramacionMedicaController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(ProgramacionMedicaUpdateRequest $request, ProgramacionMedica $programacion)
+    public function update(ProgramacionMedicaUpdateRequest $request, ProgramacionMedica $programacionMedica)
     {
         DB::connection('sigh')->beginTransaction();
         try {  
                 $fechas = $request->Fechas;               
                 $fecha = $fechas[0];
-                $programacion->saveData($request, $fecha);                
+                $programacionMedica->saveData($request, $fecha);                
 
                 // return new TurnoResource($turno);
                 // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
                 DB::connection('sigh')->commit();
-                return new ProgramacionMedicaResource($programacion);                
+                return new ProgramacionMedicaResource($programacionMedica);                
             // Validar que el servicio no esté ocupado en la fecha y hora proporcionadas            
 
         } catch (\Exception $e) {

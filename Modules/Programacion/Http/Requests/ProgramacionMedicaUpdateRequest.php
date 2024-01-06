@@ -29,7 +29,7 @@ class ProgramacionMedicaUpdateRequest extends FormRequest
         $this->programacionMedica= $this->route('programacionMedica'); 
 
         $rules = [
-            'IdProgramacion' => 'nullable|integer',
+            'IdProgramacion' => 'required|integer',
             // 'IdMedico' => 'required|exists:Medicos,IdMedico',
             // 'IdDepartamento'=> 'required|exists:DepartamentosHospital,IdDepartamento',
             // 'IdPeriodoProgramacion'=> 'required|exists:PeriodoProgramacion,IdPeriodoProgramacion',
@@ -53,7 +53,7 @@ class ProgramacionMedicaUpdateRequest extends FormRequest
             'FechaReg'=>'required|date',
             'TiempoPromedioAtencion'=> 'required|integer',
             'HoraFinProgramacion'=> 'required',
-            'Fechas' => 'required|array|min:1',
+            'Fechas' => 'required|array|max:1',
             'Fechas.*' => 'date|date_format:Y-m-d|after_or_equal:today'
         ];
 
