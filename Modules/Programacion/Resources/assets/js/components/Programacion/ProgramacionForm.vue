@@ -21,12 +21,15 @@
           <v-col class="d-flex" cols="12" md="12">
             <v-autocomplete
               :loading="loadingMeta"
-              :items="meta.medicoOptions"
+              :items="_medicoOptions"
               label="Profesional de la Salud"
               hide-details="auto"
               v-model="form.IdMedico"
               dense
               outlined
+              clearable
+              :error="form.errors.has('IdMedico')"
+              :error-messages="form.errors.get('IdMedico')"
             >
             </v-autocomplete>
           </v-col>
@@ -41,6 +44,9 @@
               v-model="form.IdTurno"            
               dense
               outlined
+              clearable
+              :error="form.errors.has('IdTurno')"
+              :error-messages="form.errors.get('IdTurno')"
               @change="AsignaHoras()"
             >
             </v-autocomplete>
@@ -54,25 +60,32 @@
               v-model="form.IdServicio"
               dense
               outlined
+              clearable
+              :error="form.errors.has('IdServicio')"
+              :error-messages="form.errors.get('IdServicio')"
+              @change="AsignaTiempoPromedio"
             >
             </v-select>
           </v-col>
         </v-row>
-        <v-row>
+        <v-row>        
           <v-col cols="6" md="6">
             <v-row>
               <v-col cols="12" sm="12">
-                <v-date-picker v-model="dates" multiple></v-date-picker>
+                <v-date-picker 
+                    v-model="dates"  
+                    :readonly="isReadonly"
+                    multiple>               
+              </v-date-picker>
               </v-col>
             </v-row>
-          </v-col>
+          </v-col>       
           <v-col cols="6" md="6">
             <v-row>
               <v-col cols="12" md="12">
                 <v-text-field
                   dense
-                  outlined
-                  readonly
+                  outlined                 
                   type="text"
                   :label="'Hora Inicio'"
                   v-model="form.HoraInicio"
@@ -84,7 +97,7 @@
               <v-col class="d-flex" cols="12" md="12">
                 <v-text-field
                   dense
-                  readonly
+                 
                   outlined
                   type="text"
                   :label="'Hora Fin'"
@@ -158,6 +171,8 @@ export default {
         IdEstadoRegistroProgramacion: null,                
         IdUps: null,
         IdTipoServicio:null,
+
+        Fechas:[],
       }),
       meta: {
         medicoOptions: [],
@@ -166,6 +181,7 @@ export default {
       },
       loadingMeta: false,
       loadedMeta: false,
+      isReadonly: false,
       action: null,
       apiTurnos: "/programacion/turnos",
       apiServicios: "/programacion/servicios",
@@ -177,6 +193,11 @@ export default {
     };
   },
   computed:{
+    
+    _medicoOptions(){      
+      
+      return this.meta.medicoOptions.filter(x=>x.IdEspecialidad==this.form.IdEspecialidad);
+    },
      _turnoOptions(){     
           return this.meta.turnoOptions;
      },
@@ -187,16 +208,21 @@ export default {
 
   methods: {
     async open({ action = "create", item=null  }) {
+      this.dates=[];
+      this.isReadonly=false;          
       this.form.clear();
       this.form.reset();
       this.dialog = true;
       this.action = action;       
       if (!this.loadedMeta) this.getMeta();
-      const itemTemp = JSON.parse(JSON.stringify(item));
+      const itemTemp = JSON.parse(JSON.stringify(item));      
       this.form.fill(itemTemp);   
       this.dates[0]=this.form.Fecha;  
       this.getDataTurnos();
       this.getDataServicios();
+      if(action!="create"){
+        this.isReadonly=true;        
+      }
     },
 
     close() {
@@ -210,14 +236,22 @@ export default {
     async onSubmit() {
 
       let fechaActual=this.$moment().format('YYYY-MM-DD');
-      fechaActual=this.$moment(fechaActual,'YYYY-MM-DD');
-    
-        let fechaEvento=this.$moment(this.dates[0], 'YYYY-MM-DD');
+      this.form.FechaReg=fechaActual;
+      fechaActual=this.$moment(fechaActual,'YYYY-MM-DD');     
+      let fechaEvento=this.$moment(this.dates[0], 'YYYY-MM-DD');
+      
         if(fechaEvento.isSameOrAfter(fechaActual)){  
-          this.form.Fecha=this.dates[0];
+          //this.form.Fecha=this.dates[0];
+          this.form.Fechas=this.dates;
           //this.form.Fecha=this.dates;
           this.form.HoraFinProgramacion=this.form.HoraFin;
-          this.form.IdTipoProgramacion=1;  
+          this.form.IdTipoProgramacion=1;            
+          switch(this.form.IdUps)
+          {
+            case 3: this.form.IdTipoServicio=1;break;
+            case 21: this.form.IdTipoServicio=2;break;
+            case 22: this.form.IdTipoServicio=3;break;
+          }
           
           try {
             this.saving = true;
@@ -258,12 +292,16 @@ export default {
                 index: this.index,
               });
             }
-
-
             this.closeForm();
           } catch (error) {
-            if (error.response && error.response.status != 422) {
-              this.$toast("error", error.message);
+            if (error.response) {
+                switch (error.response.status){
+                  case 422:
+                    const firstErrorKey = Object.keys(error.response.data.errors)[0];
+                    const errorMessage = error.response.data.errors[firstErrorKey][0];            
+                    this.$toast("error", errorMessage);break;
+                  default: this.$toast("error", error.message);break;
+                }
             }
           } finally {
             this.saving = false;
@@ -293,7 +331,14 @@ export default {
         this.form.HoraFin = null;
       }
     },
-   
+    AsignaTiempoPromedio(){
+      const consultorioSeleccionado=this.servicios.find((consultorio)=>consultorio.IdServicio=this.form.IdServicio);
+      if(consultorioSeleccionado){
+        this.form.TiempoPromedioAtencion=consultorioSeleccionado.TiempoPromedioAtencion;
+      }else{
+        this.form.TiempoPromedioAtencion=null;
+      }
+    },
 
     closeForm() {
       this.form.clear();

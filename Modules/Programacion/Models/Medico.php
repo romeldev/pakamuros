@@ -3,6 +3,7 @@
 namespace Modules\Programacion\Models;
 use App\Models\ModelSIGH;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\MedicoEspecialidad;
 
 class Medico extends ModelSIGH
 {
@@ -29,6 +30,7 @@ class Medico extends ModelSIGH
             return [
                 'value' => $item->IdMedico,
                 'text'  => $item->DatoMedico,
+                'IdEspecialidad'=>$item->IdEspecialidad,
             ];
         });
     }
@@ -37,8 +39,18 @@ class Medico extends ModelSIGH
     {
         return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
     }
+
+    public function MedicoEspecialidad()
+    {     
+        return $this->belongsTo(MedicoEspecialidad::class, 'IdMedico')->withDefault();
+    }
+
     public function getDatoMedicoAttribute()
     {
         return $this->Empleado->ApellidosNombres;
+    }
+
+    public function getIdEspecialidadAttribute(){
+        return $this->MedicoEspecialidad->IdEspecialidad;
     }
 }
