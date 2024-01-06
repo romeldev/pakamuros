@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Programacion\Http\Requests\ProgramacionMedicaRequest;
+use Modules\Programacion\Http\Requests\ProgramacionMedicaUpdateRequest;
 use Modules\Programacion\Http\Resources\ProgramacionMedicaResource;
 use Modules\Programacion\Models\ProgramacionMedica;
 
@@ -60,16 +61,9 @@ class ProgramacionMedicaController extends Controller
 
 
     public function store(ProgramacionMedicaRequest $request)
-    {
-
+    {        
         DB::connection('sigh')->beginTransaction();
-        try {
-
-            // Validar que el servicio no esté ocupado en la fecha y hora proporcionadas
-            // if  (!$this->consultorioOcupado($request->Fecha, $request->HoraInicio, $request->HoraFin, $request->IdServicio))
-            //      {
-            //         if(!$this->medicoOcupado($request->Fecha, $request->HoraInicio, $request->HoraFin, $request->IdMedico)){
-       
+        try {       
             $fechas = $request->Fechas;
             $count = count($fechas);
             for ($i=0; $i<$count;$i++) {
@@ -80,14 +74,6 @@ class ProgramacionMedicaController extends Controller
             // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");
             DB::connection('sigh')->commit();
             return new ProgramacionMedicaResource($programacion);
-            //     }
-            //     else{
-            //         return response()->json(['data' => 'Medico Ocupado']);
-            //     }
-
-            //  }  else{
-            //     return response()->json(['data' => 'Consultorio Ocupado']);
-            //  }
 
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
@@ -123,24 +109,18 @@ class ProgramacionMedicaController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(Request $request, ProgramacionMedica $programacionMedica)
+    public function update(ProgramacionMedicaUpdateRequest $request, ProgramacionMedica $programacion)
     {
         DB::connection('sigh')->beginTransaction();
-        try {
+        try {  
+                $fechas = $request->Fechas;               
+                $fecha = $fechas[0];
+                $programacion->saveData($request, $fecha);                
 
-            if (!$this->consultorioOcupado($request->Fecha, $request->HoraInicio, $request->HoraFin, $request->IdServicio)) {
-                if (!$this->medicoOcupado($request->Fecha, $request->HoraInicio, $request->HoraFin, $request->IdMedico)) {
-                    $programacionMedica->saveData($request, $request->Fecha);
-                    // return new TurnoResource($turno);
-                    // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
-                    DB::connection('sigh')->commit();
-                    return new ProgramacionMedicaResource($programacionMedica);
-                } else {
-                    return response()->json(['data' => 'Medico Ocupado']);
-                }
-            } else {
-                return response()->json(['data' => 'Consultorio Ocupado']);
-            }
+                // return new TurnoResource($turno);
+                // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+                DB::connection('sigh')->commit();
+                return new ProgramacionMedicaResource($programacion);                
             // Validar que el servicio no esté ocupado en la fecha y hora proporcionadas            
 
         } catch (\Exception $e) {

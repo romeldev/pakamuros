@@ -73,7 +73,8 @@
             <v-row>
               <v-col cols="12" sm="12">
                 <v-date-picker 
-                    v-model="this.dates"                    
+                    v-model="dates"  
+                    :readonly="isReadonly"
                     multiple>               
               </v-date-picker>
               </v-col>

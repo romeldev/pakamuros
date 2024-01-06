@@ -167,6 +167,10 @@ export default {
             if (action == 'create') {
           this.items.push(item);
           }
+          if (action == 'create') {
+              this.getData();
+          }
+
           if (action == 'edit') {
             const index = this.items.findIndex(x => x.IdProgramacion == item.IdProgramacion);
             this.items.splice(index, 1, item);

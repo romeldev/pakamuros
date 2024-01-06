@@ -1,13 +1,16 @@
 <?php
 
-namespace Modules\ConsultaExterna\Http\Requests;
+namespace Modules\Programacion\Http\Requests;
 
+use Modules\Programacion\Models\ProgramacionMedica;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Programacion\Models\Consultorio;
+use Modules\Programacion\Models\Medico;
 
-class ProgramacionMedicaRequest extends FormRequest
+class ProgramacionMedicaUpdateRequest extends FormRequest
 {
-    public $admision;
+    public $programacionMedica;
     /**
      * Determina si el usuario tiene autorización
      * @return bool
@@ -23,52 +26,133 @@ class ProgramacionMedicaRequest extends FormRequest
      */
     public function rules()
     {
-        $this->admision = $this->route('admision');
+        $this->programacionMedica= $this->route('programacionMedica'); 
 
         $rules = [
-            'IdProgramacion' => 'required',
-            'IdMedico' => 'required|exists:medicos,IdMedico',
-            // IdDepartamento: null,
+            'IdProgramacion' => 'nullable|integer',
+            // 'IdMedico' => 'required|exists:Medicos,IdMedico',
+            // 'IdDepartamento'=> 'required|exists:DepartamentosHospital,IdDepartamento',
+            // 'IdPeriodoProgramacion'=> 'required|exists:PeriodoProgramacion,IdPeriodoProgramacion',
+            // 'IdEspecialidad'=> 'required|exists:Especialidades,IdEspecialidad',
+            // 'IdServicio'=> 'required|exists:Servicios,IdServicio',
+            // 'IdTipoServicio'=>'required|exists:TiposServicio,IdTipoServicio',
+            // 'IdTurno'=> 'required|exists:Turnos,IdTurno',
+            // 'IdTipoProgramacion'=>'',
+            'IdMedico' => 'required',
+            'IdDepartamento'=> 'required',
+            'IdPeriodoProgramacion'=> 'required',
+            'IdEspecialidad'=> 'required',
+            'IdServicio'=> 'required',
+            'IdTipoServicio'=>'required',
+            'IdTurno'=> 'required',
+            'IdTipoProgramacion'=>'',
             // Fecha: null,
-            // HoraInicio: null,
-            // HoraFin: null,    
-            // IdTipoProgramacion:1, 
-            // IdPeriodoProgramacion: null,
-            // Descripcion:null,
-            // IdTurno:null,
-            // IdEspecialidad:null,
-            // FechaReg:null,        
-            // TiempoPromedioAtencion: null,
-            // IdServicio: null,        
-            // HoraFinProgramacion:null,
-            
-            // IdEstadoRegistroProgramacion: null,                
-            // IdUps: null,
-            // IdTipoServicio:null,
-            'Fechas' => 'required|array|max:1',
-            'Fechas.*' => 'date|before_or_equal:now'
+            'HoraInicio'=> 'required',
+            'HoraFin'=> 'required',
+            'Descripcion'=> 'nullable|string',
+            'FechaReg'=>'required|date',
+            'TiempoPromedioAtencion'=> 'required|integer',
+            'HoraFinProgramacion'=> 'required',
+            'Fechas' => 'required|array|min:1',
+            'Fechas.*' => 'date|date_format:Y-m-d|after_or_equal:today'
         ];
 
         return $rules;
     }
 
     public function withValidator($validator)
-    {
-        if( !$validator->fails() ) {
-            $validator->after(function ($validator) {
+      {
+          if( !$validator->fails() ) {
+              $validator->after(function ($validator) {
+                  foreach($this->Fechas as $key => $fecha){
+                     $consultorioProgramado=$this->consultorioProgramado($fecha,$this->HoraInicio,$this->HoraFin,$this->IdServicio,$this->IdProgramacion);                     
+                     $medicoProgramado=$this->medicoProgramado($fecha,$this->HoraInicio,$this->HoraFin,$this->IdMedico,$this->IdProgramacion);                     
+                     if($consultorioProgramado){ 
+                        //dd($programacionExistente);                        
+                        $consultorio=Consultorio::find($consultorioProgramado->IdServicio);                        
+                        $validator->errors()->add("Fechas.{$key}", "El consultorio ".$consultorio->Nombre." ya tiene programación en el dia ".Carbon::parse($fecha)->format('d'));
+                     }                      
+                     if($medicoProgramado){
+                        $medico=Medico::find($medicoProgramado->IdMedico);
+                        $validator->errors()->add("Fechas.{$key}", "El médico ".$medico->DatoMedico." ya tiene programación en el dia ".Carbon::parse($fecha)->format('d'));
+                     }
+                   }
+              });
+          }
+      }
+
+      private function consultorioProgramado($fecha, $horaInicio, $horaFin, $idServcio,$idProgramacion)
+      {  
+        $fechaFormateada = date('Y-m-d', strtotime($fecha)); 
+        $horaInicio= Carbon::parse($horaInicio);
+        $horaFin= Carbon::parse($horaFin);
+        
+        $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
+              ->where('IdServicio', $idServcio)   
+              ->where('IdProgramacion', '<>', $idProgramacion)               
+               ->where(
+                    function ($query) use ($horaInicio, $horaFin) {                       
+                        $query->whereBetween('HoraInicio', [
+                            $horaInicio->copy()->addMinute(1)->format('H:i'),
+                            $horaFin->copy()->addMinute(-1)->format('H:i')
+                        ])
+                         ->orWhereBetween('HoraFin', [                        
+                            $horaInicio->copy()->addMinute(1)->format('H:i'),
+                            $horaFin->copy()->addMinute(-1)->format('H:i')
+                         ])
+                        ;
+                    }
+                )
+                ->orWhereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
+                ->where('IdServicio', $idServcio)               
+                ->where(     
+                     function ($query) use ($horaInicio, $horaFin) {  
+                         $query->where('HoraInicio', $horaInicio->copy()->addMinute(0)->format('H:i'));
+                         $query->where('horaFin', $horaFin->copy()->addMinute(0)->format('H:i'));
+                     }
+                 )
+              ->first();         
+             // ->toSql();
+         return $programacionExistente;
+      }
+
+      private function medicoProgramado($fecha, $horaInicio, $horaFin, $idMedico,$idProgramacion)
+      {  
+        $fechaFormateada = date('Y-m-d', strtotime($fecha)); 
+        $horaInicio= Carbon::parse($horaInicio);
+        $horaFin= Carbon::parse($horaFin);
+        
+        $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
+              ->where('IdMedico', $idMedico) 
+              ->where('IdProgramacion', '<>', $idProgramacion)            
+               ->where(
+                    function ($query) use ($horaInicio, $horaFin) {                       
+                        $query->whereBetween('HoraInicio', [
+                            $horaInicio->copy()->addMinute(1)->format('H:i'),
+                            $horaFin->copy()->addMinute(-1)->format('H:i')
+                        ])
+                         ->orWhereBetween('HoraFin', [                        
+                            $horaInicio->copy()->addMinute(1)->format('H:i'),
+                            $horaFin->copy()->addMinute(-1)->format('H:i')
+                         ])
+                        ;
+                    }
+                ) 
+                ->orWhereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
+                ->where('IdMedico', $idMedico)               
+                ->where(     
+                     function ($query) use ($horaInicio, $horaFin) {  
+                         $query->where('HoraInicio', $horaInicio->copy()->addMinute(0)->format('H:i'));
+                         $query->where('horaFin', $horaFin->copy()->addMinute(0)->format('H:i'));
+                     }
+                 )               
+              ->first();         
+             // ->toSql();
+         return $programacionExistente;
+      }   
 
 
-                foreach($this->Fechas as $key => $fecha){
-                    dd($fecha, $this->IdServicio, $this->IdMedico);
-                    // lgica de validacion por cada fecha
 
-                    $validator->errors()->add("Fechas.{$key}", "Ya existe una progrmacion en la fecha "+$fecha);
-
-                }
-
-            });
-        }
-    }
 
 
 
