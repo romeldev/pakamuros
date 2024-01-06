@@ -61,7 +61,6 @@ class ProgramacionMedica extends ModelSIGH
         return $this->belongsTo(Servicio::class,'IdEspecialidad')->withDefault();
     }
 
-
     public function Ups(){
         return $this->belongsTo(Ups::class,'IdUps')->withDefault();
     }
@@ -71,11 +70,11 @@ class ProgramacionMedica extends ModelSIGH
     }
 
     
-    public function saveData($request){  
+    public function saveData($request, $fecha){  
         
         $this->IdMedico=$request->IdMedico;
         $this->IdDepartamento=$request->IdDepartamento;
-        $this->Fecha=$request->Fecha;        
+        $this->Fecha=$fecha;        
         $this->HoraInicio=$request->HoraInicio;
         $this->HoraFin=$request->HoraFin;        
         $this->IdTipoProgramacion=$request->IdTipoProgramacion;

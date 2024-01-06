@@ -85,7 +85,7 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/servicio','ServicioController');
     Route::apiResource('/servcicioCE','EspecialidadCEController');
     Route::apiResource('/catalogoServicio','CatalogoServicioController');
-    Route::apiResource('/ups','UpsDepartamentoHospitalController');
+    //Route::apiResource('/ups','UpsDepartamentoHospitalController');
     Route::apiResource('/punto-carga', 'PuntoCargaController');
 
 

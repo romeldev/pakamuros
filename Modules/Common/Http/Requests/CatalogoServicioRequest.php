@@ -21,6 +21,7 @@ class CatalogoServicioRequest extends FormRequest
      */
     public function rules()
     {
+
         $id = ($model = $this->route('catalogoServicio'))? $model->IdProducto: 'NULL';
 
         $rules = [
