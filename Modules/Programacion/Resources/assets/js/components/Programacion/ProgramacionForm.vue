@@ -21,7 +21,7 @@
           <v-col class="d-flex" cols="12" md="12">
             <v-autocomplete
               :loading="loadingMeta"
-              :items="meta.medicoOptions"
+              :items="_medicoOptions"
               label="Profesional de la Salud"
               hide-details="auto"
               v-model="form.IdMedico"
@@ -193,6 +193,11 @@ export default {
     };
   },
   computed:{
+    
+    _medicoOptions(){      
+      
+      return this.meta.medicoOptions.filter(x=>x.IdEspecialidad==this.form.IdEspecialidad);
+    },
      _turnoOptions(){     
           return this.meta.turnoOptions;
      },

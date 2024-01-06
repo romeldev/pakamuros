@@ -24,6 +24,7 @@ class MedicosResource extends JsonResource
             'IdEmpleado'=> $this->IdEmpleado,
             //relaciones
             'DatoMedico'=> $this->Empleado->ApellidosNombres, 
+            'IdEspecialidad'=> $this->MedicoEspecialidad->IdEspecialidad,
         ];
     }
 }
