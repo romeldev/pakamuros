@@ -316,6 +316,8 @@ export default {
         this.loading = true;
         const params = {
           ...this.form.data(),
+          page: 1,
+          itemsPerPage: 1000,
         };
         const { data } = await this.form.get(this.apiTurnos, {
           params,
