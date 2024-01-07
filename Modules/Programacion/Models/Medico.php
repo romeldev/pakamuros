@@ -29,8 +29,7 @@ class Medico extends ModelSIGH
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdMedico,
-                'text'  => $item->DatoMedico,
-                'IdEspecialidad'=>$item->IdEspecialidad,
+                'text'  => $item->DatoMedico,                
             ];
         });
     }
@@ -42,15 +41,11 @@ class Medico extends ModelSIGH
 
     public function MedicoEspecialidad()
     {     
-        return $this->belongsTo(MedicoEspecialidad::class, 'IdMedico')->withDefault();
+        return $this->hasMany(MedicoEspecialidad::class, 'IdMedico' , 'IdMedico');
     }
 
     public function getDatoMedicoAttribute()
     {
         return $this->Empleado->ApellidosNombres;
-    }
-
-    public function getIdEspecialidadAttribute(){
-        return $this->MedicoEspecialidad->IdEspecialidad;
-    }
+    }   
 }
