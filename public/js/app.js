@@ -87243,49 +87243,71 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       action: null,
       apiTurnos: "/programacion/turnos",
       apiServicios: "/programacion/servicios",
+      apiMedicos: "/programacion/medico",
       apiCommon: "/programacion/common",
       turnos: [],
       servicios: [],
+      medicos: [],
       dates: [],
       menu: true
     };
   },
   computed: {
+    _medicos: function _medicos() {
+      var _this = this;
+      if (this.action == 'create') {
+        this.medicos = this.medicos.filter(function (x) {
+          return x.Estado == 1;
+        });
+      }
+      return this.medicos.filter(function (medico) {
+        return medico.MedicoEspecialidad.some(function (especialidad) {
+          return especialidad.IdEspecialidad === _this.form.IdEspecialidad;
+        });
+      }).map(function (medico) {
+        // Modifica el formato del médico para incluir DatoMedico
+        return {
+          value: medico.IdMedico,
+          text: medico.DatoMedico // Asegúrate de que la propiedad DatoMedico sea correcta        
+        };
+      });
+    },
     _turnoOptions: function _turnoOptions() {
       return this.meta.turnoOptions;
     },
     _consultorioOptions: function _consultorioOptions() {
-      var _this = this;
+      var _this2 = this;
       return this.meta.consultorioOptions.filter(function (x) {
-        return x.IdEspecialidad == _this.form.IdEspecialidad;
+        return x.IdEspecialidad == _this2.form.IdEspecialidad;
       });
     }
   },
   methods: {
     open: function open(_ref) {
-      var _this2 = this;
+      var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
         var _ref$action, action, _ref$item, item, itemTemp;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _ref$action = _ref.action, action = _ref$action === void 0 ? "create" : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
-              _this2.dates = [];
-              _this2.isReadonly = false;
-              _this2.form.clear();
-              _this2.form.reset();
-              _this2.dialog = true;
-              _this2.action = action;
-              if (!_this2.loadedMeta) _this2.getMeta();
+              _this3.dates = [];
+              _this3.isReadonly = false;
+              _this3.form.clear();
+              _this3.form.reset();
+              _this3.dialog = true;
+              _this3.action = action;
+              if (!_this3.loadedMeta) _this3.getMeta();
               itemTemp = JSON.parse(JSON.stringify(item));
-              _this2.form.fill(itemTemp);
-              _this2.dates[0] = _this2.form.Fecha;
-              _this2.getDataTurnos();
-              _this2.getDataServicios();
+              _this3.form.fill(itemTemp);
+              _this3.dates[0] = _this3.form.Fecha;
+              _this3.getDataTurnos();
+              _this3.getDataServicios();
+              _this3.getDataMedicos();
               if (action != "create") {
-                _this2.isReadonly = true;
+                _this3.isReadonly = true;
               }
-            case 14:
+            case 15:
             case "end":
               return _context.stop();
           }
@@ -87300,73 +87322,73 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.dialog = false;
     },
     onSubmit: function onSubmit() {
-      var _this3 = this;
+      var _this4 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var fechaActual, fechaEvento, method, url, _yield$_this3$form$su, data, firstErrorKey, errorMessage;
+        var fechaActual, fechaEvento, method, url, _yield$_this4$form$su, data, firstErrorKey, errorMessage;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              fechaActual = _this3.$moment().format('YYYY-MM-DD');
-              _this3.form.FechaReg = fechaActual;
-              fechaActual = _this3.$moment(fechaActual, 'YYYY-MM-DD');
-              fechaEvento = _this3.$moment(_this3.dates[0], 'YYYY-MM-DD');
+              fechaActual = _this4.$moment().format('YYYY-MM-DD');
+              _this4.form.FechaReg = fechaActual;
+              fechaActual = _this4.$moment(fechaActual, 'YYYY-MM-DD');
+              fechaEvento = _this4.$moment(_this4.dates[0], 'YYYY-MM-DD');
               if (!fechaEvento.isSameOrAfter(fechaActual)) {
                 _context2.next = 47;
                 break;
               }
               //this.form.Fecha=this.dates[0];
-              _this3.form.Fechas = _this3.dates;
+              _this4.form.Fechas = _this4.dates;
               //this.form.Fecha=this.dates;
-              _this3.form.HoraFinProgramacion = _this3.form.HoraFin;
-              _this3.form.IdTipoProgramacion = 1;
-              _context2.t0 = _this3.form.IdUps;
+              _this4.form.HoraFinProgramacion = _this4.form.HoraFin;
+              _this4.form.IdTipoProgramacion = 1;
+              _context2.t0 = _this4.form.IdUps;
               _context2.next = _context2.t0 === 3 ? 11 : _context2.t0 === 21 ? 13 : _context2.t0 === 22 ? 15 : 17;
               break;
             case 11:
-              _this3.form.IdTipoServicio = 1;
+              _this4.form.IdTipoServicio = 1;
               return _context2.abrupt("break", 17);
             case 13:
-              _this3.form.IdTipoServicio = 2;
+              _this4.form.IdTipoServicio = 2;
               return _context2.abrupt("break", 17);
             case 15:
-              _this3.form.IdTipoServicio = 3;
+              _this4.form.IdTipoServicio = 3;
               return _context2.abrupt("break", 17);
             case 17:
               _context2.prev = 17;
-              _this3.saving = true;
-              _this3.form.clear();
-              method = _this3.action == "edit" ? "PUT" : _this3.action == "delete" ? "DELETE" : "POST";
-              url = method == "POST" ? "/programacion/programacionMedica" : "/programacion/programacionMedica/".concat(_this3.form.IdProgramacion);
+              _this4.saving = true;
+              _this4.form.clear();
+              method = _this4.action == "edit" ? "PUT" : _this4.action == "delete" ? "DELETE" : "POST";
+              url = method == "POST" ? "/programacion/programacionMedica" : "/programacion/programacionMedica/".concat(_this4.form.IdProgramacion);
               _context2.next = 24;
-              return _this3.form.submit(method, url);
+              return _this4.form.submit(method, url);
             case 24:
-              _yield$_this3$form$su = _context2.sent;
-              data = _yield$_this3$form$su.data;
+              _yield$_this4$form$su = _context2.sent;
+              data = _yield$_this4$form$su.data;
               // return
 
-              if (_this3.action == "create") {
-                _this3.$toast("success", "Programación Registrado!");
-                _this3.$emit("submited", {
-                  action: _this3.action,
+              if (_this4.action == "create") {
+                _this4.$toast("success", "Programación Registrado!");
+                _this4.$emit("submited", {
+                  action: _this4.action,
                   item: data.data,
-                  index: _this3.index
+                  index: _this4.index
                 });
-              } else if (_this3.action == "edit") {
-                _this3.$toast("success", "Programación Actualizado!");
-                _this3.$emit("submited", {
-                  action: _this3.action,
+              } else if (_this4.action == "edit") {
+                _this4.$toast("success", "Programación Actualizado!");
+                _this4.$emit("submited", {
+                  action: _this4.action,
                   item: data.data,
-                  index: _this3.index
+                  index: _this4.index
                 });
-              } else if (_this3.action == "delete") {
-                _this3.$toast("info", "Programación Eliminado!");
-                _this3.$emit("submited", {
-                  action: _this3.action,
-                  item: _this3.form.data(),
-                  index: _this3.index
+              } else if (_this4.action == "delete") {
+                _this4.$toast("info", "Programación Eliminado!");
+                _this4.$emit("submited", {
+                  action: _this4.action,
+                  item: _this4.form.data(),
+                  index: _this4.index
                 });
               }
-              _this3.closeForm();
+              _this4.closeForm();
               _context2.next = 42;
               break;
             case 30:
@@ -87382,20 +87404,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 36:
               firstErrorKey = Object.keys(_context2.t1.response.data.errors)[0];
               errorMessage = _context2.t1.response.data.errors[firstErrorKey][0];
-              _this3.$toast("error", errorMessage);
+              _this4.$toast("error", errorMessage);
               return _context2.abrupt("break", 42);
             case 40:
-              _this3.$toast("error", _context2.t1.message);
+              _this4.$toast("error", _context2.t1.message);
               return _context2.abrupt("break", 42);
             case 42:
               _context2.prev = 42;
-              _this3.saving = false;
+              _this4.saving = false;
               return _context2.finish(42);
             case 45:
               _context2.next = 48;
               break;
             case 47:
-              _this3.$store.dispatch("SWAL_MESSAGE", {
+              _this4.$store.dispatch("SWAL_MESSAGE", {
                 title: "PROGRAMACIÓN",
                 message: "Ya no es posible realizar acciones con la fecha elegida",
                 icon: "warning"
@@ -87408,10 +87430,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     AsignaHoras: function AsignaHoras() {
-      var _this4 = this;
+      var _this5 = this;
       // Busca el turno seleccionado
       var turnoSeleccionado = this.turnos.find(function (turno) {
-        return turno.IdTurno === _this4.form.IdTurno;
+        return turno.IdTurno === _this5.form.IdTurno;
       });
       // Asigna las propiedades HoraInicio y HoraFin
       if (turnoSeleccionado) {
@@ -87424,9 +87446,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }
     },
     AsignaTiempoPromedio: function AsignaTiempoPromedio() {
-      var _this5 = this;
+      var _this6 = this;
       var consultorioSeleccionado = this.servicios.find(function (consultorio) {
-        return consultorio.IdServicio = _this5.form.IdServicio;
+        return consultorio.IdServicio = _this6.form.IdServicio;
       });
       if (consultorioSeleccionado) {
         this.form.TiempoPromedioAtencion = consultorioSeleccionado.TiempoPromedioAtencion;
@@ -87443,35 +87465,35 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.dialog = false;
     },
     getMeta: function getMeta() {
-      var _this6 = this;
+      var _this7 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var params, _yield$_this6$form$ge, data;
+        var params, _yield$_this7$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
               _context3.prev = 0;
-              _this6.loadingMeta = true;
+              _this7.loadingMeta = true;
               params = {
                 service: "getMetaSelectProgramacionForm"
               };
               _context3.next = 5;
-              return _this6.form.get(_this6.apiCommon, {
+              return _this7.form.get(_this7.apiCommon, {
                 params: params
               });
             case 5:
-              _yield$_this6$form$ge = _context3.sent;
-              data = _yield$_this6$form$ge.data;
-              _this6.meta = data;
-              _this6.loadedMeta = true;
+              _yield$_this7$form$ge = _context3.sent;
+              data = _yield$_this7$form$ge.data;
+              _this7.meta = data;
+              _this7.loadedMeta = true;
               _context3.next = 14;
               break;
             case 11:
               _context3.prev = 11;
               _context3.t0 = _context3["catch"](0);
-              _this6.$toast("error", _context3.t0.message);
+              _this7.$toast("error", _context3.t0.message);
             case 14:
               _context3.prev = 14;
-              _this6.loadingMeta = false;
+              _this7.loadingMeta = false;
               return _context3.finish(14);
             case 17:
             case "end":
@@ -87481,32 +87503,32 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     getDataTurnos: function getDataTurnos() {
-      var _this7 = this;
+      var _this8 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var params, _yield$_this7$form$ge, data;
+        var params, _yield$_this8$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee4$(_context4) {
           while (1) switch (_context4.prev = _context4.next) {
             case 0:
               _context4.prev = 0;
-              _this7.loading = true;
-              params = _objectSpread({}, _this7.form.data());
+              _this8.loading = true;
+              params = _objectSpread({}, _this8.form.data());
               _context4.next = 5;
-              return _this7.form.get(_this7.apiTurnos, {
+              return _this8.form.get(_this8.apiTurnos, {
                 params: params
               });
             case 5:
-              _yield$_this7$form$ge = _context4.sent;
-              data = _yield$_this7$form$ge.data;
-              _this7.turnos = data.data;
+              _yield$_this8$form$ge = _context4.sent;
+              data = _yield$_this8$form$ge.data;
+              _this8.turnos = data.data;
               _context4.next = 13;
               break;
             case 10:
               _context4.prev = 10;
               _context4.t0 = _context4["catch"](0);
-              _this7.$toast("error", _context4.t0.message);
+              _this8.$toast("error", _context4.t0.message);
             case 13:
               _context4.prev = 13;
-              _this7.loading = false;
+              _this8.loading = false;
               return _context4.finish(13);
             case 16:
             case "end":
@@ -87516,33 +87538,63 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     getDataServicios: function getDataServicios() {
-      var _this8 = this;
+      var _this9 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
-        var params, _yield$_this8$form$ge, data;
+        var params, _yield$_this9$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee5$(_context5) {
           while (1) switch (_context5.prev = _context5.next) {
             case 0:
               _context5.prev = 0;
-              params = _objectSpread({}, _this8.form.data());
+              params = _objectSpread({}, _this9.form.data());
               _context5.next = 4;
-              return _this8.form.get(_this8.apiServicios, {
+              return _this9.form.get(_this9.apiServicios, {
                 params: params
               });
             case 4:
-              _yield$_this8$form$ge = _context5.sent;
-              data = _yield$_this8$form$ge.data;
-              _this8.servicios = data.data;
+              _yield$_this9$form$ge = _context5.sent;
+              data = _yield$_this9$form$ge.data;
+              _this9.servicios = data.data;
               _context5.next = 12;
               break;
             case 9:
               _context5.prev = 9;
               _context5.t0 = _context5["catch"](0);
-              _this8.$toast("error", _context5.t0.message);
+              _this9.$toast("error", _context5.t0.message);
             case 12:
             case "end":
               return _context5.stop();
           }
         }, _callee5, null, [[0, 9]]);
+      }))();
+    },
+    getDataMedicos: function getDataMedicos() {
+      var _this10 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
+        var params, _yield$_this10$form$g, data;
+        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
+          while (1) switch (_context6.prev = _context6.next) {
+            case 0:
+              _context6.prev = 0;
+              params = _objectSpread({}, _this10.form.data());
+              _context6.next = 4;
+              return _this10.form.get(_this10.apiMedicos, {
+                params: params
+              });
+            case 4:
+              _yield$_this10$form$g = _context6.sent;
+              data = _yield$_this10$form$g.data;
+              _this10.medicos = data.data;
+              _context6.next = 12;
+              break;
+            case 9:
+              _context6.prev = 9;
+              _context6.t0 = _context6["catch"](0);
+              _this10.$toast("error", _context6.t0.message);
+            case 12:
+            case "end":
+              return _context6.stop();
+          }
+        }, _callee6, null, [[0, 9]]);
       }))();
     }
   }
@@ -177943,7 +177995,7 @@ var render = function render() {
   }, [_c("v-autocomplete", {
     attrs: {
       loading: _vm.loadingMeta,
-      items: _vm.meta.medicoOptions,
+      items: _vm._medicos,
       label: "Profesional de la Salud",
       "hide-details": "auto",
       dense: "",

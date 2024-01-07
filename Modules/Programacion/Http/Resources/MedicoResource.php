@@ -4,7 +4,7 @@ namespace Modules\Programacion\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class MedicosResource extends JsonResource
+class MedicoResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -23,8 +23,10 @@ class MedicosResource extends JsonResource
             'idColegioHIS'=> $this->idColegioHIS,
             'IdEmpleado'=> $this->IdEmpleado,
             //relaciones
-            'DatoMedico'=> $this->Empleado->ApellidosNombres, 
-            'IdEspecialidad'=> $this->MedicoEspecialidad->IdEspecialidad,
+            'DatoMedico'=> $this->Empleado->ApellidosNombres,  
+            'Estado'=>$this->Empleado->esActivo, 
+            'MedicoEspecialidad'=>$this->MedicoEspecialidad,  
+
         ];
     }
 }
