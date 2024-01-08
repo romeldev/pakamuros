@@ -2500,6 +2500,13 @@ __webpack_require__.r(__webpack_exports__);
       name: "general.sistema"
     },
     clave: "Sistema"
+  }, {
+    icon: "mdi-store-cog-outline",
+    title: "Consultorios",
+    to: {
+      name: "general.consultorios"
+    },
+    clave: "Especialidades"
   }]
 });
 

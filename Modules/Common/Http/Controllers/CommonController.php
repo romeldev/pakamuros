@@ -39,6 +39,7 @@ use App\SIGH\Models\Maestra\Departamento;
 use App\SIGH\Models\Maestra\DepartamentoHospital;
 use App\SIGH\Models\Maestra\Distrito as MaestraDistrito;
 use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\HisColegio;
 use App\SIGH\Models\Maestra\RecetaDosis;
 use App\SIGH\Models\Maestra\RecetaVia;
@@ -52,6 +53,7 @@ use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Provincia as MaestraProvincia;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
+use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoDestacado;
 use App\SIGH\Models\Maestra\TipoEmpleado;
@@ -97,6 +99,14 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    private function getMetaConsultorioForm(Request $request)
+    {
+        $data['servicios'] = Servicio::orderBy('Nombre')->displaySelect();
+        $data['edades'] = Edad::displaySelect();
+        $data['sexos'] = Sexo::displaySelect();
+        return response()->json(['data' => $data]);
     }
 
     private function getMetaCatalogoBienList(Request $request)

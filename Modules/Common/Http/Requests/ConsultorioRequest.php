@@ -1,0 +1,59 @@
+<?php
+
+namespace Modules\Common\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class ConsultorioRequest extends FormRequest
+{
+    /**
+     * Determina si el usuario tiene autorización
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+
+    /**
+     *  Reglas de validación que se aplicaran al request
+     * @return array
+     */
+    public function rules()
+    {
+        $id = ($model = $this->route('consultorio'))? $model->IdConsultorio: 'NULL';
+
+        $rules = [
+            'IdServicio' => 'required', 
+            'Nombre' => "required|unique:sigh.VConsultorios,Nombre,$id,IdConsultorio", 
+            'Codigo' => "required|max:6|unique:sigh.VConsultorios,Codigo,$id,IdConsultorio", 
+
+            'UsaFua' => 'nullable|boolean',
+            'Activo' => 'nullable|boolean',
+            // 'IdProducto' => 'required',
+            'EsPuntoCarga' => 'nullable|boolean',
+            
+            'IdTipoSexo' => 'nullable|integer',
+            'IdTipoEdad' => 'nullable|integer',
+            
+            'CostoCeroCe' => 'nullable|boolean',
+            'RequiereTriaje' => 'nullable|boolean',
+            'UsaModuloNinoSano' => 'nullable|boolean',
+            'UsaModuloMaterno' => 'nullable|boolean',
+            
+            'EsTriajeEmer' => 'nullable|boolean',
+            'EsTopicoEmer' => 'nullable|boolean',
+            'EsObservacionEmer' => 'nullable|boolean',
+            
+            'CodigoServicioRenaes' => 'required|max:6',
+            'TiempoPromedioAtencion' => 'required|integer|gte:5',
+        ];
+
+        if($this->IdTipoEdad) {
+            $rules['EdadMinima'] = 'required';
+            $rules['EdadMaxima'] = 'required';
+        }
+
+        return $rules;
+    }
+}
