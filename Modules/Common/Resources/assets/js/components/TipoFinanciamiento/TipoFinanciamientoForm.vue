@@ -56,6 +56,7 @@
                       clearable
                       :items="meta.generaPago"
                       type="search"
+                      label="Estado cuenta"
                       placeholder="Estado cuenta"
                       v-model="form.GeneraPago"
                       hide-details
@@ -108,10 +109,11 @@
                       clearable
                       :items="meta.tipoConcepto"
                       type="search"
+                      label="Tipo Concepto"
                       placeholder="Tipo Concepto"
                       v-model="form.idTipoConcepto"
-                      :error="form.errors.has('GeneraPago')"
-                      :error-messages="form.errors.get('GeneraPago')"
+                      :error="form.errors.has('idTipoConcepto')"
+                      :error-messages="form.errors.get('idTipoConcepto')"
                       hide-details
                       :readonly="readonly"
                     ></v-select>
@@ -136,6 +138,7 @@
                 clearable
                 :items="meta.tipoComprobante"
                 type="search"
+                label="Tipo Comprobante"
                 placeholder="Tipo Comprobante"
                 v-model="form.idCajaTiposComprobante"
                 hide-details
@@ -250,7 +253,8 @@ export default {
         GeneraPago: [],       
         tipoVenta:[],
         tipoConcepto:[],
-        tipoComprobante: []
+        tipoComprobante: [],
+        tipoFinanciamiento: [],
       },
       loadingMeta: false,
       loadedMeta: false,

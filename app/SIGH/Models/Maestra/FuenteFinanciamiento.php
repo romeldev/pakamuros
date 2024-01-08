@@ -5,6 +5,7 @@ namespace App\SIGH\Models\Maestra;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Tarifa;
 
+
 class FuenteFinanciamiento extends ModelSIGH {
 
     protected $table = 'FuentesFinanciamiento';
@@ -51,4 +52,5 @@ class FuenteFinanciamiento extends ModelSIGH {
     {
         return $this->hasMany(Tarifa::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
     }
+
 }

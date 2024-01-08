@@ -11,6 +11,10 @@ class FarmTipoConcepto extends Model
     protected $table        = 'farmTipoConceptos';
     public $incrementing = false;
 
+    protected $casts = [
+        'idTipoConcepto' => 'integer',
+    ];
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

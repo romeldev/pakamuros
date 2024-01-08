@@ -90,6 +90,8 @@ Route::prefix('common')->group(function() {
             ->parameters(['punto-carga' => 'puntoCarga']);
     Route::apiResource('/producto-plan', 'TipoFinanciamientoController')
             ->parameters(['producto-plan' => 'tipoFinanciamiento']);
+    Route::apiResource('/fuente-financiamiento', 'FuenteFinanciamientoController')
+            ->parameters(['fuente-financiamiento' => 'fuenteFinanciamiento']);
 
 
     Route::get('/sistema','SistemaController@show');

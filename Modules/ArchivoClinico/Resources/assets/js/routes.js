@@ -56,4 +56,9 @@ export default [
             },
         ]
     },
+    {
+        path: "/spa/archivo/movimiento-hc",
+        name: "archivo.movimientohc",
+        component: require('./views/HCMovimiento.vue').default,
+    },
 ];

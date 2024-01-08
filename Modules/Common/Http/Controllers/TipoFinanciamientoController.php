@@ -2,13 +2,13 @@
 
 namespace Modules\Common\Http\Controllers;
 
-use App\SIGH\Models\Common\TipoFinanciamiento;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Http\Requests\TipoFinanciamientoRequest;
 use Modules\Common\Http\Resources\TipoFinanciamientoResource;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 
 class TipoFinanciamientoController extends Controller
 {

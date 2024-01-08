@@ -86,7 +86,7 @@
                     hide-details="auto" @change="getData()"></v-select>
             </div>
             <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
-                @input="getData()"></v-pagination>
+                @input="getData(false)"></v-pagination>
         </v-card-actions>
     </v-card>
 </template>
@@ -94,7 +94,7 @@
 export default {
     data() {
         return {
-            icon: "mdi-shopping-outline",
+            icon: "mdi-package",
             title: "Gestión - Producto / Plan",
             loading: false,
             form: new Form({
@@ -135,7 +135,8 @@ export default {
     clickCrud(action='create', item=null) {
             this.$emit('click:crud', {action, item})
         },
-    async getData() {
+    async getData(resetPage=true) {
+        if(resetPage) this.page = 1
      try {
         this.loading = true;
         const params = {

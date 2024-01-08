@@ -46,22 +46,22 @@ export default {
         },
         
         {
-            icon: "mdi-table",
+            icon: "mdi-package-up",
             title: "Punto Carga",
             to: { name: "common.puntoCarga" },
             clave: "Especialidades",
         },
         {
-            icon: "mdi-table",
+            icon: "mdi-package",
             title: "Producto / Plan",
             to: { name: "common.productoPlan" },
             clave: "Especialidades",
         },
         {
-            icon: "mdi-monitor",
-            title: "Sistema",
-            to: { name: "general.sistema" },
-            clave: "Sistema",
+            icon: "mdi-clipboard-account",
+            title: "Fuente Financiamiento",
+            to: { name: "common.fuenteFinanciamiento" },
+            clave: "Especialidades",
         },
         {
             icon: "mdi-store-cog-outline",

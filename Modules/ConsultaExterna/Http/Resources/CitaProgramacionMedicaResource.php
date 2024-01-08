@@ -14,6 +14,8 @@ class CitaProgramacionMedicaResource extends JsonResource
      */
     public function toArray($request)
     {
+        $cupos = $this->Cupos;
+        $cuposCount = count($cupos);
         return [
             'IdProgramacion' => $this->IdProgramacion,
             'IdMedico' => $this->IdMedico,
@@ -32,7 +34,10 @@ class CitaProgramacionMedicaResource extends JsonResource
             'TiempoPromedioAtencion' => $this->TiempoPromedioAtencion,
             'HoraFinProgramacion' => $this->HoraFinProgramacion,
             'IdPeriodoProgramacion' => $this->IdPeriodoProgramacion,
-            'text' => $this->Fecha->format('d-m-Y')." ($this->HoraInicio  - $this->HoraFin) ". $this->Servicio->Nombre,
+            'CitasCount' => $this->citas_count,
+            'CuposCount' => $cuposCount,
+            'CuposFreeCount' => $cuposCount - (int)$this->citas_count,
+            'text' => $this->Fecha->format('d-m-Y') . " ($this->HoraInicio  - $this->HoraFin) " . $this->Servicio->Nombre,
             // 'Test' => $this->programacionServicio
         ];
     }
