@@ -16,7 +16,6 @@
                 Nuevo
             </v-btn>
         </v-card-title>
-
         <v-card-text class="px-0 py-0">
             <v-row class="px-3">
                 <!-- Desde -->
@@ -176,7 +175,6 @@
                 </template>
             </v-data-table>
         </v-card-text>
-
         <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
@@ -194,7 +192,6 @@
                 @input="getData(false)"
             ></v-pagination>
         </v-card-actions>
-
         <IframeVideo ref="IframeVideo" />
     </v-card>
 </template>
