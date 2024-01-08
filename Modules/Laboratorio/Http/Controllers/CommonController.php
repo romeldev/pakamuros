@@ -102,4 +102,15 @@ class CommonController extends Controller
 
         return response()->json($meta);
     }
+
+    public function getMetaResult(Orden $orden)
+    {
+        $orden->load(['Examenes' => function ($q) {
+            $q->select('IdExamen', 'IdOrdenLaboratorio', 'IdAreaLaboratorio')
+                ->with('Area');
+        }]);
+        $orden->Examenes = $orden->Examenes->groupBy('Area.Nombre');
+
+        return $orden;
+    }
 }

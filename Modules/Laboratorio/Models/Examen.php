@@ -8,15 +8,7 @@ class Examen extends ModelBase
 {
     protected $table = 'Examenes';
     protected $primaryKey = 'IdExamen';
-    protected $orderBy = 'Prioridad';
-    protected $orderDirection = 'DESC';
 
-
-    /**
-     * Atributos que son asignables en masa.
-     *
-     * @var array
-     */
     protected $fillable = [
         'IdOrdenLaboratorio',
         'IdAreaLaboratorio',
@@ -36,10 +28,18 @@ class Examen extends ModelBase
     ];
 
     protected $casts = [
-        'HoraTomaPrueba' => 'datetime:H:i',
-        'child' => 'boolean',
-        'examen_id' => 'integer',
-        'clave_e' => 'integer',
-        'FechaVerificacion' => 'datetime:d-m-Y h:i A'
+        'HoraTomaPrueba'        => 'datetime:H:i',
+        'child'                 => 'boolean',
+        'examen_id'             => 'integer',
+        'IdOrdenLaboratorio'    => 'integer',
+        'IdAreaLaboratorio'     => 'integer',
+        'empleado_id'           => 'integer',
+        'clave_e'               => 'integer',
+        'FechaVerificacion'     => 'datetime:d-m-Y h:i A'
     ];
+
+    public function area()
+    {
+        return $this->belongsTo(Area::class, 'IdAreaLaboratorio', 'IdAreaLaboratorio');
+    }
 }

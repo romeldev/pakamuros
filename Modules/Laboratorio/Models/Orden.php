@@ -49,6 +49,15 @@ class Orden extends ModelBase
         'empleado_id',
     ];
 
+    protected $casts = [
+        'IdPaciente'                    => 'Integer',
+        'IdDiagnostico'                 => 'Integer',
+        'IdMedicoTratante'              => 'Integer',
+        'IdTomaMuestra'                 => 'Integer',
+        'IdBioquimicaInmunologia'       => 'Integer',
+        'IdHematologiaInmunologiaEco'   => 'Integer',
+    ];
+
     public function empleado()
     {
         return $this->belongsTo(User::class, 'empleado_id', 'IdEmpleado');
