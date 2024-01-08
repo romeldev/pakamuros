@@ -20,7 +20,7 @@
         <v-row>
           <v-col class="d-flex" cols="12" md="12">        
             <v-text-field
-              v-model="form.IdTipoFinanciamiento"
+              v-model="form.IdFuenteFinanciamiento"
               type="number"
               label="ID (*)"
               hide-details="auto"
@@ -41,7 +41,7 @@
                 <v-col class="d-flex" cols="12" md="7"> 
                   <v-select dense outlined
                     clearable
-                    :items="meta.tipoFinanciador"
+                    :items="tipoFinanciador"
                     @change="devuelveCodigoFinanciador($event)"
                     type="search"
                     label="Tipo Financiador"
@@ -58,11 +58,11 @@
                     v-model="form.codigo"
                     label="Codigo (*)"
                     :error="form.errors.has('codigo')"
-                    :error-messages="form.errors.get('codigo')"
+                    :error-messages="msgAlert.ruc ? msgAlert.ruc : form.errors.get('codigo')"
                     hide-details="auto"
                     dense
                     outlined 
-                    :readonly="readonly"
+                    :readonly="readonlyCodigo"
                   >
                   </v-text-field>
                 </v-col>
@@ -89,7 +89,7 @@
           <v-col class="d-flex pb-0" cols="12" md="6">   
             <v-select dense outlined
               clearable
-              :items="meta.tipoConcepto"
+              :items="tipoConcepto"
               type="search"
               label=" Tipo Concepto Farmacia(Form.ICI)"
               v-model="form.idTipoConceptoFarmacia"
@@ -171,7 +171,7 @@
             <v-card-subtitle>TARIFARIO</v-card-subtitle>
             <v-card-text>
               <v-row>
-                <v-col class="d-flex" cols="12" md="9">
+                <v-col class="d-flex pb-0"  cols="12" md="9">
                   <v-autocomplete dense outlined
                         label="Area Tramita Seguro (Reembolso)"
                         clearable
@@ -179,12 +179,13 @@
                         v-model="tarifa"
                         :disabled="readonly"
                         :error="form.errors.has('idAreaTramitaSeguros')"
-                        :error-messages="form.errors.get('idAreaTramitaSeguros')"
+                        :error-messages=" msgAlert.tarifario ? msgAlert.tarifario : form.errors.get('idAreaTramitaSeguros')"
                     ></v-autocomplete>   
                 </v-col >
-                <v-col class="d-flex" cols="12" md="3">
+                <v-col class="d-flex pb-0" cols="12" md="3">
                   <v-btn small
                     @click="addTarifas()"
+                    :disabled="readonly"
                     color="indigo"
                     dark
                   >
@@ -193,8 +194,8 @@
                 </v-col>
               </v-row>
               <v-row>
-                <v-col>
-                  <v-simple-table dense>
+                <v-col class="d-flex pt-0" cols="12" md="12">
+                  <v-simple-table dense :loading="loading">
                     <template v-slot:default>
                       <thead>
                         <tr>
@@ -204,12 +205,22 @@
                           <th class="text-left">
                             PRODUCTO / PLAN
                           </th>
+                          <th></th>
                         </tr>
                       </thead>
                       <tbody>
-                        <tr v-for="(t, index) in tarifas" :key="index">
+                        <tr v-for="(t, index) in form.tarifas" :key="index">
                           <td>{{t.value}}</td>
                           <td>{{t.text }}</td>
+                          <td><v-btn small
+                                @click="eliminarTarifa(t.value)"
+                                :disabled="readonly"
+                                color="red"
+                                dark
+                              >
+                              X
+                              </v-btn>
+                          </td>
                         </tr>
                       </tbody>
                     </template>
@@ -256,14 +267,18 @@
 export default {
   data() {
     return {
-      apiResource: '/common/producto-plan',
+      apiResource: '/common/fuente-financiamiento',
       icon: "mdi-clipboard-check",
-      title: "Registro - Producto / Plan",
+      title: "Registro - Fuente Financiamiento",
       dialog: false,
       saving: false,
       loading: false,
       loadingForm: false,   
-
+      newTarifa: [],
+      msgAlert: {
+        ruc: null,
+        tarifario: null
+      },
       form: new Form({
         IdFuenteFinanciamiento: null,
         Descripcion: null,
@@ -275,17 +290,20 @@ export default {
         EsUsadoEnCaja: null,
         CodigoHIS: null,
         idTipoFinanciador: null,
-        codigo: null,      
+        codigo: null,  
+        tarifas: [],
+        modificaTarifario: false,    
       }),
       meta: {
-        tipoFinanciador: [],       
-        tipoConcepto:[],
+        
         areaTramitaSeguro: [],
         utilizadoEn: [],
         areaTramitaSeguro: [],
         tipoFinanciamiento: [],
       },
-      tarifas: [],
+      tipoFinanciador: [],       
+      tipoConcepto:[],
+
       tarifa: null,
       loadingMeta: false,
       loadedMeta: false,
@@ -301,24 +319,40 @@ export default {
       }
     },
 
-    /*addtarifaComput($data){
-      return this.tarifas.push($data);
-    }*/
-    
+    readonlyCodigo(){
+      return this.form.idTipoFinanciador == 2 ? false: true; 
+    }
   },
   methods: {
-    async open({ action = "create", item = null }) {
+    async open({ action = "create", item = null, meta=null }) {
       this.form.clear();
       this.form.reset();
       this.dialog = true;
       this.action = action;
+      this.tipoFinanciador = meta.tipoFinanciador;
+      this.tipoConcepto = meta.tipoConcepto;
+      this.msgAlert.ruc = null;
+      this.msgAlert.tarifario = null;
       
-      if(!this.loadedMeta) this.getMeta()
+      if(!this.loadedMeta) await this.getMeta()
+
+      
       if(action!='create'){
           try{                    
               this.loading=true;
               const itemTemp=  JSON.parse(JSON.stringify(item));
               this.form.fill(itemTemp);
+              // formato para vizualizar las tarifas
+              this.newTarifa = item.tarifas.map(element => {
+                const tarifaData  = this.meta.tipoFinanciamiento.find(e => e.value == element.idTipoFinanciamiento);
+                  return {
+                      "value": tarifaData.value,
+                      "text": tarifaData.text
+                  };
+              });
+              this.form.tarifas = this.newTarifa;
+              // fin formato para tarifas
+              
           }catch(error){
               this.toast('error', 'No se pudo recuperar la informacion!!.')
           }finally{
@@ -328,7 +362,7 @@ export default {
     },
     devuelveCodigoFinanciador($event){
       if ($event) {
-        const financiador = this.meta.tipoFinanciador.find((element) => element.value ==  $event);
+        const financiador = this.tipoFinanciador.find((element) => element.value ==  $event);
         this.form.codigo = financiador.codigo;
       }else{
         this.form.codigo = null;
@@ -336,14 +370,39 @@ export default {
 
     },
     addTarifas(){
-      const tarifaData = this.meta.tipoFinanciamiento.find(element => element.value == this.tarifa);
-      //this.addtarifaComput(tarifaData);
-      this.tarifas.push(tarifaData);
-      this.tarifa = null;
-      console.log(this.tarifas);
+      if (this.tarifa) {
+        // verifico que el registro no exista
+        const existe      = this.form.tarifas.findIndex(x => x.value==this.tarifa)
+        if (existe>=0) {
+          this.$toast("info", "Tarifa ya registrada")
+          return
+        }
+        // si no exite agrego a tarifas
+        const tarifaData  = this.meta.tipoFinanciamiento.find(element => element.value == this.tarifa)
+        this.form.tarifas.push(tarifaData)
+        this.form.modificaTarifario = true
+        this.tarifa = null
+        this.msgAlert.ruc = null
+        this.msgAlert.tarifario = null
+      }
+      
     },
-    usaVentas(){
-      this.form.tipoVenta = this.form.esSalida  ??  false; 
+    validarRuc : (ruc) =>{
+      //11 dígitos y empieza en 10,15,16,17 o 20
+      if (!(ruc >= 1e10 && ruc < 11e9
+        || ruc >= 15e9 && ruc < 18e9
+        || ruc >= 2e10 && ruc < 21e9))
+        return false;
+      
+      for (var suma = -(ruc%10<2), i = 0; i<11; i++, ruc = ruc/10|0)
+      suma += (ruc % 10) * (i % 7 + (i/7|0) + 1);
+      return suma % 11 === 0;
+
+    },
+    eliminarTarifa(id){
+      const index = this.form.tarifas.findIndex(x => x.value==id)
+      this.form.tarifas.splice(index, 1)
+      this.form.modificaTarifario = true
     },
     close() {
       this.form.clear();
@@ -359,13 +418,31 @@ export default {
 
     async onSubmit() {
       try {
+        //validar formato de ruc
+        if(this.form.idTipoFinanciador == 2){
+          const esvalido = this.validarRuc(this.form.codigo);
+          if (!esvalido) {
+            this.msgAlert.ruc = 'Formato de ruc inválido';
+            this.$toast("info", "Formato de ruc inválido");
+            return
+          }
+
+        }
+        //valido si existe tarifario
+        if (this.form.tarifas.length == 0) {
+          this.msgAlert.tarifario = 'Debe registrar al menos un tarifario';
+          this.$toast("info", "Debe registrar al menos un tarifario");
+          return;
+        }
         this.saving = true;
         this.form.clear();
+        this.msgRuc == null;
         const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-        const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdTipoFinanciamiento}`
+        const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdFuenteFinanciamiento}`
         const {data} = await this.form.submit(method, url)
+
         if (this.action == "create") {
-          this.$toast("success", "Punto de carga Registrado!");
+          this.$toast("success", "Fuente de financieamiento Registrado!");
           this.$emit("submited", {
             action: this.action,
             item: data.data,
@@ -419,6 +496,9 @@ export default {
     },
 
   },
+  
+  
+
 };
 </script>
 

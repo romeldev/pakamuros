@@ -94,7 +94,7 @@
 export default {
     data() {
         return {
-            icon: "mdi-shopping-outline",
+            icon: "mdi-package",
             title: "Gestión - Producto / Plan",
             loading: false,
             form: new Form({

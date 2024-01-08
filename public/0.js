@@ -2480,17 +2480,24 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "Especialidades"
   }, {
-    icon: "mdi-table",
+    icon: "mdi-package-up",
     title: "Punto Carga",
     to: {
       name: "common.puntoCarga"
     },
     clave: "Especialidades"
   }, {
-    icon: "mdi-table",
+    icon: "mdi-package",
     title: "Producto / Plan",
     to: {
       name: "common.productoPlan"
+    },
+    clave: "Especialidades"
+  }, {
+    icon: "mdi-clipboard-account",
+    title: "Fuente Financiamiento",
+    to: {
+      name: "common.fuenteFinanciamiento"
     },
     clave: "Especialidades"
   }]

@@ -18,7 +18,7 @@
                     <v-text-field dense outlined
                         type="number"
                         placeholder="ID"
-                        v-model="form.IdTipoFinanciamiento"
+                        v-model="form.IdFuenteFinanciamiento"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
@@ -35,21 +35,21 @@
                 <v-col cols="12" sm="3">
                     <v-select dense outlined
                         clearable
-                        :items="meta.tipoVenta"
+                        :items="meta.tipoFinanciador"
                         type="search"
-                        placeholder="Tipo Venta"
-                        v-model="form.tipoVenta"
+                        placeholder="Tipo Financiador"
+                        v-model="form.idTipoFinanciador"
                         hide-details
                         @change="getData()"
                     ></v-select>
                 </v-col>
                 <v-col cols="12" sm="3">
                     <v-autocomplete
-                        label="Estado Cuenta"
+                        label="Tipo Concepto"
                         dense outlined
-                        :items="meta.generaPago"
+                        :items="meta.tipoConcepto"
                         placeholder="Estado cuenta"
-                        v-model="form.GeneraPago"
+                        v-model="form.idTipoConceptoFarmacia"
                         @change="getData()"
                     ></v-autocomplete>
                 </v-col>
@@ -94,11 +94,11 @@
 export default {
     data() {
         return {
-            icon: "mdi-shopping-outline",
-            title: "Gestión - Fuentes de Financiamiento",
+            icon: "mdi-clipboard-account",
+            title: "Gestión - Fuente de Financiamiento",
             loading: false,
             form: new Form({
-                IdTipoFinanciamiento: null,
+                IdFuenteFinanciamiento: null,
                 Descripcion: null,
                 GeneraPago: null,
                 tipoVenta: null,
@@ -106,8 +106,8 @@ export default {
                 tipoVentaNombre: null, // aux        
             }),
             meta: {
-                servicioOptions: [],       
-                upsOptions:[],
+                tipoFinanciador: [],       
+                tipoConcepto:[],
             },
 
             headers: [
@@ -133,8 +133,8 @@ export default {
     this.getMeta();
   },
   methods: {
-    clickCrud(action='create', item=null) {
-            this.$emit('click:crud', {action, item})
+    clickCrud(action='create', item=null, meta=this.meta) {
+            this.$emit('click:crud', {action, item, meta})
         },
     async getData(resetPage=true) {
         if(resetPage) this.page = 1
@@ -163,10 +163,10 @@ export default {
     },
     updateItem({action, item}){
         if(action=='edit'){
-            const index = this.items.findIndex(x => x.IdTipoFinanciamiento==item.IdTipoFinanciamiento)
+            const index = this.items.findIndex(x => x.IdFuenteFinanciamiento==item.IdFuenteFinanciamiento)
             this.items.splice(index, 1, item)                                
         } else if(action=='delete'){
-            const index = this.items.findIndex(x => x.IdTipoFinanciamiento==item.IdTipoFinanciamiento)
+            const index = this.items.findIndex(x => x.IdFuenteFinanciamiento==item.IdFuenteFinanciamiento)
             this.items.splice(index, 1)
         }else{
             this.getData()
@@ -176,9 +176,9 @@ export default {
     async getMeta() {
         try {
             this.loadingMeta = true;
-            /*const params = {service: "getMetaFuenteFinanciamientoList"};
+            const params = {service: "getMetaFuenteFinanciamientoList"};
             const { data } = await this.form.get("/common", { params });
-            this.meta = data;*/
+            this.meta = data;
             this.loadedMeta = true;
         } catch (error) {
             this.$toast("error", error.message);

@@ -51864,13 +51864,18 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     var _meta;
     return {
-      apiResource: '/common/producto-plan',
+      apiResource: '/common/fuente-financiamiento',
       icon: "mdi-clipboard-check",
-      title: "Registro - Producto / Plan",
+      title: "Registro - Fuente Financiamiento",
       dialog: false,
       saving: false,
       loading: false,
       loadingForm: false,
+      newTarifa: [],
+      msgAlert: {
+        ruc: null,
+        tarifario: null
+      },
       form: new Form({
         IdFuenteFinanciamiento: null,
         Descripcion: null,
@@ -51882,15 +51887,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         EsUsadoEnCaja: null,
         CodigoHIS: null,
         idTipoFinanciador: null,
-        codigo: null
+        codigo: null,
+        tarifas: [],
+        modificaTarifario: false
       }),
       meta: (_meta = {
-        tipoFinanciador: [],
-        tipoConcepto: [],
         areaTramitaSeguro: [],
         utilizadoEn: []
       }, _defineProperty(_meta, "areaTramitaSeguro", []), _defineProperty(_meta, "tipoFinanciamiento", []), _meta),
-      tarifas: [],
+      tipoFinanciador: [],
+      tipoConcepto: [],
       tarifa: null,
       loadingMeta: false,
       loadedMeta: false,
@@ -51904,37 +51910,59 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       } else {
         return this.action == "edit" ? false : true;
       }
+    },
+    readonlyCodigo: function readonlyCodigo() {
+      return this.form.idTipoFinanciador == 2 ? false : true;
     }
-    /*addtarifaComput($data){
-      return this.tarifas.push($data);
-    }*/
   },
   methods: {
     open: function open(_ref) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _ref$action, action, _ref$item, item, itemTemp;
+        var _ref$action, action, _ref$item, item, _ref$meta, meta, itemTemp;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              _ref$action = _ref.action, action = _ref$action === void 0 ? "create" : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
+              _ref$action = _ref.action, action = _ref$action === void 0 ? "create" : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item, _ref$meta = _ref.meta, meta = _ref$meta === void 0 ? null : _ref$meta;
               _this.form.clear();
               _this.form.reset();
               _this.dialog = true;
               _this.action = action;
-              if (!_this.loadedMeta) _this.getMeta();
+              _this.tipoFinanciador = meta.tipoFinanciador;
+              _this.tipoConcepto = meta.tipoConcepto;
+              _this.msgAlert.ruc = null;
+              _this.msgAlert.tarifario = null;
+              if (_this.loadedMeta) {
+                _context.next = 12;
+                break;
+              }
+              _context.next = 12;
+              return _this.getMeta();
+            case 12:
               if (action != 'create') {
                 try {
                   _this.loading = true;
                   itemTemp = JSON.parse(JSON.stringify(item));
                   _this.form.fill(itemTemp);
+                  // formato para vizualizar las tarifas
+                  _this.newTarifa = item.tarifas.map(function (element) {
+                    var tarifaData = _this.meta.tipoFinanciamiento.find(function (e) {
+                      return e.value == element.idTipoFinanciamiento;
+                    });
+                    return {
+                      "value": tarifaData.value,
+                      "text": tarifaData.text
+                    };
+                  });
+                  _this.form.tarifas = _this.newTarifa;
+                  // fin formato para tarifas
                 } catch (error) {
                   _this.toast('error', 'No se pudo recuperar la informacion!!.');
                 } finally {
                   _this.loading = false;
                 }
               }
-            case 7:
+            case 13:
             case "end":
               return _context.stop();
           }
@@ -51943,7 +51971,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     devuelveCodigoFinanciador: function devuelveCodigoFinanciador($event) {
       if ($event) {
-        var financiador = this.meta.tipoFinanciador.find(function (element) {
+        var financiador = this.tipoFinanciador.find(function (element) {
           return element.value == $event;
         });
         this.form.codigo = financiador.codigo;
@@ -51953,17 +51981,38 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     addTarifas: function addTarifas() {
       var _this2 = this;
-      var tarifaData = this.meta.tipoFinanciamiento.find(function (element) {
-        return element.value == _this2.tarifa;
-      });
-      //this.addtarifaComput(tarifaData);
-      this.tarifas.push(tarifaData);
-      this.tarifa = null;
-      console.log(this.tarifas);
+      if (this.tarifa) {
+        // verifico que el registro no exista
+        var existe = this.form.tarifas.findIndex(function (x) {
+          return x.value == _this2.tarifa;
+        });
+        if (existe >= 0) {
+          this.$toast("info", "Tarifa ya registrada");
+          return;
+        }
+        // si no exite agrego a tarifas
+        var tarifaData = this.meta.tipoFinanciamiento.find(function (element) {
+          return element.value == _this2.tarifa;
+        });
+        this.form.tarifas.push(tarifaData);
+        this.form.modificaTarifario = true;
+        this.tarifa = null;
+        this.msgAlert.ruc = null;
+        this.msgAlert.tarifario = null;
+      }
     },
-    usaVentas: function usaVentas() {
-      var _this$form$esSalida;
-      this.form.tipoVenta = (_this$form$esSalida = this.form.esSalida) !== null && _this$form$esSalida !== void 0 ? _this$form$esSalida : false;
+    validarRuc: function validarRuc(ruc) {
+      //11 dígitos y empieza en 10,15,16,17 o 20
+      if (!(ruc >= 1e10 && ruc < 11e9 || ruc >= 15e9 && ruc < 18e9 || ruc >= 2e10 && ruc < 21e9)) return false;
+      for (var suma = -(ruc % 10 < 2), i = 0; i < 11; i++, ruc = ruc / 10 | 0) suma += ruc % 10 * (i % 7 + (i / 7 | 0) + 1);
+      return suma % 11 === 0;
+    },
+    eliminarTarifa: function eliminarTarifa(id) {
+      var index = this.form.tarifas.findIndex(function (x) {
+        return x.value == id;
+      });
+      this.form.tarifas.splice(index, 1);
+      this.form.modificaTarifario = true;
     },
     close: function close() {
       this.form.clear();
@@ -51978,22 +52027,44 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     onSubmit: function onSubmit() {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var method, url, _yield$_this3$form$su, data;
+        var esvalido, method, url, _yield$_this3$form$su, data;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _context2.prev = 0;
+              if (!(_this3.form.idTipoFinanciador == 2)) {
+                _context2.next = 7;
+                break;
+              }
+              esvalido = _this3.validarRuc(_this3.form.codigo);
+              if (esvalido) {
+                _context2.next = 7;
+                break;
+              }
+              _this3.msgAlert.ruc = 'Formato de ruc inválido';
+              _this3.$toast("info", "Formato de ruc inválido");
+              return _context2.abrupt("return");
+            case 7:
+              if (!(_this3.form.tarifas.length == 0)) {
+                _context2.next = 11;
+                break;
+              }
+              _this3.msgAlert.tarifario = 'Debe registrar al menos un tarifario';
+              _this3.$toast("info", "Debe registrar al menos un tarifario");
+              return _context2.abrupt("return");
+            case 11:
               _this3.saving = true;
               _this3.form.clear();
+              _this3.msgRuc == null;
               method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this3.apiResource) : "".concat(_this3.apiResource, "/").concat(_this3.form.IdTipoFinanciamiento);
-              _context2.next = 7;
+              url = method == 'POST' ? "".concat(_this3.apiResource) : "".concat(_this3.apiResource, "/").concat(_this3.form.IdFuenteFinanciamiento);
+              _context2.next = 18;
               return _this3.form.submit(method, url);
-            case 7:
+            case 18:
               _yield$_this3$form$su = _context2.sent;
               data = _yield$_this3$form$su.data;
               if (_this3.action == "create") {
-                _this3.$toast("success", "Punto de carga Registrado!");
+                _this3.$toast("success", "Fuente de financieamiento Registrado!");
                 _this3.$emit("submited", {
                   action: _this3.action,
                   item: data.data,
@@ -52015,23 +52086,23 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 });
               }
               _this3.closeForm();
-              _context2.next = 16;
+              _context2.next = 27;
               break;
-            case 13:
-              _context2.prev = 13;
+            case 24:
+              _context2.prev = 24;
               _context2.t0 = _context2["catch"](0);
               if (_context2.t0.response && _context2.t0.response.status != 422) {
                 _this3.$toast("error", _context2.t0.message);
               }
-            case 16:
-              _context2.prev = 16;
+            case 27:
+              _context2.prev = 27;
               _this3.saving = false;
-              return _context2.finish(16);
-            case 19:
+              return _context2.finish(27);
+            case 30:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[0, 13, 16, 19]]);
+        }, _callee2, null, [[0, 24, 27, 30]]);
       }))();
     },
     closeForm: function closeForm() {
@@ -52106,11 +52177,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      icon: "mdi-shopping-outline",
-      title: "Gestión - Fuentes de Financiamiento",
+      icon: "mdi-clipboard-account",
+      title: "Gestión - Fuente de Financiamiento",
       loading: false,
       form: new Form({
-        IdTipoFinanciamiento: null,
+        IdFuenteFinanciamiento: null,
         Descripcion: null,
         GeneraPago: null,
         tipoVenta: null,
@@ -52120,8 +52191,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }),
 
       meta: {
-        servicioOptions: [],
-        upsOptions: []
+        tipoFinanciador: [],
+        tipoConcepto: []
       },
       headers: [{
         text: "ID",
@@ -52164,9 +52235,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     clickCrud: function clickCrud() {
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
       var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+      var meta = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : this.meta;
       this.$emit('click:crud', {
         action: action,
-        item: item
+        item: item,
+        meta: meta
       });
     },
     getData: function getData() {
@@ -52220,12 +52293,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         item = _ref.item;
       if (action == 'edit') {
         var index = this.items.findIndex(function (x) {
-          return x.IdTipoFinanciamiento == item.IdTipoFinanciamiento;
+          return x.IdFuenteFinanciamiento == item.IdFuenteFinanciamiento;
         });
         this.items.splice(index, 1, item);
       } else if (action == 'delete') {
         var _index = this.items.findIndex(function (x) {
-          return x.IdTipoFinanciamiento == item.IdTipoFinanciamiento;
+          return x.IdFuenteFinanciamiento == item.IdFuenteFinanciamiento;
         });
         this.items.splice(_index, 1);
       } else {
@@ -52235,25 +52308,39 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     getMeta: function getMeta() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var params, _yield$_this2$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              try {
-                _this2.loadingMeta = true;
-                /*const params = {service: "getMetaFuenteFinanciamientoList"};
-                const { data } = await this.form.get("/common", { params });
-                this.meta = data;*/
-                _this2.loadedMeta = true;
-              } catch (error) {
-                _this2.$toast("error", error.message);
-              } finally {
-                _this2.loadingMeta = false;
-              }
-            case 1:
+              _context2.prev = 0;
+              _this2.loadingMeta = true;
+              params = {
+                service: "getMetaFuenteFinanciamientoList"
+              };
+              _context2.next = 5;
+              return _this2.form.get("/common", {
+                params: params
+              });
+            case 5:
+              _yield$_this2$form$ge = _context2.sent;
+              data = _yield$_this2$form$ge.data;
+              _this2.meta = data;
+              _this2.loadedMeta = true;
+              _context2.next = 14;
+              break;
+            case 11:
+              _context2.prev = 11;
+              _context2.t0 = _context2["catch"](0);
+              _this2.$toast("error", _context2.t0.message);
+            case 14:
+              _context2.prev = 14;
+              _this2.loadingMeta = false;
+              return _context2.finish(14);
+            case 17:
             case "end":
               return _context2.stop();
           }
-        }, _callee2);
+        }, _callee2, null, [[0, 11, 14, 17]]);
       }))();
     }
   }
@@ -54144,7 +54231,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      icon: "mdi-shopping-outline",
+      icon: "mdi-package-up",
       title: "Gestión de Punto Carga",
       loading: false,
       form: new Form({
@@ -59462,7 +59549,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      icon: "mdi-shopping-outline",
+      icon: "mdi-package",
       title: "Gestión - Producto / Plan",
       loading: false,
       form: new Form({
@@ -135290,11 +135377,11 @@ var render = function render() {
       outlined: ""
     },
     model: {
-      value: _vm.form.IdTipoFinanciamiento,
+      value: _vm.form.IdFuenteFinanciamiento,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdTipoFinanciamiento", $$v);
+        _vm.$set(_vm.form, "IdFuenteFinanciamiento", $$v);
       },
-      expression: "form.IdTipoFinanciamiento"
+      expression: "form.IdFuenteFinanciamiento"
     }
   })], 1)], 1), _vm._v(" "), _c("v-col", {
     staticClass: "pa-0 py-2",
@@ -135316,7 +135403,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       clearable: "",
-      items: _vm.meta.tipoFinanciador,
+      items: _vm.tipoFinanciador,
       type: "search",
       label: "Tipo Financiador",
       placeholder: "Tipo Financiador",
@@ -135347,11 +135434,11 @@ var render = function render() {
     attrs: {
       label: "Codigo (*)",
       error: _vm.form.errors.has("codigo"),
-      "error-messages": _vm.form.errors.get("codigo"),
+      "error-messages": _vm.msgAlert.ruc ? _vm.msgAlert.ruc : _vm.form.errors.get("codigo"),
       "hide-details": "auto",
       dense: "",
       outlined: "",
-      readonly: _vm.readonly
+      readonly: _vm.readonlyCodigo
     },
     model: {
       value: _vm.form.codigo,
@@ -135394,7 +135481,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       clearable: "",
-      items: _vm.meta.tipoConcepto,
+      items: _vm.tipoConcepto,
       type: "search",
       label: " Tipo Concepto Farmacia(Form.ICI)",
       "hide-details": "",
@@ -135537,7 +135624,7 @@ var render = function render() {
       outlined: ""
     }
   }, [_c("v-card-subtitle", [_vm._v("TARIFARIO")]), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
-    staticClass: "d-flex",
+    staticClass: "d-flex pb-0",
     attrs: {
       cols: "12",
       md: "9"
@@ -135551,7 +135638,7 @@ var render = function render() {
       items: _vm.meta.tipoFinanciamiento,
       disabled: _vm.readonly,
       error: _vm.form.errors.has("idAreaTramitaSeguros"),
-      "error-messages": _vm.form.errors.get("idAreaTramitaSeguros")
+      "error-messages": _vm.msgAlert.tarifario ? _vm.msgAlert.tarifario : _vm.form.errors.get("idAreaTramitaSeguros")
     },
     model: {
       value: _vm.tarifa,
@@ -135561,7 +135648,7 @@ var render = function render() {
       expression: "tarifa"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "d-flex",
+    staticClass: "d-flex pb-0",
     attrs: {
       cols: "12",
       md: "3"
@@ -135569,6 +135656,7 @@ var render = function render() {
   }, [_c("v-btn", {
     attrs: {
       small: "",
+      disabled: _vm.readonly,
       color: "indigo",
       dark: ""
     },
@@ -135577,9 +135665,16 @@ var render = function render() {
         return _vm.addTarifas();
       }
     }
-  }, [_vm._v("\n                + Agregar \n                ")])], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", [_c("v-simple-table", {
+  }, [_vm._v("\n                + Agregar \n                ")])], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    staticClass: "d-flex pt-0",
     attrs: {
-      dense: ""
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-simple-table", {
+    attrs: {
+      dense: "",
+      loading: _vm.loading
     },
     scopedSlots: _vm._u([{
       key: "default",
@@ -135588,10 +135683,22 @@ var render = function render() {
           staticClass: "text-left"
         }, [_vm._v("\n                          ID\n                        ")]), _vm._v(" "), _c("th", {
           staticClass: "text-left"
-        }, [_vm._v("\n                          PRODUCTO / PLAN\n                        ")])])]), _vm._v(" "), _c("tbody", _vm._l(_vm.tarifas, function (t, index) {
+        }, [_vm._v("\n                          PRODUCTO / PLAN\n                        ")]), _vm._v(" "), _c("th")])]), _vm._v(" "), _c("tbody", _vm._l(_vm.form.tarifas, function (t, index) {
           return _c("tr", {
             key: index
-          }, [_c("td", [_vm._v(_vm._s(t.value))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(t.text))])]);
+          }, [_c("td", [_vm._v(_vm._s(t.value))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(t.text))]), _vm._v(" "), _c("td", [_c("v-btn", {
+            attrs: {
+              small: "",
+              disabled: _vm.readonly,
+              color: "red",
+              dark: ""
+            },
+            on: {
+              click: function click($event) {
+                return _vm.eliminarTarifa(t.value);
+              }
+            }
+          }, [_vm._v("\n                            X\n                            ")])], 1)]);
         }), 0)];
       },
       proxy: true
@@ -135703,11 +135810,11 @@ var render = function render() {
       }
     },
     model: {
-      value: _vm.form.IdTipoFinanciamiento,
+      value: _vm.form.IdFuenteFinanciamiento,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdTipoFinanciamiento", $$v);
+        _vm.$set(_vm.form, "IdFuenteFinanciamiento", $$v);
       },
-      expression: "form.IdTipoFinanciamiento"
+      expression: "form.IdFuenteFinanciamiento"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -135745,9 +135852,9 @@ var render = function render() {
       dense: "",
       outlined: "",
       clearable: "",
-      items: _vm.meta.tipoVenta,
+      items: _vm.meta.tipoFinanciador,
       type: "search",
-      placeholder: "Tipo Venta",
+      placeholder: "Tipo Financiador",
       "hide-details": ""
     },
     on: {
@@ -135756,11 +135863,11 @@ var render = function render() {
       }
     },
     model: {
-      value: _vm.form.tipoVenta,
+      value: _vm.form.idTipoFinanciador,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "tipoVenta", $$v);
+        _vm.$set(_vm.form, "idTipoFinanciador", $$v);
       },
-      expression: "form.tipoVenta"
+      expression: "form.idTipoFinanciador"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -135769,10 +135876,10 @@ var render = function render() {
     }
   }, [_c("v-autocomplete", {
     attrs: {
-      label: "Estado Cuenta",
+      label: "Tipo Concepto",
       dense: "",
       outlined: "",
-      items: _vm.meta.generaPago,
+      items: _vm.meta.tipoConcepto,
       placeholder: "Estado cuenta"
     },
     on: {
@@ -135781,11 +135888,11 @@ var render = function render() {
       }
     },
     model: {
-      value: _vm.form.GeneraPago,
+      value: _vm.form.idTipoConceptoFarmacia,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "GeneraPago", $$v);
+        _vm.$set(_vm.form, "idTipoConceptoFarmacia", $$v);
       },
-      expression: "form.GeneraPago"
+      expression: "form.idTipoConceptoFarmacia"
     }
   })], 1)], 1), _vm._v(" "), _c("v-data-table", {
     attrs: {

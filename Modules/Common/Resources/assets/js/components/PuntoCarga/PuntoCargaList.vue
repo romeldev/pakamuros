@@ -94,7 +94,7 @@
 export default {
     data() {
         return {
-            icon: "mdi-shopping-outline",
+            icon: "mdi-package-up",
             title: "Gestión de Punto Carga",
             loading: false,
             form: new Form({

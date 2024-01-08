@@ -44,7 +44,6 @@ use App\SIGH\Models\Maestra\Departamento;
 use App\SIGH\Models\Maestra\DepartamentoHospital;
 use App\SIGH\Models\Maestra\Distrito as MaestraDistrito;
 use App\SIGH\Models\Maestra\DocIdentidad;
-use App\SIGH\Models\Maestra\FuenteFinanciamiento as MaestraFuenteFinanciamiento;
 use App\SIGH\Models\Maestra\HisColegio;
 use App\SIGH\Models\Maestra\RecetaDosis;
 use App\SIGH\Models\Maestra\RecetaVia;
@@ -90,6 +89,7 @@ use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 use Modules\Common\Models\Ups;
 use Modules\Common\Models\UpsDepartamentoHospital;
 use Modules\Facturacion\Models\CatalogoServicio;
+use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 use Modules\Programacion\Models\Consultorio;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
@@ -220,12 +220,20 @@ class CommonController extends Controller
         return response()->json($meta);
     }
     private function getMetaFuenteFinanciamientoForm($request){
-        $meta['tipoFinanciador']    = TipoFinanciador::displaySelect();
-        $meta['tipoConcepto']       = FarmTipoConcepto::displaySelect();
-        $meta['utilizadoEn']        = MaestraFuenteFinanciamiento::UTILIZADOEN;
+        //$meta['tipoFinanciador']    = TipoFinanciador::displaySelect();
+        //$meta['tipoConcepto']       = FarmTipoConcepto::displaySelect();
+        $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
         $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();
-        //$meta['generaPago']         = CommonTipoFinanciamiento::GENERAPAGO;
+
+        return response()->json($meta);
+    }
+    private function getMetaFuenteFinanciamientoList($request){
+        $meta['tipoFinanciador']    = TipoFinanciador::displaySelect();
+        $meta['tipoConcepto']       = FarmTipoConcepto::displaySelect();
+        /*$meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
+        $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();*/
 
         return response()->json($meta);
     }
