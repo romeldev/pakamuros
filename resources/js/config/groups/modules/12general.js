@@ -56,5 +56,11 @@ export default {
             to: { name: "common.productoPlan" },
             clave: "Especialidades",
         },
+        {
+            icon: "mdi-monitor",
+            title: "Sistema",
+            to: { name: "general.sistema" },
+            clave: "Sistema",
+        },
     ],
 };
