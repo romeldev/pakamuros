@@ -148,7 +148,7 @@ export default {
     };
   },
   mounted(){
-    console.log(this.$moment().format('DD/MM/YYYY'));
+   // console.log(this.$moment().format('DD/MM/YYYY'));
   },
   computed: {
     _upsDepartamentoHospitalOptions() {
@@ -161,12 +161,16 @@ export default {
 
   methods: {
 
-    handleProgramacionForm({ action, item }) {
+    handleProgramacionForm({ action, item }) {     
       if(item!='Consultorio Ocupado'){
           if(item!='Medico Ocupado'){
             if (action == 'create') {
           this.items.push(item);
           }
+          if (action == 'create') {
+              this.getData();
+          }
+
           if (action == 'edit') {
             const index = this.items.findIndex(x => x.IdProgramacion == item.IdProgramacion);
             this.items.splice(index, 1, item);
@@ -207,7 +211,7 @@ export default {
         try {
           this.habilitaSelectores = true;
           this.loading = true;
-          const itemTemp = JSON.parse(JSON.stringify(item));
+          const itemTemp = JSON.parse(JSON.stringify(item));          
           this.form.fill(itemTemp);
         } catch (error) {
           this.toast("error", "No se pudo recuperar la informacion de turnos.");
@@ -355,7 +359,7 @@ export default {
           const { data } = await this.form.get("/programacion/programacionMedica", {
             params,
           });
-          this.items = data.data;
+          this.items = data.data;         
           this.cargaEventos();
         }
 

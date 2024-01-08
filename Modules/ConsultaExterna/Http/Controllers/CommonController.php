@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\Models\Configuracion\SubclasificacionDiagnostico;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
@@ -17,6 +18,7 @@ use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Validator;
 use Modules\ConsultaExterna\Http\Resources\CitaProgramacionMedicaResource;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
 use Modules\ConsultaExterna\Models\Odonto\EtapaVida;
@@ -35,7 +37,6 @@ class CommonController extends Controller
         $records = Condicion::where('parent_id', null)->with('childs')->get();
         //dd($records->toArray());
     }
-
 
     public function index(Request $request)
     {
@@ -157,21 +158,30 @@ class CommonController extends Controller
 
     public function getMetaCita($request)
     {
-
-        $programaciones = ProgramacionMedica::query()
-            ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
-            ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
-            ->get();
-
-        $data['servicios'] = Servicio::whereIn('IdEspecialidad', $programaciones->pluck('IdEspecialidad')->unique())
+        $data['servicios'] = Servicio::whereHas('Programaciones', function ($query) use ($request) {
+            $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
+                ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
+        })
+            ->with(['Programaciones' => function ($query) use ($request) {
+                $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
+                    ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
+            }])
             ->orderBy('Nombre', 'ASC')
-            ->get(['IdServicio', 'IdEspecialidad', 'Nombre']);
+            ->get(['IdServicio', 'IdEspecialidad', 'Nombre'])
+            ->transform(function ($servicio) {
+                $temp = $servicio->Programaciones;
+                return [
+                    'IdServicio' => $servicio->IdServicio,
+                    'IdEspecialidad' => $servicio->IdEspecialidad,
+                    'Nombre' => $servicio->Nombre,
+                    'IdMedicos' => $temp->pluck('IdMedico')->unique()->toArray(),
+                ];
+            });
 
-        // $data['especialidades'] = Especialidad::whereIn('IdEspecialidad', $programaciones->pluck('IdEspecialidad')->unique())
-        //     ->orderBy('Nombre', 'ASC')
-        //     ->get(['IdEspecialidad', 'Nombre']);
-
-        $data['medicos'] = Medico::whereIn('IdMedico', $programaciones->pluck('IdMedico')->unique())->with('Empleado')
+        $data['medicos'] = Medico::whereHas('programacionesMedicas', function ($query) use ($request) {
+            $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
+                ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
+        })->with(['Empleado', 'Servicios'])
             ->get()
             ->transform(function ($medico) {
                 return [
@@ -179,22 +189,58 @@ class CommonController extends Controller
                     'IdEmpleado' => $medico->IdEmpleado,
                     'ApellidosNombres' => $medico->Empleado->ApellidosNombres,
                     // 'IdServicios' => $medico->servicios->pluck('IdServicio')->unique(),
-                    'IdServicios' => $medico->servicios->pluck('IdServicio')->unique(),
+                    'IdServicios' => $medico->servicios->pluck('IdServicio')->unique()->toArray(),
                 ];
             });
 
         return response()->json(['data' => $data]);
     }
 
+    public function getCitaByCuenta($request)
+    {
+        //validar si la cuenta existe
+        $validator = Validator::make($request->all(), [
+            'idCuenta' => 'required',
+        ]);
+        $atencion = Atencion::firstWhere('IdCuentaAtencion', $request->idCuenta);
+        if (!$atencion) {
+            $validator->errors()->add('IdCuenta', 'La cuenta no existe');
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+
+        $meta = [];
+        if ($request->periodo !== $atencion->FechaIngreso->format('Y-m')) {
+            $meta['periodo'] = $atencion->FechaIngreso->format('Y-m');
+        }
+        $programacion = ProgramacionMedica::withCount(['Citas' => function ($query) {
+            $query->whereHas('Cuenta', function ($q) {
+                $q->where('IdEstado', '<>', 9);
+            });
+        }])->firstWhere('IdProgramacion', $atencion->cita->IdProgramacion);
+        $meta['IdMedico'] = $atencion->IdMedicoIngreso;
+        $meta['IdServicio'] = $atencion->IdServicioIngreso;
+        $meta['IdProgramacion'] = $atencion->cita->IdProgramacion;
+        $meta['Programacion'] = CitaProgramacionMedicaResource::make($programacion);
+
+        return response()->json($meta);
+    }
+
     public function getProgramaciones($request)
     {
-        ini_set('memory_limit', '-1');
+        // ini_set('memory_limit', '-1');
 
         $programaciones = ProgramacionMedica::query()
-            ->where('IdServicio', $request->IdServicio)
+            ->with(['Servicio'])
+            ->withCount(['Citas' => function ($query) {
+                $query->whereHas('Cuenta', function ($q) {
+                    $q->where('IdEstado', '<>', 9);
+                });
+            }])
+            ->where('IdMedico', $request->IdMedico)
             ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
             ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
             ->get();
+
 
         $data['programaciones'] = CitaProgramacionMedicaResource::collection($programaciones);
 

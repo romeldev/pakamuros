@@ -324,6 +324,8 @@ class Fua extends ModelSISPRO {
 
     public function deleteData()
     {
+        $fuaTmp = FuaTmp::add($this->FuaDisa, $this->Lote, $this->Correlativo);
+
         $s = $this->fuaSmis()->delete();
         $p = $this->fuaProcedimientos()->delete();
         $i = $this->fuaInsumos()->delete();
@@ -341,25 +343,27 @@ class Fua extends ModelSISPRO {
 
     public function saveData($request)
     {
-        $fuaGenerator = FuaGenerator::next();
+        //verificar si hay un correlativo temporar para reusar
+        $fuaGenerator = FuaTmp::next();
+        if($fuaGenerator==null){
+            $fuaGenerator = FuaGenerator::next();
+        }
 
         if($this->IdFua==null) {
             $this->IdDigitador = auth()->id();
             $this->FechaRegistro = now();
             // $this->Anio = '2023';
             // $this->Mes = '08';
+
+            $this->FuaDisa = $fuaGenerator->Disa;
+            $this->Lote = $fuaGenerator->Lote;
+            $this->Correlativo = $fuaGenerator->Numero;
+            $this->IdEstado = EstadoFua::CERRADO;
         }
 
         $fechaAtencion = Carbon::create($request->FechaAtencion);
         $this->Anio = $fechaAtencion->year;
         $this->Mes = str_pad($fechaAtencion->month, 2, '0', STR_PAD_LEFT);
-
-        $this->IdEstado = EstadoFua::CERRADO;
-
-        $this->FuaDisa = $fuaGenerator->Disa;
-        $this->Lote = $fuaGenerator->Lote;
-        $this->Correlativo = $fuaGenerator->Numero;
-
         $this->IpressRenaes = $request->IpressRenaes;
 
         // Colegio

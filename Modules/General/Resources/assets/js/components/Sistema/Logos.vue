@@ -9,45 +9,24 @@
             <v-row>
                 <!-- LogoApp -->
                 <v-col cols="12" sm="4">
-
-                    <v-card width="160" height="160" outlined style="position: relative;">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsu_wZ6zaD_-I9yTU4t1X3s76skuUnc469YQ&usqp=CAU" width="100%">
-
-                        <v-btn block text class="primary" style="position: absolute; bottom: 0; left: 0;">
-                            <v-icon left>mdi-camera</v-icon>
-                            Subir
-                        </v-btn>
-                    </v-card>
-                    <!-- <v-text-field dense outlined
-                        label="LogoApp"
-                        v-model="form.LogoApp"
-                        hide-details="auto"
-                        :error="form.errors.has('LogoApp')"
-                        :error-messages="form.errors.get('LogoApp')"
-                        :readonly="readonly"
-                    ></v-text-field> -->
+                    <InputImage
+                        label="App"
+                        v-model="form.App"
+                    />
                 </v-col>
                 <!-- LogoHos -->
                 <v-col cols="12" sm="4">
-                    <v-text-field dense outlined
-                        label="LogoHos"
-                        v-model="form.LogoHos"
-                        hide-details="auto"
-                        :error="form.errors.has('LogoHos')"
-                        :error-messages="form.errors.get('LogoHos')"
-                        :readonly="readonly"
-                    ></v-text-field>
+                    <InputImage
+                        label="Hospital"
+                        v-model="form.Hospital"
+                    />
                 </v-col>
                 <!-- LogoReg -->
                 <v-col cols="12" sm="4">
-                    <v-text-field dense outlined
-                        label="LogoReg"
-                        v-model="form.LogoReg"
-                        hide-details="auto"
-                        :error="form.errors.has('LogoReg')"
-                        :error-messages="form.errors.get('LogoReg')"
-                        :readonly="readonly"
-                    ></v-text-field>
+                    <InputImage
+                        label="Region"
+                        v-model="form.Region"
+                    />
                 </v-col>
             </v-row>
         </v-card-text>
@@ -59,7 +38,12 @@
 </template>
 
 <script>
+import InputImage from './InputImage.vue'
 export default {
+    components: {
+        InputImage,
+    },
+
     props: {
         dataForm: {
             type: Object,
@@ -76,9 +60,9 @@ export default {
             title: 'LOGOS',
             saving: false,
             form: new Form({
-                LogoApp: null,
-                LogoHos: null,
-                LogoReg: null,
+                App: null,
+                Hospital: null,
+                Region: null,
             })
         }
     },

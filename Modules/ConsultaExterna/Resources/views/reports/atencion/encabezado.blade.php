@@ -9,6 +9,7 @@
     $direccion =  $getValue('DIRECCION');
     $telefono =  $getValue('TELEFONO');
 
+    $logoHospital = logoHospital('base64');
     // dd([
     //     'nombre' => $nombre,
     //     'ruc' => $ruc,
@@ -18,6 +19,11 @@
 @endphp
 
 <div class="text-center">
+
+    @if ($logoHospital)
+        <img src="{{ $logoHospital }}" alt="Logo" style="width: 100px; height: 100px;">
+    @endif
+
     <div class="text-bold">{{ $nombre }}</div>
     <div style="font-size: 12px;">RUC: {{ $ruc }}</div>
     <div style="font-size: 12px;">{{ $direccion }}</div>

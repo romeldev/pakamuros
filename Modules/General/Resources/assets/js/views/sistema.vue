@@ -4,10 +4,22 @@
             <General :data-form="form.General" @update="updateGeneral"/>
         </v-col>
         <v-col cols="12" sm="6">
+            <Logos :data-form="form.Logos" @update="updateLogos"/>
+        </v-col>
+        <v-col cols="12" sm="3">
             <Reniec :data-form="form.Reniec" @update="updateReniec"/>
         </v-col>
+        <v-col cols="12" sm="3">
+            <ConsultaSis :data-form="form.ConsultaSis" @update="updateConsultaSis"/>
+        </v-col>
         <v-col cols="12" sm="6">
-            <Logos :data-form="form.Logos" @update="updateLogos"/>
+            <Facturacion :data-form="form.Facturacion" @update="updateFacturacion"/>
+        </v-col>
+        <v-col cols="12" sm="6">
+            <Fua :data-form="form.Fua" @update="updateFua"/>
+        </v-col>
+        <v-col cols="12" sm="6">
+            <Parametros />
         </v-col>
     </v-row>
 </template>
@@ -15,13 +27,21 @@
 <script>
 import General from '../components/Sistema/General.vue'
 import Reniec from '../components/Sistema/Reniec.vue'
+import ConsultaSis from '../components/Sistema/ConsultaSis.vue'
 import Logos from '../components/Sistema/Logos.vue'
+import Facturacion from '../components/Sistema/Facturacion.vue'
+import Parametros from '../components/Sistema/Parametros.vue'
+import Fua from '../components/Sistema/Fua.vue'
 
 export default {
     components: {
         General,
         Reniec,
         Logos,
+        ConsultaSis,
+        Facturacion,
+        Parametros,
+        Fua,
     },
 
     data() {
@@ -30,6 +50,9 @@ export default {
                 General: {},
                 Reniec: {},
                 Logos: {},
+                ConsultaSis: {},
+                Facturacion: {},
+                Fua: {},
             })
         }
     },
@@ -45,6 +68,22 @@ export default {
 
         updateReniec(data) {
             this.form.Reniec = data
+        },
+
+        updateLogos(data) {
+            this.form.Logos = data
+        },
+
+        updateConsultaSis(data) {
+            this.form.ConsultaSis = data
+        },
+
+        updateFacturacion(data) {
+            this.form.Facturacion = data
+        },
+
+        updateFua(data) {
+            this.form.Fua = data
         },
 
         async getData() {

@@ -28,9 +28,13 @@ class NotaCreditoRule implements Rule
     public function passes($attribute, $value)
     {
         if (!$value) return true;
-        $comprobante = CajaComprobantePago::find(50340);
-        $isPreventa = $comprobante->IdPreventa > 0;
+        $comprobante = CajaComprobantePago::with(['Devoluciones'])->find(50340);
+        if (count($comprobante->Devoluciones) > 0) {
+            $this->message = 'El comprobante ya tiene una nota de crédito';
+            return false;
+        }
 
+        $isPreventa = $comprobante->IdPreventa > 0;
         // if ($comprobante->IdCuentaAtencion > 0) {
         //     $atencion = Atencion::FindCuenta($comprobante->IdCuentaAtencion);
         //     /*IdTipoServicio = (Consulta Externa) y IdEstado = 4 (Pagado) */

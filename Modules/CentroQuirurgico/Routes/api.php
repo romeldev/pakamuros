@@ -12,8 +12,8 @@
 */
 
 Route::group(['prefix' => 'cqx'], function () {
-    Route::post('fac-catalogo-servicios/buscar', 'FactCatalogoServicioController@listar');
-    Route::post('cirujano/listar', 'CirujanoController@listar');
+    // Route::post('fac-catalogo-servicios/buscar', 'FactCatalogoServicioController@listar');
+    // Route::post('cirujano/listar', 'CirujanoController@listar');
     Route::post('procedencias/listar-select', 'ProcedenciaController@listarSelect');
     Route::post('servicios/listar-por-procedencia-select', 'ServicioController@listarPorIdProcedenciaSelect');
     Route::post('asistentes/listar', 'AsistenteController@listar');

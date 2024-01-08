@@ -157,12 +157,28 @@
                             <!-- Precios -->
                             <v-col cols="12">
                                 <v-card outlined>
-                                    <v-tabs
-                                        v-model="tab"
-                                    >
-                                        <v-tab>Precios</v-tab>
-                                        <v-tab>Puntos de carga</v-tab>
-                                    </v-tabs>
+
+                                    <v-card-subtitle class="d-flex pa-0">
+                                        <div style="width: 300px;">
+                                            <v-tabs v-model="tab">
+                                                <v-tab>Precios</v-tab>
+                                                <v-tab>P.Carga</v-tab>
+                                            </v-tabs>
+                                        </div>
+
+                                        <v-spacer></v-spacer>
+
+                                        <div style="height: 22px;" class="my-auto" v-show="tab==0">
+                                            <input type="number"
+                                                placeholder="Precio"
+                                                class="input-cell"
+                                                @keyup.enter="setPrecioUnicio"
+                                                ref="inputPrecioUnico"
+                                                style="width: 90px !important; margin-right: 30px;"
+                                            >
+                                        </div>
+                                    </v-card-subtitle>
+
                                     <v-divider class="ma-0"></v-divider>
 
 
@@ -380,6 +396,16 @@ export default {
     },
 
     methods: {
+        setPrecioUnicio(e) {
+            const value = e.target.value
+            if(value >= 0) {
+                this.form.Precios.forEach(x => {
+                    x.PrecioUnitario = value
+                })
+                this.$refs.inputPrecioUnico.value = ''
+            }
+        },
+
         handlePuntoCarga(e) {
             if(!e) return
 
@@ -444,6 +470,7 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
+            this.tab = 0
         },
 
         async getMeta() {
@@ -495,9 +522,9 @@ export default {
 
 <style scoped>
     .input-cell {
+        background-color: #E0E0E0 !important;
         width: 100% !important;
         outline: 0 !important;
-
         text-align-last:center !important;
     }
 

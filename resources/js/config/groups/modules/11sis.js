@@ -7,7 +7,7 @@ export default {
             icon: "mdi-file-document-edit-outline",
             title: "Registro",
             to: { name: "sis.fua.registros" },
-            clave: "SisRegistro",
+            clave: "Fuas",
         },
         {
             icon: "mdi-package",

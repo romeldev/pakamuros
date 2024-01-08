@@ -57,7 +57,7 @@ export default {
         }),
 
         readonly() {
-            return !(this.atencion.IdMedicoIngreso === this.$user().IdMedico && this.$canItem('AtencionCE', 'Modificar')===true)
+            return !(this.atencion.IdMedicoIngreso === this.$user().IdMedico && this.$canItem('AtencionesCE', 'Modificar')===true)
         },
     },
 }

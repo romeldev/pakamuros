@@ -13,68 +13,71 @@
 
         <v-card-text class="pa-0 cupos-scroll">
             <template v-for="(item, key) in citasInCupos">
-                <v-card flat tile :key="`item-${key}`" :color="item.IdCita ? '#9C8DD1' : '#B2EDB2'">
-                    <v-row no-gutters class="pa-1">
-                        <v-col cols="12">
-                            <v-menu offset-y>
-                                <template v-slot:activator="{ on, attrs }">
-                                    <v-btn small text class="ma-0 font-weight-medium font-custom control-label"
-                                        v-bind="attrs" v-on="on">
-                                        <div>{{ key + 1 }}</div>
-                                        <v-icon small color="primary">mdi-clock-time-three-outline</v-icon>
-                                        {{ `${item.HoraInicio} - ${item.HoraFin}` }}
-                                    </v-btn>
-                                </template>
-                                <v-list dense class="py-0">
-                                    <v-list-item @click="clickCrud('create', item)"
-                                        v-if="item.IdCita == null && $can('AdmisionCE', 'A')">
-                                        <v-list-item-title>
-                                            Nuevo
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('show', item)"
-                                        v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')">
-                                        <v-list-item-title>
-                                            Ver
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('edit', item)"
-                                        v-if="isNotNull(item.IdCita) && false && $can('AdmisionCE', 'M')">
-                                        <v-list-item-title>
-                                            Editar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="clickCrud('delete', item)"
-                                        v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E')">
-                                        <v-list-item-title>
-                                            Eliminar
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                    <v-list-item @click="goTicket(item)" v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')">
-                                        <v-list-item-title>
-                                            Ticket
-                                        </v-list-item-title>
-                                    </v-list-item>
-                                </v-list>
-                            </v-menu>
-                        </v-col>
-                        <v-col cols="12">
-                            <span v-if="item.IdCita">
-                                <span>{{ item.ApellidosNombres }}</span>
-                            </span>
-                            <span v-else>.</span>
-                        </v-col>
-                        <v-col cols="12">
-                            <span v-if="item.IdCita">
-                                <span class="mr-3">H: {{ item.NroHistoria }}</span>
-                                <span class="mr-3">C: {{ item.IdCuenta }}</span>
-                                <span> {{ item.TipoFinanciamiento }}</span>
-                            </span>
-                            <span v-else>.</span>
-                        </v-col>
-                    </v-row>
-                </v-card>
-                <v-divider class="ma-0" :key="`line-${key}`" color="#E0E0E0"></v-divider>
+                <v-menu offset-x max-width="15rem">
+                    <template v-slot:activator="{ on, attrs }">
+                        <v-card flat tile :key="`item-${key}`" :color="item.IdCita ? '#9C8DD1' : '#B2EDB2'" v-bind="attrs"
+                            v-on="on">
+                            <v-row no-gutters class="pa-1">
+                                <v-col cols="12">
+                                    <template>
+                                        <v-btn small text class="ma-0 font-weight-medium font-custom control-label"
+                                            v-bind="attrs" v-on="on">
+                                            <div>{{ key + 1 }}</div>
+                                            <v-icon small color="primary">mdi-clock-time-three-outline</v-icon>
+                                            {{ `${item.HoraInicio} - ${item.HoraFin}` }}
+                                        </v-btn>
+                                    </template>
+                                </v-col>
+                                <v-col cols="12">
+                                    <span v-if="item.IdCita">
+                                        <span>{{ item.ApellidosNombres }}</span>
+                                    </span>
+                                    <span v-else>.</span>
+                                </v-col>
+                                <v-col cols="12">
+                                    <span v-if="item.IdCita">
+                                        <span class="mr-3">H: {{ item.NroHistoria }}</span>
+                                        <span class="mr-3">C: {{ item.IdCuenta }}</span>
+                                        <span> {{ item.TipoFinanciamiento }}</span>
+                                    </span>
+                                    <span v-else>.</span>
+                                </v-col>
+                            </v-row>
+                        </v-card>
+                        <v-divider class="ma-0" :key="`line-${key}`" color="#E0E0E0"></v-divider>
+                    </template>
+                    <v-list dense class="py-0" v-if="!loadingItems">
+                        <v-list-item @click="clickCrud('create', item)"
+                            v-if="item.IdCita == null && $can('AdmisionCE', 'A')">
+                            <v-list-item-title>
+                                Nuevo
+                            </v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="clickCrud('show', item)"
+                            v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')">
+                            <v-list-item-title>
+                                Ver
+                            </v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="clickCrud('edit', item)"
+                            v-if="isNotNull(item.IdCita) && false && $can('AdmisionCE', 'M')">
+                            <v-list-item-title>
+                                Editar
+                            </v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="clickCrud('delete', item)"
+                            v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E')">
+                            <v-list-item-title>
+                                Eliminar
+                            </v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="goTicket(item)">
+                            <v-list-item-title>
+                                Ticket
+                            </v-list-item-title>
+                        </v-list-item>
+                    </v-list>
+                </v-menu>
             </template>
         </v-card-text>
 
@@ -116,7 +119,7 @@ export default {
             title: 'CITAS',
 
             loadingItems: false,
-            cupos: [],
+            // cupos: [],
             citas: [],
         }
     },
@@ -127,7 +130,7 @@ export default {
         },
 
         showBtnAdicional() {
-            return this.cupos.length > 0 && !this.cupos.some(item => item.IdCita == null)
+            return this.cupos.length > 0 && !this.citasInCupos.some(item => item.IdCita == null)
         },
 
         citasInCupos() {
@@ -136,6 +139,32 @@ export default {
                 const cita = this.citas.find(cita => cita.Fecha == item.Fecha && cita.HoraInicio == item.HoraInicio)
                 return cita ?? item
             })
+        },
+
+        cupos(){
+            if (this.programacion == null || this.programacion.length == 0) {
+                return []
+            }
+
+            let fechaInicio = this.$moment(`${this.programacion.Fecha} ${this.programacion.HoraInicio}`)
+            let fechaFin = this.$moment(`${this.programacion.Fecha} ${this.programacion.HoraFin}`)
+            let items = []
+            let duracion = parseInt(this.programacion.TiempoPromedioAtencion)
+
+            while (fechaInicio.isBefore(fechaFin)) {
+                items.push({
+                    IdCita: null,
+                    IdProgramacion: this.programacion.IdProgramacion,
+                    Fecha: fechaInicio.format('YYYY-MM-DD'),
+                    HoraInicio: fechaInicio.format('HH:mm'),
+                    HoraFin: fechaInicio.add(duracion, 'minutes').format('HH:mm'),
+
+                    IdMedico: this.programacion.IdMedico,
+                    IdServicio: this.programacion.IdServicio,
+                    IdEspecialidad: this.programacion.IdEspecialidad,
+                })
+            }
+            return items
         }
     },
 
@@ -143,9 +172,13 @@ export default {
         goTicket(item) {
             this.$refs.PrintTicket.open(item.IdAtencion)
         },
-        
+
         clickCrud(action, item) {
             this.$refs.AdmisionForm.open({ action: action, item: item })
+        },
+
+        goTicket(item) {
+            window.open(`/externa/atenciones/${item.IdAtencion}/ticket`, '_blank')
         },
 
         openFormCita(cupo) {
@@ -184,7 +217,7 @@ export default {
                 this.$emit('input', data.data)
                 this.citas = data.data
                 // 1. Genera los cupos en base al horario de la programacion
-                this.cupos = this.generarCupos(this.programacion)
+                // this.cupos = this.generarCupos(this.programacion)
 
                 // 2. Ubicar las citas en los cupos
                 // this.ubicarCitasEnCupos(data.data)
@@ -197,31 +230,31 @@ export default {
             }
         },
 
-        generarCupos(programacion) {
-            if (programacion == null || programacion.length == 0) {
-                return []
-            }
+        // generarCupos(programacion) {
+        //     if (programacion == null || programacion.length == 0) {
+        //         return []
+        //     }
 
-            let fechaInicio = this.$moment(`${programacion.Fecha} ${programacion.HoraInicio}`)
-            let fechaFin = this.$moment(`${programacion.Fecha} ${programacion.HoraFin}`)
-            let items = []
-            let duracion = parseInt(programacion.TiempoPromedioAtencion)
+        //     let fechaInicio = this.$moment(`${programacion.Fecha} ${programacion.HoraInicio}`)
+        //     let fechaFin = this.$moment(`${programacion.Fecha} ${programacion.HoraFin}`)
+        //     let items = []
+        //     let duracion = parseInt(programacion.TiempoPromedioAtencion)
 
-            while (fechaInicio.isBefore(fechaFin)) {
-                items.push({
-                    IdCita: null,
-                    IdProgramacion: programacion.IdProgramacion,
-                    Fecha: fechaInicio.format('YYYY-MM-DD'),
-                    HoraInicio: fechaInicio.format('HH:mm'),
-                    HoraFin: fechaInicio.add(duracion, 'minutes').format('HH:mm'),
+        //     while (fechaInicio.isBefore(fechaFin)) {
+        //         items.push({
+        //             IdCita: null,
+        //             IdProgramacion: programacion.IdProgramacion,
+        //             Fecha: fechaInicio.format('YYYY-MM-DD'),
+        //             HoraInicio: fechaInicio.format('HH:mm'),
+        //             HoraFin: fechaInicio.add(duracion, 'minutes').format('HH:mm'),
 
-                    IdMedico: programacion.IdMedico,
-                    IdServicio: programacion.IdServicio,
-                    IdEspecialidad: programacion.IdEspecialidad,
-                })
-            }
-            return items
-        },
+        //             IdMedico: programacion.IdMedico,
+        //             IdServicio: programacion.IdServicio,
+        //             IdEspecialidad: programacion.IdEspecialidad,
+        //         })
+        //     }
+        //     return items
+        // },
 
         // ubicarCitasEnCupos(citas) {
         //     this.cupos = this.cupos.map(item => {
@@ -248,7 +281,7 @@ export default {
 
         clear() {
             this.$emit('input', [])
-            this.cupos = []
+            // this.cupos = []
             this.citas = []
         }
     }

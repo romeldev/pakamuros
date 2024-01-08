@@ -377,8 +377,6 @@ class CatalogoServicio extends ModelSIGH {
             ];
         })->toArray();
 
-        // dd($data);
-
         $x = $this->puntosCarga()->sync($data);
     }
 

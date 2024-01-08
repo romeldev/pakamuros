@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\ConsultaExterna;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Cita;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\DepartamentoHospital;
@@ -76,6 +77,10 @@ class ProgramacionMedica extends ModelSIGH {
     public function servicio()
     {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
+    }
+
+    public function citas(){
+        return $this->hasMany(Cita::class, 'IdProgramacion', 'IdProgramacion');
     }
 
     public function getCuposAttribute()

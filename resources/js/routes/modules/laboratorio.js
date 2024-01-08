@@ -1,13 +1,10 @@
-export default [
+import routesList from '@moduleLab/routes';
+
+let temp = [
     {
         path: "/spa/laboratorio/reportes",
         name: "laboratorio.orden.reportes",
         component: require('../../views/laboratorio/reportes/Index.vue').default,
-    },
-    {
-        path: "/spa/laboratorio/orden",
-        name: "laboratorio.orden.index",
-        component: require('../../views/laboratorio/laboratorio/orden/Index.vue').default,
     },
     {
         path: "/spa/laboratorio/orden/registro",
@@ -63,16 +60,21 @@ export default [
     {
         path: "/spa/laboratorio/reportes/produccion-servicio",
         name: "laboratorio.reportes.produccion.servicio",
-        component: require('@viewsModuleLaboratorio/reports/ProduccionServicio.vue').default
+        component: require('@moduleLab/views/reports/ProduccionServicio.vue').default
     },
     {
         path: "/spa/laboratorio/reportes/produccion-diaria",
         name: "laboratorio.reportes.produccion.diaria",
-        component: require('@viewsModuleLaboratorio/reports/ProduccionDiaria.vue').default
+        component: require('@moduleLab/views/reports/ProduccionDiaria.vue').default
     },
     {
         path: "/spa/laboratorio/reportes/atencion-diaria",
         name: "lb.reportes.atencion.diaria",
-        component: require('@viewsModuleLaboratorio/reports/AtencionDiaria.vue').default
+        component: require('@moduleLab/views/reports/AtencionDiaria.vue').default
     },
 ];
+
+export default [
+    ...temp,
+    ...routesList,
+]

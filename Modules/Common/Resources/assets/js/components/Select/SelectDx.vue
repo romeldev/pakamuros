@@ -76,7 +76,7 @@ export default {
     methods: {
         initFocus() {
             this.$nextTick(() => {
-                this.$refs.input.focus()
+                this.$refs.autocomplete.focus()
             })
         },
 
@@ -85,7 +85,10 @@ export default {
             // this.page = 0
             // this.items = []
             // this.pageCount = 0
-            this.$refs.input.reset()
+
+            this.$nextTick(() => {
+                this.$refs.autocomplete.reset()
+            })
         },
 
         async findAndSelect(IdDiagnostico) {
