@@ -31,14 +31,8 @@
         </v-col>
         <v-col cols="12" sm="6">
             <CitaCalendario :periodo="form.Periodo" :fechasProgramadas="fechasProgramadas" v-model="form.Fecha" />
-            <v-row>
-                <v-col cols="auto">
-                    <v-text-field outlined dense clearable label="N°Cuenta" v-model="form.IdCuenta" hide-details="auto"
-                        :error="form.errors.has('IdCuenta')" :error-message="form.errors.get('IdCuenta')"
-                        background-color="primary lighten-4" :loading="form.busy" @keydown.enter="getCitaByCuenta()">
-                    </v-text-field>
-                </v-col>
-            </v-row>
+            <ProgramacionInf v-model="form.IdCuenta" @keydown:enter="getCitaByCuenta()" :loading="form.busy"
+                :citas="programacion?.CitasCount" :disponible="programacion?.CuposFreeCount" :errorMessages="form.errors.get('IdCuenta')" />
             <CitaList :citas="citas" />
         </v-col>
     </v-row>
@@ -48,12 +42,14 @@
 import CitaCalendario from '../components/Cita/CitaCalendario.vue'
 import CitaCupos from '../components/Cita/CitaCupos.vue'
 import CitaList from '../components/Cita/CitaList.vue'
+import ProgramacionInf from '../components/Cita/ProgramacionInfo.vue'
 
 export default {
     components: {
         CitaCalendario,
         CitaCupos,
-        CitaList
+        CitaList,
+        ProgramacionInf
     },
 
 

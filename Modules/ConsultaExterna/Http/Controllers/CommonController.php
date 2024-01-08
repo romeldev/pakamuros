@@ -196,13 +196,14 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function getCitaByCuenta($request){
+    public function getCitaByCuenta($request)
+    {
         //validar si la cuenta existe
         $validator = Validator::make($request->all(), [
             'idCuenta' => 'required',
         ]);
         $atencion = Atencion::firstWhere('IdCuentaAtencion', $request->idCuenta);
-        if(!$atencion){
+        if (!$atencion) {
             $validator->errors()->add('IdCuenta', 'La cuenta no existe');
             return response()->json(['errors' => $validator->errors()], 422);
         }
@@ -211,24 +212,35 @@ class CommonController extends Controller
         if ($request->periodo !== $atencion->FechaIngreso->format('Y-m')) {
             $meta['periodo'] = $atencion->FechaIngreso->format('Y-m');
         }
+        $programacion = ProgramacionMedica::withCount(['Citas' => function ($query) {
+            $query->whereHas('Cuenta', function ($q) {
+                $q->where('IdEstado', '<>', 9);
+            });
+        }])->firstWhere('IdProgramacion', $atencion->cita->IdProgramacion);
         $meta['IdMedico'] = $atencion->IdMedicoIngreso;
         $meta['IdServicio'] = $atencion->IdServicioIngreso;
         $meta['IdProgramacion'] = $atencion->cita->IdProgramacion;
-        $meta['Programacion'] = CitaProgramacionMedicaResource::make($atencion->cita->programacion);
+        $meta['Programacion'] = CitaProgramacionMedicaResource::make($programacion);
 
         return response()->json($meta);
     }
 
     public function getProgramaciones($request)
     {
-        ini_set('memory_limit', '-1');
+        // ini_set('memory_limit', '-1');
 
         $programaciones = ProgramacionMedica::query()
             ->with(['Servicio'])
+            ->withCount(['Citas' => function ($query) {
+                $query->whereHas('Cuenta', function ($q) {
+                    $q->where('IdEstado', '<>', 9);
+                });
+            }])
             ->where('IdMedico', $request->IdMedico)
             ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
             ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
             ->get();
+
 
         $data['programaciones'] = CitaProgramacionMedicaResource::collection($programaciones);
 
