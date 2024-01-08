@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\Models\Configuracion\SubclasificacionDiagnostico;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
@@ -17,6 +18,7 @@ use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Validator;
 use Modules\ConsultaExterna\Http\Resources\CitaProgramacionMedicaResource;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
 use Modules\ConsultaExterna\Models\Odonto\EtapaVida;
@@ -156,12 +158,6 @@ class CommonController extends Controller
 
     public function getMetaCita($request)
     {
-
-        // $programaciones = ProgramacionMedica::select('IdEspecialidad', 'IdMedico', 'IdServicio')
-        //     ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
-        //     ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
-        //     ->get();
-
         $data['servicios'] = Servicio::whereHas('Programaciones', function ($query) use ($request) {
             $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
                 ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
@@ -198,6 +194,29 @@ class CommonController extends Controller
             });
 
         return response()->json(['data' => $data]);
+    }
+
+    public function getCitaByCuenta($request){
+        //validar si la cuenta existe
+        $validator = Validator::make($request->all(), [
+            'idCuenta' => 'required',
+        ]);
+        $atencion = Atencion::firstWhere('IdCuentaAtencion', $request->idCuenta);
+        if(!$atencion){
+            $validator->errors()->add('IdCuenta', 'La cuenta no existe');
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+
+        $meta = [];
+        if ($request->periodo !== $atencion->FechaIngreso->format('Y-m')) {
+            $meta['periodo'] = $atencion->FechaIngreso->format('Y-m');
+        }
+        $meta['IdMedico'] = $atencion->IdMedicoIngreso;
+        $meta['IdServicio'] = $atencion->IdServicioIngreso;
+        $meta['IdProgramacion'] = $atencion->cita->IdProgramacion;
+        $meta['Programacion'] = CitaProgramacionMedicaResource::make($atencion->cita->programacion);
+
+        return response()->json($meta);
     }
 
     public function getProgramaciones($request)

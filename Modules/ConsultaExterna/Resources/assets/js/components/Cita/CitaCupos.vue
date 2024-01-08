@@ -46,7 +46,7 @@
                         </v-card>
                         <v-divider class="ma-0" :key="`line-${key}`" color="#E0E0E0"></v-divider>
                     </template>
-                    <v-list dense class="py-0">
+                    <v-list dense class="py-0" v-if="!loadingItems">
                         <v-list-item @click="clickCrud('create', item)"
                             v-if="item.IdCita == null && $can('AdmisionCE', 'A')">
                             <v-list-item-title>
@@ -69,6 +69,11 @@
                             v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E')">
                             <v-list-item-title>
                                 Eliminar
+                            </v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="goTicket(item)">
+                            <v-list-item-title>
+                                Ticket
                             </v-list-item-title>
                         </v-list-item>
                     </v-list>
@@ -114,7 +119,7 @@ export default {
             title: 'CITAS',
 
             loadingItems: false,
-            cupos: [],
+            // cupos: [],
             citas: [],
         }
     },
@@ -125,7 +130,7 @@ export default {
         },
 
         showBtnAdicional() {
-            return this.cupos.length > 0 && !this.cupos.some(item => item.IdCita == null)
+            return this.cupos.length > 0 && !this.citasInCupos.some(item => item.IdCita == null)
         },
 
         citasInCupos() {
@@ -134,6 +139,32 @@ export default {
                 const cita = this.citas.find(cita => cita.Fecha == item.Fecha && cita.HoraInicio == item.HoraInicio)
                 return cita ?? item
             })
+        },
+
+        cupos(){
+            if (this.programacion == null || this.programacion.length == 0) {
+                return []
+            }
+
+            let fechaInicio = this.$moment(`${this.programacion.Fecha} ${this.programacion.HoraInicio}`)
+            let fechaFin = this.$moment(`${this.programacion.Fecha} ${this.programacion.HoraFin}`)
+            let items = []
+            let duracion = parseInt(this.programacion.TiempoPromedioAtencion)
+
+            while (fechaInicio.isBefore(fechaFin)) {
+                items.push({
+                    IdCita: null,
+                    IdProgramacion: this.programacion.IdProgramacion,
+                    Fecha: fechaInicio.format('YYYY-MM-DD'),
+                    HoraInicio: fechaInicio.format('HH:mm'),
+                    HoraFin: fechaInicio.add(duracion, 'minutes').format('HH:mm'),
+
+                    IdMedico: this.programacion.IdMedico,
+                    IdServicio: this.programacion.IdServicio,
+                    IdEspecialidad: this.programacion.IdEspecialidad,
+                })
+            }
+            return items
         }
     },
 
@@ -144,6 +175,10 @@ export default {
 
         clickCrud(action, item) {
             this.$refs.AdmisionForm.open({ action: action, item: item })
+        },
+
+        goTicket(item) {
+            window.open(`/externa/atenciones/${item.IdAtencion}/ticket`, '_blank')
         },
 
         openFormCita(cupo) {
@@ -182,7 +217,7 @@ export default {
                 this.$emit('input', data.data)
                 this.citas = data.data
                 // 1. Genera los cupos en base al horario de la programacion
-                this.cupos = this.generarCupos(this.programacion)
+                // this.cupos = this.generarCupos(this.programacion)
 
                 // 2. Ubicar las citas en los cupos
                 // this.ubicarCitasEnCupos(data.data)
@@ -195,31 +230,31 @@ export default {
             }
         },
 
-        generarCupos(programacion) {
-            if (programacion == null || programacion.length == 0) {
-                return []
-            }
+        // generarCupos(programacion) {
+        //     if (programacion == null || programacion.length == 0) {
+        //         return []
+        //     }
 
-            let fechaInicio = this.$moment(`${programacion.Fecha} ${programacion.HoraInicio}`)
-            let fechaFin = this.$moment(`${programacion.Fecha} ${programacion.HoraFin}`)
-            let items = []
-            let duracion = parseInt(programacion.TiempoPromedioAtencion)
+        //     let fechaInicio = this.$moment(`${programacion.Fecha} ${programacion.HoraInicio}`)
+        //     let fechaFin = this.$moment(`${programacion.Fecha} ${programacion.HoraFin}`)
+        //     let items = []
+        //     let duracion = parseInt(programacion.TiempoPromedioAtencion)
 
-            while (fechaInicio.isBefore(fechaFin)) {
-                items.push({
-                    IdCita: null,
-                    IdProgramacion: programacion.IdProgramacion,
-                    Fecha: fechaInicio.format('YYYY-MM-DD'),
-                    HoraInicio: fechaInicio.format('HH:mm'),
-                    HoraFin: fechaInicio.add(duracion, 'minutes').format('HH:mm'),
+        //     while (fechaInicio.isBefore(fechaFin)) {
+        //         items.push({
+        //             IdCita: null,
+        //             IdProgramacion: programacion.IdProgramacion,
+        //             Fecha: fechaInicio.format('YYYY-MM-DD'),
+        //             HoraInicio: fechaInicio.format('HH:mm'),
+        //             HoraFin: fechaInicio.add(duracion, 'minutes').format('HH:mm'),
 
-                    IdMedico: programacion.IdMedico,
-                    IdServicio: programacion.IdServicio,
-                    IdEspecialidad: programacion.IdEspecialidad,
-                })
-            }
-            return items
-        },
+        //             IdMedico: programacion.IdMedico,
+        //             IdServicio: programacion.IdServicio,
+        //             IdEspecialidad: programacion.IdEspecialidad,
+        //         })
+        //     }
+        //     return items
+        // },
 
         // ubicarCitasEnCupos(citas) {
         //     this.cupos = this.cupos.map(item => {
@@ -246,7 +281,7 @@ export default {
 
         clear() {
             this.$emit('input', [])
-            this.cupos = []
+            // this.cupos = []
             this.citas = []
         }
     }
