@@ -12,6 +12,7 @@
 */
 
 use Illuminate\Support\Facades\Route;
+use Modules\ArchivoClinico\Http\Controllers\MovimientoHCController;
 
 Route::prefix('archivoclinico')->group(function () {
     Route::get('atenciones/{atencion}', 'CommonController@atencion');
@@ -31,4 +32,6 @@ Route::prefix('archivoclinico')->group(function () {
     //     Route::get('filter', 'ArchiveroController@filter');
     //     Route::get('', 'ArchiveroController@records');
     // });
+
+    Route::apiResource('movimiento-hc', 'MovimientoHCController');
 });
