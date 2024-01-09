@@ -2,7 +2,7 @@
     <v-card>
         <v-card-title :class="parent ? 'justify-center red--text' : ''">
             {{ examenCmp.Descripcion }}
-            <v-chip label small outlined color="primary" class="ml-2">
+            <v-chip v-if="!parent" label small outlined color="primary" class="ml-2">
                 Fecha y Hora Registro: {{ examenCmp.FechaCreacion }}
             </v-chip>
             <v-chip v-if="examenCmp.Registro.IdEmpleado" label small outlined color="warning" class="ml-2">
@@ -176,6 +176,7 @@ export default {
     props: {
         value: { type: Object, require: true },
         parent: { type: Boolean, default: false },
+        busy: { type: Boolean, default: false },
     },
     components: {
         PruebaValue,
@@ -183,7 +184,6 @@ export default {
     },
     data: () => ({
         original: null,
-        busy: false,
         form: new Form(),
         exams: [],
         tiposMuestras: [
@@ -340,7 +340,7 @@ export default {
             }
         },
 
-        async fetchInterfaz(exam){
+        async fetchInterfaz(exam) {
             try {
                 let { data } = await this.form.put(`/lab/orden/examen/interfaz/${exam.IdExamen}`)
                 this.examenCmp = data.data;
