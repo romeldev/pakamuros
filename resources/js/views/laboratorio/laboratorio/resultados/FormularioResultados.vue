@@ -88,7 +88,7 @@
                                             <table width="100%">
                                                 <tr>
                                                     <td v-for="(col, index_col) in examen.pruebas.divide()"
-                                                        :key="index_col">
+                                                        :key="index_col" style="vertical-align: baseline;">
                                                         <table width="100%">
                                                             <thead>
                                                                 <tr>

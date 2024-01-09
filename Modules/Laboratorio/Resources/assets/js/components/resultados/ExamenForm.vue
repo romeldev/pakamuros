@@ -42,7 +42,7 @@
         <v-card-text v-if="examenCmp.Child">
             <table width="100%">
                 <tr>
-                    <td v-for="(col, i) in examenCmp.Pruebas.divide()" :key="i">
+                    <td v-for="(col, i) in examenCmp.Pruebas.divide()" :key="i" style="vertical-align: baseline;">
                         <table width="100%">
                             <thead>
                                 <tr>
