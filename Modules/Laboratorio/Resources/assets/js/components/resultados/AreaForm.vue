@@ -22,6 +22,7 @@
 
 <script>
 import ExamenForm from './ExamenForm.vue';
+import { mapGetters, mapMutations } from 'vuex';
 export default {
     components: { ExamenForm },
     props: {
@@ -30,13 +31,39 @@ export default {
     },
     data: () => ({
         busy: false,
-        show: true,
         exams: []
     }),
+    computed: {
+        ...mapGetters({
+            areasHidden: 'labv1/orden/GET_RES_AREAS_HIDDEN',
+        }),
+        areaHidden() {
+            return this.areasHidden.find(a => a == this.Area.IdAreaLaboratorio)
+        },
+        show: {
+            get() {
+                if (this.areaHidden) return false
+                return true;
+            },
+            set(val) {
+                let temp = this.areasHidden;
+                if (val) {
+                    temp = temp.filter(a => a != this.Area.IdAreaLaboratorio)
+                    this.setAreasHidden(temp)
+                } else {
+                    temp.push(this.Area.IdAreaLaboratorio)
+                    this.setAreasHidden(temp)
+                }
+            }
+        }
+    },
     mounted() {
         this.geMeta()
     },
     methods: {
+        ...mapMutations({
+            setAreasHidden: 'labv1/orden/SET_RES_AREAS_HIDDEN',
+        }),
         async geMeta() {
             this.busy = true;
             let { FETCH } = providers;
