@@ -2,12 +2,18 @@
     <v-card>
         <v-card-title class="justify-center">
             <v-progress-circular v-if="busy" x-small indeterminate color="success"></v-progress-circular>
-            ÁREA: {{ Area.Nombre }}
+            <v-btn text @click="show = !show">
+                ÁREA: {{ Area.Nombre }}
+                <v-icon color="primary" right>
+                    {{ show ? 'mdi-chevron-up' : 'mdi-chevron-down' }}
+                </v-icon>
+            </v-btn>
         </v-card-title>
-        <v-card-text>
+        <v-card-text v-if="show">
             <v-row dense>
-                <v-col v-for="(exam, e) in exams" :key="e" :cols="(!exam.Child || exam.Pruebas.divide().length > 1) ? '12' : '6'">
-                    <ExamenForm v-model="exams[e]" :parent="!exam.Child" :busy="busy"/>
+                <v-col v-for="(exam, e) in exams" :key="e"
+                    :cols="(!exam.Child || exam.Pruebas.divide().length > 1) ? '12' : '6'">
+                    <ExamenForm v-model="exams[e]" :parent="!exam.Child" :busy="busy" />
                 </v-col>
             </v-row>
         </v-card-text>
@@ -24,6 +30,7 @@ export default {
     },
     data: () => ({
         busy: false,
+        show: false,
         exams: []
     }),
     mounted() {
