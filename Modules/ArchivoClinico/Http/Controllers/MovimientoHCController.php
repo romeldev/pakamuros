@@ -3,6 +3,7 @@
 namespace Modules\ArchivoClinico\Http\Controllers;
 
 use App\Models\HistoriaClinica\MovimientoHistoriaClinica;
+use Carbon\Carbon;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -15,9 +16,44 @@ class MovimientoHCController extends Controller
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index()
+    public function index(Request $request)
     {   
-        $data = MovimientoHistoria::with(['motivo'])->orderByDesc('FechaMovimiento')->paginate();
+        //MovimientoHistoriaClinica::with(['paciente', 'origen', 'destino', 'motivo', 'empleadoArchivo'])->orderByDesc('FechaMovimiento');
+        //$range = ($request->desde && $request->hasta) ? true : false;
+        
+        
+        $data = MovimientoHistoria::with(['paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroHistoriaClinica', 
+                                            'origen:IdServicio,Nombre', 
+                                            'destino:IdServicio,Nombre', 
+                                            'motivo', 
+                                            'empleadoArchivo'])
+                                            ->when($request->nroHistoria, function($q, $value){
+                                                $q->whereHas('paciente', function ($q) use ($value) {
+                                                    $q->where('NroHistoriaClinica','=', $value);
+                                                });
+                                            })
+                                            ->when($request->apellidoPaterno, function($q, $value){
+                                                $q->whereHas('paciente', function ($q) use ($value) {
+                                                    $q->where('ApellidoPaterno','like', "$value%");
+                                                });
+                                            })
+                                            ->when($request->apellidoMaterno, function($q, $value){
+                                                $q->whereHas('paciente', function ($q) use ($value) {
+                                                    $q->where('ApellidoMaterno','like', "$value%");
+                                                });
+                                            })
+                                            ->when($request->primerNombre, function($q, $value){
+                                                $q->whereHas('paciente', function ($q) use ($value) {
+                                                    $q->where('PrimerNombre','like', "$$value%");
+                                                });
+                                            })
+                                            ->when(($request->desde && $request->hasta), function($q) use ($request) {
+                                                $q->whereDate('FechaMovimiento', '>=', $request->desde)
+                                                ->whereDate('FechaMovimiento', '<=', $request->hasta);
+                                            })
+
+                                            ->orderByDesc('FechaMovimiento')->paginate();
+                                       
 
         return MovimientoHCResource::collection($data);
     }
