@@ -1,39 +1,35 @@
 <template>
-    <div class="col-12">
-        <div class="col-md-12 col-lg-12 col-xl-12">
+    <div>
+        <div class="col-12">
             <div class="row">
-                <div class="col-lg-3 col-md-6 py-1">
+                <div class="col-12 py-1">
                     <div class="form-group my-0">
                         <label class="control-label font-custom"><strong>LINEA DE TIEMPO</strong></label>
                         <template v-if="!see_more">
-                            <a class="control-label font-weight-bold text-info font-custom" @click="see_more = !see_more"><strong>
+                            <a class="control-label font-weight-bold text-info font-custom"
+                                @click="see_more = !see_more"><strong>
                                     [+ Visualizar]</strong></a>
                         </template>
                         <template v-else>
-                            <a class="control-label font-weight-bold text-info font-custom" @click="see_more = !see_more"><strong>
+                            <a class="control-label font-weight-bold text-info font-custom"
+                                @click="see_more = !see_more"><strong>
                                     [- Ocultar]</strong></a>
                         </template>
                     </div>
                 </div>
-                <div class="col-lg-9 col-md-6 py-1" v-if="streamVal.show()">
-                    <div class="row">
-                        <div class="col-md-10 col-lg-8">
-                            <div style="display: flex">
-                                <strong>RESULTADOS PREVIOS</strong>
-                                <v-progress-linear color="teal" :buffer-value="streamVal.value()" :value="streamVal.value()"
-                                    stream striped class="py-3">
-                                    <template v-slot:default="{ value }">
-                                        <strong>{{ Math.ceil(value) }}%</strong>
-                                    </template>
-                                </v-progress-linear>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
+            <AreaForm v-for="(area, i) in areasCmp" :key="i" :IdOrden="IdOrden" :Area="area" />
+            <TimeLine :showModal.sync="see_more" :idOrden="IdOrden" />
         </div>
-        <AreaForm v-for="(area, i) in areasCmp" :key="i" :IdOrden="IdOrden" :Area="area" />
-        <TimeLine :showModal.sync="see_more" :idOrden="IdOrden" />
+        <v-footer fixed app class="text--accent-3 sticky-element py-3" style="height: 3rem">
+            <span v-if="form.orden" class="deep-orange--text accent-4">PACIENTE:
+                {{
+                    `${form.orden?.ApellidosNombres} - ${form.orden?.Edad} - ${form.orden?.Sexo} -
+                                ${form.orden?.DescripcionServicio}`
+                }}
+            </span>
+            <v-spacer></v-spacer>
+        </v-footer>
     </div>
 </template>
 
@@ -51,7 +47,7 @@ export default {
     data: () => ({
         see_more: false,
         form: new Form({
-            orden: null
+            orden: null,
         }),
         streamVal: {
             cancelToken: axios.CancelToken.source(),
