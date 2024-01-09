@@ -4,4 +4,10 @@ export default [
         name: "laboratorio.orden.index",
         component: require('@moduleLab/views/OrdenView.vue').default,
     },
+    {
+        path: "/spa/laboratorio/resultados/:IdOrden",
+        name: "laboratorio.orden.resultados",
+        component: require('@moduleLab/components/resultados/ResultadoForm.vue').default,
+        props: true
+    },
 ];

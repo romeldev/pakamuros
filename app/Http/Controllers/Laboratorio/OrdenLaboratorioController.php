@@ -694,6 +694,7 @@ class OrdenLaboratorioController extends Controller
         $detalle_json = json_encode(['clave_e' => $examen->clave_e, 'IdOrdenLaboratorio' =>  (string) $IdOrdenLaboratorio]);
         Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen, $detalle_json);
     }
+
     private function saveExamen($value, Examen $examen, $idEmpleado)
     {
         $examen->Comentarios = $value['Comentarios'];

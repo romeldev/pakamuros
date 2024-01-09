@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Laboratorio\Http\Resources;
+namespace Modules\Laboratorio\Http\Resources\v1;
 
 use App\Http\Resources\CAtencionResource;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -17,6 +17,7 @@ class OrdenListResources extends JsonResource
     {
         return [
             'IdOrdenLaboratorio'    => $this->IdOrdenLaboratorio,
+            'IdCuenta'              => $this->id_atencion,
             'ApellidosNombres'      => $this->ApellidosNombres,
             'NroDocumento'          => $this->NroDocumento,
             'NroHistoriaClinica'    => $this->NroHistoriaClinica,

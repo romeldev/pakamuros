@@ -1,4 +1,7 @@
 <?php
+
+use Illuminate\Support\Facades\Route;
+
 Route::get('laboratorio/generate_img', 'LaboratorioController@generateWatermark');
 Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
 
@@ -51,9 +54,9 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
 
     Route::get('buscar/caja-comprobante', 'LaboratorioController@BuscarComprobantesPorNroSerie');
     Route::get('activity-log/orden/records', 'LaboratorioController@ActivityInOrden');
-    Route::get('pruebas/resultados-previos', 'PruebaController@getResultadosPrevios');
+    Route::get('pruebas/resultados-previos', 'v1\PruebaController@getResultadosPrevios');
     Route::post('reporte/filtro-atenciones-paciente', 'LaboratorioController@filtroAtencionesporPaciente');
-    Route::get('fix-edad', 'PruebaController@fixedad');
+    Route::get('fix-edad', 'v1\PruebaController@fixedad');
 
     Route::group(['prefix' => 'examen'], function () {
         Route::get('interfaz/fecth_resultados/{examen}', "InterfazadoController@fecth_resultados");
@@ -63,6 +66,9 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
 
 
 
-Route::group(['prefix' => 'lab', 'middleware' => 'auth'], function () {
+Route::group(['prefix' => 'lab', 'middleware' => 'auth', 'namespace' =>'v1'], function () {
     Route::apiResource('orden', 'OrdenController')->only(['index', 'show','store','destroy']);
+    Route::apiResource('orden/examen', 'ExamenController')->only(['index', 'show','store','update','destroy'])->parameters(['examen' => 'examen']);
+    Route::put('orden/examen/validar/{examen}', 'ExamenController@validar');
+    Route::put('orden/examen/verificar/{examen}', 'ExamenController@verificar');
 });
