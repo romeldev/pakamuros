@@ -44,6 +44,7 @@ export default {
             to: { name: "common.servicio" },
             clave: "Especialidades",
         },
+        
         {
             icon: "mdi-package-up",
             title: "Punto Carga",
@@ -60,6 +61,12 @@ export default {
             icon: "mdi-clipboard-account",
             title: "Fuente Financiamiento",
             to: { name: "common.fuenteFinanciamiento" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-store-cog-outline",
+            title: "Consultorios",
+            to: { name: "general.consultorios" },
             clave: "Especialidades",
         },
     ],

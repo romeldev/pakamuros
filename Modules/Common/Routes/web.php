@@ -104,4 +104,9 @@ Route::prefix('common')->group(function() {
 
     Route::get('/sistema/parametros','SistemaController@parametros');
     Route::put('/sistema/parametros/{parametro}','SistemaController@updateParametro');
+
+
+    Route::apiResource('/consultorios','ConsultorioController')
+        ->parameters(['consultorios' => 'consultorio']);
+
 });

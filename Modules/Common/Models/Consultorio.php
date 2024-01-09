@@ -1,0 +1,124 @@
+<?php
+
+namespace Modules\Common\Models;
+
+use App\Models\ModelSIGH;
+use Modules\Facturacion\Models\PuntoCarga;
+
+/*El Consultorio es un alias vinculado a la tabla servicios */
+class Consultorio  extends ModelSIGH
+{
+    protected $table = 'VConsultorios'; 
+
+    protected $primaryKey = 'IdConsultorio';
+
+    protected $fillable = [
+        'IdTipoServicio',
+        'IdServicio',
+        'Nombre',
+        'Codigo',
+        'UsaFua',
+        'Activo',
+        'IdProducto',
+        
+        'IdTipoSexo',
+        'IdTipoEdad',
+        'EdadMinima',
+        'EdadMaxima',
+        
+        'CostoCeroCe',
+        'RequiereTriaje',
+        
+        'UsaModuloNinoSano',
+        'UsaModuloMaterno',
+        
+        'EsTriajeEmer',
+        'EsTopicoEmer',
+        'EsObservacionEmer',
+        
+        'CodigoServicioRenaes',
+        'TiempoPromedioAtencion',
+    ];
+
+    protected $casts = [
+        'IdTipoServicio' => 'integer',
+        'IdServicio' => 'integer',
+        'UsaFua' => 'boolean',
+        'Activo' => 'boolean',
+        'IdProducto' => 'integer',
+        
+        'IdTipoSexo' => 'integer',
+        'IdTipoEdad' => 'integer',
+        'EdadMinima' => 'integer',
+        'EdadMaxima' => 'integer',
+        
+        'CostoCeroCe' => 'boolean',
+        'RequiereTriaje' => 'boolean',
+        
+        'UsaModuloNinoSano' => 'boolean',
+        'UsaModuloMaterno' => 'boolean',
+        
+        'EsTriajeEmer' => 'boolean',
+        'EsTopicoEmer' => 'boolean',
+        'EsObservacionEmer' => 'boolean',
+        
+        'TiempoPromedioAtencion' => 'integer',
+    ];
+
+    public function servicio()
+    {
+        return $this->belongsTo(ServicioV::class, 'IdServicio', 'IdServicio')->withDefault();
+    }
+
+    public function puntoCarga()
+    {
+        return $this->hasOne(PuntoCarga::class, 'idServicio', 'IdConsultorio')->withDefault();
+    }
+    
+    public function saveData($request)
+    {
+        $this->IdServicio = $request->IdServicio;
+        $this->IdTipoServicio = $this->Servicio->IdTipoServicio;
+        $this->Nombre = $request->Nombre;
+        $this->Codigo = $request->Codigo;
+        $this->UsaFua = $request->UsaFua;
+        $this->Activo = $request->Activo;
+        $this->IdProducto = $request->IdProducto;
+        
+        $this->IdTipoSexo = $request->IdTipoSexo;
+        $this->IdTipoEdad = $request->IdTipoEdad;
+        $this->EdadMinima = $request->IdTipoEdad? $request->EdadMinima: null;
+        $this->EdadMaxima = $request->IdTipoEdad? $request->EdadMaxima: null;
+        
+        $this->CostoCeroCe = $request->CostoCeroCe?? null;
+        $this->RequiereTriaje = $request->RequiereTriaje?? null;
+        $this->UsaModuloNinoSano = $request->UsaModuloNinoSano?? null;
+        $this->UsaModuloMaterno = $request->UsaModuloMaterno?? null;
+        
+        $this->EsTriajeEmer = $request->EsTriajeEmer?? false;
+        $this->EsTopicoEmer = $request->EsTopicoEmer?? false;
+        $this->EsObservacionEmer = $request->EsObservacionEmer?? false;
+        
+        $this->CodigoServicioRenaes = $request->CodigoServicioRenaes;
+        $this->TiempoPromedioAtencion = $request->TiempoPromedioAtencion;
+        $this->save();
+
+        if($request->EsPuntoCarga) {
+            if(!$this->PuntoCarga->IdPuntoCarga){
+                $ultimoPunto = PuntoCarga::orderBy('IdPuntoCarga', 'desc')->first();
+                $this->PuntoCarga->IdPuntoCarga = $ultimoPunto? $ultimoPunto->IdPuntoCarga+1: 1;
+            }
+
+            $this->PuntoCarga->Descripcion = $this->Nombre;
+            $this->PuntoCarga->idServicio = $this->IdConsultorio;
+            $this->PuntoCarga->IdUPS = $this->Servicio->IdUps;
+            $this->PuntoCarga->save();
+            $this->load('PuntoCarga');
+        }else {
+            $this->PuntoCarga()->delete();
+        }
+
+        // dd('consultorio', $this->toArray());
+        return $this;
+    }
+}
