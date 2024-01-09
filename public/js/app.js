@@ -49089,7 +49089,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: "mdi-clipboard-account",
-      title: "Movimineto - Historia Clínica",
+      title: "Movimiento - Historia Clínica",
       loading: false,
       form: new Form({
         nroHistoria: null,

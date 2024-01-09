@@ -105,7 +105,7 @@ export default {
     data() {
         return {
             icon: "mdi-clipboard-account",
-            title: "Movimineto - Historia Clínica",
+            title: "Movimiento - Historia Clínica",
             loading: false,
             form: new Form({
                 nroHistoria: null,
