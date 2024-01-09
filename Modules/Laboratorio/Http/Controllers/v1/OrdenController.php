@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\Laboratorio\Http\Controllers;
+namespace Modules\Laboratorio\Http\Controllers\v1;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Laboratorio\Http\Resources\OrdenListResources;
-use Modules\Laboratorio\Models\Orden;
+use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
+use Modules\Laboratorio\Models\v1\Orden;
 
 class OrdenController extends Controller
 {

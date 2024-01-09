@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Laboratorio\Models;
+namespace Modules\Laboratorio\Models\v1;
 
 use App\Models\Examen;
 use App\Models\ModelBase;

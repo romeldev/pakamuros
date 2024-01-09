@@ -1,11 +1,10 @@
 <?php
 
-namespace Modules\Laboratorio\Http\Resources;
+namespace Modules\Laboratorio\Http\Resources\v1;
 
-use App\Http\Resources\CAtencionResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class OrdenListResources extends JsonResource
+class OrdenResultResources extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -30,14 +29,7 @@ class OrdenListResources extends JsonResource
             'FechaCreacion'         => $this->FechaCreacion,
             'DescripcionServicio'   => $this->DescripcionServicio,
             'DescripcionProcedencia'=> $this->DescripcionProcedencia,
-            'TipoServicio'          => $this->TipoServicio,
-            'CustomViews'           => $this->CustomViews,
-            'Areas'                 => $this->Areas->map(function($area){
-                return [
-                    'IdAreaLaboratorio' => $area->IdAreaLaboratorio,
-                    'Nombre'            => $area->Nombre,
-                ];
-            })->unique('IdAreaLaboratorio')->sortBy('Nombre'),
+            'Areas'                 => $this->Areas->unique('IdAreaLaboratorio')->sortBy('Nombre')
         ];
     }
 }

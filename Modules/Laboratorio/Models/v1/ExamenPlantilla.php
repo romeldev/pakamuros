@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace Modules\Laboratorio\Models\v1;
 
 namespace Modules\Laboratorio\Models;
 

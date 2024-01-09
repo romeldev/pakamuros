@@ -1,7 +1,8 @@
 <?php
 
-namespace Modules\Laboratorio\Models;
+namespace Modules\Laboratorio\Models\v1;
 
+use App\Events\Laboratorio\OrdenEvent;
 use App\User;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Servicio;
@@ -12,6 +13,7 @@ class Orden extends ModelBase
 
     protected $table      = 'OrdenesLaboratorio';
     protected $primaryKey = 'IdOrdenLaboratorio';
+    public $timestamps = false;
 
     protected $fillable = [
         // 'IdOrdenLaboratorio',
@@ -95,5 +97,28 @@ class Orden extends ModelBase
             'IdServicio',
             'IdTipoServicio' // Local key on tipo servicio table...
         );
+    }
+
+    public function updateEstado(){
+        $estado = 'Completado';
+        $examenes = $this->examenes()->get();
+        $examenes->each(function($examen) use(&$estado){
+            if (!$examen->child) {
+                $examen->Childs->each(function($child) use(&$estado){
+                    if (!$child->IdEmpleadoValido) {
+                        $estado = 'Procesando';
+                    }
+                });
+            }else{
+                if (!$examen->IdEmpleadoValido) {
+                    $estado = 'Procesando';
+                }
+            }
+        });
+        $this->Estado = $estado;
+        $this->save();
+        if ($estado === "Completado") {
+            event(new OrdenEvent($this->IdOrdenLaboratorio, "Completo", auth()->id()));
+        }
     }
 }
