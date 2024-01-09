@@ -7,6 +7,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Laboratorio\Http\Resources\v1\ExamenResource;
+use Modules\Laboratorio\Models\InterLabCabecera;
 use Modules\Laboratorio\Models\v1\Examen;
 
 class ExamenController extends Controller
@@ -42,6 +43,25 @@ class ExamenController extends Controller
         $examen->save();
         auditStore($examen, 'Verificar', null,  json_encode(['clave_e' => $examen->clave_e]));
         return ExamenResource::make($examen);
+    }
+
+    public function interfaz(Examen $examen)
+    {
+        $pruebas = $examen->pruebas;
+        $cab = InterLabCabecera::where('num_orden', $examen->IdOrdenLaboratorio)->with('detalles')->first();
+        $detalles = $cab->detalles;
+        $detalles->each(function ($item, $key) use ($pruebas) {
+            $pruebas->each(function ($prueba, $key) use ($item) {
+                $plantilla = $prueba->plantilla;
+                if ($plantilla->Descripcion == $item->item && $plantilla->Medida == $item->und && strlen($item->itemResultado) > 0) {
+                    $prueba->Resultado = $item->itemResultado;
+                    $prueba->save();
+                }
+            });
+        });
+
+        $examen->fresh();
+        return new ExamenResource($examen);
     }
 
     private function saveExamen($value, Examen $examen)

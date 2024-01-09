@@ -233,7 +233,6 @@ export default {
     },
     methods: {
         ...mapActions({
-            fetchInterfaz: "FETCH_INTERFAZ_RESULTADOS",
             show_error: "SHOW_ERROR"
         }),
         deshabilitarInput(input, examen) {
@@ -339,7 +338,18 @@ export default {
             } catch (error) {
                 this.$toast2('error', error)
             }
-        }
+        },
+
+        async fetchInterfaz(exam){
+            try {
+                let { data } = await this.form.put(`/lab/orden/examen/interfaz/${exam.IdExamen}`)
+                this.examenCmp = data.data;
+                this.original = JSON.stringify(data.data);
+                Toast.fire({ icon: "success", title: 'Examen actualizado' });
+            } catch (error) {
+                this.$toast2('error', error)
+            }
+        },
     }
 }
 </script>

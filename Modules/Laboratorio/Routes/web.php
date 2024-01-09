@@ -71,4 +71,5 @@ Route::group(['prefix' => 'lab', 'middleware' => 'auth', 'namespace' =>'v1'], fu
     Route::apiResource('orden/examen', 'ExamenController')->only(['index', 'show','store','update','destroy'])->parameters(['examen' => 'examen']);
     Route::put('orden/examen/validar/{examen}', 'ExamenController@validar');
     Route::put('orden/examen/verificar/{examen}', 'ExamenController@verificar');
+    Route::put('orden/examen/interfaz/{examen}', 'ExamenController@interfaz');
 });
