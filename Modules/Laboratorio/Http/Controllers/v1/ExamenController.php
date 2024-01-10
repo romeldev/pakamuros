@@ -33,6 +33,7 @@ class ExamenController extends Controller
         $examen->HoraValidacion = $date->format('H:i');
         $examen->save();
         auditStore($examen, 'Validar', null,  json_encode(['clave_e' => $examen->clave_e]));
+        $examen->orden->updateEstado();
         return ExamenResource::make($examen);
     }
 
@@ -42,6 +43,7 @@ class ExamenController extends Controller
         $examen->FechaVerificacion = $date->format('Y-m-d');
         $examen->save();
         auditStore($examen, 'Verificar', null,  json_encode(['clave_e' => $examen->clave_e]));
+        $examen->orden->updateEstado();
         return ExamenResource::make($examen);
     }
 
