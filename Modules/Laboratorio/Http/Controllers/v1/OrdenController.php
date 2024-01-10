@@ -17,7 +17,10 @@ class OrdenController extends Controller
     }
 
     public function fixEstados(){
-        $records = Orden::where('Estado', 'Pendiente')->limit(100)->get();
+        $records = Orden::where('Estado', 'Procesando')
+                    ->limit(100)
+                    ->orderBy('IdOrdenLaboratorio', 'desc')
+                    ->get();
 
         foreach ($records as $record) {
             $record->updateEstado();
