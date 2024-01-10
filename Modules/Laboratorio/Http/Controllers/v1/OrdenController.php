@@ -16,6 +16,18 @@ class OrdenController extends Controller
         return OrdenListResources::collection($records->paginate($request->per_page));
     }
 
+    public function fixEstados(){
+        $records = Orden::where('Estado', 'Pendiente')->limit(100)->get();
+
+        foreach ($records as $record) {
+            $record->updateEstado();
+        }
+
+        return response()->json([
+            'message' => 'Estados actualizados'
+        ]);
+    }
+
     private function getData($request)
     {
         $query = Orden::with([
