@@ -67,7 +67,7 @@
                                             v-model="col[p]" />
                                     </td>
                                     <td v-if="examenCmp.ClaveE == 10124">
-                                        <input v-model="input.adicional" :disabled="deshabilitarInput(input.Resultado, subexamen)
+                                        <input v-model="input.adicional" :disabled="deshabilitarInput(input.Resultado, examenCmp)
                                             " type="text" class="form-control" />
                                     </td>
                                     <td v-if="input.in_sync">
