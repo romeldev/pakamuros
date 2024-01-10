@@ -24,7 +24,7 @@ class FuaTmp extends ModelSISPRO {
 
     public static function add($disa, $lote, $numero)
     {
-        FuaTmp::updateOrCreate([
+        return FuaTmp::updateOrCreate([
             'Disa' => $disa,
             'Lote' => $lote,
             'Numero' => $numero,
@@ -33,5 +33,18 @@ class FuaTmp extends ModelSISPRO {
             'Lote' => $lote,
             'Numero' => $numero,
         ]);
+    }
+
+
+    public static function next()
+    {
+        $fuaTmp = FuaTmp::orderBy('Numero')->first();
+
+        if($fuaTmp) {
+            $fuaTmp->delete();
+            return $fuaTmp;
+        }else {
+            return null;
+        }
     }
 }

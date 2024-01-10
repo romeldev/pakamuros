@@ -1,3 +1,10 @@
+@php
+    use Modules\Common\Models\Parametro;
+    use Illuminate\Support\Facades\Storage;
+    $pathLogoApp = Parametro::findKey('IMAGEN.APP');
+    $urlLogo = Storage::disk('public')->exists($pathLogoApp)? Storage::disk('public')->url($pathLogoApp): null;
+@endphp
+
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
@@ -9,6 +16,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'Laravel') }}</title>
+
+    @if ($urlLogo)
+        <link rel="shortcut icon" href="{{$urlLogo}}" />
+    @endif
 
     <!--
     <script src="{{ mix('/js/app.js') }}" defer></script>

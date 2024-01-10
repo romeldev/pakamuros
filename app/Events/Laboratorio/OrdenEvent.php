@@ -2,16 +2,14 @@
 
 namespace App\Events\Laboratorio;
 
-use App\Models\OrdenLaboratorio;
 use App\User;
-use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
-use Illuminate\Broadcasting\PresenceChannel;
 use Illuminate\Broadcasting\PrivateChannel;
-use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
+use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
+use Modules\Laboratorio\Models\v1\Orden;
 
 class OrdenEvent implements ShouldBroadcastNow
 {
@@ -29,9 +27,10 @@ class OrdenEvent implements ShouldBroadcastNow
     public function __construct(Int $orden_id, String $action, Int $user_id, $display_message = true, $message = null)
     {
         if ($action === 'Eliminar') {
-            $temp_orden = $message;
+            $ordenTemp = $message;
         } else {
-            $temp_orden = OrdenLaboratorio::find($orden_id);
+            $ordenTemp = Orden::find($orden_id);
+            $ordenTemp = OrdenListResources::make($ordenTemp)->resolve();
         }
         $temp_user = User::find($user_id);
         $temp_mssg = "";
@@ -71,7 +70,7 @@ class OrdenEvent implements ShouldBroadcastNow
                 $temp_mssg = "default";
                 break;
         }
-        $this->orden = $temp_orden->load('areas', 'tipoServicio');
+        $this->orden = $ordenTemp;
         $this->action = $action;
         $this->display_message = $display_message;
         $this->message = $temp_user->Nombres . " " . $temp_user->ApellidoPaterno . " " . $temp_mssg;

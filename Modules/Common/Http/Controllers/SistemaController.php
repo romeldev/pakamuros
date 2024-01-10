@@ -1,0 +1,135 @@
+<?php
+
+namespace Modules\Common\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\Common\Http\Resources\SistemaParametroResource;
+use Modules\Common\Http\Resources\SistemaResource;
+use Modules\Common\Models\Parametro;
+use Modules\Common\Models\Sistema;
+
+class SistemaController extends Controller
+{
+    public function show()
+    {
+        $sistema = new Sistema();
+        return new SistemaResource($sistema);
+    }
+
+    public function updateGeneral(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveGeneral($request);
+            // return response()->json(['data' => $sistema->General]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->General]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function updateReniec(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveReniec($request);
+            // return response()->json(['data' => $sistema->Reniec]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->Reniec]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function updateLogos(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveLogos($request);
+            // return response()->json(['data' => $sistema->Logos]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->Logos]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function updateConsultaSis(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveConsultaSis($request);
+            // return response()->json(['data' => $sistema->ConsultaSis]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->ConsultaSis]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function updateFacturacion(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveFacturacion($request);
+            // return response()->json(['data' => $sistema->Facturacion]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->Facturacion]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function updateFua(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveFua($request);
+            // return response()->json(['data' => $sistema->Fua]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->Fua]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function parametros()
+    {
+        $data = Parametro::where('Manual', true)
+            ->orderBy('Tipo', 'asc')
+            ->orderBy('ValorTexto', 'asc')
+            ->get();
+
+        return SistemaParametroResource::collection($data);
+    }
+
+    public function updateParametro(Request $request, Parametro $parametro)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $parametro->Valor = $request->Valor;
+            $parametro->save();
+            // return new SistemaParametroResource($parametro);
+            DB::connection('sigh')->commit();
+            return new SistemaParametroResource($parametro);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+}

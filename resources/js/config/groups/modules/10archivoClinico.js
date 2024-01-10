@@ -22,6 +22,12 @@ export default {
             clave: "MovimientoHistoria",
         },
         {
+            icon: "mdi-text-box-check-outline",
+            title: "Movimineto HC",
+            to: { name: "archivo.movimientohc" },
+            clave: "MovimientoHistoria",
+        },
+        {
             icon: "img-pergamino",
             title: "Repositorio S/Cuenta",
             to: { name: "archivo.antiguas" },

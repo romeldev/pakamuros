@@ -2,7 +2,11 @@
 
 namespace Modules\ArchivoClinico\Models;
 
+use App\Models\HistoriaClinica\MotivoMovimientoHistoria;
 use App\Models\ModelSIGH;
+use App\Models\Paciente;
+use App\User;
+use Modules\Programacion\Models\Consultorio;
 
 class MovimientoHistoria extends ModelSIGH
 {
@@ -38,4 +42,28 @@ class MovimientoHistoria extends ModelSIGH
         'IdGrupoMovimiento' => 'integer',
         'IdAtencion' => 'integer',
     ];
+    public function motivo()
+    {
+        return $this->belongsTo(MotivoMovimientoHistoria::class, 'IdMotivo');
+    }
+
+    public function paciente()
+    {
+        return $this->belongsTo(Paciente::class, 'IdPaciente');
+    }
+
+    public function origen()
+    {
+        return $this->belongsTo(Consultorio::class, 'IdServicioOrigen');
+    }
+
+    public function destino()
+    {
+        return $this->belongsTo(Consultorio::class, 'IdServicioDestino');
+    }
+
+    public function empleadoArchivo()
+    {
+        return $this->belongsTo(User::class, 'IdEmpleadoArchivo','IdEmpleado');
+    }
 }

@@ -18,6 +18,7 @@ class MedicoController extends Controller
     {
         $query = Medico::query();
         $records=$query->get();
+        //dd(MedicoResource::collection($records));
         return MedicoResource::collection($records);
     }
 

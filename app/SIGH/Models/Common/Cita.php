@@ -68,6 +68,16 @@ class Cita extends ModelSIGH {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    public function cuenta(){
+        return $this->hasOneThrough(
+            CuentaAtencion::class,
+            Atencion::class,
+            'IdAtencion',
+            'IdCuentaAtencion',
+            'IdAtencion',
+            'IdCuentaAtencion');
+    }
+
     public function medico()
     {
         return $this->belongsTo(Medico::class, 'IdMedico', 'IdMedico');

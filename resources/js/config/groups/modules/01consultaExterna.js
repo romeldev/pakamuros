@@ -4,7 +4,7 @@ export default {
     title: "Consulta Externa",
     items: [
         {
-            icon: "mdi-clipboard-account-outline",
+            icon: "mdi-calendar",
             title: "Citas",
             to: {name: "externa.citas"},
             clave: "AdmisionCE",

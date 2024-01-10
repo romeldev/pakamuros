@@ -19,13 +19,14 @@ class RedirectIfAuthenticated
     public function handle($request, Closure $next, $guard = null)
     {
         if (Auth::guard($guard)->check()) {
-            $user = Auth::user();
-            $grupos = $user->BarGroups()->pluck('Clave')->toArray();
-            if (in_array("LA", $grupos)) {
-                return redirect('/spa/laboratorio/orden');
-            }else{
-                return redirect(route('spa.index'));
-            }
+            // $user = Auth::user();
+            // $grupos = $user->BarGroups()->pluck('Clave')->toArray();
+            // if (in_array("LA", $grupos)) {
+            //     return redirect('/spa/laboratorio/orden');
+            // }else{
+            //     return redirect(route('spa.index'));
+            // }
+            return redirect(route('spa.index'));
         }
         return $next($request);
     }

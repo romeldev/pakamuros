@@ -14,6 +14,7 @@
                     <v-btn color="primary"
                         small rounded
                         @click="clickCrud()"
+                        v-if="this.$canItem('AtencionesTriaje', 'Agregar')"
                     >
                         <v-icon left>mdi-plus</v-icon>
                         Nuevo
@@ -81,7 +82,7 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-menu offset-y>
+                    <v-menu offset-y  v-if="$canItem('AtencionesTriaje', 'Consultar') || $canItem('AtencionesTriaje', 'Modificar') || $canItem('AtencionesTriaje', 'Eliminar')">
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
                                 v-bind="attrs"
@@ -91,14 +92,14 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="clickCrud('show', item, index )">
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('AtencionesTriaje', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('AtencionesTriaje', 'Modificar')">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )">
-                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('AtencionesTriaje', 'Eliminar')">
+                                <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>

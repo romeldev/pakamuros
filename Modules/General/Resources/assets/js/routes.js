@@ -20,6 +20,16 @@ export default [
         name: "general.parametros",
         component: require('./views/parametros.vue').default,
     },
-        // props: { clave: "Empleado" },
-
+    {
+        path: "/spa/general/sistema",
+        name: "general.sistema",
+        component: require('./views/sistema.vue').default,
+        props: { clave: "Sistema" },
+    },
+    {
+        path: "/spa/general/consultorios",
+        name: "general.consultorios",
+        component: require('./views/consultorios.vue').default,
+        props: { clave: "FacturacionCatalogoServicios" },
+    },
 ];

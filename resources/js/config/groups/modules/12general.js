@@ -44,10 +44,29 @@ export default {
             to: { name: "common.servicio" },
             clave: "Especialidades",
         },
+        
         {
-            icon: "mdi-table",
+            icon: "mdi-package-up",
             title: "Punto Carga",
             to: { name: "common.puntoCarga" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-package",
+            title: "Producto / Plan",
+            to: { name: "common.productoPlan" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-clipboard-account",
+            title: "Fuente Financiamiento",
+            to: { name: "common.fuenteFinanciamiento" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-store-cog-outline",
+            title: "Consultorios",
+            to: { name: "general.consultorios" },
             clave: "Especialidades",
         },
     ],

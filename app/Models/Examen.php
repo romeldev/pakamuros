@@ -28,7 +28,6 @@ class Examen extends Model
      * @var array
      */
     protected $fillable = [
-        'IdExamen',
         'IdOrdenLaboratorio',
         'IdAreaLaboratorio',
         'Descripcion',

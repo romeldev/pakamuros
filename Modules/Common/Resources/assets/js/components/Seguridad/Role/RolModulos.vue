@@ -178,6 +178,15 @@ export default {
 
             const item = this.formItem.data()
 
+            const found = this.form.Modulos.find(x => x.IdListItem == item.Item.IdListItem)
+
+            if(found) {
+                this.$toast('warning', 'El permiso ya esta agregado.')
+                return
+            }
+
+            console.log('agregars')
+
             this.form.Modulos.push({
                 IdListItem: item.Item.IdListItem,
                 Descripcion: item.Item.Descripcion,

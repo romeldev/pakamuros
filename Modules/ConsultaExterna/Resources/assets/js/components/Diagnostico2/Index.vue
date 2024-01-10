@@ -6,6 +6,7 @@
             :IdClasificacionDx="IdClasificacionDx"
             :SubClasificacionesDx="SubClasificacionesDx"
             :IdFuenteFinanciamiento="IdFuenteFinanciamiento"
+            :items="items"
         />
         <ResourceList ref="resourceList"
             :readonly="readonly"

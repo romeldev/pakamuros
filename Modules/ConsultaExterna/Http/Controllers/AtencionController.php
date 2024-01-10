@@ -269,19 +269,26 @@ class AtencionController extends Controller
         return $pdf->stream("HIS.pdf");
     }
 
-    public function ticket(Atencion $atencion)
+    public function ticket(Request $request, Atencion $atencion)
     {
         $mensajeTriaje = ModelsParametro::findKey('TICKET.Pie_Ticket');
 
+        $usuarioImprime = $request->user? Empleado::find($request->user): null;
+        $usuarioImprime = $usuarioImprime? $usuarioImprime->Usuario: 'Desconocido';
 
         $ordenPago = null;
+
         if($atencion->TipoFinanciamiento->GeneraPago==1){
             $ordenServicioAdmision = $atencion->Cuenta->OrdenesServicio()->first();
             $ordenPago = OrdenServicioPago::where('idOrden', $ordenServicioAdmision->IdOrden)->first();
+            // dd($ordenPago->toArray());
         }
 
-        $view = view('consultaexterna::reports.atencion.ticket', compact('atencion', 'mensajeTriaje', 'ordenPago'))->render();
-        // return $view;
+        $view = view('consultaexterna::reports.atencion.ticket', compact('atencion', 'mensajeTriaje', 'ordenPago', 'usuarioImprime'))->render();
+
+        if($request->format=='html') {
+            return $view;
+        }
 
         return TicketGenerator::make($view, 80, 90);
     }

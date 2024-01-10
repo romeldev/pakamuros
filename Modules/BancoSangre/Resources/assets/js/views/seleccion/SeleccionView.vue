@@ -61,8 +61,8 @@
 export default {
     name: "bancosangre",
     components: {
-        SeleccionForm: () => import("./components/SeleccionForm.vue"),
-        seleccionfilters: () => import("./components/SeleccionFilters.vue"),
+        SeleccionForm: () => import("@moduleBS/components/seleccion/SeleccionForm.vue"),
+        seleccionfilters: () => import("@moduleBS/components/seleccion/SeleccionFilters.vue"),
     },
     data: () => ({
         donwload: false,

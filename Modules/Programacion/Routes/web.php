@@ -23,7 +23,10 @@ Route::prefix('programacion')->group(function() {
     Route::apiResource('turnos','TurnoController');
     Route::apiResource('periodos','PeriodoProgramacionController');
     Route::apiResource('servicios','ServicioController');
-    //Route::apiResource('medico','MedicoController');
+    Route::apiResource('medico','MedicoController')
+    ->parameters(['medico' => 'MedicoController']);
+    
+
   
     Route::get('/common', 'CommonController@index');
 });

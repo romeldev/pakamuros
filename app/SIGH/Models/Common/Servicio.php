@@ -9,6 +9,7 @@ use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Models\Maestra\UpsRenaes;
+use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 
 class Servicio extends ModelSIGH {
 
@@ -135,6 +136,16 @@ class Servicio extends ModelSIGH {
     public function camas()
     {
         return $this->hasMany(Cama::class, 'IdServicioPropietario', 'IdServicio');
+    }
+
+    public function programaciones()
+    {
+        return $this->hasMany(ProgramacionMedica::class, 'IdServicio', 'IdServicio');
+    }
+
+    public function medicosProgramados()
+    {
+        return $this->hasManyThrough(Medico::class, ProgramacionMedica::class, 'IdServicio', 'IdMedico', 'IdServicio', 'IdMedico');
     }
 
     public function validarSexoYEdad($IdTipoSexo, $IdTipoEdad, $Edad)

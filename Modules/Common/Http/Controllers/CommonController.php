@@ -21,7 +21,10 @@ use App\Models\Auditoria;
 use App\Models\Configuracion\FactCatalogoServicios;
 use App\Models\Diagnostico;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
+use App\Models\Farmacia\FarmTipoConcepto;
+use App\Models\FuenteFinanciamiento;
 use App\Models\Paciente;
+use App\Models\TipoFinanciamiento as ModelsTipoFinanciamiento;
 use App\Models\TipoSexo;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
@@ -29,14 +32,19 @@ use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\FarmAlmacen;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Common\Servicio as CommonServicio;
+use App\SIGH\Models\Common\TipoFinanciador;
+use App\SIGH\Models\Common\TipoFinanciamiento as CommonTipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\PuntoCarga;
+use App\SIGH\Models\Maestra\AreaTramitaSeguro;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\Departamento;
 use App\SIGH\Models\Maestra\DepartamentoHospital;
 use App\SIGH\Models\Maestra\Distrito as MaestraDistrito;
 use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\HisColegio;
 use App\SIGH\Models\Maestra\RecetaDosis;
 use App\SIGH\Models\Maestra\RecetaVia;
@@ -50,12 +58,14 @@ use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Provincia as MaestraProvincia;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
+use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoDestacado;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\SIGH\Models\Maestra\TipoProductoSismed;
+use Modules\Caja\Models\TipoComprobante;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
@@ -81,6 +91,8 @@ use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 use Modules\Common\Models\Ups;
 use Modules\Common\Models\UpsDepartamentoHospital;
 use Modules\Facturacion\Models\CatalogoServicio;
+use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
+use Modules\Programacion\Models\Consultorio;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
@@ -94,6 +106,14 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    private function getMetaConsultorioForm(Request $request)
+    {
+        $data['servicios'] = Servicio::orderBy('Nombre')->displaySelect();
+        $data['edades'] = Edad::displaySelect();
+        $data['sexos'] = Sexo::displaySelect();
+        return response()->json(['data' => $data]);
     }
 
     private function getMetaCatalogoBienList(Request $request)
@@ -189,11 +209,45 @@ class CommonController extends Controller
         return response()->json($meta);
     }
     private function getMetaPuntoCargaForm($request){
-        $meta['servicioOptions']=Servicio::displaySelect();
-        $meta['upsOptions']=Ups::displaySelect();
+        $meta['servicioOptions']=Consultorio::displaySelect();
+        $meta['upsOptions']= UpsDepartamentoHospital::displaySelect();//Ups::displaySelect();
 
         return response()->json($meta);
     }
+    private function getMetaTipoFinanciamientoForm($request){
+        $meta['tipoVenta']      = TipoFinanciamiento::TIPOVENTA;
+        $meta['generaPago']     = TipoFinanciamiento::GENERAPAGO;
+        $meta['tipoConcepto']   = FarmTipoConcepto::displaySelect();
+        $meta['tipoComprobante']= TipoComprobante::whereIn('IdTipoComprobante',['2','4'])->displaySelect();
+        //$meta['tipoComprobante']= TipoComprobante::displaySelect();
+
+        return response()->json($meta);
+    }
+    private function getMetaTipoFinanciamientoList($request){
+        $meta['tipoVenta']      = TipoFinanciamiento::TIPOVENTA;
+        $meta['generaPago']     = TipoFinanciamiento::GENERAPAGO;
+
+        return response()->json($meta);
+    }
+    private function getMetaFuenteFinanciamientoForm($request){
+        //$meta['tipoFinanciador']    = TipoFinanciador::displaySelect();
+        //$meta['tipoConcepto']       = FarmTipoConcepto::displaySelect();
+        $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
+        $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();
+
+        return response()->json($meta);
+    }
+    private function getMetaFuenteFinanciamientoList($request){
+        $meta['tipoFinanciador']    = TipoFinanciador::displaySelect();
+        $meta['tipoConcepto']       = FarmTipoConcepto::displaySelect();
+        /*$meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
+        $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();*/
+
+        return response()->json($meta);
+    }
+
 
 
     private function buscarSubAreasTrabajo(Request $request)

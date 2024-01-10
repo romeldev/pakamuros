@@ -11,8 +11,8 @@ class TipoFinanciamiento extends ModelSIGH {
     protected $primaryKey = 'IdTipoFinanciamiento';
 
     CONST SIS = 2;
-
     protected $fillable = [
+        'IdTipoFinanciamiento',
         'Descripcion',
         'esOficina',
         'esSalida',
@@ -25,9 +25,11 @@ class TipoFinanciamiento extends ModelSIGH {
         'GeneraPago',
         'idTipoConcepto',
         'PorcPrecio',
+
     ];
 
     protected $casts = [
+        'IdTipoFinanciamiento'      => 'integer',
         'esOficina'                 => 'boolean',
         'esSalida'                  => 'boolean',
         'SeIngresPrecios'           => 'boolean',
@@ -59,4 +61,5 @@ class TipoFinanciamiento extends ModelSIGH {
             ];
         });
     }
+
 }

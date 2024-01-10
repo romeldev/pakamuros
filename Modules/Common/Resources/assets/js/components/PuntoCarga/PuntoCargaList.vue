@@ -14,9 +14,9 @@
         </v-card-title>
         <v-card-text class="px-0 py-0">
             <v-row class="pa-3">
-                <v-col cols="12" sm="3">
+                <v-col cols="12" sm="2">
                     <v-text-field dense outlined
-                        type="search"
+                        type="number"
                         placeholder="ID"
                         v-model="form.IdPuntoCarga"
                         hide-details
@@ -43,11 +43,9 @@
                         @change="getData()"
                     ></v-select>
                 </v-col>
-                <v-col cols="12" sm="2">
-                    <v-autocomplete
-                        class="pt-2"
+                <v-col cols="12" sm="3">
+                    <v-autocomplete dense outlined
                         label="Servicio"
-                        dense
                         clearable
                         :items="meta.servicioOptions"
                         placeholder="Servicio"
@@ -88,7 +86,7 @@
                     hide-details="auto" @change="getData()"></v-select>
             </div>
             <v-pagination class="mx-auto" v-model="page" :length="pageCount" total-visible="10"
-                @input="getData()"></v-pagination>
+                @input="getData(false)"></v-pagination>
         </v-card-actions>
     </v-card>
 </template>
@@ -96,7 +94,7 @@
 export default {
     data() {
         return {
-            icon: "mdi-shopping-outline",
+            icon: "mdi-package-up",
             title: "Gestión de Punto Carga",
             loading: false,
             form: new Form({
@@ -116,8 +114,8 @@ export default {
                 { text: "ID", value: "IdPuntoCarga" },
                 { text: "Descripción", value: "Descripcion" },
                 { text: "Tipo", value: "TipoPunto" },
-                { text: "UPS", value: "NombreUps" },
-                { text: "Servicio", value: "NombreServicio" },
+                { text: "UPS", value: "ups.Denominacion" },
+                { text: "Servicio", value: "servicio.Nombre" },
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
 
@@ -140,9 +138,11 @@ export default {
     clickCrud(action='create', item=null) {
             this.$emit('click:crud', {action, item})
         },
-    async getData() {
+    async getData(resetPage=true) {
+        if(resetPage) this.page = 1
      try {
         this.loading = true;
+        this.form.clear();
         const params = {
           ...this.form.data(),
           page: this.page,
