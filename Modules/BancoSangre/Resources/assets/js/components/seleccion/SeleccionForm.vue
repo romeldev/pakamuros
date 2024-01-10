@@ -14,16 +14,16 @@
             </v-card>
         </template>
         <template v-slot:body>
-            <FormItemPostulante :apiResource="`${apiResource}/seleccion`" @submited="preSubmit" ref="frmItemPost"
-                :item="item" :action="action" v-show="tab == 0"></FormItemPostulante>
-            <FormItemExamenLab :apiResource="`${apiResource}/examen-pre-donacion`" @submited="preSubmit"
-                ref="frmItemExamPreDon" v-show="tab == 1"></FormItemExamenLab>
-            <FormItemExamenFisico :apiResource="`${apiResource}/examenfisico`" @submited="preSubmit" ref="frmItemExamFis"
+            <FormItemPostulante :apiResource="`${apiUrl}/seleccion`" @submited="preSubmit" ref="frmItemPost" :item="item"
+                :action="action" v-show="tab == 0"></FormItemPostulante>
+            <FormItemExamenLab :apiResource="`${apiUrl}/examen-pre-donacion`" @submited="preSubmit" ref="frmItemExamPreDon"
+                v-show="tab == 1"></FormItemExamenLab>
+            <FormItemExamenFisico :apiResource="`${apiUrl}/examenfisico`" @submited="preSubmit" ref="frmItemExamFis"
                 v-show="tab == 2"></FormItemExamenFisico>
-            <FormItemCuestExam :apiResource="`${apiResource}/cuestionario`" @submited="preSubmit" ref="frmItemCuestionario"
+            <FormItemCuestExam :apiResource="`${apiUrl}/cuestionario`" @submited="preSubmit" ref="frmItemCuestionario"
                 v-show="tab == 3"></FormItemCuestExam>
-            <FormItemPrecalificacion :apiResource="`${apiResource}/precalificacion`" @submited="preSubmit"
-                ref="frmItemPrecal" v-show="tab == 4"></FormItemPrecalificacion>
+            <FormItemPrecalificacion :apiResource="`${apiUrl}/precalificacion`" @submited="preSubmit" ref="frmItemPrecal"
+                v-show="tab == 4"></FormItemPrecalificacion>
         </template>
     </CResourceFormV2>
 </template>
@@ -35,7 +35,9 @@ import FormItemCuestExam from "./FormItemCuestExam.vue";
 import FormItemPrecalificacion from "./FormItemPrecalificacion.vue";
 import { mapActions } from "vuex";
 export default {
-    props: { apiResource: { type: String } },
+    props: {
+        apiUrl: { type: String, default: '/bancosangre/donacion/seleccion' }
+    },
     components: {
         FormItemPostulante,
         FormItemExamenFisico,
@@ -100,10 +102,10 @@ export default {
             this.$refs.frmItemPost.cleanForm();
             this.tab = 0;
         },
-        async openForm(data) {
+        async openForm(action = 'create', data) {
             this.dialog = true;
-            this.action = data.action;
-            this.item = await this.find(data.item?.id);
+            this.action = action;
+            this.item = await this.find(data?.id);
             if (data.tab) {
                 this.tab = data.tab;
             }
@@ -123,7 +125,7 @@ export default {
         async find(id) {
             if (!id) return;
             try {
-                const { data } = await axios.get(`/${this.apiResource}/seleccion/${id}`);
+                const { data } = await axios.get(`${this.apiUrl}/${id}`);
                 this.item = data;
                 return data;
             } catch (error) {

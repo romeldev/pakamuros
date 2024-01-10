@@ -11,6 +11,8 @@
 |
 */
 
+use Illuminate\Support\Facades\Route;
+
 Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
     Route::get('common', 'CommonController@index');
 
@@ -20,16 +22,18 @@ Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
 
     Route::prefix('donacion')->group(function () {
 
-        Route::prefix('seleccion')->group(function () {
+        Route::apiResource('seleccion', 'SeleccionController')->parameters(['seleccion' => 'solicitud']);
 
-            Route::get('print/{solicitud}', 'SolicitudDonacionController@print');
-            Route::get('filter', 'SolicitudDonacionController@filter');
-            Route::get('records', 'SolicitudDonacionController@records');
-            Route::get('{solicitud}', 'SolicitudDonacionController@show');
-            Route::post('/', 'SolicitudDonacionController@store');
-            Route::put('/{solicitud}', 'SolicitudDonacionController@edit');
-            Route::delete('/{solicitud}', 'SolicitudDonacionController@destroy');
-        });
+        // Route::prefix('seleccion')->group(function () {
+
+        //     Route::get('print/{solicitud}', 'SolicitudDonacionController@print');
+        //     Route::get('filter', 'SolicitudDonacionController@filter');
+        //     Route::get('records', 'SolicitudDonacionController@records');
+        //     Route::get('{solicitud}', 'SolicitudDonacionController@show');
+        //     Route::post('/', 'SolicitudDonacionController@store');
+        //     Route::put('/{solicitud}', 'SolicitudDonacionController@edit');
+        //     Route::delete('/{solicitud}', 'SolicitudDonacionController@destroy');
+        // });
         Route::prefix('examenfisico')->group(function () {
 
             Route::post('/', 'ExamenFisicoController@store');

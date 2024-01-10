@@ -28,7 +28,7 @@ class BSSolicitudListResource extends JsonResource
             "tipodonante_text"        => $this->tipodonante->nombre,
             "diferido"                => $this->diferido,
             "motivo_diferido"         => $this->motivo_diferido,
-            "paciente"                => optional($this->paciente)->FullName,
+            "paciente"                => $this->paciente->FullName ?? null,
             'show_btns'               => $this->show_btns
         ];
     }

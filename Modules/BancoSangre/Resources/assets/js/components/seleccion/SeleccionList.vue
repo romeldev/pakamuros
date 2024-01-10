@@ -5,7 +5,7 @@
                 clearable :crud="$can('OrdenesPatologia', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="1">
-                        <PacienteField v-model="form.hc" @keydown:enter="getData()" clearable>
+                        <PacienteField v-model="form.hc" @keydown:enter="getData()" clearable label="HC Paciente">
                         </PacienteField>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -25,6 +25,34 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch saveQuery loadQuery
                 :filters="form">
+                <template #estadoexamenfisico="{ item }">
+                    <CState :values="item.estadoexamenfisico" xsmall></CState>
+                </template>
+                <template #precalificacion="{ item }">
+                    <CState :values="item.precalificacion" xsmall></CState>
+                </template>
+                <template #actions="{ item }">
+                    <CEmptyActionsBtn>
+                        <template slot="appends">
+                            <v-list-item :disabled="!item.show_btns.edit" v-if="barItem('bs.seleccion', 'Modificar')"
+                                @click="$emit('click:crud', 'edit', item)">
+                                <v-list-item-title :class="item.show_btns.edit ? 'blue--text' : ''">
+                                    <v-icon color="blue" left dark> mdi-pencil-outline </v-icon>
+                                    EDITAR</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="generateDoc(item.id)">
+                                <v-list-item-title class="success--text">
+                                    <v-icon color="success" left dark> mdi-file-document </v-icon>
+                                    GENERAR DOCUMENTO</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="eliminar(item)">
+                                <v-list-item-title class="error--text">
+                                    <v-icon color="error" left dark> mdi-trash-can-outline </v-icon>
+                                    ELIMINAR</v-list-item-title>
+                            </v-list-item>
+                        </template>
+                    </CEmptyActionsBtn>
+                </template>
             </CDataTable>
         </v-card-text>
     </v-card>
@@ -34,15 +62,19 @@
 export default {
 
     data: () => ({
-        apiUrl: "bancosangre/donacion/seleccion",
+        title: "SELECCIÓN DONANTE",
+        icon: "img-prueba-de-sangre",
+        permissions: "Ventas",
+        apiUrl: "/bancosangre/donacion/seleccion",
         form: new Form({
-            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
-            fechaFin: moment().format('YYYY-MM-DD'),
+            hc: null,
+            fechaInicio: Moment().startOf('month').format('YYYY-MM-DD'),
+            fechaFin: Moment().format('YYYY-MM-DD'),
         }),
         headers: [
             { text: "F. Solicitud", sortable: false, value: "fechaSolicitud" },
             { text: "Codigo Post.", sortable: false, value: "codigoPostulante" },
-            { text: "Postulante", sortable: false, value: "postulante", },
+            { text: "Postulante", sortable: false, value: "postulante"},
             { text: "E.Años", sortable: false, value: "edad_postulante_anos", },
             { text: "Tip. Don.", sortable: false, value: "tipodonante_text", },
             { text: "Diferido", sortable: false, value: "motivo_diferido", },
@@ -51,6 +83,29 @@ export default {
             { text: "", sortable: false, value: "actions", },
         ]
     }),
+    methods: {
+        getData(reset = true) {
+            this.$nextTick(() => {
+                this.$refs.dataTable.getRecords(reset)
+            });
+        },
+        clearForm() {
+            this.form.reset();
+            this.getData();
+        },
+        generateDoc(id) {
+            window.open(`${this.apiUrl}/print/${id}`, "_blank");
+        },
+        async eliminar(item) {
+            try {
+                if (!confirm("¿Está seguro de eliminar este registro?")) return;
+                let form = new Form(item);
+                let { data } = await form.req( this.apiUrl, 'delete');
+            } catch (error) {
+                this.$toast('error', error);
+            }
+        },
+    },
 
 }
 </script>
