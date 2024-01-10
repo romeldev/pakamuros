@@ -2,7 +2,7 @@
     <v-text-field v-if="valueCmp.TipoCampo == 'number'" type="number" title="PRUEBA" :disabled="disabled"
         v-model="valueCmp.Resultado" :rules="[(value) => !!value || 'requerido.',]">
     </v-text-field>
-    <v-text-field v-else-if="valueCmp.TipoCampo == 'string'" type="number" title="PRUEBA" :disabled="disabled"
+    <v-text-field v-else-if="valueCmp.TipoCampo == 'string'" title="PRUEBA" :disabled="disabled"
         v-model="valueCmp.Resultado" :rules="[(value) => !!value || 'requerido.',]">
     </v-text-field>
     <textarea v-else-if="valueCmp.TipoCampo == 'text'" class="form-control" rows="6" :disabled="disabled"
