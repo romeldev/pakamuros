@@ -16,7 +16,6 @@ use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
 use Carbon\Carbon;
 use Illuminate\Routing\Controller;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\SIGH\Models\Common\Receta;
 use Modules\Caja\Http\Requests\ComprobanteStoreRequest;
