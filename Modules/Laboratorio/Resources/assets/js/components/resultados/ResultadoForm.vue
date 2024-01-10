@@ -1,32 +1,27 @@
 <template>
     <div>
-        <div class="col-12">
-            <div class="row">
-                <div class="col-12 py-1">
-                    <div class="form-group my-0">
-                        <label class="control-label font-custom"><strong>LINEA DE TIEMPO</strong></label>
-                        <template v-if="!see_more">
-                            <a class="control-label font-weight-bold text-info font-custom"
-                                @click="see_more = !see_more"><strong>
-                                    [+ Visualizar]</strong></a>
-                        </template>
-                        <template v-else>
-                            <a class="control-label font-weight-bold text-info font-custom"
-                                @click="see_more = !see_more"><strong>
-                                    [- Ocultar]</strong></a>
-                        </template>
-                    </div>
-                </div>
-            </div>
-            <AreaForm v-for="(area, i) in areasCmp" :key="i" :IdOrden="IdOrden" :Area="area" />
-            <TimeLine :showModal.sync="see_more" :idOrden="IdOrden" />
-        </div>
+        <v-row dense no-gutters justify="space-between">
+            <v-col cols="auto">
+                <template>
+                    <v-btn class="font-weight-bold font-custom control-label" :color="see_more ? 'error' : 'primary'" small
+                        text @click="see_more = !see_more">
+                        <strong>LINEA DE TIEMPO</strong>
+                        <strong> {{ see_more ? "[- Ocultar]" : "[+ Visualizar]" }}
+                        </strong>
+                    </v-btn>
+                </template>
+            </v-col>
+            <v-col class="text-center" cols="12">
+                <v-progress-circular v-if="busy" size="200" indeterminate color="success"></v-progress-circular>
+            </v-col>
+            <v-col cols="12">
+                <AreaForm v-for="(area, i) in areasCmp" :key="i" :IdOrden="IdOrden" :Area="area" />
+                <TimeLine :showModal.sync="see_more" :idOrden="IdOrden" />
+            </v-col>
+        </v-row>
         <v-footer fixed app class="text--accent-3 sticky-element py-3" style="height: 3rem">
-            <span v-if="form.orden" class="deep-orange--text accent-4">PACIENTE:
-                {{
-                    `${form.orden?.ApellidosNombres} - ${form.orden?.Edad} - ${form.orden?.Sexo} -
-                                ${form.orden?.DescripcionServicio}`
-                }}
+            <span v-if="form.orden" class="deep-orange--text accent-4">
+                PACIENTE: {{ fotter }}
             </span>
             <v-spacer></v-spacer>
         </v-footer>
@@ -46,6 +41,7 @@ export default {
     },
     data: () => ({
         see_more: false,
+        busy: false,
         form: new Form({
             orden: null,
         }),
@@ -64,6 +60,10 @@ export default {
     computed: {
         areasCmp() {
             return this.form.orden?.Areas || []
+        },
+        fotter() {
+            if (!this.form.orden) return null;
+            return this.form.orden.ApellidosNombres + ' - ' + this.form.orden.Edad + ' - ' + this.form.orden.Sexo + ' - ' + this.form.orden.DescripcionServicio;
         }
     },
     created() {
@@ -71,6 +71,7 @@ export default {
     },
     methods: {
         async geMeta() {
+            this.busy = true;
             let { FETCH } = providers;
             let fallback = (error) => { this.toast2("error", error) }
             let params = {
@@ -79,8 +80,14 @@ export default {
                     IdOrden: this.IdOrden
                 }
             }
-            let { data } = await FETCH['COMMON_V2']('/laboratorio/common', params, fallback);
-            this.form.orden = data;
+            try {
+                let { data } = await FETCH['COMMON_V2']('/laboratorio/common', params, fallback);
+                this.form.orden = data;
+            } catch (error) {
+                this.toast2("error", error)
+            } finally {
+                this.busy = false;
+            }
         },
         fetchOrden() {
             if (!this.IdOrden) return;
