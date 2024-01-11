@@ -136,7 +136,7 @@ class OrdenLaboratorioStoreRequest extends FormRequest
                     $IdsExams = $orden->examenes->pluck('clave_e')->toArray();
                     $diff = array_diff($IdsExamenes, $IdsExams);
                     if (empty($diff)) {
-                        $validator->errors()->add('id_atencion', 'Ya existe una orden de laboratorio con esta cuenta que contiene los mismos examenes');
+                        $validator->errors()->add('id_atencion', 'Ya existe una orden de laboratorio con esta cuenta que contiene los mismos examenes, confirme "REGISTRAR NUEVA ORDEN" si desea continuar');
                         return;
                     }
                 }
