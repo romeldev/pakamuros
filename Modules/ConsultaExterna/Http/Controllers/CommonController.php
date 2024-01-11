@@ -208,6 +208,11 @@ class CommonController extends Controller
             return response()->json(['errors' => $validator->errors()], 422);
         }
 
+        if ($atencion->IdTipoServicio != 1) {
+            $validator->errors()->add('IdCuenta', 'La cuenta no pertenece a consulta externa');
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+
         $meta = [];
         if ($request->periodo !== $atencion->FechaIngreso->format('Y-m')) {
             $meta['periodo'] = $atencion->FechaIngreso->format('Y-m');
