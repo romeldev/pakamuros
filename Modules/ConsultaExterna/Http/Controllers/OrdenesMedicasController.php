@@ -79,6 +79,7 @@ class OrdenesMedicasController extends Controller
             $query->where('NroHistoriaClinica', $request->hc);
         });
 
+
         return $query;
     }
 }

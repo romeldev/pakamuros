@@ -121,18 +121,16 @@
                 }}
             </v-chip>
             <v-spacer />
-            <v-btn v-if="altered && (examenCmp.Valido.IdEmpleado ? cargos('Validar resultados (Laboratorio)') : true)
-                && (parent ? true : verificarInputsExamen(examenCmp))" color="primary" @click="save(examenCmp)"
-                :disabled="form.busy" :loading="form.busy">
+            <v-btn v-if="showSave" color="primary" @click="save(examenCmp)" :disabled="form.busy" :loading="form.busy">
                 Guardar
             </v-btn>
             <v-btn
-                v-if="!examenCmp.Valido.IdEmpleado && cargos('Validar resultados (Laboratorio)') && (parent ? true : verificarInputsExamen(examenCmp))"
+                v-if="!examenCmp.Valido.IdEmpleado && cargos('Validar resultados (Laboratorio)') && (parent ? true : checkInputs)"
                 color="success" outlined :loading="form.busy" @click="validar(examenCmp)" class="white--text"
                 title="Verifica que el resultado es correcto">Validar
             </v-btn>
             <v-btn
-                v-if="!examenCmp.Verifico.IdEmpleado && cargos('Verificar resultados (Laboratorio)') && (parent ? true : verificarInputsExamen(examenCmp))"
+                v-if="!examenCmp.Verifico.IdEmpleado && cargos('Verificar resultados (Laboratorio)') && (parent ? true : checkInputs)"
                 color="primary" outlined :loading="form.busy" @click="verificar(examenCmp)" class="white--text"
                 title="Verifica que el resultado es correcto">Verificar
             </v-btn>
@@ -225,11 +223,19 @@ export default {
             },
         },
         altered() {
-            return this.original != JSON.stringify(this.examenCmp);
+            console.log(this.original != JSON.stringify(this.value))
+            return this.original != JSON.stringify(this.value);
+        },
+        checkInputs() {
+            return this.verificarInputsExamen(this.value) || this.value.Comentarios;
+        },
+        showSave() {
+            return this.altered && (this.value.Valido.IdEmpleado ? this.cargos('Validar resultados (Laboratorio)') : true)
+                && (this.parent ? true : this.checkInputs)
         }
     },
     mounted() {
-        this.original = JSON.stringify(this.examenCmp);
+        this.original = JSON.stringify(this.value);
     },
     methods: {
         ...mapActions({
