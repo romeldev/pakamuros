@@ -57,7 +57,7 @@ class NotaCreditoRule implements Rule
 
             $movDetalles = $movIngreso->detalles;
             $detalles = $comprobante->Detalles;
-            if ($detalles->sum('cantidad') !== $movDetalles->sum('Cantidad')) {
+            if (($detalles->sum('cantidad') - $movDetalles->sum('Cantidad')) != 0) {
                 $this->message = 'La cantidad de productos a devueltos no coincide con la cantidad de productos vendidos';
                 return false;
             }
