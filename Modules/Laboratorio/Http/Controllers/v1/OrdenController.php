@@ -35,9 +35,9 @@ class OrdenController extends Controller
     private function getData($request)
     {
         $query = Orden::with([
-            // 'TipoServicio',
-            // 'Areas',
-            // 'CustomViews'
+            'TipoServicio',
+            'Areas',
+            'CustomViews'
         ])
             ->orderBy('IdOrdenLaboratorio', 'desc')
             ;
