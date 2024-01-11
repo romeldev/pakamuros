@@ -50,10 +50,10 @@ class OrdenesMedicasController extends Controller
             'medicoIngreso.empleado',
             'servicioIngreso',
             'solicitudesEspecialidades' => function ($query) {
-                $query->where('IdEstado', 1)->with('especialidad');
+                $query->where('IdEstado', 1)->with(['especialidad', 'diagnostico']);
             },
             'atencionInterconsultas' => function ($query) {
-                $query->where('Estado', 1)->with('especialidadSolicitada');
+                $query->where('Estado', 1)->with(['especialidadSolicitada','InterconsultaDiagnosticos.Diagnostico']);
             },
             'recetas' => function ($query) {
                 $query->where('idEstado', '!=', 0)->with(['puntoCarga', 'detalles']);

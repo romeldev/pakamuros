@@ -27,6 +27,7 @@ class OrdenLaboratorioStoreRequest extends FormRequest
      */
     public function rules()
     {
+
         $IdEmpleado = $this->request->get('IdEmpleado');
         $EsExterno = $this->request->get('EsExterno');
         User::Validar($IdEmpleado);
@@ -131,7 +132,7 @@ class OrdenLaboratorioStoreRequest extends FormRequest
                 $orden = Orden::where('id_atencion', $IdCuenta)->with(['examenes' => function ($query) use ($IdsExamenes) {
                     $query->whereIn('clave_e', $IdsExamenes);
                 }])->first();
-                if ($orden && $orden->examenes->count() == count($Examenes)) {
+                if ($orden && $orden->examenes->count() == count($Examenes) && !$this->EsNueva) {
                     $IdsExams = $orden->examenes->pluck('clave_e')->toArray();
                     $diff = array_diff($IdsExamenes, $IdsExams);
                     if (empty($diff)) {
