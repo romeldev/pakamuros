@@ -56,11 +56,21 @@ class OrdenesMedicasController extends Controller
                 $query->where('Estado', 1)->with('especialidadSolicitada');
             },
             'recetas' => function ($query) {
-                $query->with('puntoCarga', 'detalles');
+                $query->where('idEstado', '!=', 0)->with(['puntoCarga', 'detalles']);
             }
         ])
             ->whereDate('FechaIngreso', '>=', $date_ini)
             ->whereDate('FechaIngreso', '<=', $date_end)
+            // ->where('IdTipoServicio', 1)
+            // ->where(function ($query) {
+            //     $query->whereHas('solicitudesEspecialidades', function ($query) {
+            //         $query->where('IdEstado', 1);
+            //     })
+            //     ->orwhereHas('atencionInterconsultas', function ($query) {
+            //         $query->where('Estado', 1);
+            //     })
+            //     ->orWhereHas('recetas');
+            // })
             ->OrderByDesc('IdAtencion');
         isset($request->user_medico_id) && $query->whereHas('medicoIngreso', function ($query) use ($request) {
             $query->where('IdEmpleado', $request->user_medico_id);
@@ -69,7 +79,6 @@ class OrdenesMedicasController extends Controller
         isset($request->hc) && $query->whereHas('paciente', function ($query) use ($request) {
             $query->where('NroHistoriaClinica', $request->hc);
         });
-
 
         return $query;
     }
