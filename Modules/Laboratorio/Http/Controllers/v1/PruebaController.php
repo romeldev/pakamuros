@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Laboratorio\Http\Controllers;
+namespace Modules\Laboratorio\Http\Controllers\v1;
 
 use App\Models\OrdenLaboratorio;
 use App\Models\Paciente;

@@ -64,6 +64,6 @@ class MovimientoHistoria extends ModelSIGH
 
     public function empleadoArchivo()
     {
-        return $this->belongsTo(User::class, 'IdEmpleadoArchivo');
+        return $this->belongsTo(User::class, 'IdEmpleadoArchivo','IdEmpleado');
     }
 }

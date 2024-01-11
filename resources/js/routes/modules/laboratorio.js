@@ -11,12 +11,12 @@ let temp = [
         name: "laboratorio.orden.registro",
         component: require('../../views/laboratorio/laboratorio/orden/Formulario.vue').default,
     },
-    {
-        path: "/spa/laboratorio/resultados/:IdOrdenLaboratorio",
-        name: "laboratorio.orden.resultados",
-        component: require('../../views/laboratorio/laboratorio/resultados/FormularioResultados.vue').default,
-        props: true
-    },
+    // {
+    //     path: "/spa/laboratorio/resultados/:IdOrdenLaboratorio",
+    //     name: "laboratorio.orden.resultados",
+    //     component: require('../../views/laboratorio/laboratorio/resultados/FormularioResultados.vue').default,
+    //     props: true
+    // },
     {
         path: "/spa/laboratorio/patologia/orden",
         name: "anatomiaPatologica.orden.index",

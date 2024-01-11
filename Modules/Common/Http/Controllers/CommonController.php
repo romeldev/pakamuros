@@ -219,7 +219,7 @@ class CommonController extends Controller
     }
     private function getMetaPuntoCargaForm($request){
         $meta['servicioOptions']=Consultorio::displaySelect();
-        $meta['upsOptions']=Ups::displaySelect();
+        $meta['upsOptions']= UpsDepartamentoHospital::displaySelect();//Ups::displaySelect();
 
         return response()->json($meta);
     }

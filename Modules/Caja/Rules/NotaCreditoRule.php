@@ -28,9 +28,9 @@ class NotaCreditoRule implements Rule
     public function passes($attribute, $value)
     {
         if (!$value) return true;
-        $comprobante = CajaComprobantePago::with(['Devoluciones'])->find(50340);
+        $comprobante = CajaComprobantePago::with(['Devoluciones'])->find($value);
         if (count($comprobante->Devoluciones) > 0) {
-            $this->message = 'El comprobante ya tiene una nota de crédito';
+            $this->message = 'El comprobante ya tiene una nota de crédito emitida';
             return false;
         }
 
@@ -51,13 +51,13 @@ class NotaCreditoRule implements Rule
                 })->first();
 
             if (!$movIngreso) {
-                $this->message = 'No se han encontrado la nota de ingreso a la farmacia (Previamente debe hacer la devolución de los medicamentos)';
+                $this->message = 'No se ha encontrado la nota de ingreso a la farmacia (Previamente debe hacer la devolución de los medicamentos) - ' . $comprobante->farmacia->descripcion ?? null;
                 return false;
             }
 
             $movDetalles = $movIngreso->detalles;
             $detalles = $comprobante->Detalles;
-            if ($detalles->sum('cantidad') !== $movDetalles->sum('Cantidad')) {
+            if (($detalles->sum('cantidad') - $movDetalles->sum('Cantidad')) != 0) {
                 $this->message = 'La cantidad de productos a devueltos no coincide con la cantidad de productos vendidos';
                 return false;
             }

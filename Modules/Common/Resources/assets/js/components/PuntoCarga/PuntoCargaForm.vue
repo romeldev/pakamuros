@@ -69,6 +69,7 @@
               :items="meta.upsOptions"
               type="search"
               placeholder="Ups"
+              label="Ups"
               v-model="form.IdUPS"
               hide-details
               :disabled="readonly"

@@ -25,6 +25,7 @@ import soporte from '@moduleSoporte/store';
 import bs from '@moduleBS/store';
 import archivo from '@moduleArchivo/store';
 import farmacia from '@moduleFarm/store';
+import labv1 from '@moduleLab/store';
 
 import printer from './printer';
 import system from './system';
@@ -32,7 +33,7 @@ import system from './system';
 const dataState = new createPersistedState({
     paths: ['auth.user', 'auth.cargos', 'auth.items', 'auth.groups', 'auth.reportPermissions',
         'lab.paciente', 'lab.pruebaOrden', 'config.env', 'log.logs','caja.config.defaultPrinter',
-        'farmacia.maestras.IdFarmVenta'
+        'farmacia.maestras.IdFarmVenta', 'labv1.orden'
     ],
     storage: {
         getItem: (key) => ls.get(key),
@@ -62,7 +63,8 @@ export default new Vuex.Store({
         archivo,
         printer,
         farmacia,
-        system
+        system,
+        labv1,
     },
     plugins: [dataState],
 });

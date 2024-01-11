@@ -19,143 +19,141 @@
         <v-card-text class="pt-3" ref="form">        
           <v-row class="py-1">
             <v-col cols="4" class="p-0 pl-2">
-                <v-card outlined>
-                <!--v-card-subtitle>DATOS</v-card-subtitle-->
-                <v-card-text>
-                    <v-row>
-                    <v-col class="d-flex" cols="12" md="12"> 
-                        <v-select dense outlined
-                        clearable
-                        :items="tipoFinanciador"
-                        @change="devuelveCodigoFinanciador($event)"
-                        type="search"
-                        label="Tipo Financiador"
-                        placeholder="Tipo Financiador"
-                        v-model="form.idTipoFinanciador"
-                        hide-details
-                        :disabled="readonly"
-                        :error="form.errors.has('idTipoFinanciador')"
-                        :error-messages="form.errors.get('idTipoFinanciador')"
-                        ></v-select> 
-                              
-                    </v-col>
-                    </v-row>
-                </v-card-text>
-                </v-card>
-            </v-col>
-            <v-col cols="8" class="p-0  pl-1">
-                <v-card outlined>
-                <!--v-card-subtitle>DATOS</v-card-subtitle-->
-                <v-card-text>
-                    <v-row>
-                    <v-col class="d-flex" cols="12" md="4"> 
-                        <v-text-field
-                            v-model="form.IdFuenteFinanciamiento"
-                            type="number"
-                            label="HC"
-                            hide-details="auto"
-                            :error="form.errors.has('hc')"
-                            :error-messages="form.errors.get('hc')"
-                            dense
-                            :readonly="action !='create'"
-                            outlined 
-                        >
-                        </v-text-field>            
-                    </v-col>
-                    <v-col class="d-flex pb-0" cols="12" md="6">
-                        <v-checkbox 
+                <fieldset class="border pl-2 mt-4">
+                    <legend class="w-auto">
+                        <!--label class="text-subtitle-2"></label-->
+                    </legend>
+                        <div class="d-block">
+                            <v-select dense outlined
+                            clearable
+                            :items="tipoFinanciador"
+                            @change="devuelveCodigoFinanciador($event)"
+                            type="search"
+                            label="Motivo"
+                            placeholder="Tipo Financiador"
+                            v-model="form.idTipoFinanciador"
+                            hide-details
                             :disabled="readonly"
-                            v-model="form.EsUsadoEnCaja"
-                            label="Usado en CAJA(pacientes Externos)"
-                            ></v-checkbox>
+                            :error="form.errors.has('idTipoFinanciador')"
+                            :error-messages="form.errors.get('idTipoFinanciador')"
+                            ></v-select> 
+                        </div>
+                        
+                    
+                </fieldset>
+            </v-col>
+            <v-col cols="8 p-0 pl-2">
+                <fieldset class="border pl-2">
+                    <legend class="w-auto">
+                        <label class="text-subtitle-2">Filtros</label>
+                    </legend>
+                    <v-row class="row-2">
+                        <v-col class="d-flex pt-1 pb-0" cols="12" md="3"> 
+                            <v-text-field
+                                v-model="form.IdFuenteFinanciamiento"
+                                type="number"
+                                label="HC"
+                                hide-details="auto"
+                                :error="form.errors.has('hc')"
+                                :error-messages="form.errors.get('hc')"
+                                dense
+                                :readonly="action !='create'"
+                                outlined 
+                            >
+                            </v-text-field>            
                         </v-col>
-                    <v-col class="d-flex" md="4"> 
-                        <v-btn
-                            color="primary"
-                            @click="onSubmit()"
-                            :loading="saving"
-                            :disabled="loadingForm"
-                            >Buscar
-                        </v-btn>            
-                    </v-col>
+                        <v-col class="d-flex pb-0 pt-1" cols="12" md="6">
+                            <v-radio-group v-model="row" row>
+                                <v-radio
+                                    label="Por HC"
+                                    value="radio-1"
+                                ></v-radio>
+                                <v-radio
+                                    label="Por Servicio"
+                                    value="radio-2"
+                                ></v-radio>
+                            </v-radio-group>
+                        </v-col>
+                        <v-col class="d-flex pt-1 pb-0" cols="12" md="2"> 
+                            <v-btn
+                                color="primary"
+                                @click="onSubmit()"
+                                :loading="saving"
+                                :disabled="loadingForm"
+                                >Buscar
+                            </v-btn>            
+                        </v-col>
                     </v-row>
-                </v-card-text>
-                </v-card>
+                    <!-- filtroddd -->
+                    <v-row class="row-2">
+                        <v-col class="d-flex pt-1 pt-0" cols="12" md="7"> 
+                            <v-select dense outlined
+                                clearable
+                                :items="tipoFinanciador"
+                                @change="devuelveCodigoFinanciador($event)"
+                                type="search"
+                                label="Motivo"
+                                placeholder="Servicio"
+                                v-model="form.idTipoFinanciador"
+                                hide-details
+                                :disabled="readonly"
+                                :error="form.errors.has('idTipoFinanciador')"
+                                :error-messages="form.errors.get('idTipoFinanciador')"
+                            ></v-select>           
+                        </v-col>
+                        <v-col class="d-flex pb-0 pt-0" cols="12" md="5">
+                            <v-select dense outlined
+                                clearable
+                                :items="tipoFinanciador"
+                                @change="devuelveCodigoFinanciador($event)"
+                                type="search"
+                                label="Motivo"
+                                placeholder="Turno"
+                                v-model="form.idTipoFinanciador"
+                                hide-details
+                                :disabled="readonly"
+                                :error="form.errors.has('idTipoFinanciador')"
+                                :error-messages="form.errors.get('idTipoFinanciador')"
+                            ></v-select> 
+                        </v-col>
+                    </v-row>
+                    <!-- ccccccc -->
+                    <v-row>
+                        <v-col class="d-flex pt-1 pt-0" cols="12" md="7"> 
+                            <v-select dense outlined
+                                clearable
+                                :items="tipoFinanciador"
+                                @change="devuelveCodigoFinanciador($event)"
+                                type="search"
+                                label="Motivo"
+                                placeholder="Servicio"
+                                v-model="form.idTipoFinanciador"
+                                hide-details
+                                :disabled="readonly"
+                                :error="form.errors.has('idTipoFinanciador')"
+                                :error-messages="form.errors.get('idTipoFinanciador')"
+                            ></v-select>           
+                        </v-col>
+                        <v-col class="d-flex pb-0 pt-0" cols="12" md="5">
+                            <v-select dense outlined
+                                clearable
+                                :items="tipoFinanciador"
+                                @change="devuelveCodigoFinanciador($event)"
+                                type="search"
+                                label="Motivo"
+                                placeholder="Turno"
+                                v-model="form.idTipoFinanciador"
+                                hide-details
+                                :disabled="readonly"
+                                :error="form.errors.has('idTipoFinanciador')"
+                                :error-messages="form.errors.get('idTipoFinanciador')"
+                            ></v-select> 
+                        </v-col>
+                    </v-row>
+                </fieldset>
             </v-col>
           </v-row>
-          <v-row>
-            <v-col class="d-flex pb-0" cols="12" md="12">   
-              <v-text-field
-                v-model="form.Descripcion"
-                label="Fuente Financiamiento/IAFA (*)"
-                :error="form.errors.has('Descripcion')"
-                :error-messages="form.errors.get('Descripcion')"
-                hide-details="auto"
-                dense
-                outlined 
-                :readonly="readonly"
-              >
-              </v-text-field>
-            </v-col>
-          </v-row>
-          <v-row>
-            <v-col class="d-flex pb-0" cols="12" md="6">   
-              <v-select dense outlined
-                clearable
-                :items="tipoConcepto"
-                type="search"
-                label=" Tipo Concepto Farmacia(Form.ICI)"
-                v-model="form.idTipoConceptoFarmacia"
-                hide-details
-                :disabled="readonly"
-                :error="form.errors.has('idTipoConceptoFarmacia')"
-                :error-messages="form.errors.get('idTipoConceptoFarmacia')"
-              ></v-select>    
-            </v-col >
-            <v-col class="d-flex pb-0" cols="12" md="6">
-              <v-select dense outlined
-                clearable
-                :items="meta.utilizadoEn"
-                type="search"
-                label="Utilizado En"
-                v-model="form.UtilizadoEn"
-                hide-details
-                :disabled="readonly"
-                :error="form.errors.has('UtilizadoEn')"
-                :error-messages="form.errors.get('UtilizadoEn')"
-              ></v-select> 
-            </v-col>
-          </v-row>
-          <v-row>
-            <v-col class="d-flex pb-0" cols="12" md="8">   
-              <v-select dense outlined
-                clearable
-                :items="meta.areaTramitaSeguro"
-                type="search"
-                label="Area Tramita Seguro (Reembolso)"
-                v-model="form.idAreaTramitaSeguros"
-                hide-details
-                :disabled="readonly"
-                :error="form.errors.has('idAreaTramitaSeguros')"
-                :error-messages="form.errors.get('idAreaTramitaSeguros')"
-              ></v-select>    
-            </v-col >
-            <v-col class="d-flex pb-0" cols="12" md="4">
-              <v-text-field
-                v-model="form.CodigoFuenteFinanciamientoSEM"
-                label="Código Sistema SEM"
-                :error="form.errors.has('CodigoFuenteFinanciamientoSEM')"
-                :error-messages="form.errors.get('CodigoFuenteFinanciamientoSEM')"
-                hide-details="auto"
-                dense
-                outlined
-                maxlength="1"
-                :readonly="readonly"
-              >
-              </v-text-field>
-            </v-col>
-          </v-row>
-          <v-row>
+          <!--v-row>
             <v-col class="d-flex pb-0" cols="12" md="6">
               <v-checkbox 
                   :disabled="readonly"
@@ -177,9 +175,9 @@
               >
               </v-text-field>
             </v-col >
-          </v-row>
+          </v-row-->
           <!-- TARIFARIO  -->
-          <v-col cols="12" class="px-0 py-1">
+          <!--v-col cols="12" class="px-0 py-1">
             <v-card outlined>
               <v-card-subtitle>TARIFARIO</v-card-subtitle>
               <v-card-text>
@@ -242,7 +240,7 @@
                 </v-row>
               </v-card-text>
             </v-card>
-          </v-col>
+          </v-col-->
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
@@ -293,6 +291,7 @@
           tarifario: null
         },
         form: new Form({
+          nroHistoria: null,
           IdFuenteFinanciamiento: null,
           Descripcion: null,
           IdTipoFinanciamiento: null,
@@ -515,6 +514,9 @@
   };
   </script>
   
-  <style>
+  <style scoped>
+  .row-2 {
+    height: 48px;
+  }
   </style>
   

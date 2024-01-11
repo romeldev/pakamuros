@@ -17,7 +17,11 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
 use Modules\Laboratorio\Http\Resources\OrdenMedResources;
-use Modules\Laboratorio\Models\Area;
+use Modules\Laboratorio\Http\Resources\v1\ExamenResource;
+use Modules\Laboratorio\Http\Resources\v1\OrdenResultResources;
+use Modules\Laboratorio\Models\v1\Area;
+use Modules\Laboratorio\Models\v1\Examen;
+use Modules\Laboratorio\Models\v1\Orden;
 
 class CommonController extends Controller
 {
@@ -93,13 +97,39 @@ class CommonController extends Controller
             return response()->json($data);
         }
         return response()->json(['message' => 'Orden no encontrada'], 404);
-
     }
 
-    public function getMetaOrden($request){
+    public function getMetaOrden($request)
+    {
         $meta = [];
         $meta['areas'] = Area::DisplaySelect();
 
         return response()->json($meta);
+    }
+
+    public function getMetaResult($request)
+    {
+        $orden = Orden::with(['Areas'])->find($request->IdOrden);
+
+        if (!$orden) {
+            throw new \Exception("Orden no encontrada", 404);
+        }
+
+        return response()->json(OrdenResultResources::make($orden));
+    }
+
+    public function getExamenByOrdenArea($request)
+    {
+        $records = Examen::where('IdAreaLaboratorio', $request->IdArea)
+            ->haventParent()
+            ->where('IdOrdenLaboratorio', $request->IdOrden)
+            ->with(['Pruebas', 'Childs.Pruebas', 'Plantilla', 'Valido' => function ($query) {
+                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+            }])
+            ->orderBy('prioridad', 'DESC')
+            ->orderBy('IdExamen', 'ASC')
+            ->get();
+
+        return ExamenResource::collection($records);
     }
 }

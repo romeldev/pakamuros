@@ -36,6 +36,7 @@ class ExamenController extends Controller
             return ['status' => 200, 'message' => 'OK', 'examenes' => $temp];
         }
     }
+
     public function validarExamen(Examen $examen,Request $request)
     {
         try {

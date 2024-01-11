@@ -14,45 +14,55 @@
         </v-card-title>
         <v-card-text class="px-0 py-0">
             <v-row class="pa-3">
-                <v-col cols="12" sm="2">
+                <v-col cols="12" sm="1">
                     <v-text-field dense outlined
                         type="number"
-                        placeholder="ID"
-                        v-model="form.IdFuenteFinanciamiento"
+                        label="Hc"
+                        placeholder="Hc"
+                        v-model="form.nroHistoria"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="3">
+                <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         type="search"
-                        placeholder="Descripcion"
-                        v-model="form.Descripcion"
+                        label="Apellido Paterno"
+                        placeholder="Apellido Paterno"
+                        v-model="form.apellidoPaterno"
                         hide-details
-                        @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="3">
-                    <v-select dense outlined
-                        clearable
-                        :items="meta.tipoFinanciador"
+                <v-col cols="12" sm="2">
+                    <v-text-field dense outlined
                         type="search"
-                        placeholder="Tipo Financiador"
-                        v-model="form.idTipoFinanciador"
+                        label="Apellido Materno"
+                        placeholder="Apellido Materno"
+                        v-model="form.apellidoMaterno"
                         hide-details
-                        @change="getData()"
-                    ></v-select>
+                    ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="3">
-                    <v-autocomplete
-                        label="Tipo Concepto"
-                        dense outlined
-                        :items="meta.tipoConcepto"
-                        placeholder="Estado cuenta"
-                        v-model="form.idTipoConceptoFarmacia"
-                        @change="getData()"
-                    ></v-autocomplete>
+                <v-col cols="12" sm="2">
+                    <v-text-field dense outlined
+                        type="search"
+                        label="Primer Nombre"
+                        placeholder="Primer Nombre"
+                        v-model="form.primerNombre"
+                        hide-details
+                    ></v-text-field>
                 </v-col>
+                <v-col cols="12" sm="2">
+                    <v-text-field dense outlined clearable v-model="form.desde" label="Desde" type="date"></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="2">
+                    <v-text-field dense outlined clearable v-model="form.hasta" label="Hasta" type="date"></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="1">
+                    <v-btn @click="getData()" icon color="primary">
+                        <v-icon>mdi-magnify</v-icon>
+                    </v-btn>
+                </v-col>
+                
             </v-row>
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
@@ -95,9 +105,15 @@ export default {
     data() {
         return {
             icon: "mdi-clipboard-account",
-            title: "Movimineto - Historia Clínica",
+            title: "Movimiento - Historia Clínica",
             loading: false,
             form: new Form({
+                nroHistoria: null,
+                apellidoPaterno: null,
+                apellidoMaterno: null,
+                primerNombre: null,
+                desde:null,
+                hasta: null,
                 IdFuenteFinanciamiento: null,
                 Descripcion: null,
                 GeneraPago: null,
@@ -111,12 +127,15 @@ export default {
             },
 
             headers: [
-                { text: "ID", value: "IdFuenteFinanciamiento" },
-                { text: "Descripcion", value: "Descripcion" },
-                { text: "Código", value: "codigo" },
-                { text: "Tipo Financiador", value: "tipoFinanciador.nombre" },
-                { text: "Tipo Concepto", value: "tipoConceptoFarmacia.Concepto" },
-                { text: "Área Tramita Seguro", value: "areaTramitaSeguros.Descripcion" },
+                { text: "ID", value: "IdMovimiento" },
+                { text: "Paciente", value: "pacienteNombre" },
+                { text: "Nro Historia", value: "paciente.NroHistoriaClinica" },
+                { text: "Fecha Movimiento", value: "FechaMovimiento" },
+                { text: "Origen", value: "origen.Nombre" },
+                { text: "Destino", value: "destino.Nombre" },
+                { text: "Motivo", value: "motivo.Descripcion" },
+                { text: "Observación", value: "Observacion" },
+                { text: "Archivador", value: "empleadoArchivo" },
                 //{ text: "Tipo Venta", value: "tipoVentaNombre" },
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
@@ -145,7 +164,7 @@ export default {
           page: this.page,
           itemsPerPage: this.itemsPerPage,
         };
-        const { data } = await this.form.get("/common/fuente-financiamiento", {
+        const { data } = await this.form.get("/archivoclinico/movimiento-hc", {
           params,
         });
         this.items = data.data;
