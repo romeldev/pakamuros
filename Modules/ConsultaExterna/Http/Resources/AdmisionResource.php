@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Resources;
 
+use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -73,8 +74,8 @@ class AdmisionResource extends JsonResource
         $establecimientoOrigen = null;
         if($this->DatosAdicionales->IdTipoReferenciaOrigen) {
             $establecimientoOrigen = $this->DatosAdicionales->IdTipoReferenciaOrigen==TipoReferencia::MINSA
-            ? $this->DatosAdicionales->EstablecimientoOrigen->Nombre
-            : $this->DatosAdicionales->EstablecimientoNoMinsaOrigen->Nombre;
+            ? $this->DatosAdicionales->EstablecimientoOrigen->Codigo.' - '.$this->DatosAdicionales->EstablecimientoOrigen->Nombre
+            : $this->DatosAdicionales->EstablecimientoNoMinsaOrigen->Codigo.' - '.$this->DatosAdicionales->EstablecimientoNoMinsaOrigen->Nombre;
         }
 
         return $establecimientoOrigen;
@@ -93,9 +94,9 @@ class AdmisionResource extends JsonResource
             $filiacion = [
                 'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
                 'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
-                'CodigoEstab' => $this->DatosAdicionales->SisFiliacion->CodigoEstablAdscripcion,
-                'UbicacionEstab' => $this->DatosAdicionales->SisFiliacion->Establecimiento->DescripcionUbigeo,
-                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->Establecimiento->Nombre, 
+                'CodigoEstab' => $this->DatosAdicionales->SisFiliacion->CodigoEstab,
+                'UbicacionEstab' => $this->DatosAdicionales->SisFiliacion->EstablecimientoAdscrito->DescripcionUbigeo,
+                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->EstablecimientoAdscrito->Nombre, 
             ];
         }
 

@@ -5,6 +5,7 @@ use App\Models\Facturacion\Empleado;
 use App\Services\Reniec;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\SisFiliacion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -16,9 +17,25 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        $data = Consultorio::with('ServiciosSis')->get();
 
-        dd($data->toArray());
+        // $filiacion = SisFiliacion::selectRaw("
+        //     *,
+        //     CASE
+        //             WHEN LEN(CodigoEstablAdscripcion) >= 5 THEN RIGHT(CodigoEstablAdscripcion, 5)
+        //             ELSE RIGHT('00000' + CodigoEstablAdscripcion, 5)
+        //     END AS CodigoEstab"
+        // )
+        // ->first();
+        // dd($filiacion);
+
+        $filiacion = SisFiliacion::with('estab')->limit(10)->get();
+        dd($filiacion->toArray());
+
+        $atencion = Atencion::find(647676);
+
+        $filiacion = $atencion->DatosAdicionales->SisFiliacion;
+
+        dd($filiacion->toArray(), $filiacion->establecimientoAdscrito, $filiacion->estab);
        
 
         // $IdPaciente = 554; // 6 atenciones
