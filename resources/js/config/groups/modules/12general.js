@@ -44,7 +44,6 @@ export default {
             to: { name: "common.servicio" },
             clave: "Especialidades",
         },
-        
         {
             icon: "mdi-package-up",
             title: "Punto Carga",
@@ -68,6 +67,12 @@ export default {
             title: "Consultorios",
             to: { name: "general.consultorios" },
             clave: "Especialidades",
+        },
+        {
+            icon: "mdi-monitor",
+            title: "Sistema",
+            to: { name: "general.sistema" },
+            clave: "Sistema",
         },
     ],
 };

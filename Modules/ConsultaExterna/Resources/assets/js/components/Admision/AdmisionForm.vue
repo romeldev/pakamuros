@@ -386,6 +386,27 @@
                 </v-chip>
 
                 <v-spacer />
+
+                
+
+                <div v-if="_generarFuaEnCita && this.form.IdAtencion" class="mr-3">
+                    <v-btn
+                        v-if="!form.IdFua"
+                        @click="openFuaForm()"
+                        color="warning"
+                    >
+                        <v-icon left>mdi-auto-fix</v-icon>
+                        Generar FUA
+                    </v-btn>
+                    <v-btn v-else
+                        @click="openFuaForm('report')"
+                        color="info"
+                    >
+                        <v-icon left>mdi-table</v-icon>
+                        FUA
+                    </v-btn>
+                </div>
+
                 <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
@@ -420,6 +441,7 @@
         />
 
         <PrintTicket ref="PrintTicket"/>
+        <FuaForm ref="FuaForm"  @submited="handleFuaForm"/>
 
         <BuscarEstablecimiento ref="BuscarEstablecimiento"
             @click:select="setEstablecimiento($event)"
@@ -429,11 +451,14 @@
 
 <script>
 import { mapState } from 'vuex';
-import PacienteForm from '@moduleEmer/components/Paciente/PacienteForm.vue'
+// import PacienteForm from '@moduleEmer/components/Paciente/PacienteForm.vue'
+import PacienteForm from '@moduleArchivo/components/Paciente/PacienteForm.vue'
 import BuscarPaciente from './BuscarPaciente.vue'
 import ErrorMessage from '../../../../../../../resources/js/components/common/ErrorMessage.vue'
 import InfoFiliacion from './InfoFiliacion.vue'
 import PrintTicket from './PrintTicket.vue'
+import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
+
 export default {
     components: {
         BuscarPaciente,
@@ -441,6 +466,7 @@ export default {
         ErrorMessage,
         InfoFiliacion,
         PrintTicket,
+        FuaForm,
     },
     data() {
         return {
@@ -463,6 +489,7 @@ export default {
                 HoraFin: null,
                 IdTipoEdad: null,
                 Edad: null,
+                IdFua: null, // (new)
 
                 // Financiamiento:
                 IdFuenteFinanciamiento: null,
@@ -517,6 +544,7 @@ export default {
                 tiposFinanciamiento: [],
                 tiposReferencia: [],
                 tiposEdad: [],
+                servicios: [],
             },
             loadingMeta: false,
             loadedMeta: false,
@@ -557,10 +585,29 @@ export default {
                 }
             })
             return errors
-        }
+        },
+
+        _generarFuaEnCita() {
+            return this.meta.servicios.find(s => s.value==this.form.IdServicioIngreso)?.GeneraFuaEnCita || false
+        },
     },
 
     methods: {
+        openFuaForm() {
+            if(!this.form.IdFua) {
+                this.$refs.FuaForm.open({action: 'create', item: {IdAtencion: this.form.IdAtencion, Manual: true}})
+            }else {
+                // this.$refs.FuaForm.open({action: 'edit', item: {IdFua: this.form.IdFua}})
+                // abrir path en otra ventana
+                const url = `/sis/fuas/${this.form.IdFua}/pdf`
+                window.open(url, '_blank')
+            }
+        },
+
+        handleFuaForm({action, item}) {
+            // console.log('handleFuaForm', data)
+            this.form.IdFua = item.IdFua
+        },
 
         openSearchEstablecimiento() {
             const noMinsa = this.form.IdTipoReferenciaOrigen!=1
@@ -737,14 +784,25 @@ export default {
                     this.$toast('success', 'Cita registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                     this.$refs.PrintTicket.open(data.data.IdAtencion)
+
+                    let formData = data.data
+                    formData.FechaIngreso = this.$moment(formData.FechaIngreso).format('YYYY-MM-DD')
+                    formData.FechaReferencia = formData.FechaReferencia? this.$moment(formData.FechaReferencia).format('YYYY-MM-DD'): null
+                    this.form.fill(data.data)
+                    this.action = 'show'
+
+                    if(!this._generarFuaEnCita) {
+                        this.close()
+                    }
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Cita actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                    this.close()
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'Cita eliminada!')
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
+                    this.close()
                 }
-                this.close()
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

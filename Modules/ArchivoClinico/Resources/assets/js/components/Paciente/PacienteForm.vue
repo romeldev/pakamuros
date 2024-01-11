@@ -2,13 +2,7 @@
     <v-dialog v-model="dialog" scrollable width="700" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
-                <v-avatar color="grey" class="mr-3">
-                    <v-icon dark>mdi-account</v-icon>
-                </v-avatar>
-                <!-- <v-avatar class="mr-3">
-                    <img src="https://cdn.vuetifyjs.com/images/john.jpg">
-                </v-avatar> -->
-                <!-- <v-icon left>{{icon}}</v-icon> -->
+                <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
@@ -18,13 +12,13 @@
             <v-card-text>
                 <v-row>
                     <!-- DATOS HISTORIA -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="8">
                         <v-card outlined>
-                            <v-card-subtitle>DATOS HISTORIA</v-card-subtitle>
+                            <v-card-subtitle class="mb-3">DATOS HISTORIA</v-card-subtitle>
                             <v-card-text>
                                 <v-row>
                                     <!-- IdDocIdentidad -->
-                                    <v-col cols="12" sm="6" md="4">
+                                    <v-col cols="12" sm="6">
                                         <v-select dense
                                             :items="meta.documentos"
                                             label="Doc.Tipo"
@@ -35,7 +29,7 @@
                                         ></v-select>
                                     </v-col>
                                     <!-- NroDocumento -->
-                                    <v-col cols="12" sm="6" md="4">
+                                    <v-col cols="12" sm="6">
                                         <v-text-field dense
                                             label="N° Documento"
                                             v-model="form.NroDocumento"
@@ -49,9 +43,8 @@
                                             :disabled="searching"
                                         ></v-text-field>
                                     </v-col>
-
                                     <!-- IdTipoNumeracion -->
-                                    <v-col cols="12" sm="6" md="4">
+                                    <!-- <v-col cols="12" sm="6" md="4">
                                         <v-select dense
                                             :items="meta.numeraciones"
                                             type="number"
@@ -62,10 +55,9 @@
                                             :error-messages="form.errors.get('IdTipoNumeracion')"
                                             disabled
                                         ></v-select>
-                                        <!-- :disabled="!isNew" -->
-                                    </v-col>
+                                    </v-col> -->
                                     <!-- NroHistoriaClinica -->
-                                    <v-col cols="12" sm="6" md="4">
+                                    <v-col cols="12" sm="6">
                                         <v-text-field dense
                                             label="Numero"
                                             v-model="form.NroHistoriaClinica"
@@ -76,7 +68,7 @@
                                         ></v-text-field>
                                     </v-col>
                                     <!-- FechaCreacion -->
-                                    <v-col cols="12" sm="6" md="4">
+                                    <v-col cols="12" sm="6">
                                         <v-text-field dense
                                             type="date"
                                             label="Fecha creacion"
@@ -101,6 +93,16 @@
                             </v-card-text>
                         </v-card>
                     </v-col>
+
+                    <v-col cols="12" sm="4">
+                        <v-card max-width="120" class="mx-auto">
+                            <img :src="`data:image/jpeg;base64,${form.Imagen}`" width="100%" v-if="form.Imagen" />
+                            <!-- <img src="/img/avatar-vector.jpg" width="100%" v-else /> -->
+                            <img src="/img/avatar3.png" width="100%" v-else />
+                        </v-card>
+                    </v-col>
+
+
                     <!-- DATOS PACIENTE -->
                     <v-col cols="12">
                         <v-card outlined>
@@ -353,6 +355,10 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
+                <v-alert shaped color="orange lighten-1" dense class="text-caption mb-0 font-weight-bold" icon="mdi-eye">
+                    Nota: Las consultas reniec estan siendo auditadas por usuario.
+                </v-alert>
+
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
@@ -455,6 +461,10 @@ export default {
                 DistritoProcedencia: null,
                 DistritoNacimiento: null,
 
+                CentroPobladoDomicilio: null,
+                CentroPobladoProcedencia: null,
+                CentroPobladoNacimiento: null,
+
                 FechaCreacion: null,
                 Edad: null,
                 IdTipoEdad: null,
@@ -466,6 +476,9 @@ export default {
                 // Autogenerado: null,
                 // Sector: null,
                 // Sectorista: null,
+
+                Imagen: null,
+                Firma: null,
             }),
 
             meta: {
@@ -533,7 +546,6 @@ export default {
                 }
 
                 const {data} = await this.form.get('/emergencia/pacientes/buscar/reniec-local', {params})
-                console.log(data)
 
                 if(!data.status) {
                     this.$toast('warning', 'No se encontraron resultados')
@@ -541,49 +553,32 @@ export default {
                 }
 
                 if(data.source=='LOCAL') {
+                    this.form.reset()
                     this.$toast('warning', 'Ya existe un paciente con el mismo tipo y numero de documento')
                     return
                 }
 
-                // setear formulario con los datos de reniec
-
                 const persona = data.data
-                let nombres = persona.Nombres.split(" ");
-                let PrimerNombre = nombres[0]?? null;
-                let SegundoNombre = nombres[1]?? null;
-                let TercerNombre = nombres[2]?? null;
-                // if(nombres.length>1){
-                //     PrimerNombre = nombres[0]
-                //     nombres.splice(0, 1)
-                //     SegundoNombre = Array.isArray(nombres)? nombres.join(" "): nombres
-                // }else {
-                //     PrimerNombre = nombres[0]
-                // }
 
                 this.form.ApellidoPaterno = persona.ApellidoPaterno
                 this.form.ApellidoMaterno = persona.ApellidoMaterno
-                this.form.PrimerNombre = PrimerNombre
-                this.form.SegundoNombre = SegundoNombre
-                this.form.TercerNombre = TercerNombre
+                this.form.PrimerNombre = persona.PrimerNombre
+                this.form.SegundoNombre = persona.SegundoNombre
+                this.form.TercerNombre = persona.TercerNombre
                 this.form.IdTipoSexo = persona.IdTipoSexo
-                this.form.FechaNacimiento = persona.FechaNacimiento
+                this.form.FechaNacimiento = persona.FechaNacimiento? this.$moment(persona.FechaNacimiento).format('YYYY-MM-DD'): null
                 this.form.DireccionDomicilio = persona.DireccionDomicilio
                 this.form.IdPaisDomicilio = persona.IdPaisDomicilio
+                this.form.PaisDomicilio = persona.PaisDomicilio
 
-                // this.form.IdDistritoDomicilio = persona.IdDistritoDomicilio // se asigna en handleBuscadorDistrito
-                // this.form.DistritoDomicilio = persona.Distrito
+                this.form.IdDistritoDomicilio = persona.IdDistritoDomicilio
+                this.form.DistritoDomicilio = persona.DistritoDomicilio
 
-                if(persona.IdDistritoDomicilio) {
-                    const distrito = {
-                        IdDistrito: persona.IdDistritoDomicilio,
-                        NombreDistrito: persona.Distrito,
-                        IdProvincia: persona.IdProvinciaDomicilio,
-                        NombreProvincia: persona.Provincia,
-                        IdDepartamento: persona.IdDepartamentoDomicilio,
-                        NombreDepartamento: persona.Departamento
-                    }
-                    this.$refs.PacienteUbigeo.handleBuscadorDistrito({action: 'select', ubigeo: distrito }, 'Domicilio')
-                }
+                this.form.IdDistritoNacimiento = persona.IdDistritoNacimiento
+                this.form.DistritoNacimiento = persona.DistritoNacimiento
+
+                this.form.Imagen = persona.Imagen
+                this.form.Firma = persona.Firma
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -682,9 +677,9 @@ export default {
                 item.FechaCreacion = this.$moment(item.FechaCreacion).format('YYYY-MM-DD')
                 item.FechaNacimiento = this.$moment(item.FechaNacimiento).format('YYYY-MM-DD')
                 this.form.fill(item)
-                this.$refs.PacienteUbigeo.autoloadCP()
             } catch (error) {
-                this.$toast('error', error.message)
+                console.error(error.message)
+                this.$toast('error', 'Ocurrio un error al obtener los datos del paciente')
             } finally {
                 this.loading = false
             }

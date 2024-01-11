@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Resources;
 
+use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -53,18 +54,9 @@ class AdmisionResource extends JsonResource
                 'IdTipoSexo' => $this->Paciente->IdTipoSexo,
             ],
 
-            'Filiacion' => [
-                'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
-                'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+            'Filiacion' => $this->getFiliacion(),
 
-                'CodigoEstab' => $this->DatosAdicionales->SisFiliacion->CodigoEstablAdscripcion,
-                'UbicacionEstab' => $this->DatosAdicionales->SisFiliacion->Establecimiento->DescripcionUbigeo,
-                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->Establecimiento->Nombre,
-            ],
-
-            'EstablecimientoOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen==TipoReferencia::MINSA
-                ? $this->DatosAdicionales->EstablecimientoOrigen->Nombre
-                : $this->DatosAdicionales->EstablecimientoNoMinsaOrigen->Nombre,
+            'EstablecimientoOrigen' => $this->getEstablecimientoOrigen(),
 
             'EsCitaAdicional' => $this->Cita->EsCitaAdicional,
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
@@ -72,6 +64,43 @@ class AdmisionResource extends JsonResource
             'IdEstadoCita' => $this->Cita->IdEstadoCita,
             'IdProductoCita' => $this->Cita->IdProducto,
             'IdCita' => $this->Cita->IdCita,
+
+            'IdFua' => $this->Fua->IdFua,
         ];
     }
+
+    public function getEstablecimientoOrigen()
+    {
+        $establecimientoOrigen = null;
+        if($this->DatosAdicionales->IdTipoReferenciaOrigen) {
+            $establecimientoOrigen = $this->DatosAdicionales->IdTipoReferenciaOrigen==TipoReferencia::MINSA
+            ? $this->DatosAdicionales->EstablecimientoOrigen->Codigo.' - '.$this->DatosAdicionales->EstablecimientoOrigen->Nombre
+            : $this->DatosAdicionales->EstablecimientoNoMinsaOrigen->Codigo.' - '.$this->DatosAdicionales->EstablecimientoNoMinsaOrigen->Nombre;
+        }
+
+        return $establecimientoOrigen;
+    }
+
+    public function getFiliacion()
+    {
+        $filiacion = [
+            'IdSiaSis' => null,
+            'CodigoAsegurado' => null,
+            'CodigoEstab' => null,
+            'UbicacionEstab' => null,
+            'DescripcionEstab' => null,
+        ];
+        if($this->DatosAdicionales->IdSiaSis){
+            $filiacion = [
+                'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
+                'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+                'CodigoEstab' => $this->DatosAdicionales->SisFiliacion->CodigoEstab,
+                'UbicacionEstab' => $this->DatosAdicionales->SisFiliacion->EstablecimientoAdscrito->DescripcionUbigeo,
+                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->EstablecimientoAdscrito->Nombre, 
+            ];
+        }
+
+        return $filiacion;
+    }
+
 }

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\SIGH\Models\Common\Auditoria;
 use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
 
@@ -43,6 +44,8 @@ class Reniec
 
         $code = $res->getStatusCode(); // Obtiene el código de estado HTTP
         $data = (string) $res->getBody(); // Obtiene el cuerpo de la respuesta
+
+		Auditoria::Agregar(auth()->id(), Auditoria::CONSULTAR, $NroDocumento, 'CONSULTA_RENIEC', deviceName());
 
         if($code==200){
             $xml = str_replace('soap:', '', $data);

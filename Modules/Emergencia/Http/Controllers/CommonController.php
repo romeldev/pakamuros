@@ -118,7 +118,8 @@ class CommonController extends Controller
         ->with('tarifas.tipoFinanciamiento')
         ->displaySelect();
 
-        $data['sisServicios'] = ProcedureSIS::SisServiciosSeleccionarPorFiltro();
+        // $data['sisServicios'] = ProcedureSIS::SisServiciosSeleccionarPorFiltro();
+        $data['sisServicios'] = []; // deprecated
 
         return response()->json($data);
     }

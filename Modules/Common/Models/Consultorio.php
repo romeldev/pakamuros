@@ -4,6 +4,7 @@ namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
 use Modules\Facturacion\Models\PuntoCarga;
+use Modules\SISPRO\Models\Maestra\Servicio as ServicioSis;
 
 /*El Consultorio es un alias vinculado a la tabla servicios */
 class Consultorio  extends ModelSIGH
@@ -26,6 +27,7 @@ class Consultorio  extends ModelSIGH
         'EdadMinima',
         'EdadMaxima',
         
+        'GeneraFuaEnCita',
         'CostoCeroCe',
         'RequiereTriaje',
         
@@ -52,6 +54,7 @@ class Consultorio  extends ModelSIGH
         'EdadMinima' => 'integer',
         'EdadMaxima' => 'integer',
         
+        'GeneraFuaEnCita' => 'boolean',
         'CostoCeroCe' => 'boolean',
         'RequiereTriaje' => 'boolean',
         
@@ -74,6 +77,12 @@ class Consultorio  extends ModelSIGH
     {
         return $this->hasOne(PuntoCarga::class, 'idServicio', 'IdConsultorio')->withDefault();
     }
+
+    public function serviciosSis()
+    {
+        return $this->belongsToMany(ServicioSis::class, 'SIGH.dbo.ServiciosCodPrestacional', 'idservicio', 'FuaCodigoPrestacion', 'IdConsultorio', 'IdServicio');
+        // return $this->belongsToMany(CatalogoBien::class, 'RecetaDetalle',                    'idReceta',    'idItem',        'idReceta',            'IdProducto')
+    }
     
     public function saveData($request)
     {
@@ -90,6 +99,7 @@ class Consultorio  extends ModelSIGH
         $this->EdadMinima = $request->IdTipoEdad? $request->EdadMinima: null;
         $this->EdadMaxima = $request->IdTipoEdad? $request->EdadMaxima: null;
         
+        $this->GeneraFuaEnCita = $request->GeneraFuaEnCita?? null;
         $this->CostoCeroCe = $request->CostoCeroCe?? null;
         $this->RequiereTriaje = $request->RequiereTriaje?? null;
         $this->UsaModuloNinoSano = $request->UsaModuloNinoSano?? null;
@@ -103,6 +113,29 @@ class Consultorio  extends ModelSIGH
         $this->TiempoPromedioAtencion = $request->TiempoPromedioAtencion;
         $this->save();
 
+        $this->savePuntoCarga($request);
+        $this->saveServiciosSis($request->ServiciosSis);
+        // dd('consultorio', $this->load(['PuntoCarga', 'ServiciosSis'])->toArray());
+        return $this;
+    }
+
+    public function saveServiciosSis($data)
+    {
+        $data = collect($data);
+
+        $data = $data->mapWithKeys(function($row){
+            return [
+                $row['Codigo'] => [
+                    'nombre' => $this->Nombre,
+                ]
+            ];
+        })->toArray();
+
+        $this->serviciosSis()->sync($data);
+    }
+
+    public function savePuntoCarga($request)
+    {
         if($request->EsPuntoCarga) {
             if(!$this->PuntoCarga->IdPuntoCarga){
                 $ultimoPunto = PuntoCarga::orderBy('IdPuntoCarga', 'desc')->first();
@@ -116,9 +149,6 @@ class Consultorio  extends ModelSIGH
             $this->load('PuntoCarga');
         }else {
             $this->PuntoCarga()->delete();
-        }
-
-        // dd('consultorio', $this->toArray());
-        return $this;
+        }  
     }
 }
