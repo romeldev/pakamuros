@@ -125,12 +125,12 @@
                 Guardar
             </v-btn>
             <v-btn
-                v-if="!examenCmp.Valido.IdEmpleado && cargos('Validar resultados (Laboratorio)') && (parent ? true : checkInputs)"
+                v-if="!examenCmp.Valido.IdEmpleado && cargos('Validar resultados (Laboratorio)') && checkInputs"
                 color="success" outlined :loading="form.busy" @click="validar(examenCmp)" class="white--text"
                 title="Verifica que el resultado es correcto">Validar
             </v-btn>
             <v-btn
-                v-if="!examenCmp.Verifico.IdEmpleado && cargos('Verificar resultados (Laboratorio)') && (parent ? true : checkInputs)"
+                v-if="!examenCmp.Verifico.IdEmpleado && cargos('Verificar resultados (Laboratorio)') && checkInputs"
                 color="primary" outlined :loading="form.busy" @click="verificar(examenCmp)" class="white--text"
                 title="Verifica que el resultado es correcto">Verificar
             </v-btn>
@@ -226,15 +226,15 @@ export default {
             return this.original != JSON.stringify(this.value);
         },
         checkInputs() {
-            return this.verificarInputsExamen(this.value)
+            return this.parent ? true : (this.verificarInputsExamen(this.value)
                 || this.value.Comentarios
                 || this.value.FechaTomaPrueba
                 || this.value.HoraTomaPrueba
-                || this.value.TipoMuestra;
+                || this.value.TipoMuestra);
         },
         showSave() {
             return this.altered && (this.value.Valido.IdEmpleado ? this.cargos('Validar resultados (Laboratorio)') : true)
-                && (this.parent ? true : this.checkInputs)
+                && this.checkInputs
         }
     },
     mounted() {
