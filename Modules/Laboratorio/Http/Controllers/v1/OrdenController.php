@@ -2,8 +2,10 @@
 
 namespace Modules\Laboratorio\Http\Controllers\v1;
 
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
 use Modules\Laboratorio\Models\v1\Orden;
 
@@ -17,19 +19,37 @@ class OrdenController extends Controller
         return OrdenListResources::collection($data);
     }
 
-    public function fixEstados(){
-        $records = Orden::where('Estado', 'Procesando')
-                    ->limit(100)
-                    ->orderBy('IdOrdenLaboratorio', 'desc')
-                    ->get();
+    public function fix()
+    {
+        // $records = Orden::where('Estado', 'Procesando')
+        //     ->limit(100)
+        //     ->orderBy('IdOrdenLaboratorio', 'desc')
+        //     ->get();
 
-        foreach ($records as $record) {
-            $record->updateEstado();
+        // foreach ($records as $record) {
+        //     $record->updateEstado();
+        // }
+
+        // return response()->json([
+        //     'message' => 'Estados actualizados'
+        // ]);
+        $updated = 0;
+        $records = Orden::whereHas('atencion', function ($q) {
+            $q->where('Atenciones.IdPaciente', '!=', DB::raw('OrdenesLaboratorio.IdPaciente'));
+        })
+            ->where('IdPaciente', '!=', 0)
+            ->orderBy('IdOrdenLaboratorio', 'desc')
+            ->get();
+        foreach ($records as $key => $value) {
+            $cuenta = Atencion::whereDate('FechaIngreso', $value->FechaCreacion)
+                ->where('IdPaciente', $value->IdPaciente)
+                ->first();
+            if (!$cuenta) continue;
+            $value->id_atencion = $cuenta->IdCuenta;
+            $value->save();
+            $updated++;
         }
-
-        return response()->json([
-            'message' => 'Estados actualizados'
-        ]);
+        dd($updated, $records->toArray());
     }
 
     private function getData($request)
@@ -39,8 +59,7 @@ class OrdenController extends Controller
             'Areas',
             'CustomViews'
         ])
-            ->orderBy('IdOrdenLaboratorio', 'desc')
-            ;
+            ->orderBy('IdOrdenLaboratorio', 'desc');
 
         isset($request->Estado) && $query->where('Estado', $request->Estado);
         isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);

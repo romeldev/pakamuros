@@ -20,6 +20,12 @@
             </v-col>
         </v-row>
         <v-footer fixed app class="text--accent-3 sticky-element py-3" style="height: 3rem">
+            <v-btn color="error" class="mx-3" @click="back()" :loading="busy">
+                <v-icon left dark class="mr-1">
+                    mdi-arrow-left-bold-box-outline
+                </v-icon>
+                Atrás
+            </v-btn>
             <span v-if="form.orden" class="deep-orange--text accent-4">
                 PACIENTE: {{ fotter }}
             </span>
@@ -40,6 +46,7 @@ export default {
         TimeLine
     },
     data: () => ({
+        prevRoute: null,
         see_more: false,
         busy: false,
         form: new Form({
@@ -65,6 +72,11 @@ export default {
             if (!this.form.orden) return null;
             return this.form.orden.ApellidosNombres + ' - ' + this.form.orden.Edad + ' - ' + this.form.orden.Sexo + ' - ' + this.form.orden.DescripcionServicio;
         }
+    },
+    beforeRouteEnter(to, from, next) {
+        next((vm) => {
+            vm.prevRoute = from;
+        });
     },
     created() {
         this.geMeta()
@@ -92,6 +104,11 @@ export default {
         fetchOrden() {
             if (!this.IdOrden) return;
             this.form.get(`/lab/orden/${this.IdOrden}`)
+        },
+        back() {
+            this.prevRoute.name === null
+                ? this.$router.push({ name: "laboratorio.orden.index" })
+                : this.$router.back();
         }
     }
 }
