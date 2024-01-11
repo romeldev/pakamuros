@@ -223,11 +223,14 @@ export default {
             },
         },
         altered() {
-            console.log(this.original != JSON.stringify(this.value))
             return this.original != JSON.stringify(this.value);
         },
         checkInputs() {
-            return this.verificarInputsExamen(this.value) || this.value.Comentarios;
+            return this.verificarInputsExamen(this.value)
+                || this.value.Comentarios
+                || this.value.FechaTomaPrueba
+                || this.value.HoraTomaPrueba
+                || this.value.TipoMuestra;
         },
         showSave() {
             return this.altered && (this.value.Valido.IdEmpleado ? this.cargos('Validar resultados (Laboratorio)') : true)
