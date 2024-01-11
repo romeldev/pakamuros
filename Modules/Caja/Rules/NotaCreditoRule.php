@@ -51,7 +51,7 @@ class NotaCreditoRule implements Rule
                 })->first();
 
             if (!$movIngreso) {
-                $this->message = 'No se han encontrado la nota de ingreso a la farmacia (Previamente debe hacer la devolución de los medicamentos)';
+                $this->message = 'No se ha encontrado la nota de ingreso a la farmacia (Previamente debe hacer la devolución de los medicamentos) - ' . $comprobante->farmacia->descripcion ?? null;
                 return false;
             }
 
