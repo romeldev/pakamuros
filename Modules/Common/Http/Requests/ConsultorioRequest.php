@@ -36,6 +36,7 @@ class ConsultorioRequest extends FormRequest
             'IdTipoSexo' => 'nullable|integer',
             'IdTipoEdad' => 'nullable|integer',
             
+            'GeneraFuaEnCita' => 'nullable|boolean',
             'CostoCeroCe' => 'nullable|boolean',
             'RequiereTriaje' => 'nullable|boolean',
             'UsaModuloNinoSano' => 'nullable|boolean',

@@ -31,6 +31,7 @@ class ConsultorioResource extends JsonResource
             'EdadMinima' => $this->EdadMinima,
             'EdadMaxima' => $this->EdadMaxima,
             
+            'GeneraFuaEnCita' => $this->GeneraFuaEnCita,
             'CostoCeroCe' => $this->CostoCeroCe,
             'RequiereTriaje' => $this->RequiereTriaje,
             
@@ -45,6 +46,13 @@ class ConsultorioResource extends JsonResource
             'TiempoPromedioAtencion' => $this->TiempoPromedioAtencion,
 
             'Servicio' => $this->Servicio->Nombre,
+
+            'ServiciosSis' => $this->ServiciosSis->map(function($row){
+                return [
+                    'Codigo' => $row->IdServicio,
+                    'Descripcion' => $row->Descripcion,
+                ];
+            }),
         ];
     }
 }

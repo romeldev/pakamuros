@@ -11,19 +11,27 @@ class OrdenController extends Controller
 {
     public function index(Request $request)
     {
-        $records = $this->getData($request);
+        $startTime = microtime(true);
+        $query = $this->getData($request);
+        $data = $query->paginate($request->per_page);
+        $endTime = microtime(true);
+        $tiempoEjecucion = $endTime - $startTime;
+        dd($tiempoEjecucion, $query->toSql(), $data->toArray());
 
-        return OrdenListResources::collection($records->paginate($request->per_page));
+
+
+        return OrdenListResources::collection($data);
     }
 
     private function getData($request)
     {
         $query = Orden::with([
-            'TipoServicio',
-            'Areas',
-            'CustomViews'
+            // 'TipoServicio',
+            // 'Areas',
+            // 'CustomViews'
         ])
-            ->orderBy('IdOrdenLaboratorio', 'desc');
+            ->orderBy('IdOrdenLaboratorio', 'desc')
+            ;
 
         isset($request->Estado) && $query->where('Estado', $request->Estado);
         isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);

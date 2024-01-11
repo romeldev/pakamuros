@@ -30,14 +30,14 @@ class OrdenListResources extends JsonResource
             'FechaCreacion'         => $this->FechaCreacion,
             'DescripcionServicio'   => $this->DescripcionServicio,
             'DescripcionProcedencia'=> $this->DescripcionProcedencia,
-            'TipoServicio'          => $this->TipoServicio,
-            'CustomViews'           => $this->CustomViews,
-            'Areas'                 => $this->Areas->map(function($area){
-                return [
-                    'IdAreaLaboratorio' => $area->IdAreaLaboratorio,
-                    'Nombre'            => $area->Nombre,
-                ];
-            })->unique('IdAreaLaboratorio')->sortBy('Nombre'),
+            // 'TipoServicio'          => $this->TipoServicio,
+            // 'CustomViews'           => $this->CustomViews,
+            // 'Areas'                 => $this->Areas->map(function($area){
+            //     return [
+            //         'IdAreaLaboratorio' => $area->IdAreaLaboratorio,
+            //         'Nombre'            => $area->Nombre,
+            //     ];
+            // })->unique('IdAreaLaboratorio')->sortBy('Nombre'),
         ];
     }
 }

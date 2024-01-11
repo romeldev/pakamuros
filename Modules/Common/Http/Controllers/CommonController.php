@@ -93,6 +93,7 @@ use Modules\Common\Models\UpsDepartamentoHospital;
 use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 use Modules\Programacion\Models\Consultorio;
+use Modules\SISPRO\Models\Maestra\Servicio as ServicioSis;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
@@ -110,9 +111,17 @@ class CommonController extends Controller
 
     private function getMetaConsultorioForm(Request $request)
     {
+
         $data['servicios'] = Servicio::orderBy('Nombre')->displaySelect();
         $data['edades'] = Edad::displaySelect();
         $data['sexos'] = Sexo::displaySelect();
+        $data['serviciosSis'] = ServicioSis::orderBy('Descripcion')->get()->map(function($item) {
+            return [
+                'IdServicio' => $item->IdServicio,
+                'Descripcion' => $item->Descripcion,
+            ];
+        });
+
         return response()->json(['data' => $data]);
     }
 

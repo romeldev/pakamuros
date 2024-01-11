@@ -108,14 +108,14 @@ export default {
             return fuente? fuente.tarifas: []
         },
 
-        _sisServicios() {
-            return this.meta.sisServicios.map( item => {
-                return {
-                    value: item.dServicioCodigo,
-                    text: item.dServicioCodigo+'- '+item.dServicio
-                }
-            })
-        },
+        // _sisServicios() {
+        //     return this.meta.sisServicios.map( item => {
+        //         return {
+        //             value: item.dServicioCodigo,
+        //             text: item.dServicioCodigo+'- '+item.dServicio
+        //         }
+        //     })
+        // },
 
         _readonly() {
             return !!this.form.IdAtencion

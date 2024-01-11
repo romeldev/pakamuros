@@ -65,7 +65,13 @@ class CommonController extends Controller
 
         $data['servicios'] = Servicio::whereIn('IdTipoServicio', $IdsTiposServicios)
             ->orderBy('Nombre')
-            ->displaySelect();
+            ->get()->map(function ($servicio) {
+                return [
+                    'text' => $servicio->Nombre,
+                    'value' => $servicio->IdServicio,
+                    'GeneraFuaEnCita' => $servicio->UsaGalenHos,
+                ];
+            });
 
         $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)
             ->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')

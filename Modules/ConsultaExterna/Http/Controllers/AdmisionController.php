@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
+use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\ConsultaExterna\Http\Requests\AdmisionDestroyRequest;
@@ -16,6 +17,10 @@ class AdmisionController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $admision = (new Admision())->saveAdmision($request);
+
+            $cita = $admision->Cita->load('Atencion');
+            $a = Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
+
             // return new AdmisionResource($admision);
             DB::connection('sigh')->commit();
             return new AdmisionResource($admision);
@@ -48,7 +53,11 @@ class AdmisionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            $cita = $admision->Cita->load('Atencion');
             $data['success'] = $admision->deleteAdmision($request);
+
+            $a = Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
+
             // return response(['data' => $data]);
             DB::connection('sigh')->commit();
             return response(['data' => $data]);

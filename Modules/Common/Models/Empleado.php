@@ -202,17 +202,17 @@ class Empleado extends ModelSIGH
 
     public function deleteData($request)
     {
-        // $this->Roles()->detach();
-        // $this->Cargos()->detach();
-        // $this->LugaresTrabajo()->delete();
+        $this->Roles()->detach();
+        $this->Cargos()->detach();
+        $this->LugaresTrabajo()->delete();
 
-        // $this->Medico->Especialidades2()->detach();
-        // $this->Medico()->delete();
-        // $this->delete();
-        // return true;
+        $this->Medico->Especialidades2()->detach();
+        $this->Medico()->delete();
+        $this->delete();
+        return true;
 
-        $this->esActivo = false;
-        $this->save();
+        // $this->esActivo = false;
+        // $this->save();
     }
 
     public function saveRoles($data)
