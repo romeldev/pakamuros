@@ -250,6 +250,14 @@
                                                             :error-messages="form.errors.get('TipoSeguro')" />
                                                     </td>
                                                 </tr>
+                                                <tr>
+                                                    <td>Confirmar:</td>
+                                                    <td>
+                                                        <v-checkbox dense v-model="form.EsNueva" hide-details="auto"
+                                                            :error-messages="form.errors.get('EsNueva')"
+                                                            label="REGISTRAR NUEVA ORDEN" />
+                                                    </td>
+                                                </tr>
                                             </tbody>
                                         </table>
                                     </div>
@@ -314,6 +322,7 @@ export default {
             boleta: null,
         },
         form: new Form({
+            EsNueva: null,
             IdOrdenLaboratorio: "",
             EsExterno: false,
             TipoReferencia: "",

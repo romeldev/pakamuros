@@ -45,20 +45,21 @@ class OrdenesMedicasController extends Controller
         $periodo = perdiodohelper($request->all())->getPeriod('Y-m-d');
         $date_ini = $periodo->start;
         $date_end = $periodo->end;
-        $query = AtencionOrdenMedicaCE::with([
-            'paciente',
-            'medicoIngreso.empleado',
-            'servicioIngreso',
-            'solicitudesEspecialidades' => function ($query) {
-                $query->where('IdEstado', 1)->with('especialidad');
-            },
-            'atencionInterconsultas' => function ($query) {
-                $query->where('Estado', 1)->with('especialidadSolicitada');
-            },
-            'recetas' => function ($query) {
-                $query->where('idEstado', '!=', 0)->with(['puntoCarga', 'detalles']);
-            }
-        ])
+        $query = AtencionOrdenMedicaCE::query()
+            ->with([
+                'paciente',
+                'medicoIngreso.empleado',
+                'servicioIngreso',
+                'solicitudesEspecialidades' => function ($query) {
+                    $query->where('IdEstado', 1)->with(['especialidad', 'diagnostico']);
+                },
+                'atencionInterconsultas' => function ($query) {
+                    $query->where('Estado', 1)->with(['especialidadSolicitada', 'InterconsultaDiagnosticos.Diagnostico']);
+                },
+                'recetas' => function ($query) {
+                    $query->where('idEstado', '!=', 0)->with(['puntoCarga', 'detalles']);
+                }
+            ])
             ->whereDate('FechaIngreso', '>=', $date_ini)
             ->whereDate('FechaIngreso', '<=', $date_end)
             // ->where('IdTipoServicio', 1)
