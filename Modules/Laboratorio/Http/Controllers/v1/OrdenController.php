@@ -11,14 +11,8 @@ class OrdenController extends Controller
 {
     public function index(Request $request)
     {
-        $startTime = microtime(true);
         $query = $this->getData($request);
         $data = $query->paginate($request->per_page);
-        $endTime = microtime(true);
-        $tiempoEjecucion = $endTime - $startTime;
-        dd($tiempoEjecucion, $query->toSql(), $data->toArray());
-
-
 
         return OrdenListResources::collection($data);
     }
