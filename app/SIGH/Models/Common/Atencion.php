@@ -131,6 +131,9 @@ class Atencion extends ModelSIGH
         'idCondicionMaterna' => 'integer',
         'IdFua' => 'integer',
         // 'EsPacienteExterno' => 'boolean',
+
+        'CondEstab' => 'integer',
+        'CondServ' => 'integer',
     ];
 
     protected $appends = [

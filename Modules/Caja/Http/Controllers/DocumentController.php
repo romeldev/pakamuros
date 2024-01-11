@@ -296,12 +296,12 @@ class DocumentController extends Controller
             // $nrocomprobante++;
             // $newNroCompro = cajaDocNumeroFormat($nrocomprobante);
             // Documento::incrementCorrelativo($request->idCaja, $request->IdTipoComprobante, $serie, $newNroCompro);
+            Auditoria::RegistrarVSIGH('CajaComprobantesPago',  $comprobante->IdComprobantePago, $idEmpleado, 'A', $comprobante->RazonSocial, 702);
+            DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
-        Auditoria::RegistrarVSIGH('CajaComprobantesPago',  $comprobante->IdComprobantePago, $idEmpleado, 'A', $comprobante->RazonSocial, 702);
-        DB::connection('sigh')->commit();
         return response()->json($comprobante);
     }
 

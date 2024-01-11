@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\SIGH\Models\Common\Atencion;
 use App\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -27,6 +28,7 @@ class OrdenLaboratorioStoreRequest extends FormRequest
      */
     public function rules()
     {
+
         $IdEmpleado = $this->request->get('IdEmpleado');
         $EsExterno = $this->request->get('EsExterno');
         User::Validar($IdEmpleado);
@@ -131,15 +133,30 @@ class OrdenLaboratorioStoreRequest extends FormRequest
                 $orden = Orden::where('id_atencion', $IdCuenta)->with(['examenes' => function ($query) use ($IdsExamenes) {
                     $query->whereIn('clave_e', $IdsExamenes);
                 }])->first();
-                if ($orden && $orden->examenes->count() == count($Examenes)) {
+                if ($orden && $orden->examenes->count() == count($Examenes) && !$this->EsNueva) {
                     $IdsExams = $orden->examenes->pluck('clave_e')->toArray();
                     $diff = array_diff($IdsExamenes, $IdsExams);
                     if (empty($diff)) {
-                        $validator->errors()->add('id_atencion', 'Ya existe una orden de laboratorio con esta cuenta que contiene los mismos examenes');
+                        $validator->errors()->add('id_atencion', 'Ya existe una orden de laboratorio con esta cuenta que contiene los mismos examenes, confirme "REGISTRAR NUEVA ORDEN" si desea continuar');
                         return;
                     }
                 }
             });
+        }
+    }
+
+    private function validateCuenta($validator){
+        $CuentaId = $this->id_atencion;
+        if ($CuentaId > 0) {
+            $cuenta = Atencion::where('IdCuentaAtencion', $CuentaId)->first();
+            if (!$cuenta) {
+                $validator->errors()->add('id_atencion', 'La cuenta no existe');
+                return;
+            }
+            if ($this->IdPaciente > 0 && $cuenta->IdPaciente != $this->IdPaciente) {
+                $validator->errors()->add('id_atencion', 'La cuenta no pertenece al paciente');
+                return;
+            }
         }
     }
 

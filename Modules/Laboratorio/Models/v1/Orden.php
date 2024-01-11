@@ -5,6 +5,7 @@ namespace Modules\Laboratorio\Models\v1;
 use App\Events\Laboratorio\OrdenEvent;
 use App\User;
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\TipoServicio;
 
@@ -85,6 +86,10 @@ class Orden extends ModelBase
     public function examenes()
     {
         return $this->hasMany(Examen::class, 'IdOrdenLaboratorio', 'IdOrdenLaboratorio');
+    }
+
+    public function atencion(){
+        return $this->belongsTo(Atencion::class, 'id_atencion','IdCuentaAtencion');
     }
 
     public function tipoServicio()

@@ -16,7 +16,7 @@ class ExamenResource extends JsonResource
     {
         return [
             "IdExamen"              => $this->IdExamen,
-            "ClaveE"                => $this->ClaveE,
+            "ClaveE"                => $this->clave_e,
             "IdOrden"               => $this->IdOrdenLaboratorio,
             "Descripcion"           => $this->Descripcion,
             "Comentarios"           => $this->Comentarios,

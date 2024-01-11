@@ -3,6 +3,7 @@
 namespace Modules\Emergencia\Http\Controllers;
 
 use App\Classes\RENIEC;
+use App\Services\Reniec as ServicesReniec;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\PacienteDatosAdd;
@@ -21,6 +22,7 @@ use Modules\Emergencia\Http\Resources\PacienteResource;
 use Modules\Emergencia\Http\Resources\PacienteShowResource;
 use Illuminate\Support\Facades\Validator;
 use Modules\Emergencia\Http\Requests\PacienteAlergiaRequest;
+use Modules\Emergencia\Http\Resources\BuscarPacienteResource;
 
 class PacienteController extends Controller
 {
@@ -100,7 +102,7 @@ class PacienteController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $paciente->deleteData();
-            return response()->json([ 'deleted' => true ]);
+            // return response()->json([ 'deleted' => true ]);
             DB::connection('sigh')->commit();
             return response()->json([ 'deleted' => true ]);
         } catch (\Exception $e) {
@@ -154,12 +156,21 @@ class PacienteController extends Controller
         if($persona) {
             $data = [ 'status' => true, 'source' => 'LOCAL', 'data' => $persona->toArray() ];
         }else {
-            $persona = (array) RENIEC::searchDNI($request->NroDocumento);
-
-            if(count($persona)) {
-                $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona ];
+            // $persona = (array) RENIEC::searchDNI($request->NroDocumento);
+            // if(count($persona)) {
+            //     $data = ['status' => true, 'source' => 'RENIEC', 'data' => $persona ];
+            // }else {
+            //     $data = [ 'status' => true, 'source' => null, 'data' => null ];
+            // }
+            
+            $consulta = ServicesReniec::consulta($request->NroDocumento);
+            if($consulta['success']) {
+                $persona = Paciente::fillFromReniec($consulta['data']);
+                // dd($persona);
+                $data = ['status' => true, 'source' => 'RENIEC', 'data' => new BuscarPacienteResource($persona) ];
             }else {
                 $data = [ 'status' => true, 'source' => null, 'data' => null ];
+
             }
         }
 

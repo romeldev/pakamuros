@@ -60,6 +60,7 @@ class Servicio extends ModelSIGH {
         // (new)
         'NoUsaMensajeTexto',
         'TipoEmergencia',
+        'UsaGalenHos',
     ];
 
     protected $casts = [

@@ -3,10 +3,14 @@
 namespace Modules\Common\Http\Controllers;
 
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\CentroPoblado;
+use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Common\Http\Resources\Search\CentroPobladoResource;
+use Modules\Common\Http\Resources\Search\DistritoResource;
 use Modules\Common\Http\Resources\Search\EstablecimientoNoMinsaResource;
 use Modules\Common\Http\Resources\Search\EstablecimientoResource;
 use Modules\Common\Http\Resources\Search\PacienteResource;
@@ -24,6 +28,41 @@ class SearchController extends Controller
         }
     }
 
+
+    public function distritos($request)
+    {
+        $data = Distrito::query()
+            ->with(['Provincia.Departamento'])
+            ->when($request->Nombre, function($q, $value) {
+                $q->where('Nombre', 'like', "%{$value}%");
+            })
+            ->when($request->Codigo, function($q, $value) {
+                $q->where('IdDistrito', 'like', "%{$value}%");
+            })
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return DistritoResource::collection($data);
+    }
+
+    public function centrosPoblados($request)
+    {
+        $data = CentroPoblado::query()
+            ->with(['Distrito'])
+            ->when($request->Codigo, function($q, $value) {
+                $q->where('IdCentroPoblado', 'like', "%{$value}%");
+            })
+            ->when($request->Nombre, function($q, $value) {
+                $q->where('Nombre', 'like', "%{$value}%");
+            })
+            ->when($request->IdDistrito, function($q, $value) {
+                $q->where('IdDistrito', $value);
+            })
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return CentroPobladoResource::collection($data);
+    }
 
     public function pacientes(Request $request)
     {
