@@ -138,6 +138,9 @@ export default {
         this.addPerPageOption(this.perPage);
         if (this.loadQuery) {
             this.pagination = this.loadQueryFilter(this.pagination);
+            if(isNaN(parseInt(this.pagination?.per_page))){
+                this.pagination.per_page = 15;
+            }
         }
 
         if (this.autoSearch) {
