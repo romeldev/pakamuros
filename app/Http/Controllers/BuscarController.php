@@ -726,6 +726,7 @@ class BuscarController extends Controller
             ];
 
             $res = SISFiliacionService::consulta(1, $params);
+
             $success = $res['success']?? false;
             $data = $res['data']?? null;
             $error = $res['error']?? null;

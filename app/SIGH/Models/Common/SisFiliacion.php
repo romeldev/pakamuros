@@ -13,11 +13,6 @@ class SisFiliacion extends ModelEXT {
 
     protected $primaryKey = 'idSiasis';
 
-    // protected $dateFormat = 'Y-m-d H:i';
-    // protected $dateFormat = 'd-m-Y'; //pro
-    // protected $dateFormat = 'Y-m-d'; //dev
-
-
     const DOCUMENTO_TIPO_DNI = 1;
     const DOCUMENTO_TIPO_CE = 3;
 
@@ -49,6 +44,7 @@ class SisFiliacion extends ModelEXT {
         'MotivoBaja',
         'FbajaOK',
         'canal',
+        'Payload',
     ];
 
     protected $casts = [
@@ -56,6 +52,7 @@ class SisFiliacion extends ModelEXT {
         'Fnacimiento' => 'date',
         'Genero' => 'integer',
         'DocumentoTipo' => 'integer',
+        'Payload' => 'array',
     ];
 
     protected $appends = [
@@ -282,6 +279,7 @@ class SisFiliacion extends ModelEXT {
         $sisFiliacion->MotivoBaja = null; // always
         $sisFiliacion->FbajaOK = null; // always
         $sisFiliacion->canal = null; // always
+        $sisFiliacion->Payload = $data;
         $sisFiliacion->save();
         // $sisFiliacion->refresh();
         return $sisFiliacion;

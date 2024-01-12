@@ -47,6 +47,9 @@ class SISFiliacionService {
             'params' => $params,
         ];
 
+
+        dd($data);
+
         $xml = view('emergencia::NewSisFiliacion', compact('data'))->render();
 
         $fetchService = config('sis.bridge');

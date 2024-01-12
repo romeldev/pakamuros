@@ -23,8 +23,11 @@
                     <v-col cols="12">
                         <InfoAtencion :paciente="paciente" :atencion="atencion" />
                     </v-col>
+
                     <v-col cols="12" sm="5">
                         <InfoPaciente :paciente="paciente" :atencion="atencion" />
+
+                        <InfoFiliacion ref="InfoFiliacion" class="mt-3" v-if="atencion.IdFuenteFinanciamiento==3"/>
                     </v-col>
 
                     <v-col cols="12" sm="7">
@@ -311,6 +314,12 @@ export default {
             this.paciente = paciente
             this.form.IdAtencion = atencion.IdAtencion
             this.form.NroHistoria = paciente.NroHistoria
+
+            if(atencion.IdFuenteFinanciamiento==3){
+                this.$nextTick(() => {
+                    this.$refs.InfoFiliacion.fetchData(paciente.NroDocumento)
+                })
+            }
         },
 
         handleClearBuscarCuenta(){
@@ -352,15 +361,23 @@ export default {
                     this.atencion = item.Atencion
                     this.paciente = item.Paciente
 
+
+                    this.$nextTick(() => {
+                        this.$refs.InfoFiliacion.fillData(item.Filiacion)
+                    })
+
                 } catch (error) {
                     this.toast('error', 'No se pudo recuperar la informacion del triaje CE.')
                 } finally {
                     this.loading = false
                 }
+            }else {
+                console.log('es nuevo consultar por nro de de docuemento')
             }
         },
 
         closeForm(){
+            this.$refs.InfoFiliacion.clearData()
             this.form.clear()
             this.form.reset()
             this.action = null

@@ -5,7 +5,6 @@ namespace Modules\ConsultaExterna\Http\Controllers;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\ConsultaExterna\TriajeCe as Triaje;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Routing\Controller;
@@ -23,35 +22,33 @@ class TriajeController extends Controller
     public function index(Request $request)
     {
         $query = Triaje::with([
-            'paciente',
-            'atencion.servicioIngreso',
+            'Paciente',
+            'Atencion.ServicioIngreso',
+            'Atencion.FuenteFinanciamiento',
+            'Atencion.DatosAdicionales.SisFiliacion.EstablecimientoAdscrito',
         ])
         ->whereNotNull('TriajeFecha')
-        ->whereHas('atencion', function($query) use($request) {
-            return $query
-                ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use($request) {
-                    return $query->where('IdCuentaAtencion', $request->BuscarTexto);
-                })
-                ->when($request->BuscarPor=='NroHistoria' && $request->BuscarTexto, function($query) use($request) {
-                    return $query->whereHas('Paciente', function($query) use($request) {
-                        return $query->where('NroHistoriaClinica', $request->BuscarTexto);
-                    });
-                })
-                ->when($request->BuscarPor=='NroDocumento' && $request->BuscarTexto, function($query) use($request) {
-                    return $query->whereHas('Paciente', function($query) use($request) {
-                        return $query->where('NroDocumento', $request->BuscarTexto);
-                    });
-                })
-                ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function($query) use($request) {
-                    return $query->whereHas('Paciente', function($query) use($request) {
-                        $name = str_replace(' ', '', trim($request->BuscarTexto));
-                        return $query->whereRaw("RTRIM(CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre, SegundoNombre)) like '%$name%'");
-                    });
-                })
-            ;
+        ->has('atencion')
+        ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use($request) {
+            $query->whereHas('Atencion', function($query) use($request) {
+                $query->where('IdCuentaAtencion', $request->BuscarTexto);
+            });
         })
-        ->when($request->NroHistoria, function($query) use($request) {
-            return $query->where('NroHistoriaClinica', $request->NroHistoria);
+        ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query) use($request) {
+            $query->whereHas('Atencion.Paciente', function($query) use($request) {
+                $query->where('NroDocumento', $request->BuscarTexto);
+            });
+        })
+        ->when($request->BuscarPor=='NumeroArchivo' && $request->BuscarTexto, function($query) use($request) {
+            $query->whereHas('Atencion.Paciente', function($query) use($request) {
+                $query->where('NroHistoriaClinica', $request->BuscarTexto);
+            });
+        })
+        ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function($query) use($request) {
+            $query->whereHas('Atencion.Paciente', function($query) use($request) {
+                $name = str_replace(' ', '', trim($request->BuscarTexto));
+                return $query->whereRaw("RTRIM(CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre, SegundoNombre)) like '%$name%'");
+            });
         })
         ->when($request->Fecha, function($query) use($request) {
             return $query->whereDate('TriajeFecha', $request->Fecha);

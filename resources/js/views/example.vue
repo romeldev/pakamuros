@@ -1,6 +1,6 @@
 <template>
     <div>
-        <BuscarDistrito ref="BuscarDistrito" />
+        <ConsultaSis ref="ConsultaSis" />
     </div>
 </template>
 
@@ -11,9 +11,7 @@ export default {
     },
 
     mounted() {
-        this.$nextTick(() => {
-            this.$refs.BuscarDistrito.open()
-        })
+        
     },
 }
 </script>
