@@ -1,91 +1,39 @@
 <template>
-    <v-card width="300" class="mx-auto mt-5" outlined>
-        <v-card-text>
-            <v-text-field dense outlined
-                label="IdProgramacion"
-                v-model="form.IdProgramacion"
-                hide-details="auto"
-                :error="form.errors.has('IdProgramacion')"
-                :error-messages="form.errors.get('IdProgramacion')"
-                append-icon="mdi-magnify"
-                @click:append="onSearch()"
-            ></v-text-field>
-
-        </v-card-text>
-
+    <div>
+        <!-- <ConsultaSis ref="ConsultaSis" /> -->
 
         <AdmisionForm ref="AdmisionForm" />
-
-        <PrintTicket ref="PrintTicket" />
-    </v-card>
+    </div>
 </template>
 
 <script>
-
-import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
-import PrintTicket from '../../../Modules/ConsultaExterna/Resources/assets/js/components/Admision/PrintTicket.vue'
-
+import AdmisionForm from '../../../Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionForm.vue';
 export default {
     components: {
-        AdmisionForm,
-        PrintTicket,
-    },
 
-    data() {
-        return {
-            form: new Form({
-                IdProgramacion: '31653',
-            })
-        }
+        AdmisionForm
     },
 
     mounted() {
         this.$nextTick(() => {
-            // this.onSearch()
 
-            this.$refs.PrintTicket.open(646631)
-        })
+            // const item = {
+            //     IdProgramacion: 37788,
+            //     HoraInicio: '10:45',
+            //     HoraFin: '11:00',
+            //     EsCitaAdicional:  false,
+            // }
+
+            const item = {
+                IdProgramacion: 38508,
+                HoraInicio: '08:00',
+                HoraFin: '08:15',
+                EsCitaAdicional:  false,
+            }
+
+            this.$refs.AdmisionForm.open({action: 'create', item});
+        });
     },
-
-    methods: {
-        onSearch() {
-
-            // this.$refs.AdmisionForm.open({action: 'delete', item: {
-            //     IdAtencion: null, // adicional hoy
-            // }})
-
-            // this.$refs.AdmisionForm.open({action: 'create', item: {
-            //     IdProgramacion: 35631,
-            //     HoraInicio: '11:00',
-            //     HoraFin: '11:15',
-            // }})
-
-            // this.$refs.AdmisionForm.open({action: 'create', item: {
-            //     IdProgramacion: 35631,
-            //     HoraInicio: '11:30',
-            //     HoraFin: '11:45',
-            // }})
-
-            this.$refs.AdmisionForm.open({action: 'create', item: {
-                IdProgramacion: 36688,
-                HoraInicio: '12:00',
-                HoraFin: '12:15',
-                EsCitaAdicional: true,
-            }})
-
-            // this.$refs.AdmisionForm.open({action: 'edit', item: {
-            //     IdAtencion: 640968,
-            // }})
-
-            // this.$refs.AdmisionForm.open({action: 'delete', item: {
-            //     IdAtencion: 640968,
-            // }})
-
-            // this.$refs.AdmisionForm.open({action: 'delete', item: {
-            //     IdAtencion: 634489, // ya atendido el 4 de dic
-            // }})
-        }
-    }
 }
 </script>
 

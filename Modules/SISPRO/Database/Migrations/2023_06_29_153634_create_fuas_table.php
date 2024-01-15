@@ -90,6 +90,7 @@ class CreateFuasTable extends Migration
             $table->foreignId('IdDigitador');
 
             $table->json('EstadoObservaciones')->nullable();
+            $table->boolean('Manual')->nullable()->default(false);
         });
     }
 

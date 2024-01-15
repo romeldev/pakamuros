@@ -16,12 +16,20 @@ use App\SIGH\Models\Maestra\Pais;
 use App\SIGH\Models\Maestra\Procedencia;
 use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
+use Carbon\Carbon;
 
 class Paciente extends ModelSIGH {
 
     protected $table = 'SIGH.dbo.Pacientes';
 
     protected $primaryKey = 'IdPaciente';
+
+    const COND_NUEVO = 1;
+    const COND_REINGRESANTE = 2;
+    const COND_CONTINUADOR = 3;
+    // const COND_NUEVO = 'N';
+    // const COND_REINGRESANTE = 'R';
+    // const COND_CONTINUADOR = 'C';
 
     protected $fillable = [
         'ApellidoPaterno',
@@ -83,6 +91,9 @@ class Paciente extends ModelSIGH {
         // (new)
         'TieneAlergias',
         'Alergias',
+
+        'Imagen',
+        'Firma',
     ];
 
     protected $casts = [
@@ -116,6 +127,146 @@ class Paciente extends ModelSIGH {
         'madreTipoDocumento' => 'integer',
         'padreTipoDocumento' => 'integer',
     ];
+
+
+    //calcular la condicion en el establecimiento
+    public static function calCondEstab($IdPaciente, $Fecha=null, $IdAtencion=null)
+    {
+        if($Fecha==null) {
+            $Fecha = now();
+        }else {
+            if(!$Fecha instanceof Carbon) {
+                $Fecha = Carbon::createFromFormat('Y-m-d H:i', $Fecha);
+            }
+        }
+
+        // $ts = '2022-10-21 16:57:00';
+        $ts = $Fecha->format('Y-m-d H:i').':00';
+
+        $atencionesAnio = Atencion::query()
+            ->where('IdPaciente', $IdPaciente)
+            ->whereNotNull('FechaEgreso')
+            ->whereYear('FechaIngreso', $Fecha->format('Y'))
+            ->whereRaw("convert(DATETIME, FechaIngreso + ' ' + HoraIngreso) <= {ts'$ts'}")
+            ->when($IdAtencion, function($q) use($IdAtencion){
+                $q->where('IdAtencion', '<>', $IdAtencion);
+            })
+            ->count();
+
+        if($atencionesAnio > 0 ){
+            return self::COND_CONTINUADOR;
+        }
+
+        $atencionesAnioPasado = Atencion::query()
+            ->where('IdPaciente', $IdPaciente)
+            ->whereNotNull('FechaEgreso')
+            ->whereYear('FechaIngreso', '<', $Fecha->format('Y'))
+            ->count();
+
+        if($atencionesAnioPasado > 0 ){
+            return self::COND_REINGRESANTE;
+        }else {
+            return self::COND_NUEVO;
+        }
+    }
+
+    //calcular la condicion en el servicio
+    public static function calCondServ($IdPaciente, $Fecha=null, $IdAtencion=null, $IdServicio)
+    {
+        if($Fecha==null) {
+            $Fecha = now();
+        }else {
+            if(!$Fecha instanceof Carbon) {
+                $Fecha = Carbon::createFromFormat('Y-m-d H:i', $Fecha);
+            }
+        }
+
+        // $condEstab = self::calCondEstab($IdPaciente, $Fecha, $IdAtencion);
+        // if($condEstab == self::COND_NUEVO) {
+        //     return self::COND_NUEVO;
+        // }
+
+        $servicio = Servicio::find($IdServicio);
+        $IdEspecialidad = $servicio? $servicio->IdEspecialidad: null;
+
+        $ts = $Fecha->format('Y-m-d H:i').':00';
+
+        $atencionesAnio = Atencion::query()
+            ->where('IdPaciente', $IdPaciente)
+            ->whereNotNull('FechaEgreso')
+            ->whereYear('FechaIngreso', $Fecha->format('Y'))
+            ->whereRaw("convert(DATETIME, FechaIngreso + ' ' + HoraIngreso) <= {ts'$ts'}")
+            ->when($IdAtencion, function($q) use($IdAtencion){
+                $q->where('IdAtencion', '<>', $IdAtencion);
+            })
+            ->whereHas('ServicioIngreso', function($q) use($IdEspecialidad){
+                $q->where('IdEspecialidad', $IdEspecialidad);
+            })
+            ->count();
+
+
+        if($atencionesAnio > 0 ){
+            return self::COND_CONTINUADOR;
+        }
+
+        $atencionesAnioPasado = Atencion::query()
+            ->where('IdPaciente', $IdPaciente)
+            ->whereNotNull('FechaEgreso')
+            ->whereYear('FechaIngreso', '<', $Fecha->format('Y'))
+            ->whereHas('ServicioIngreso', function($q) use($IdEspecialidad){
+                $q->where('IdEspecialidad', $IdEspecialidad);
+            })
+            ->count();
+
+        if($atencionesAnioPasado > 0 ){
+            return self::COND_REINGRESANTE;
+        }else {
+            return self::COND_NUEVO;
+        }
+    }
+
+    public static function fillFromReniec($data)
+    {
+        $model = new self();
+        $nombreParts = explode(" ", $data['nombres']);
+
+        $ubigeoNacimiento = ltrim($data['cod_depa_naci'].$data['cod_prov_naci'].$data['cod_dist_naci'], '0');
+        $distritoNacimiento = Distrito::where('IdReniec', $ubigeoNacimiento)->first();
+
+        $ubigeoDomicilio = ltrim($data['cod_depa_domi'].$data['cod_prov_domi'].$data['cod_dist_domi'], '0');
+        $distritoDomicilio = Distrito::where('IdReniec', $ubigeoDomicilio)->first();
+
+        $model->IdDocIdentidad = DocIdentidad::DNI;
+        $model->NroDocumento = $data['numero_dni'];
+        $model->ApellidoPaterno = $data['apellido_paterno'];
+        $model->ApellidoMaterno = $data['apellido_materno'];
+        
+        if(count($nombreParts)==1){
+            $model->PrimerNombre = $nombreParts[0];
+        }else if(count($nombreParts)==2){
+            $model->PrimerNombre = $nombreParts[0];
+            $model->SegundoNombre = $nombreParts[1];
+        }else if(count($nombreParts)==3){
+            $model->PrimerNombre = $nombreParts[0];
+            $model->SegundoNombre = $nombreParts[1];
+            $model->TercerNombre = $nombreParts[2];
+        }else {
+            $model->PrimerNombre = $nombreParts[0];
+            $model->SegundoNombre = $nombreParts[1];
+            $model->TercerNombre = join(' ', array_slice($nombreParts, 2));
+        }
+
+        $model->FechaNacimiento = $data['fecha_naci']? Carbon::createFromFormat('d/m/Y', $data['fecha_naci']): null;
+        $model->IdTipoSexo = $data['sexo'];
+        $model->DireccionDomicilio = $data['direccion'];
+        $model->IdDistritoNacimiento = $distritoNacimiento? $distritoNacimiento->IdDistrito: null;
+        $model->IdDistritoDomicilio = $distritoDomicilio? $distritoDomicilio->IdDistrito: null;
+        $model->IdPaisDomicilio = Pais::PERU;
+        $model->Imagen = $data['imagen'];
+        $model->Firma = $data['firma'];
+        // dd($model->toArray(), $data);
+        return $model;
+    }
 
 
     public function getNumeroHistoriaAttribute()

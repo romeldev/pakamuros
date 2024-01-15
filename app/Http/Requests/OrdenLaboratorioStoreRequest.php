@@ -2,10 +2,12 @@
 
 namespace App\Http\Requests;
 
+use App\SIGH\Models\Common\Atencion;
 use App\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Laboratorio\Models\v1\Orden;
 
 class OrdenLaboratorioStoreRequest extends FormRequest
 {
@@ -26,12 +28,13 @@ class OrdenLaboratorioStoreRequest extends FormRequest
      */
     public function rules()
     {
+
         $IdEmpleado = $this->request->get('IdEmpleado');
         $EsExterno = $this->request->get('EsExterno');
         User::Validar($IdEmpleado);
         /**Verificacion de comprobante*/
         $tipo_ref = $this->request->get('TipoReferencia');
-        Validator::extend('checkedformatocodref', function ($attribute, $value, $parameters, $validator)use($tipo_ref) {
+        Validator::extend('checkedformatocodref', function ($attribute, $value, $parameters, $validator) use ($tipo_ref) {
             $all_values = explode("-", $value);
             $serie         = "X666";
             $correlativo   = "0000";
@@ -64,10 +67,10 @@ class OrdenLaboratorioStoreRequest extends FormRequest
         if ($tipo_ref != null) {
             switch ($tipo_ref) {
                 case 'N° Boleta':
-                    $ref_val = $base.'"N° Boleta"|checkedformatocodref:CodigoReferencia|checkedcodref:CodigoReferencia';
+                    $ref_val = $base . '"N° Boleta"|checkedformatocodref:CodigoReferencia|checkedcodref:CodigoReferencia';
                     break;
                 case 'N° Receta':
-                    $ref_val = $base.'"N° Receta"|checkedformatocodref:CodigoReferencia';
+                    $ref_val = $base . '"N° Receta"|checkedformatocodref:CodigoReferencia';
                     break;
                 case 'N° Orden':
                     $ref_val = "required";
@@ -118,6 +121,43 @@ class OrdenLaboratorioStoreRequest extends FormRequest
             'EsPrograma' => ['required'],
             'id_atencion' =>  $EsExterno ? ['nullable'] : ['required'],
         ];
+    }
+
+    public function withValidator($validator)
+    {
+        if (!$validator->fails()) {
+            $validator->after(function ($validator) {
+                $IdCuenta = $this->id_atencion;
+                $Examenes = $this->examenes;
+                $IdsExamenes = array_column($Examenes, 'IdExamenPlantilla');
+                $orden = Orden::where('id_atencion', $IdCuenta)->with(['examenes' => function ($query) use ($IdsExamenes) {
+                    $query->whereIn('clave_e', $IdsExamenes);
+                }])->first();
+                if ($orden && $orden->examenes->count() == count($Examenes) && !$this->EsNueva) {
+                    $IdsExams = $orden->examenes->pluck('clave_e')->toArray();
+                    $diff = array_diff($IdsExamenes, $IdsExams);
+                    if (empty($diff)) {
+                        $validator->errors()->add('id_atencion', 'Ya existe una orden de laboratorio con esta cuenta que contiene los mismos examenes, confirme "REGISTRAR NUEVA ORDEN" si desea continuar');
+                        return;
+                    }
+                }
+            });
+        }
+    }
+
+    private function validateCuenta($validator){
+        $CuentaId = $this->id_atencion;
+        if ($CuentaId > 0) {
+            $cuenta = Atencion::where('IdCuentaAtencion', $CuentaId)->first();
+            if (!$cuenta) {
+                $validator->errors()->add('id_atencion', 'La cuenta no existe');
+                return;
+            }
+            if ($this->IdPaciente > 0 && $cuenta->IdPaciente != $this->IdPaciente) {
+                $validator->errors()->add('id_atencion', 'La cuenta no pertenece al paciente');
+                return;
+            }
+        }
     }
 
     public function attributes()

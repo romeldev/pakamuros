@@ -46,7 +46,6 @@ use Modules\SISPRO\Models\FuaAtencion;
 
 class Atencion extends ModelSIGH
 {
-
     use \Awobaz\Compoships\Compoships;
 
     protected $table = 'SIGH.dbo.Atenciones';
@@ -131,6 +130,9 @@ class Atencion extends ModelSIGH
         'idCondicionMaterna' => 'integer',
         'IdFua' => 'integer',
         // 'EsPacienteExterno' => 'boolean',
+
+        'CondEstab' => 'integer',
+        'CondServ' => 'integer',
     ];
 
     protected $appends = [

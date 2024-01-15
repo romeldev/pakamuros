@@ -21,9 +21,10 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" md="4">
+                    <!-- <v-col cols="12" md="4"> -->
+                    <v-col cols="12">
                         <v-row>
-                            <v-col cols="12">
+                            <v-col cols="12" sm="4">
                                 <v-text-field dense outlined
                                     label="Número de Formato FUA"
                                     :value="_nroFormatoDisa"
@@ -33,7 +34,7 @@
                                     readonly
                                 ></v-text-field>
                             </v-col>
-                            <v-col cols="12">
+                            <v-col cols="12" sm="8">
                                 <v-select dense outlined
                                     :items="meta.mServicios"
                                     :label="`Cod. Prestacion (SIS) ${form.CodigoPrestacion||''}`"
@@ -45,7 +46,7 @@
                             </v-col>
                         </v-row>
                     </v-col>
-                    <v-col cols="12" md="8">
+                    <!-- <v-col cols="12" md="8">
                         <v-row>
                             <v-col cols="12">
                                 <v-text-field dense outlined
@@ -105,7 +106,7 @@
                                 ></v-select>
                             </v-col>
                         </v-row>
-                    </v-col>
+                    </v-col> -->
 
                     <!-- tabs -->
                     <v-col cols="12">
@@ -173,6 +174,12 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
+
+                <v-chip color="warning" v-if="form.Manual">
+                    <v-icon left>mdi-file-document-edit-outline</v-icon>
+                    Formato Manual
+                </v-chip>
+
                 <v-btn color="orange" dark
                     @click="onPrint()"
                     v-if="form.IdFua"
@@ -333,7 +340,9 @@ export default {
                     ApellidosNombres: null,
                 },
 
-                Smis: {}
+                Smis: {},
+
+                Manual: false,
             }),
 
             meta: {
@@ -389,7 +398,7 @@ export default {
             if(!this.loadedMeta) this.getMeta()
 
             if(action=='create'){
-                this.buildItem(item.IdAtencion)
+                this.buildItem(item.IdAtencion, item.Manual?? false)
             }else {
                 this.getItem(item.IdFua)
             }
@@ -420,7 +429,7 @@ export default {
             }
         },
 
-        async buildItem(IdAtencion){
+        async buildItem(IdAtencion, Manual=false){
             try {
                 this.loading = true
                 const params = {
@@ -428,6 +437,7 @@ export default {
                 }
                 const {data} = await this.form.get(`/sis/fuas/build/data`, {params})
                 this.fillItem(data.data)
+                this.form.Manual = Manual
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos de la atencion')

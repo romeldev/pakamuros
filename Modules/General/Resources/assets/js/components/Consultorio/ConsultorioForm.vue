@@ -68,6 +68,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('UsaFua')"
                                                     :error-messages="form.errors.get('UsaFua')"
+                                                    @change="handleUsaFua()"
                                                 ></v-checkbox>
                                             </v-col>
                                             <!-- Activo -->
@@ -91,6 +92,26 @@
                                                     :error="form.errors.has('EsPuntoCarga')"
                                                     :error-messages="form.errors.get('EsPuntoCarga')"
                                                 ></v-checkbox>
+                                            </v-col>
+                                            <!-- CodigoServicioRenaes -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    label="Codigo (RENAES)"
+                                                    v-model="form.CodigoServicioRenaes"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('CodigoServicioRenaes')"
+                                                    :error-messages="form.errors.get('CodigoServicioRenaes')"
+                                                ></v-text-field>
+                                            </v-col>
+                                            <!-- TiempoPromedioAtencion -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    label="Tiempo promedio de atencion"
+                                                    v-model="form.TiempoPromedioAtencion"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('TiempoPromedioAtencion')"
+                                                    :error-messages="form.errors.get('TiempoPromedioAtencion')"
+                                                ></v-text-field>
                                             </v-col>
                                         </v-row>
                                     </v-card-text>
@@ -215,7 +236,7 @@
                                     <v-card-text>
                                         <v-row>
                                             <!-- CostoCeroCe -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" class="py-0">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
                                                     label="Costo cero (no se cobra a particulares)"
@@ -226,7 +247,7 @@
                                                 ></v-checkbox>
                                             </v-col>
                                             <!-- RequiereTriaje -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" class="py-0">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
                                                     label="Require triaje antes de la atención"
@@ -237,7 +258,7 @@
                                                 ></v-checkbox>
                                             </v-col>
                                             <!-- UsaModuloMaterno -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" class="py-0">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
                                                     label="Usa módulo materno"
@@ -248,7 +269,7 @@
                                                 ></v-checkbox>
                                             </v-col>
                                             <!-- UsaModuloNinoSano -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" class="py-0">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
                                                     label="Usa módulo niño sano"
@@ -258,28 +279,29 @@
                                                     :error-messages="form.errors.get('UsaModuloNinoSano')"
                                                 ></v-checkbox>
                                             </v-col>
+                                            <!-- GeneraFuaEnCita -->
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Genera FUA en la cita"
+                                                    v-model="form.GeneraFuaEnCita"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('GeneraFuaEnCita')"
+                                                    :error-messages="form.errors.get('GeneraFuaEnCita')"
+                                                    :disabled="!this.form.UsaFua"
+                                                ></v-checkbox>
+                                            </v-col>
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
                             </v-col>
 
-                            <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
-                                    label="Codigo (RENAES)"
-                                    v-model="form.CodigoServicioRenaes"
-                                    hide-details="auto"
-                                    :error="form.errors.has('CodigoServicioRenaes')"
-                                    :error-messages="form.errors.get('CodigoServicioRenaes')"
-                                ></v-text-field>
-                            </v-col>
-                            <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
-                                    label="Tiempo promedio de atencion"
-                                    v-model="form.TiempoPromedioAtencion"
-                                    hide-details="auto"
-                                    :error="form.errors.has('TiempoPromedioAtencion')"
-                                    :error-messages="form.errors.get('TiempoPromedioAtencion')"
-                                ></v-text-field>
+                            <!-- CODIGO PRESTACIONAL -->
+                            <v-col cols="12">
+                                <CodigoPrestacional
+                                    :serviciosSis="meta.serviciosSis"
+                                    :form="form"
+                                />
                             </v-col>
                         </v-row>
                     </v-col>
@@ -314,7 +336,12 @@
 </template>
 
 <script>
+import CodigoPrestacional from './CodigoPrestacional.vue'
 export default {
+    components: {
+        CodigoPrestacional,
+    },
+
     data() {
         return {
             icon: 'mdi-table',
@@ -341,6 +368,7 @@ export default {
                 EdadMinima: null,
                 EdadMaxima: null,
                 
+                GeneraFuaEnCita: null,
                 CostoCeroCe: null,
                 RequiereTriaje: null,
                 UsaModuloNinoSano: null,
@@ -352,12 +380,17 @@ export default {
                 
                 CodigoServicioRenaes: null,
                 TiempoPromedioAtencion: null,
+
+
+                ServiciosSis: [],
             }),
 
             meta: {
                 servicios: [],
                 edades: [],
                 sexos: [],
+
+                serviciosSis: [],
             },
             loadingMeta: false,
             loadedMeta: false,
@@ -374,6 +407,12 @@ export default {
             if(action!=='create'){
                 const itemTmp = JSON.parse(JSON.stringify(item));
                 this.form.fill(itemTmp)
+            }
+        },
+
+        handleUsaFua() {
+            if(!this.form.UsaFua){
+                this.form.GeneraFuaEnCita = false
             }
         },
 

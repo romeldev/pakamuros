@@ -201,15 +201,28 @@
                                             <td>{{ seguro.AfiliacionFecha? this.$moment(seguro.AfiliacionFecha).format('DD/MM/YYYY'): '' }}</td>
                                         </tr>
                                         <tr>
-                                            <td>Establecimiento de salud</td>
+                                            <td>EESS</td>
                                             <td>
                                                 {{ seguro.CodigoEstablAdscripcion? `(RENAES: ${seguro.CodigoEstablAdscripcion})`: '' }}
                                                 {{ seguro.Establecimiento }}
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Ubicacion del Establecimiento</td>
+                                            <td>Ubicacion del EESS</td>
                                             <td>{{ seguro.DescEESSUbigeo }}</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>
+                                                Estado:
+                                                <span v-if="seguro.IdSiaSis">
+                                                    <v-chip x-small color="success" v-if="seguro.Estado">Activo</v-chip>
+                                                    <v-chip x-small color="error" v-else>Deshabilitado</v-chip>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                F.Caducidad: {{ seguro.FechaCaducidad? this.$moment(seguro.FechaCaducidad).format('DD/MM/YYYY'): '' }}
+                                            </td>
                                         </tr>
                                     </table>
                                 </v-card-text>

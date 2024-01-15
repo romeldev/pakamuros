@@ -385,6 +385,7 @@ export default {
 
     mounted() {
         // this.getMeta()
+
     },
 
     computed: {
@@ -718,6 +719,7 @@ export default {
             }
         },
 
+        
         async getDeudas() {
             try {
                 const data = await this.$store.dispatch('repo/fact/deudasAnterioresAtenciones', {

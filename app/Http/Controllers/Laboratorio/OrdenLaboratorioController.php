@@ -513,7 +513,6 @@ class OrdenLaboratorioController extends Controller
         $user = User::find($request->IdEmpleado);
         $id = $request->IdOrdenLaboratorio;
         $orden = OrdenLaboratorio::findOrFail($id);
-        DB::beginTransaction();
         try {
             if ($orden->Estado === "Completado" && !$user->canCargo("Respons.Laboratorio")) {
                 throw new \Exception("No tienes permisos para eliminar una orden completada");
@@ -541,10 +540,8 @@ class OrdenLaboratorioController extends Controller
             }
             AudDelOrdenLabJob::dispatch($orden, $request->IdEmpleado, $id);
         } catch (\Exception $th) {
-            DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
-        DB::commit();
         //event(new OrdenEvent((int)$orden->IdOrdenLaboratorio, "Eliminar", $request->IdEmpleado, true, $orden));
         return ['status' => 200, 'message' => 'OK'];
     }
@@ -610,12 +607,12 @@ class OrdenLaboratorioController extends Controller
             }
             $this->verificarEstado($request->IdOrdenLaboratorio, $request->IdEmpleado);
             $orden->insertInInterfazado();
+            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'EditarExamenes', $orden->IdOrdenLaboratorio);
+            DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
             throw new Exception($th->getMessage(), 1);
         }
-        Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'EditarExamenes', $orden->IdOrdenLaboratorio);
-        DB::commit();
         $message = ['added' => $examenesAdded, 'removed' => $examenesRemoved];
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
         event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "EditarExamenes", $request->IdEmpleado, true, $message));
@@ -694,6 +691,7 @@ class OrdenLaboratorioController extends Controller
         $detalle_json = json_encode(['clave_e' => $examen->clave_e, 'IdOrdenLaboratorio' =>  (string) $IdOrdenLaboratorio]);
         Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen, $detalle_json);
     }
+
     private function saveExamen($value, Examen $examen, $idEmpleado)
     {
         $examen->Comentarios = $value['Comentarios'];

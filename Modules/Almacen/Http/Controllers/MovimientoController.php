@@ -88,11 +88,11 @@ class MovimientoController extends Controller
             $mov = Movimiento::find($request->id);
             $mov->Nullify();
             auditStore('alm_movimientos','Anular',$mov->id,$mov->toJson(), false);
+            DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
             return ['status' => 500, 'message' => $e->getMessage()];
         }
-        DB::commit();
         return ['status' => 200, 'message' => "Operación realizada con exito"];
     }
 

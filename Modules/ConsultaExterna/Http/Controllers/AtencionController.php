@@ -94,7 +94,10 @@ class AtencionController extends Controller
 
     public function esAuditoreCe()
     {
-        $rol = Empleado::find(auth()->id())->roles()->where('Roles.IdRol', 1158)->first();
+        $empleado = Empleado::find(auth()->id());
+        if($empleado==null) return false;
+
+        $rol = $empleado->roles()->where('Roles.IdRol', 1158)->first();
         $ce = $rol? $rol->BarItems()
             ->where('Clave', 'AtencionesCE')
             ->wherePivot('Consultar', 1)

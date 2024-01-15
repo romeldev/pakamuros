@@ -3,15 +3,17 @@
 namespace Modules\Caja\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Caja\Models\CajaDevoluciones;
 use Modules\Caja\Rules\NotaCreditoRule;
 
 class NotaCreditoRequest extends FormRequest
 {
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array
-     */
+
+    public function authorize()
+    {
+        return true;
+    }
+
     public function rules()
     {
         return [
@@ -22,15 +24,15 @@ class NotaCreditoRequest extends FormRequest
         ];
     }
 
-    /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
-    public function authorize()
-    {
-        return true;
-    }
+    // public function withValidator($validator)
+    // {
+    //     $validator->after(function ($validator) {
+    //         $doc = CajaDevoluciones::where('idComprobantePago', $this->IdComprobantePago)->first();
+    //         if ($doc) {
+    //             $validator->errors()->add('IdComprobantePago', 'El comprobante ya tiene una nota de crédito');
+    //         }
+    //     });
+    // }
 
     public function attributes()
     {

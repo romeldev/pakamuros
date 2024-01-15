@@ -65,7 +65,13 @@ class CommonController extends Controller
 
         $data['servicios'] = Servicio::whereIn('IdTipoServicio', $IdsTiposServicios)
             ->orderBy('Nombre')
-            ->displaySelect();
+            ->get()->map(function ($servicio) {
+                return [
+                    'text' => $servicio->Nombre,
+                    'value' => $servicio->IdServicio,
+                    'GeneraFuaEnCita' => $servicio->UsaGalenHos,
+                ];
+            });
 
         $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)
             ->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')
@@ -205,6 +211,11 @@ class CommonController extends Controller
         $atencion = Atencion::firstWhere('IdCuentaAtencion', $request->idCuenta);
         if (!$atencion) {
             $validator->errors()->add('IdCuenta', 'La cuenta no existe');
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+
+        if ($atencion->IdTipoServicio != 1) {
+            $validator->errors()->add('IdCuenta', 'La cuenta no pertenece a consulta externa');
             return response()->json(['errors' => $validator->errors()], 422);
         }
 

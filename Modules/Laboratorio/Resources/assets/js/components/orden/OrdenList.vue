@@ -181,6 +181,7 @@ export default {
         headers: [
             { text: "N° Orden", width: "4rem", value: "IdOrdenLaboratorio" },
             { text: "Estados", value: "Estado", width: "5rem", sortable: false },
+            { text: "N°Cuenta", width: "4rem", value: "IdCuenta" },
             { text: "N° Doc.", value: "NroDocumento", sortable: false },
             { text: "N° H.C.", value: "NroHistoriaClinica", sortable: false },
             { text: "Apell. y Nomb.", value: "ApellidosNombres", sortable: false },
@@ -229,10 +230,10 @@ export default {
             this.form.reset();
             this.getData();
         },
-        async geMeta(){
+        async geMeta() {
             let { FETCH } = providers;
             let fallback = (error) => { this.toast2("error", error) }
-            let {data} = await FETCH['COMMON_V2']('/laboratorio/common', 'getMetaOrden', fallback);
+            let { data } = await FETCH['COMMON_V2']('/laboratorio/common', 'getMetaOrden', fallback);
             this.meta = data;
         },
         handlePaciente(data) {
@@ -246,9 +247,7 @@ export default {
         ingresarResultados(item) {
             this.$router.push({
                 name: "laboratorio.orden.resultados",
-                params: {
-                    IdOrdenLaboratorio: item.IdOrdenLaboratorio,
-                },
+                params: { IdOrden: item.IdOrdenLaboratorio, },
             });
         },
         verReporte(item) {

@@ -211,16 +211,11 @@ export default {
         clearFiltro() {
             this.form.clear()
             this.form.reset()
-            this.options.page = 1
+            this.page = 1
             this.items = []
-            // this.getData()
+            this.pageCount = 0
         },
 
-        setFocus(ref) {
-            this.$nextTick( () => {
-                this.$refs[ref].focus()
-            })
-        },
         async getData(resetPage=true) {
             if(resetPage) this.page = 1
             try {
@@ -240,8 +235,7 @@ export default {
             }
         },
 
-        updateItem({action, item, index}){
-            console.log(action, item, index)
+        updateItem({action, item}){
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdPaciente==item.IdPaciente)
                 this.items.splice(index, 1, item)

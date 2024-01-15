@@ -2,7 +2,7 @@ export default {
     install(Vue, options) {
         Vue.prototype.verificarInputsExamen = function (examen) {
             var _return = false;
-            let _pruebas = examen.pruebas;
+            let _pruebas = examen.pruebas ?? examen.Pruebas;
             _pruebas.forEach(element => {
                 if (element.Resultado == "") {
                     element.Resultado = null;

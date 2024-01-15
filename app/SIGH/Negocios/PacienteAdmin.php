@@ -115,6 +115,10 @@ class PacienteAdmin extends Paciente {
         $this->IdDistritoNacimiento = $this->request['IdDistritoNacimiento'];
         $this->IdCentroPobladoNacimiento = $this->request['IdCentroPobladoNacimiento'];
         $this->Autogenerado = $this->makeAutogenerado();
+
+        $this->Firma = $this->request['Firma'];
+        $this->Imagen = $this->request['Imagen'];
+
         $this->save();
         // dd('paciente', $this->toArray());
 

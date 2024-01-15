@@ -11,14 +11,22 @@
                 <v-row>
                     <template v-if="showForm">
                         <v-col cols="6">
-                            <v-row>
+                            <v-row dense>
+                                <v-col cols="12">
+                                    <v-text-field v-model="form.IdComprobantePago" outlined hide-details="auto" readonly
+                                        :error-messages="form.errors.get('IdComprobantePago')">
+                                    </v-text-field>
+                                </v-col>
                                 <v-col cols="12">
                                     <v-select v-model="form.IdTipoNota" outlined hide-details="auto"
-                                        :items="opcionesTipoNota" label="Tipo Nota Crédito"></v-select>
+                                        :items="opcionesTipoNota" label="Tipo Nota Crédito"
+                                        :error-messages="form.errors.get('IdTipoNota')">
+                                    </v-select>
                                 </v-col>
                                 <v-col cols="12">
                                     <v-textarea v-model="form.motivoNota" outlined hide-details="auto" rows="6"
-                                        label="Motivo de Nota Crédito"></v-textarea>
+                                        label="Motivo de Nota Crédito" :error-messages="form.errors.get('motivoNota')">
+                                    </v-textarea>
                                 </v-col>
                                 <v-col cols="12" class="text-right">
                                     <v-btn color="primary" @click="emitirNotaCredito()" :loading="form.busy">

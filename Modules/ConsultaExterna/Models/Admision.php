@@ -34,7 +34,6 @@ class Admision extends Atencion
             ]);
     }
 
-
     public function ordenesServicio()
     {
         return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
@@ -94,6 +93,11 @@ class Admision extends Atencion
 
         // 9. eliminar atencion
         $this->delete();
+
+        // 10. eliminar fua si es que lo tiene
+        if($this->Fua->IdFua){
+            $this->Fua->deleteData();
+        }
 
         return true;
     }
