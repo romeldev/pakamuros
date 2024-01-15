@@ -108,7 +108,9 @@ class ConsultaSis
 				</soap:Body>
 			</soap:Envelope>';
 
-			$request = new GuzzleRequest('POST', 'http://app.sis.gob.pe/sisWSAFI/Service.asmx', $headers, $body);
+			// $request = new GuzzleRequest('POST', 'http://app.sis.gob.pe/sisWSAFI/Service.asmx', $headers, $body);
+			$request = new GuzzleRequest('POST', 'http://192.168.27.41:5007', $headers, $body);
+
 			$res = $client->sendAsync($request)->wait();
 
 			$code = $res->getStatusCode();
