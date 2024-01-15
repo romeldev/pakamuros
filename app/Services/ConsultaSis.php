@@ -93,23 +93,10 @@ class ConsultaSis
 				'SOAPAction' => 'http://sis.gob.pe/ConsultarAfiliadoFuaE'
 			];
 
-			$body =
-			'<?xml version="1.0" encoding="utf-8"?>
-			<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-				xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
-				<soap:Body>
-					<ConsultarAfiliadoFuaE xmlns="http://sis.gob.pe/">
-						<intOpcion>1</intOpcion>
-						<strAutorizacion>'.$session.'</strAutorizacion>
-						<strDni>'.$this->dni.'</strDni>
-						<strTipoDocumento>'.$tipoDocumento.'</strTipoDocumento>
-						<strNroDocumento>'.$nroDocumento.'</strNroDocumento>
-					</ConsultarAfiliadoFuaE>
-				</soap:Body>
-			</soap:Envelope>';
+			$body ='<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><ConsultarAfiliadoFuaE xmlns="http://sis.gob.pe/"><intOpcion>1</intOpcion><strAutorizacion>'.$session.'</strAutorizacion><strDni>'.$this->dni.'</strDni><strTipoDocumento>'.$tipoDocumento.'</strTipoDocumento><strNroDocumento>'.$nroDocumento.'</strNroDocumento></ConsultarAfiliadoFuaE></soap:Body></soap:Envelope>';
 
-			// $request = new GuzzleRequest('POST', 'http://app.sis.gob.pe/sisWSAFI/Service.asmx', $headers, $body);
-			$request = new GuzzleRequest('POST', 'http://192.168.27.41:5007', $headers, $body);
+			$request = new GuzzleRequest('POST', 'http://app.sis.gob.pe/sisWSAFI/Service.asmx', $headers, $body);
+			// $request = new GuzzleRequest('POST', 'http://192.168.27.41:5007', $headers, $body);
 
 			$res = $client->sendAsync($request)->wait();
 
