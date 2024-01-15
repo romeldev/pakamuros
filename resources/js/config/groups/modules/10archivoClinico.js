@@ -23,7 +23,7 @@ export default {
         },
         {
             icon: "mdi-text-box-check-outline",
-            title: "Movimineto HC",
+            title: "Movimiento HC",
             to: { name: "archivo.movimientohc" },
             clave: "MovimientoHistoria",
         },

@@ -134,8 +134,8 @@ export default {
   },
   methods: {
     clickCrud(action='create', item=null, meta=this.meta) {
-            this.$emit('click:crud', {action, item, meta})
-        },
+        this.$emit('click:crud', {action, item, meta})
+    },
     async getData(resetPage=true) {
         if(resetPage) this.page = 1
      try {

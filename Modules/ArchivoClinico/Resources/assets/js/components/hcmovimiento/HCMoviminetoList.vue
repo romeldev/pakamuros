@@ -3,8 +3,14 @@
         <v-card-title>
             <v-row>
                 <v-col cols="12" class="d-flex">
+                    
                     <v-icon left>{{ icon }}</v-icon>{{ title }}
                     <v-spacer></v-spacer>
+                    <v-btn class="mx-2" fab dark x-small color="primary" @click="getData">
+                        <v-icon dark>
+                            mdi-magnify
+                        </v-icon>
+                    </v-btn>
                     <v-btn color="primary" small rounded @click="clickCrud()">
                         <v-icon left>mdi-plus</v-icon>
                         Nuevo
@@ -14,8 +20,8 @@
         </v-card-title>
         <v-card-text class="px-0 py-0">
             <v-row class="pa-3">
-                <v-col cols="12" sm="1">
-                    <v-text-field dense outlined
+                <v-col cols="12" sm="2">
+                    <v-text-field dense outlined clearable
                         type="number"
                         label="Hc"
                         placeholder="Hc"
@@ -25,7 +31,7 @@
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
-                    <v-text-field dense outlined
+                    <v-text-field dense outlined clearable
                         type="search"
                         label="Apellido Paterno"
                         placeholder="Apellido Paterno"
@@ -34,7 +40,7 @@
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
-                    <v-text-field dense outlined
+                    <v-text-field dense outlined clearable
                         type="search"
                         label="Apellido Materno"
                         placeholder="Apellido Materno"
@@ -43,7 +49,7 @@
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
-                    <v-text-field dense outlined
+                    <v-text-field dense outlined clearable
                         type="search"
                         label="Primer Nombre"
                         placeholder="Primer Nombre"
@@ -57,11 +63,7 @@
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined clearable v-model="form.hasta" label="Hasta" type="date"></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="1">
-                    <v-btn @click="getData()" icon color="primary">
-                        <v-icon>mdi-magnify</v-icon>
-                    </v-btn>
-                </v-col>
+                
                 
             </v-row>
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
@@ -112,18 +114,11 @@ export default {
                 apellidoPaterno: null,
                 apellidoMaterno: null,
                 primerNombre: null,
-                desde:null,
-                hasta: null,
-                IdFuenteFinanciamiento: null,
-                Descripcion: null,
-                GeneraPago: null,
-                tipoVenta: null,
-                GeneraPagoNombre: null, //aux
-                tipoVentaNombre: null, // aux        
+                desde:  null, //Moment().format("YYYY-MM-DD"),
+                hasta: null, //Moment().format("YYYY-MM-DD"),
+                Descripcion: null,      
             }),
-            meta: {
-                tipoFinanciador: [],       
-                tipoConcepto:[],
+            meta: {      
             },
 
             headers: [
@@ -135,8 +130,7 @@ export default {
                 { text: "Destino", value: "destino.Nombre" },
                 { text: "Motivo", value: "motivo.Descripcion" },
                 { text: "Observación", value: "Observacion" },
-                { text: "Archivador", value: "empleadoArchivo" },
-                //{ text: "Tipo Venta", value: "tipoVentaNombre" },
+                { text: "Archivador", value: "empleadoArchivoNombres" },
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
 
@@ -149,61 +143,46 @@ export default {
     },
     mounted() {
     this.getData();
-    this.getMeta();
   },
-  methods: {
-    clickCrud(action='create', item=null, meta=this.meta) {
-            this.$emit('click:crud', {action, item, meta})
+    methods: {
+        clickCrud(action='create', item=null,) {
+                this.$emit('click:crud', {action, item})
+            },
+        async getData(resetPage=true) {
+            if(resetPage) this.page = 1
+        try {
+            this.loading = true;
+            const params = {
+            ...this.form.data(),
+            page: this.page,
+            itemsPerPage: this.itemsPerPage,
+            };
+            const { data } = await this.form.get("/archivoclinico/movimiento-hc", {
+            params,
+            });
+            this.items = data.data;
+            this.totalItems = data.meta.total;        
+            this.pageCount = data.meta.last_page;
+            
+        } catch (error) {
+            this.$toast("error", error.message);
+        } finally {
+            this.loading = false;
+        }
         },
-    async getData(resetPage=true) {
-        if(resetPage) this.page = 1
-     try {
-        this.loading = true;
-        const params = {
-          ...this.form.data(),
-          page: this.page,
-          itemsPerPage: this.itemsPerPage,
-        };
-        const { data } = await this.form.get("/archivoclinico/movimiento-hc", {
-          params,
-        });
-        this.items = data.data;
-        this.totalItems = data.meta.total;        
-        this.pageCount = data.meta.last_page;
-        
-      } catch (error) {
-        this.$toast("error", error.message);
-      } finally {
-        this.loading = false;
-      }
     },
     updateItem({action, item}){
         if(action=='edit'){
-            const index = this.items.findIndex(x => x.IdFuenteFinanciamiento==item.IdFuenteFinanciamiento)
-            this.items.splice(index, 1, item)                                
+            const index = this.items.find(x => x.IdMovimiento==item.IdMovimiento)
+            console.log('eee::'+index);
+            //this.items.splice(index, 1, item)                                
         } else if(action=='delete'){
-            const index = this.items.findIndex(x => x.IdFuenteFinanciamiento==item.IdFuenteFinanciamiento)
+            const index = this.items.findIndex(x => x.IdPuntoCarga==item.IdPuntoCarga)
             this.items.splice(index, 1)
         }else{
             this.getData()
         }
     },
-    
-    async getMeta() {
-        try {
-            this.loadingMeta = true;
-            const params = {service: "getMetaFuenteFinanciamientoList"};
-            const { data } = await this.form.get("/common", { params });
-            this.meta = data;
-            this.loadedMeta = true;
-        } catch (error) {
-            this.$toast("error", error.message);
-        } finally {
-            this.loadingMeta = false;
-        }
-    },
-   
-  },
 }
 
 </script>
