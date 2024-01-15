@@ -2,7 +2,11 @@
 
 namespace Modules\ConsultaExterna\Http\Resources;
 
+use App\SIGH\Models\Facturacion\OrdenServicioPago;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Facturacion\Models\FuenteFinanciamiento;
+use Modules\Facturacion\Models\OrdenServicio;
+use Modules\Facturacion\Models\PuntoCarga;
 
 class TriajeAtencionResource extends JsonResource
 {
@@ -14,7 +18,7 @@ class TriajeAtencionResource extends JsonResource
      */
     public function toArray($request)
     {
-        $datosAdicionales = $this->DatosAdicionales;
+        $generaPago = $this->TipoFinanciamiento->GeneraPago==1;
 
         return [
             'IdAtencion' => $this->IdAtencion,
@@ -32,15 +36,65 @@ class TriajeAtencionResource extends JsonResource
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
             'EstadoCuenta' => $this->Cuenta->estado->Descripcion,
             'EdadText' => $this->EdadText,
+            'Filiacion' => $this->getFiliacion(),
 
-            'Filiacion' => [
-                'IdSiaSis' => $datosAdicionales->IdSiaSis,
-                'CodigoAsegurado' => $datosAdicionales->SisFiliacion->CodigoAsegurado,
-                'CodigoEstab' => $datosAdicionales->SisFiliacion->CodigoEstab,
-                'UbicacionEstab' => $datosAdicionales->SisFiliacion->EstablecimientoAdscrito->DescripcionUbigeo,
-                'DescripcionEstab' => $datosAdicionales->SisFiliacion->EstablecimientoAdscrito->Nombre,
-                'NroFormato' => $datosAdicionales->SisFiliacion->AfiliacionNroFormato,
-            ],
+            'GeneraPago' => $generaPago,
+            'OrdenPago' => $this->getOrdenPago($generaPago)
         ];
+    }
+
+    public function getOrdenPago($generaPago)
+    {
+        if($generaPago) {
+            $ordenServicio = OrdenServicio::where('IdCuentaAtencion', $this->IdCuentaAtencion)
+                ->where('IdPuntoCarga', PuntoCarga::ADMISION_CE)
+                ->first();
+
+            $ordenServicioPago = $ordenServicio? $ordenServicio->ordenesServicioPago()->with('EstadoFacturacion')->first(): null;
+
+            return [
+                'IdOrden' => $ordenServicio->IdOrden,
+                'IdOrdenPago' => $ordenServicioPago? $ordenServicioPago->idOrdenPago: null,
+                'EstadoFacturacion' => $ordenServicioPago? $ordenServicioPago->EstadoFacturacion: null,
+            ];
+        }else {
+            return [
+                'IdOrdenServicio' => null,
+                'IdOrdenPago' => null,
+                'EstadoFacturacion' => null,
+            ];
+        }
+    }
+
+    public function getFiliacion()
+    {
+        $sisFiliacion = $this->DatosAdicionales->SisFiliacion;
+        
+        if($sisFiliacion->idSiasis){
+            $data = [
+                'IdSiaSis' => $sisFiliacion->idSiasis,
+                'CodigoAsegurado' => $sisFiliacion->CodigoAsegurado,
+                'CodigoEstab' => $sisFiliacion->CodigoEstab,
+                'Estado' => $sisFiliacion->Estado,
+                'FechaCaducidad' => $sisFiliacion->FechaCaducidad,
+                'DescripcionEstab' => $sisFiliacion->EstablecimientoAdscrito->Nombre,
+                'UbicacionEstab' => implode(' - ', [
+                    $sisFiliacion->DistritoDomicilio->Nombre,
+                    $sisFiliacion->DistritoDomicilio->Provincia->Nombre,
+                    $sisFiliacion->DistritoDomicilio->Provincia->Departamento->Nombre
+                ]),
+            ];
+        }else {
+            $data = [
+                'IdSiaSis' => null,
+                'CodigoAsegurado' => null,
+                'CodigoEstab' => null,
+                'Estado' => null,
+                'FechaCaducidad' => null,
+                'DescripcionEstab' => null,
+                'UbicacionEstab' => null,
+            ];
+        }
+        return $data;
     }
 }

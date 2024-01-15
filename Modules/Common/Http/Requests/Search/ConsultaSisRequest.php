@@ -28,13 +28,13 @@ class ConsultaSisRequest extends FormRequest
 
         if($this->Opcion==1) {
             $rules['TipoDocumento'] = "required|integer";
-            $rules['NroDocumento'] = "required|integer";
+            $rules['NroDocumento'] = "required|digits_between:8,12";
         }
 
         if($this->Opcion==2) {
             $rules['Disa'] = "required|integer";
             $rules['TipoFormato'] = "required";
-            $rules['NroContrato'] = "required|integer";
+            $rules['NroContrato'] = "required|digits_between:8,12";
             $rules['Correlativo'] = "required|integer";
         }
 

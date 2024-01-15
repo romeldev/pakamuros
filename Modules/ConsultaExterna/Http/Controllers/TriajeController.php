@@ -68,9 +68,9 @@ class TriajeController extends Controller
             $triaje = Triaje::firstWhere('idAtencion', $request->IdAtencion)?? new Triaje(['idAtencion' => $request->IdAtencion ]);
             $triaje->saveData($request);
             auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::AGREGAR, "IdAtencion: $triaje->idAtencion");
-            // return new TriajeResource($triaje);
+            // return new TriajeShowResource($triaje);
             DB::connection('sigh_ext')->commit();
-            return new TriajeResource($triaje);
+            return new TriajeShowResource($triaje);
         } catch (\Exception $e) {
             DB::connection('sigh_ext')->rollBack();
             return response()->json($e->getMessage(), 500);
@@ -83,9 +83,9 @@ class TriajeController extends Controller
         try {
             $triaje->saveData($request);
             auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::MODIFICAR, "IdAtencion: $triaje->idAtencion");
-            // return new TriajeResource($triaje);
+            // return new TriajeShowResource($triaje);
             DB::connection('sigh_ext')->commit();
-            return new TriajeResource($triaje);
+            return new TriajeShowResource($triaje);
         } catch (\Exception $e) {
             DB::connection('sigh_ext')->rollBack();
             return response()->json($e->getMessage(), 500);

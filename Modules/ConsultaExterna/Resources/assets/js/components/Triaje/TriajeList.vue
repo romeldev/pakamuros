@@ -204,16 +204,16 @@ export default {
         },
 
         updateItem({action, item}){
-            /*
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
                 this.items.splice(index, 1, item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
-                this.items.splice(index, 1)
+                // const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
+                // this.items.splice(index, 1)
+                this.getData()
             }else{
                 this.getData()
-            }*/
+            }
         },
     }
 }

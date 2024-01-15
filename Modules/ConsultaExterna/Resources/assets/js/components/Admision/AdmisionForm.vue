@@ -256,6 +256,11 @@
                                             
                                             <v-col cols="12" v-if="form.IdFuenteFinanciamiento===3">
                                                 <InfoFiliacion :info="form.Filiacion" />
+
+                                                <span class="text-caption red--text pl-3"
+                                                    v-if="form.errors.has('Filiacion.FechaCaducidad')"
+                                                    v-html="form.errors.get('Filiacion.FechaCaducidad')"
+                                                ></span>
                                             </v-col>
 
                                             <!-- IdCuenta -->
@@ -520,6 +525,9 @@ export default {
                     CodigoEstab: null,
                     UbicacionEstab: null,
                     DescripcionEstab: null,
+
+                    Estado: null,
+                    FechaCaducidad: null,
                 },
 
                 EstablecimientoOrigen: null,
@@ -651,6 +659,8 @@ export default {
                 this.form.Filiacion.CodigoEstab = null
                 this.form.Filiacion.UbicacionEstab = null
                 this.form.Filiacion.DescripcionEstab = null
+                this.form.Filiacion.Estado = null
+                this.form.Filiacion.FechaCaducidad = null
 
                 this.form.IdFuenteFinanciamiento = null
                 this.form.IdTipoFinanciamiento = null
@@ -664,6 +674,12 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
+
+            if(action=='create') {
+                this.$nextTick(() => {
+                    this.$refs.BuscarPaciente.open()
+                })
+            }
 
             if(!this.loadedMeta) await this.getMeta()
             if(action==='create') {
@@ -743,6 +759,8 @@ export default {
                 this.form.Filiacion.CodigoEstab = filiacion.CodigoEstablAdscripcion
                 this.form.Filiacion.UbicacionEstab = filiacion.DescEESSUbigeo
                 this.form.Filiacion.DescripcionEstab = filiacion.Establecimiento
+                this.form.Filiacion.Estado = filiacion.Estado
+                this.form.Filiacion.FechaCaducidad = filiacion.FechaCaducidad
 
                 // configurar financiamiento en sis
                 this.form.IdFuenteFinanciamiento = 3

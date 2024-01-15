@@ -89,14 +89,18 @@ class AdmisionResource extends JsonResource
             'CodigoEstab' => null,
             'UbicacionEstab' => null,
             'DescripcionEstab' => null,
+            'Estado' => null,
+            'FechaCaducidad' => null,
+            'DescripcionEstab' => null,
         ];
         if($this->DatosAdicionales->IdSiaSis){
             $filiacion = [
                 'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
                 'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
                 'CodigoEstab' => $this->DatosAdicionales->SisFiliacion->CodigoEstab,
-                'UbicacionEstab' => $this->DatosAdicionales->SisFiliacion->EstablecimientoAdscrito->DescripcionUbigeo,
-                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->EstablecimientoAdscrito->Nombre, 
+                'Estado' => $this->DatosAdicionales->SisFiliacion->Estado,
+                'FechaCaducidad' => $this->DatosAdicionales->SisFiliacion->FechaCaducidad,
+                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->Establecimiento->Nombre,
             ];
         }
 

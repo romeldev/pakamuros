@@ -45,6 +45,9 @@ class SisFiliacion extends ModelEXT {
         'FbajaOK',
         'canal',
         'Payload',
+
+        // (new)
+        'FechaCaducidad',
     ];
 
     protected $casts = [
@@ -53,6 +56,7 @@ class SisFiliacion extends ModelEXT {
         'Genero' => 'integer',
         'DocumentoTipo' => 'integer',
         'Payload' => 'array',
+        'FechaCaducidad' => 'date',
     ];
 
     protected $appends = [
@@ -245,8 +249,6 @@ class SisFiliacion extends ModelEXT {
 
     public static function registraActualiza($data): SisFiliacion
     {
-        // dd( $data );
-
         $nombres = explode(' ', $data['Nombres']);
         $Pnombre = $nombres[0];
         unset($nombres['0']);
@@ -280,6 +282,12 @@ class SisFiliacion extends ModelEXT {
         $sisFiliacion->FbajaOK = null; // always
         $sisFiliacion->canal = null; // always
         $sisFiliacion->Payload = $data;
+
+
+        $sisFiliacion->FechaCaducidad = ((string) $data['FecCaducidad'])?
+            Carbon::createFromFormat('Ymd', $data['FecCaducidad'])->format('d-m-Y'): null;
+
+
         $sisFiliacion->save();
         // $sisFiliacion->refresh();
         return $sisFiliacion;

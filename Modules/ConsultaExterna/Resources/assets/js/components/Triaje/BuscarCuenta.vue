@@ -15,14 +15,15 @@
                         @keyup.enter="buscarAtencion()"
                         :loading="loadingAtencion"
                         :disabled="loadingAtencion"
+                        autofocus
                     ></v-text-field>
                 </v-col>
-                <v-col cols="6" md="4">
+                <!-- <v-col cols="6" md="4">
                     <v-btn color="info" outlined rounded class="ml-2" @click="openBuscarPaciente()">
                         Paciente
                         <v-icon class="ml-2">mdi-magnify</v-icon>
                     </v-btn>
-                </v-col>
+                </v-col> -->
             </v-row>
         </v-card-text>
 

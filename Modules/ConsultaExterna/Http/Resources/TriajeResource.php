@@ -42,14 +42,6 @@ class TriajeResource extends JsonResource
 
             'IdFuenteFinanciamiento' => $this->Atencion->IdFuenteFinanciamiento,
             'FuenteFinanciamiento' => $this->Atencion->FuenteFinanciamiento->Descripcion,
-
-            'Filiacion' => [
-                'IdSiaSis' => $datosAdicionales->IdSiaSis,
-                'CodigoAsegurado' => $datosAdicionales->SisFiliacion->CodigoAsegurado,
-                'CodigoEstab' => $datosAdicionales->SisFiliacion->CodigoEstab,
-                'UbicacionEstab' => $datosAdicionales->SisFiliacion->EstablecimientoAdscrito->DescripcionUbigeo,
-                'DescripcionEstab' => $datosAdicionales->SisFiliacion->EstablecimientoAdscrito->Nombre
-            ],
         ];
     }
 }

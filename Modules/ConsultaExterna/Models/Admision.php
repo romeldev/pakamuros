@@ -34,7 +34,6 @@ class Admision extends Atencion
             ]);
     }
 
-
     public function ordenesServicio()
     {
         return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
