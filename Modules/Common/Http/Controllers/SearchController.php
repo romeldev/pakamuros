@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\Services\ConsultaReniec;
 use App\Services\ConsultaSis;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\CentroPoblado;
@@ -10,8 +11,10 @@ use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Common\Http\Requests\Search\ConsultaReniecRequest;
 use Modules\Common\Http\Requests\Search\ConsultaSisRequest;
 use Modules\Common\Http\Resources\Search\CentroPobladoResource;
+use Modules\Common\Http\Resources\Search\ConsultaPacienteReniecResource;
 use Modules\Common\Http\Resources\Search\DistritoResource;
 use Modules\Common\Http\Resources\Search\EstablecimientoNoMinsaResource;
 use Modules\Common\Http\Resources\Search\EstablecimientoResource;
@@ -159,6 +162,18 @@ class SearchController extends Controller
             $data = $consultaSis->consultaContrato($request->Disa, $request->TipoFormato, $request->NroContrato, $request->Correlativo);
             return response()->json(['data' => $data]);
         }
+    }
 
+    public function consultaReniec(ConsultaReniecRequest $request)
+    {
+        $consultaReniec = new ConsultaReniec();
+        $data = $consultaReniec->consultaDocumento($request->NroDocumento);
+
+        if($data['success']===false) {
+            return response()->json(['data' => null]);
+        }
+
+        $paciente = Paciente::fillFromReniec($data['data']);
+        return new ConsultaPacienteReniecResource($paciente);
     }
 }

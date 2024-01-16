@@ -32,6 +32,9 @@ class UpdatePacientesTable extends Migration
             if( !Schema::connection('sigh')->hasColumn('Pacientes', 'padreSegundoNombre') ){
                 $table->integer('padreSegundoNombre')->nullable();
             }
+            if( !Schema::connection('sigh')->hasColumn('Pacientes', 'Estado') ){
+                $table->integer('Estado')->nullable();
+            }
         });
     }
 

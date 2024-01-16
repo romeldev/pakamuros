@@ -446,12 +446,12 @@ class AtencionAdmin extends Atencion {
         }
 
         $this->IdTipoGravedad = $this->request->IdTipoGravedad;
-        $this->IdTipoFinanciamiento = $this->request->IdFormaPago;
+        $this->IdTipoFinanciamiento = $this->request->IdTipoFinanciamiento;
         $this->idFuenteFinanciamiento = $this->request->IdFuenteFinanciamiento;
         $this->IdEstadoAtencion = 1;
         $this->idSunasaPacienteHistorico = $this->paciente->sunasa->idSunasaPacienteHistorico; // NOTE: propio
         $this->save();
-        // dd('atencion', $this->toArray());
+        // dd('atencion check tipo fin', $this->toArray());
         return $this;
     }
 

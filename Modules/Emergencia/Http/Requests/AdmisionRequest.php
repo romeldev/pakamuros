@@ -35,7 +35,8 @@ class AdmisionRequest extends FormRequest
             'IdMedicoIngreso' => 'required',
             'IdTipoGravedad' => 'required',
             'IdFuenteFinanciamiento' => 'required',
-            'IdFormaPago' => 'required',
+            // 'IdFormaPago' => 'required',
+            'IdTipoFinanciamiento' => 'required',
 
             'IdCausaExternaMorbilidad' => 'required',
             'IdTipoEdad' => 'required',

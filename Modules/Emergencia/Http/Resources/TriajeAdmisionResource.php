@@ -2,8 +2,7 @@
 
 namespace Modules\Emergencia\Http\Resources;
 
-use App\SIGH\Models\Common\Empleado;
-use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Emergencia\Models\Triaje;
 
@@ -17,6 +16,8 @@ class TriajeAdmisionResource extends JsonResource
      */
     public function toArray($request)
     {
+        $paciente = $this->getPaciente();
+
         return [
             'IdTriaje' => $this->IdTriaje,
             'IdIngreso' => $this->IdIngreso,
@@ -50,10 +51,21 @@ class TriajeAdmisionResource extends JsonResource
             'Telefono' => $this->ingreso->Telefono,
             'AcompanianteParentesco' => $this->ingreso->AcompanianteParentesco,
             'AcompanianteNombre' => $this->ingreso->AcompanianteNombre,
+
+            'Paciente' => $paciente? new PacienteResource($paciente): null,
         ];
     }
 
-    private function getIdMedico()
+    public function getPaciente()
+    {
+        $paciente = Paciente::where('IdDocIdentidad', $this->ingreso->IdDocIdentidad)
+            ->where('NroDocumento', $this->ingreso->NroDocumento)
+            ->first();
+
+        return $paciente;
+    }
+
+    public function getIdMedico()
     {
         if( $this->TipoAtencion == Triaje::TA_CONSULTA_RAPIDA){
             // $empleado = Empleado::find(1782);
