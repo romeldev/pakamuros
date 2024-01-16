@@ -120,9 +120,15 @@ class PrinterController extends Controller
             if ($printer_online) {
                 $printer->online = $printer_online['status'] == 0;
                 $printer->online_status = $printer_online['status_text'];
+                $printer->driver = $printer_online['driver'];
+                $printer->shared = $printer_online['shared'];
+                $printer->port = $printer_online['port'];
             }
         }
         isset($request->status) && $records = $records->where('online', $request->status == 1);
+        isset($request->driver) && $records = $records->where('driver', $request->driver);
+        isset($request->shared) && $records = $records->where('shared', $request->shared);
+        isset($request->port) && $records = $records->where('port', $request->port);
         $paginated = paginate($records, $request->per_page?? 10, $request->page?? 1);
         return response()->json($paginated);
     }

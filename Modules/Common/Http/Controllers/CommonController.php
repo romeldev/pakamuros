@@ -22,9 +22,7 @@ use App\Models\Configuracion\FactCatalogoServicios;
 use App\Models\Diagnostico;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Farmacia\FarmTipoConcepto;
-use App\Models\FuenteFinanciamiento;
 use App\Models\Paciente;
-use App\Models\TipoFinanciamiento as ModelsTipoFinanciamiento;
 use App\Models\TipoSexo;
 use App\Services\Procedure;
 use App\Services\ProcedureSIS;
@@ -32,9 +30,7 @@ use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\FarmAlmacen;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\RecetaFarm;
-use App\SIGH\Models\Common\Servicio as CommonServicio;
 use App\SIGH\Models\Common\TipoFinanciador;
-use App\SIGH\Models\Common\TipoFinanciamiento as CommonTipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\AreaTramitaSeguro;
@@ -228,7 +224,6 @@ class CommonController extends Controller
         $meta['generaPago']     = TipoFinanciamiento::GENERAPAGO;
         $meta['tipoConcepto']   = FarmTipoConcepto::displaySelect();
         $meta['tipoComprobante']= TipoComprobante::whereIn('IdTipoComprobante',['2','4'])->displaySelect();
-        //$meta['tipoComprobante']= TipoComprobante::displaySelect();
 
         return response()->json($meta);
     }
@@ -239,8 +234,6 @@ class CommonController extends Controller
         return response()->json($meta);
     }
     private function getMetaFuenteFinanciamientoForm($request){
-        //$meta['tipoFinanciador']    = TipoFinanciador::displaySelect();
-        //$meta['tipoConcepto']       = FarmTipoConcepto::displaySelect();
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
         $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();
@@ -250,13 +243,9 @@ class CommonController extends Controller
     private function getMetaFuenteFinanciamientoList($request){
         $meta['tipoFinanciador']    = TipoFinanciador::displaySelect();
         $meta['tipoConcepto']       = FarmTipoConcepto::displaySelect();
-        /*$meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
-        $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
-        $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();*/
 
         return response()->json($meta);
     }
-
 
 
     private function buscarSubAreasTrabajo(Request $request)

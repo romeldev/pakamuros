@@ -2,6 +2,7 @@
 
 namespace Modules\ArchivoClinico\Models;
 
+use App\Models\Admision\FacturacionCuentaAtencion;
 use App\Models\Atencion;
 use App\Models\Especialidad;
 use App\Models\HistoriaClinica\MovimientoHistoriaClinica;
@@ -87,6 +88,12 @@ class CitaAsignada extends ModelBase
 
     public function lastMovimiento(){
         return $this->hasOne(MovimientoHistoriaClinica::class, 'IdPaciente', 'paciente_id')->latest('FechaMovimiento');
+    }
+    public function ultimoMovimiento(){
+        return $this->hasOne(MovimientoHistoria::class, 'IdPaciente', 'paciente_id')->latest('IdMovimiento');
+    }
+    public function facturacionCuentaAtencion(){
+        return $this->belongsTo(FacturacionCuentaAtencion::class,'atencion_id', 'IdCuentaAtencion');
     }
 
     //convert cita into citaAsignada

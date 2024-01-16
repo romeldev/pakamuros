@@ -12,8 +12,20 @@
                         <v-text-field label="Nombre" v-model="form.nombre" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="3">
+                    <v-col cols="12" md="2">
                         <v-text-field label="CONEXIÓN" v-model="form.conexion" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Shared" v-model="form.shared" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Driver" v-model="form.driver" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Port" v-model="form.port" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                 </template>
@@ -21,6 +33,9 @@
         </v-card-subtitle>
         <v-card-text>
             <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch :filters="form">
+                <template #index="{ index }">
+                    {{ index + 1 }}
+                </template>
                 <template #online_status="{ item }">
                     <v-chip :color="item.online ? 'success' : 'error'" label small>
                         {{ item.online_status }}
@@ -51,13 +66,20 @@ export default {
             status: null,
             nombre: null,
             conexion: null,
+            driver: null,
+            port: null,
+            shared: null,
         })
     }),
     created() {
         this.headers = [
+            { text: "N°", value: "index" },
             { text: "Id", value: "IdImpresora" },
             { text: "Nombre", value: "Nombre" },
             { text: "Conexion", value: "Conexion" },
+            { text: "Shared", value: "shared" },
+            { text: "Driver", value: "driver" },
+            { text: "Port", value: "port" },
             { text: "Estado", value: "online_status" },
             { text: "", value: "actions", width: "8rem" },
         ];
