@@ -71,6 +71,9 @@ class AtencionResource extends JsonResource
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
 
             'IdFua' => $this->Fua->IdFua,
+
+            'NumeroHistoria' => $this->Paciente->NumeroHistoria,
+            'NumeroArchivo' => $this->Paciente->NumeroArchivo,
         ];
     }
 }
