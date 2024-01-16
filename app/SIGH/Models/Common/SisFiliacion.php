@@ -284,8 +284,8 @@ class SisFiliacion extends ModelEXT {
         $sisFiliacion->Payload = $data;
 
 
-        // $sisFiliacion->FechaCaducidad = ((string) $data['FecCaducidad'])?
-        //     Carbon::createFromFormat('Ymd', $data['FecCaducidad'])->format('d-m-Y'): null;
+        $sisFiliacion->FechaCaducidad = ((string) $data['FecCaducidad'])?
+            Carbon::createFromFormat('Ymd', $data['FecCaducidad'])->format('d-m-Y'): null;
 
 
         $sisFiliacion->save();
