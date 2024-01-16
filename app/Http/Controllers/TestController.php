@@ -4,12 +4,20 @@ namespace App\Http\Controllers;
 use App\Services\ConsultaSis;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\RecetaServ;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 class TestController extends Controller
 {
     public function index(Request $request)
     {
+
+        $recetaServ = RecetaServ::find(110117);
+
+        dd($recetaServ->diagnosticos->toArray());
+
+
+
         $consultaSis = new ConsultaSis();
         dd($consultaSis->consultaDocumento(1, '72918104'));
         // dd($consultaSis->consultaContrato(160, '2', '72918104', null));
