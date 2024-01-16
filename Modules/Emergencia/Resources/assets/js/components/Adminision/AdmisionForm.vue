@@ -242,6 +242,7 @@
                                                         form.EstablecimientoOrigen = null
                                                         form.NroReferenciaOrigen = null
                                                     }"
+                                                    :disabled="form.IdOrigenAtencion!=21"
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdEstablecimientoOrigen -->
@@ -388,8 +389,6 @@ export default {
                 NroReferenciaOrigen: null,
                 IdEstablecimientoOrigen: null,
                 EstablecimientoOrigen: null,
-
-                NombreEstablecimientoOrigen: null, //delete
 
                 //control
                 IdEspecialidad: null,
@@ -582,7 +581,7 @@ export default {
             }
         },
 
-
+        // ok
         async handleSelectPaciente({item}) {
             // console.log('handleSelectPaciente', item)
             const validar = await this.verificarHospitalizado(item.IdPaciente)
@@ -644,6 +643,7 @@ export default {
 
             if(item.Paciente) {
                 this.form.Paciente = item.Paciente
+                this.form.IdPaciente = item.Paciente.IdPaciente
                 this.form.IdTipoEdad = item.Paciente.IdTipoEdad
                 this.form.Edad = item.Paciente.Edad
                 this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
@@ -759,7 +759,7 @@ export default {
             this.form.IdTipoReferenciaOrigen = null
             this.form.NroReferenciaOrigen = null
             this.form.IdEstablecimientoOrigen = null
-            this.form.NombreEstablecimientoOrigen = null
+            this.form.EstablecimientoOrigen = null
         },
 
         openForm({action='create', item=null, index=null}){
