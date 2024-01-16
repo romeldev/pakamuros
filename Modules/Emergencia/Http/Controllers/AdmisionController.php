@@ -11,12 +11,9 @@ use App\SIGH\Negocios\AtencionAdmin;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Emergencia\Http\Requests\AdmisionConsultaTriajeRequest;
 use Modules\Emergencia\Http\Requests\AdmisionRequest;
 use Modules\Emergencia\Http\Resources\AtencionFormResource;
 use Modules\Emergencia\Http\Resources\AtencionResource;
-use Modules\Emergencia\Http\Resources\TriajeShowResource;
-use Modules\Emergencia\Models\Triaje;
 
 class AdmisionController extends Controller
 {
@@ -46,12 +43,12 @@ class AdmisionController extends Controller
         ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query){
             return $query->where('IdCuentaAtencion', request()->BuscarTexto);
         })
-        ->when($request->BuscarPor=='NroDocumento' && $request->BuscarTexto, function($query){
+        ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query){
             return $query->whereHas('Paciente', function($query){
                 return $query->where('NroDocumento', request()->BuscarTexto);
             });
         })
-        ->when($request->BuscarPor=='NroHistoria' && $request->BuscarTexto, function($query){
+        ->when($request->BuscarPor=='NumeroArchivo' && $request->BuscarTexto, function($query){
             return $query->whereHas('Paciente', function($query){
                 return $query->where('NroHistoriaClinica', request()->BuscarTexto);
             });

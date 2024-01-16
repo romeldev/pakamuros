@@ -5,7 +5,7 @@
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn icon @click="closeForm()">
+                <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
@@ -106,7 +106,16 @@
                     <!-- DATOS PACIENTE -->
                     <v-col cols="12">
                         <v-card outlined>
-                            <v-card-subtitle>DATOS PACIENTE</v-card-subtitle>
+                            <v-card-subtitle class="d-flex">
+                                DATOS PACIENTE
+
+                                <v-spacer></v-spacer>
+                                <v-btn x-small class="info"
+                                    v-if="form.IdDocIdentidad==1 && form.IdPaciente"
+                                    @click="actulizaDatosReniec()"
+                                    :loading="updatingReniec"
+                                >Actulizar desde RENIEC</v-btn>
+                            </v-card-subtitle>
                             <v-card-text>
                                 <v-row>
                                     <v-col cols="12" sm="6">
@@ -245,9 +254,6 @@
                                                     disabled
                                                 ></v-select>
                                             </v-col>
-
-
-
                                         </v-row>
                                     </v-col>
                                     <v-col cols="12" sm="6">
@@ -507,9 +513,11 @@ export default {
 
             IdPacinete: null,
 
-            index: null,
             action: null,
             searching: false,
+
+
+            updatingReniec: false,
         }
     },
 
@@ -537,6 +545,50 @@ export default {
     },
 
     methods: {
+
+        async actulizaDatosReniec() {
+            try {
+                this.updatingReniec = true
+
+                const params = {
+                    IdTipoDocumento: this.form.IdDocIdentidad,
+                    NroDocumento: this.form.NroDocumento,
+                }
+
+                const {data} = await this.form.post('/common/search/consultaReniec', {params})
+
+                const persona = data.data
+
+                if(!persona) {
+                    this.$toast('warning', 'No se encontraron resultados')
+                    return
+                }
+
+                this.form.ApellidoPaterno = persona.ApellidoPaterno
+                this.form.ApellidoMaterno = persona.ApellidoMaterno
+                this.form.PrimerNombre = persona.PrimerNombre
+                this.form.SegundoNombre = persona.SegundoNombre
+                this.form.TercerNombre = persona.TercerNombre
+                this.form.IdTipoSexo = persona.IdTipoSexo
+                this.form.FechaNacimiento = persona.FechaNacimiento
+                this.form.DireccionDomicilio = persona.DireccionDomicilio
+                this.form.IdPaisDomicilio = persona.IdPaisDomicilio
+                this.form.PaisDomicilio = persona.PaisDomicilio
+                this.form.IdDistritoDomicilio = persona.IdDistritoDomicilio
+                this.form.DistritoDomicilio = persona.DistritoDomicilio
+                this.form.IdDistritoNacimiento = persona.IdDistritoNacimiento
+                this.form.DistritoNacimiento = persona.DistritoNacimiento
+                this.form.Imagen = persona.Imagen
+                this.form.Firma = persona.Firma
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrio un error al consultar los datos RENIC')
+            } finally {
+                this.updatingReniec = false
+            }
+        },
+
+
         async searchPaciente() {
             try {
                 this.searching = true
@@ -611,12 +663,11 @@ export default {
             }
         },
 
-        openForm({action='create', item=null, index=null, payload=null}){
+        open({action='create', item=null, payload=null}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
-            this.index = index
 
             !this.loadedMeta && this.getMeta()
 
@@ -649,7 +700,7 @@ export default {
             })
         },
 
-        closeForm(){
+        close(){
             this.form.clear()
             this.form.reset()
             this.dialog = false
@@ -696,15 +747,15 @@ export default {
                 // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Paciente Registrado!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Paciente Actualizado!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'Paciente Eliminado!')
-                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                    this.$emit('submited', {action: this.action, item: this.form.data() })
                 }
-                this.closeForm()
+                this.close()
             } catch (error) {
                 if(error.response && error.response.status == 422){
                     if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))

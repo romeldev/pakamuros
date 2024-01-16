@@ -1,6 +1,6 @@
 <template>
     <div>
-        <PacienteList ref="pacienteList" @click:crud="$refs.pacienteForm.openForm($event)" />
+        <PacienteList ref="pacienteList" @click:crud="$refs.pacienteForm.open($event)" />
         <PacienteForm ref="pacienteForm" @submited="$refs.pacienteList.updateItem($event)" />
     </div>
 </template>

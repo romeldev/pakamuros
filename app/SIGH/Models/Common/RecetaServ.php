@@ -23,6 +23,13 @@ class RecetaServ extends Receta {
         return $this->belongsToMany(CatalogoBienInsumo::class, 'RecetaDetalle', 'idReceta', 'idItem', 'idReceta', 'IdProducto');
     }
 
+
+    //tiene muchos diagnosticos a travez del detalle y que sean unicos
+    public function diagnosticos()
+    {
+        return $this->hasManyThrough(Diagnostico::class, RecetaDetalleServ::class, 'idReceta', 'idDiagnostico', 'idReceta', 'idDiagnostico')->distinct();
+    }
+
     public function saveData($request)
     {
         if(!$this->idReceta){

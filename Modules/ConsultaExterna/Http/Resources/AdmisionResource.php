@@ -5,6 +5,7 @@ namespace Modules\ConsultaExterna\Http\Resources;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Emergencia\Http\Resources\PacienteResource;
 
 class AdmisionResource extends JsonResource
 {
@@ -43,20 +44,14 @@ class AdmisionResource extends JsonResource
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
             'FechaReferencia' => $this->Cita->FechaReferencia,
             'NroExpediente' => $this->DatosAdicionales->NroExpediente,
+            'EstablecimientoOrigen' => $this->getEstablecimientoOrigen(),
 
             'IdProgramacion' => $this->Cita->IdProgramacion,
 
-            'Paciente' => [
-                'IdPaciente' => $this->Paciente->IdPaciente,
-                'NroDocumento' => $this->Paciente->NroDocumento,
-                'ApellidosNombres' => $this->Paciente->ApellidosNombres,
-                'FechaNacimiento' => $this->Paciente->FechaNacimiento,
-                'IdTipoSexo' => $this->Paciente->IdTipoSexo,
-            ],
+            'Paciente' => new PacienteResource($this->Paciente),
 
             'Filiacion' => $this->getFiliacion(),
 
-            'EstablecimientoOrigen' => $this->getEstablecimientoOrigen(),
 
             'EsCitaAdicional' => $this->Cita->EsCitaAdicional,
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
