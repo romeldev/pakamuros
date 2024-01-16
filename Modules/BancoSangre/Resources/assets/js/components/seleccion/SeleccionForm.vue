@@ -1,139 +1,137 @@
 <template>
-    <CResourceFormV2 :icon="icon" :title="title" :dialogWidth="dialogWidth" :loading="loading" :saving="saving"
-        :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit">
-        <template v-slot:titleappend>
-            <v-card elevation="0">
+    <v-dialog v-model="dialog" scrollable persistent :fullscreen="fullscreen" width="80rem">
+        <v-card>
+            <v-btn elevation="0" x-small @click="closeForm()" :disabled="form.busy" color="error" title="Cerrar" fab
+                absolute right>
+                <v-icon color="white">mdi-close</v-icon>
+            </v-btn>
+            <v-card-title>
+                <fieldset class="border-none">
+                    <legend class="full-width">
+                        <v-btn class="font-weight-bold font-custom control-label" small text readonly>
+                            <v-icon left> mdi-format-list-checkbox </v-icon>
+                            <strong> DATOS DE SELECCIÓN
+                            </strong>
+                        </v-btn>
+                    </legend>
+                    <v-row>
+                        <v-col cols="12" md="2">
+                            <v-text-field dense outlined type="date" label="Fecha" hide-details="auto"
+                                :max="form.fechaSolicitud" v-model="form.fechaSolicitud"
+                                :error-messages="form.errors.get('fechaSolicitud')" :readonly="readonly">
+                            </v-text-field>
+                        </v-col>
+                        <v-col cols="12" md="2">
+                            <v-text-field dense outlined type="time" v-model="form.horaSolicitud" label="Hora"
+                                hide-details="auto" :error-messages="form.errors.get('horaSolicitud')" :readonly="readonly">
+                            </v-text-field>
+                        </v-col>
+                        <v-col cols="12" md="2">
+                            <v-select v-model="form.tipodonante_id" :items="meta.tipos_donante" dense outlined
+                                label="Tipo Donante" hide-details="auto" :error="form.errors.has('tipodonante_id')"
+                                :error-messages="form.errors.get('tipodonante_id')" :readonly="readonly"  @change="clearPaciente()">
+                            </v-select>
+                        </v-col>
+                        <v-col cols="12" md="6" v-if="req_paciente">
+                            <v-text-field dense outlined hide-details="auto" v-model="form.pacienteGalenhos"
+                                label="Paciente" append-icon="mdi-account-search-outline" clearable
+                                clear-icon="mdi-close-circle" :readonly="readonly">
+                            </v-text-field>
+                        </v-col>
+                    </v-row>
+                </fieldset>
+            </v-card-title>
+            <v-card-title class="pt-1">
                 <v-tabs v-model="tab" dense next-icon="mdi-arrow-right-bold-box-outline"
                     prev-icon="mdi-arrow-left-bold-box-outline" show-arrows>
-                    <v-tab>DATOS PERSONALES</v-tab>
-                    <v-tab :disabled="disableExamenTab">PRUEBAS PRE-DONACIÓN</v-tab>
-                    <v-tab :disabled="disableExamenTab">EXAMEN FISICO</v-tab>
-                    <v-tab :disabled="disableProtSelTab">CUESTIONARIO</v-tab>
-                    <v-tab :disabled="disableProtSelTab">PRECALIFICACION</v-tab>
+                    <v-tab href="#tab-1">
+                        <v-icon left> mdi-card-account-details-outline </v-icon>
+                        DATOS PERSONALES
+                    </v-tab>
                 </v-tabs>
-            </v-card>
-        </template>
-        <template v-slot:body>
-            <FormItemPostulante :apiResource="`${apiUrl}/seleccion`" @submited="preSubmit" ref="frmItemPost" :item="item"
-                :action="action" v-show="tab == 0"></FormItemPostulante>
-            <FormItemExamenLab :apiResource="`${apiUrl}/examen-pre-donacion`" @submited="preSubmit" ref="frmItemExamPreDon"
-                v-show="tab == 1"></FormItemExamenLab>
-            <FormItemExamenFisico :apiResource="`${apiUrl}/examenfisico`" @submited="preSubmit" ref="frmItemExamFis"
-                v-show="tab == 2"></FormItemExamenFisico>
-            <FormItemCuestExam :apiResource="`${apiUrl}/cuestionario`" @submited="preSubmit" ref="frmItemCuestionario"
-                v-show="tab == 3"></FormItemCuestExam>
-            <FormItemPrecalificacion :apiResource="`${apiUrl}/precalificacion`" @submited="preSubmit" ref="frmItemPrecal"
-                v-show="tab == 4"></FormItemPrecalificacion>
-        </template>
-    </CResourceFormV2>
+            </v-card-title>
+            <v-card-text>
+                <v-tabs-items v-model="tab">
+                    <v-tab-item value="tab-1">
+                        <PostulanteForm />
+                    </v-tab-item>
+                </v-tabs-items>
+            </v-card-text>
+        </v-card>
+    </v-dialog>
 </template>
+
 <script>
-import FormItemPostulante from "./FormItemPostulante.vue";
-import FormItemExamenLab from './FormItemExamenLab.vue';
-import FormItemExamenFisico from "./FormItemExamenFisico.vue";
-import FormItemCuestExam from "./FormItemCuestExam.vue";
-import FormItemPrecalificacion from "./FormItemPrecalificacion.vue";
-import { mapActions } from "vuex";
+import PostulanteForm from "./form/PostulanteForm.vue";
 export default {
     props: {
-        apiUrl: { type: String, default: '/bancosangre/donacion/seleccion' }
+        fullscreen: { type: Boolean, default: false, },
+        readonly: { type: Boolean, default: false, },
     },
     components: {
-        FormItemPostulante,
-        FormItemExamenFisico,
-        FormItemCuestExam,
-        FormItemPrecalificacion,
-        FormItemExamenLab,
+        PostulanteForm
     },
     data: () => ({
-        icon: "mdi-clipboard-list",
         title: "SELECCIÓN DEL DONANTE",
+        icon: "mdi-clipboard-list",
+        tab: 'tab-1',
         dialog: false,
-        dialogWidth: "60rem",
-        metaService: "getMetaCRUDDonacion", //si es null no hace request
-        meta: [],
-        loading: false,
-        saving: false,
-        item: null,
         action: "create",
-        tab: 0,
-        references: [
-            "frmItemPost",
-            "frmItemExamPreDon",
-            "frmItemExamFis",
-            "frmItemCuestionario",
-            "frmItemPrecal",
-        ],
+        meta: [],
+        form: new Form({
+            fechaSolicitud: Moment().format("YYYY-MM-DD"),
+            horaSolicitud: Moment().format("HH:mm"),
+            tipodonante_id: null,
+            id_pacienteGalenhos: null,
+        })
     }),
     computed: {
-        disableExamenTab() {
-            return !this.item;
-        },
-        disableProtSelTab() {
-            let is_approved = false;
-            if (this.item) {
-                if (this.item.estadoexamenfisico_id == 2) {
-                    is_approved = true;
-                }
-            }
-            return this.action == "create" || !is_approved;
+        req_paciente() {
+            if (!(this.meta.tipos_donante && this.form.tipodonante_id)) return false;
+            return this.meta.tipos_donante.find((x) => x.value == this.form.tipodonante_id)?.req_paciente || false;
         },
     },
-    watch: {
-        tab(val, Old) {
-            this.$nextTick(() => {
-                const child = this.$refs[this.references[this.tab]];
-                child.openForm({ action: this.action, item: this.item });
-                if (child) {
-                }
-            });
-        },
+    created() {
+        this.geMeta();
     },
     methods: {
-        ...mapActions({
-            "SET_FORM": "bs/seleccion/FILL_DATA",
-        }),
-        print(val) {
-            console.log(val);
+        clearForm() {
+            this.form.reset();
+            this.form.clear();
+        },
+        clearPaciente(){
+            this.form.id_pacienteGalenhos = null;
         },
         closeForm() {
+            this.clearForm();
+            this.$emit("close");
             this.dialog = false;
-            this.item = null;
-            this.$refs.frmItemPost.cleanForm();
-            this.tab = 0;
         },
-        async openForm(action = 'create', data) {
-            this.dialog = true;
+        openForm(action = 'create', item = null) {
             this.action = action;
-            this.item = await this.find(data?.id);
-            if (data.tab) {
-                this.tab = data.tab;
-            }
-            await this.$nextTick();
-            this.$refs[this.references[this.tab]].openForm(data);
+            this.item = item;
+            this.dialog = true;
         },
-        async submit(data) {
-            this.saving = true;
-            let val = await this.$refs[this.references[this.tab]].submit();
-            this.saving = false;
-        },
-        preSubmit(data) {
-            this.item = data;
-            this.action = 'edit';
-            this.$emit("submited");
-        },
-        async find(id) {
-            if (!id) return;
+        async geMeta() {
+            if (this.meta.length > 0) return;
             try {
-                const { data } = await axios.get(`${this.apiUrl}/${id}`);
-                this.item = data;
-                return data;
+                this.busy = true;
+                let { FETCH } = providers;
+                let fallback = (error) => { this.toast2("error", error) }
+                let { data } = await FETCH['COMMON_V2']('/bancosangre/common', 'getMetaSeleccion', fallback);
+                this.meta = data;
+                this.loaded = true;
             } catch (error) {
-                this.$store.dispatch("SHOW_ERROR", error);
+                this.toast2("error", error)
+            } finally {
+                this.busy = false;
             }
+        },
+        submit() {
+
         }
-    },
-};
+    }
+}
 </script>
 
 <style></style>

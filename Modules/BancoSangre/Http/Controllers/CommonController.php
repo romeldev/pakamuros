@@ -52,7 +52,6 @@ class CommonController extends Controller
         $meta['estados_civil'] = TipoEstadoCivil::DisplaySelect();
         $meta['sexos'] = TipoSexo::DisplaySelect();
         $meta['ocupaciones'] = TipoOcupacion::DisplaySelect();
-        $meta['tipos_donante'] = TiposDonante::DisplaySelect();
         $meta['permanencias'] = Permanencia::DisplaySelect();
         $meta['paises'] = Pais::DisplaySelect();
         $meta['departamentos'] = Departamento::DisplaySelect();
@@ -133,5 +132,10 @@ class CommonController extends Controller
         }else{
             return response()->json('No se encontró el postulante',500);
         }
+    }
+
+    public function getMetaSeleccion(){
+        $meta['tipos_donante'] = TiposDonante::DisplaySelect();
+        return $meta;
     }
 }

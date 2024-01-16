@@ -24,13 +24,15 @@
                 <v-text-field dense outlined hide-details="auto" v-model="form.pacienteGalenhos" label="Paciente"
                     append-icon="mdi-account-search-outline" clearable clear-icon="mdi-close-circle" :readonly="readonly"
                     @click:append="$refs.don_mdl_pac.openModal()" @click:clear="limpiarPaciente"
-                    v-on:keyup.enter="$refs.don_mdl_pac.openModal()"></v-text-field>
+                    v-on:keyup.enter="$refs.don_mdl_pac.openModal()">
+                </v-text-field>
             </div>
             <div class="p-1 col-sm-6">
                 <div class="p-2 row">
                     <div class="p-1 col-sm-6">
                         <v-select dense outlined :items="meta.tipos_doc" hide-details="auto"
-                            v-model="postulante.IdDocIdentidad" label="Tip. Doc"></v-select>
+                            v-model="postulante.IdDocIdentidad" label="Tip. Doc">
+                        </v-select>
                     </div>
                     <div class="p-1 col-sm-6">
                         <v-text-field dense outlined v-model="postulante.NroDocumento" label="N° Documento" clearable
@@ -40,7 +42,8 @@
                                     postulante.IdDocIdentidad
                                 )
                                 " @click:clear="limpiarPostulante" :error="form.errors.has('postulante.NroDocumento')"
-                            :error-messages="form.errors.get('postulante.NroDocumento')"></v-text-field>
+                            :error-messages="form.errors.get('postulante.NroDocumento')">
+                        </v-text-field>
                     </div>
                     <div class="p-1 col-sm-6">
                         <v-text-field dense outlined v-model="postulante.ApellidoPaterno" label="Apellido Paterno" clearable
@@ -73,7 +76,8 @@
                     <div class="p-1 col-sm-3">
                         <v-text-field dense outlined v-model="form.edad_postulante_anos" label="Edad(Años)*"
                             hide-details="auto" :error="form.errors.has('edad_postulante_anos')"
-                            :error-messages="form.errors.get('edad_postulante_anos')" readonly></v-text-field>
+                            :error-messages="form.errors.get('edad_postulante_anos')" readonly>
+                        </v-text-field>
                     </div>
                     <div class="p-1 col-sm-5">
                         <v-select dense outlined v-model="postulante.IdEstadoCivil" :items="meta.estados_civil"
@@ -141,8 +145,8 @@
                         <v-autocomplete :items="meta.centrosPoblados" v-model="postulante.IdCentroPobladoDomicilio" dense
                             outlined label="Centro Poblado" hide-details="auto"
                             :error="form.errors.has('postulante.IdCentroPobladoDomicilio')"
-                            :error-messages="form.errors.get('postulante.IdCentroPobladoDomicilio')"
-                            :readonly="readonly"></v-autocomplete>
+                            :error-messages="form.errors.get('postulante.IdCentroPobladoDomicilio')" :readonly="readonly">
+                        </v-autocomplete>
                     </div>
                     <div class="p-1 col-sm-12">
                         <v-text-field v-model="postulante.DireccionDomicilio" dense outlined label="Dirección domicilio"
@@ -165,8 +169,8 @@
                                 </v-btn>
                             </template>
                         </v-data-table>
-                        <small class="error--text" v-if="form.errors.has('tables')"
-                            v-html="form.errors.get('tables')"></small>
+                        <small class="error--text" v-if="form.errors.has('tables')" v-html="form.errors.get('tables')">
+                        </small>
                     </div>
                 </div>
             </div>
