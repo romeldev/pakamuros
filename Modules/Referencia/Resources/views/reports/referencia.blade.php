@@ -264,14 +264,21 @@
 
                 <table>
                     <tr>
-                        <td>INDEX</td>
-                        <td>CODIGO</td>
+                        <td width="80">INDEX</td>
+                        <td width="80">CODIGO</td>
                         <td>DESCRIPCION</td>
-                        <td>TIPO</td>
+                        <td width="140">TIPO</td>
                     </tr>
 
 
-                    form
+                    @foreach ($atencion->AtencionDiagnosticos as $key => $dx)
+                        <tr>
+                            <td class="text-bold">DX {{$key+1 }}</td>
+                            <td>{{ $dx->Diagnostico->Codigo }}</td>
+                            <td>{{ $dx->Diagnostico->Descripcion }}</td>
+                            <td>Tipo: {{ $dx->SubClasificacionDx->Descripcion }}</td>
+                        </tr>
+                    @endforeach
                 </table>
             </td>
         </tr>
