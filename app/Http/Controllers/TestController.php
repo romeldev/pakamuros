@@ -2,6 +2,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\ConsultaSis;
+use App\Services\Reniec;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\RecetaServ;
@@ -11,6 +12,16 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+
+        $consultaRenic = Reniec::consulta($request->dni);
+
+        // dd($consultaRenic);
+
+        dd([
+            'nombres' => $consultaRenic['data']['nombres'],
+            'sexo' => $consultaRenic['data']['sexo'],
+            'estado_civil' => $consultaRenic['data']['estado_civil'],
+        ]);
 
         $recetaServ = RecetaServ::find(110117);
 

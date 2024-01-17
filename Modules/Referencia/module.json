@@ -1,0 +1,13 @@
+{
+    "name": "Referencia",
+    "alias": "referencia",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Referencia\\Providers\\ReferenciaServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
