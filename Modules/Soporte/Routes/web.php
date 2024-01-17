@@ -21,6 +21,8 @@ Route::group(['prefix' => 'soporte'], function () {
     Route::group(['prefix' => 'printers'], function () {
 
         Route::post('print', 'PrinterController@print');
+        Route::get('ticket-test', 'PrinterController@ticketTest');
+        Route::get('test/{printer}', 'PrinterController@test');
         Route::get('printers', 'PrinterController@printers');
         Route::get('connections', 'PrinterController@connections');
 

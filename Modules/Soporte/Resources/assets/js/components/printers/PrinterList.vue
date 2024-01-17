@@ -42,7 +42,14 @@
                     </v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial hiddeWatch @click="triggerEvent($event, item)" />
+                    <CDataActionsDial hiddeWatch @click="triggerEvent($event, item)">
+                        <template #body.preprend>
+                            <v-btn @click="test(item.IdImpresora)" :disabled="hiddeWatch && can('C')" fab x-small color="primary"
+                                title="IMPRESIÓN DE PRUEBA">
+                                <v-icon>mdi-printer-pos-play-outline</v-icon>
+                            </v-btn>
+                        </template>
+                    </CDataActionsDial>
                 </template>
             </CDataTable>
         </v-card-text>
@@ -88,7 +95,7 @@ export default {
         getData() {
             this.$refs.dataTable.getRecords();
         },
-        deleteItem(item){
+        async deleteItem(item) {
             this.$store.dispatch("SHOW_CONFIRM", {
                 title: "ELIMINAR IMPRESORA",
                 message: "Estas seguro de realizar esta accion?",
@@ -98,18 +105,29 @@ export default {
                 },
             });
         },
-        saveDeleteItem(item) {
-            axios.delete(this.apiResource + "/" + item.IdImpresora).then((response) => {
+        async saveDeleteItem(item) {
+            try {
+                await axios.delete(this.apiResource + "/" + item.IdImpresora);
                 this.getData();
-            });
+            } catch (error) {
+                this.$toast2("error", error);
+            }
         },
         triggerEvent(event, item) {
             if (event == 'delete') {
                 this.deleteItem(item);
-            }else{
-                this.$emit('click:crud',event, item);
+            } else {
+                this.$emit('click:crud', event, item);
             }
         },
+        async test(id) {
+            try {
+                await axios.get(this.apiResource + "/test/" + id);
+                this.$toast2("success", "Impresión de prueba realizada con exito");
+            } catch (error) {
+                this.$toast2("error", error);
+            }
+        }
     },
 };
 </script>
