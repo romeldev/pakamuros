@@ -16,7 +16,6 @@
         }
 
         .title {
-
             display: inline-block;
             font-size: 32px;
             font-weight: bold;
@@ -31,15 +30,27 @@
         }
 
 
-        table {
+        .table {
             width: 100%;
             border-collapse: collapse; /* Colapsar bordes para evitar espacios entre celdas */
         }
 
-        th, td {
-            border: 1px solid black; /* Establecer un borde de 1 píxel sólido negro en celdas y encabezados */
-            padding: 8px; /* Añadir relleno para mejorar la apariencia */
-            text-align: left; /* Alinear el texto a la izquierda */
+        .table th, .table td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        td.nb {
+            border: initial !important;
+            padding: initial !important;
+            text-align: initial !important;
+        }
+
+        .table-no-border th, .table-no-border td {
+            border: initial;
+            padding: initial;
+            text-align: initial;
         }
 
         .bg-grey {
@@ -77,32 +88,32 @@
         $examenFisico = $atencion->AtencionCe->ExamenFisico;
 
     @endphp
-    <table>
+    <table class="table">
         <tr>
-            <td width="6.8%">1</td>
-            <td width="4.2%">2</td>
-            <td>3</td>
-            <td>4</td>
-            <td>5</td>
-            <td>6</td>
-            <td>7</td>
-            <td>8</td>
-            <td>9</td>
-            <td>10</td>
-            <td>11</td>
-            <td>12</td>
-            <td>13</td>
-            <td>14</td>
-            <td>15</td>
-            <td>16</td>
-            <td>17</td>
+            <td class="nb" width="6.8%"></td>
+            <td class="nb" width="4.2%"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
         </tr>
         <tr>
-            <td colspan="4">
+            <td colspan="4" class="nb">
                 <img src="{{ url('img/logo-minsa.png') }}" alt="" width="100%">
             </td>
-            <td colspan="13" class="text-bold text-center">
-                <div class="title">
+            <td colspan="13" class="text-bold text-center nb">
+                <div class="title" style="margin-left: 200px">
                     {{-- HOJA DE REFERENCIA INSTITUCIONAL --}}
                     SOLICITUD DE REFERENCIA INSTITUCIONAL
                 </div>
@@ -262,21 +273,19 @@
             <td colspan="2" class="bg-yellow text-bold text-center">DIAGNÓSTICO</td>
             <td colspan="15">
 
-                <table>
-                    <tr>
+                <table width="100%" border="0" class="table-no-border">
+                    {{-- <tr>
                         <td width="80">INDEX</td>
                         <td width="80">CODIGO</td>
                         <td>DESCRIPCION</td>
                         <td width="140">TIPO</td>
-                    </tr>
-
-
+                    </tr> --}}
                     @foreach ($atencion->AtencionDiagnosticos as $key => $dx)
                         <tr>
-                            <td class="text-bold">DX {{$key+1 }}</td>
-                            <td>{{ $dx->Diagnostico->Codigo }}</td>
-                            <td>{{ $dx->Diagnostico->Descripcion }}</td>
-                            <td>Tipo: {{ $dx->SubClasificacionDx->Descripcion }}</td>
+                            <td width="80" class="text-bold">DX {{$key+1 }}</td>
+                            <td width="80">{{ $dx->Diagnostico->Codigo }}</td>
+                            <td >{{ $dx->Diagnostico->Descripcion }}</td>
+                            <td width="140">Tipo: {{ $dx->SubClasificacionDx->Descripcion }}</td>
                         </tr>
                     @endforeach
                 </table>
@@ -295,17 +304,23 @@
         </tr>
         <tr>
             <td colspan="3" class="bg-grey text-bold">MOTIVO DE REFERENCIA</td>
-            <td colspan="8">1.- NO CAPACIDAD RESOLUTIVA (POR EL NIVEL DEL EESS)</td>
+            <td colspan="8">
+                {{-- 1.- NO CAPACIDAD RESOLUTIVA (POR EL NIVEL DEL EESS) --}}
+            </td>
             <td colspan="6" class="bg-grey text-bold">NOTA/OBSERVACIONES</td>
         </tr>
         <tr>
             <td colspan="3" class="bg-grey text-bold">DETALLE DEL MOTIVO</td>
-            <td colspan="8">I/C ESPECIALISTA</td>
+            <td colspan="8">
+                {{-- I/C ESPECIALISTA --}}
+            </td>
             <td colspan="6"></td>
         </tr>
         <tr>
             <td colspan="3" class="bg-grey text-bold">ESPECIALIDAD DEL DESTINO</td>
-            <td colspan="14">CIRUGIA GENERAL</td>
+            <td colspan="14">
+                {{-- CIRUGIA GENERAL --}}
+            </td>
         </tr>
         <tr>
             <td colspan="1" class="bg-grey text-bold text-center">CONDICIÓN PACIENTE</td>
@@ -362,10 +377,10 @@
             <td colspan="3" class="bg-grey text-bold text-center">PERSONAL QUE RECIBE</td>
         </tr>
         <tr>
-            <td colspan="4">...</td>
-            <td colspan="5">...</td>
-            <td colspan="5">...</td>
-            <td colspan="3">...</td>
+            <td colspan="4">{{ $atencion->MedicoIngreso->Empleado->ApellidosNombres }}</td>
+            <td colspan="5">{{ $atencion->MedicoIngreso->Empleado->ApellidosNombres }}</td>
+            <td colspan="5"></td>
+            <td colspan="3"></td>
         </tr>
         <tr>
             <td colspan="4" class="bg-yellow text-bold text-center">PROFESIÓN</td>
@@ -374,10 +389,10 @@
             <td colspan="3" class="bg-yellow text-bold text-center">PROFESIÓN</td>
         </tr>
         <tr>
-            <td colspan="4">MÉDICO CIRUJANO GENERAL</td>
-            <td colspan="5">MÉDICO CIRUJANO GENERAL</td>
-            <td colspan="5">MÉDICO CIRUJANO GENERAL</td>
-            <td colspan="3">MÉDICO CIRUJANO GENERAL</td>
+            <td colspan="4"></td>
+            <td colspan="5"></td>
+            <td colspan="5"></td>
+            <td colspan="3">.</td>
         </tr>
         <tr>
             <td colspan="4" class="bg-yellow text-bold text-center">COLEGIO PROF.</td>
@@ -386,10 +401,10 @@
             <td colspan="3" class="bg-yellow text-bold text-center">COLEGIO PROF.</td>
         </tr>
         <tr>
-            <td colspan="4">COLEGIO MEDICO DEL PERÚ</td>
-            <td colspan="5">COLEGIO MEDICO DEL PERÚ</td>
-            <td colspan="5">COLEGIO MEDICO DEL PERÚ</td>
-            <td colspan="3">COLEGIO MEDICO DEL PERÚ</td>
+            <td colspan="4">{{ $atencion->MedicoIngreso->Colegiatura }}</td>
+            <td colspan="5">{{ $atencion->MedicoIngreso->Colegiatura }}</td>
+            <td colspan="5"></td>
+            <td colspan="3">.</td>
         </tr>
         <tr>
             <td colspan="4">FIRMA Y SELLO</td>
