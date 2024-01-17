@@ -114,12 +114,9 @@ class Reniec
 			['id' => '16', 'name' => 'depa_domi', 'descrip' => 'Departamento domicilio'],
 			['id' => '17', 'name' => 'prov_domi', 'descrip' => 'Provincia domicilio'],
 			['id' => '18', 'name' => 'dist_domi', 'descrip' => 'Distrito domicilio'],
+			
 			['id' => '19', 'name' => 'dato19', 'descrip' => null],
 			['id' => '20', 'name' => 'estado_civil', 'descrip' => 'Estado civil del ciudadano'],
-
-			// 20: estado civil
-			// 22: sexo
-			
 			['id' => '21', 'name' => 'dato21', 'descrip' => null],
 			['id' => '22', 'name' => 'sexo', 'descrip' => 'Sexo'],
 			
