@@ -21,7 +21,8 @@
         ESTA IMPRESIÓN ES DE PRUEBA, NO TIENE VALIDEZ LEGAL
     </div>
     <hr class="line">
-    <div class="text-italic text-right">Fecha Impresión: {{ now()->format('d/m/Y h:i A') }}</div>
+    <div class="text-italic text-center">Fecha Impresión: {{ now()->format('d/m/Y h:i A') }}</div>
+    <div class="text-center text-italic">{{ $user->FullName ?? '' }}</div>
 
     <br> <br>
 </body>

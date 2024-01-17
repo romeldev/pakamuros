@@ -5,6 +5,7 @@ namespace Modules\Soporte\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Services\TicketGenerator;
 use App\SIGH\Models\Maestra\Impresora;
+use App\User;
 use Illuminate\Http\Request;
 use Modules\Soporte\Http\Requests\SendPrintRequest;
 
@@ -168,7 +169,8 @@ class PrinterController extends Controller
 
     public function test(Impresora $printer)
     {
-        $url = url('soporte/printers/ticket-test');
+        $session = auth()->user()->session_id;
+        $url = url("soporte/printers/ticket-test?session=$session");
         $data = $printer->send([$url]);
         return response()->json($data);
     }
@@ -176,8 +178,8 @@ class PrinterController extends Controller
     public function ticketTest(Request $request)
     {
 
-
-        $view = view('soporte::tickets.test')->render();
+        $user = User::where('session_id',$request->session)->first();
+        $view = view('soporte::tickets.test', compact('user'))->render();
 
         if($request->format=='html'){
             return $view;
