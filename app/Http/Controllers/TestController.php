@@ -1,50 +1,30 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Models\Facturacion\Empleado;
-use App\Services\Reniec;
+use App\Services\ConsultaSis;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\Common\SisFiliacion;
+use App\SIGH\Models\Common\RecetaServ;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
-use Modules\Common\Models\Consultorio;
-use Modules\Common\Models\ServicioV;
-use Modules\Laboratorio\Models\Orden;
 class TestController extends Controller
 {
     public function index(Request $request)
     {
 
+        $recetaServ = RecetaServ::find(110117);
 
-        // $filiacion = SisFiliacion::selectRaw("
-        //     *,
-        //     CASE
-        //             WHEN LEN(CodigoEstablAdscripcion) >= 5 THEN RIGHT(CodigoEstablAdscripcion, 5)
-        //             ELSE RIGHT('00000' + CodigoEstablAdscripcion, 5)
-        //     END AS CodigoEstab"
-        // )
-        // ->first();
-        // dd($filiacion);
+        dd($recetaServ->diagnosticos->toArray());
 
-        $filiacion = SisFiliacion::with('estab')->limit(10)->get();
-        dd($filiacion->toArray());
 
-        $atencion = Atencion::find(647676);
 
-        $filiacion = $atencion->DatosAdicionales->SisFiliacion;
+        $consultaSis = new ConsultaSis();
+        dd($consultaSis->consultaDocumento(1, '72918104'));
+        // dd($consultaSis->consultaContrato(160, '2', '72918104', null));
+        // dd($consultaSis->consultaContrato(160, 'E', '10468932', null));
 
-        dd($filiacion->toArray(), $filiacion->establecimientoAdscrito, $filiacion->estab);
-       
 
-        // $IdPaciente = 554; // 6 atenciones
-        // $IdPaciente = 757; // 7 atenciones
-        // $atenciones = Atencion::with('ServicioIngreso')
-        //     ->whereYear('FechaIngreso', 2024)
-        //     ->orderBy('FechaIngreso', 'desc')
-        //     ->where('IdPaciente', $IdPaciente)->get();
-        // dd($atenciones->pluck('ServicioIngreso.Nombre', 'IdAtencion'));
+
 
 
         // $condEstab = Paciente::calCondEstab('13394', null, null); // => R

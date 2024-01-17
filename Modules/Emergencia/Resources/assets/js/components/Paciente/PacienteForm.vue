@@ -527,7 +527,7 @@ export default {
                 }
 
                 const {data} = await this.form.get('/emergencia/pacientes/buscar/reniec-local', {params})
-                console.log(data)
+                console.log('res paciente', data)
 
                 if(!data.status) {
                     this.$toast('warning', 'No se encontraron resultados')
@@ -540,6 +540,7 @@ export default {
                 }
 
                 // setear formulario con los datos de reniec
+
 
                 const persona = data.data
                 let nombres = persona.Nombres.split(" ");
@@ -556,9 +557,9 @@ export default {
 
                 this.form.ApellidoPaterno = persona.ApellidoPaterno
                 this.form.ApellidoMaterno = persona.ApellidoMaterno
-                this.form.PrimerNombre = PrimerNombre
-                this.form.SegundoNombre = SegundoNombre
-                this.form.TercerNombre = TercerNombre
+                this.form.PrimerNombre = persona.PrimerNombre
+                this.form.SegundoNombre = persona.SegundoNombre
+                this.form.TercerNombre = persona.TercerNombre
                 this.form.IdTipoSexo = persona.IdTipoSexo
                 this.form.FechaNacimiento = persona.FechaNacimiento
                 this.form.DireccionDomicilio = persona.DireccionDomicilio

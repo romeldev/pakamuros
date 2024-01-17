@@ -13,11 +13,6 @@ class SisFiliacion extends ModelEXT {
 
     protected $primaryKey = 'idSiasis';
 
-    // protected $dateFormat = 'Y-m-d H:i';
-    // protected $dateFormat = 'd-m-Y'; //pro
-    // protected $dateFormat = 'Y-m-d'; //dev
-
-
     const DOCUMENTO_TIPO_DNI = 1;
     const DOCUMENTO_TIPO_CE = 3;
 
@@ -49,6 +44,10 @@ class SisFiliacion extends ModelEXT {
         'MotivoBaja',
         'FbajaOK',
         'canal',
+        'Payload',
+
+        // (new)
+        'FechaCaducidad',
     ];
 
     protected $casts = [
@@ -56,6 +55,8 @@ class SisFiliacion extends ModelEXT {
         'Fnacimiento' => 'date',
         'Genero' => 'integer',
         'DocumentoTipo' => 'integer',
+        'Payload' => 'array',
+        'FechaCaducidad' => 'date',
     ];
 
     protected $appends = [
@@ -117,7 +118,7 @@ class SisFiliacion extends ModelEXT {
 
     public function getCodigoEstabAttribute()
     {
-        return (strlen($this->CodigoEstablAdscripcion) >= 5) 
+        return (strlen($this->CodigoEstablAdscripcion) >= 5)
             ? substr($this->CodigoEstablAdscripcion, -5)
             : str_pad($this->CodigoEstablAdscripcion, 5, '0', STR_PAD_LEFT);
     }
@@ -248,8 +249,6 @@ class SisFiliacion extends ModelEXT {
 
     public static function registraActualiza($data): SisFiliacion
     {
-        // dd( $data );
-
         $nombres = explode(' ', $data['Nombres']);
         $Pnombre = $nombres[0];
         unset($nombres['0']);
@@ -282,6 +281,13 @@ class SisFiliacion extends ModelEXT {
         $sisFiliacion->MotivoBaja = null; // always
         $sisFiliacion->FbajaOK = null; // always
         $sisFiliacion->canal = null; // always
+        $sisFiliacion->Payload = $data;
+
+
+        $sisFiliacion->FechaCaducidad = ((string) $data['FecCaducidad'])?
+            Carbon::createFromFormat('Ymd', $data['FecCaducidad'])->format('d-m-Y'): null;
+
+
         $sisFiliacion->save();
         // $sisFiliacion->refresh();
         return $sisFiliacion;

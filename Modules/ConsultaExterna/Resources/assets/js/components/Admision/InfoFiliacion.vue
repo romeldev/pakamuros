@@ -5,6 +5,7 @@
             Codigo: {{ info.CodigoAsegurado }}<br>
             Estab: {{ `${info.CodigoEstab} - ${info.DescripcionEstab}` }}<br>
             Ubicacion: {{ info.UbicacionEstab }}<br>
+            F.Caducidad: {{ info.FechaCaducidad? this.$moment(info.FechaCaducidad).format('DD/MM/YYYY'): '' }}<br>
         </v-card-text>
     </v-card>
 </template>

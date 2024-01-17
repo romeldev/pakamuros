@@ -9,6 +9,7 @@ use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Maestra\OrigenAtencion;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\Hospitalizacion\Entities\AtencionEstanciaHospitalaria;
 
 class Atencion extends Model
@@ -23,6 +24,7 @@ class Atencion extends Model
         'IdServicioIngreso' => 'integer',
         'IdMedicoIngreso' => 'integer',
         'idFuenteFinanciamiento' => 'integer',
+        'IdFormaPago' => 'integer',
         'IdPaciente' => 'integer',
         'IdCuentaAtencion' => 'integer',
     ];
@@ -61,6 +63,10 @@ class Atencion extends Model
     public function fuenteFinanciamiento()
     {
         return $this->belongsTo(FuenteFinanciamiento::class, 'IdFuenteFinanciamiento', 'IdFuenteFinanciamiento');
+    }
+    public function formaPago()
+    {
+        return $this->belongsTo(TipoFinanciamiento::class, 'IdFormaPago', 'IdTipoFinanciamiento');
     }
 
     public function fuenteFinanciamiento_sgh()
@@ -149,5 +155,10 @@ class Atencion extends Model
     public function getEstadoCuentaTextAttribute()
     {
         return needle($this->facturacionCuentasAtencion->estadosCuenta)->Descripcion;
+    }
+
+    public function servicioIngreso() //all
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicioIngreso', 'IdServicio');
     }
 }

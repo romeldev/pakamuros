@@ -56,7 +56,10 @@ class ConsultaFiliacionSisResource extends JsonResource
             'Establecimiento' => $this->establecimiento->Nombre,
             // 'DistritoDomicilio' => $this->distritoDomicilio->Nombre,
             // 'ProvinciaDomicilio' => $this->distritoDomicilio->provincia->Nombre,
-            // 'DepartamentoDomicilio' => $this->distritoDomicilio->provincia->departamento->Nombre,
+
+            'IdSiaSis' => $this->idSiasis,
+            'FechaCaducidad' => $this->FechaCaducidad? $this->FechaCaducidad->format('Y-m-d') : null,
+
         ];
     }
 }

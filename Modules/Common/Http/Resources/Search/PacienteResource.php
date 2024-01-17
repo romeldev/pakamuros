@@ -16,13 +16,25 @@ class PacienteResource extends JsonResource
     {
         return [
             'IdPaciente' => $this->IdPaciente,
-            'IdDocIdentidad' => $this->IdDocIdentidad,
-            'NroDocumento' => $this->NroDocumento,
-            'ApellidosNombres' => $this->ApellidosNombres,
             'FechaNacimiento' => $this->FechaNacimiento,
+            'NroDocumento' => $this->NroDocumento,
+            'NroHistoriaClinica' => $this->NroHistoriaClinica,
+            'ApellidosNombres' => $this->ApellidosNombres,
+            'IdDocIdentidad' => $this->IdDocIdentidad,
+            'IdTipoNumeracion' => $this->IdTipoNumeracion,
             'IdTipoSexo' => $this->IdTipoSexo,
+            
+            // RELACIONES
+            'DescripcionTipoNumeracion' => $this->TipoNumeracion->Descripcion,
+            'DocIdentidad' => $this->DocIdentidad->Descripcion,
+            'TipoSexo' => $this->Sexo->Descripcion,
+
             'IdTipoEdad' => $this->IdTipoEdad,
             'Edad' => $this->Edad,
+
+            'NumeroHistoria' => $this->NumeroHistoria,
+            'NumeroArchivo' => $this->NumeroArchivo,
+            'Imagen' => $this->Imagen,
         ];
     }
 }

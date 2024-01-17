@@ -79,7 +79,18 @@ class AdmisionRequest extends FormRequest
             }
         }
 
+        if($this->IdTipoFinanciamiento==TipoFinanciamiento::SIS && $this['Filiacion.FechaCaducidad']) {
+            $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:FechaIngreso';
+        }
+
         return $rules;
+    }
+
+    public function messages()
+    {
+        return [
+            'Filiacion.FechaCaducidad.after_or_equal' => 'La fecha de caducidad debe ser mayor o igual a la fecha de ingreso',
+        ];
     }
 
     public function withValidator($validator)

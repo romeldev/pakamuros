@@ -5,6 +5,7 @@ namespace Modules\ConsultaExterna\Http\Resources;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Emergencia\Http\Resources\PacienteResource;
 
 class AdmisionResource extends JsonResource
 {
@@ -43,20 +44,14 @@ class AdmisionResource extends JsonResource
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
             'FechaReferencia' => $this->Cita->FechaReferencia,
             'NroExpediente' => $this->DatosAdicionales->NroExpediente,
+            'EstablecimientoOrigen' => $this->getEstablecimientoOrigen(),
 
             'IdProgramacion' => $this->Cita->IdProgramacion,
 
-            'Paciente' => [
-                'IdPaciente' => $this->Paciente->IdPaciente,
-                'NroDocumento' => $this->Paciente->NroDocumento,
-                'ApellidosNombres' => $this->Paciente->ApellidosNombres,
-                'FechaNacimiento' => $this->Paciente->FechaNacimiento,
-                'IdTipoSexo' => $this->Paciente->IdTipoSexo,
-            ],
+            'Paciente' => new PacienteResource($this->Paciente),
 
             'Filiacion' => $this->getFiliacion(),
 
-            'EstablecimientoOrigen' => $this->getEstablecimientoOrigen(),
 
             'EsCitaAdicional' => $this->Cita->EsCitaAdicional,
             'IdEstadoCuenta' => $this->Cuenta->IdEstado,
@@ -89,14 +84,18 @@ class AdmisionResource extends JsonResource
             'CodigoEstab' => null,
             'UbicacionEstab' => null,
             'DescripcionEstab' => null,
+            'Estado' => null,
+            'FechaCaducidad' => null,
+            'DescripcionEstab' => null,
         ];
         if($this->DatosAdicionales->IdSiaSis){
             $filiacion = [
                 'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
                 'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
                 'CodigoEstab' => $this->DatosAdicionales->SisFiliacion->CodigoEstab,
-                'UbicacionEstab' => $this->DatosAdicionales->SisFiliacion->EstablecimientoAdscrito->DescripcionUbigeo,
-                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->EstablecimientoAdscrito->Nombre, 
+                'Estado' => $this->DatosAdicionales->SisFiliacion->Estado,
+                'FechaCaducidad' => $this->DatosAdicionales->SisFiliacion->FechaCaducidad,
+                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->Establecimiento->Nombre,
             ];
         }
 

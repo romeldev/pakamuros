@@ -58,9 +58,9 @@
                 'TipoP' => $dx->SubClasificacionDx->Codigo=='P'? 'X': '',
                 'TipoD' => $dx->SubClasificacionDx->Codigo=='D'? 'X': '',
                 'TipoR' => $dx->SubClasificacionDx->Codigo=='R'? 'X': '',
-                'Lab1' => '1',
-                'Lab2' => '2',
-                'Lab3' => '3',
+                'Lab1' => '',
+                'Lab2' => '',
+                'Lab3' => '',
                 'Codigo' => $dx->Diagnostico->Codigo,
             ];
             $detalles->push($item);

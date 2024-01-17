@@ -5,8 +5,8 @@
                 @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-0"
                 :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true" :sort-by="sortBy"
                 :sort-desc="sortDesc">
-                <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item }">
-                    <slot :name="head.value" :item="item">{{ item[head.value] }}</slot>
+                <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item, index }">
+                    <slot :name="head.value" :item="item" :index="index">{{ item[head.value] }}</slot>
                 </template>
             </v-data-table>
         </v-col>

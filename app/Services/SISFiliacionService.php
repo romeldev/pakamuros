@@ -27,10 +27,6 @@ class SISFiliacionService {
         $PASS = Parametro::findKey('CONSULTA_SIS.CLAVE');
         $DNI = Parametro::findKey('CONSULTA_SIS.DNI');
 
-        // $USER = config('sis.user');
-        // $PASS = config('sis.pass');
-        // $DNI = config('sis.dni');
-
         $autorization = $this->getAutorization($USER, $PASS);
 
         $data = $this->getData($autorization, $DNI, $opcion, $params);

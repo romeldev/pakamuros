@@ -131,6 +131,11 @@
                     {{ item.FechaCreacion | moment('DD/MM/YYYY H:mm')}}
                 </template>
 
+                <template v-slot:[`item.IdTriaje`]="{ item }" >
+                    <v-chip small outlined label color="info" title="copiar" @click="copyTriaje(item)">{{ item.IdTriaje }}</v-chip>
+                </template>
+
+
                 <template v-slot:[`item.TriajeServicio`]="{ item }" >
 
                     <span v-if="item.TriajeTipoAtencion==3"
@@ -325,6 +330,28 @@ export default {
     },
 
     methods: {
+        copyTriaje(data) {
+            const textToCopy = data.IdTriaje;
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            document.body.appendChild(textarea);
+
+            // Selecciona el texto en el área de texto recién creado
+            textarea.select();
+            textarea.setSelectionRange(0, textarea.value.length);
+
+            // Intenta copiar el texto al portapapeles
+            try {
+                document.execCommand('copy');
+                this.$toast('info', `Texto copiado al portapapeles: ${textToCopy}`);
+            } catch (err) {
+                this.$toast('error', 'Error al copiar al portapapeles:', err);
+            }
+
+            // Elimina el área de texto temporal del DOM
+            document.body.removeChild(textarea);
+        },
+
         startSocket() {
             Echo.private('auth').listen('.emergencia-nueva-admision', (e) => {
                 const data = e.payload

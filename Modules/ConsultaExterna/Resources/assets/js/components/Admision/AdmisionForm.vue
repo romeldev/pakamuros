@@ -18,40 +18,13 @@
                 <v-row>
                     <!-- PACIENTE -->
                     <v-col cols="12">
-                        <v-card outlined>
-                            <v-card-subtitle class="d-flex py-2">
-                                <b>PACIENTE</b>
-                                <v-btn  x-small class="ml-3" color="blue" rounded outlined
-                                    @click="$refs.BuscarPaciente.open()"
-                                    v-if="!loading"
-                                >
-                                    <v-icon small left>mdi-magnify</v-icon>Buscar
-                                </v-btn>
-                                <v-spacer></v-spacer>
-                            </v-card-subtitle>
-                            <v-card-text v-if="form.Paciente.IdPaciente">
-                                <v-icon v-if="form.Paciente.IdTipoSexo==1" color="blue darken-4">mdi-human-male</v-icon> 
-                                <v-icon v-if="form.Paciente.IdTipoSexo==2" color="pink darken-1">mdi-human-female</v-icon>
-                                <span>{{ form.Paciente.ApellidosNombres }}</span>
-                                <span> | Doc: {{ form.Paciente.NroDocumento }}</span>
-                                <span> | Historia: {{ form.Paciente.NroDocumento }}</span>
-
-
-                                <v-btn small icon class="ml-1" color="green"
-                                    @click="$refs.PacienteForm.openForm({ action: 'edit', item: form.Paciente })"
-                                    title="Editar paciente"
-                                >
-                                    <v-icon small>mdi-pencil</v-icon>
-                                </v-btn>
-                                <v-btn small icon class="ml-1" color="error"
-                                    @click="removePaciente()"
-                                    title="Quitar paciente"
-                                >
-                                    <v-icon small>mdi-delete</v-icon>
-                                </v-btn>
-                            </v-card-text>
-                        </v-card>
-
+                        <InfoPaciente
+                            ref="InfoPaciente"
+                            :loading="loading"
+                            :Paciente="form.Paciente"
+                            @change="setPaciente($event)"
+                            @remove="removePaciente()"
+                        />
                         <error-message class="ml-2" :message="this.form.errors.get('Paciente.IdPaciente')"></error-message>
                     </v-col>
                     <!-- CITA -->
@@ -241,21 +214,13 @@
                                                     :error-messages="form.errors.get('IdTipoFinanciamiento')"
                                                 ></v-select>
                                             </v-col>
-                                            <!-- Filiacion.IdSiaSis -->
-                                            <!-- <v-col cols="12">
-                                                <v-text-field dense outlined
-                                                    :label="`Afiliacion ${form.Filiacion.IdSiaSis|| ''}`"
-                                                    v-model="form.Filiacion.CodigoAsegurado"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('Filiacion.IdSiaSis')"
-                                                    :error-messages="form.errors.get('Filiacion.IdSiaSis')"
-                                                    disabled
-                                                ></v-text-field>
-                                            </v-col> -->
-
-                                            
                                             <v-col cols="12" v-if="form.IdFuenteFinanciamiento===3">
                                                 <InfoFiliacion :info="form.Filiacion" />
+
+                                                <span class="text-caption red--text pl-3"
+                                                    v-if="form.errors.has('Filiacion.FechaCaducidad')"
+                                                    v-html="form.errors.get('Filiacion.FechaCaducidad')"
+                                                ></span>
                                             </v-col>
 
                                             <!-- IdCuenta -->
@@ -431,15 +396,6 @@
             </v-card-actions>
         </v-card>
 
-        <PacienteForm ref="PacienteForm"
-            @onSelect="setPaciente($event)"
-        />
-
-        <BuscarPaciente ref="BuscarPaciente"
-            @click:select="setPaciente($event)"
-            @click:new="$refs.PacienteForm.openForm({action: 'create'})"
-        />
-
         <PrintTicket ref="PrintTicket"/>
         <FuaForm ref="FuaForm"  @submited="handleFuaForm"/>
 
@@ -451,18 +407,15 @@
 
 <script>
 import { mapState } from 'vuex';
-// import PacienteForm from '@moduleEmer/components/Paciente/PacienteForm.vue'
-import PacienteForm from '@moduleArchivo/components/Paciente/PacienteForm.vue'
-import BuscarPaciente from './BuscarPaciente.vue'
-import ErrorMessage from '../../../../../../../resources/js/components/common/ErrorMessage.vue'
+import InfoPaciente from './InfoPaciente.vue';   
+import ErrorMessage from '@/components/common/ErrorMessage.vue'
 import InfoFiliacion from './InfoFiliacion.vue'
 import PrintTicket from './PrintTicket.vue'
 import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
 
 export default {
     components: {
-        BuscarPaciente,
-        PacienteForm,
+        InfoPaciente,
         ErrorMessage,
         InfoFiliacion,
         PrintTicket,
@@ -508,10 +461,16 @@ export default {
 
                 Paciente: {
                     IdPaciente: null,
+                    DocIdentidad: null,
+                    IdDocIdentidad: null,
                     NroDocumento: null,
                     ApellidosNombres: null,
                     FechaNacimiento: null,
                     IdTipoSexo: null,
+                    TipoSexo: null,
+                    NumeroHistoria: null,
+                    NumeroArchivo: null,
+                    Imagen: null,
                 },
 
                 Filiacion: {
@@ -520,6 +479,8 @@ export default {
                     CodigoEstab: null,
                     UbicacionEstab: null,
                     DescripcionEstab: null,
+                    Estado: null,
+                    FechaCaducidad: null,
                 },
 
                 EstablecimientoOrigen: null,
@@ -634,23 +595,30 @@ export default {
 
         setPaciente(data) {
             const beforeIdPaciente = this.form.Paciente.IdPaciente
+
             this.form.Paciente.IdPaciente = data.IdPaciente
+            this.form.Paciente.DocIdentidad = data.DocIdentidad
+            this.form.Paciente.IdDocIdentidad = data.IdDocIdentidad
             this.form.Paciente.NroDocumento = data.NroDocumento
             this.form.Paciente.ApellidosNombres = data.ApellidosNombres
             this.form.Paciente.FechaNacimiento = data.FechaNacimiento
             this.form.Paciente.IdTipoSexo = data.IdTipoSexo
+            this.form.Paciente.TipoSexo = data.TipoSexo
+            this.form.Paciente.NumeroHistoria = data.NumeroHistoria
+            this.form.Paciente.NumeroArchivo = data.NumeroArchivo
+            this.form.Paciente.Imagen = data.Imagen
 
             this.form.IdTipoEdad = data.IdTipoEdad
             this.form.Edad = data.Edad
-
             // TODO: consultar si tiene sis
-
             if(beforeIdPaciente!=data.IdPaciente){
                 this.form.Filiacion.IdSiaSis = null
                 this.form.Filiacion.CodigoAsegurado = null
                 this.form.Filiacion.CodigoEstab = null
                 this.form.Filiacion.UbicacionEstab = null
                 this.form.Filiacion.DescripcionEstab = null
+                this.form.Filiacion.Estado = null
+                this.form.Filiacion.FechaCaducidad = null
 
                 this.form.IdFuenteFinanciamiento = null
                 this.form.IdTipoFinanciamiento = null
@@ -664,6 +632,12 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
+
+            if(action=='create') {
+                this.$nextTick(() => {
+                    this.$refs.InfoPaciente.openBuscarPaciente()
+                })
+            }
 
             if(!this.loadedMeta) await this.getMeta()
             if(action==='create') {
@@ -735,7 +709,6 @@ export default {
         },
 
         handleConsultaFiliacion({filiacion}) {
-
             if(filiacion!==null) {
                 this.$refs.ConsultaFiliacion.closeForm()
                 this.form.Filiacion.IdSiaSis = filiacion.idSiasis
@@ -743,6 +716,8 @@ export default {
                 this.form.Filiacion.CodigoEstab = filiacion.CodigoEstablAdscripcion
                 this.form.Filiacion.UbicacionEstab = filiacion.DescEESSUbigeo
                 this.form.Filiacion.DescripcionEstab = filiacion.Establecimiento
+                this.form.Filiacion.Estado = filiacion.Estado
+                this.form.Filiacion.FechaCaducidad = filiacion.FechaCaducidad
 
                 // configurar financiamiento en sis
                 this.form.IdFuenteFinanciamiento = 3

@@ -14,7 +14,6 @@ class MovimientoHCRequest extends FormRequest
     public function rules()
     {
         return [
-            //
         ];
     }
 

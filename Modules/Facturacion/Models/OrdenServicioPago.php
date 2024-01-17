@@ -39,4 +39,9 @@ class OrdenServicioPago extends ModelSIGH {
     public function OrdenServicio(){
         return $this->belongsTo(OrdenServicio::class, 'idOrden', 'idOrden');
     }
+
+    public function estadoFacturacion()
+    {
+        return $this->belongsTo(EstadoFacturacion::class, 'IdEstadoFacturacion', 'IdEstadoFacturacion')->withDefault();
+    }
 }
