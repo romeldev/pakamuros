@@ -118,7 +118,7 @@ class SisFiliacion extends ModelEXT {
 
     public function getCodigoEstabAttribute()
     {
-        return (strlen($this->CodigoEstablAdscripcion) >= 5) 
+        return (strlen($this->CodigoEstablAdscripcion) >= 5)
             ? substr($this->CodigoEstablAdscripcion, -5)
             : str_pad($this->CodigoEstablAdscripcion, 5, '0', STR_PAD_LEFT);
     }
