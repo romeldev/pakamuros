@@ -126,4 +126,38 @@ class Orden extends ModelBase
             event(new OrdenEvent($this->IdOrdenLaboratorio, "Completo", auth()->id()));
         }
     }
+
+    public function despacharReceta(){
+        if ($this->TipoReferencia != 'N° Orden') return;
+        $receta = \App\SIGH\Models\Common\RecetaServ::find($this->CodigoReferencia);
+        $receta->idEstado = 2;
+        $receta->save();
+
+        $recetaDetalle = $receta->detalles;
+        $this->load('examenes.servicioByCodigoSis');
+        foreach ($this->examenes as $key => $examen) {
+            if (!$examen->servicioByCodigoSis) continue;
+            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function($detalle) use($examen){
+                $detalle->idEstado = 2;
+                $detalle->save();
+            });
+        }
+    }
+
+    public function revertirReceta(){
+        if ($this->TipoReferencia != 'N° Orden') return;
+        $receta = \App\SIGH\Models\Common\RecetaServ::find($this->CodigoReferencia);
+        $receta->idEstado = 1;
+        $receta->save();
+
+        $recetaDetalle = $receta->detalles;
+        $this->load('examenes.servicioByCodigoSis');
+        foreach ($this->examenes as $key => $examen) {
+            if (!$examen->servicioByCodigoSis) continue;
+            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function($detalle) use($examen){
+                $detalle->idEstado = 1;
+                $detalle->save();
+            });
+        }
+    }
 }
