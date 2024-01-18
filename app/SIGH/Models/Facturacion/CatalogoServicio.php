@@ -9,7 +9,7 @@ use Modules\Facturacion\Models\TipoFinanciamiento;
 
 class CatalogoServicio extends ModelSIGH {
 
-    protected $table = 'FactCatalogoServicios';
+    protected $table = 'SIGH.dbo.FactCatalogoServicios';
 
     protected $primaryKey = 'IdProducto';
 
@@ -337,7 +337,7 @@ class CatalogoServicio extends ModelSIGH {
         $this->save();
 
         $this->savePrecios($request->Precios);
-        
+
         $this->savePuntos($request->Puntos);
         // dd('catalogoServicio', $this->load(['Precios', 'Puntos'])->toArray());
         return $this;

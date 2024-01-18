@@ -13,8 +13,8 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Modules\Laboratorio\Http\Resources\OrdenListResources;
-use Modules\Laboratorio\Models\Orden;
+use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
+use Modules\Laboratorio\Models\v1\Orden;
 
 class AudDelOrdenLabJob implements ShouldQueue
 {
@@ -44,12 +44,8 @@ class AudDelOrdenLabJob implements ShouldQueue
     {
         $id = $this->orden_id;
         $ordenTmp = Orden::find($id);
+        $ordenTmp->revertirReceta();
 
-        if ($ordenTmp->TipoReferencia == 'N° Orden') {
-            $receta = \App\SIGH\Models\Common\RecetaServ::find($ordenTmp->CodigoReferencia);
-            $receta->idEstado = 1;
-            $receta->save();
-        }
         $ordenTmp = OrdenListResources::make($ordenTmp)->resolve();
         $sinAgrupar = Examen::where('IdOrdenLaboratorio', $id)->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
             $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
