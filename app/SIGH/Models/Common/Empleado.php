@@ -56,6 +56,19 @@ class Empleado extends ModelSIGH {
         });
     }
 
+    public function scopeDisplaySelectHc($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEmpleado,
+                'text'  => $item->ApellidosNombres,
+                'ApellidoPaterno' => $item->ApellidoPaterno,
+                'ApellidoMaterno' => $item->ApellidoMaterno,
+                'Nombres'         => $item->Nombres
+            ];
+        });
+    }
+
     public function getApellidosNombresAttribute()
     {
         return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->Nombres]));

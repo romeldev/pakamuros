@@ -173,12 +173,15 @@ export default {
 
         updateItem({action, item}){
         if(action=='edit'){
-            this.getData()
-            //const index = this.items.find(x => x.IdMovimiento==item.IdMovimiento)
-            //console.log('eee::'+index);
-            //this.items.splice(index, 1, item)                                
+            const data = this.items.find(x => x.IdMovimiento==item.IdMovimiento)
+            const index = this.items.findIndex(x => x.IdMovimiento==item.IdMovimiento)
+            data.Observacion            = item.Observacion
+            data.empleadoTransporte     = item.empleadoTransporte
+            data.empleadoRecepcion      = item.empleadoRecepcion
+            data.IdEmpleadoTransporte   = item.empleadoTransporte.IdEmpleado,
+            data.IdEmpleadoRecepcion    = item.empleadoRecepcion.IdEmpleado,
+            this.items.splice(index, 1, data)                                
         } else if(action=='delete'){
-            console.log('delete');
             const index = this.items.findIndex(x => x.IdMovimiento==item.IdMovimiento)
             this.items.splice(index, 1)
         }else{

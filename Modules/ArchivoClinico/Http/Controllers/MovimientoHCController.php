@@ -129,6 +129,11 @@ class MovimientoHCController extends Controller
     }
 
     public function listHospitalizacionFilter( Request $request){
+        $this->validate($request, [
+            'IdMotivo' => 'required',
+            'fecha' => 'required',
+            'servicio_destino'=> $request->hc != null ? 'nullable' : 'required'
+        ]);
 
         $tipoMotivoServicio = [
             1 =>  1, //CE
@@ -184,7 +189,7 @@ class MovimientoHCController extends Controller
     public function listEmpleadoFilter(Request $request){
         return  Empleado::when($request->data, function($q, $value){
                         $q->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',Nombres) LIKE ?", ["%$value%"]);           
-                })->displaySelect();   
+                })->displaySelectHc();   
     }
 
     public function hcLast(Request $request){
@@ -275,6 +280,7 @@ class MovimientoHCController extends Controller
      */
     public function store(Request $request)
     {   
+        //dd($request->input('elementos'));
         $formData = $request->input('formData');
         //$idMotivo= $request->input('formData')['IdMotivo'];
         DB::beginTransaction();
@@ -286,7 +292,7 @@ class MovimientoHCController extends Controller
                     'IdPaciente' => $data['paciente_id'],
                     'FechaMovimiento'=> Carbon::now(),
                     'IdMotivo'  => $formData['IdMotivo'],
-                    'Observacion' => $formData['Observacion'],
+                    'Observacion' => isset($data['observacionItem']) ? $data['observacionItem'] :  $formData['Observacion'],
                     'IdServicioOrigen' => isset($data['ultimoMovimiento']) ? $data['ultimoMovimiento']['IdServicioDestino'] : 48, //si no tiene ultimo movimiento se asigna archivo
                     'IdServicioDestino' => $data['servicio_id'],
                     //'NroFolios' => '',
