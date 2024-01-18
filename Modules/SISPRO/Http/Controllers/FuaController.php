@@ -9,9 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Modules\SISPRO\Http\Requests\BuscarFuaPendienteEnvioRequest;
-use Modules\SISPRO\Http\Requests\BuscarFuaPendienteRequest;
 use Modules\SISPRO\Http\Requests\FuaRequest;
-use Modules\SISPRO\Http\Resources\AtencionResource;
 use Modules\SISPRO\Http\Resources\BuscarAtencionResource;
 use Modules\SISPRO\Http\Resources\PaqueteFuaResource;
 use Modules\SISPRO\Http\Resources\FuaResource;
@@ -20,7 +18,6 @@ use Modules\SISPRO\Models\AtencionTmp;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
-use Modules\SISPRO\Models\Periodo;
 
 class FuaController extends Controller
 {
@@ -31,11 +28,12 @@ class FuaController extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-
+        
         $data = Fua::query()
         ->with(['Digitador', 'Servicio', 'Estado', 'Atenciones'])
-        // ->whereIn('IdEstado', [EstadoFua::ABIERTO, EstadoFua::CERRADO] )
-        ->where('IdEstado', $request->Estado )
+        ->when($request->Estado, function($query, $value){
+            $query->whereIn('IdEstado', $value);
+        })
         ->whereIn('IdTipoAtencion', [TipoAtencion::AMBULATORIA, TipoAtencion::REFERENCIA]) // TODO: solo consulta externa de momento
 
         ->when($request->FechaInicio, function($query){
@@ -108,6 +106,7 @@ class FuaController extends Controller
             'FuaProcedimientos.Producto',
             'FuaDiagnosticos.Diagnostico',
             'FuaSmis',
+            'FuaObservaciones',
         ]);
 
         // dd($fua->FuaProcedimientos->toArray());

@@ -36,6 +36,7 @@
     <div>Prof.Salud: {{ $atencion->MedicoIngreso->Empleado->ApellidosNombres }}</div>
     <hr class="line">
 
+    <div><b>N° ORDEN: {{ $receta->idReceta }}</b></div>
     <div>N° Historia: {{ $atencion->Paciente->NumeroHistoria }}</div>
     <div>N° Archivo: {{ $atencion->Paciente->NumeroArchivo }}</div>
     <div>N° Cuenta: {{ $atencion->IdCuenta }}</div>

@@ -24,9 +24,9 @@
                     <!-- <v-col cols="12" md="4"> -->
                     <v-col cols="12">
                         <v-row>
-                            <v-col cols="12" sm="4">
+                            <v-col cols="12" sm="3" md="2">
                                 <v-text-field dense outlined
-                                    label="Número de Formato FUA"
+                                    label="Número"
                                     :value="_nroFormatoDisa"
                                     hide-details="auto"
                                     :error="form.errors.has('NroFormato')"
@@ -34,80 +34,39 @@
                                     readonly
                                 ></v-text-field>
                             </v-col>
-                            <v-col cols="12" sm="8">
+                            <v-col cols="12" sm="6" md="7">
                                 <v-select dense outlined
                                     :items="meta.mServicios"
-                                    :label="`Cod. Prestacion (SIS) ${form.CodigoPrestacion||''}`"
+                                    label="Cod. Prestacion"
                                     v-model="form.CodigoPrestacion"
                                     hide-details="auto"
                                     :error="form.errors.has('CodigoPrestacion')"
                                     :error-messages="form.errors.get('CodigoPrestacion')"
                                 ></v-select>
                             </v-col>
+
+                            <v-col cols="12" sm="3" md="3">
+                                <v-select dense outlined
+                                    :items="meta.estadosFua"
+                                    label="ESTADO"
+                                    v-model="form.IdEstado"
+                                    hide-details="auto"
+                                    :error="form.errors.has('IdEstado')"
+                                    :error-messages="form.errors.get('IdEstado')"
+                                >
+                                    <template #prepend>
+                                        <v-icon color="warning">mdi-alert</v-icon>
+                                    </template>
+
+                                    <template v-slot:selection="{ item  }">
+                                        <v-chip :color="item.Color" small dark>
+                                            {{ item.text }}
+                                        </v-chip>
+                                    </template>
+                                </v-select>
+                            </v-col>
                         </v-row>
                     </v-col>
-                    <!-- <v-col cols="12" md="8">
-                        <v-row>
-                            <v-col cols="12">
-                                <v-text-field dense outlined
-                                    label="Colegio"
-                                    v-model="form.IE"
-                                    hide-details="auto"
-                                    :error="form.errors.has('CodigoIE')"
-                                    :error-messages="form.errors.get('CodigoIE')"
-                                    readonly
-                                >
-                                    <template #append>
-                                        <BuscadorIE @click:row="handleBuscadorIE"/>
-                                    </template>
-                                </v-text-field>
-                            </v-col>
-
-                            <v-col cols="12" sm="3">
-                                <v-select dense outlined clearable
-                                    :items="meta.IENiveles"
-                                    label="Nivel"
-                                    v-model="form.IdNivelIE"
-                                    hide-details="auto"
-                                    :error="form.errors.has('IdNivelIE')"
-                                    :error-messages="form.errors.get('IdNivelIE')"
-                                    @change="(e) => {
-                                        form.IdGradoIE = null
-                                    }"
-                                ></v-select>
-                            </v-col>
-                            <v-col cols="12" sm="3">
-                                <v-select dense outlined clearable
-                                    :items="meta.IEGrados"
-                                    label="Grado"
-                                    v-model="form.IdGradoIE"
-                                    hide-details="auto"
-                                    :error="form.errors.has('IdGradoIE')"
-                                    :error-messages="form.errors.get('IdGradoIE')"
-                                ></v-select>
-                            </v-col>
-                            <v-col cols="12" sm="3">
-                                <v-text-field dense outlined
-                                    label="Seccion"
-                                    v-model="form.SeccionIE"
-                                    hide-details="auto"
-                                    :error="form.errors.has('SeccionIE')"
-                                    :error-messages="form.errors.get('SeccionIE')"
-                                ></v-text-field>
-                            </v-col>
-                            <v-col cols="12" sm="3">
-                                <v-select dense outlined clearable
-                                    :items="meta.IETurnos"
-                                    label="Turno"
-                                    v-model="form.IdTurnoIE"
-                                    hide-details="auto"
-                                    :error="form.errors.has('IdTurnoIE')"
-                                    :error-messages="form.errors.get('IdTurnoIE')"
-                                ></v-select>
-                            </v-col>
-                        </v-row>
-                    </v-col> -->
-
                     <!-- tabs -->
                     <v-col cols="12">
                         <v-tabs
@@ -175,15 +134,20 @@
             </v-card-text>
             <v-card-actions>
 
+                
+
                 <v-chip color="warning" v-if="form.Manual">
                     <v-icon left>mdi-file-document-edit-outline</v-icon>
                     Formato Manual
                 </v-chip>
 
-                <v-btn color="orange" dark
+                <v-btn color="grey" dark
                     @click="onPrint()"
                     v-if="form.IdFua"
-                >Imprimir</v-btn>
+                    title="Imprimir"
+                >
+                    <v-icon>mdi-printer</v-icon>
+                </v-btn>
                 <v-spacer></v-spacer>
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -343,6 +307,8 @@ export default {
                 Smis: {},
 
                 Manual: false,
+
+                Observaciones: [],
             }),
 
             meta: {
@@ -363,6 +329,8 @@ export default {
 
                 tiposPersonal: [],
                 especialidades: [],
+
+                estadosFua: [],
             },
             loadingMeta: false,
             loadedMeda: false,

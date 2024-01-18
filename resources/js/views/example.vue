@@ -1,38 +1,18 @@
 <template>
-    <div>
-        <!-- <ConsultaSis ref="ConsultaSis" /> -->
-
-        <AdmisionForm ref="AdmisionForm" />
-    </div>
+    <FuaObservaciones
+        :IdFua="70"
+    ></FuaObservaciones>
 </template>
 
 <script>
-import AdmisionForm from '../../../Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionForm.vue';
+import FuaObservaciones from '@moduleSIS/components/FuaObservacion/Index';
 export default {
     components: {
-
-        AdmisionForm
+        FuaObservaciones
     },
 
     mounted() {
-        this.$nextTick(() => {
 
-            // const item = {
-            //     IdProgramacion: 37788,
-            //     HoraInicio: '10:45',
-            //     HoraFin: '11:00',
-            //     EsCitaAdicional:  false,
-            // }
-
-            const item = {
-                IdProgramacion: 38508,
-                HoraInicio: '08:00',
-                HoraFin: '08:15',
-                EsCitaAdicional:  false,
-            }
-
-            this.$refs.AdmisionForm.open({action: 'create', item});
-        });
     },
 }
 </script>
