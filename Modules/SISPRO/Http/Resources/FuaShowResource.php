@@ -156,6 +156,8 @@ class FuaShowResource extends JsonResource
 
 
             'Smis' => $this->FuaSmis,
+
+            'FuaObservaciones' => $this->FuaObservaciones
         ];
     }
 
