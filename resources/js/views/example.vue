@@ -1,7 +1,7 @@
 <template>
-    <FuaObservaciones
-        :IdFua="70"
-    ></FuaObservaciones>
+    <div>
+        <v-btn class="info" @click="openHistoria">abrir historia</v-btn>
+    </div>
 </template>
 
 <script>
@@ -11,9 +11,30 @@ export default {
         FuaObservaciones
     },
 
-    mounted() {
-
+    data() {
+        return {
+            loading: false
+        }
     },
+
+    mounted() {
+        
+    },
+
+    methods: {
+        async openHistoria() {
+            const IdCuenta = '663507'
+            try {
+                this.loading = true
+                const { data } = await this.$axios.get(`/api/fua/${IdCuenta}`)
+            } catch (error) {
+                console.error(error)
+                this.$toast('error', 'Error al abrir la historia')
+            } finally {
+                this.loading = false 
+            }
+        }
+    }
 }
 </script>
 

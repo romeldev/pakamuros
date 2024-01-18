@@ -148,6 +148,14 @@
                 >
                     <v-icon>mdi-printer</v-icon>
                 </v-btn>
+                <v-btn color="externa" dark
+                    @click="goHistoria()"
+                    v-if="form.IdAtencion"
+                    title="HISTORIA"
+                >
+                    <v-icon>mdi-file-pdf-box</v-icon>
+                    HISTORIA
+                </v-btn>
                 <v-spacer></v-spacer>
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -261,6 +269,8 @@ export default {
                 ApellidoMaterno: null,
                 PrimerNombre: null,
                 OtrosNombres: null,
+                ApellidosNombres: null,
+
                 IdSexo: null,
                 IdEtnia: null,
                 IdEdad: null,
@@ -359,6 +369,9 @@ export default {
     },
 
     methods: {
+        goHistoria(){
+            window.open(`/externa/reportes/${this.form.IdCuenta}/formato`, '_blank')
+        },
 
         openFuaObservaciones() {
             this.$refs.FuaObservaciones.open()

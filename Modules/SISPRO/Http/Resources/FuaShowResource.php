@@ -53,6 +53,7 @@ class FuaShowResource extends JsonResource
             'ApellidoMaterno' => $this->ApellidoMaterno,
             'PrimerNombre' => $this->PrimerNombre,
             'OtrosNombres' => $this->OtrosNombres,
+            'ApellidosNombres' => $this->ApellidosNombres,
             'IdSexo' => $this->IdSexo,
             'IdEtnia' => $this->IdEtnia,
             'IdEdad' => $this->IdEdad,
