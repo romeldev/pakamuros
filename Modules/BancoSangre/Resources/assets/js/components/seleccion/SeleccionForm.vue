@@ -15,18 +15,18 @@
                         </v-btn>
                     </legend>
                     <v-row>
-                        <v-col cols="12" md="2">
+                        <v-col cols="4" md="2">
                             <v-text-field dense outlined type="date" label="Fecha" hide-details="auto"
                                 :max="form.fechaSolicitud" v-model="form.fechaSolicitud"
                                 :error-messages="form.errors.get('fechaSolicitud')" :readonly="readonly">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="12" md="2">
+                        <v-col cols="4" md="2">
                             <v-text-field dense outlined type="time" v-model="form.horaSolicitud" label="Hora"
                                 hide-details="auto" :error-messages="form.errors.get('horaSolicitud')" :readonly="readonly">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="12" md="2">
+                        <v-col cols="4" md="2">
                             <v-select v-model="form.tipodonante_id" :items="meta.tipos_donante" dense outlined
                                 label="Tipo Donante" hide-details="auto" :error="form.errors.has('tipodonante_id')"
                                 :error-messages="form.errors.get('tipodonante_id')" :readonly="readonly"  @change="clearPaciente()">
@@ -75,7 +75,7 @@ export default {
         title: "SELECCIÓN DEL DONANTE",
         icon: "mdi-clipboard-list",
         tab: 'tab-1',
-        dialog: false,
+        dialog: true,
         action: "create",
         meta: [],
         form: new Form({
