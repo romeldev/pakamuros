@@ -150,39 +150,43 @@ export default {
             },
         async getData(resetPage=true) {
             if(resetPage) this.page = 1
-        try {
-            this.loading = true;
-            const params = {
-            ...this.form.data(),
-            page: this.page,
-            itemsPerPage: this.itemsPerPage,
-            };
-            const { data } = await this.form.get("/archivoclinico/movimiento-hc", {
-            params,
-            });
-            this.items = data.data;
-            this.totalItems = data.meta.total;        
-            this.pageCount = data.meta.last_page;
-            
-        } catch (error) {
-            this.$toast("error", error.message);
-        } finally {
-            this.loading = false;
-        }
+            try {
+                this.loading = true;
+                const params = {
+                ...this.form.data(),
+                page: this.page,
+                itemsPerPage: this.itemsPerPage,
+                };
+                const { data } = await this.form.get("/archivoclinico/movimiento-hc", {
+                params,
+                });
+                this.items = data.data;
+                this.totalItems = data.meta.total;        
+                this.pageCount = data.meta.last_page;
+                
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loading = false;
+            }
         },
-    },
-    updateItem({action, item}){
+
+        updateItem({action, item}){
         if(action=='edit'){
-            const index = this.items.find(x => x.IdMovimiento==item.IdMovimiento)
-            console.log('eee::'+index);
+            this.getData()
+            //const index = this.items.find(x => x.IdMovimiento==item.IdMovimiento)
+            //console.log('eee::'+index);
             //this.items.splice(index, 1, item)                                
         } else if(action=='delete'){
-            const index = this.items.findIndex(x => x.IdPuntoCarga==item.IdPuntoCarga)
+            console.log('delete');
+            const index = this.items.findIndex(x => x.IdMovimiento==item.IdMovimiento)
             this.items.splice(index, 1)
         }else{
             this.getData()
         }
     },
+    },
+    
 }
 
 </script>

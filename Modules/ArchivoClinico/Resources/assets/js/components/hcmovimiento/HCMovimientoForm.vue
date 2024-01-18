@@ -26,15 +26,17 @@
               <div class="d-block">
                   <v-autocomplete dense outlined
                   clearable
+                  :loading="loadingMeta"
                   :items="meta.motivoMovimiento"
                   type="search"
                   label="Motivo"
                   placeholder="Motivo"
                   v-model="form.IdMotivo"
                   hide-details
-                  :disabled="readonly"
                   :error="form.errors.has('IdMotivo')"
                   :error-messages="form.errors.get('IdMotivo')"
+                  :disabled="action !='create'"
+                  @change="selectMotivo()"
                   ></v-autocomplete> 
               </div>
               <div>
@@ -55,11 +57,12 @@
                         <v-col class="d-flex pt-1 pb-0" cols="12" md="4"> 
                             <v-text-field
                               @keyup.enter="getDataCitasAsignadas()"
+                              @input = "handleInputHc()"
                               v-model="form.hc"
                               type="number"
                               label="HC"
                               hide-details="auto"
-                              :error="form.errors.has('hc')"
+                              :error=" hcmsg ? hcmsg: form.errors.has('hc')"
                               dense
                               :readonly="action !='create'"
                               outlined 
@@ -67,21 +70,20 @@
                             </v-text-field>            
                         </v-col>
                         <v-col class="d-flex pb-0 pt-1" cols="12" md="6">
-                            <!--v-radio-group  row>
-                                <v-radio
-                                    label="Por HC"
-                                    value="radio-1"
-                                    class="small-label"
-                                ></v-radio>
-                                <v-radio
-                                    label="Por Servicio"
-                                    value="radio-2"
-                                    class="small-label"
-                                ></v-radio>
-                            </v-radio-group-->
+                          <v-text-field
+                              v-if="form.IdMotivo == '7'"
+                              v-model="origen"
+                              label="Servicio Origen"
+                              placeholder="Servicio Origen"
+                              dense
+                              readonly
+                              outlined 
+                            >
+                            </v-text-field>
+                            
                         </v-col>
                         <v-col class="d-flex pt-1 pb-0 ml-auto" cols="12" md="2"> 
-                          <v-btn class="mx-2" fab dark x-small color="primary" @click="getDataCitasAsignadas()" >
+                          <v-btn class="mx-2" fab dark x-small color="primary" @click=" form.IdMotivo =='7' ?  addTransferenciaServicios()  :  getDataCitasAsignadas()" >
                               <v-icon dark >
                                   mdi-magnify
                               </v-icon>
@@ -89,10 +91,11 @@
                         </v-col>
                     </v-row>
                     <!-- Segunda Fila -->
-                    <v-row class="row-2">
+                    <v-row class="row-2 mb-1" v-if="filtroDestino">
                         <v-col class="d-flex pt-1 pr-0" cols="12" md="8"> 
                             <v-autocomplete dense outlined
                                 clearable
+                                :loading="loadingMeta"
                                 :items="meta.servicio"
                                 type="search"
                                 label="Servicio Destino"
@@ -100,8 +103,9 @@
                                 v-model="form.servicio_destino"
                                 hide-details
                                 :disabled="readonly"
-                                :error="form.errors.has('servicio_destino')"
+                                :error=" servicioDestinomsg ? servicioDestinomsg : form.errors.has('servicio_destino')"
                                 :error-messages="form.errors.get('servicio_destino')"
+                                @change="selectServicioDestino()"
                             ></v-autocomplete>           
                         </v-col>
                         <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
@@ -120,44 +124,44 @@
                         </v-col>
                     </v-row>
                     <!-- tercera fila-->
-                    <v-row>
-                        <v-col class="d-flex pt-1 pr-0" cols="12" md="3"> 
-                            <v-select dense outlined
-                                clearable
-                                :items="operadorFiltro"
-                                type="search"
-                                label="Operador"
-                                placeholder="Operador"
-                                v-model="form.operadorFiltro"
-                                hide-details
-                                :disabled="readonly"
-                                :error="form.errors.has('operadorFiltro')"
-                                :error-messages="form.errors.get('operadorFiltro')"
-                            ></v-select>             
-                        </v-col>
-                        <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
-                          <v-text-field dense outlined clearable 
-                            v-model="form.fecha" 
-                            label="Fecha"
-                            :error="form.errors.has('fecha')"
-                            type="date">
-                          </v-text-field>
-                        </v-col>
-                        <v-col class="d-flex pb-0 pt-1 pr-0" cols="12" md="4" v-if="form.operadorFiltro == 'entre'">
-                          <v-text-field dense outlined clearable 
-                            v-model="form.fecha_hasta" 
-                            label="Hasta" 
-                            type="date">
-                          </v-text-field>
-                        </v-col>
-                        <v-col class="d-flex pb-0 pt-1" cols="12" md="5" v-if="form.operadorFiltro != 'entre'">
-                            <v-checkbox 
-                                :disabled="readonly"
-                                v-model="form.EsUsadoEnCaja"
-                                label="Solo Servicios con Solicitud"
-                                class="small-label"
-                                ></v-checkbox>
-                        </v-col>
+                    <v-row v-if="filtroFecha">
+                      <v-col class="d-flex pt-1 pr-0" cols="12" md="3"> 
+                          <v-select dense outlined
+                              clearable
+                              :items="operadorFiltro"
+                              type="search"
+                              label="Operador"
+                              placeholder="Operador"
+                              v-model="form.operadorFiltro"
+                              hide-details
+                              :disabled="readonly"
+                              :error="form.errors.has('operadorFiltro')"
+                              :error-messages="form.errors.get('operadorFiltro')"
+                          ></v-select>             
+                      </v-col>
+                      <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
+                        <v-text-field dense outlined clearable 
+                          v-model="form.fecha" 
+                          label="Fecha"
+                          :error="form.errors.has('fecha')"
+                          type="date">
+                        </v-text-field>
+                      </v-col>
+                      <v-col class="d-flex pb-0 pt-1 pr-0" cols="12" md="4" v-if="form.operadorFiltro == 'entre'">
+                        <v-text-field dense outlined clearable 
+                          v-model="form.fecha_hasta" 
+                          label="Hasta" 
+                          type="date">
+                        </v-text-field>
+                      </v-col>
+                      <!--v-col class="d-flex pb-0 pt-1" cols="12" md="5" v-if="form.operadorFiltro != 'entre'">
+                          <v-checkbox 
+                              :disabled="readonly"
+                              v-model="form.EsUsadoEnCaja"
+                              label="Solo Servicios con Solicitud"
+                              class="small-label"
+                              ></v-checkbox>
+                      </v-col-->
                     </v-row>
                 </fieldset>
             </v-col>
@@ -194,15 +198,15 @@
                                 </td>
                                 <td>{{ item.hc }}</td>
                                 <td class="text-truncate">
-                                  {{ item.paciente.ApellidoPaterno + ' ' + item.paciente.ApellidoMaterno + ' ' + item.paciente.PrimerNombre }}
+                                  {{ item.pacienteNombre }}
                                 </td>
-                                <td>{{ item.atencion ?  item.atencion.forma_pago.Descripcion : item.formaPago.Descripcion }}</td><!-- verificar-->
+                                <td>{{ item.forma_pago ? item.forma_pago.Descripcion : ''}}</td><!-- verificar-->
                                 <td class="text-truncate">{{ item.fecha_cita }}</td>
                                 <td class="text-truncate"> {{ item.fecha_cita }}</td>
-                                <td></td>
+                                <!--td></td-->
                                 <td :class="item.ultimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">{{ item.ultimoMovimiento ? item.ultimoMovimiento.destino.Nombre : 'ARCHIVO CLINICO' }}</td>
                                 <td class="text-truncate">{{ item.servicio.Nombre }}</td>
-                                <td >{{ item.servicio.observacion  }}</td>
+                                <td></td>
                             </tr>
                           </template>
                         </v-data-table>
@@ -222,7 +226,7 @@
                                 <td>{{ item.atencion ? item.atencion.forma_pago.Descripcion : '' }}</td>
                                 <td class="text-truncate">{{item.cita ? item.cita.Fecha : ''}}</td>
                                 <td class="text-truncate"> {{ item.cita ?  item.cita.Fecha : '' }}</td>
-                                <td></td>
+                                <!--td></td-->
                                 <td class="text-truncate">{{ item.origen.Nombre}}</td>
                                 <td class="text-truncate">{{ item.destino.Nombre }}</td>
                                 <td >{{ item.Observacion  }}</td>
@@ -315,7 +319,16 @@
       return {
         ApiFilter : {
           1 : '/archivoclinico/cita-asignada-list',
-          2 : '/archivoclinico/hospitalizacion-list'
+          2 : '/archivoclinico/hospitalizacion-list',
+          3 : '/archivoclinico/hospitalizacion-list',
+          9 : '/archivoclinico/devolucion-hc',
+        },
+        noGenerico : {
+          1 : true,
+          2 : true,
+          3 : true,
+          7 : true,
+          9 : true
         },
         apiResource: '/archivoclinico/movimiento-hc',
         icon: "mdi-clipboard-check",
@@ -329,6 +342,7 @@
         empleadosTransporte: [],
         empleadosRecepcion: [],
         message: null,
+        transferencia: null,
         operadorFiltro: [
             { value : 'ninguno',    text : 'Ninguno'},
             { value : '=',          text : '='},
@@ -345,39 +359,26 @@
         empleadoArchivo : null,
         empleadoTransportemsg: null,
         empleadoRecepcionmsg: null,
+        hcmsg: null,
+        servicioDestinomsg: null,
+        origen : null,
+
+        filtroDestino: true,
+        filtroFecha: true,
         form: new Form({
           IdMovimiento: null,
           IdEmpleadoArchivo: null,
           IdEmpleadoTransporte: null,
           IdEmpleadoRecepcion: null,
-          /*IdPaciente : null,
-          FechaMovimiento: null,
-          IdServicioOrigen: null,
-          IdServicioDestino: null,
-          NroFolios: null,
-          
-          IdGrupoMovimiento: null,
-          IdAtencion: null,
-          paciente: null,
-          pacienteNombre: null,
-          origen: null,
-          destino: null,
-          motivo: null,
-          cita: null,
-          atencion: null,
-          empleadoTransporte: null,
-          empleadoRecepcion: null,
-          empleadoArchivo: null,
-          empleadoArchivoNombres: null,*/
-
 
           IdMotivo: 1,
           hc: null,
           operadorFiltro: '=',
+          servicio_origen: null,
           servicio_destino: null,
           fecha:  Moment().format("YYYY-MM-DD"),
           fecha_hasta:  Moment().format("YYYY-MM-DD"),
-          turno: null,
+          turno: 'X',
           Observacion: null,
           empleadoTransporte: null,
           empleadoRecepcion: null,
@@ -396,9 +397,6 @@
               Usuario: null
             },
         },
-        tipoFinanciador: [],       
-        tipoConcepto:[],
-
         loadingMeta: false,
         loadedMeta: false,
         action: null,
@@ -411,7 +409,7 @@
             { text: 'Forma Pago', /*value: 'age'*/ },
             { text: 'Fecha. Solicitud', /*value: 'age'*/ },
             { text: 'Fecha Requerida', /*value: 'age'*/ },
-            { text: 'N° Folio', /*value: 'age'*/ },
+            //{ text: 'N° Folio', },
             { text: 'Servicio Origen', /*value: 'age'*/ },
             { text: 'Servicio Destino', /*value: 'age'*/ },
             { text: 'Observaciones',/*value: 'age'*/ },
@@ -435,17 +433,21 @@
             fetchCommon: "archivo/config/FETCH_TO_COMMON",
         }),
       async open({ action = "create", item = null}) {
-        //console.log('estooo::'+JSON.stringify(item));
-        console.log('action::'+action);
-
+        this.filtroFecha = this.noGenerico[this.form.IdMotivo] ? true : false // para ocultar ciertos formularios
+        this.items = [];
         this.form.clear();
         this.form.reset();
-        
         this.dialog = true;
         this.action = action;
         this.tab = 0;
-        
+        this.origen = null;
         if(!this.loadedMeta) await this.getMeta()
+        this.empleadosRecepcion         = [{value: this.meta.empleado.EmpleadoId , text: this.meta.empleado.EmpleadoNombres}];
+        this.empleadosTransporte        = [{value: this.meta.empleado.EmpleadoId , text: this.meta.empleado.EmpleadoNombres}];
+        this.empleadoArchivo            = this.meta.empleado.EmpleadoNombres;
+        this.form.IdEmpleadoTransporte  = this.meta.empleado.EmpleadoId;
+        this.form.IdEmpleadoRecepcion   = this.meta.empleado.EmpleadoId;
+
         if(action!='create'){
           
           this.items = [item];
@@ -457,16 +459,15 @@
           this.form.IdMovimiento        = item.IdMovimiento;
           this.empleadoArchivo          = item.empleadoArchivoNombres;
 
-          console.log(this.items);
-            try{                    
-                this.loading=true;
-                const itemTemp=  JSON.parse(JSON.stringify(item));
-                this.form.fill(itemTemp);
-            }catch(error){
-                this.toast('error', 'No se pudo recuperar la informacion!!.')
-            }finally{
-                this.loading=false
-            }
+          try{                    
+              this.loading=true;
+              const itemTemp=  JSON.parse(JSON.stringify(item));
+              this.form.fill(itemTemp);
+          }catch(error){
+              this.toast('error', 'No se pudo recuperar la informacion!!.')
+          }finally{
+              this.loading=false
+          }
         }
       },
 
@@ -475,6 +476,7 @@
         this.form.reset();
         this.action = null;
         this.item = null;
+        this.items = [];
         this.dialog = false;
         
       }, 
@@ -483,16 +485,19 @@
       }, 
   
       async onSubmit() {
-        if (!this.form.IdEmpleadoTransporte || !this.form.IdEmpleadoRecepcion){
-          this.$toast("info", 'Seleccionar Responsables');
-          !this.form.IdEmpleadoTransporte ? (this.empleadoTransportemsg = 'Seleccionar responsable') : (this.empleadoTransportemsg = null);
-          !this.form.IdEmpleadoRecepcion ? (this.empleadoRecepcionmsg = 'Seleccionar responsable') : (this.empleadoRecepcionmsg = null);
-          this.tab = 1;
-          return;
-        }else{
-          this.empleadoTransportemsg = null;
-          this.empleadoRecepcionmsg = null
+        if (this.action != "delete") {
+          if (!this.form.IdEmpleadoTransporte || !this.form.IdEmpleadoRecepcion){
+            this.$toast("info", 'Seleccionar Responsables');
+            !this.form.IdEmpleadoTransporte ? (this.empleadoTransportemsg = 'Seleccionar responsable') : (this.empleadoTransportemsg = null);
+            !this.form.IdEmpleadoRecepcion ? (this.empleadoRecepcionmsg = 'Seleccionar responsable') : (this.empleadoRecepcionmsg = null);
+            this.tab = 1;
+            return;
+          }else{
+            this.empleadoTransportemsg = null;
+            this.empleadoRecepcionmsg = null
+          }
         }
+        
         
         try {
           this.saving = true;
@@ -514,6 +519,11 @@
               this.form.hc = null;
               this.items = []
               this.tab = 0;
+              this.$emit("submited", {
+                action: this.action,
+                item: this.form.data(),
+                index: this.index,
+              });
             }
           } else if (this.action == "edit") {
             const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST');
@@ -522,23 +532,24 @@
             if (data.message) {
               this.$toast("success", "Movimiento actualizado!");
               this.closeForm();
+              this.$emit("submited", {
+              action: this.action,
+              item: this.form.data(),
+              index: this.index,
+            });
             }
           } else if (this.action == "delete") {
             const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST');
             const url =  (method=='POST') ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdMovimiento}`;
             const {data} = await this.form.submit(method, url)
             this.$toast("success", "Movimiento eliminado!");
-            this.closeForm();
-            console.log(data);
-
-            /*this.$toast("info", "Punto de carga Eliminado!");
             this.$emit("submited", {
               action: this.action,
               item: this.form.data(),
               index: this.index,
-            });*/
+            });
           }
-          //this.closeForm();
+          this.closeForm();
         } catch (error) {
           if (error.response && error.response.status != 422) {
             this.$toast("error", error.message);
@@ -546,6 +557,75 @@
         } finally {
           this.saving = false;
         }
+      },
+
+      selectMotivo(){
+        this.filtroFecha = this.noGenerico[this.form.IdMotivo] ? true : false
+        this.items = []
+        this.clearTransferencia()
+      },
+      selectServicioDestino(){
+        this.form.hc = null;
+      },
+      handleInputHc(){
+        this.form.servicio_destino  = null
+        this.form.servicio_origen   = null
+        this.origen                 = null
+      },
+      addTransferenciaServicios(){
+        let aux = {
+          hc : null,
+          paciente_id: null,
+          servicio_id: null,
+          atencion_id: null,
+          pacienteNombre: null,
+          forma_pago: {},
+          fecha_cita: Moment().format("YYYY-MM-DD"),
+          ultimoMovimiento: {},
+          servicio: {}
+        };
+        // validamos el ingreso de datos
+        if (!this.form.hc || !this.origen) {
+          this.hcmsg = true//'Seleccione Historia Clínica'
+          this.$toast("info", 'Seleccione Historia Clínica')
+          return false
+        }
+        if (!this.form.servicio_destino) {
+          this.servicioDestinomsg = true //'Seleccione Servicio de Destino'
+          this.$toast("info", 'Seleccione Servicio de Destino')
+          return false
+        }
+        // verificamos si ya existe el registro 
+        const existe = this.items.findIndex(item => item.paciente_id === this.transferencia.IdPaciente)
+        if(existe >= 0) {
+          this.$toast("info", 'Historia ya registrada')
+          this.clearTransferencia()
+          return false
+        }
+        aux.hc                = this.transferencia.hc
+        aux.paciente_id       = this.transferencia.IdPaciente
+        aux.pacienteNombre    = this.transferencia.pacienteNombre
+        aux.forma_pago        = null
+        aux.ultimoMovimiento  = this.transferencia.ultimo_movimiento
+        const elementoEncontrado  = this.meta.servicio.find(item => item.value === this.form.servicio_destino)
+        aux.servicio_id           = this.form.servicio_destino
+        aux.servicio.Nombre       = elementoEncontrado.text
+        aux.isSelected            = true
+        this.items.push(aux);
+        this.clearTransferencia()
+        
+
+        //console.log(JSON.stringify(this.items));
+        
+      },
+      clearTransferencia(){
+        // limpiamos formularios
+        this.form.servicio_destino  = null
+        this.origen                 = null
+        this.form.servicio_origen   = null
+        this.form.hc                = null
+        this.hcmsg                  = null
+        this.servicioDestinomsg     = null
       },
   
       closeForm(){
@@ -562,12 +642,7 @@
           const { data } = await this.fetchCommon('getMetaMovimientoHCForm');
           this.meta = data;
           this.loadedMeta = true;
-          //console.log('metaaa:::'+JSON.stringify(this.meta.servicio));
-          this.empleadosRecepcion.push({value: this.meta.empleado.EmpleadoId , text: this.meta.empleado.EmpleadoNombres});
-          this.empleadosTransporte.push({value: this.meta.empleado.EmpleadoId , text: this.meta.empleado.EmpleadoNombres});
-          this.empleadoArchivo    = this.meta.empleado.EmpleadoNombres;
-          this.form.empleadoTransporte = this.meta.empleado.EmpleadoId;
-          this.form.empleadoRecepcion  = this.meta.empleado.EmpleadoId;
+          
         } catch (error) {
           this.$toast("error", error.message);
         } finally {
@@ -576,61 +651,98 @@
       },
 
       async getDataCitasAsignadas() {
-        /*const apiListFiltro = '';
-        if (this.form.IdMovimiento == 2)  apiListFiltro = /archivoclinico/cita-asignada-list*/
-        //console.log();
-        //console.log('---->>>>::'+this.ApiFilter[this.form.IdMotivo]);
         try {
-            this.items = [];
-            this.loading = true;
-            const params = {
-              ...this.form.data(),
-            };
-            const { data } = await this.form.get(this.ApiFilter[this.form.IdMotivo], {
-              params,
-            });
+          const params = {
+            ...this.form.data(),
+          };
+          const esgenerico = this.noGenerico[this.form.IdMotivo] ? false : true
+          if (esgenerico) {
+            const { data } = await this.form.get(`/archivoclinico/movimiento-generico`,{ params,})
             this.items = data.data;
-            if (this.items.length == 0)this.$toast("info", 'Sin resultados');
-            this.tab = 0;
-            console.log(JSON.stringify(data.data));
-          } catch (error) {
-            if (error.response && error.response.status != 422) {
-              this.$toast("error", error.message);
-            }
-          } finally {
-            this.loading = false;
+            return false
           }
+          if (this.form.IdMotivo == '7') {
+            this.form.servicio_origen = null
+            this.origen = null
+            const { data } = await this.form.get("/archivoclinico/hc-last?hc="+this.form.hc);
+            if(data[0]){
+              this.form.servicio_origen = data[0].ultimo_movimiento ? data[0].ultimo_movimiento.destino.IdServicio : 48 // si no hay ultimo movimineto se le asigna archivo
+              this.origen = data[0].ultimo_movimiento ? data[0].ultimo_movimiento.destino.Nombre : 'ARCHIVO CLÍNICO'
+              this.transferencia = data[0];
+            }else this.$toast("info", 'Historia clínica no existe!!');
+            return false
+          }
+        
+          this.items = [];
+          this.loading = true;
+          const { data } = await this.form.get(this.ApiFilter[this.form.IdMotivo], {
+            params,
+          });
+          this.items = data.data;
+          if (this.items.length == 0)this.$toast("info", 'Sin resultados');
+          this.tab = 0;
+          //console.log('data::'+JSON.stringify(data.data));
+        } catch (error) {
+          if (error.response && error.response.status != 422) {
+            this.$toast("error", error.message);
+          }
+        } finally {
+          this.loading = false;
+        }
       },
-
-      
 
       async handleInput(event, tipo){
         const { data } = await axios.post("/archivoclinico/empleado-busq", {
               data : event.target.value
         });
         tipo == 'T' ? this.empleadosTransporte = data : this.empleadosRecepcion = data;
-        console.log(data);
       },
 
       validarData(item){
-        if (item.facturacionCuentaAtencion) {
-          if (item.facturacionCuentaAtencion.IdEstado == 4)return true;
-          else return false;
-        }else if(item.ultimoMovimiento == null || (item.ultimoMovimiento != null && item.ultimoMovimiento.IdServicioDestino == 48)) {
-          return true;
-        }else{
-          return false;
+        const key = this.form.IdMotivo;
+        //console.log('key::'+key);
+        switch (key) {
+          case 1:
+            if (item.facturacionCuentaAtencion) { // SOLO SE FILTRA PAGO SI ES POR CE
+                if (item.facturacionCuentaAtencion.IdEstado == 4)return true;
+                else return false;
+            }else if(item.ultimoMovimiento == null || (item.ultimoMovimiento != null && item.ultimoMovimiento.IdServicioDestino == 48)) {
+                return true;
+            }else{
+                return false;
+            }
+            break;
+          case 7:
+            return true
+            break;
+          case 9:
+              if(item.ultimoMovimiento.IdServicioDestino == 48)   return false;
+              else  return true;
+            break;
+        
+          default: // 4,5,6,8,10
+            if(item.ultimoMovimiento !=null && item.ultimoMovimiento.IdServicioDestino != 48)   return false;
+            else  return true;
+            break;
         }
       },
       mostrarMensaje(item){
         let message = '';
+        if(this.form.IdMotivo == '9'){
+          item.ultimoMovimiento.IdServicioDestino == 48  ? message = 'La Hc ya está en el Archivo' : ''
+          return message;
+        } 
+        if(this.form.IdMotivo == '7') return message;
         if (item.ultimoMovimiento != null && item.ultimoMovimiento.IdServicioDestino != 48 ) {
           message = `La HC salió el día ${ Moment(item.ultimoMovimiento.FechaMovimiento).format("DD-MM-YYYY")} al  servicio ${item.ultimoMovimiento.destino.Nombre} `;
         }
-        if (item.atencion.forma_pago.GeneraPago == 1) {
-          if(!item.facturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';
-          else if (item.facturacionCuentaAtencion.IdEstado != 4) message += ' Falta realizar pago';
+        if (item.forma_pago) {
+          if (item.forma_pago.GeneraPago == 1 && this.form.IdMotivo == '1') { // SOLO SE FILTRA PAGO SI ES POR CE
+            if(!item.facturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';
+            else if (item.facturacionCuentaAtencion.IdEstado != 4) message += ' Falta realizar pago';
+          }
         }
+        
         return message;
       }
     },

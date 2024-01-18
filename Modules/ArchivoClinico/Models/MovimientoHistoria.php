@@ -82,4 +82,7 @@ class MovimientoHistoria extends ModelSIGH
     public function atencion(){
         return $this->belongsTo(Atencion::class,'IdAtencion');
     }
+    /*public function ultimoMovimiento(){ //all
+        return $this->hasOne(MovimientoHistoria::class, 'IdPaciente')->latest('IdMovimiento');
+    }*/
 }

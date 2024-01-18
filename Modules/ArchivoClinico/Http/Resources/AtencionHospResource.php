@@ -15,19 +15,22 @@ class AtencionHospResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdAtencion'        => $this->IdAtencion,
+            'atencion_id'        => $this->IdAtencion,
             'fecha_cita'        => $this->FechaIngreso,
-            'IdPaciente'        => $this->IdPaciente,
+            'hora_cita'         => $this->HoraIngreso,
+            'paciente_id'        => $this->IdPaciente,
+            "pacienteNombre"    => $this->paciente->ApellidoPaterno.' '.$this->paciente->ApellidoMaterno.' '.$this->paciente->PrimerNombre,
             'IdCuentaAtencion'  => $this->IdCuentaAtencion,
             'IdTipoServicio'    => $this->IdTipoServicio,
             'IdOrigenAtencion'  => $this->IdOrigenAtencion,
-            'IdServicioIngreso' => $this->IdServicioIngreso,
+            'servicio_id'       => $this->IdServicioIngreso,
             'idEstadoAtencion'  => $this->idEstadoAtencion,
             'servicio'          => $this->servicioIngreso,
             'paciente'          => $this->paciente,
-            'formaPago'         => $this->formaPago,
+            'forma_pago'         => $this->formaPago,
             'hc'                => $this->paciente->NroHistoriaClinica,
-            'facturacionCuentasAtencion' => $this->facturacionCuentasAtencion
+            "ultimoMovimiento"  => $this->ultimoMovimiento,
+            'facturacionCuentaAtencion' => $this->facturacionCuentasAtencion
         ];
     }
 }
