@@ -12,7 +12,7 @@ class FuaResponsable extends ModelSISPRO {
 
     protected $table = 'fuas_responsables';
 
-    protected $primaryKey =  null;
+    protected $primaryKey =  'IdFua';
 
     public $incrementing = false;
 

@@ -456,6 +456,8 @@ class Paquete extends ModelSISPRO {
 
                 $data = $response['Body']['consultarPaqueteResponse']?? null;
 
+                dd($response);
+
                 $this->guardarRespuestaConsulta($data);
 
                 $res = [

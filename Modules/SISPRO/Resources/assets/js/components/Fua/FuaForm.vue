@@ -54,8 +54,8 @@
                                     :error="form.errors.has('IdEstado')"
                                     :error-messages="form.errors.get('IdEstado')"
                                 >
-                                    <template #prepend>
-                                        <v-icon color="warning">mdi-alert</v-icon>
+                                    <template #prepend v-if="form.IdFua && form.IdEstado==5">
+                                        <v-icon @click="openFuaObservaciones()" :color="form.Observaciones.length? 'warning': null">mdi-alert</v-icon>
                                     </template>
 
                                     <template v-slot:selection="{ item  }">
@@ -169,6 +169,12 @@
                 >Guardar</v-btn>
             </v-card-actions>
         </v-card>
+
+        <FuaObservaciones
+            ref="FuaObservaciones"
+            :items="form.Observaciones"
+            :IdFua="form.IdFua"
+        />
     </v-dialog>
 </template>
 
@@ -180,6 +186,8 @@ import FuaProcedimientos from './FuaProcedimientos.vue'
 import FuaInsumos from './FuaInsumos.vue'
 import FuaVacunas from './FuaVacunas.vue'
 import FuaServiciosPreventivos from './FuaServiciosPreventivos.vue'
+
+import FuaObservaciones from './FuaObservaciones.vue'
 
 export default {
     props: {
@@ -195,6 +203,7 @@ export default {
         FuaProcedimientos,
         FuaVacunas,
         FuaServiciosPreventivos,
+        FuaObservaciones,
     },
 
     data() {
@@ -350,6 +359,11 @@ export default {
     },
 
     methods: {
+
+        openFuaObservaciones() {
+            this.$refs.FuaObservaciones.open()
+        },
+
         handleBuscadorIE(data) {
             // console.log('handleBuscadorIE', data)
             this.form.CodigoIE = data.Codigo

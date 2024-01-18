@@ -40,9 +40,9 @@ class FuaObservacion extends ModelSISPRO {
     public function saveData($request)
     {
         $this->IdFua = $request->IdFua;
-        $this->Fecha = $request->Fecha;
-        $this->Descripcion = $request->Descripcion;
+        $this->Fecha = now();
         $this->IdUsuario = auth()->id();
+        $this->Descripcion = $request->Descripcion;
         $this->Tipo = $request->Tipo;
         $this->save();
         // dd('fuaObservacion', $this->toArray());

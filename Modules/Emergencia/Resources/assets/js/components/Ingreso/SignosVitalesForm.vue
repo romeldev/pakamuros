@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" width="800" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -27,6 +27,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('PresionSistolica')"
                                     :error-messages="form.errors.get('PresionSistolica')"
+                                    suffix="mmHg"
                                 ></v-text-field>
                             </v-col>
                             <!-- PresionDiastolica-->
@@ -38,6 +39,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('PresionDiastolica')"
                                     :error-messages="form.errors.get('PresionDiastolica')"
+                                    suffix="mmHg"
                                 ></v-text-field>
                             </v-col>
                             <!-- Temp -->
@@ -85,6 +87,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('Pulso')"
                                     :error-messages="form.errors.get('Pulso')"
+                                    suffix="ppm"
                                 ></v-text-field>
                             </v-col>
                             <!-- Sato2 -->
@@ -108,6 +111,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('Fr')"
                                     :error-messages="form.errors.get('Fr')"
+                                    suffix="rpm"
                                 ></v-text-field>
                             </v-col>
                             <!-- Fc -->
@@ -119,6 +123,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('Fc')"
                                     :error-messages="form.errors.get('Fc')"
+                                    suffix="ppm"
                                 ></v-text-field>
                             </v-col>
                             <!-- FechaCreacion -->

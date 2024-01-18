@@ -23,7 +23,6 @@ class FuaObservacionRequest extends FormRequest
     {
         $rules = [
             'IdFua' => 'required|integer',
-            'Fecha' => 'required|date',
             'Descripcion' => 'required',
         ];
         return $rules;

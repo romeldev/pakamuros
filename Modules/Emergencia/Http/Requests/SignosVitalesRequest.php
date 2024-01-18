@@ -29,12 +29,12 @@ class SignosVitalesRequest extends FormRequest
             'Temp' => ['required', 'numeric' ],
             'Peso' => ['required', 'numeric' ],
             'Talla' => ['required', 'numeric' ],
-            'Pulso' => ['required', 'numeric' ],
+            'Pulso' => ['required', 'integer' ],
             'Sato2' => ['required', 'numeric' ],
-            'Fc' => ['required', 'numeric' ],
-            'Fr' => ['required', 'numeric' ],
-            'PresionSistolica' => ['nullable', 'numeric' ],
-            'PresionDiastolica' => ['nullable', 'numeric' ],
+            'Fc' => ['required', 'integer' ],
+            'Fr' => ['required', 'integer' ],
+            'PresionSistolica' => ['nullable', 'integer' ],
+            'PresionDiastolica' => ['nullable', 'integer' ],
             'FechaCreacion' => 'required|date',
         ];
 
