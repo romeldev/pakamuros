@@ -27,7 +27,7 @@ class CitaAsignada extends ModelBase
         'empleado_id'                   => 'integer',
         'estado_busqueda_id'            => 'integer',
         'gestion_id'                    => 'integer',
-        'motivo_hc_no_ubicada_id'    => 'integer',
+        'motivo_hc_no_ubicada_id'       => 'integer',
         'digito_hc'                     => 'string',
         'observacion'                   => 'string',
         'fecha_cita'                    => 'date',

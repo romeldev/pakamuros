@@ -35,12 +35,13 @@ class CitaAsignadaResource extends JsonResource
             "turno"             => $this->turno,
             'operadorFiltro'    => $this->operadorFiltro,
             "atencion"          => $this->atencion,
+            'forma_pago'         => $this->atencion->formaPago,
             "servicio"          => $this->servicio,
             "paciente"          => $this->paciente,
+            "pacienteNombre"    => $this->paciente->ApellidoPaterno.' '.$this->paciente->ApellidoMaterno.' '.$this->paciente->PrimerNombre,
             "cita"              => $this->cita,
             "ultimoMovimiento"  => $this->ultimoMovimiento,
             "facturacionCuentaAtencion" => $this->facturacionCuentaAtencion,
-            //"isSelected"        => false,
         ];
     }
 }

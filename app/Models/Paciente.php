@@ -9,6 +9,7 @@ use App\Models\Admision\TipoDocIdentidad;
 use App\Models\Admision\TipoEstadoCivil;
 use App\Models\Admision\TipoOcupacion;
 use Carbon\Carbon;
+use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
@@ -31,6 +32,7 @@ class Paciente extends Model
         'IdPaisProcedencia' => 'integer',
         'IdTipoOcupacion'   => 'integer',
         'IdTipoSexo'        => 'integer',
+        'NroHistoriaClinica'=> 'integer',
         'FechaNacimiento'   => 'datetime:d-m-Y'
     ];
 
@@ -207,5 +209,9 @@ class Paciente extends Model
             }
         }
         return $paciente;
+    }
+
+    public function ultimoMovimiento(){
+        return $this->hasOne(MovimientoHistoria::class, 'IdPaciente', 'IdPaciente')->latest('IdMovimiento');
     }
 }
