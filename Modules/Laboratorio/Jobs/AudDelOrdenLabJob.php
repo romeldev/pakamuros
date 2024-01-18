@@ -44,6 +44,12 @@ class AudDelOrdenLabJob implements ShouldQueue
     {
         $id = $this->orden_id;
         $ordenTmp = Orden::find($id);
+
+        if ($ordenTmp->TipoReferencia == 'N° Orden') {
+            $receta = \App\SIGH\Models\Common\RecetaServ::find($ordenTmp->CodigoReferencia);
+            $receta->idEstado = 1;
+            $receta->save();
+        }
         $ordenTmp = OrdenListResources::make($ordenTmp)->resolve();
         $sinAgrupar = Examen::where('IdOrdenLaboratorio', $id)->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
             $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');

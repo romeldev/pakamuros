@@ -72,6 +72,11 @@ class OrdenLaboratorioController extends Controller
             ]);
             $orden = OrdenLaboratorio::create($request->all());
             $IdOrdenLaboratorio = $orden->IdOrdenLaboratorio;
+            if ($request->TipoReferencia == 'N° Orden') {
+                $receta = \App\SIGH\Models\Common\RecetaServ::find($request->CodigoReferencia);
+                $receta->idEstado = 2;
+                $receta->save();
+            }
             foreach ($request->examenes as $key => $value) {
                 $this->clonaExamen($value, $IdOrdenLaboratorio, $IdEmpleado);
             }
