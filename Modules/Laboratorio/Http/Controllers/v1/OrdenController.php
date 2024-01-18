@@ -21,8 +21,8 @@ class OrdenController extends Controller
 
     public function test(Request $request)
     {
-        $data = Orden::find(219624);
-        $data->DespacharReceta();
+        $data = Orden::find(219625);
+        $data->despacharReceta();
         dd($data->toArray());
 
         return OrdenListResources::collection($data);

@@ -6,6 +6,7 @@ use App\Events\Laboratorio\OrdenEvent;
 use App\User;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\TipoServicio;
 
@@ -137,9 +138,10 @@ class Orden extends ModelBase
         $this->load('examenes.servicioByCodigoSis');
         foreach ($this->examenes as $key => $examen) {
             if (!$examen->servicioByCodigoSis) continue;
-            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function($detalle) use($examen){
-                $detalle->idEstado = 2;
-                $detalle->save();
+            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function($detalle) {
+                RecetaDetalle::where('idReceta', $detalle->idReceta)
+                    ->where('idItem', $detalle->idItem)
+                    ->update(['idEstadoDetalle' => 2]);
             });
         }
     }
@@ -152,11 +154,13 @@ class Orden extends ModelBase
 
         $recetaDetalle = $receta->detalles;
         $this->load('examenes.servicioByCodigoSis');
+        $items = [];
         foreach ($this->examenes as $key => $examen) {
             if (!$examen->servicioByCodigoSis) continue;
-            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function($detalle) use($examen){
-                $detalle->idEstado = 1;
-                $detalle->save();
+            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function($detalle) use (&$items) {
+                RecetaDetalle::where('idReceta', $detalle->idReceta)
+                    ->where('idItem', $detalle->idItem)
+                    ->update(['idEstadoDetalle' => 1]);
             });
         }
     }
