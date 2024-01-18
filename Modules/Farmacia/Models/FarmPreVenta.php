@@ -246,7 +246,7 @@ class FarmPreVenta extends ModelSIGH
         /**  Receta automatica debb-03/04/2012 */
         $idReceta = $preventa->movimientoVenta->idReceta ?? null;
         if ($idReceta > 0) {
-            RecetaFarm::updateRecetaYDetalle($idReceta, 0);
+            RecetaFarm::revertirDespachoRecetaYDetalle($idReceta, 0);
         }
     }
 }
