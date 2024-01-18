@@ -4,10 +4,8 @@ namespace Modules\Common\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class RecetaServResource extends JsonResource
+class RecetaSrvGlobResource extends JsonResource
 {
-
-
     /**
      * Transform the resource into an array.
      *
@@ -23,6 +21,8 @@ class RecetaServResource extends JsonResource
             'IdMedico' => $this->idMedicoReceta,
             'IdPuntoCarga' => $this->IdPuntoCarga,
             'Fecha' => $this->FechaReceta,
+            'FechaVigencia' => $this->fechaVigencia,
+            'Vigente' => $this->Vigente,
             'IdEstado' => $this->idEstado,
             'IdAtencion' => $this->IdAtencion,
             'SecuenciaEstancia' => $this->SecuenciaEstancia,
@@ -32,22 +32,28 @@ class RecetaServResource extends JsonResource
             'Estado' => $this->Estado->Estado,
             'EstadoColor' => $this->Estado->Color,
             'PuntoCarga' => $this->PuntoCarga->Descripcion,
+            'Servicio' => $this->Servicio->Nombre,
+            'Atencion' => [
+                'IdPaciente' => $this->Atencion->IdPaciente,
+                'Paciente' => $this->Atencion->paciente->ApellidosNombres,
+                'IdTipoFinanciamiento' => $this->Atencion->IdFormaPago,
+                'TipoFinanciamiento' => $this->Atencion->tipoFinanciamiento->Descripcion,
+                'FuenteFinanciamiento' => $this->Atencion->fuenteFinanciamiento->Descripcion,
+                'IdFuentaFinanciamiento' => $this->Atencion->idFuenteFinanciamiento,
+            ],
 
             'Detalles' => $this->Detalles->map(function($detalle){
                 return [
                     'IdItem' => $detalle->idItem,
                     'Cantidad' => $detalle->CantidadPedida,
                     'Precio' => $detalle->Precio,
-                    // 'IdEstadoDetalle' => $detalle->idEstadoDetalle,
                     'IdEstado' => $detalle->IdEstado,
                     'Observaciones' => $detalle->observaciones,
                     'IdDiagnostico' => $detalle->idDiagnostico,
                     //RELACIONES
-                    // 'Nombre' => $detalle->Item->Nombre,
                     'Nombre' => $detalle->Item->CodigoNombre,
-
-                    // 'CodigoDiagnostico' => $detalle->diagnostico->Codigo,
-                    // 'Diagnostico' => $detalle->diagnostico->Descripcion,
+                    'Codigo' => $detalle->Item->Codigo,
+                    'CodigoSIS' => $detalle->Item->codigoSIS,
                 ];
             }),
 
