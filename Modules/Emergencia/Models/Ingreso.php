@@ -42,7 +42,6 @@ class Ingreso extends ModelBase {
         'AcompanianteNombre',
 
         'IdUsuario',
-        'IdAtencion',
         'FechaCreacion',
         'FechaEdicion',
     ];
@@ -59,7 +58,6 @@ class Ingreso extends ModelBase {
         'IdTipoEdad' => 'integer',
         'IdTipoSexo' => 'integer',
         'IdUsuario' => 'integer',
-        'IdAtencion' => 'integer',
         'FechaNacimiento' => 'datetime',
         'FechaCreacion' => 'datetime',
         'FechaEdicion' => 'datetime',
@@ -102,11 +100,6 @@ class Ingreso extends ModelBase {
     public function sisFiliacion()
     {
         return $this->belongsTo(SisFiliacion::class, 'IdSiaSis', 'idSiasis')->withDefault();
-    }
-
-    public function atencion()
-    {
-        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function signosVitales()

@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
+use App\Services\ConsultaReniec;
 use App\SIGH\Models\Maestra\CentroPoblado;
 use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\DocIdentidad;
@@ -228,7 +229,6 @@ class Paciente extends ModelSIGH {
     public static function fillFromReniec($data)
     {
         $model = new self();
-        $nombreParts = explode(" ", $data['nombres']);
 
         $ubigeoNacimiento = ltrim($data['cod_depa_naci'].$data['cod_prov_naci'].$data['cod_dist_naci'], '0');
         $distritoNacimiento = Distrito::where('IdReniec', $ubigeoNacimiento)->first();
@@ -240,22 +240,13 @@ class Paciente extends ModelSIGH {
         $model->NroDocumento = $data['numero_dni'];
         $model->ApellidoPaterno = $data['apellido_paterno'];
         $model->ApellidoMaterno = $data['apellido_materno'];
-        
-        if(count($nombreParts)==1){
-            $model->PrimerNombre = $nombreParts[0];
-        }else if(count($nombreParts)==2){
-            $model->PrimerNombre = $nombreParts[0];
-            $model->SegundoNombre = $nombreParts[1];
-        }else if(count($nombreParts)==3){
-            $model->PrimerNombre = $nombreParts[0];
-            $model->SegundoNombre = $nombreParts[1];
-            $model->TercerNombre = $nombreParts[2];
-        }else {
-            $model->PrimerNombre = $nombreParts[0];
-            $model->SegundoNombre = $nombreParts[1];
-            $model->TercerNombre = join(' ', array_slice($nombreParts, 2));
-        }
 
+        $nombres = ConsultaReniec::decodeNombres($data['nombres']);
+        
+        $model->PrimerNombre = $nombres['primer_nombre'];
+        $model->SegundoNombre = $nombres['segundo_nombre'];
+        $model->TercerNombre = $nombres['tercer_nombre'];
+        
         $model->FechaNacimiento = $data['fecha_naci']? Carbon::createFromFormat('d/m/Y', $data['fecha_naci']): null;
         $model->IdTipoSexo = $data['sexo'];
         $model->DireccionDomicilio = $data['direccion'];
