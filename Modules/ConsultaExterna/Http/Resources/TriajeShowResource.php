@@ -14,6 +14,9 @@ class TriajeShowResource extends JsonResource
      */
     public function toArray($request)
     {
+
+        $datosAdicionales = $this->Atencion->DatosAdicionales;
+
         return [
             'IdAtencion' => $this->idAtencion,
             'NroHistoriaClinica' => $this->NroHistoriaClinica,
@@ -40,6 +43,12 @@ class TriajeShowResource extends JsonResource
 
             'Atencion' => new TriajeAtencionResource($this->Atencion),
             'Paciente' => new TriajePacienteResource($this->Paciente),
+
+            'NumeroHistoria' => $this->Paciente->NumeroHistoria,
+            'NumeroArchivo' => $this->Paciente->NumeroArchivo,
+
+            'IdFuenteFinanciamiento' => $this->Atencion->IdFuenteFinanciamiento,
+            'FuenteFinanciamiento' => $this->Atencion->FuenteFinanciamiento->Descripcion,
         ];
     }
 }

@@ -1,50 +1,44 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Models\Facturacion\Empleado;
-use App\Services\Reniec;
+use App\Models\Ups;
+use App\Services\ConsultaSis;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\Common\SisFiliacion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
-use Modules\Common\Models\Consultorio;
-use Modules\Common\Models\ServicioV;
-use Modules\Laboratorio\Models\Orden;
+use Maatwebsite\Excel\Facades\Excel;
 class TestController extends Controller
 {
     public function index(Request $request)
     {
 
+        $ups = Ups::whereCodigo('250301')->first();
 
-        // $filiacion = SisFiliacion::selectRaw("
-        //     *,
-        //     CASE
-        //             WHEN LEN(CodigoEstablAdscripcion) >= 5 THEN RIGHT(CodigoEstablAdscripcion, 5)
-        //             ELSE RIGHT('00000' + CodigoEstablAdscripcion, 5)
-        //     END AS CodigoEstab"
-        // )
-        // ->first();
-        // dd($filiacion);
+        dd($ups->toArray(), $ups->parent->toArray());
 
-        $filiacion = SisFiliacion::with('estab')->limit(10)->get();
-        dd($filiacion->toArray());
+        $ups = Ups::whereNull('Padre')
+            ->where('Codigo', '250000')
+            ->with('children')->get();
 
-        $atencion = Atencion::find(647676);
+        dd($ups->toArray());
 
-        $filiacion = $atencion->DatosAdicionales->SisFiliacion;
 
-        dd($filiacion->toArray(), $filiacion->establecimientoAdscrito, $filiacion->estab);
-       
 
-        // $IdPaciente = 554; // 6 atenciones
-        // $IdPaciente = 757; // 7 atenciones
-        // $atenciones = Atencion::with('ServicioIngreso')
-        //     ->whereYear('FechaIngreso', 2024)
-        //     ->orderBy('FechaIngreso', 'desc')
-        //     ->where('IdPaciente', $IdPaciente)->get();
-        // dd($atenciones->pluck('ServicioIngreso.Nombre', 'IdAtencion'));
+
+        dd($ups->toArray());
+
+        $fuaResponsable = FuaResponsable::find(70);
+
+
+
+        $consultaSis = new ConsultaSis();
+        dd($consultaSis->consultaDocumento(1, '72918104'));
+        // dd($consultaSis->consultaContrato(160, '2', '72918104', null));
+        // dd($consultaSis->consultaContrato(160, 'E', '10468932', null));
+
+
+
 
 
         // $condEstab = Paciente::calCondEstab('13394', null, null); // => R
@@ -57,6 +51,66 @@ class TestController extends Controller
         // dd($condServ);
 
         // $this->homologarCondicionPaciente();
+    }
+
+    public function migrarUps()
+    {
+        $path = "C:\\Users\\romel\\Downloads\\UPS - Unidad Productora de Servicios-SETIIPRESS_04_08_2021.xlsx";
+        $data = Excel::toCollection(null, $path)[0]->toArray();
+        unset($data[0]);
+        $data = array_values($data);
+
+
+        foreach ($data as $key => $value) {
+
+            // Limipar texto original
+            $descripcion = trim($value[1]);
+            if (substr($descripcion, -1) == '-') {
+                $descripcion = trim(substr($descripcion, 0, -1));
+            }
+            $descripcion = preg_replace('/\s+/', ' ', $descripcion);
+
+            $descripcionParts = explode('-', $descripcion);
+
+            $codigo = $value[0];
+
+            // dd($descripcionParts);
+
+            $nivel = count($descripcionParts);
+
+            if($nivel == 1){
+                $padre = null;
+                $nombre = trim($descripcionParts[0]);
+            }
+
+            if($nivel == 2){
+                $padre = substr($codigo, 0, 2).'0000';
+                $nombre = trim($descripcionParts[1]);
+            }
+
+            if($nivel == 3){
+                $padre = substr($codigo, 0, 4).'00';
+                $nombre = trim($descripcionParts[2]);
+            }
+
+            if($nivel == 4){
+                $padre = substr($codigo, 0, 5).'0';
+                $nombre = trim($descripcionParts[3]);
+            }
+
+
+            Ups::updateOrCreate(
+                [ 'Codigo' => $codigo ],
+                [
+                    'Descripcion' => $descripcion,
+                    'Nombre' => $nombre,
+                    'Nivel' => count($descripcionParts),
+                    'Padre' => $padre,
+                ]
+            );
+        }
+
+        dd('ok');
     }
 
 

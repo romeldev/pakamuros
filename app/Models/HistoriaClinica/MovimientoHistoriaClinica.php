@@ -15,6 +15,8 @@ class MovimientoHistoriaClinica extends Model
     protected $primaryKey = 'IdMovimiento';
     protected $connection = 'sqlsrv_sigh';
     protected $appends       = ['MovimientoDevolucion'];
+    
+    
 
     public function getIsReturnAttribute()
     {

@@ -17,7 +17,7 @@ class CreateFuasProcedimientosTable extends Migration
             $table->foreignId('IdFua')->constrained('fuas', 'IdFua');
             $table->string('Codigo');
             $table->integer('CantidadPrescrita');
-            $table->integer('CantidadEjecutada');
+            $table->integer('CantidadEjecutada')->nullable();
             $table->decimal('PrecioUnitario');
             $table->integer('NumeroDx')->nullable();
             $table->string('CodigoDx');

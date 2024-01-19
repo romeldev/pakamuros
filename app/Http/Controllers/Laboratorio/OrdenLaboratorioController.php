@@ -72,6 +72,7 @@ class OrdenLaboratorioController extends Controller
             ]);
             $orden = OrdenLaboratorio::create($request->all());
             $IdOrdenLaboratorio = $orden->IdOrdenLaboratorio;
+            (\Modules\Laboratorio\Models\v1\Orden::find($IdOrdenLaboratorio))->despacharReceta();
             foreach ($request->examenes as $key => $value) {
                 $this->clonaExamen($value, $IdOrdenLaboratorio, $IdEmpleado);
             }

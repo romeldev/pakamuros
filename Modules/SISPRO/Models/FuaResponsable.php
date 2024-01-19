@@ -12,7 +12,7 @@ class FuaResponsable extends ModelSISPRO {
 
     protected $table = 'fuas_responsables';
 
-    protected $primaryKey =  null;
+    protected $primaryKey =  'IdFua';
 
     public $incrementing = false;
 
@@ -34,8 +34,8 @@ class FuaResponsable extends ModelSISPRO {
         'IdFua' => 'integer',
         'IdEmpleado' => 'integer',
         'IdTipoDocumento' => 'integer',
-        'IdTipoPersonal' => 'string',
-        'IdEspecialidad' => 'string',
+        // 'IdTipoPersonal' => 'string',
+        // 'IdEspecialidad' => 'string',
         'EsEgresado' => 'integer',
     ];
 

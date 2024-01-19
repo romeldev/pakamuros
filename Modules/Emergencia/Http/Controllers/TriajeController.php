@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Validator;
 
 use Dompdf\Dompdf;
 use Dompdf\Options;
+use Modules\Emergencia\Http\Requests\BuscarTriajeAdminRequest;
 
 class TriajeController extends Controller
 {
@@ -161,7 +162,7 @@ class TriajeController extends Controller
         $dompdf->stream("FichaTriaje.pdf", array("Attachment" => false));
     }
 
-    public function admision(Triaje $triaje)
+    public function admision(BuscarTriajeAdminRequest $request, Triaje $triaje)
     {
         $triaje->load(['triajeDiagnosticos.diagnostico','ingreso']);
         return new TriajeAdmisionResource($triaje);

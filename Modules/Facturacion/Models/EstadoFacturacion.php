@@ -12,8 +12,11 @@ class EstadoFacturacion extends ModelSIGH {
 
     const ATENDIDO = 1;
 
+    const PAGADO = 4;
+
     protected $fillable = [
-        'Descripcion'
+        'Descripcion',
+        'Color',
     ];
 
     protected $casts = [

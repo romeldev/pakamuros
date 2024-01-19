@@ -5,6 +5,8 @@ namespace Modules\ArchivoClinico\Models;
 use App\Models\HistoriaClinica\MotivoMovimientoHistoria;
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
+use App\Models\Atencion;
+use App\SIGH\Models\Common\Cita;
 use App\User;
 use Modules\Programacion\Models\Consultorio;
 
@@ -46,6 +48,9 @@ class MovimientoHistoria extends ModelSIGH
     {
         return $this->belongsTo(MotivoMovimientoHistoria::class, 'IdMotivo');
     }
+    public function cita(){
+        return $this->belongsTo(Cita::class, 'IdAtencion','IdAtencion');
+    }
 
     public function paciente()
     {
@@ -66,4 +71,18 @@ class MovimientoHistoria extends ModelSIGH
     {
         return $this->belongsTo(User::class, 'IdEmpleadoArchivo','IdEmpleado');
     }
+    public function empleadoTransporte()
+    {
+        return $this->belongsTo(User::class, 'IdEmpleadoTransporte','IdEmpleado');
+    }
+    public function empleadoRecepcion()
+    {
+        return $this->belongsTo(User::class, 'IdEmpleadoRecepcion','IdEmpleado');
+    }
+    public function atencion(){
+        return $this->belongsTo(Atencion::class,'IdAtencion');
+    }
+    /*public function ultimoMovimiento(){ //all
+        return $this->hasOne(MovimientoHistoria::class, 'IdPaciente')->latest('IdMovimiento');
+    }*/
 }

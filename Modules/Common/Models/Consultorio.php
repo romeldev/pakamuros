@@ -138,6 +138,8 @@ class Consultorio  extends ModelSIGH
 
     public function savePuntoCarga($request)
     {
+
+
         if($request->EsPuntoCarga) {
             if(!$this->PuntoCarga->IdPuntoCarga){
                 $ultimoPunto = PuntoCarga::orderBy('IdPuntoCarga', 'desc')->first();

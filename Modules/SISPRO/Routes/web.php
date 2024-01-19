@@ -49,4 +49,7 @@ Route::prefix('sis')->group(function() {
     Route::put('periodos/{periodo}/abrir', 'PeriodoController@abrir');
     Route::put('periodos/{periodo}/cerrar', 'PeriodoController@cerrar');
     Route::put('periodos/{periodo}/reapertura', 'PeriodoController@reapertura');
+
+    Route::apiResource('fuas-observaciones', 'FuaObservacionController')
+        ->parameters(['fuas-observaciones' => 'fuaObservacion']);
 });

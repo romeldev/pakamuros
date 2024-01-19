@@ -228,8 +228,8 @@ export default {
 
             filtros: [
                 { text: 'Cuenta', value: 'NroCuenta' },
-                { text: 'Documento', value: 'NroDocumento' },
-                { text: 'Historia', value: 'NroHistoria' },
+                { text: 'N° Historia', value: 'NumeroHistoria' },
+                { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'Apellidos', value: 'ApellidosNombres' },
             ],
 
@@ -237,11 +237,10 @@ export default {
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
                 { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'Historia', value: 'NroHistoriaClinica' },
-                { text: 'Documento', value: 'NroDocumento' },
+                { text: 'N° Historia', value: 'NumeroHistoria' },
+                { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Llego AS', value: 'LlegoAlServicio' },
-                { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
                 { text: 'Plan', value: 'Plan' },
                 { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
                 { text: 'A.Estado', value: 'Estado', align: 'center' },

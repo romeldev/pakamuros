@@ -34,4 +34,10 @@ Route::prefix('archivoclinico')->group(function () {
     // });
 
     Route::apiResource('movimiento-hc', 'MovimientoHCController');
+    Route::get('cita-asignada-list','MovimientoHCController@listCitasAsignadasFilter');// MovimientoHCController::class, 'listCitasAsignadasFilter');
+    Route::get('hospitalizacion-list','MovimientoHCController@listHospitalizacionFilter');
+    Route::get('devolucion-hc','MovimientoHCController@devolucionHc');
+    Route::get('movimiento-generico','MovimientoHCController@movimientoGenerico');
+    Route::get('hc-last','MovimientoHCController@hcLast');
+    Route::post('empleado-busq','MovimientoHCController@listEmpleadoFilter');
 });

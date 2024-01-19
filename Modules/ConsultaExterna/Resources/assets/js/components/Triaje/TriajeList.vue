@@ -147,10 +147,11 @@ export default {
             headers: [
                 { text: 'Cuenta', value: 'IdCuenta' },
                 { text: 'Fecha', value: 'TriajeFecha' },
-                { text: 'Historia', value: 'NroHistoriaClinica' },
+                { text: 'Historia', value: 'NumeroHistoria' },
+                { text: 'Archivo', value: 'NumeroArchivo' },
                 { text: 'Paciente', value: 'NombrePaciente' },
                 { text: 'Servicio', value: 'ServicioIngreso' },
-                { text: 'Atencion', value: 'IdAtencion' },
+                { text: 'Financiamiento', value: 'FuenteFinanciamiento' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -164,8 +165,8 @@ export default {
 
             filtros: [
                 { text: 'Cuenta', value: 'NroCuenta' },
-                { text: 'Documento', value: 'NroDocumento' },
-                { text: 'Historia', value: 'NroHistoria' },
+                { text: 'N° Historia', value: 'NumeroHistoria' },
+                { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'Apellidos', value: 'ApellidosNombres' },
             ],
         }
@@ -203,16 +204,16 @@ export default {
         },
 
         updateItem({action, item}){
-            /*
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
                 this.items.splice(index, 1, item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
-                this.items.splice(index, 1)
+                // const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
+                // this.items.splice(index, 1)
+                this.getData()
             }else{
                 this.getData()
-            }*/
+            }
         },
     }
 }

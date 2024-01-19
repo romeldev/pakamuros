@@ -34,7 +34,13 @@ class MovimientoHCResource extends JsonResource
             'origen'    => $this->origen,
             'destino'   => $this->destino,
             'motivo'    => $this->motivo,
-            'empleadoArchivo' =>$this->empleadoArchivo->ApellidoPaterno.' '.$this->empleadoArchivo->ApellidoMaterno.' '.$this->empleadoArchivo->Nombres
+            'cita'      => $this->cita,
+            //"fecha_cita"        => dateFormat($this->cita->Fecha->format('d-m-Y').' '.$this->cita->HoraSolicitud, 'd-m-Y H:i'),
+            'atencion' => $this->atencion,
+            'empleadoTransporte' => $this->empleadoTransporte,
+            'empleadoRecepcion' => $this->empleadoRecepcion,
+            'empleadoArchivo' =>$this->empleadoArchivo,
+            'empleadoArchivoNombres' =>$this->empleadoArchivo->ApellidoPaterno.' '.$this->empleadoArchivo->ApellidoMaterno.' '.$this->empleadoArchivo->Nombres,
 
         ];
     }

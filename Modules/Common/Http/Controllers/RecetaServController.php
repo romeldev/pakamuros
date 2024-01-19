@@ -3,6 +3,7 @@
 namespace Modules\Common\Http\Controllers;
 
 use App\Services\TicketGenerator;
+use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaServ;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -87,13 +88,17 @@ class RecetaServController extends Controller
         }
     }
 
-    public function ticket(RecetaServ $recetaServ)
+    public function ticket(Request $request, RecetaServ $recetaServ)
     {
         $receta = $recetaServ;
-        $title = $recetaServ->IdPuntoCarga==5? 'RECETA MEDICA': 'SOLICITUD MEDICA';
-        $subTitle = $recetaServ->IdPuntoCarga==5? 'Receta': 'Solicitud';
-        $view = view('emergencia::tickets.receta', compact('subTitle', 'title', 'receta'))->render();
-        // return $view;
+
+        $receta->load(['Diagnosticos', 'Detalles.Item']);
+
+        $view = view('emergencia::tickets.receta-serv', compact('receta'))->render();
+
+        if($request->format=='html'){
+            return $view;
+        }
         return TicketGenerator::make($view, 80, 90);
     }
 }

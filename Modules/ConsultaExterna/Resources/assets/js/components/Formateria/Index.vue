@@ -83,6 +83,11 @@
                                 mdi-check
                             </v-icon>
                         </template>
+                        <template v-slot:append="{ item }">
+                            <v-icon v-if="item.error" color="error" title="DOWNLOAD FILE" @click="openNewTab(item)">
+                                mdi-file-pdf-box
+                            </v-icon>
+                        </template>
                     </v-treeview>
 
                     <ErrorMessage
@@ -283,8 +288,8 @@ export default {
                 })
 
                 reports.push(report)
-                reports = this.loadPrintErrors(reports)
             }
+            reports = this.loadPrintErrors(reports)
 
             return [{
                 id: 0,
@@ -363,6 +368,10 @@ export default {
 
             return this.form.errors.any()==false
 
+        },
+
+        openNewTab(item){
+            window.open(item.url, '_blank')
         },
     }
   }

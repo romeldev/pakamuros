@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\SISPRO\Models\Maestra\DestinoAsegurado;
 use Modules\SISPRO\Models\Maestra\Especialidad;
+use Modules\SISPRO\Models\Maestra\EstadoFua;
 use Modules\SISPRO\Models\Maestra\Etnia;
 use Modules\SISPRO\Models\Maestra\GradoIE;
 use Modules\SISPRO\Models\Maestra\LugarAtencion;
@@ -64,6 +65,8 @@ class CommonController extends Controller
 
         $data['tiposPersonal'] = TipoPersonal::displaySelect();
         $data['especialidades'] = Especialidad::displaySelect();
+
+        $data['estadosFua'] = EstadoFua::displaySelect();
 
         return response()->json($data);
     }

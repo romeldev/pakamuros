@@ -46,20 +46,21 @@ class TriajeCe extends AtencionCe {
 
     public function deleteData()
     {
-        // $this->TriajeEdad = null;
-        // $this->TriajePresion = null;
-        // $this->TriajeTalla = null;
-        // $this->TriajeTemperatura = null;
-        // $this->TriajePeso = null;
-        // $this->TriajePulso = null;
-        // $this->TriajeFrecRespiratoria = null;
-        // $this->TriajeFrecCardiaca = null;
-        // $this->TriajeSaturacion = null;
-        // $this->TriajeIdUsuario = null;
-        // $this->TriajeFechaRegistro = null;
-        // $this->save();
-        // return true;
+        $this->TriajeFecha = null;
+        $this->TriajeEdad = null;
+        $this->TriajePresion = null;
+        $this->TriajeTalla = null;
+        $this->TriajeTemperatura = null;
+        $this->TriajePeso = null;
+        $this->TriajePulso = null;
+        $this->TriajeFrecRespiratoria = null;
+        $this->TriajeFrecCardiaca = null;
+        $this->TriajeSaturacion = null;
+        $this->TriajeIdUsuario = null;
+        $this->TriajeFechaRegistro = null;
+        $this->save();
+        return true;
 
-        return $this->delete();
+        // return $this->delete();
     }
 }

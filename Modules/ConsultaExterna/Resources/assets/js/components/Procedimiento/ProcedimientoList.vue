@@ -52,7 +52,7 @@
 
                             <span>{{ `${item.CodigoProducto} - ${item.NombreProducto}` }}</span>
 
-                            <b>{{ `(EJE: ${item.CantidadEjecutada}/${item.CantidadSolicitada})` }}</b>
+                            <b>{{ `(EJE: ${item.CantidadEjecutada===null? '__' :item.CantidadEjecutada}/${item.CantidadSolicitada})` }}</b>
 
                             <v-chip x-small outlined color="success">DX: {{ item.CodigoDx }}</v-chip>
                         </v-col>

@@ -21,4 +21,15 @@ class EstadoFua extends ModelSISPRO
         'Descripcion',
         'Color',
     ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEstado,
+                'text'  => $item->Descripcion,
+                'Color'  => $item->Color,
+            ];
+        });
+    }
 }

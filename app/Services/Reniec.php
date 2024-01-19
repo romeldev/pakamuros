@@ -114,11 +114,11 @@ class Reniec
 			['id' => '16', 'name' => 'depa_domi', 'descrip' => 'Departamento domicilio'],
 			['id' => '17', 'name' => 'prov_domi', 'descrip' => 'Provincia domicilio'],
 			['id' => '18', 'name' => 'dist_domi', 'descrip' => 'Distrito domicilio'],
-			['id' => '19', 'name' => 'estado_civil', 'descrip' => 'Estado civil del ciudadano'],
-			['id' => '20', 'name' => 'sexo', 'descrip' => 'Sexo'],
-			
+
+			['id' => '19', 'name' => 'dato19', 'descrip' => null],
+			['id' => '20', 'name' => 'estado_civil', 'descrip' => 'Estado civil del ciudadano'],
 			['id' => '21', 'name' => 'dato21', 'descrip' => null],
-			['id' => '22', 'name' => 'dato22', 'descrip' => null],
+			['id' => '22', 'name' => 'sexo', 'descrip' => 'Sexo'],
 			
 			['id' => '23', 'name' => 'cod_depa_naci', 'descrip' => 'Código de ubigeo departamento de nacimiento'],
 			['id' => '24', 'name' => 'cod_prov_naci', 'descrip' => 'Código de ubigeo provincia de nacimiento'],

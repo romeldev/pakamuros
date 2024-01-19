@@ -162,10 +162,11 @@
                          <v-col cols="12" sm="8">
                             <v-text-field dense outlined
                                 label="Apellidos y Nombres"
-                                v-model="_ApellidosNombres"
+                                v-model="form.ApellidosNombres"
                                 hide-details="auto"
                                 :error="form.errors.has('PrimerNombre')"
                                 :error-messages="form.errors.get('PrimerNombre')"
+                                readonly
                             ></v-text-field>
                         </v-col>
 

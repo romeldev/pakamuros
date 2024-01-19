@@ -2,6 +2,7 @@
 
 namespace Modules\Laboratorio\Models\v1;
 
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\Models\ExamenPlantilla;
 use App\Models\ModelBase;
 use App\User;
@@ -90,5 +91,16 @@ class Examen extends ModelBase
     public function childs()
     {
         return $this->hasMany(Examen::class, 'examen_id')->Ordered();
+    }
+
+    public function servicioByCodigoSis(){
+        return $this->hasOneThrough(
+            CatalogoServicio::class,
+            ExamenPlantilla::class,
+            'IdExamenPlantilla',
+            'codigoSIS',
+            'clave_e',
+            'codigo'
+        );
     }
 }
