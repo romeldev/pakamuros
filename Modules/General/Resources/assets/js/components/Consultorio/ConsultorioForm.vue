@@ -83,16 +83,28 @@
                                                 ></v-checkbox>
                                             </v-col>
                                             <!-- EsPuntoCarga -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" sm="6">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
-                                                    label="El consultorio es punto de carga"
+                                                    label="Es punto de carga"
                                                     v-model="form.EsPuntoCarga"
                                                     hide-details="auto"
                                                     :error="form.errors.has('EsPuntoCarga')"
                                                     :error-messages="form.errors.get('EsPuntoCarga')"
                                                 ></v-checkbox>
+                                            </v-col>                                            
+                                            <!-- Color -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    type="color"
+                                                    label="Color"
+                                                    v-model="form.Color"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Color')"
+                                                    :error-messages="form.errors.get('Color')"
+                                                ></v-text-field>
                                             </v-col>
+
                                             <!-- CodigoServicioRenaes -->
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
@@ -213,7 +225,7 @@
                                             </v-col>
                                             <!-- EdadMaxima -->
                                             <v-col cols="12" sm="6">
-                                                <v-text-field dense outlined
+                                                <v-text-field dense outlined                                                     
                                                     label="Edad máxima"
                                                     v-model="form.EdadMaxima"
                                                     hide-details="auto"
@@ -380,6 +392,7 @@ export default {
                 
                 CodigoServicioRenaes: null,
                 TiempoPromedioAtencion: null,
+                Color:null,
 
 
                 ServiciosSis: [],
@@ -453,7 +466,7 @@ export default {
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdConsultorio}`
-                const {data} = await this.form.submit(method, url)
+                const {data} = await this.form.submit(method, url)                
                 // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Consultorio registrado!')

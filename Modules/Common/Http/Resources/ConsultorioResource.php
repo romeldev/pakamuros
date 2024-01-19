@@ -44,6 +44,7 @@ class ConsultorioResource extends JsonResource
             
             'CodigoServicioRenaes' => $this->CodigoServicioRenaes,
             'TiempoPromedioAtencion' => $this->TiempoPromedioAtencion,
+            'Color' => $this->Color,
 
             'Servicio' => $this->Servicio->Nombre,
 

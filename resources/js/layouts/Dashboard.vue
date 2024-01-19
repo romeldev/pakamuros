@@ -112,12 +112,45 @@
                     <router-view />
                 </transition>
             </div>
+
+        <v-footer padless>
+            <v-card class="flex" 
+            
+            flat tile>
+            <v-card-title class="light">
+                <!-- <strong class="subheading black--text">Logos y reconocimientos obtenidos!</strong> -->
+                <v-spacer></v-spacer>  
+                <v-spacer></v-spacer>  
+                <v-spacer></v-spacer>          
+                <v-row class="fill-height ma-0 justify-end" > 
+                            <v-col cols="6" sm="4">
+                                <v-img  src="/img/BuenasPracticasServir.png" width="300"
+                                ></v-img>
+                            </v-col>
+                            <v-col cols="6" sm="4">
+                                <v-img src="/img/PcmLogo.png" width="300"
+                                ></v-img>
+                            </v-col>                    
+                        </v-row>
+                    
+
+            </v-card-title>
+
+            <v-card-text class="py-2 gray--text text-right">
+                {{ new Date().getFullYear() }} — <strong>Pakamuros Soft</strong>
+            </v-card-text>
+            </v-card>
+  </v-footer>
+
         </v-main>
 
         <navegation-drawer-right id="custom-nav-right" :right.sync="right"
             :rightDrawer.sync="rightDrawer"></navegation-drawer-right>
 
         <password-form :showDialog.sync="showPassForm" :return.sync="returnPassForm"></password-form>
+
+        
+       
     </v-app>
 </template>
 
