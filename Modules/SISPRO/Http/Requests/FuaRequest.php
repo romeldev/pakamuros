@@ -173,7 +173,7 @@ class FuaRequest extends FormRequest
                 $rules['Procedimientos.*.CodigoCPMS'] = 'required|exists:sispro.m_cpms,Codigo';
                 $rules['Procedimientos.*.CodigoDx'] = "required|in:{$codigosDx}";
                 $rules['Procedimientos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
-                $rules['Procedimientos.*.CantidadEjecutada'] = 'required|numeric|gte:0|lte:Procedimientos.*.CantidadPrescrita';
+                $rules['Procedimientos.*.CantidadEjecutada'] = 'nullable|numeric|gte:0|lte:Procedimientos.*.CantidadPrescrita';
                 $rules['Procedimientos.*.IdTipoPersonal'] = 'required|string';
                 // $rules['Procedimientos.*.IdTipoEmpleado'] = 'required|string|length:4';
             }
