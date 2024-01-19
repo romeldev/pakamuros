@@ -105,7 +105,10 @@ class TriajeRequest extends FormRequest
                 $this->validator->errors()->add('IdOrdenPago', 'La cuenta de atencion no tiene registro de pago');
                 return;
             }else {
-                if($ordenServicioPago->EstadoFacturacion->IdEstadoFacturacion != EstadoFacturacion::PAGADO) {
+                $serviciosPagoTotal = $ordenServicioPago->serviciosPago->sum('Total');
+
+
+                if($ordenServicioPago->EstadoFacturacion->IdEstadoFacturacion != EstadoFacturacion::PAGADO && $serviciosPagoTotal>0) {
                     $this->validator->errors()->add('IdOrdenPago', 'La orden de pago no esta facturada');
                     return;
                 }

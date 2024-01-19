@@ -5,41 +5,17 @@ use App\Models\Ups;
 use App\Services\ConsultaSis;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
+use Modules\Facturacion\Models\OrdenServicio;
+
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-
-        $ups = Ups::whereCodigo('250301')->first();
-
-        dd($ups->toArray(), $ups->parent->toArray());
-
-        $ups = Ups::whereNull('Padre')
-            ->where('Codigo', '250000')
-            ->with('children')->get();
-
-        dd($ups->toArray());
-
-
-
-
-        dd($ups->toArray());
-
-        $fuaResponsable = FuaResponsable::find(70);
-
-
-
-        $consultaSis = new ConsultaSis();
-        dd($consultaSis->consultaDocumento(1, '72918104'));
-        // dd($consultaSis->consultaContrato(160, '2', '72918104', null));
-        // dd($consultaSis->consultaContrato(160, 'E', '10468932', null));
-
-
-
-
+        dd('test');
 
         // $condEstab = Paciente::calCondEstab('13394', null, null); // => R
         // $condEstab = Paciente::calCondEstab('13394', null, '651436'); // => C
@@ -109,8 +85,6 @@ class TestController extends Controller
                 ]
             );
         }
-
-        dd('ok');
     }
 
 
