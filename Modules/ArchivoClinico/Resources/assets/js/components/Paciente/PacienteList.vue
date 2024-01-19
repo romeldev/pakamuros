@@ -153,7 +153,7 @@ export default {
             loading: false,
 
             form: new Form({
-                NroDocumento: null,
+                NroDocumento: '72918104',
                 NroHistoriaClinica: null,
                 AppelidosNombres: null,
                 // BuscarPor: 'NroDocumento', //NroDocumento, NroHistoria, AppelidosNombres
