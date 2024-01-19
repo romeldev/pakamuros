@@ -17,19 +17,20 @@
                     <v-row>
                         <v-col cols="4" md="2">
                             <v-text-field dense outlined type="date" label="Fecha" hide-details="auto"
-                                :max="form.fechaSolicitud" v-model="form.fechaSolicitud"
-                                :error-messages="form.errors.get('fechaSolicitud')" :readonly="readonly">
+                                :max="form.FechaSolicitud" v-model="form.FechaSolicitud"
+                                :error-messages="form.errors.get('FechaSolicitud')" :readonly="readonly">
                             </v-text-field>
                         </v-col>
                         <v-col cols="4" md="2">
-                            <v-text-field dense outlined type="time" v-model="form.horaSolicitud" label="Hora"
-                                hide-details="auto" :error-messages="form.errors.get('horaSolicitud')" :readonly="readonly">
+                            <v-text-field dense outlined type="time" v-model="form.HoraSolicitud" label="Hora"
+                                hide-details="auto" :error-messages="form.errors.get('HoraSolicitud')" :readonly="readonly">
                             </v-text-field>
                         </v-col>
                         <v-col cols="4" md="2">
-                            <v-select v-model="form.tipodonante_id" :items="meta.tipos_donante" dense outlined
-                                label="Tipo Donante" hide-details="auto" :error="form.errors.has('tipodonante_id')"
-                                :error-messages="form.errors.get('tipodonante_id')" :readonly="readonly"  @change="clearPaciente()">
+                            <v-select v-model="form.TipoDonanteId" :items="meta.tipos_donante" dense outlined
+                                label="Tipo Donante" hide-details="auto" :error="form.errors.has('TipoDonanteId')"
+                                :error-messages="form.errors.get('TipoDonanteId')" :readonly="readonly"
+                                @change="clearPaciente()">
                             </v-select>
                         </v-col>
                         <v-col cols="12" md="6" v-if="req_paciente">
@@ -53,10 +54,14 @@
             <v-card-text>
                 <v-tabs-items v-model="tab">
                     <v-tab-item value="tab-1">
-                        <PostulanteForm />
+                        <PostulanteForm ref="postulanteRef" :idSolicitud="form.id" v-model="form.PostulanteId" />
                     </v-tab-item>
                 </v-tabs-items>
             </v-card-text>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="primary" text @click="save()" v-if="altered"> GUARDAR SOLICITUD</v-btn>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -78,18 +83,34 @@ export default {
         dialog: true,
         action: "create",
         meta: [],
+        original: null,
         form: new Form({
-            fechaSolicitud: Moment().format("YYYY-MM-DD"),
-            horaSolicitud: Moment().format("HH:mm"),
-            tipodonante_id: null,
-            id_pacienteGalenhos: null,
+            id: null,
+            PostulanteId: null,
+            FechaSolicitud: Moment().format("YYYY-MM-DD"),
+            HoraSolicitud: Moment().format("HH:mm"),
+            CodigoPostulante: null,
+            CodigoDonante: null,
+            EstadoExamenFisicoId: null,
+            ObserExamenFisicoId: null,
+            PrecalificacionId: null,
+            TipoDonanteId: null,
+            CalificaDonanteId: null,
+            EspecialistaExtrevId: null,
+            EspecialistaValidadorId: null,
+            IdPacienteGalenhos: null,
+            Diferido: null,
+            MotivoDiferido: null
         })
     }),
     computed: {
         req_paciente() {
-            if (!(this.meta.tipos_donante && this.form.tipodonante_id)) return false;
-            return this.meta.tipos_donante.find((x) => x.value == this.form.tipodonante_id)?.req_paciente || false;
+            if (!(this.meta.tipos_donante && this.form.TipoDonanteId)) return false;
+            return this.meta.tipos_donante.find((x) => x.value == this.form.TipoDonanteId)?.req_paciente || false;
         },
+        altered() {
+            return !_.isEqual(this.form.data(), this.original);
+        }
     },
     created() {
         this.geMeta();
@@ -99,15 +120,17 @@ export default {
             this.form.reset();
             this.form.clear();
         },
-        clearPaciente(){
-            this.form.id_pacienteGalenhos = null;
+        clearPaciente() {
+            this.form.IdPacienteGalenhos = null;
         },
         closeForm() {
+            this.$refs.postulanteRef?.clearForm();
             this.clearForm();
             this.$emit("close");
             this.dialog = false;
         },
         openForm(action = 'create', item = null) {
+            console.log('openForm', action, item);
             this.action = action;
             this.item = item;
             this.dialog = true;
@@ -127,7 +150,7 @@ export default {
                 this.busy = false;
             }
         },
-        submit() {
+        save() {
 
         }
     }

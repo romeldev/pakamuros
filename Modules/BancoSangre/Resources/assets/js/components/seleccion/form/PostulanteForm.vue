@@ -5,142 +5,149 @@
                 <v-col cols="7" md="8">
                     <v-row dense>
                         <v-col cols="6" md="3">
-                            <v-select dense outlined :items="meta.tipos_doc" hide-details="auto"
-                                v-model="form.IdDocIdentidad" label="Tip. Doc">
+                            <v-select dense outlined :loading="form.busy" :items="meta.tipos_doc" hide-details="auto"
+                                v-model="form.IdDocIdentidad" label="Tip. Doc"
+                                :error-messages="form.errors.get('IdDocIdentidad')">
                             </v-select>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-text-field dense outlined v-model="form.NroDocumento" label="N° Documento" clearable
-                                append-outer-icon="mdi-account-search-outline" hide-details="auto"
-                                @click:append-outer="fetchPostulante()" v-on:keyup.enter="fetchPostulante()"
-                                @click:clear="clearPostulante()" :error-messages="form.errors.get('NroDocumento')">
+                            <v-text-field dense outlined :loading="form.busy" v-model="form.NroDocumento"
+                                label="N° Documento" clearable append-outer-icon="mdi-account-search-outline"
+                                hide-details="auto" @click:append-outer="fetchPostulante()"
+                                v-on:keyup.enter="fetchPostulante()" @click:clear="clearPostulante()"
+                                :error-messages="form.errors.get('NroDocumento')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-text-field dense outlined v-model="form.ApellidoPaterno" label="Apellido Paterno" clearable
-                                hide-details="auto" :error-messages="form.errors.get('ApellidoPaterno')">
+                            <v-text-field dense outlined :loading="form.busy" v-model="form.ApellidoPaterno"
+                                label="Apellido Paterno" clearable hide-details="auto"
+                                :error-messages="form.errors.get('ApellidoPaterno')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-text-field dense outlined v-model="form.ApellidoMaterno" label="Apellido Materno" clearable
-                                hide-details="auto" :error-messages="form.errors.get('ApellidoMaterno')">
+                            <v-text-field dense outlined :loading="form.busy" v-model="form.ApellidoMaterno"
+                                label="Apellido Materno" clearable hide-details="auto"
+                                :error-messages="form.errors.get('ApellidoMaterno')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-text-field dense outlined v-model="form.Nombres" label="Nombres" clearable
-                                hide-details="auto" :error-messages="form.errors.get('Nombres')">
+                            <v-text-field dense outlined :loading="form.busy" v-model="form.Nombres" label="Nombres"
+                                clearable hide-details="auto" :error-messages="form.errors.get('Nombres')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-select dense outlined :items="meta.sexos" v-model="form.IdTipoSexo" label="Sexo*"
-                                hide-details="auto" :error="form.errors.has('IdTipoSexo')"
+                            <v-select dense outlined :loading="form.busy" :items="meta.sexos" v-model="form.IdTipoSexo"
+                                label="Sexo*" hide-details="auto" :error="form.errors.has('IdTipoSexo')"
                                 :error-messages="form.errors.get('IdTipoSexo')">
                             </v-select>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-text-field dense outlined v-model="form.FechaNacimiento" type="date" label="Fecha Nacimiento"
-                                clearable hide-details="auto" :error-messages="form.errors.get('FechaNacimiento')">
+                            <v-text-field dense outlined :loading="form.busy" v-model="form.FechaNacimiento" type="date"
+                                label="Fecha Nacimiento" clearable hide-details="auto"
+                                :error-messages="form.errors.get('FechaNacimiento')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-text-field dense outlined v-model="form.Edad" label="Edad(Años)*" clearable
-                                hide-details="auto" :error-messages="form.errors.get('Edad')">
+                            <v-text-field dense outlined :loading="form.busy" v-model="form.Edad" label="Edad(Años)*"
+                                clearable hide-details="auto" :error-messages="form.errors.get('Edad')" readonly>
                             </v-text-field>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-select dense outlined v-model="form.IdEstadoCivil" :items="meta.estados_civil"
-                                label="Estado Civil" hide-details="auto" :error-messages="form.errors.get('IdEstadoCivil')"
-                                :readonly="readonly">
+                            <v-select dense outlined :loading="form.busy" v-model="form.IdEstadoCivil"
+                                :items="meta.estados_civil" label="Estado Civil" hide-details="auto"
+                                :error-messages="form.errors.get('IdEstadoCivil')" :readonly="readonly">
                             </v-select>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-autocomplete dense outlined v-model="form.IdTipoOcupacion" :items="meta.ocupaciones"
-                                label="Ocupación" hide-details="auto" :readonly="readonly"
+                            <v-autocomplete :loading="form.busy" dense outlined v-model="form.IdTipoOcupacion"
+                                :items="meta.ocupaciones" label="Ocupación" hide-details="auto" :readonly="readonly"
                                 :error-messages="form.errors.get('IdTipoOcupacion')">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-text-field dense outlined v-model="form.Telefono" label="Telefono*" clearable
-                                hide-details="auto" :error-messages="form.errors.get('Telefono')">
+                            <v-text-field dense outlined :loading="form.busy" v-model="form.Telefono" label="Telefono*"
+                                clearable hide-details="auto" :error-messages="form.errors.get('Telefono')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6" md="3">
-                            <v-autocomplete dense outlined v-model="form.IdEtnia" :items="meta.etnias" label="Etnia*"
-                                hide-details="auto" :readonly="readonly" :error-messages="form.errors.get('IdEtnia')">
+                            <v-autocomplete :loading="form.busy" dense outlined v-model="form.IdEtnia" :items="meta.etnias"
+                                label="Etnia*" hide-details="auto" :readonly="readonly"
+                                :error-messages="form.errors.get('IdEtnia')">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="12" md="12">
-                            <v-text-field dense outlined v-model="form.Email" label="Email*" clearable hide-details="auto"
-                                :error-messages="form.errors.get('Email')">
+                            <v-text-field dense outlined :loading="form.busy" v-model="form.Email" label="Email*" clearable
+                                hide-details="auto" :error-messages="form.errors.get('Email')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="12" md="3">
-                            <v-autocomplete :items="meta.departamentos" v-model="form.IdDepartamentoDomicilio" dense
-                                outlined label="Departamento" hide-details="auto"
-                                :error-messages="form.errors.get('IdDepartamento')" :readonly="readonly">
+                            <v-autocomplete :loading="form.busy" :items="meta.departamentos"
+                                v-model="form.IdDepartamentoDomicilio" dense outlined label="Departamento"
+                                hide-details="auto" :error-messages="form.errors.get('IdDepartamentoDomicilio')"
+                                :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="12" md="3">
-                            <v-autocomplete :items="meta.provincias" v-model="form.IdProvinciaDomicilio" dense outlined
-                                label="Provincia" hide-details="auto"
+                            <v-autocomplete :loading="form.busy" :items="meta.provincias"
+                                v-model="form.IdProvinciaDomicilio" dense outlined label="Provincia" hide-details="auto"
                                 :error-messages="form.errors.get('IdProvinciaDomicilio')" :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="12" md="3">
-                            <v-autocomplete :items="meta.distritos" v-model="form.IdDistritoDomicilio" dense outlined
-                                label="Distrito" hide-details="auto"
+                            <v-autocomplete :loading="form.busy" :items="meta.distritos" v-model="form.IdDistritoDomicilio"
+                                dense outlined label="Distrito" hide-details="auto"
                                 :error-messages="form.errors.get('IdDistritoDomicilio')" :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="12" md="3">
-                            <v-autocomplete :items="meta.centrosPoblados" v-model="form.IdCentroPobladoDomicilio" dense
-                                outlined label="Centro Poblado" hide-details="auto"
-                                :error-messages="form.errors.get('IdCentroPobladoDomicilio')" :readonly="readonly">
+                            <v-autocomplete :loading="form.busy" :items="meta.centrosPoblados"
+                                v-model="form.IdCentroPobladoDomicilio" dense outlined label="Centro Poblado"
+                                hide-details="auto" :error-messages="form.errors.get('IdCentroPobladoDomicilio')"
+                                :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="12">
-                            <v-text-field dense outlined v-model="form.DireccionDomicilio" label="Dirección domicilio"
-                                clearable hide-details="auto" :error-messages="form.errors.get('DireccionDomicilio')">
+                            <v-text-field dense outlined :loading="form.busy" v-model="form.DireccionDomicilio"
+                                label="Dirección domicilio" clearable hide-details="auto"
+                                :error-messages="form.errors.get('DireccionDomicilio')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="12" md="12">
-                            <v-textarea dense outlined v-model="form.otros" label="Otros" clearable hide-details="auto"
-                                rows="2" :error-messages="form.errors.get('otros')">
+                            <v-textarea dense outlined v-model="form.Otros" label="Otros" clearable hide-details="auto"
+                                rows="2" :error-messages="form.errors.get('Otros')">
                             </v-textarea>
                         </v-col>
                     </v-row>
                 </v-col>
                 <v-col cols="5" md="4">
-                    <ViajesForm></ViajesForm>
-                    <v-data-table dense :headers="viajesHeader" :items="form.viajes" class="elevation-1" disable-sort
-                        disable-pagination disable-filtering hide-default-footer>
-                        <template v-slot:[`item.action`]="{ item, index }">
-                            <v-btn icon small title="Eliminar" @click="removeTable(item, index)">
-                                <v-icon small>mdi-close</v-icon>
-                            </v-btn>
-                        </template>
-                    </v-data-table>
+                    <ViajesList v-model="form.Viajes"></ViajesList>
                     <small class="error--text" v-if="form.errors.has('tables')" v-html="form.errors.get('tables')">
                     </small>
                 </v-col>
             </v-row>
         </v-card-text>
+        <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="primary" text @click="save()" v-if="altered"> GUARDAR PACIENTE</v-btn>
+        </v-card-actions>
     </v-card>
 </template>
 
 <script>
-import ViajesForm from "./ViajesForm.vue";
+import ViajesList from "./ViajesList.vue";
 import { mapActions } from "vuex";
 export default {
     components: {
-        ViajesForm
+        ViajesList
     },
     props: {
-        idOrden: { type: Number / String, default: null, },
+        idSolicitud: { type: Number / String, default: null },
+        value: { type: Number / String, default: null },
         action: { type: String, default: "create", },
         readonly: { type: Boolean, default: false, },
     },
     data: () => ({
+        url: "/bancosangre/donacion/postulante",
         meta: [],
         form: new Form({
             id: null,
@@ -152,11 +159,12 @@ export default {
             ApellidoMaterno: null,
             Nombres: null,
             FechaNacimiento: null,
-            NumDocIdentidad: null,
+            NroDocumento: null,
             Telefono: null,
             IdTipoSexo: null,
-            IdProcendencia: null,
-            IdGradoInstruccion: null,
+            Email: null,
+            // IdProcendencia: null,
+            // IdGradoInstruccion: null,
             IdEstadoCivil: null,
             IdTipoOcupacion: null,
             IdPaisDomicilio: null,
@@ -166,31 +174,61 @@ export default {
             IdCentroPobladoDomicilio: null,
             DireccionDomicilio: null,
             IdEtnia: null,
-            otros: null,
-            viajes: []
+            Otros: null,
+            Viajes: []
         }),
-        viajesHeader: [
-            { value: "lugar", text: "Lugar" },
-            { value: "valorPermanencia", text: "Duracion", width: "2rem" },
-            { value: "permanencia", text: "permanencia" },
-            { value: "fechaViaje", text: "Fecha" },
-            { value: "action", text: "", width: "2rem" },
-        ]
+        original: null,
     }),
+    computed: {
+        valueCmp: {
+            get() {
+                return this.value;
+            },
+            set(val) {
+                console.log('set', val);
+                this.find();
+                this.$emit('input', val);
+            }
+        },
+        altered() {
+            return this.isNull(this.form.id) || this.original != JSON.stringify(this.form.data());
+        }
+    },
+    watch: {
+        "form.id": {
+            handler(val) {
+                console.log('form.id', val);
+                this.valueCmp = val;
+            },
+            deep: true
+        },
+        value(val) {
+            console.log('value', val);
+            this.form.id = val;
+        }
+    },
     mounted() {
         this.geMeta();
     },
     methods: {
-        closeForm() {
-            this.$emit("close");
-        },
         ...mapActions({
             fetchBSCommon: "bs/config/FETCH_TO_COMMON",
         }),
-        openForm(action = 'create', item = null) {
-            this.action = action;
-            this.item = item;
-            this.dialog = true;
+        clearForm() {
+            this.form.reset();
+            this.form.clear();
+        },
+        async find() {
+            if (!this.value) return;
+            try {
+                let { data } = this.form.get(`${this.url}/${this.value}`);
+                this.form.fill(data);
+                this.original = JSON.stringify(this.form.data());
+                await this.$nextTick();
+                await this.getUbigeo();
+            } catch (error) {
+                this.$toast2("error", error);
+            }
         },
         async geMeta() {
             if (this.meta.length > 0) return;
@@ -217,21 +255,22 @@ export default {
                 }
             };
             try {
+                this.form.busy = true;
                 const { data } = await this.fetchBSCommon(params);
-                this.form.fillForce(data);
-                this.form.Edad = data.Edad;
+                this.form.fill(data);
+                this.original = JSON.stringify(this.form.data());
                 await this.$nextTick();
-                await this.getProvincias();
-                await this.getDistritos();
-                await this.getCentrosPoblados();
-                console.log(data);
+                await this.getUbigeo();
             } catch (error) {
-                console.log(error);
+                this.$toast2("error", error);
+            } finally {
+                this.form.busy = false;
             }
 
         },
         async getProvincias() {
             try {
+                this.form.busy = true;
                 if (!this.form.IdDepartamentoDomicilio) return;
                 const params = {
                     service: "getProvincias",
@@ -241,10 +280,13 @@ export default {
                 this.meta.provincias = data;
             } catch (error) {
                 this.$toast2("error", error);
+            } finally {
+                this.form.busy = false;
             }
         },
         async getDistritos() {
             try {
+                this.form.busy = true;
                 if (!this.form.IdProvinciaDomicilio) return;
                 const params = {
                     service: "getDistritos",
@@ -254,10 +296,13 @@ export default {
                 this.meta.distritos = data;
             } catch (error) {
                 this.$toast2("error", error);
+            } finally {
+                this.form.busy = false;
             }
         },
         async getCentrosPoblados() {
             try {
+                this.form.busy = true;
                 if (!this.form.IdDistritoDomicilio) return;
                 const params = {
                     service: "getCentrosPoblados",
@@ -267,19 +312,32 @@ export default {
                 this.meta.centrosPoblados = data;
             } catch (error) {
                 this.$toast2("error", error);
+            } finally {
+                this.form.busy = false;
             }
         },
-        async find() {
+        async save() {
             try {
-                if (!this.idOrden) return;
-                let { data } = await axios.get(`/bancosangre/`, { params });
-                this.meta.centrosPoblados = data;
+                this.form.busy = true;
+                let url = '/bancosangre/donacion/postulante';
+                let method = this.action == 'create' ? 'post' : this.action == 'edit';
+                if (method == 'put') {
+                    url += `/${this.form.Id}`;
+                }
+                let { data } = await this.form.submit(method, url);
+                this.form.fill(data);
+                this.original = JSON.stringify(this.form.data());
+                console.log('form', this.form.data());
             } catch (error) {
                 this.$toast2("error", error);
+            } finally {
+                this.form.busy = false;
             }
         },
-        clearPostulante() {
-
+        async getUbigeo() {
+            await this.getProvincias();
+            await this.getDistritos();
+            await this.getCentrosPoblados();
         },
     }
 }

@@ -23,6 +23,7 @@ Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
     Route::prefix('donacion')->group(function () {
 
         Route::apiResource('seleccion', 'SeleccionController')->parameters(['seleccion' => 'solicitud']);
+        Route::apiResource('postulante', 'PostulanteController')->only(['store', 'show', 'update', 'destroy'])->parameters(['postulante' => 'postulante']);
 
         // Route::prefix('seleccion')->group(function () {
 
