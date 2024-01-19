@@ -131,9 +131,7 @@
                                 <v-img src="/img/PcmLogo.png" width="300"
                                 ></v-img>
                             </v-col>                    
-                        </v-row>
-                    
-
+                        </v-row>                        
             </v-card-title>
 
             <v-card-text class="py-2 gray--text text-right">
@@ -157,8 +155,6 @@
 <script>
 import passwordForm from "../components/DialogPassChange";
 import navegationDrawerLeft from "./NavegationDraweLeft.vue";
-import NavegationDrawerRight from "./NavegationDrawerRight.vue";
-import notifications from "./Notifications.vue";
 import { reportOptions } from '../config/reports';
 
 import { mapState } from 'vuex';
