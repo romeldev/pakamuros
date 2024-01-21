@@ -180,16 +180,15 @@
                 <v-tabs-items v-model="tab">
                     <v-tab-item>
                         <v-data-table dense :headers="headers" :items="items"  density="compact"
-                            no-data-text="No hay resultados disponibles"
                             v-if="items.length>0 && action=='create'"
                         >
                           <template v-slot:item="{ item }">
                             <tr :class="validarData(item) ? ''  : 'fila-invalida'">
-                              <td class="custom-td">
-                                <v-checkbox v-if="validarData(item) ??  'disabled' " v-model="item.isSelected"></v-checkbox>
+                              <td>
+                                <input type="checkbox" v-if="validarData(item) ??  'disabled' " v-model="item.isSelected">
                                 <v-tooltip v-if="!validarData(item) " top >
                                   <template v-slot:activator="{ on, attrs }">
-                                    <v-btn icon v-bind="attrs" v-on="on" >
+                                    <v-btn icon v-bind="attrs" v-on="on" style="margin-left:-10px">
                                       <v-icon>mdi-alert </v-icon>
                                     </v-btn>
                                   </template>
@@ -200,14 +199,13 @@
                               <td class="text-truncate">
                                 {{ item.pacienteNombre }}
                               </td>
-                              <td>{{ item.forma_pago ? item.forma_pago.Descripcion : ''}}</td><!-- verificar-->
+                              <td>{{ item.forma_pago ? item.forma_pago.Descripcion : ''}}</td>
+                              <td class="text-truncate"> {{ item.fecha_solicitud }}</td>
                               <td class="text-truncate">{{ item.fecha_cita }}</td>
-                              <td class="text-truncate"> {{ item.fecha_cita }}</td>
-                              <!--td></td-->
                               <td :class="item.ultimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">{{ item.ultimoMovimiento ? item.ultimoMovimiento.destino.Nombre : 'ARCHIVO CLINICO' }}</td>
                               <td class="text-truncate">{{ item.servicio.Nombre }}</td>
                               <td>
-                                <v-text-field clearable
+                                <v-text-field clearable hide-details="auto" dense
                                   v-model="item.observacionItem"
                                 ></v-text-field>
                               </td>
@@ -220,17 +218,15 @@
                             v-if="action != 'create' "
                         >
                           <template v-slot:item="{ item }">
-                            <tr :class="validarData(item) ? ''  : 'fila-invalida'">
-                                <td>
-                                </td>
+                            <tr>
+                                <td></td>
                                 <td>{{ item.paciente.NroHistoriaClinica }}</td>
                                 <td class="text-truncate">
                                   {{ item.paciente.ApellidoPaterno + ' ' + item.paciente.ApellidoMaterno + ' ' + item.paciente.PrimerNombre }}
                                 </td>
                                 <td>{{ item.atencion ? item.atencion.forma_pago.Descripcion : '' }}</td>
-                                <td class="text-truncate">{{item.cita ? item.cita.Fecha : ''}}</td>
-                                <td class="text-truncate"> {{ item.cita ?  item.cita.Fecha : '' }}</td>
-                                <!--td></td-->
+                                <td class="text-truncate">{{item.fecha_cita}}</td>
+                                <td class="text-truncate"> {{ item.fecha_solicitud }}</td>
                                 <td class="text-truncate">{{ item.origen.Nombre}}</td>
                                 <td class="text-truncate">{{ item.destino.Nombre }}</td>
                                 <td >{{ item.Observacion  }}</td>
@@ -451,8 +447,20 @@
         if(action!='create'){
           
           this.items = [item];
-          this.empleadosRecepcion       = item.empleadoRecepcion ? [{value: item.empleadoRecepcion.IdEmpleado , text: item.empleadoRecepcion.ApellidoPaterno+' '+item.empleadoRecepcion.ApellidoMaterno+' '+item.empleadoRecepcion.Nombres}] : [];
-          this.empleadosTransporte      = item.empleadoTransporte ? [{value: item.empleadoTransporte.IdEmpleado , text: item.empleadoTransporte.ApellidoPaterno+' '+item.empleadoTransporte.ApellidoMaterno+' '+item.empleadoTransporte.Nombres}] : [];
+          this.empleadosRecepcion       = item.empleadoRecepcion ? [{
+                                            value: item.empleadoRecepcion.IdEmpleado , 
+                                            text: item.empleadoRecepcion.ApellidoPaterno+' '+item.empleadoRecepcion.ApellidoMaterno+' '+item.empleadoRecepcion.Nombres,
+                                            ApellidoPaterno: item.empleadoRecepcion.ApellidoPaterno,
+                                            ApellidoMaterno : item.empleadoRecepcion.ApellidoMaterno,
+                                            Nombres         : item.empleadoRecepcion.Nombres,
+                                          }] : [];
+          this.empleadosTransporte      = item.empleadoTransporte ? [{
+                                            value: item.empleadoTransporte.IdEmpleado , 
+                                            text: item.empleadoTransporte.ApellidoPaterno+' '+item.empleadoTransporte.ApellidoMaterno+' '+item.empleadoTransporte.Nombres,
+                                            ApellidoPaterno : item.empleadoTransporte.ApellidoPaterno,
+                                            ApellidoMaterno : item.empleadoTransporte.ApellidoMaterno,
+                                            Nombres         : item.empleadoTransporte.Nombres,
+                                            }] : [];
           this.form.IdEmpleadoRecepcion   = item.empleadoRecepcion ? item.empleadoRecepcion.IdEmpleado : null;
           this.form.IdEmpleadoTransporte  = item.empleadoTransporte ? item.empleadoTransporte.IdEmpleado: null;
           this.form.Observacion         = item.Observacion;
@@ -485,19 +493,17 @@
       }, 
 
       cargarEmpleado(){
-        const empleadoTransporte  = this.empleadosTransporte.find(x => x.value==this.form.IdEmpleadoTransporte)
-        const empleadoRecepcion   = this.empleadosRecepcion.find(x => x.value==this.form.IdEmpleadoRecepcion)
-        this.form.empleadoTransporte.IdEmpleado       = empleadoTransporte.value,
-        this.form.empleadoTransporte.ApellidoPaterno  = empleadoTransporte.ApellidoPaterno
-        this.form.empleadoTransporte.ApellidoMaterno  = empleadoTransporte.ApellidoMaterno
-        this.form.empleadoTransporte.Nombres          = empleadoTransporte.Nombres
+        const empleadoTransporte  = this.empleadosTransporte.find(x => x.value==this.form.IdEmpleadoTransporte);
+        const empleadoRecepcion   = this.empleadosRecepcion.find(x => x.value==this.form.IdEmpleadoRecepcion);
+        this.form.empleadoTransporte.IdEmpleado       = empleadoTransporte.value;
+        this.form.empleadoTransporte.ApellidoPaterno  = empleadoTransporte.ApellidoPaterno;
+        this.form.empleadoTransporte.ApellidoMaterno  = empleadoTransporte.ApellidoMaterno;
+        this.form.empleadoTransporte.Nombres          = empleadoTransporte.Nombres;
 
-        this.form.empleadoRecepcion.IdEmpleado       = empleadoRecepcion.value,
-        this.form.empleadoRecepcion.ApellidoPaterno  = empleadoRecepcion.ApellidoPaterno
-        this.form.empleadoRecepcion.ApellidoMaterno  = empleadoRecepcion.ApellidoMaterno
-        this.form.empleadoRecepcion.Nombres          = empleadoRecepcion.Nombres
-
-        return true
+        this.form.empleadoRecepcion.IdEmpleado       = empleadoRecepcion.value;
+        this.form.empleadoRecepcion.ApellidoPaterno  = empleadoRecepcion.ApellidoPaterno;
+        this.form.empleadoRecepcion.ApellidoMaterno  = empleadoRecepcion.ApellidoMaterno;
+        this.form.empleadoRecepcion.Nombres          = empleadoRecepcion.Nombres;
           
       },
   
@@ -516,8 +522,6 @@
         }
         
         try {
-          // cargarmos los resp de transporte y recepcion
-          this.cargarEmpleado();
           this.saving = true;
           this.form.clear(); 
           if (this.action == "create") {
@@ -544,6 +548,8 @@
               });
             }
           } else if (this.action == "edit") {
+            // cargarmos los resp de transporte y recepcion
+            this.cargarEmpleado();
             const {data} = await this.form.submit('PUT', `${this.apiResource}/${this.form.IdMovimiento}`)
             if (data.message) {
               this.$toast("success", "Movimiento actualizado!");
@@ -705,7 +711,6 @@
         const { data } = await axios.post("/archivoclinico/empleado-busq", {
               data : event.target.value
         });
-        //console.log('empleados::'+JSON.stringify(data));
         tipo == 'T' ? this.empleadosTransporte = data : this.empleadosRecepcion = data;
       },
 

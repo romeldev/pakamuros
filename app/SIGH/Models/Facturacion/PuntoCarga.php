@@ -73,10 +73,10 @@ class PuntoCarga extends ModelSIGH {
         return $this->belongsTo(Servicio::class, 'idServicio', 'IdServicio');
     }
     public function servicioP(){
-        return $this->belongsTo(Consultorio::class, 'idServicio','IdServicio');//->withDefault();
+        return $this->belongsTo(Consultorio::class, 'idServicio','IdServicio')->withDefault();
     }
     public function ups(){
-        return $this->belongsTo(Ups::class, 'IdUPS','IdUps');//->withDefault();
+        return $this->belongsTo(Ups::class, 'IdUPS','IdUps');
     }
 
     public function catalogoPaquetes()

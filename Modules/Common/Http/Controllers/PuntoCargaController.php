@@ -18,7 +18,9 @@ class PuntoCargaController extends Controller
      */
     public function index(Request $request)
     {   
-        $data  = PuntoCarga::with(['servicioP:IdServicio,Nombre','ups:IdUps,Denominacion'])
+        $data  = PuntoCarga::with(['servicioP:IdServicio,Nombre,IdEspecialidad',
+                                    'servicioP.especialidades',
+                                    'ups:IdUps,Denominacion'])
                                 ->when($request->IdPuntoCarga, function($q, $value){
                                     $q->where("IdPuntoCarga", "like", "%{$value}%");
                                 })
@@ -92,6 +94,7 @@ class PuntoCargaController extends Controller
      */
     public function update(PuntoCargaRequest $request, PuntoCarga $puntoCarga)
     {   
+        ///dd($request->all());
         DB::connection('sigh')->beginTransaction();
         try {
             $puntoCarga->saveData($request);

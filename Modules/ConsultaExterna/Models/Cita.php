@@ -4,6 +4,11 @@ namespace Modules\ConsultaExterna\Models;
 
 use App\Models\ModelSIGH;
 use Carbon\Carbon;
+use App\Models\Atencion;
+use App\Models\Servicio;
+use App\Models\Paciente;
+use App\Models\Admision\FacturacionCuentaAtencion;
+use Modules\ArchivoClinico\Models\MovimientoHistoria;
 
 class Cita extends ModelSIGH
 {
@@ -67,5 +72,25 @@ class Cita extends ModelSIGH
         }else {
             return Carbon::parse($this->Fecha->format('Y-m-d').' '.$this->HoraFin);
         }
+    }
+
+    public function atencion(){ //all
+        return $this->belongsTo(Atencion::class, 'IdAtencion');
+    }
+
+    public function servicio(){ //all
+        return $this->belongsTo(Servicio::class, 'IdServicio','IdServicio');
+    }
+
+    public function paciente(){ //all
+        return $this->belongsTo(Paciente::class, 'IdPaciente','IdPaciente');
+    }
+
+    public function ultimoMovimiento(){ //all
+        return $this->hasOne(MovimientoHistoria::class, 'IdPaciente', 'IdPaciente')->latest('IdMovimiento');
+    }
+
+    public function facturacionCuentaAtencion(){ //all
+        return $this->belongsTo(FacturacionCuentaAtencion::class,'IdAtencion', 'IdCuentaAtencion');
     }
 }

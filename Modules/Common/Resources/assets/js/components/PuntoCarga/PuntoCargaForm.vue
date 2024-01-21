@@ -63,6 +63,27 @@
           </v-col>
         </v-row>
         <v-row>
+            <v-col class="d-flex" cols="6" md="6">
+                <v-autocomplete :loading="loadingMeta" :items="meta.departamentosHospitalOptions"
+                    label="Departamento" hide-details="auto" v-model="form.IdDepartamento" dense outlined>
+                </v-autocomplete>
+            </v-col>
+            <v-col class="d-flex" cols="6" md="6">
+                <v-autocomplete :loading="loadingMeta" :items="_upsDepartamentoOptions" label="Ups"
+                    :error="upsMsg ? '' :  form.errors.has('IdUPS')"
+                    :error-messages="upsMsg ? 'Seleccione Ups' : form.errors.get('IdUPS')"
+                    hide-details="auto" v-model="form.IdUPS" dense outlined>
+                </v-autocomplete>
+            </v-col>
+        </v-row>
+        <v-row>
+            <v-col class="d-flex" cols="12" md="12">
+                <v-autocomplete :loading="loadingMeta" :items="_servicioDepartamento" label="Servicio"
+                    hide-details="auto" v-model="form.idServicio" dense outlined>
+                </v-autocomplete>
+            </v-col>
+        </v-row>
+        <!--v-row>
           <v-col class="d-flex" cols="12" md="12">        
             <v-select dense outlined
               clearable
@@ -87,7 +108,7 @@
               :disabled="readonly"
             ></v-autocomplete>
           </v-col>
-        </v-row>
+        </v-row-->
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
@@ -133,7 +154,9 @@ export default {
       loading: false,
       loadingForm: false,   
 
+      upsMsg : false,
       form: new Form({
+        IdDepartamento: null,
         IdPuntoCarga: null,
         Descripcion: null,
         IdUPS: null,
@@ -143,16 +166,13 @@ export default {
         NombreServicio: null, // aux      
       }),
       meta: {
-        servicioOptions: [],       
-        upsOptions:[],
+        departamentosHospitalOptions: [],
+        upsDepartamentoOptions: [],
+        servicioOptions: [],
       },
       loadingMeta: false,
       loadedMeta: false,
       action: null,
-      rules: [
-        value => !!value || 'Required.',
-        value => (value && value.length >= 3) || 'Min 3 characters',
-      ],    
     };
   },
   computed: {
@@ -162,10 +182,22 @@ export default {
       }else {
         return this.action == "edit" ? false : true;
       }
-    }
+    },
+    _upsDepartamentoOptions() {
+      return this.meta.upsDepartamentoOptions.filter(x => x.IdDepartamentosHospital == this.form.IdDepartamento);
+    },
+    _servicioDepartamento() {
+      if (this.form.IdDepartamento) {
+          console.log('filtandooo');
+          return this.meta.servicioOptions.filter(x => x.IdDepartamentoId == this.form.IdDepartamento);
+      }
+
+    },
   },
   methods: {
     async open({ action = "create", item = null }) {
+      console.log('item::'+JSON.stringify(item));
+      this.upsMsg = false;
       this.form.clear();
       this.form.reset();
       this.dialog = true;
@@ -173,15 +205,16 @@ export default {
       
       if(!this.loadedMeta) this.getMeta()
       if(action!='create'){
-          try{                    
-              this.loading=true;
-              const itemTemp=  JSON.parse(JSON.stringify(item));
-              this.form.fill(itemTemp);
-          }catch(error){
-              this.toast('error', 'No se pudo recuperar la informacion!!.')
-          }finally{
-              this.loading=false
-          }
+        try{                    
+          this.loading=true;
+          const itemTemp=  JSON.parse(JSON.stringify(item));
+          this.form.fill(itemTemp);
+          console.log('form::'+JSON.stringify(this.form));
+        }catch(error){
+          this.toast('error', 'No se pudo recuperar la informacion!!.')
+        }finally{
+          this.loading=false
+        }
       }
     },
     close() {
@@ -212,13 +245,13 @@ export default {
             index: this.index,
           });
         } else if (this.action == "edit") {
-          if (data.data.IdUPS) {
-            const ups = this.meta.upsOptions.find((element) => element.value == data.data.IdUPS);
-            data.data['NombreUps'] = ups.text;
-          }
-          if (data.data.idServicio) {
-            const servicio = this.meta.servicioOptions.find((element) => element.value ==  data.data.idServicio);
-            data.data['NombreServicio'] = servicio.text;
+          if (this.form.IdUPS) {
+            const upsExiste = this.meta.upsDepartamentoOptions.findIndex(x => x.value == this.form.IdUPS)
+            if(upsExiste < 0){
+              this.upsMsg = true;
+              this.$toast("info", "Seleccione Ups de acuerdo al Departamento!!");
+              return false;
+            }
           }
           
           this.$toast("success", "Punto de carga Actualizado!");
@@ -260,6 +293,7 @@ export default {
         const { data } = await this.form.get("/common", { params });
         this.meta = data;
         this.loadedMeta = true;
+
       } catch (error) {
         this.$toast("error", error.message);
       } finally {

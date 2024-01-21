@@ -214,8 +214,15 @@ class CommonController extends Controller
         return response()->json($meta);
     }
     private function getMetaPuntoCargaForm($request){
+        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
+        $meta['upsDepartamentoOptions']=UpsDepartamentoHospital::displaySelect();
+        $meta['servicioOptions']=Consultorio::displaySelectPc();
+
+        return response()->json($meta);
+    }
+    private function getMetaPuntoCargaList($request){
+        $meta['upsOptions']=Ups::displaySelect();
         $meta['servicioOptions']=Consultorio::displaySelect();
-        $meta['upsOptions']= UpsDepartamentoHospital::displaySelect();//Ups::displaySelect();
 
         return response()->json($meta);
     }
