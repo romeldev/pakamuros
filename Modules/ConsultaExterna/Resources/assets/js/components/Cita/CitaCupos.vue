@@ -172,7 +172,7 @@ export default {
                 return new Object()
             }
             let fechaInicio = this.$moment(`${this.programacion.Fecha} ${this.programacion.HoraFin}`)
-            let fechaFin = fechaFin.add(parseInt(this.programacion.TiempoPromedioAtencion), 'minutes')
+            let fechaFin = fechaInicio.add(parseInt(this.programacion.TiempoPromedioAtencion), 'minutes')
             return {
                 EsCitaAdicional: true,
                 IdProgramacion: this.programacion.IdProgramacion,
