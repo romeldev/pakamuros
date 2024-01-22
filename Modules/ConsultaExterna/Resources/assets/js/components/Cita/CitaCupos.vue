@@ -171,13 +171,13 @@ export default {
             if (this.programacion == null || this.programacion.length == 0) {
                 return new Object()
             }
+            let duracion = parseInt(this.programacion.TiempoPromedioAtencion)
             let fechaInicio = this.$moment(`${this.programacion.Fecha} ${this.programacion.HoraFin}`)
-            let fechaFin = fechaInicio.add(parseInt(this.programacion.TiempoPromedioAtencion), 'minutes')
             return {
                 EsCitaAdicional: true,
                 IdProgramacion: this.programacion.IdProgramacion,
                 HoraInicio: fechaInicio.format('HH:mm'),
-                HoraFin: fechaFin.format('HH:mm'),
+                HoraFin:  fechaInicio.add(duracion, 'minutes').format('HH:mm'),
             }
         }
     },
