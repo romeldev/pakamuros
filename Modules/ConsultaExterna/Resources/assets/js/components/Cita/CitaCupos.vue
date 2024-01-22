@@ -71,9 +71,7 @@
                                 Eliminar
                             </v-list-item-title>
                         </v-list-item>
-                        <v-list-item @click="goTicket(item)"
-                            v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')"
-                        >
+                        <v-list-item @click="goTicket(item)" v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')">
                             <v-list-item-title>
                                 Ticket
                             </v-list-item-title>
@@ -86,14 +84,14 @@
         <v-card-actions v-if="showBtnAdicional">
             <v-spacer></v-spacer>
 
-            <v-btn small outlined color="primary" @click="clickCrud('create', null)">
+            <v-btn small outlined color="primary" @click="clickCrud('create', citaAdicional)">
                 <v-icon left>mdi-plus</v-icon>
                 ADICIONAL
             </v-btn>
         </v-card-actions>
 
         <AdmisionForm ref="AdmisionForm" @submited="submited" />
-        <PrintTicket ref="PrintTicket"/>
+        <PrintTicket ref="PrintTicket" />
     </v-card>
 </template>
 
@@ -143,7 +141,7 @@ export default {
             })
         },
 
-        cupos(){
+        cupos() {
             if (this.programacion == null || this.programacion.length == 0) {
                 return []
             }
@@ -167,6 +165,20 @@ export default {
                 })
             }
             return items
+        },
+
+        citaAdicional(){
+            if (this.programacion == null || this.programacion.length == 0) {
+                return new Object()
+            }
+            let fechaInicio = this.$moment(`${this.programacion.Fecha} ${this.programacion.HoraFin}`)
+            let fechaFin = fechaFin.add(parseInt(this.programacion.TiempoPromedioAtencion), 'minutes')
+            return {
+                EsCitaAdicional: true,
+                IdProgramacion: this.programacion.IdProgramacion,
+                HoraInicio: fechaInicio.format('HH:mm'),
+                HoraFin: fechaFin.format('HH:mm'),
+            }
         }
     },
 
@@ -267,7 +279,8 @@ export default {
         // },
 
         submited({ action, item }) {
-            this.getCitas(item.IdProgramacion)
+            // this.getCitas(item.IdProgramacion)
+            this.$emit('submited', { action, item })
             /*HGJ-PENDIENTE POR OPTIMIZAR*/
             // console.log({ action, item })
             // if (action == 'create') {
