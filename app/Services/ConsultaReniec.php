@@ -96,6 +96,14 @@ class ConsultaReniec
 
 		foreach($map as $key => $var) {
 			$item[$var['name']] = isset($data[$key])? $clearVal($data[$key]): null;
+			if($key==5) {
+				$apellidoCasada = $clearVal($data[$key+1]);
+
+				if($apellidoCasada) {
+					$item[$var['name']] .= ' '.$apellidoCasada;
+				}
+
+			}
 		}
 
 		return $item;

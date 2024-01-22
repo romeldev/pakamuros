@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Http\Resources;
 
 use App\SIGH\Models\Facturacion\OrdenServicioPago;
+use App\SIGH\Models\Facturacion\ServicioPago;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Facturacion\Models\FuenteFinanciamiento;
 use Modules\Facturacion\Models\OrdenServicio;
@@ -52,16 +53,20 @@ class TriajeAtencionResource extends JsonResource
 
             $ordenServicioPago = $ordenServicio? $ordenServicio->ordenesServicioPago()->with('EstadoFacturacion')->first(): null;
 
+            $serviciosPagoTotal = $ordenServicioPago->serviciosPago->sum('Total');
+
             return [
                 'IdOrden' => $ordenServicio->IdOrden,
                 'IdOrdenPago' => $ordenServicioPago? $ordenServicioPago->idOrdenPago: null,
                 'EstadoFacturacion' => $ordenServicioPago? $ordenServicioPago->EstadoFacturacion: null,
+                'OrdenPagoTotal' => $serviciosPagoTotal,
             ];
         }else {
             return [
                 'IdOrdenServicio' => null,
                 'IdOrdenPago' => null,
                 'EstadoFacturacion' => null,
+                'OrdenPagoTotal' => 0,
             ];
         }
     }

@@ -70,6 +70,11 @@
         </v-bottom-navigation>
 
         <v-card-text class="pt-3 px-3">
+
+            <v-alert dense border="left" type="error" v-if="atencionFechaExacta && !fechaActualIgualFechaIngreso &&!tieneAlta">
+                El sistema esta configurado para atender solo en la fecha citada  <b>({{ $moment(atencion.FechaHoraIngreso).format('DD/MM/YYYY') }})</b>
+            </v-alert>
+
             <router-view />
         </v-card-text>
 
@@ -110,6 +115,12 @@ export default {
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
+
+        // console.log({
+        //     'tieneAlta': this.tieneAlta,
+        //     'fechaActualIgualFechaIngreso': this.fechaActualIgualFechaIngreso,
+        //     'atencionFechaExacta': this.atencionFechaExacta,
+        // })
     },
 
     methods: {
@@ -129,6 +140,7 @@ export default {
             canNavCe: (state) => state.externa.atencion.canNavCe,
             atencion: (state) => state.externa.atencion.atencion,
             paciente: (state) => state.externa.atencion.paciente,
+            atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
         }),
 
 
@@ -144,6 +156,14 @@ export default {
                 text += ` ${this.paciente.SegundoNombre}`
             }
             return text
+        },
+
+        tieneAlta() {
+            return this.atencion.FechaHoraEgreso!=null
+        },
+
+        fechaActualIgualFechaIngreso() {
+            return this.$moment().format('DD/MM/YYYY') == this.$moment(this.atencion.FechaHoraIngreso).format('DD/MM/YYYY')
         },
     },
     watch: {

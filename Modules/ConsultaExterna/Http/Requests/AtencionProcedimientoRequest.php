@@ -28,7 +28,7 @@ class AtencionProcedimientoRequest extends FormRequest
             'IdProducto' => "required|integer|unique:atenciones_procedimientos,IdProducto,$id,IdAtencionProcedimiento,IdAtencion,$this->IdAtencion",
             'IdDiagnostico' => "required|integer",
             'CantidadSolicitada' => "required|integer|gt:0",
-            'CantidadEjecutada' => "required|integer|gt:0|lte:CantidadSolicitada",
+            'CantidadEjecutada' => "nullable|integer|gt:0|lte:CantidadSolicitada",
         ];
 
         return $rules;

@@ -54,8 +54,8 @@
                                     :error="form.errors.has('IdEstado')"
                                     :error-messages="form.errors.get('IdEstado')"
                                 >
-                                    <template #prepend>
-                                        <v-icon color="warning">mdi-alert</v-icon>
+                                    <template #prepend v-if="form.IdFua && form.IdEstado==5">
+                                        <v-icon @click="openFuaObservaciones()" :color="form.Observaciones.length? 'warning': null">mdi-alert</v-icon>
                                     </template>
 
                                     <template v-slot:selection="{ item  }">
@@ -148,6 +148,14 @@
                 >
                     <v-icon>mdi-printer</v-icon>
                 </v-btn>
+                <v-btn color="externa" dark
+                    @click="goHistoria()"
+                    v-if="form.IdAtencion"
+                    title="HISTORIA"
+                >
+                    <v-icon>mdi-file-pdf-box</v-icon>
+                    HISTORIA
+                </v-btn>
                 <v-spacer></v-spacer>
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -169,6 +177,12 @@
                 >Guardar</v-btn>
             </v-card-actions>
         </v-card>
+
+        <FuaObservaciones
+            ref="FuaObservaciones"
+            :items="form.Observaciones"
+            :IdFua="form.IdFua"
+        />
     </v-dialog>
 </template>
 
@@ -180,6 +194,8 @@ import FuaProcedimientos from './FuaProcedimientos.vue'
 import FuaInsumos from './FuaInsumos.vue'
 import FuaVacunas from './FuaVacunas.vue'
 import FuaServiciosPreventivos from './FuaServiciosPreventivos.vue'
+
+import FuaObservaciones from './FuaObservaciones.vue'
 
 export default {
     props: {
@@ -195,6 +211,7 @@ export default {
         FuaProcedimientos,
         FuaVacunas,
         FuaServiciosPreventivos,
+        FuaObservaciones,
     },
 
     data() {
@@ -252,6 +269,8 @@ export default {
                 ApellidoMaterno: null,
                 PrimerNombre: null,
                 OtrosNombres: null,
+                ApellidosNombres: null,
+
                 IdSexo: null,
                 IdEtnia: null,
                 IdEdad: null,
@@ -350,6 +369,14 @@ export default {
     },
 
     methods: {
+        goHistoria(){
+            window.open(`/externa/reportes/${this.form.IdCuenta}/formato`, '_blank')
+        },
+
+        openFuaObservaciones() {
+            this.$refs.FuaObservaciones.open()
+        },
+
         handleBuscadorIE(data) {
             // console.log('handleBuscadorIE', data)
             this.form.CodigoIE = data.Codigo

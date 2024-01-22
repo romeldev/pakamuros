@@ -17,4 +17,19 @@ class Medicamento extends ModelSISPRO
         'Concentracion',
         'FormaFarmaceutica',
     ];
+
+
+
+    public function getDescripcionAttribute()
+    {
+        $value = $this->Nombre;
+
+        if(trim($this->Presentacion)!=='') $value .= " {$this->Presntacion}";
+
+        if(trim($this->Concentracion)!=='') $value .= " {$this->Concentracion}";
+
+        if(trim($this->FormaFarmaceutica)!=='') $value .= " {$this->FormaFarmaceutica}";
+        
+        return $value;
+    }
 }

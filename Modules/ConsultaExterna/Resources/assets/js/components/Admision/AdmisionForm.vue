@@ -175,7 +175,7 @@
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>FINANCIAMIENTO</b>
-                                        
+
                                         <v-spacer></v-spacer>
                                         <ConsultaFiliacionSis
                                             ref="ConsultaFiliacion"
@@ -352,7 +352,7 @@
 
                 <v-spacer />
 
-                
+
 
                 <div v-if="_generarFuaEnCita && this.form.IdAtencion" class="mr-3">
                     <v-btn
@@ -407,7 +407,7 @@
 
 <script>
 import { mapState } from 'vuex';
-import InfoPaciente from './InfoPaciente.vue';   
+import InfoPaciente from './InfoPaciente.vue';
 import ErrorMessage from '@/components/common/ErrorMessage.vue'
 import InfoFiliacion from './InfoFiliacion.vue'
 import PrintTicket from './PrintTicket.vue'

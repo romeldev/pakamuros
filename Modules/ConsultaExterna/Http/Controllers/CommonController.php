@@ -258,6 +258,23 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
+    public function getProgramacion($request)
+    {
+        $programacion = ProgramacionMedica::query()
+            ->with(['Servicio'])
+            ->withCount(['Citas' => function ($query) {
+                $query->whereHas('Cuenta', function ($q) {
+                    $q->where('IdEstado', '<>', 9);
+                });
+            }])
+            ->where('IdProgramacion', $request->IdProgramacion)
+            ->first();
+
+        $data['programacion'] = CitaProgramacionMedicaResource::make($programacion);
+
+        return response()->json(['data' => $data]);
+    }
+
     private function getMetaCRUDOdonto($request)
     {
         $data = [];

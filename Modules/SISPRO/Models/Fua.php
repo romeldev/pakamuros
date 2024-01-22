@@ -472,7 +472,7 @@ class Fua extends ModelSISPRO {
             $this->DestinoRefNumero = null;
         }
 
-        $this->Observaciones = $request->Observaciones;
+        // $this->Observaciones = $request->Observaciones;
 
         $this->save();
 
@@ -530,7 +530,6 @@ class Fua extends ModelSISPRO {
 
     public function saveFuaResponsable($data)
     {
-        $this->FuaResponsable->IdFua = $this->IdFua;
         $this->FuaResponsable->IdEmpleado = $data['IdEmpleado'];
         $this->FuaResponsable->IdTipoDocumento = $data['IdTipoDocumento'];
         $this->FuaResponsable->NumeroDocumento = $data['NumeroDocumento'];

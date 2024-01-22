@@ -101,6 +101,11 @@
             </v-btn>
         </v-card-actions>
 
+        <span
+            v-if="form.errors.has('Diagnosticos')"
+            class="text-caption red--text ml-3 font-weight-bold"
+        >{{  form.errors.get('Diagnosticos')  }}</span>
+
         <FuaForm ref="FuaForm"  @submited="handleSubmitedFua" />
     </v-card>
 </template>

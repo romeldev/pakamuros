@@ -106,7 +106,7 @@ class FuaController extends Controller
             'FuaProcedimientos.Producto',
             'FuaDiagnosticos.Diagnostico',
             'FuaSmis',
-            'FuaObservaciones',
+            'FuaObservaciones.Usuario',
         ]);
 
         // dd($fua->FuaProcedimientos->toArray());

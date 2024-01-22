@@ -3,6 +3,7 @@
 namespace Modules\SISPRO\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\SISPRO\Models\FuaObservacion;
 
 class FuaShowResource extends JsonResource
 {
@@ -52,6 +53,7 @@ class FuaShowResource extends JsonResource
             'ApellidoMaterno' => $this->ApellidoMaterno,
             'PrimerNombre' => $this->PrimerNombre,
             'OtrosNombres' => $this->OtrosNombres,
+            'ApellidosNombres' => $this->ApellidosNombres,
             'IdSexo' => $this->IdSexo,
             'IdEtnia' => $this->IdEtnia,
             'IdEdad' => $this->IdEdad,
@@ -94,7 +96,8 @@ class FuaShowResource extends JsonResource
                     'CantidadEntregada' => $detalle->CantidadEntregada,
                     'PrecioUnitario' => $detalle->PrecioUnitario,
                     'CodigoDx' => $detalle->CodigoDx,
-                    'Descripcion' => $detalle->Producto->Nombre,
+                    // 'Descripcion' => $detalle->Producto->Nombre,
+                    'Descripcion' => $detalle->Producto->Descripcion,
                     'NumeroDx' => $detalle->NumeroDx,
                 ];
             }),
@@ -157,7 +160,7 @@ class FuaShowResource extends JsonResource
 
             'Smis' => $this->FuaSmis,
 
-            'FuaObservaciones' => $this->FuaObservaciones
+            'Observaciones' =>  FuaObservacionResource::collection($this->FuaObservaciones)
         ];
     }
 

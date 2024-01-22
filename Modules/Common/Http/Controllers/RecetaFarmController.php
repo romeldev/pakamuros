@@ -88,13 +88,24 @@ class RecetaFarmController extends Controller
         }
     }
 
-    public function ticket(RecetaFarm $recetaFarm)
+    public function ticketOld(RecetaFarm $recetaFarm)
     {
         $receta = $recetaFarm;
         $title = $receta->IdPuntoCarga==5? 'RECETA MEDICA': 'SOLICITUD MEDICA';
         $subTitle = $receta->IdPuntoCarga==5? 'Receta': 'Solicitud';
         $view = view('emergencia::tickets.receta', compact('subTitle', 'title', 'receta'))->render();
         // return $view;
+        return TicketGenerator::make($view, 80, 90);
+    }
+
+    public function indicaciones(Request $request, RecetaFarm $recetaFarm)
+    {
+        $receta = $recetaFarm;
+        $view = view('emergencia::tickets.receta-indicaciones', compact('receta'))->render();
+
+        if($request->format=='html'){
+            return $view;
+        }
         return TicketGenerator::make($view, 80, 90);
     }
 
@@ -113,34 +124,6 @@ class RecetaFarmController extends Controller
             'margin-left' => 5,
             'margin-right' => 5,
         ]);
-        return $pdf->inline();
-    }
-
-    public function prescripcion2(Request $request, RecetaFarm $recetaFarm)
-    {
-        $receta = $recetaFarm;
-        $view = view('common::reports.prescripcion.index', compact('receta'))->render();
-
-        if($request->format=='html'){
-            return $view;
-        }
-
-        $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
-        $pdf->loadHTML($view);
-        return $pdf->stream("RECETA.pdf");
-
-        // $pdf = \SnappyPDF::loadHTML($view);
-        // $pdf->setOptions([
-        //     'margin-top' => 5,
-        //     'margin-left' => 5,
-        //     'margin-right' => 5,
-        //     'margin-bottom' => 10,
-        //     'footer-html' => '<span></span>',
-        //     'footer-line' => false,
-        // ]);
-
-        $pdf = \App::make('snappy.pdf.wrapper');
-        $pdf->loadHTML($view);
         return $pdf->inline();
     }
 }

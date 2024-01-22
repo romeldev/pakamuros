@@ -24,11 +24,11 @@
                 <!-- IdCentroPobladoDomicilio -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense readonly
-                        label="Distrito"
+                        label="Centro poblado"
                         v-model="form.CentroPobladoDomicilio"
                         hide-details="auto"
-                        :error="form.errors.has('IdCentroPoblado')"
-                        :error-messages="form.errors.get('IdCentroPoblado')"
+                        :error="form.errors.has('IdCentroPobladoDomicilio')"
+                        :error-messages="form.errors.get('IdCentroPobladoDomicilio')"
                         append-icon="mdi-magnify"
                         @click:append="openBuscarCentroPoblado('Domicilio')"
                     ></v-text-field>
@@ -120,7 +120,7 @@
                 <!-- IdCentroPobladoNacimiento -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense readonly
-                        label="Centro Poblado"
+                        label="Centro poblado"
                         v-model="form.CentroPobladoNacimiento"
                         hide-details="auto"
                         :error="form.errors.has('IdCentroPobladoNacimiento')"
@@ -190,12 +190,12 @@ export default {
 
         openBuscarCentroPoblado(context) {
             this.contextBuscarCentroPoblado = context
-            this.$refs.BuscarCentroPoblado.open(this.form[`IdDistrito${this.contextBuscarDistrito}`])
+            this.$refs.BuscarCentroPoblado.open(this.form[`IdDistrito${this.contextBuscarCentroPoblado}`])
         },
 
         handleBuscarCentroPoblado(data) {
-            this.form[`IdCentroPoblado${this.contextBuscarDistrito}`] = data.IdDistrito
-            this.form[`CentroPoblado${this.contextBuscarDistrito}`] = data.Nombre
+            this.form[`IdCentroPoblado${this.contextBuscarCentroPoblado}`] = data.IdCentroPoblado
+            this.form[`CentroPoblado${this.contextBuscarCentroPoblado}`] = data.Nombre
         },
 
         handleIgualDomicilio(context) {
