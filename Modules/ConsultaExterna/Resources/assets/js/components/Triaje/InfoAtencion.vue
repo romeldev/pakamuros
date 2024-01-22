@@ -25,7 +25,7 @@
                             class="ml-3"
                             v-if="atencion.OrdenPago?.EstadoFacturacion"
                             :color="atencion.OrdenPago.EstadoFacturacion.Color"
-                        >{{ atencion.OrdenPago.EstadoFacturacion.Descripcion }}</v-chip>
+                        >{{ atencion.OrdenPago.EstadoFacturacion.Descripcion }} (S/.{{ parseFloat(atencion.OrdenPago.OrdenPagoTotal).toFixed(2) }})</v-chip>
                     </span>
                 </v-col>
             </v-row>
