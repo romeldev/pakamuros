@@ -38,4 +38,9 @@ class PostulanteController extends Controller
         $postulante->storeOrUpdate($request->all());
         return response()->json(PostulanteShowResource::make($postulante));
     }
+
+    public function show(Postulante $postulante)
+    {
+        return response()->json(PostulanteShowResource::make($postulante));
+    }
 }

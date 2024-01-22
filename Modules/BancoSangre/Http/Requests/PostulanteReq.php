@@ -13,6 +13,7 @@ class PostulanteReq extends FormRequest
      */
     public function rules()
     {
+        $per_cond =  $this->IdPaisDomicilio == 166 ? 'required|numeric' : 'nullable';
         return [
             'id'                       => 'nullable',
             'IdDocIdentidad'           => 'required',
@@ -30,10 +31,10 @@ class PostulanteReq extends FormRequest
             'IdEstadoCivil'            => 'required',
             'IdTipoOcupacion'          => 'required',
             'IdPaisDomicilio'          => 'required',
-            'IdDepartamentoDomicilio'  => 'required',
-            'IdProvinciaDomicilio'     => 'required',
-            'IdDistritoDomicilio'      => 'required',
-            'IdCentroPobladoDomicilio' => 'required',
+            'IdDepartamentoDomicilio'  => $per_cond,
+            'IdProvinciaDomicilio'     => $per_cond,
+            'IdDistritoDomicilio'      => $per_cond,
+            'IdCentroPobladoDomicilio' => $per_cond,
             'DireccionDomicilio'       => 'required',
             'IdEtnia'                  => 'required',
             'Otros'                    => 'nullable',

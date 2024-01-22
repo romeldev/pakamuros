@@ -67,4 +67,21 @@ class ExamenPreDonacion extends ModelBase
     public function validoPrueba(){
         return $this->belongsTo(User::class, 'valido_prueba_id');
     }
+
+    public function storeOrUpdate(array $data){
+        $option = needle($data);
+        $this->solicitud_id = $option->SolicitudId;
+        $this->tomo_prueba_id = $option->TomoPruebaId;
+        $this->valido_prueba_id = $option->ValidoPruebaId;
+        $this->grupo_sanguineo = $option->GrupoSanguineo;
+        $this->factor_rh = $option->FactorRh;
+        $this->titulacion = $option->Titulacion;
+        $this->score = $option->Score;
+        $this->hemoglobina = $option->Hemoglobina;
+        $this->hematocrito = $option->Hematocrito;
+        $this->fenotipo_id = $option->FenotipoId;
+        $this->save();
+
+        return $this;
+    }
 }

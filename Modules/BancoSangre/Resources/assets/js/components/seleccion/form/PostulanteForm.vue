@@ -112,11 +112,11 @@
                                 :error-messages="form.errors.get('DireccionDomicilio')">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="12" md="12">
+                        <!-- <v-col cols="12" md="12">
                             <v-textarea dense outlined v-model="form.Otros" label="Otros" clearable hide-details="auto"
                                 rows="2" :error-messages="form.errors.get('Otros')">
                             </v-textarea>
-                        </v-col>
+                        </v-col> -->
                     </v-row>
                 </v-col>
                 <v-col cols="5" md="4">
@@ -128,7 +128,7 @@
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="primary" text @click="save()" v-if="altered"> GUARDAR PACIENTE</v-btn>
+            <v-btn color="primary" outlined @click="save()" v-if="altered"> GUARDAR PACIENTE</v-btn>
         </v-card-actions>
     </v-card>
 </template>
@@ -151,7 +151,7 @@ export default {
         meta: [],
         form: new Form({
             id: null,
-            IdDocIdentidad: null,
+            IdDocIdentidad: 1,
 
             postulante_id: null,
             Edad: null,
@@ -185,29 +185,27 @@ export default {
                 return this.value;
             },
             set(val) {
-                console.log('set', val);
                 this.find();
                 this.$emit('input', val);
             }
         },
         altered() {
-            return this.isNull(this.form.id) || this.original != JSON.stringify(this.form.data());
+            return this.original != JSON.stringify(this.form.data());
         }
     },
     watch: {
         "form.id": {
             handler(val) {
-                console.log('form.id', val);
                 this.valueCmp = val;
             },
             deep: true
         },
         value(val) {
-            console.log('value', val);
             this.form.id = val;
         }
     },
     mounted() {
+        this.original = JSON.stringify(this.form.data());
         this.geMeta();
     },
     methods: {
@@ -219,9 +217,9 @@ export default {
             this.form.clear();
         },
         async find() {
-            if (!this.value) return;
+            if (this.isNull(this.value)) return;
             try {
-                let { data } = this.form.get(`${this.url}/${this.value}`);
+                let { data } = await this.form.get(`${this.url}/${this.value}`);
                 this.form.fill(data);
                 this.original = JSON.stringify(this.form.data());
                 await this.$nextTick();
@@ -320,14 +318,13 @@ export default {
             try {
                 this.form.busy = true;
                 let url = '/bancosangre/donacion/postulante';
-                let method = this.action == 'create' ? 'post' : this.action == 'edit';
+                let method = this.form.id ? 'put' : 'post';
                 if (method == 'put') {
-                    url += `/${this.form.Id}`;
+                    url += `/${this.form.id}`;
                 }
                 let { data } = await this.form.submit(method, url);
                 this.form.fill(data);
                 this.original = JSON.stringify(this.form.data());
-                console.log('form', this.form.data());
             } catch (error) {
                 this.$toast2("error", error);
             } finally {

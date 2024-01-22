@@ -14,25 +14,42 @@ class ExamPreDonReq extends FormRequest
     public function rules()
     {
         return [
-            "solicitud_id"       => "required|numeric",
-            "tomo_prueba_id"     => "nullable|numeric",
-            "valido_prueba_id"   => "nullable|numeric",
-            // "gruposanguineo_id"  => "required|numeric",
-            "grupo_sanguineo"    => "nullable|string|max:3",
-            "factor_rh"          => "nullable|string",
-            "titulacion"         => "nullable|numeric",
-            "score"              => "nullable|numeric",
-            "hemoglobina"        => "nullable|numeric",
-            "hematocrito"        => "nullable|numeric",
-            "fenotipo_id"        => "nullable|numeric",
+            'id'                    => 'nullable|numeric',
+            'GrupoSanguineo'        => 'nullable|string|max:3',
+            'SolicitudId'           => 'required|numeric',
+            'TomoPruebaId'          => 'nullable|numeric',
+            'ValidoPruebaId'        => 'nullable|numeric',
+            'FactorRh'              => 'nullable|string',
+            'Titulacion'            => 'nullable|numeric',
+            'Score'                 => 'nullable|numeric',
+            'Hemoglobina'           => 'nullable|numeric',
+            'Hematocrito'           => 'nullable|numeric',
+            'FenotipoId'            => 'nullable|numeric',
+            'AccesVenosoId'         => 'nullable|numeric',
+            'Diferido'              => 'nullable|boolean',
+            'MotivoDiferido'        => 'nullable|string'
         ];
+    }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            if ($this->Diferido && !$this->MotivoDiferido) {
+                $validator->errors()->add('MotivoDiferido', 'El motivo es requerido');
+            }
+        });
     }
 
     public function attributes()
     {
         return [
-            'grupo_sanguineo' => 'Grupo Sanguineo',
-            'factor_rh' => 'Factor RH',
+            'GrupoSanguineo'    => 'Grupo Sanguineo',
+            'FactorRh'          => 'Factor RH',
+            'SolicitudId'       => 'Solicitud',
+            'TomoPruebaId'      => 'Tomo Prueba',
+            'ValidoPruebaId'    => 'Valido Prueba',
+            'FenotipoId'        => 'Fenotipo',
+            'AccesVenosoId'     => 'Acceso Venoso',
         ];
     }
 

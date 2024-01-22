@@ -29,13 +29,15 @@ class Solicitud extends ModelBase
     ];
 
     protected $casts = [
-        'tipodonante_id' => 'integer',
-        'id_pacienteGalenhos' => 'integer',
-        'calificadonante_id' => 'integer',
-        'precalificacion_id' => 'integer',
+        'tipodonante_id'        => 'integer',
+        'id_pacienteGalenhos'   => 'integer',
+        'calificadonante_id'    => 'integer',
+        'precalificacion_id'    => 'integer',
         'estadoexamenfisico_id' => 'integer',
-        'postulante_id' => 'integer',
-        'diferido' => 'boolean',
+        'postulante_id'         => 'integer',
+        'diferido'              => 'boolean',
+        'fechaSolicitud'        => 'date',
+        'horaSolicitud'         => 'time',
     ];
 
     public function getShowBtnsAttribute()
@@ -143,5 +145,29 @@ class Solicitud extends ModelBase
     public static function generateCodigoDon(): int
     {
         return ((int) parent::max('codigoDonante')) + 1;
+    }
+
+    public function storeOrUpdate(array $data): Solicitud
+    {
+        $option = needle($data);
+        $this->codigoDonante            = $option->CodigoDonante;
+        $this->estadoexamenfisico_id    = $option->EstadoExamenFisicoId ?? 1;  // 1: Pendiente
+        $this->obser_examenFisico       = $option->ObserExamenFisicoId;
+        $this->precalificacion_id       = $option->PrecalificacionId ?? 1; // 1: Pendiente
+        $this->tipodonante_id           = $option->TipoDonanteId;
+        $this->calificadonante_id       = $option->CalificaDonanteId;
+        $this->id_pacienteGalenhos      = $option->IdPacienteGalenhos;
+        $this->diferido                 = $option->Diferido;
+        $this->motivo_diferido          = $option->MotivoDiferido;
+        if (!$this->id) {
+            $this->horaSolicitud            = $option->HoraSolicitud;
+            $this->codigoPostulante         = Solicitud::generateCodigoPost();
+            $this->fechaSolicitud           = $option->FechaSolicitud;
+            $this->postulante_id            = $option->PostulanteId;
+            $this->edad_postulante_anos     = Postulante::find($option->PostulanteId)->Edad;
+
+        }
+        $this->save();
+        return $this;
     }
 }

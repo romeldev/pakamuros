@@ -51,7 +51,8 @@ class Postulante extends ModelBase
         "IdDepartamentoDomicilio" => 'integer',
         "IdProvinciaDomicilio" => 'integer',
         "IdDistritoDomicilio" => 'integer',
-        "IdEtnia" => 'integer'
+        "IdEtnia" => 'integer',
+        "no_apto_perm" => 'boolean',
     ];
 
     public function solicitudes()
@@ -90,7 +91,7 @@ class Postulante extends ModelBase
 
     public function getEdadAttribute()
     {
-        return Carbon::parse($this->FechaNacimiento)->diffInYears(Carbon::now());
+        return Carbon::parse($this->FechaNacimiento)->age;
     }
 
     public function getTipoEdadttribute()

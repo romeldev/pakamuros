@@ -13,6 +13,7 @@ use Modules\BancoSangre\Http\Resources\BSSolicitudListResource;
 use Modules\BancoSangre\Models\Postulante;
 use Modules\BancoSangre\Models\Solicitud;
 use Modules\BancoSangre\Http\Resources\BSSolicitudResource;
+use Modules\BancoSangre\Http\Resources\SolicitudShowResource;
 use Modules\BancoSangre\Models\Viaje;
 
 class SeleccionController extends Controller
@@ -32,12 +33,21 @@ class SeleccionController extends Controller
     }
 
     public function store(SolicitudReq $request){
-
+        DB::beginTransaction();
+        try {
+            $solicitud = Solicitud::find($request->id) ?? new Solicitud();
+            $solicitud->storeOrUpdate($request->all());
+            DB::commit();
+            return response()->json(BSSolicitudResource::make($solicitud));
+        } catch (\Throwable $th) {
+            DB::rollback();
+            return response()->json($th->getMessage(), 500);
+        }
     }
 
     public function show(Solicitud $solicitud)
     {
-        return response()->json(new BSSolicitudResource($solicitud));
+        return response()->json(SolicitudShowResource::make($solicitud));
     }
 
     private function getRecords($request)

@@ -22,8 +22,9 @@ Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
 
     Route::prefix('donacion')->group(function () {
 
-        Route::apiResource('seleccion', 'SeleccionController')->parameters(['seleccion' => 'solicitud']);
-        Route::apiResource('postulante', 'PostulanteController')->only(['store', 'show', 'update', 'destroy'])->parameters(['postulante' => 'postulante']);
+        Route::apiResource('seleccion', 'SeleccionController')->only(['index', 'store', 'show', 'update', 'destroy'])->parameters(['seleccion' => 'solicitud']);
+        Route::apiResource('postulante', 'PostulanteController')->only(['store', 'show', 'update'])->parameters(['postulante' => 'postulante']);
+        Route::apiResource('examen-predonacion', 'ExamenPreDonacionController')->only(['store', 'show', 'update'])->parameters(['examen-predonacion' => 'examenPreDonacion']);
 
         // Route::prefix('seleccion')->group(function () {
 
