@@ -30,14 +30,14 @@
                                         <v-row>
                                             <!-- IdServicio -->
                                             <v-col cols="12">
-                                                <v-autocomplete dense outlined
+                                                <v-select dense outlined
                                                     :items="meta.servicios"
                                                     label="Servicio"
                                                     v-model="form.IdServicio"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdServicio')"
                                                     :error-messages="form.errors.get('IdServicio')"
-                                                ></v-autocomplete>
+                                                ></v-select>
                                             </v-col>
                                             <!-- Codigo -->
                                             <v-col cols="12">
