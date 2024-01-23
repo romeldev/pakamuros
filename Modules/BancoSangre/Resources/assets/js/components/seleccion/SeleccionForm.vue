@@ -62,19 +62,19 @@
                         <v-icon left> mdi-card-account-details-outline </v-icon>
                         DATOS PERSONALES
                     </v-tab>
-                    <v-tab href="#tab-2" :disabled="!show.labo">
+                    <v-tab href="#tab-2" :disabled="!show.labo && itemAltered">
                         <v-icon left> mdi-biohazard </v-icon>
                         PRUEBAS PRE-DONANCIÓN
                     </v-tab>
-                    <v-tab href="#tab-3" :disabled="!show.labo">
+                    <v-tab href="#tab-3" :disabled="!show.labo && itemAltered">
                         <v-icon left> mdi-heart-pulse </v-icon>
                         EXAMEN FISICO
                     </v-tab>
-                    <v-tab href="#tab-4" :disabled="!show.cuestionario">
+                    <v-tab href="#tab-4" :disabled="!show.cuestionario && itemAltered">
                         <v-icon left> mdi-order-bool-ascending-variant </v-icon>
                         CUESTIONARIO
                     </v-tab>
-                    <v-tab href="#tab-5" :disabled="!show.cuestionario">
+                    <v-tab href="#tab-5" :disabled="!show.cuestionario && itemAltered">
                         <v-icon left> mdi-checkbox-multiple-outline </v-icon>
                         PRECALIFICACIÓN
                     </v-tab>
@@ -113,7 +113,8 @@
                 Atrás
             </v-btn>
             <v-spacer></v-spacer>
-            <v-btn color="success" @click="save()" v-if="altered && action == 'create'"> GUARDAR</v-btn>
+            <!-- {{ itemAltered }} -->
+            <v-btn color="success" @click="saveItems()"> GUARDAR</v-btn>
         </v-footer>
 
     </div>
@@ -145,6 +146,7 @@ export default {
         dialog: false,
         meta: [],
         original: null,
+        itemAltered: false,
         form: new Form({
             id: null,
             PostulanteId: null,
@@ -187,15 +189,18 @@ export default {
         readonly() {
             return false;
         },
-        itemAltered: {
+        itemAlteredComp: {
             cache: false,
             get() {
-                return this.$refs.postulanteRef?.altered
+                let value = this.$refs.postulanteRef?.altered
                     || this.$refs.examenLabRef?.altered
                     || this.$refs.examenFisicoRef?.altered
                     || this.$refs.cuestionarioRef?.altered
                     || this.$refs.PrecalificacionRef?.altered
                     || false;
+                this.itemAltered = value;
+                // console.log(this.itemAltered);
+                return value;
             }
         },
     },
@@ -277,6 +282,35 @@ export default {
                 this.busy = false;
             }
         },
+        async saveItems() {
+            let tab = this.tab;
+            switch (tab) {
+                case 'tab-1':
+                    if (this.$refs.postulanteRef.altered) {
+                        await this.$refs.postulanteRef.save();
+                    }
+                    this.save();
+                    break;
+                case 'tab-2':
+                    if (!this.$refs.examenLabRef.altered) return;
+                    await this.$refs.examenLabRef.save();
+                    break;
+                case 'tab-3':
+                    if (!this.$refs.examenFisicoRef.altered) return;
+                    await this.$refs.examenFisicoRef.save();
+                    break;
+                case 'tab-4':
+                    if (!this.$refs.cuestionarioRef.altered) return;
+                    await this.$refs.cuestionarioRef.save();
+                    break;
+                case 'tab-5':
+                    if (!this.$refs.PrecalificacionRef.altered) return;
+                    await this.$refs.PrecalificacionRef.save();
+                    break;
+                default:
+                    break;
+            }
+        },
         async save() {
             try {
                 let url = '/bancosangre/donacion/seleccion';
@@ -286,6 +320,7 @@ export default {
                 }
                 let { data } = await this.form.submit(method, url);
                 this.form.fill(data);
+                this.$router.replace({ params: { id: this.form.id } });
                 this.resetAltered();
             } catch (error) {
                 this.$toast2("error", error);

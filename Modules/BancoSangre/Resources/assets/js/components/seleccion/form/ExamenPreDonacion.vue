@@ -68,10 +68,10 @@
                 </v-col>
             </v-row>
         </v-card-text>
-        <v-card-actions>
+        <!-- <v-card-actions>
             <v-spacer></v-spacer>
             <v-btn color="primary" outlined @click="save()" v-if="isNull(form.id) || altered"> GUARDAR PRUEBAS</v-btn>
-        </v-card-actions>
+        </v-card-actions> -->
     </v-card>
 </template>
 
@@ -184,6 +184,7 @@ export default {
                 this.$emit('submit', data)
                 this.form.fill(data);
                 this.resetAltered();
+                this.$toast2('success', 'Examen Predonacion Guardado');
             } catch (error) {
                 this.$toast2("error", error);
             }

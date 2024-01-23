@@ -126,10 +126,10 @@
                 </v-col>
             </v-row>
         </v-card-text>
-        <v-card-actions>
+        <!-- <v-card-actions>
             <v-spacer></v-spacer>
             <v-btn color="primary" outlined @click="save()" v-if="isNull(form.id) || altered"> GUARDAR PACIENTE</v-btn>
-        </v-card-actions>
+        </v-card-actions> -->
     </v-card>
 </template>
 
@@ -332,6 +332,7 @@ export default {
                 let { data } = await this.form.submit(method, url);
                 this.form.fill(data);
                 this.resetAltered();
+                this.$toast2("success", "Postulante guardado");
             } catch (error) {
                 this.$toast2("error", error);
             } finally {

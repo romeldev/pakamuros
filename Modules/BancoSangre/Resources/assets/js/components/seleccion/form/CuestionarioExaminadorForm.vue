@@ -56,10 +56,10 @@
                 </tbody>
             </table>
         </v-card-text>
-        <v-card-actions>
+        <!-- <v-card-actions>
             <v-spacer></v-spacer>
             <v-btn color="primary" outlined @click="save()" v-if="altered"> GUARDAR CUESTIONARIO</v-btn>
-        </v-card-actions>
+        </v-card-actions> -->
     </v-card>
 </template>
 
@@ -152,6 +152,7 @@ export default {
                 let { data } = await this.form.submit(method, url);
                 this.form.fill(data);
                 this.resetAltered();
+                this.$toast2("success", "Cuestionario guardado");
             } catch (error) {
                 this.$toast2("error", error);
             } finally {
