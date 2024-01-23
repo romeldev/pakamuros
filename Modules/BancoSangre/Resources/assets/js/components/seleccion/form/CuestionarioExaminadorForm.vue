@@ -89,23 +89,32 @@ export default {
         }
     },
     watch: {
+        idSolicitud(val) {
+            this.form.SolicitudId = val;
+            // this.$nextTick(() => {
+            //     this.loadData();
+            // });
+        }
     },
     mounted() {
         this.form.SolicitudId = this.idSolicitud;
-        this.original = JSON.stringify(this.form.data());
+        this.resetAltered();
         this.loadData();
     },
     methods: {
+        resetAltered() {
+            this.original = JSON.stringify(this.form.data());
+        },
         cleanForm() {
             this.form.clear();
             this.form.reset();
-            this.item.respuestasEntrevistador = this.meta.preguntas;
+            this.form.Respuestas = this.meta.preguntas;
+            this.resetAltered();
         },
         async loadData() {
             await this.getMeta();
             await this.find();
             if (this.form.Respuestas.length != 0) return;
-            console.log(this.meta);
             this.form.Respuestas = this.meta.preguntas;
         },
         async find() {
@@ -113,7 +122,7 @@ export default {
             try {
                 let { data } = await this.form.get(`${this.url}/${this.idSolicitud}`);
                 this.form.fill(data);
-                this.original = JSON.stringify(this.form.data());
+                this.resetAltered();
             } catch (error) {
                 this.$toast2("error", error);
             }
@@ -142,7 +151,7 @@ export default {
                 this.form.SolicitudId = this.idSolicitud;
                 let { data } = await this.form.submit(method, url);
                 this.form.fill(data);
-                this.original = JSON.stringify(this.form.data());
+                this.resetAltered();
             } catch (error) {
                 this.$toast2("error", error);
             } finally {

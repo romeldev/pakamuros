@@ -207,7 +207,7 @@
                 <td>TEMPERATURA:</td>
                 <td>{{ $examenFisico->temperatura }} °C</td>
                 <td>INSPECCION BRAZOS (ACCESO VENOSO)</td>
-                <td colspan="3">{{ $examenFisico->accesoVenoso->nombre }}</td>
+                <td colspan="3">{{ $examenFisico->accesoVenoso->nombre ?? null }}</td>
             </tr>
             <tr>
                 <td width="15%">Observaciones:</td>
@@ -228,7 +228,7 @@
                     <td colspan="4" class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
                 </tr>
                 <tr>
-                    <td colspan="3" class="text-center">{{ dd($examenFisico->especialistaEvalua) }}</td>
+                    <td colspan="3" class="text-center">{{ $examenFisico->especialistaEvalua->FullName ?? null }}</td>
                     <td></td>
                     <td colspan="4" class="text-center">{{ $post_paciente->FullName }}</td>
                 </tr>
@@ -238,7 +238,7 @@
     {{-- Cuestionario examinador --}}
     @php
         $request = new \Illuminate\Http\Request();
-        $respuestasExaminador = Modules\BancoSangre\Http\Resources\RespuestaEncuestaResource::collection($solicitud->respuestasExaminador)->toArray($request);
+        $respuestasExaminador = Modules\BancoSangre\Http\Resources\Seleccion\RespuestaEncuestaResource::collection($solicitud->respuestasExaminador)->toArray($request);
     @endphp
     @includeWhen(count($respuestasExaminador) > 0, 'bancosangre::pdf.donacion.layouts.cuetionario', [
         'respuestas' => $respuestasExaminador,
@@ -246,7 +246,7 @@
     {{-- Cuestionario entrevistador --}}
     @php
         $request = new \Illuminate\Http\Request();
-        $respuestasEntrevistador = Modules\BancoSangre\Http\Resources\RespuestaEncuestaResource::collection($solicitud->respuestasEntrevistador)->toArray($request);
+        $respuestasEntrevistador = Modules\BancoSangre\Http\Resources\Seleccion\RespuestaEncuestaResource::collection($solicitud->respuestasEntrevistador)->toArray($request);
     @endphp
     @includeWhen(count($respuestasEntrevistador) > 0, 'bancosangre::pdf.donacion.layouts.cuetionario', [
         'respuestas' => $respuestasEntrevistador,

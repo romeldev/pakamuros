@@ -62,7 +62,7 @@
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="primary" outlined @click="save()" v-if="altered"> GUARDAR EXAMEN Fisico</v-btn>
+            <v-btn color="primary" outlined @click="save()" v-if="isNull(form.id) || altered"> GUARDAR EXAMEN Fisico</v-btn>
         </v-card-actions>
     </v-card>
 </template>
@@ -76,6 +76,7 @@ export default {
         readonly: { type: Boolean, default: false, },
     },
     data: () => ({
+        name: "ExamenFisicoForm",
         url: "/bancosangre/donacion/examen-fisico",
         original: null,
         meta: [],
@@ -105,7 +106,7 @@ export default {
             }
         },
         altered() {
-            return this.isNull(this.form.id) || this.original != JSON.stringify(this.form.data());
+            return this.original != JSON.stringify(this.form.data());
         }
     },
     watch: {
@@ -117,6 +118,9 @@ export default {
         },
         value(val) {
             this.form.id = val;
+            // this.$nextTick(() => {
+            //     this.find();
+            // });
         }
     },
     mounted() {
@@ -126,16 +130,21 @@ export default {
         this.find();
     },
     methods: {
+        resetAltered() {
+            this.original = JSON.stringify(this.form.data());
+        },
         cleanForm() {
             this.form.clear();
             this.form.reset();
+            this.resetAltered();
         },
         async find() {
+            console.log('find examen fisico', this.value)
             if (this.isNull(this.value)) return;
             try {
                 let { data } = await this.form.get(`${this.url}/${this.value}`);
                 this.form.fill(data);
-                this.original = JSON.stringify(this.form.data());
+                this.resetAltered();
             } catch (error) {
                 this.$toast2("error", error);
             }
@@ -165,7 +174,7 @@ export default {
                 let { data } = await this.form.submit(method, url);
                 this.$emit('submit', data);
                 this.form.fill(data);
-                this.original = JSON.stringify(this.form.data());
+                this.resetAltered();
             } catch (error) {
                 this.$toast2("error", error);
             } finally {

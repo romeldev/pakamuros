@@ -37,13 +37,15 @@
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="primary" outlined @click="save()" v-if="altered"> GUARDAR PRECALIFICACIÓN</v-btn>
+            <v-btn color="primary" outlined @click="save()" v-if="isNull(form.id) || altered"> GUARDAR
+                PRECALIFICACIÓN</v-btn>
         </v-card-actions>
     </v-card>
 </template>
 
 <script>
 export default {
+    name: "PrecalificacionForm",
     props: {
         idSolicitud: { type: Number / String, require: true },
         value: { type: Number / String, default: null },
@@ -74,7 +76,7 @@ export default {
             }
         },
         altered() {
-            return this.isNull(this.form.id) || this.original != JSON.stringify(this.form.data());
+            return this.original != JSON.stringify(this.form.data());
         }
     },
     watch: {
@@ -86,6 +88,9 @@ export default {
         },
         value(val) {
             this.form.id = val;
+            // this.$nextTick(() => {
+            //     this.find();
+            // });
         }
     },
     mounted() {
@@ -101,6 +106,7 @@ export default {
         cleanForm() {
             this.form.clear();
             this.form.reset();
+            this.resetAltered();
         },
         changePreCal() {
             this.form.PermanenciaId = 3;
@@ -109,6 +115,7 @@ export default {
             this.form.Motivo = null;
         },
         async find() {
+            console.log('find precalificacion', this.value)
             if (this.isNull(this.value)) return;
             try {
                 let { data } = await this.form.get(`${this.url}/${this.value}`);

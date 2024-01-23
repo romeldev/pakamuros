@@ -1,10 +1,11 @@
 <template>
-    <v-dialog v-model="dialog" scrollable persistent :fullscreen="fullscreen" width="80rem">
-        <v-card>
-            <v-btn elevation="0" x-small @click="closeForm()" :disabled="form.busy" color="error" title="Cerrar" fab
+    <!-- <v-dialog v-model="dialog" scrollable persistent :fullscreen="fullscreen" width="80rem"> -->
+    <div>
+        <v-card elevation="0">
+            <!-- <v-btn elevation="0" x-small @click="closeForm()" :disabled="form.busy" color="error" title="Cerrar" fab
                 absolute right>
                 <v-icon color="white">mdi-close</v-icon>
-            </v-btn>
+            </v-btn> -->
             <v-card-title>
                 <fieldset class="border-none">
                     <legend class="full-width">
@@ -82,39 +83,50 @@
             <v-card-text>
                 <v-tabs-items v-model="tab">
                     <v-tab-item value="tab-1">
-                        <PostulanteForm ref="postulanteRef" :idSolicitud="form.id" v-model="form.PostulanteId" />
+                        <PostulanteForm eager ref="postulanteRef" :idSolicitud="form.id" v-model="form.PostulanteId" />
                     </v-tab-item>
                     <v-tab-item value="tab-2">
-                        <ExamenPreDonacion ref="examenLabRef" :idSolicitud="form.id" v-model="form.ExamenPreDonacionId"
-                            @submit="submitPreDonacion" />
+                        <ExamenPreDonacion eager ref="examenLabRef" :idSolicitud="form.id"
+                            v-model="form.ExamenPreDonacionId" @submit="submitPreDonacion" />
                     </v-tab-item>
                     <v-tab-item value="tab-3">
-                        <ExamenFisicoForm ref="examenFisicoRef" :idSolicitud="form.id" v-model="form.ExamenFisicoId"
+                        <ExamenFisicoForm eager ref="examenFisicoRef" :idSolicitud="form.id" v-model="form.ExamenFisicoId"
                             @submit="submitExamenFisico" />
                     </v-tab-item>
                     <v-tab-item value="tab-4">
-                        <CuestionarioExaminadorForm ref="cuestionarioRef" :idSolicitud="form.id" />
+                        <CuestionarioExaminadorForm eager ref="cuestionarioRef" :idSolicitud="form.id" />
                     </v-tab-item>
                     <v-tab-item value="tab-5">
-                        <PrecalificacionForm ref="PrecalificacionRef" :idSolicitud="form.id"
+                        <PrecalificacionForm eager ref="PrecalificacionRef" :idSolicitud="form.id"
                             v-model="form.PreCalificacionDetalleId" @submit="submitPreCalificacion" />
                     </v-tab-item>
                 </v-tabs-items>
             </v-card-text>
-            <v-card-actions>
-                <v-spacer></v-spacer>
-                <v-btn color="success" @click="save()" v-if="altered"> GUARDAR</v-btn>
-            </v-card-actions>
+            <c-modal-paciente ref="don_mdl_pac" @selected="cargarPaciente($event)"></c-modal-paciente>
         </v-card>
-        <c-modal-paciente ref="don_mdl_pac" @selected="cargarPaciente($event)"></c-modal-paciente>
-    </v-dialog>
+
+        <v-footer fixed app class="text--accent-3 sticky-element py-3" style="height: 3rem">
+            <v-btn color="error" class="mx-3" @click="back()" :loading="form.busy">
+                <v-icon left dark class="mr-1">
+                    mdi-arrow-left-bold-box-outline
+                </v-icon>
+                Atrás
+            </v-btn>
+            <v-spacer></v-spacer>
+            <v-btn color="success" @click="save()" v-if="altered && action == 'create'"> GUARDAR</v-btn>
+        </v-footer>
+
+    </div>
+    <!-- </v-dialog> -->
 </template>
 
 <script>
 export default {
+    name: "SeleccionForm",
     props: {
-        fullscreen: { type: Boolean, default: false, },
-        readonly: { type: Boolean, default: false, },
+        // fullscreen: { type: Boolean, default: false, },
+        // readonly: { type: Boolean, default: false, },
+        id: { type: Number / String, default: null, },
     },
     components: {
         PostulanteForm: () => import("./form/PostulanteForm.vue"),
@@ -124,6 +136,7 @@ export default {
         PrecalificacionForm: () => import("./form/PrecalificacionForm.vue"),
     },
     data: () => ({
+        prevRoute: null,
         title: "SELECCIÓN DEL DONANTE",
         icon: "mdi-clipboard-list",
         tab: 'tab-1',
@@ -171,22 +184,42 @@ export default {
                 cuestionario: this.form.EstadoExamenFisicoId == 2 && !this.form.busy,
             }
         },
-    },
-    watch: {
-        "form.id": {
-            handler(val) {
-                this.find();
-            },
-            deep: true
+        readonly() {
+            return false;
         },
+        itemAltered: {
+            cache: false,
+            get() {
+                return this.$refs.postulanteRef?.altered
+                    || this.$refs.examenLabRef?.altered
+                    || this.$refs.examenFisicoRef?.altered
+                    || this.$refs.cuestionarioRef?.altered
+                    || this.$refs.PrecalificacionRef?.altered
+                    || false;
+            }
+        },
+    },
+    beforeRouteEnter(to, from, next) {
+        next((vm) => {
+            vm.prevRoute = from;
+        });
     },
     created() {
         this.resetAltered();
         this.geMeta();
+        this.form.id = this.id;
+        this.find();
     },
     methods: {
         resetAltered() {
             this.original = JSON.stringify(this.form.data());
+        },
+        resetAlteredItem() {
+            this.$refs.postulanteRef?.resetAltered();
+            this.$refs.examenLabRef?.resetAltered();
+            this.$refs.examenFisicoRef?.resetAltered();
+            // this.$refs.cuestionarioRef?.resetAltered();
+            this.$refs.PrecalificacionRef?.resetAltered();
         },
         clearForm() {
             this.form.reset();
@@ -222,7 +255,9 @@ export default {
             try {
                 let { data } = await this.form.get(`${this.url}/${this.form.id}`);
                 this.form.fill(data);
+                await this.$nextTick();
                 this.resetAltered();
+                this.resetAlteredItem();
             } catch (error) {
                 this.$toast2("error", error);
             }
@@ -269,6 +304,11 @@ export default {
             this.form.ExamenFisicoId = data.ExamenFisicoId;
             this.resetAltered();
         },
+        back() {
+            this.prevRoute.name === null
+                ? this.$router.push({ name: "bs.seleccion" })
+                : this.$router.back();
+        }
     }
 }
 </script>

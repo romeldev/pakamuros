@@ -128,7 +128,7 @@
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="primary" outlined @click="save()" v-if="altered"> GUARDAR PACIENTE</v-btn>
+            <v-btn color="primary" outlined @click="save()" v-if="isNull(form.id) || altered"> GUARDAR PACIENTE</v-btn>
         </v-card-actions>
     </v-card>
 </template>
@@ -137,6 +137,7 @@
 import ViajesList from "./ViajesList.vue";
 import { mapActions } from "vuex";
 export default {
+    name: "PostulanteForm",
     components: {
         ViajesList
     },
@@ -212,16 +213,20 @@ export default {
         ...mapActions({
             fetchBSCommon: "bs/config/FETCH_TO_COMMON",
         }),
+        resetAltered() {
+            this.original = JSON.stringify(this.form.data());
+        },
         clearForm() {
             this.form.reset();
             this.form.clear();
+            this.resetAltered();
         },
         async find() {
             if (this.isNull(this.value)) return;
             try {
                 let { data } = await this.form.get(`${this.url}/${this.value}`);
                 this.form.fill(data);
-                this.original = JSON.stringify(this.form.data());
+                this.resetAltered();
                 await this.$nextTick();
                 await this.getUbigeo();
             } catch (error) {
@@ -256,7 +261,9 @@ export default {
                 this.form.busy = true;
                 const { data } = await this.fetchBSCommon(params);
                 this.form.fill(data);
-                this.original = JSON.stringify(this.form.data());
+                if (data.id) {
+                    this.original = JSON.stringify(this.form.data());
+                }
                 await this.$nextTick();
                 await this.getUbigeo();
             } catch (error) {
@@ -324,7 +331,7 @@ export default {
                 }
                 let { data } = await this.form.submit(method, url);
                 this.form.fill(data);
-                this.original = JSON.stringify(this.form.data());
+                this.resetAltered();
             } catch (error) {
                 this.$toast2("error", error);
             } finally {
