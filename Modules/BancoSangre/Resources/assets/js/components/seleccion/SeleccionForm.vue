@@ -114,7 +114,7 @@
             </v-btn>
             <v-spacer></v-spacer>
             <!-- {{ itemAltered }} -->
-            <v-btn color="success" @click="saveItems()"> GUARDAR</v-btn>
+            <v-btn :color="altered ? 'success' : 'primary'" @click="saveItems()"> GUARDAR</v-btn>
         </v-footer>
 
     </div>
