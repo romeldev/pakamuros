@@ -1,8 +1,7 @@
 <?php
 
-namespace Modules\BancoSangre\Http\Controllers;
+namespace Modules\BancoSangre\Http\Controllers\Seleccion;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;

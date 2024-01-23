@@ -1,8 +1,7 @@
 <?php
 
-namespace Modules\BancoSangre\Http\Resources;
+namespace Modules\BancoSangre\Http\Resources\Seleccion;
 
-use App\Http\Resources\PacienteResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class BSPostulanteResource extends JsonResource

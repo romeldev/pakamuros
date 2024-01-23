@@ -1,0 +1,108 @@
+<?php
+
+namespace Modules\BancoSangre\Http\Controllers\Seleccion;
+
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\BancoSangre\Events\SolicitudDonacionEvent;
+use Modules\BancoSangre\Http\Requests\SolicitudReq;
+use Modules\BancoSangre\Http\Resources\Seleccion\BSSolicitudListResource;
+use Modules\BancoSangre\Models\Solicitud;
+use Modules\BancoSangre\Http\Resources\Seleccion\SolicitudShowResource;
+
+class SeleccionController extends Controller
+{
+    public function filter()
+    {
+        $meta = array();
+        $filter = "idTipoLocales='F' and idEstado=1";
+        $meta["almacenes"] = DB::connection("sqlsrv_sigh")->select("exec FarmAlmacenFiltrar ?", [$filter]);
+        return $meta;
+    }
+
+    public function index(Request $request)
+    {
+        $records = $this->getRecords($request);
+        return BSSolicitudListResource::collection($records->paginate($request->per_page ?? 10));
+    }
+
+    public function store(SolicitudReq $request){
+        DB::beginTransaction();
+        try {
+            $solicitud = Solicitud::find($request->id) ?? new Solicitud();
+            $solicitud->storeOrUpdate($request->all());
+            auditStore($solicitud, 'REGISTRO');
+            DB::commit();
+            event(new SolicitudDonacionEvent($solicitud, 'solicitud'));
+            return response()->json(SolicitudShowResource::make($solicitud));
+        } catch (\Throwable $th) {
+            DB::rollback();
+            return response()->json($th->getMessage(), 500);
+        }
+    }
+
+    public function update(SolicitudReq $request, Solicitud $solicitud)
+    {
+        $solicitud->storeOrUpdate($request->all());
+        auditStore($solicitud, 'ACTUALIZO');
+        event(new SolicitudDonacionEvent($solicitud, 'solicitud','actualizo'));
+        return response()->json(SolicitudShowResource::make($solicitud));
+    }
+
+    public function show(Solicitud $solicitud)
+    {
+        return response()->json(SolicitudShowResource::make($solicitud));
+    }
+
+    public function destroy(Solicitud $solicitud)
+    {
+        DB::beginTransaction();
+        try {
+            auditStore($solicitud, 'ELIMINO');
+            $solicitud->examenPreDonacion()->delete();
+            $solicitud->examenFisico()->delete();
+            $solicitud->respuestasExaminador->each(function ($respuesta) {
+                $respuesta->respuestasRePregunta()->delete();
+            });
+            $solicitud->respuestasExaminador()->delete();
+            $solicitud->respuestasEntrevistador->each(function ($respuesta) {
+                $respuesta->respuestasRePregunta()->delete();
+            });
+            $solicitud->respuestasEntrevistador()->delete();
+            $solicitud->precalificacionDetalle()->delete();
+            $solicitud->delete();
+            DB::commit();
+            event(new SolicitudDonacionEvent($solicitud, 'solicitud','elimino'));
+            return response()->json('Ok');
+        } catch (\Throwable $th) {
+            DB::rollback();
+            return response()->json($th->getMessage(), 500);
+        }
+    }
+
+    public function print(Solicitud $solicitud)
+    {
+        $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15, "format" => "A4", "title" => "SOLICITUD DEL DONANTE"]);
+        $departamento = 'DEPARTAMENTO DE APOYO AL TRATAMIENTO';
+        $servicio = 'SERVICIO DE HEMOTERAPIA Y BANCO DE SANGRE';
+        $pdf->loadHeaderView('pdf.common.header_landscape_v2', compact('departamento', 'servicio'));
+        $pdf->loadFooterView('pdf.common.footer_landscape');
+        $pdf->loadView('bancosangre::pdf.donacion.seleccion_donante', compact('solicitud'));
+        auditStore($solicitud, 'IMPRIMIO');
+        return $pdf->stream();
+    }
+
+    private function getRecords($request)
+    {
+        $query = Solicitud::with(['estadoExamenFisico', 'preCalificacion'])
+            ->orderBy("fechaSolicitud", "DESC")
+            ->orderBy("horaSolicitud", "DESC");
+        isset($request->fechaInicio) && $query->whereDate('fechaSolicitud', '>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('fechaSolicitud', '<=', $request->fechaFin);
+        isset($request->hc) && $query->whereHas('postulante', function ($q) use ($request) {
+            $q->where('NroHistoriaClinica', $request->hc);
+        });
+        return $query;
+    }
+}

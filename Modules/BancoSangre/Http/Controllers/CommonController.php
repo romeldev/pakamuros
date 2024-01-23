@@ -15,8 +15,9 @@ use App\Models\Admision\TipoOcupacion;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\TipoSexo;
 use Illuminate\Http\Request;
-use Modules\BancoSangre\Http\Resources\PostulanteRENIECResource;
-use Modules\BancoSangre\Http\Resources\PostulanteShowResource;
+use Modules\BancoSangre\Http\Resources\Seleccion\PostulanteRENIECResource;
+use Modules\BancoSangre\Http\Resources\Seleccion\PostulanteShowResource;
+use Modules\BancoSangre\Http\Resources\Seleccion\PreguntaEncuestaResource;
 use Modules\BancoSangre\Models\AccesoVenoso;
 use Modules\BancoSangre\Models\Calificacion;
 use Modules\BancoSangre\Models\Especialista;
@@ -95,12 +96,8 @@ class CommonController extends Controller
 
     private function getMetaCRUDCuestEntrev()
     {
-        $meta['preguntas'] = Preguntavf::where('catalogo_id', 2)->get();
-        $meta['preguntas']->append('respuesta');
-        $meta['preguntas']->append('respuestasRePregunta');
-        /*$meta['vacunas'] = FactCatalogoBienesInsumos::select('Denominacion')
-        ->where('Denominacion', 'like', 'VACUNA%')
-        ->groupBy('Denominacion')->pluck('Denominacion');*/
+        $meta['preguntas'] = Preguntavf::where('catalogo_id', 1)->orderBy('orden_pregunta')->get();
+        $meta['preguntas'] = PreguntaEncuestaResource::collection($meta['preguntas']);
 
         return response()->json($meta);
     }
@@ -124,6 +121,7 @@ class CommonController extends Controller
 
         if (!$postulante && $tipoDoc == 1) {
             $postulante = RENIEC::searchDNI($nroDoc);
+            $postulante->IdDocIdentidad = 1;
             return response()->json(PostulanteRENIECResource::make($postulante));
         }
 

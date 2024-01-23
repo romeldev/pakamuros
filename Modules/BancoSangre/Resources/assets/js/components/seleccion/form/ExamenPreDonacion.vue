@@ -58,24 +58,19 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="2">
-                    <v-switch hide-details="auto" v-model="form.Diferido" inset label="DIFERIDO"
-                        :readonly="readonly"></v-switch>
+                    <v-switch hide-details="auto" v-model="form.Diferido" inset label="DIFERIDO" :readonly="readonly"
+                        @change="form.MotivoDiferido = null"></v-switch>
                 </v-col>
                 <v-col cols="12" v-if="form.Diferido">
                     <v-textarea dense outlined hide-details="auto" rows="3" label="MOTIVOS DIFERIDO"
                         v-model="form.MotivoDiferido" :error-messages="form.errors.get('MotivoDiferido')">
                     </v-textarea>
                 </v-col>
-                <v-col cols="2">
-                    <v-text-field dense outlined :loading="form.busy" v-model="form.SolicitudId" label="SolicitudId"
-                        clearable hide-details="auto" :error-messages="form.errors.get('SolicitudId')" :readonly="readonly">
-                    </v-text-field>
-                </v-col>
             </v-row>
         </v-card-text>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="primary" outlined @click="save()" v-if="altered"> GUARDAR PACIENTE</v-btn>
+            <v-btn color="primary" outlined @click="save()" v-if="altered"> GUARDAR PRUEBAS</v-btn>
         </v-card-actions>
     </v-card>
 </template>
@@ -116,7 +111,6 @@ export default {
                 return this.value;
             },
             set(val) {
-                this.find();
                 this.$emit('input', val);
             }
         },
@@ -152,8 +146,6 @@ export default {
                 let { data } = await this.form.get(`${this.url}/${this.value}`);
                 this.form.fill(data);
                 this.original = JSON.stringify(this.form.data());
-                await this.$nextTick();
-                await this.getUbigeo();
             } catch (error) {
                 this.$toast2("error", error);
             }
@@ -170,19 +162,18 @@ export default {
         },
         async save() {
             try {
-                this.form.busy = true;
                 let url = this.url;
                 let method = this.form.id ? 'put' : 'post';
                 if (method == 'put') {
                     url += `/${this.form.id}`;
                 }
+                this.form.SolicitudId = this.idSolicitud;
                 let { data } = await this.form.submit(method, url);
+                this.$emit('submit', data)
                 this.form.fill(data);
                 this.original = JSON.stringify(this.form.data());
             } catch (error) {
                 this.$toast2("error", error);
-            } finally {
-                this.form.busy = false;
             }
         },
     }

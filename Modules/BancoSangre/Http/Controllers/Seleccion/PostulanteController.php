@@ -1,13 +1,13 @@
 <?php
 
-namespace Modules\BancoSangre\Http\Controllers;
+namespace Modules\BancoSangre\Http\Controllers\Seleccion;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\BancoSangre\Http\Requests\PostulanteReq;
-use Modules\BancoSangre\Http\Resources\BSPostulanteResource;
-use Modules\BancoSangre\Http\Resources\PostulanteShowResource;
+use Modules\BancoSangre\Http\Resources\Seleccion\BSPostulanteResource;
+use Modules\BancoSangre\Http\Resources\Seleccion\PostulanteShowResource;
 use Modules\BancoSangre\Models\Postulante;
 
 class PostulanteController extends Controller
@@ -15,7 +15,7 @@ class PostulanteController extends Controller
     public function showByPacienteId($postulanteId)
     {
         $postulante = Postulante::find($postulanteId);
-        $postulante = isset($postulante) ? new BSPostulanteResource($postulante) : $postulante;
+        $postulante = isset($postulante) ? new PostulanteShowResource($postulante) : $postulante;
         return response()->json($postulante);
     }
 
@@ -25,6 +25,7 @@ class PostulanteController extends Controller
         try {
             $postulante = Postulante::find($request->id) ?? new Postulante();
             $postulante = $postulante->storeOrUpdate($request->all());
+            auditStore($postulante, 'REGISTRO');
             DB::commit();
             return response()->json(PostulanteShowResource::make($postulante));
         } catch (\Throwable $th) {
@@ -36,6 +37,7 @@ class PostulanteController extends Controller
     public function update(Request $request, Postulante $postulante)
     {
         $postulante->storeOrUpdate($request->all());
+        auditStore($postulante, 'ACTUALIZO');
         return response()->json(PostulanteShowResource::make($postulante));
     }
 

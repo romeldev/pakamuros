@@ -30,4 +30,25 @@ class PrecalificacionDetalle extends ModelBase
     {
         return $this->belongsTo(Permanencia::class);
     }
+
+    public function solicitud()
+    {
+        return $this->belongsTo(Solicitud::class);
+    }
+
+    public function storeOrUpdate(array $data): Self
+    {
+        $this->solicitud_id = $data['SolicitudId'];
+        $this->permanencia_id = $data['PermanenciaId'];
+        $this->precalificacion_id = $data['PrecalificacionId'];
+        $this->fecha_habilitacion = $data['FechaHabilitacion'];
+        $this->motivo = $data['Motivo'];
+        $this->tiempo = $data['Tiempo'];
+        $this->save();
+
+        //update relations
+        $this->solicitud->precalificacion_id = $this->precalificacion_id;
+        $this->solicitud->save();
+        return $this;
+    }
 }

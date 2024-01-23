@@ -53,6 +53,7 @@ class CuestEntrevController extends Controller
         event(new SolicitudDonacionEvent($solicitud, 'cuestionario'));
         return response()->json(new BSSolicitudResource($solicitud));
     }
+
     public function edit(Request $request, Solicitud $solicitud)
     {
 

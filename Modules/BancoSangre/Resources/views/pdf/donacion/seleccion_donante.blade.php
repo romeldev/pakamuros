@@ -238,7 +238,7 @@
     {{-- Cuestionario examinador --}}
     @php
         $request = new \Illuminate\Http\Request();
-        $respuestasExaminador = Modules\BancoSangre\Http\Resources\BSRespuestaEncResource::collection($solicitud->respuestasExaminador)->toArray($request);
+        $respuestasExaminador = Modules\BancoSangre\Http\Resources\RespuestaEncuestaResource::collection($solicitud->respuestasExaminador)->toArray($request);
     @endphp
     @includeWhen(count($respuestasExaminador) > 0, 'bancosangre::pdf.donacion.layouts.cuetionario', [
         'respuestas' => $respuestasExaminador,
@@ -246,7 +246,7 @@
     {{-- Cuestionario entrevistador --}}
     @php
         $request = new \Illuminate\Http\Request();
-        $respuestasEntrevistador = Modules\BancoSangre\Http\Resources\BSRespuestaEncResource::collection($solicitud->respuestasEntrevistador)->toArray($request);
+        $respuestasEntrevistador = Modules\BancoSangre\Http\Resources\RespuestaEncuestaResource::collection($solicitud->respuestasEntrevistador)->toArray($request);
     @endphp
     @includeWhen(count($respuestasEntrevistador) > 0, 'bancosangre::pdf.donacion.layouts.cuetionario', [
         'respuestas' => $respuestasEntrevistador,

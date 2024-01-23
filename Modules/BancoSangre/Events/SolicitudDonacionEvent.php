@@ -7,7 +7,7 @@ use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Broadcasting\InteractsWithSockets;
-use Modules\BancoSangre\Http\Resources\BSSolicitudListResource;
+use Modules\BancoSangre\Http\Resources\Seleccion\BSSolicitudListResource;
 use Modules\BancoSangre\Models\Solicitud;
 
 class SolicitudDonacionEvent implements ShouldBroadcastNow
@@ -24,12 +24,12 @@ class SolicitudDonacionEvent implements ShouldBroadcastNow
      *
      * @return void
      */
-    public function __construct(Solicitud $solicitud, $fase = 'registro', $action = 'registro')
+    public function __construct(Solicitud $solicitud, $fase, $action = 'registro')
     {
         $postulante =  $solicitud->postulante->FullName;
-        if ($action !== 'elimino'){
+        if ($action !== 'elimino') {
             $this->record = new BSSolicitudListResource($solicitud->refresh());
-        }else{
+        } else {
             $this->record = $solicitud;
         }
         $this->action = $action;

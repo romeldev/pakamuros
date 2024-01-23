@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BancoSangre\Http\Resources;
+namespace Modules\BancoSangre\Http\Resources\Seleccion;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -29,6 +29,7 @@ class ExamenPreDonacionShowResource extends JsonResource
             'AccesVenosoId'         => $this->AccesVenosoId,
             'Diferido'              => $this->Diferido,
             'MotivoDiferido'        => $this->MotivoDiferido,
+            'ExamenFisicoId'        => $this->solicitud->examenFisico->id ?? null,
         ];
     }
 }

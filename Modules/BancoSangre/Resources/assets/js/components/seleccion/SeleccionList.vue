@@ -74,7 +74,7 @@ export default {
         headers: [
             { text: "F. Solicitud", sortable: false, value: "fechaSolicitud" },
             { text: "Codigo Post.", sortable: false, value: "codigoPostulante" },
-            { text: "Postulante", sortable: false, value: "postulante"},
+            { text: "Postulante", sortable: false, value: "postulante" },
             { text: "E.Años", sortable: false, value: "edad_postulante_anos", },
             { text: "Tip. Don.", sortable: false, value: "tipodonante_text", },
             { text: "Diferido", sortable: false, value: "motivo_diferido", },
@@ -83,11 +83,21 @@ export default {
             { text: "", sortable: false, value: "actions", },
         ]
     }),
+    mounted() {
+        this.connectSocket();
+    },
+    beforeDestroy() {
+        Echo.leave("bs");
+    },
     methods: {
-        getData(reset = true) {
-            this.$nextTick(() => {
-                this.$refs.dataTable.getRecords(reset)
+        connectSocket() {
+            Echo.private('bs').listen(".solicituddonacion", (e) => {
+                this.displayEvent(e);
             });
+        },
+        async getData(reset = true) {
+            await this.$nextTick();
+            await this.$refs.dataTable.getRecords(reset)
         },
         clearForm() {
             this.form.reset();
@@ -100,10 +110,35 @@ export default {
             try {
                 if (!confirm("¿Está seguro de eliminar este registro?")) return;
                 let form = new Form(item);
-                let { data } = await form.req( this.apiUrl, 'delete');
+                let { data } = await form.req(this.apiUrl, 'delete');
+                await this.getData();
             } catch (error) {
                 this.$toast('error', error);
             }
+        },
+        displayEvent({ record, action, mssg }) {
+            console.log(record, action, mssg);
+            let type = 'info';
+            switch (action) {
+                case "actualizo":
+                    var index = this.$refs.dataTable?.records.findIndex((item) => item.id === record.id);
+                    if (index !== -1) {
+                        this.$refs.dataTable?.records.splice(index, 1, record);
+                    }
+                    type = 'warning';
+                    break;
+                case "elimino":
+                    var index = this.$refs.dataTable?.records.findIndex((item) => item.id === record.id);
+                    if (index !== -1) {
+                        this.$refs.dataTable?.records.splice(index, 1);
+                    }
+                    type = 'warning';
+                    break;
+                default:
+                    this.$refs.dataTable?.records.unshift(record);
+                    break;
+            }
+            this.$toast(type, mssg)
         },
     },
 

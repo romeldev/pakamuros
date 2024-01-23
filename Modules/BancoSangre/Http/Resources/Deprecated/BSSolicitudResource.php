@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BancoSangre\Http\Resources;
+namespace Modules\BancoSangre\Http\Resources\Seleccion;
 
 use App\Http\Resources\PacienteResource;
 use Carbon\Carbon;

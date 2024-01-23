@@ -114,7 +114,7 @@ class Solicitud extends ModelBase
 
     public function examenFisico()
     {
-        return $this->hasOne(ExamenFisico::class,  'solicitud_id');
+        return $this->hasOne(ExamenFisico::class,  'solicitud_id')->withDefault();
     }
 
     public function examenPreDonacion()

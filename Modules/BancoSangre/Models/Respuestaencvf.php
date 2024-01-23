@@ -19,6 +19,12 @@ class Respuestaencvf extends ModelBase
         "respuesta"
     ];
 
+    protected $casts = [
+        'preguntavf_id' => 'integer',
+        'solicitud_id' => 'integer',
+        'respuestavf_id' => 'integer',
+    ];
+
     public function getUpdatedAttribute()
     {
         return false;
@@ -39,9 +45,9 @@ class Respuestaencvf extends ModelBase
         return $this->belongsTo(especialista::class, 'id_especialista_entrev', 'id');
     }
 
-    public function solicitudes()
+    public function solicitud()
     {
-        return $this->belongsTo(solicitudes::class, 'id_solicitudes', 'id');
+        return $this->belongsTo(Solicitud::class, 'solicitud_id', 'id');
     }
 
     public function especialistaValidador()

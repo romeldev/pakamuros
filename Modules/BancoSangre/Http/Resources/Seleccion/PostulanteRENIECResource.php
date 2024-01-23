@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BancoSangre\Http\Resources;
+namespace Modules\BancoSangre\Http\Resources\Seleccion;
 
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -27,7 +27,7 @@ class PostulanteRENIECResource extends JsonResource
             'Telefono'                  => null,
             'IdTipoSexo'                => $this->IdTipoSexo,
             'IdEstadoCivil'             => null,
-            // 'IdDocIdentidad'            => $this->IdDocIdentidad,
+            'IdDocIdentidad'            => $this->IdDocIdentidad,
             'IdTipoOcupacion'           => null,
             'IdPaisDomicilio'           => $this->IdPaisDomicilio,
             'IdDepartamentoDomicilio'   => $this->IdDepartamentoDomicilio,

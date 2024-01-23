@@ -44,10 +44,11 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="12" md="6" v-if="req_paciente">
-                            <v-text-field dense outlined hide-details="auto" v-model="form.pacienteGalenhos"
+                            <v-text-field dense outlined hide-details="auto" v-model="form.PacienteGalenhos"
                                 label="Paciente" append-icon="mdi-account-search-outline" clearable
                                 :error-messages="form.errors.get('IdPacienteGalenhos')" clear-icon="mdi-close-circle"
-                                :readonly="readonly">
+                                :readonly="readonly" @click:append="$refs.don_mdl_pac.openModal()"
+                                @click:clear="clearPaciente()" v-on:keyup.enter="$refs.don_mdl_pac.openModal()">
                             </v-text-field>
                         </v-col>
                     </v-row>
@@ -64,6 +65,18 @@
                         <v-icon left> mdi-biohazard </v-icon>
                         PRUEBAS PRE-DONANCIÓN
                     </v-tab>
+                    <v-tab href="#tab-3" :disabled="!show.labo">
+                        <v-icon left> mdi-heart-pulse </v-icon>
+                        EXAMEN FISICO
+                    </v-tab>
+                    <v-tab href="#tab-4" :disabled="!show.cuestionario">
+                        <v-icon left> mdi-order-bool-ascending-variant </v-icon>
+                        CUESTIONARIO
+                    </v-tab>
+                    <v-tab href="#tab-5" :disabled="!show.cuestionario">
+                        <v-icon left> mdi-checkbox-multiple-outline </v-icon>
+                        PRECALIFICACIÓN
+                    </v-tab>
                 </v-tabs>
             </v-card-title>
             <v-card-text>
@@ -72,7 +85,19 @@
                         <PostulanteForm ref="postulanteRef" :idSolicitud="form.id" v-model="form.PostulanteId" />
                     </v-tab-item>
                     <v-tab-item value="tab-2">
-                        <ExamenPreDonacion v-if="show.labo" ref="examenLabRef" :idSolicitud="form.id" v-model="form.ExamenPreDonacionId" />
+                        <ExamenPreDonacion ref="examenLabRef" :idSolicitud="form.id" v-model="form.ExamenPreDonacionId"
+                            @submit="submitPreDonacion" />
+                    </v-tab-item>
+                    <v-tab-item value="tab-3">
+                        <ExamenFisicoForm ref="examenFisicoRef" :idSolicitud="form.id" v-model="form.ExamenFisicoId"
+                            @submit="submitExamenFisico" />
+                    </v-tab-item>
+                    <v-tab-item value="tab-4">
+                        <CuestionarioExaminadorForm ref="cuestionarioRef" :idSolicitud="form.id" />
+                    </v-tab-item>
+                    <v-tab-item value="tab-5">
+                        <PrecalificacionForm ref="PrecalificacionRef" :idSolicitud="form.id"
+                            v-model="form.PreCalificacionDetalleId" @submit="submitPreCalificacion" />
                     </v-tab-item>
                 </v-tabs-items>
             </v-card-text>
@@ -81,6 +106,7 @@
                 <v-btn color="success" @click="save()" v-if="altered"> GUARDAR</v-btn>
             </v-card-actions>
         </v-card>
+        <c-modal-paciente ref="don_mdl_pac" @selected="cargarPaciente($event)"></c-modal-paciente>
     </v-dialog>
 </template>
 
@@ -93,6 +119,9 @@ export default {
     components: {
         PostulanteForm: () => import("./form/PostulanteForm.vue"),
         ExamenPreDonacion: () => import("./form/ExamenPreDonacion.vue"),
+        ExamenFisicoForm: () => import("./form/ExamenFisicoForm.vue"),
+        CuestionarioExaminadorForm: () => import("./form/CuestionarioExaminadorForm.vue"),
+        PrecalificacionForm: () => import("./form/PrecalificacionForm.vue"),
     },
     data: () => ({
         title: "SELECCIÓN DEL DONANTE",
@@ -111,17 +140,20 @@ export default {
             CodigoPostulante: null,
             CodigoDonante: null,
             EstadoExamenFisicoId: null,
-            ObserExamenFisicoId: null,
+            // ObserExamenFisicoId: null,
             PrecalificacionId: null,
             TipoDonanteId: null,
             CalificaDonanteId: null,
             EspecialistaExtrevId: null,
             EspecialistaValidadorId: null,
             IdPacienteGalenhos: null,
+            PacienteGalenhos: null,
             Diferido: false,
             MotivoDiferido: null,
             //
             ExamenPreDonacionId: null,
+            ExamenFisicoId: null,
+            PreCalificacionDetalleId: null,
         })
     }),
     computed: {
@@ -135,9 +167,10 @@ export default {
         },
         show() {
             return {
-                labo: this.isNotNull(this.form.PostulanteId) && this.isNotNull(this.form.id),
+                labo: this.isNotNull(this.form.PostulanteId) && this.isNotNull(this.form.id) && !this.form.busy,
+                cuestionario: this.form.EstadoExamenFisicoId == 2 && !this.form.busy,
             }
-        }
+        },
     },
     watch: {
         "form.id": {
@@ -148,15 +181,26 @@ export default {
         },
     },
     created() {
-        this.original = JSON.stringify(this.form.data());
+        this.resetAltered();
         this.geMeta();
     },
     methods: {
+        resetAltered() {
+            this.original = JSON.stringify(this.form.data());
+        },
         clearForm() {
             this.form.reset();
             this.form.clear();
             this.$refs.postulanteRef?.clearForm();
+            this.$refs.examenLabRef?.cleanForm();
+            this.$refs.examenFisicoRef?.cleanForm();
+            this.$refs.cuestionarioRef?.cleanForm();
+            this.$refs.PrecalificacionRef?.cleanForm();
             this.tab = 'tab-1';
+        },
+        cargarPaciente(data) {
+            this.form.IdPacienteGalenhos = data.IdPaciente;
+            this.form.PacienteGalenhos = data.ApellidosNombres;
         },
         clearPaciente() {
             this.form.IdPacienteGalenhos = null;
@@ -178,7 +222,7 @@ export default {
             try {
                 let { data } = await this.form.get(`${this.url}/${this.form.id}`);
                 this.form.fill(data);
-                this.original = JSON.stringify(this.form.data());
+                this.resetAltered();
             } catch (error) {
                 this.$toast2("error", error);
             }
@@ -200,20 +244,30 @@ export default {
         },
         async save() {
             try {
-                this.form.busy = true;
                 let url = '/bancosangre/donacion/seleccion';
-                let method = this.action == 'create' ? 'post' : this.action == 'edit';
+                let method = this.action == 'create' ? 'post' : 'put';
                 if (method == 'put') {
-                    url += `/${this.form.Id}`;
+                    url += `/${this.form.id}`;
                 }
                 let { data } = await this.form.submit(method, url);
                 this.form.fill(data);
-                this.original = JSON.stringify(this.form.data());
+                this.resetAltered();
             } catch (error) {
                 this.$toast2("error", error);
-            } finally {
-                this.form.busy = false;
             }
+        },
+        submitExamenFisico(data) {
+            this.form.EstadoExamenFisicoId = data.EstadoExamenFisicoId;
+            this.resetAltered();
+        },
+        submitPreCalificacion(data) {
+            this.form.PrecalificacionId = data.PrecalificacionId;
+            this.resetAltered();
+        },
+        submitPreDonacion(data) {
+            // this.form.ExamenPreDonacionId = data.ExamenPreDonacionId;
+            this.form.ExamenFisicoId = data.ExamenFisicoId;
+            this.resetAltered();
         },
     }
 }
