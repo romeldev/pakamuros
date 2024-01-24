@@ -13,31 +13,21 @@ services:
         stdin_open: true
         tty: true
         ports:
-            # - "8000:80"
+            - "8000:80"
             - "80:80"
         privileged: true
         networks:
             - dockernet
 
-    # scheduling:
-    #     container_name: pakamuros.scheduling
-    #     image: rash07/scheduling
-    #     working_dir: /var/www/html/pakamuros
-    #     volumes:
-    #         - ./docker/supervisor/root:/var/spool/cron/crontabs/root
-    #         - ./cron-config.txt:/var/www/html/pakamuros/cron-config.txt
-    #     depends_on:
-    #         - web
-    #     restart: always
-
-    winbridge:
-        container_name: pakamuros.winbridge
-        build: ./docker/winbridge
-        working_dir: /var/www/html/pakamuros/docker/winbridge
-        ports:
-            - "8000:8000"
-        networks:
-            - dockernet
+    scheduling:
+        container_name: pakamuros.scheduling
+        image: rash07/scheduling
+        working_dir: /var/www/html/pakamuros
+        volumes:
+            - ./docker/supervisor/root:/var/spool/cron/crontabs/root
+            - ./cron-config.txt:/var/www/html/pakamuros/cron-config.txt
+        depends_on:
+            - web
         restart: always
 
     supervisor:
