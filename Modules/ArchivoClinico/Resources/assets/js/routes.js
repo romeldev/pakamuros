@@ -61,4 +61,9 @@ export default [
         name: "archivo.movimientohc",
         component: require('./views/HCMovimiento.vue').default,
     },
+    {
+        path: "/spa/archivo/archivero-hc",
+        name: "archivo.archiverohc",
+        component: require('./views/HCArchivero.vue').default,
+    },
 ];

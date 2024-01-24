@@ -68,6 +68,7 @@ class Consultorio extends ModelSIGH
                 'text'  => $item->Nombre,
                 'IdEspecialidad'  => $item->IdEspecialidad,
                 'TiempoPromedioAtencion'=>$item->TiempoPromedioAtencion,
+                'IdTipoServicio'    => $item->IdTipoServicio
             ];
         });
     } 

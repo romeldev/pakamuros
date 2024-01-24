@@ -28,6 +28,12 @@ export default {
             clave: "MovimientoHistoria",
         },
         {
+            icon: "mdi-account",
+            title: "Archivero",
+            to: { name: "archivo.archiverohc" },
+            clave: "MovimientoHistoria",
+        },
+        {
             icon: "img-pergamino",
             title: "Repositorio S/Cuenta",
             to: { name: "archivo.antiguas" },

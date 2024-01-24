@@ -313,7 +313,6 @@
   
   <script>
   import { mapActions } from "vuex";
-  import moment from 'moment';
   export default {
     data() {
       return {

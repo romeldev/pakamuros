@@ -189,7 +189,8 @@ class MovimientoHCController extends Controller
     }
 
     public function listEmpleadoFilter(Request $request){
-        return  Empleado::when($request->data, function($q, $value){
+        $data = trim($request->data);
+        return  Empleado::when($data, function($q, $value){
                         $q->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',Nombres) LIKE ?", ["%$value%"]);           
                 })->displaySelectHc();   
     }
