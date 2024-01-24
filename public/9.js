@@ -1,16 +1,16 @@
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[9],{
 
-/***/ "./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue":
-/*!**************************************************************************************************!*\
-  !*** ./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue ***!
-  \**************************************************************************************************/
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue":
+/*!*************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue ***!
+  \*************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _NotaSalidaFilters_vue_vue_type_template_id_251e6e70___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./NotaSalidaFilters.vue?vue&type=template&id=251e6e70& */ "./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue?vue&type=template&id=251e6e70&");
-/* harmony import */ var _NotaSalidaFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./NotaSalidaFilters.vue?vue&type=script&lang=js& */ "./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue?vue&type=script&lang=js&");
+/* harmony import */ var _SeleccionFilters_vue_vue_type_template_id_b513dec0___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./SeleccionFilters.vue?vue&type=template&id=b513dec0& */ "./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue?vue&type=template&id=b513dec0&");
+/* harmony import */ var _SeleccionFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./SeleccionFilters.vue?vue&type=script&lang=js& */ "./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
@@ -20,9 +20,9 @@ __webpack_require__.r(__webpack_exports__);
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _NotaSalidaFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _NotaSalidaFilters_vue_vue_type_template_id_251e6e70___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _NotaSalidaFilters_vue_vue_type_template_id_251e6e70___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _SeleccionFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _SeleccionFilters_vue_vue_type_template_id_b513dec0___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _SeleccionFilters_vue_vue_type_template_id_b513dec0___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
   null,
@@ -32,47 +32,47 @@ var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue"
+component.options.__file = "Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue?vue&type=script&lang=js&":
-/*!***************************************************************************************************************************!*\
-  !*** ./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue?vue&type=script&lang=js& ***!
-  \***************************************************************************************************************************/
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./NotaSalidaFilters.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SeleccionFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./SeleccionFilters.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SeleccionFilters_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
-/***/ "./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue?vue&type=template&id=251e6e70&":
-/*!*********************************************************************************************************************************!*\
-  !*** ./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue?vue&type=template&id=251e6e70& ***!
-  \*********************************************************************************************************************************/
+/***/ "./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue?vue&type=template&id=b513dec0&":
+/*!********************************************************************************************************************************!*\
+  !*** ./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue?vue&type=template&id=b513dec0& ***!
+  \********************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_template_id_251e6e70___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./NotaSalidaFilters.vue?vue&type=template&id=251e6e70& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue?vue&type=template&id=251e6e70&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_template_id_251e6e70___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_SeleccionFilters_vue_vue_type_template_id_b513dec0___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./SeleccionFilters.vue?vue&type=template&id=b513dec0& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue?vue&type=template&id=b513dec0&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_SeleccionFilters_vue_vue_type_template_id_b513dec0___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaSalidaFilters_vue_vue_type_template_id_251e6e70___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_SeleccionFilters_vue_vue_type_template_id_b513dec0___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue?vue&type=script&lang=js&":
-/*!***********************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue?vue&type=script&lang=js& ***!
-  \***********************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -107,7 +107,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     return {
       see_more: true,
       loading_submit: false,
-      meta: new Array(),
+      almacenes: new Array(),
       records: new Array(),
       periods: [{
         value: "month",
@@ -138,7 +138,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           case 0:
             _context.next = 2;
             return axios.get("/".concat(_this2.resource, "/filter")).then(function (response) {
-              _this2.meta = response.data;
+              _this2.almacenes = response.data.almacenes;
             });
           case 2:
           case "end":
@@ -191,10 +191,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue?vue&type=template&id=251e6e70&":
-/*!*********************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Farmacia/Resources/assets/js/components/reports/components/NotaSalidaFilters.vue?vue&type=template&id=251e6e70& ***!
-  \*********************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue?vue&type=template&id=b513dec0&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue?vue&type=template&id=b513dec0& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -210,12 +210,21 @@ var render = function render() {
   }, [_c("div", {
     staticClass: "col-md-12 col-lg-12 col-xl-12"
   }, [_c("div", {
-    staticClass: "row"
+    staticClass: "row justify-content-between"
   }, [_c("div", {
     staticClass: "col-lg-8 col-md-8 py-1"
   }, [_c("div", {
     staticClass: "form-group my-0"
-  }, [_vm._m(0), _vm._v(" "), !_vm.see_more ? [_c("a", {
+  }, [_c("v-chip", {
+    attrs: {
+      label: "",
+      outlined: ""
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v(" mdi-label ")]), _vm._v(" "), _vm._t("title")], 2), _vm._v(" "), _vm._m(0), _vm._v(" "), !_vm.see_more ? [_c("a", {
     staticClass: "control-label font-weight-bold text-info font-custom",
     on: {
       click: _vm.clickSeeMore
@@ -225,13 +234,33 @@ var render = function render() {
     on: {
       click: _vm.clickSeeMore
     }
-  }, [_c("strong", [_vm._v(" [- Ver menos]")])])]], 2)])]), _vm._v(" "), _vm.see_more ? _c("div", {
+  }, [_c("strong", [_vm._v(" [- Ver menos]")])])]], 2)]), _vm._v(" "), _c("div", {
+    staticClass: "col-2 py-1"
+  }, [_c("div", {
+    staticClass: "form-group my-0"
+  }, [_c("v-btn", {
+    attrs: {
+      small: "",
+      color: "primary"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.$emit("crudClicked", {
+          action: "create"
+        });
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v(" mdi-file-outline ")]), _vm._v("\n            AGREGAR\n          ")], 1)], 1)])]), _vm._v(" "), _vm.see_more ? _c("div", {
     staticClass: "row mt-2"
   }, [[_c("div", {
     staticClass: "col-md-4 col-lg-3"
   }, [_c("v-autocomplete", {
     attrs: {
-      items: _vm.meta.almacenes,
+      items: _vm.almacenes,
       label: "Farmacia",
       "hide-details": "",
       dense: "",
@@ -246,26 +275,6 @@ var render = function render() {
         _vm.$set(_vm.form, "almacen_id", $$v);
       },
       expression: "form.almacen_id"
-    }
-  })], 1)], _vm._v(" "), [_c("div", {
-    staticClass: "col-md-4 col-lg-3"
-  }, [_c("v-autocomplete", {
-    attrs: {
-      items: _vm.meta.conceptos,
-      label: "Concepto",
-      "hide-details": "",
-      dense: "",
-      outlined: "",
-      clearable: "",
-      "item-value": "idTipoConcepto",
-      "item-text": "Concepto"
-    },
-    model: {
-      value: _vm.form.concepto_id,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "concepto_id", $$v);
-      },
-      expression: "form.concepto_id"
     }
   })], 1)], _vm._v(" "), _c("div", {
     staticClass: "col-md-3 col-lg-2"
@@ -376,7 +385,8 @@ var render = function render() {
   }, [_c("v-btn", {
     attrs: {
       color: "primary",
-      loading: _vm.loading_submit
+      loading: _vm.loading_submit,
+      outlined: ""
     },
     on: {
       click: function click($event) {
@@ -428,7 +438,7 @@ var staticRenderFns = [function () {
     _c = _vm._self._c;
   return _c("label", {
     staticClass: "control-label font-custom"
-  }, [_c("strong", [_vm._v("Filtros de busqueda")])]);
+  }, [_c("strong", [_vm._v("Filtros de busqueda ")])]);
 }];
 render._withStripped = true;
 

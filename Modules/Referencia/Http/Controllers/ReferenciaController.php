@@ -102,4 +102,70 @@ class ReferenciaController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline("REFERENCIA.pdf");
     }
+
+
+    public function consultar(Request $request)
+    {
+        $api = "https://dservicios.minsa.gob.pe/mcs-sihce-refcon/refcon/integracion/v1.0/referencia/";
+
+        $method = 'GET';
+
+        if($request->TipoConsulta === 'consultaReferenciaPaciente' || $request->TipoConsulta === 'consultaReferencia'){
+            $method = 'POST';
+        }
+
+        $api = $api.$request->TipoConsulta;
+
+        // dd([
+        //     'api' => $api,
+        //     'establecimientoDestino' => $request->CodigoEstab,
+        //     'numerodocumento' => $request->NumeroDocumento,
+        //     'tipodocumento' => $request->IdTipoDocumento,
+        // ]);
+
+        $response = Http::withHeaders([
+            'username' => 'usr_00004210',
+            'Content-Type' => 'application/json',
+        ])
+        ->post($api, [
+            'establecimientoDestino' => $request->CodigoEstab,
+            'numerodocumento' => $request->NumeroDocumento,
+            'tipodocumento' => $request->IdTipoDocumento,
+        ]);
+
+        dd($response->ok(), $response->status(), $response->json());
+        
+
+
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+        CURLOPT_URL => $api,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING => '',
+        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_TIMEOUT => 0,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_POSTFIELDS =>'{
+            "establecimientoDestino": "'.$establecimientoDestino.'",
+            "numerodocumento": "'.$nroDocumento.'",
+            "tipodocumento": "'.$tipodocumento.'"
+        }',
+        CURLOPT_HTTPHEADER => array(
+            'username: usr_00006000',
+            'Content-Type: application/json'
+        ),
+        ));
+
+        $response = curl_exec($curl);
+
+        curl_close($curl);
+
+        $data['data'] = json_decode($response, true);
+
+
+        return response()->json($data);
+    }
 }

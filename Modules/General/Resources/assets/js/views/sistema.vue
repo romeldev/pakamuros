@@ -17,6 +17,7 @@
         </v-col>
         <v-col cols="12" sm="6">
             <Fua :data-form="form.Fua" @update="updateFua"/>
+            <Refcon :data-form="form.Refcon" @update="updateRefcon"/>
         </v-col>
         <v-col cols="12" sm="6">
             <Parametros />
@@ -32,6 +33,7 @@ import Logos from '../components/Sistema/Logos.vue'
 import Facturacion from '../components/Sistema/Facturacion.vue'
 import Parametros from '../components/Sistema/Parametros.vue'
 import Fua from '../components/Sistema/Fua.vue'
+import Refcon from '../components/Sistema/Refcon.vue'
 
 export default {
     components: {
@@ -42,17 +44,19 @@ export default {
         Facturacion,
         Parametros,
         Fua,
+        Refcon,
     },
 
     data() {
         return {
             form: new Form({
-                General: {},
+                Url: {},
                 Reniec: {},
                 Logos: {},
                 ConsultaSis: {},
                 Facturacion: {},
                 Fua: {},
+                Refcon: {},
             })
         }
     },
@@ -84,6 +88,10 @@ export default {
 
         updateFua(data) {
             this.form.Fua = data
+        },
+
+        updateRefcon(data) {
+            this.form.Refcon = data
         },
 
         async getData() {

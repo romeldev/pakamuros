@@ -112,6 +112,14 @@ class Sistema extends ModelSIGH {
         $this->updateValue('FUA.PASSWORD_ZIP', $request->PasswordZip);
     }
 
+    public function saveRefcon($request)
+    {
+        $this->updateValue('REFCON.IP_CLIENT', $request->IpClient);
+        $this->updateValue('REFCON.USERNAME', $request->Username);
+        $this->updateValue('REFCON.URL_INTEROP', $request->UrlInterop);
+        $this->updateValue('REFCON.URL_INTEGRA', $request->UrlIntegra);
+    }
+
     public function getLogosAttribute()
     {
         return (object)[
@@ -167,6 +175,16 @@ class Sistema extends ModelSIGH {
             'Usuario' => $this->getValue('FUA.USUARIO'),
             'Autorizacion' => $this->getValue('FUA.AUTORIZACION'),
             'PasswordZip' => $this->getValue('FUA.PASSWORD_ZIP'),
+        ];
+    }
+
+    public function getRefconAttribute()
+    {
+        return (object)[
+            'IpClient' => $this->getValue('REFCON.IP_CLIENT'),
+            'Username' => $this->getValue('REFCON.USERNAME'),
+            'UrlInterop' => $this->getValue('REFCON.URL_INTEROP'),
+            'UrlIntegra' => $this->getValue('REFCON.URL_INTEGRA'),
         ];
     }
 

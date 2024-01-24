@@ -12,6 +12,12 @@
 */
 
 Route::prefix('referencia')->group(function() {
+    
+    Route::get('common', 'CommonController@index');
+    
+    Route::get('consultar', 'ReferenciaController@consultar');
+
+
     Route::apiResource('/referencias', 'ReferenciaController@index');
 
     Route::get('/referencias/{id}/reporte', 'ReferenciaController@reporte');

@@ -3,51 +3,79 @@ namespace App\Http\Controllers;
 
 use App\Services\ConsultaSis;
 use App\Services\Reniec;
+use App\Services\ServicioRefon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\RecetaServ;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+
+use Modules\Refcon\Models\Colegio;
+use Modules\Refcon\Models\CondicionPaciente;
+use Modules\Refcon\Models\Especialidad;
+use Modules\Refcon\Models\MotivoReferencia;
+use Modules\Refcon\Models\Profesion;
+use Modules\Refcon\Models\TipoDocumento;
+use Modules\Refcon\Models\TipoTransporte;
+
 class TestController extends Controller
 {
     public function index(Request $request)
     {
+        // $servicioRefcon = new ServicioRefon();
 
-        $consultaRenic = Reniec::consulta($request->dni);
+        // Catálogo para Contrarreferencia - Interoperabilidad
+        // $result = $servicioRefcon->fetchInterop('get', 'contrarreferencia-interoperabilidad/v1.0/listadoCalificacion');
+        // $result = $servicioRefcon->fetchInterop('get', 'contrarreferencia-interoperabilidad/v1.0/listadoCondicionPaciente');
 
-        // dd($consultaRenic);
+        // Catálogo para Referencia - Interoperabilidad
+        // $result = $servicioRefcon->fetchInterop('get', 'referencia-interoperabilidad/v1.0/listadoCondicionPaciente');
+        // $result = $servicioRefcon->fetchInterop('get', 'referencia-interoperabilidad/v1.0/listadoMotivoReferencia');
 
-        dd([
-            'nombres' => $consultaRenic['data']['nombres'],
-            'sexo' => $consultaRenic['data']['sexo'],
-            'estado_civil' => $consultaRenic['data']['estado_civil'],
-        ]);
+        // Catálogo para Referencia y Contrareferencia - Interoperabilidad
+        // $result = $servicioRefcon->fetchInterop('get', 'refcon-interoperabilidad/v1.0/listadoCiex', ['idCiex'=> 'A000']);
+        // $result = $servicioRefcon->fetchInterop('get', 'refcon-interoperabilidad/v1.0/listadoColegio', ['idProfesion'=> '23']);
 
-        $recetaServ = RecetaServ::find(110117);
-
-        dd($recetaServ->diagnosticos->toArray());
-
-
-
-        $consultaSis = new ConsultaSis();
-        dd($consultaSis->consultaDocumento(1, '72918104'));
-        // dd($consultaSis->consultaContrato(160, '2', '72918104', null));
-        // dd($consultaSis->consultaContrato(160, 'E', '10468932', null));
-
-
+        // $result = $servicioRefcon->fetchInterop('get', 'refcon-interoperabilidad/v1.0/listadoEspecialidades');
+        // $result = $servicioRefcon->fetchInterop('get', 'refcon-interoperabilidad/v1.0/listadoProfesiones');
+        // $result = $servicioRefcon->fetchInterop('get', 'refcon-interoperabilidad/v1.0/listadoTipoDocumento');
+        // $result = $servicioRefcon->fetchInterop('get', 'refcon-interoperabilidad/v1.0/listadoTipoTransporte');
+        // $result = $servicioRefcon->fetchInterop('get', 'refcon-interoperabilidad/v1.0/listadoUbigeoDepartamento');
+        // $result = $servicioRefcon->fetchInterop('get', 'refcon-interoperabilidad/v1.0/listadoUbigeoProvincia', ['idDepartamento' => '06']);
+        // $result = $servicioRefcon->fetchInterop('get', 'refcon-interoperabilidad/v1.0/listadoUbigeoDistrito', ['idDepartamento' => '06', 'idProvincia' => '05']);
 
 
+        // $result = $servicioRefcon->fetchIntegra('get', 'refcon/integracion/v1.0/referencia/listadoEspecialidades');
+        // $result = $servicioRefcon->fetchIntegra('get', 'refcon/integracion/v1.0/referencia/listadoUps/04210');
+        // $result = $servicioRefcon->fetchIntegra('get', 'refcon/integracion/v1.0/referencia/estadoReferencia', ['idReferencia' => '1364226']);
 
-        // $condEstab = Paciente::calCondEstab('13394', null, null); // => R
-        // $condEstab = Paciente::calCondEstab('13394', null, '651436'); // => C
-        // $condEstab = Paciente::calCondEstab('13394', '2023-12-04 08:00', '624855'); // => N
+        // $result = $servicioRefcon->fetchIntegra('post', 'refcon/integracion/v1.0/referencia/consultaReferenciaPaciente', [
+        //     'establecimientoDestino' => "06214",
+        //     'numerodocumento' => "77037878",
+        //     'tipodocumento' => "1"
+        // ]);
 
-        // $condServ = Paciente::calCondServ('21899', '2023-01-28 08:27', '427161', '1359');   // => C
-        // $condServ = Paciente::calCondServ('21899', '2023-01-28 08:27', '415022', '1359');   // => R
-        // $condServ = Paciente::calCondServ('21899', '2023-01-13 08:01', '407955', '118');   // => N
-        // dd($condServ);
+        // $result = $servicioRefcon->fetchIntegra('post', 'refcon/integracion/v1.0/referencia/consultaReferencia', [
+        //     'establecimientoDestino' => "06214",
+        //     'numerodocumento' => "77037878",
+        //     'tipodocumento' => "1"
+        // ]);
 
-        // $this->homologarCondicionPaciente();
+        // dd($result);
+
+        // $this->migraCatalogoRef();
+    }
+
+    public function migraCatalogoRef()
+    {
+        TipoDocumento::sync();
+        Especialidad::sync();
+        MotivoReferencia::sync();
+        CondicionPaciente::sync();
+        TipoTransporte::sync();
+        Profesion::sync();
+        Colegio::sync();
+        dd('sync!');
     }
 
 
