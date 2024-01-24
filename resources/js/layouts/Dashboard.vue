@@ -96,7 +96,7 @@
                 </v-avatar>
             </v-btn>
 
-            <notifications></notifications>
+            <!-- <notifications></notifications> -->
             <v-btn @click="update" fab dark outlined title="Actualizar" small color="primary">
                 <v-icon>mdi-refresh</v-icon>
             </v-btn>
@@ -155,6 +155,8 @@
 <script>
 import passwordForm from "../components/DialogPassChange";
 import navegationDrawerLeft from "./NavegationDraweLeft.vue";
+import NavegationDrawerRight from "./NavegationDrawerRight.vue";
+import notifications from "./Notifications.vue";
 import { reportOptions } from '../config/reports';
 
 import { mapState } from 'vuex';
