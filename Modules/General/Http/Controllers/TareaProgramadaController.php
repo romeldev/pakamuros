@@ -11,7 +11,7 @@ use Modules\General\Models\TareaProgramada;
 
 class TareaProgramadaController extends Controller
 {
-    private $exclude = ['.', '..', 'TenantCommand.php'];
+    private $exclude = ['.', '..', 'AppCommand.php'];
     private $path = "App\Console\Commands\\";
 
     public function listsCommand()
