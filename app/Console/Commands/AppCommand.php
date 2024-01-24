@@ -40,15 +40,22 @@ class AppCommand extends Command
      */
     public function handle()
     {
+        $this->info(Carbon::now()->format('H:i') . ':00'. ' - Ejecutando tareas programadas');
         foreach (TareaProgramada::where('TiempoEjecucion', Carbon::now()->format('H:i') . ':00')->get() as $task) {
             try {
                 Artisan::call($task->Class);
 
                 $task->Output = Artisan::output();
                 $task->save();
+                $task->detalles()->create([
+                    'Output' => $task->Output
+                ]);
             } catch (\Exception $e) {
                 $task->Output = $e->getMessage();
                 $task->save();
+                $task->detalles()->create([
+                    'Output' => $task->Output
+                ]);
             }
         }
     }

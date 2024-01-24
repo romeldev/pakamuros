@@ -29,4 +29,11 @@ class CommonController extends Controller
         $data['categorias'] = DiagnosticoCategoria::displaySelect();
         return response()->json($data);
     }
+
+    private function getMetaTareaProgramadaForm(Request $request)
+    {
+        $meta['commands'] = array_values((new TareaProgramadaController())->listsCommand()->toArray());
+
+        return response()->json($meta);
+    }
 }

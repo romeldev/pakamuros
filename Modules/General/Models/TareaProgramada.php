@@ -14,4 +14,8 @@ class TareaProgramada extends ModelBase {
         'TiempoEjecucion',
         'Output'
     ];
+
+    public function detalles() {
+        return $this->hasMany(TareaProgramadaDetalle::class, 'IdTareaProgramada');
+    }
 }
