@@ -1,3 +1,3 @@
-FROM mcr.microsoft.com/windows/servercore:1803-amd64
+FROM mcr.microsoft.com/dotnet/samples:dotnetapp
 
 CMD [ "cmd" ]
