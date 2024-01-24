@@ -164,14 +164,25 @@ class CommonController extends Controller
 
     public function getMetaCita($request)
     {
-        $data['servicios'] = Servicio::whereHas('Programaciones', function ($query) use ($request) {
+        $prograCallback = function ($query) use ($request) {
             $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
                 ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
-        })
-            ->with(['Programaciones' => function ($query) use ($request) {
-                $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
-                    ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
-            }])
+        };
+
+        $data['especialidades'] = Especialidad::whereHas('programacionesMedicas', $prograCallback)
+        ->with(['Medicos'])
+        ->orderBy('Nombre', 'ASC')
+        ->get(['IdEspecialidad', 'Nombre'])
+        ->transform(function ($especialidad) {
+            return [
+                'value' => $especialidad->IdEspecialidad,
+                'text' => $especialidad->Nombre,
+                'IdMedicos' => $especialidad->Medicos->pluck('IdMedico')->unique()->toArray(),
+            ];
+        });
+
+        $data['servicios'] = Servicio::whereHas('Programaciones', $prograCallback)
+            ->with(['Programaciones' => $prograCallback])
             ->orderBy('Nombre', 'ASC')
             ->get(['IdServicio', 'IdEspecialidad', 'Nombre'])
             ->transform(function ($servicio) {
@@ -184,17 +195,14 @@ class CommonController extends Controller
                 ];
             });
 
-        $data['medicos'] = Medico::whereHas('programacionesMedicas', function ($query) use ($request) {
-            $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
-                ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
-        })->with(['Empleado', 'Servicios'])
+        $data['medicos'] = Medico::whereHas('programacionesMedicas', $prograCallback)
+            ->with(['Empleado', 'Servicios'])
             ->get()
             ->transform(function ($medico) {
                 return [
                     'IdMedico' => $medico->IdMedico,
                     'IdEmpleado' => $medico->IdEmpleado,
                     'ApellidosNombres' => $medico->Empleado->ApellidosNombres,
-                    // 'IdServicios' => $medico->servicios->pluck('IdServicio')->unique(),
                     'IdServicios' => $medico->servicios->pluck('IdServicio')->unique()->toArray(),
                 ];
             });
