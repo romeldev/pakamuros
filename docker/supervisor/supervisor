@@ -1,2 +1,3 @@
+* * * * * php /var/www/html/pakamuros/artisan websockets:serve
 * * * * * php /var/www/sgh/artisan schedule:run
 * * * * * php /var/www/sgh/artisan app:run
