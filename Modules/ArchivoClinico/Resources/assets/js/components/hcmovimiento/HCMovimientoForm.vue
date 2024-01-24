@@ -316,13 +316,13 @@
   export default {
     data() {
       return {
-        ApiFilter : {
+        ApiFilter : { // url de acuerdo al tipo de movimineto
           1 : '/archivoclinico/cita-asignada-list',
           2 : '/archivoclinico/hospitalizacion-list',
           3 : '/archivoclinico/hospitalizacion-list',
           9 : '/archivoclinico/devolucion-hc',
         },
-        noGenerico : {
+        noGenerico : { // tipos de motivo , para ocultar ciertos formularios
           1 : true,
           2 : true,
           3 : true,
@@ -427,7 +427,6 @@
             fetchCommon: "archivo/config/FETCH_TO_COMMON",
         }),
       async open({ action = "create", item = null}) {
-        //console.log('item+++::'+JSON.stringify(item));
         this.filtroFecha = this.noGenerico[this.form.IdMotivo] ? true : false // para ocultar ciertos formularios
         this.items = [];
         this.form.clear();
@@ -552,7 +551,6 @@
             const {data} = await this.form.submit('PUT', `${this.apiResource}/${this.form.IdMovimiento}`)
             if (data.message) {
               this.$toast("success", "Movimiento actualizado!");
-              //this.closeForm();
               this.$emit("submited", {
                 action: this.action,
                 item: this.form.data(),

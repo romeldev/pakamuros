@@ -94,7 +94,6 @@ class PuntoCargaController extends Controller
      */
     public function update(PuntoCargaRequest $request, PuntoCarga $puntoCarga)
     {   
-        ///dd($request->all());
         DB::connection('sigh')->beginTransaction();
         try {
             $puntoCarga->saveData($request);
@@ -116,7 +115,6 @@ class PuntoCargaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $puntoCarga->delete();
-            // return response()->json(['deleted' => $deleted]);
             DB::connection('sigh')->commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {

@@ -10,7 +10,6 @@
       <v-card-title>
         <v-icon left v-if="icon">{{ icon }}</v-icon>
         {{ title }}
-
         <v-spacer></v-spacer>
         <v-btn icon @click="close()">
           <v-icon>mdi-close</v-icon>
@@ -55,23 +54,22 @@
                   hide-details="auto"
                 ></v-checkbox>      
               </v-col>
-              <v-col class="d-flex mb-2 pt-0" cols="10" md="10">        
-                <v-select dense clearable outlined
-                    placeholder="Servicios"
-                    :items = "_servicios"
-                    v-model="form.IdServicio"
+              <v-col class="d-flex pt-0 mb-2" cols="10" md="10">        
+                <v-autocomplete dense clearable outlined
                     label="Servicios"
-                    hide-details="auto"
-                    :error="form.errors.has('IdServicio')"
+                    v-model="form.IdServicio"
+                    :items = "_servicios"
                     multiple
-                    filter
+                    chips
+                    deletable-chips
+                    hide-details="auto"
                     :disabled="form.check || action=='delete'"
-                ></v-select>
+                ></v-autocomplete>
               </v-col>
               <v-col class="d-flex" cols="10" md="2">
                 <v-btn small color="secondary" dark  
                   @click="addServicio()" 
-                  :disabled="_servicios.length == 0">
+                  :disabled="_servicios.length == 0 || action=='delete'">
                   +
                 </v-btn>      
               </v-col>
@@ -137,7 +135,7 @@ export default {
       dialog: false,
       saving: false,
       loading: false,
-      loadingForm: false,   
+      loadingForm: false,  
 
       empleados : [],
       archiveroServicios: [],
@@ -227,7 +225,6 @@ export default {
       this.action = null;
       this.item = null;
       this.dialog = false;
-      
     }, 
     
     limpiarPaginacion(){
@@ -251,24 +248,32 @@ export default {
     },
 
     async addServicio(){
-      const params = {
-        ...this.form,
+      try {
+        const params = {
+          ...this.form,
+        }
+        const { data } = await this.form.post(this.apiResource, {params});
+        if (this.form.check) {
+          data.forEach(element => {
+            this.archiveroServicios.push({"IdServicio":element.IdServicio})
+          });
+          await this.getData()
+        }else{
+          data.forEach(element => {
+            this.items.unshift(element);
+            this.archiveroServicios.push({"IdServicio":element.IdServicio})
+          });
+        }
+        this.limpiarRegistro();
+        this.$toast('success',`Se registro ${data.length} servicios!!`);
       }
-      const { data } = await this.form.post(this.apiResource, {params});
-      if (this.form.check) {
-        data.forEach(element => {
-          this.archiveroServicios.push({"IdServicio":element.IdServicio})
-        });
-        await this.getData()
-      }else{
-        data.forEach(element => {
-          this.items.unshift(element);
-          this.archiveroServicios.push({"IdServicio":element.IdServicio})
-        });
+      catch (error) {
+        if (error.response && error.response.status != 422) {
+          this.$toast("error", error.message);
+        }
       }
-      this.limpiarRegistro();
-      this.$toast('success',`Se registro ${data.length} servicios!!`);
     },
+
     async deleteServicio(IdArchivero, IdServicio){
       this.form.deleteArchivero       = false // importante sino va a borrar todos los registros del archivero
       this.form.IdArchivero           = IdArchivero
@@ -380,5 +385,5 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
 </style>

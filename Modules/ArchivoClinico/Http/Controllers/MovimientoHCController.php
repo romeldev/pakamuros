@@ -68,7 +68,7 @@ class MovimientoHCController extends Controller
                                         }else $q->whereDate('FechaMovimiento', '<=', $request->hasta);
                                         
                                     })
-                                    ->orderByDesc('IdMovimiento')->paginate();
+                                    ->orderByDesc('IdMovimiento')->paginate($request->itemsPerPage);
 
        return MovimientoHCResource::collection($data);
     }
@@ -83,7 +83,6 @@ class MovimientoHCController extends Controller
         $data = Cita::with(['atencion:IdAtencion,IdFormaPago,idFuenteFinanciamiento',
                                     'servicio:IdServicio,Nombre',
                                     'paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,NroHistoriaClinica',
-                                    //'cita:IdCita,Fecha,HoraSolicitud,FechaSolicitud',
                                     'ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino,FechaMovimiento',
                                     'ultimoMovimiento.destino:IdServicio,Nombre',
                                     'atencion.formaPago:IdTipoFinanciamiento,Descripcion,GeneraPago'])
@@ -122,11 +121,7 @@ class MovimientoHCController extends Controller
                                     },'facturacionCuentaAtencion.estadosCuenta'])
                                     ->orderBy('Fecha')
                                     ->orderBy('HoraInicio')
-                                    ->get();
-                                    /*$data = $data->filter(function ($citaAsignada) {
-                                        return $citaAsignada->cita !== null;
-                                    });*/
-        //dd($data);                           
+                                    ->get();                          
         return CitaResource::collection($data);
     }
 
@@ -253,7 +248,6 @@ class MovimientoHCController extends Controller
                                     ->get();
         
         return DevolucionHCResource::collection($data);
-        //return response()->json($data);
     }
 
     public function movimientoGenerico(Request $request){

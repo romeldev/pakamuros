@@ -22,7 +22,6 @@ class ArchiveroHCController extends Controller
     public function index(Request $request)
     {   
         $data = ArchiveroServicio::with(['empleado:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres,DNI'])
-                                   // ->groupBy('IdEmpleado')
                                    ->when($request->DNI, function($q, $value){
                                         $q->whereHas('empleado',function($q) use ($value){
                                             $q->where('DNI','LIKE',"%$value%");
@@ -42,9 +41,10 @@ class ArchiveroHCController extends Controller
                                         $q->whereHas('empleado',function($q) use ($value){
                                             $q->where('Nombres','LIKE',"%$value%");
                                         });
-                                    }) 
-                                    ->get()
-                                    ->unique('IdEmpleado');
+                                    })
+                                    ->select('IdEmpleado')
+                                    ->groupBy('IdEmpleado')
+                                    ->paginate($request->itemsPerPage);
         return ArchiveroHcResource::collection($data);
     }
 
@@ -88,7 +88,6 @@ class ArchiveroHCController extends Controller
      */
     public function store(Request $request)
     {   
-        //dd($request->all());
         $this->validate($request,[
             'IdEmpleado' => 'required',
             'IdServicio' => $request->check  ? 'nullable' : 'required'
@@ -114,7 +113,7 @@ class ArchiveroHCController extends Controller
                 }
             }
             DB::connection('sigh')->commit();
-            return  response()->json($result); //new ArchiveroHcResource($data);
+            return  response()->json($result);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e, 500);
@@ -123,18 +122,17 @@ class ArchiveroHCController extends Controller
 
     public function insertAllServices(Request $request){
         $result = array();
-        $servicios = Consultorio::where('idEstado',1)
+        $servicios = Consultorio::where('idEstado',1) // traigo los servicios de acuerdo al servicio seleccionado
                                     ->when($request->IdTipoServicio, function($q, $value){
                                         $q->where('IdTipoServicio',$value);
                                     })
                                     ->select('IdServicio','Nombre')->get();
+
         $idsServicios = $servicios->pluck('IdServicio')->toArray();
-        //dd($idsServicios);
-        $serviciosAsignados = ArchiveroServicio::where('IdEmpleado',$request->IdEmpleado)
+        $serviciosAsignados = ArchiveroServicio::where('IdEmpleado',$request->IdEmpleado) // busco si tiene servicios ya asignados
                                                 ->whereIn('IdServicio',$idsServicios)->get();
-        //dd($serviciosAsignados);
         foreach ($servicios as $servicio) {
-            if (!$serviciosAsignados->contains('IdServicio', $servicio->IdServicio)) {
+            if (!$serviciosAsignados->contains('IdServicio', $servicio->IdServicio)) { // si no está en los servicios asignados los registro
                 $data = ArchiveroServicio::create([
                     'IdEmpleado'    => $request->IdEmpleado,
                     'IdServicio'    => $servicio->IdServicio

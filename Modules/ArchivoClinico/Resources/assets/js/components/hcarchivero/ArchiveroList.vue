@@ -137,8 +137,8 @@ export default {
           params,
         });
         this.items = data.data;
-        //this.totalItems = data.meta.total;        
-        //this.pageCount = data.meta.last_page;
+        this.totalItems = data.meta.total;        
+        this.pageCount = data.meta.last_page;
         
       } catch (error) {
         this.$toast("error", error.message);
@@ -152,7 +152,7 @@ export default {
                 this.items.splice(index, 1, item)                                
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdEmpleado==item.IdEmpleado)
-                if (index>0) {
+                if (index>=0) {
                     this.items.splice(index, 1)
                 }
                 
