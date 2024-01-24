@@ -187,10 +187,8 @@ export default {
       fechaActual = this.$moment(fechaActual, 'YYYY-MM-DD');
       let fechaEvento = this.$moment(this.dates[0], 'YYYY-MM-DD');
 
-      if (fechaEvento.isSameOrAfter(fechaActual)) {
-        //this.form.Fecha=this.dates[0];
+      if (fechaEvento.isSameOrAfter(fechaActual)) {       
         this.form.Fechas = this.dates;
-        //this.form.Fecha=this.dates;
         this.form.HoraFinProgramacion = this.form.HoraFin;
         this.form.IdTipoProgramacion = 1;
         switch (this.form.IdUps) {
@@ -198,6 +196,10 @@ export default {
           case 21: this.form.IdTipoServicio = 2; break;
           case 22: this.form.IdTipoServicio = 3; break;
         }
+
+        // const esmultipo=this.ValidaMultipoHora();
+        // console.log('multiplo',esmultipo);
+        // return;
 
         try {
           this.saving = true;
@@ -278,12 +280,26 @@ export default {
       }
     },
     AsignaTiempoPromedio() {
-      const consultorioSeleccionado = this.servicios.find((consultorio) => consultorio.IdServicio = this.form.IdServicio);
+      // const consultorioSeleccionado = this.servicios.find((consultorio) => consultorio.IdServicio == this.form.IdServicio);
+      const consultorioSeleccionado = this.meta.consultorioOptions.find((consultorio) => consultorio.value == this.form.IdServicio);
       if (consultorioSeleccionado) {
         this.form.TiempoPromedioAtencion = consultorioSeleccionado.TiempoPromedioAtencion;
       } else {
         this.form.TiempoPromedioAtencion = null;
       }
+    },
+
+    ValidaMultipoHora(){
+        // Parsear las cadenas de hora a objetos de fecha
+        const fechaInicio = new Date(`01/01/2000 ${this.form.HoraInicio}`);
+        const fechaFin = new Date(`01/01/2000 ${this.form.HoraFin}`);
+
+        // Obtener la diferencia en minutos
+        const minutosDiferencia = Math.abs((fechaFin - fechaInicio) / (60 * 1000));
+        console.log('rest fechas',Math.abs((fechaFin - fechaInicio)));
+         console.log('diferencia',minutosDiferencia);
+        // Verificar si la diferencia es un múltiplo de 60
+        return minutosDiferencia % 60 === 0;
     },
 
     closeForm() {
@@ -337,7 +353,7 @@ export default {
         const { data } = await this.form.get(this.apiServicios, {
           params,
         });
-        this.servicios = data.data;
+        this.servicios = data.data;      
 
       } catch (error) {
         this.$toast("error", error.message);
