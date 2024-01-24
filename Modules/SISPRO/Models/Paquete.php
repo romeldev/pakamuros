@@ -502,8 +502,6 @@ class Paquete extends ModelSISPRO {
 
                 $data = $response['Body']['consultarPaqueteResponse']?? null;
 
-                dd($response);
-
                 $this->guardarRespuestaConsulta($data);
 
                 $res = [
@@ -560,8 +558,7 @@ class Paquete extends ModelSISPRO {
         $this->save();
         // 5-Aplicación de Regla de Validación: en este paso finaliza el proceso
 
-
-        $this->actualizaEstadoFuasObservados();
+        // $this->actualizaEstadoFuasObservados();
     }
 
 
