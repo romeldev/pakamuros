@@ -21,19 +21,68 @@ class ServicioRefon
 		$this->urlInterop = param('REFCON.URL_INTEROP');
 	}
 
+	public function http($method, $url, $params=[])
+	{
+		return Http::withHeaders([
+			'ipclient' => $this->ipClient,
+			'username' => $this->username,
+			'Content-Type' => 'application/json',
+		])->{$method}($url, $params);
+	}
+
+	public function getError($context, $codigo)
+	{
+		$error = null;
+		if($context=='interop'){
+			$error = collect(static::errorsInterop())->where('Codigo', $codigo)->first();
+		}else if($context=='integra'){
+			$error = collect(static::errorsIntegra())->where('Codigo', $codigo)->first();
+		}
+
+		return $error? $error['Descripcion'] : 'Error '.$codigo.' desconocido.';
+	}
+
+
+	public function fetchUpsByEstab($IdEstab)
+	{
+		$api = $this->urlIntegra.'/refcon/integracion/v1.0/referencia/listadoUps/'.$IdEstab;
+		$res = $this->http('get', $api);
+
+		if($res->status()==200){
+			$data = $res->json();
+			$codigo = $data['codigo_respuesta'];
+			return [
+				'success' => true,
+				'code' => $codigo,
+				'message' => $this->getError('interop', $codigo),
+				'data' => $data['codigos_servicios_ups'],
+			];
+		}else{
+			return [
+				'success' => false,
+				'code' => $codigo,
+				'message' => 'Error ['.$res->status().']: \n'.$res->body(),
+			];
+		}
+	}
+
 	public function fetch($method, $url, $params=[], $type='interop')
     {
 		try {
-			$res = Http::withHeaders([
+			$headers = [
 				'ipclient' => $this->ipClient,
 				'username' => $this->username,
 				'Content-Type' => 'application/json',
-			])
-			->{$method}($url, $params);
+			];
+			
+			$res = Http::withHeaders($headers)->{$method}($url, $params);
 
 			if($res->status()===200){
 				$data = $res->json();
-				$codigo = $data['codigo'];
+
+				$codigo = null;
+				if($type=='interop') $codigo = $data['codigo'];
+				if($type=='integra') $codigo = $data['codigo_respuesta'];
 
 				if($type==='interop') $error = collect(static::errorsInterop())->where('Codigo', $codigo)->first();
 				if($type==='integra') $error = collect(static::errorsIntegra())->where('Codigo', $codigo)->first();

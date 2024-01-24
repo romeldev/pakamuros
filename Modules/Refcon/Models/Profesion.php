@@ -29,7 +29,6 @@ class Profesion extends ModelBase {
             return [
                 'value' => $item->IdProfesion,
                 'text'  => $item->Descripcion,
-                'IdColegio'  => $item->IdColegio,
             ];
         });
     }
@@ -47,6 +46,11 @@ class Profesion extends ModelBase {
                 );
             }
         }
+    }
+
+    public function colegio()
+    {
+        return $this->belongsTo(Colegio::class, 'IdColegio', 'IdColegio')->withDefault();
     }
 }
 

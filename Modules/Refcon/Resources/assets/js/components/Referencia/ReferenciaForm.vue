@@ -36,10 +36,10 @@
 
             </v-card-title>
 
-            <v-card-text class="pt-3">
+            <v-card-text class="pa-0">
                 <v-tabs-items v-model="tab">
                     <v-tab-item value="tab-general">
-                        <General :meta="meta" :form="form" />
+                        <General :meta="meta" :form="form" class="ma-2"/>
                     </v-tab-item>
                     <v-tab-item value="tab-anamnesis">
                         anamenesis....
@@ -79,6 +79,8 @@
 
 <script>
 import General from './General.vue'
+
+import { mapState } from 'vuex'
 export default {
     components: {
         General
@@ -94,6 +96,32 @@ export default {
             loading: false,
 
             form: new Form({
+                Paciente: {
+                    IdPaciente: '1',
+                    IdTipoDocumento: '1',
+                    NroDocumento: null,
+                    NroHistoria: null,
+                    ApellidoMaterno: null,
+                    ApellidoPaterno: null,
+                    Nombres: null,
+                    IdSexo: null,
+                    FechaNacimiento: null,
+                    NroHis: null,
+                    Direccion: null,
+                    IdDistritoActual: null,
+                    IdDistritoReniec: null,
+                    Celular: null,
+
+                    IdSiaSis: null,
+                    IdAseguradora: null,
+                    IdTipoSeguro: null,
+                    NroSeguro: null,
+                    FechaVencimiento: null,
+
+                    DescDistritoActual: null,
+                    DescDistritoReniec: null,
+                },
+
                 CodEspecialidad: null,
                 Condicion: null,
                 FechaReferencia: null,
@@ -114,6 +142,50 @@ export default {
                 MotivoReferencia: null,
 
                 DescCarteraServicio: null,
+
+                // propios
+                IdEstabOrigen: null,
+                DescEstabOrigen: null,
+                IdServicioOrigen: null,
+                DescEstabOrigen: null,
+
+                IdEstabDestino: null,
+                DescEstabDestino: null,
+                IdServicioDestino: null,
+                DescServicioDestino: null,
+
+                IdEspecialidad: null,
+                IdMotivoReferencia: null,
+                IdCondicionPaciente: null,
+                IdTipoTransporte: [],
+
+                
+
+                ResponsableReferencia: {
+                    IdTipoDocumento: '1',
+                    NroDocumento: null,
+                    ApellidosNombres: null,
+                    IdProfesion: null,
+                    IdColegio: null,
+                    DescColegio: null,
+                },
+                ResponsableEstab: {
+                    IdTipoDocumento: '1',
+                    NroDocumento: null,
+                    ApellidosNombres: null,
+                    IdProfesion: null,
+                    IdColegio: null,
+                    DescColegio: null,
+                },
+                ResponsableAcompania: {
+                    IdTipoDocumento: '1',
+                    NroDocumento: null,
+                    ApellidosNombres: null,
+                    IdProfesion: null,
+                    IdColegio: null,
+                    DescColegio: null,
+                },
+            
             }),
 
             action: null,
@@ -125,6 +197,9 @@ export default {
                 condicionesPaciente: [],
                 tiposTransporte: [],
                 profesiones: [],
+                tiposSexo: [],
+                aseguradoras: [],
+                tiposSeguro: [],
             },
             loadingMeta: false,
             loadedMeta: false,
@@ -141,6 +216,16 @@ export default {
         }
     },
 
+    mounted() {
+        console.log('CodigoEstablecimiento', this.CodigoEstablecimiento)
+    },
+
+    computed: {
+        ...mapState({
+            CodigoEstablecimiento: state => state.system.config.CodigoEstablecimiento,
+        })
+    },
+
     methods: {
         
         async open({action, item=null}) {
@@ -148,6 +233,10 @@ export default {
             this.action = action
 
             if(!this.loadedMeta) await this.getMeta()
+
+            if(action==='create'){
+                this.form.IdEstabOrigen = this.CodigoEstablecimiento
+            }
         },
 
         close() {
