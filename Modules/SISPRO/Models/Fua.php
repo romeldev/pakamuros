@@ -189,6 +189,12 @@ class Fua extends ModelSISPRO {
         return $this->hasMany(FuaAtencion::class, 'IdFua', 'IdFua');
     }
 
+    public function fuaObservaciones()
+    {
+        return $this->hasMany(FuaObservacion::class, 'IdFua', 'IdFua');
+    }
+
+
     public function modalidadAtencion()
     {
         return $this->belongsTo(ModalidadAtencion::class, 'IdModalidadAtencion', 'IdModalidadAtencion')->withDefault();
@@ -358,8 +364,8 @@ class Fua extends ModelSISPRO {
             $this->FuaDisa = $fuaGenerator->Disa;
             $this->Lote = $fuaGenerator->Lote;
             $this->Correlativo = $fuaGenerator->Numero;
-            $this->IdEstado = EstadoFua::CERRADO;
         }
+        $this->IdEstado = $request->IdEstado;
 
         $fechaAtencion = Carbon::create($request->FechaAtencion);
         $this->Anio = $fechaAtencion->year;
@@ -466,7 +472,7 @@ class Fua extends ModelSISPRO {
             $this->DestinoRefNumero = null;
         }
 
-        $this->Observaciones = $request->Observaciones;
+        // $this->Observaciones = $request->Observaciones;
 
         $this->save();
 
@@ -533,7 +539,7 @@ class Fua extends ModelSISPRO {
         $this->FuaResponsable->Colegiatura = $data['Colegiatura'];
         $this->FuaResponsable->Rne = $data['Rne'];
         $this->FuaResponsable->save();
-        // dd('FuaResponsable', $this->FuaResponsable->toArray());
+        // dd('FuaResponsable', $this->FuaResponsable->load('Empleado')->toArray());
         return $this->FuaResponsable;
     }
 

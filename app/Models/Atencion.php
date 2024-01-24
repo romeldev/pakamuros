@@ -9,6 +9,7 @@ use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Maestra\OrigenAtencion;
 use Illuminate\Database\Eloquent\Model;
+use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\Hospitalizacion\Entities\AtencionEstanciaHospitalaria;
 
@@ -160,5 +161,9 @@ class Atencion extends Model
     public function servicioIngreso() //all
     {
         return $this->belongsTo(Servicio::class, 'IdServicioIngreso', 'IdServicio');
+    }
+
+    public function ultimoMovimiento(){ //all
+        return $this->hasOne(MovimientoHistoria::class, 'IdPaciente', 'IdPaciente')->latest('IdMovimiento');
     }
 }

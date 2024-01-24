@@ -75,17 +75,23 @@
                                                             <v-card>
                                                                 <v-card-text>
                                                                     <div class="row">
-                                                                        <div class="col-sm-12 col-md-2">
-                                                                            <v-text-field dense hide-details
+                                                                        <div class="col-sm-12 col-md-3">
+                                                                            <OrdenSrvField v-model="form.orden_id"
+                                                                                :puntoCarga="[2, 3]"
+                                                                                @keydown:enter="getOrdenMed(form.orden_id)"
+                                                                                @handleItem="handleOrden">
+                                                                            </OrdenSrvField>
+                                                                            <!-- <v-text-field dense hide-details
                                                                                 label="N°Orden Med" v-model="form.orden_id"
                                                                                 @click:append="
                                                                                     getOrdenMed(form.orden_id)
                                                                                     "
                                                                                 @keyup.enter="getOrdenMed(form.orden_id)"
                                                                                 append-icon="mdi-magnify" clearable
-                                                                                clear-icon="mdi-close-circle"></v-text-field>
+                                                                                clear-icon="mdi-close-circle">
+                                                                            </v-text-field> -->
                                                                         </div>
-                                                                        <div class="col-sm-12 col-md-10">
+                                                                        <div class="col-sm-12 col-md-9">
                                                                             <SearchPacienteAndCuenta
                                                                                 :error="form.errors.has('atencion_id')"
                                                                                 :errorMessages="form.errors.get('atencion_id')
@@ -525,71 +531,32 @@ export default {
                 boleta: null,
             };
         },
-        getTipoServicios() {
-            axios
-                .post(`/api/procedencias/listar-select`)
-                .then(({ data }) => {
-                    if (data.message == "OK") {
-                        this.procedencias = data.procedencias;
-                    } else {
-                        this.swalMessage(data.message);
-                    }
-                })
-                .catch((error) => {
-                    if (error.response) {
-                        if (error.response.status === 401) {
-                        }
-                    } else if (error.request) {
-                        // console.log(error.request);
-                    } else {
-                        // console.log("Error", error.message);
-                    }
-                    // console.log(error.config);
-                });
+        async getTipoServicios() {
+            try {
+                let { data } = await axios.post(`/api/procedencias/listar-select`);
+                if (data.message != "OK") return this.swalMessage(data.message);
+                this.procedencias = data.procedencias;
+            } catch (error) {
+                this.$toast2('error', error)
+            }
         },
-        getProcedencias() {
-            axios
-                .post(`/api/tipos_servicios/listar-select`)
-                .then(({ data }) => {
-                    if (data.message == "OK") {
-                        this.procedencias = data.procedencias;
-                    } else {
-                        this.swalMessage(data.message);
-                    }
-                })
-                .catch((error) => {
-                    if (error.response) {
-                        if (error.response.status === 401) {
-                        }
-                    } else if (error.request) {
-                        // console.log(error.request);
-                    } else {
-                        // console.log("Error", error.message);
-                    }
-                    // console.log(error.config);
-                });
+        async getProcedencias() {
+            try {
+                let { data } = await axios.post(`/api/tipos_servicios/listar-select`);
+                if (data.message != "OK") return this.swalMessage(data.message);
+                this.procedencias = data.procedencias;
+            } catch (error) {
+                this.$toast2('error', error)
+            }
         },
-        getFuentesFinanciamiento() {
-            axios
-                .post(`/api/fuentes-financiamiento/listar-select`)
-                .then(({ data }) => {
-                    if (data.message == "OK") {
-                        this.fuentesFinanciamiento = data.fuentesFinanciamiento;
-                    } else {
-                        this.swalMessage(data.message);
-                    }
-                })
-                .catch((error) => {
-                    if (error.response) {
-                        if (error.response.status === 401) {
-                        }
-                    } else if (error.request) {
-                        // console.log(error.request);
-                    } else {
-                        // console.log("Error", error.message);
-                    }
-                    // console.log(error.config);
-                });
+        async getFuentesFinanciamiento() {
+            try {
+                let { data } = await axios.post(`/api/fuentes-financiamiento/listar-select`);
+                if (data.message != "OK") return this.swalMessage(data.message);
+                this.fuentesFinanciamiento = data.fuentesFinanciamiento;
+            } catch (error) {
+                this.$toast2('error', error)
+            }
         },
         siguiente() {
             if (this.step != 2) {
@@ -604,60 +571,34 @@ export default {
                 this.save();
             }
         },
-        buscarOrdenesPrevias(automatic) {
-            if (automatic == true) {
-                axios
-                    .post(`/api/laboratorio/orden/buscar-previas`, {
-                        paciente: this.paciente,
-                    })
-                    .then(({ data }) => {
-                        if (data.message == "OK") {
-                            this.ordenesPrevias = data.resultado;
-                            if (this.ordenesPrevias.length > 0) {
-                                this.dialogoBusquedaOrdenesPrevias = true;
-                            }
-                        }
-                    })
-                    .catch((error) => {
-                        if (error.response) {
-                            if (error.response.status === 401) {
-                            }
-                        } else if (error.request) {
-                            // console.log(error.request);
-                        } else {
-                            // console.log("Error", error.message);
-                        }
-                        // console.log(error.config);
-                    });
+        async buscarOrdenesPrevias(automatic) {
+            if (!automatic) return;
+            try {
+                let { data } = await axios.post(`/api/laboratorio/orden/buscar-previas`, { paciente: this.paciente });
+                if (data.message != "OK") return;
+                this.ordenesPrevias = data.resultado;
+                this.dialogoBusquedaOrdenesPrevias = this.ordenesPrevias.length > 0;
+            } catch (error) {
+                this.$toast2('error', error)
             }
         },
-        searchComprobante() {
+        async searchComprobante() {
             this.loading_btn = true;
-            axios
-                .get(
-                    `/laboratorio/buscar/caja-comprobante?serie=${this.boleta.serie}&nro_doc=${this.boleta.nro_doc}`
-                )
-                .then(({ data }) => {
-                    console.log(data);
-                    if (data.comprobante.length > 0) {
-                        this.cargarComprobante(data.comprobante[0]);
-                    } else {
-                        Toast.fire({
-                            icon: "warning",
-                            title:
-                                "No se encontraron exámenes asociados a esta comprobante de pago",
-                        });
-                    }
-                })
-                .catch((error) => {
-                    Toast.fire({
-                        icon: "error",
-                        title: error.response.data.message,
-                    });
-                })
-                .finally(() => {
-                    this.loading_btn = false;
-                });
+            try {
+                let { data } = await axios.get(`/laboratorio/buscar/caja-comprobante?serie=${this.boleta.serie}&nro_doc=${this.boleta.nro_doc}`);
+                if (data.comprobante.length > 0) {
+                    this.cargarComprobante(data.comprobante[0]);
+                } else {
+                    Toast.fire({ icon: "warning", title: "No se encontraron exámenes asociados a esta comprobante de pago" });
+                }
+            } catch (error) {
+                this.$toast2('error', error)
+            } finally {
+                this.loading_btn = false;
+            }
+        },
+        async handleOrden(data) {
+            await this.getOrdenMed(data.IdReceta);
         },
         async getOrdenMed(ordenId) {
             try {
@@ -706,8 +647,7 @@ export default {
             this.form.TipoReferencia = "N° Boleta";
             this.form.CodigoReferencia = data.serie + "-" + data.nro_doc;
         },
-
-        save() {
+        async save() {
             //examenes
             let examenes = this.$store.getters.GET_EXAMENES_ORDEN;
             this.form.examenes = examenes;
@@ -715,47 +655,25 @@ export default {
             let id = this.$store.getters.GET_USER_ID;
             this.form.IdEmpleado = id;
             this.loading = true;
-            this.form
-                .post(`/api/laboratorio/orden/store`)
-                .then(({ data }) => {
-                    if (data.status == "200") {
-                        Toast.fire({
-                            icon: "success",
-                            title: data.message,
-                        });
-                        this.closeDialog();
-                        //this.$router.push({ name: "laboratorio.orden.index" });
-                    } else {
-                        if (data.status == "500") {
-                            this.swalMessage(data.message);
-                        } else {
-                            this.swalMessage(data.message);
-                        }
-                    }
-                })
-                .catch((error) => {
-                    if (error.response.status == 422) {
-                        Toast.fire({
-                            icon: "error",
-                            title: "Los datos ingresados no son validos",
-                        });
-                        //this.errors = error.response.data.errors;
-                        this.step = 1;
-                        if (this.errors.examenes) {
-                            this.swalMessage("No se seleccionado ningún examen");
-                        }
-                    } else {
-                        Toast.fire({
-                            icon: "error",
-                            title: error.response.data.message,
-                        });
-                        //this.limpiarFormulario();
-                    }
-                    // console.log(error.config);
-                })
-                .finally(() => {
-                    this.loading = false;
-                });
+            try {
+                let { data } = await this.form.post(`/api/laboratorio/orden/store`);
+                if (data.status != 200) {
+                    this.swalMessage(data.message);
+                } else {
+                    Toast.fire({ icon: "success", title: data.message, });
+                    this.closeDialog();
+                }
+            } catch (error) {
+                if (error.response?.status == 422) {
+                    Toast.fire({ icon: "error", title: "Los datos ingresados no son validos" });
+                    this.step = 1;
+                    if (this.errors.examenes) { this.swalMessage("No se seleccionado ningún examen") }
+                } else {
+                    Toast.fire({ icon: "error", title: error.response.data.message });
+                }
+            } finally {
+                this.loading = false;
+            }
         },
         swalMessage(message, title = "Advertencia!", icon = "warning") {
             Swal.fire({

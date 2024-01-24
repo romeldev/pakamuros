@@ -269,7 +269,7 @@ class FarmMovimiento extends ModelSIGH
 
         /**  Receta automatica debb-03/04/2012 */
         if ($request->IdReceta > 0) {
-            RecetaFarm::updateRecetaYDetalle($request->IdReceta, 0);
+            RecetaFarm::revertirDespachoRecetaYDetalle($request->IdReceta, 0);
         }
 
         return $mov;

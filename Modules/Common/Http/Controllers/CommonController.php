@@ -190,26 +190,26 @@ class CommonController extends Controller
     private function getMetaUpsForm($request){
         $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
         $meta['upsOptions']=Ups::displaySelect();
-        
+
 
 
         return response()->json($meta);
     }
 
-    private function getMetaServicioForm($request){    
-        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();    
-        $meta['upsDepartamentoOptions']=UpsDepartamentoHospital::displaySelect();        
+    private function getMetaServicioForm($request){
+        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
+        $meta['upsDepartamentoOptions']=UpsDepartamentoHospital::displaySelect();
         $meta['servicioCatalogoOptions']=ServicioCatalogo::displaySelect();
         $meta['tipoServicioOptions']=TipoServicio::displaySelect();
         $meta['servicioMedicoOptions']=[['value'=>0,'text'=>'No Medico'],['value'=>1,'text'=>'Medico'] ];
         $meta['catalogoServicioOptions']=CatalogoServicio::displaySelect();
 
         return response()->json($meta);
-    }  
-  
-    private function getMetaFiltroServicioForm($request){            
+    }
+
+    private function getMetaFiltroServicioForm($request){
         $meta['tipoServicioOptions']=TipoServicio::displaySelect();
-        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect(); 
+        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
         $meta['servicioCatalogoOptions']=ServicioCatalogo::displaySelect();
         return response()->json($meta);
     }
@@ -756,5 +756,41 @@ class CommonController extends Controller
         });
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
         return RecetaFarmGlobResource::collection($meta);
+    }
+
+    private function getRecetaSrv(Request $request)
+    {
+        $query = \App\SIGH\Models\Common\RecetaServ::with([
+            'Estado',
+            'PuntoCarga',
+            'Servicio',
+            'Detalles.Item',
+            'Atencion' => function ($query) {
+                $query->with([
+                    'paciente',
+                    'tipoFinanciamiento',
+                    'fuenteFinanciamiento',
+                ]);
+            },
+        ])->orderBy('FechaReceta', 'desc');
+        isset($request->IdReceta) && $query->where('idReceta', $request->IdReceta);
+        isset($request->IdEstado) && $query->where('idEstado', $request->IdEstado);
+        isset($request->IdCuenta) && $query->where('idCuentaAtencion', $request->IdCuenta);
+        isset($request->IdPuntoCarga) && $query->where('IdPuntoCarga','!=', 5);
+        isset($request->PuntosCarga) && $query->whereIn('IdPuntoCarga',$request->PuntosCarga);
+        isset($request->IdMedico) && $query->where('idMedicoReceta', $request->IdMedico);
+        isset($request->FechaInicio) && $query->whereDate('FechaReceta', '>=', $request->FechaInicio);
+        isset($request->FechaFin) && $query->whereDate('FechaReceta', '<=', $request->FechaFin);
+        $request->Vigente === 'true' && $query->whereDate('fechaVigencia', '>=', now()->format('Y-m-d'));
+        isset($request->IdFTipoF) && $query->whereHas('Atencion', function ($q) use ($request) {
+            $q->where('IdFormaPago', $request->IdFTipoF);
+        });
+        isset($request->hc) && $query->whereHas('Atencion', function ($q) use ($request) {
+            $q->whereHas('paciente', function ($q) use ($request) {
+                $q->where('NroHistoriaClinica', $request->hc);
+            });
+        });
+        $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
+        return \Modules\Common\Http\Resources\RecetaSrvGlobResource::collection($meta);
     }
 }

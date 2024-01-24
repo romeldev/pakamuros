@@ -13,8 +13,8 @@
 </template>
 
 <script>
-import ResourceList from '../components/hcmovimiento/HCMoviminetoList.vue'
-import ResourceForm from "../components/hcmovimiento/HCMoviminetoForm.vue";
+import ResourceList from '../components/hcmovimiento/HCMovimientoList.vue'
+import ResourceForm from "../components/hcmovimiento/HCMovimientoForm.vue";
 export default {
     components: {
         ResourceList,

@@ -27,12 +27,13 @@
             </v-row>
         </v-col>
         <v-col cols="12" sm="3">
-            <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" />
+            <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" @submited="submitedCitas" />
         </v-col>
         <v-col cols="12" sm="6">
             <CitaCalendario :periodo="form.Periodo" :fechasProgramadas="fechasProgramadas" v-model="form.Fecha" />
             <ProgramacionInf v-model="form.IdCuenta" @keydown:enter="getCitaByCuenta()" :loading="form.busy"
-                :citas="programacion?.CitasCount" :disponible="programacion?.CuposFreeCount" :errorMessages="form.errors.get('IdCuenta')" />
+                :citas="programacion?.CitasCount" :disponible="programacion?.CuposFreeCount"
+                :errorMessages="form.errors.get('IdCuenta')" />
             <CitaList :citas="citas" />
         </v-col>
     </v-row>
@@ -93,7 +94,7 @@ export default {
                 this.form.IdServicio = null
                 this.$refs.CitaCupos.clear()
                 if (this.isNotNull(val)) {
-                    this.getProgramacion()
+                    this.getProgramaciones()
                 }
             },
             deep: true
@@ -233,7 +234,7 @@ export default {
             }
         },
 
-        async getProgramacion() {
+        async getProgramaciones() {
             try {
                 const params = {
                     service: 'getProgramaciones',
@@ -249,6 +250,31 @@ export default {
                 console.error(error.message)
                 this.$toast('error', 'No se pudo cargar las programaciones')
             }
+        },
+
+        async refreshProgramacion() {
+            try {
+                const params = {
+                    service: 'getProgramacion',
+                    IdProgramacion: this.form.IdProgramacion,
+                }
+                const { data } = await this.form.get('/externa/common', { params })
+                this.programaciones = this.programaciones.map(item => {
+                    if (item.IdProgramacion == data.data.programacion.IdProgramacion) {
+                        item = data.data.programacion
+                        item.Fecha = this.$moment(item.Fecha).format('YYYY-MM-DD')
+                    }
+                    return item
+                })
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'No se pudo cargar las programaciones')
+            }
+        },
+
+        async submitedCitas() {
+            await this.refreshProgramacion()
+            this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
         },
 
         clearMedico() {

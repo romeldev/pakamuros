@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class ExamenPlantilla extends Model
 {
     public $timestamps = false;
-    protected $table = 'ExamenPlantillas';
+    protected $table = 'SISJAEN.dbo.ExamenPlantillas';
     protected $primaryKey = 'IdExamenPlantilla';
     protected $connection = 'sqlsrv';
 

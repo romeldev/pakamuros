@@ -45,7 +45,7 @@
 
                 <!-- Estado -->
                 <v-col cols="12" sm="6" md="2">
-                    <v-select dense outlined
+                    <v-select dense outlined multiple
                         :items="fuaEstados"
                         label="Estado"
                         v-model="form.Estado"
@@ -101,7 +101,7 @@
 
                 <template v-slot:[`item.Estado`]="{ item }" >
                     <v-chip x-small dark
-                        :color="`#${item.Estado.Color}`"
+                        :color="item.Estado.Color"
                     >{{item.Estado.Descripcion}}</v-chip>
                 </template>
 
@@ -215,9 +215,10 @@ export default {
                 IdCuenta: null,
                 BuscarTexto: null,
                 BuscarPor: 'NroCuenta',
-                FechaInicio: this.$moment().format('YYYY-MM-DD'),
+                FechaInicio: null,
+                // FechaInicio: this.$moment().format('YYYY-MM-DD'),
                 FechaFin: this.$moment().format('YYYY-MM-DD'),
-                Estado: 2,
+                Estado: null,
             }),
 
             headers: [

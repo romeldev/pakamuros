@@ -308,7 +308,10 @@ export default {
         },
 
         _faltaPagarConsulta() {
-            return this.atencion && this.atencion?.GeneraPago===true && this.atencion?.OrdenPago?.EstadoFacturacion.IdEstadoFacturacion!==4
+            return this.atencion
+                && this.atencion?.GeneraPago===true
+                && this.atencion?.OrdenPago?.EstadoFacturacion.IdEstadoFacturacion!==4
+                && this.atencion?.OrdenPago?.OrdenPagoTotal>0
         }
     },
 

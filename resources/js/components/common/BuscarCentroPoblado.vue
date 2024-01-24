@@ -130,6 +130,8 @@ export default {
         open(IdDistrito=null) {
             this.dialog = true
             this.form.IdDistrito = IdDistrito
+
+            console.log('open IdDistrito', IdDistrito)
         },
 
         close() {

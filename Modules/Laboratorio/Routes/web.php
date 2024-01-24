@@ -67,6 +67,7 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
 
 
 Route::group(['prefix' => 'lab', 'middleware' => 'auth', 'namespace' =>'v1'], function () {
+    Route::get('orden/test', 'OrdenController@test');
     Route::get('orden/fix', 'OrdenController@fix');
     Route::apiResource('orden', 'OrdenController')->only(['index', 'show','store','destroy']);
     Route::apiResource('orden/examen', 'ExamenController')->only(['index', 'show','store','update','destroy'])->parameters(['examen' => 'examen']);

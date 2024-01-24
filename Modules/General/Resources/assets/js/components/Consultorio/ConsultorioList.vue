@@ -18,13 +18,13 @@
             <v-row class="pa-3">
          
                 <v-col cols="12" sm="4">
-                    <v-text-field dense outlined
-                        type="search"
-                        placeholder="Código"
-                        v-model="form.Codigo"
+                    <v-select dense outlined clearable
+                        :items="tiposServicios"
+                        placeholder="Tipo de servicio"
+                        v-model="form.IdTipoServicio"
                         hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
+                        @change="getData()"
+                    ></v-select>
                 </v-col>
                 <v-col cols="12" sm="4">
                     <v-text-field dense outlined
@@ -35,7 +35,16 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="4">
+                <v-col cols="12" sm="2">
+                    <v-text-field dense outlined
+                        type="search"
+                        placeholder="Código"
+                        v-model="form.Codigo"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="2">
                     <v-btn class="primary" @click="getData()">Buscar</v-btn>
                 </v-col>
             </v-row>
@@ -102,6 +111,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 export default {
     data() {
         return {
@@ -122,6 +132,7 @@ export default {
             form: new Form({
                 Codigo: null,
                 Nombre: null,
+                IdTipoServicio: null,
             }),
 
             items: [],
@@ -152,7 +163,11 @@ export default {
             } else {
                 return this.headers.filter(x => x.value != 'Precio')
             }
-        }
+        },
+
+        ...mapState({
+            tiposServicios: state => state.repo.maestras.tiposServicios,
+        })
     },
 
     methods: {

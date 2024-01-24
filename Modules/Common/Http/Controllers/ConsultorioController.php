@@ -21,6 +21,9 @@ class ConsultorioController extends Controller
             ->when($request->Nombre, function($q, $value){
                 $q->where("Nombre", "like", "%{$value}%");
             })
+            ->when($request->IdTipoServicio, function($q, $value){
+                $q->where("IdTipoServicio", $value);
+            })
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage?? 10);
 
