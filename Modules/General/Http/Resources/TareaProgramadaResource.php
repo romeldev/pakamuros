@@ -19,7 +19,7 @@ class TareaProgramadaResource extends JsonResource
             'Class'             => $this->Class,
             'TiempoEjecucion'   => $this->TiempoEjecucion,
             'Output'            => substr($this->Output, 0, 200).'...',
-            'UltimaEjecucion'   => $this->updated_at->format('d-m-Y H:i:s'),
+            'UltimaEjecucion'   => $this->updated_at->format('d-m-Y H:i'),
         ];
     }
 }
