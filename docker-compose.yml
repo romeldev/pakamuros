@@ -24,8 +24,8 @@ services:
         image: rash07/scheduling
         working_dir: /var/www/html/pakamuros
         volumes:
-            - ./docker/supervisor/root:/var/spool/cron/crontabs/root
-            - ./cron-config.txt:/var/www/html/pakamuros/cron-config.txt
+            - ./docker/scheduling/root:/var/spool/cron/crontabs/root
+            # - ./docker/scheduling/cron-config.txt:/var/www/html/pakamuros/cron-config.txt
         depends_on:
             - web
         restart: always
@@ -39,8 +39,8 @@ services:
             - ./docker/supervisor/websockets.conf:/etc/supervisor/conf.d/websockets.conf
             - ./docker/supervisor/queuework.conf:/etc/supervisor/conf.d/queuework.conf
             - ./docker/supervisor/watchprinters.conf:/etc/supervisor/conf.d/watchprinters.conf
-            - ./docker/supervisor/supervisor:/etc/cron.d/supervisor
-            - ./docker/supervisor/root:/var/spool/cron/crontabs/root
+            # - ./docker/supervisor/supervisor:/etc/cron.d/supervisor
+            # - ./docker/supervisor/root:/var/spool/cron/crontabs/root
         ports:
             - "6001:6001"
         depends_on:
