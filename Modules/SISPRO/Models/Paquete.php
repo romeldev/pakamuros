@@ -4,6 +4,7 @@ namespace Modules\SISPRO\Models;
 
 use App\Events\GenericEvent;
 use App\Models\ModelSISPRO;
+use App\Services\ServicioSoasis;
 use App\SIGH\Models\Common\Empleado;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
@@ -127,7 +128,6 @@ class Paquete extends ModelSISPRO {
 
     public static function generaNombre($anio, $mes, $correlativo=null)
     {
-
         $correlativoTmp = null;
 
         if($correlativo==null){
@@ -142,8 +142,6 @@ class Paquete extends ModelSISPRO {
             if($ultimoPaquete && $ultimoPaquete->Correlativo){
                 $correlativoTmp = ((int) $ultimoPaquete->Correlativo) +1;
                 $correlativoTmp = str_pad($correlativoTmp, 5, '0', STR_PAD_LEFT);
-    
-                dd('correlativo encontrado y sumado', $correlativoTmp);
             }else{
                 $correlativoTmp = '00001';
             }
@@ -337,8 +335,7 @@ class Paquete extends ModelSISPRO {
             'Resumen' => $textResumen,
         ], $paquetePath);
 
-
-        $password = config('sis.fua.password_zip');
+        $password = param('SOASIS.PASSWORD_ZIP');
         $output = $this->filepath;
         $res = zipped($tmpFolder, $output, $password);
         $this->eliminarCarpeta($tmpFolder);
@@ -423,107 +420,20 @@ class Paquete extends ModelSISPRO {
         //     throw new \Exception("Error: el paquete ya registro envio previamente", 1);
         // }
 
-        $body = view('sispro::soap.registro_fua_batch', [
-            'canal' => config('sis.fua.canal'),
-            'usuario' => config('sis.fua.usuario'),
-            'autorizacion' => config('sis.fua.autorizacion'),
-            'nombreZip' => $this->Nombre,
-            'dataZip' => $this->Contents,
-        ])->render();
+        $servicioSoasis = new ServicioSoasis();
+        $res = $servicioSoasis->registraPaquete($this->Nombre, $this->Contents);
 
-        // dd($body);
-
-        $url = config('sis.fua.webservice');
-
-        try {
-            $response = Http::withoutVerifying()->withHeaders([
-                'content-type' => 'text/xml; charset=utf-8',
-                'User-Agent' => getUserAgent(),
-            ])->withBody(
-                $body, 'text/xml'
-            )->post($url);
-
-
-            if($response->status()==200){
-                $xmlResponse = str_replace('soap:', '', $response->body());
-
-                $xmlObject = simplexml_load_string($xmlResponse);
-                $json = json_encode($xmlObject);
-                $response = json_decode($json, true);
-                $data = $response['Body']['registrarFuaResponse']?? null;
-
-                // dd('data respuesta', $data);
-
-                $this->guardarRespuestaEnvio($data);
-
-                $enviado = $data['codigo']==0;
-                $res = [
-                    'status' => $enviado,
-                    'message' => $enviado? 'Paquete enviado!': $data['respuesta']
-                ];
-            }else {
-                $res = [
-                    'status' => false,
-                    'message' => "Error: Codigo HTTP {$response->status()}",
-                ];
-            }
-        } catch (\Exception $e) {
-            $res = [
-                'status' => false,
-                'message' => "Exception: {$e->getMessage()}",
-            ];
-        }
+        if($res['status']) $this->guardarRespuestaEnvio($res['data']);
         return $res;
     }
 
     public function consultar()
     {
-        $body = view('sispro::soap.consulta_paquete', [
-            'canal' => config('sis.fua.canal'),
-            'usuario' => config('sis.fua.usuario'),
-            'autorizacion' => config('sis.fua.autorizacion'),
-            'nombrePaquete' => explode('.', $this->Nombre)[0],
-        ])->render();
+        $servicioSoasis = new ServicioSoasis();
+        $res = $servicioSoasis->consultaPaquete(explode('.', $this->Nombre)[0]);
 
-        $url = config('sis.fua.webservice');
-
-        try {
-            $response = Http::withoutVerifying()->withHeaders([
-                'content-type' => 'text/xml; charset=utf-8',
-                'User-Agent' => getUserAgent(),
-            ])->withBody(
-                $body, 'text/xml'
-            )->post($url);
-
-
-            if($response->status()==200){
-                $xmlResponse = str_replace('soap:', '', $response->body());
-                $xmlObject = simplexml_load_string($xmlResponse);
-                $json = json_encode($xmlObject);
-                $response = json_decode($json, true);
-
-                $data = $response['Body']['consultarPaqueteResponse']?? null;
-
-                $this->guardarRespuestaConsulta($data);
-
-                $res = [
-                    'status' => true,
-                    'message' => 'Paquete consultado!'
-                ];
-            }else {
-                $res = [
-                    'status' => false,
-                    'message' => "Error: Codigo HTTP {$response->status()}",
-                ];
-            }
-        } catch (\Exception $e) {
-            $res = [
-                'status' => false,
-                'message' => "Exception: {$e->getMessage()}",
-            ];
-        }
+        if($res['status']) $this->guardarRespuestaConsulta($res['data']);
         return $res;
-
     }
 
     public function guardarRespuestaConsulta($data)

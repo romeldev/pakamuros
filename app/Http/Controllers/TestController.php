@@ -16,11 +16,15 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $fua = Fua::where('Correlativo', '00051959')->first();
+        $url = 'https://pruebaws01.sis.gob.pe/cxf/esb/negocio/registroFuaBatch/v2/?wsdl';
 
-        foreach($fua->FuaDiagnosticos as $fuaDiagnostico){
-            echo $fuaDiagnostico->trama.'<br>';
-        }
+        // obtener host
+        $host = parse_url($url, PHP_URL_HOST);
+
+        // obtener la ip del host
+        $ip = gethostbyname($host);
+
+        dd($host, $ip);
     }
 
     public function migrarUps()

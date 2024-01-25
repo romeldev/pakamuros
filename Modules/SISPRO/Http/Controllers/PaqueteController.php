@@ -5,7 +5,6 @@ namespace Modules\SISPRO\Http\Controllers;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use Modules\SISPRO\Http\Requests\PaqueteRequest;
 use Modules\SISPRO\Http\Resources\PaqueteResource;
 use Modules\SISPRO\Http\Resources\PaqueteShowResource;
@@ -113,17 +112,13 @@ class PaqueteController extends Controller
     {
         $filepath = $paquete->Filepath;
 
-        // retornar el archivo para descargar
-        // return response()->download($filepath);
-
         $archivo = file_get_contents($filepath);
 
         $contentType = mime_content_type($filepath);
 
-        // enviar el nombre del archivo en el reponse
-        return response($archivo, 200)->header('Content-Type', $contentType)->header('Content-Disposition', 'attachment; filename="'.$paquete->Nombre.'"');  
-
-        return response($archivo, 200)->header('Content-Type', $contentType);
+        return response($archivo, 200)
+            ->header('Content-Type', $contentType)
+            ->header('Content-Disposition', 'attachment; filename="'.$paquete->Nombre.'"');  
     }
 
     public function fakeResponseEnvio()
