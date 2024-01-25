@@ -36,6 +36,6 @@ class TareaProgramada extends ModelBase {
     }
 
     public function getDiaEjecucionTextoAttribute() {
-        return self::DIAS[$this->DiaEjecucion];
+        return self::DIAS[$this->DiaEjecucion] ?? null;
     }
 }
