@@ -3,14 +3,20 @@
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
         <template v-slot:body>
             <v-row>
-                <v-col cols="12" md="6">
-                    <v-select dense hide-details="auto" label="TAREA PROGRAMADA" v-model="form.Class" item-text="name"
+                <v-col cols="12">
+                    <v-select dense hide-details="auto" label="TAREA PROGRAMADA*" v-model="form.Class" item-text="name"
                         item-value="Class" :items="meta['commands']" :error-messages="form.errors.get('Class')"
                         :clearable="!readonly" :readonly="readonly" outlined>
                     </v-select>
                 </v-col>
                 <v-col cols="12" md="6">
-                    <v-text-field dense hide-details="auto" label="Hora Ejecucion" v-model="form.TiempoEjecucion"
+                    <v-select dense hide-details="auto" label="Dia Ejecucion" v-model="form.DiaEjecucion"
+                        type="date" :items="meta['days']"  :error-messages="form.errors.get('DiaEjecucion')" :clearable="!readonly"
+                        :readonly="readonly" outlined>
+                    </v-select>
+                </v-col>
+                <v-col cols="12" md="6">
+                    <v-text-field dense hide-details="auto" label="Hora Ejecucion*" v-model="form.TiempoEjecucion"
                         type="time" :error-messages="form.errors.get('TiempoEjecucion')" :clearable="!readonly"
                         :readonly="readonly" outlined>
                     </v-text-field>
@@ -38,6 +44,7 @@ export default {
         form: new Form({
             id: null,
             Class: null,
+            DiaEjecucion: null,
             TiempoEjecucion: null,
             Output: null,
         }),

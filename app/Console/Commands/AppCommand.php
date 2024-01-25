@@ -40,12 +40,15 @@ class AppCommand extends Command
      */
     public function handle()
     {
-        $this->info(Carbon::now()->format('H:i') . ':00'. ' - Ejecutando tareas programadas');
-        foreach (TareaProgramada::where('TiempoEjecucion', Carbon::now()->format('H:i') . ':00')->get() as $task) {
+        $now = Carbon::now();
+        $this->info($now->format('H:i') . ':00'. ' - Ejecutando tareas programadas');
+        foreach (TareaProgramada::where('TiempoEjecucion', $now->format('H:i') . ':00')->get() as $task) {
+            if ($task->DiaEjecucion && $task->DiaEjecucion != $now->dayOfWeek) continue;
             try {
                 Artisan::call($task->Class);
 
                 $task->Output = Artisan::output();
+                $task->UltimaEjecucion = $now;
                 $task->save();
                 $task->detalles()->create([
                     'Output' => $task->Output

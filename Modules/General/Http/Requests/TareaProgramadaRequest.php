@@ -23,6 +23,7 @@ class TareaProgramadaRequest extends FormRequest
     {
         return [
             'Class' => 'required|string',
+            'DiaEjecucion' => 'nullable|numeric',
             'TiempoEjecucion' => 'required|date_format:H:i',
         ];
     }

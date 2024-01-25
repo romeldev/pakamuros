@@ -31,7 +31,8 @@ export default {
         }),
         headers: [
             { text: "Tarea", sortable: false, value: "Class", width: "10rem" },
-            { text: "Tiempo Ejecucion", sortable: false, value: "TiempoEjecucion", width: "10rem" },
+            { text: "Dia Ejecucion", sortable: false, value: "DiaEjecucionTexto", width: "10rem" },
+            { text: "Hora Ejecucion", sortable: false, value: "TiempoEjecucion", width: "10rem" },
             { text: "Ultima Ejecucion", sortable: false, value: "UltimaEjecucion", width: "10rem" },
             { text: "Mensaje", sortable: false, value: "Output", },
             { text: "", sortable: false, value: "actions", width: "2rem", },

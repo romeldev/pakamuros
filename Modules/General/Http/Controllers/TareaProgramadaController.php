@@ -25,6 +25,7 @@ class TareaProgramadaController extends Controller
         try {
             $task = TareaProgramada::create([
                 'Class' => $request->Class,
+                'DiaEjecucion' => $request->DiaEjecucion,
                 'TiempoEjecucion' => Carbon::parse($request->TiempoEjecucion)->format('H:i:s'),
             ]);
 
@@ -44,6 +45,7 @@ class TareaProgramadaController extends Controller
         try {
             $tareaProgramada->update([
                 'Class' => $request->Class,
+                'DiaEjecucion' => $request->DiaEjecucion,
                 'TiempoEjecucion' => Carbon::parse($request->TiempoEjecucion)->format('H:i:s'),
             ]);
 

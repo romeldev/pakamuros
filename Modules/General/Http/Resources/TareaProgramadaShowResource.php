@@ -17,9 +17,10 @@ class TareaProgramadaShowResource extends JsonResource
         return [
             'id'                => $this->IdTareaProgramada,
             'Class'             => $this->Class,
-            'TiempoEjecucion'   => $this->TiempoEjecucion,
+            'DiaEjecucion'      => $this->DiaEjecucion,
+            'TiempoEjecucion'   => substr($this->TiempoEjecucion, 0, 5),
             'Output'            => $this->Output,
-            'UltimaEjecucion'   => $this->updated_at->format('d-m-Y H:i:s'),
+            'UltimaEjecucion'   => optional($this->UltimaEjecucion)->format('d-m-Y H:i:s'),
         ];
     }
 }

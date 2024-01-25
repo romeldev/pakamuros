@@ -39,7 +39,6 @@ class CerrarCuentaCECommand extends Command
      */
     public function handle()
     {
-        $this->info('The command was started');
         try {
             $cuentas = [];
             $tiempo = env('CUENTA_CE_TIEMPO_CERRAR', 30);
@@ -59,7 +58,11 @@ class CerrarCuentaCECommand extends Command
                 $record->atencion->save();
                 $cuentas[] = $record->IdCuentaAtencion;
             }
-            $this->info('Cuentas cerradas: (' . implode(', ', $cuentas). ')');
+            if (count($cuentas) == 0) {
+                $this->info('No se encontraron cuentas para cerrar');
+            }else{
+                $this->info('Cuentas cerradas: (' . implode(', ', $cuentas). ')');
+            }
         } catch (\Throwable $th) {
             $this->error($th->getMessage());
         }
