@@ -25,8 +25,8 @@ services:
         working_dir: /var/www/html/pakamuros
         volumes:
             - ./:/var/www/html/pakamuros
-            - ./docker/scheduling/root:/var/spool/cron/crontabs/root
-            # - ./docker/scheduling/cron-config.txt:/var/www/html/pakamuros/cron-config.txt
+            # - ./docker/scheduling/root:/var/spool/cron/crontabs/root
+            - ./docker/scheduling/root:/etc/cron.d/root
         depends_on:
             - web
         restart: always

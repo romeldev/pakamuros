@@ -1,2 +1,2 @@
-* * * * * php /var/www/html/pakamuros/artisan schedule:run
-* * * * * php /var/www/html/pakamuros/artisan app:run
+* * * * * php /var/www/html/pakamuros/artisan schedule:run >> /var/www/html/pakamuros/docker/scheduling/logs/scheduling.cron.log 2&>1
+* * * * * php /var/www/html/pakamuros/artisan app:run >> /var/www/html/pakamuros/docker/scheduling/logs/app.cron.log 2&>1
