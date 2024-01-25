@@ -32,6 +32,7 @@ class Paquete extends ModelSISPRO {
     protected $fillable = [
         'Anio',
         'Mes',
+        'Correlativo', // (new)
         'IdPeriodo',
 
         'IdEstadoEnvio',
@@ -115,13 +116,58 @@ class Paquete extends ModelSISPRO {
         return $this->belongsToMany(Fua::class, 'paquetes_fuas', 'IdPaquete', 'IdFua');
     }
 
+    public static function codigoRenaes()
+    {
+        $codigo = parametro(280); //'COD RENAES'
+        $codigo = str_pad($codigo, 8, '0', STR_PAD_LEFT);
+        return $codigo;
+    }
+
+    public static function generaNombre($anio, $mes, $correlativo=null)
+    {
+
+        $correlativoTmp = null;
+
+        if($correlativo==null){
+
+            $ultimoPaquete = Paquete::query()
+            ->where('Anio', $anio)
+            ->where('Mes', $mes)
+            ->orderBy('IdPaquete', 'desc')
+            ->orderBy('Correlativo', 'desc')
+            ->first();
+
+            if($ultimoPaquete && $ultimoPaquete->Correlativo){
+                $correlativoTmp = ((int) $ultimoPaquete->Correlativo) +1;
+                $correlativoTmp = str_pad($correlativoTmp, 5, '0', STR_PAD_LEFT);
+    
+                dd('correlativo encontrado y sumado', $correlativoTmp);
+            }else{
+                $correlativoTmp = '00001';
+            }
+        }else {
+            $correlativoTmp = $correlativo;
+        }
+
+        $nombre = implode('', [
+            self::codigoRenaes(),
+            $anio,
+            $mes,
+            $correlativoTmp
+        ]);
+
+        return $nombre;
+    }
+
     public function saveData($request)
     {
         $this->IdEstado = EstadoPaquete::REGISTRADO;
         $this->IdPeriodo = $request->IdPeriodo;
-        $this->Anio = $this->Periodo->Anio;
-        $this->Mes = $this->Periodo->Mes;
-        $this->Nombre = $this->Periodo->generaNombrePaquete().'.zip';
+        $this->Anio = $request->Anio;
+        $this->Mes = $request->Mes;
+        $this->Correlativo = $request->Correlativo;
+        $this->Nombre = $this->generaNombre($this->Anio, $this->Mes, $this->Correlativo).'.zip';
+        // $this->Nombre = $this->Periodo->generaNombrePaquete().'.zip';
         // $this->IdEstado = EstadoPaquete::LOCAL;
         // $this->IdEstadoEnvio = EstadoEnvio::PENDIENTE;
         $this->FechaRegistro = now();
@@ -456,8 +502,6 @@ class Paquete extends ModelSISPRO {
 
                 $data = $response['Body']['consultarPaqueteResponse']?? null;
 
-                dd($response);
-
                 $this->guardarRespuestaConsulta($data);
 
                 $res = [
@@ -514,8 +558,7 @@ class Paquete extends ModelSISPRO {
         $this->save();
         // 5-Aplicación de Regla de Validación: en este paso finaliza el proceso
 
-
-        $this->actualizaEstadoFuasObservados();
+        // $this->actualizaEstadoFuasObservados();
     }
 
 
