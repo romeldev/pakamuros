@@ -18,7 +18,7 @@ class Consultorio  extends ModelSIGH
         'IdServicio',
         'Nombre',
         'Codigo',
-        'UsaFua',
+        'GeneraFua',
         'Activo',
         'IdProducto',
         
@@ -38,7 +38,7 @@ class Consultorio  extends ModelSIGH
         'EsTopicoEmer',
         'EsObservacionEmer',
         
-        'CodigoServicioRenaes',
+        'CodigoRenaes',
         'TiempoPromedioAtencion',
         'Color',
     ];
@@ -91,7 +91,7 @@ class Consultorio  extends ModelSIGH
         $this->IdTipoServicio = $this->Servicio->IdTipoServicio;
         $this->Nombre = $request->Nombre;
         $this->Codigo = $request->Codigo;
-        $this->UsaFua = $request->UsaFua;
+        $this->GeneraFua = $request->GeneraFua;
         $this->Activo = $request->Activo;
         $this->IdProducto = $request->IdProducto;
         
@@ -110,7 +110,7 @@ class Consultorio  extends ModelSIGH
         $this->EsTopicoEmer = $request->EsTopicoEmer?? false;
         $this->EsObservacionEmer = $request->EsObservacionEmer?? false;
         
-        $this->CodigoServicioRenaes = $request->CodigoServicioRenaes;
+        $this->CodigoRenaes = $request->CodigoRenaes;
         $this->TiempoPromedioAtencion = $request->TiempoPromedioAtencion;
         $this->Color = $request->Color;
         $this->save();

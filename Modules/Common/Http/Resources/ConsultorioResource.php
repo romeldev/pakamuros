@@ -21,7 +21,7 @@ class ConsultorioResource extends JsonResource
             'IdServicio' => $this->IdServicio,
             'Nombre' => $this->Nombre,
             'Codigo' => $this->Codigo,
-            'UsaFua' => $this->UsaFua,
+            'GeneraFua' => $this->GeneraFua,
             'Activo' => $this->Activo,
             'IdProducto' => $this->IdProducto,
             'EsPuntoCarga' => $this->PuntoCarga->IdPuntoCarga? true: false,
@@ -42,7 +42,7 @@ class ConsultorioResource extends JsonResource
             'EsTopicoEmer' => $this->EsTopicoEmer,
             'EsObservacionEmer' => $this->EsObservacionEmer,
             
-            'CodigoServicioRenaes' => $this->CodigoServicioRenaes,
+            'CodigoRenaes' => $this->CodigoRenaes,
             'TiempoPromedioAtencion' => $this->TiempoPromedioAtencion,
             'Color' => $this->Color,
 

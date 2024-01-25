@@ -64,10 +64,10 @@
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
                                                     label="UsaFua"
-                                                    v-model="form.UsaFua"
+                                                    v-model="form.GeneraFua"
                                                     hide-details="auto"
-                                                    :error="form.errors.has('UsaFua')"
-                                                    :error-messages="form.errors.get('UsaFua')"
+                                                    :error="form.errors.has('GeneraFua')"
+                                                    :error-messages="form.errors.get('GeneraFua')"
                                                     @change="handleUsaFua()"
                                                 ></v-checkbox>
                                             </v-col>
@@ -109,10 +109,10 @@
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
                                                     label="Codigo (RENAES)"
-                                                    v-model="form.CodigoServicioRenaes"
+                                                    v-model="form.CodigoRenaes"
                                                     hide-details="auto"
-                                                    :error="form.errors.has('CodigoServicioRenaes')"
-                                                    :error-messages="form.errors.get('CodigoServicioRenaes')"
+                                                    :error="form.errors.has('CodigoRenaes')"
+                                                    :error-messages="form.errors.get('CodigoRenaes')"
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- TiempoPromedioAtencion -->
@@ -370,7 +370,7 @@ export default {
                 IdServicio: null,
                 Nombre: null,
                 Codigo: null,
-                UsaFua: null,
+                GeneraFua: null,
                 Activo: null,
                 IdProducto: null,
                 EsPuntoCarga: null,
@@ -390,7 +390,7 @@ export default {
                 EsTopicoEmer: null,
                 EsObservacionEmer: null,
                 
-                CodigoServicioRenaes: null,
+                CodigoRenaes: null,
                 TiempoPromedioAtencion: null,
                 Color:null,
 
