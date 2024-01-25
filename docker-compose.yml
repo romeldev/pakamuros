@@ -24,6 +24,7 @@ services:
         image: rash07/scheduling
         working_dir: /var/www/html/pakamuros
         volumes:
+            - ./:/var/www/html/pakamuros
             - ./docker/scheduling/root:/var/spool/cron/crontabs/root
             # - ./docker/scheduling/cron-config.txt:/var/www/html/pakamuros/cron-config.txt
         depends_on:
