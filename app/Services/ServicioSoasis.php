@@ -21,6 +21,8 @@ class ServicioSoasis
 		$this->usuario = param('SOASIS.USUARIO');
 		$this->autorizacion = param('SOASIS.AUTORIZACION');
 		$this->passwordZip = param('SOASIS.PASSWORD_ZIP');
+
+		$this->webservice = urlIp($this->webservice);
 	}
 
 	public function consultaPaquete($nombrePaquete)
@@ -41,16 +43,13 @@ class ServicioSoasis
 			</soapenv:Body>
 		</soapenv:Envelope>';
 
-        $url = $this->webservice;
-        $url = urlIp($url);
-
         try {
             $response = Http::withoutVerifying()->withHeaders([
                 'content-type' => 'text/xml; charset=utf-8',
                 'User-Agent' => getUserAgent(),
             ])->withBody(
                 $body, 'text/xml'
-            )->post($url);
+            )->post($this->webservice);
 
 
             if($response->status()==200){
@@ -99,16 +98,13 @@ class ServicioSoasis
 			</soapenv:Body>
 		</soapenv:Envelope>';
 
-        $url = $this->webservice;
-        $url = urlIp($url);
-
         try {
             $response = Http::withoutVerifying()->withHeaders([
                 'content-type' => 'text/xml; charset=utf-8',
                 'User-Agent' => getUserAgent(),
             ])->withBody(
                 $body, 'text/xml'
-            )->post($url);
+            )->post($this->webservice);
 
 
             if($response->status()==200){

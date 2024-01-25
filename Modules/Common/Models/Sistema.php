@@ -92,6 +92,7 @@ class Sistema extends ModelSIGH {
 
     public function saveConsultaSis($request)
     {
+        $this->updateValue('CONSULTA_SIS.URL', $request->Url);
         $this->updateValue('CONSULTA_SIS.DNI', $request->Dni);
         $this->updateValue('CONSULTA_SIS.USUARIO', $request->Usuario);
         $this->updateValue('CONSULTA_SIS.CLAVE', $request->Clave);
@@ -145,6 +146,7 @@ class Sistema extends ModelSIGH {
     public function getConsultaSisAttribute()
     {
         return (object)[
+            'Url' => $this->getValue('CONSULTA_SIS.URL'),
             'Dni' => $this->getValue('CONSULTA_SIS.DNI'),
             'Usuario' => $this->getValue('CONSULTA_SIS.USUARIO'),
             'Clave' => $this->getValue('CONSULTA_SIS.CLAVE'),
