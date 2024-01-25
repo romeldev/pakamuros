@@ -21,6 +21,8 @@ class TestController extends Controller
         // obtener host
         $host = parse_url($url, PHP_URL_HOST);
 
+        dd($host);
+
         // obtener la ip del host
         $ip = gethostbyname($host);
 
