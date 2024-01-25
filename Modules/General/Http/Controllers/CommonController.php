@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Modules\General\Models\DiagnosticoCapitulo;
 use Modules\General\Models\DiagnosticoCategoria;
 use Modules\General\Models\DiagnosticoGrupo;
+use Modules\General\Models\TareaProgramada;
 
 class CommonController extends Controller
 {
@@ -28,5 +29,15 @@ class CommonController extends Controller
         $data['grupos'] = DiagnosticoGrupo::displaySelect();
         $data['categorias'] = DiagnosticoCategoria::displaySelect();
         return response()->json($data);
+    }
+
+    private function getMetaTareaProgramadaForm(Request $request)
+    {
+        $meta['commands'] = array_values((new TareaProgramadaController())->listsCommand()->toArray());
+        $meta['days'] = collect(TareaProgramada::DIAS)->map(function ($item, $key) {
+            return ['value' => $key, 'text' => $item];
+        })->values();
+
+        return response()->json($meta);
     }
 }

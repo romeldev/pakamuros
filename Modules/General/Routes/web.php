@@ -13,10 +13,10 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('general')->group(function() {
+Route::prefix('general')->group(function () {
 
     Route::get('/common', 'CommonController@index');
 
     Route::apiResource('diagnosticos', 'DiagnosticoController');
-    Route::apiResource('tareas-programadas', 'TareaProgramadaController')->only(['index', 'store', 'update', 'destroy'])->parameter('tareas-programadas', 'tareaProgramada');
+    Route::apiResource('tareas-programadas', 'TareaProgramadaController')->only(['index', 'store', 'show', 'update', 'destroy'])->parameter('tareas-programadas', 'tareaProgramada');
 });
