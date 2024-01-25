@@ -602,3 +602,6 @@ Undefined offset: 0
 [2024-01-04 16:20:13][1416080] Processing: App\Jobs\NuevoComprobante
 Undefined offset: 0
 [2024-01-04 16:20:13][1416080] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 09:28:10][1492136] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 09:28:10][1492136] Processed:  App\Jobs\NuevoComprobante
