@@ -3,13 +3,13 @@
 namespace Modules\General\Http\Controllers;
 
 use Carbon\Carbon;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\General\Http\Requests\TareaProgramadaRequest;
 use Modules\General\Http\Resources\TareaProgramadaResource;
 use Modules\General\Http\Resources\TareaProgramadaShowResource;
 use Modules\General\Models\TareaProgramada;
+use Nwidart\Modules\Facades\Module;
 
 class TareaProgramadaController extends Controller
 {
@@ -68,9 +68,15 @@ class TareaProgramadaController extends Controller
 
     public function listsCommand()
     {
-        return collect(array_diff(scandir(app_path('Console/Commands')), $this->exclude))->map(function ($fileCommand) {
+        $root = scandir(app_path('Console/Commands'));
+        $modules = Module::getByStatus(1);
+        foreach ($modules as $key => $module) {
+            $base_path = module_path($module->getName(), 'Console/Commands');
+            if (!is_dir($base_path)) continue;
+            $root = array_merge($root, scandir($base_path));
+        }
+        return collect(array_diff($root, $this->exclude))->map(function ($fileCommand) {
             $name = explode('.', $fileCommand)[0];
-
             return [
                 'name' => $name,
                 'Class' => "{$this->path}{$name}"

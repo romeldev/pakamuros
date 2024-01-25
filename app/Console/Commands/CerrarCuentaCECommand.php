@@ -61,7 +61,7 @@ class CerrarCuentaCECommand extends Command
             if (count($cuentas) == 0) {
                 $this->info('No se encontraron cuentas para cerrar');
             }else{
-                $this->info('Cuentas cerradas: (' . implode(', ', $cuentas). ')');
+                $this->info('Cuentas cerradas: ' . implode(', ', $cuentas));
             }
         } catch (\Throwable $th) {
             $this->error($th->getMessage());
