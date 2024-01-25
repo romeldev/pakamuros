@@ -109,7 +109,22 @@ class PaqueteController extends Controller
         }
     }
 
+    public function downloadZip(Paquete $paquete)
+    {
+        $filepath = $paquete->Filepath;
 
+        // retornar el archivo para descargar
+        // return response()->download($filepath);
+
+        $archivo = file_get_contents($filepath);
+
+        $contentType = mime_content_type($filepath);
+
+        // enviar el nombre del archivo en el reponse
+        return response($archivo, 200)->header('Content-Type', $contentType)->header('Content-Disposition', 'attachment; filename="'.$paquete->Nombre.'"');  
+
+        return response($archivo, 200)->header('Content-Type', $contentType);
+    }
 
     public function fakeResponseEnvio()
     {

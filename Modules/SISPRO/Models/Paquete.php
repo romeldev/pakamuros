@@ -13,6 +13,7 @@ use Modules\SISPRO\Models\Maestra\EstadoEnvio;
 use Modules\SISPRO\Models\Maestra\PasoSemaforo;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
 
 class Paquete extends ModelSISPRO {
@@ -74,6 +75,7 @@ class Paquete extends ModelSISPRO {
         'RespuestaEnvio' => 'array',
         'RespuestaConsulta' => 'array',
     ];
+
 
     public function getAnioMesAttribute()
     {
