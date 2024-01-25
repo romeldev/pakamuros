@@ -23,9 +23,10 @@ RUN pecl install pdo_sqlsrv-5.10.1
 RUN echo "extension=pdo_sqlsrv.so" > /usr/local/etc/php/conf.d/pdo_sqlsrv.ini && \
             echo "extension=sqlsrv.so" > /usr/local/etc/php/conf.d/sqlsrv.ini
 
-#READ SQLSRV.INI
+RUN apt-get update && apt-get -y install cron
 
+RUN touch /var/log/cron.log
 
-# Comando para iniciar los servicios y mantener el contenedor en ejecución
-CMD bash -c "chmod 644 /var/spool/cron/crontabs/root && \
-             service cron restart"
+CMD bash -c "chmod 0644 /etc/cron.d/root && \
+             crontab /etc/cron.d/root && \
+             cron && tail -f /var/log/cron.log"

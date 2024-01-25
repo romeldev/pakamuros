@@ -19,17 +19,17 @@ services:
         networks:
             - dockernet
 
-    # scheduling:
-    #     container_name: pakamuros.scheduling
-    #     build: ./docker/scheduling
-    #     working_dir: /var/www/html/pakamuros
-    #     volumes:
-    #         - ./:/var/www/html/pakamuros
-    #         - ./docker/scheduling/root:/var/spool/cron/crontabs/root
-    #         # - ./docker/scheduling/root:/etc/cron.d/root
-    #     depends_on:
-    #         - web
-    #     restart: always
+    scheduling:
+        container_name: pakamuros.scheduling
+        build: ./docker/scheduling
+        working_dir: /var/www/html/pakamuros
+        volumes:
+            - ./:/var/www/html/pakamuros
+            # - ./docker/scheduling/root:/var/spool/cron/crontabs/root
+            - ./docker/scheduling/root:/etc/cron.d/root
+        depends_on:
+            - web
+        restart: always
 
     supervisor:
         container_name: pakamuros.supervisor
