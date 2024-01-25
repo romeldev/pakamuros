@@ -21,7 +21,7 @@ services:
 
     scheduling:
         container_name: pakamuros.scheduling
-        image: rash07/php7.4-supervisor
+        build: ./docker/scheduling
         working_dir: /var/www/html/pakamuros
         volumes:
             - ./:/var/www/html/pakamuros
