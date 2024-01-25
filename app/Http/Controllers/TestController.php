@@ -18,11 +18,9 @@ class TestController extends Controller
     {
         $url = 'https://pruebaws01.sis.gob.pe/cxf/esb/negocio/registroFuaBatch/v2/?wsdl';
 
-        // obtener host
-        $host = parse_url($url, PHP_URL_HOST);
+        $url = urlIp($url);
 
-        // obtener la ip del host
-        $ip = gethostbyname($host);
+        dd($url);
 
         return response()->json([
             'host' => $host,

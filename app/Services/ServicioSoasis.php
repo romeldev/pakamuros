@@ -41,13 +41,16 @@ class ServicioSoasis
 			</soapenv:Body>
 		</soapenv:Envelope>';
 
+        $url = $this->webservice;
+        $url = urlIp($url);
+
         try {
             $response = Http::withoutVerifying()->withHeaders([
                 'content-type' => 'text/xml; charset=utf-8',
                 'User-Agent' => getUserAgent(),
             ])->withBody(
                 $body, 'text/xml'
-            )->post($this->webservice);
+            )->post($url);
 
 
             if($response->status()==200){
