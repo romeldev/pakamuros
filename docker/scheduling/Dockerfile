@@ -28,5 +28,4 @@ RUN echo "extension=pdo_sqlsrv.so" > /usr/local/etc/php/conf.d/pdo_sqlsrv.ini &&
 
 # Comando para iniciar los servicios y mantener el contenedor en ejecución
 CMD bash -c "chmod 644 /var/spool/cron/crontabs/root && \
-             service cron restart && \
-             tail -f /dev/null"
+             service cron restart"
