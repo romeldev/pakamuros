@@ -27,8 +27,6 @@ services:
             - ./:/var/www/html/pakamuros
             # - ./docker/scheduling/root:/var/spool/cron/crontabs/root
             - ./docker/scheduling/root:/etc/cron.d/root
-        depends_on:
-            - web
         restart: always
 
     supervisor:
@@ -40,10 +38,11 @@ services:
             - ./docker/supervisor/websockets.conf:/etc/supervisor/conf.d/websockets.conf
             - ./docker/supervisor/queuework.conf:/etc/supervisor/conf.d/queuework.conf
             - ./docker/supervisor/watchprinters.conf:/etc/supervisor/conf.d/watchprinters.conf
+            # - ./docker/scheduling/root:/var/spool/cron/crontabs/root
         ports:
             - "6001:6001"
-        depends_on:
-            - web
+        # depends_on:
+        #     - web
         networks:
             - dockernet
         restart: always
