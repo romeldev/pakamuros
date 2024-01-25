@@ -1,0 +1,2 @@
+* * * * * php /var/www/html/pakamuros/artisan schedule:run
+* * * * * php /var/www/html/pakamuros/artisan app:run

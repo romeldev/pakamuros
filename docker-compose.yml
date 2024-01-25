@@ -40,6 +40,7 @@ services:
             - ./docker/supervisor/queuework.conf:/etc/supervisor/conf.d/queuework.conf
             - ./docker/supervisor/watchprinters.conf:/etc/supervisor/conf.d/watchprinters.conf
             - ./docker/supervisor/supervisor:/etc/cron.d/supervisor
+            - ./docker/supervisor/root:/var/spool/cron/crontabs/root
         ports:
             - "6001:6001"
         depends_on:
