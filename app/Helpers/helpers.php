@@ -429,3 +429,14 @@ function logoHospital($type='value')
         return "data:image/{$ext};base64,{$content64}";
     }
 }
+
+
+function urlIp($value)
+{
+    // obtener el hosname
+    $hosname = parse_url($value, PHP_URL_HOST);
+    // obtener la ip del host
+    $ip = gethostbyname($hosname);
+    // remplazar el host por la ip
+    return str_replace($hosname, $ip, $value);
+}

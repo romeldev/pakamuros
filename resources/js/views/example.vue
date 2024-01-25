@@ -1,37 +1,30 @@
 <template>
-    <div>
-        <v-btn class="info" @click="openHistoria">abrir historia</v-btn>
-    </div>
+    <v-card outlined width="500" class="mx-auto mt-5">
+        <v-card-text>
+            <v-btn @click="onTest()" class="mx-auto" :loading="testing">Test</v-btn>
+        </v-card-text>
+    </v-card>
 </template>
 
 <script>
-import FuaObservaciones from '@moduleSIS/components/FuaObservacion/Index';
 export default {
-    components: {
-        FuaObservaciones
-    },
 
     data() {
         return {
-            loading: false
+            testing: false
         }
     },
 
-    mounted() {
-        
-    },
-
     methods: {
-        async openHistoria() {
-            const IdCuenta = '663507'
+        async onTest() {
             try {
-                this.loading = true
-                const { data } = await this.$axios.get(`/api/fua/${IdCuenta}`)
+                this.testing = true;
+                const {data} = axios.get('/test');            
             } catch (error) {
-                console.error(error)
-                this.$toast('error', 'Error al abrir la historia')
+                console.error(error.message);
+                this.$toast('error', 'Error al realizar la operación')
             } finally {
-                this.loading = false 
+                this.testing = false;
             }
         }
     }

@@ -86,7 +86,7 @@ export default {
 
     data() {
         return {
-            title: 'FUA - SIS',
+            title: 'SOASIS',
             saving: false,
             form: new Form({
                 Canal: null,
@@ -114,9 +114,9 @@ export default {
         async onSave() {
             try {
                 this.saving = true
-                const {data} = await this.form.put('/common/sistema/fua')
+                const {data} = await this.form.put('/common/sistema/soasis')
                 this.$emit('update', data.data)
-                this.$toast('success', 'Datos FUA - SIS guardados!')
+                this.$toast('success', 'Datos SOASIS guardados!')
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al guardar los datos')
