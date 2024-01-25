@@ -19,7 +19,7 @@
                 <TimeLine :showModal.sync="see_more" :idOrden="IdOrden" />
             </v-col>
         </v-row>
-        <v-footer fixed app class="text--accent-3 sticky-element py-3" style="height: 3rem">
+        <v-footer fixed app class="text--accent-3 sticky-element py-3" style="height: 3rem; z-index: 10000" >
             <v-btn color="error" class="mx-3" @click="back()" :loading="busy">
                 <v-icon left dark class="mr-1">
                     mdi-arrow-left-bold-box-outline

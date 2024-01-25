@@ -61,7 +61,7 @@
                             </template>
                             <v-list dense class="py-0">
                                 <v-list-item v-for="(item, j) in grupo.items" :key="j" :to="item.to" link
-                                    @click="showReports = false" router exact v-if="canReportItem(item.clave)" >
+                                    @click="showReports = false" router exact v-if="canReportItem(item.clave)">
                                     <v-list-item-action>
                                         <v-icon>{{ item.icon }}</v-icon>
                                     </v-list-item-action>
@@ -112,43 +112,28 @@
                     <router-view />
                 </transition>
             </div>
-
-        <v-footer padless>
-            <v-card class="flex" 
-            
-            flat tile>
-            <v-card-title class="light">
-                <!-- <strong class="subheading black--text">Logos y reconocimientos obtenidos!</strong> -->
-                <v-spacer></v-spacer>  
-                <v-spacer></v-spacer>  
-                <v-spacer></v-spacer>          
-                <v-row class="fill-height ma-0 justify-end" > 
-                            <v-col cols="6" sm="4">
-                                <v-img  src="/img/BuenasPracticasServir.png" width="300"
-                                ></v-img>
-                            </v-col>
-                            <v-col cols="6" sm="4">
-                                <v-img src="/img/PcmLogo.png" width="300"
-                                ></v-img>
-                            </v-col>                    
-                        </v-row>                        
-            </v-card-title>
-
-            <v-card-text class="py-2 gray--text text-right">
-                {{ new Date().getFullYear() }} — <strong>Pakamuros Soft</strong>
-            </v-card-text>
-            </v-card>
-  </v-footer>
-
         </v-main>
 
         <navegation-drawer-right id="custom-nav-right" :right.sync="right"
             :rightDrawer.sync="rightDrawer"></navegation-drawer-right>
 
         <password-form :showDialog.sync="showPassForm" :return.sync="returnPassForm"></password-form>
+        <v-footer fixed app>
+            <!-- <v-row dense no-gutters>
+                <v-col cols="12" md="9">
+                </v-col>
+                <v-col cols="12" md="3">
+                    <div></div>
+                </v-col>
+            </v-row> -->
+            {{ new Date().getFullYear() }} — <strong>Pakamuros Soft</strong>
+            <v-spacer></v-spacer>
+            <v-img src="/img/BuenasPracticasServir.png" max-width="11rem" max-height="2rem"></v-img>
+            <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img>
+        </v-footer>
 
-        
-       
+
+
     </v-app>
 </template>
 

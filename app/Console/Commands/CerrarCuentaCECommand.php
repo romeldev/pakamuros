@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\CuentaAtencion;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
@@ -42,6 +43,7 @@ class CerrarCuentaCECommand extends Command
         try {
             $cuentas = [];
             $tiempo = env('CUENTA_CE_TIEMPO_CERRAR', 30);
+            $lote_size = 1000;
             ini_set('memory_limit', '-1');
             $records = CuentaAtencion::join('Atenciones', 'Atenciones.IdCuentaAtencion', '=', 'FacturacionCuentasAtencion.IdCuentaAtencion')
                 ->where('IdEstado', 1)
@@ -51,13 +53,24 @@ class CerrarCuentaCECommand extends Command
                 ->orderBy('Atenciones.IdCuentaAtencion', 'desc')
                 ->get();
 
-            foreach ($records as $record) {
-                $record->IdEstado = 4;
-                $record->save();
-                $record->atencion->idEstadoAtencion = 3;
-                $record->atencion->save();
-                $cuentas[] = $record->IdCuentaAtencion;
+            $cuentasIds = $records->pluck('IdCuentaAtencion')->toArray();
+            $cuentasIdsPorLote = array_chunk($cuentasIds, $lote_size);
+
+            foreach ($cuentasIdsPorLote as $cuentasIds) {
+                CuentaAtencion::whereIn('IdCuentaAtencion', $cuentasIds)
+                    ->update(['IdEstado' => 4]);
+                Atencion::whereIn('IdCuentaAtencion', $cuentasIds)
+                    ->update(['idEstadoAtencion' => 3]);
+                array_push($cuentas, ...$cuentasIds);
             }
+
+            // foreach ($records as $record) {
+            //     $record->IdEstado = 4;
+            //     $record->save();
+            //     $record->atencion->idEstadoAtencion = 3;
+            //     $record->atencion->save();
+            //     $cuentas[] = $record->IdCuentaAtencion;
+            // }
             if (count($cuentas) == 0) {
                 $this->info('No se encontraron cuentas para cerrar');
             }else{
