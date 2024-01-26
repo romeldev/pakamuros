@@ -16,15 +16,18 @@ class Medicamento extends ModelSISPRO
         'Precentacion',
         'Concentracion',
         'FormaFarmaceutica',
+        'Activo',
     ];
 
-
+    protected $casts = [
+        'Activo' => 'boolean',
+    ];
 
     public function getDescripcionAttribute()
     {
         $value = $this->Nombre;
 
-        if(trim($this->Presentacion)!=='') $value .= " {$this->Presntacion}";
+        if(trim($this->Presentacion)!=='') $value .= " {$this->Presentacion}";
 
         if(trim($this->Concentracion)!=='') $value .= " {$this->Concentracion}";
 

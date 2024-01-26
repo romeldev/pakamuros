@@ -74,5 +74,10 @@ export default {
             to: { name: "general.sistema" },
             clave: "Sistema",
         },
+        {
+            icon: "img-comando",
+            title: "Tareas Programadas",
+            to: { name: "general.tareas-programadas" },
+        },
     ],
 };

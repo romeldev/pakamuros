@@ -21,7 +21,7 @@
         <tr>
             <td width="20%"><strong>FECHA:</strong> {{ $atencion->FechaIngreso->format('d/m/Y') }}</td>
             <td width="20%"><strong>HORA ATENCION:</strong> {{ $atencion->HoraIngreso }}</td>
-            <td width="20%"><strong>N°HC:</strong> {{ $atencion->paciente->NroHistoriaClinica }}</td>
+            <td width="20%"><strong>N°HC:</strong> {{ $atencion->paciente->NroDocumento }}</td>
             <td width="40%">
                 <svg viewBox="0 0 230 20" preserveAspectRatio="none">
                     <rect id="check" x="25" y="1" width="20" height="15" stroke="black" fill="withe" />
@@ -49,7 +49,8 @@
         </tr>
         <tr>
             <td><strong>N°CUENTA:</strong> {{ $atencion->IdCuentaAtencion }}</td>
-            <td colspan="3"><strong>NOMBRE Y APELLIDOS DEL PACIENTE:</strong>
+            <td><strong>N°ARCHIVO:</strong> {{ $atencion->paciente->NroHistoriaClinica }}</td>
+            <td colspan="3"><strong>PACIENTE:</strong>
                 {{ $atencion->paciente->ApellidosNombres }}
             </td>
 
@@ -75,7 +76,7 @@
             <strong>Tiempo de enfermedad:</strong>
             <span>{!! nl2br(e($consulta->CitaMotivoJson->TiempoEnfermedad ?? '')) !!}</span><br>
             <span><strong>Motivo de la consulta:</strong>
-                {!! nl2br(e($consulta->CitaMotivoJson->MotivoConsulta ?? '' )) !!}</span><br>
+                {!! nl2br(e($consulta->CitaMotivoJson->MotivoConsulta ?? '')) !!}</span><br>
             <span><strong>Sintomas y signos principales:</strong>
                 {!! nl2br(e(optional($consulta->CitaMotivoJson)->Relato)) !!}</span><br>
             <span><strong>Funciones fisiológicas:</strong></span><br>
@@ -169,20 +170,7 @@
             return $item->Detalles->count() > 0;
         });
         /*INTERCONSULTAS*/
-        // dd($atencion->atencionInterconsultas->toArray());
-        if ($atencion->atencionInterconsultas->count() > 0) {
-            $interconsulta = $atencion->atencionInterconsultas
-                ->map(function ($item) {
-                    return '(' . $item->interconsultaDiagnosticos->implode('diagnostico.CodigoCIE10', ', ') . ') ' . $item->especialidadSolicitada->Nombre;
-                })
-                ->implode(', ');
-        } else {
-            $interconsulta = $atencion->solicitudesEspecialidades
-                ->map(function ($item) {
-                    return '(' . $item->diagnostico->CodigoCIE10 . ') ' . $item->especialidad->Nombre;
-                })
-                ->implode(', ');
-        }
+        $interconsultas = \Modules\ConsultaExterna\Http\Resources\BothInterconsultaResource::make($atencion)->resolve();
         /*REFERENCIA*/
         $referencia = $atencion->datosAdicionales->establecimientoDestino;
         $referencia = $referencia->Codigo ? "$referencia->Nombre" : '';
@@ -203,16 +191,49 @@
             <strong>Resultado RX:</strong>
             <span></span><br>
         </div>
-        <strong>PROCEDIMIENTOS DE CONSULTA AMBULATORIA:</strong>
+        <strong>PROCEDIMIENTOS DE CONSULTA AMBULATORIA:</strong> <br>
         @foreach ($otrasSol as $value)
             <span>{{ $value->Detalles }}</span> <br>
         @endforeach
         @foreach ($procedimientos as $value)
             <span>{{ $value->Detalles }}</span> <br>
         @endforeach
-        <strong>INTERCONSULTA:</strong>
-        <span>{{ $interconsulta }}</span><br>
-        <strong>REFERENCIA A OTRO ESTABLECIMIENTO:</strong>
+        <strong>INTERCONSULTA:</strong><br>
+        <table width="100%">
+            @foreach (array_chunk($interconsultas, 2) as $key => $rows)
+                <tr>
+                    @foreach ($rows as $col)
+                        <td width="50%" valign="top">
+                            ({{ collect($col['Diagnosticos'])->implode('CodigoDiagnostico', ', ') }} -
+                            {{ $col['EspecialidadSolicitada'] }} - {{ $col['MotivoInterconsulta'] }}:
+                            {{ $col['Resumen'] }})
+                        </td>
+                    @endforeach
+                </tr>
+            @endforeach
+        </table>
+        <strong>SOLICITUDES DE OTROS PROCEDIMIENTOS:</strong><br>
+        <table width="100%">
+            @foreach ($atencion->SolicitudesProcedimientos->chunk(2) as $key => $rows)
+                <tr>
+                    @foreach ($rows as $col)
+                        <td width="50%" valign="top">
+                            {{ implode(' ', [
+                                '(',
+                                $col->Cantidad,
+                                ')',
+                                $col->producto->Codigo,
+                                $col->producto->Nombre,
+                                $col->Diagnostico->Codigo,
+                                $col->Observacion,
+                            ]) }}
+                        </td>
+                    @endforeach
+                </tr>
+            @endforeach
+        </table>
+        {{-- <span>{{ $iterconsulta_str }}</span><br> --}}
+        <strong>REFERENCIA A OTRO ESTABLECIMIENTO:</strong><br>
         <span>{{ $referencia }}</span><br>
         <strong>OBSERVACIONES:</strong>
         <span>{{ $consulta->CitaObservaciones }}</span><br>
@@ -267,7 +288,10 @@
                 <span>CONTRAREFERENCIA AL ESTABLECIMIENTO DE ORIGEN:</span>
             </div>
             <div class="col-3">
-                @include('common::signature', ['mssg' => $atencion->medicoIngreso->empleado->ApellidosNombres, 'document' => $atencion->medicoIngreso->empleado->DNI])
+                @include('common::signature', [
+                    'mssg' => $atencion->medicoIngreso->empleado->ApellidosNombres,
+                    'document' => $atencion->medicoIngreso->empleado->DNI,
+                ])
             </div>
         </div>
     </div>

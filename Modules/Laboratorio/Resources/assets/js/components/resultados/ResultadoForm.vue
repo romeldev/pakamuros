@@ -1,7 +1,28 @@
 <template>
     <div>
+        <v-toolbar color="warning" dense class="fixed-bar">
+            <v-btn small class="mr-2" @click="back()" :loading="busy" text dark>
+                <v-icon left dark class="mr-1">
+                    mdi-arrow-left-bold-box-outline
+                </v-icon>
+                Atrás
+            </v-btn>
+            <v-icon dark>{{ this.form.orden.Sexo != 'Femenino' ? 'mdi-face-man' : 'mdi-face-woman' }}</v-icon>
+            <span class="mr-3 text-white">
+                <strong>
+                    {{ `${this.form.orden?.ApellidosNombres} - ${this.form.orden?.Edad}` }}
+                </strong>
+            </span>
+            <span class="mr-3 text-white"> <strong>({{ this.form.orden?.DescripcionServicio }})</strong> </span>
+
+            <v-spacer></v-spacer>
+            <v-btn rounded small @click="see_more = !see_more" depressed>
+                <v-icon left>mdi-history</v-icon>
+                Historial
+            </v-btn>
+        </v-toolbar>
         <v-row dense no-gutters justify="space-between">
-            <v-col cols="auto">
+            <!-- <v-col cols="auto">
                 <template>
                     <v-btn class="font-weight-bold font-custom control-label" :color="see_more ? 'error' : 'primary'" small
                         text @click="see_more = !see_more">
@@ -10,7 +31,7 @@
                         </strong>
                     </v-btn>
                 </template>
-            </v-col>
+            </v-col> -->
             <v-col class="text-center" cols="12">
                 <v-progress-circular v-if="busy" size="200" indeterminate color="success"></v-progress-circular>
             </v-col>
@@ -19,7 +40,7 @@
                 <TimeLine :showModal.sync="see_more" :idOrden="IdOrden" />
             </v-col>
         </v-row>
-        <v-footer fixed app class="text--accent-3 sticky-element py-3" style="height: 3rem">
+        <!-- <v-footer fixed app class="text--accent-3 sticky-element py-3" style="height: 3rem; z-index: 10000">
             <v-btn color="error" class="mx-3" @click="back()" :loading="busy">
                 <v-icon left dark class="mr-1">
                     mdi-arrow-left-bold-box-outline
@@ -30,7 +51,7 @@
                 PACIENTE: {{ fotter }}
             </span>
             <v-spacer></v-spacer>
-        </v-footer>
+        </v-footer> -->
     </div>
 </template>
 
@@ -114,4 +135,12 @@ export default {
 }
 </script>
 
-<style></style>
+<style scoped>
+.fixed-bar {
+    position: sticky;
+    position: -webkit-sticky;
+    /* for Safari */
+    top: 64px;
+    z-index: 2;
+}
+</style>

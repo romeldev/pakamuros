@@ -16,5 +16,10 @@ class Insumo extends ModelSISPRO
         'Precentacion',
         'Concentracion',
         'FormaFarmaceutica',
+        'Activo',
+    ];
+
+    protected $casts = [
+        'Activo' => 'boolean',
     ];
 }

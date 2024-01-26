@@ -1,0 +1,738 @@
+[2024-01-04 14:42:28][1415877] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:42:28][1415877] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:42:28][1415878] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:42:28][1415878] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:43:28][1415879] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:43:28][1415879] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:43:28][1415880] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:43:28][1415880] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:43:31][1415883] Processing: Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 14:43:34][1415883] Processed:  Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 14:44:29][1415881] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:44:29][1415881] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:44:29][1415882] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:44:29][1415882] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:45:29][1415884] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:45:29][1415884] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:45:29][1415885] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:45:29][1415885] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:46:30][1415886] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:46:30][1415886] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:46:30][1415887] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:46:30][1415887] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:47:21][1415890] Processing: Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 14:47:24][1415890] Processed:  Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 14:47:30][1415888] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:47:30][1415888] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:47:30][1415889] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:47:30][1415889] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:48:30][1415891] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:48:30][1415891] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:48:30][1415892] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:48:30][1415892] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:49:31][1415893] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:49:31][1415893] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:49:31][1415894] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:49:31][1415894] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:50:31][1415895] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:50:31][1415895] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:50:31][1415896] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:50:31][1415896] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:51:32][1415897] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:51:32][1415897] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:51:32][1415898] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:51:32][1415898] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:52:32][1415899] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:52:32][1415899] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:52:32][1415900] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:52:32][1415900] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:53:33][1415901] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:53:33][1415901] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:53:33][1415902] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:53:33][1415902] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:53:57][1415905] Processing: Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 14:54:00][1415905] Processed:  Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 14:54:33][1415903] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:54:33][1415903] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:54:33][1415904] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:54:33][1415904] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:55:33][1415906] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:55:33][1415906] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:55:33][1415907] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:55:33][1415907] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:55:54][1415910] Processing: Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 14:55:57][1415910] Processed:  Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 14:56:34][1415908] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:56:34][1415908] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:56:34][1415909] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:56:34][1415909] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:57:34][1415911] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:57:34][1415911] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:57:34][1415912] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:57:34][1415912] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:58:35][1415913] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:58:35][1415913] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:58:35][1415914] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:58:35][1415914] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:58:35][1415915] Processing: Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 14:58:37][1415915] Processed:  Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 14:59:35][1415916] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:59:35][1415916] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 14:59:35][1415917] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 14:59:35][1415917] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:00:35][1415918] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:00:35][1415918] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:00:35][1415919] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:00:35][1415919] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:00:38][1415922] Processing: Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 15:00:41][1415922] Processed:  Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 15:01:36][1415920] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:01:36][1415920] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:01:36][1415921] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:01:36][1415921] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:02:36][1415923] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:02:36][1415923] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:02:36][1415924] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:02:36][1415924] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:02:42][1415927] Processing: Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 15:02:45][1415927] Processed:  Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 15:03:36][1415925] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:03:36][1415925] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:03:36][1415926] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:03:36][1415926] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:04:37][1415928] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:04:37][1415928] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:04:37][1415929] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:04:37][1415929] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:05:37][1415930] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:05:37][1415930] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:05:37][1415931] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:05:37][1415931] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:06:38][1415932] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:06:38][1415932] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:06:38][1415933] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:06:38][1415933] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:07:38][1415934] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:07:38][1415934] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:07:38][1415935] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:07:38][1415935] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:08:38][1415936] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:08:39][1415936] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:08:39][1415937] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:08:39][1415937] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:09:06][1415940] Processing: Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 15:09:08][1415940] Processed:  Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-04 15:09:39][1415938] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:09:39][1415938] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:09:39][1415939] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:09:39][1415939] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:10:39][1415941] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:10:39][1415941] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:10:39][1415942] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:10:39][1415942] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:11:40][1415943] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:11:40][1415943] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:11:40][1415944] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:11:40][1415944] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:12:40][1415945] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:12:40][1415945] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:12:41][1415946] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:12:41][1415946] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:13:41][1415947] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:13:41][1415947] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:13:41][1415948] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:13:41][1415948] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:14:42][1415949] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:14:42][1415949] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:14:42][1415950] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:14:42][1415950] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:15:42][1415951] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:15:42][1415951] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:15:42][1415952] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:15:42][1415952] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:16:43][1415953] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:16:43][1415953] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:16:43][1415954] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:16:43][1415954] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:17:43][1415955] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:17:43][1415955] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:17:43][1415956] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:17:44][1415956] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:18:44][1415957] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:18:44][1415957] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:18:44][1415958] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:18:44][1415958] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:19:45][1415959] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:19:45][1415959] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:19:45][1415960] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:19:45][1415960] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:20:45][1415961] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:20:45][1415961] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:20:45][1415962] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:20:45][1415962] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:21:45][1415963] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:21:45][1415963] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:21:45][1415964] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:21:45][1415964] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:22:46][1415965] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:22:46][1415965] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:22:46][1415966] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:22:46][1415966] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:23:46][1415967] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:23:46][1415967] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:23:46][1415968] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:23:46][1415968] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:24:46][1415969] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:24:47][1415969] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:24:47][1415970] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:24:47][1415970] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:25:47][1415971] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:25:47][1415971] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:25:47][1415972] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:25:47][1415972] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:26:47][1415973] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:26:47][1415973] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:26:47][1415974] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:26:47][1415974] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:27:48][1415975] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:27:48][1415975] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:27:48][1415976] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:27:48][1415976] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:28:48][1415977] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:28:48][1415977] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:28:48][1415978] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:28:48][1415978] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:29:49][1415979] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:29:49][1415979] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:29:49][1415980] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:29:49][1415980] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:30:49][1415981] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:30:49][1415981] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:30:49][1415982] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:30:49][1415982] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:31:50][1415983] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:31:50][1415983] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:31:50][1415984] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:31:50][1415984] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:32:50][1415985] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:32:50][1415985] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:32:50][1415986] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:32:50][1415986] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:33:51][1415987] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:33:51][1415987] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:33:51][1415988] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:33:51][1415988] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:34:51][1415989] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:34:51][1415989] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:34:51][1415990] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:34:51][1415990] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:35:51][1415991] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:35:51][1415991] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:35:51][1415992] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:35:52][1415992] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:36:52][1415993] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:36:52][1415993] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:36:52][1415994] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:36:52][1415994] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:37:52][1415995] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:37:52][1415995] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:37:52][1415996] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:37:52][1415996] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:38:53][1415997] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:38:53][1415997] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:38:53][1415998] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:38:53][1415998] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:39:53][1415999] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:39:53][1415999] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:39:53][1416000] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:39:53][1416000] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:40:53][1416001] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:40:53][1416001] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:40:53][1416002] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:40:53][1416002] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:41:54][1416003] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:41:54][1416003] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:41:54][1416004] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:41:54][1416004] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:42:54][1416005] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:42:54][1416005] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:42:54][1416006] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:42:54][1416006] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:43:55][1416007] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:43:55][1416007] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:43:55][1416008] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:43:55][1416008] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:44:55][1416009] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:44:55][1416009] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:44:55][1416010] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:44:55][1416010] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:45:56][1416011] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:45:56][1416011] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:45:56][1416012] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:45:56][1416012] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:46:56][1416013] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:46:56][1416013] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:46:56][1416014] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:46:56][1416014] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:47:57][1416015] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:47:57][1416015] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:47:57][1416016] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:47:57][1416016] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:48:57][1416017] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:48:57][1416017] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:48:57][1416018] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:48:57][1416018] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:49:58][1416019] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:49:58][1416019] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:49:58][1416020] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:49:58][1416020] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:50:58][1416021] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:50:58][1416021] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:50:58][1416022] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:50:58][1416022] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:51:59][1416023] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:51:59][1416023] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:51:59][1416024] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:51:59][1416024] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:52:59][1416025] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:52:59][1416025] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:52:59][1416026] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:52:59][1416026] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:53:59][1416027] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:53:59][1416027] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:53:59][1416028] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:53:59][1416028] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:55:00][1416029] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:55:00][1416029] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:55:00][1416030] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:55:00][1416030] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:56:00][1416031] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:56:00][1416031] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:56:00][1416032] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:56:00][1416032] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:57:01][1416033] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:57:01][1416033] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:57:01][1416034] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:57:01][1416034] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:58:01][1416035] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:58:01][1416035] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:58:01][1416036] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:58:01][1416036] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:59:02][1416037] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:59:02][1416037] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 15:59:02][1416038] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 15:59:02][1416038] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:00:02][1416039] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:00:02][1416039] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:00:02][1416040] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:00:02][1416040] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:01:03][1416041] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:01:03][1416041] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:01:03][1416042] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:01:03][1416042] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:02:03][1416043] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:02:03][1416043] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:02:03][1416044] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:02:03][1416044] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:03:03][1416045] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:03:03][1416045] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:03:03][1416046] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:03:04][1416046] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:04:04][1416047] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:04:04][1416047] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:04:04][1416048] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:04:04][1416048] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:05:04][1416049] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:05:04][1416049] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:05:04][1416050] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:05:04][1416050] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:06:05][1416051] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:06:05][1416051] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:06:05][1416052] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:06:05][1416052] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:07:05][1416053] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:07:06][1416053] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:07:06][1416054] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:07:06][1416054] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:08:06][1416055] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:08:06][1416055] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:08:06][1416056] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:08:06][1416056] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:09:07][1416057] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:09:07][1416057] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:09:07][1416058] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:09:07][1416058] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:10:07][1416059] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:10:07][1416059] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:10:07][1416060] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:10:07][1416060] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:11:08][1416061] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:11:08][1416061] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:11:08][1416062] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:11:08][1416062] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:12:08][1416063] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:12:08][1416063] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:12:08][1416064] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:12:08][1416064] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:13:09][1416065] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:13:09][1416065] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:13:09][1416066] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:13:09][1416066] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:14:09][1416067] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:14:09][1416067] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:14:09][1416068] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:14:10][1416068] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:15:10][1416069] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:15:10][1416069] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:15:10][1416070] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:15:10][1416070] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:16:11][1416071] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:16:11][1416071] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:16:11][1416072] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:16:11][1416072] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:17:11][1416073] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:17:11][1416073] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:17:11][1416074] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:17:11][1416074] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:18:12][1416075] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:18:12][1416075] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:18:12][1416076] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:18:12][1416076] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:19:12][1416077] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:19:12][1416077] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:19:12][1416078] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:19:12][1416078] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:20:13][1416079] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:20:13][1416079] Processed:  App\Jobs\NuevoComprobante
+[2024-01-04 16:20:13][1416080] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-04 16:20:13][1416080] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 09:28:10][1492136] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 09:28:10][1492136] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 10:47:05][1492286] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 10:47:06][1492286] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 10:47:06][1492287] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 10:47:06][1492287] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 10:48:06][1492288] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 10:48:06][1492288] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 10:48:06][1492289] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 10:48:06][1492289] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:02:59][1492290] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:03:00][1492290] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:03:00][1492291] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:03:00][1492291] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:06:45][1492292] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:06:46][1492292] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:06:46][1492293] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:06:46][1492293] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:07:46][1492294] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:07:46][1492294] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:07:46][1492295] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:07:47][1492295] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:08:47][1492296] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:08:47][1492296] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:08:47][1492297] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:08:47][1492297] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:09:47][1492298] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:09:47][1492298] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:09:47][1492299] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:09:47][1492299] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:10:47][1492301] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:10:47][1492301] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:16:50][1492312] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:16:50][1492312] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:16:50][1492313] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:16:50][1492313] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:17:50][1492314] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:17:50][1492314] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:17:50][1492315] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:17:50][1492315] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:18:06][1492318] Processing: Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-25 11:18:06][1492318] Processed:  Modules\Laboratorio\Jobs\AudDelOrdenLabJob
+[2024-01-25 11:19:52][1492319] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:19:52][1492319] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:19:52][1492320] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:19:52][1492320] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:20:52][1492321] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:20:52][1492321] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:20:52][1492322] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:20:52][1492322] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:35:54][1492352] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:35:54][1492352] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:35:54][1492353] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:35:54][1492353] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:36:54][1492354] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:36:54][1492354] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:36:55][1492355] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:36:55][1492355] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:37:55][1492356] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:37:55][1492356] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:37:55][1492357] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:37:55][1492357] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:38:55][1492358] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:38:55][1492358] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:38:55][1492359] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:38:55][1492359] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:39:55][1492360] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:39:55][1492360] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:39:55][1492361] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:39:55][1492361] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:40:56][1492362] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:40:56][1492362] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:40:56][1492363] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:40:56][1492363] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:41:56][1492364] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:41:56][1492364] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:41:56][1492365] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:41:56][1492365] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:42:56][1492366] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:42:56][1492366] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:45:57][1492372] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:45:57][1492372] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:45:57][1492373] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:45:57][1492373] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:46:57][1492374] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:46:57][1492374] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:46:57][1492375] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:46:57][1492375] Processed:  App\Jobs\NuevoComprobante
+[2024-01-25 11:47:57][1492376] Processing: App\Jobs\NuevoComprobante
+Undefined offset: 0
+[2024-01-25 11:47:57][1492376] Processed:  App\Jobs\NuevoComprobante

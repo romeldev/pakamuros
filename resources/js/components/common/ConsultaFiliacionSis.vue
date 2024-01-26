@@ -78,7 +78,7 @@
                     <v-row v-show="form.TipoBusqueda=='PorDocumento'">
                         <!-- TipoDocumento -->
                         <v-col cols="12" sm="6">
-                            <v-select dense
+                            <v-select dense outlined
                                 :items="meta.documentos"
                                 label="Doc.Identidad"
                                 v-model="form.TipoDocumento"
@@ -89,7 +89,7 @@
                         </v-col>
                         <!-- NroDocumento -->
                         <v-col cols="12" sm="6">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 label="NroDocumento"
                                 v-model="form.NroDocumento"
                                 hide-details="auto"
@@ -104,7 +104,7 @@
                     <v-row v-show="form.TipoBusqueda=='PorFiliacion'">
                         <!-- Tabla -->
                         <v-col cols="12">
-                            <v-select dense
+                            <v-select dense outlined
                                 :items="meta.formatos"
                                 label="Tabla"
                                 v-model="form.Tabla"
@@ -116,7 +116,7 @@
 
                         <!-- Disa -->
                         <v-col cols="12" sm="6">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 type="search"
                                 label="Disa"
                                 v-model="form.Disa"
@@ -129,7 +129,7 @@
 
                         <!-- TipoFormato -->
                         <v-col cols="12" sm="6">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 type="search"
                                 label="Tipo Formato"
                                 v-model="form.TipoFormato"
@@ -142,7 +142,7 @@
 
                         <!-- NroContrato -->
                         <v-col cols="12" sm="6">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 label="Nro Contrato"
                                 v-model="form.NroContrato"
                                 hide-details="auto"
@@ -153,7 +153,7 @@
                         </v-col>
                         <!-- Correlativo -->
                         <v-col cols="12" sm="6">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 label="Correlativo"
                                 v-model="form.Correlativo"
                                 hide-details="auto"
@@ -433,7 +433,7 @@ export default {
                 if(data.status) {
                     this.seguro = data.filiacion
                 }else{
-                    this.$toast('warning', data.error)
+                    this.$toast('warning', data.message)
                 }
 
                 return data.status? data.filiacion: null

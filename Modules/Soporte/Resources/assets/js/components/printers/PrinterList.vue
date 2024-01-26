@@ -82,12 +82,12 @@ export default {
         this.headers = [
             { text: "N°", value: "index" },
             { text: "Id", value: "IdImpresora" },
-            { text: "Nombre", value: "Nombre" },
-            { text: "Conexion", value: "Conexion" },
-            { text: "Shared", value: "shared" },
-            { text: "Driver", value: "driver" },
-            { text: "Port", value: "port" },
-            { text: "Estado", value: "online_status" },
+            { text: "Nombre", value: "Nombre", sortable: true },
+            { text: "Conexion", value: "Conexion", sortable: true },
+            { text: "Shared", value: "shared", sortable: true },
+            { text: "Driver", value: "driver", sortable: true },
+            { text: "Port", value: "port", sortable: true },
+            { text: "Estado", value: "online_status", sortable: true },
             { text: "", value: "actions", width: "8rem" },
         ];
     },
