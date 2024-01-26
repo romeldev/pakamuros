@@ -112,7 +112,7 @@
                                 :error-messages="form.errors.get('Paciente.IdAseguradora')"
                             >
                                 <template #append-outer>
-                                    <ConsultaFiliacionSis ref="ConsultaSis" ShowOpenBtn @click:accept="handleConsultaSis" />
+                                    <ConsultaFiliacionSis ref="ConsultaFiliacion" ShowOpenBtn @click:accept="handleConsultarFiliacion" />
                                 </template>
                             </v-select>
 
@@ -202,6 +202,28 @@
                 <v-divider class="ma-0"></v-divider>
                 <v-card-text>
                     <v-row>
+                        <!-- FgRegistro -->
+                        <v-col cols="12">
+                            <v-select dense outlined
+                                :items="meta.fg_registros"
+                                label="Registro"
+                                v-model="form.FgRegistro"
+                                hide-details="auto"
+                                :error="form.errors.has('FgRegistro')"
+                                :error-messages="form.errors.get('FgRegistro')"
+                            ></v-select>
+                        </v-col>
+                        <!-- FechaHora -->
+                        <v-col cols="12">
+                            <v-text-field dense outlined
+                                type="datetime-local"
+                                label="Fecha y hora"
+                                v-model="form.FechaHora"
+                                hide-details="auto"
+                                :error="form.errors.has('FechaHora')"
+                                :error-messages="form.errors.get('FechaHora')"
+                            ></v-text-field>
+                        </v-col>
                         <!-- IdServicioOrigen -->
                         <v-col cols="12">
                             <v-text-field dense outlined
@@ -385,6 +407,9 @@ export default {
                 }
                 const {data} = await axios.post('/refcon/buscar-paciente', params)
 
+                const beforeIdPaciente = this.form.Paciente.IdPaciente
+
+
                 this.form.Paciente.IdPaciente = data.data.IdPaciente
                 this.form.Paciente.IdTipoDocumento = data.data.IdTipoDocumento
                 this.form.Paciente.NroDocumento = data.data.NroDocumento
@@ -402,11 +427,40 @@ export default {
 
                 this.form.Paciente.DescDistritoActual = data.data.DescDistritoActual
                 this.form.Paciente.DescDistritoReniec = data.data.DescDistritoReniec
+
+                if(beforeIdPaciente!=data.IdPaciente){
+                    this.form.Paciente.IdSiaSis = null
+                    this.form.Paciente.IdAseguradora = null
+                    this.form.Paciente.IdTipoSeguro = null
+                    this.form.Paciente.NroSeguro = null
+                    this.form.Paciente.FechaVencimiento = null
+
+                    this.consultarFiliacion(this.form.Paciente.IdPaciente)
+                }
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al buscar el paciente')
             } finally {
                 this.loadingPaciente = false   
+            }
+        },
+
+        async consultarFiliacion(IdPaciente){
+            this.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorIdPaciente'
+            this.$refs.ConsultaFiliacion.form.IdPaciente = IdPaciente
+            const data = await this.$refs.ConsultaFiliacion.getData()
+            this.$refs.ConsultaFiliacion.clickAccept();
+            this.$refs.ConsultaFiliacion.closeForm()
+        },
+
+        handleConsultarFiliacion({filiacion}) {
+            if(filiacion!==null) {
+                this.form.Paciente.IdSiaSis = filiacion.IdSiaSis
+                this.form.Paciente.IdAseguradora = 3
+                this.form.Paciente.IdTipoSeguro = filiacion.IdTipoSeguro
+                this.form.Paciente.NroSeguro = filiacion.NroAfiliacion
+                this.form.Paciente.FechaVencimiento = filiacion.Fbaja
             }
         },
 

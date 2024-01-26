@@ -2,12 +2,21 @@
 
 namespace Modules\Refcon\Http\Controllers;
 
+use App\Services\ServicioRefon;
+use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Paciente;
-use Illuminate\Contracts\Support\Renderable;
-use Illuminate\Http\Request;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Illuminate\Routing\Controller;
 use Modules\Refcon\Http\Requests\BuscarPacienteRequest;
 use Modules\Refcon\Http\Resources\BuscarPacienteResource;
+use Illuminate\Http\Request;
+use Modules\Facturacion\Models\CatalogoServicio;
+use Modules\Refcon\Http\Resources\BuscarDiagnosticoResource;
+use Modules\Refcon\Http\Resources\BuscarMedicamentoResource;
+use Modules\Refcon\Http\Resources\BuscarProcedimientoResource;
+use Illuminate\Support\Facades\Validator;
+use Modules\Refcon\Http\Resources\BuscarResponsableResource;
 
 class RefconController extends Controller
 {
@@ -19,5 +28,93 @@ class RefconController extends Controller
             ->first();
 
         return new BuscarPacienteResource($data);
+    }
+
+    public function buscarDiagnosticos(Request $request)
+    {
+        $data = Diagnostico::query()
+            ->when($request->Codigo, function($q, $value){
+                $q->where('codigoCIEsinPto', 'like', "%$value%");
+            })
+            ->when($request->Descripcion, function($q, $value){
+                $q->where('Descripcion', 'like', "%$value%");
+            })
+            ->where('EsActivo', true)
+            ->orderBy('Descripcion')
+            ->orderBy('codigoCIEsinPto')
+            ->paginate($request->itemsPerPage?? 10);
+
+        return BuscarDiagnosticoResource::collection($data);
+    }
+
+    public function buscarResponsable(Request $request)
+    {
+        $data = Empleado::query()
+            ->where('idTipoDocumento', $request->IdTipoDocumento)
+            ->where('DNI', $request->NroDocumento)
+            ->first();
+
+        if($data) {
+            return [
+                'success' => true,
+                'data' => new BuscarResponsableResource($data),
+            ];
+        }else {
+            return response()->json([
+                'success' => false,
+                'message' => 'No se encontró el responsable',
+            ]);
+        }
+    }
+
+    public function buscarDiagnosticoCiex($ciex)
+    {
+        $servicioRefcon = new ServicioRefon();
+        $res = $servicioRefcon->fetchInterop(
+            'get', 'refcon-interoperabilidad/v1.0/listadoCiex',
+            ['idCiex' => $ciex]
+        );
+        return response()->json($res);
+    }
+
+    public function buscarMedicamentos(Request $request)
+    {
+        $data = CatalogoBienInsumo::query()
+            ->when($request->Codigo, function($q, $value){
+                $q->where('Codigo', 'like', "%$value%");
+            })
+            ->when($request->Descripcion, function($q, $value){
+                $q->where('Nombre', 'like', "%$value%");
+            })
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage?? 10);
+
+        return BuscarMedicamentoResource::collection($data);
+    }
+
+    public function buscarProcedimientos(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'Grupo' => 'required|in:P,I,L',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+
+        $data = CatalogoServicio::query()
+            ->when($request->Codigo, function($q, $value){
+                $q->where('Codigo', 'like', "%$value%");
+            })
+            ->when($request->Descripcion, function($q, $value){
+                $q->where('Nombre', 'like', "%$value%");
+            })
+            ->when($request->Grupo!='P', function($q) use($request) {
+                $value = $request->Grupo;
+                $q->whereHas('Puntos.PuntoCarga', function($q) use($value){
+                    $q->where('TipoPunto', $value);
+                });
+            })
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage?? 10);
+
+        return BuscarProcedimientoResource::collection($data);
     }
 }

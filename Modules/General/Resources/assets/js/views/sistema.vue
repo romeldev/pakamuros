@@ -17,6 +17,7 @@
         </v-col>
         <v-col cols="12" sm="6">
             <Soasis :data-form="form.Soasis" @update="updateSoasis"/>
+            <Refcon :data-form="form.Refcon" @update="updateRefcon"/>
         </v-col>
         <v-col cols="12" sm="6">
             <Parametros />
@@ -32,6 +33,7 @@ import Logos from '../components/Sistema/Logos.vue'
 import Facturacion from '../components/Sistema/Facturacion.vue'
 import Parametros from '../components/Sistema/Parametros.vue'
 import Soasis from '../components/Sistema/Soasis.vue'
+import Refcon from '../components/Sistema/Refcon.vue'
 
 export default {
     components: {
@@ -42,6 +44,7 @@ export default {
         Facturacion,
         Parametros,
         Soasis,
+        Refcon,
     },
 
     data() {
@@ -53,6 +56,7 @@ export default {
                 ConsultaSis: {},
                 Facturacion: {},
                 Soasis: {},
+                Refcon: {},
             })
         }
     },

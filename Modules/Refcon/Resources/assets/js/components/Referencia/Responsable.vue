@@ -20,16 +20,18 @@
                 hide-details="auto"
                 :error="form.errors.has(`${formKey}.NroDocumento`)"
                 :error-messages="form.errors.get(`${formKey}.NroDocumento`)"
+                append-icon="mdi-magnify"
+                @click:append="buscarResponsable()"
             ></v-text-field>
         </v-col>
-        <!-- ResponsableReferencia.ApellidosNombres -->
+        <!-- _fullname -->
         <v-col cols="12">
             <v-text-field dense outlined
                 label="Personal"
-                v-model="form[formKey].ApellidosNombres"
+                :value="_fullname"
                 hide-details="auto"
-                :error="form.errors.has(`${formKey}.ApellidosNombres`)"
-                :error-messages="form.errors.get(`${formKey}.ApellidosNombres`)"
+                :error="form.errors.has(`${formKey}.ApellidoPaterno`) || form.errors.has(`${formKey}.ApellidoMaterno`) || form.errors.has(`${formKey}.Nombres`)"
+                :error-messages="form.errors.get(`${formKey}.ApellidoPaterno`) || form.errors.get(`${formKey}.ApellidoMaterno`) || form.errors.get(`${formKey}.Nombres`)"
                 disabled
             ></v-text-field>
         </v-col>
@@ -45,6 +47,7 @@
                 @change="changeProfesion"
             ></v-autocomplete>
         </v-col>
+        <!-- IdColegio -->
         <v-col cols="12">
             <v-text-field dense outlined
                 label="Colegio"
@@ -53,6 +56,28 @@
                 :error="form.errors.has(`${formKey}.IdColegio`)"
                 :error-messages="form.errors.get(`${formKey}.IdColegio`)"
                 disabled
+            ></v-text-field>
+        </v-col>
+        <!-- IdSexo -->
+        <v-col cols="12" sm="6">
+            <v-select dense outlined
+                :items="meta.tiposSexo"
+                label="Sexo"
+                v-model="form[formKey].IdSexo"
+                hide-details="auto"
+                :error="form.errors.has(`${formKey}.IdSexo`)"
+                :error-messages="form.errors.get(`${formKey}.IdSexo`)"
+            ></v-select>
+        </v-col>
+        <!-- FechaNacimiento -->
+        <v-col cols="12" sm="6">
+            <v-text-field dense outlined
+                type="date"
+                label="F.Nacimiento"
+                v-model="form[formKey].FechaNacimiento"
+                hide-details="auto"
+                :error="form.errors.has(`${formKey}.FechaNacimiento`)"
+                :error-messages="form.errors.get(`${formKey}.FechaNacimiento`)"
             ></v-text-field>
         </v-col>
     </v-row>
@@ -69,6 +94,12 @@ export default {
         title: { type: String },
     },
 
+    data() {
+        return {
+            searching: false,
+        }
+    },
+
     computed: {
         _tiposDocumento() {
             return this.meta.tiposDocumento.map(x => {
@@ -77,6 +108,14 @@ export default {
                     text: `${x.value} - ${x.text}`
                 }
             })
+        },
+
+        _fullname() {
+            let value = ''
+            if(this.form[this.formKey].ApellidoPaterno) value += this.form[this.formKey].ApellidoPaterno
+            if(this.form[this.formKey].ApellidoMaterno) value += ` ${this.form[this.formKey].ApellidoMaterno}`
+            if(this.form[this.formKey].Nombres) value += ` ${this.form[this.formKey].Nombres}`
+            return value
         }
     },
 
@@ -89,6 +128,37 @@ export default {
             }else {
                 this.form[this.formKey].IdColegio = null
                 this.form[this.formKey].DescColegio = null
+            }
+        },
+
+        async buscarResponsable(){
+            try {
+                this.searching = true
+                const params = {
+                    IdTipoDocumento: this.form[this.formKey].IdTipoDocumento,
+                    NroDocumento: this.form[this.formKey].NroDocumento,
+                }
+                const {data} = await axios.get('/refcon/buscar-responsable', {params})
+
+                if(data.success) {
+                    this.form[this.formKey].IdTipoDocumento = ''+data.data.IdTipoDocumento
+                    this.form[this.formKey].NroDocumento = data.data.NroDocumento
+                    this.form[this.formKey].ApellidoPaterno = data.data.ApellidoPaterno
+                    this.form[this.formKey].ApellidoMaterno = data.data.ApellidoMaterno
+                    this.form[this.formKey].Nombres = data.data.Nombres
+                    this.form[this.formKey].IdProfesion = data.data.IdProfesion
+                    this.form[this.formKey].IdColegio = data.data.IdColegio
+                    this.form[this.formKey].DescColegio = data.data.DescColegio
+                    this.form[this.formKey].IdSexo = data.data.IdSexo
+                    this.form[this.formKey].FechaNacimiento = data.data.FechaNacimiento
+                }else {
+                    this.$toast('warning', data.message)
+                }
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al buscar el responsable.')
+            } finally {
+                this.searching = false
             }
         }
     }

@@ -11,7 +11,6 @@ use Modules\Refcon\Models\Profesion;
 use Modules\Refcon\Models\TipoDocumento;
 use Modules\Refcon\Models\TipoTransporte;
 use App\Services\ServicioRefon;
-use Modules\Facturacion\Models\FuenteFinanciamiento;
 use Modules\Refcon\Models\Aseguradora;
 use Modules\Refcon\Models\TipoSeguro;
 
@@ -66,6 +65,15 @@ class CommonController extends Controller
             [ 'value' => 'F', 'text' => 'FEMENINO' ],
         ];
 
+        $data['fg_registros'] = [
+            [ 'value' => 1, 'text' => 'SIHCE Primer Nivel' ],
+            [ 'value' => 2, 'text' => 'SIHCE Hospitalario' ],
+            [ 'value' => 3, 'text' => 'Refcon' ],
+            [ 'value' => 4, 'text' => 'SIHCE Externos' ],
+            [ 'value' => 5, 'text' => 'Proceso RENIEC' ],
+            [ 'value' => 6, 'text' => 'Teleatiendo' ],
+        ];
+
         return response()->json(['data' => $data]);
     }
 
@@ -76,26 +84,7 @@ class CommonController extends Controller
             [ 'value' => 'consultaReferencia', 'text' => 'Consulta Referencia' ],
             [ 'value' => 'estadoReferencia', 'text' => 'Estado Referencia' ],
         ];
-
-        $data['tiposDocumento'] = [
-            [
-                "value" => 1,
-                "text" => "DNI"
-            ],
-            [
-                "value" => 2,
-                "text" => "CE"
-            ],
-            [
-                "value" => 3,
-                "text" => "PASS"
-            ],
-            [
-                "value" => 4,
-                "text" => "DIE"
-            ]
-        ];
-
+        $data['tiposDocumento'] = TipoDocumento::displaySelect();
         return response()->json(['data' => $data]);
     }
 }

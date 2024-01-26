@@ -4,7 +4,6 @@ namespace Modules\Refcon\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\Establecimiento;
-use Barryvdh\Snappy\Facades\SnappyPdf;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -87,7 +86,7 @@ class ReferenciaController extends Controller
         }
 
 
-        $view = view('referencia::reports.referencia', compact('atencion', 'establecimientoOrigen', 'establecimientoDestino'))->render();
+        $view = view('refcon::reports.referencia', compact('atencion', 'establecimientoOrigen', 'establecimientoDestino'))->render();
 
         if(request()->format=='html'){
             return $view;

@@ -38,56 +38,99 @@
 
             <v-card-text class="pa-0">
                 <v-tabs-items v-model="tab">
-                    <v-tab-item value="tab-general">
-                        <General :meta="meta" :form="form" class="ma-2"/>
+                    <v-tab-item value="tab-paciente">
+                        <Paciente :meta="meta" :form="form" class="ma-5"/>
+                    </v-tab-item>
+                    <v-tab-item value="tab-datos">
+                        <Datos :meta="meta" :form="form" class="ma-5"/>
                     </v-tab-item>
                     <v-tab-item value="tab-anamnesis">
-                        anamenesis....
+                        <Anamnesis :form="form" class="ma-2"/>
                     </v-tab-item>
                     <v-tab-item value="tab-diagnostico">
-                        diagnostico....
+                        <v-row class="ma-2">
+                            <v-col cols="12">
+                                <Diagnosticos :form="form" />
+                            </v-col>
+                            <v-col cols="12">
+                                <Tratamientos :form="form" />
+                            </v-col>
+                        </v-row>
                     </v-tab-item>
                     <v-tab-item value="tab-apoyo-dx">
-                        apoyo dx....
+                        <v-row class="ma-2">
+                            <v-col cols="12">
+                                <Procedimientos :form="form" />
+                            </v-col>
+                        </v-row>
                     </v-tab-item>
                     <v-tab-item value="tab-anexos">
                         anexos....
                     </v-tab-item>
                     <v-tab-item value="tab-notas">
-                        notas....
+                        <v-row class="ma-2">
+                            <v-col cols="12">
+                                <Notas :form="form" />
+                            </v-col>
+                        </v-row>
                     </v-tab-item>
                 </v-tabs-items>
             </v-card-text>
 
-            <!-- <v-card-text>
-                <v-row>
-                    <v-col cols="12">
-                        <v-select dense outlined
-                            :items="meta.items"
-                            label="Servicio de origen"
-                            v-model="form.IdServicio"
-                            hide-details="auto"
-                            :error="form.errors.has('IdServicio')"
-                            :error-messages="form.errors.get('IdServicio')"
-                        ></v-select>
-                    </v-col>
-                </v-row>
-            </v-card-text> -->
+            <v-card-actions>
+                <v-spacer />
+                <v-btn text color="primary"
+                    v-if="action=='create'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Agregar
+                </v-btn>
+                <v-btn text color="success"
+                    v-if="action=='edit'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Modificar
+                </v-btn>
+                <v-btn text color="error"
+                    v-if="action=='delete'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Eliminar
+                </v-btn>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
 
 <script>
-import General from './General.vue'
+import Paciente from './Paciente.vue'
+import Datos from './Datos.vue'
+// import General from './General.vue'
+import Anamnesis from './Anamnesis.vue'
+import Diagnosticos from './Diagnosticos.vue'
+import Tratamientos from './Tratamientos.vue'
+import Procedimientos from './Procedimientos.vue'
+import Notas from './Notas.vue'
 
 import { mapState } from 'vuex'
 export default {
     components: {
-        General
+        Paciente,
+        Datos,
+        // General,
+        Anamnesis,
+        Diagnosticos,
+        Tratamientos,
+        Procedimientos,
+        Notas,
     },
 
     data() {
         return {
+            tab: 'tab-datos',
             icon: 'mdi-table',
             title: 'REFERENCIA',
             apiResource: '/refcon/referencias',
@@ -106,84 +149,101 @@ export default {
                     Nombres: null,
                     IdSexo: null,
                     FechaNacimiento: null,
-                    NroHis: null,
                     Direccion: null,
                     IdDistritoActual: null,
                     IdDistritoReniec: null,
                     Celular: null,
 
                     IdSiaSis: null,
-                    IdAseguradora: null,
+                    IdAseguradora: null,    //id_financiador
                     IdTipoSeguro: null,
-                    NroSeguro: null,
-                    FechaVencimiento: null,
+                    NroSeguro: null,        //num_afil
+                    FechaVencimiento: null, //fecha_vencimiento_sis
 
                     DescDistritoActual: null,
                     DescDistritoReniec: null,
                 },
 
-                CodEspecialidad: null,
-                Condicion: null,
-                FechaReferencia: null,
-                FgRegistro: null,
-                HoraReferencia: null,
-                IdEnvio: null,
-                IdTipoAtencion: null,
-                HoraReferencia: null,
-                IdCarteraServicio: null,
-                IdEnvio: null,
-                IdTipoAtencion: null,
-                IdTipoTransporte: null,
-                IdEstabDestino: null,
-                IdEstabOrigen: null,
-                IdUpsOrigen: null,
-                IdUpsDestino: null,
-                NotasObs: null,
-                MotivoReferencia: null,
+                Cita: {
+                    ResumenAnamnesis: null,
+                    ResumenExamenFisico: null,
 
+                    Temperatura: null,
+                    Peso: null,
+                    Talla: null,
+                    Presion: null,
+                    FrecuenciaCardiaca: null,
+                    FrecuenciaRespiratoria: null,
+                },
+
+                Diagnosticos: [],
+                Tratamientos: [],
+                Procedimientos: [],
+                Notas: null,
+
+           
+                IdCarteraServicio: null,
                 DescCarteraServicio: null,
 
                 // propios
+                IdTipoAtencion: 'R',
+                IdEnvio: 'R',
+                FechaHora: null,
                 IdEstabOrigen: null,
-                DescEstabOrigen: null,
-                IdServicioOrigen: null,
-                DescEstabOrigen: null,
-
                 IdEstabDestino: null,
-                DescEstabDestino: null,
+                IdServicioOrigen: null,
                 IdServicioDestino: null,
-                DescServicioDestino: null,
 
                 IdEspecialidad: null,
-                IdMotivoReferencia: null,
                 IdCondicionPaciente: null,
+                FgRegistro: 4, // SIHCE  Externos
+                
+                IdMotivoReferencia: null,
                 IdTipoTransporte: [],
+
+
+                DescEstabOrigen: null,
+                DescEstabDestino: null,
+                DescServicioOrigen: null,
+                DescServicioDestino: null,
 
                 
 
                 ResponsableReferencia: {
                     IdTipoDocumento: '1',
                     NroDocumento: null,
-                    ApellidosNombres: null,
+                    ApellidoPaterno: null,
+                    ApellidoMaterno: null,
+                    Nombres: null,
                     IdProfesion: null,
                     IdColegio: null,
                     DescColegio: null,
+                    IdSexo: null,
+                    FechaNacimiento: null,
                 },
                 ResponsableEstab: {
                     IdTipoDocumento: '1',
                     NroDocumento: null,
-                    ApellidosNombres: null,
+                    ApellidoPaterno: null,
+                    ApellidoMaterno: null,
+                    Nombres: null,
                     IdProfesion: null,
                     IdColegio: null,
                     DescColegio: null,
+                    IdSexo: null,
+                    FechaNacimiento: null,
                 },
                 ResponsableAcompania: {
                     IdTipoDocumento: '1',
                     NroDocumento: null,
-                    ApellidosNombres: null,
+                    ApellidoPaterno: null,
+                    ApellidoMaterno: null,
+                    Nombres: null,
                     IdProfesion: null,
                     IdColegio: null,
                     DescColegio: null,
+                    IdSexo: null,
+                    FechaNacimiento: null,
                 },
             
             }),
@@ -204,13 +264,14 @@ export default {
             loadingMeta: false,
             loadedMeta: false,
 
-            tab: null,
             tabs: [
-                { text: 'General', value: 'tab-general' },
+                { text: 'Paciente', value: 'tab-paciente' },
+                { text: 'Datos', value: 'tab-datos' },
+                // { text: 'General', value: 'tab-general' },
                 { text: 'Anamnesis', value: 'tab-anamnesis' },
                 { text: 'Diagnostico', value: 'tab-diagnostico' },
                 { text: 'Apoyo Dx', value: 'tab-apoyo-dx' },
-                { text: 'Anexos', value: 'tab-anexos' },
+                // { text: 'Anexos', value: 'tab-anexos' },
                 { text: 'Notas', value: 'tab-notas' },
             ],
         }
@@ -272,13 +333,13 @@ export default {
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Producto registrado!')
+                    this.$toast('success', 'Referencia registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Producto actualizado!')
+                    this.$toast('success', 'Referencia actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Producto eliminado!')
+                    this.$toast('info', 'Referencia eliminada!')
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
                 }
                 this.close()
@@ -291,24 +352,3 @@ export default {
     }
 }
 </script>
-
-<style scoped>
-    .input-cell {
-        background-color: #E0E0E0 !important;
-        width: 100% !important;
-        outline: 0 !important;
-        text-align-last:center !important;
-    }
-
-    .input-cell:focus {
-        border: solid;
-        border-width: 1px !important;
-        border-color: #2B81D6 !important
-    }
-
-    .input-invalid {
-        border: solid;
-        border-width: 1px !important;
-        border-color: red !important
-    }
-</style>

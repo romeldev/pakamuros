@@ -5,13 +5,19 @@ Route::prefix('refcon')->group(function() {
     Route::get('common', 'CommonController@index');
     
     Route::post('buscar-paciente', 'RefconController@buscarPaciente');
+    Route::get('buscar-responsable', 'RefconController@buscarResponsable');
+    Route::get('buscar-diagnosticos', 'RefconController@buscarDiagnosticos');
+    Route::get('buscar-medicamentos', 'RefconController@buscarMedicamentos');
+    Route::get('buscar-procedimientos', 'RefconController@buscarProcedimientos');
+    Route::get('buscar-diagnosticos/{ciex}/refcon', 'RefconController@buscarDiagnosticoCiex');
 
     Route::get('consultar', 'ReferenciaController@consultar');
 
 
-    Route::apiResource('/referencias', 'ReferenciaController@index');
+    Route::apiResource('/referencias', 'ReferenciaController');
 
     Route::get('/referencias/{id}/reporte', 'ReferenciaController@reporte');
 
     Route::get('/solicitud/{atencion}', 'ReferenciaController@solicitud');
+
 });

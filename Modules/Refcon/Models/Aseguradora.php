@@ -12,8 +12,15 @@ class Aseguradora extends ModelBase {
 
     public $timestamps = false;
 
+    public $incrementing = false;
+
     protected $fillable = [
+        'IdAseguradora',
         'Descripcion',
+    ];
+
+    protected $casts = [
+        'IdAseguradora' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)

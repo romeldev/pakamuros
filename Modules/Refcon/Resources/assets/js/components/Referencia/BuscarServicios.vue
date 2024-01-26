@@ -16,9 +16,9 @@
             </v-card-title>
             <v-card-text class="pa-0">
 
-                <v-row no-gutters>
+                <v-row no-gutters class="px-5">
                     <v-col cols="12">
-                        <div style="width: 250px" class="pt-1 py-3">
+                        <div style="width: 250px">
                             <v-text-field dense outlined
                                 placeholder="Buscar"
                                 v-model="search"
