@@ -42,7 +42,7 @@ class CerrarCuentaCECommand extends Command
     {
         try {
             $cuentas = [];
-            $tiempo = env('CUENTA_CE_TIEMPO_CERRAR', 30);
+            $tiempo = env('CUENTA_CE_TIEMPO_CERRAR', 60);
             $lote_size = 1000;
             ini_set('memory_limit', '-1');
             $records = CuentaAtencion::join('Atenciones', 'Atenciones.IdCuentaAtencion', '=', 'FacturacionCuentasAtencion.IdCuentaAtencion')
