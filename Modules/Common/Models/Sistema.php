@@ -92,6 +92,7 @@ class Sistema extends ModelSIGH {
 
     public function saveConsultaSis($request)
     {
+        $this->updateValue('CONSULTA_SIS.URL', $request->Url);
         $this->updateValue('CONSULTA_SIS.DNI', $request->Dni);
         $this->updateValue('CONSULTA_SIS.USUARIO', $request->Usuario);
         $this->updateValue('CONSULTA_SIS.CLAVE', $request->Clave);
@@ -103,13 +104,13 @@ class Sistema extends ModelSIGH {
         $this->updateValue('FACTURACION.TOKEN', $request->Token);
     }
 
-    public function saveFua($request)
+    public function saveSoasis($request)
     {
-        $this->updateValue('FUA.WEBSERVICE', $request->Webservice);
-        $this->updateValue('FUA.CANAL', $request->Canal);
-        $this->updateValue('FUA.USUARIO', $request->Usuario);
-        $this->updateValue('FUA.AUTORIZACION', $request->Autorizacion);
-        $this->updateValue('FUA.PASSWORD_ZIP', $request->PasswordZip);
+        $this->updateValue('SOASIS.WEBSERVICE', $request->Webservice);
+        $this->updateValue('SOASIS.CANAL', $request->Canal);
+        $this->updateValue('SOASIS.USUARIO', $request->Usuario);
+        $this->updateValue('SOASIS.AUTORIZACION', $request->Autorizacion);
+        $this->updateValue('SOASIS.PASSWORD_ZIP', $request->PasswordZip);
     }
 
     public function saveRefcon($request)
@@ -153,6 +154,7 @@ class Sistema extends ModelSIGH {
     public function getConsultaSisAttribute()
     {
         return (object)[
+            'Url' => $this->getValue('CONSULTA_SIS.URL'),
             'Dni' => $this->getValue('CONSULTA_SIS.DNI'),
             'Usuario' => $this->getValue('CONSULTA_SIS.USUARIO'),
             'Clave' => $this->getValue('CONSULTA_SIS.CLAVE'),
@@ -167,14 +169,14 @@ class Sistema extends ModelSIGH {
         ];
     }
 
-    public function getFuaAttribute()
+    public function getSoasisAttribute()
     {
         return (object)[
-            'Webservice' => $this->getValue('FUA.WEBSERVICE'),
-            'Canal' => $this->getValue('FUA.CANAL'),
-            'Usuario' => $this->getValue('FUA.USUARIO'),
-            'Autorizacion' => $this->getValue('FUA.AUTORIZACION'),
-            'PasswordZip' => $this->getValue('FUA.PASSWORD_ZIP'),
+            'Webservice' => $this->getValue('SOASIS.WEBSERVICE'),
+            'Canal' => $this->getValue('SOASIS.CANAL'),
+            'Usuario' => $this->getValue('SOASIS.USUARIO'),
+            'Autorizacion' => $this->getValue('SOASIS.AUTORIZACION'),
+            'PasswordZip' => $this->getValue('SOASIS.PASSWORD_ZIP'),
         ];
     }
 

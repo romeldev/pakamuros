@@ -388,7 +388,7 @@ export default {
 
 
           this.events.push({
-            name: data[i].NombreMedico,
+            name:  data[i].NombreMedico,
             start: fechaInicio.format('YYYY-MM-DD HH:mm'),
             end: fechaFin.format('YYYY-MM-DD HH:mm'),
             color: data[i].Color,
@@ -447,4 +447,11 @@ export default {
 .mi-calendario>>>.v-calendar-daily__intervals-body .v-calendar-daily__interval-text {
   color: darkslategray;
 }
+
+.custom-event {
+    border: 1px solid #ccc;
+    padding: 5px;
+    margin: 2px;
+    background-color: #f0f0f0;
+  }
 </style>

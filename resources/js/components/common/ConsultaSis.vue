@@ -120,16 +120,6 @@ export default {
             apiResource: '/common/search/consultaSis',
 
             form: new Form({
-                // <intOpcion>2</intOpcion>
-                // <strAutorizacion>2082746851346870024</strAutorizacion>
-                // <strDni>42275765</strDni>
-                // <strTipoDocumento></strTipoDocumento>
-                // <strNroDocumento></strNroDocumento>
-                // <strDisa>160</strDisa>
-                // <strTipoFormato>E</strTipoFormato>
-                // <strNroContrato>10468932</strNroContrato>
-                // <strCorrelativo></strCorrelativo>
-
                 Opcion: 1,
 
                 TipoDocumento: 1,

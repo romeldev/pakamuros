@@ -5,7 +5,6 @@ namespace Modules\SISPRO\Http\Controllers;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use Modules\SISPRO\Http\Requests\PaqueteRequest;
 use Modules\SISPRO\Http\Resources\PaqueteResource;
 use Modules\SISPRO\Http\Resources\PaqueteShowResource;
@@ -109,7 +108,18 @@ class PaqueteController extends Controller
         }
     }
 
+    public function downloadZip(Paquete $paquete)
+    {
+        $filepath = $paquete->Filepath;
 
+        $archivo = file_get_contents($filepath);
+
+        $contentType = mime_content_type($filepath);
+
+        return response($archivo, 200)
+            ->header('Content-Type', $contentType)
+            ->header('Content-Disposition', 'attachment; filename="'.$paquete->Nombre.'"');  
+    }
 
     public function fakeResponseEnvio()
     {

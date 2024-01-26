@@ -11,6 +11,7 @@ use App\Http\Resources\BuscarPacienteResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
 use App\Models\SisFiliacion as ModelsSisFiliacion;
+use App\Services\ConsultaSis;
 use App\Services\Identidad;
 use App\Services\SISFiliacionService;
 use App\SIGH\Models\Common\Atencion;
@@ -713,6 +714,58 @@ class BuscarController extends Controller
 
 
     public function consultaFiliacionSis(ConsultaFiliacionSisRequest $request)
+    {
+        $filiacion = null;
+        $success = false;
+        $message = false;
+
+        $consultaSis = new ConsultaSis();
+
+
+        if($request->TipoBusqueda=='PorDocumento'){
+
+            $res = $consultaSis->consultaDocumento($request->TipoDocumento, $request->NroDocumento);
+            $success = $res['success']?? false;
+            $data = $res['data']?? null;
+            $message = $res['message']?? null;
+
+            if($success) $filiacion = SisFiliacion::registraActualiza($data);
+
+        }else if($request->TipoBusqueda=='PorIdPaciente'){
+
+            $paciente = Paciente::find($request->IdPaciente);
+            $res = $consultaSis->consultaDocumento($paciente->IdDocIdentidad, $paciente->NroDocumento);
+            $success = $res['success']?? false;
+            $data = $res['data']?? null;
+            $message = $res['message']?? null;
+
+            if($success) $filiacion = SisFiliacion::registraActualiza($data);
+
+        }else {
+            $res = $consultaSis->consultaContrato(
+                $request->Disa,
+                $request->TipoFormato,
+                $request->NroContrato,
+                $request->Correlativo
+            );
+
+            $success = $res['success']?? false;
+            $data = $res['data']?? null;
+            $message = $res['message']?? null;
+
+            if($success){
+                $filiacion = SisFiliacion::registraActualiza($data);
+            }
+        }
+
+        return response()->json([
+            'status' => $success,
+            'message' => $message,
+            'filiacion' => $success? new ConsultaFiliacionSisResource($filiacion): null,
+        ]);
+    }
+
+    public function consultaFiliacionSisOld(ConsultaFiliacionSisRequest $request)
     {
         $filiacion = null;
         $success = false;

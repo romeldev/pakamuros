@@ -7,6 +7,17 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row>
+                <!-- Url -->
+                <v-col cols="12">
+                    <v-text-field dense outlined
+                        label="URL"
+                        v-model="form.Url"
+                        hide-details="auto"
+                        :error="form.errors.has('Url')"
+                        :error-messages="form.errors.get('Url')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
                 <!-- Dni -->
                 <v-col cols="12">
                     <v-text-field dense outlined
@@ -19,7 +30,7 @@
                     ></v-text-field>
                 </v-col>
                 <!-- Usuario -->
-                <v-col cols="12">
+                <v-col cols="12" sm="6">
                     <v-text-field dense outlined
                         label="Usuario"
                         v-model="form.Usuario"
@@ -30,7 +41,7 @@
                     ></v-text-field>
                 </v-col>
                 <!-- Clave -->
-                <v-col cols="12">
+                <v-col cols="12" sm="6">
                     <v-text-field dense outlined
                         label="Clave"
                         v-model="form.Clave"
@@ -67,6 +78,7 @@ export default {
             title: 'CONSULTA - SIS',
             saving: false,
             form: new Form({
+                Url: null,
                 Dni: null,
                 Usuario: null,
                 Clave: null,

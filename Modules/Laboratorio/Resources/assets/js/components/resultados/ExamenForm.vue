@@ -5,7 +5,7 @@
             <v-chip v-if="!parent" label small outlined color="primary" class="ml-2">
                 Fecha y Hora Registro: {{ examenCmp.FechaCreacion }}
             </v-chip>
-            <v-chip v-if="examenCmp.Registro.IdEmpleado" label small outlined color="warning" class="ml-2">
+            <v-chip v-if="examenCmp.Registro.IdEmpleado" label small outlined color="warning" class="ml-2" :title="examenCmp.Registro?.ApellidosNombres">
                 {{ examenCmp.Registro.Abreviatura }}
             </v-chip>
             <v-btn class="ml-2" v-if="examenCmp.Automatico" outlined color="primary" small
