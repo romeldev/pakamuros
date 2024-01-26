@@ -53,4 +53,10 @@ Route::prefix('sis')->group(function() {
 
     Route::apiResource('fuas-observaciones', 'FuaObservacionController')
         ->parameters(['fuas-observaciones' => 'fuaObservacion']);
+
+
+    Route::get('sync-catalogo', 'SyncCatalogoController@index');
+    Route::put('sync-catalogo/{syncCatalogo}/sync', 'SyncCatalogoController@sync');
+    
+    
 });

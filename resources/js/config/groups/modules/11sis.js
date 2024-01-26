@@ -33,5 +33,11 @@ export default {
             to: { name: "sis.periodos" },
             clave: "SisPeriodos",
         },
+        {
+            icon: "mdi-database",
+            title: "Sincronizar Catalogo",
+            to: { name: "sis.sync-catalogo" },
+            clave: "SyncCatalogos",
+        },
     ],
 };
