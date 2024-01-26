@@ -177,17 +177,28 @@
                                 <CSlimDataTable :items="form.detalles" :respHeaders="detallesHeader">
                                     <template slot="Cantidad" slot-scope="{ item }">
                                         <v-text-field @keyup="changeCantidad(item)" @keydown.tab="newService()"
-                                            :readonly="disables.items" v-model="item.Cantidad" hide-details="auto"
-                                            dense></v-text-field>
+                                            :readonly="disables.items" v-model="item.Cantidad" hide-details="auto" dense>
+                                        </v-text-field>
                                     </template>
                                     <template slot="Total" slot-scope="{ item, index }">
                                         <v-text-field class="rm-inputline" readonly v-model="item.Total" hide-details="auto"
-                                            :error-messages="form.errors.get('detalles.' + index + '.Total')"
-                                            dense></v-text-field>
+                                            :error-messages="form.errors.get('detalles.' + index + '.Total')" dense>
+                                        </v-text-field>
+                                    </template>
+                                    <template slot="Codigo" slot-scope="{ item, index }">
+                                        <v-text-field class="rm-inputline" readonly v-model="item.Codigo" hide-details="auto"
+                                            :error-messages="form.errors.get('detalles.' + index + '.Codigo')" dense>
+                                        </v-text-field>
+                                    </template>
+                                    <template slot="PrecioUnitario" slot-scope="{ item, index }">
+                                        <v-text-field class="rm-inputline" readonly v-model="item.PrecioUnitario" hide-details="auto"
+                                            :error-messages="form.errors.get('detalles.' + index + '.PrecioUnitario')" dense>
+                                        </v-text-field>
                                     </template>
                                     <template slot="actions" slot-scope="{ item, index }">
                                         <v-btn :disabled="disables.rmItems" @click="removeService(item, index)"
-                                            color="error" x-small icon><v-icon small>mdi-delete</v-icon></v-btn>
+                                            color="error" x-small icon><v-icon small>mdi-delete</v-icon>
+                                        </v-btn>
                                     </template>
                                 </CSlimDataTable>
                             </v-col>
