@@ -212,7 +212,7 @@
                 </tr>
             @endforeach
         </table>
-        <strong>SOLICITUDES DE OTROS PROCEDIMIENTOS:</strong>
+        <strong>SOLICITUDES DE OTROS PROCEDIMIENTOS:</strong><br>
         <table width="100%">
             @foreach ($atencion->SolicitudesProcedimientos->chunk(2) as $key => $rows)
                 <tr>
@@ -233,7 +233,7 @@
             @endforeach
         </table>
         {{-- <span>{{ $iterconsulta_str }}</span><br> --}}
-        <strong>REFERENCIA A OTRO ESTABLECIMIENTO:</strong>
+        <strong>REFERENCIA A OTRO ESTABLECIMIENTO:</strong><br>
         <span>{{ $referencia }}</span><br>
         <strong>OBSERVACIONES:</strong>
         <span>{{ $consulta->CitaObservaciones }}</span><br>
