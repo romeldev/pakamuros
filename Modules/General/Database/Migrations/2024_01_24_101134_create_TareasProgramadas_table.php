@@ -14,10 +14,12 @@ class CreateTareasProgramadasTable extends Migration
     public function up()
     {
         Schema::create('TareasProgramadas', function (Blueprint $table) {
-            $table->primary('IdTareaProgramada');
-            $table->string('Class')->unique();
-            $table->time('TiempoEjecucion');
+            $table->id('IdTareaProgramada');
+            $table->string('Class');
+            $table->unsignedTinyInteger('DiaEjecucion')->nullable();
+            $table->string('TiempoEjecucion');
             $table->longText('Output')->nullable();
+            $table->dateTime('UltimaEjecucion')->nullable();
             $table->timestamps();
         });
     }

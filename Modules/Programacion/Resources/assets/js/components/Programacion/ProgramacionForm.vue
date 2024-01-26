@@ -187,82 +187,91 @@ export default {
       fechaActual = this.$moment(fechaActual, 'YYYY-MM-DD');
       let fechaEvento = this.$moment(this.dates[0], 'YYYY-MM-DD');
 
-      if (fechaEvento.isSameOrAfter(fechaActual)) {       
-        this.form.Fechas = this.dates;
-        this.form.HoraFinProgramacion = this.form.HoraFin;
-        this.form.IdTipoProgramacion = 1;
-        switch (this.form.IdUps) {
-          case 3: this.form.IdTipoServicio = 1; break;
-          case 21: this.form.IdTipoServicio = 2; break;
-          case 22: this.form.IdTipoServicio = 3; break;
-        }
-
-        // const esmultipo=this.ValidaMultipoHora();
-        // console.log('multiplo',esmultipo);
-        // return;
-
-        try {
-          this.saving = true;
-          this.form.clear();
-          const method =
-            this.action == "edit"
-              ? "PUT"
-              : this.action == "delete"
-                ? "DELETE"
-                : "POST";
-          const url =
-            method == "POST"
-              ? `/programacion/programacionMedica`
-              : `/programacion/programacionMedica/${this.form.IdProgramacion}`;
-          const { data } = await this.form.submit(method, url);
-
-          // return
-
-          if (this.action == "create") {
-            this.$toast("success", "Programación Registrado!");
-            this.$emit("submited", {
-              action: this.action,
-              item: data.data,
-              index: this.index,
-            });
-          } else if (this.action == "edit") {
-            this.$toast("success", "Programación Actualizado!");
-            this.$emit("submited", {
-              action: this.action,
-              item: data.data,
-              index: this.index,
-            });
-          } else if (this.action == "delete") {
-            this.$toast("info", "Programación Eliminado!");
-            this.$emit("submited", {
-              action: this.action,
-              item: this.form.data(),
-              index: this.index,
-            });
-          }
-          this.closeForm();
-        } catch (error) {
-          if (error.response) {
-            switch (error.response.status) {
-              case 422:
-                const firstErrorKey = Object.keys(error.response.data.errors)[0];
-                const errorMessage = error.response.data.errors[firstErrorKey][0];
-                this.$toast("error", errorMessage); break;
-              default: this.$toast("error", error.message); break;
+      const esmultipo=this.ValidaMultipoHora();
+      
+      if(this.form.TiempoPromedioAtencion==null || esmultipo){
+        if (fechaEvento.isSameOrAfter(fechaActual)) {       
+            this.form.Fechas = this.dates;
+            this.form.HoraFinProgramacion = this.form.HoraFin;
+            this.form.IdTipoProgramacion = 1;
+            switch (this.form.IdUps) {
+              case 3: this.form.IdTipoServicio = 1; break;
+              case 21: this.form.IdTipoServicio = 2; break;
+              case 22: this.form.IdTipoServicio = 3; break;
             }
+
+            try {
+              this.saving = true;
+              this.form.clear();
+              const method =
+                this.action == "edit"
+                  ? "PUT"
+                  : this.action == "delete"
+                    ? "DELETE"
+                    : "POST";
+              const url =
+                method == "POST"
+                  ? `/programacion/programacionMedica`
+                  : `/programacion/programacionMedica/${this.form.IdProgramacion}`;
+              const { data } = await this.form.submit(method, url);
+
+              // return
+
+              if (this.action == "create") {
+                this.$toast("success", "Programación Registrado!");
+                this.$emit("submited", {
+                  action: this.action,
+                  item: data.data,
+                  index: this.index,
+                });
+              } else if (this.action == "edit") {
+                this.$toast("success", "Programación Actualizado!");
+                this.$emit("submited", {
+                  action: this.action,
+                  item: data.data,
+                  index: this.index,
+                });
+              } else if (this.action == "delete") {
+                this.$toast("info", "Programación Eliminado!");
+                this.$emit("submited", {
+                  action: this.action,
+                  item: this.form.data(),
+                  index: this.index,
+                });
+              }
+              this.closeForm();
+            } catch (error) {
+              if (error.response) {
+                switch (error.response.status) {
+                  case 422:
+                    const firstErrorKey = Object.keys(error.response.data.errors)[0];
+                    const errorMessage = error.response.data.errors[firstErrorKey][0];
+                    this.$toast("error", errorMessage); break;
+                  default: this.$toast("error", error.message); break;
+                }
+              }
+            } finally {
+              this.saving = false;
+            }
+
+          } else {
+            this.$store.dispatch("SWAL_MESSAGE", {
+              title: "PROGRAMACIÓN",
+              message: "Ya no es posible realizar acciones con la fecha elegida",
+              icon: "warning",
+            });
           }
-        } finally {
-          this.saving = false;
-        }
-
-      } else {
+      } else{
         this.$store.dispatch("SWAL_MESSAGE", {
-          title: "PROGRAMACIÓN",
-          message: "Ya no es posible realizar acciones con la fecha elegida",
-          icon: "warning",
-        });
-      }
+              title: "PROGRAMACIÓN",
+              message: "Los tiempos asignados no son multiplos o divisores de 60",
+              icon: "warning",
+            });
 
+      }  
+      
+
+          
     },
     AsignaHoras() {
       // Busca el turno seleccionado
@@ -293,13 +302,20 @@ export default {
         // Parsear las cadenas de hora a objetos de fecha
         const fechaInicio = new Date(`01/01/2000 ${this.form.HoraInicio}`);
         const fechaFin = new Date(`01/01/2000 ${this.form.HoraFin}`);
-
+        var multiplo=false;
         // Obtener la diferencia en minutos
         const minutosDiferencia = Math.abs((fechaFin - fechaInicio) / (60 * 1000));
-        console.log('rest fechas',Math.abs((fechaFin - fechaInicio)));
-         console.log('diferencia',minutosDiferencia);
+        if(this.form.TiempoPromedioAtencion<=60){
+            if(60 % this.form.TiempoPromedioAtencion==0){
+              multiplo= minutosDiferencia % this.form.TiempoPromedioAtencion === 0;        
+            }  
+        }else{
+          if(this.form.TiempoPromedioAtencion % 60==0){
+            multiplo= minutosDiferencia % 60 === 0;        
+            }
+        }
         // Verificar si la diferencia es un múltiplo de 60
-        return minutosDiferencia % 60 === 0;
+        return multiplo;
     },
 
     closeForm() {

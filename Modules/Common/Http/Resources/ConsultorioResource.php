@@ -21,7 +21,7 @@ class ConsultorioResource extends JsonResource
             'IdServicio' => $this->IdServicio,
             'Nombre' => $this->Nombre,
             'Codigo' => $this->Codigo,
-            'UsaFua' => $this->UsaFua,
+            'GeneraFua' => $this->GeneraFua,
             'Activo' => $this->Activo,
             'IdProducto' => $this->IdProducto,
             'EsPuntoCarga' => $this->PuntoCarga->IdPuntoCarga? true: false,
@@ -42,8 +42,9 @@ class ConsultorioResource extends JsonResource
             'EsTopicoEmer' => $this->EsTopicoEmer,
             'EsObservacionEmer' => $this->EsObservacionEmer,
             
-            'CodigoServicioRenaes' => $this->CodigoServicioRenaes,
+            'CodigoRenaes' => $this->CodigoRenaes,
             'TiempoPromedioAtencion' => $this->TiempoPromedioAtencion,
+            'Color' => $this->Color,
 
             'Servicio' => $this->Servicio->Nombre,
 
@@ -54,5 +55,26 @@ class ConsultorioResource extends JsonResource
                 ];
             }),
         ];
+    }
+
+    protected function calcularEdadMinima(){
+        $EdadMinima =$this->EdadMinima;
+        switch($this->IdTipoEdad){
+            case 1:$EdadMinima =$this->EdadMinima/365; break;
+            case 2:$EdadMinima =$this->EdadMinima/30;break;
+            case 3:$EdadMinima =$this->EdadMinima;break;
+            case 4:$EdadMinima =$this->EdadMinima;break;            
+        }
+        return $EdadMinima;
+    }
+    protected function calcularEdadMaxima(){
+        $EdadMaxima =$this->EdadMaxima;
+        switch($this->IdTipoEdad){
+            case 1:$EdadMaxima =$this->EdadMaxima/365; break;
+            case 2:$EdadMaxima =$this->EdadMaxima/30;break;
+            case 3:$EdadMaxima =$this->EdadMaxima;break;
+            case 4:$EdadMaxima =$this->EdadMaxima;break;            
+        }
+        return $EdadMaxima;
     }
 }

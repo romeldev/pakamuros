@@ -32,4 +32,9 @@ export default [
         component: require('./views/consultorios.vue').default,
         props: { clave: "FacturacionCatalogoServicios" },
     },
+    {
+        path: "/spa/general/tareas-programadas",
+        name: "general.tareas-programadas",
+        component: require('./views/TareaProgramadaView.vue').default,
+    },
 ];
