@@ -70,19 +70,19 @@
                             <v-btn icon small
                                 v-bind="attrs"
                                 v-on="on"
-                                v-if="$canItem('CatalogoBienes', 'Consultar') || $canItem('CatalogoBienes', 'Modificar') || $canItem('CatalogoBienes', 'Eliminar')"
+                                v-if="$canItem('Servicios', 'Consultar') || $canItem('Servicios', 'Modificar') || $canItem('Servicios', 'Eliminar')"
                             >
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
                         <v-list class="py-0" dense>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoBienes', 'Consultar')">
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Servicios', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoBienes', 'Modificar')">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Servicios', 'Modificar')">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoBienes', 'Eliminar')">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Servicios', 'Eliminar')">
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>

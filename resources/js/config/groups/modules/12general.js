@@ -22,7 +22,7 @@ export default {
             icon: "mdi-table",
             title: "Catalogo de Servicios",
             to: { name: "general.catalogo-servicios" },
-            clave: "FacturacionCatalogoServicios",
+            clave: "Servicios",
         },
 
         // General
