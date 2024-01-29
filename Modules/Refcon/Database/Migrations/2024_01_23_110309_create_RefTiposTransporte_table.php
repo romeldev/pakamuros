@@ -14,10 +14,9 @@ class CreateRefTiposTransporteTable extends Migration
     public function up()
     {
         Schema::create('RefTiposTransporte', function (Blueprint $table) {
-            $table->string('IdTipoTransporte');
+            $table->id('IdTipoTransporte');
+            $table->string('Codigo');
             $table->string('Descripcion');
-
-            $table->primary('IdTipoTransporte');
         });
     }
 

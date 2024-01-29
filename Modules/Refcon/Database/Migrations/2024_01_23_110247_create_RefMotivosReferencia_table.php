@@ -14,10 +14,9 @@ class CreateRefMotivosReferenciaTable extends Migration
     public function up()
     {
         Schema::create('RefMotivosReferencia', function (Blueprint $table) {
-            $table->string('IdMotivoReferencia');
+            $table->id('IdMotivoReferencia');
+            $table->string('Codigo');
             $table->string('Descripcion');
-
-            $table->primary('IdMotivoReferencia');
         });
     }
 

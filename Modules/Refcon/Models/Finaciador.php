@@ -4,30 +4,30 @@ namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
 
-class Aseguradora extends ModelBase {
+class Finaciador extends ModelBase {
 
-    protected $table = 'RefAseguradoras';
+    protected $table = 'RefFinanciadores';
 
-    protected $primaryKey = 'IdAseguradora';
+    protected $primaryKey = 'IdFinanciador';
 
     public $timestamps = false;
 
     public $incrementing = false;
 
     protected $fillable = [
-        'IdAseguradora',
+        'IdFinanciador',
         'Descripcion',
     ];
 
     protected $casts = [
-        'IdAseguradora' => 'integer',
+        'IdFinanciador' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->IdAseguradora,
+                'value' => $item->IdFinanciador,
                 'text'  => $item->Descripcion,
             ];
         });

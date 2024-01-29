@@ -14,10 +14,9 @@ class CreateRefEspecialidadesTable extends Migration
     public function up()
     {
         Schema::create('RefEspecialidades', function (Blueprint $table) {
-            $table->string('IdEspecialidad');
+            $table->id('IdEspecialidad');
+            $table->string('Codigo');
             $table->string('Descripcion');
-
-            $table->primary('IdEspecialidad');
         });
     }
 

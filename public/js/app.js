@@ -50839,7 +50839,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   name: "bancosangre",
   components: {
     SeleccionForm: function SeleccionForm() {
-      return __webpack_require__.e(/*! import() */ 1).then(__webpack_require__.bind(null, /*! ./components/SeleccionForm.vue */ "./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionForm.vue"));
+      return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ./components/SeleccionForm.vue */ "./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionForm.vue"));
     },
     seleccionfilters: function seleccionfilters() {
       return __webpack_require__.e(/*! import() */ 9).then(__webpack_require__.bind(null, /*! ./components/SeleccionFilters.vue */ "./Modules/BancoSangre/Resources/assets/js/views/seleccion/components/SeleccionFilters.vue"));
@@ -464563,7 +464563,7 @@ __webpack_require__.r(__webpack_exports__);
   path: "/spa/example",
   name: "example",
   component: function component() {
-    return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
+    return __webpack_require__.e(/*! import() */ 1).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
   }
 }]);
 

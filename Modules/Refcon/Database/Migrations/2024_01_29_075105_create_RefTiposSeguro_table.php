@@ -3,7 +3,6 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use Modules\Refcon\Database\Seeders\TipoSeguroTableSeeder;
 
 class CreateRefTiposSeguroTable extends Migration
 {
@@ -17,11 +16,9 @@ class CreateRefTiposSeguroTable extends Migration
         Schema::create('RefTiposSeguro', function (Blueprint $table) {
             $table->string('IdTipoSeguro');
             $table->string('Descripcion');
-            $table->foreignId('IdAseguradora')->constrained('RefAseguradoras', 'IdAseguradora');
+            $table->foreignId('IdFinanciador')->constrained('RefFinanciadores', 'IdFinanciador');
             $table->primary('IdTipoSeguro');
         });
-
-        (new TipoSeguroTableSeeder())->run();
     }
 
     /**

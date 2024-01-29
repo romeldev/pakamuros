@@ -14,10 +14,9 @@ class CreateRefCondicionesPacienteTable extends Migration
     public function up()
     {
         Schema::create('RefCondicionesPaciente', function (Blueprint $table) {
-            $table->string('IdCondicionPaciente');
+            $table->id('IdCondicionPaciente');
+            $table->string('Codigo');
             $table->string('Descripcion');
-
-            $table->primary('IdCondicionPaciente');
         });
     }
 

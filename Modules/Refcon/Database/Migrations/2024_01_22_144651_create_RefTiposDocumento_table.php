@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\Refcon\Database\Seeders\TipoDocumentoTableSeeder;
 
 class CreateRefTiposDocumentoTable extends Migration
 {
@@ -14,11 +15,11 @@ class CreateRefTiposDocumentoTable extends Migration
     public function up()
     {
         Schema::create('RefTiposDocumento', function (Blueprint $table) {
-            $table->string('IdTipoDocumento');
+            $table->id('IdTipoDocumento');
             $table->string('Descripcion');
-
-            $table->primary('IdTipoDocumento');
         });
+
+        (new TipoDocumentoTableSeeder())->run();
     }
 
     /**

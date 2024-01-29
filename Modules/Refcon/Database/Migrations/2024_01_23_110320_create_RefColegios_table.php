@@ -14,10 +14,8 @@ class CreateRefColegiosTable extends Migration
     public function up()
     {
         Schema::create('RefColegios', function (Blueprint $table) {
-            $table->string('IdColegio');
+            $table->id('IdColegio');
             $table->string('Descripcion');
-
-            $table->primary('IdColegio');
         });
     }
 

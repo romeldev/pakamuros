@@ -14,11 +14,9 @@ class CreateRefProfesionesTable extends Migration
     public function up()
     {
         Schema::create('RefProfesiones', function (Blueprint $table) {
-            $table->string('IdProfesion');
+            $table->id('IdProfesion');
             $table->string('Descripcion');
             $table->string('IdColegio')->nullable();
-
-            $table->primary('IdProfesion');
         });
     }
 

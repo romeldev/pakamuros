@@ -18,8 +18,6 @@ class CreateRefAseguradorasTable extends Migration
             $table->id('IdAseguradora');
             $table->string('Descripcion');
         });
-
-        (new AseguradoraTableSeeder())->run();
     }
 
     /**

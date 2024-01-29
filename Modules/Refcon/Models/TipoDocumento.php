@@ -11,11 +11,7 @@ class TipoDocumento extends ModelBase {
 
     protected $primaryKey = 'IdTipoDocumento';
 
-    protected $keyType = 'string';
-
     public $timestamps = false;
-
-    public $incrementing = false;
 
     protected $fillable = [
         'IdTipoDocumento',

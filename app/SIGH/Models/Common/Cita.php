@@ -48,6 +48,9 @@ class Cita extends ModelSIGH {
 
     public function getCupoAttribute()
     {
+
+        dd('aki');
+        
         $cupos = $this->Programacion->Cupos;
         // encontrar el index del cupo dentro de la coleccion de cupos
         $index = $cupos->search(function($cupo, $key){

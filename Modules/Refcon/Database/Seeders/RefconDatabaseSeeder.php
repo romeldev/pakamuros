@@ -2,6 +2,7 @@
 
 namespace Modules\Refcon\Database\Seeders;
 
+use App\SIGH\Models\SIS\TipoDocumento;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -16,6 +17,8 @@ class RefconDatabaseSeeder extends Seeder
     {
         Model::unguard();
 
-        // $this->call("OthersTableSeeder");
+        $this->call([
+            TipoDocumentoTableSeeder::class,
+        ]);
     }
 }
