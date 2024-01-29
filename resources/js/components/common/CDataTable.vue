@@ -27,46 +27,16 @@
 export default {
     props: {
         apiResource: String,
-        headers: {
-            type: Array,
-            required: false,
-        },
-        filters: {
-            type: Object,
-            required: false,
-        },
-        height: {
-            type: String,
-            required: false,
-        },
-        busy: {
-            type: Boolean,
-            default: false,
-        },
-        autoSearch: {
-            type: Boolean,
-            default: false,
-        },
-        sortBy: {
-            type: String / Array,
-            default: null,
-        },
-        sortDesc: {
-            type: Boolean / Array,
-            default: null,
-        },
-        perPage: {
-            type: Number,
-            default: 15,
-        },
-        saveQuery: {
-            type: Boolean,
-            default: false,
-        },
-        loadQuery: {
-            type: Boolean,
-            default: false,
-        },
+        headers: { type: Array, required: false, },
+        filters: { type: Object, required: false, },
+        height: { type: String, required: false, },
+        busy: { type: Boolean, default: false, },
+        autoSearch: { type: Boolean, default: false, },
+        sortBy: { type: String / Array, default: null, },
+        sortDesc: { type: Boolean / Array, default: null, },
+        perPage: { type: Number, default: 15, },
+        saveQuery: { type: Boolean, default: false, },
+        loadQuery: { type: Boolean, default: false, },
     },
     data: () => ({
         loading: false,
