@@ -59,6 +59,11 @@ class ReferenciaPaciente extends ModelBase {
         return $this->belongsTo(Distrito::class, 'IdDistritoReniec', 'IdDistrito')->withDefault();
     }
 
+    public function tipoSexo()
+    {
+        return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
+    }
+
     public function getApellidosNombresAttribute()
     {
         return trim(implode(" ", [

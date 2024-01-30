@@ -151,12 +151,35 @@ class Referencia extends ModelBase {
 
     public function getTramaAttribute()
     {
-        $trama['responsable_referencia'] = $this->responsableReferencia->trama;
-        $trama['persona_establecimiento'] = $this->responsableEstab->trama;
-        $trama['responsable_acompana'] = $this->responsableAcompania->trama;
 
-        dd($trama);
 
+        $codigoUbigeoFormat = function($value) {
+            $value = trim($value);
+            if($value==="") return null;
+            return str_pad($value, 6, "0", STR_PAD_LEFT);
+        };
+
+
+        //llenar de ceros a la izquierda hasta tener 6 caracteres
+        $codigo = str_pad($codigo, 6, "0", STR_PAD_LEFT);
+
+
+        $data['paciente'] = [
+            'apelmatpac' =>  $this->Paciente->ApellidoMaterno,
+            'apelpatpac' =>  $this->Paciente->ApellidoPaterno,
+            'direccion' =>  $this->Paciente->Direccion,
+            'fechnacpac' =>  $this->Paciente->FechaNacimiento? $this->Paciente->FechaNacimiento->format('Ymd'): null,
+            'idsexo' =>  $this->Paciente->TipoSexo->Codigo,
+            'idtipodoc' =>  $this->Paciente->IdTipoDocumento,
+            'nombpac' =>  $this->Paciente->Nombres,
+            'nrohis' =>  $this->Paciente->NroHistoria,
+            'numdoc' =>  $this->Paciente->NroDocumento,
+            'ubigeoactual' =>  $codigoUbigeoFormat( $this->Paciente->DistritoActual->IdReniec),
+            'ubigeoreniec' =>  $codigoUbigeoFormat( $this->Paciente->DistritoActual->IdReniec),
+            'celularpac' =>  $this->Paciente->Celular,
+        ];
+
+        dd($data);
         
     }
 
