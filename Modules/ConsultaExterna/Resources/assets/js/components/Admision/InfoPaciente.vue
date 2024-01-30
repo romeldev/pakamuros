@@ -4,7 +4,7 @@
         <v-card outlined :loading="loading">
             <v-card-text class="pa-0">
                 <v-row>
-                    <v-col cols="12" sm="8" md="10" >
+                    <v-col cols="12" sm="8">
                         <!-- <v-card-title class="d-flex py-2">
                             <b>PACIENTE</b>
                             <v-btn  x-small class="ml-3" color="blue" rounded outlined
@@ -54,7 +54,7 @@
                             </v-col>
                         </v-row>
                     </v-col>
-                    <v-col cols="12" sm="4" md="2">
+                    <v-col cols="12" sm="4">
                         <v-card max-width="80" class="mx-auto" tile flat>
                             <img :src="`data:image/jpeg;base64,${Paciente.Imagen}`" width="100%" v-if="Paciente.Imagen" />
                             <img src="/img/avatar3.png" width="100%" v-else />
