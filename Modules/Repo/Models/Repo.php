@@ -60,7 +60,10 @@ class Repo extends ModelBase {
 
         $data['triajeValoresNormales'] = TriajeValorNormal::all();
 
-        $data['puntosOrdenesMedicas'] = PuntoCarga::recetasProcedimientos()->with('CatalogoPaquetes')->get()->map(function ($item) {
+        $data['puntosOrdenesMedicas'] = PuntoCarga::recetasProcedimientos()
+            // ->with('CatalogoPaquetes')
+            ->where('GeneraOrdenMedica', true)
+            ->get()->map(function ($item) {
             return [
                 'IdPuntoCarga' => $item->IdPuntoCarga,
                 'Descripcion'  => $item->Descripcion,

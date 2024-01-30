@@ -82,6 +82,16 @@
                     hide-details="auto" v-model="form.idServicio" dense outlined>
                 </v-autocomplete>
             </v-col>
+
+            <v-col cols="12">
+              <v-checkbox dense outlined
+                  v-model="form.GeneraOrdenMedica"
+                  label="Genera Orden Medica"
+                  hide-details="auto"
+                  :error="form.errors.has('GeneraOrdenMedica')"
+                  :error-messages="form.errors.get('GeneraOrdenMedica')"
+              ></v-checkbox>
+            </v-col>
         </v-row>
         <!--v-row>
           <v-col class="d-flex" cols="12" md="12">        
@@ -164,6 +174,7 @@ export default {
         TipoPunto: null,
         NombreUps: null, //aux
         NombreServicio: null, // aux      
+        GeneraOrdenMedica: false,
       }),
       meta: {
         departamentosHospitalOptions: [],

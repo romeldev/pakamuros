@@ -25,12 +25,14 @@ class PuntoCarga extends ModelSIGH {
         'TipoPunto',
         'IdUPS',
         'idServicio',
+        'GeneraOrdenMedica', // (new)
     ];
 
     protected $casts = [
         'IdPuntoCarga' => 'integer',
         'IdUPS' => 'integer',
         'idServicio' => 'integer',
+        'GeneraOrdenMedica' => 'boolean',
     ];
 
     public $appends = [
@@ -89,6 +91,7 @@ class PuntoCarga extends ModelSIGH {
         return trim($this->attributes['Descripcion']);
     }
     public function saveData($request){                  
+        $this->GeneraOrdenMedica = $request->GeneraOrdenMedica?? false;   
         $this->IdPuntoCarga = $request->IdPuntoCarga;   
         $this->Descripcion=$request->Descripcion;
         $this->TipoPunto=$request->TipoPunto;                     

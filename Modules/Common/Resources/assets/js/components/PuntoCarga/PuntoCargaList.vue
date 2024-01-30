@@ -57,6 +57,12 @@
             </v-row>
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
+
+                <template v-slot:[`item.GeneraOrdenMedica`]="{ item }">
+                    <v-icon small color="green" v-if="item.GeneraOrdenMedica">mdi-check-bold</v-icon>
+                </template>
+
+
                 <template v-slot:[`item.actions`]="{ item }">
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -117,6 +123,7 @@ export default {
                 { text: "Tipo", value: "TipoPunto" },
                 { text: "UPS", value: "ups.Denominacion" },
                 { text: "Servicio", value: "servicio.Nombre" },
+                { text: "Orden Médica", value: "GeneraOrdenMedica" , width: 100, align: "center"},
                 { text: "Operaciones", value: "actions", width: 100, align: "center" },
             ],
 
