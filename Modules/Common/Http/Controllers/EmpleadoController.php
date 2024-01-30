@@ -36,6 +36,7 @@ class EmpleadoController extends Controller
                 $search = str_replace(' ', '', $request->BuscarTexto);
                 $q->where("Nombres", "like", "%$search%");
             })
+            ->where('IdEmpleado','<>',738)
             ->orderBy('ApellidoPaterno')
             ->orderBy('ApellidoMaterno')
             ->orderBy('Nombres')
