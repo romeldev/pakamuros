@@ -19,6 +19,21 @@ class RefconDatabaseSeeder extends Seeder
 
         $this->call([
             TipoDocumentoTableSeeder::class,
+            EspecialidadTableSeeder::class,
+            MotivoReferenciaTableSeeder::class,
+            CondicionPacienteTableSeeder::class,
+            TipoTransporteTableSeeder::class,
+            ProfesionTableSeeder::class,
+            TipoSexoTableSeeder::class,
+            FinanciadorTableSeeder::class,
+            TipoSeguroTableSeeder::class,
+           
+            UnidadTiempoTableSeeder::class,
+            TipoAtencionTableSeeder::class,
+            TipoEnvioTableSeeder::class,
+            TipoRegistroTableSeeder::class,
+            TipoDxTableSeeder::class,
+            EstadoReferenciaTableSeeder::class,
         ]);
     }
 }

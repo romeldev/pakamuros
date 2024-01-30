@@ -1,20 +1,20 @@
 <template>
     <div>
-        <ReferenciaForm ref="ReferenciaForm" />
+        <Referencias ref="Referencias" />
     </div>
 </template>
 
 <script>
-import ReferenciaForm from '@moduleRefcon/components/Referencia/ReferenciaForm.vue';
+import Referencias from '@moduleRefcon/components/Referencia/Index.vue';
 export default {
     components: {
-        ReferenciaForm
+        Referencias
     },
 
     mounted() {
-        this.$nextTick(() => {
-            this.$refs.ReferenciaForm.open({action: 'create'});
-        });
+        // this.$nextTick(() => {
+        //     this.$refs.ReferenciaForm.open({action: 'create'});
+        // });
     }
 }
 </script>

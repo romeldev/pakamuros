@@ -11,14 +11,10 @@ class TipoTransporte extends ModelBase {
 
     protected $primaryKey = 'IdTipoTransporte';
 
-    protected $keyType = 'string';
-
     public $timestamps = false;
 
-    public $incrementing = false;
-
     protected $fillable = [
-        'IdTipoTransporte',
+        'Codigo',
         'Descripcion',
     ];
 

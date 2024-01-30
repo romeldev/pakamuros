@@ -11,14 +11,9 @@ class Profesion extends ModelBase {
 
     protected $primaryKey = 'IdProfesion';
 
-    protected $keyType = 'string';
-
     public $timestamps = false;
 
-    public $incrementing = false;
-
     protected $fillable = [
-        'IdProfesion',
         'Descripcion',
         'IdColegio',
     ];

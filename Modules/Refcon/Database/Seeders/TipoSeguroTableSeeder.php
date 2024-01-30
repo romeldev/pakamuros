@@ -4,6 +4,7 @@ namespace Modules\Refcon\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Modules\Refcon\Models\TipoSeguro;
 
 class TipoSeguroTableSeeder extends Seeder
@@ -17,17 +18,26 @@ class TipoSeguroTableSeeder extends Seeder
     {
         Model::unguard();
 
-        TipoSeguro::insert($this->data());
+        DB::unprepared('SET IDENTITY_INSERT '.TipoSeguro::tableName().' ON');
+
+        foreach ($this->data() as $row) {
+            TipoSeguro::updateOrCreate(
+                ['IdTipoSeguro' => $row['IdTipoSeguro']],
+                $row
+            );
+        }
+
+        DB::unprepared('SET IDENTITY_INSERT '.TipoSeguro::tableName().' OFF');
     }
 
     public function data()
     {
         return [
-            [ 'IdTipoSeguro' => '01', 'Descripcion' => 'SIS GRATUITO', 'IdAseguradora' => 3 ],
-            [ 'IdTipoSeguro' => '02', 'Descripcion' => 'SIS INDEPENDIENTE', 'IdAseguradora' => 3 ],
-            [ 'IdTipoSeguro' => '03', 'Descripcion' => 'SIS MICROEMPRESAS', 'IdAseguradora' => 3 ],
-            [ 'IdTipoSeguro' => '04', 'Descripcion' => 'SIS EMPRENDEDOR', 'IdAseguradora' => 3 ],
-            [ 'IdTipoSeguro' => '05', 'Descripcion' => 'SIS PARA TODOS', 'IdAseguradora' => 3 ],
+            [ 'IdTipoSeguro' => 1, 'Descripcion' => 'SIS GRATUITO', 'IdFinanciador' => 2 ],
+            [ 'IdTipoSeguro' => 2, 'Descripcion' => 'SIS INDEPENDIENTE', 'IdFinanciador' => 2 ],
+            [ 'IdTipoSeguro' => 3, 'Descripcion' => 'SIS MICROEMPRESAS', 'IdFinanciador' => 2 ],
+            [ 'IdTipoSeguro' => 4, 'Descripcion' => 'SIS EMPRENDEDOR', 'IdFinanciador' => 2 ],
+            [ 'IdTipoSeguro' => 5, 'Descripcion' => 'SIS PARA TODOS', 'IdFinanciador' => 2 ],
         ];
     }
 }

@@ -11,14 +11,10 @@ class CondicionPaciente extends ModelBase {
 
     protected $primaryKey = 'IdCondicionPaciente';
 
-    protected $keyType = 'string';
-
     public $timestamps = false;
 
-    public $incrementing = false;
-
     protected $fillable = [
-        'IdCondicionPaciente',
+        'Codigo',
         'Descripcion',
     ];
 

@@ -11,14 +11,9 @@ class MotivoReferencia extends ModelBase {
 
     protected $primaryKey = 'IdMotivoReferencia';
 
-    protected $keyType = 'string';
-
     public $timestamps = false;
 
-    public $incrementing = false;
-
     protected $fillable = [
-        'IdMotivoReferencia',
         'Descripcion',
     ];
 

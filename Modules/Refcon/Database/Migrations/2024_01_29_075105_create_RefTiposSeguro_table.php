@@ -14,10 +14,9 @@ class CreateRefTiposSeguroTable extends Migration
     public function up()
     {
         Schema::create('RefTiposSeguro', function (Blueprint $table) {
-            $table->string('IdTipoSeguro');
+            $table->id('IdTipoSeguro');
             $table->string('Descripcion');
             $table->foreignId('IdFinanciador')->constrained('RefFinanciadores', 'IdFinanciador');
-            $table->primary('IdTipoSeguro');
         });
     }
 

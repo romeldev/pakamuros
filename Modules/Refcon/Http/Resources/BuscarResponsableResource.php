@@ -21,8 +21,7 @@ class BuscarResponsableResource extends JsonResource
             'ApellidoPaterno' => $this->ApellidoPaterno,
             'ApellidoMaterno' => $this->ApellidoMaterno,
             'Nombres' => $this->Nombres,
-            'Nombres' => $this->Nombres,
-            'IdSexo' => $this->IdSexo,
+            'IdTipoSexo' => $this->IdTipoSexo,
             'FechaNacimiento' => $this->FechaNacimiento? $this->FechaNacimiento->format('Y-m-d') : null,
 
             'IdProfesion' => null,

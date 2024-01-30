@@ -1,0 +1,312 @@
+<?php
+
+namespace Modules\Refcon\Models;
+
+use App\Models\ModelBase;
+use App\SIGH\Models\Maestra\Establecimiento;
+use Modules\BancoSangre\Models\Catalogo;
+
+class Referencia extends ModelBase {
+
+    protected $table = 'RefReferencias';
+
+    protected $primaryKey = 'IdReferencia';
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'Numero',
+        'IdEstado',
+        'IdEstabOrigen',
+        'IdEstabDestino',
+        'IdServicioOrigen',
+        'IdServicioDestino',
+        'FechaHora',
+        'IdTipoAtencion',
+        'IdTipoEnvio',
+        'IdTipoRegistro',
+        'IdEspecialidad',
+        'IdCondicionPaciente',
+        'IdMotivoReferencia',
+        'Notas',
+        'DescServicioOrigen',
+        'DescServicioDestino',
+        'Envio',
+    ];
+
+    protected $casts = [
+        'IdEstado' => 'integer',
+        'IdEstabOrigen' => 'integer',
+        'IdEstabDestino' => 'integer',
+        // 'IdServicioOrigen' => 'integer',
+        // 'IdServicioDestino' => 'integer',
+        'FechaHora' => 'datetime',
+        'IdTipoAtencion' => 'integer',
+        'IdTipoEnvio' => 'integer',
+        'IdTipoRegistro' => 'integer',
+        'IdEspecialidad' => 'integer',
+        'IdCondicionPaciente' => 'integer',
+        'IdMotivoReferencia' => 'integer',
+        'Envio' => 'array',
+    ];
+
+    public function cita()
+    {
+        return $this->hasOne(ReferenciaCita::class, 'IdReferencia', 'IdReferencia')->withDefault();
+    }
+
+    public function paciente()
+    {
+        return $this->hasOne(ReferenciaPaciente::class, 'IdReferencia', 'IdReferencia')->withDefault();
+    }
+
+    public function ReferenciaDiagnosticos()
+    {
+        return $this->hasMany(ReferenciaDiagnostico::class, 'IdReferencia', 'IdReferencia');
+    }
+
+    public function referenciaTratamientos()
+    {
+        return $this->hasMany(ReferenciaTratamiento::class, 'IdReferencia', 'IdReferencia');
+    }
+
+    public function referenciaProcedimientos()
+    {
+        return $this->hasMany(ReferenciaProcedimiento::class, 'IdReferencia', 'IdReferencia');
+    }
+
+    public function diagnosticos()
+    {
+        return $this->belongsToMany(CatalogoDiagnostico::class, ReferenciaDiagnostico::class, 'IdReferencia', 'Codigo', 'IdReferencia', 'CodigoSinPto')
+            ->withPivot('IdTipoDx', 'NumeroDx')
+        ;
+    }
+
+    public function tratamientos()
+    {
+        return $this->belongsToMany(CatalogoMedicamento::class, ReferenciaTratamiento::class, 'IdReferencia', 'Codigo', 'IdReferencia', 'Codigo');
+    }
+
+    public function procedimientos()
+    {
+        return $this->belongsToMany(CatalogoServicio::class, ReferenciaProcedimiento::class, 'IdReferencia', 'Codigo', 'IdReferencia', 'Codigo');
+    }
+
+    public function responsables()
+    {
+        return $this->hasMany(ReferenciaResponsable::class, 'IdReferencia', 'IdReferencia');
+    }
+
+    public function transportes()
+    {
+        return $this->hasMany(ReferenciaTransporte::class, 'IdReferencia', 'IdReferencia');
+    }
+
+    public function responsableReferencia()
+    {
+        return $this->hasOne(ReferenciaResponsable::class, 'IdReferencia', 'IdReferencia')
+            ->where('Tipo', ReferenciaResponsable::TIPO_REFERENCIA)
+            ->withDefault([
+                'Tipo' => ReferenciaResponsable::TIPO_REFERENCIA,
+            ]);
+    }
+
+    public function responsableEstab()
+    {
+        return $this->hasOne(ReferenciaResponsable::class, 'IdReferencia', 'IdReferencia')
+            ->where('Tipo', ReferenciaResponsable::TIPO_ESTABL)
+            ->withDefault([
+                'Tipo' => ReferenciaResponsable::TIPO_ESTABL,
+            ]);
+    }
+
+    public function responsableAcompania()
+    {
+        return $this->hasOne(ReferenciaResponsable::class, 'IdReferencia', 'IdReferencia')
+            ->where('Tipo', ReferenciaResponsable::TIPO_ACOMPANIA)
+            ->withDefault([
+                'Tipo' => ReferenciaResponsable::TIPO_ACOMPANIA,
+            ]);
+    }
+
+    public function estabDestino()
+    {
+        return $this->belongsTo(Establecimiento::class, 'IdEstabDestino', 'IdEstablecimiento')->withDefault();
+    }
+
+    public function estabOrigen()
+    {
+        return $this->belongsTo(Establecimiento::class, 'IdEstabOrigen', 'IdEstablecimiento')->withDefault();
+    }
+
+    public function estadoReferencia()
+    {
+        return $this->belongsTo(EstadoReferencia::class, 'IdEstado', 'IdEstado')->withDefault();
+    }
+
+    public function especialidad()
+    {
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
+    }
+
+    public function getTramaAttribute()
+    {
+        $trama['responsable_referencia'] = $this->responsableReferencia->trama;
+        $trama['persona_establecimiento'] = $this->responsableEstab->trama;
+        $trama['responsable_acompana'] = $this->responsableAcompania->trama;
+
+        dd($trama);
+
+        
+    }
+
+    public function saveData($request)
+    {
+
+        if(!$this->IdReferencia){
+            $this->IdEstado = 10;
+        }
+
+        $this->IdEstabOrigen = $request->IdEstabOrigen;
+        $this->IdEstabDestino = $request->IdEstabDestino;
+        $this->IdServicioOrigen = $request->IdServicioOrigen;
+        $this->IdServicioDestino = $request->IdServicioDestino;
+        $this->FechaHora = $request->FechaHora;
+        $this->IdTipoAtencion = $request->IdTipoAtencion;
+        $this->IdTipoEnvio = $request->IdTipoEnvio;
+        $this->IdTipoRegistro = $request->IdTipoRegistro;
+        $this->IdEspecialidad = $request->IdEspecialidad;
+        $this->IdCondicionPaciente = $request->IdCondicionPaciente;
+        $this->IdMotivoReferencia = $request->IdMotivoReferencia;
+        $this->Notas = $request->Notas;
+        $this->DescServicioOrigen = $request->DescServicioOrigen;
+        $this->DescServicioDestino = $request->DescServicioDestino;
+        $this->save();
+
+        $this->saveCita($request->Cita);
+        $this->savePaciente($request->Paciente);
+
+        $this->saveDiagnosticos($request->Diagnosticos);
+        $this->saveTratamientos($request->Tratamientos);
+        $this->saveProcedimientos($request->Procedimientos);
+        $this->saveResponsable($request->ResponsableReferencia, ReferenciaResponsable::TIPO_REFERENCIA);
+        $this->saveResponsable($request->ResponsableEstab, ReferenciaResponsable::TIPO_ESTABL);
+        $this->saveResponsable($request->ResponsableAcompania, ReferenciaResponsable::TIPO_ACOMPANIA);
+
+        return $this;
+    }
+
+    public function saveCita($data)
+    {
+        $this->Cita->ResumenAnamnesis = $data['ResumenAnamnesis'];
+        $this->Cita->ResumenExamenFisico = $data['ResumenExamenFisico'];
+        $this->Cita->Temperatura = $data['Temperatura'];
+        $this->Cita->Peso = $data['Peso'];
+        $this->Cita->Talla = $data['Talla'];
+        $this->Cita->Presion = $data['Presion'];
+        $this->Cita->FrecuenciaCardiaca = $data['FrecuenciaCardiaca'];
+        $this->Cita->FrecuenciaRespiratoria = $data['FrecuenciaRespiratoria'];
+        $this->Cita->save();
+    }
+
+    public function savePaciente($data)
+    {
+        $this->Paciente->IdPaciente = $data['IdPaciente'];
+        $this->Paciente->IdTipoDocumento = $data['IdTipoDocumento'];
+        $this->Paciente->NroDocumento = $data['NroDocumento'];
+        $this->Paciente->NroHistoria = $data['NroHistoria'];
+        $this->Paciente->ApellidoMaterno = $data['ApellidoMaterno'];
+        $this->Paciente->ApellidoPaterno = $data['ApellidoPaterno'];
+        $this->Paciente->Nombres = $data['Nombres'];
+        $this->Paciente->IdTipoSexo = $data['IdTipoSexo'];
+        $this->Paciente->FechaNacimiento = $data['FechaNacimiento'];
+        $this->Paciente->Direccion = $data['Direccion'];
+        $this->Paciente->IdDistritoActual = $data['IdDistritoActual'];
+        $this->Paciente->IdDistritoReniec = $data['IdDistritoReniec'];
+        $this->Paciente->Celular = $data['Celular'];
+        $this->Paciente->IdSiaSis = $data['IdSiaSis'];
+        $this->Paciente->IdFinanciador = $data['IdFinanciador'];
+        $this->Paciente->IdTipoSeguro = $data['IdTipoSeguro'];
+        $this->Paciente->NroSeguro = $data['NroSeguro'];
+        $this->Paciente->FechaVencimiento = $data['FechaVencimiento'];
+        $this->Paciente->save();
+    }
+
+    public function saveDiagnosticos($data)
+    {
+        $data = collect($data)->mapWithKeys(function ($row, $key) {
+            return [
+                $row['Codigo'] => [
+                    'IdTipoDx' => $row['IdTipoDx'],
+                    'NumeroDx' => $key+1,
+                ]
+            ];
+        })->toArray();
+
+        $this->Diagnosticos()->sync($data);
+    }
+
+    public function saveTratamientos($data)
+    {
+        $diagnosticos = $this->ReferenciaDiagnosticos;
+
+        $data = collect($data)->mapWithKeys(function ($row) use($diagnosticos) {
+            $dx = $diagnosticos->where('Codigo', $row['CodigoDx'])->first();
+            return [
+                $row['Codigo'] => [
+                    'Cantidad' => $row['Cantidad'],
+                    'Frecuencia' => $row['Frecuencia'],
+                    'Periodo' => $row['Periodo'],
+                    'IdUnidadTiempo' => $row['IdUnidadTiempo'],
+                    'CodigoDx' => $dx->Codigo,
+                    'NumeroDx' => $dx->NumeroDx,
+                ]
+            ];
+        })->toArray();
+
+        $this->Tratamientos()->sync($data);
+    }
+
+    public function saveProcedimientos($data)
+    {
+        $data = collect($data)->mapWithKeys(function ($row) {
+            return [
+                $row['Codigo'] => [
+                    'Grupo' => $row['Grupo'],
+                ]
+            ];
+        })->toArray();
+
+        $this->Procedimientos()->sync($data);
+    }
+
+    public function saveResponsable($data, $tipo)
+    {
+        
+        if($data['NroDocumento']) {
+            $x = ReferenciaResponsable::updateOrCreate([
+                'IdReferencia' => $this->IdReferencia,
+                'Tipo' => $tipo,
+            ], [
+                'Tipo' => $tipo,
+                'IdEmpleado' => $data['IdEmpleado']?? null,
+                'IdTipoDocumento' => $data['IdTipoDocumento']?? null,
+                'NroDocumento' => $data['NroDocumento']?? null,
+                'ApellidoPaterno' => $data['ApellidoPaterno']?? null,
+                'ApellidoMaterno' => $data['ApellidoMaterno']?? null,
+                'Nombres' => $data['Nombres']?? null,
+                'IdProfesion' => $data['IdProfesion']?? null,
+                'IdColegio' => $data['IdColegio']?? null,
+                'IdTipoSexo' => $data['IdTipoSexo']?? null,
+                'FechaNacimiento' => $data['FechaNacimiento']?? null,
+            ]);
+
+        }else {
+            ReferenciaResponsable::where([
+                'IdReferencia' => $this->IdReferencia,
+                'Tipo' => $tipo,
+            ])->delete();
+        }
+    }
+}
+

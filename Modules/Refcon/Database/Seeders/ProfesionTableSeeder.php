@@ -5,9 +5,9 @@ namespace Modules\Refcon\Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
-use Modules\Refcon\Models\TipoSexo;
+use Modules\Refcon\Models\Profesion;
 
-class TipoSexoTableSeeder extends Seeder
+class ProfesionTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -19,286 +19,284 @@ class TipoSexoTableSeeder extends Seeder
         Model::unguard();
 
 
-        DB::unprepared('SET IDENTITY_INSERT '.TipoSexo::tableName().' ON');
+        DB::unprepared('SET IDENTITY_INSERT '.Profesion::tableName().' ON');
 
         foreach ($this->data() as $row) {
-            TipoSexo::updateOrCreate(
-                ['IdTipoSexo' => $row['IdTipoSexo']],
+            Profesion::updateOrCreate(
+                ['IdProfesion' => (int) $row['IdProfesion']],
                 $row
             );
         }
 
-        DB::unprepared('SET IDENTITY_INSERT '.TipoSexo::tableName().' OFF');
+        DB::unprepared('SET IDENTITY_INSERT '.Profesion::tableName().' OFF');
     }
 
     public function data()
     {
         return [
-            "data" => [
-                [
-                    "codigo_profesion" => "01",
-                    "profesion" => "MEDICO GENERAL"
-                ],
-                [
-                    "codigo_profesion" => "02",
-                    "profesion" => "MEDICO NEUMOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "03",
-                    "profesion" => "MEDICO CARDIOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "04",
-                    "profesion" => "MEDICO NEUROLOGO"
-                ],
-                [
-                    "codigo_profesion" => "05",
-                    "profesion" => "MEDICO GASTROENTEROLOGO"
-                ],
-                [
-                    "codigo_profesion" => "06",
-                    "profesion" => "MEDICO DERMATOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "07",
-                    "profesion" => "MEDICO NEFROLOGO"
-                ],
-                [
-                    "codigo_profesion" => "08",
-                    "profesion" => "MEDICO ONCOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "09",
-                    "profesion" => "MEDICO PSIQUIATRA"
-                ],
-                [
-                    "codigo_profesion" => "10",
-                    "profesion" => "MEDICO CIRUJANO GENERAL"
-                ],
-                [
-                    "codigo_profesion" => "11",
-                    "profesion" => "MEDICO TRAUMATOLOGO ORTOPEDISTA"
-                ],
-                [
-                    "codigo_profesion" => "12",
-                    "profesion" => "MEDICO OTORRINOLARINGOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "13",
-                    "profesion" => "MEDICO OFTALMOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "14",
-                    "profesion" => "MEDICO UROLOGO"
-                ],
-                [
-                    "codigo_profesion" => "15",
-                    "profesion" => "MEDICO CIRUJANO ONCOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "16",
-                    "profesion" => "MEDICO PATOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "17",
-                    "profesion" => "MEDICO OTROS CIRUGIA"
-                ],
-                [
-                    "codigo_profesion" => "18",
-                    "profesion" => "MEDICO PEDIATRA"
-                ],
-                [
-                    "codigo_profesion" => "19",
-                    "profesion" => "MEDICO GINECO-OBSTETRA"
-                ],
-                [
-                    "codigo_profesion" => "20",
-                    "profesion" => "MEDICO EPIDEMIOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "21",
-                    "profesion" => "MEDICO RADIOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "22",
-                    "profesion" => "MEDICO OTRAS ESPECIALIDADES"
-                ],
-                [
-                    "codigo_profesion" => "23",
-                    "profesion" => "OBSTETRIZ"
-                ],
-                [
-                    "codigo_profesion" => "24",
-                    "profesion" => "NUTRICIONISTA"
-                ],
-                [
-                    "codigo_profesion" => "25",
-                    "profesion" => "ODONTOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "26",
-                    "profesion" => "QUIMICO FARMACEUTICO"
-                ],
-                [
-                    "codigo_profesion" => "27",
-                    "profesion" => "RADIOTERAPEUTA"
-                ],
-                [
-                    "codigo_profesion" => "28",
-                    "profesion" => "PSICOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "29",
-                    "profesion" => "ENFERMERA (O)"
-                ],
-                [
-                    "codigo_profesion" => "30",
-                    "profesion" => "TECNOLOGO MEDICO"
-                ],
-                [
-                    "codigo_profesion" => "31",
-                    "profesion" => "BIOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "32",
-                    "profesion" => "VETERINARIO"
-                ],
-                [
-                    "codigo_profesion" => "33",
-                    "profesion" => "ASISTENTA SOCIAL"
-                ],
-                [
-                    "codigo_profesion" => "34",
-                    "profesion" => "TECNICOS DE SALUD"
-                ],
-                [
-                    "codigo_profesion" => "35",
-                    "profesion" => "TECNICAS DE ENFERMERIA"
-                ],
-                [
-                    "codigo_profesion" => "36",
-                    "profesion" => "TECNICO DE LABORATORIO"
-                ],
-                [
-                    "codigo_profesion" => "37",
-                    "profesion" => "TECNICO RADIOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "38",
-                    "profesion" => "TECNICO DENTAL"
-                ],
-                [
-                    "codigo_profesion" => "39",
-                    "profesion" => "TECNICO SANEAMIENTO AMBIENTAL"
-                ],
-                [
-                    "codigo_profesion" => "40",
-                    "profesion" => "AUXILIARES DE SALUD"
-                ],
-                [
-                    "codigo_profesion" => "41",
-                    "profesion" => "OTROS TECNICOS Y AUXILIARES"
-                ],
-                [
-                    "codigo_profesion" => "42",
-                    "profesion" => "OTROS NO ESPECIFICADOS"
-                ],
-                [
-                    "codigo_profesion" => "43",
-                    "profesion" => "INTERNO DE MEDICINA"
-                ],
-                [
-                    "codigo_profesion" => "44",
-                    "profesion" => "INTERNOS NO MEDICOS"
-                ],
-                [
-                    "codigo_profesion" => "45",
-                    "profesion" => "SERUMISTA MEDICO"
-                ],
-                [
-                    "codigo_profesion" => "46",
-                    "profesion" => "SERUMISTA ENFERMERA"
-                ],
-                [
-                    "codigo_profesion" => "47",
-                    "profesion" => "SERUMISTA ODONTOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "48",
-                    "profesion" => "SERUMISTA OBSTETRIZ"
-                ],
-                [
-                    "codigo_profesion" => "49",
-                    "profesion" => "SERUMISTA SERVICIO SOCIAL"
-                ],
-                [
-                    "codigo_profesion" => "50",
-                    "profesion" => "SERUMISTA PSICOLOGO"
-                ],
-                [
-                    "codigo_profesion" => "51",
-                    "profesion" => "MEDICO RESIDENTE"
-                ],
-                [
-                    "codigo_profesion" => "52",
-                    "profesion" => "AGENTE COMUNITARIO"
-                ],
-                [
-                    "codigo_profesion" => "53",
-                    "profesion" => "ESTADISTICO"
-                ],
-                [
-                    "codigo_profesion" => "54",
-                    "profesion" => "MEDICO CIRUJANO"
-                ],
-                [
-                    "codigo_profesion" => "55",
-                    "profesion" => "CIRUJANO DENTISTA"
-                ],
-                [
-                    "codigo_profesion" => "56",
-                    "profesion" => "LICENCIADO EN BIOLOGIA"
-                ],
-                [
-                    "codigo_profesion" => "57",
-                    "profesion" => "LICENCIADO EN OBSTETRIZ"
-                ],
-                [
-                    "codigo_profesion" => "58",
-                    "profesion" => "LICENCIADO EN ENFERMERÍA"
-                ],
-                [
-                    "codigo_profesion" => "59",
-                    "profesion" => "LICENCIADO EN TRABAJO SOCIAL"
-                ],
-                [
-                    "codigo_profesion" => "60",
-                    "profesion" => "LICENCIADO EN SERVICIO SOCIAL"
-                ],
-                [
-                    "codigo_profesion" => "61",
-                    "profesion" => "LIC. EN PSICOLOGIA"
-                ],
-                [
-                    "codigo_profesion" => "62",
-                    "profesion" => "LICENCIADO EN NUTRICION"
-                ],
-                [
-                    "codigo_profesion" => "63",
-                    "profesion" => "LICENCIADO EN NUTRICION Y DIETETICA"
-                ],
-                [
-                    "codigo_profesion" => "64",
-                    "profesion" => "MEDICO VETERINARIO"
-                ],
-                [
-                    "codigo_profesion" => "65",
-                    "profesion" => "TECNICOS Y AUXILIARES"
-                ],
-                [
-                    "codigo_profesion" => "66",
-                    "profesion" => "OTRAS PROFESIONES"
-                ]
+            [
+                "IdProfesion" => "01",
+                "Descripcion" => "MEDICO GENERAL"
+            ],
+            [
+                "IdProfesion" => "02",
+                "Descripcion" => "MEDICO NEUMOLOGO"
+            ],
+            [
+                "IdProfesion" => "03",
+                "Descripcion" => "MEDICO CARDIOLOGO"
+            ],
+            [
+                "IdProfesion" => "04",
+                "Descripcion" => "MEDICO NEUROLOGO"
+            ],
+            [
+                "IdProfesion" => "05",
+                "Descripcion" => "MEDICO GASTROENTEROLOGO"
+            ],
+            [
+                "IdProfesion" => "06",
+                "Descripcion" => "MEDICO DERMATOLOGO"
+            ],
+            [
+                "IdProfesion" => "07",
+                "Descripcion" => "MEDICO NEFROLOGO"
+            ],
+            [
+                "IdProfesion" => "08",
+                "Descripcion" => "MEDICO ONCOLOGO"
+            ],
+            [
+                "IdProfesion" => "09",
+                "Descripcion" => "MEDICO PSIQUIATRA"
+            ],
+            [
+                "IdProfesion" => "10",
+                "Descripcion" => "MEDICO CIRUJANO GENERAL"
+            ],
+            [
+                "IdProfesion" => "11",
+                "Descripcion" => "MEDICO TRAUMATOLOGO ORTOPEDISTA"
+            ],
+            [
+                "IdProfesion" => "12",
+                "Descripcion" => "MEDICO OTORRINOLARINGOLOGO"
+            ],
+            [
+                "IdProfesion" => "13",
+                "Descripcion" => "MEDICO OFTALMOLOGO"
+            ],
+            [
+                "IdProfesion" => "14",
+                "Descripcion" => "MEDICO UROLOGO"
+            ],
+            [
+                "IdProfesion" => "15",
+                "Descripcion" => "MEDICO CIRUJANO ONCOLOGO"
+            ],
+            [
+                "IdProfesion" => "16",
+                "Descripcion" => "MEDICO PATOLOGO"
+            ],
+            [
+                "IdProfesion" => "17",
+                "Descripcion" => "MEDICO OTROS CIRUGIA"
+            ],
+            [
+                "IdProfesion" => "18",
+                "Descripcion" => "MEDICO PEDIATRA"
+            ],
+            [
+                "IdProfesion" => "19",
+                "Descripcion" => "MEDICO GINECO-OBSTETRA"
+            ],
+            [
+                "IdProfesion" => "20",
+                "Descripcion" => "MEDICO EPIDEMIOLOGO"
+            ],
+            [
+                "IdProfesion" => "21",
+                "Descripcion" => "MEDICO RADIOLOGO"
+            ],
+            [
+                "IdProfesion" => "22",
+                "Descripcion" => "MEDICO OTRAS ESPECIALIDADES"
+            ],
+            [
+                "IdProfesion" => "23",
+                "Descripcion" => "OBSTETRIZ"
+            ],
+            [
+                "IdProfesion" => "24",
+                "Descripcion" => "NUTRICIONISTA"
+            ],
+            [
+                "IdProfesion" => "25",
+                "Descripcion" => "ODONTOLOGO"
+            ],
+            [
+                "IdProfesion" => "26",
+                "Descripcion" => "QUIMICO FARMACEUTICO"
+            ],
+            [
+                "IdProfesion" => "27",
+                "Descripcion" => "RADIOTERAPEUTA"
+            ],
+            [
+                "IdProfesion" => "28",
+                "Descripcion" => "PSICOLOGO"
+            ],
+            [
+                "IdProfesion" => "29",
+                "Descripcion" => "ENFERMERA (O)"
+            ],
+            [
+                "IdProfesion" => "30",
+                "Descripcion" => "TECNOLOGO MEDICO"
+            ],
+            [
+                "IdProfesion" => "31",
+                "Descripcion" => "BIOLOGO"
+            ],
+            [
+                "IdProfesion" => "32",
+                "Descripcion" => "VETERINARIO"
+            ],
+            [
+                "IdProfesion" => "33",
+                "Descripcion" => "ASISTENTA SOCIAL"
+            ],
+            [
+                "IdProfesion" => "34",
+                "Descripcion" => "TECNICOS DE SALUD"
+            ],
+            [
+                "IdProfesion" => "35",
+                "Descripcion" => "TECNICAS DE ENFERMERIA"
+            ],
+            [
+                "IdProfesion" => "36",
+                "Descripcion" => "TECNICO DE LABORATORIO"
+            ],
+            [
+                "IdProfesion" => "37",
+                "Descripcion" => "TECNICO RADIOLOGO"
+            ],
+            [
+                "IdProfesion" => "38",
+                "Descripcion" => "TECNICO DENTAL"
+            ],
+            [
+                "IdProfesion" => "39",
+                "Descripcion" => "TECNICO SANEAMIENTO AMBIENTAL"
+            ],
+            [
+                "IdProfesion" => "40",
+                "Descripcion" => "AUXILIARES DE SALUD"
+            ],
+            [
+                "IdProfesion" => "41",
+                "Descripcion" => "OTROS TECNICOS Y AUXILIARES"
+            ],
+            [
+                "IdProfesion" => "42",
+                "Descripcion" => "OTROS NO ESPECIFICADOS"
+            ],
+            [
+                "IdProfesion" => "43",
+                "Descripcion" => "INTERNO DE MEDICINA"
+            ],
+            [
+                "IdProfesion" => "44",
+                "Descripcion" => "INTERNOS NO MEDICOS"
+            ],
+            [
+                "IdProfesion" => "45",
+                "Descripcion" => "SERUMISTA MEDICO"
+            ],
+            [
+                "IdProfesion" => "46",
+                "Descripcion" => "SERUMISTA ENFERMERA"
+            ],
+            [
+                "IdProfesion" => "47",
+                "Descripcion" => "SERUMISTA ODONTOLOGO"
+            ],
+            [
+                "IdProfesion" => "48",
+                "Descripcion" => "SERUMISTA OBSTETRIZ"
+            ],
+            [
+                "IdProfesion" => "49",
+                "Descripcion" => "SERUMISTA SERVICIO SOCIAL"
+            ],
+            [
+                "IdProfesion" => "50",
+                "Descripcion" => "SERUMISTA PSICOLOGO"
+            ],
+            [
+                "IdProfesion" => "51",
+                "Descripcion" => "MEDICO RESIDENTE"
+            ],
+            [
+                "IdProfesion" => "52",
+                "Descripcion" => "AGENTE COMUNITARIO"
+            ],
+            [
+                "IdProfesion" => "53",
+                "Descripcion" => "ESTADISTICO"
+            ],
+            [
+                "IdProfesion" => "54",
+                "Descripcion" => "MEDICO CIRUJANO"
+            ],
+            [
+                "IdProfesion" => "55",
+                "Descripcion" => "CIRUJANO DENTISTA"
+            ],
+            [
+                "IdProfesion" => "56",
+                "Descripcion" => "LICENCIADO EN BIOLOGIA"
+            ],
+            [
+                "IdProfesion" => "57",
+                "Descripcion" => "LICENCIADO EN OBSTETRIZ"
+            ],
+            [
+                "IdProfesion" => "58",
+                "Descripcion" => "LICENCIADO EN ENFERMERÍA"
+            ],
+            [
+                "IdProfesion" => "59",
+                "Descripcion" => "LICENCIADO EN TRABAJO SOCIAL"
+            ],
+            [
+                "IdProfesion" => "60",
+                "Descripcion" => "LICENCIADO EN SERVICIO SOCIAL"
+            ],
+            [
+                "IdProfesion" => "61",
+                "Descripcion" => "LIC. EN PSICOLOGIA"
+            ],
+            [
+                "IdProfesion" => "62",
+                "Descripcion" => "LICENCIADO EN NUTRICION"
+            ],
+            [
+                "IdProfesion" => "63",
+                "Descripcion" => "LICENCIADO EN NUTRICION Y DIETETICA"
+            ],
+            [
+                "IdProfesion" => "64",
+                "Descripcion" => "MEDICO VETERINARIO"
+            ],
+            [
+                "IdProfesion" => "65",
+                "Descripcion" => "TECNICOS Y AUXILIARES"
+            ],
+            [
+                "IdProfesion" => "66",
+                "Descripcion" => "OTRAS PROFESIONES"
             ]
         ];
     }

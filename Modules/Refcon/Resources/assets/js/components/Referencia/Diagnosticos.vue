@@ -26,7 +26,7 @@
                     >
                         <option :value="null">Select</option>
                         <option
-                            v-for="(x, key) in tiposDx"
+                            v-for="(x, key) in meta.tiposDx"
                             :key="key"
                             :value="x.value"
                             v-html="x.text"
@@ -60,6 +60,11 @@ export default {
         form: {
             type: Object,
             required: true
+        },
+
+        meta: {
+            type: Object,
+            required: true
         }
     },
 
@@ -70,12 +75,6 @@ export default {
                 { text: 'Descripcion', value: 'Descripcion' },
                 { text: 'Tipo DX', value: 'IdTipoDx', width: 120, align: 'center' },
                 { text: 'Acciones', value: 'actions', width: 100, align: 'right' }
-            ],
-
-            tiposDx: [
-                { value: 'D', text: 'Definitivo' },
-                { value: 'P', text: 'Presuntivo' },
-                { value: 'R', text: 'Repetitivo' },
             ],
         }
     },

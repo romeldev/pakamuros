@@ -72,15 +72,15 @@
                         :error-messages="form.errors.get('Paciente.NroHistoria')"
                     ></v-text-field>
                 </v-col>
-                <!-- Paciente.IdSexo -->
+                <!-- Paciente.IdTipoSexo -->
                 <v-col cols="12" sm="6">
                     <v-select dense outlined
                         :items="meta.tiposSexo"
                         label="Sexo"
-                        v-model="form.Paciente.IdSexo"
+                        v-model="form.Paciente.IdTipoSexo"
                         hide-details="auto"
-                        :error="form.errors.has('Paciente.IdSexo')"
-                        :error-messages="form.errors.get('Paciente.IdSexo')"
+                        :error="form.errors.has('Paciente.IdTipoSexo')"
+                        :error-messages="form.errors.get('Paciente.IdTipoSexo')"
                     ></v-select>
                 </v-col>
                 <!-- Paciente.FechaNacimiento -->
@@ -94,15 +94,15 @@
                         :error-messages="form.errors.get('Paciente.FechaNacimiento')"
                     ></v-text-field>
                 </v-col>
-                <!-- Paciente.Aseguradora -->
+                <!-- Paciente.IdFinanciador -->
                 <v-col cols="12" sm="6">
                     <v-select dense outlined
-                        :items="meta.aseguradoras"
+                        :items="meta.financiadores"
                         :label="`Seguro ${form.Paciente.IdSiaSis||''}`"
-                        v-model="form.Paciente.IdAseguradora"
+                        v-model="form.Paciente.IdFinanciador"
                         hide-details="auto"
-                        :error="form.errors.has('Paciente.IdAseguradora')"
-                        :error-messages="form.errors.get('Paciente.IdAseguradora')"
+                        :error="form.errors.has('Paciente.IdFinanciador')"
+                        :error-messages="form.errors.get('Paciente.IdFinanciador')"
                     >
                         <template #append-outer>
                             <ConsultaFiliacionSis ref="ConsultaFiliacion" ShowOpenBtn @click:accept="handleConsultarFiliacion" />
@@ -226,7 +226,7 @@ export default {
         },
 
         _tiposSeguro() {
-            return this.meta.tiposSeguro.filter(x => x.IdAseguradora === this.form.Paciente.IdAseguradora)
+            return this.meta.tiposSeguro.filter(x => x.IdFinanciador === this.form.Paciente.IdFinanciador)
         }
     },
 
@@ -237,7 +237,7 @@ export default {
         },
 
         handleBuscarDistrito(item) {
-            this.form.Paciente[`IdDistrito${this.contextBuscarDistrito}`] = item.descripcion
+            this.form.Paciente[`IdDistrito${this.contextBuscarDistrito}`] = item.IdDistrito
             this.form.Paciente[`DescDistrito${this.contextBuscarDistrito}`] = [
                 item.Nombre,
                 item.Provincia,
@@ -264,7 +264,7 @@ export default {
                 this.form.Paciente.ApellidoMaterno = data.data.ApellidoMaterno
                 this.form.Paciente.ApellidoPaterno = data.data.ApellidoPaterno
                 this.form.Paciente.Nombres = data.data.Nombres
-                this.form.Paciente.IdSexo = data.data.IdSexo
+                this.form.Paciente.IdTipoSexo = data.data.IdTipoSexo
                 this.form.Paciente.FechaNacimiento = data.data.FechaNacimiento
                 this.form.Paciente.NroHis = data.data.NroHis
                 this.form.Paciente.Direccion = data.data.Direccion
@@ -275,9 +275,9 @@ export default {
                 this.form.Paciente.DescDistritoActual = data.data.DescDistritoActual
                 this.form.Paciente.DescDistritoReniec = data.data.DescDistritoReniec
 
-                if(beforeIdPaciente!=data.IdPaciente){
+                if(beforeIdPaciente!=data.data.IdPaciente){
                     this.form.Paciente.IdSiaSis = null
-                    this.form.Paciente.IdAseguradora = null
+                    this.form.Paciente.IdFinanciador = null
                     this.form.Paciente.IdTipoSeguro = null
                     this.form.Paciente.NroSeguro = null
                     this.form.Paciente.FechaVencimiento = null
@@ -304,8 +304,8 @@ export default {
         handleConsultarFiliacion({filiacion}) {
             if(filiacion!==null) {
                 this.form.Paciente.IdSiaSis = filiacion.IdSiaSis
-                this.form.Paciente.IdAseguradora = 2
-                this.form.Paciente.IdTipoSeguro = filiacion.IdTipoSeguro
+                this.form.Paciente.IdFinanciador = 2
+                this.form.Paciente.IdTipoSeguro = parseInt(filiacion.IdTipoSeguro)
                 this.form.Paciente.NroSeguro = filiacion.NroAfiliacion
                 this.form.Paciente.FechaVencimiento = filiacion.Fbaja
             }
@@ -314,7 +314,7 @@ export default {
         handleConsultaSis({status, filiacion}) {
             if(status) {
                 this.form.Paciente.IdSiaSis = filiacion.IdSiaSis
-                this.form.Paciente.IdAseguradora = 2 // SIS
+                this.form.Paciente.IdFinanciador = 2 // SIS
                 this.form.Paciente.IdTipoSeguro = filiacion.IdTipoSeguro
                 this.form.Paciente.NroSeguro = filiacion.AfiliacionTipoFormato+'-'+filiacion.AfiliacionNroFormato
             }else {

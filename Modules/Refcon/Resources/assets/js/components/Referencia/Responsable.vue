@@ -58,15 +58,15 @@
                 disabled
             ></v-text-field>
         </v-col>
-        <!-- IdSexo -->
+        <!-- IdTipoSexo -->
         <v-col cols="12" sm="6">
             <v-select dense outlined
                 :items="meta.tiposSexo"
                 label="Sexo"
-                v-model="form[formKey].IdSexo"
+                v-model="form[formKey].IdTipoSexo"
                 hide-details="auto"
-                :error="form.errors.has(`${formKey}.IdSexo`)"
-                :error-messages="form.errors.get(`${formKey}.IdSexo`)"
+                :error="form.errors.has(`${formKey}.IdTipoSexo`)"
+                :error-messages="form.errors.get(`${formKey}.IdTipoSexo`)"
             ></v-select>
         </v-col>
         <!-- FechaNacimiento -->
@@ -141,7 +141,8 @@ export default {
                 const {data} = await axios.get('/refcon/buscar-responsable', {params})
 
                 if(data.success) {
-                    this.form[this.formKey].IdTipoDocumento = ''+data.data.IdTipoDocumento
+                    this.form[this.formKey].IdEmpleado = data.data.IdEmpleado
+                    this.form[this.formKey].IdTipoDocumento = data.data.IdTipoDocumento
                     this.form[this.formKey].NroDocumento = data.data.NroDocumento
                     this.form[this.formKey].ApellidoPaterno = data.data.ApellidoPaterno
                     this.form[this.formKey].ApellidoMaterno = data.data.ApellidoMaterno
@@ -149,7 +150,7 @@ export default {
                     this.form[this.formKey].IdProfesion = data.data.IdProfesion
                     this.form[this.formKey].IdColegio = data.data.IdColegio
                     this.form[this.formKey].DescColegio = data.data.DescColegio
-                    this.form[this.formKey].IdSexo = data.data.IdSexo
+                    this.form[this.formKey].IdTipoSexo = data.data.IdTipoSexo
                     this.form[this.formKey].FechaNacimiento = data.data.FechaNacimiento
                 }else {
                     this.$toast('warning', data.message)

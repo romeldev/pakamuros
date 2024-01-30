@@ -45,14 +45,14 @@
                         :title="form.errors.get(`Tratamientos.${index}.Cantidad`) || '' "
                     >
                 </template>
-                <template v-slot:[`item.UnidadTiempo`]="{ item, index }" >
+                <template v-slot:[`item.IdUnidadTiempo`]="{ item, index }" >
                     <select
-                        v-model="item.UnidadTiempo"
+                        v-model="item.IdUnidadTiempo"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`Tratamientos.${index}.UnidadTiempo`)
+                            'input-invalid': form.errors.has(`Tratamientos.${index}.IdUnidadTiempo`)
                         }"
-                        :title="form.errors.get(`Tratamientos.${index}.UnidadTiempo`) || '' "
+                        :title="form.errors.get(`Tratamientos.${index}.IdUnidadTiempo`) || '' "
                     >
                         <option
                             v-for="(x, key) in unidadesTiempo"
@@ -107,6 +107,11 @@ export default {
         form: {
             type: Object,
             required: true
+        },
+
+        unidadesTiempo: {
+            type: Array,
+            default: () => []
         }
     },
 
@@ -118,19 +123,9 @@ export default {
                 { text: 'Cant', value: 'Cantidad', width: 80, align: 'center' },
                 { text: 'Frecuencia', value: 'Frecuencia' },
                 { text: 'Periodo', value: 'Periodo', width: 80 },
-                { text: 'U.Tiempo', value: 'UnidadTiempo', width: 100 },
+                { text: 'U.Tiempo', value: 'IdUnidadTiempo', width: 100 },
                 { text: 'DX', value: 'CodigoDx', width: 80, align: 'center' },
                 { text: '', value: 'actions', width: 60, align: 'right' }
-            ],
-
-            unidadesTiempo: [
-                { value: 31, text: 'Día' },
-                { value: 35, text: 'Hora' },
-                { value: 81, text: 'Semana' },
-                { value: 82, text: 'Mes' },
-                { value: 83, text: 'Año' },
-                { value: 84, text: 'Minuto' },
-                { value: 85, text: 'Segundo' },
             ],
         }
     },
@@ -154,7 +149,7 @@ export default {
                 Cantidad: null,
                 Frecuencia: null,
                 Periodo: null,
-                UnidadTiempo: null,
+                IdUnidadTiempo: null,
                 CodigoDx: null,
             })
         

@@ -12,7 +12,12 @@ use Modules\Refcon\Models\TipoDocumento;
 use Modules\Refcon\Models\TipoTransporte;
 use App\Services\ServicioRefon;
 use Modules\Refcon\Models\Aseguradora;
+use Modules\Refcon\Models\Financiador;
+use Modules\Refcon\Models\TipoDx;
+use Modules\Refcon\Models\TipoRegistro;
 use Modules\Refcon\Models\TipoSeguro;
+use Modules\Refcon\Models\TipoSexo;
+use Modules\Refcon\Models\UnidadTiempo;
 
 class CommonController extends Controller
 {
@@ -44,7 +49,7 @@ class CommonController extends Controller
 
     public function getMetaReferenciaForm()
     {
-        $data['aseguradoras'] = Aseguradora::displaySelect();
+        $data['financiadores'] = Financiador::displaySelect();
         $data['tiposSeguro'] = TipoSeguro::displaySelect();
         $data['tiposDocumento'] = TipoDocumento::displaySelect();
         $data['especialidades'] = Especialidad::displaySelect();
@@ -60,19 +65,11 @@ class CommonController extends Controller
             ];
         });
 
-        $data['tiposSexo'] = [
-            [ 'value' => 'M', 'text' => 'MASCULINO' ],
-            [ 'value' => 'F', 'text' => 'FEMENINO' ],
-        ];
+        $data['tiposSexo'] = TipoSexo::displaySelect();
 
-        $data['fg_registros'] = [
-            [ 'value' => 1, 'text' => 'SIHCE Primer Nivel' ],
-            [ 'value' => 2, 'text' => 'SIHCE Hospitalario' ],
-            [ 'value' => 3, 'text' => 'Refcon' ],
-            [ 'value' => 4, 'text' => 'SIHCE Externos' ],
-            [ 'value' => 5, 'text' => 'Proceso RENIEC' ],
-            [ 'value' => 6, 'text' => 'Teleatiendo' ],
-        ];
+        $data['tiposRegistro'] = TipoRegistro::displaySelect();
+        $data['unidadesTiempo'] = UnidadTiempo::displaySelect();
+        $data['tiposDx'] = TipoDx::displaySelect();
 
         return response()->json(['data' => $data]);
     }

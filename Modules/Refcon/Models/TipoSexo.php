@@ -13,7 +13,6 @@ class TipoSexo extends ModelBase {
     public $timestamps = false;
 
     protected $fillable = [
-        'IdTipoSexo',
         'Codigo',
         'Descripcion',
     ];
@@ -22,7 +21,7 @@ class TipoSexo extends ModelBase {
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->IdTipoDocumento,
+                'value' => $item->IdTipoSexo,
                 'text'  => $item->Codigo.' - '.$item->Descripcion
             ];
         });

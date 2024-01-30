@@ -17,6 +17,12 @@ class ReferenciaController extends Controller
     public function index(Request $request)
     {
         $data = Referencia::query()
+            ->with([
+                'EstabDestino',
+                'Especialidad',
+                'Paciente',
+                'EstadoReferencia',
+            ])
             ->paginate($request->itemsPerPage?? 10);
 
         return ReferenciaResource::collection($data);
@@ -24,28 +30,28 @@ class ReferenciaController extends Controller
 
     public function store(ReferenciaRequest $request)
     {
-        DB::connection('sigh')->beginTransaction();
+        DB::beginTransaction();
         try {
             $referencia = (new Referencia())->saveData($request);
             // return new ReferenciaResource($referencia);
-            DB::connection('sigh')->commit();
+            DB::commit();
             return new ReferenciaResource($referencia);
         } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
     public function update(ReferenciaRequest $request, Referencia $referencia)
     {
-        DB::connection('sigh')->beginTransaction();
+        DB::beginTransaction();
         try {
             $referencia->saveData($request);
             // return new ReferenciaResource($referencia);
-            DB::connection('sigh')->commit();
+            DB::commit();
             return new ReferenciaResource($referencia);
         } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
@@ -57,14 +63,14 @@ class ReferenciaController extends Controller
 
     public function destroy(Request $request, Referencia $referencia)
     {
-        DB::connection('sigh')->beginTransaction();
+        DB::beginTransaction();
         try {
             $deleted = $referencia->deleteData($request);
             // return response()->json(['deleted' => $deleted]);
-            DB::connection('sigh')->commit();
+            DB::commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }

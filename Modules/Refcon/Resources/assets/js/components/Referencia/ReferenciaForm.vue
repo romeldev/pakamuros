@@ -50,10 +50,15 @@
                     <v-tab-item value="tab-diagnostico">
                         <v-row class="ma-2">
                             <v-col cols="12">
-                                <Diagnosticos :form="form" />
+                                <Diagnosticos :form="form" :meta="meta" />
+
+                                <span class="text-caption ml-2 red--text"
+                                    v-if="form.errors.has('Diagnosticos')"
+                                    v-html="form.errors.get('Diagnosticos')"
+                                ></span>
                             </v-col>
                             <v-col cols="12">
-                                <Tratamientos :form="form" />
+                                <Tratamientos :form="form" :unidadesTiempo="meta.unidadesTiempo" />
                             </v-col>
                         </v-row>
                     </v-tab-item>
@@ -140,14 +145,14 @@ export default {
 
             form: new Form({
                 Paciente: {
-                    IdPaciente: '1',
-                    IdTipoDocumento: '1',
+                    IdPaciente: null,
+                    IdTipoDocumento: 1,
                     NroDocumento: null,
                     NroHistoria: null,
                     ApellidoMaterno: null,
                     ApellidoPaterno: null,
                     Nombres: null,
-                    IdSexo: null,
+                    IdTipoSexo: null,
                     FechaNacimiento: null,
                     Direccion: null,
                     IdDistritoActual: null,
@@ -155,7 +160,7 @@ export default {
                     Celular: null,
 
                     IdSiaSis: null,
-                    IdAseguradora: null,    //id_financiador
+                    IdFinanciador: null,    //id_financiador
                     IdTipoSeguro: null,
                     NroSeguro: null,        //num_afil
                     FechaVencimiento: null, //fecha_vencimiento_sis
@@ -176,6 +181,7 @@ export default {
                     FrecuenciaRespiratoria: null,
                 },
 
+                IdTipoTransporte: [],
                 Diagnosticos: [],
                 Tratamientos: [],
                 Procedimientos: [],
@@ -186,8 +192,8 @@ export default {
                 DescCarteraServicio: null,
 
                 // propios
-                IdTipoAtencion: 'R',
-                IdEnvio: 'R',
+                IdTipoAtencion: 1, //R
+                IdTipoEnvio: 1, //R
                 FechaHora: null,
                 IdEstabOrigen: null,
                 IdEstabDestino: null,
@@ -196,10 +202,9 @@ export default {
 
                 IdEspecialidad: null,
                 IdCondicionPaciente: null,
-                FgRegistro: 4, // SIHCE  Externos
+                IdTipoRegistro: 4, // SIHCE  Externos
                 
                 IdMotivoReferencia: null,
-                IdTipoTransporte: [],
 
 
                 DescEstabOrigen: null,
@@ -210,7 +215,7 @@ export default {
                 
 
                 ResponsableReferencia: {
-                    IdTipoDocumento: '1',
+                    IdTipoDocumento: 1,
                     NroDocumento: null,
                     ApellidoPaterno: null,
                     ApellidoMaterno: null,
@@ -220,9 +225,10 @@ export default {
                     DescColegio: null,
                     IdSexo: null,
                     FechaNacimiento: null,
+                    IdEmpleado: null,
                 },
                 ResponsableEstab: {
-                    IdTipoDocumento: '1',
+                    IdTipoDocumento: 1,
                     NroDocumento: null,
                     ApellidoPaterno: null,
                     ApellidoMaterno: null,
@@ -232,9 +238,10 @@ export default {
                     DescColegio: null,
                     IdSexo: null,
                     FechaNacimiento: null,
+                    IdEmpleado: null,
                 },
                 ResponsableAcompania: {
-                    IdTipoDocumento: '1',
+                    IdTipoDocumento: 1,
                     NroDocumento: null,
                     ApellidoPaterno: null,
                     ApellidoMaterno: null,
@@ -244,6 +251,7 @@ export default {
                     DescColegio: null,
                     IdSexo: null,
                     FechaNacimiento: null,
+                    IdEmpleado: null,
                 },
             
             }),
@@ -260,6 +268,7 @@ export default {
                 tiposSexo: [],
                 aseguradoras: [],
                 tiposSeguro: [],
+                unidadesTiempo: [],
             },
             loadingMeta: false,
             loadedMeta: false,
@@ -297,6 +306,10 @@ export default {
 
             if(action==='create'){
                 this.form.IdEstabOrigen = this.CodigoEstablecimiento
+                this.form.FechaHora = this.$moment().format('YYYY-MM-DD HH:mm')
+            }else {
+                const {data} = await axios.get(`${this.apiResource}/${item.IdReferencia}`)
+                this.form.fill(data.data)
             }
         },
 

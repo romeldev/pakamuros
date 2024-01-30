@@ -16,51 +16,35 @@
         <v-card-text class="pa-0">
 
             <v-row class="pa-3">
-                <v-col cols="12" sm="4">
-                    <v-select dense outlined
-                        clearable
-                        :items="meta.tiposFinanciamiento"
-                        type="search"
-                        placeholder="Plan"
-                        v-model="form.IdTipoFinanciamiento"
-                        hide-details
-                        @change="getData()"
-                    ></v-select>
-                </v-col>
-                <v-col cols="12" sm="4">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
                         type="search"
-                        placeholder="Código"
-                        v-model="form.Codigo"
-                        hide-details
+                        placeholder="Buscar filtro"
+                        v-model="form.BuscarTexto"
+                        hide-details="auto"
+                        :error="form.errors.has('BuscarTexto')"
+                        :error-messages="form.errors.get('BuscarTexto')"
                         @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="4">
-                    <v-text-field dense outlined
-                        type="search"
-                        placeholder="Descripción"
-                        v-model="form.Descripcion"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="4">
-                    <v-checkbox dense
-                        label="Tiene Financiamiento"
-                        true-value="1"
-                        false-value="0"
-                        v-model="form.TieneFinanciamiento"
-                        hide-details
-                        @change="getData()"
-                    ></v-checkbox>
-                </v-col>
-                <v-col cols="12" sm="4">
-                    <v-btn class="primary" @click="getData()">Buscar</v-btn>
+                        class="input-prepend"
+                    >
+                        <template #prepend>
+                            <div style="width: 150px;">
+                                <v-select dense outlined
+                                    :items="filtros"
+                                    placeholder="Filtro"
+                                    v-model="form.BuscarPor"
+                                    hide-details="auto"
+                                    :error="form.errors.has('BuscarPor')"
+                                    :error-messages="form.errors.get('BuscarPor')"
+                                    @search="getData()"
+                                ></v-select>
+                            </div>
+                        </template>
+                    </v-text-field>
                 </v-col>
             </v-row>
             <v-data-table dense
-                :headers="_headers"
+                :headers="headers"
                 :items="items"
                 disable-filtering
                 disable-pagination
@@ -130,55 +114,42 @@ export default {
     data() {
         return {
             icon: 'mdi-table',
-            title: 'BIENES E INSUMOS',
-            apiResource: '/common/catalogo-bienes-insumos',
+            title: 'REFERENCIAS',
+            apiResource: '/refcon/referencias',
             loading: false,
 
             headers: [
                 { text: 'Codigo', value: 'Codigo' },
-                { text: 'Nombre', value: 'Nombre' },
-                { text: 'T.Producto', value: 'TipoProductoDescripcion' },
-                { text: 'Financiamiento', value: 'Financiamiento', align: 'center' },
-                { text: 'Precio', value: 'Precio', align: 'right' },
+                { text: 'Fecha', value: 'FechaHora' },
+                { text: 'Paciente', value: 'Paciente' },
+                { text: 'Establecimiento', value: 'EstabDestino' },
+                { text: 'Servicio', value: 'DescServicioDestino' },
+                { text: 'Especialidad', value: 'Especialidad' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
-                Descripcion: null,
-                Codigo: null,
-                IdTipoFinanciamiento: null,
-                TieneFinanciamiento: false,
+                BuscarPor: null,
+                BuscarTexto: null,
             }),
+
 
             items: [],
             itemsPerPage: 10,
             pageCount: 0,
             page: 1,
 
-            meta: {
-                tiposFinanciamiento: [],
-            },
-            loadedMeta: false,
-            loadingMeta: false,
+            filtros: [
+                { text: 'Numero', value: 'Numero' },
+                { text: 'Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia', value: 'NroDocumento' },
+                { text: 'N° Archivo', value: 'NroHistoriaClinica' },
+            ],
         }
-    },
-
-    created() {
-        this.getMeta()
     },
 
     mounted() {
         this.getData()
-    },
-
-    computed: {
-        _headers() {
-            if(this.form.IdTipoFinanciamiento){
-                return this.headers 
-            } else {
-                return this.headers.filter(x => x.value != 'Precio')
-            }
-        }
     },
 
     methods: {
@@ -216,27 +187,12 @@ export default {
                 this.items.splice(foundIndex, 1, item)
             }
         },
-
-        async getMeta() {
-            try {
-                this.loadingMeta = true
-                const params = {
-                    service: 'getMetaCatalogoBienList',
-                }
-                const {data} = await this.form.get('/common', {params})
-                this.meta = data.data
-                this.loadedMeta = true
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Error al obtener los meta datos')
-            } finally {
-                this.loadingMeta = false
-            }
-        },
     }
 }
 </script>
 
 <style scoped>
-
+    .input-prepend >>> .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
 </style>

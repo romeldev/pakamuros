@@ -12,23 +12,21 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\Facturacion\Models\OrdenServicio;
+use Modules\Refcon\Models\CatalogoDiagnostico;
+use Modules\Refcon\Models\CatalogoMedicamento;
+use Modules\Refcon\Models\CatalogoServicio;
+use Modules\Refcon\Models\Diagnostico;
+use Modules\Refcon\Models\Referencia;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        dd('test');
+        // dd(CatalogoServicio::first()->toArray(), CatalogoMedicamento::first()->toArray(), CatalogoDiagnostico::first()->toArray());
 
-        // $condEstab = Paciente::calCondEstab('13394', null, null); // => R
-        // $condEstab = Paciente::calCondEstab('13394', null, '651436'); // => C
-        // $condEstab = Paciente::calCondEstab('13394', '2023-12-04 08:00', '624855'); // => N
+        $referencia = Referencia::with(['Diagnosticos'])->first();
 
-        // $condServ = Paciente::calCondServ('21899', '2023-01-28 08:27', '427161', '1359');   // => C
-        // $condServ = Paciente::calCondServ('21899', '2023-01-28 08:27', '415022', '1359');   // => R
-        // $condServ = Paciente::calCondServ('21899', '2023-01-13 08:01', '407955', '118');   // => N
-        // dd($condServ);
-
-        // $this->homologarCondicionPaciente();
+        dd($referencia->trama);
     }
 
     public function migrarUps()

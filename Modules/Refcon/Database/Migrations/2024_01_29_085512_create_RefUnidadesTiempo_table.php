@@ -3,9 +3,8 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use Modules\Refcon\Database\Seeders\AseguradoraTableSeeder;
 
-class CreateRefAseguradorasTable extends Migration
+class CreateRefUnidadesTiempoTable extends Migration
 {
     /**
      * Run the migrations.
@@ -14,8 +13,9 @@ class CreateRefAseguradorasTable extends Migration
      */
     public function up()
     {
-        Schema::create('RefAseguradoras', function (Blueprint $table) {
-            $table->id('IdAseguradora');
+        Schema::create('RefUnidadesTiempo', function (Blueprint $table) {
+            $table->id('IdUnidadTiempo');
+            $table->string('Codigo');
             $table->string('Descripcion');
         });
     }
@@ -27,6 +27,6 @@ class CreateRefAseguradorasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('RefAseguradoras');
+        Schema::dropIfExists('RefUnidadesTiempo');
     }
 }

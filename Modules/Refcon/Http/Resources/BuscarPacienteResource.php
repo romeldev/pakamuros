@@ -22,22 +22,22 @@ class BuscarPacienteResource extends JsonResource
 
         return [
             'IdPaciente' => $this->IdPaciente,
-            'IdTipoDocumento' => (string) $this->IdDocIdentidad,
+            'IdTipoDocumento' => $this->IdDocIdentidad,
             'NroDocumento' => $this->NroDocumento,
             'NroHistoria' => $this->NumeroHistoria,
             'ApellidoMaterno' => $this->ApellidoMaterno,
             'ApellidoPaterno' => $this->ApellidoPaterno,
             'Nombres' => $this->Nombres,
-            'IdSexo' => $this->IdTipoSexo==Sexo::MASCULINO? 'M': ($this->IdTipoSexo==Sexo::FEMENINO? 'F': null),
+            'IdTipoSexo' => $this->IdTipoSexo,
             'FechaNacimiento' => $this->FechaNacimiento? $this->FechaNacimiento->format('Y-m-d'): null,
             'NroHis' => null,
             'Direccion' => $this->DireccionDomicilio,
             'Celular' => $this->Telefono,
             
-            'IdDistritoActual' => $this->DistritoDomicilio->IdReniec,
+            'IdDistritoActual' => $this->DistritoDomicilio->IdDistrito,
             'DescDistritoActual' => $this->DistritoDomicilio->Descripcion,
 
-            'IdDistritoReniec' => $pacienteReniec? $pacienteReniec->DistritoDomicilio->IdReniec: null,
+            'IdDistritoReniec' => $pacienteReniec? $pacienteReniec->DistritoDomicilio->IdDistrito: null,
             'DescDistritoReniec' => $pacienteReniec? $pacienteReniec->DistritoDomicilio->Descripcion: null,
         ];
     }

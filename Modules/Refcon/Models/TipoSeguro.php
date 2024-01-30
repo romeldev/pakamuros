@@ -10,20 +10,15 @@ class TipoSeguro extends ModelBase {
 
     protected $primaryKey = 'IdTipoSeguro';
 
-    protected $keyType = 'string';
-
     public $timestamps = false;
 
-    public $incrementing = false;
-
     protected $fillable = [
-        'IdTipoSeguro',
         'Descripcion',
-        'IdAseguradora',
+        'IdFinanciador',
     ];
 
     protected $casts = [
-        'IdAseguradora' => 'integer',
+        'IdFinanciador' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -32,7 +27,7 @@ class TipoSeguro extends ModelBase {
             return [
                 'value' => $item->IdTipoSeguro,
                 'text'  => $item->Descripcion,
-                'IdAseguradora'  => $item->IdAseguradora,
+                'IdFinanciador'  => $item->IdFinanciador,
             ];
         });
     }

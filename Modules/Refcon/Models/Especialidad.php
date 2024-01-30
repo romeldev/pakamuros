@@ -11,14 +11,10 @@ class Especialidad extends ModelBase {
 
     protected $primaryKey = 'IdEspecialidad';
 
-    protected $keyType = 'string';
-
     public $timestamps = false;
 
-    public $incrementing = false;
-
     protected $fillable = [
-        'IdEspecialidad',
+        'Codigo',
         'Descripcion',
     ];
 
@@ -27,7 +23,7 @@ class Especialidad extends ModelBase {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdEspecialidad,
-                'text'  => $item->Descripcion,
+                'text'  => $item->Codigo.' - '.$item->Descripcion,
             ];
         });
     }
