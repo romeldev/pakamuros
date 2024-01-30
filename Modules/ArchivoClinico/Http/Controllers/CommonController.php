@@ -2,7 +2,6 @@
 
 namespace Modules\ArchivoClinico\Http\Controllers;
 
-
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use App\SIGH\Models\Common\Empleado;
 use App\User;
@@ -16,6 +15,7 @@ use Modules\ArchivoClinico\Models\EstadoBusquedaHC;
 use Modules\ArchivoClinico\Models\Gestion;
 use Modules\ArchivoClinico\Models\MotivoHCNoUbicada;
 use Modules\ArchivoClinico\Models\MotivoMovimientoHistoria;
+use Modules\Hospitalizacion\Entities\TipoServicio;
 use Modules\Programacion\Models\Consultorio;
 
 class CommonController extends Controller
@@ -153,7 +153,7 @@ class CommonController extends Controller
 
     public function getMetaMovimientoHCForm(){
         $meta['motivoMovimiento']       = MotivoMovimientoHistoria::displaySelect();
-        $meta['servicio']               = Consultorio::displaySelect();
+        $meta['servicio']               = Consultorio::where('idEstado',1)->displaySelect();
         $meta['empleado']               = [
                                             'EmpleadoId' => auth()->user()->IdEmpleado,
                                             'ApellidoPaterno' => auth()->user()->ApellidoPaterno,
@@ -165,6 +165,12 @@ class CommonController extends Controller
         
 
 
+        return response()->json($meta);
+    }
+
+   public function getMetaArchiveroHCForm(){
+        $meta['servicioOptions']               = Consultorio::where('idEstado',1)->displaySelect();
+        $meta['tipoServicioOptions']           = TipoServicio::displaySelect();      
         return response()->json($meta);
     }
 

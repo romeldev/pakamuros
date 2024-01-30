@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\Hospitalizacion\Entities\AtencionEstanciaHospitalaria;
+use App\SIGH\Models\Common\Cita;
 
 class Atencion extends Model
 {
@@ -165,5 +166,9 @@ class Atencion extends Model
 
     public function ultimoMovimiento(){ //all
         return $this->hasOne(MovimientoHistoria::class, 'IdPaciente', 'IdPaciente')->latest('IdMovimiento');
+    }
+
+    public function cita(){
+        return $this->belongsTo(Cita::class, 'IdAtencion','IdAtencion');
     }
 }

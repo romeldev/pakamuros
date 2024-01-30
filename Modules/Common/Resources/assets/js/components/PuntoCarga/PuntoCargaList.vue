@@ -33,15 +33,16 @@
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="3">
-                    <v-select dense outlined
+                    <v-autocomplete  dense outlined
                         clearable
                         :items="meta.upsOptions"
                         type="search"
+                        label="Ups"
                         placeholder="Ups"
                         v-model="form.IdUPS"
                         hide-details
                         @change="getData()"
-                    ></v-select>
+                    ></v-autocomplete >
                 </v-col>
                 <v-col cols="12" sm="3">
                     <v-autocomplete dense outlined
@@ -179,7 +180,7 @@ export default {
         async getMeta() {
             try {
                 this.loadingMeta = true;
-                const params = {service: "getMetaPuntoCargaForm"};
+                const params = {service: "getMetaPuntoCargaList"};
                 const { data } = await this.form.get("/common", { params });
                 this.meta = data;
                 this.loadedMeta = true;

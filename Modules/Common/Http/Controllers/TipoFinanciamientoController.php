@@ -113,7 +113,6 @@ class TipoFinanciamientoController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $tipoFinanciamiento->delete();
-            // return response()->json(['deleted' => $deleted]);
             DB::connection('sigh')->commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
