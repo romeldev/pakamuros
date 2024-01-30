@@ -68,12 +68,24 @@ class Consultorio extends ModelSIGH
                 'text'  => $item->Nombre,
                 'IdEspecialidad'  => $item->IdEspecialidad,
                 'TiempoPromedioAtencion'=>$item->TiempoPromedioAtencion,
+                'IdTipoServicio'    => $item->IdTipoServicio
+            ];
+        });
+    } 
+
+    public function scopeDisplaySelectPc($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdServicio,
+                'text'  => $item->Nombre,
+                'IdDepartamentoId'=>$item->Especialidades->IdDepartamento,
             ];
         });
     } 
 
     public function Especialidades(){
-        return $this->belongsTo(Servicio::class,'IdEspecialidad');
+        return $this->belongsTo(Servicio::class,'IdEspecialidad')->withDefault();
     }
 
 

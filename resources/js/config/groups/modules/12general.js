@@ -22,7 +22,7 @@ export default {
             icon: "mdi-table",
             title: "Catalogo de Servicios",
             to: { name: "general.catalogo-servicios" },
-            clave: "FacturacionCatalogoServicios",
+            clave: "Servicios",
         },
 
         // General
@@ -78,6 +78,7 @@ export default {
             icon: "img-comando",
             title: "Tareas Programadas",
             to: { name: "general.tareas-programadas" },
+            clave:"Sistema",
         },
     ],
 };

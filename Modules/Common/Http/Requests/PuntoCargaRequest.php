@@ -15,6 +15,7 @@ class PuntoCargaRequest extends FormRequest
     public function rules()
     {   
         $id  = ($model = $this->route('puntoCarga'))? $model->IdPuntoCarga: 'NULL';
+        //dd('id servicio::'.$model->idServicio.' idups::'.$model->IdUPS );
         $rules = [
             'IdPuntoCarga' => 'required|numeric|unique:sigh.FactPuntosCarga,IdPuntoCarga,' . $id.',IdPuntoCarga',
             'Descripcion'   => 'required',
