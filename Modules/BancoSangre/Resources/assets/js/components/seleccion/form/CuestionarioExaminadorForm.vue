@@ -4,7 +4,8 @@
             <template v-if="form.busy">
                 <v-row>
                     <v-col class="text-center" cols="12">
-                        <v-progress-circular v-if="form.busy" size="200" indeterminate color="success"></v-progress-circular>
+                        <v-progress-circular v-if="form.busy" size="200" indeterminate
+                            color="success"></v-progress-circular>
                     </v-col>
                 </v-row>
             </template>
@@ -187,5 +188,9 @@ td {
 
 .custom-switch>>>.v-label {
     margin: 0px !important;
+}
+
+tr:hover {
+    background-color: #90CAF9;
 }
 </style>
