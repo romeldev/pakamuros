@@ -76,8 +76,8 @@ class ReferenciaRequest extends FormRequest
             'Diagnosticos.*.IdTipoDx' => 'required|integer|exists:RefTiposDx,IdTipoDx',
 
             // Datos de referencia
-            'IdEstabOrigen' => 'required|string|min:5|max:6',
-            'IdEstabDestino' => 'required|string|min:5|max:6',
+            'IdEstabOrigen' => 'required|integer',
+            'IdEstabDestino' => 'required|integer',
             'IdServicioOrigen' => 'required|string|size:6',
             'IdServicioDestino' => 'required|string|size:6',
             'FechaHora' => 'required|date',

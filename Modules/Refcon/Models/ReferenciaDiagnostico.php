@@ -29,5 +29,10 @@ class ReferenciaDiagnostico extends ModelBase {
     {
         return $this->hasOne(CatalogoDiagnostico::class, 'CodigoSinPto', 'Codigo')->withDefault();
     }
+
+    public function TipoDx()
+    {
+        return $this->belongsTo(TipoDx::class, 'IdTipoDx', 'IdTipoDx')->withDefault();
+    }
 }
 

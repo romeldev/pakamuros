@@ -207,8 +207,8 @@ export default {
         handleBuscarEstab({item}) {
             this.form[`IdEstab${this.contextBuscarEstab}`] = item.Codigo
             this.form[`DescEstab${this.contextBuscarEstab}`] = item.Nombre
-            this.form[`IdServicio${this.contextBuscarEstab}`] = item.codUps
-            this.form[`DescServicio${this.contextBuscarEstab}`] = item.descripcion
+            this.form[`IdServicio${this.contextBuscarEstab}`] = null
+            this.form[`DescServicio${this.contextBuscarEstab}`] = null
         },
 
         openBuscarServicios(context) {

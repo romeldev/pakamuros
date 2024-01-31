@@ -47,7 +47,7 @@ class ReferenciaController extends Controller
         DB::beginTransaction();
         try {
             $referencia->saveData($request);
-            // return new ReferenciaResource($referencia);
+            return new ReferenciaResource($referencia);
             DB::commit();
             return new ReferenciaResource($referencia);
         } catch (\Exception $e) {

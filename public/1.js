@@ -1756,8 +1756,8 @@ __webpack_require__.r(__webpack_exports__);
       var item = _ref.item;
       this.form["IdEstab".concat(this.contextBuscarEstab)] = item.Codigo;
       this.form["DescEstab".concat(this.contextBuscarEstab)] = item.Nombre;
-      this.form["IdServicio".concat(this.contextBuscarEstab)] = item.codUps;
-      this.form["DescServicio".concat(this.contextBuscarEstab)] = item.descripcion;
+      this.form["IdServicio".concat(this.contextBuscarEstab)] = null;
+      this.form["DescServicio".concat(this.contextBuscarEstab)] = null;
     },
     openBuscarServicios: function openBuscarServicios(context) {
       this.contextBuscarServicio = context;
@@ -2247,6 +2247,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdCarteraServicio: null,
         DescCarteraServicio: null,
         // propios
+        IdReferencia: null,
         IdTipoAtencion: 1,
         //R
         IdTipoEnvio: 1,
@@ -2449,7 +2450,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this3.saving = true;
               _this3.form.clear();
               method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this3.apiResource) : "".concat(_this3.apiResource, "/").concat(_this3.form.IdProducto);
+              url = method == 'POST' ? "".concat(_this3.apiResource) : "".concat(_this3.apiResource, "/").concat(_this3.form.IdReferencia);
               _context3.next = 7;
               return _this3.form.submit(method, url);
             case 7:

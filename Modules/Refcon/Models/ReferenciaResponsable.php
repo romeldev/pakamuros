@@ -42,19 +42,10 @@ class ReferenciaResponsable extends ModelBase {
         'FechaNacimiento' => 'datetime',
     ];
 
-    public function getTramaAttribute()
+
+    public function tipoSexo()
     {
-        return [
-            'apelmatacomp' => $this->name,
-            'apelpatacomp' => $this->name,
-            'fechanacacomp' => $this->name,
-            'idcolegioacomp' => $this->name,
-            'idprofesionacomp' => $this->name,
-            'idsexoacomp' => $this->name,
-            'idtipodocacmop' => $this->name,
-            'nombperacomp' => $this->name,
-            'numdocacomp' => $this->name,
-        ];
+        return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
     }
 }
 

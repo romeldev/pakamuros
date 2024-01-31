@@ -27,5 +27,17 @@ class ReferenciaCita extends ModelBase {
     protected $casts = [
         'IdReferencia' => 'integer',
     ];
+
+    public function getPresionSistolicaAttribute()
+    {
+        $parts = explode('/', $this->Presion);
+        return $parts[0] ?? null;
+    }
+
+    public function getPresionDiastolicaAttribute()
+    {
+        $parts = explode('/', $this->Presion);
+        return $parts[1] ?? null;
+    }
 }
 

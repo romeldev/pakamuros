@@ -22,7 +22,7 @@ class ResponsableReferencia extends JsonResource
             'FechaNacimiento' => $this->FechaNacimiento? $this->FechaNacimiento->format('Y-m-d') : null,
             'IdColegio' => $this->IdColegio,
             'IdProfesion' => $this->IdProfesion,
-            'IdSexo' => $this->IdSexo,
+            'IdTipoSexo' => $this->IdTipoSexo,
             'IdTipoDocumento' => $this->IdTipoDocumento,
             'Nombres' => $this->Nombres,
             'NroDocumento' => $this->NroDocumento,

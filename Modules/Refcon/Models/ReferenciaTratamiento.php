@@ -13,6 +13,7 @@ class ReferenciaTratamiento extends ModelBase {
     public $timestamps = false;
 
     protected $fillable = [
+        'Numero',
         'IdReferencia',
         'Codigo',
         'Cantidad',
@@ -24,6 +25,7 @@ class ReferenciaTratamiento extends ModelBase {
     ];
 
     protected $casts = [
+        'Numero' => 'integer',
         'IdReferencia' => 'integer',
         'Cantidad' => 'integer',
         'Periodo' => 'integer',
@@ -34,6 +36,11 @@ class ReferenciaTratamiento extends ModelBase {
     public function medicamento()
     {
         return $this->hasOne(CatalogoMedicamento::class, 'Codigo', 'Codigo')->withDefault();
+    }
+
+    public function unidadTiempo()
+    {
+        return $this->belongsTo(UnidadTiempo::class, 'IdUnidadTiempo', 'IdUnidadTiempo')->withDefault();
     }
 }
 

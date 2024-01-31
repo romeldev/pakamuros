@@ -149,19 +149,43 @@ class Referencia extends ModelBase {
         return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
     }
 
+    public function condicionPaciente()
+    {
+        return $this->belongsTo(CondicionPaciente::class, 'IdCondicionPaciente', 'IdCondicionPaciente')->withDefault();
+    }
+
+    public function tipoRegistro()
+    {
+        return $this->belongsTo(TipoRegistro::class, 'IdTipoRegistro', 'IdTipoRegistro')->withDefault();
+    }
+
+    public function tipoEnvio()
+    {
+        return $this->belongsTo(TipoEnvio::class, 'IdTipoEnvio', 'IdTipoEnvio')->withDefault();
+    }
+
+    public function tipoAtencion()
+    {
+        return $this->belongsTo(TipoAtencion::class, 'IdTipoAtencion', 'IdTipoAtencion')->withDefault();
+    }
+
+    public function tipoTransporte()
+    {
+        return $this->belongsTo(TipoTransporte::class, 'IdTipoTransporte', 'IdTipoTransporte')->withDefault();
+    }
+
+    public function motivoReferencia()
+    {
+        return $this->belongsTo(MotivoReferencia::class, 'IdMotivoReferencia', 'IdMotivoReferencia')->withDefault();
+    }
+
     public function getTramaAttribute()
     {
-
-
-        $codigoUbigeoFormat = function($value) {
+        $fillZero = function($value, $length=6) {
             $value = trim($value);
             if($value==="") return null;
-            return str_pad($value, 6, "0", STR_PAD_LEFT);
+            return str_pad($value, $length, "0", STR_PAD_LEFT);
         };
-
-
-        //llenar de ceros a la izquierda hasta tener 6 caracteres
-        $codigo = str_pad($codigo, 6, "0", STR_PAD_LEFT);
 
 
         $data['paciente'] = [
@@ -174,18 +198,115 @@ class Referencia extends ModelBase {
             'nombpac' =>  $this->Paciente->Nombres,
             'nrohis' =>  $this->Paciente->NroHistoria,
             'numdoc' =>  $this->Paciente->NroDocumento,
-            'ubigeoactual' =>  $codigoUbigeoFormat( $this->Paciente->DistritoActual->IdReniec),
-            'ubigeoreniec' =>  $codigoUbigeoFormat( $this->Paciente->DistritoActual->IdReniec),
+            'ubigeoactual' =>  $fillZero( $this->Paciente->DistritoActual->IdReniec),
+            'ubigeoreniec' =>  $fillZero( $this->Paciente->DistritoActual->IdReniec),
             'celularpac' =>  $this->Paciente->Celular,
         ];
 
-        dd($data);
-        
+        $data['responsable_referencia'] = [
+            'apelmatrefiere' => $this->ResponsableReferencia->ApellidoMaterno,
+            'apelpatrefiere' => $this->ResponsableReferencia->ApellidoPaterno,
+            'fechanacrefiere' => $this->ResponsableReferencia->FechaNacimiento? $this->ResponsableReferencia->FechaNacimiento->format('Ymd'): null,
+            'idcolegioref' => $this->ResponsableReferencia->IdColegio,
+            'idprofesionref' => $this->ResponsableReferencia->IdProfesion,
+            'idsexorefiere' => $this->ResponsableReferencia->TipoSexo->Codigo,
+            'idtipodocref' => $this->ResponsableReferencia->IdTipoDocumento,
+            'nombperrefiere' => $this->ResponsableReferencia->Nombres,
+            'numdocref' => $this->ResponsableReferencia->NroDocumento,
+        ];
+
+        $data['persona_establecimiento'] = [
+            'apelmatacomp' => $this->ResponsableEstab->ApellidoMaterno,
+            'apelpatacomp' => $this->ResponsableEstab->ApellidoPaterno,
+            'fechanacacomp' => $this->ResponsableEstab->FechaNacimiento? $this->ResponsableReferencia->FechaNacimiento->format('Ymd'): null,
+            'idcolegioacomp' => $this->ResponsableEstab->IdColegio,
+            'idprofesionacomp' => $this->ResponsableEstab->IdProfesion,
+            'idsexoacomp' => $this->ResponsableEstab->TipoSexo->Codigo,
+            'idtipodocacmop' => $this->ResponsableEstab->IdTipoDocumento,
+            'nombperacomp' => $this->ResponsableEstab->Nombres,
+            'numdocacomp' => $this->ResponsableEstab->NroDocumento,
+        ];
+
+        $data['persona_acompana'] = [
+            'apelmatacomp' => $this->ResponsableAcompania->ApellidoMaterno,
+            'apelpatacomp' => $this->ResponsableAcompania->ApellidoPaterno,
+            'fechanacacomp' => $this->ResponsableAcompania->FechaNacimiento? $this->ResponsableReferencia->FechaNacimiento->format('Ymd'): null,
+            'idcolegioacomp' => $this->ResponsableAcompania->IdColegio,
+            'idprofesionacomp' => $this->ResponsableAcompania->IdProfesion,
+            'idsexoacomp' => $this->ResponsableAcompania->TipoSexo->Codigo,
+            'idtipodocacmop' => $this->ResponsableAcompania->IdTipoDocumento,
+            'nombperacomp' => $this->ResponsableAcompania->Nombres,
+            'numdocacomp' => $this->ResponsableAcompania->NroDocumento,
+        ];
+
+        $data['cita'] = [
+            'resumeanamnesis' => $this->Cita->ResumenAnamnesis,
+            'resumeexfisico' => $this->Cita->ResumenExamenFisico,
+            'id_financiador' => $this->Paciente->IdFinanciador,
+            'num_afil' => $this->Paciente->NroSeguro,
+            'peso' => $this->Cita->Peso,
+            'talla' => $this->Cita->Talla,
+            'temperatura' => $this->Cita->Temperatura,
+            'presion_arterial_sistolica' => $this->Cita->PresionSistolica,
+            'presion_arterial_diastolica' => $this->Cita->PresionDiastolica,
+            'frecuencia_cardiaca' => $this->Cita->FrecuenciaCardiaca,
+            'frecuencia_respiratoria' => $this->Cita->FrecuenciaRespiratoria,
+            'fecha_vencimiento_sis' => $this->Paciente->FechaVencimiento,
+        ];
+
+        $data['diagnostico'] = $this->ReferenciaDiagnosticos->map(function($detalle){
+            return [
+                'diagnostico' => $detalle->Codigo,
+                'tipo_diagnostico' => $detalle->TipoDx->Codigo,
+                'nro_diagnostico' => $detalle->NumeroDx,
+            ];
+        })->toArray();
+
+        $data['tratamiento'] = $this->ReferenciaTratamientos->map(function($detalle){
+            return [
+                'nro_tratamiento' => null,
+                'cantidad' => $detalle->Cantidad,
+                'codigo_medicamento' => $detalle->Codigo,
+                'frecuencia' => $detalle->Frecuencia,
+                'periodo' => $detalle->Periodo,
+                'unidad_tiempo' => $detalle->UnidadTiempo->Codigo,
+                'nro_diagnostico' => $detalle->NumeroDx,
+            ];
+        })->toArray();
+
+        $data['cpt'] = $this->ReferenciaProcedimientos->map(function($detalle, $key){
+            return [
+                'cpt_'.($key+1) => $detalle->Codigo,
+            ];
+        })->toArray();
+
+        $data['datos_referencia'] = [
+            'codEspecialidad' => $this->Especialidad->Codigo,
+            'condicion' => $this->CondicionPaciente->Codigo,
+            'desc_Cartera_servicio' => null,
+            'fechaReferencia' => $this->FechaHora? $this->FechaHora->format('Ymd'): null,
+            'fgRegistro' => $this->IdTipoRegistro,
+            'horaReferencia' => $this->FechaHora? $this->FechaHora->format('H:m'): null,
+            'idCarteraServicio' => null,
+            'idEnvio' => $this->TipoEnvio->Codigo,
+            'idTipoAtencion' => $this->TipoAtencion->Codigo,
+            'idTipoTransporte' => $this->Transportes->toArray(),
+            'idestabDestino' => $fillZero($this->EstabDestino->Codigo),
+            'idestabOrigen' => $fillZero($this->EstabOrigen->Codigo),
+            'idupsOrigen' => $this->IdServicioOrigen,
+            'idupsdestino' => $this->IdServicioDestino,
+            'notasobs' => $this->Notas,
+            'motivo_referencia' => [
+                'idmotivoref' => $this->IdMotivoReferencia,
+                'obsmotivoref' => $this->MotivoReferencia->Descripcion,
+            ],
+        ];
+
+        return $data;
     }
 
     public function saveData($request)
     {
-
         if(!$this->IdReferencia){
             $this->IdEstado = 10;
         }
@@ -273,10 +394,11 @@ class Referencia extends ModelBase {
     {
         $diagnosticos = $this->ReferenciaDiagnosticos;
 
-        $data = collect($data)->mapWithKeys(function ($row) use($diagnosticos) {
+        $data = collect($data)->mapWithKeys(function ($row, $key) use($diagnosticos) {
             $dx = $diagnosticos->where('Codigo', $row['CodigoDx'])->first();
             return [
                 $row['Codigo'] => [
+                    'Numero' => $key+1,
                     'Cantidad' => $row['Cantidad'],
                     'Frecuencia' => $row['Frecuencia'],
                     'Periodo' => $row['Periodo'],

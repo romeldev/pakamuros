@@ -16,7 +16,7 @@ class CreateRefReferenciasTratamientosTable extends Migration
         Schema::create('RefReferenciasTratamientos', function (Blueprint $table) {
             $table->id('IdReferenciaTratamiento');
             $table->foreignId('IdReferencia')->constrained('RefReferencias', 'IdReferencia')->onDelete('cascade');
-
+            $table->integer('Numero');
             $table->string('Codigo');
             $table->integer('Cantidad')->nullable();
             $table->string('Frecuencia');

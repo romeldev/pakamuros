@@ -192,6 +192,7 @@ export default {
                 DescCarteraServicio: null,
 
                 // propios
+                IdReferencia: null,
                 IdTipoAtencion: 1, //R
                 IdTipoEnvio: 1, //R
                 FechaHora: null,
@@ -342,7 +343,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdProducto}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReferencia}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
