@@ -33,7 +33,7 @@
         </v-card-subtitle>
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery loadQuery
-                :filters="form" height="73vh">
+                :filters="form">
                 <template #FechaCreacion="{ item }">
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
                 </template>
