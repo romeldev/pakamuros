@@ -79,6 +79,13 @@ class EmpleadoShowResource extends JsonResource
                     "SubArea" => $item->SubArea->Descripcion,
                 ];
             }),
+
+            'Especialidades' =>  $this->EmpleadoEspecialidades->map(function($item) {
+                return [
+                    "IdEspecialidad" => $item->IdEspecialidad,
+                    "Descripcion" => $item->Especialidad->Descripcion,
+                ];
+            }),
         ];
     }
 }
