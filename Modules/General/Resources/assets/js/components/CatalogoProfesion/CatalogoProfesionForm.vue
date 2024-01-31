@@ -179,7 +179,7 @@ export default {
             try {
                 this.loadingMeta = true
                 const params = {
-                    service: 'getMetaCatalogoEspecialidadForm',
+                    service: 'getMetaCatalogoProfesionForm',
                 }
                 const {data} = await this.form.get('/common', {params})
                 this.meta = data.data
