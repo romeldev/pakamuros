@@ -11,7 +11,7 @@ export default {
         },
         {
             icon: "mdi-clipboard-arrow-down-outline",
-            title: "NOTA INGRESO FARMACIA",
+            title: "Nota Ingreso Farmacia",
             to: { name: "farmacia.nota.ingreso" },
             clave: "NIF",
         },
